@@ -104,10 +104,46 @@ not worked included (Fondo Est, FAQ "part time verticale": "sia per i mesi
 di effettivo svolgimento dell'attività lavorativa, sia per i mesi non
 lavorati"): such a month posts the employer share and its solidarity, and
 does not withhold the worker share from a payslip without pay; the
-non-blocking notice `contractual_fund_share_not_withheld` names the funds,
-whose worker share the employer recovers as agreed with the worker. The
-contractual contribution of a CCNL to its pension fund, the bilateral
-bodies and the elements are not owed in such a month. The element is pay:
+non-blocking notice `contractual_fund_share_not_withheld` names the funds.
+The texts do not say what becomes of that share: not withholding it is our
+reading, and in the other one it stays a debt of the worker, which the
+employer recovers as agreed with the worker.
+
+A fund whose regulation suspends the contribution in an unpaid leave
+(`suspended_in_unpaid_leave`: Fondo Est, Regolamento delle attività art. 3)
+posts no share, neither of the employer nor of the worker, in a month wholly
+in one. The kind of leave decides, not the pay:
+
+| Month wholly in | Fondo Est |
+|---|---|
+| an absence no pay is due for (`no_pay_due`) | suspended |
+| a parental leave, with the INPS indemnity or without | suspended (circular 2/2010, FAQ "maternità facoltativa") |
+| a sickness past the comporto | suspended (circular 2/2010, "aspettativa non retribuita per malattia"); that the days past the comporto are such a leave is our reading |
+| a sickness within the comporto, paid or not | due |
+| a disciplinary suspension or a strike | due: neither is a leave; our reading |
+| a maternity leave, compulsory or anticipated | due (FAQ) |
+| another leave INPS or INAIL indemnifies | due: the fund does not list it; our reading |
+
+FONTUR (Terme) has the same clause (regulation art. 4 c. 4), so its shares of
+10.00 and 2.00 EUR stop too, with the same leaves as our reading. The year is
+paid by 31 January and no clause gives an instalment back: a firm that has paid
+it bears 11.00 EUR for the month, the solidarity contribution included.
+
+A month partly in a leave owes the whole contribution: the month "non può essere
+frazionato" (FAQ, on the month of leaving). The regulation leaves the employer free to go on paying at its own cost: the non-blocking notice
+`contractual_fund_suspended_in_unpaid_leave` says so, with the monthly amount
+and the leaves it covers.
+
+A month whose absences without pay or unpaid sickness leave nothing to pay
+has a payslip at zero:
+
+- a fund not suspended is read like a month of vertical part time not worked:
+  the fixed employer share is owed, the worker share is not withheld;
+- a share in percent (the bilateral bodies, Co.Ve.L.Co. "sulle retribuzioni
+  corrisposte", the contractual contribution to a pension fund) and the
+  elements in place of a fund are zero with the pay.
+
+The element is pay:
 part time, a partial month and the ratei of an extra month scale it, unless
 the CCNL owes it in full (`alternative_scaled: false`). A yearly amount
 (`annual`, e.g. Qu.A.S.) is charged a twelfth a month. Funds that are

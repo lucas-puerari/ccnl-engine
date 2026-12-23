@@ -11,6 +11,7 @@ from ccnl_engine.absence.models import DailyDivisorMethod
 from ccnl_engine.absence.month.rules import (
     deduction_limit,
     month_method,
+    paid_quotas,
     payable,
     shares,
     span_days,
@@ -153,3 +154,14 @@ def test_a_saturday_after_the_month_is_not_of_the_run() -> None:
     )
     assert week_of_five(week, _JULY[-1]) is None
     assert week_of_five(week, date(2026, 8, 1)) == 6
+
+
+@pytest.mark.parametrize(
+    ("left", "per_day", "quotas"),
+    [(10, False, 10), (10, True, 1), (1, True, 1), (0, True, 0), (0, False, 0)],
+)
+def test_the_clause_leaves_one_quota_for_a_day_to_pay(
+    left: int, per_day: bool, quotas: int
+) -> None:
+    """One quota for any number of days under the clause, none without a day."""
+    assert paid_quotas(left, per_day=per_day) == quotas

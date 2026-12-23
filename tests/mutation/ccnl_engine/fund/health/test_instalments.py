@@ -15,7 +15,7 @@ import pytest
 from ccnl_engine.catalog.loaders import load_ccnl
 from ccnl_engine.employment.period.inputs import EmploymentPeriod
 from ccnl_engine.fund.health.models import ContractualFund
-from ccnl_engine.fund.health.yearly.rules import partial_year_paths
+from ccnl_engine.fund.health.yearly.rules import partial_year_paths, yearly_share
 
 
 def _fia() -> ContractualFund:
@@ -78,10 +78,19 @@ def test_enrolment_twelfths_need_instalment_months() -> None:
     [
         (False, EmploymentPeriod(date(2026, 3, 2)), True),
         (False, EmploymentPeriod(date(2025, 3, 1)), False),
+        (False, EmploymentPeriod(date(2026, 1, 1)), False),
+        (False, EmploymentPeriod(date(2026, 1, 2)), True),
         (True, EmploymentPeriod(date(2026, 3, 2)), False),
         (True, EmploymentPeriod(date(2025, 3, 1), date(2026, 5, 31)), True),
     ],
-    ids=["no_rule_hired", "no_rule_whole_year", "rule_hired", "rule_leaves"],
+    ids=[
+        "no_rule_hired",
+        "no_rule_whole_year",
+        "no_rule_hired_new_year",
+        "no_rule_hired_the_day_after",
+        "rule_hired",
+        "rule_leaves",
+    ],
 )
 def test_the_partial_year_path(
     twelfths: bool,
@@ -103,3 +112,18 @@ def test_the_partial_year_path(
         ),
     )
     assert bool(partial_year_paths(ctx)) is path  # type: ignore[arg-type]
+
+
+@pytest.mark.parametrize(
+    ("hired", "january"),
+    [(date(2026, 1, 10), "260.00"), (date(2026, 1, 11), "476.67")],
+)
+def test_the_hiring_after_10_january_owes_twelfths(hired: date, january: str) -> None:
+    """Of 520 a year: half by 10 January, eleven twelfths from the day after."""
+    ctx = SimpleNamespace(
+        request=SimpleNamespace(employment_period=EmploymentPeriod(hired)),
+        contract=SimpleNamespace(tctx=SimpleNamespace(competence=date(2026, 1, 1))),
+    )
+    share = yearly_share(_fia(), ctx)  # type: ignore[arg-type]
+    assert share is not None
+    assert round(520 * share, 2) == Decimal(january)

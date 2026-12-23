@@ -207,7 +207,7 @@
       },
       {
         "kind": "info",
-        "text": "APPRENTICE SENIORITY (Disciplina dell'apprendistato professionalizzante, Art. 13, p. 272 of the CCNL 5 February 2021): the apprenticeship counts for the aumenti periodici of the worker kept in service for 65% of its length; no increment during it (seniority_increments.apprentice_amount 0.00)."
+        "text": "APPRENTICE SENIORITY (Disciplina dell'apprendistato professionalizzante, Art. 13, p. 272 of the CCNL 5 February 2021): the apprenticeship counts for the aumenti periodici of the worker kept in service for 65% of its length; no increment during it (seniority_increments.apprentice_amount 0.00). Dual apprentices kept in service: the first level counts for 50% of its length for every institute (definitive text of 22 November 2025, annex of the first level, art. 8, p. 231), the third level whole and for 65% in the aumenti periodici (annex of the third level, art. 7, p. 235). The caller states the seniority so counted."
       },
       {
         "kind": "info",
@@ -482,9 +482,9 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-6",
-                "extraction_timestamp": "2026-12-23T19:01:37Z",
+                "extraction_timestamp": "2026-12-23T20:15:27Z",
                 "verified_by": "claude-opus-5-6",
-                "verified_at": "2026-12-23T19:01:37Z",
+                "verified_at": "2026-12-23T20:15:27Z",
                 "verification_status": "verified",
                 "effective_from": "2021-06-01",
                 "review_id": "2026-12-23-ai-metalmeccanico-federmeccanica-permits-by-days"
@@ -947,11 +947,11 @@
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-6",
-          "extraction_timestamp": "2026-12-23T16:13:01Z",
+          "extraction_timestamp": "2026-12-23T20:02:43Z",
           "verification_status": "verified",
           "effective_from": "2009-01-01",
           "verified_by": "claude-opus-5-6",
-          "verified_at": "2026-12-23T16:13:01Z",
+          "verified_at": "2026-12-23T20:02:43Z",
           "review_id": "2026-12-23-ai-metalmeccanico-federmeccanica-yearly-element"
         }
       }
@@ -1252,11 +1252,11 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
-              "extraction_timestamp": "2026-12-23T16:13:01Z",
+              "extraction_timestamp": "2026-12-23T20:02:43Z",
               "verification_status": "verified",
               "effective_from": "2025-11-22",
               "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-23T16:13:01Z",
+              "verified_at": "2026-12-23T20:02:43Z",
               "review_id": "2026-12-23-ai-metalmeccanico-federmeccanica-cash-handling"
             }
           }
@@ -1312,9 +1312,9 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
-              "extraction_timestamp": "2026-12-23T19:00:10Z",
+              "extraction_timestamp": "2026-12-23T20:10:44Z",
               "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-23T19:00:10Z",
+              "verified_at": "2026-12-23T20:10:44Z",
               "verification_status": "verified",
               "effective_from": "2025-11-22",
               "review_id": "2026-12-23-ai-metalmeccanico-federmeccanica-level-passages"
@@ -1344,9 +1344,9 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
-              "extraction_timestamp": "2026-12-23T19:00:10Z",
+              "extraction_timestamp": "2026-12-23T20:10:44Z",
               "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-23T19:00:10Z",
+              "verified_at": "2026-12-23T20:10:44Z",
               "verification_status": "verified",
               "effective_from": "2025-11-22",
               "review_id": "2026-12-23-ai-metalmeccanico-federmeccanica-level-passages"
@@ -1649,11 +1649,11 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
-              "extraction_timestamp": "2026-12-23T16:13:01Z",
+              "extraction_timestamp": "2026-12-23T20:02:43Z",
               "verification_status": "verified",
               "effective_from": "2025-11-22",
               "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-23T16:13:01Z",
+              "verified_at": "2026-12-23T20:02:43Z",
               "review_id": "2026-12-23-ai-metalmeccanico-federmeccanica-cash-handling"
             }
           }
@@ -1980,11 +1980,11 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
-              "extraction_timestamp": "2026-12-23T16:13:01Z",
+              "extraction_timestamp": "2026-12-23T20:02:43Z",
               "verification_status": "verified",
               "effective_from": "2025-11-22",
               "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-23T16:13:01Z",
+              "verified_at": "2026-12-23T20:02:43Z",
               "review_id": "2026-12-23-ai-metalmeccanico-federmeccanica-cash-handling"
             }
           }
@@ -2311,11 +2311,11 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
-              "extraction_timestamp": "2026-12-23T16:13:01Z",
+              "extraction_timestamp": "2026-12-23T20:02:43Z",
               "verification_status": "verified",
               "effective_from": "2025-11-22",
               "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-23T16:13:01Z",
+              "verified_at": "2026-12-23T20:02:43Z",
               "review_id": "2026-12-23-ai-metalmeccanico-federmeccanica-cash-handling"
             }
           }
@@ -2371,9 +2371,9 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
-              "extraction_timestamp": "2026-12-23T19:00:10Z",
+              "extraction_timestamp": "2026-12-23T20:10:44Z",
               "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-23T19:00:10Z",
+              "verified_at": "2026-12-23T20:10:44Z",
               "verification_status": "verified",
               "effective_from": "2025-11-22",
               "review_id": "2026-12-23-ai-metalmeccanico-federmeccanica-level-passages"
@@ -2676,11 +2676,11 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
-              "extraction_timestamp": "2026-12-23T16:13:01Z",
+              "extraction_timestamp": "2026-12-23T20:02:43Z",
               "verification_status": "verified",
               "effective_from": "2025-11-22",
               "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-23T16:13:01Z",
+              "verified_at": "2026-12-23T20:02:43Z",
               "review_id": "2026-12-23-ai-metalmeccanico-federmeccanica-cash-handling"
             }
           }
@@ -3007,11 +3007,11 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
-              "extraction_timestamp": "2026-12-23T16:13:01Z",
+              "extraction_timestamp": "2026-12-23T20:02:43Z",
               "verification_status": "verified",
               "effective_from": "2025-11-22",
               "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-23T16:13:01Z",
+              "verified_at": "2026-12-23T20:02:43Z",
               "review_id": "2026-12-23-ai-metalmeccanico-federmeccanica-cash-handling"
             }
           }
@@ -3338,11 +3338,11 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
-              "extraction_timestamp": "2026-12-23T16:13:01Z",
+              "extraction_timestamp": "2026-12-23T20:02:43Z",
               "verification_status": "verified",
               "effective_from": "2025-11-22",
               "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-23T16:13:01Z",
+              "verified_at": "2026-12-23T20:02:43Z",
               "review_id": "2026-12-23-ai-metalmeccanico-federmeccanica-cash-handling"
             }
           }
@@ -3669,11 +3669,11 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
-              "extraction_timestamp": "2026-12-23T16:13:01Z",
+              "extraction_timestamp": "2026-12-23T20:02:43Z",
               "verification_status": "verified",
               "effective_from": "2025-11-22",
               "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-23T16:13:01Z",
+              "verified_at": "2026-12-23T20:02:43Z",
               "review_id": "2026-12-23-ai-metalmeccanico-federmeccanica-cash-handling"
             }
           }
@@ -4000,11 +4000,11 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
-              "extraction_timestamp": "2026-12-23T16:13:01Z",
+              "extraction_timestamp": "2026-12-23T20:02:43Z",
               "verification_status": "verified",
               "effective_from": "2025-11-22",
               "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-23T16:13:01Z",
+              "verified_at": "2026-12-23T20:02:43Z",
               "review_id": "2026-12-23-ai-metalmeccanico-federmeccanica-cash-handling"
             }
           }
@@ -4187,7 +4187,7 @@
           "section": "Apprendistato di primo livello, Art. 5",
           "quote": "Per le ore di formazione a carico del datore di lavoro è riconosciuta all’apprendista una retribuzione pari al 10 per cento del minimo tabellare di cui al comma precedente [...] La retribuzione per le ore di lavoro svolte dall’apprendista, oltre il c.d. “orario ordinamentale”, sarà determinata dall’applicazione delle percentuali di seguito riportate sul minimo tabellare del livello D2"
         },
-        "transformation": "Qualifica di istruzione e formazione professionale: second year 55%, third 60%. The table is read on the page image: the text layer has 59% where the page prints 55%. Year of the school course: Apprentice.school_year. Conventional level D2 whatever the destination.",
+        "transformation": "Qualifica di istruzione e formazione professionale: second year 55%, third 60%. The table is read on the page image: the text layer has 59% where the page prints 55%. Year of the school course: Apprentice.school_year. Conventional level D2 whatever the destination. Art. 5 pays the hours of the year in equal monthly quotas, whatever the hours of the month (p. 230): with the hours of the year in Apprentice.hours each month is that quota.",
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-6",
@@ -4255,7 +4255,7 @@
           "section": "Apprendistato di primo livello, Art. 5",
           "quote": "Per le ore di formazione a carico del datore di lavoro è riconosciuta all’apprendista una retribuzione pari al 10 per cento del minimo tabellare di cui al comma precedente [...] La retribuzione per le ore di lavoro svolte dall’apprendista, oltre il c.d. “orario ordinamentale”, sarà determinata dall’applicazione delle percentuali di seguito riportate sul minimo tabellare del livello D2"
         },
-        "transformation": "Diploma di istruzione e formazione professionale o di istruzione secondaria superiore: second year 55%, third 60%, fourth 65%, fifth (state five-year courses only) 70%. The table is read on the page image: the text layer has 59% where the page prints 55%. Year of the school course: Apprentice.school_year. Conventional level D2 whatever the destination.",
+        "transformation": "Diploma di istruzione e formazione professionale o di istruzione secondaria superiore: second year 55%, third 60%, fourth 65%, fifth (state five-year courses only) 70%. The table is read on the page image: the text layer has 59% where the page prints 55%. Year of the school course: Apprentice.school_year. Conventional level D2 whatever the destination. Art. 5 pays the hours of the year in equal monthly quotas, whatever the hours of the month (p. 230): with the hours of the year in Apprentice.hours each month is that quota.",
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-6",
@@ -4310,7 +4310,7 @@
           "section": "Apprendistato di primo livello, Art. 5",
           "quote": "Per le ore di formazione a carico del datore di lavoro è riconosciuta all’apprendista una retribuzione pari al 10 per cento del minimo tabellare di cui al comma precedente [...] La retribuzione per le ore di lavoro svolte dall’apprendista, oltre il c.d. “orario ordinamentale”, sarà determinata dall’applicazione delle percentuali di seguito riportate sul minimo tabellare del livello D2"
         },
-        "transformation": "Diploma for a holder of the IeFP qualifica of the same field, one year: 65%. The table is read on the page image: the text layer has 59% where the page prints 55%. Year of the school course: Apprentice.school_year. Conventional level D2 whatever the destination.",
+        "transformation": "Diploma for a holder of the IeFP qualifica of the same field, one year: 65%. The table is read on the page image: the text layer has 59% where the page prints 55%. Year of the school course: Apprentice.school_year. Conventional level D2 whatever the destination. Art. 5 pays the hours of the year in equal monthly quotas, whatever the hours of the month (p. 230): with the hours of the year in Apprentice.hours each month is that quota.",
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-6",
@@ -4370,7 +4370,7 @@
           "section": "Apprendistato di primo livello, Art. 5",
           "quote": "Per le ore di formazione a carico del datore di lavoro è riconosciuta all’apprendista una retribuzione pari al 10 per cento del minimo tabellare di cui al comma precedente [...] La retribuzione per le ore di lavoro svolte dall’apprendista, oltre il c.d. “orario ordinamentale”, sarà determinata dall’applicazione delle percentuali di seguito riportate sul minimo tabellare del livello D2"
         },
-        "transformation": "Corso integrativo per l'ammissione all'esame di Stato: first year 65%, second 70%. The table is read on the page image: the text layer has 59% where the page prints 55%. Year of the school course: Apprentice.school_year. Conventional level D2 whatever the destination.",
+        "transformation": "Corso integrativo per l'ammissione all'esame di Stato: first year 65%, second 70%. The table is read on the page image: the text layer has 59% where the page prints 55%. Year of the school course: Apprentice.school_year. Conventional level D2 whatever the destination. Art. 5 pays the hours of the year in equal monthly quotas, whatever the hours of the month (p. 230): with the hours of the year in Apprentice.hours each month is that quota.",
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-6",
@@ -4425,7 +4425,7 @@
           "section": "Apprendistato di primo livello, Art. 5",
           "quote": "Per le ore di formazione a carico del datore di lavoro è riconosciuta all’apprendista una retribuzione pari al 10 per cento del minimo tabellare di cui al comma precedente [...] La retribuzione per le ore di lavoro svolte dall’apprendista, oltre il c.d. “orario ordinamentale”, sarà determinata dall’applicazione delle percentuali di seguito riportate sul minimo tabellare del livello D2"
         },
-        "transformation": "Certificato di specializzazione tecnica superiore, one year: 70%. The table is read on the page image: the text layer has 59% where the page prints 55%. Year of the school course: Apprentice.school_year. Conventional level D2 whatever the destination.",
+        "transformation": "Certificato di specializzazione tecnica superiore, one year: 70%. The table is read on the page image: the text layer has 59% where the page prints 55%. Year of the school course: Apprentice.school_year. Conventional level D2 whatever the destination. Art. 5 pays the hours of the year in equal monthly quotas, whatever the hours of the month (p. 230): with the hours of the year in Apprentice.hours each month is that quota.",
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-6",
@@ -4511,7 +4511,7 @@
     "effective_until": null,
     "source": "https://www.uilmnazionale.it/wp-content/uploads/2025/11/20251122-CCNL-Federmeccanica-Assistal-Fim-Fiom-Uilm_Ipotesi-di-accordo-siglata.pdf",
     "verification_status": "unverified",
-    "source_hash": "9d1e61905bafca1c60401d9238ec691f08b2da0ad6872d9616b5ef6eb15b7f33",
+    "source_hash": "cae8adb0f5ae94817d534d7306f62c97aec1daecbc6f50ae0c9de3ba8caafee3",
     "published_at": "2026-09-08",
     "source_type": "contracting_party"
   },
@@ -6192,9 +6192,9 @@
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-6",
-          "extraction_timestamp": "2026-12-23T19:01:37Z",
+          "extraction_timestamp": "2026-12-23T20:15:27Z",
           "verified_by": "claude-opus-5-6",
-          "verified_at": "2026-12-23T19:01:37Z",
+          "verified_at": "2026-12-23T20:15:27Z",
           "verification_status": "verified",
           "effective_from": "2021-06-01",
           "review_id": "2026-12-23-ai-metalmeccanico-federmeccanica-whole-contract"
@@ -6264,9 +6264,9 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
-              "extraction_timestamp": "2026-12-23T19:01:37Z",
+              "extraction_timestamp": "2026-12-23T20:15:27Z",
               "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-23T19:01:37Z",
+              "verified_at": "2026-12-23T20:15:27Z",
               "verification_status": "verified",
               "effective_from": "2021-06-01",
               "review_id": "2026-12-23-ai-metalmeccanico-federmeccanica-permits-by-days"
@@ -6542,7 +6542,9 @@
         "permits_hourly": true,
         "hourly_elements": true
       },
-      "banked_overtime": "rol"
+      "banked_overtime": {
+        "bucket": "rol"
+      }
     },
     "sickness_rules": {
       "carenza_integration_rate": "1",
@@ -8001,15 +8003,15 @@
           "section": "Sez. Quarta, Titolo III, Art. 6 - Reperibilità",
           "quote": "Dal momento della chiamata e per il tempo necessario a raggiungere il luogo dell’intervento e di quello necessario al successivo rientro verrà riconosciuto un trattamento pari all’85% della normale retribuzione oraria lorda senza maggiorazioni. [...] Il personale direttivo è escluso dall’applicazione della presente normativa."
         },
-        "transformation": "The hours of travel of the calls (StandbyEvent.travel_hours) are paid 85% of the hourly base, out of the TFR base like every amount of the article. The managers are the role personale_direttivo of Employment.roles. The text does not say which levels it means: the declaratorie name 'i lavoratori direttivi' at B2 (p. 66) and build B3 and A1 on it, while the standby table prices 'B1 e superiore' (p. 118). So a worker of B2, B3 or A1 without the role is paid the band, and the run asks for the roles when they are not stated: the reading more favourable to the worker.",
+        "transformation": "The hours of travel of the calls (StandbyEvent.travel_hours) are paid 85% of the hourly base, out of the TFR base like every amount of the article. The managers are the role personale_direttivo of Employment.roles. The text defines them by function ('i lavoratori con funzioni gerarchiche o dotati di autonomia tecnica organizzativa in funzione del relativo livello di inquadramento', p. 64) and does not say which levels they are: the declaratorie name 'i lavoratori direttivi' at B2 (p. 66) and build B3 and A1 on it, while the standby table prices 'B1 e superiore' (p. 118). So a worker of B2, B3 or A1 without the role is paid the band, and the run asks for the roles when they are not stated: the reading more favourable to the worker.",
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-6",
-          "extraction_timestamp": "2026-12-23T16:13:01Z",
+          "extraction_timestamp": "2026-12-23T20:02:43Z",
           "verification_status": "verified",
           "effective_from": "2021-06-01",
           "verified_by": "claude-opus-5-6",
-          "verified_at": "2026-12-23T16:13:01Z",
+          "verified_at": "2026-12-23T20:02:43Z",
           "review_id": "2026-12-23-ai-metalmeccanico-federmeccanica-standby-calls"
         }
       },
@@ -8513,9 +8515,9 @@
           "extraction": {
             "method": "ai",
             "model": "claude-opus-5-6",
-            "extraction_timestamp": "2026-12-23T16:18:19Z",
+            "extraction_timestamp": "2026-12-23T20:10:42Z",
             "verified_by": "claude-opus-5-6",
-            "verified_at": "2026-12-23T16:18:19Z",
+            "verified_at": "2026-12-23T20:10:42Z",
             "verification_status": "verified",
             "effective_from": "2025-11-22",
             "review_id": "2026-12-23-ai-metalmeccanico-federmeccanica-insured-permits"
@@ -8542,9 +8544,9 @@
           "extraction": {
             "method": "ai",
             "model": "claude-opus-5-6",
-            "extraction_timestamp": "2026-12-23T16:18:19Z",
+            "extraction_timestamp": "2026-12-23T20:10:42Z",
             "verified_by": "claude-opus-5-6",
-            "verified_at": "2026-12-23T16:18:19Z",
+            "verified_at": "2026-12-23T20:10:42Z",
             "verification_status": "verified",
             "effective_from": "2025-11-22",
             "review_id": "2026-12-23-ai-metalmeccanico-federmeccanica-insured-permits"
@@ -8573,9 +8575,9 @@
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-6",
-          "extraction_timestamp": "2026-12-23T19:01:37Z",
+          "extraction_timestamp": "2026-12-23T20:15:27Z",
           "verified_by": "claude-opus-5-6",
-          "verified_at": "2026-12-23T19:01:37Z",
+          "verified_at": "2026-12-23T20:15:27Z",
           "verification_status": "verified",
           "effective_from": "2021-06-01",
           "review_id": "2026-12-23-ai-metalmeccanico-federmeccanica-whole-contract"
@@ -8966,9 +8968,9 @@
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-6",
-          "extraction_timestamp": "2026-12-23T16:20:58Z",
+          "extraction_timestamp": "2026-12-23T20:10:44Z",
           "verified_by": "claude-opus-5-6",
-          "verified_at": "2026-12-23T16:20:58Z",
+          "verified_at": "2026-12-23T20:10:44Z",
           "verification_status": "verified",
           "effective_from": "2025-11-22",
           "review_id": "2026-12-23-ai-metalmeccanico-federmeccanica-travel"
@@ -9006,9 +9008,9 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
-              "extraction_timestamp": "2026-12-23T16:23:18Z",
+              "extraction_timestamp": "2026-12-23T20:10:44Z",
               "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-23T16:23:18Z",
+              "verified_at": "2026-12-23T20:10:44Z",
               "verification_status": "verified",
               "effective_from": "2025-11-22",
               "review_id": "2026-12-23-ai-metalmeccanico-federmeccanica-piecework"
@@ -9130,11 +9132,11 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-6",
-                "extraction_timestamp": "2026-12-23T16:13:01Z",
+                "extraction_timestamp": "2026-12-23T20:02:43Z",
                 "verification_status": "verified",
                 "effective_from": "2025-11-22",
                 "verified_by": "claude-opus-5-6",
-                "verified_at": "2026-12-23T16:13:01Z",
+                "verified_at": "2026-12-23T20:02:43Z",
                 "review_id": "2026-12-23-ai-metalmeccanico-federmeccanica-union-dues"
               }
             }
@@ -9243,9 +9245,9 @@
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-6",
-          "extraction_timestamp": "2026-12-23T16:23:18Z",
+          "extraction_timestamp": "2026-12-23T20:10:44Z",
           "verified_by": "claude-opus-5-6",
-          "verified_at": "2026-12-23T16:23:18Z",
+          "verified_at": "2026-12-23T20:10:44Z",
           "verification_status": "verified",
           "effective_from": "2025-11-22",
           "review_id": "2026-12-23-ai-metalmeccanico-federmeccanica-piecework"

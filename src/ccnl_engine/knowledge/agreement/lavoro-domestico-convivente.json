@@ -158,7 +158,7 @@
       },
       {
         "kind": "info",
-        "text": "CAS.SA.COLF: contributi di assistenza contrattuale of Art. 54 c. 2, 0,06 EUR per paid hour, 0,02 withheld from the worker and 0,04 paid by the employer, charged on the contributable hours of the run."
+        "text": "CAS.SA.COLF: contributi di assistenza contrattuale of Art. 54 c. 2, 0,06 EUR per paid hour, 0,02 withheld from the worker and 0,04 paid by the employer, charged on the contributable hours of the run. A published example agrees to the cent (Centro Fiscale, a tax consultancy, https://centrofiscale.com/busta-paga-badante-come-leggerla/, sha256 b8e44b7dfa383db8f2be5c70586ebeb28258017102c4f071dbe243b48c931a74, 22 November 2026): CS, 54 hours, one seniority increment, 234 hours: gross 1241.59, INPS 72.54 and Cas.Sa.Colf 4.68 of the worker, net 1164.37, 217.62 and 9.36 of the employer."
       },
       {
         "kind": "simplification",
@@ -227,11 +227,11 @@
       },
       {
         "kind": "info",
-        "text": "NIGHT WORK (Art. 14 c. 6): ordinary work between 22.00 and 6.00 is paid with a 20% supplement of the hourly retribuzione globale di fatto; the engine takes its amount as a NightShiftEvent stated by the caller. The overtime bands are those of Art. 15 c. 3 (25% by day, 50% by night, 60% on a holiday or Sunday); night overtime on a holiday has no band of its own and a run that states it is rejected."
+        "text": "NIGHT WORK (Art. 14 c. 6): ordinary work between 22.00 and 6.00 is paid with a 20% supplement of the hourly retribuzione globale di fatto; the engine takes its amount as a NightShiftEvent stated by the caller. The overtime bands are those of Art. 15 c. 3 (25% by day, 50% by night, 60% on a holiday or Sunday); night overtime on a holiday or a Sunday takes the 60%, since the clause does not say which of the two rates comes first; the other reading pays 50%."
       },
       {
         "kind": "simplification",
-        "text": "ANNUAL MINIMI: the minimi of the CCNL are updated every year from 1 January by the Commissione nazionale (Art. 38, ISTAT variation of the consumer prices); the bundle holds the table of 2026. From 1 January 2027 the amounts are those of 2026 until the 2027 table is published and added, so a 2027 run is not payable.",
+        "text": "ANNUAL MINIMI: the minimi of the CCNL are updated every year from 1 January by the Commissione nazionale (Art. 38, ISTAT variation of the consumer prices); the bundle holds the table of 2026. From 1 January 2027 the amounts are those of 2026 until the 2027 table is published and added, so a 2027 run is not payable. The hourly values of work_rules.presence_work (Tabella C, art. 11 c. 2) are those of the 2026 table too.",
         "capability": "base_salary",
         "monetary_impact": "yes",
         "limitation": {
@@ -240,7 +240,7 @@
             "trigger": "run",
             "effective_from": "2027-01-01"
           },
-          "remediation": "Add the minimi of 2027 set by the Commissione nazionale with their source, then remove this note.",
+          "remediation": "Add the minimi of 2027 set by the Commissione nazionale with their source, and the 2027 hourly values of Tabella C in work_rules.presence_work, then remove this note.",
           "status": "awaiting_publication",
           "awaited": {
             "publication": "The minimi of 2027 set by the Commissione nazionale per l'aggiornamento retributivo (art. 38, convened by the Ministero del Lavoro by 20 December 2026) on the ISTAT change of the consumer prices at 30 November 2026, in force from 1 January 2027",
@@ -298,7 +298,7 @@
       },
       {
         "kind": "info",
-        "text": "WEEKLY REST (Art. 13): work in the 12 hours of rest that do not fall on Sunday is an OvertimeEvent of kind rest_day, the hour plus 40% (c. 2); ordinary Sunday work with as many unpaid hours of rest the next day is a HolidayWorkEvent of kind sunday, 60% (c. 4); Sunday or holiday overtime is an OvertimeEvent of kind holiday, the hour plus 60% (Art. 15 c. 3)."
+        "text": "WEEKLY REST (Art. 13): work in the 12 hours of rest that do not fall on Sunday is an OvertimeEvent of kind rest_day, the hour plus 40% (c. 2); ordinary Sunday work with as many unpaid hours of rest the next day is a HolidayWorkEvent of kind sunday, 60% (c. 4); overtime on a Sunday or a holiday is an OvertimeEvent of kind sunday or holiday, the hour plus 60% (Art. 15 c. 3)."
       },
       {
         "kind": "info",
@@ -310,7 +310,7 @@
       },
       {
         "kind": "info",
-        "text": "TREDICESIMA IN MATERNITY AND INJURY (Art. 39 c. 3): it is due 'per la parte non liquidata dagli enti preposti'. The part in the INPS and INAIL indemnities is not known to the family, so the engine pays the tredicesima whole: an upper bound of what is owed."
+        "text": "TREDICESIMA IN MATERNITY AND INJURY (Art. 39 c. 3): it is due 'per la parte non liquidata dagli enti preposti'. The part in the INPS and INAIL indemnities is not known to the family, so the engine pays the tredicesima whole: an upper bound of what is owed. In maternity the INPS indemnity rests on the conventional hourly pay, which holds its share of the tredicesima (D.P.R. 1403/1971 arts. 4 and 5): 6.20 above 24 weekly hours (INPS circ. 47/2026, point 4 of part A, p. 3), below the pay of most levels, so the part left to the family is not a fixed 20%."
       },
       {
         "kind": "info",
@@ -339,6 +339,10 @@
       {
         "kind": "info",
         "text": "WORK IN A PRESENCE (Art. 11 c. 2): a PresenceWorkEvent on level PRESENZA_NOTTE pays the hours of other work at Tabella C, by the level of that work, plus 20% between 22 and 6, or 60% on a Sunday or a holiday; an OvertimeEvent on that level is rejected. The hours of contribution of such work (Art. 11 c. 3) are stated with the others in contributable_hours. Not computed: the unpaid rest of the next day after Sunday work (Art. 13 c. 4), which changes no amount of the run; the 40% of work in the 12 hours of weekly rest that are not on Sunday (Art. 13 c. 2)."
+      },
+      {
+        "kind": "info",
+        "text": "PENSION FUND (Art. 52): a worker who joins Laborfonds, the fund of those who work in Trentino-Alto Adige, pays at least 0.55% of the TFR pay and the employer 1%, from the month after the enrolment, plus 2.58 EUR each once. The employer also owes the 10% solidarity contribution on its part (D.Lgs. 252/2005 art. 16 c. 1). Two limits: the fund covers that region alone, and the act that admits the domestic workers was not found (the note of the fund, filed with COVIP on 30 October 2026, cites the CCNL of 20 February 2014, not the one in force). No fund was found for the workers of the other regions, so a run that does not state the enrolment takes the worker as not enrolled."
       }
     ]
   },
@@ -643,7 +647,107 @@
           "review_id": "2026-10-12-ai"
         }
       }
-    }
+    },
+    "employer_funds": [
+      {
+        "code": "LABORFONDS",
+        "description": "Laborfonds - Fondo pensione complementare per i lavoratori dipendenti dai datori di lavoro operanti nel territorio del Trentino-Alto Adige",
+        "rate": {
+          "periods": [
+            {
+              "valid_from": "2025-11-01",
+              "valid_until": null,
+              "value": "0.01"
+            }
+          ]
+        },
+        "employee_min_rate": {
+          "periods": [
+            {
+              "valid_from": "2025-11-01",
+              "valid_until": null,
+              "value": "0.0055"
+            }
+          ]
+        },
+        "contribution_base": "tfr_base",
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "ccnl-lavoro-domestico-2025-10-28",
+              "title": "CCNL sulla disciplina del rapporto di lavoro domestico, 28 ottobre 2025 (testo Assindatcolf)",
+              "kind": "associazione",
+              "url": "https://lavorodomestico.assindatcolf.it/wp-content/uploads/2026/04/CCNL.pdf",
+              "published_on": "2025-10-28",
+              "sha256": "122ca6a72196a835976abac7fb988dc1502973941d52891a546512347fdc9dcf"
+            },
+            "page": "53",
+            "section": "Art. 52 c. 2 (previdenza complementare)",
+            "quote": "il contributo a carico del dato- re di lavoro sia pari allo 1 per cento della retribuzione utile per il calcolo del trattamento di fine rapporto e il contributo a cari- co del lavoratore sia pari allo 0,55 per cento"
+          },
+          "extraction": {
+            "method": "ai",
+            "extraction_timestamp": "2026-12-23T16:17:21Z",
+            "effective_from": "2025-11-01",
+            "model": "claude-opus-5-6",
+            "verification_status": "verified",
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-23T16:17:21Z",
+            "review_id": "2026-12-23-ai-domestic-open-rows"
+          },
+          "note": "Art. 52 c. 1 leaves the fund to a later agreement. The one fund found that takes these workers is Laborfonds, for those who work in Trentino-Alto Adige: its note filed with COVIP on 30 October 2026 (https://www.laborfonds.it/images/pdf/documenti-del-fondo/documenti-da-consultare-prima-dell-adesione/IT_03ParteI_InfoChiaveAderente_DestinatariEContributi.pdf, sha256 b7fa402283e2ffb032ac9362eba967a249027fe33103ee8a4601d7a1e46a40dd, p. 71) says 'Possono aderire al Fondo tutti i lavoratori dipendenti' under this CCNL, in its edition of 20 February 2014, at the same 1% and 0.55% of the TFR pay. The act that admits them was not found."
+        },
+        "enrolment_fee": {
+          "employer": {
+            "periods": [
+              {
+                "valid_from": "2026-01-01",
+                "valid_until": null,
+                "value": "2.58"
+              }
+            ]
+          },
+          "employee": {
+            "periods": [
+              {
+                "valid_from": "2026-01-01",
+                "valid_until": null,
+                "value": "2.58"
+              }
+            ]
+          },
+          "timing": "next_month",
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "laborfonds-nota-costi-2026-11",
+                "title": "Laborfonds, Nota informativa, Scheda 'I costi' (in vigore dal 1 novembre 2026)",
+                "kind": "altro",
+                "url": "https://www.laborfonds.it/images/pdf/documenti-del-fondo/documenti-da-consultare-prima-dell-adesione/IT_02ParteI_InfoChiaveAderente_SchedaCosti.pdf",
+                "published_on": "2026-10-30",
+                "sha256": "7d1db1f68c0d6ca97988cd260a71c3dddd5ff473df76d2cc498286cc15ad99d9"
+              },
+              "page": "1",
+              "section": "I costi nella fase di accumulo, Spese di adesione",
+              "quote": "€ 5,16 da versare in unica soluzione all’atto dell’adesione in aggiunta alla prima contribuzione. L’importo delle spese di adesione viene ripartito pariteticamente tra datore di lavoro e lavoratore (€ 2,58 ciascuno)"
+            },
+            "extraction": {
+              "method": "ai",
+              "extraction_timestamp": "2026-12-23T16:17:21Z",
+              "effective_from": "2026-01-01",
+              "model": "claude-opus-5-6",
+              "verification_status": "verified",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T16:17:21Z",
+              "review_id": "2026-12-23-ai-domestic-open-rows"
+            },
+            "note": "The first contribution is that of the month after the enrolment ('a decorrere dal primo mese successivo all'adesione', scheda 'I destinatari e i contributi', p. 71). The sheet is in force from 1 November 2026."
+          }
+        }
+      }
+    ]
   },
   "levels": [
     {
@@ -3237,7 +3341,7 @@
     "effective_until": null,
     "source": "https://associazionedomina.it/wp-content/uploads/2026/02/TABELLA-minimi-retributivi-2026.pdf",
     "verification_status": "unverified",
-    "source_hash": "ee444557f61a2692ed37960123a0217bdc469b93fe1e3d28bc1c0cfbd3deb332",
+    "source_hash": "972de79611c06b8a4e9050fcfeb55fbf08ea9f9f2fe93c1114104505918fe9a3",
     "published_at": "2026-10-07",
     "source_type": "commercial_secondary"
   },
@@ -3345,7 +3449,8 @@
             ]
           },
           "applies_to_kinds": [
-            "holiday"
+            "holiday",
+            "sunday"
           ],
           "provenance": {
             "status": "verified",
@@ -3372,6 +3477,48 @@
               "verification_status": "verified",
               "review_id": "2026-10-12-ai"
             }
+          }
+        },
+        {
+          "code": "OT_FESTIVO_NOTTURNO",
+          "description": "Straordinario notturno (22-6) in un festivo o di domenica",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2025-11-01",
+                "value": "0.60",
+                "valid_until": null
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "night_holiday",
+            "night_sunday"
+          ],
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-lavoro-domestico-2025-10-28",
+                "title": "CCNL sulla disciplina del rapporto di lavoro domestico, 28 ottobre 2025 (testo Assindatcolf)",
+                "kind": "associazione",
+                "url": "https://lavorodomestico.assindatcolf.it/wp-content/uploads/2026/04/CCNL.pdf",
+                "published_on": "2025-10-28",
+                "sha256": "122ca6a72196a835976abac7fb988dc1502973941d52891a546512347fdc9dcf"
+              },
+              "page": "27",
+              "section": "Art. 15 c. 3 (lavoro straordinario)",
+              "quote": "del 60% in una delle festività indicate nell’art. 16 o nella giornata di domenica"
+            },
+            "extraction": {
+              "method": "ai",
+              "extraction_timestamp": "2026-12-23T16:17:21Z",
+              "effective_from": "2025-11-01",
+              "model": "claude-opus-5-6",
+              "verification_status": "unverified"
+            },
+            "note": "The clause lists 50% from 22 to 6 and 60% on a holiday or a Sunday, and does not say which one an hour that is both takes. The 60% names no hours of the day and is the reading favourable to the worker; the other one pays 50%."
           }
         },
         {
@@ -4381,6 +4528,37 @@
           "review_id": "2026-12-23-ai-domestic-presence-work"
         }
       }
+    },
+    "supplement_tfr": {
+      "overtime": "included",
+      "premiums": "included",
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "ccnl-lavoro-domestico-2025-10-28",
+            "title": "CCNL sulla disciplina del rapporto di lavoro domestico, 28 ottobre 2025 (testo Assindatcolf)",
+            "kind": "associazione",
+            "url": "https://lavorodomestico.assindatcolf.it/wp-content/uploads/2026/04/CCNL.pdf",
+            "published_on": "2025-10-28",
+            "sha256": "122ca6a72196a835976abac7fb988dc1502973941d52891a546512347fdc9dcf"
+          },
+          "page": "47",
+          "section": "Art. 41 c. 1 - Trattamento di fine rapporto (T.F.R.)",
+          "quote": "il lavoratore ha diritto a un trattamento di fine rapporto (T.F.R.) determinato, a norma della legge 29 maggio 1982, n. 297, sull'ammontare delle retribuzioni percepite nell'anno, comprensive del valore convenzionale di vitto e alloggio: il totale è diviso per 13,5"
+        },
+        "transformation": "The clause takes the whole pay received in the year and leaves nothing out, so overtime and premiums are in the base whether regular or not. Open reading: 'a norma della legge 29 maggio 1982, n. 297' could bring in the 'a titolo non occasionale' of art. 2120 c. 2 c.c., which would keep the occasional ones out; art. 2120 c. 2 gives way to a different provision of the CCNL, and the reading favourable to the worker is taken. A month at level BS with ten hours of Sunday overtime (85.69 EUR) accrues 99.18 EUR of TFR, 92.83 under the other reading.",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-23T11:36:27Z",
+          "effective_from": "2025-11-01",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-23T11:36:27Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-23-ai-domestic-supplement-tfr"
+        }
+      }
     }
   },
   "verification": {
@@ -4932,6 +5110,71 @@
         "independence": "same_process",
         "checked": [
           "work_rules.presence_work",
+          "coverage.notes"
+        ]
+      },
+      {
+        "id": "2026-12-23-ai-domestic-supplement-tfr",
+        "date": "2026-12-23",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Overtime and premiums in the TFR base: art. 41 c. 1 of the signed CCNL of 28 October 2025 (PDF p. 47).",
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://lavorodomestico.assindatcolf.it/wp-content/uploads/2026/04/CCNL.pdf",
+            "sha256": "122ca6a72196a835976abac7fb988dc1502973941d52891a546512347fdc9dcf"
+          }
+        ],
+        "findings": [
+          "Every overtime and premium stayed out of the TFR base, with a notice, while art. 41 c. 1 takes the whole pay received in the year."
+        ],
+        "independence": "same_process",
+        "checked": [
+          "work_rules.supplement_tfr",
+          "coverage.notes"
+        ]
+      },
+      {
+        "id": "2026-12-23-ai-domestic-open-rows",
+        "date": "2026-12-23",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "The rows of the census still open, against the signed CCNL of 28 October 2025, the 2026 table and minutes on the site of the Ministero del Lavoro and the notes of Laborfonds.",
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://lavorodomestico.assindatcolf.it/wp-content/uploads/2026/04/CCNL.pdf",
+            "sha256": "122ca6a72196a835976abac7fb988dc1502973941d52891a546512347fdc9dcf"
+          },
+          {
+            "url": "https://www.lavoro.gov.it/temi-e-priorita-rapporti-di-lavoro-e-relazioni-industriali/focus/tabella-lavoro-domestico-2026",
+            "sha256": "c986d5942940883dec0858242d501eba7192ea6a3fe0abf103757d436170ae91"
+          },
+          {
+            "url": "https://www.laborfonds.it/images/pdf/documenti-del-fondo/documenti-da-consultare-prima-dell-adesione/IT_03ParteI_InfoChiaveAderente_DestinatariEContributi.pdf",
+            "sha256": "b7fa402283e2ffb032ac9362eba967a249027fe33103ee8a4601d7a1e46a40dd"
+          },
+          {
+            "url": "https://www.laborfonds.it/images/pdf/documenti-del-fondo/documenti-da-consultare-prima-dell-adesione/IT_02ParteI_InfoChiaveAderente_SchedaCosti.pdf",
+            "sha256": "7d1db1f68c0d6ca97988cd260a71c3dddd5ff473df76d2cc498286cc15ad99d9"
+          },
+          {
+            "url": "https://www.lavoro.gov.it/temi-e-priorita-rapporti-di-lavoro-e-relazioni-industriali/focus/lavoro-domestico-accordo-minimi",
+            "sha256": "2169c01856ad19f5d6c130d4d36c993e6916e1e76d480c78cc0fbe6f102f1f0d"
+          }
+        ],
+        "findings": [
+          "Art. 15 c. 3: 60% is due on overtime of a Sunday too; the band covered the kind holiday alone, so an event of kind sunday took the 25% and one of kind night_sunday the 50%.",
+          "Reading, not settled by the text: overtime by night on a holiday or a Sunday takes 60%, not 50%.",
+          "Art. 52 c. 2 and the Laborfonds sheet give the same 1% and 0.55% on the TFR pay. The act that admits the domestic workers to the fund was not found; the sheet cites the CCNL of 20 February 2014.",
+          "The minimi of 2026 in the file are those of the table the Ministero del Lavoro publishes with the minutes of 11 February 2026, signed under art. 38 c. 2.",
+          "Pages 27, 32, 46 and 53 of the CCNL, the table, the minutes and p. 71 of the Laborfonds sheet read as page images; the sheet of the costs too."
+        ],
+        "independence": "same_process",
+        "checked": [
+          "work_rules.time_supplements.overtime_bands",
+          "parameters.employer_funds",
           "coverage.notes"
         ]
       }

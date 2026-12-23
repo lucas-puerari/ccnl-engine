@@ -124,6 +124,11 @@ def test_the_floor_of_120_hours() -> None:
     }
 
 
+def test_an_hour_short_of_the_floor() -> None:
+    """119 hours and no festività are read as 120: 8.61, not 8.53."""
+    assert _sanedil(_run(hours=Decimal(119)))["er"] == Decimal("8.61")
+
+
 def test_the_hours_with_the_festivita_reach_the_floor() -> None:
     """112 hours and one festività of 8 are 120 paid hours: no floor.
 

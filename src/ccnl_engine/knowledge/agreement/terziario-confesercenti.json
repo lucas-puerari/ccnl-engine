@@ -4894,7 +4894,7 @@
     "effective_until": "2027-03-31",
     "source": "https://www.confesercenti.it/wp-content/uploads/2023/01/CCNL_contratto-collettivo-nazionale.pdf",
     "verification_status": "unverified",
-    "source_hash": "1c51d70529a4d64e4c5e54aa0463a067541ae0d2dd8a02d191236627be1fafef",
+    "source_hash": "9287a5615c81e8a4520a16f2e969153ff3052d4e8f76ea7e877af50c3063d335",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -5625,8 +5625,9 @@
           "verification_status": "verified",
           "review_id": "2026-12-23-ai-terziario-confesercenti-2026-text"
         },
-        "transformation": "Same rule in the Testo Unico of 12 December 2019, Art. 210 - Quota giornaliera (p. 155)."
-      }
+        "transformation": "Same rule in the Testo Unico of 12 December 2019, Art. 210 - Quota giornaliera (p. 155). Each day of absence deducts 1/26 in a month of 27 working days too: the daily quota is a twenty-sixth 'in tutti i casi', with 'l’equivalenza di trattamento sia per le trattenute sia per il pagamento delle giornate lavorative' (art. 214 with its Chiarimento; art. 210, pp. 155-156, in 2019). Art. 239 (PDF p. 159; art. 235, p. 165, in 2019) deducts 'tante quote giornaliere [...] quante sono le giornate di assenza' for the unjustified absences: that it holds for the others is our reading. The clause prices a day of absence and does not speak of the day worked: that it is paid is our reading, from the law (art. 36 Cost., art. 2094 c.c.), and not the clause's. Absent on 26 working days of the 27 of July 2026 the 4th level keeps one quota, 70.91, for the day worked. The clause taken alone deducts 26/26 and pays nothing for it."
+      },
+      "quota_per_absent_day": true
     },
     "leave_rules": {
       "default_annual_days": "26",
@@ -7671,6 +7672,33 @@
           "Missing: the holidays in the maternity and parental leave at 100% of the daily quota (art. 204) and the top-up of art. 201.",
           "OPEN: pages 173-328 and 353-423 were read at a low resolution: an independent recheck should take them first.",
           "OPEN: the parental leave counts for the ferie and the 13th from 13 August 2022 by law (art. 34 c. 5 D.Lgs. 151/2001), 'salvo quanto diversamente previsto dalla contrattazione collettiva', while art. 198 of the text of 12 December 2019 still left them out: the file reads the months whole (general criterion); on the other reading a month of parental leave before 27 February 2026 would lose its share of ferie, 13th and 14th. Art. 202 of this text counts them, and the permessi from 1 March 2026. The first year the engine computes is 2026, so only January and February 2026 are open to the other reading."
+        ]
+      },
+      {
+        "id": "2026-12-23-ai-terziario-confesercenti-quota-per-absent-day",
+        "date": "2026-12-23",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Arts. 210 with its Chiarimento a verbale and 235 of the 2019 text, arts. 214 and 239 of the text of 27 February 2026 (OCR of the scan), on the deduction of an unpaid absence past half of the month.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.absence_rules"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.confesercenti.it/wp-content/uploads/2023/01/CCNL_contratto-collettivo-nazionale.pdf",
+            "sha256": "18a2f10cf41209a56523473660321348214c1d8d54900257cf805ad8488f7ec0"
+          },
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/246163",
+            "sha256": "e5d819cc8a79fdc74aa284891b9305be0a5572837777f7d156a80aa61f79015c"
+          }
+        ],
+        "findings": [
+          "An unpaid absence of 1 to 20 July 2026 (17 working days) deducted 1,134.56 EUR at the 4th level, one quota less than the days: the clause deducts 17/26, 1,205.47 EUR.",
+          "The text of 2026 repeats the two clauses with other numbers. That art. 235 holds for the justified absences too rests on art. 210 and is declared.",
+          "The note took the pay of the day worked from the clause: it is our reading, from art. 36 Cost. and art. 2094 c.c., and the note now says so. The clause taken alone deducts 26/26 for 26 days of absence. No amount changes."
         ]
       }
     ],

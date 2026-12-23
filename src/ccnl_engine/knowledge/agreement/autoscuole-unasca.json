@@ -117,6 +117,10 @@
         "kind": "info",
         "capability": "una_tantum",
         "text": "UNA TANTUM 2027 (renewal of 18 November 2026, art. 50): the text does not state who is owed it. Every worker in service in January and in March 2027 is paid the whole installment, a part time by the hours. A pro-rata on the months from January 2024 to October 2026 is the other reading for a worker hired from 1 January 2024: level 4 hired on 1 June 2025, 450 euro in place of 900."
+      },
+      {
+        "kind": "info",
+        "text": "QUADRI AND FONDO EST: art. 46 (p. 57) enrols 'tutti i lavoratori assunti a tempo indeterminato', quadri included, so a quadro has the 15 euro of the employer and the 2 of the worker. The regulation of the fund in force from 26 November 2026 leaves the quadri of every CCNL out (art. 2, p. 2: 'ad esclusione dei Quadri'): the fund may refuse the enrolment, so check with it first. On its reading the quadro keeps the 2 euro a month and the firm spends 16.50 less."
       }
     ]
   },
@@ -879,6 +883,341 @@
         "findings": [
           "No value moves. A reading by a separate model took the 60 euro of point 4 as an increase the file lacked. They are the 30 + 30 of point 1, unpaid until then, brought into the pay: the table of point 2 has them in the 1509.81 'a regime dal 01/02/2022', and the renewal of 2026 adds its 140.00 to that figure."
         ]
+      },
+      {
+        "id": "2026-12-23-ai-autoscuole-recheck-fixes",
+        "date": "2026-12-23",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "The claims of two readings by separate models, checked on the page images: arts. 12 to 16, 23, 24, 28, 42, 46 and 50 of the CCNL of 28 February 2023 (pp. 16-19, 25, 28, 32, 45-47, 57, 58, 60), the rectification of 14 March 2023 (p. 1), the renewal of 18 November 2026, arts. 16 and 34 D.Lgs. 151/2001, art. 2963 c.c., art. 7 D.Lgs. 104/2022 and art. 7 L. 300/1970 on Normattiva.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.leave_rules.banked_overtime",
+          "work_rules.time_supplements.overtime_bank_provenance",
+          "work_rules.time_supplements.overtime_bands",
+          "work_rules.insured_absence.parental",
+          "work_rules.parental_hourly",
+          "parameters.health_funds",
+          "levels[*].fixed_allowances",
+          "work_rules.insured_absence.injury",
+          "work_rules.fixed_term_probation",
+          "work_rules.time_supplements.supplement_bands",
+          "parameters.una_tantum",
+          "work_rules.fine_caps",
+          "work_rules.insured_absence.maternity"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.unasca.it/PDF/ccnl/CCNL_AUTOSCUOLE_-_SCUOLE_NAUTICHE_-_STUDI_DI_CONSULENZA_AUTOMOBILISTICA_FIRMATO_IL_28-02-2023.pdf",
+            "sha256": "e8bf8811c5a57113fb301082daf1b1cdf034da400c31c9292779e6e7042ddae4"
+          }
+        ],
+        "findings": [
+          "Corrected: the banked overtime left at the end of the year was kept with the permits of the abolished holidays, paid in January and counted in the TFR. Art. 16 c. 14 pays it 'alla fine di ogni anno': an account of its own, paid with December, out of the TFR like the overtime.",
+          "The quote of art. 42 c. 25 left out 'al di fuori degli orari o degli schemi concordati'. The value was right.",
+          "Corrected: the 15 euro of the employer to Fondo Est started on 1 January 2018; they are of the text in force from 1 January 2021, and before it the amount was 10. No amount of 2026 changes. The fund's regulation still asks for 10: declared.",
+          "The note on the parental leave by the hour said the CCNL has no rule on it: art. 24 cc. 4-5 allows it and refers to the law. Declared.",
+          "Declared with the other reading and its amount: the base of the cash allowance, the workers owed the element for the 4 November, the parental top-up for a child over six and to the father.",
+          "Corrected: the pay of a work injury in the probation. Art. 23 D c. 1 gives it to the 'lavoratori non in prova': before the end of the trial the worker has the day of the injury and the share of the law for the waiting days, and INAIL.",
+          "Declared: a third of a fixed term as its probation is above the limit of D.Lgs. 104/2022 art. 7 c. 2, read on Normattiva.",
+          "Declared with the other reading and its amount: the first supplementary hour of the week, the night of a holiday, the pay on which the banked hours are paid and their TFR, the EDR in the extra months and in the quotas.",
+          "Declared: art. 46 enrols the quadri in Fondo Est, the regulation of the fund does not.",
+          "The note on the parental leave by the hour named a document that has nothing on it: taken out.",
+          "Declared with the other reading and its amount: the una tantum of who left before January 2027, of who was hired after October 2026 and of a part time; the base of the four hours of L. 300/1970.",
+          "Corrected: the maternity top-up stopped after 150 days. Art. 24 c. 2 pays it 'durante il periodo di astensione obbligatoria': the whole leave, a late or an early birth included."
+        ]
+      },
+      {
+        "id": "2026-12-23-gpt-autoscuole-recheck",
+        "date": "2026-12-23",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "scope": "Recheck by a separate model in eight parts, each with its pages of the CCNL of 28 February 2023, the verbale of 14 March 2023 and the renewal of 18 November 2026: readings; pay; other pay; hours; leave; insured absences; employment; the laws. Each difference was then read on the page image by the process that keeps this file. It covers the values as they stood before 2026-12-23-ai-autoscuole-recheck-fixes.",
+        "independence": "separate_model",
+        "checked": [
+          "apprenticeship",
+          "levels",
+          "levels.fixed_allowances",
+          "levels[*].base_salary",
+          "levels[*].fixed_allowances",
+          "parameters.additional_months",
+          "parameters.employer_funds",
+          "parameters.health_funds",
+          "parameters.renewals",
+          "parameters.seniority_increments",
+          "parameters.una_tantum",
+          "parameters.welfare_credit",
+          "work_rules.absence_rules",
+          "work_rules.absence_rules.reasons",
+          "work_rules.fine_caps",
+          "work_rules.fixed_term_probation",
+          "work_rules.insured_absence.injury",
+          "work_rules.insured_absence.injury.extra_months_withheld",
+          "work_rules.insured_absence.maternity",
+          "work_rules.insured_absence.parental",
+          "work_rules.leave_rules",
+          "work_rules.leave_rules.banked_overtime",
+          "work_rules.leave_rules.termination",
+          "work_rules.notice",
+          "work_rules.probation_exit",
+          "work_rules.sickness_rules",
+          "work_rules.sickness_rules.after_probation",
+          "work_rules.sickness_rules.counted_indemnity",
+          "work_rules.sickness_rules.cumulation",
+          "work_rules.study_permits",
+          "work_rules.sunday_holidays",
+          "work_rules.supplement_tfr",
+          "work_rules.time_supplements",
+          "work_rules.time_supplements.annual_limits",
+          "work_rules.time_supplements.overtime_bands",
+          "work_rules.union_dues"
+        ],
+        "outcome": "corrected",
+        "rechecks": [
+          "2026-12-11-ai-autoscuole-sickness",
+          "2026-12-16-ai-autoscuole-notice",
+          "2026-12-22-ai-autoscuole-unasca-seniority-threshold",
+          "2026-12-23-ai-autoscuole-renewal-2026",
+          "2026-12-23-ai-autoscuole-2023-clauses",
+          "2026-12-23-ai-autoscuole-pay-elements",
+          "2026-12-23-ai-autoscuole-leave",
+          "2026-12-23-ai-autoscuole-elements",
+          "2026-12-23-ai-autoscuole-sickness",
+          "2026-12-23-ai-autoscuole-tables",
+          "2026-12-23-ai-autoscuole-una-tantum",
+          "2026-12-23-ai-autoscuole-supplementary-hours",
+          "2026-12-23-ai-autoscuole-fixed-term",
+          "2026-12-23-ai-autoscuole-fine-meetings",
+          "2026-12-23-ai-autoscuole-welfare-limits",
+          "2026-12-23-ai-autoscuole-leaves",
+          "2026-12-23-ai-autoscuole-tfr-element",
+          "2026-12-23-ai-autoscuole-ratei",
+          "2026-12-23-ai-autoscuole-inail-ferie",
+          "2026-12-23-ai-autoscuole-supplement-tfr",
+          "2026-12-23-ai-autoscuole-generated-payslip"
+        ],
+        "sources": [
+          {
+            "url": "https://www.unasca.it/PDF/ccnl/CCNL_AUTOSCUOLE_-_SCUOLE_NAUTICHE_-_STUDI_DI_CONSULENZA_AUTOMOBILISTICA_FIRMATO_IL_28-02-2023.pdf",
+            "sha256": "e8bf8811c5a57113fb301082daf1b1cdf034da400c31c9292779e6e7042ddae4"
+          },
+          {
+            "url": "https://www.unasca.it/PDF/ccnl/Verbale_di_Accordo_Rettifica_tabelle14-03-2023.pdf",
+            "sha256": "c01d0de466fd8a094e6bdccdda21b3ae0dd0db7ddd887acd2367c936ebb2ac8b"
+          },
+          {
+            "url": "https://www.unasca.it/PDF/ccnl/CCNL%20AUT-STU%20IPOTESI%20DI%20ACCORDO%2018-11-2026.pdf",
+            "sha256": "d71199d26a8c1fb4f847a6a4ee980ce9fa59b110ab5a60efd7319366b3dc16de"
+          }
+        ],
+        "findings": [
+          "Corrected after it: the month and the TFR of the banked overtime left at the end of the year; the first day of the 15 euro to Fondo Est; the pay of a work injury in the probation.",
+          "Declared after it with the other reading and its amount: the cash allowance, the element for the 4 November, the parental top-up over six years and to the father, the length of a fixed-term probation.",
+          "Not taken: a third increase of the minimi in March 2023. Points 1, 2 and 4 of the verbale and the renewal give 1509.81 and then 1649.81 at level 4."
+        ]
+      },
+      {
+        "id": "2026-12-23-gpt-autoscuole-second-recheck",
+        "date": "2026-12-23",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "scope": "Second recheck by a separate model in three parts: hours and leaves; funds and TFR; pay and rules. It read the pages and answered open questions before it opened the file, without the review log. It covers the values corrected after the first recheck, and the maternity top-up as it stood at 150 days.",
+        "independence": "separate_model",
+        "checked": [
+          "levels[*].base_salary",
+          "levels[*].fixed_allowances",
+          "parameters.health_funds",
+          "parameters.una_tantum",
+          "parameters.welfare_credit",
+          "work_rules.absence_rules",
+          "work_rules.absence_rules.reasons",
+          "work_rules.fine_caps",
+          "work_rules.fixed_term_probation",
+          "work_rules.insured_absence.injury",
+          "work_rules.insured_absence.maternity",
+          "work_rules.insured_absence.parental",
+          "work_rules.leave_rules.banked_overtime",
+          "work_rules.leave_rules.termination",
+          "work_rules.notice",
+          "work_rules.parental_hourly",
+          "work_rules.sickness_rules",
+          "work_rules.sunday_holidays",
+          "work_rules.supplement_tfr",
+          "work_rules.time_supplements",
+          "work_rules.time_supplements.overtime_bands",
+          "work_rules.time_supplements.overtime_bank_provenance",
+          "work_rules.time_supplements.supplement_bands"
+        ],
+        "outcome": "corrected",
+        "rechecks": [
+          "2026-12-23-ai-autoscuole-march-2023",
+          "2026-12-23-ai-autoscuole-recheck-fixes"
+        ],
+        "sources": [
+          {
+            "url": "https://www.unasca.it/PDF/ccnl/CCNL_AUTOSCUOLE_-_SCUOLE_NAUTICHE_-_STUDI_DI_CONSULENZA_AUTOMOBILISTICA_FIRMATO_IL_28-02-2023.pdf",
+            "sha256": "e8bf8811c5a57113fb301082daf1b1cdf034da400c31c9292779e6e7042ddae4"
+          },
+          {
+            "url": "https://www.unasca.it/PDF/ccnl/Verbale_di_Accordo_Rettifica_tabelle14-03-2023.pdf",
+            "sha256": "c01d0de466fd8a094e6bdccdda21b3ae0dd0db7ddd887acd2367c936ebb2ac8b"
+          },
+          {
+            "url": "https://www.unasca.it/PDF/ccnl/CCNL%20AUT-STU%20IPOTESI%20DI%20ACCORDO%2018-11-2026.pdf",
+            "sha256": "d71199d26a8c1fb4f847a6a4ee980ce9fa59b110ab5a60efd7319366b3dc16de"
+          }
+        ],
+        "findings": [
+          "Corrected after it: the maternity top-up stopped after 150 days; art. 24 c. 2 pays it for the whole compulsory leave.",
+          "MATCH: the 24 minimi of the file, with no further increase in March 2023, and the pay of an injury in the probation.",
+          "Declared after it with the other reading and its amount: the pay the banked hours are paid on and their TFR, the first supplementary hour, the night of a holiday, the EDR in the extra months, the quadri and Fondo Est, the una tantum, the base of the fine."
+        ]
+      },
+      {
+        "id": "2026-12-23-gpt-autoscuole-corrections-recheck",
+        "date": "2026-12-23",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "scope": "Third recheck by a separate model: what the worker is paid in a maternity, a sickness and a work injury, and what is withheld of the indemnities of INPS and INAIL. It answered the questions on the page images before it opened the file. It covers the maternity top-up for the whole leave, the injury in the probation and the ratei withheld.",
+        "independence": "separate_model",
+        "checked": [
+          "work_rules.insured_absence.injury",
+          "work_rules.insured_absence.injury.extra_months_withheld",
+          "work_rules.insured_absence.maternity",
+          "work_rules.sickness_rules",
+          "work_rules.sickness_rules.after_probation",
+          "work_rules.sickness_rules.counted_indemnity",
+          "work_rules.sickness_rules.cumulation"
+        ],
+        "outcome": "flagged",
+        "rechecks": [
+          "2026-12-23-ai-autoscuole-inail-ferie",
+          "2026-12-23-ai-autoscuole-ratei"
+        ],
+        "sources": [
+          {
+            "url": "https://www.unasca.it/PDF/ccnl/CCNL_AUTOSCUOLE_-_SCUOLE_NAUTICHE_-_STUDI_DI_CONSULENZA_AUTOMOBILISTICA_FIRMATO_IL_28-02-2023.pdf",
+            "sha256": "e8bf8811c5a57113fb301082daf1b1cdf034da400c31c9292779e6e7042ddae4"
+          },
+          {
+            "url": "https://www.unasca.it/PDF/ccnl/Verbale_di_Accordo_Rettifica_tabelle14-03-2023.pdf",
+            "sha256": "c01d0de466fd8a094e6bdccdda21b3ae0dd0db7ddd887acd2367c936ebb2ac8b"
+          },
+          {
+            "url": "https://www.unasca.it/PDF/ccnl/CCNL%20AUT-STU%20IPOTESI%20DI%20ACCORDO%2018-11-2026.pdf",
+            "sha256": "d71199d26a8c1fb4f847a6a4ee980ce9fa59b110ab5a60efd7319366b3dc16de"
+          }
+        ],
+        "findings": [
+          "MATCH: the maternity top-up to the whole net pay for the whole leave; the injury treatment after the probation alone; the part of the indemnity counted for the monthly pay; the ratei withheld with the 13th, the 14th and the ferie. No value changes.",
+          "Flagged, a page: c. 8 of art. 24 is on p. 29. Corrected in the location.",
+          "Flagged: the top-up of an early interdiction does not follow from the words of c. 2. Checked on art. 4 and art. 5 L. 1204/1971: declared now with the other reading and its amount.",
+          "Flagged: the longer band at exactly 60 months. The clause says 'superiore a 5 anni': the two differ on the day of the fifth anniversary alone. Declared before.",
+          "UNVERIFIABLE from the text, declared: months of 30 days, the division by one less the INPS rate, the days of ferie that hold the part of INAIL.",
+          "Not taken: the withholding of the ratei of a sickness is missing. The engine withholds them with counted_indemnity monthly_pay (tests/knowledge/ccnl_engine/sickness/test_autoscuole_ratei_text.py)."
+        ]
+      },
+      {
+        "id": "2026-12-23-ai-autoscuole-unasca-fondo-est-unpaid-leave",
+        "date": "2026-12-23",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Regulation of Fondo Est, arts. 3, 4.1 and 4.2, on the contribution in a month without pay.",
+        "independence": "same_process",
+        "checked": [
+          "parameters.health_funds fondo_est"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.fondoest.it/public/uploads/2026-11-26/Regolamento-delle-attivit%C3%A0-2027.pdf",
+            "sha256": "813e3b864457858332fa60489b58e3e67d85f7fd5937eca2ce322d7871033e6a"
+          },
+          {
+            "url": "https://www.fondoest.it/public/uploads/2023-06-21/Circ-3-23-Modifiche-Regolamento-Attivit%C3%A0.pdf",
+            "sha256": "84653f4cc7f0b2ee97f6c4b1fd4f4f600793af808bca9ca85cd6efda9b9c28fb"
+          },
+          {
+            "url": "https://www.fondoest.it/public/uploads/files/circolare%202.16%20mod.%20Regolamento%20+%20all..pdf",
+            "sha256": "58d46b88bb99079e1d0bfd7b5c28beda31a75f6845e7040cd77aebe6bd0b5d96"
+          },
+          {
+            "url": "https://www.fondoest.it/public/uploads/files/CIRCOLARE_2_2010%20-%20Versamento%20volontario.pdf",
+            "sha256": "d309e2e86a79c14dce16c49a25df3e3f1e27fce74316fc8879368b822d0858fa"
+          }
+        ],
+        "findings": [
+          "A month of 2026 wholly in an unpaid leave charged the employer 15.00 EUR and the 10% of solidarity, and the worker 2.00 EUR. Nothing is due: the regulation suspends the contribution.",
+          "Art. 4.1.7 of the same regulation lists 12 EUR a month for this CCNL, 10 of the employer and 2 of the worker, where the signed text says 15 and 2: the signed text stays, the difference is open."
+        ]
+      },
+      {
+        "id": "2026-12-23-ai-autoscuole-calendar-months",
+        "date": "2026-12-23",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Art. 23 A cc. 7-8 (p. 23) and D c. 1 (p. 25), on the page images: how the months of the pay and of the job protection are counted.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.insured_absence.injury",
+          "work_rules.sickness_rules"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.unasca.it/PDF/ccnl/CCNL_AUTOSCUOLE_-_SCUOLE_NAUTICHE_-_STUDI_DI_CONSULENZA_AUTOMOBILISTICA_FIRMATO_IL_28-02-2023.pdf",
+            "sha256": "e8bf8811c5a57113fb301082daf1b1cdf034da400c31c9292779e6e7042ddae4"
+          }
+        ],
+        "findings": [
+          "The file counted the months of the sickness and of the work injury as 30 days each: the text says 'mesi' alone. Corrected to months of the calendar. An illness from 1 July 2026 has two more days at whole pay; one from 1 February has one less.",
+          "With another illness in the window the engine still counts 30 days a month. The clause does not say how the days are added; declared in the note."
+        ]
+      },
+      {
+        "id": "2026-12-23-ai-autoscuole-tuberculosis-months",
+        "date": "2026-12-23",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Art. 23 A c. 8 (p. 23), on the page image: whether a period of tuberculosis changes how the months of a later illness are counted.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.sickness_rules"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.unasca.it/PDF/ccnl/CCNL_AUTOSCUOLE_-_SCUOLE_NAUTICHE_-_STUDI_DI_CONSULENZA_AUTOMOBILISTICA_FIRMATO_IL_28-02-2023.pdf",
+            "sha256": "e8bf8811c5a57113fb301082daf1b1cdf034da400c31c9292779e6e7042ddae4"
+          }
+        ],
+        "findings": [
+          "C. 8 adds up all the periods of sickness 'ad esclusione di quelli per T.B.C.'. The engine left those days out of the sum, but a period of tuberculosis in the window still turned the months of the next illness into 30 days each. Corrected: such an illness keeps the months of the calendar."
+        ]
+      },
+      {
+        "id": "2026-12-23-ai-autoscuole-added-months",
+        "date": "2026-12-23",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Art. 23 A cc. 7-8 (p. 23), B cc. 5-6 (p. 24) and D c. 1 (p. 25), on the page images: the days of a month when illnesses add up, and the first day of an injury.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.insured_absence.injury",
+          "work_rules.sickness_rules"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.unasca.it/PDF/ccnl/CCNL_AUTOSCUOLE_-_SCUOLE_NAUTICHE_-_STUDI_DI_CONSULENZA_AUTOMOBILISTICA_FIRMATO_IL_28-02-2023.pdf",
+            "sha256": "e8bf8811c5a57113fb301082daf1b1cdf034da400c31c9292779e6e7042ddae4"
+          }
+        ],
+        "findings": [
+          "With another illness in the window the file counted 30 days a month. The clause gives no conversion: corrected to 365/12 a month (91/243 and 152/365), the reading that favours the worker over a week and in the job protection. In a single case the top-up can be lower; declared in the note.",
+          "The first day of the count of an injury is not written. The day after the injury is kept; the other reading is declared with its amount."
+        ]
       }
     ],
     "owner": "maintainer",
@@ -1093,6 +1432,11 @@
             "periods": [
               {
                 "valid_from": "2018-01-01",
+                "valid_until": "2021-01-01",
+                "value": "10.00"
+              },
+              {
+                "valid_from": "2021-01-01",
                 "valid_until": null,
                 "value": "15.00"
               }
@@ -1125,6 +1469,7 @@
         },
         "alternative_extra_months": true,
         "alternative_tfr": true,
+        "suspended_in_unpaid_leave": true,
         "provenance": {
           "status": "verified",
           "location": {
@@ -1140,15 +1485,15 @@
             "section": "Art. 46 - Fondo EST",
             "quote": "A decorrere dal 1° gennaio 2018 le parti hanno individuato il Fondo EST come fondo di riferimento, integrativo rispetto alle prestazioni garantite dal SSN, al quale sono iscritti tutti i lavoratori assunti a tempo indeterminato. La contribuzione è pari ad € 15,00 mensili a carico dell'azienda ed € 2,00 mensili a carico del lavoratore. L'azienda che omette il versamento del contributo, è tenuta ad erogare al lavoratore un Elemento Distintivo della Retribuzione non assorbibile di importo pari ad € 16,00 lordi per 14 mensilità, che rientra nella retribuzione globale di fatto."
           },
-          "transformation": "15 EUR a month from the employer and 2 from the worker, for the permanent workers, from 1 January 2018; the worker share leaves the IRPEF base and the employer share owes the 10% INPS solidarity contribution, as for any health fund (TUIR art. 51 c. 2 lett. a; L. 166/1991 art. 9-bis). A firm that does not pay owes the element of 16 EUR on 14 months, in the retribuzione globale di fatto and so in the TFR base. Read by OCR of the signed scan and checked on the image.",
+          "transformation": "15 euro a month from the employer and 2 from the worker, for the permanent workers. 1 January 2018 is the day the fund was chosen ('A decorrere dal 1° gennaio 2018 le parti hanno individuato il Fondo EST'); art. 50 (p. 60) gives the 2023 text effect from 1 January 2021. Before it the employer owed 10: extract of the CCNL of 16 December 2016 published by the fund (sha256 828fb850...), '10 euro mensili a carico del datore di lavoro, e di 2 euro a carico del lavoratore'. The renewal of 18 November 2026 does not touch art. 46. The fund has not taken the change in: par. 4.1.7 of its regulation in force from 26 November 2026 (p. 6, sha256 813e3b86...) still applies the CCNL of December 2016 and asks for 12 euro, 10 and 2. The signed CCNL sets the amount, since the regulation itself leaves it to the parties ('potrà essere modificata solo ad opera delle parti stipulanti'). An employer that pays what the fund asks for spends 3.30 a month less, solidarity contribution included; the pay of the worker is the same. The quadri are in: art. 46 enrols 'tutti i lavoratori assunti a tempo indeterminato', where the CCNL of 2016 had 'con esclusione dei quadri'. The regulation still leaves them out, of every CCNL and with no condition (art. 2, p. 2: 'assumono la qualifica di iscritti ad EST i lavoratori dipendenti con contratto a tempo pieno e a tempo parziale, ad esclusione dei Quadri'): on it a quadro keeps the 2 euro a month and the firm spends 16.50 less. The regulation also asks for 30 euro a worker, once, when the firm first joins: the text of 2023 does not name them and they are not posted. The worker share leaves the IRPEF base and the employer share owes the 10% INPS solidarity contribution, as for any health fund (TUIR art. 51 c. 2 lett. a; L. 166/1991 art. 9-bis). A firm that does not pay owes the element of 16 euro on 14 months, in the retribuzione globale di fatto and so in the TFR base. suspended_in_unpaid_leave: Regolamento delle attività of the fund, art. 3, in the same words in the texts of 2016, of 5 June 2023 and of 26 November 2026: 'Di norma nei periodi di aspettativa non retribuita o di applicazione degli ammortizzatori sociali l'Azienda non ha l'obbligo della contribuzione al Fondo Est, salvo che l'azienda medesima, per accordo sindacale o per sua scelta, non prosegua i versamenti [...] facendosi carico del relativo onere'. A month wholly in an unpaid leave posts no share and the share of the worker with it (FAQ of the fund: 'va sospeso sia il contributo ordinario che quello a carico dipendente'); an employer that goes on paying bears it. The circular 2/2010 of the fund lists these leaves, the parental leave and the unpaid leave for sickness among them.",
           "extraction": {
             "method": "ai",
             "model": "claude-opus-5-6",
-            "extraction_timestamp": "2026-12-23T02:21:19Z",
+            "extraction_timestamp": "2026-12-23T13:04:00Z",
             "verification_status": "verified",
             "verified_by": "claude-opus-5-6",
-            "verified_at": "2026-12-23T02:21:19Z",
-            "review_id": "2026-12-23-ai-autoscuole-tables",
+            "verified_at": "2026-12-23T13:04:00Z",
+            "review_id": "2026-12-23-ai-autoscuole-recheck-fixes",
             "effective_from": "2023-02-28"
           }
         }
@@ -1309,15 +1654,15 @@
               "section": "Art. 50 una tantum",
               "quote": "Il presente accordo prevede l’erogazione di una tantum di 900,00 euro al quarto livello da erogare con le mensilità di gennaio 2027 con importo di euro 500,00 e i restanti 400,00 euro con la mensilità di marzo 2027 Livello Una tantum Quadri € 1.333,33 5° € 1.040,00 4° € 900,00 3° € 833,33 2° € 793,33 1° € 666,66"
             },
-            "transformation": "Two readings of a silent clause. The one paid, by the general criterion: the run adds no reduction the text does not write, so a worker in service in the month of an installment takes it whole. A circular of Confetra on the renewal of 3 July 2013, not the signed text, reports a reduction for the hires of the period: none is written in 2026. The other: the una tantum pays the 34 months from January 2024 (art. 51) to October 2026, before the new minimi, and a hire within them takes the months of service. A worker of level 4 hired on 1 June 2025 is paid 900 euro, 500 and 400; the other reading gives 17 months of 34, 450. Open until the parties publish a rule. Absences do not reduce it.",
+            "transformation": "Two readings of a silent clause. The one paid, by the general criterion: the run adds no reduction the text does not write, so a worker in service in the month of an installment takes it whole. A circular of Confetra on the renewal of 3 July 2013, not the signed text, reports a reduction for the hires of the period: none is written in 2026. The other: the una tantum pays the 34 months from January 2024 (art. 51) to October 2026, before the new minimi, and a hire within them takes the months of service. A worker of level 4 hired on 1 June 2025 is paid 900 euro, 500 and 400; the other reading gives 17 months of 34, 450. Open until the parties publish a rule. Absences do not reduce it. Who left before January 2027 is paid nothing, since the sums are paid 'con le mensilità' of January and March: read as pay for the months already worked, up to 900 would be due. Who was hired after October 2026 is paid the 900 too; the reading by months gives nothing.",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
-              "extraction_timestamp": "2026-12-23T02:34:23Z",
+              "extraction_timestamp": "2026-12-23T12:45:00Z",
               "verification_status": "verified",
               "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-23T02:34:23Z",
-              "review_id": "2026-12-23-ai-autoscuole-una-tantum",
+              "verified_at": "2026-12-23T12:45:00Z",
+              "review_id": "2026-12-23-ai-autoscuole-recheck-fixes",
               "effective_from": "2026-11-18"
             }
           },
@@ -1336,15 +1681,15 @@
               "section": "Art. 42 cc. 13-14",
               "quote": "Il personale a tempo parziale è compensato in base alla retribuzione stabilita per il personale a tempo pieno, riproporzionata in funzione della ridotta durata della prestazione lavorativa."
             },
-            "transformation": "The clause of the una tantum sets no part-time rule: art. 42 cc. 13-14 re-proportions every pay and clause of the CCNL to the hours, read on the run of the installment. An apprentice takes the amount of the level paid: art. 43 c. 5 i 'si applicano tutti gli istituti retributivi del livello a loro attribuito'.",
+            "transformation": "The clause of the una tantum sets no part-time rule: art. 42 cc. 13-14 re-proportions every pay and clause of the CCNL to the hours, read on the run of the installment: 450 in all for a half time at level 4, where the table read alone gives 900. An apprentice takes the amount of the level paid: art. 43 c. 5 i 'si applicano tutti gli istituti retributivi del livello a loro attribuito'.",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
-              "extraction_timestamp": "2026-12-23T01:22:35Z",
+              "extraction_timestamp": "2026-12-23T12:45:00Z",
               "verification_status": "verified",
               "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-23T01:22:35Z",
-              "review_id": "2026-12-23-ai-autoscuole-renewal-2026",
+              "verified_at": "2026-12-23T12:45:00Z",
+              "review_id": "2026-12-23-ai-autoscuole-recheck-fixes",
               "effective_from": "2026-11-18"
             }
           },
@@ -1738,15 +2083,15 @@
               "section": "Punto 2, seconda tabella, colonna 'EDR'",
               "quote": "200 Quadri 1.488,32 44,44 44,44 [...] 452,81 10,33 1.995,90 2.040,34"
             },
-            "transformation": "10.33 a month for every level, in the totals the table prints.",
+            "transformation": "10.33 a month for every level, in the totals the table prints. Art. 13 c. 1 does not list it among the five items of the retribuzione globale, but the table has it inside the 'Minimo tabellare a regime', and so does the 'Nuovo minimo tabellare' of the renewal of 18 November 2026: it enters the 13th, the 14th and the quotas of a day and of an hour with item 1. Read on the five items alone it stays out of them: 20.66 less a year, 0.47 a day, 0.06 an hour.",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
-              "extraction_timestamp": "2026-12-23T02:21:19Z",
+              "extraction_timestamp": "2026-12-23T12:39:00Z",
               "verification_status": "verified",
               "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-23T02:21:19Z",
-              "review_id": "2026-12-23-ai-autoscuole-tables",
+              "verified_at": "2026-12-23T12:39:00Z",
+              "review_id": "2026-12-23-ai-autoscuole-recheck-fixes",
               "effective_from": "2021-01-01"
             }
           }
@@ -1819,7 +2164,7 @@
               "section": "Art. 12, Soppressione del 4 novembre dai giorni festivi",
               "quote": "Ai lavoratori in servizio alla data di sottoscrizione del presente rinnovo è riconosciuto un elemento distinto della retribuzione non riassorbibile pari a € 3 mensili al IV livello da riparametrare come da tabella seguente. Tale importo, da erogarsi a decorrere dal mese di agosto 2013, incide su tutti gli istituti legali e contrattuali."
             },
-            "transformation": "The 'presente rinnovo' is the one of 3 July 2013, whose text the 2023 edition carries on: the element runs from August 2013 and the Confetra circular of that renewal (n. 161/2013, sha256 ce7f07e9...) gives the same table and the date of the signature. A worker hired after 3 July 2013 has none. Read on the date of the 2023 text it would go to everyone in service on 28 February 2023, which the August 2013 start rules out. 14 months, in the TFR and in every quota ('incide su tutti gli istituti').",
+            "transformation": "The clause pays the element 'a decorrere dal mese di agosto 2013': its 'presente rinnovo' is the renewal of 3 July 2013, carried over into the 2023 edition, and not the text signed on 28 February 2023. The Confetra circular of that renewal (n. 161/2013, sha256 ce7f07e9...) gives the same table and the date of the signature. The document settles it. Read on the date of the 2023 text, the element would also go to who was hired from 4 July 2013 to 28 February 2023: 4.44 euro a month, for 14 months. 14 months, in the TFR and in every quota ('incide su tutti gli istituti').",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
@@ -1879,7 +2224,7 @@
               "section": "Art. 14 - Indennità di cassa",
               "quote": "Ai lavoratori che hanno normalmente maneggio di denaro verrà corrisposta un'indennità di cassa nella misura del 5 % del minimo tabellare mensile. [...] Tale indennità non concorre al computo del T.F.R., nonché della tredicesima e quattordicesima mensilità e degli altri istituti contrattuali."
             },
-            "transformation": "5% of the minimo of the level in force in each period, the contingenza left out, rounded to the cent. Paid to the role cassiere of Employment.roles on the twelve monthly payslips. Not to a worker the employer exempted in writing from the shortfalls (c. 2): the caller does not state the role. Out of the TFR, of the extra months and of the other institutes by c. 3. In a month wholly without pay it is not owed either (the general rule of the engine: nothing is due in a month that has no pay at all), while a month with one day paid keeps it whole. The clause does not say so for an unpaid leave: on the other reading that month still pays 39.43 to 78.86 by level. The clauses on the unpaid leaves give no pay: 'senza corresponsione della retribuzione' (art. 23 E), 'non decorrerà retribuzione' (art. 23 F c. 3).",
+            "transformation": "5% of the minimo of the level in force in each period, the contingenza left out, rounded to the cent. Paid to the role cassiere of Employment.roles on the twelve monthly payslips. Not to a worker the employer exempted in writing from the shortfalls (c. 2): the caller does not state the role. Out of the TFR, of the extra months and of the other institutes by c. 3. The contingenza is out because art. 13 c. 1 (p. 16) lists the items of the pay one by one, '1) minimo tabellare' and '4) indennità di contingenza': two items, and the allowance is on the first. In the same way the union dues are 1% 'del minimo tabellare più la ex indennità di contingenza' (p. 39). The tables also head 'minimo tabellare' the total with the contingenza and the EDR: on it the allowance from 1 November 2026 would be 112.39 in place of 89.23. In a month wholly without pay it is not owed either (the general rule of the engine: nothing is due in a month that has no pay at all), while a month with one day paid keeps it whole. The clause does not say so for an unpaid leave: on the other reading that month still pays 39.43 to 78.86 by level. The clauses on the unpaid leaves give no pay: 'senza corresponsione della retribuzione' (art. 23 E), 'non decorrerà retribuzione' (art. 23 F c. 3).",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
@@ -2126,15 +2471,15 @@
               "section": "Punto 2, seconda tabella, colonna 'EDR'",
               "quote": "156 5° 1.158,53 34,67 34,67 [...] 445,84 10,33 1.649,37 1.684,04"
             },
-            "transformation": "10.33 a month for every level, in the totals the table prints.",
+            "transformation": "10.33 a month for every level, in the totals the table prints. Art. 13 c. 1 does not list it among the five items of the retribuzione globale, but the table has it inside the 'Minimo tabellare a regime', and so does the 'Nuovo minimo tabellare' of the renewal of 18 November 2026: it enters the 13th, the 14th and the quotas of a day and of an hour with item 1. Read on the five items alone it stays out of them: 20.66 less a year, 0.47 a day, 0.06 an hour.",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
-              "extraction_timestamp": "2026-12-23T02:21:19Z",
+              "extraction_timestamp": "2026-12-23T12:39:00Z",
               "verification_status": "verified",
               "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-23T02:21:19Z",
-              "review_id": "2026-12-23-ai-autoscuole-tables",
+              "verified_at": "2026-12-23T12:39:00Z",
+              "review_id": "2026-12-23-ai-autoscuole-recheck-fixes",
               "effective_from": "2021-01-01"
             }
           }
@@ -2167,7 +2512,7 @@
               "section": "Art. 12, Soppressione del 4 novembre dai giorni festivi",
               "quote": "Ai lavoratori in servizio alla data di sottoscrizione del presente rinnovo è riconosciuto un elemento distinto della retribuzione non riassorbibile pari a € 3 mensili al IV livello da riparametrare come da tabella seguente. Tale importo, da erogarsi a decorrere dal mese di agosto 2013, incide su tutti gli istituti legali e contrattuali."
             },
-            "transformation": "The 'presente rinnovo' is the one of 3 July 2013, whose text the 2023 edition carries on: the element runs from August 2013 and the Confetra circular of that renewal (n. 161/2013, sha256 ce7f07e9...) gives the same table and the date of the signature. A worker hired after 3 July 2013 has none. Read on the date of the 2023 text it would go to everyone in service on 28 February 2023, which the August 2013 start rules out. 14 months, in the TFR and in every quota ('incide su tutti gli istituti').",
+            "transformation": "The clause pays the element 'a decorrere dal mese di agosto 2013': its 'presente rinnovo' is the renewal of 3 July 2013, carried over into the 2023 edition, and not the text signed on 28 February 2023. The Confetra circular of that renewal (n. 161/2013, sha256 ce7f07e9...) gives the same table and the date of the signature. The document settles it. Read on the date of the 2023 text, the element would also go to who was hired from 4 July 2013 to 28 February 2023: 3.47 euro a month, for 14 months. 14 months, in the TFR and in every quota ('incide su tutti gli istituti').",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
@@ -2227,7 +2572,7 @@
               "section": "Art. 14 - Indennità di cassa",
               "quote": "Ai lavoratori che hanno normalmente maneggio di denaro verrà corrisposta un'indennità di cassa nella misura del 5 % del minimo tabellare mensile. [...] Tale indennità non concorre al computo del T.F.R., nonché della tredicesima e quattordicesima mensilità e degli altri istituti contrattuali."
             },
-            "transformation": "5% of the minimo of the level in force in each period, the contingenza left out, rounded to the cent. Paid to the role cassiere of Employment.roles on the twelve monthly payslips. Not to a worker the employer exempted in writing from the shortfalls (c. 2): the caller does not state the role. Out of the TFR, of the extra months and of the other institutes by c. 3. In a month wholly without pay it is not owed either (the general rule of the engine: nothing is due in a month that has no pay at all), while a month with one day paid keeps it whole. The clause does not say so for an unpaid leave: on the other reading that month still pays 39.43 to 78.86 by level. The clauses on the unpaid leaves give no pay: 'senza corresponsione della retribuzione' (art. 23 E), 'non decorrerà retribuzione' (art. 23 F c. 3).",
+            "transformation": "5% of the minimo of the level in force in each period, the contingenza left out, rounded to the cent. Paid to the role cassiere of Employment.roles on the twelve monthly payslips. Not to a worker the employer exempted in writing from the shortfalls (c. 2): the caller does not state the role. Out of the TFR, of the extra months and of the other institutes by c. 3. The contingenza is out because art. 13 c. 1 (p. 16) lists the items of the pay one by one, '1) minimo tabellare' and '4) indennità di contingenza': two items, and the allowance is on the first. In the same way the union dues are 1% 'del minimo tabellare più la ex indennità di contingenza' (p. 39). The tables also head 'minimo tabellare' the total with the contingenza and the EDR: on it the allowance from 1 November 2026 would be 92.29 in place of 69.48. In a month wholly without pay it is not owed either (the general rule of the engine: nothing is due in a month that has no pay at all), while a month with one day paid keeps it whole. The clause does not say so for an unpaid leave: on the other reading that month still pays 39.43 to 78.86 by level. The clauses on the unpaid leaves give no pay: 'senza corresponsione della retribuzione' (art. 23 E), 'non decorrerà retribuzione' (art. 23 F c. 3).",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
@@ -2474,15 +2819,15 @@
               "section": "Punto 2, seconda tabella, colonna 'EDR'",
               "quote": "135 4° 997,07 30 30 [...] 442,41 10,33 1.479,81 1.509,81"
             },
-            "transformation": "10.33 a month for every level, in the totals the table prints.",
+            "transformation": "10.33 a month for every level, in the totals the table prints. Art. 13 c. 1 does not list it among the five items of the retribuzione globale, but the table has it inside the 'Minimo tabellare a regime', and so does the 'Nuovo minimo tabellare' of the renewal of 18 November 2026: it enters the 13th, the 14th and the quotas of a day and of an hour with item 1. Read on the five items alone it stays out of them: 20.66 less a year, 0.47 a day, 0.06 an hour.",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
-              "extraction_timestamp": "2026-12-23T02:21:19Z",
+              "extraction_timestamp": "2026-12-23T12:39:00Z",
               "verification_status": "verified",
               "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-23T02:21:19Z",
-              "review_id": "2026-12-23-ai-autoscuole-tables",
+              "verified_at": "2026-12-23T12:39:00Z",
+              "review_id": "2026-12-23-ai-autoscuole-recheck-fixes",
               "effective_from": "2021-01-01"
             }
           }
@@ -2515,7 +2860,7 @@
               "section": "Art. 12, Soppressione del 4 novembre dai giorni festivi",
               "quote": "Ai lavoratori in servizio alla data di sottoscrizione del presente rinnovo è riconosciuto un elemento distinto della retribuzione non riassorbibile pari a € 3 mensili al IV livello da riparametrare come da tabella seguente. Tale importo, da erogarsi a decorrere dal mese di agosto 2013, incide su tutti gli istituti legali e contrattuali."
             },
-            "transformation": "The 'presente rinnovo' is the one of 3 July 2013, whose text the 2023 edition carries on: the element runs from August 2013 and the Confetra circular of that renewal (n. 161/2013, sha256 ce7f07e9...) gives the same table and the date of the signature. A worker hired after 3 July 2013 has none. Read on the date of the 2023 text it would go to everyone in service on 28 February 2023, which the August 2013 start rules out. 14 months, in the TFR and in every quota ('incide su tutti gli istituti').",
+            "transformation": "The clause pays the element 'a decorrere dal mese di agosto 2013': its 'presente rinnovo' is the renewal of 3 July 2013, carried over into the 2023 edition, and not the text signed on 28 February 2023. The Confetra circular of that renewal (n. 161/2013, sha256 ce7f07e9...) gives the same table and the date of the signature. The document settles it. Read on the date of the 2023 text, the element would also go to who was hired from 4 July 2013 to 28 February 2023: 3.00 euro a month, for 14 months. 14 months, in the TFR and in every quota ('incide su tutti gli istituti').",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
@@ -2575,7 +2920,7 @@
               "section": "Art. 14 - Indennità di cassa",
               "quote": "Ai lavoratori che hanno normalmente maneggio di denaro verrà corrisposta un'indennità di cassa nella misura del 5 % del minimo tabellare mensile. [...] Tale indennità non concorre al computo del T.F.R., nonché della tredicesima e quattordicesima mensilità e degli altri istituti contrattuali."
             },
-            "transformation": "5% of the minimo of the level in force in each period, the contingenza left out, rounded to the cent. Paid to the role cassiere of Employment.roles on the twelve monthly payslips. Not to a worker the employer exempted in writing from the shortfalls (c. 2): the caller does not state the role. Out of the TFR, of the extra months and of the other institutes by c. 3. In a month wholly without pay it is not owed either (the general rule of the engine: nothing is due in a month that has no pay at all), while a month with one day paid keeps it whole. The clause does not say so for an unpaid leave: on the other reading that month still pays 39.43 to 78.86 by level. The clauses on the unpaid leaves give no pay: 'senza corresponsione della retribuzione' (art. 23 E), 'non decorrerà retribuzione' (art. 23 F c. 3).",
+            "transformation": "5% of the minimo of the level in force in each period, the contingenza left out, rounded to the cent. Paid to the role cassiere of Employment.roles on the twelve monthly payslips. Not to a worker the employer exempted in writing from the shortfalls (c. 2): the caller does not state the role. Out of the TFR, of the extra months and of the other institutes by c. 3. The contingenza is out because art. 13 c. 1 (p. 16) lists the items of the pay one by one, '1) minimo tabellare' and '4) indennità di contingenza': two items, and the allowance is on the first. In the same way the union dues are 1% 'del minimo tabellare più la ex indennità di contingenza' (p. 39). The tables also head 'minimo tabellare' the total with the contingenza and the EDR: on it the allowance from 1 November 2026 would be 82.49 in place of 59.85. In a month wholly without pay it is not owed either (the general rule of the engine: nothing is due in a month that has no pay at all), while a month with one day paid keeps it whole. The clause does not say so for an unpaid leave: on the other reading that month still pays 39.43 to 78.86 by level. The clauses on the unpaid leaves give no pay: 'senza corresponsione della retribuzione' (art. 23 E), 'non decorrerà retribuzione' (art. 23 F c. 3).",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
@@ -2822,15 +3167,15 @@
               "section": "Punto 2, seconda tabella, colonna 'EDR'",
               "quote": "125 3° 931,48 27,78 27,78 [...] 439,83 10,33 1.409,42 1.437,20"
             },
-            "transformation": "10.33 a month for every level, in the totals the table prints.",
+            "transformation": "10.33 a month for every level, in the totals the table prints. Art. 13 c. 1 does not list it among the five items of the retribuzione globale, but the table has it inside the 'Minimo tabellare a regime', and so does the 'Nuovo minimo tabellare' of the renewal of 18 November 2026: it enters the 13th, the 14th and the quotas of a day and of an hour with item 1. Read on the five items alone it stays out of them: 20.66 less a year, 0.47 a day, 0.06 an hour.",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
-              "extraction_timestamp": "2026-12-23T02:21:19Z",
+              "extraction_timestamp": "2026-12-23T12:39:00Z",
               "verification_status": "verified",
               "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-23T02:21:19Z",
-              "review_id": "2026-12-23-ai-autoscuole-tables",
+              "verified_at": "2026-12-23T12:39:00Z",
+              "review_id": "2026-12-23-ai-autoscuole-recheck-fixes",
               "effective_from": "2021-01-01"
             }
           }
@@ -2863,7 +3208,7 @@
               "section": "Art. 12, Soppressione del 4 novembre dai giorni festivi",
               "quote": "Ai lavoratori in servizio alla data di sottoscrizione del presente rinnovo è riconosciuto un elemento distinto della retribuzione non riassorbibile pari a € 3 mensili al IV livello da riparametrare come da tabella seguente. Tale importo, da erogarsi a decorrere dal mese di agosto 2013, incide su tutti gli istituti legali e contrattuali."
             },
-            "transformation": "The 'presente rinnovo' is the one of 3 July 2013, whose text the 2023 edition carries on: the element runs from August 2013 and the Confetra circular of that renewal (n. 161/2013, sha256 ce7f07e9...) gives the same table and the date of the signature. A worker hired after 3 July 2013 has none. Read on the date of the 2023 text it would go to everyone in service on 28 February 2023, which the August 2013 start rules out. 14 months, in the TFR and in every quota ('incide su tutti gli istituti').",
+            "transformation": "The clause pays the element 'a decorrere dal mese di agosto 2013': its 'presente rinnovo' is the renewal of 3 July 2013, carried over into the 2023 edition, and not the text signed on 28 February 2023. The Confetra circular of that renewal (n. 161/2013, sha256 ce7f07e9...) gives the same table and the date of the signature. The document settles it. Read on the date of the 2023 text, the element would also go to who was hired from 4 July 2013 to 28 February 2023: 2.78 euro a month, for 14 months. 14 months, in the TFR and in every quota ('incide su tutti gli istituti').",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
@@ -2923,7 +3268,7 @@
               "section": "Art. 14 - Indennità di cassa",
               "quote": "Ai lavoratori che hanno normalmente maneggio di denaro verrà corrisposta un'indennità di cassa nella misura del 5 % del minimo tabellare mensile. [...] Tale indennità non concorre al computo del T.F.R., nonché della tredicesima e quattordicesima mensilità e degli altri istituti contrattuali."
             },
-            "transformation": "5% of the minimo of the level in force in each period, the contingenza left out, rounded to the cent. Paid to the role cassiere of Employment.roles on the twelve monthly payslips. Not to a worker the employer exempted in writing from the shortfalls (c. 2): the caller does not state the role. Out of the TFR, of the extra months and of the other institutes by c. 3. In a month wholly without pay it is not owed either (the general rule of the engine: nothing is due in a month that has no pay at all), while a month with one day paid keeps it whole. The clause does not say so for an unpaid leave: on the other reading that month still pays 39.43 to 78.86 by level. The clauses on the unpaid leaves give no pay: 'senza corresponsione della retribuzione' (art. 23 E), 'non decorrerà retribuzione' (art. 23 F c. 3).",
+            "transformation": "5% of the minimo of the level in force in each period, the contingenza left out, rounded to the cent. Paid to the role cassiere of Employment.roles on the twelve monthly payslips. Not to a worker the employer exempted in writing from the shortfalls (c. 2): the caller does not state the role. Out of the TFR, of the extra months and of the other institutes by c. 3. The contingenza is out because art. 13 c. 1 (p. 16) lists the items of the pay one by one, '1) minimo tabellare' and '4) indennità di contingenza': two items, and the allowance is on the first. In the same way the union dues are 1% 'del minimo tabellare più la ex indennità di contingenza' (p. 39). The tables also head 'minimo tabellare' the total with the contingenza and the EDR: on it the allowance from 1 November 2026 would be 78.34 in place of 55.83. In a month wholly without pay it is not owed either (the general rule of the engine: nothing is due in a month that has no pay at all), while a month with one day paid keeps it whole. The clause does not say so for an unpaid leave: on the other reading that month still pays 39.43 to 78.86 by level. The clauses on the unpaid leaves give no pay: 'senza corresponsione della retribuzione' (art. 23 E), 'non decorrerà retribuzione' (art. 23 F c. 3).",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
@@ -3170,15 +3515,15 @@
               "section": "Punto 2, seconda tabella, colonna 'EDR'",
               "quote": "119 2° 885,53 26,44 26,44 [...] 439,83 10,33 1.362,13 1.388,57"
             },
-            "transformation": "10.33 a month for every level, in the totals the table prints.",
+            "transformation": "10.33 a month for every level, in the totals the table prints. Art. 13 c. 1 does not list it among the five items of the retribuzione globale, but the table has it inside the 'Minimo tabellare a regime', and so does the 'Nuovo minimo tabellare' of the renewal of 18 November 2026: it enters the 13th, the 14th and the quotas of a day and of an hour with item 1. Read on the five items alone it stays out of them: 20.66 less a year, 0.47 a day, 0.06 an hour.",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
-              "extraction_timestamp": "2026-12-23T02:21:19Z",
+              "extraction_timestamp": "2026-12-23T12:39:00Z",
               "verification_status": "verified",
               "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-23T02:21:19Z",
-              "review_id": "2026-12-23-ai-autoscuole-tables",
+              "verified_at": "2026-12-23T12:39:00Z",
+              "review_id": "2026-12-23-ai-autoscuole-recheck-fixes",
               "effective_from": "2021-01-01"
             }
           }
@@ -3211,7 +3556,7 @@
               "section": "Art. 12, Soppressione del 4 novembre dai giorni festivi",
               "quote": "Ai lavoratori in servizio alla data di sottoscrizione del presente rinnovo è riconosciuto un elemento distinto della retribuzione non riassorbibile pari a € 3 mensili al IV livello da riparametrare come da tabella seguente. Tale importo, da erogarsi a decorrere dal mese di agosto 2013, incide su tutti gli istituti legali e contrattuali."
             },
-            "transformation": "The 'presente rinnovo' is the one of 3 July 2013, whose text the 2023 edition carries on: the element runs from August 2013 and the Confetra circular of that renewal (n. 161/2013, sha256 ce7f07e9...) gives the same table and the date of the signature. A worker hired after 3 July 2013 has none. Read on the date of the 2023 text it would go to everyone in service on 28 February 2023, which the August 2013 start rules out. 14 months, in the TFR and in every quota ('incide su tutti gli istituti').",
+            "transformation": "The clause pays the element 'a decorrere dal mese di agosto 2013': its 'presente rinnovo' is the renewal of 3 July 2013, carried over into the 2023 edition, and not the text signed on 28 February 2023. The Confetra circular of that renewal (n. 161/2013, sha256 ce7f07e9...) gives the same table and the date of the signature. The document settles it. Read on the date of the 2023 text, the element would also go to who was hired from 4 July 2013 to 28 February 2023: 2.64 euro a month, for 14 months. 14 months, in the TFR and in every quota ('incide su tutti gli istituti').",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
@@ -3271,7 +3616,7 @@
               "section": "Art. 14 - Indennità di cassa",
               "quote": "Ai lavoratori che hanno normalmente maneggio di denaro verrà corrisposta un'indennità di cassa nella misura del 5 % del minimo tabellare mensile. [...] Tale indennità non concorre al computo del T.F.R., nonché della tredicesima e quattordicesima mensilità e degli altri istituti contrattuali."
             },
-            "transformation": "5% of the minimo of the level in force in each period, the contingenza left out, rounded to the cent. Paid to the role cassiere of Employment.roles on the twelve monthly payslips. Not to a worker the employer exempted in writing from the shortfalls (c. 2): the caller does not state the role. Out of the TFR, of the extra months and of the other institutes by c. 3. In a month wholly without pay it is not owed either (the general rule of the engine: nothing is due in a month that has no pay at all), while a month with one day paid keeps it whole. The clause does not say so for an unpaid leave: on the other reading that month still pays 39.43 to 78.86 by level. The clauses on the unpaid leaves give no pay: 'senza corresponsione della retribuzione' (art. 23 E), 'non decorrerà retribuzione' (art. 23 F c. 3).",
+            "transformation": "5% of the minimo of the level in force in each period, the contingenza left out, rounded to the cent. Paid to the role cassiere of Employment.roles on the twelve monthly payslips. Not to a worker the employer exempted in writing from the shortfalls (c. 2): the caller does not state the role. Out of the TFR, of the extra months and of the other institutes by c. 3. The contingenza is out because art. 13 c. 1 (p. 16) lists the items of the pay one by one, '1) minimo tabellare' and '4) indennità di contingenza': two items, and the allowance is on the first. In the same way the union dues are 1% 'del minimo tabellare più la ex indennità di contingenza' (p. 39). The tables also head 'minimo tabellare' the total with the contingenza and the EDR: on it the allowance from 1 November 2026 would be 75.60 in place of 53.09. In a month wholly without pay it is not owed either (the general rule of the engine: nothing is due in a month that has no pay at all), while a month with one day paid keeps it whole. The clause does not say so for an unpaid leave: on the other reading that month still pays 39.43 to 78.86 by level. The clauses on the unpaid leaves give no pay: 'senza corresponsione della retribuzione' (art. 23 E), 'non decorrerà retribuzione' (art. 23 F c. 3).",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
@@ -3518,15 +3863,15 @@
               "section": "Punto 2, seconda tabella, colonna 'EDR'",
               "quote": "100 1° 744,17 22,22 22,22 [...] 437,56 10,33 1.214,28 1.236,50"
             },
-            "transformation": "10.33 a month for every level, in the totals the table prints.",
+            "transformation": "10.33 a month for every level, in the totals the table prints. Art. 13 c. 1 does not list it among the five items of the retribuzione globale, but the table has it inside the 'Minimo tabellare a regime', and so does the 'Nuovo minimo tabellare' of the renewal of 18 November 2026: it enters the 13th, the 14th and the quotas of a day and of an hour with item 1. Read on the five items alone it stays out of them: 20.66 less a year, 0.47 a day, 0.06 an hour.",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
-              "extraction_timestamp": "2026-12-23T02:21:19Z",
+              "extraction_timestamp": "2026-12-23T12:39:00Z",
               "verification_status": "verified",
               "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-23T02:21:19Z",
-              "review_id": "2026-12-23-ai-autoscuole-tables",
+              "verified_at": "2026-12-23T12:39:00Z",
+              "review_id": "2026-12-23-ai-autoscuole-recheck-fixes",
               "effective_from": "2021-01-01"
             }
           }
@@ -3559,7 +3904,7 @@
               "section": "Art. 12, Soppressione del 4 novembre dai giorni festivi",
               "quote": "Ai lavoratori in servizio alla data di sottoscrizione del presente rinnovo è riconosciuto un elemento distinto della retribuzione non riassorbibile pari a € 3 mensili al IV livello da riparametrare come da tabella seguente. Tale importo, da erogarsi a decorrere dal mese di agosto 2013, incide su tutti gli istituti legali e contrattuali."
             },
-            "transformation": "The 'presente rinnovo' is the one of 3 July 2013, whose text the 2023 edition carries on: the element runs from August 2013 and the Confetra circular of that renewal (n. 161/2013, sha256 ce7f07e9...) gives the same table and the date of the signature. A worker hired after 3 July 2013 has none. Read on the date of the 2023 text it would go to everyone in service on 28 February 2023, which the August 2013 start rules out. 14 months, in the TFR and in every quota ('incide su tutti gli istituti').",
+            "transformation": "The clause pays the element 'a decorrere dal mese di agosto 2013': its 'presente rinnovo' is the renewal of 3 July 2013, carried over into the 2023 edition, and not the text signed on 28 February 2023. The Confetra circular of that renewal (n. 161/2013, sha256 ce7f07e9...) gives the same table and the date of the signature. The document settles it. Read on the date of the 2023 text, the element would also go to who was hired from 4 July 2013 to 28 February 2023: 2.22 euro a month, for 14 months. 14 months, in the TFR and in every quota ('incide su tutti gli istituti').",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
@@ -3619,7 +3964,7 @@
               "section": "Art. 14 - Indennità di cassa",
               "quote": "Ai lavoratori che hanno normalmente maneggio di denaro verrà corrisposta un'indennità di cassa nella misura del 5 % del minimo tabellare mensile. [...] Tale indennità non concorre al computo del T.F.R., nonché della tredicesima e quattordicesima mensilità e degli altri istituti contrattuali."
             },
-            "transformation": "5% of the minimo of the level in force in each period, the contingenza left out, rounded to the cent. Paid to the role cassiere of Employment.roles on the twelve monthly payslips. Not to a worker the employer exempted in writing from the shortfalls (c. 2): the caller does not state the role. Out of the TFR, of the extra months and of the other institutes by c. 3. In a month wholly without pay it is not owed either (the general rule of the engine: nothing is due in a month that has no pay at all), while a month with one day paid keeps it whole. The clause does not say so for an unpaid leave: on the other reading that month still pays 39.43 to 78.86 by level. The clauses on the unpaid leaves give no pay: 'senza corresponsione della retribuzione' (art. 23 E), 'non decorrerà retribuzione' (art. 23 F c. 3).",
+            "transformation": "5% of the minimo of the level in force in each period, the contingenza left out, rounded to the cent. Paid to the role cassiere of Employment.roles on the twelve monthly payslips. Not to a worker the employer exempted in writing from the shortfalls (c. 2): the caller does not state the role. Out of the TFR, of the extra months and of the other institutes by c. 3. The contingenza is out because art. 13 c. 1 (p. 16) lists the items of the pay one by one, '1) minimo tabellare' and '4) indennità di contingenza': two items, and the allowance is on the first. In the same way the union dues are 1% 'del minimo tabellare più la ex indennità di contingenza' (p. 39). The tables also head 'minimo tabellare' the total with the contingenza and the EDR: on it the allowance from 1 November 2026 would be 67.01 in place of 44.62. In a month wholly without pay it is not owed either (the general rule of the engine: nothing is due in a month that has no pay at all), while a month with one day paid keeps it whole. The clause does not say so for an unpaid leave: on the other reading that month still pays 39.43 to 78.86 by level. The clauses on the unpaid leaves give no pay: 'senza corresponsione della retribuzione' (art. 23 E), 'non decorrerà retribuzione' (art. 23 F c. 3).",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
@@ -3777,7 +4122,7 @@
     "effective_until": null,
     "source": "https://www.unasca.it/PDF/ccnl/Verbale_di_Accordo_Rettifica_tabelle14-03-2023.pdf",
     "verification_status": "unverified",
-    "source_hash": "87d9d6ab3469cb7ce8b7277eae8b6fcf263bca1788e2154c5bcd54d82c4595d2",
+    "source_hash": "6b197e0543d0114fa116f15d2f64cf720c025b493035ea26a137f6c76e5b2d02",
     "published_at": "2026-09-12",
     "source_type": "contracting_party"
   },
@@ -3791,15 +4136,19 @@
         "bands": [
           {
             "seniority_months_from": 0,
-            "full_pay_days": 90,
-            "comporto_days": 240,
-            "window_months": 24
+            "full_pay_days": 91,
+            "comporto_days": 243,
+            "window_months": 24,
+            "full_pay_months": 3,
+            "comporto_months": 8
           },
           {
             "seniority_months_from": 60,
-            "full_pay_days": 150,
-            "comporto_days": 360,
-            "window_months": 30
+            "full_pay_days": 152,
+            "comporto_days": 365,
+            "window_months": 30,
+            "full_pay_months": 5,
+            "comporto_months": 12
           }
         ],
         "excluded_from_counts": {
@@ -3879,7 +4228,7 @@
           "section": "Art. 23 A cc. 7-8 and D, Disposizioni economiche comuni, cc. 1-6",
           "quote": "1) corresponsione dell'intera retribuzione globale mensile per 3 mesi e della metà di essa per altri 5 mesi, se aventi anzianità di servizio non superiore a 5 anni; 2) corresponsione dell'intera retribuzione globale mensile per 5 mesi e della metà di essa per altri 7, se aventi anzianità di servizio superiore a 5 anni. 2. Il trattamento sopra stabilito non si cumula con le indennità dovute dall'INPS e dall'INAIL ma le integra per differenza [...] 3 [...] si prende in considerazione unicamente la parte di indennità afferente la normale retribuzione globale mensile aumentata figurativamente dall'incidenza contributiva a carico del dipendente. [...] 5. La parte di indennità afferente i ratei di 13a e 14a mensilità [...] sarà trattenuta dall'azienda all'atto del loro pagamento e/o fruizione."
         },
-        "transformation": "Full pay for three months and half for five up to five years of seniority, five and seven above, over 24 and 30 months. A month is 30 days: 90/240 and 150/360 days; the second band starts at 60 completed months. The employer tops the INPS indemnity up: the part of the monthly pay counts for its amount over one less the worker's INPS rate (c. 3), the part of overtime stays with the worker (c. 4), the part of the ratei of the 13th and 14th is recorded and withheld by the run that pays those months, or by the last one of the employment (c. 5). A segment whose indemnity is above the pay of the CCNL has neither top-up nor withholding (c. 6). The unpaid leave after the job protection (A c. 9) is an AbsenceEvent the caller states.",
+        "transformation": "Full pay for three months and half for five up to five years of seniority, five and seven above, over 24 and 30 months. The months are of the calendar, from the first day of the illness: arts. 23 A c. 7 and D c. 1 say 'mesi' and no paragraph makes them of 30 days. When another illness has a day in the window of A c. 8 the clause does not say how days and months are added: the engine then counts 365/12 days a month, 91/243 and 152/365. The other reading, months of 30 days (90/240 and 150/360), ends the whole pay a day or two sooner. At level 4, in September 2026, one day more of whole pay is 31.58 more of top-up on a working day and 37.05 less on a Saturday or a Sunday (293.84 to 256.79): the whole-pay days are compared apart, working days of pay against calendar days of INPS. An illness of tuberculosis, which c. 8 leaves out of the sum, does not change the count. The other reading, 30 days in every case, has 63.15 less of top-up in September 2026 at level 4 for an illness from 1 July, and 31.58 more in May for one from 1 February. The second band starts at 60 completed months. The employer tops the INPS indemnity up: the part of the monthly pay counts for its amount over one less the worker's INPS rate (c. 3, 'aumentata figurativamente dall'incidenza contributiva'; added as a percentage of the indemnity instead, a whole June 2026 at level 4 has 7.54 more of top-up), the part of overtime stays with the worker (c. 4), the part of the ratei of the 13th and 14th is recorded and withheld by the run that pays those months, or by the last one of the employment (c. 5). A segment whose indemnity is above the pay of the CCNL has neither top-up nor withholding (c. 6). The unpaid leave after the job protection (A c. 9) is an AbsenceEvent the caller states.",
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-6",
@@ -3911,7 +4260,7 @@
           "section": "par. 2.1",
           "quote": "in assenza di una contrattazione collettiva che disciplini compiutamente il congedo parentale su base oraria, i genitori lavoratori dipendenti possono fruire del congedo parentale ad ore in misura pari alla metà dell’orario medio giornaliero"
         },
-        "transformation": "The CCNL text read sets no rule on the parental leave by the hour, nor the hours of a day of leave: the general criterion of art. 32 c. 1-ter D.Lgs. 151/2001 applies (documents read: https://w, sha256 c01d0de466fd8a094e6bdccdda21b3ae0dd0db7ddd887acd2367c936ebb2ac8b)."
+        "transformation": "Art. 24 cc. 4-5 (p. 28) allows the leave by the hour 'secondo quanto previsto dalle vigenti disposizioni di legge', with a notice of 2 days. It does not say how many hours make a day of leave, so the general criterion of art. 32 c. 1-ter D.Lgs. 151/2001 applies."
       }
     },
     "time_supplements": {
@@ -4153,15 +4502,15 @@
               "section": "Art. 15 c. 5; art. 16 c. 7",
               "quote": "lavoro nelle festività nazionali e infrasettimanali (prestato, nell'ambito dell'orario normale): maggiorazione 50%. [...] 7. Le suddette percentuali, come quelle dell'art. 14, non sono cumulabili, intendendo che la maggiore assorbe la minore."
             },
-            "transformation": "The night hours of a holiday take the greater of the holiday 50% and the night 20%: 50%. The 'art. 14' of the clause is the art. 15 of this edition.",
+            "transformation": "The night hours of a holiday take the greater of the holiday 50% and the night 20%: 50%. The 'art. 14' of the clause is the art. 15 of this edition: art. 16 keeps the numbers of an older one, since c. 6 takes the items of the pay from 'art. 12' and they are in art. 13; the art. 14 of today, the cash allowance, has no percentage on the hours. Added together the two would be 70%, 1.78 an hour more at level 4 in June 2026.",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
-              "extraction_timestamp": "2026-12-23T02:21:19Z",
+              "extraction_timestamp": "2026-12-23T12:39:00Z",
               "verification_status": "verified",
               "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-23T02:21:19Z",
-              "review_id": "2026-12-23-ai-autoscuole-tables",
+              "verified_at": "2026-12-23T12:39:00Z",
+              "review_id": "2026-12-23-ai-autoscuole-recheck-fixes",
               "effective_from": "2023-02-28"
             }
           }
@@ -4670,15 +5019,15 @@
               "section": "Art. 42, opening sentence and c. 17",
               "quote": "A decorrere dal presente rinnovo, la maggiorazione del 18% sul lavoro supplementare di cui al comma 11 del suddetto articolo si applica dalla seconda ora settimanale di lavoro supplementare."
             },
-            "transformation": "18% (c. 17) from the second supplementary hour of the week, Monday to Sunday, the share of the other institutes included. The 'comma 11' of the sentence is the c. 17 of this edition. Read alone, c. 17 pays 18% on every hour: the opening sentence limits it in words. The hours beyond 30% of the agreed ones of the year are not allowed: the engine does not count them.",
+            "transformation": "18% (c. 17) from the second supplementary hour of the week, Monday to Sunday, the share of the other institutes included. The 'comma 11' of the sentence is the c. 17 of this edition. Read alone, c. 17 pays 18% on every hour: the opening sentence limits it in words. On the other reading the first hour of the week has the 18% too, 1.60 at level 4 in June 2026. The hours beyond 30% of the agreed ones of the year are not allowed: the engine does not count them.",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
-              "extraction_timestamp": "2026-12-23T03:53:04Z",
+              "extraction_timestamp": "2026-12-23T12:39:00Z",
               "verification_status": "verified",
               "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-23T03:53:04Z",
-              "review_id": "2026-12-23-ai-autoscuole-supplementary-hours",
+              "verified_at": "2026-12-23T12:39:00Z",
+              "review_id": "2026-12-23-ai-autoscuole-recheck-fixes",
               "effective_from": "2023-02-28"
             }
           }
@@ -4712,7 +5061,7 @@
               },
               "page": "47",
               "section": "Art. 42 c. 25",
-              "quote": "Per le sole ore prestate a seguito dell'esercizio della variazione o della modifica disposte dall'azienda [...] compete al lavoratore la corresponsione della quota oraria della retribuzione globale mensile maggiorata del 15%, comprensivo dell'incidenza degli istituti contrattuali e legali."
+              "quote": "Per le sole ore prestate a seguito dell'esercizio della variazione o della modifica disposte dall'azienda, ai sensi del comma precedente, al di fuori degli orari o degli schemi concordati nell'atto di instaurazione del rapporto a tempo parziale [...] compete al lavoratore la corresponsione della quota oraria della retribuzione globale mensile maggiorata del 15%, comprensivo dell'incidenza degli istituti contrattuali e legali."
             },
             "transformation": "15% on the hours added to the agreed ones.",
             "extraction": {
@@ -4756,7 +5105,7 @@
               },
               "page": "47",
               "section": "Art. 42 c. 25",
-              "quote": "Per le sole ore prestate a seguito dell'esercizio della variazione o della modifica disposte dall'azienda [...] compete al lavoratore la corresponsione della quota oraria della retribuzione globale mensile maggiorata del 15%, comprensivo dell'incidenza degli istituti contrattuali e legali."
+              "quote": "Per le sole ore prestate a seguito dell'esercizio della variazione o della modifica disposte dall'azienda, ai sensi del comma precedente, al di fuori degli orari o degli schemi concordati nell'atto di instaurazione del rapporto a tempo parziale [...] compete al lavoratore la corresponsione della quota oraria della retribuzione globale mensile maggiorata del 15%, comprensivo dell'incidenza degli istituti contrattuali e legali."
             },
             "transformation": "15% on the hours moved out of the agreed schedule.",
             "extraction": {
@@ -4835,15 +5184,15 @@
           "section": "Art. 16 cc. 8 e 11-15",
           "quote": "14. Le ore non godute come permessi compensativi dovranno essere retribuite alla fine di ogni anno. 15. Le maggiorazioni per le prestazioni di lavoro straordinario verranno comunque pagate con la retribuzione del mese di effettuazione della prestazione lavorativa."
         },
-        "transformation": "The worker who banks the hours is paid the whole premium with the month of the work. The hours become permits, kept with those of the abolished holidays (leave_rules.banked_overtime): the ones left at the end of the year are paid at the hourly quota in January. The limits (20 hours a month to recover in six months, c. 8; from 231 to 300 hours a year, c. 11) are of the agreement on the hours, stated by the caller with OvertimeEvent.banked.",
+        "transformation": "The worker who banks the hours is paid the whole premium with the month of the work. The hours go to an account of their own (leave_rules.banked_overtime). The limits (20 hours a month to recover in six months, c. 8; from 231 to 300 hours a year, c. 11) are of the agreement on the hours, stated by the caller with OvertimeEvent.banked.",
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-6",
-          "extraction_timestamp": "2026-12-23T02:21:19Z",
+          "extraction_timestamp": "2026-12-23T12:09:00Z",
           "verification_status": "verified",
           "verified_by": "claude-opus-5-6",
-          "verified_at": "2026-12-23T02:21:19Z",
-          "review_id": "2026-12-23-ai-autoscuole-tables",
+          "verified_at": "2026-12-23T12:09:00Z",
+          "review_id": "2026-12-23-ai-autoscuole-recheck-fixes",
           "effective_from": "2023-02-28"
         }
       },
@@ -5347,11 +5696,11 @@
                 "rate": "1"
               },
               {
-                "day_from": 91,
+                "month_from": 3,
                 "rate": "0.5"
               },
               {
-                "day_from": 241,
+                "month_from": 8,
                 "rate": "0"
               }
             ]
@@ -5364,11 +5713,11 @@
                 "rate": "1"
               },
               {
-                "day_from": 151,
+                "month_from": 5,
                 "rate": "0.5"
               },
               {
-                "day_from": 361,
+                "month_from": 12,
                 "rate": "0"
               }
             ]
@@ -5389,24 +5738,25 @@
             "section": "Art. 23 B cc. 5-6; art. 23 D, disposizioni economiche comuni, cc. 1-3, 5 e 7",
             "quote": "1) corresponsione dell'intera retribuzione globale mensile per 3 mesi e della metà di essa per altri 5 mesi, se aventi anzianità di servizio non superiore a 5 anni; 2) corresponsione dell'intera retribuzione globale mensile per 5 mesi e della metà di essa per altri 7, se aventi anzianità di servizio superiore a 5 anni. 2. Il trattamento sopra stabilito non si cumula con le indennità dovute dall'INPS e dall'INAIL ma le integra per differenza"
           },
-          "transformation": "The treatment is common to sickness and work injury ('Malattia ed infortunio sul lavoro'). Full pay for 3 months and half for 5 up to five years of service, 5 and 7 months beyond, a month of 30 days as in the sickness rules: 90 and 240 days, 150 and 360. The waiting days are in full, no clause taking them out. C. 3 sets against it the indemnity 'aumentata figurativamente dall'incidenza contributiva a carico del dipendente': the INAIL share over one less the worker's INPS rate (net_basis). C. 7: the employer pays the whole treatment, the indemnity included, and c. 8 lets it recover the advance. Each injury is counted alone: B c. 6 keeps it out of the periods of the sickness. Not modelled: 'lavoratori non in prova' (c. 1). C. 5: the parts of the INAIL indemnity for the 13th and 14th are withheld when those months are paid, that for the ferie as they are taken, or both at the end of the employment. The caller states their daily pay in the INAIL base (WorkInjuryEvent.inail_extra_months_pay and inail_ferie_pay), which is never derived; without it a notice, and nothing is withheld. The text does not say which days of ferie hold the part: each day taken withholds an equal share of the days left. The other reading, the ferie accrued in the months of the injury alone, needs an order of the days taken that the clause does not give.",
+          "transformation": "The treatment is common to sickness and work injury ('Malattia ed infortunio sul lavoro'). Full pay for 3 months and half for 5 up to five years of service, 5 and 7 months beyond, in months of the calendar from the day after the injury. The other reading, months of 30 days (90 and 240, 150 and 360), has 39.16 less of top-up in September and October 2026 at level 4 for an injury of 1 July. The clause does not say which day is the first: counted from the day of the injury itself, that case has 19.58 less in October. The waiting days are in full, no clause taking them out. C. 3 sets against it the indemnity 'aumentata figurativamente dall'incidenza contributiva a carico del dipendente': the INAIL share over one less the worker's INPS rate (net_basis). C. 7: the employer pays the whole treatment, the indemnity included, and c. 8 lets it recover the advance. Each injury is counted alone: B c. 6 keeps it out of the periods of the sickness. It is for the 'lavoratori non in prova' (c. 1): an injury in the probation (EmploymentPeriod.probation_until) has the pay of the law alone, for the whole absence, which prolongs the probation (D.Lgs. 104/2022 art. 7 c. 3): the day of the injury in full and 60% of the three days after it from the employer (art. 73 D.P.R. 1124/1965), then INAIL, which pays the worker itself. At level 4, injured from 10 to 21 June 2026: 366.56 in all (82.36, and 284.20 of INAIL) against the 450.72 of the CCNL. No part of that indemnity is withheld with the 13th, the 14th or the ferie: c. 5 belongs to the treatment of c. 1. C. 5: the parts of the INAIL indemnity for the 13th and 14th are withheld when those months are paid, that for the ferie as they are taken, or both at the end of the employment. The caller states their daily pay in the INAIL base (WorkInjuryEvent.inail_extra_months_pay and inail_ferie_pay), which is never derived; without it a notice, and nothing is withheld. The text does not say which days of ferie hold the part: each day taken withholds an equal share of the days left. The other reading, the ferie accrued in the months of the injury alone, needs an order of the days taken that the clause does not give.",
           "extraction": {
             "method": "ai",
             "model": "claude-opus-5-6",
-            "extraction_timestamp": "2026-12-23T01:28:51Z",
+            "extraction_timestamp": "2026-12-23T13:04:00Z",
             "verification_status": "verified",
             "verified_by": "claude-opus-5-6",
-            "verified_at": "2026-12-23T01:28:51Z",
-            "review_id": "2026-12-23-ai-autoscuole-2023-clauses",
+            "verified_at": "2026-12-23T13:04:00Z",
+            "review_id": "2026-12-23-ai-autoscuole-recheck-fixes",
             "effective_from": "2023-02-28"
           }
         },
+        "after_probation": "everyone",
         "extra_months_withheld": true
       },
       "maternity": {
         "integration_rate": "1",
         "net_basis": true,
-        "integration_days": 150,
+        "integration_whole_leave": true,
         "provenance": {
           "status": "verified",
           "location": {
@@ -5418,19 +5768,19 @@
               "published_on": "2023-02-28",
               "sha256": "e8bf8811c5a57113fb301082daf1b1cdf034da400c31c9292779e6e7042ddae4"
             },
-            "page": "28",
+            "page": "28-29",
             "section": "Art. 24 cc. 2 e 8",
             "quote": "Durante il periodo di astensione obbligatoria dal lavoro [...] la lavoratrice ha diritto a una indennita a carico dell'INPS pari all'80% della retribuzione. Tale indennità verrà integrata dal datore di lavoro in modo da raggiungere il 100% della retribuzione mensile netta cui la lavoratrice avrebbe avuto diritto in caso di normale svolgimento del rapporto, salvo che l'indennità economica dell'INPS non raggiunga un importo superiore."
           },
-          "transformation": "The compulsory leave, five months or 150 days of 30-day months, topped up to the net monthly pay: the INPS share, free of contributions, counts for its amount over one less the worker's INPS rate. Adoption and fostering are the same (c. 8).",
+          "transformation": "The whole compulsory leave, with the days a late or an early birth adds (art. 16 c. 1 b and d D.Lgs. 151/2001), topped up to the net monthly pay: the INPS share, free of contributions, counts for its amount over one less the worker's INPS rate. Adoption and fostering are the same (c. 8). Early interdiction (art. 17 of the same decree) is topped up too when the event includes its months, general criterion: c. 2 speaks of the 'periodo di astensione obbligatoria' and c. 1 of the article refers to the whole decree. Other reading: c. 2 names art. 4 c. 1 L. 1204/1971 (Normattiva), which is the two months before the birth, the days of a late birth and the three months after; the interdiction was art. 5, and the earlier start of heavy work c. 2. On it those months have no top-up: at level 4, 57.23 less in February 2026, nothing in a month of 30 days, where the INPS indemnity is above the net pay.",
           "extraction": {
             "method": "ai",
             "model": "claude-opus-5-6",
-            "extraction_timestamp": "2026-12-23T01:43:33Z",
+            "extraction_timestamp": "2026-12-23T13:04:00Z",
             "verification_status": "verified",
             "verified_by": "claude-opus-5-6",
-            "verified_at": "2026-12-23T01:43:33Z",
-            "review_id": "2026-12-23-ai-autoscuole-leave",
+            "verified_at": "2026-12-23T13:04:00Z",
+            "review_id": "2026-12-23-ai-autoscuole-recheck-fixes",
             "effective_from": "2023-02-28"
           }
         }
@@ -5452,9 +5802,9 @@
             },
             "page": "28, 30",
             "section": "Art. 24 c. 6; art. 26 c. 1",
-            "quote": "Tale indennità verrà integrata dal datore di lavoro in modo da raggiungere il 40% della retribuzione mensile cui la lavoratrice avrebbe avuto diritto in caso di normale svolgimento del rapporto, per i primi 30 giorni di congedo parentale, salvo che l'indennita economica dell'INPS non raggiunga un importo superiore."
+            "quote": "il congedo parentale da diritto ad un indennità, a carico dell'INPS, pari al del 30% della retribuzione, nei limiti e nei termini previsti dalla normative fino al compimento del 6° anno del bambino. Tale indennità verrà integrata dal datore di lavoro in modo da raggiungere il 40% della retribuzione mensile cui la lavoratrice avrebbe avuto diritto in caso di normale svolgimento del rapporto, per i primi 30 giorni di congedo parentale, salvo che l'indennita economica dell'INPS non raggiunga un importo superiore."
           },
-          "transformation": "40% of a thirtieth of the gross monthly pay for the first 30 days, less the INPS indemnity of the day, whose base holds the ratei of the extra months. The days INPS pays at 80% are above it. Art. 26 c. 1 repeats the rule for the parent of a disabled child.",
+          "transformation": "40% of a thirtieth of the gross monthly pay for the first 30 days, less the INPS indemnity of the day, whose base holds the ratei of the extra months. The days INPS pays at 80% are above it. Art. 26 c. 1 repeats the rule for the parent of a disabled child. Paid at any age of the child at which INPS pays the leave, now up to the fourteenth year (art. 34 c. 1 D.Lgs. 151/2001, text in force from 1 January 2026). C. 6 gives the rule by three groups of words: it opens 'Ai sensi dell'art. 34 D. Lgs. n. 151/2001 e s.m.i.', so with the later changes of the law; the indemnity is due 'nei limiti e nei termini previsti dalla normative', of which the sixth year was the one then in force; and it tops up 'Tale indennità', whatever INPS pays. Art. 26 c. 1 repeats it with no age. The other reading takes 'fino al compimento del 6° anno del bambino' as a limit of the CCNL: 75.49 less for the 30 days of June 2026 at level 4. Owed to the father too: c. 6 says 'la lavoratrice', but c. 3 gives the leave to 'ciascun genitore'. Read for the mother alone, a father has 75.49 less for the same 30 days.",
           "extraction": {
             "method": "ai",
             "model": "claude-opus-5-6",
@@ -5699,7 +6049,37 @@
           }
         }
       },
-      "banked_overtime": "ex_festivita"
+      "banked_overtime": {
+        "bucket": "banca_ore",
+        "year_end": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "ccnl-autoscuole-2023",
+              "title": "CCNL Autoscuole, scuole nautiche e studi di consulenza automobilistica, firmato il 28 febbraio 2023 (UNASCA, scansione firmata)",
+              "kind": "associazione",
+              "url": "https://www.unasca.it/PDF/ccnl/CCNL_AUTOSCUOLE_-_SCUOLE_NAUTICHE_-_STUDI_DI_CONSULENZA_AUTOMOBILISTICA_FIRMATO_IL_28-02-2023.pdf",
+              "published_on": "2023-02-28",
+              "sha256": "e8bf8811c5a57113fb301082daf1b1cdf034da400c31c9292779e6e7042ddae4"
+            },
+            "page": "19",
+            "section": "Art. 16 c. 14",
+            "quote": "Le ore non godute come permessi compensativi dovranno essere retribuite alla fine di ogni anno."
+          },
+          "transformation": "The hours left are paid at the hourly quota with the December pay of their year: 19.41 for two hours at level 4 in December 2026. Not in January with the permits of the abolished holidays, for which art. 12 c. 3 says so in words ('entro il mese di gennaio successivo'). C. 14 ends the account also for the hours whose six months (c. 8) are not over. The hours worked after the December pay was prepared enter by calculating December again, since a run takes the events of its own month alone; hours of an earlier year in the opening balances are paid by the first run. The pay is the one in force in December, as art. 12 c. 3 says for the permits ('con la retribuzione in atto al momento della scadenza'); c. 14 is silent. At the pay of the month of the work, two hours of June 2026 would be 17.76, 1.65 less. Out of the TFR base, as the overtime they are (work_rules.supplement_tfr): read as a sum 'fissa e continuativa' (art. 33 c. 8), when the firm pays such hours every year, the two hours would add 1.44 to the TFR.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-23T12:39:00Z",
+            "verification_status": "verified",
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-23T12:39:00Z",
+            "review_id": "2026-12-23-ai-autoscuole-recheck-fixes",
+            "effective_from": "2023-02-28"
+          }
+        },
+        "in_tfr": false
+      }
     },
     "study_permits": {
       "exam_preparation": {
@@ -5833,15 +6213,15 @@
             "section": "Art. 28 c. 2 lett. c",
             "quote": "c) multa in misura non superiore a 3 ore di retribuzione da versarsi all'Istituto Nazionale di Previdenza Sociale;"
           },
-          "transformation": "Three hours at the hourly quota of the retribuzione globale (art. 13 c. 3), below the four of art. 7 c. 4 L. 300/1970.",
+          "transformation": "Three hours at the hourly quota of the retribuzione globale (art. 13 c. 3), below the four of art. 7 c. 4 L. 300/1970, which the run measures on the same pay. The law says 'retribuzione base' and does not define it: on the minimo alone four hours at level 4 in June 2026 are 24.87, under the 26.64 of the three hours.",
           "extraction": {
             "method": "ai",
             "model": "claude-opus-5-6",
-            "extraction_timestamp": "2026-12-23T03:58:10Z",
+            "extraction_timestamp": "2026-12-23T12:45:00Z",
             "verification_status": "verified",
             "verified_by": "claude-opus-5-6",
-            "verified_at": "2026-12-23T03:58:10Z",
-            "review_id": "2026-12-23-ai-autoscuole-fine-meetings",
+            "verified_at": "2026-12-23T12:45:00Z",
+            "review_id": "2026-12-23-ai-autoscuole-recheck-fixes",
             "effective_from": "2023-02-28"
           }
         }
@@ -5864,15 +6244,15 @@
           "section": "Art. 41 c. 15",
           "quote": "La durata dell'eventuale periodo di prova è pari a 1/3 della durata prevista per il rapporto di lavoro a tempo determinato e sarà considerato assolto in caso di trasformazione a tempo indeterminato."
         },
-        "transformation": "A third of the planned months: whole months by the calendar, the rest as days of a month of thirty, rounded up. A longer probation stated is only noticed. D.Lgs. 104/2022 art. 7 c. 2, as amended from 12 January 2025, sets one day of work every fifteen calendar days, at most fifteen for a term up to six months and thirty for one under twelve, unless the CCNL is more favourable: not checked.",
+        "transformation": "A third of the planned months: whole months by the calendar, the rest as days of a month of thirty, rounded up. A longer probation stated is only noticed. The law is stricter: D.Lgs. 104/2022 art. 7 c. 2 sets one day of actual work every fifteen calendar days, at least two and at most fifteen for a term up to six months, thirty for one over six and under twelve, 'fatte salve le disposizioni più favorevoli della contrattazione collettiva'. For a term of six months a third is two months, the law fifteen days of work: a third is not more favourable to the worker, and a longer trial is open to a claim. The run does not check it: it takes the end the caller states.",
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-6",
-          "extraction_timestamp": "2026-12-23T04:15:21Z",
+          "extraction_timestamp": "2026-12-23T12:16:00Z",
           "verification_status": "verified",
           "verified_by": "claude-opus-5-6",
-          "verified_at": "2026-12-23T04:15:21Z",
-          "review_id": "2026-12-23-ai-autoscuole-welfare-limits",
+          "verified_at": "2026-12-23T12:16:00Z",
+          "review_id": "2026-12-23-ai-autoscuole-recheck-fixes",
           "effective_from": "2023-02-28"
         }
       }
