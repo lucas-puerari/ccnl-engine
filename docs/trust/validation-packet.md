@@ -30,7 +30,9 @@ a domestic worker (the paid hours of the month INPS is due on), and optional `in
 or `"not_applicable"` only when no premium is owed), and `opening`
 (`zero_balances_at_january`: the tax year opens with imported balances that
 carry nothing from the year before, and the months before the run are
-computed on the same facts). A packet then blocks only on what the engine
+computed on the same facts) and `leave_carried` (`none`: no leave left from the
+year before; when it is not stated, the leave left at a termination is not
+paid). A packet then blocks only on what the engine
 does not compute yet and on the INAIL position where its source does not
 supply one. The 42 synthetic pilot packets have no source for an employer's
 INAIL rate or exemption, so none states `inail_rate`: all 42 remain
@@ -99,6 +101,13 @@ reason they move; each rewritten packet records it with the day in its
 uv run python -m tests.knowledge.ccnl_engine.period.validation_packet.runner \
     --reason "why the values move"
 ```
+
+A scenario may have a second packet when one run cannot prove every total.
+`autoscuole-unasca_ordinary_month` compares the tax, the net and the TFR on
+equal pay, which was typed into the program, so its pay and its INPS stay
+`pending`. `autoscuole-unasca_ordinary_month_own_table` runs the same worker
+on the pay table and the INPS row of the program, with nothing typed: it
+explains the base salary, the gross, the INPS totals, the TFR and the employer cost.
 
 When a provider output arrives, the packet takes its `artifact` (kind,
 `sha256`), `provenance`, `versions.provider`, the values of the provider and
