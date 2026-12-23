@@ -187,8 +187,8 @@
       "calculation": "base_salary",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_domestic_pay_text.py::test_the_minimum_of_the_2026_table[lavoro-domestico-convivente-BS-1053.39]",
-        "tests/mutation/ccnl_engine/compensation/test_domestic_minimi.py::test_the_2026_table_does_not_pass_for_2027[lavoro-domestico-convivente]"
+        "tests/knowledge/ccnl_engine/compensation/test_domestic_pay_text.py::test_a_run_of_2027_waits_for_its_table[lavoro-domestico-convivente]",
+        "tests/knowledge/ccnl_engine/compensation/test_domestic_pay_text.py::test_the_minimum_of_the_2026_table[lavoro-domestico-convivente-BS-1053.39]"
       ],
       "remediation": "Closed for 2026, when nothing of the 2027 increase is due. A run dated 2027 is not payable: the limitation annual_minimi_not_updated blocks it until the table of 2027 is published and added"
     },

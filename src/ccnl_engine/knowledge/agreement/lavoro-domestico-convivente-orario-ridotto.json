@@ -594,12 +594,12 @@
           },
           "extraction": {
             "method": "ai",
-            "extraction_timestamp": "2026-12-23T16:03:30Z",
+            "extraction_timestamp": "2026-12-23T16:05:40Z",
             "effective_from": "2025-11-01",
             "model": "claude-opus-5-6",
             "verification_status": "verified",
             "verified_by": "claude-opus-5-6",
-            "verified_at": "2026-12-23T16:03:30Z",
+            "verified_at": "2026-12-23T16:05:40Z",
             "review_id": "2026-12-23-ai-domestic-open-rows"
           },
           "note": "Art. 52 c. 1 leaves the fund to a later agreement. The one fund found that takes these workers is Laborfonds, for those who work in Trentino-Alto Adige: its note filed with COVIP on 30 October 2026 (https://www.laborfonds.it/images/pdf/documenti-del-fondo/documenti-da-consultare-prima-dell-adesione/IT_03ParteI_InfoChiaveAderente_DestinatariEContributi.pdf, sha256 b7fa402283e2ffb032ac9362eba967a249027fe33103ee8a4601d7a1e46a40dd, p. 71) says 'Possono aderire al Fondo tutti i lavoratori dipendenti' under this CCNL, in its edition of 20 February 2014, at the same 1% and 0.55% of the TFR pay. The act that admits them was not found."
@@ -641,12 +641,12 @@
             },
             "extraction": {
               "method": "ai",
-              "extraction_timestamp": "2026-12-23T16:03:30Z",
+              "extraction_timestamp": "2026-12-23T16:05:40Z",
               "effective_from": "2026-01-01",
               "model": "claude-opus-5-6",
               "verification_status": "verified",
               "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-23T16:03:30Z",
+              "verified_at": "2026-12-23T16:05:40Z",
               "review_id": "2026-12-23-ai-domestic-open-rows"
             },
             "note": "The first contribution is that of the month after the enrolment ('a decorrere dal primo mese successivo all'adesione', scheda 'I destinatari e i contributi', p. 71). The sheet is in force from 1 November 2026."
@@ -683,12 +683,12 @@
               },
               "extraction": {
                 "method": "ai",
-                "extraction_timestamp": "2026-12-23T16:03:30Z",
+                "extraction_timestamp": "2026-12-23T16:05:40Z",
                 "effective_from": "2026-01-01",
                 "model": "claude-opus-5-6",
                 "verification_status": "verified",
                 "verified_by": "claude-opus-5-6",
-                "verified_at": "2026-12-23T16:03:30Z",
+                "verified_at": "2026-12-23T16:05:40Z",
                 "review_id": "2026-12-23-ai-domestic-open-rows"
               },
               "note": "The table is annexed to the minutes of 11 February 2026, signed by the parties and the Ministero del Lavoro under art. 38 c. 2 (https://www.lavoro.gov.it/temi-e-priorita-rapporti-di-lavoro-e-relazioni-industriali/focus/lavoro-domestico-accordo-minimi, sha256 2169c01856ad19f5d6c130d4d36c993e6916e1e76d480c78cc0fbe6f102f1f0d). The printed CCNL (p. 59) has 702,35, against this table and those of DOMINA and Cas.Sa.Colf."
@@ -1198,7 +1198,7 @@
     "effective_until": null,
     "source": "https://lavorodomestico.assindatcolf.it/wp-content/uploads/2026/04/CCNL.pdf",
     "verification_status": "unverified",
-    "source_hash": "41f4b9301d74bd1ceb891d35484834cfd0f2d6de041bdad47ab7443b285e7900",
+    "source_hash": "eb85f2a15420cf24d7dd0e7c43d39d2b500a7f638d06218fca4f6800ca3fb00a",
     "published_at": "2026-10-08",
     "source_type": "commercial_secondary"
   },
@@ -1413,7 +1413,7 @@
             },
             "extraction": {
               "method": "ai",
-              "extraction_timestamp": "2026-12-23T16:03:30Z",
+              "extraction_timestamp": "2026-12-23T16:05:40Z",
               "effective_from": "2025-11-01",
               "model": "claude-opus-5-6",
               "verification_status": "unverified"

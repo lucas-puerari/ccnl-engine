@@ -287,3 +287,20 @@ def test_twelve_meals_not_given_pay_their_value() -> None:
     meals = MealIndennityEvent(_DAY, 12)
 
     assert _event_pay(domestic_month(_HOURLY, "BS", 3, meals)) == Decimal("27.96")
+
+
+@pytest.mark.parametrize("ccnl_id", [_LIVE_IN, _REDUCED, _HOURLY])
+def test_a_run_of_2027_waits_for_its_table(ccnl_id: str) -> None:
+    """Arts. 38 and 55 c. 1: the 2027 minimi are not published yet.
+
+    The run of January 2027 names the limitation among its blockers and is
+    not payable; that of December 2026 does not carry it.
+    """
+    waiting = "annual_minimi_not_updated"
+    january = domestic_month(ccnl_id, "BS", 1, year=2027)
+    december = domestic_month(ccnl_id, "BS", 12)
+
+    assert waiting in {limitation.variant for limitation in january.limitations}
+    assert f"{ccnl_id}/{waiting}" in {blocker.detail for blocker in january.blockers}
+    assert not january.is_payable
+    assert waiting not in {limitation.variant for limitation in december.limitations}
