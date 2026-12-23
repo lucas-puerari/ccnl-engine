@@ -45,12 +45,12 @@ def test_every_production_ccnl_is_listed_with_evidence() -> None:
 def test_the_independence_of_each_kind_of_evidence_is_kept_apart() -> None:
     """Metalmeccanico has all three kinds; a source-linked case is no output."""
     metal = matrix()["metalmeccanico-federmeccanica"]
-    autoscuole = matrix()["autoscuole-unasca"]
+    concia = matrix()["concia-unic"]
 
     assert metal.independence == {"hand oracle", "provider output", "source-linked"}
     assert {"termination", "extra month"} <= metal.cycles
     assert {"tfr", "employer_cost", "net"} <= metal.outputs.keys()
-    assert autoscuole.independence == {"source-linked"}
+    assert concia.independence == {"source-linked"}
 
 
 def test_an_output_keeps_the_independence_of_its_own_evidence() -> None:
