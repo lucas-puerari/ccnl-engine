@@ -53,7 +53,7 @@
       },
       {
         "kind": "info",
-        "text": "HOURLY DIVISOR (Art. 27, PDF pp. 54-55): 165 for the week of 38 hours, 156 for 36, 147 for 34, 139 for 32, 104 for 24, 78 for 18, by Employment.full_time_weekly_hours; 99.67 and 90.91 for the 23 and 21 conventional hours of the teachers on annual hours (Art. 33 b). Level VI takes 78 and level VII 90.91 without a week stated; for the other levels the run takes 38 hours: state the week of the teachers of levels IV and V and of the educators. Their pay is the whole one of the level (Art. 19 proportions it to the week of Art. 33), so 24 or 18 hours are a full time, not a part time. Another week has no divisor and its hour is refused."
+        "text": "HOURLY DIVISOR (Art. 27, PDF pp. 54-55): 165 for the week of 38 hours, 156 for 36, 147 for 34, 139 for 32, 104 for 24, 78 for 18, by Employment.full_time_weekly_hours; 99.67 and 90.91 for the 23 and 21 conventional hours of the teachers on annual hours (Art. 33 b). Level VI takes 78 and level VII 90.91 without a week stated; for the other levels the run takes 38 hours, with a notice on levels II to V: state the week of the teachers of levels IV and V and of the educators. Their pay is the whole one of the level (Art. 19 proportions it to the week of Art. 33), so 24 or 18 hours are a full time, not a part time. Another week has no divisor and its hour is refused."
       },
       {
         "kind": "info",
@@ -5527,7 +5527,7 @@
     "effective_until": null,
     "source": "https://foe.it/files/2024/07/CCNL-ANINSEI_2024-2027cd.pdf",
     "verification_status": "unverified",
-    "source_hash": "6c8c5aaea7eac1a4087b626dcaccee91e1090fce6923da59ec4346845c017ee2",
+    "source_hash": "3eeb875be9b72f4205b96367d035e1d4eda7c80eeec7f7395ca7a69f921273bc",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -5764,7 +5764,11 @@
               "verification_status": "verified",
               "review_id": "2026-12-23-ai-scuole-private-laiche-aninsei-hourly-divisors"
             }
-          }
+          },
+          "usual_levels": [
+            "III",
+            "IV"
+          ]
         },
         {
           "weekly_hours": 34,
@@ -5794,7 +5798,10 @@
               "verification_status": "verified",
               "review_id": "2026-12-23-ai-scuole-private-laiche-aninsei-hourly-divisors"
             }
-          }
+          },
+          "usual_levels": [
+            "IV"
+          ]
         },
         {
           "weekly_hours": 32,
@@ -5824,7 +5831,10 @@
               "verification_status": "verified",
               "review_id": "2026-12-23-ai-scuole-private-laiche-aninsei-hourly-divisors"
             }
-          }
+          },
+          "usual_levels": [
+            "II"
+          ]
         },
         {
           "weekly_hours": 24,
@@ -5854,7 +5864,10 @@
               "verification_status": "verified",
               "review_id": "2026-12-23-ai-scuole-private-laiche-aninsei-hourly-divisors"
             }
-          }
+          },
+          "usual_levels": [
+            "V"
+          ]
         },
         {
           "weekly_hours": 18,
@@ -5884,7 +5897,10 @@
               "verification_status": "verified",
               "review_id": "2026-12-23-ai-scuole-private-laiche-aninsei-hourly-divisors"
             }
-          }
+          },
+          "usual_levels": [
+            "V"
+          ]
         },
         {
           "weekly_hours": 23,
@@ -5914,7 +5930,11 @@
               "verification_status": "verified",
               "review_id": "2026-12-23-ai-scuole-private-laiche-aninsei-hourly-divisors"
             }
-          }
+          },
+          "usual_levels": [
+            "IV",
+            "V"
+          ]
         },
         {
           "weekly_hours": 21,
@@ -6576,6 +6596,28 @@
         "findings": [
           "The weeks shorter than the one of the general divisor took that divisor with no warning: the hours of overtime, night and holiday work of those workers were underpaid.",
           "The contract runs from 1 September 2024 (art. 2), not from 1 January 2024 as the coverage note said."
+        ]
+      },
+      {
+        "id": "2026-12-23-ai-scuole-private-laiche-aninsei-usual-weeks",
+        "date": "2026-12-23",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Parte seconda, arts. 5 and 33 (PDF pp. 28-33 and 58-59): the levels whose staff has a week shorter than 38 hours.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.time_supplements",
+          "levels"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://foe.it/files/2024/07/CCNL-ANINSEI_2024-2027cd.pdf",
+            "sha256": "7ded0d5d6b5a3dc5763084517f7fb520e293b4f0a7d9b85be96648d537c35b65"
+          }
+        ],
+        "findings": [
+          "Added: the levels of each week, for the notice of a week not stated."
         ]
       }
     ]

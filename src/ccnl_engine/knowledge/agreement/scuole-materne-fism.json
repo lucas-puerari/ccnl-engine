@@ -62,7 +62,7 @@
     "notes": [
       {
         "kind": "info",
-        "text": "CCNL FISM signed 28/05/2025 (sede ASI). Validity 01/09/2023-31/08/2027. Economic accord for 2026-2027 signed 07/07/2026."
+        "text": "CCNL FISM signed 28/05/2025 (sede ASI). Validity 01/01/2024-31/12/2027, normative part included (art. 2, PDF p. 2). Economic accord for 2026-2027 signed 07/07/2026."
       },
       {
         "kind": "info",
@@ -74,7 +74,7 @@
       },
       {
         "kind": "info",
-        "text": "HOURLY DIVISOR (Art. 51, PDF p. 38): 160 for the week of 37 hours, 152 for 35, 139 for 32, by Employment.full_time_weekly_hours; not stated, the run takes 37 hours. Art. 56 sets 32 hours for the teachers of the scuola dell'infanzia and 35 for the educators and the teachers of other subjects: state the week for them. Their pay is the whole one of the level, so 32 or 35 hours are a full time, not a part time. Another week has no divisor and its hour is refused."
+        "text": "HOURLY DIVISOR (Art. 51, PDF p. 38): 160 for the week of 37 hours, 152 for 35, 139 for 32, by Employment.full_time_weekly_hours; not stated, the run takes 37 hours, with a notice on levels V and VI. Art. 56 sets 32 hours for the teachers of the scuola dell'infanzia and 35 for the educators and the teachers of other subjects: state the week for them. Their pay is the whole one of the level, so 32 or 35 hours are a full time, not a part time. Another week has no divisor and its hour is refused."
       },
       {
         "kind": "info",
@@ -440,6 +440,28 @@
         "findings": [
           "The weeks shorter than the one of the general divisor took that divisor with no warning: the hours of overtime, night and holiday work of those workers were underpaid.",
           "The overtime was at 35%, 40%, 50% and 60% from an unverified source. Art. 61 d) sets 25% on a weekday, 40% at night, 75% on a holiday and 100% on a holiday at night: weekdays were overpaid, holidays underpaid."
+        ]
+      },
+      {
+        "id": "2026-12-23-ai-scuole-materne-fism-usual-weeks",
+        "date": "2026-12-23",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Arts. 2, 34 and 56 (PDF pp. 2, 28-29 and 39): the start of the contract and the levels whose staff has a week shorter than 37 hours.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.time_supplements"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://fism.net/wp-content/uploads/2026/06/28-05-25-ccnl-24-27-definitivo-con-firme.pdf",
+            "sha256": "07c84a5b92ff81e1d119ff08836972e8b1e382c7cce804e3eeb79234ec6b5a36"
+          }
+        ],
+        "findings": [
+          "The contract runs from 1 January 2024 (art. 2), normative part included, not from 1 September 2023 as the coverage note said.",
+          "Added: the levels of each week, for the notice of a week not stated."
         ]
       }
     ]
@@ -3365,7 +3387,7 @@
     "effective_until": null,
     "source": "https://fism.net/wp-content/uploads/2026/06/28-05-25-ccnl-24-27-definitivo-con-firme.pdf",
     "verification_status": "verified",
-    "source_hash": "cbfff7b01ace8c652bd9d6fa55d43da104e9da444c263d2ca769edf217c44f6f",
+    "source_hash": "805eae09d51ac7b67a50b002d43f9bfa1377dd20ab8b86381be220776d99e8cc",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -3606,7 +3628,11 @@
               "verification_status": "verified",
               "review_id": "2026-12-23-ai-scuole-materne-fism-hourly-divisors"
             }
-          }
+          },
+          "usual_levels": [
+            "V",
+            "VI"
+          ]
         },
         {
           "weekly_hours": 32,
@@ -3636,7 +3662,10 @@
               "verification_status": "verified",
               "review_id": "2026-12-23-ai-scuole-materne-fism-hourly-divisors"
             }
-          }
+          },
+          "usual_levels": [
+            "VI"
+          ]
         }
       ],
       "supplement_bands": [

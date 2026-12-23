@@ -33,7 +33,10 @@ class WeekDivisor(BaseModel):
     istituti contrattuali si applica il principio della proporzionalità
     diretta").  ``role_rate`` adds a maggiorazione of the hours past the CCNL
     week for the holders of a role (Laterizi art. 68: 5% for "mansioni
-    collegate col ciclo produttivo").
+    collegate col ciclo produttivo").  ``usual_levels`` names the levels with
+    staff ordinarily on this week (FISM art. 56: the teachers of level VI, 32
+    hours): a run of theirs that prices an hour without a stated week has a
+    notice; it does not restrict the divisor.
     """
 
     model_config = ConfigDict(extra="forbid", frozen=True)
@@ -45,6 +48,7 @@ class WeekDivisor(BaseModel):
     pay_share: Decimal | None = Field(default=None, gt=Decimal(1), le=Decimal(2))
     direct_proportion: bool = False
     role_rate: LongWeekRate | None = None
+    usual_levels: tuple[str, ...] = ()
 
     @model_validator(mode="after")
     def _share_stated(self) -> Self:

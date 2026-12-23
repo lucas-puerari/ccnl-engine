@@ -56,6 +56,7 @@ from ccnl_engine.employment.fixed_term.probation.rules import probation_length_i
 from ccnl_engine.employment.inputs import Apprentice
 from ccnl_engine.employment.lodging.rules import lodging_issues
 from ccnl_engine.event.facade import AbsenceEvent
+from ccnl_engine.working_time.week.validators import unstated_week_issue
 
 if TYPE_CHECKING:
     from ccnl_engine.period.context.services import RunContext
@@ -252,6 +253,7 @@ def fact_issues(ctx: RunContext) -> tuple[CalculationIssue | None, ...]:
         level_start_issue(ctx),
         level_service_issue(ctx),
         full_time_issue(ctx),
+        unstated_week_issue(ctx),
         no_pay_issue(ctx),
         roles_issue(ctx),
         *presence_issues(ctx),

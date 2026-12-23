@@ -1921,7 +1921,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/scuole-materne-fism",
       "ruleset_version": "2026.2",
-      "source_hash": "cbfff7b01ace8c652bd9d6fa55d43da104e9da444c263d2ca769edf217c44f6f",
+      "source_hash": "805eae09d51ac7b67a50b002d43f9bfa1377dd20ab8b86381be220776d99e8cc",
       "source_type": "contracting_party",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/scuole-materne-fism.json.gz"
@@ -1955,7 +1955,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/scuole-private-laiche-aninsei",
       "ruleset_version": "2026.2",
-      "source_hash": "6c8c5aaea7eac1a4087b626dcaccee91e1090fce6923da59ec4346845c017ee2",
+      "source_hash": "3eeb875be9b72f4205b96367d035e1d4eda7c80eeec7f7395ca7a69f921273bc",
       "source_type": "contracting_party",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/scuole-private-laiche-aninsei.json.gz"
