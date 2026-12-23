@@ -10,10 +10,12 @@ from datetime import date
 from decimal import Decimal
 
 import pytest
+from pydantic import ValidationError
 
 from ccnl_engine.agreement.validity.rules import TimeSeries, ValidityPeriod
 from ccnl_engine.catalog.loaders import load_ccnl
 from ccnl_engine.employment.category.models import WorkerCategory
+from ccnl_engine.seniority.definitions import PromotionRepricing
 from ccnl_engine.seniority.maturation import matured_amount
 from ccnl_engine.seniority.repricing.rules import promoted_seniority
 from ccnl_engine.seniority.rules import _seniority_amount
@@ -133,3 +135,45 @@ def test_promotion_keeps_the_matured_scatti_fixed() -> None:
         date(2026, 3, 1),
         worker_category=WorkerCategory.IMPIEGATO,
     ) == Decimal("255.28")
+
+
+_AUTOSCUOLE = load_ccnl("autoscuole-unasca").parameters.seniority_increments
+
+
+@pytest.mark.parametrize(
+    ("level", "origin", "then", "now", "amount"),
+    [
+        # 2 x 14.98, nothing since: the biennium of month 48 is already there.
+        ("4", "3", 50, 71, "29.96"),
+        # The third at month 72, of level 4: 29.96 + 16.01.
+        ("4", "3", 50, 72, "45.97"),
+        # 29.96 + 3 x 16.01 = 77.99, then up to 5 x 16.01.
+        ("4", "3", 50, 120, "77.99"),
+        ("4", "3", 50, 144, "80.05"),
+        # Five of level 4, 80.05, are more than five of level 3, 74.90.
+        ("3", "4", 120, 168, "80.05"),
+    ],
+    ids=["none-since", "third", "fifth", "the-rest", "lower-level"],
+)
+def test_the_amount_kept_counts_in_fractions(
+    level: str, origin: str, then: int, now: int, amount: str
+) -> None:
+    """Autoscuole art. 17 c. 5: 14.98 at level 3, 16.01 at level 4."""
+    assert promoted_seniority(
+        _AUTOSCUOLE,
+        level,
+        origin,
+        then,
+        now,
+        date(2026, 3, 1),
+        worker_category=WorkerCategory.IMPIEGATO,
+    ) == Decimal(amount)
+
+
+def test_the_maximum_counts_increments_kept() -> None:
+    """Without the amounts kept there is nothing to count up to the maximum."""
+    rule = _AUTOSCUOLE.on_promotion
+    assert rule is not None
+    data = rule.model_dump() | {"kept_fixed": False}
+    with pytest.raises(ValidationError, match="kept_fixed keeps"):
+        PromotionRepricing.model_validate(data)

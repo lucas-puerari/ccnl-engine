@@ -41,6 +41,7 @@ from ccnl_engine.absence.insured.parental.holiday import (
     parental_holiday_units,
 )
 from ccnl_engine.absence.insured.parental.rules import ParentalDays
+from ccnl_engine.absence.insured.parental.top_up import ParentalTopUp
 from ccnl_engine.absence.insured.rules import MonthPay
 from ccnl_engine.absence.models import DailyDivisorMethod
 from ccnl_engine.catalog.loaders import load_ccnl
@@ -709,3 +710,25 @@ def test_a_ccnl_that_adds_nothing_is_not_a_gap() -> None:
 
     assert _reason_of(result) == "ccnl_treatment_applied"
     assert "insured_absence_ccnl_not_modelled" not in {i.code for i in result.issues}
+
+
+def test_a_rate_of_the_monthly_pay_leaves_the_ratei_out() -> None:
+    """40% of 3000 / 30 less 30% of 110: 7; INPS at 80% leaves nothing."""
+    rule = ParentalTopUp.model_validate({
+        "rate": "0.4",
+        "max_days": 30,
+        "of_monthly_pay": True,
+        "provenance": {"status": "missing"},
+    })
+    pay = MonthPay(
+        MonthlyPayChain(Decimal(3000), Decimal(0), ()),
+        DailyQuota(DailyDivisorMethod.BY_30, Decimal(30)),
+        2,
+        Decimal(0),
+    )
+    of_base = rule.model_copy(update={"of_monthly_pay": False})
+    assert (
+        rule.due(Decimal("0.3"), Decimal(110), pay),
+        rule.due(Decimal("0.8"), Decimal(110), pay),
+        of_base.due(Decimal("0.3"), Decimal(110), pay),
+    ) == (Decimal(7), Decimal(0), Decimal(11))

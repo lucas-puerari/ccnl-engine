@@ -89,11 +89,17 @@ def parental_holiday_extra(
     """
     if target is None:
         return Decimal(0)
-    top_up_rate = Decimal(0) if top_up is None else top_up.rate
     sixth_rate = (
         Decimal(0)
         if sixth is None or sixth.next_integration_rate is None
         else sixth.next_integration_rate
+    )
+    supplements = (
+        {}
+        if top_up is None
+        else {
+            day: top_up.due(rates[day] or Decimal(0), daily, pay) for day in topped_up
+        }
     )
     extra = Decimal(0)
     for day in holidays:
@@ -104,9 +110,7 @@ def parental_holiday_extra(
         ):
             continue
         insurer = (rates[day] or Decimal(0)) * daily
-        ordinary = Decimal(0)
-        if day in topped_up:
-            ordinary = max(top_up_rate * daily - insurer, Decimal(0))
+        ordinary = supplements.get(day, Decimal(0))
         if day in sixth_days:
             ordinary = max(ordinary, sixth_rate * daily - insurer, Decimal(0))
         quota = day_quota(pay) if day.weekday() == 6 else pay.deducted(day, day)[1]

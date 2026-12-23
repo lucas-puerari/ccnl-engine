@@ -18,7 +18,8 @@ from dataclasses import replace
 from datetime import date
 from decimal import Decimal
 from fractions import Fraction
-from typing import TYPE_CHECKING
+from types import SimpleNamespace
+from typing import TYPE_CHECKING, cast
 
 import pytest
 
@@ -53,6 +54,7 @@ from tests.mutation.ccnl_engine.absence.insured.permit.test_handlers import (
 )
 
 if TYPE_CHECKING:
+    from ccnl_engine.absence.insured.rules import MonthPay
     from ccnl_engine.period.results import PeriodResult
 
 _BORN = date(2025, 6, 1)
@@ -128,6 +130,7 @@ def test_half_day_remaining_under_collective_cap() -> None:
         Decimal(2400) / 30 + Decimal(2400) / 360,
         rule,
         Decimal("0.3"),
+        cast("MonthPay", SimpleNamespace(monthly=Decimal(2400))),
     ) == (Decimal("8.67"), Decimal("0.5"))
 
 
@@ -151,6 +154,7 @@ def test_standard_only_supplement_excludes_single_parent() -> None:
         Decimal(100),
         work_rules.insured_absence.parental,
         Decimal("0.3"),
+        cast("MonthPay", SimpleNamespace(monthly=Decimal(2400))),
     ) == (Decimal(0), Decimal(0))
 
 
