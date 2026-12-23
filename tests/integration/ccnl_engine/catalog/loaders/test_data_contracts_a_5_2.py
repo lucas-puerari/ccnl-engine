@@ -11,6 +11,15 @@ from decimal import Decimal
 from ccnl_engine.agreement.facade import TaxSector
 from ccnl_engine.catalog.loaders import load_ccnl
 
+_NIGHT_LEVELS = (
+    "BS_NOTTE",
+    "CS_NOTTE",
+    "DS_NOTTE",
+    "PRESENZA_NOTTE",
+    "CS_RIPOSI",
+    "DS_RIPOSI",
+)
+
 
 class TestLoadDirigenzaIstruzioneRicercaAran:
     """Tests for CCNL Area Dirigenza Istruzione e Ricerca 2022-2024 (S325)."""
@@ -271,11 +280,12 @@ class TestLoadLavoroDomesticoConvivente:
         assert ccnl.meta.ccnl_id == "lavoro-domestico-convivente"
         assert ccnl.meta.cnel_code == "H501"
 
-    def test_lavoro_domestico_convivente_has_8_levels(self) -> None:
-        """Eight levels: A, AS, B, BS, C, CS, D, DS."""
+    def test_lavoro_domestico_convivente_levels(self) -> None:
+        """Eight levels, the night care of Tabelle D and E, the relief of G."""
         ccnl = load_ccnl("lavoro-domestico-convivente")
-        assert len(ccnl.levels) == 8
+        assert len(ccnl.levels) == 14
         assert {lv.code for lv in ccnl.levels} == {
+            *_NIGHT_LEVELS,
             "A",
             "AS",
             "B",
@@ -299,9 +309,9 @@ class TestLoadLavoroDomesticoConvivente:
         assert lv.base_salary.value_at(date(2026, 1, 1)) == Decimal("1474.73")
 
     def test_lavoro_domestico_convivente_level_ordering(self) -> None:
-        """DS has highest order (8); A has lowest (1)."""
+        """DS has highest order (8) of its table; A has lowest (1)."""
         ccnl = load_ccnl("lavoro-domestico-convivente")
-        orders = {lv.code: lv.order for lv in ccnl.levels}
+        orders = {lv.code: lv.order for lv in ccnl.levels if lv.ladder is None}
         assert max(orders, key=lambda k: orders[k]) == "DS"
         assert min(orders, key=lambda k: orders[k]) == "A"
 
@@ -379,11 +389,12 @@ class TestLoadLavoroDomesticoNonConvivente:
         assert ccnl.meta.ccnl_id == "lavoro-domestico-non-convivente"
         assert ccnl.meta.cnel_code == "H501"
 
-    def test_lavoro_domestico_non_convivente_has_8_levels(self) -> None:
-        """Eight levels: A, AS, B, BS, C, CS, D, DS."""
+    def test_lavoro_domestico_non_convivente_levels(self) -> None:
+        """Eight levels, the night care of Tabelle D and E, the relief of G."""
         ccnl = load_ccnl("lavoro-domestico-non-convivente")
-        assert len(ccnl.levels) == 8
+        assert len(ccnl.levels) == 14
         assert {lv.code for lv in ccnl.levels} == {
+            *_NIGHT_LEVELS,
             "A",
             "AS",
             "B",
@@ -407,9 +418,9 @@ class TestLoadLavoroDomesticoNonConvivente:
         assert lv.base_salary.value_at(date(2026, 1, 1)) == Decimal("1728.13")
 
     def test_lavoro_domestico_non_convivente_level_ordering(self) -> None:
-        """DS has highest order (8); A has lowest (1)."""
+        """DS has highest order (8) of its table; A has lowest (1)."""
         ccnl = load_ccnl("lavoro-domestico-non-convivente")
-        orders = {lv.code: lv.order for lv in ccnl.levels}
+        orders = {lv.code: lv.order for lv in ccnl.levels if lv.ladder is None}
         assert max(orders, key=lambda k: orders[k]) == "DS"
         assert min(orders, key=lambda k: orders[k]) == "A"
 
@@ -447,6 +458,9 @@ class TestLoadLavoroDomesticoNonConvivente:
             "CS": {"MULTIPLE_NON_SELF_SUFFICIENT", "IND_CERTIFICAZIONE_UNI"},
             "DS": {"MULTIPLE_NON_SELF_SUFFICIENT"},
         }
+        for code in ("BS", "CS", "DS"):
+            expected[f"{code}_NOTTE"] = {"vitto_alloggio", *expected[code]}
+            expected[f"{code}_RIPOSI"] = expected[code]
         for lv in ccnl.levels:
             assert {a.code for a in lv.fixed_allowances} == expected.get(lv.code, set())
 

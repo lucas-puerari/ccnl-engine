@@ -13,7 +13,10 @@ from ccnl_engine.provenance.source.rule.models import RuleProvenance
 from ccnl_engine.working_time.supplement.models import HourlyBaseMethod
 from ccnl_engine.working_time.travel.agreed.models import AgreedDiaria
 from ccnl_engine.working_time.travel.band.models import TravelAllowanceBand
-from ccnl_engine.working_time.travel.relocation.models import RelocationDays
+from ccnl_engine.working_time.travel.relocation.models import (
+    RelocationDays,
+    RelocationShare,
+)
 from ccnl_engine.working_time.travel.share.models import TravelDailyShare
 
 __all__ = [
@@ -205,6 +208,7 @@ class CcnlTravelAllowance(BaseModel):
             ``None`` when the CCNL pays the worker's diaria alone.
         relocation_days: Days of diaria a transfer pays to some levels,
             whatever the event's ``days``; ``None`` for no such clause.
+        relocation_share: The diaria of a transfer as a share of the pay.
         provenance: Source and status of the amounts.
     """
 
@@ -251,6 +255,7 @@ class CcnlTravelAllowance(BaseModel):
     agreed_diaria: AgreedDiaria | None = None
     relocation_child_share: Decimal | None = Field(default=None, gt=0, le=Decimal(1))
     relocation_days: RelocationDays | None = None
+    relocation_share: RelocationShare | None = None
     provenance: RuleProvenance | None = None
 
     @model_validator(mode="after")
@@ -262,7 +267,8 @@ class CcnlTravelAllowance(BaseModel):
             self.expense_share is not None,
             self.meal_day is not None,
         )
-        if sum(kinds) != 1 and (any(kinds) or self.travel_hours_share is None):
+        alone = self.travel_hours_share or self.relocation_share
+        if sum(kinds) != 1 and (any(kinds) or alone is None):
             msg = "bands, quotas, meal days, a daily or expense share: exactly one"
             raise ValueError(msg)
         return self

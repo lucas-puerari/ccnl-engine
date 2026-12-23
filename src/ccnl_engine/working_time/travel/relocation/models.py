@@ -1,10 +1,32 @@
-"""The diaria of a transfer owed for a number of days, by the family."""
+"""The diaria of a transfer: its days, by the family, or its share of the pay."""
 
 from __future__ import annotations
 
+from decimal import Decimal
+
 from pydantic import BaseModel, ConfigDict, Field
 
-__all__ = ["RelocationDays"]
+__all__ = ["RelocationDays", "RelocationShare"]
+
+
+class RelocationShare(BaseModel):
+    """A transfer paid a share of the monthly pay of its first days.
+
+    Lavoro domestico art. 32 c. 2: "per i primi 15 giorni di assegnazione
+    alla nuova sede di lavoro, una diaria pari al 20% della retribuzione
+    globale di fatto afferente tale periodo".
+
+    Attributes:
+        rate: Share of the pay of each day.
+        divisor: Days of a month of pay.
+        max_days: First days of the transfer paid; state it in one event.
+    """
+
+    model_config = ConfigDict(extra="forbid", frozen=True)
+
+    rate: Decimal = Field(gt=0, le=1)
+    divisor: Decimal = Field(gt=0)
+    max_days: int = Field(ge=1)
 
 
 class RelocationDays(BaseModel):
