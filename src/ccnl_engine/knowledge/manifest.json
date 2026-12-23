@@ -133,7 +133,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/alimentari-pmi-unionalimentari",
       "ruleset_version": "2026.2",
-      "source_hash": "10b1c0baa943884e1d2a257a116bf17bab36204925992afd2d03a59bdcd70b96",
+      "source_hash": "0fb8ae53c948dee0b4d15d6fc98f63afd4bf8efdaf01a35579539f853383f483",
       "source_type": "contracting_party",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/alimentari-pmi-unionalimentari.json.gz"
@@ -218,7 +218,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/autoferrotranvieri-internavigatori",
       "ruleset_version": "2026.2",
-      "source_hash": "dc752ba30c56ef43ebb9f9bd54f20fab0e5765bbf71c0a0ad5314d67a8a3819c",
+      "source_hash": "c0c65458776c497d7f956fdde4a0522aa10a9c5ac9bce48e07a10a459e263c1c",
       "source_type": "contracting_party",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/autoferrotranvieri-internavigatori.json.gz"
@@ -235,7 +235,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/autorimesse-ic35",
       "ruleset_version": "2026.2",
-      "source_hash": "19c41a90b983192b900012f72699fa4817cd2980be026fce19877d606b354be3",
+      "source_hash": "8094c6eadefe1f32066f8d6ca44598698f8fc3dca1eb6983c149e2634ead74e0",
       "source_type": "contracting_party",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/autorimesse-ic35.json.gz"
@@ -252,7 +252,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/autoscuole-unasca",
       "ruleset_version": "2026.13",
-      "source_hash": "465e3e36628dae82142799dc769a18d6d90bc9df3ba081ea4d978eb209aa829b",
+      "source_hash": "87d9d6ab3469cb7ce8b7277eae8b6fcf263bca1788e2154c5bcd54d82c4595d2",
       "source_type": "contracting_party",
       "owner": "maintainer",
       "wheel_resource": "agreement/autoscuole-unasca.json.gz"
@@ -456,7 +456,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/chimica-farmaceutica-federchimica",
       "ruleset_version": "2026.2",
-      "source_hash": "d2d186196fa1bc15aa6ecedd7d143bf18e5c760dc17ed6b249fca1dfd7e5c156",
+      "source_hash": "29375330570a0639ef28e32da44d5f547d855f8578d35d51ed3115982546c7e9",
       "source_type": "contracting_party",
       "owner": "maintainer",
       "wheel_resource": "agreement/chimica-farmaceutica-federchimica.json.gz"
@@ -575,7 +575,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/contoterzismo-caiagromec",
       "ruleset_version": "2026.2",
-      "source_hash": "b3879d23b12b5aa487364b229928b3caf67ea8454c54ab9a771fb402a2a14532",
+      "source_hash": "39585f062b8a54590b3ad53e4c7d1e8e612ecfca0395b14c6916c897cf4c7645",
       "source_type": "commercial_secondary",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/contoterzismo-caiagromec.json.gz"
@@ -1394,7 +1394,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/logistica-trasporto-confetra-viaggiante",
       "ruleset_version": "2026.2",
-      "source_hash": "e2386ea12fe1f3cc4748cd4b50f9f2335274f4506d70a4fa96641ee91d5bb8b4",
+      "source_hash": "430cbe86576e8f17c807253825c50449d982a64b1d20676d8b9669b29565eca2",
       "source_type": "contracting_party",
       "owner": "maintainer",
       "wheel_resource": "agreement/logistica-trasporto-confetra-viaggiante.json.gz"
@@ -1411,7 +1411,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/logistica-trasporto-confetra",
       "ruleset_version": "2026.2",
-      "source_hash": "f4095f8c27ad9d20581a0b011783e545326c5e217282c9447d5f32f684b84953",
+      "source_hash": "486922a789904c18c665423a3454e94643fa232b6d8eb170c204b80d1bec4d08",
       "source_type": "contracting_party",
       "owner": "maintainer",
       "wheel_resource": "agreement/logistica-trasporto-confetra.json.gz"
@@ -1428,7 +1428,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/marittimi-industria-armatoriale",
       "ruleset_version": "2026.2",
-      "source_hash": "c04289f453d9276b90078694cfad4bb25c54513a83a9a04abb756e30535bff1c",
+      "source_hash": "6dfa97eb94809aaa7b1d213152575fbdd9796f085d15234deff8297b3d0737e2",
       "source_type": "contracting_party",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/marittimi-industria-armatoriale.json.gz"
@@ -1734,7 +1734,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/portieri-fabbricati-confedilizia",
       "ruleset_version": "2026.2",
-      "source_hash": "3b593ef9340822c78fa651fad746e9bc1e764b3fe5318a89dacf84b88996a4a6",
+      "source_hash": "7eab8a0a4a759bfd7abfab70a29366b7d60da2b3ea1ba4f36937e0998d2c3f70",
       "source_type": "contracting_party",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/portieri-fabbricati-confedilizia.json.gz"
@@ -2142,7 +2142,7 @@
       "valid_to": "2027-12-31",
       "ruleset_id": "ccnl/trasporto-aereo-assaeroporti",
       "ruleset_version": "2026.2",
-      "source_hash": "6525a0b10df599e58c2bff39b51b5570cd9379bc17b559e3eb57213b1f66d003",
+      "source_hash": "3a0733ca69ebabc4f46857450dbb593a2f549b47f36f643b2a1b34425d1661a6",
       "source_type": "contracting_party",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/trasporto-aereo-assaeroporti.json.gz"
@@ -4021,7 +4021,7 @@
       "valid_to": null,
       "ruleset_id": null,
       "ruleset_version": null,
-      "source_hash": "336604e4f1d0fd63849f27a5bc1eb6d813824e816476107c976da1202bdbec51",
+      "source_hash": "517ca91f8c2fea8e650c6ec569e278fc7eb376a080d00d8ad5894663d259c72b",
       "source_type": null,
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "census/logistica-trasporto-confetra-viaggiante.json.gz",
@@ -4421,7 +4421,7 @@
       "valid_to": null,
       "ruleset_id": null,
       "ruleset_version": null,
-      "source_hash": "5707e2dbd42c3cbb9f612d804b4284682d52f63dc2904a380fcf1205ce90095d",
+      "source_hash": "d14f6c097004f79c26d8a767379b81067f2065c36f3394e93e4592410a9e421a",
       "source_type": null,
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "census/portieri-fabbricati-confedilizia.json.gz",
