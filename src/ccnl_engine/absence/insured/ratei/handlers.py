@@ -26,6 +26,7 @@ if TYPE_CHECKING:
     from ccnl_engine.absence.insured.inputs import WorkInjuryEvent
     from ccnl_engine.absence.insured.models import InjuryRates, InjuryRules
     from ccnl_engine.absence.insured.rules import InsuredPay
+    from ccnl_engine.absence.insured.services import InsuredTerms
     from ccnl_engine.event.handlers import EventEffect, _EventHandlerCtx
 
 __all__ = ["with_injury_ratei"]
@@ -80,7 +81,7 @@ def with_injury_ratei(
     effect: EventEffect,
     event: WorkInjuryEvent,
     span: tuple[date, date],
-    rates: InjuryRates,
+    terms: InsuredTerms,
     rules: InjuryRules | None,
     pay: InsuredPay,
     ctx: _EventHandlerCtx,
@@ -100,7 +101,7 @@ def with_injury_ratei(
     if event.inail_ferie_pay is None:
         effect.issues.append(_unknown("inail_ferie_pay", "the ferie", "taken"))
     ratei, ferie = (
-        _indemnity(event, daily or _ZERO, span, rates, rules)
+        _indemnity(event, daily or _ZERO, span, terms.rates.injury, rules)
         for daily in (event.inail_extra_months_pay, event.inail_ferie_pay)
     )
     if advanced:

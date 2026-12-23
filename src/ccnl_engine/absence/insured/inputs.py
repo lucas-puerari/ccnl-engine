@@ -71,9 +71,7 @@ class MaternityVariablePay:
         if self.kind not in _VARIABLE_KINDS:
             msg = "unknown maternity variable pay kind"
             raise InvalidInputError(
-                msg,
-                field="MaternityVariablePay.kind",
-                feature=_MATERNITY,
+                msg, field="MaternityVariablePay.kind", feature=_MATERNITY
             )
         require_decimal(
             self.monthly_amount,
@@ -129,22 +127,15 @@ class MaternityLeaveEvent:
             feature=_MATERNITY,
             optional=True,
         )
+        field = "MaternityLeaveEvent.variable_pay"
         if not isinstance(self.variable_pay, tuple) or any(
             not isinstance(item, MaternityVariablePay) for item in self.variable_pay
         ):
             msg = "variable_pay must be a tuple of MaternityVariablePay"
-            raise InvalidInputError(
-                msg,
-                field="MaternityLeaveEvent.variable_pay",
-                feature=_MATERNITY,
-            )
+            raise InvalidInputError(msg, field=field, feature=_MATERNITY)
         if len({item.kind for item in self.variable_pay}) != len(self.variable_pay):
             msg = "variable_pay kinds must be unique"
-            raise InvalidInputError(
-                msg,
-                field="MaternityLeaveEvent.variable_pay",
-                feature=_MATERNITY,
-            )
+            raise InvalidInputError(msg, field=field, feature=_MATERNITY)
         if self.ended_on < self.started_on:
             msg = "MaternityLeaveEvent.ended_on must not precede started_on"
             raise InvalidInputError(

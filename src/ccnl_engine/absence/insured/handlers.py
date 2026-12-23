@@ -294,8 +294,7 @@ def _handle_work_injury(event: WorkInjuryEvent, ctx: _EventHandlerCtx) -> EventE
     ]
     effect.issues = [] if rules is not None else [_not_modelled(INJURY)]
     effect.issues.extend(section_issues(rules, terms, span))
-    rates = terms.rates.injury
-    with_injury_ratei(effect, event, span, rates, rules, pay, ctx, advanced=advanced)
+    with_injury_ratei(effect, event, span, terms, rules, pay, ctx, advanced=advanced)
     days = span_days(span[0], span[1], event.injury_on, 0)
     post_absence(effect, terms.absence, "injury", days, None, ctx)
     return effect
