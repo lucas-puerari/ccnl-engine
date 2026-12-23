@@ -52,6 +52,8 @@ from ccnl_engine.working_time.supplement.models import SupplementWork
 from ccnl_engine.working_time.supplement.turn import shift_pay
 
 if TYPE_CHECKING:
+    from datetime import date
+
     from ccnl_engine.working_time.hourly.policies import HourlyBase, HourlyTerms
     from ccnl_engine.working_time.supplement.daily import DailyQuota
     from ccnl_engine.working_time.supplement.models import SupplementBand
@@ -144,6 +146,10 @@ class SupplementPay:
         return bool(self.apart) and not unresolved
 
 
+def _day_rate(band: SupplementBand, rate: Decimal, day: date) -> Decimal:
+    return Decimal(0) if f"{day:%m-%d}" in band.no_premium_days else rate
+
+
 def resolve_supplement(event: SupplementEvent, terms: HourlyTerms) -> SupplementPay:
     """Return the CCNL supplement of an event without ``supplement_amount``.
 
@@ -164,7 +170,7 @@ def resolve_supplement(event: SupplementEvent, terms: HourlyTerms) -> Supplement
     found = band_for(terms, work, day, getattr(event, "service", None))
     if isinstance(found, str | Unstated):
         reject_underived(field, feature, day, found)
-    band, rate = found
+    band, rate = found[0], _day_rate(*found, day)
     if band.excludes_periodic_shift and isinstance(event, HolidayWorkEvent):
         if event.in_periodic_shift is None:
             reject_underived(

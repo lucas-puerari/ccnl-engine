@@ -29,7 +29,12 @@ from ccnl_engine.errors import InvalidInputError, MissingRuleError
 from ccnl_engine.event.handlers import EventEffect, _EventHandlerCtx
 from ccnl_engine.pay_item.rounding.policies import money
 from ccnl_engine.personal_withholding.fine.inputs import FEATURE
-from ccnl_engine.personal_withholding.fine.rules import cap_amount, cap_name, ccnl_cap
+from ccnl_engine.personal_withholding.fine.rules import (
+    cap_amount,
+    cap_name,
+    ccnl_cap,
+    past_the_bands,
+)
 
 if TYPE_CHECKING:
     from ccnl_engine.personal_withholding.fine.inputs import DisciplinaryFineEvent
@@ -102,7 +107,16 @@ def _limit(event: DisciplinaryFineEvent, ctx: _EventHandlerCtx) -> _Limit:
         {"cap_hours": CAP_HOURS, "cap": amount},
     )
     clause = ccnl_cap(event, ctx.hourly)
-    return legal if clause is None else _with_ccnl_cap(event, ctx, base, legal, clause)
+    if clause is not None:
+        return _with_ccnl_cap(event, ctx, base, legal, clause)
+    if not past_the_bands(event, ctx.hourly):
+        return legal
+    issue = _notice(
+        "disciplinary_fine_absence_uncapped",
+        f"the CCNL caps no fine for an unjustified absence of {event.absence_days} "
+        f"days: the fine is checked against four hours of base pay only ({_SOURCE})",
+    )
+    return replace(legal, issues=(issue,))
 
 
 def _with_ccnl_cap(
@@ -155,13 +169,15 @@ def _with_ccnl_cap(
     absence = cap_amount(clause.absence_rule, event, ctx.hourly, base)
     if absence is None or event.amount <= absence:
         return limit
+    unstated = event.unjustified_absence is None
+    fact = "unjustified_absence" if unstated else "absence_days"
+    asked = f"whether the fine of {event.amount} is one" if unstated else "its days"
     issue = _notice(
         "disciplinary_fine_reason_unstated",
         "the CCNL caps the fine for an unjustified absence at "
         f"{cap_name(clause.absence_rule)}, {absence}, and the event does not say "
-        f"whether the fine of {event.amount} is one: state "
-        "DisciplinaryFineEvent.unjustified_absence",
-        "unjustified_absence",
+        f"{asked}: state DisciplinaryFineEvent.{fact}",
+        fact,
     )
     return replace(limit, issues=(*limit.issues, issue))
 

@@ -24,7 +24,9 @@ from the engine:
   c. 1 TUIR);
 - 1 November 2026 falls on a Sunday, and 4 November is celebrated on the
   first Sunday of November: two further quotas of the monthly pay over 26
-  with November (Art. 154, Art. 210).
+  with November (Art. 154, Art. 210); 4 October 2026, a holiday from 2026
+  (L. 151/2025; CCNL 2026 art. 157), falls on a Sunday too: one quota of the
+  level 4 pay with October, 1,783.75 / 26 = 68.61.
 """
 
 from __future__ import annotations
@@ -68,10 +70,16 @@ def _share(chain: tuple[Decimal, ...], units: int, of: int) -> tuple[Decimal, ..
 #: The two Sunday quotas of November 2026 at level 4 (Art. 154 and 210).
 _NOVEMBER_QUOTAS = _money(sum(_LEVEL_4_NOVEMBER, Decimal(0)) / 26 * 2)
 
+#: The Sunday quota of 4 October 2026 at level 4 (CCNL 2026 art. 157, art. 214).
+_OCTOBER_QUOTA = _money(sum(_LEVEL_4, Decimal(0)) / 26)
+_QUOTAS = {
+    (10, RunKind.REGULAR): _OCTOBER_QUOTA,
+    (11, RunKind.REGULAR): _NOVEMBER_QUOTAS,
+}
+
 
 def _gross(month: int, kind: RunKind, result: PeriodResult) -> Decimal:
-    quotas = _NOVEMBER_QUOTAS if (month, kind) == (11, RunKind.REGULAR) else 0
-    return sum(_components(result), Decimal(0)) + quotas
+    return sum(_components(result), Decimal(0)) + _QUOTAS.get((month, kind), 0)
 
 
 def _tfr(gross: Decimal) -> Decimal:
@@ -169,6 +177,13 @@ def test_november_pays_the_two_sunday_quotas(runs: Runs) -> None:
     november = runs[11, RunKind.REGULAR]
     assert Decimal("139.90") == _NOVEMBER_QUOTAS
     assert november.period_gross == _gross(11, RunKind.REGULAR, november)
+
+
+def test_october_pays_the_quota_of_the_fourth(runs: Runs) -> None:
+    """4 October 2026 is a Sunday: 1,783.75 / 26."""
+    october = runs[10, RunKind.REGULAR]
+    assert Decimal("68.61") == _OCTOBER_QUOTA
+    assert october.period_gross == _gross(10, RunKind.REGULAR, october)
 
 
 def test_the_tfr_of_the_year_is_the_sum_of_its_runs(runs: Runs) -> None:

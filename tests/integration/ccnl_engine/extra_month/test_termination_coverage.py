@@ -38,14 +38,17 @@ def _may(state: PeriodState) -> tuple[int, Decimal]:
 
 
 def test_a_chained_history_needs_no_absence_restated() -> None:
-    """January to April closed in order: no window is left unknown."""
+    """January to April closed in order: no window is left unknown.
+
+    May, served 21 days, counts whole for the ferie and the permits (art. 208).
+    """
     state = PeriodState.zero()
     for month in range(1, 5):
         state = _ENGINE.calculate_period(
             replace(period(_EMPLOYMENT, month), opening_state=state)
         ).closing_state
 
-    assert _may(state) == (0, Decimal("3429.19"))
+    assert _may(state) == (0, Decimal("3606.16"))
 
 
 def test_an_import_without_windows_asks_once() -> None:

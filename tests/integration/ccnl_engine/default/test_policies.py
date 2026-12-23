@@ -132,6 +132,17 @@ _NOT_EXERCISED: dict[str, str] = {
         "registry pair states; tests/mutation/ccnl_engine/personal_withholding/"
         "test_services.py exercises the missing-fact issue and the stated amounts"
     ),
+    "PersonalWithholding.whole_at_end": (
+        "read only for an advance of the employer left at the end of the "
+        "employment, which no registry pair states; tests/mutation/ccnl_engine/"
+        "personal_withholding/advance/test_rules.py exercises the three values"
+    ),
+    "AbsenceEvent.reason": (
+        "read only for a rest-day holiday under a CCNL that pays none in a "
+        "disciplinary suspension, which no registry pair states; tests/mutation/"
+        "ccnl_engine/compensation/sunday_holiday/suspension/test_rules.py "
+        "exercises the notice and the stated reasons"
+    ),
     "HolidayWorkEvent.in_periodic_shift": (
         "read only by the ANCE bands that exclude shift workers (operai "
         "art. 19 Sunday rest, impiegati art. 54 night-holiday); the registry's "
@@ -271,6 +282,12 @@ _NOT_EXERCISED: dict[str, str] = {
         "tests/mutation/ccnl_engine/fund/health/test_opt_in.py shows its "
         "missing_fact"
     ),
+    "Employment.funds_joined_before": (
+        "read only for a fee owed at the first enrolment in a fund, by a worker "
+        "hired in the month of the run, which no registry pair states; "
+        "tests/mutation/ccnl_engine/fund/health/test_enrolment_rules.py shows "
+        "the notice and the stated values"
+    ),
     "Dependent.birth_date": (
         "a child without it raises InvalidInputError, and no other dependant "
         "reads it: no result to compare"
@@ -316,6 +333,9 @@ _NAMES_NOT_SHOWN: dict[str, str] = {
     "DisciplinaryFineEvent.unjustified_absence": (
         "honoured by the non-blocking disciplinary_fine_reason_unstated notice, "
         "not a blocker; test_fine_cap shows the notice"
+    ),
+    "DisciplinaryFineEvent.absence_days": (
+        "honoured by the same notice, not a blocker; test_turismo_fine_text shows it"
     ),
     "PeriodFacts.agreed_diaria_average": (
         "honoured by the non-blocking agreed_diaria_average_unknown notice, not "
