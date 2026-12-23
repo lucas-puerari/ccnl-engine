@@ -21,10 +21,12 @@ if TYPE_CHECKING:
 
     from ccnl_engine.agreement.validity.rules import TimeSeries
     from ccnl_engine.compensation.equalisation.models import EqualisationElement
+    from ccnl_engine.compensation.models import CCNLParameters
     from ccnl_engine.leave.models import LeaveRules
     from ccnl_engine.seniority.models import SeniorityIncrements
 
 __all__ = [
+    "proportional_changes",
     "proportional_element",
     "proportional_increments",
     "proportional_permits",
@@ -132,3 +134,25 @@ def proportional_element(
             **{k: money(v * share) for k, v in amounts.items() if v is not None},
         }
     )
+
+
+def proportional_changes(params: CCNLParameters, share: Decimal) -> dict[str, object]:
+    """Return the parameters a longer week changes in direct proportion.
+
+    Returns:
+        The increments and the yearly elements, by field name; no legacy
+        element for a CCNL without one.
+    """
+    changes: dict[str, object] = {
+        "seniority_increments": proportional_increments(
+            params.seniority_increments, share
+        ),
+        "equalisation_elements": tuple(
+            proportional_element(e, share) for e in params.equalisation_elements
+        ),
+    }
+    if params.equalisation_element is not None:
+        changes["equalisation_element"] = proportional_element(
+            params.equalisation_element, share
+        )
+    return changes
