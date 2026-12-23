@@ -1,29 +1,30 @@
 """The notice the clauses of lavoro domestico shift, clause by clause.
 
-Arts. 12 c. 4 and 40 cc. 1-3 of the CCNL of 28 October 2025; D.Lgs. 151/2001
-arts. 55 and 62.
+Arts. 12 c. 4 and 40 cc. 1-3 of the CCNL of 28 October 2025.
 """
 
 from __future__ import annotations
 
 from datetime import date
+from decimal import Decimal
 from typing import TYPE_CHECKING
 
 import pytest
 
 from ccnl_engine.catalog.loaders import load_ccnl
+from ccnl_engine.decision.models import CalculationStatus, IssueCause
 from ccnl_engine.events import NoticeIndemnityEvent
 from ccnl_engine.inputs import LodgingHeating, ServiceLodging, TerminationCause
 from ccnl_engine.termination.notice.band.models import NoticeBand
 from ccnl_engine.termination.notice.protection.rules import (
     PROBATION,
-    PROTECTED_RESIGNATION,
     after_maternity,
     housed_notice,
     in_probation,
     nil_reason,
     probation_period,
     probation_role_unknown,
+    protected_reading,
 )
 from tests.mutation.ccnl_engine.termination.notice.test_worker import _terms
 
@@ -110,27 +111,6 @@ def test_the_three_days_run_from_the_day_after_the_act() -> None:
 
 
 @pytest.mark.parametrize(
-    ("changes", "cause", "reason"),
-    [
-        ({}, _R, PROTECTED_RESIGNATION),
-        ({"just_cause": None}, _R, PROTECTED_RESIGNATION),
-        ({"just_cause": True}, _R, None),
-        ({}, _D, None),
-        ({"protected_parent": False}, _R, None),
-        ({"rules": None}, _R, None),
-        ({"rules": _rules("poste-italiane-k700")}, _R, None),
-    ],
-)
-def test_a_protected_resignation_is_nil_for_domestic_work_alone(
-    changes: dict[str, object], cause: TerminationCause, reason: str | None
-) -> None:
-    """D.Lgs. 151/2001 art. 62 does not list art. 55 for domestic workers."""
-    terms = _domestic(**{"protected_parent": True, **changes})
-
-    assert nil_reason(_ACT, terms, cause) == reason
-
-
-@pytest.mark.parametrize(
     ("ended", "doubled"),
     [
         (None, False),
@@ -180,3 +160,41 @@ def test_the_housed_bands_are_checked_like_the_others() -> None:
 
     with pytest.raises(ValueError, match="notice"):
         type(rules).model_validate(data)
+
+
+@pytest.mark.parametrize(
+    "changes",
+    [
+        {"just_cause": True},
+        {"protected_parent": False},
+        {"ended_by": _D},
+        {"rules": _rules("poste-italiane-k700")},
+    ],
+)
+def test_another_indemnity_has_no_reading_to_name(changes: dict[str, object]) -> None:
+    """A just cause, another worker, a dismissal and another CCNL name none."""
+    stated = {"ended_by": _R, "protected_parent": True, "just_cause": None, **changes}
+
+    assert protected_reading(_domestic(**stated), Decimal(1)) == []
+
+
+@pytest.mark.parametrize("just_cause", [None, False])
+def test_a_protected_resignation_names_both_amounts(just_cause: bool | None) -> None:
+    """Art. 25 c. 1: "con le limitazioni ivi indicate", so 754.89 or nothing."""
+    terms = _domestic(ended_by=_R, protected_parent=True, just_cause=just_cause)
+    (issue,) = protected_reading(terms, Decimal("754.89"))
+
+    assert (issue.code, issue.capability) == (
+        "notice_protected_resignation_reading",
+        "termination_notice",
+    )
+    assert issue.message == (
+        "754.89 is paid as the notice indemnity of a resignation in the protected "
+        "period of a parent (D.Lgs. 151/2001 art. 55 c. 1): the CCNL applies the "
+        "law on maternity 'con le limitazioni ivi indicate', and art. 62 of the "
+        "decree does not name art. 55 for domestic work; by that reading 0.00 is "
+        "owed"
+    )
+    assert issue.status is CalculationStatus.PROVISIONAL
+    assert issue.cause is IssueCause.RULE
+    assert not issue.blocks

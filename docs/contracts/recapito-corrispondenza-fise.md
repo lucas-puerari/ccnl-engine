@@ -50,7 +50,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Last renewal** | 2023-11-14 |
-| **Last review** | 2026-11-16 |
+| **Last review** | 2026-12-23 |
 | **Latest salary tranche** | 2026-06-01 |
 
 ## Review history
@@ -63,6 +63,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-11-16 | claude-opus-5-5 (ai) | Number of monthly pays: the article on the additional months located in the cited file by sha256. | corrected | Sourced: 14 monthly pays. |
 | 2026-11-16 | claude-opus-5-5 (ai) | Hourly base, night, holiday and shift supplements, travel allowance: quotes located in the cited files by sha256, values read against the quotes. | corrected | Applied: hourly_base, bands[0:night], bands[1:night_shift], bands[2:holiday], bands[3:holiday_compensatory_rest], bands[4:sunday], bands[5:rest_day].<br>Left out: travel: kind expenses_only applied by hand. |
 | 2026-11-16 | claude-opus-5-5 (ai) | Arts. 40 and 41 of the CCNL 2010-2012 (PDF p. 41), read in the cited file by sha256; the renewals of 2015 and 2023 do not amend them. | corrected | Sourced: parameters.accrual_rule, with the quattordicesima apart. |
+| 2026-12-23 | claude-opus-5-6 (ai) | Art. 46 c. 11, Infortunio, points 1 and 2 (PDF p. 45, page image), on the pay of a work injury. | corrected | The file had no injury rule: the run paid the waiting days at the 60% of the law and no top-up.<br>Art. 46 gives impiegati and operai the whole pay from the first day to the recovery, out of the probation; the advance is due to the operai who ask for it. |
 
 ## Salary table
 

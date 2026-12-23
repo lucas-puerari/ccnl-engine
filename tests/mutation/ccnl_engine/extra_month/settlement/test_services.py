@@ -161,9 +161,14 @@ def test_the_settlement_adds_to_the_bases_and_issues_of_the_run() -> None:
         fringe_inps=_D(0),
         fringe_irpef=_D(0),
         substitute_base=_D(0),
+        renewal_taxed=_D(40),
     )
     settled = ExtraMonthSettlement(
-        inps_base=_D(1), tfr_base=_D(2), irpef_base=_D(3), issues=(issue,)
+        inps_base=_D(1),
+        tfr_base=_D(2),
+        irpef_base=_D(3),
+        issues=(issue,),
+        renewal_taxed=_D(4),
     )
 
     added = settled.added_to(totals)
@@ -174,6 +179,7 @@ def test_the_settlement_adds_to_the_bases_and_issues_of_the_run() -> None:
         _D(33),
     )
     assert added.issues == (issue,)
+    assert added.renewal_taxed == _D(44)
 
 
 @pytest.mark.parametrize("kind", list(ExtraMonthKind))
