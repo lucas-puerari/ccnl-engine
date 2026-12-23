@@ -77,6 +77,10 @@ class PermitRules(BaseModel):
             apprentice in the first and in the second half of the
             apprenticeship, in place of :attr:`ramp` (Commercio art. 53: 50%
             from half the length, 100% from its end); ``None`` when none.
+        first_level_hours: Hours a year of a first-level apprentice
+            (D.Lgs. 81/2015 art. 43), whole and in place of every other figure
+            (Metalmeccanica Federmeccanica, first-level annex art. 7: "40 ore
+            a titolo di PAR"); ``None`` when the text names none.
         day_hours: Hours that make one day when the text pays the hours left
             by the day (Studi Art. 98: the retribuzione normale giornaliera
             of each of the four festività of 8 hours): at the end of the
@@ -119,6 +123,7 @@ class PermitRules(BaseModel):
     ramp: NewHireRamp | None = None
     entry_ramp: tuple[RampStep, ...] = ()
     apprentice_shares: tuple[_Share, _Share] | None = None
+    first_level_hours: Decimal | None = Field(default=None, gt=_ZERO)
     day_hours: Decimal | None = Field(default=None, gt=_ZERO)
     week_absorption: tuple[WeekAbsorption, ...] = ()
     extra_hours: tuple[PermitExtraHours, ...] = ()

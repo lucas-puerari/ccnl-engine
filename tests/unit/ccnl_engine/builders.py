@@ -396,7 +396,8 @@ def year_plan(
     :func:`~tests.knowledge.ccnl_engine.seniority.builders.new_hire`
     of ``year``, the category of a
     Metalmeccanico Federmeccanica level, which fixes none, to impiegato (the
-    industria INPS employer rate depends on it), the TFR fund to
+    industria INPS employer rate depends on it) and its roles to none, the
+    TFR fund to
     :func:`~tests.knowledge.ccnl_engine.severance.builders.no_tfr_fund` of
     ``year`` and the TFR stays in
     the company (``tfr_treasury_fund=False``), not enrolled in a pension
@@ -409,6 +410,7 @@ def year_plan(
     employment.setdefault("contract_type", Permanent())
     if ccnl_id == "metalmeccanico-federmeccanica":
         employment.setdefault("category", WorkerCategory.IMPIEGATO)
+        employment.setdefault("roles", frozenset())
     employment.setdefault("seniority", new_hire(year))
     employment.setdefault("tfr_fund", no_tfr_fund(year))
     employment.setdefault("tfr_treasury_fund", False)
