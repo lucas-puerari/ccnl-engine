@@ -50,7 +50,9 @@ def _request(
         SimpleNamespace(
             employment_period=None if hired is None else EmploymentPeriod(hired, None),
             seniority=seniority,
-            employer=SimpleNamespace(subsector=subsector),
+            employer=SimpleNamespace(
+                subsector=subsector, legacy_section_applicable=None
+            ),
             work_province=province,
             level_code=level_code,
             roles=roles,

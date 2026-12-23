@@ -50,7 +50,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Last renewal** | 2024-07-23 |
-| **Last review** | 2026-12-22 |
+| **Last review** | 2026-12-23 |
 | **Latest salary tranche** | 2027-12-01 |
 
 ## Review history
@@ -74,6 +74,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-12-11 | claude-opus-5-5 (ai) | Maternity (art. 43 c. IX, p. 119) and workplace injury (art. 50 c. V, pp. 127-128). | confirmed | Both clauses read with pdftotext on the signed edition; the variable pay the maternity clause includes is left out of the integration base. |
 | 2026-12-11 | claude-opus-5-5 (ai) | Variable pay in maternity integration, Art. 43 c. IX, p. 119. | confirmed | Unit productivity is included in normally earned variable pay; activity-dependent and group or individual target pay is excluded. Reviewed in the same process, not independently. |
 | 2026-12-22 | claude-opus-5-6 (ai) | Art. 83 (PDF p. 151) and art. 78 (pp. 147-148): the pay of the indemnity in lieu of notice and its place in the TFR, against arts. 2118 and 2121 c.c. (Normattiva). | corrected | The provenance said that the ratei of the extra months are set only where the text states them, while the run always pays them. The clause does not name the extra months: the ratei rest on the civil code. The amount does not change.<br>tfr_base was unset, as if the text were silent: the CCNL lists the TFR pay without the indemnity. It stays out of the base. |
+| 2026-12-23 | gpt-6-sol (ai) | Blind reading by a separate model of the text named in the sources alone: on which pay the notice not given is owed by the employer and by the worker, and whether the indemnity is in the TFR. The model was asked what the clauses say and leave open, without the reading of this file; its quotes were then looked up in the text. | flagged | Not confirmed by the text, nor denied: the clause does not say whether the ratei of the extra months enter. The run counts them by art. 2121 c.c., which the model was not given. Art. 63 A (PDF p. 140) lists the 13th and the 14th in the fixed pay, the monthly base of art. 65 (p. 141) leaves them out.<br>Confirmed: the TFR list of art. 78 does not name the indemnity. |
 
 ## Salary table
 

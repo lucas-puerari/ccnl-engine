@@ -459,11 +459,13 @@
         "section": "Art. 21 c. 3"
       },
       "discriminant": "violence_accrual",
-      "rule": "missing: src/ccnl_engine/knowledge/agreement/lavoro-domestico-non-convivente.json",
-      "calculation": "leave (not computed)",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Art. 21: INPS pays the indemnity directly, but the engine posts it as advanced by the employer: add a direct payment by INPS, then test the accruals of c. 3"
+      "rule": "src/ccnl_engine/knowledge/agreement/lavoro-domestico-non-convivente.json#work_rules.insured_absence.inps_pays_directly",
+      "calculation": "gender_violence_leave",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_domestic_leaves_text.py::test_the_gender_violence_leave_is_paid_by_inps[lavoro-domestico-non-convivente-86.09-95.65]"
+      ],
+      "remediation": "Recheck the linked tests against art. 21 cc. 3-4 when the text changes"
     },
     {
       "id": "maternity_compulsory_accrual",
@@ -474,11 +476,13 @@
         "section": "Art. 25 c. 2"
       },
       "discriminant": "compulsory_accrual",
-      "rule": "missing: src/ccnl_engine/knowledge/agreement/lavoro-domestico-non-convivente.json",
-      "calculation": "maternity (not computed)",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "INPS pays domestic workers directly (D.L. 663/1979 art. 1 c. 6), but the engine posts the indemnity as advanced by the employer: add a direct payment by INPS, then test the ratei of tredicesima and ferie of art. 25 c. 2"
+      "rule": "src/ccnl_engine/knowledge/agreement/lavoro-domestico-non-convivente.json#work_rules.insured_absence.inps_pays_directly",
+      "calculation": "maternity",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_domestic_leaves_text.py::test_a_month_of_maternity_is_paid_by_inps[lavoro-domestico-non-convivente-1291.33-95.65]"
+      ],
+      "remediation": "Recheck the linked tests against art. 25 c. 2 (INPS pays directly, D.L. 663/1979 art. 1 c. 6) when the text changes. The part of the tredicesima INPS pays (art. 39 c. 3) is in thirteenth_month_all, still open"
     },
     {
       "id": "meal_benefit_six_hour_continuous",
@@ -606,11 +610,13 @@
         "section": "Art. 25 c. 7"
       },
       "discriminant": "unpaid_four_months",
-      "rule": "missing: src/ccnl_engine/knowledge/agreement/lavoro-domestico-non-convivente.json",
-      "calculation": "parental_leave (not computed)",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement four-month unpaid leave, no direct or indirect accrual; collect test."
+      "rule": "src/ccnl_engine/knowledge/agreement/lavoro-domestico-non-convivente.json#work_rules.insured_absence.parental_unpaid",
+      "calculation": "parental_leave",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_domestic_leaves_text.py::test_the_four_months_after_the_maternity_are_unpaid[lavoro-domestico-non-convivente-1291.33-860.89-31.88]"
+      ],
+      "remediation": "Recheck the linked tests against art. 25 c. 7 when the text changes. The caller states the days: the limit of four months and the continuity with the maternity leave are not checked"
     },
     {
       "id": "paternity_leave_ten_days",
@@ -621,11 +627,13 @@
         "section": "Art. 25 c. 3"
       },
       "discriminant": "ten_days",
-      "rule": "missing: src/ccnl_engine/knowledge/agreement/lavoro-domestico-non-convivente.json",
-      "calculation": "paternity_leave (not computed)",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "INPS pays domestic workers directly (D.Lgs. 151/2001 art. 29 c. 1, art. 22 c. 2; D.L. 663/1979 art. 1 c. 6), but the engine posts the indemnity as advanced by the employer: add a direct payment by INPS, then test the ten days of art. 25 c. 3"
+      "rule": "src/ccnl_engine/knowledge/agreement/lavoro-domestico-non-convivente.json#work_rules.insured_absence.inps_pays_directly",
+      "calculation": "paternity_leave",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_domestic_leaves_text.py::test_the_ten_days_of_the_father_are_paid_by_inps[lavoro-domestico-non-convivente-430.44-95.65]"
+      ],
+      "remediation": "Recheck the linked tests against art. 25 c. 3 (INPS pays directly, D.L. 663/1979 art. 1 c. 6) when the text changes"
     },
     {
       "id": "pension_fund_proposed",
@@ -847,11 +855,14 @@
         "section": "Art. 40 c. 3"
       },
       "discriminant": "independent_lodging",
-      "rule": "missing: src/ccnl_engine/knowledge/agreement/lavoro-domestico-non-convivente.json",
-      "calculation": "termination_notice (not computed)",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement 30/60-day notice where family occupies independent employer-provided dwelling; collect test."
+      "rule": "src/ccnl_engine/knowledge/agreement/lavoro-domestico-non-convivente.json#work_rules.notice",
+      "calculation": "termination_notice",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/termination/test_domestic_protected_notice_text.py::test_a_worker_housed_apart_has_thirty_or_sixty_days[lavoro-domestico-non-convivente-2025-03-11-1398.94]",
+        "tests/knowledge/ccnl_engine/termination/test_domestic_protected_notice_text.py::test_a_worker_housed_apart_has_thirty_or_sixty_days[lavoro-domestico-non-convivente-2025-01-01-2797.88]"
+      ],
+      "remediation": "Recheck the linked tests against art. 40 c. 3 when the text changes"
     },
     {
       "id": "termination_notice_post_maternity_double",
@@ -862,11 +873,14 @@
         "section": "Art. 40 c. 2"
       },
       "discriminant": "post_maternity_double",
-      "rule": "missing: src/ccnl_engine/knowledge/agreement/lavoro-domestico-non-convivente.json",
-      "calculation": "termination_notice (not computed)",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement doubled employer dismissal notice within 30 days after maternity; collect test."
+      "rule": "src/ccnl_engine/knowledge/agreement/lavoro-domestico-non-convivente.json#work_rules.notice",
+      "calculation": "termination_notice",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/termination/test_domestic_protected_notice_text.py::test_a_dismissal_soon_after_the_maternity_doubles_the_notice[lavoro-domestico-non-convivente-2026-02-08-1398.94]",
+        "tests/knowledge/ccnl_engine/termination/test_domestic_protected_notice_text.py::test_a_dismissal_soon_after_the_maternity_doubles_the_notice[lavoro-domestico-non-convivente-2026-02-07-699.47]"
+      ],
+      "remediation": "Recheck the linked tests against art. 40 c. 2 when the text changes"
     },
     {
       "id": "termination_notice_probation_interregional",
@@ -877,11 +891,13 @@
         "section": "Art. 12 c. 4"
       },
       "discriminant": "probation_interregional",
-      "rule": "missing: src/ccnl_engine/knowledge/agreement/lavoro-domestico-non-convivente.json",
-      "calculation": "termination_notice (not computed)",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement 3-day notice for newly arrived interregional worker during trial absent just cause; collect test."
+      "rule": "src/ccnl_engine/knowledge/agreement/lavoro-domestico-non-convivente.json#work_rules.notice",
+      "calculation": "termination_notice",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/termination/test_domestic_protected_notice_text.py::test_a_worker_from_another_region_has_three_days_on_probation[lavoro-domestico-non-convivente-139.89]"
+      ],
+      "remediation": "Recheck the linked tests against art. 12 c. 4 when the text changes"
     },
     {
       "id": "termination_notice_resignation_post_birth",
@@ -892,11 +908,13 @@
         "section": "Art. 25 c. 5"
       },
       "discriminant": "resignation_post_birth",
-      "rule": "missing: src/ccnl_engine/knowledge/agreement/lavoro-domestico-non-convivente.json",
-      "calculation": "termination_notice (not computed)",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Art. 25 c. 5 frees the worker from the notice, but termination case PROTECTED_MATERNITY also makes the household pay the indemnity of art. 55 D.Lgs. 151/2001, which art. 62 of the decree does not extend to domestic work: add a case that owes nothing on either side"
+      "rule": "src/ccnl_engine/knowledge/agreement/lavoro-domestico-non-convivente.json#work_rules.notice",
+      "calculation": "termination_notice",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/termination/test_domestic_protected_notice_text.py::test_a_protected_resignation_owes_no_notice[lavoro-domestico-non-convivente]"
+      ],
+      "remediation": "Recheck the linked tests against art. 25 c. 5 and D.Lgs. 151/2001 art. 62 when the text changes"
     },
     {
       "id": "termination_notice_transfer_refusal",
@@ -978,7 +996,7 @@
       "calculation": "thirteenth_month",
       "state": "unverified",
       "scenarios": [],
-      "remediation": "Check gross in-kind pay, monthly accrual and protected absences; collect test."
+      "remediation": "Art. 39 c. 3: in a maternity leave or an injury the household pays the tredicesima only for the part INPS or INAIL does not pay. The run accrues the ratei whole, an upper bound, since it does not know that part: find an official source of its amount, then take it off. The rest of the clause is tested"
     },
     {
       "id": "travel_reimbursement_transfer",
@@ -1039,11 +1057,18 @@
         "section": "Art. 29 cc. 1-2"
       },
       "discriminant": "comporto_regular",
-      "rule": "src/ccnl_engine/knowledge/agreement/lavoro-domestico-non-convivente.json#work_rules.absence_rules",
+      "rule": "src/ccnl_engine/knowledge/agreement/lavoro-domestico-non-convivente.json#work_rules.insured_absence.injury.extra_month_bands",
       "calculation": "workplace_injury",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Check 10/45/180 day job preservation, rolling 365-day window; collect test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_domestic_leaves_text.py::test_the_tredicesima_of_an_injury_stops_with_the_post[lavoro-domestico-non-convivente-5-2026-03-05-2]",
+        "tests/knowledge/ccnl_engine/absence/test_domestic_leaves_text.py::test_the_tredicesima_of_an_injury_stops_with_the_post[lavoro-domestico-non-convivente-5-2026-03-06-3]",
+        "tests/knowledge/ccnl_engine/absence/test_domestic_leaves_text.py::test_the_tredicesima_of_an_injury_stops_with_the_post[lavoro-domestico-non-convivente-6-2026-03-01-3]",
+        "tests/knowledge/ccnl_engine/absence/test_domestic_leaves_text.py::test_the_tredicesima_of_an_injury_stops_with_the_post[lavoro-domestico-non-convivente-6-2026-01-01-1]",
+        "tests/knowledge/ccnl_engine/absence/test_domestic_leaves_text.py::test_the_tredicesima_of_an_injury_stops_with_the_post[lavoro-domestico-non-convivente-23-2026-01-02-2]",
+        "tests/knowledge/ccnl_engine/absence/test_domestic_leaves_text.py::test_the_tredicesima_of_an_injury_stops_with_the_post[lavoro-domestico-non-convivente-24-2026-01-01-3]"
+      ],
+      "remediation": "Recheck the linked tests against arts. 29 cc. 1-2 and 39 c. 3 when the text changes: the 10, 45 and 180 days end the tredicesima; the dismissal after them is an act of the household"
     },
     {
       "id": "workplace_injury_first_three_days",

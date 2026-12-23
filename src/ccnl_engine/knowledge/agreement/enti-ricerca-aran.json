@@ -3885,7 +3885,7 @@
     "effective_until": null,
     "source": "https://www.aranagenzia.it/wp-content/uploads/2026/07/2026_07_01_CCNL_C_IR_2025-2027.pdf",
     "verification_status": "unverified",
-    "source_hash": "1ba7b7fb001a5205e228bc761d438fb2f053f5e0266e09f3ce2ac069f3944bc9",
+    "source_hash": "afef29641ba633d6bd8cd37cb159dce6f8c37cd086f86a1b045d6d57f0443664",
     "published_at": "2026-09-07",
     "source_type": "official_primary"
   },
@@ -4342,6 +4342,29 @@
         ],
         "findings": [
           "The provenance said that the ratei of the extra months are set only where the text states them, while the run always pays them. The clause does not name the 13th: the rateo rests on the civil code. The amount does not change."
+        ]
+      },
+      {
+        "id": "2026-12-23-gpt-enti-ricerca-aran-notice-pay",
+        "date": "2026-12-23",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "scope": "Blind reading by a separate model of the text named in the sources alone: on which pay the notice not given is owed by the employer and by the worker, and whether the indemnity is in the TFR. The model was asked what the clauses say and leave open, without the reading of this file; its quotes were then looked up in the text.",
+        "independence": "separate_model",
+        "checked": [
+          "work_rules.notice.tfr_base",
+          "work_rules.notice.provenance"
+        ],
+        "outcome": "flagged",
+        "sources": [
+          {
+            "url": "https://www.aranagenzia.it/wp-content/uploads/2024/09/Ricerca_Raccolta-sistematica_Gennaio-2017_s1.pdf",
+            "sha256": "371e335f0501d71fa7854ff3f404cc375ecf4e44ca322f8c004be68217d6a60a"
+          }
+        ],
+        "findings": [
+          "Not confirmed by the text, nor denied: the clause does not say whether the ratei of the extra months enter. The run counts them by art. 2121 c.c., which the model was not given.",
+          "Silent on the indemnity in the TFR base: out of it, as the file has it by default."
         ]
       }
     ]

@@ -95,7 +95,9 @@ def _handle_paternity_leave(
         ctx,
     )
     effect.decisions = [
-        _decision(PATERNITY, terms, span, pay, modelled=True, advanced=True)
+        _decision(
+            PATERNITY, terms, span, pay, modelled=True, advanced=not terms.inps_direct
+        )
     ]
     effect.issues = list(base.issues)
     effect.limitations = base.limitations

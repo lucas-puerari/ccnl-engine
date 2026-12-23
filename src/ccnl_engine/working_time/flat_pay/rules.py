@@ -1,15 +1,19 @@
-"""The hourly divisor of a regime that pays its minimum whatever the hours."""
+"""A regime that pays its minimum whatever the hours: divisor and shared job."""
 
 from __future__ import annotations
 
 from decimal import ROUND_HALF_UP, Context, Decimal
 from typing import TYPE_CHECKING
 
+from ccnl_engine.employment.sharing.inputs import SharedWeeklyHours
+from ccnl_engine.errors import InvalidInputError
+
 if TYPE_CHECKING:
     from ccnl_engine.agreement.facade import CCNL
+    from ccnl_engine.compensation.element.types import MonthlyPayChain
     from ccnl_engine.employment.fact.inputs import WeeklyHours
 
-__all__ = ["flat_pay_divisor"]
+__all__ = ["flat_pay_divisor", "job_shared"]
 
 #: Weeks of a month: a weekly schedule times 52 / 12 is its monthly hours.
 _WEEKS_PER_MONTH = Context(prec=28).divide(Decimal(52), Decimal(12))
@@ -68,3 +72,35 @@ def flat_pay_divisor(
     divisor = params.hourly_divisor.model_copy(update={"periods": periods})
     update = {"parameters": params.model_copy(update={"hourly_divisor": divisor})}
     return ccnl.model_copy(update=update)
+
+
+def job_shared(
+    chain: MonthlyPayChain, ccnl: CCNL, weekly_hours: WeeklyHours | None
+) -> MonthlyPayChain:
+    """Return ``chain`` with the share of a worker who shares the job.
+
+    The minimum such a regime pays whatever the hours is that of the whole
+    job: each of its two workers takes the share of the hours they work, on
+    every component, board and lodging included ("il trattamento economico e
+    normativo di ciascuno dei due lavoratori è riproporzionato", CCNL lavoro
+    domestico art. 8 c. 4).
+
+    Returns:
+        ``chain`` unchanged outside such a regime or for a job of one worker.
+
+    Raises:
+        InvalidInputError: When the hours of the job exceed the ceiling of
+            the regime.
+    """
+    ceiling = ccnl.parameters.flat_pay_max_weekly_hours
+    if ceiling is None or not isinstance(weekly_hours, SharedWeeklyHours):
+        return chain
+    if weekly_hours.job_hours > ceiling:
+        msg = (
+            f"CCNL {ccnl.meta.ccnl_id} pays its minimum up to {ceiling} weekly "
+            f"hours; the shared job has {weekly_hours.job_hours}"
+        )
+        raise InvalidInputError(
+            msg, field="SharedWeeklyHours.job_hours", feature="employment_facts"
+        )
+    return chain.scaled(weekly_hours.value / weekly_hours.job_hours)

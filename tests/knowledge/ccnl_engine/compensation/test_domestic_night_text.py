@@ -21,6 +21,7 @@ from ccnl_engine import (
     PeriodFacts,
     PeriodInput,
 )
+from ccnl_engine.catalog.loaders import load_ccnl
 from ccnl_engine.errors import InvalidInputError, MissingRuleError
 from ccnl_engine.events import NightShiftEvent, TravelAllowanceEvent
 from ccnl_engine.inputs import (
@@ -32,6 +33,7 @@ from ccnl_engine.inputs import (
     WeeklyHours,
     WorkPattern,
 )
+from ccnl_engine.types import present
 
 if TYPE_CHECKING:
     from ccnl_engine import PeriodResult
@@ -246,6 +248,25 @@ def test_a_trasferta_needs_its_amount_outside_tabella_a(ccnl_id: str) -> None:
         daily_amount=Decimal(20),
     )
     assert _paid(_month(ccnl_id, "BS", stated), "travel_allowance_item") == Decimal(20)
+
+
+@pytest.mark.parametrize("ccnl_id", [_LIVE_IN, _HOURLY])
+@pytest.mark.parametrize(
+    "level",
+    ["BS_NOTTE", "CS_NOTTE", "DS_NOTTE", "PRESENZA_NOTTE", "CS_RIPOSI", "DS_RIPOSI"],
+)
+def test_the_night_levels_have_the_notice_of_the_others(
+    ccnl_id: str, level: str
+) -> None:
+    """Art. 40 cc. 1 and 3 name no level: every band holds those of the night.
+
+    A worker housed apart has 30 days, or 60 past a year of service.
+    """
+    rules = present(present(load_ccnl(ccnl_id).work_rules).notice)
+
+    assert all(level in band.levels for band in (*rules.bands, *rules.housed_bands))
+    housed = {band.days for band in rules.housed_bands if level in band.levels}
+    assert housed == {30, 60}
 
 
 def _week(*hours: int) -> WorkPattern:

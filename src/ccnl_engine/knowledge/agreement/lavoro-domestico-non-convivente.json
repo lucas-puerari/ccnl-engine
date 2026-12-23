@@ -193,7 +193,7 @@
       },
       {
         "kind": "info",
-        "text": "TERMINATION NOTICE: art. 40 c. 1 by weekly hours (25 and more, or fewer) and service. Not modelled: the doubled terms of a dismissal before the 31st day after the maternity leave (c. 2), the 30/60 days of a worker housed with the family in a dwelling of the employer (c. 3), and the resignation without notice in the protected period (art. 25 c. 5). The service counts a fraction of a month of 15 days or more as a whole month and drops a shorter one (chiarimento a verbale 4): 60 months and 10 days is 5 years, 60 months and 20 days is beyond.",
+        "text": "TERMINATION NOTICE: art. 40 c. 1 by weekly hours (25 and more, or fewer) and service. The terms of c. 1 double for a dismissal before the 31st day after the maternity leave (c. 2, NoticeIndemnityEvent.maternity_leave_ended_on). A worker housed with the family in an independent dwelling of the employer (Employment.service_lodging) has 30 days up to one year and 60 beyond (c. 3). A worker first hired from another region (role first_hire_other_region) has 3 days within the probation (art. 12 c. 4). A resignation in the protected period owes no notice either way (art. 25 c. 5). The service counts a fraction of a month of 15 days or more as a whole month and drops a shorter one (chiarimento a verbale 4): 60 months and 10 days is 5 years, 60 months and 20 days is beyond.",
         "capability": "termination_notice"
       },
       {
@@ -203,6 +203,14 @@
       {
         "kind": "info",
         "text": "WEEKLY REST (Art. 13): ordinary Sunday work with as many unpaid hours of rest the next day is a HolidayWorkEvent of kind sunday, 60% (c. 4); Sunday or holiday overtime is an OvertimeEvent of kind holiday, the hour plus 60% (Art. 15 c. 3)."
+      },
+      {
+        "kind": "info",
+        "text": "LEAVES PAID BY INPS: maternity, paternity (ten working days) and gender-violence leave are paid to the worker by INPS (D.L. 663/1979 art. 1 c. 6; Art. 21 c. 4): the payslip deducts the days and advances nothing, while the tredicesima, the ferie and the TFR accrue. The leave of up to four months after them (Art. 25 c. 7) is a ParentalLeaveEvent without pay or accrual."
+      },
+      {
+        "kind": "info",
+        "text": "TREDICESIMA IN MATERNITY AND INJURY (Art. 39 c. 3): it is due 'per la parte non liquidata dagli enti preposti'. The part in the INPS and INAIL indemnities is not known to the family, so the engine pays the tredicesima whole: an upper bound of what is owed."
       },
       {
         "kind": "info",
@@ -1648,10 +1656,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-6",
-                "extraction_timestamp": "2026-12-23T02:13:47Z",
+                "extraction_timestamp": "2026-12-23T02:55:16Z",
                 "effective_from": "2026-01-01",
                 "verified_by": "claude-opus-5-6",
-                "verified_at": "2026-12-23T02:13:47Z",
+                "verified_at": "2026-12-23T02:55:16Z",
                 "verification_status": "verified",
                 "review_id": "2026-12-23-ai-domestic-night-tables"
               }
@@ -1693,10 +1701,10 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
-              "extraction_timestamp": "2026-12-23T02:13:47Z",
+              "extraction_timestamp": "2026-12-23T02:55:16Z",
               "effective_from": "2026-01-01",
               "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-23T02:13:47Z",
+              "verified_at": "2026-12-23T02:55:16Z",
               "verification_status": "verified",
               "review_id": "2026-12-23-ai-domestic-night-tables"
             }
@@ -1900,10 +1908,10 @@
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-6",
-          "extraction_timestamp": "2026-12-23T02:13:47Z",
+          "extraction_timestamp": "2026-12-23T02:55:16Z",
           "effective_from": "2026-01-01",
           "verified_by": "claude-opus-5-6",
-          "verified_at": "2026-12-23T02:13:47Z",
+          "verified_at": "2026-12-23T02:55:16Z",
           "verification_status": "verified",
           "review_id": "2026-12-23-ai-domestic-night-tables"
         }
@@ -1938,10 +1946,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-6",
-                "extraction_timestamp": "2026-12-23T02:13:47Z",
+                "extraction_timestamp": "2026-12-23T02:55:16Z",
                 "effective_from": "2026-01-01",
                 "verified_by": "claude-opus-5-6",
-                "verified_at": "2026-12-23T02:13:47Z",
+                "verified_at": "2026-12-23T02:55:16Z",
                 "verification_status": "verified",
                 "review_id": "2026-12-23-ai-domestic-night-tables"
               }
@@ -1983,10 +1991,10 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
-              "extraction_timestamp": "2026-12-23T02:13:47Z",
+              "extraction_timestamp": "2026-12-23T02:55:16Z",
               "effective_from": "2026-01-01",
               "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-23T02:13:47Z",
+              "verified_at": "2026-12-23T02:55:16Z",
               "verification_status": "verified",
               "review_id": "2026-12-23-ai-domestic-night-tables"
             }
@@ -2190,10 +2198,10 @@
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-6",
-          "extraction_timestamp": "2026-12-23T02:13:47Z",
+          "extraction_timestamp": "2026-12-23T02:55:16Z",
           "effective_from": "2026-01-01",
           "verified_by": "claude-opus-5-6",
-          "verified_at": "2026-12-23T02:13:47Z",
+          "verified_at": "2026-12-23T02:55:16Z",
           "verification_status": "verified",
           "review_id": "2026-12-23-ai-domestic-night-tables"
         }
@@ -2228,10 +2236,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-6",
-                "extraction_timestamp": "2026-12-23T02:13:47Z",
+                "extraction_timestamp": "2026-12-23T02:55:16Z",
                 "effective_from": "2026-01-01",
                 "verified_by": "claude-opus-5-6",
-                "verified_at": "2026-12-23T02:13:47Z",
+                "verified_at": "2026-12-23T02:55:16Z",
                 "verification_status": "verified",
                 "review_id": "2026-12-23-ai-domestic-night-tables"
               }
@@ -2273,10 +2281,10 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
-              "extraction_timestamp": "2026-12-23T02:13:47Z",
+              "extraction_timestamp": "2026-12-23T02:55:16Z",
               "effective_from": "2026-01-01",
               "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-23T02:13:47Z",
+              "verified_at": "2026-12-23T02:55:16Z",
               "verification_status": "verified",
               "review_id": "2026-12-23-ai-domestic-night-tables"
             }
@@ -2410,10 +2418,10 @@
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-6",
-          "extraction_timestamp": "2026-12-23T02:13:47Z",
+          "extraction_timestamp": "2026-12-23T02:55:16Z",
           "effective_from": "2026-01-01",
           "verified_by": "claude-opus-5-6",
-          "verified_at": "2026-12-23T02:13:47Z",
+          "verified_at": "2026-12-23T02:55:16Z",
           "verification_status": "verified",
           "review_id": "2026-12-23-ai-domestic-night-tables"
         }
@@ -2448,10 +2456,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-6",
-                "extraction_timestamp": "2026-12-23T02:13:47Z",
+                "extraction_timestamp": "2026-12-23T02:55:16Z",
                 "effective_from": "2026-01-01",
                 "verified_by": "claude-opus-5-6",
-                "verified_at": "2026-12-23T02:13:47Z",
+                "verified_at": "2026-12-23T02:55:16Z",
                 "verification_status": "verified",
                 "review_id": "2026-12-23-ai-domestic-night-tables"
               }
@@ -2482,10 +2490,10 @@
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-6",
-          "extraction_timestamp": "2026-12-23T02:13:47Z",
+          "extraction_timestamp": "2026-12-23T02:55:16Z",
           "effective_from": "2026-01-01",
           "verified_by": "claude-opus-5-6",
-          "verified_at": "2026-12-23T02:13:47Z",
+          "verified_at": "2026-12-23T02:55:16Z",
           "verification_status": "verified",
           "review_id": "2026-12-23-ai-domestic-night-tables"
         }
@@ -2520,10 +2528,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-6",
-                "extraction_timestamp": "2026-12-23T02:13:47Z",
+                "extraction_timestamp": "2026-12-23T02:55:16Z",
                 "effective_from": "2026-01-01",
                 "verified_by": "claude-opus-5-6",
-                "verified_at": "2026-12-23T02:13:47Z",
+                "verified_at": "2026-12-23T02:55:16Z",
                 "verification_status": "verified",
                 "review_id": "2026-12-23-ai-domestic-night-tables"
               }
@@ -2728,10 +2736,10 @@
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-6",
-          "extraction_timestamp": "2026-12-23T02:13:47Z",
+          "extraction_timestamp": "2026-12-23T02:55:16Z",
           "effective_from": "2026-01-01",
           "verified_by": "claude-opus-5-6",
-          "verified_at": "2026-12-23T02:13:47Z",
+          "verified_at": "2026-12-23T02:55:16Z",
           "verification_status": "verified",
           "review_id": "2026-12-23-ai-domestic-night-tables"
         }
@@ -2766,10 +2774,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-6",
-                "extraction_timestamp": "2026-12-23T02:13:47Z",
+                "extraction_timestamp": "2026-12-23T02:55:16Z",
                 "effective_from": "2026-01-01",
                 "verified_by": "claude-opus-5-6",
-                "verified_at": "2026-12-23T02:13:47Z",
+                "verified_at": "2026-12-23T02:55:16Z",
                 "verification_status": "verified",
                 "review_id": "2026-12-23-ai-domestic-night-tables"
               }
@@ -2904,10 +2912,10 @@
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-6",
-          "extraction_timestamp": "2026-12-23T02:13:47Z",
+          "extraction_timestamp": "2026-12-23T02:55:16Z",
           "effective_from": "2026-01-01",
           "verified_by": "claude-opus-5-6",
-          "verified_at": "2026-12-23T02:13:47Z",
+          "verified_at": "2026-12-23T02:55:16Z",
           "verification_status": "verified",
           "review_id": "2026-12-23-ai-domestic-night-tables"
         }
@@ -2922,7 +2930,7 @@
     "effective_until": null,
     "source": "https://associazionedomina.it/wp-content/uploads/2026/02/TABELLA-minimi-retributivi-2026.pdf",
     "verification_status": "unverified",
-    "source_hash": "629755e4e424d2e4ebdf64e786d919edb2c5ffb891db0989deaa7001f99648ce",
+    "source_hash": "672fc9d67305a3efee7550819a2ae041b2fa380b77294decd5423cafdd162fec",
     "published_at": "2026-10-07",
     "source_type": "commercial_secondary"
   },
@@ -3802,19 +3810,74 @@
           "section": "Art. 40 - Risoluzione del rapporto di lavoro e preavviso",
           "quote": "per i rapporti non inferiori a 25 ore settimanali: – fino a 5 anni di anzianità presso lo stesso datore di lavoro: 15 giorni di calendario; – oltre i 5 anni di anzianità presso lo stesso datore di lavoro: 30 giorni di calendario. I suddetti termini saranno ridotti del 50% nel caso di dimissioni da parte del lavoratore. Per i rapporti inferiori alle 25 ore settimanali: – fino a 2 anni di anzianità presso lo stesso datore di lavoro: 8 giorni di calendario; – oltre i 2 anni di anzianità presso lo stesso datore di lavoro: 15 giorni di calendario."
         },
-        "transformation": "Art. 40 c. 1 by the contractual weekly hours (Employment.weekly_hours, already required for these CCNLs): from 25 hours, 15 calendar days up to 60 months of service and 30 beyond on a dismissal; the resignation halves them, 7.5 days rounded down to 7 (maintainer decision of 13 December 2026) and 15. Below 25 hours, 8 days up to 24 months and 15 beyond, for either cause: the halving follows the table of 25 hours and more and is read as limited to it. A day is a thirtieth of the month (chiarimento a verbale 2: 'giorni di calendario' are thirtieths). Art. 27 c. 10 and art. 29 c. 8: sickness, work injury and occupational disease suspend the notice (suspended_by). No start day is set: the day after the act. Art. 41 does not say whether the indemnity is in the TFR base. Chiarimento a verbale 4 (PDF p. 56): 'le frazioni di mese, quando raggiungono o superano i 15 giorni di calendario, si computano a mese intero', so the service counts a part month of 15 days or more as a whole month and drops a shorter one (part_month_from_days 15).",
-        "note": "Not modelled: the doubled terms of a dismissal before the 31st day after the maternity leave (c. 2), the 30/60 days of a worker housed with the family in a dwelling of the employer (c. 3), and the resignation without notice in the protected period (art. 24 c. 5). The fraction of a month of 15 days or more counted as a whole month (chiarimento a verbale 4) is not applied to the service: a service of 60 months and some days is beyond 5 years.",
+        "transformation": "Art. 40 c. 1 by the contractual weekly hours (Employment.weekly_hours, already required for these CCNLs): from 25 hours, 15 calendar days up to 60 months of service and 30 beyond on a dismissal; the resignation halves them, 7.5 days rounded down to 7 (maintainer decision of 13 December 2026) and 15. Below 25 hours, 8 days up to 24 months and 15 beyond, for either cause: the halving follows the table of 25 hours and more and is read as limited to it. A day is a thirtieth of the month (chiarimento a verbale 2: 'giorni di calendario' are thirtieths). Art. 27 c. 10 and art. 29 c. 8: sickness, work injury and occupational disease suspend the notice (suspended_by). No start day is set: the day after the act. Art. 41 does not say whether the indemnity is in the TFR base. Chiarimento a verbale 4 (PDF p. 56): 'le frazioni di mese, quando raggiungono o superano i 15 giorni di calendario, si computano a mese intero', so the service counts a part month of 15 days or more as a whole month and drops a shorter one (part_month_from_days 15). C. 2 (PDF p. 46): a dismissal received 'prima del trentunesimo giorno successivo al termine del congedo per maternità' (NoticeIndemnityEvent.maternity_leave_ended_on) has twice the terms of c. 1. C. 3: 'Per i portieri privati, custodi di villa ed altri dipendenti che usufruiscono con la famiglia di alloggio indipendente di proprietà del datore di lavoro' (Employment.service_lodging states the dwelling), 30 calendar days up to one year of service and 60 beyond, for either cause: the comma halves nothing for a resignation, a reading; c. 2 doubles the terms of c. 1 alone. Art. 12 c. 4 (PDF p. 23): a worker hired 'come prima provenienza da altra Regione, senza avere trasferito la propria residenza', the role first_hire_other_region, dismissed in the probation without just cause has 'un preavviso di 3 giorni o, in difetto, la retribuzione corrispondente'. Resignation in the protected period: no notice by the worker (art. 25 c. 5, PDF p. 36) and no indemnity by the family: art. 55 D.Lgs. 151/2001 gives the indemnities of a dismissal, and art. 62 c. 1 does not list it among the articles that apply to domestic work, an inference from the list; a resignation for just cause keeps the indemnity of art. 40 c. 6.",
         "extraction": {
           "method": "ai",
-          "model": "claude-opus-5-5",
-          "extraction_timestamp": "2026-12-16T14:10:00Z",
-          "verified_by": "claude-opus-5-5",
-          "verified_at": "2026-12-16T14:10:00Z",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-22T22:31:48Z",
+          "effective_from": "2025-11-01",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-22T22:31:48Z",
           "verification_status": "verified",
-          "review_id": "2026-12-16-ai-domestic-notice"
+          "review_id": "2026-12-22-ai-domestic-direct-benefits"
         }
       },
-      "part_month_from_days": 15
+      "part_month_from_days": 15,
+      "protected_resignation_indemnity": false,
+      "doubled_after_maternity_days": 30,
+      "probation_notice": {
+        "role": "first_hire_other_region",
+        "days": 3
+      },
+      "housed_bands": [
+        {
+          "levels": [
+            "A",
+            "AS",
+            "B",
+            "BS",
+            "C",
+            "CS",
+            "D",
+            "DS",
+            "BS_NOTTE",
+            "CS_NOTTE",
+            "DS_NOTTE",
+            "PRESENZA_NOTTE",
+            "CS_RIPOSI",
+            "DS_RIPOSI"
+          ],
+          "causes": [
+            "dismissal",
+            "resignation"
+          ],
+          "up_to_months": 12,
+          "days": 30
+        },
+        {
+          "levels": [
+            "A",
+            "AS",
+            "B",
+            "BS",
+            "C",
+            "CS",
+            "D",
+            "DS",
+            "BS_NOTTE",
+            "CS_NOTTE",
+            "DS_NOTTE",
+            "PRESENZA_NOTTE",
+            "CS_RIPOSI",
+            "DS_RIPOSI"
+          ],
+          "causes": [
+            "dismissal",
+            "resignation"
+          ],
+          "days": 60
+        }
+      ]
     },
     "insured_absence": {
       "injury": {
@@ -3835,7 +3898,7 @@
             "section": "Art. 29 cc. 4 and 6",
             "quote": "Il datore di lavoro deve corrispondere la retribuzione globale di fatto per i primi tre giorni di assenza per infortunio o malattia professionale."
           },
-          "transformation": "The three days after the injury day are paid in full, not at the 60% of art. 73 D.P.R. 1124/1965; the injury day is paid in full by that article. From the fourth day INAIL pays the worker (c. 4: 'Le prestazioni vengono erogate dall'INAIL'), the employer neither advances nor tops up the indemnity. The three days carry the cash pay; board and lodging are stated with BoardLodgingEvent (c. 7) for a live-in worker outside hospital and the employer's home.",
+          "transformation": "The three days after the injury day are paid in full, not at the 60% of art. 73 D.P.R. 1124/1965; the injury day is paid in full by that article. From the fourth day INAIL pays the worker (c. 4: 'Le prestazioni vengono erogate dall'INAIL'), the employer neither advances nor tops up the indemnity. The three days carry the cash pay; board and lodging are stated with BoardLodgingEvent (c. 7) for a live-in worker outside hospital and the employer's home. Tredicesima (art. 39 c. 3, PDF p. 45): 'matura anche durante le assenze per malattia, infortunio sul lavoro, malattia professionale e maternità, nei limiti del periodo di conservazione del posto e per la parte non liquidata dagli enti preposti'. The limit is the days of art. 29 c. 1 by seniority on the injury day (10, 45 or 180 calendar days, the bands from 0, 6 and 24 completed months), counted over the injuries of the 365 days from the event (c. 2). The part INAIL and INPS pay is on conventional pay the family does not know: the tredicesima is not reduced by it, an amount that can exceed what the family owes.",
           "extraction": {
             "method": "ai",
             "model": "claude-opus-5-6",
@@ -3846,6 +3909,73 @@
             "verification_status": "verified",
             "review_id": "2026-12-22-ai-domestic-rest-injury-leave"
           }
+        },
+        "extra_month_bands": [
+          {
+            "seniority_months_from": 0,
+            "days": 10
+          },
+          {
+            "seniority_months_from": 6,
+            "days": 45
+          },
+          {
+            "seniority_months_from": 24,
+            "days": 180
+          }
+        ]
+      },
+      "inps_pays_directly": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "dl-663-1979-art1",
+            "title": "D.L. 30 dicembre 1979 n. 663, art. 1 (convertito dalla L. 33/1980), Normattiva, testo vigente",
+            "kind": "legge",
+            "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legge:1979-12-30;663~art1",
+            "published_on": "1979-12-31",
+            "sha256": "f615902f64292ac6fe7b471018458b592228ba9d74e2cee1049ccf883666aba0"
+          },
+          "section": "Art. 1 c. 6",
+          "quote": "L'Istituto nazionale della previdenza sociale provvede direttamente al pagamento agli aventi diritto delle prestazioni di malattia e maternità [...] per gli addetti ai servizi domestici e familiari"
+        },
+        "transformation": "INPS pays the worker the maternity and paternity indemnity (D.Lgs. 151/2001 art. 62 gives domestic work both leaves and leaves the indemnity to D.P.R. 1403/1971, whose art. 4 has the institute pay it; art. 29 c. 1 applies those rules to the ten working days of art. 27-bis, CCNL art. 25 c. 3). So it does the gender-violence leave: CCNL art. 21 c. 4, 'L'indennità è corrisposta direttamente dall'Inps'. The family pays nothing on the days and advances nothing: the payslip carries their deduction. The CCNL adds no top-up. The days count for the ferie, the tredicesima, the TFR and the seniority (CCNL arts. 21 c. 3, 25 c. 2 and 39 c. 3; D.Lgs. 151/2001 art. 22 c. 3; art. 2120 c. 3 c.c.). INPS pays on the conventional pay (D.P.R. 1403/1971 arts. 4 and 5) after 52 weekly contributions in 24 months or 26 in 12: the engine computes no INPS amount.",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-22T22:31:48Z",
+          "effective_from": "1980-01-01",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-22T22:31:48Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-22-ai-domestic-direct-benefits"
+        }
+      },
+      "parental_unpaid": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "ccnl-lavoro-domestico-2025-10-28",
+            "title": "CCNL sulla disciplina del rapporto di lavoro domestico, 28 ottobre 2025 (testo Assindatcolf)",
+            "kind": "associazione",
+            "url": "https://lavorodomestico.assindatcolf.it/wp-content/uploads/2026/04/CCNL.pdf",
+            "published_on": "2025-10-28",
+            "sha256": "122ca6a72196a835976abac7fb988dc1502973941d52891a546512347fdc9dcf"
+          },
+          "section": "Art. 25 c. 7",
+          "quote": "ciascun genitore ha diritto di astenersi dal lavoro [...] per un periodo continuativo non superiore a quattro mesi senza maturazione di alcun istituto retributivo diretto e indiretto",
+          "page": "36"
+        },
+        "transformation": "The ParentalLeaveEvent of a domestic worker is unpaid: D.Lgs. 151/2001 art. 62 does not give domestic work the parental leave of art. 32 nor its indemnity of art. 34. The days are deducted and accrue no ferie, tredicesima or TFR, board and lodging included. The engine does not check that the leave follows the maternity or paternity leave without a break nor that it stays within four months.",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-22T22:31:48Z",
+          "effective_from": "2025-11-01",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-22T22:31:48Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-22-ai-domestic-direct-benefits"
         }
       }
     },
@@ -3870,10 +4000,10 @@
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-6",
-          "extraction_timestamp": "2026-12-23T02:13:47Z",
+          "extraction_timestamp": "2026-12-23T02:55:16Z",
           "effective_from": "2025-11-01",
           "verified_by": "claude-opus-5-6",
-          "verified_at": "2026-12-23T02:13:47Z",
+          "verified_at": "2026-12-23T02:55:16Z",
           "verification_status": "verified",
           "review_id": "2026-12-23-ai-domestic-night-tables"
         }
@@ -4256,6 +4386,38 @@
           "work_rules.insured_absence",
           "coverage.notes",
           "work_rules.leave_rules"
+        ]
+      },
+      {
+        "id": "2026-12-22-ai-domestic-direct-benefits",
+        "date": "2026-12-22",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "The leaves INPS pays (arts. 21 and 25), the unpaid parental leave, the tredicesima of a work injury (arts. 29 and 39), the notice of new parents, of the probation and of housed workers (arts. 12, 25 and 40), against the signed CCNL of 28 October 2025 and Normattiva.",
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://lavorodomestico.assindatcolf.it/wp-content/uploads/2026/04/CCNL.pdf",
+            "sha256": "122ca6a72196a835976abac7fb988dc1502973941d52891a546512347fdc9dcf"
+          },
+          {
+            "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legge:1979-12-30;663~art1",
+            "sha256": "f615902f64292ac6fe7b471018458b592228ba9d74e2cee1049ccf883666aba0"
+          }
+        ],
+        "findings": [
+          "D.L. 663/1979 art. 1 c. 6, D.P.R. 1403/1971 art. 4 and CCNL art. 21 c. 4: INPS pays domestic workers the maternity, paternity and gender-violence indemnities itself. The run posted them as advanced by the family until now.",
+          "Art. 25 c. 7 (PDF p. 36): the leave of four months after the maternity leave is unpaid and accrues nothing; the run paid the INPS parental indemnity of 30%, which does not reach domestic work.",
+          "Art. 39 c. 3 with art. 29 cc. 1-2 (PDF pp. 40, 45): the tredicesima of a work injury stops after 10, 45 or 180 days by seniority.",
+          "Art. 25 c. 5 (PDF p. 36) with D.Lgs. 151/2001 arts. 55 and 62: a resignation in the protected period owes no notice either way; the run charged the family the indemnity of a dismissal.",
+          "Art. 40 c. 2 (PDF p. 46) and art. 12 c. 4 (PDF p. 23): the doubled notice after the maternity leave and the three days within the probation were not held.",
+          "Art. 40 c. 3 (PDF p. 46): 30 and 60 days of notice for a worker housed with the family in an independent dwelling."
+        ],
+        "independence": "same_process",
+        "checked": [
+          "work_rules.insured_absence",
+          "work_rules.notice",
+          "coverage.notes"
         ]
       },
       {

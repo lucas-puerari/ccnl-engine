@@ -5,7 +5,7 @@ from __future__ import annotations
 from dataclasses import dataclass
 from typing import TYPE_CHECKING
 
-from ccnl_engine.pay_item.rounding.policies import money
+from ccnl_engine.pay_item.rounding.policies import contribution_base, money
 from ccnl_engine.pay_item.services import _ZERO
 from ccnl_engine.pension_fund.services import projected_adjustment
 from ccnl_engine.regime.impatriati.rules import impatriati_reduction
@@ -66,16 +66,39 @@ class _Taxable:
     apart_inps: Decimal = _ZERO
 
 
-def pdr_inps(inp: _AmountsInput, employee_rate: Decimal) -> Decimal:
-    """Return the employee INPS of the PdR of the run, at the rate of the run.
+def _inps_share(
+    inp: _AmountsInput, inps_employee: Decimal, employee_rate: Decimal, part: Decimal
+) -> Decimal:
+    """Return the part of the employee INPS of the run that ``part`` owes.
+
+    The INPS of the run is one amount, on its base rounded to the euro, and
+    each pay takes its share of it, the additional 1% IVS and the IVS ceiling
+    included.  The cents that rounding moves stay on the ordinary pay; a run
+    that pays nothing else has none, so its pay takes the whole amount: at
+    the rate, a notice of 751.88 would owe 70.98 of the 70.99 of the run and
+    leave an ordinary taxable of -0.01.
 
     Returns:
-        The PdR times the employee rate, rounded; zero without a PdR.
+        ``inps_employee`` when ``part`` is all the INPS base of the run; its
+        proportion over that base when it is less; at the rate of the run
+        when it is more, an absence having taken the pay below zero; zero
+        for a domestic worker, whose contributions go by the hour worked.
     """
-    return money(inp.event_substitute_base * employee_rate)
+    rules = inp.rules.inps
+    if rules is None:
+        return _ZERO
+    base = inp.monthly_gross + inp.event_inps_base
+    if part == base:
+        return inps_employee
+    if _ZERO < part < base:
+        rounded = contribution_base(base, whole_euro=rules.base_whole_euro)
+        return money(inps_employee * part / (rounded or base))
+    return money(part * employee_rate)
 
 
-def pdr_split(inp: _AmountsInput, employee_rate: Decimal) -> _PdrSplit:
+def pdr_split(
+    inp: _AmountsInput, inps_employee: Decimal, employee_rate: Decimal
+) -> _PdrSplit:
     """Split the PdR of the run, net of its INPS, at what is left of its cap.
 
     PdR eligibility must be resolved before taxable, because any excess
@@ -86,7 +109,7 @@ def pdr_split(inp: _AmountsInput, employee_rate: Decimal) -> _PdrSplit:
     Returns:
         The eligible and excess parts, the substitute tax and the INPS.
     """
-    inps = pdr_inps(inp, employee_rate)
+    inps = _inps_share(inp, inps_employee, employee_rate, inp.event_substitute_base)
     net = inp.event_substitute_base - inps
     headroom = max(_ZERO, inp.pdr_rules.max_amount - inp.opening.fringe.pdr)
     eligible = min(net, headroom)
@@ -122,9 +145,12 @@ def taxable_income(
     """
     # Excess PdR beyond the cap is taxed ordinarily; add it back to the IRPEF base.
     irpef_base = inp.event_irpef_base + pdr.excess
-    # The employee INPS on what is taxed apart reduces that taxable instead;
-    # at the rate of the run, without the 1% additional IVS or the ceiling.
-    apart_inps = money(inp.event_apart_inps_base * employee_rate)
+    # The employee INPS on what is taxed apart reduces that taxable instead:
+    # with a PdR, what its share left of the share of the two together.
+    together = inp.event_apart_inps_base
+    if pdr.inps:
+        together += inp.event_substitute_base
+    apart_inps = _inps_share(inp, inps_employee, employee_rate, together) - pdr.inps
     # The employee INPS of the PdR is already out of the PdR split, net.
     period_taxable = money(
         inp.monthly_gross - inps_employee + apart_inps + pdr.inps + irpef_base

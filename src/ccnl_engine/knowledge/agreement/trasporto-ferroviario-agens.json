@@ -401,6 +401,29 @@
           "The provenance said that the ratei of the extra months are set only where the text states them, while the run always pays them. The clause leaves the 13th and the 14th out by its references: the ratei the run pays rest on the civil code against the clause. The amount does not change.",
           "tfr_base was unset, as if the text were silent: the CCNL lists the TFR pay without the indemnity. It stays out of the base."
         ]
+      },
+      {
+        "id": "2026-12-23-gpt-trasporto-ferroviario-agens-notice-pay",
+        "date": "2026-12-23",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "scope": "Blind reading by a separate model of the text named in the sources alone: on which pay the notice not given is owed by the employer and by the worker, and whether the indemnity is in the TFR. The model was asked what the clauses say and leave open, without the reading of this file; its quotes were then looked up in the text.",
+        "independence": "separate_model",
+        "checked": [
+          "work_rules.notice.tfr_base",
+          "work_rules.notice.provenance"
+        ],
+        "outcome": "flagged",
+        "sources": [
+          {
+            "url": "https://www.sindacatoorsa.it/orsa_ferrovie/ultimora/anno2025/contratto_mobilita_area_af_22.05.2025.pdf",
+            "sha256": "07e476515e9517bf2ad8b89fa352b6ac9a9aee5d7764946755945cf9e929c224"
+          }
+        ],
+        "findings": [
+          "The clause (art. 54 c. 2) closes the pay on items of art. 68 that leave out the 13th and the 14th: the ratei the run adds are not in the contract, they rest on art. 2121 c.c. alone. Conflict between clause and law left open, as the file records.",
+          "Confirmed: the TFR list of art. 84 c. 2 does not name the indemnity."
+        ]
       }
     ]
   },
@@ -3171,7 +3194,7 @@
     "effective_until": "2026-12-31",
     "source": "https://www.sindacatoorsa.it/orsa_ferrovie/ultimora/anno2025/contratto_mobilita_area_af_22.05.2025.pdf",
     "verification_status": "unverified",
-    "source_hash": "f80cd46bb1fb35acb22e53838ee5241de295c602689832a1a87745d9df966ed1",
+    "source_hash": "993d025120df95da7a85eeb4ecc454ad0127cf9b6c572d54c4ea5c801c6bc2f7",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },

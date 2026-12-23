@@ -4,7 +4,11 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from ccnl_engine.default.models import FactEnforcement, requires_fact
+from ccnl_engine.default.models import (
+    FactEnforcement,
+    absence_is_fact,
+    requires_fact,
+)
 
 if TYPE_CHECKING:
     from collections.abc import Mapping
@@ -32,6 +36,9 @@ PERIOD_DEFAULTS: Mapping[str, FieldDefault] = {
         "a resignation without just cause and without the notice worked: "
         "the indemnity the worker owes has a missing_fact "
         "withheld_from_worker blocker",
+    ),
+    "NoticeIndemnityEvent.maternity_leave_ended_on": absence_is_fact(
+        "no maternity leave ended shortly before the dismissal"
     ),
     "EmploymentPeriod.just_cause": requires_fact(
         "termination_notice",

@@ -50,7 +50,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Last renewal** | 2024-07-19 |
-| **Last review** | 2026-12-22 |
+| **Last review** | 2026-12-23 |
 | **Latest salary tranche** | 2027-08-01 |
 
 ## Review history
@@ -77,6 +77,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-12-10 | claude-opus-5-5 (ai) | Art. 25 (PDF p. 17): the 'anno solare' of the comporto of 180 days. | corrected | The comporto of 180 days was summed over the calendar year from 1 January (comporto_calendar_year); art. 25 defines the 'anno solare' as '365 giorni computati o dalla data del primo episodio morboso o dalla data del licenziamento'. Now comporto_windows: 180 days over an anchored window of 12 months from the first day of the first episode, as ANAS art. 48. Two illnesses across 1 January within 12 months of the first are now summed; the calendar year reset them.<br>Kept: max_duration_days 180 for one illness and the day bands of art. 22. The reckoning back from the dismissal date is not modelled, recorded in the note.<br>An illness that runs over the end of the 365 days opens the next year on that day (worker-favourable reading, maintainer decision of 2026-12-06); the engine raised on such a day before, now fixed for every anchored window (ANAS too). |
 | 2026-12-22 | claude-opus-5-6 (ai) | Fon.Te. enrolment fee: the fund's operating instructions of 28 November 2025 (p. 11) against art. 16 of the CCNL 2024-2027 (pp. 19-20). | corrected | The enrolment fee of Fon.Te., 11.88 EUR of the employer and 3.62 of the worker, was not modelled; the CCNL text is silent on it and the fund's instructions set it for all member employees. |
 | 2026-12-22 | claude-opus-5-6 (ai) | Arts. 94 and 95 (PDF pp. 49-50): the pay of the indemnity in lieu of notice and its place in the TFR, against arts. 2118 and 2121 c.c. (Normattiva). | corrected | The provenance said that the ratei of the extra months are set only where the text states them, while the run always pays them. The clause names both ratei. The amount does not change. |
+| 2026-12-23 | gpt-6-sol (ai) | Blind reading by a separate model of the text named in the sources alone: on which pay the notice not given is owed by the employer and by the worker, and whether the indemnity is in the TFR. The model was asked what the clauses say and leave open, without the reading of this file; its quotes were then looked up in the text. | confirmed | Confirmed: art. 94 names the ratei of the 13th and the 14th, art. 92 gives the debt of the worker the same amount, art. 95 keeps the indemnity out of the TFR. |
 
 ## Salary table
 
