@@ -315,6 +315,27 @@
         "checked": [
           "work_rules.union_dues"
         ]
+      },
+      {
+        "id": "2026-12-23-ai-fourth-of-october",
+        "date": "2026-12-23",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "4 October in the ipotesi of 10 February 2026, PDF pp. 1 and 4 (page images).",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.sunday_holidays"
+        ],
+        "outcome": "confirmed",
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/246200",
+            "sha256": "6568c6dfcab1f25d26ad8659399fbc6db25068588ad0649674dbbed38a37b26c"
+          }
+        ],
+        "findings": [
+          "4 October searched on 23 December 2026: the ipotesi of 10 February 2026 (CNEL G022, 246200, PDF p. 4, sha256 6568c6df...) adds '4 ottobre' to the list of art. 43, 'per il ciclo continuo può essere sostituito con la giornata di Pasqua a livello aziendale'. It applies 'all'atto della firma definitiva', which was not found: the day stays out until then."
+        ]
       }
     ]
   },
@@ -3006,7 +3027,7 @@
     "effective_until": null,
     "source": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/138131",
     "verification_status": "unverified",
-    "source_hash": "9fe51eddc1180e510ae6ea3bb39655839e9eaf2a12b6315fb451a93385e4f65f",
+    "source_hash": "9fb183462f0c7e01099ecc84c86781a690d556c938428cdeea8c9173598523e3",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -3581,7 +3602,8 @@
           "extraction_timestamp": "2026-11-14T00:00:00Z",
           "effective_from": "2021-01-01",
           "verification_status": "unverified"
-        }
+        },
+        "note": "4 October searched on 23 December 2026: the ipotesi of 10 February 2026 (CNEL G022, 246200, PDF p. 4, sha256 6568c6df...) adds '4 ottobre' to the list of art. 43, 'per il ciclo continuo può essere sostituito con la giornata di Pasqua a livello aziendale'. It applies 'all'atto della firma definitiva', which was not found: the day stays out until then."
       }
     },
     "notice": {

@@ -368,6 +368,27 @@
         "findings": [
           "The fund was not modelled: employer 2.24% insurance included, worker 1.70% of the ERN, and the one-off fee of 2.58 EUR of the worker."
         ]
+      },
+      {
+        "id": "2026-12-23-ai-fourth-of-october",
+        "date": "2026-12-23",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "4 October in the list of the holidays, text signed on 12 October 2026, PDF p. 61.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.sunday_holidays"
+        ],
+        "outcome": "confirmed",
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/247661",
+            "sha256": "96ac5bb6a4da8cb39f46e2cee757d5d89f6dbbc7f21171b03a16a2bd209f3800"
+          }
+        ],
+        "findings": [
+          "4 October searched on 23 December 2026: the text signed on 12 October 2026 (PDF p. 61, sha256 96ac5bb6...) has a closed list of holidays without it."
+        ]
       }
     ]
   },
@@ -3627,7 +3648,7 @@
     "effective_until": null,
     "source": "https://www.filctemcgil.it/images/download/CONTRATTI/occhiali/260130_OCCHIALI_RINNOVO%20CCNL%202026_2028.pdf",
     "verification_status": "verified",
-    "source_hash": "4cfebde48dee70f573088c34db50fe3f5f83607d089f9d153c9482f50aec4442",
+    "source_hash": "31c0ad2e1fdc0fc593a9171317f3d3ef0c13b9fd17dc945846254ef1b5358d1c",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -4443,7 +4464,8 @@
           "verified_at": "2026-11-28T00:00:00Z",
           "verification_status": "verified",
           "review_id": "2026-11-28-ai-occhiali"
-        }
+        },
+        "note": "4 October searched on 23 December 2026: the text signed on 12 October 2026 (PDF p. 61, sha256 96ac5bb6...) has a closed list of holidays without it."
       }
     },
     "notice": {
