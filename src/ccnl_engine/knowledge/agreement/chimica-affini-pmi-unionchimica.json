@@ -94,7 +94,7 @@
       },
       {
         "kind": "simplification",
-        "text": "TERMINATION NOTICE: art. 62 (Chimica - Concia), operai of levels A to D 6 or 15 working days; impiegati and qualifica speciale by area and service; quadri 4 months; the indemnity in the TFR base. Levels B, C and D hold operai and impiegati: the file gives each the category of its level (operaio for B and C, impiegato for D) and the engine admits no other, so the notice of an impiegato of B or C, or of an operaio of D, is not reached. From 23 February 2026 a resignation after certified training paid by the company adds one month (EmploymentPeriod.training_hours above 0; 0 for none or when the company waives it). A withdrawal at the end of the apprenticeship gives one month (apprentice_end_days); a withdrawal during it, one month too in the text, still takes the band of the level. The other sectors of the unified CCNL (plastica e gomma, abrasivi, vetro, ceramica) are not distinguished.",
+        "text": "TERMINATION NOTICE: art. 62 (Chimica - Concia), operai of levels A to D 6 or 15 working days; impiegati and qualifica speciale by area and service; quadri 4 months; the indemnity in the TFR base. Levels B, C and D hold operai and impiegati, C and D the qualifica speciale too (art. 11): Employment.category selects the terms, impiegato for a qualifica speciale; without it the notice is not computed. From 1 January 2026 a resignation after certified training paid by the company adds one month (EmploymentPeriod.training_hours above 0; 0 for none or when the company waives it). A withdrawal at the end of the apprenticeship gives one month (apprentice_end_days); a withdrawal during it, one month too in the text, still takes the band of the level. The other sectors of the unified CCNL (plastica e gomma, abrasivi, vetro, ceramica) are not distinguished.",
         "capability": "termination_notice",
         "monetary_impact": "yes",
         "limitation": {
@@ -451,6 +451,38 @@
           "Art. 21 C: 27 days of ferie for impiegati and quadri hired by 31 July 1990; they had 25.",
           "Art. 62: one month of notice at the end of an apprenticeship; the band of the level applied. The month of a withdrawal during the training stays open.",
           "Not modelled: the seniority the 90 days of art. 45 stop for every institute."
+        ]
+      },
+      {
+        "id": "2026-12-22-ai-chimica-pmi-categories",
+        "date": "2026-12-22",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Artt. 11, 21 and 62 of the text of 2010 (PDF pp. 56, 149-150, 261) and the cover and artt. 62 and 77 of the ipotesi of 23 February 2026 (PDF pp. 1, 15, 17).",
+        "independence": "same_process",
+        "checked": [
+          "levels.B.category",
+          "levels.C.category",
+          "levels.D.category",
+          "work_rules.notice",
+          "work_rules.leave_rules",
+          "work_rules.hire_cohorts"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.filctemcgil.it/images/download/CONTRATTI/unionchimica_confapi/110203_UNIONCHIMICA%20_CCNL_TESTO%20COMPLETO%202010.pdf",
+            "sha256": "7bd67ca8e62ed394ed600bb61368a6f26ffe7ccb3f5afdae6771f7e12d48a0f7"
+          },
+          {
+            "url": "https://www.filctemcgil.it/images/download/CONTRATTI/unionchimica_confapi/260223_UNIONCHIMICA%20RINNOVO%20CCNL%20accordo%20rinnovo_2026-2028.pdf",
+            "sha256": "eb9c8320d146545d05513d858d6d0afd724e1038aa597e6a6317c313ae313f2b"
+          }
+        ],
+        "findings": [
+          "Art. 11 puts impiegati and operai in B, C and D, and the qualifica speciale in C and D; the file reserved B and C to operai and D to impiegati.",
+          "Art. 62 as renewed has no date of its own: with art. 77 the month added after a training starts on 1 January 2026; it started on 23 February.",
+          "Not read: allegato 10 of the CCNL of 5 October 2006, named by the Concia note of art. 21."
         ]
       }
     ]
@@ -1268,7 +1300,7 @@
         ]
       },
       "fixed_allowances": [],
-      "category": "operaio",
+      "category": null,
       "provenance": {
         "status": "derived",
         "location": {
@@ -1452,7 +1484,7 @@
         ]
       },
       "fixed_allowances": [],
-      "category": "operaio",
+      "category": null,
       "provenance": {
         "status": "derived",
         "location": {
@@ -1636,7 +1668,7 @@
         ]
       },
       "fixed_allowances": [],
-      "category": "impiegato",
+      "category": null,
       "provenance": {
         "status": "derived",
         "location": {
@@ -2648,7 +2680,7 @@
     "effective_until": "2028-12-31",
     "source": "https://a0e3h6.emailsp.com/assets/1/All.%202%20Ipotesi%20di%20accordo%2023.02.2026.pdf",
     "verification_status": "unverified",
-    "source_hash": "945cdfe14486b1c4ed266af5d3c7da58535f0f74948bcac1eb5b499d268606ff",
+    "source_hash": "d58e01fada8885f1bdda5fd3567c7f93c035fa223b68cc142efadfdc512c788a",
     "published_at": "2026-09-07",
     "source_type": "institutional_secondary"
   },
@@ -3458,16 +3490,16 @@
           "section": "Art. 21 - Ferie, Chimica - Concia e settori accorpati",
           "quote": "A. fino a 10 anni: 4 settimane. B. da oltre 10 a 18 anni: - lavoratori di cui al gruppo 4) dell'art. 11: 4 settimane + 3 giorni dal 1.1.1997. - lavoratori di cui gruppi 1), 2) e 3) dell'art. 11; 5 settimane; C. oltre i 18 anni: - lavoratori di cui al gruppo 4) dell'art. 11: 5 settimane dal 1.1.1996. - lavoratori di cui ai gruppi 1), 2) e 3) dell'art. 11 assunti fino al 31.7.1990: 5 settimane + 2 giorni. - lavoratori di cui ai gruppi 1), 2) e 3) dell'art. 11 assunti dal 01.8.1990: 5 settimane."
         },
-        "transformation": "Groups 1), 2) and 3) of art. 11 (impiegati, quadri and intermedi; the TFR table of the 1982 law sets group 4 apart as the operai): 4 weeks up to ten years, 5 beyond; a week is five working days (p. 150: 'cinque giorni lavorativi fruiti come ferie equivalgono ad una settimana'), so 20 and 25 days, from 120 months of service. The 5 weeks + 2 days (27 days) of the workers hired up to 31 July 1990 are a hire cohort (work_rules.hire_cohorts). The bundle has no intermedio category: a worker of group 3 takes these rules, not those of the operai.",
+        "transformation": "Groups 1), 2) and 3) of art. 11 (impiegati, quadri and intermedi; the TFR table of the 1982 law sets group 4 apart as the operai): 4 weeks up to ten years, 5 beyond; a week is five working days (p. 150: 'cinque giorni lavorativi fruiti come ferie equivalgono ad una settimana'), so 20 and 25 days, from 120 months of service. The 5 weeks + 2 days (27 days) of the workers hired up to 31 July 1990 are a hire cohort (work_rules.hire_cohorts). The bundle has no category for group 3 (qualifica speciale, levels C and D): the worker states impiegato and takes these rules, not those of the operai. The Concia note of the same article sends to allegato 10 of the CCNL of 5 October 2006, which was not read: its effect on these days is not known.",
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-6",
-          "extraction_timestamp": "2026-12-22T21:40:00Z",
+          "extraction_timestamp": "2026-12-22T23:03:29Z",
           "effective_from": "1997-01-01",
           "verified_by": "claude-opus-5-6",
-          "verified_at": "2026-12-22T21:40:00Z",
+          "verified_at": "2026-12-22T23:03:29Z",
           "verification_status": "verified",
-          "review_id": "2026-12-22-ai-chimica-pmi-recheck"
+          "review_id": "2026-12-22-ai-chimica-pmi-categories"
         }
       }
     },
@@ -4041,7 +4073,7 @@
             "H"
           ],
           "months": 1,
-          "acts_from": "2026-02-23"
+          "acts_from": "2026-01-01"
         }
       ],
       "provenance": {
@@ -4058,15 +4090,15 @@
           "section": "Art. 62 - Preavviso, Chimica - Concia e settori accorpati",
           "quote": "La parte che risolve il rapporto senza l'osservanza dei termini di preavviso di cui alle seguenti lettere A), B), C), D) deve corrispondere all'altra una indennità pari all'importo della retribuzione per il periodo di mancato preavviso."
         },
-        "transformation": "Art. 62 (PDF p. 261, printed 259), the same terms for either cause; groups of art. 11 (p. 56): A) group 4, operai of A, B, C and D: 6 working days up to one year of uninterrupted service, 15 beyond, on any day; B) group 3, qualifica speciale of D (III area) and C (II area), and C) group 2, impiegati, by service up to 5 years, up to 10 and beyond: V area (F, G) 2, 3, 4 months; IV area (E) 1 1/2, 2, 3; III area (D) 1, 1 1/2, 2; II and I area (C, B) 1/2, 1, 1 1/2; D) group 1, quadri (H): 4 months. The qualifica speciale has the terms of the impiegati of its area, so it takes the impiegato ladder. Renewal of 23 February 2026 (p. 15): a resignation after certified training paid by the company in the 36 months before it adds one month, unless the company waives it. Same page: 'Per i lavoratori assunti con contratti di apprendistato, per i quali il rapporto di lavoro si risolva prima dell'eventuale trasformazione a tempo indeterminato, il termine di preavviso è di un mese': apprentice_end_days 30 for a withdrawal at the end of the training. A withdrawal during the training still takes the bands (coverage note).",
+        "transformation": "Art. 62 (PDF p. 261, printed 259), the same terms for either cause; groups of art. 11 (p. 56): A) group 4, operai of A, B, C and D: 6 working days up to one year of uninterrupted service, 15 beyond, on any day; B) group 3, qualifica speciale of D (III area) and C (II area), and C) group 2, impiegati, by service up to 5 years, up to 10 and beyond: V area (F, G) 2, 3, 4 months; IV area (E) 1 1/2, 2, 3; III area (D) 1, 1 1/2, 2; II and I area (C, B) 1/2, 1, 1 1/2; D) group 1, quadri (H): 4 months. The qualifica speciale has the terms of the impiegati of its area, so it takes the impiegato ladder: the worker states impiegato. Renewal of 23 February 2026 (p. 15): a resignation after certified training paid by the company in the 36 months before it adds one month, unless the company waives it. Art. 62 prints no date of its own, so it starts with the CCNL, art. 77 (p. 17): 'Il presente CCNL decorre dalla data del 01.01.2026'. The cover (p. 1) gives immediate effect, pending the vote of the workers, to the pay only: a resignation given from 1 January to the signature on 23 February 2026 has the longer term too, by the letter of art. 77. Same page: 'Per i lavoratori assunti con contratti di apprendistato, per i quali il rapporto di lavoro si risolva prima dell'eventuale trasformazione a tempo indeterminato, il termine di preavviso è di un mese': apprentice_end_days 30 for a withdrawal at the end of the training. A withdrawal during the training still takes the bands (coverage note).",
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-6",
-          "extraction_timestamp": "2026-12-22T21:40:00Z",
+          "extraction_timestamp": "2026-12-22T23:03:29Z",
           "verified_by": "claude-opus-5-6",
-          "verified_at": "2026-12-22T21:40:00Z",
+          "verified_at": "2026-12-22T23:03:29Z",
           "verification_status": "verified",
-          "review_id": "2026-12-22-ai-chimica-pmi-recheck"
+          "review_id": "2026-12-22-ai-chimica-pmi-categories"
         }
       },
       "apprentice_end_days": 30
@@ -4093,16 +4125,16 @@
             "section": "Art. 21 - Ferie, Chimica - Concia e settori accorpati",
             "quote": "A. fino a 10 anni: 4 settimane. B. da oltre 10 a 18 anni: - lavoratori di cui al gruppo 4) dell'art. 11: 4 settimane + 3 giorni dal 1.1.1997. - lavoratori di cui gruppi 1), 2) e 3) dell'art. 11; 5 settimane; C. oltre i 18 anni: - lavoratori di cui al gruppo 4) dell'art. 11: 5 settimane dal 1.1.1996. - lavoratori di cui ai gruppi 1), 2) e 3) dell'art. 11 assunti fino al 31.7.1990: 5 settimane + 2 giorni. - lavoratori di cui ai gruppi 1), 2) e 3) dell'art. 11 assunti dal 01.8.1990: 5 settimane."
           },
-          "transformation": "Art. 21 C: five weeks of five working days plus two days, 27 days, for the groups 1), 2) and 3) of art. 11 hired by 31 July 1990. The text asks for more than 18 years of service: every worker hired by that day passed them by August 2008, before the first day of this file, so the days are flat. The operai (group 4) keep 25. The category is that of the level: the levels A, B and C are operai in this file.",
+          "transformation": "Art. 21 C: five weeks of five working days plus two days, 27 days, for the groups 1), 2) and 3) of art. 11 hired by 31 July 1990. The text asks for more than 18 years of service: every worker hired by that day passed them by August 2008, before the first day of this file, so the days are flat. The operai (group 4) keep 25. Levels B, C and D hold more than one group: the category is the one stated for the worker (impiegato for a qualifica speciale); without it the 25 days stay.",
           "extraction": {
             "method": "ai",
             "model": "claude-opus-5-6",
-            "extraction_timestamp": "2026-12-22T21:40:00Z",
+            "extraction_timestamp": "2026-12-22T23:03:29Z",
             "effective_from": "1996-01-01",
             "verified_by": "claude-opus-5-6",
-            "verified_at": "2026-12-22T21:40:00Z",
+            "verified_at": "2026-12-22T23:03:29Z",
             "verification_status": "verified",
-            "review_id": "2026-12-22-ai-chimica-pmi-recheck"
+            "review_id": "2026-12-22-ai-chimica-pmi-categories"
           }
         }
       }
