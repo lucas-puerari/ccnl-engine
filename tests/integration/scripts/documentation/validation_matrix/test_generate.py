@@ -56,14 +56,14 @@ def test_the_independence_of_each_kind_of_evidence_is_kept_apart() -> None:
 def test_an_output_keeps_the_independence_of_its_own_evidence() -> None:
     """A provider output on the net lends nothing to the employer cost.
 
-    Metalmeccanico holds provider outputs on six totals and hand oracles on
-    every total: the employer cost is not independently covered.
+    Commercio holds a provider output on the gross and a hand oracle on the
+    employer cost, which is not independently covered.
     """
-    metal = matrix()["metalmeccanico-federmeccanica"]
+    commercio = matrix()["commercio-confcommercio"]
 
-    assert metal.covered("base_salary", "provider output")
-    assert metal.covered("employer_cost", "hand oracle")
-    assert not metal.covered("employer_cost", "provider output")
+    assert commercio.covered("gross", "provider output")
+    assert commercio.covered("employer_cost", "hand oracle")
+    assert not commercio.covered("employer_cost", "provider output")
 
 
 def test_the_page_shows_the_strongest_independence_of_each_output() -> None:
@@ -214,13 +214,13 @@ def test_the_summary_lists_each_provider_comparison() -> None:
 
 
 def test_an_explained_difference_has_its_own_column() -> None:
-    """The termination: base salary matched, five gaps explained, two pending."""
+    """The termination: base salary matched, seven gaps explained."""
     block = summary(matrix())
 
     row = next(line for line in block.splitlines() if "termination, 2026-04" in line)
     assert row.endswith(
-        "| base_salary | gross, employee_contributions, tax, net, tfr "
-        "| employer_contributions, employer_cost |"
+        "| base_salary | gross, employee_contributions, employer_contributions, "
+        "tax, net, tfr, employer_cost | — |"
     )
 
 
@@ -258,8 +258,14 @@ def test_an_explained_difference_is_no_independent_match() -> None:
 
 
 def test_a_match_in_another_scenario_beats_an_explained_difference() -> None:
-    """Federmeccanica: March matches the net the termination explains."""
-    assert matrix()["metalmeccanico-federmeccanica"].explained == set()
+    """Federmeccanica: March matches the net the termination explains.
+
+    Only the employer totals, which March does not compare, stay explained.
+    """
+    assert matrix()["metalmeccanico-federmeccanica"].explained == {
+        "employer_contributions",
+        "employer_cost",
+    }
 
 
 def test_an_exploratory_ccnl_is_not_counted() -> None:

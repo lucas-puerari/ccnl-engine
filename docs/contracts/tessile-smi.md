@@ -41,7 +41,7 @@ Derived from the capability registry. The scenario features and the ones outside
 |---|---|---|
 | **Extraction method** | 🤖 AI-assisted | How the values were read from the sources |
 | **Extraction review** | 🔴 Unverified | Whether a person checked the extracted file against its sources |
-| **Rule provenance** | 58 verified / 4 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md#provenance-status)) |
+| **Rule provenance** | 59 verified / 3 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md#provenance-status)) |
 | **Ruleset confidence** | 🔴 Unverified | The confidence the ruleset declares as a whole |
 | **Readiness** | 🧪 Exploratory | Whether runs of this contract can be paid in `operational` mode ([tiers](../trust/what-is-verified.md#the-three-tiers)) |
 
@@ -50,7 +50,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Last renewal** | 2024-11-11 |
-| **Last review** | 2026-12-22 |
+| **Last review** | 2026-12-23 |
 | **Latest salary tranche** | 2027-01-01 |
 
 ## Review history
@@ -69,6 +69,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-12-19 | claude-opus-5-5 (ai) | Art. 62 B and D of the renewal of 11 November 2024 (PDF pp. 18-20), the sick pay from 1 January 2025. | corrected | The bundle paid 60% of the carenza and 75% of the INPS days to day 180: from 2025 the carenza is 100%, or 66%/50% for the second and later short events of the year, and the operai get the whole net pay to day 180 and 50% to the comporto.<br>Impiegati had the operai rules: four months of each illness in full, then half.<br>The 456 days of a worker with a disability added. |
 | 2026-12-22 | claude-opus-5-6 (ai) | The notice of the renewal of 11 November 2024 (PDF pp. 10, 14, 19, 34-35, on the page image) and, for the levels and the apprentices, arts. 31 B and 52 of the text of 2022 (PDF pp. 47, 70). | corrected | The renewal replaces the three articles of 2022 (operai one or two working weeks, intermedi and impiegati in months from the middle or end of the month) with one table by level and service from 1 January 2025: the 2022 terms are not in force and are not encoded.<br>The renewal strikes out the operai exception of art. 29: the early resignation of any fixed-term worker is at half. |
 | 2026-12-22 | claude-opus-5-6 (ai) | Previmoda: the renewal of 11 November 2024 (pp. 25-26, page images) and Allegati H and L of the 2022 text (PDF pp. 218-221), with the enrolment fee of the fund's nota informativa in force from 1 July 2026 (p. 8). | corrected | The fund was not modelled: employer 2.24% and 2.54% from July 2026, insurance included, worker 1.50% of the ERN, and the one-off fee of 5 EUR each. |
+| 2026-12-23 | claude-opus-5-6 (ai) | Arts. 45 and 81 of the CCNL of 2022 (PDF pp. 67 and 90, page image of p. 67) and p. 27 of the renewal of 11 November 2024 (page image), on the deduction of an unpaid absence; Arts. 61 and 101 (PDF pp. 77 and 102, page images) and art. 94 (PDF p. 98, text of the deposited PDF), on the daily quota of a sick or injured day. | corrected | The file held 1/26 without a source and no clause of the CCNL states it: an unpaid absence was refused.<br>Art. 45 divides the monthly pay by the working hours of the month, weekday holidays included.<br>The sickness and injury clauses state no daily quota: the sick day keeps 1/26, declared, so the amounts of sickness and injury stay as they were.<br>Art. 61 tops the INAIL indemnity up to the whole net pay from the first day, whatever the quota. |
 
 ## Salary table
 

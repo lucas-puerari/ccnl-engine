@@ -133,11 +133,13 @@
         "section": "Art. 20 cc. 6-10"
       },
       "discriminant": "partial_month",
-      "rule": "src/ccnl_engine/knowledge/agreement/gomma-plastica-federazione-gomma-plastica.json#work_rules",
+      "rule": "src/ccnl_engine/knowledge/agreement/gomma-plastica-federazione-gomma-plastica.json#work_rules.absence_rules",
       "calculation": "base_salary",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement Art. 20 cc. 6-10 variant partial_month and collect specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_month_hours_text.py::test_gomma_plastica_part_of_a_month"
+      ],
+      "remediation": "Recheck art. 20 at the next renewal."
     },
     {
       "id": "base_salary_pay_components",
@@ -205,14 +207,19 @@
       "variant": "unpaid_absence",
       "source": {
         "document_id": "ccnl-gomma-plastica-2021-04-12",
-        "section": "Art. 50 c. 2"
+        "section": "Art. 20 cc. 6-9; Art. 50 c. 2"
       },
       "discriminant": "unpaid_absence",
-      "rule": "src/ccnl_engine/knowledge/agreement/gomma-plastica-federazione-gomma-plastica.json#work_rules",
+      "rule": "src/ccnl_engine/knowledge/agreement/gomma-plastica-federazione-gomma-plastica.json#work_rules.absence_rules",
       "calculation": "base_salary",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement Art. 50 c. 2 variant unpaid_absence and collect specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_month_hours_text.py::test_gomma_plastica[a day of July]",
+        "tests/knowledge/ccnl_engine/absence/test_month_hours_text.py::test_gomma_plastica[all July but a day]",
+        "tests/knowledge/ccnl_engine/absence/test_month_hours_text.py::test_gomma_plastica[a week of February]",
+        "tests/knowledge/ccnl_engine/absence/test_month_hours_text.py::test_gomma_plastica[the week of 2 June]"
+      ],
+      "remediation": "Recheck art. 20 at the next renewal."
     },
     {
       "id": "base_salary_work_interruption",

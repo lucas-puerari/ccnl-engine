@@ -120,8 +120,10 @@ A provider records only the totals it computes. Totals it does not compute
 stay `pending`, cover nothing and are listed in `provider.pending`; their
 `value` remains the engine's. PagheOpen computes no INAIL premium per
 payslip and has no mètaSalute, so `employer_contributions` and
-`employer_cost` stay pending and remain in
-`scripts/provenance/readiness/baseline.json`.
+`employer_cost` stay pending in this packet. The termination packet, which
+has no INAIL on either side, explains both by components: 15.80 of the cost
+(mètaSalute and MetApprendo) is not computed by the provider and rests on our
+sources alone.
 `inputs.inail_rate = "9.5"` per mille is still **illustrative** (see
 `assumptions`): obtain a real employer position before closing those two.
 
