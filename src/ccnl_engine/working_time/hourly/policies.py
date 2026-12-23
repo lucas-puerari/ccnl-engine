@@ -97,6 +97,7 @@ class HourlyTerms:
         employed: First and last employed day of the month of the run.
         deduction: What the absence being paid deducts, when the month of
             the run settles it (:mod:`~ccnl_engine.absence.month.services`).
+        holiday_paid: Whether the month pays a holiday quota of its own.
     """
 
     ccnl: CCNL | None = None
@@ -116,6 +117,7 @@ class HourlyTerms:
     full_time_week_days: int | None = None
     employed: tuple[date, date] | None = None
     deduction: MonthDeduction | None = None
+    holiday_paid: bool = False
 
     @property
     def supplements(self) -> TimeSupplements | None:

@@ -2,9 +2,11 @@
 
 from __future__ import annotations
 
+from dataclasses import replace
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
+from ccnl_engine.compensation.sunday_holiday.services import sunday_holiday
 from ccnl_engine.variable_pay.travel.inputs import TravelAllowanceEvent
 from ccnl_engine.variable_pay.travel.terms import TravelTerms
 from ccnl_engine.working_time.availability.handlers import AvailabilityTerms
@@ -16,8 +18,25 @@ from ccnl_engine.working_time.supplement.models import HourlyBaseMethod
 
 if TYPE_CHECKING:
     from ccnl_engine.period.context.services import RunContext
+    from ccnl_engine.working_time.hourly.policies import HourlyTerms
 
-__all__ = ["availability_terms", "standby_terms", "travel_terms"]
+__all__ = [
+    "availability_terms",
+    "event_hourly_terms",
+    "standby_terms",
+    "travel_terms",
+]
+
+
+def event_hourly_terms(ctx: RunContext) -> HourlyTerms:
+    """Return the hourly terms of the events of the run.
+
+    Returns:
+        The terms of the run, with whether the month pays a holiday on a
+        Sunday or a day off, which leaves it no month without pay.
+    """
+    paid = bool(sunday_holiday(ctx).amount)
+    return replace(hourly_terms(ctx), holiday_paid=paid)
 
 
 def travel_terms(ctx: RunContext) -> TravelTerms:

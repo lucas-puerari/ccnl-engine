@@ -21,9 +21,11 @@ from ccnl_engine.absence.month.rules import (
     month_in_kind,
     month_method,
     month_pay,
+    outside_tfr,
     payable,
     shares,
     span_days,
+    whole_month_pay,
 )
 from ccnl_engine.absence.policies import (
     DAILY_DIVISORS,
@@ -64,12 +66,13 @@ type _Derived = dict[int, AbsenceEvent]
 
 
 def _whole_month(
-    derived: _Derived, terms: HourlyTerms, month: tuple[date, ...], pay: Decimal
+    derived: _Derived, terms: HourlyTerms, month: tuple[date, ...]
 ) -> dict[int, MonthDeduction]:
     """Return the deductions of the absences that together cover the month.
 
     Returns:
-        ``pay`` shared by the days of each absence with ``no_pay_due`` and no
+        The pay of the month (:func:`~ccnl_engine.absence.month.rules.whole_month_pay`)
+        shared by the days of each absence with ``no_pay_due`` and no
         share paid by the employer (``AbsenceRules.paid_reasons``); empty when
         a payable day of ``month`` is in none of them.  A Sunday left out, or
         a Saturday the divisor does not count, is no payable day; a holiday
@@ -89,10 +92,12 @@ def _whole_month(
     if not unpaid or payable(set(month) - covered, method, None):
         return {}
     days = tuple(Decimal(len(days)) for days in unpaid.values())
-    parts = zip(shares(pay, days), shares(month_in_kind(terms), days), strict=True)
+    pay = whole_month_pay(terms)
+    amounts = (pay, month_in_kind(terms), outside_tfr(terms))
+    parts = zip(*(shares(amount, days) for amount in amounts), strict=True)
     return {
-        i: MonthDeduction(cash, True, pay, days_left=0, in_kind=kind)
-        for i, (cash, kind) in zip(unpaid, parts, strict=True)
+        i: MonthDeduction(cash, True, pay, 0, in_kind=kind, outside_tfr=outside)
+        for i, (cash, kind, outside) in zip(unpaid, parts, strict=True)
     }
 
 
@@ -200,7 +205,7 @@ def month_deductions(
     if not derived or terms.employed is None or pay <= _ZERO:
         return {}
     month = span_days(*terms.employed)
-    whole = _whole_month(derived, terms, month, pay)
+    whole = _whole_month(derived, terms, month)
     rest = {i: event for i, event in derived.items() if i not in whole}
     if whole or not rest:
         return whole
@@ -222,7 +227,7 @@ def month_without_pay(events: tuple[object, ...], terms: HourlyTerms) -> bool:
     if terms.employed is None or len(absences) != len(events):
         return False
     month = span_days(*terms.employed)
-    return bool(_whole_month(absences, terms, month, month_pay(terms)))
+    return bool(_whole_month(absences, terms, month))
 
 
 def _whole_month_decision(

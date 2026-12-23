@@ -121,8 +121,9 @@ def allowance_of(
         tfr_relevant=element.tfr_relevant,
         territorial=element.percentage_base,
         # Its days of absence are taken off already: no daily quota of an
-        # absence deducts it again.
+        # absence, nor a month without pay, deducts it again.
         absence_relevant=element.absence_day_divisor is None,
+        owed_without_pay=element.absence_day_divisor is not None,
         provenance=element.provenance,
     )
     declared = element.apprenticeship_pct_relevant
