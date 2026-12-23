@@ -5,7 +5,13 @@ or hours, and the calendar rarely agrees with it.  Three rules close the gap:
 
 - the absences without pay (``AbsenceEvent.no_pay_due``) that together cover
   every payable day of the employed month deduct the whole pay of the month,
-  whatever the divisor: no divisor is needed when nothing is due;
+  whatever the divisor: no divisor is needed when nothing is due.  The pay
+  holds the allowances no daily quota counts too: a clause that keeps one out
+  of the other institutes (Logistica EDR of 2021) does not owe it in a month
+  without any pay, as Chimica art. 15 B 2 says of its own ("salvo i casi che
+  non comportino alcuna retribuzione").  A holiday the month still pays (on a
+  Sunday, or a Saturday off) keeps them, and one a clause owes all the same is
+  marked ``Allowance.owed_without_pay``;
 - in a month almost empty the days left are paid one quota each
   (:func:`deduction_limit`).  At 1/22, 22 days of absence out of 23 would
   otherwise deduct everything, the day worked included;
@@ -14,14 +20,23 @@ or hours, and the calendar rarely agrees with it.  Three rules close the gap:
 The second rule is the reading of the engine, modelled on the clause of one
 CCNL (Attività minerarie operai art. 9 c. 5: "si procede alla
 corresponsione delle quote giornaliere corrispondenti alle presenze, quando
-queste non raggiungono metà mese").  The other CCNLs do not state it, and
-Commercio art. 239 deducts "tante quote giornaliere [...] quante sono le
-giornate di assenza" for the unjustified ones.  An absence of up to half of
-the month is not touched: each day deducts its quota.
+queste non raggiungono metà mese").  An absence of up to half of the month is
+not touched: each day deducts its quota.
 
-Beside a sickness or another suspension with its own pay in the same run
-none of the three applies: each absence deducts its quota, and a total above
-the pay is rejected.
+It gives way to a clause of one quota for each day of absence
+(``AbsenceRules.quota_per_absent_day``).  Turismo art. 150 c. 2 holds the
+twenty-sixth good "ivi compresi i casi di trattenuta per assenze non
+retribuite"; Commercio art. 214 applies it "in tutti i casi", withheld or
+paid, and art. 239 deducts "tante quote giornaliere [...] quante sono le
+giornate di assenza".  The clause prices a day of absence and does not speak
+of the day worked: that a month with one, or with a day the employer owes (the
+day of an injury), keeps one quota is the reading of the engine, from the law
+(art. 36 Cost., art. 2094 c.c.).
+
+Beside a sickness or another suspension with its own pay the three hold for
+the leaves without employer pay together, parental and extraordinary leaves
+included (:mod:`ccnl_engine.absence.month.room.services`); the allowances no
+daily quota counts then stay.
 
 Limits:
 
@@ -53,6 +68,7 @@ if TYPE_CHECKING:
     from datetime import date
 
     from ccnl_engine.absence.inputs import AbsenceEvent
+    from ccnl_engine.compensation.allowance.models import Allowance
     from ccnl_engine.working_time.hourly.policies import HourlyTerms
 
 __all__ = [
@@ -60,10 +76,13 @@ __all__ = [
     "month_in_kind",
     "month_method",
     "month_pay",
+    "outside_tfr",
+    "paid_quotas",
     "payable",
     "shares",
     "span_days",
     "week_of_five",
+    "whole_month_pay",
 ]
 
 _ZERO = Decimal(0)
@@ -138,6 +157,19 @@ def deduction_limit(pay: Decimal, quota: Decimal, left: int, month: int) -> Deci
     return min(pay, max(pay - left * quota, month // 2 * quota))
 
 
+def paid_quotas(left: int, *, per_day: bool) -> int:
+    """Return how many daily quotas the absences of a month leave at least.
+
+    Args:
+        left: Payable days no absence covers.
+        per_day: Whether a clause deducts one quota for each day of absence.
+
+    Returns:
+        ``left``; one under the clause, none without a day left.
+    """
+    return min(left, 1) if per_day else left
+
+
 def shares(total: Decimal, weights: tuple[Decimal, ...]) -> tuple[Decimal, ...]:
     """Split ``total`` by ``weights``, to the cent.
 
@@ -175,13 +207,53 @@ def week_of_five(event: AbsenceEvent, last: date) -> int | None:
     return six if six > len(weekdays) else None
 
 
+def _lost(terms: HourlyTerms) -> list[tuple[Allowance, Decimal]]:
+    """Return the cash allowances a month without pay loses.
+
+    Returns:
+        Those the daily quotas count and, when no holiday of the month is
+        paid by itself (``HourlyTerms.holiday_paid``), the others too, less
+        those a clause still owes (``Allowance.owed_without_pay``).
+    """
+    chain = terms.pay_chain
+    pairs = () if chain is None else chain.allowances
+    return [
+        (a, v)
+        for a, v in pairs
+        if not a.in_kind
+        and (a.absence_relevant or not (terms.holiday_paid or a.owed_without_pay))
+    ]
+
+
+def whole_month_pay(terms: HourlyTerms) -> Decimal:
+    """Return the pay a month without a day paid loses.
+
+    Returns:
+        The base, the seniority and the allowances of the run it loses.
+    """
+    chain = terms.pay_chain
+    if chain is None:
+        return _ZERO
+    lost = sum((v for _, v in _lost(terms)), _ZERO)
+    return money(chain.base + chain.seniority + lost)
+
+
+def outside_tfr(terms: HourlyTerms) -> Decimal:
+    """Return the part of :func:`whole_month_pay` that is not in the TFR base.
+
+    Returns:
+        The allowances it holds with ``Allowance.tfr_relevant`` false.
+    """
+    return money(sum((v for a, v in _lost(terms) if not a.tfr_relevant), _ZERO))
+
+
 def month_pay(terms: HourlyTerms) -> Decimal:
     """Return the pay of the run the absences reduce.
 
     Returns:
         The base, the seniority and the cash allowances of the pay chain of
         the run, a partly employed month already prorated; the allowances
-        the CCNL keeps whole (``Allowance.absence_relevant`` false, the
+        no daily quota counts (``Allowance.absence_relevant`` false, the
         Logistica EDR of 2021) stay out.
     """
     chain = terms.pay_chain

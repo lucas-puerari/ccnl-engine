@@ -16,6 +16,11 @@ from ccnl_engine.pay_item.rounding.policies import money
 from ccnl_engine.pay_item.services import _ZERO, _require_resolution
 from ccnl_engine.types import present
 from ccnl_engine.working_time.standby.inputs import StandbyKind
+from ccnl_engine.working_time.standby.rules import (
+    reject_manager,
+    standby_issues,
+    travel_pay,
+)
 
 if TYPE_CHECKING:
     from ccnl_engine.agreement.validity.rules import TimeSeries
@@ -217,6 +222,7 @@ def _handle_standby(event: StandbyEvent, ctx: _EventHandlerCtx) -> EventEffect:
     terms = ctx.standby
     rules, band = _rules_of(event, terms)
     terms = present(terms)
+    reject_manager(event, rules, ctx.hourly)
     if event.kind in _FLAT:
         rate, standby = _flat_pay(event, rules, terms.ruleset)
         fee = _ZERO
@@ -227,7 +233,8 @@ def _handle_standby(event: StandbyEvent, ctx: _EventHandlerCtx) -> EventEffect:
         rate, standby, fee = _band_pay(event, rules, band, terms.ruleset)
     call_pay = money(fee * event.calls)
     provenance = _provenance(event, rules)
-    gross = standby + call_pay
+    travel = travel_pay(event, rules, ctx.hourly)
+    gross = standby + call_pay + travel
     resolution = _require_resolution(ctx.resolver, _KIND, ctx.context)
     item = StandbyEarning(
         item_id=ctx.evt_id,
@@ -249,6 +256,7 @@ def _handle_standby(event: StandbyEvent, ctx: _EventHandlerCtx) -> EventEffect:
             "rate": rate,
             "calls": str(event.calls),
             "call_fee": fee,
+            "travel_pay": travel,
             "in_tfr_base": str(rules.in_tfr_base).lower(),
         },
         source=None if provenance is None else provenance.location,
@@ -270,4 +278,5 @@ def _handle_standby(event: StandbyEvent, ctx: _EventHandlerCtx) -> EventEffect:
         irpef_delta=gross,
         tfr_delta=gross if rules.in_tfr_base else _ZERO,
         decisions=[decision],
+        issues=standby_issues(event, rules, ctx.hourly),
     )

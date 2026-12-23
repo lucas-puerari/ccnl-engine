@@ -19,7 +19,9 @@ from the fifth; it bears no contribution, so it stands for the gross / 0.9051
 - June: 2,241.07 - 1,943.12 / 0.9051 = 94.21;
 - the 80% runs from the 123rd day: in August 1,792.86, below the 2,007.90 of
   INAIL, no top-up but for the holiday of 15 August: 86.20 - 64.77 = 21.43;
-- the 183 days are over at the start of September: INAIL alone.
+- the 183 days end on 1 September: past them "il lavoratore percepirà il normale
+  trattamento assicurativo", from INAIL itself, and the payslip holds one day of
+  thirty, 1,943.12 / 30 = 64.77.
 
 Injured on 2 January, June is past the 122 days of two years of service and
 within the 214 of seven: with three scatti 2,300.35 a month, INAIL 2,300.35 /
@@ -58,7 +60,7 @@ _INJURED = date(2026, 3, 2)
         (4, 30, "1517.62", "516.46"),
         (6, 30, "1943.12", "94.21"),
         (8, 31, "2007.90", "21.43"),
-        (9, 30, "1943.12", "0"),
+        (9, 30, "64.77", "0"),
     ],
     ids=["march", "april", "june", "august-80", "september-past-183"],
 )

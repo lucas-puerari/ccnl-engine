@@ -1,12 +1,9 @@
 """The notice of a new parent, of a housed worker and within the probation.
 
 No notice is owed within the probation (art. 2096 c.c.), unless the CCNL gives
-some workers one (:class:`~.models.ProbationNotice`).  A resignation in the
-protected period of a parent has the indemnities of a dismissal (D.Lgs.
-151/2001 art. 55 c. 1), unless the CCNL's workers are outside that article
-(``NoticeRules.protected_resignation_indemnity``).  A dismissal soon after the
-maternity leave may have a longer notice (``doubled_after_maternity_days``), and
-so may a worker who has a dwelling of the employer (``housed_bands``,
+some workers one (:class:`~.models.ProbationNotice`).  A dismissal soon after
+the maternity leave may have a longer notice (``doubled_after_maternity_days``),
+and so may a worker who has a dwelling of the employer (``housed_bands``,
 :func:`housed_notice`).
 """
 
@@ -14,12 +11,20 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from ccnl_engine.decision.models import (
+    CalculationIssue,
+    CalculationStatus,
+    IssueCause,
+)
 from ccnl_engine.employment.period.inputs import TerminationCause
 from ccnl_engine.termination.notice.band.models import NoticeBand
 from ccnl_engine.termination.notice.types import NoticeStart
 from ccnl_engine.termination.notice.workdays import period_of
+from ccnl_engine.types import present
 
 if TYPE_CHECKING:
+    from decimal import Decimal
+
     from ccnl_engine.employment.lodging.inputs import ServiceLodging
     from ccnl_engine.termination.notice.inputs import NoticeIndemnityEvent
     from ccnl_engine.termination.notice.models import NoticeRules
@@ -28,7 +33,6 @@ if TYPE_CHECKING:
 
 __all__ = [
     "PROBATION",
-    "PROTECTED_RESIGNATION",
     "after_maternity",
     "halved_housed_notice",
     "housed_notice",
@@ -36,12 +40,11 @@ __all__ = [
     "nil_reason",
     "probation_period",
     "probation_role_unknown",
+    "protected_reading",
 ]
 
 #: Reason of a nil decision within the probation.
 PROBATION = "notice_not_owed_in_probation"
-#: Reason of a nil decision on a protected resignation without an indemnity.
-PROTECTED_RESIGNATION = "notice_not_owed_protected_resignation"
 
 
 def housed_notice(
@@ -115,14 +118,6 @@ def nil_reason(
     """
     if in_probation(event, terms) and not _probation_notice(terms, cause):
         return PROBATION
-    if (
-        cause is TerminationCause.RESIGNATION
-        and terms.protected_parent
-        and terms.just_cause is not True
-        and terms.rules is not None
-        and not terms.rules.protected_resignation_indemnity
-    ):
-        return PROTECTED_RESIGNATION
     return None
 
 
@@ -154,6 +149,44 @@ def probation_period(
     return period_of(
         band, event.received_on, NoticeStart.DAY_AFTER, None, terms.holidays, ()
     )
+
+
+def protected_reading(terms: NoticeTerms, amount: Decimal) -> list[CalculationIssue]:
+    """Return the notice on an indemnity the text leaves open.
+
+    Lavoro domestico art. 25 c. 1 applies the law on maternity "con le
+    limitazioni ivi indicate": D.Lgs. 151/2001 art. 55 c. 1 gives the
+    indemnity, art. 62 c. 1 does not name that article for domestic work.
+    The caller has an ``amount`` the employer owes.
+
+    Returns:
+        A notice that does not block, with both amounts, on a resignation in
+        the protected period of a parent; nothing with a stated just cause,
+        which is owed the indemnity by any reading, nor in another CCNL.
+    """
+    if (
+        terms.ended_by is not TerminationCause.RESIGNATION
+        or not terms.protected_parent
+        or terms.just_cause is True
+        or not present(terms.rules).protected_resignation_is_reading
+    ):
+        return []
+    return [
+        CalculationIssue(
+            code="notice_protected_resignation_reading",
+            capability="termination_notice",
+            message=(
+                f"{amount} is paid as the notice indemnity of a resignation in "
+                "the protected period of a parent (D.Lgs. 151/2001 art. 55 c. "
+                "1): the CCNL applies the law on maternity 'con le limitazioni "
+                "ivi indicate', and art. 62 of the decree does not name art. 55 "
+                "for domestic work; by that reading 0.00 is owed"
+            ),
+            status=CalculationStatus.PROVISIONAL,
+            cause=IssueCause.RULE,
+            blocks=False,
+        )
+    ]
 
 
 def after_maternity(

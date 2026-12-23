@@ -133,11 +133,9 @@ renewal = BonusEvent(
 ### Increments paid inside the minimo
 
 A renewal usually raises the minimo tabellare, so its increments are paid in
-the base salary of every month, not as a separate event. The bundle does not
-record which agreement set each table of the minimo, and how much of the
-minimo counts as a renewal increment is a reading the engine does not
-settle. It never posts the 5% on the minimo; it decides what the worker
-facts alone decide.
+the base salary of every month, not as a separate event. The 5% is posted on
+the minimo of a CCNL that lists the renewal and the table before it; for the
+others the engine decides what the worker facts alone decide.
 
 A run of tax year 2026 by a withholding agent assesses the regime on its
 minimo when the level has a table dated within the signing window, on or
@@ -157,20 +155,74 @@ seniority increments. The engine takes the increment of the full-time table
 (the minimo of the run's date less the minimo in force the day before the
 first tranche of the earliest qualifying renewal) and scales it like the
 minimo of the run (part time, proration, extra month). Like a renewal
-increment paid as an event, it is taxed at its gross.
+increment paid as an event, it is taxed at its gross. The circular does not
+name the holidays taken: the engine reads them as ordinary pay, so their share
+of the increment bears the 5% too.
+
+In a month with absences only the part inside the pay the employer bears is
+taxed at 5%. The circular counts "le assenze, per la sola parte integrata dal
+datore di lavoro, che danno diritto alla conservazione del posto di lavoro
+(malattia, maternità/paternità, infortunio)". So:
+
+- unpaid days take their share of the increment away, and a month without
+  pay has none;
+- the indemnity of INPS or INAIL gives no share back, advanced or not;
+- the top-up and the waiting days the employer pays give back their share,
+  and days it pays whole (ferie, permits, holidays) never lose it;
+- the part of a 13th or 14th that INPS or INAIL already paid is left out;
+- the result is never above the taxable pay of the run.
+
+No text says which euros of a top-up hold the increment. The engine spreads
+it evenly: a top-up of a tenth of the pay of a day carries a tenth of its
+increment. The other reading puts the whole increment in the top-up, because
+the insurer pays on the wage before it. On a month of maternity of
+Metalmeccanico C3 (July 2026) the engine taxes 5.55 of the 53.17 and that
+reading all of it, 8.93 more net in the month; on two weeks of sickness of
+Turismo level 4 it taxes 104.64 of the 145.00, 5.65 less net. The decision
+keeps the increment of the whole month in `increment` and what the run taxes
+in `eligible_amount`.
+
+A worker paid by the hour has no day deducted, so the top-up of the employer
+adds its increment to the one of the hours worked, in the proportion of the
+monthly pay it is computed on. A month without an hour worked and with a
+top-up is assessed too.
 
 | Worker facts | Decision | Effect on the run |
 |---|---|---|
 | A known fact excludes the worker: public sector, 2025 income above 33,000, written waiver | `final`, the reason (e.g. `prior_income_above_ceiling`) | none |
 | Sector or 2025 income unknown | `provisional`, e.g. `prior_income_unknown` | one `rinnovo_eligibility_unknown` issue per missing fact: a `missing_fact` blocker naming `sector` or `employment_income` |
-| Every requirement met, the renewal and the table before it in the bundle | `final`, `renewal_increment_in_minimum_taxed`, amount the substitute tax; inputs `increment`, `pre_renewal_minimum`; source circ. 2/E | the increment leaves the ordinary IRPEF base and its 5% is posted as `substitute_tax` (codice tributo of the regime) |
+| Every requirement met, the renewal and the table before it in the bundle | `final`, `renewal_increment_in_minimum_taxed`, amount the substitute tax; inputs `increment`, `eligible_amount`, `pre_renewal_minimum`; source circ. 2/E | the increment leaves the ordinary IRPEF base and its 5% is posted as `substitute_tax` (codice tributo of the regime) |
 | Every requirement met, the CCNL lists no renewal or lacks the table before it | `provisional`, `renewal_increment_in_minimum_unquantified` | issue `rinnovo_minimum_increment_unquantified`: a `calculation_issue` blocker, since the ordinary IRPEF on the whole minimo may be too high |
+
+The increment leaves the reddito complessivo, but still counts in the test of
+the trattamento integrativo (see
+[Pay under a substitute tax](tax-credits.md#pay-under-a-substitute-tax)). A
+worker who owes little or no IRPEF pays more with the 5% than without it: the
+law leaves the written waiver to the worker, and the engine applies the 5% until
+`waived_regimes` states it.
 
 Bundled renewals (October 2026): Turismo Federalberghi (5 July 2024),
 Terziario Confesercenti (22 March 2024), Metalmeccanico Federmeccanica (22
 November 2025), Metalmeccanico Confapi (24 July 2025 and 4 June 2026). A run
 whose minimo has no table dated within the window (e.g. Farmacie private,
 last table of 2021) takes no decision on it.
+
+### Pay taxed apart in a month with little other pay
+
+The increments (5%) and the supplements (15%) leave the ordinary taxable at
+their gross, and the INPS of the worker on them stays on it. When the other
+pay of the month does not cover that INPS, the pay taxed apart stops at the
+taxable the run has with none of it taken out, so the ordinary taxable is
+never below zero: 100 euro of nights in a month without pay are taxed at 15%
+on 90.24.
+
+When several share that bound the lower rate is served first: the increments
+paid as an event, the one inside the minimo, then the supplements in the order
+of the events. No text sets an order; this one favours the worker, and what is
+left out of the 15% does not use its yearly cap. The other reading serves the
+supplements first: with 100 euro of nights and 100 of a renewal increment in a
+month without pay the substitute taxes are 19.02 instead of 17.07. The
+decision on an event records the bound in `taxable_left`.
 
 ## Night, holiday and shift supplements
 

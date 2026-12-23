@@ -75,6 +75,7 @@ INPUT_KEYS: Final = frozenset({
     "weekly_hours",
     "full_time_weekly_hours",
     "ordinary_hours_worked",
+    "contributable_hours",
     "regione",
     "comune_belfiore",
     "prior_year_employment_income",
@@ -92,6 +93,7 @@ INPUT_KEYS: Final = frozenset({
     "provincial_pay_element",
     "tfr_fund",
     "opening",
+    "leave_carried",
 })
 #: Events a record may state, each a line the payslip prints.  A sick pay
 #: override (``SickLeaveEvent``) and a TFR payout (``TerminationTFREvent``)
@@ -166,10 +168,7 @@ def _typed_inputs_errors(inputs: Mapping[str, object]) -> Iterator[str]:
             "'inail_rate' must be a non-negative decimal per mille "
             "string or 'not_applicable'"
         )
-    if "ordinary_hours_worked" in inputs and not _non_negative_decimal(
-        inputs["ordinary_hours_worked"]
-    ):
-        yield "'ordinary_hours_worked' must be a non-negative decimal string"
+    yield from _hours_errors(inputs)
     yield from _events_errors(inputs.get("events", []))
     fund = inputs.get("pension_fund", "none")
     if fund != "none" and not (
@@ -178,6 +177,17 @@ def _typed_inputs_errors(inputs: Mapping[str, object]) -> Iterator[str]:
     ):
         yield "'pension_fund' is \"none\" or states " + ", ".join(sorted(_FUND_FIELDS))
     yield from _payable_facts_errors(inputs)
+
+
+def _hours_errors(inputs: Mapping[str, object]) -> Iterator[str]:
+    """Check the hours of the month a record states.
+
+    Yields:
+        One reason per count of hours the runner cannot read.
+    """
+    for key in ("ordinary_hours_worked", "contributable_hours"):
+        if key in inputs and not _non_negative_decimal(inputs[key]):
+            yield f"{key!r} must be a non-negative decimal string"
 
 
 def _valid_inail_rate(rate: object) -> bool:
@@ -230,6 +240,8 @@ def _payable_facts_errors(inputs: Mapping[str, object]) -> Iterator[str]:
         yield "'tfr_fund' states " + ", ".join(sorted(_TFR_FUND_FIELDS))
     if inputs.get("opening", "zero_balances_at_january") != "zero_balances_at_january":
         yield "'opening' is \"zero_balances_at_january\""
+    if inputs.get("leave_carried", "none") != "none":
+        yield "'leave_carried' is \"none\": no leave of the year before is stated"
 
 
 def _events_errors(events: object) -> Iterator[str]:

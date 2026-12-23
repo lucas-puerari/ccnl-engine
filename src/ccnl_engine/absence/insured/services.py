@@ -23,6 +23,7 @@ if TYPE_CHECKING:
     from ccnl_engine.absence.insured.parental.hourly.models import (
         ParentalHourlyClause,
     )
+    from ccnl_engine.agreement.coverage.models import CCNLWorkRules
     from ccnl_engine.agreement.validity.rules import TimeSeries
     from ccnl_engine.compensation.element.types import MonthlyPayChain
     from ccnl_engine.compensation.hourly.absence.rules import AbsenceTerms
@@ -79,6 +80,7 @@ class InsuredTerms:
         contract_hours: Contracted weekly hours the worker states.
         seasonal_direct: Whether INPS pays a seasonal worker directly, the
             top-up of the CCNL staying with the employer; ``None`` unknown.
+        injury_by_category: Whether the CCNL pays an injury by category.
     """
 
     employed: tuple[date, date] | None
@@ -106,6 +108,7 @@ class InsuredTerms:
     hourly_chain: MonthlyPayChain | None = None
     contract_hours: Decimal | None = None
     seasonal_direct: bool | None = False
+    injury_by_category: bool = False
 
     @property
     def inps_advanced(self) -> bool:
@@ -155,6 +158,15 @@ def _of_section(
     ):
         return rules
     return rules.model_copy(update={"injury": rules.legacy_section_injury})
+
+
+def _injury_by_category(work: CCNLWorkRules | None) -> bool:
+    """Return whether the CCNL pays a work injury by category.
+
+    Returns:
+        ``True`` when it has ``injury_rules_by_category``.
+    """
+    return work is not None and bool(work.injury_rules_by_category)
 
 
 def insured_terms(ctx: RunContext) -> InsuredTerms:
@@ -215,6 +227,7 @@ def insured_terms(ctx: RunContext) -> InsuredTerms:
             else rules.injury.provenance.location
         ),
         category=sick.category,
+        injury_by_category=_injury_by_category(work),
         monthly_payments=sick.monthly_payments,
         vertical=ctx.request.work_pattern is not None,
         employer=ctx.request.employer,

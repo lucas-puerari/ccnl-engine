@@ -28,6 +28,7 @@ from typing import TYPE_CHECKING
 from ccnl_engine.errors import MissingRequiredFactError
 from ccnl_engine.sickness.cumulation import events
 from ccnl_engine.sickness.cumulation import limits as lim
+from ccnl_engine.sickness.cumulation.exclusions import excluded_days
 from ccnl_engine.sickness.history import relapse_chain
 from ccnl_engine.sickness.window.rules import window_start
 
@@ -38,6 +39,7 @@ if TYPE_CHECKING:
     from ccnl_engine.sickness.cumulation.worker import SicknessWorker
     from ccnl_engine.sickness.integration.band.models import SicknessSeniorityBand
     from ccnl_engine.sickness.integration.cumulation import SicknessCumulation
+    from ccnl_engine.sickness.models import SicknessEpisode
 
 __all__ = [
     "band_of",
@@ -82,6 +84,25 @@ def band_of(
     return held[0] if held else cumulation.band_of(months)
 
 
+def _counts_from(
+    cumulation: SicknessCumulation, episode: SicknessEpisode, first: date
+) -> bool:
+    """Return whether the counts hold a day of ``episode`` from ``first`` on.
+
+    Returns:
+        ``False`` for an illness whose days the CCNL all leaves out
+        (Autoscuole art. 23 A c. 8, tuberculosis).
+    """
+    days = (episode.ended_on - max(first, episode.started_on)).days + 1
+    return days > excluded_days(
+        (episode,),
+        first,
+        episode.ended_on,
+        hospital=cumulation.hospital_excluded_from_counts,
+        other=cumulation.excluded_from_counts,
+    )
+
+
 def calendar_band(
     treatment: CumulativeTreatment, band: SicknessSeniorityBand
 ) -> SicknessSeniorityBand:
@@ -90,14 +111,16 @@ def calendar_band(
     Returns:
         ``band`` counted by the calendar from the first day of the illness;
         ``band`` itself without months, or when another illness has a sick
-        day in the window that ends on the first day of the episode.
+        day the counts hold in the window that ends on the first day of the
+        episode.
     """
     if band.comporto_months is None:
         return band
     start, earlier = treatment.episode.started_on, treatment.earlier
     first = window_start(start, 0, band.window_months or 0)
     illness = relapse_chain(treatment.episode, earlier)
-    if any(e.ended_on >= first and e not in illness for e in earlier):
+    others = [e for e in earlier if e not in illness and e.ended_on >= first]
+    if any(_counts_from(treatment.cumulation, e, first) for e in others):
         return band
     return band.by_calendar(illness[-1].started_on)
 

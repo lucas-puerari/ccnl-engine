@@ -8,7 +8,8 @@ renewal signed within the window: the regime is assessed on it by
 
 When the CCNL lists the renewal and the table before it, the increment is
 measured: :func:`renewal_settlement` takes it out of the ordinary IRPEF base
-of the run and posts its substitute tax.
+of the run and posts its substitute tax, for the part inside the pay the
+employer bears (:mod:`~ccnl_engine.compensation.renewal_minimum.borne.services`).
 """
 
 from __future__ import annotations
@@ -17,7 +18,6 @@ from decimal import Decimal
 from typing import TYPE_CHECKING
 
 from ccnl_engine.compensation.renewal_minimum.rules import (
-    INCREMENT_TAXED,
     RenewalMinimum,
     RenewalMinimumAssessment,
     assess_renewal_minimum,
@@ -35,7 +35,7 @@ from ccnl_engine.regime.requirement.rules import worker_facts_of
 if TYPE_CHECKING:
     from ccnl_engine.period.context.services import RunContext
 
-__all__ = ["assess_run", "renewal_minimum", "renewal_settlement"]
+__all__ = ["assess_run", "regular_increment", "renewal_minimum", "renewal_settlement"]
 
 #: Pay item kind the substitute tax on the minimo is posted against.
 _KIND = "base_salary"
@@ -50,8 +50,15 @@ def renewal_minimum(ctx: RunContext) -> RenewalMinimumAssessment | None:
     return ctx.renewal
 
 
-def assess_run(ctx: RunContext) -> RenewalMinimumAssessment | None:
+def assess_run(
+    ctx: RunContext, *, topped_up: bool = False
+) -> RenewalMinimumAssessment | None:
     """Assess the renewal regime on the minimo the run pays.
+
+    Args:
+        ctx: The run.
+        topped_up: Whether the employer tops up an absence of a worker paid
+            by the hour, who has an increment even without an hour worked.
 
     Returns:
         The assessment, or ``None`` when the employer is not a withholding
@@ -65,7 +72,9 @@ def assess_run(ctx: RunContext) -> RenewalMinimumAssessment | None:
     regime = ctx.var_pay_rules.rinnovo
     year = ctx.fiscal_year
     minimum = ctx.chain.base
-    if not ctx.withholding_agent or not regime.in_force(year) or minimum <= 0:
+    if not ctx.withholding_agent or not regime.in_force(year):
+        return None
+    if minimum <= 0 and not topped_up:
         return None
     contract = ctx.contract
     competence = contract.tctx.competence
@@ -90,6 +99,27 @@ def assess_run(ctx: RunContext) -> RenewalMinimumAssessment | None:
     )
 
 
+def regular_increment(ctx: RunContext) -> Decimal:
+    """Return the renewal increment inside the minimo of a whole regular month.
+
+    Returns:
+        The increment at the hours of the worker, whatever the run pays;
+        zero when it cannot be measured.
+    """
+    contract = ctx.contract
+    competence = contract.tctx.competence
+    series = contract.level.base_salary
+    pre = pre_renewal_minimum(
+        series,
+        contract.ccnl.parameters.renewals,
+        ctx.var_pay_rules.rinnovo,
+        competence,
+        contract.level.code,
+    )
+    full = series.value_at(competence)
+    return _increment(ctx.regular_chain.base, full, pre) or Decimal(0)
+
+
 def _increment(paid: Decimal, full: Decimal, pre: Decimal | None) -> Decimal | None:
     """Return the renewal increment inside the minimo the run pays.
 
@@ -105,20 +135,23 @@ def _increment(paid: Decimal, full: Decimal, pre: Decimal | None) -> Decimal | N
     return money(paid * max(full - pre, Decimal(0)) / full)
 
 
-def renewal_settlement(ctx: RunContext) -> ExtraMonthSettlement:
+def renewal_settlement(
+    ctx: RunContext, assessment: RenewalMinimumAssessment
+) -> ExtraMonthSettlement:
     """Take a taxed renewal increment out of the ordinary IRPEF base.
 
+    Args:
+        ctx: The run.
+        assessment: Its assessment, on the increment the employer bears.
+
     Returns:
-        A negative IRPEF base of the increment and the ledger entry of its
-        substitute tax; nothing when the increment is not taxed.
+        The decision, with a negative IRPEF base of the increment and the
+        ledger entry of its substitute tax when an increment is taxed.
     """
-    assessment = renewal_minimum(ctx)
-    if assessment is None or assessment.decision.reason_code != INCREMENT_TAXED:
-        return ExtraMonthSettlement()
     decision = assessment.decision
     increment = assessment.taxed_increment
     if not increment:
-        return ExtraMonthSettlement()
+        return ExtraMonthSettlement(renewal=decision)
     tax = decision.amount or Decimal(0)
     regime = ctx.var_pay_rules.rinnovo
     item_id = f"{regime.regime_id}_minimum_{ctx.run_id}"
@@ -132,4 +165,9 @@ def renewal_settlement(ctx: RunContext) -> ExtraMonthSettlement:
         tax,
         remittance_code=REGIME_CODES.get(regime.regime_id),
     )
-    return ExtraMonthSettlement(entries=(entry,), irpef_base=-increment)
+    return ExtraMonthSettlement(
+        entries=(entry,),
+        irpef_base=-increment,
+        renewal_taxed=increment,
+        renewal=decision,
+    )

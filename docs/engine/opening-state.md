@@ -99,7 +99,7 @@ every episode. Left `None`, the list covers the tax year only, from
 1 January. A CCNL that counts the sickness of earlier years
 (Metalmeccanici Federmeccanica: comporto over three years, treatment chain
 across episodes, see
-[Sickness counted over several episodes](work-rules.md#sickness-counted-over-several-episodes))
+[Sickness counted over several episodes](work-rules-sickness.md#sickness-counted-over-several-episodes))
 cannot count the days before it. As many sick days as calendar days
 between the start of the window (or of the employment, if stated and
 later) and that day could be missing, so a mid-employment import without
@@ -158,7 +158,12 @@ The ratei of the extra months the previous provider matured go in
 `payment_year`, the last day counted (`through`, in that year or the one
 before), the ratei `matured` by then, the part already `liquidated` and,
 when known, the `weighted` ratei (each times the part-time ratio it
-matured at). The engine replaces the months its rule counts up to
+matured at) and `insurer_ratei`, the part of the INPS and INAIL indemnities
+that stands for them, for a CCNL that withholds it with the extra month
+(Autoscuole art. 23 D c. 5): `0` when there is none; `None`, not known,
+withholds nothing and the run that pays them has the notice
+`insurer_ratei_unknown`; `OpeningBalances.insurer_ferie` states the same part
+for the ferie still to take. The engine replaces the months its rule counts up to
 `through` with them; `None` leaves the windows unknown up to the last
 month imported.
 
