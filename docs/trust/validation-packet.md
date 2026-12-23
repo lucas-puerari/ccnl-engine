@@ -30,7 +30,9 @@ a domestic worker (the paid hours of the month INPS is due on), and optional `in
 or `"not_applicable"` only when no premium is owed), and `opening`
 (`zero_balances_at_january`: the tax year opens with imported balances that
 carry nothing from the year before, and the months before the run are
-computed on the same facts). A packet then blocks only on what the engine
+computed on the same facts) and `leave_carried` (`none`: no leave left from the
+year before; when it is not stated, the leave left at a termination is not
+paid). A packet then blocks only on what the engine
 does not compute yet and on the INAIL position where its source does not
 supply one. The 42 synthetic pilot packets have no source for an employer's
 INAIL rate or exemption, so none states `inail_rate`: all 42 remain

@@ -22,7 +22,7 @@ Overtime, the Sundays being festive days of the CCNL:
 Overtime, that Sunday not being a festive day:
 - materiali-costruzione-lapidei-confapi art. 21 (PDF p. 86): "la domenica
   viene considerata giorno lavorativo": 30%, at night 50%.
-  L4: 2,096.25 / 174 = 12.047414: 156.62, 180.71;
+  L4: 2,225.07 / 174 = 12.787759: 166.24, 191.82;
 - vetro art. 19 (PDF p. 86), festive is the Sunday "senza riposo
   compensativo": 18% of the first eight hours over 40, at night 50%; in shifts
   the 38% and 58% of art. 20 (PDF p. 88), which absorb the lower.
@@ -32,7 +32,7 @@ Overtime, that Sunday not being a festive day:
   at night 50%.  AC2: 2,515.96 / 174 = 14.459540: 187.97, 216.89.
 
 Ordinary hours, the premium alone on the monthly pay: Confapi, Confimi 10%
-(row d), 10.43 and 11.98; pelli 45%, 41.62; lapidei 12%, 11.57 and 12.64;
+(row d), 10.43 and 11.98; pelli 45%, 41.62; lapidei 12%, 12.28 and 12.64;
 vetro 10%, 11.01, and 38% in shifts, 41.86; legno none.
 """
 
@@ -103,7 +103,7 @@ def _paid(result: PeriodResult) -> Decimal:
             ("pelli-cuoio-industria-assopellettieri", "173.43", "196.56", "196.56"),
             ("tessile-smi", "180.45", "186.05", "186.05"),
             ("lapidei-industria", "197.49", "197.49", "197.49"),
-            ("materiali-costruzione-lapidei-confapi", "156.62", "180.71", "180.71"),
+            ("materiali-costruzione-lapidei-confapi", "166.24", "191.82", "191.82"),
             ("vetro-meccanizzato-assovetro", "162.47", "206.53", "217.54"),
             ("legno-arredamento-federlegno", "187.97", "216.89", "216.89"),
         )
@@ -161,7 +161,7 @@ def test_the_glass_shift_worker_has_the_sunday_premium_by_day() -> None:
             ("metalmeccanico-confimi-pmi", "11.98"),
             ("pelli-cuoio-industria-assopellettieri", "41.62"),
             ("lapidei-industria", "12.64"),
-            ("materiali-costruzione-lapidei-confapi", "11.57"),
+            ("materiali-costruzione-lapidei-confapi", "12.28"),
             ("vetro-meccanizzato-assovetro", "11.01"),
             ("legno-arredamento-federlegno", "0.00"),
         )
@@ -184,12 +184,12 @@ def test_the_ordinary_hours_of_a_glass_shift_worker() -> None:
 
 @pytest.mark.census("materiali-costruzione-lapidei-confapi")
 def test_the_day_of_the_rest_is_a_festive_day() -> None:
-    """Art. 21: eight hours on the Tuesday, 8 x 12.047414 x 1.50 = 144.57."""
+    """Art. 21: eight hours on the Tuesday, 8 x 12.047414 x 1.50 = 153.45."""
     event = HolidayWorkEvent(
         date(2026, 11, 10), hours=Decimal(8), kind=HolidayWorkKind.REST_DAY
     )
     result = _month("materiali-costruzione-lapidei-confapi", event)
-    assert _paid(result) == Decimal("144.57")
+    assert _paid(result) == Decimal("153.45")
 
 
 @pytest.mark.census("metalmeccanico-confapi")
