@@ -100,7 +100,9 @@ class TfrSubstituteTax(BaseModel):
     """Substitute tax on the revaluation (D.Lgs. 47/2000 art. 11 cc. 3-4).
 
     The employer applies it to the revaluation of each year and charges it
-    to the TFR fund; it is not withheld from the pay of the run.
+    to the TFR fund; it is not withheld from the pay of the run.  An employer
+    that is not a withholding agent (a household) applies none: the worker
+    pays it with the tax return of the year the TFR is paid in (c. 4).
 
     Attributes:
         rate: Tax rate, 17%.

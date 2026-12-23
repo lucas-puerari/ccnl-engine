@@ -3,6 +3,88 @@
   "ccnl_id": "metalmeccanico-federmeccanica",
   "requirements": [
     {
+      "id": "apprenticeship_notice_at_training_end",
+      "institute": "apprenticeship",
+      "variant": "notice_at_training_end",
+      "source": {
+        "document_id": "fim-ccnl-federmeccanica-2025-11-22",
+        "section": "Apprenticeship annex art. 13, p. 227"
+      },
+      "discriminant": "Apprentice.training_ends_on",
+      "rule": "work_rules.notice.apprentice_end_days",
+      "calculation": "apprenticeship",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/termination/test_federmeccanica_notice_text.py::test_the_notice_at_the_end_of_the_training[all-worked-impiegato]",
+        "tests/knowledge/ccnl_engine/termination/test_federmeccanica_notice_text.py::test_the_notice_at_the_end_of_the_training[all-worked-operaio]",
+        "tests/knowledge/ccnl_engine/termination/test_federmeccanica_notice_text.py::test_the_notice_at_the_end_of_the_training[at-the-term-impiegato]",
+        "tests/knowledge/ccnl_engine/termination/test_federmeccanica_notice_text.py::test_the_notice_at_the_end_of_the_training[at-the-term-operaio]",
+        "tests/knowledge/ccnl_engine/termination/test_federmeccanica_notice_text.py::test_the_notice_at_the_end_of_the_training[five-days-worked-impiegato]",
+        "tests/knowledge/ccnl_engine/termination/test_federmeccanica_notice_text.py::test_the_notice_at_the_end_of_the_training[five-days-worked-operaio]"
+      ],
+      "remediation": "Recheck 15 days from the end of the training (p. 227). The days worked after it are paid at the last percentage of the track only while Apprentice.months_elapsed names the last month of the training."
+    },
+    {
+      "id": "disciplinary_fine_three_hours_of_minimum",
+      "institute": "disciplinary_fine",
+      "variant": "three_hours_of_minimum",
+      "source": {
+        "document_id": "fim-ccnl-federmeccanica-2025-11-22",
+        "section": "Sez. IV Tit. VII art. 8, p. 188"
+      },
+      "discriminant": "DisciplinaryFineEvent.amount",
+      "rule": "work_rules.fine_caps",
+      "calculation": "disciplinary_fine",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "The fine is at most three hours 'calcolata sul minimo tabellare': C3 until May 2026, 2158.26 / 173 x 3 = 37.43. A fine of 100 withholds 50.59, the four hours of the law on the whole pay (L. 300/1970 art. 7): 13.16 too much. Write the cap with its base, the minimo alone, and test it."
+    },
+    {
+      "id": "leave_permits_of_a_longer_week",
+      "institute": "leave",
+      "variant": "permits_of_a_longer_week",
+      "source": {
+        "document_id": "fim-ccnl-federmeccanica-2025-11-22",
+        "section": "Sez. IV Tit. II art. 6, p. 75"
+      },
+      "discriminant": "Employment.full_time_weekly_hours",
+      "rule": "work_rules.time_supplements.week_divisors",
+      "calculation": "leave",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_federmeccanica_discontinuous_weeks_text.py::test_the_permits_follow_the_week[40]",
+        "tests/knowledge/ccnl_engine/working_time/test_federmeccanica_discontinuous_weeks_text.py::test_the_permits_follow_the_week[44]",
+        "tests/knowledge/ccnl_engine/working_time/test_federmeccanica_discontinuous_weeks_text.py::test_the_permits_follow_the_week[48]",
+        "tests/knowledge/ccnl_engine/working_time/test_federmeccanica_discontinuous_weeks_text.py::test_the_permits_follow_the_week[half-of-48]"
+      ],
+      "remediation": "Recheck the hours of permits of a week of 44 or 48 hours: 114.4 and 124.8 a year."
+    },
+    {
+      "id": "minimum_pay_longer_week",
+      "institute": "minimum_pay",
+      "variant": "longer_week",
+      "source": {
+        "document_id": "fim-ccnl-federmeccanica-2025-11-22",
+        "section": "Sez. IV Tit. II art. 6, p. 75"
+      },
+      "discriminant": "Employment.full_time_weekly_hours",
+      "rule": "work_rules.time_supplements.week_divisors",
+      "calculation": "base_salary",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_federmeccanica_discontinuous_weeks_text.py::test_the_month_follows_the_week[40]",
+        "tests/knowledge/ccnl_engine/working_time/test_federmeccanica_discontinuous_weeks_text.py::test_the_month_follows_the_week[44]",
+        "tests/knowledge/ccnl_engine/working_time/test_federmeccanica_discontinuous_weeks_text.py::test_the_month_follows_the_week[48]",
+        "tests/knowledge/ccnl_engine/working_time/test_federmeccanica_discontinuous_weeks_text.py::test_the_month_follows_the_week[half-of-48]",
+        "tests/knowledge/ccnl_engine/working_time/test_federmeccanica_discontinuous_weeks_text.py::test_the_month_follows_the_week[half-of-40]",
+        "tests/knowledge/ccnl_engine/working_time/test_federmeccanica_discontinuous_weeks_text.py::test_the_thirteenth_follows_the_week",
+        "tests/knowledge/ccnl_engine/working_time/test_federmeccanica_discontinuous_weeks_text.py::test_a_holiday_on_sunday_follows_the_week",
+        "tests/knowledge/ccnl_engine/working_time/test_federmeccanica_discontinuous_weeks_text.py::test_the_sickness_follows_the_week",
+        "tests/knowledge/ccnl_engine/working_time/test_federmeccanica_discontinuous_weeks_text.py::test_the_end_follows_the_week"
+      ],
+      "remediation": "Recheck the reading of point III: a week of 44 or 48 hours is paid x 1.1 or x 1.2 to every discontinuous worker hired for it, and not only to those already hired at 9 and 10 hours a day. The other reading takes 448.21 a month from a C3 of 48 hours with one scatto."
+    },
+    {
       "id": "overtime_exempt_quota",
       "institute": "overtime",
       "variant": "exempt_quota",
@@ -14,6 +96,316 @@
       "state": "unverified",
       "scenarios": [],
       "remediation": "Verify the exempt-quota supplement against an exact scenario for each applicable threshold."
+    },
+    {
+      "id": "overtime_longer_week",
+      "institute": "overtime",
+      "variant": "longer_week",
+      "source": {
+        "document_id": "fim-ccnl-federmeccanica-2025-11-22",
+        "section": "Sez. IV Tit. II art. 6, p. 75"
+      },
+      "discriminant": "Employment.full_time_weekly_hours",
+      "rule": "work_rules.time_supplements.week_divisors",
+      "calculation": "overtime",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_federmeccanica_discontinuous_weeks_text.py::test_the_overtime_hour_is_the_same[40]",
+        "tests/knowledge/ccnl_engine/working_time/test_federmeccanica_discontinuous_weeks_text.py::test_the_overtime_hour_is_the_same[44]",
+        "tests/knowledge/ccnl_engine/working_time/test_federmeccanica_discontinuous_weeks_text.py::test_the_overtime_hour_is_the_same[48]"
+      ],
+      "remediation": "Recheck that the overtime hour of a week of 44 or 48 hours is that of 40: 16.19 for a C3 with one scatto."
+    },
+    {
+      "id": "overtime_sunday_rest_on_another_day",
+      "institute": "overtime",
+      "variant": "sunday_rest_on_another_day",
+      "source": {
+        "document_id": "fim-ccnl-federmeccanica-2025-11-22",
+        "section": "Sez. IV Tit. III art. 7 rows f) and m), pp. 120-121"
+      },
+      "discriminant": "OvertimeEvent.kind",
+      "rule": "work_rules.time_supplements.overtime_bands",
+      "calculation": "overtime",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_federmeccanica_sunday_text.py::test_the_overtime_of_a_sunday[day-with-rest]",
+        "tests/knowledge/ccnl_engine/working_time/test_federmeccanica_sunday_text.py::test_the_overtime_of_a_sunday[day-with-rest-shifts]",
+        "tests/knowledge/ccnl_engine/working_time/test_federmeccanica_sunday_text.py::test_the_overtime_of_a_sunday[night-with-rest]",
+        "tests/knowledge/ccnl_engine/working_time/test_federmeccanica_sunday_text.py::test_the_overtime_of_a_sunday[night-with-rest-shifts]",
+        "tests/knowledge/ccnl_engine/working_time/test_federmeccanica_sunday_text.py::test_the_overtime_of_a_sunday[day-without-rest]",
+        "tests/knowledge/ccnl_engine/working_time/test_federmeccanica_sunday_text.py::test_the_overtime_of_a_sunday[on-the-rest-day]",
+        "tests/knowledge/ccnl_engine/working_time/test_federmeccanica_sunday_text.py::test_the_overtime_of_a_sunday[night-without-rest]",
+        "tests/knowledge/ccnl_engine/working_time/test_federmeccanica_sunday_text.py::test_the_overtime_of_a_sunday[night-without-rest-shifts]"
+      ],
+      "remediation": "Recheck rows e), f), l) and m): SUNDAY and NIGHT_SUNDAY are the Sunday with the rest on another day (35%, at night 55%, on shifts 50%); HOLIDAY, REST_DAY and NIGHT_HOLIDAY the day without it (55%, at night 75%, on shifts 65%)."
+    },
+    {
+      "id": "overtime_weekday_holiday_with_rest",
+      "institute": "overtime",
+      "variant": "weekday_holiday_with_rest",
+      "source": {
+        "document_id": "fim-ccnl-federmeccanica-2025-11-22",
+        "section": "Sez. IV Tit. III art. 7 row f), p. 120"
+      },
+      "discriminant": "OvertimeEvent.kind",
+      "rule": "work_rules.time_supplements.overtime_bands",
+      "calculation": "overtime",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Overtime on a holiday of the week with the compensatory rest has 35%, and no kind of overtime says there is the rest: HOLIDAY pays 55%. For four hours of a C3 with one scatto 80.32 are paid and 69.95 are due, 10.37 too much."
+    },
+    {
+      "id": "sickness_holiday",
+      "institute": "sickness",
+      "variant": "holiday",
+      "source": {
+        "document_id": "fim-ccnl-federmeccanica-2025-11-22",
+        "section": "Sez. IV Tit. III art. 9, pp. 123-124"
+      },
+      "discriminant": "SicknessEpisode and category",
+      "rule": "work_rules.sickness_rules.holiday",
+      "calculation": "sickness",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/sickness/test_federmeccanica_net_sickness_text.py::test_a_holiday_reaches_the_gross_pay[impiegato]",
+        "tests/knowledge/ccnl_engine/sickness/test_federmeccanica_net_sickness_text.py::test_a_holiday_reaches_the_gross_pay[operaio]"
+      ],
+      "remediation": "Art. 9 does not say net: read as the gross pay of the day (C3 operaio with one scatto, Easter Monday 2026: 5.88 more than on the net reading). Recheck at the next renewal."
+    },
+    {
+      "id": "sickness_hospital_stay",
+      "institute": "sickness",
+      "variant": "hospital_stay",
+      "source": {
+        "document_id": "fim-ccnl-federmeccanica-2025-11-22",
+        "section": "Sez. IV Tit. VI art. 2, p. 160"
+      },
+      "discriminant": "SicknessEpisode.hospital_stays",
+      "rule": "work_rules.sickness_rules.cumulation.hospital_stay",
+      "calculation": "sickness",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/sickness/test_federmeccanica_net_sickness_text.py::test_a_long_stay_in_hospital_is_paid_in_full[impiegato-home]",
+        "tests/knowledge/ccnl_engine/sickness/test_federmeccanica_net_sickness_text.py::test_a_long_stay_in_hospital_is_paid_in_full[impiegato-hospital]",
+        "tests/knowledge/ccnl_engine/sickness/test_federmeccanica_net_sickness_text.py::test_a_long_stay_in_hospital_is_paid_in_full[operaio-home]",
+        "tests/knowledge/ccnl_engine/sickness/test_federmeccanica_net_sickness_text.py::test_a_long_stay_in_hospital_is_paid_in_full[operaio-hospital]"
+      ],
+      "remediation": "Recheck the whole pay of a stay over ten days, for at most 61 days (p. 160). The text does not say whether the 61 days count the days already whole: the run counts them from the first day of the stay."
+    },
+    {
+      "id": "sickness_net_integration",
+      "institute": "sickness",
+      "variant": "net_integration",
+      "source": {
+        "document_id": "fim-ccnl-federmeccanica-2025-11-22",
+        "section": "Sez. IV Tit. VI art. 2, p. 160"
+      },
+      "discriminant": "SicknessEpisode and category",
+      "rule": "work_rules.sickness_rules.net_basis",
+      "calculation": "sickness",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/sickness/test_federmeccanica_net_sickness_text.py::test_the_integration_reaches_the_net_pay[impiegato]",
+        "tests/knowledge/ccnl_engine/sickness/test_federmeccanica_net_sickness_text.py::test_the_integration_reaches_the_net_pay[operaio]"
+      ],
+      "remediation": "Recheck the net basis of the integration (p. 160) against the linked test, an operaio with the INPS indemnity and an impiegato without."
+    },
+    {
+      "id": "sickness_probation",
+      "institute": "sickness",
+      "variant": "probation",
+      "source": {
+        "document_id": "fim-ccnl-federmeccanica-2025-11-22",
+        "section": "Sez. IV Tit. VI art. 2, p. 160"
+      },
+      "discriminant": "EmploymentPeriod.probation_until",
+      "rule": "work_rules.sickness_rules.after_probation",
+      "calculation": "sickness",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/sickness/test_federmeccanica_net_sickness_text.py::test_nothing_is_added_in_the_probation[impiegato]",
+        "tests/knowledge/ccnl_engine/sickness/test_federmeccanica_net_sickness_text.py::test_nothing_is_added_in_the_probation[operaio]"
+      ],
+      "remediation": "Recheck that nothing is due beyond the INPS indemnity within the probation (p. 160). A run without the end of the probation asks for it."
+    },
+    {
+      "id": "sickness_repeated_short_absences",
+      "institute": "sickness",
+      "variant": "repeated_short_absences",
+      "source": {
+        "document_id": "fim-ccnl-federmeccanica-2025-11-22",
+        "section": "Sez. IV Tit. VI art. 2, p. 160"
+      },
+      "discriminant": "SicknessEpisode.short_absence_exempt",
+      "rule": "work_rules.sickness_rules.cumulation.short_absences",
+      "calculation": "sickness",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/sickness/test_federmeccanica_net_sickness_text.py::test_the_repeated_short_absences[fifth-impiegato]",
+        "tests/knowledge/ccnl_engine/sickness/test_federmeccanica_net_sickness_text.py::test_the_repeated_short_absences[fifth-operaio]",
+        "tests/knowledge/ccnl_engine/sickness/test_federmeccanica_net_sickness_text.py::test_the_repeated_short_absences[fourth-impiegato]",
+        "tests/knowledge/ccnl_engine/sickness/test_federmeccanica_net_sickness_text.py::test_the_repeated_short_absences[fourth-operaio]"
+      ],
+      "remediation": "Recheck 66% on the first three days of the fourth absence of the calendar year up to five days and 50% from the fifth (p. 160)."
+    },
+    {
+      "id": "sunday_holiday_fourth_of_october",
+      "institute": "sunday_holiday",
+      "variant": "fourth_of_october",
+      "source": {
+        "document_id": "fim-ccnl-federmeccanica-2025-11-22",
+        "section": "Sez. IV Tit. III art. 9, pp. 123-124"
+      },
+      "discriminant": "PayrollRun month",
+      "rule": "work_rules.sunday_holidays",
+      "calculation": "sunday_holiday",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_federmeccanica_sunday_text.py::test_the_fourth_of_october_on_a_sunday[operaio]",
+        "tests/knowledge/ccnl_engine/working_time/test_federmeccanica_sunday_text.py::test_the_fourth_of_october_on_a_sunday[impiegato]"
+      ],
+      "remediation": "Recheck 1/26 of the monthly pay in the October of a year whose 4 October is a Sunday: 86.20 in 2026 for a C3 with one scatto."
+    },
+    {
+      "id": "sunday_work_ordinary_hours_with_rest",
+      "institute": "sunday_work",
+      "variant": "ordinary_hours_with_rest",
+      "source": {
+        "document_id": "fim-ccnl-federmeccanica-2025-11-22",
+        "section": "Sez. IV Tit. III art. 7 rows d) and i), p. 120"
+      },
+      "discriminant": "HolidayWorkEvent.kind",
+      "rule": "work_rules.time_supplements.supplement_bands",
+      "calculation": "holiday_work",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_federmeccanica_sunday_text.py::test_the_ordinary_hours_of_a_sunday_with_the_rest[day]",
+        "tests/knowledge/ccnl_engine/working_time/test_federmeccanica_sunday_text.py::test_the_ordinary_hours_of_a_sunday_with_the_rest[night]",
+        "tests/knowledge/ccnl_engine/working_time/test_federmeccanica_sunday_text.py::test_a_sunday_night_sent_as_an_ordinary_night[from-22]",
+        "tests/knowledge/ccnl_engine/working_time/test_federmeccanica_sunday_text.py::test_a_sunday_night_sent_as_an_ordinary_night[early]"
+      ],
+      "remediation": "Recheck 10% by day and 35% at night. A night event dated on a Sunday is paid as an ordinary night (30%), with the notice sunday_night_paid_as_ordinary_night that names the right kinds."
+    },
+    {
+      "id": "termination_notice_suspended_by_injury",
+      "institute": "termination_notice",
+      "variant": "suspended_by_injury",
+      "source": {
+        "document_id": "fim-ccnl-federmeccanica-2025-11-22",
+        "section": "Sez. IV Tit. VI art. 1, p. 157"
+      },
+      "discriminant": "WorkInjuryEvent and termination cause",
+      "rule": "work_rules.notice.suspended_by",
+      "calculation": "termination_notice",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/termination/test_federmeccanica_notice_text.py::test_a_sickness_does_not_suspend_it",
+        "tests/knowledge/ccnl_engine/termination/test_federmeccanica_notice_text.py::test_an_injury_suspends_the_notice_of_a_dismissal[before-the-notice-impiegato]",
+        "tests/knowledge/ccnl_engine/termination/test_federmeccanica_notice_text.py::test_an_injury_suspends_the_notice_of_a_dismissal[before-the-notice-operaio]",
+        "tests/knowledge/ccnl_engine/termination/test_federmeccanica_notice_text.py::test_an_injury_suspends_the_notice_of_a_dismissal[during-the-notice-impiegato]",
+        "tests/knowledge/ccnl_engine/termination/test_federmeccanica_notice_text.py::test_an_injury_suspends_the_notice_of_a_dismissal[during-the-notice-operaio]",
+        "tests/knowledge/ccnl_engine/termination/test_federmeccanica_notice_text.py::test_an_injury_suspends_the_notice_of_a_dismissal[none-impiegato]",
+        "tests/knowledge/ccnl_engine/termination/test_federmeccanica_notice_text.py::test_an_injury_suspends_the_notice_of_a_dismissal[none-operaio]",
+        "tests/knowledge/ccnl_engine/termination/test_federmeccanica_notice_text.py::test_an_injury_suspends_the_notice_of_a_dismissal[throughout-impiegato]",
+        "tests/knowledge/ccnl_engine/termination/test_federmeccanica_notice_text.py::test_an_injury_suspends_the_notice_of_a_dismissal[throughout-operaio]",
+        "tests/knowledge/ccnl_engine/termination/test_federmeccanica_notice_text.py::test_the_notice_of_a_resignation_runs_on"
+      ],
+      "remediation": "Recheck that only a work injury, and only in a dismissal, stops the notice (p. 157). The post is kept until the clinical healing (p. 156, letter b)."
+    },
+    {
+      "id": "welfare_equalising_element_part_time",
+      "institute": "welfare",
+      "variant": "equalising_element_part_time",
+      "source": {
+        "document_id": "fim-ccnl-federmeccanica-2025-11-22",
+        "section": "Sez. IV Tit. IV art. 13, p. 138"
+      },
+      "discriminant": "Employment.weekly_hours",
+      "rule": "parameters.equalisation_element",
+      "calculation": "special_supplement",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "The text does not say whether the 485 of June are cut for a part time. The engine pays 485 to everybody. The other reading, by the proportion of D.Lgs. 81/2015 art. 7 c. 2, pays 242.50 at 20 hours of 40, 291 at 24 of 40 and 582 at 48. The CCNL writes it when a sum is not to be cut (welfare 250, p. 142) and is silent here; published guides go both ways."
+    },
+    {
+      "id": "workplace_injury_apprentice_in_probation",
+      "institute": "workplace_injury",
+      "variant": "apprentice_in_probation",
+      "source": {
+        "document_id": "fim-ccnl-federmeccanica-2025-11-22",
+        "section": "Apprenticeship annex art. 10, p. 227"
+      },
+      "discriminant": "Apprentice and EmploymentPeriod.probation_until",
+      "rule": "work_rules.insured_absence.injury",
+      "calculation": "workplace_injury",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Art. 10 gives arts. 1 and 2 to the 'apprendista non in prova': in the probation only INAIL and the 60% of the law on the three waiting days are due (DPR 1124/1965 art. 73). The engine pays all the same: a C3 apprentice at 85%, hired on 1 September 2026 and injured from the 14th to the 30th, has a top-up of 193.31 and 216.89 for the waiting days, against 0 and 130.13: 280.07 too much. The injury rule has no condition on the probation: add one, for the apprentices of this agreement, and test it."
+    },
+    {
+      "id": "workplace_injury_holiday",
+      "institute": "workplace_injury",
+      "variant": "holiday",
+      "source": {
+        "document_id": "fim-ccnl-federmeccanica-2025-11-22",
+        "section": "Sez. IV Tit. III art. 9, pp. 123-124"
+      },
+      "discriminant": "WorkInjuryEvent",
+      "rule": "work_rules.insured_absence.injury.holiday",
+      "calculation": "workplace_injury",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_federmeccanica_injury_text.py::test_the_top_up_reaches_the_net_pay[april-impiegato]",
+        "tests/knowledge/ccnl_engine/absence/test_federmeccanica_injury_text.py::test_the_top_up_reaches_the_net_pay[april-operaio]",
+        "tests/knowledge/ccnl_engine/absence/test_federmeccanica_injury_text.py::test_the_top_up_reaches_the_net_pay[august-80-impiegato]",
+        "tests/knowledge/ccnl_engine/absence/test_federmeccanica_injury_text.py::test_the_top_up_reaches_the_net_pay[august-80-operaio]"
+      ],
+      "remediation": "Art. 9 does not say net: read as the gross pay of the day (C3 with one scatto, April 2026 in the 80% band 20.92; on the net reading 14.29). Recheck at the next renewal."
+    },
+    {
+      "id": "workplace_injury_net_top_up",
+      "institute": "workplace_injury",
+      "variant": "net_top_up",
+      "source": {
+        "document_id": "fim-ccnl-federmeccanica-2025-11-22",
+        "section": "Sez. IV Tit. VI art. 1, p. 156"
+      },
+      "discriminant": "WorkInjuryEvent",
+      "rule": "work_rules.insured_absence.injury",
+      "calculation": "workplace_injury",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_federmeccanica_injury_text.py::test_the_net_pay_of_a_whole_month_is_the_ordinary_one",
+        "tests/knowledge/ccnl_engine/absence/test_federmeccanica_injury_text.py::test_the_top_up_reaches_the_net_pay[august-80-impiegato]",
+        "tests/knowledge/ccnl_engine/absence/test_federmeccanica_injury_text.py::test_the_top_up_reaches_the_net_pay[august-80-operaio]",
+        "tests/knowledge/ccnl_engine/absence/test_federmeccanica_injury_text.py::test_the_top_up_reaches_the_net_pay[june-impiegato]",
+        "tests/knowledge/ccnl_engine/absence/test_federmeccanica_injury_text.py::test_the_top_up_reaches_the_net_pay[june-operaio]",
+        "tests/knowledge/ccnl_engine/absence/test_federmeccanica_injury_text.py::test_the_top_up_reaches_the_net_pay[march-impiegato]",
+        "tests/knowledge/ccnl_engine/absence/test_federmeccanica_injury_text.py::test_the_top_up_reaches_the_net_pay[march-operaio]",
+        "tests/knowledge/ccnl_engine/absence/test_federmeccanica_injury_text.py::test_the_top_up_reaches_the_net_pay[september-past-183-impiegato]",
+        "tests/knowledge/ccnl_engine/absence/test_federmeccanica_injury_text.py::test_the_top_up_reaches_the_net_pay[september-past-183-operaio]",
+        "tests/knowledge/ccnl_engine/absence/test_federmeccanica_injury_text.py::test_the_whole_pay_lasts_by_seniority[seven-years]",
+        "tests/knowledge/ccnl_engine/absence/test_federmeccanica_injury_text.py::test_the_whole_pay_lasts_by_seniority[two-years]"
+      ],
+      "remediation": "Recheck the net basis, the whole pay for 122, 153 or 214 days, the 80% after them and the end at 183, 274 or 365 days (pp. 156, 158 and 160) at the next renewal. Open: the clause sends to the comma of the 'lavoratore non in prova'; the run pays the top-up in the probation too, the reading more favourable to the worker."
+    },
+    {
+      "id": "workplace_injury_waiting_days",
+      "institute": "workplace_injury",
+      "variant": "waiting_days",
+      "source": {
+        "document_id": "fim-ccnl-federmeccanica-2025-11-22",
+        "section": "Sez. IV Tit. VI art. 1, p. 156"
+      },
+      "discriminant": "WorkInjuryEvent",
+      "rule": "work_rules.insured_absence.injury.carenza_rate",
+      "calculation": "workplace_injury",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_federmeccanica_injury_text.py::test_the_waiting_days_are_paid_in_full"
+      ],
+      "remediation": "Recheck that the day of the injury and the three days INAIL does not pay stay whole (p. 156) when the text changes."
     }
   ]
 }

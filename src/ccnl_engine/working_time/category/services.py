@@ -30,12 +30,14 @@ from ccnl_engine.event.facade import (
 )
 from ccnl_engine.event.standard.handlers import _standard_event_gross
 from ccnl_engine.types import present
-from ccnl_engine.working_time.services import WorkResolution, resolve_work_event
+from ccnl_engine.working_time.results import WorkResolution
+from ccnl_engine.working_time.services import resolve_work_event
+from ccnl_engine.working_time.tfr.rules import tfr_share
 
 if TYPE_CHECKING:
     from ccnl_engine.working_time.hourly.policies import HourlyTerms
     from ccnl_engine.working_time.overtime.policies import CCNLOvertimeBands
-    from ccnl_engine.working_time.services import TimeWorkEvent
+    from ccnl_engine.working_time.results import TimeWorkEvent
 
 __all__ = ["PREMIUM_CATEGORY_UNKNOWN", "premium_terms", "resolve_worked_event"]
 
@@ -137,9 +139,11 @@ def resolve_worked_event(
             hourly,
         )
     else:
+        apart = min(found.apart for found in priced)
         paid = WorkResolution(
             replace(event, supplement_amount=_ZERO),
-            apart=min(found.apart for found in priced),
+            apart=apart,
+            tfr=tfr_share(hourly.ccnl, event, apart, None),
         )
     issue = _issue(event)
     decision = CalculationDecision(

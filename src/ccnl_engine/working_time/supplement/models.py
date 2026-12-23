@@ -9,6 +9,7 @@ from pydantic import BaseModel, ConfigDict, Field, model_validator
 from ccnl_engine.agreement.validity.rules import TimeSeries
 from ccnl_engine.employment.category.models import WorkerCategory
 from ccnl_engine.provenance.source.rule.models import RuleProvenance
+from ccnl_engine.working_time.tfr.models import SupplementTfr
 
 #: Work on a public holiday the worker is not given another day of rest for.
 PUBLIC_HOLIDAY_WORK = frozenset({"holiday", "night_holiday", "night_holiday_shift"})
@@ -181,10 +182,20 @@ class SupplementBand(BaseModel):
             included, where the CCNL keeps them out of the other premiums
             (:attr:`IndividualInBase.HOUR_ONLY`; DMO art. 134: the night 15%
             on the "retribuzione di fatto di cui all'art. 191").
+        no_premium_days: Days (``MM-DD``) whose hours are paid without the
+            maggiorazione (Turismo art. 128 c. 2, 4 November: "la retribuzione
+            per le ore di servizio effettivamente prestato senza alcuna
+            maggiorazione").
         added: Whether the band is paid on top of the band of the same work
             the event takes, chosen apart from it (Gomma Plastica art. 12 c.
             5: a fixed amount by level for each night shift besides the 28%);
             ``False`` for the band of the work.
+        sunday_apart: Whether the same night hours have a row of their own
+            on a Sunday, as festive night work: an ordinary night event on a
+            Sunday is then paid with a notice naming the right one.
+        tfr: Whether its pay enters the TFR base, in place of what
+            :class:`~ccnl_engine.working_time.tfr.models.SupplementTfrRule`
+            says of the premiums; ``None`` takes the rule.
         provenance: Source of the band.
     """
 
@@ -207,8 +218,11 @@ class SupplementBand(BaseModel):
     categories: tuple[WorkerCategory, ...] = ()
     excludes_periodic_shift: bool = False
     periodic_shift_rate: Decimal | None = Field(default=None, ge=0, le=1)
+    no_premium_days: tuple[str, ...] = ()
     added: bool = False
+    sunday_apart: bool = False
     premium_on_actual_pay: bool = False
+    tfr: SupplementTfr | None = None
     provenance: RuleProvenance
 
     @model_validator(mode="after")

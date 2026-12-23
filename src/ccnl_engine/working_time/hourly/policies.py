@@ -39,9 +39,8 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 from decimal import Decimal
-from typing import TYPE_CHECKING, NoReturn
+from typing import TYPE_CHECKING
 
-from ccnl_engine.errors import InvalidInputError, MissingRuleError
 from ccnl_engine.provenance.source.rule.models import ProvenanceStatus
 from ccnl_engine.working_time.hourly.base import HourlyBase
 from ccnl_engine.working_time.hourly.components import (
@@ -54,6 +53,7 @@ from ccnl_engine.working_time.hourly.components import (
     week_mismatch,
 )
 from ccnl_engine.working_time.hourly.direct import direct_hourly_base
+from ccnl_engine.working_time.hourly.validators import reject_underived
 from ccnl_engine.working_time.supplement.models import (
     HourlyBaseMethod,
     IndividualInBase,
@@ -62,6 +62,7 @@ from ccnl_engine.working_time.supplement.models import (
 if TYPE_CHECKING:
     from datetime import date
 
+    from ccnl_engine.absence.month.models import MonthDeduction
     from ccnl_engine.agreement.facade import CCNL
     from ccnl_engine.compensation.element.types import MonthlyPayChain
     from ccnl_engine.compensation.models import Level
@@ -69,7 +70,7 @@ if TYPE_CHECKING:
     from ccnl_engine.working_time.category.models import CategoryPremiums
     from ccnl_engine.working_time.models import TimeSupplements
 
-__all__ = ["BASE_PATH", "HourlyBase", "HourlyTerms", "Unstated", "reject_underived"]
+__all__ = ["BASE_PATH", "HourlyBase", "HourlyTerms"]
 
 #: Path of the hourly base method in a CCNL file.
 BASE_PATH = "work_rules.time_supplements.hourly_base_method"
@@ -87,13 +88,16 @@ class HourlyTerms:
         pay_chain: Pay chain of the run, at the worker's hours.
         level_code: Level of the worker, selecting the bands of a level.
         roles: Roles of the worker; ``None`` when not stated.
-        full_time_weekly_hours: Full-time week of the employment, when
-            stated.
-        part_time: Whether the employment is part time.
-        apprentice: Whether the worker is an apprentice.
+        full_time_weekly_hours: Full-time week, when stated.
+        part_time, apprentice: Whether the employment is one.
         work_province: ISO 3166-2:IT province of work, when stated.
         ruleset, version: Ruleset identifier of the CCNL, and its version.
         by_category: The premiums of each category, when it is not known.
+        commission: Average commissions in the retribuzione di fatto.
+        full_time_week_days: Days of the full-time week, when stated.
+        employed: First and last employed day of the month of the run.
+        deduction: What the absence being paid deducts, when the month of
+            the run settles it (:mod:`~ccnl_engine.absence.month.services`).
     """
 
     ccnl: CCNL | None = None
@@ -108,6 +112,10 @@ class HourlyTerms:
     ruleset: str = "ccnl"
     version: str = "none"
     by_category: tuple[CategoryPremiums, ...] = ()
+    commission: Decimal = Decimal(0)
+    full_time_week_days: int | None = None
+    employed: tuple[date, date] | None = None
+    deduction: MonthDeduction | None = None
 
     @property
     def supplements(self) -> TimeSupplements | None:
@@ -265,36 +273,3 @@ class HourlyTerms:
         supplements = self.supplements
         rule = None if supplements is None else supplements.individual_elements
         return rule is not None and rule.in_hourly_base is IndividualInBase.HOUR_ONLY
-
-
-@dataclass(frozen=True)
-class Unstated:
-    """Why a value is not derived: an input (``field``) left out, and why."""
-
-    field: str
-    reason: str
-
-
-def reject_underived(
-    field: str, feature: str, day: date, reason: str | Unstated
-) -> NoReturn:
-    """Reject an event value the caller left out and the engine cannot derive.
-
-    Raises:
-        InvalidInputError: When ``reason`` is :class:`Unstated`, naming it.
-        MissingRuleError: Otherwise: the rule is missing, and passing the
-            value is the workaround its remediation names.
-    """
-    if isinstance(reason, Unstated):
-        msg = f"{field} on {day} is not stated and {reason.reason}"
-        remedy = f"Pass {reason.field}, or {field}."
-        raise InvalidInputError(
-            msg, field=reason.field, feature=feature, remediation=remedy
-        )
-    msg = f"{reason}, and {field} is not stated"
-    raise MissingRuleError(
-        msg,
-        as_of=day,
-        feature=feature,
-        remediation=f"Pass {field}: the engine does not derive it here.",
-    )

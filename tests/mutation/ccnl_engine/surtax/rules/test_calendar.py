@@ -47,7 +47,9 @@ _COMMERCIO_4 = Employment(
 )
 #: The employer states the contractual funds of commercio (none paid), so
 #: only the surtax decides whether the result is final.
-_FUNDS_STATED = replace(EMPLOYER, contractual_funds=frozenset())
+_FUNDS_STATED = replace(
+    EMPLOYER, contractual_funds=frozenset(), patron_saint_day="06-24"
+)
 _SURTAXES = {
     "addizionale_regionale": "facts.regione",
     "addizionale_comunale": "facts.comune_belfiore",

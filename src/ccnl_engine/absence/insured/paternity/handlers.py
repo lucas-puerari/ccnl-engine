@@ -87,7 +87,7 @@ def _handle_paternity_leave(
     effect = post_lines(
         (
             ("abs", -pay.deduction, _INTEGRATION, pay.units),
-            ("inps", pay.indemnity, "maternity_item", Decimal(pay.days)),
+            ("inps", terms.advance(pay.indemnity), "maternity_item", Decimal(pay.days)),
             ("intg", pay.integration, _INTEGRATION, Decimal(pay.days)),
             ("ownabs", -own, _INTEGRATION, own_units),
             ("own", own, _INTEGRATION, Decimal(len(employer_days))),
@@ -96,9 +96,9 @@ def _handle_paternity_leave(
     )
     effect.decisions = [
         _decision(
-            PATERNITY, terms, span, pay, modelled=True, advanced=not terms.inps_direct
+            PATERNITY, terms, span, pay, modelled=True, advanced=terms.inps_advanced
         )
     ]
-    effect.issues = list(base.issues)
+    effect.issues = [*base.issues, *terms.payer(PATERNITY)]
     effect.limitations = base.limitations
     return effect

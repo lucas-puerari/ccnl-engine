@@ -25,4 +25,13 @@ FINE_DEFAULTS: Mapping[str, FieldDefault] = {
         "notice that does not block when the fine is above the lower one; "
         "other CCNLs do not read it",
     ),
+    "DisciplinaryFineEvent.absence_days": requires_fact(
+        "disciplinary_fine",
+        "event.absence_days",
+        FactEnforcement.REPORTED,
+        "unknown days of the absence: a CCNL that caps the fine at a share of the "
+        "pay they lose (Turismo art. 139 c. 2) applies the cap of the other "
+        "fines, with a provisional absence_days notice that does not block when "
+        "the fine is above the cap of one day; other CCNLs do not read it",
+    ),
 }

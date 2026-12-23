@@ -5,8 +5,9 @@ asks the engine for the TFR it pays and the tax it withholds:
 
 - the TFR due is the fund at 31 December of the year before
   (``Employment.tfr_fund``), the quotas the runs of the termination year
-  accrued with the employer (the accrual state, the run's own included)
-  and the revaluation of the fund for the termination year, net of its
+  accrued with the employer (the accrual state, the run's own included),
+  less the advances paid in it (art. 2120 c. 9 c.c.), and the
+  revaluation of the fund for the termination year, net of its
   17% substitute tax (art. 2120 c. 4-5 c.c., D.Lgs. 47/2000 art. 11);
 - the taxable is the TFR less the revaluations already taxed at the
   substitute rate (art. 19 c. 1 TUIR): the fund less its stated
@@ -30,21 +31,22 @@ pays the share of the Fondo Tesoreria INPS, circ. 70/2007 par. 7.1); an
 unknown fund or quotas of the year; a fund with advances (art. 19 c. 4,
 the conguaglio of their tax); a termination in a year without settlement
 rules, or paid in another tax year than the termination's.  The tax of a
-fixed term of up to two years takes the deduction of art. 19 c. 1-ter.
+fixed term of up to two years takes the deduction of art. 19 c. 1-ter.  An
+employer that is not a withholding agent (a household) withholds none: the
+worker declares the TFR, and no fact of the tax is asked for.
 """
 
 from __future__ import annotations
 
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
 from ccnl_engine.decision.models import (
     CalculationDecision,
     CalculationIssue,
-    CalculationStatus,
 )
-from ccnl_engine.employment.fact.inputs import PublicEndOfService
+from ccnl_engine.severance.advance.rules import advances_of_year, total
 from ccnl_engine.severance.settlement.decision.services import (
     _issues,
     _payout_decision,
@@ -59,6 +61,7 @@ from ccnl_engine.severance.settlement.fund.services import (
     _rules_of,
 )
 from ccnl_engine.severance.settlement.gap.models import (
+    _ADVANCES_ABOVE_TFR,
     _FUND_UNKNOWN,
     _PERIOD_UNKNOWN,
     _QUOTAS_UNKNOWN,
@@ -91,14 +94,8 @@ __all__ = [
 
 #: Capability of the TFR settlement, as the events name it.
 CAPABILITY = "termination_tfr"
-_KIND = "tfr_settlement_item"
 _ZERO = Decimal(0)
 _MONTHS = 12
-_AT_INPS = frozenset({PublicEndOfService.TFS, PublicEndOfService.TFR_INPS})
-#: Months of service up to which a fixed term takes the art. 19 c. 1-ter deduction.
-_SHORT_FIXED_TERM = 24
-_FINAL = CalculationStatus.FINAL
-_INCOMPLETE = CalculationStatus.INCOMPLETE
 
 
 @dataclass(frozen=True)
@@ -115,6 +112,7 @@ class TfrSettlement:
         tax_gap: Why the tax is not computed, ``None`` when it is.
         caller_rate: The rate the caller stated in place of the average
             rate, ``None`` when the engine computed it.
+        untaxed: The employer is not a withholding agent and withholds none.
         inputs: Normalized inputs of the two decisions.
     """
 
@@ -124,6 +122,7 @@ class TfrSettlement:
     tax: Decimal | None = None
     tax_gap: _Gap | None = None
     caller_rate: Decimal | None = None
+    untaxed: bool = False
     inputs: dict[str, Decimal | str] = field(default_factory=dict)
 
 
@@ -175,7 +174,10 @@ def tfr_settlement(
         return TfrSettlement(None, _QUOTAS_UNKNOWN)
     quotas = before + run_quota
     revaluation = _revaluation(ctx, fund)
-    payout = fund.amount + quotas + (revaluation or _ZERO)
+    advances = total(advances_of_year(ctx))
+    payout = fund.amount + quotas - advances + (revaluation or _ZERO)
+    if payout < _ZERO:
+        return TfrSettlement(None, _ADVANCES_ABOVE_TFR)
     rules = _rules_of(ctx, year)
     months = (
         None
@@ -199,6 +201,8 @@ def tfr_settlement(
             "not_computed" if months is None else Decimal(months) / _MONTHS
         ),
     }
+    if advances:
+        inputs["advances_of_year"] = advances
     settlement = TfrSettlement(payout, None, revaluation is None, inputs=inputs)
     return _with_tax(settlement, (ctx, rules), fund, quotas, months, event)
 
@@ -215,9 +219,12 @@ def _with_tax(
 
     Returns:
         The settlement with the taxable, the reference income, the rate
-        and the tax in its inputs, or with the gap of the tax.
+        and the tax in its inputs, with the gap of the tax, or marked
+        untaxed when the employer is not a withholding agent.
     """
     ctx, rules = run
+    if not ctx.withholding_agent and event.separate_tax_rate is None:
+        return replace(settlement, untaxed=True)
     taxable = fund.amount - (fund.revaluations or _ZERO) + quotas
     inputs = {**settlement.inputs, "revaluations_taxed": fund.revaluations or _ZERO}
     inputs["taxable"] = taxable

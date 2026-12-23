@@ -4,7 +4,11 @@ from __future__ import annotations
 
 from decimal import Decimal
 
-from ccnl_engine.event.facade import BilateralFundEvent, TerminationTFREvent
+from ccnl_engine.event.facade import (
+    BilateralFundEvent,
+    TerminationTFREvent,
+    TfrAdvanceEvent,
+)
 from ccnl_engine.event.handlers import (
     EventEffect,
     _EventHandlerCtx,
@@ -131,3 +135,16 @@ def _handle_termination_tfr(
             ),
         ],
     )
+
+
+def _handle_tfr_advance(_event: TfrAdvanceEvent, _ctx: _EventHandlerCtx) -> EventEffect:
+    """Handle an advance on the TFR, paid after the amounts of the run.
+
+    The TFR accrued bounds it, the quota of the run included
+    (:func:`~ccnl_engine.severance.advance.services.pay_tfr`): this handler
+    posts nothing.
+
+    Returns:
+        No effect.
+    """
+    return EventEffect()

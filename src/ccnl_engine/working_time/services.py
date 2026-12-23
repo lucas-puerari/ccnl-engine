@@ -21,23 +21,15 @@ applied as given and reported by
 
 from __future__ import annotations
 
-from dataclasses import dataclass, field, replace
+from dataclasses import replace
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine.absence.policies import (
-    absence_decision,
-    resolve_absence,
-    unpaid_part,
-)
+from ccnl_engine.absence.month.services import priced_absence
 from ccnl_engine.decision.models import CalculationDecision, CalculationStatus
-from ccnl_engine.errors import MissingRuleError
 from ccnl_engine.event.facade import (
     AbsenceEvent,
-    HolidayWorkEvent,
-    NightShiftEvent,
     OvertimeEvent,
-    ShiftWorkEvent,
 )
 from ccnl_engine.event.standard.handlers import _standard_event_gross
 from ccnl_engine.types import present
@@ -56,43 +48,24 @@ from ccnl_engine.working_time.overtime.supplementary import (
     missing_fact,
 )
 from ccnl_engine.working_time.overtime.tier.policies import exception_notices
+from ccnl_engine.working_time.overtime.validators import check_banked
+from ccnl_engine.working_time.results import TimeWorkEvent, WorkResolution
 from ccnl_engine.working_time.supplement.added import added_supplement
 from ccnl_engine.working_time.supplement.policies import (
     resolve_supplement,
     supplement_decision,
     supplement_issue,
 )
+from ccnl_engine.working_time.supplement.sunday.rules import sunday_night_issue
+from ccnl_engine.working_time.tfr.policies import stated_band_tfr
+from ccnl_engine.working_time.tfr.rules import TfrShare, tfr_share
 
 if TYPE_CHECKING:
     from ccnl_engine.decision.models import CalculationIssue
     from ccnl_engine.working_time.hourly.policies import HourlyTerms
     from ccnl_engine.working_time.overtime.policies import CCNLOvertimeBands
 
-__all__ = ["HOURLY_RATE_DERIVED", "WorkResolution", "resolve_work_event"]
-
-type TimeWorkEvent = (
-    OvertimeEvent | NightShiftEvent | HolidayWorkEvent | ShiftWorkEvent | AbsenceEvent
-)
-
-
-@dataclass(frozen=True)
-class WorkResolution:
-    """A work-time event with every value it is paid with.
-
-    Attributes:
-        event: The event as paid: its rate, multiplier or amount filled in.
-        decisions: Engine decisions of the derived values.
-        issues: Issues the derived values raise.
-        limitations: Limitations of the CCNL the event's pay carries.
-        apart: Pay of the hours themselves a supplement band pays on top of
-            the monthly pay (public holiday work), apart from the supplement.
-    """
-
-    event: TimeWorkEvent
-    decisions: tuple[CalculationDecision, ...] = ()
-    issues: tuple[CalculationIssue, ...] = field(default=())
-    limitations: tuple[str, ...] = ()
-    apart: Decimal = Decimal(0)
+__all__ = ["HOURLY_RATE_DERIVED", "resolve_work_event"]
 
 
 def _overtime(
@@ -102,19 +75,9 @@ def _overtime(
 
     Returns:
         The paid event, the band and hourly rate decisions and the issues.
-
-    Raises:
-        MissingRuleError: When banked hours have no percentage bank rule.
     """
     rate = resolve_overtime_rate(event, bands)
-    if event.banked and (bands.bank_share is None or rate.hourly_amount is not None):
-        msg = "No percentage overtime bank rule applies to these hours"
-        raise MissingRuleError(
-            msg,
-            as_of=event.event_date,
-            feature="overtime",
-            remediation="Use a verified overtime bank rule; state the facts it asks.",
-        )
+    check_banked(event, bands.bank_share, rate.hourly_amount)
     paid, decisions = hourly_paid(event, rate, hourly)
     if event.banked:
         share = present(bands.bank_share)
@@ -143,7 +106,13 @@ def _overtime(
     issues = overtime_issues(event, rate) + missing
     notices = exception_notices(event, rate, bands)
     notices += limit_notices(event, bands.annual_limits)
-    return WorkResolution(paid, tuple(decisions), issues + notices)
+    own = None if rate.band is None else rate.band.tfr
+    return WorkResolution(
+        paid,
+        tuple(decisions),
+        issues + notices,
+        tfr=tfr_share(hourly.ccnl, event, _standard_event_gross(paid), own),
+    )
 
 
 def _with_yearly_rules(
@@ -280,20 +249,24 @@ def resolve_work_event(
     if isinstance(event, OvertimeEvent):
         return _overtime(event, bands, hourly)
     if isinstance(event, AbsenceEvent):
-        if event.hourly_rate is not None:
-            return WorkResolution(unpaid_part(event, hourly, event.hourly_rate))
-        quota = resolve_absence(event, hourly)
-        paid_absence = unpaid_part(event, hourly, quota.hourly_rate)
-        gross = _standard_event_gross(paid_absence)
-        return WorkResolution(paid_absence, (absence_decision(quota, hourly, gross),))
+        return WorkResolution(*priced_absence(event, hourly))
     if event.supplement_amount is not None:
-        return WorkResolution(event)
+        own = stated_band_tfr(event, hourly)
+        share = tfr_share(hourly.ccnl, event, event.supplement_amount, own)
+        return WorkResolution(event, tfr=share)
     pay = resolve_supplement(event, hourly)
-    issue = supplement_issue(event, pay)
+    found = supplement_issue(event, pay), sunday_night_issue(event, pay.band)
     pays = (pay, *filter(None, (added_supplement(event, hourly),)))
     return WorkResolution(
         replace(event, supplement_amount=sum((p.amount for p in pays), Decimal(0))),
         tuple(supplement_decision(event, p, hourly) for p in pays),
-        () if issue is None else (issue,),
+        tuple(filter(None, found)),
         apart=pay.apart,
+        tfr=sum(
+            (
+                tfr_share(hourly.ccnl, event, p.amount + p.apart, p.band.tfr)
+                for p in pays
+            ),
+            TfrShare(),
+        ),
     )

@@ -219,18 +219,17 @@ def _handle_maternity_leave(
     effect = post_lines(
         (
             ("abs", -pay.deduction, _INTEGRATION, pay.units),
-            ("inps", pay.indemnity, "maternity_item", Decimal(pay.days)),
+            ("inps", terms.advance(pay.indemnity), "maternity_item", Decimal(pay.days)),
             ("intg", pay.integration, _INTEGRATION, Decimal(pay.days)),
         ),
         ctx,
     )
-    direct = terms.inps_direct
-    modelled = rules is not None or direct
+    modelled, advanced = rules is not None or terms.inps_direct, terms.inps_advanced
     effect.decisions = [
-        _decision(MATERNITY, terms, span, pay, modelled=modelled, advanced=not direct)
+        _decision(MATERNITY, terms, span, pay, modelled=modelled, advanced=advanced)
     ]
     effect.issues = [] if modelled else [_not_modelled(MATERNITY)]
-    effect.issues.extend((*base.issues, *asked))
+    effect.issues.extend((*base.issues, *asked, *terms.payer(MATERNITY)))
     effect.limitations = base.limitations
     return effect
 

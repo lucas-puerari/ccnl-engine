@@ -53,7 +53,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Last renewal** | 2025-02-21 |
-| **Last review** | 2026-12-22 |
+| **Last review** | 2026-12-23 |
 | **Latest salary tranche** | 2027-03-01 |
 
 ## Review history
@@ -117,6 +117,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-12-17 | claude-opus-5-5 (ai) | The operai discontinui of art. 6 (tables b and c): minimums of the ANCE table of 21 February 2025, divisor 208 of art. 11, 9.6 holiday hours of art. 17. | confirmed | ANCE table p. 1: b) 5,55, 5,81, 6,07 and c) 4,94, 5,17, 5,40 EUR an hour from 1 February 2025, 1 March 2026, 1 March 2027.<br>2010 text p. 28 art. 6: 48 weekly hours on average, rows b) and c); p. 31 art. 11: contingenza at 1/208, at 1/173 for the discontinuous paid on the row a); p. 37 art. 17: 9,6 holiday hours.<br>Cassa Edile tables of Bari (1 March 2026), Brescia and Vicenza print the same hourly minimums and contingenza 2,47 (512,87/208). |
 | 2026-12-17 | nemotron-3.5-super-vl (ai) | The minimums of the rows b) and c), the 48 hours of art. 6, the 1/208 of art. 11 and the 9.6 holiday hours of art. 17, read again by a model of another family than the one of the entry 2026-12-17-ai-edilizia-ance-discontinuous (claude-opus-5-5). | confirmed | sha256 of both documents match.<br>ANCE table: b) 5,55 5,81 6,07 and c) 4,94 5,17 5,40 under 01/02/2025, 01/03/2026, 01/03/2027, verbatim.<br>2010 text p. 28 '48 ore settimanali medie annue', p. 31 'a 1/208 dell'ex indennità di contingenza mensile', p. 37 '9,6 ore', verbatim.<br>5,81 x 208 = 1208,48; 5,17 x 208 = 1075,36; 512,87 / 208 = 2,4657. |
 | 2026-12-22 | claude-opus-5-6 (ai) | The apprenticeship annex of the coordinated text of the CCNL of 21 February 2025 (PDF p. 84, page image) with art. 32 (p. 35): the withdrawal of an operaio at the end of the training. | corrected | The annex starts the seven or ten working days of art. 32 from the end of the training; the run started them from the act. |
+| 2026-12-23 | claude-opus-5-6 (ai) | The holidays paid on a Sunday: Art. 17 Festività (operai), PDF p. 18-19. | corrected | Art. 17 point 3) lists '4 ottobre – S. Francesco (dall’anno 2026)', owed as 8 hours on a Saturday or Sunday too: the hours stay a fact of the caller, no amount of the engine changes. |
 
 ## Salary table
 

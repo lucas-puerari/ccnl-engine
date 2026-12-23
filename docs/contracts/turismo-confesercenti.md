@@ -55,7 +55,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Last renewal** | 2024-07-22 |
-| **Last review** | 2026-12-16 |
+| **Last review** | 2026-12-23 |
 | **Latest salary tranche** | 2027-11-01 |
 
 ## Review history
@@ -77,6 +77,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-12-06 | claude-opus-5-5 (ai) | Seniority transition of 1 January 2018 for the pubblici esercizi, aziende minori, stabilimenti balneari, alberghi diurni and ristorazione collettiva, read on the page image of the renewal of 18 July 2018, CNEL 90033 (PDF p. 64, cc. 3-4), against CNEL 246905 arts. 320, 364 and 385 c. 2. | corrected | Sub-sectors pubblici_esercizi, aziende_minori and ristorazione_collettiva: the increments matured by 31 December 2017 and the one in progress on that day every 36 months, the later ones every 48 (were every 48 for the whole service).<br>The alberghi and campeggi and the agenzie di viaggio keep the 36-month cadence.<br>Still open: the agenzie increments of the staff in service on 30 April 1990 matured before 1 July 1993 (art. 317 of the CCNL of 22 July 2003). |
 | 2026-12-06 | claude-opus-5-5 (ai) | Agenzie di viaggio staff in service on 30 April 1990: art. 408 c. 2 of CNEL 246905 (p. 264) and the art. 317 it refers to, read in the plain text of the CCNL of 22 July 2003 (CNEL 715). | corrected | The limitation agenzie_pre_1993_reproportioning is closed by the maintainer decision of 2026-12-06: the matured amount of the 1990 cohort is the caller's SeniorityFact.earned, later increments at the art. 407 amounts up to eight.<br>Art. 317 is not applied: art. 78 of the CCNL of 16 February 1987 is available only as an untranscribed scan, and no re-proportioning event falls after about 2015. |
 | 2026-12-16 | claude-opus-5-5 (ai) | The termination notice of arts. 193-195, 217 and 263, from a proposal by gpt-6-sol on the signed text of 22 July 2024. | confirmed | The three tables and art. 194 c. 4 match the page images of pp. 139-140; arts. 217 and 263 (OCR of pp. 161 and 185) set 15 days for the seasonal hotels and campsites. |
+| 2026-12-23 | claude-opus-5-6 (ai) | The holidays paid on a Sunday or on the weekly rest day: Art. 117 c.1, c.4 - Festività; Art. 118 c.4 - 4 novembre; Art. 142 - Determinazione della retribuzione giornaliera, PDF p. n/a (plain text). | corrected | Art. 117 c. 1 and c. 4, art. 142: the list of the festività holds the 'S. Patrono della città', and 'a tutto il personale assente nelle giornate di festività, per riposo settimanale' a day of pay is owed: the weekly rest day, whatever day it is, over 26. |
 
 ## Salary table
 

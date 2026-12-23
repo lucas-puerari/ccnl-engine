@@ -3691,7 +3691,7 @@
     "effective_until": null,
     "source": "https://www.uilmnazionale.it/wp-content/uploads/2026/06/20260604-CCNL-Unionmeccanica-Confapi-2025-2028.pdf",
     "verification_status": "unverified",
-    "source_hash": "c299ad30473f579d05513c58fb2b45f99bbe280ef062692f58cb83562f210e05",
+    "source_hash": "eb15eafe4ffb9dfe84e1ed4163ecba890d9e70228473eda55b34be99215deceb",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -5524,11 +5524,12 @@
         "12-25",
         "12-26",
         "10-04",
-        "11-04"
+        "11-04",
+        "patron"
       ],
       "divisor": "26",
       "provenance": {
-        "status": "derived",
+        "status": "verified",
         "location": {
           "source_document": {
             "document_id": "ccnl-unionmeccanica-confapi-2017",
@@ -5542,14 +5543,17 @@
           "section": "Capitolo V, Art. 32 - Festività",
           "quote": "Qualora, invece, una delle festività cada di domenica, ai lavoratori è dovuto, in aggiunta alla normale retribuzione mensile, l'importo di una quota giornaliera della retribuzione di fatto, pari a 1/26 della retribuzione mensile fissa. [...] Per quanto riguarda la festività del 4 novembre la cui celebrazione ha luogo nella prima domenica di novembre, il lavoratore beneficerà del trattamento previsto per le festività che coincidono con la domenica."
         },
-        "transformation": "The festività of letters a) and b) of art. 32 (but SS. Pietro e Paolo, the Rome Patrono) on a Sunday, and 4 November on the first Sunday of November: the monthly pay of the chain over 26. The ipotesi of 4 June 2026 (Unionmeccanica-Confapi 2025-2028, sha256 ae59a64f4080..., p. 20) rewrites art. 32 after L. 8 ottobre 2025 n. 151 and adds 'San Francesco (4 ottobre)' to letter b).",
-        "note": "The Patrono is not in the national calendar and is not paid. The distinct Art. 32 former legal operaia payments are modelled under legacy_holiday_payment; their company offset is a worker input.",
+        "transformation": "The festività of letters a), b) and c) of art. 32 on a Sunday, and 4 November on the first Sunday of November: the monthly pay of the chain over 26. The ipotesi of 4 June 2026 (Unionmeccanica-Confapi 2025-2028, sha256 ae59a64f4080..., p. 20) rewrites art. 32 after L. 8 ottobre 2025 n. 151 and adds 'San Francesco (4 ottobre)' to letter b). The patron saint day of the place of work, or the day agreed in its place, 29 June in Rome, is EmployerProfile.patron_saint_day: on a Sunday it pays the same quota.",
+        "note": "The distinct Art. 32 former legal operaia payments are modelled under legacy_holiday_payment; their company offset is a worker input. A patron saint of 4 October on a Sunday is two festività of the list and pays two quotas (general criterion, the worker-favourable reading; one quota, for the single day, is the other reading).",
         "extraction": {
           "method": "ai",
-          "model": "claude-opus-5-5",
-          "extraction_timestamp": "2026-11-03T16:00:00Z",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-23T04:54:00Z",
           "effective_from": "2017-07-03",
-          "verification_status": "unverified"
+          "verification_status": "verified",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-23T04:54:00Z",
+          "review_id": "2026-12-23-ai-patron-saint-holiday"
         }
       }
     },
@@ -8616,6 +8620,27 @@
         ],
         "findings": [
           "Row g) (p. 101) pays the turnisti 40% for the 'prime 2 ore' of night overtime and 45% for the 'ore successive'; overtime is the work past the weekly or the agreed daily schedule and is kept within two hours a day: the two hours are read per day and the engine now places them from the events of the day. Daytime overtime is a flat 20%, with no daily tier."
+        ]
+      },
+      {
+        "id": "2026-12-23-ai-patron-saint-holiday",
+        "date": "2026-12-23",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "The holidays paid on a Sunday: Capitolo V, Art. 32 - Festività, PDF p. 104.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.sunday_holidays"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.fim-cisl.it/wp-content/uploads/2021/03/CCNL-Unionmeccanica.pdf",
+            "sha256": "c3e694dc561879c0b5ef510d0e931a16e3562f073a88e8a06a210fbf00451fad"
+          }
+        ],
+        "findings": [
+          "Art. 32 letter c) lists the 'giorno del S. Patrono del luogo ove è ubicata la sede di lavoro' and pays 'una delle festività' on a Sunday a 26th; the 4 October of the ipotesi of 4 June 2026 was not read again."
         ]
       }
     ],

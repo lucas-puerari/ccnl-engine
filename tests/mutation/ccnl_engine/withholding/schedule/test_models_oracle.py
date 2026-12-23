@@ -118,8 +118,8 @@ def test_fractional_extra_months_settle_trattamento_integrativo() -> None:
 @pytest.mark.parametrize(
     ("level_code", "expected"),
     [
-        pytest.param("Q", Decimal("4533.18"), id="second-bracket"),
-        pytest.param("3", Decimal("2307.31"), id="first-bracket"),
+        pytest.param("Q", Decimal("4574.56"), id="second-bracket"),
+        pytest.param("3", Decimal("2328.19"), id="first-bracket"),
     ],
 )
 def test_part_year_employment_withholds_the_tax_on_its_days(
@@ -135,26 +135,29 @@ def test_part_year_employment_withholds_the_tax_on_its_days(
     Mondays to Saturdays employed), each pay component rounded on its own.
     The employer has 50 employees: the worker pays 9.19% IVS and 0.56667% of
     FIS (0.26667%) and CIGS (0.30%) on the pay of each run to the whole euro,
-    each share rounded on its own (INPS circ. 117/2022 all. 1 and 208/2001;
+    the whole rate rounded once (INPS circ. 117/2022 all. 1 and 208/2001;
     D.Lgs. 148/2015 artt. 23 c. 1-bis, 29 c. 8):
+
+    October pays a further quota of its pay over 26: 4 October 2026, a
+    holiday of art. 157 of the CCNL of 2026, falls on a Sunday.
 
     November also pays two further quotas of its pay over 26: 1 November
     2026 falls on a Sunday, and 4 November is celebrated on the first Sunday
     of November (CCNL art. 154 and 210).
 
-    - Level Q: runs of 1,608.00, 2,986.29 seven times, 995.43 (June
-      fourteenth), 3,281.44 (November, 3,047.05 + 234.39), 3,047.05 and
-      2,539.22 (thirteenth): 32,375.17 of gross, 3,158.40 of INPS, final
-      taxable 29,216.77.  Gross tax 6,440.00 + 1,216.77 * 33% = 6,841.53;
-      deduction 1,910 * 0.9446 * 0.8 + 65 = 1,508.35, the 65 of art. 13
-      c. 1.1 whole (circolare AdE 4/E/2022); further deduction 800.00; net
-      4,533.18.
-    - Level 3: runs of 1,068.25, 1,983.91 seven times, 661.31, 2,180.10
-      (November, 2,024.38 + 155.72), 2,024.38 and 1,686.99: 21,508.40 of
-      gross, 2,098.46 of INPS, final taxable 19,409.94.  Gross tax
-      4,464.29; ratio 8,590.06 / 13,000 truncated 0.6607; deduction (1,910
-      + 1,190 * 0.6607) * 0.8 = 2,156.98; no further deduction below
-      20,000; net 2,307.31.
+    - Level Q: runs of 1,608.00, 2,986.29 six times, 3,101.15 (October,
+      2,986.29 + 114.86), 995.43 (June fourteenth), 3,281.44 (November,
+      3,047.05 + 234.39), 3,047.05 and 2,539.22 (thirteenth): 32,490.03 of
+      gross, 3,169.63 of INPS, final taxable 29,320.40.  Gross tax 6,440.00
+      + 1,320.40 * 33% = 6,875.73; deduction 1,910 * 0.9399 * 0.8 + 65 =
+      1,501.17, the 65 of art. 13 c. 1.1 whole (circolare AdE 4/E/2022);
+      further deduction 800.00; net 4,574.56.
+    - Level 3: runs of 1,068.25, 1,983.91 six times, 2,060.21 (October,
+      1,983.91 + 76.30), 661.31, 2,180.10 (November, 2,024.38 + 155.72),
+      2,024.38 and 1,686.99: 21,584.70 of gross, 2,105.88 of INPS, final
+      taxable 19,478.82.  Gross tax 4,480.13; ratio 8,521.18 / 13,000
+      truncated 0.6554; deduction (1,910 + 1,190 * 0.6554) * 0.8 =
+      2,151.94; no further deduction below 20,000; net 2,328.19.
 
     Observed on 26 September 2026 before the days reached the tax
     computation: full-year deductions on a 292-day employment.
@@ -194,6 +197,9 @@ def test_mid_year_hire_projects_the_tredicesima_it_will_accrue() -> None:
     23% of 2,001.61 = 460.37, less the art. 13 deduction of the 184 days
     (1,955 x 184 / 365 = 985.53) times the days of the month over 184: 31
     days give 166.04 and 294.33 withheld, 30 days 160.68 and 299.69.
+    October also pays one further quota of 1/26 (CCNL art. 9: 4 October, a
+    Sunday): 2,296.49 less 211.00 IVS and 6.89 CIGS on 2,296 is 2,078.60,
+    which withholds 478.08 - 166.04 = 312.04.
     November also pays two further quotas of 1/26 (CCNL art. 9: 1 November
     and the 4 November celebrated on Sunday 1 November): 2,381.54 less
     218.91 IVS and 7.15 CIGS on 2,382 is 2,155.48, which withholds 335.08.
@@ -224,6 +230,7 @@ def test_mid_year_hire_projects_the_tredicesima_it_will_accrue() -> None:
     assert len(runs) == 7
     assert july_projection == Decimal("13010.22")
     monthly = [Decimal("2001.61")] * 6
+    monthly[3] = Decimal("2078.60")
     monthly[4] = Decimal("2155.48")
     for run, taxable, days in zip(
         runs[:6], monthly, (31, 31, 30, 31, 30, 31), strict=True
@@ -231,6 +238,7 @@ def test_mid_year_hire_projects_the_tredicesima_it_will_accrue() -> None:
         assert run.tax_computation.ordinary_tax == regular_month_withholding(
             taxable, Decimal("13010.22"), days, employment_days=184
         )
+    assert runs[3].tax_computation.ordinary_tax == Decimal("312.04")
     assert runs[4].tax_computation.ordinary_tax == Decimal("335.08")
     assert runs[0].tax_computation.ordinary_tax == Decimal("294.33")
     assert runs[2].tax_computation.ordinary_tax == Decimal("299.69")

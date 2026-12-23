@@ -271,6 +271,27 @@
           "The earlier note gave the notice of the operai in working hours: those are the terms of the sugar industry alone (p. 90); art. 56 sets calendar days by level for everyone.",
           "The renewal of 2024 does not print art. 56 among the articles it changes."
         ]
+      },
+      {
+        "id": "2026-12-23-ai-patron-saint-holiday",
+        "date": "2026-12-23",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "The holidays paid on a Sunday: Art. 32 - Giorni festivi - Festività infrasettimanali e nazionali, PDF p. 42.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.sunday_holidays"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.flai.it/wp-content/uploads/2023/07/CCNL-cooperazione-alimentare-2023.pdf",
+            "sha256": "a38eb5c832d99cddb4c6fe1b31c24b72291c8362b8633aa3c523c6a189fc043a"
+          }
+        ],
+        "findings": [
+          "Art. 32 point d) lists the Santo Patrono and pays 'una delle giornate festive sopra indicate' on a Sunday a 26th; the local organisations may replace a patron on a Sunday with another day by January."
+        ]
       }
     ]
   },
@@ -3902,7 +3923,7 @@
     "effective_until": null,
     "source": "https://www.lavoro-economia.it/ccnl/ccnl.aspx?c=E016",
     "verification_status": "unverified",
-    "source_hash": "9aa00b15a77b4b382f05dc0653d84ba8c7bc548100cec0ef86d7ee5aab5027c6",
+    "source_hash": "970aa4404e6c7f7cd2669ed630ce6e39f914748e363f3e34167dde824c7222bd",
     "published_at": "2026-09-07",
     "source_type": "commercial_secondary"
   },
@@ -4431,11 +4452,12 @@
         "12-08",
         "12-25",
         "12-26",
-        "11-04"
+        "11-04",
+        "patron"
       ],
       "divisor": "26",
       "provenance": {
-        "status": "derived",
+        "status": "verified",
         "location": {
           "source_document": {
             "document_id": "flai-ccnl-cooperazione-alimentare-2023",
@@ -4448,14 +4470,17 @@
           "section": "Art. 32 - Giorni festivi - Festività infrasettimanali e nazionali",
           "quote": "Nel solo caso in cui una delle giornate festive sopra indicate cada di domenica ai lavoratori è dovuto, in aggiunta al normale trattamento economico, un importo pari ad una quota giornaliera della retribuzione di fatto. Il predetto importo sarà determinato sulla base di 1/26 della retribuzione mensile fissa. [...] Per quanto riguarda la festività del 4 novembre il lavoratore beneficerà del trattamento economico previsto per le festività che coincidono con la domenica."
         },
-        "transformation": "The festività of points b) and c) of art. 32 (but the Patrono of point d) on a Sunday, and 4 November on the first Sunday of November: the monthly pay of the chain over 26.",
-        "note": "The Patrono is not in the national calendar and is not paid. 4 October, a holiday from 2026 (L. 151/2025), is not in the list: its Sunday stays open. The saccarifera addetti of the specific provisions are not told apart.",
+        "transformation": "The festività of points b), c) and d) (the Santo Patrono) of art. 32 on a Sunday, and 4 November on the first Sunday of November: the monthly pay of the chain over 26. The patron saint day of the production unit, 29 June in Rome, is EmployerProfile.patron_saint_day: on a Sunday it pays the same quota.",
+        "note": "4 October, a holiday from 2026 (L. 151/2025), is not in the list: its Sunday stays open. The saccarifera addetti of the specific provisions are not told apart. The local organisations may agree by January another day for a patron on a Sunday or on another festività: that day is the one to state.",
         "extraction": {
           "method": "ai",
-          "model": "claude-opus-5-5",
-          "extraction_timestamp": "2026-11-04T10:00:00Z",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-23T04:54:00Z",
           "effective_from": "2020-12-02",
-          "verification_status": "unverified"
+          "verification_status": "verified",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-23T04:54:00Z",
+          "review_id": "2026-12-23-ai-patron-saint-holiday"
         }
       }
     },
@@ -4539,7 +4564,7 @@
           "effective_from": "2019-01-01",
           "verification_status": "unverified"
         },
-        "transformation": "The V.P. of 1st and 2nd category are levels 2 and 3 (art. 21) with the role viaggiatore_piazzista; the tredicesima holds the monthly average of the commissions (PeriodFacts.commission_average); the 14th has its own base (art. 5)."
+        "transformation": "The V.P. of 1st and 2nd category are levels 2 and 3 (art. 21) with the role viaggiatore_piazzista; the tredicesima holds the monthly average of the commissions (CommissionFacts.twelve_month_average); the 14th has its own base (art. 5)."
       }
     },
     "notice": {

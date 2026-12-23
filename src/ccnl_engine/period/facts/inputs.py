@@ -21,6 +21,7 @@ from ccnl_engine.validators import (
     require_int,
     require_str,
 )
+from ccnl_engine.variable_pay.commission.inputs import CommissionFacts
 
 if TYPE_CHECKING:
     from ccnl_engine.event.facade import WorkEvent
@@ -41,17 +42,10 @@ class PeriodFacts:
             an operaio then has a ``missing_fact`` blocker.  An
             ``AbsenceEvent`` of a worker paid by the hour is rejected: its
             hours are already left out of them.
-        commission_average: On a tredicesima or quattordicesima run of a
-            level paid by commission, the monthly average of the
-            commissions of the twelve months before (Commercio protocollo
-            operatori di vendita art. 15); the engine pays its twelfths
-            with those of the fixed part.  ``None`` is unknown, zero
-            confirms a fixed-only worker.
-        commission_fixed_part: Monthly fixed part, full time, agreed in
-            writing with a worker paid by commission (Commercio art. 217);
-            it replaces the paga base of the level, and a regular run tops
-            it and the commissions of the month up to the CCNL minimum.
-            ``None`` is unknown: a month with commissions is then blocked.
+        commission: Fixed part and averages of a worker paid by commission;
+            ``None`` for any other.  State it in every run of whoever is
+            paid by commission, zero included: a commission of an earlier
+            month is not seen.
         agreed_diaria_average: Average monthly diaria fissa, whole, of the
             twelve months before (or of the shorter service), of a level
             whose agreed diaria is pay in part (Commercio protocollo
@@ -60,7 +54,7 @@ class PeriodFacts:
             paid at their deadline, in the CCNL pay of sickness, injury,
             maternity and gender-violence leave, in the residual leave and in
             the notice.
-            Leave it out of ``commission_average``; zero states no diaria
+            Leave it out of ``CommissionFacts``; zero states no diaria
             fissa, or one still paid on the days of absence.  ``None`` is unknown:
             those runs pay none of it, with a notice.
         agreed_diaria_days: Paid days of the month without the diaria fissa
@@ -132,8 +126,7 @@ class PeriodFacts:
     ordinary_hours_worked: ContributableHours | None = None
     paid_holiday_days: PaidHolidayDays | None = None
     hourly_pay_elements: Decimal | None = None
-    commission_average: Decimal | None = None
-    commission_fixed_part: Decimal | None = None
+    commission: CommissionFacts | None = None
     agreed_diaria_average: Decimal | None = None
     agreed_diaria_days: Decimal | None = None
     service_percentage_pay: Decimal | None = None
@@ -164,6 +157,7 @@ class PeriodFacts:
                     True,
                 ),
                 ("paid_holiday_days", self.paid_holiday_days, PaidHolidayDays, True),
+                ("commission", self.commission, CommissionFacts, True),
                 (
                     "family_composition",
                     self.family_composition,
@@ -181,8 +175,6 @@ class PeriodFacts:
             optional=True,
         )
         for name in (
-            "commission_average",
-            "commission_fixed_part",
             "agreed_diaria_average",
             "agreed_diaria_days",
             "service_percentage_pay",

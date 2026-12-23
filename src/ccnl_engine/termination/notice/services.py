@@ -20,7 +20,8 @@ from ccnl_engine.termination.notice.absences import notice_absences
 from ccnl_engine.termination.notice.deferral.rules import deferral_absences
 from ccnl_engine.termination.notice.fixed_term.rules import closure_covered
 from ccnl_engine.termination.notice.protection.rules import housed_notice
-from ccnl_engine.variable_pay.travel.agreed.services import run_pay_share
+from ccnl_engine.variable_pay.commission.window.rules import Window
+from ccnl_engine.variable_pay.reflection.services import run_pay_share
 
 if TYPE_CHECKING:
     from datetime import date
@@ -60,6 +61,8 @@ class NoticeTerms:
         deferral: The sickness, work injuries and ferie a dismissal notice
             may not start in, by a CCNL that says so (:mod:`.deferral.rules`).
         ground: The ground of a dismissal, ``None`` when not stated.
+        disciplinary: Whether a dismissal is disciplinary, ``None`` when not
+            stated.
         roles: Roles of the worker, ``None`` when not stated.
         training_hours: Hours of the training a longer resignation notice
             follows (:mod:`.training`), ``None`` when not stated.
@@ -109,6 +112,7 @@ class NoticeTerms:
     absences: tuple[tuple[date, date], ...] = ()
     deferral: tuple[tuple[date, date], ...] = ()
     ground: DismissalGround | None = None
+    disciplinary: bool | None = None
     roles: frozenset[str] | None = None
     training_hours: Decimal | None = None
     weekly_hours: Decimal | None = None
@@ -214,6 +218,7 @@ def _period_terms(period: EmploymentPeriod | None) -> dict[str, Any]:
         "probation_until": period.probation_until,
         "hired_on": period.started_on,
         "ground": period.dismissal_ground,
+        "disciplinary": period.disciplinary_dismissal,
         "training_hours": period.training_hours,
         "protected_parent": period.naspi_case is NaspiCase.PROTECTED_MATERNITY,
     }
@@ -226,6 +231,7 @@ _PERIOD_TERMS = (
     "probation_until",
     "hired_on",
     "ground",
+    "disciplinary",
     "training_hours",
     "protected_parent",
 )
@@ -262,7 +268,7 @@ def notice_terms(ctx: RunContext) -> NoticeTerms:
         monthly=chain.base
         + chain.seniority
         + indemnity_allowances(chain)
-        + run_pay_share(ctx),
+        + run_pay_share(ctx, Window.NOTICE),
         yearly_payments=payments,
         extra_unpaid=extra_months_unpaid(chain, payments),
         rule=f"{name}:work_rules.notice",

@@ -28,6 +28,8 @@ _COMMERCIO = load_ccnl("commercio-confcommercio")
         ("6", "livello_6", 12, True),
         ("4", "tabella_b_42_mesi", 20, False),
         ("4", "tabella_b_42_mesi", 21, True),
+        ("2", "farmacista_parafarmacia", 17, False),
+        ("2", "farmacista_parafarmacia", 18, True),
     ],
 )
 def test_half_of_the_track(
@@ -37,6 +39,15 @@ def test_half_of_the_track(
     contract = Apprentice(months_elapsed=months, track=track)
 
     assert in_second_half(_COMMERCIO, level, contract) is expected
+
+
+@pytest.mark.parametrize(("months", "expected"), [(17, False), (18, True)])
+def test_a_track_of_no_stated_length(months: int, *, expected: bool) -> None:
+    """Confesercenti: the last period, the destination level, starts at 36."""
+    ccnl = load_ccnl("terziario-confesercenti")
+    contract = Apprentice(months_elapsed=months, track="standard")
+
+    assert in_second_half(ccnl, "IV", contract) is expected
 
 
 def test_a_percentage_track_has_no_half() -> None:

@@ -6,7 +6,7 @@ from decimal import Decimal
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
-    from ccnl_engine.leave.accrual.rules import AccrualFacts
+    from ccnl_engine.leave.accrual.models import AccrualFacts
     from ccnl_engine.leave.permit.models import PermitRules
     from ccnl_engine.leave.permit.ramp import NewHireRamp, RampStep
 

@@ -20,7 +20,7 @@ from ccnl_engine.absence.inputs import AbsenceEvent
 from ccnl_engine.employment.category.models import WorkerCategory
 from ccnl_engine.inputs import EmploymentPeriod
 from ccnl_engine.leave.accrual.credit.rules import month_credit
-from ccnl_engine.leave.accrual.rules import MonthService
+from ccnl_engine.leave.accrual.models import MonthService
 from ccnl_engine.leave.types import LeaveBucket, MonthCredit
 from tests.knowledge.ccnl_engine.builders_configuration import (
     RESIDENT_ALGHERO,

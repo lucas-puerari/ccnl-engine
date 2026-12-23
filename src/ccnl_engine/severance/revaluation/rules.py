@@ -5,7 +5,9 @@ of the yearly increase of the ISTAT FOI index; c. 5, at a termination
 within the year, by the fixed 1.5% for the months of service of the year
 (a fraction of 15 days or more counts as a whole month) plus 75% of the
 increase of the index of the last month counted over December of the year
-before.  D.Lgs. 47/2000 art. 11 cc. 3-4 taxes the revaluation at 17%.
+before.  D.Lgs. 47/2000 art. 11 cc. 3-4 taxes the revaluation at 17%,
+charged to the fund by a withholding agent; the worker of another employer
+pays it with the tax return, and the fund keeps the whole revaluation.
 """
 
 from __future__ import annotations
@@ -16,10 +18,12 @@ from typing import TYPE_CHECKING
 
 from ccnl_engine.decision.models import CalculationStatus
 from ccnl_engine.pay_item.rounding.policies import money
+from ccnl_engine.types import present
 
 if TYPE_CHECKING:
     from datetime import date
 
+    from ccnl_engine.severance.provision.models import TfrAdvancePaid
     from ccnl_engine.severance.revaluation.models import TfrRevaluationRules
 
 __all__ = ["TERMINATION", "YEAR_END", "TfrRevaluation", "not_computed", "revalue"]
@@ -132,14 +136,41 @@ def _index_inputs(
     return inputs
 
 
+def _advanced_parts(
+    fund: Decimal, advances: tuple[TfrAdvancePaid, ...]
+) -> tuple[tuple[tuple[TfrAdvancePaid, Decimal], ...], Decimal]:
+    """Return what each advance took off *fund*, and what they left of it.
+
+    Returns:
+        Each advance with its part of the fund, those paid once the fund is
+        spent left out, and the fund left.
+    """
+    left, parts = fund, []
+    for advance in advances:
+        part = min(advance.amount, left)
+        if part:
+            parts.append((advance, part))
+        left -= part
+    return tuple(parts), left
+
+
 def revalue(
     moment: str,
     fund: Decimal,
     rules: TfrRevaluationRules | None,
     year: int,
     ended: date | None = None,
+    *,
+    taxed: bool = True,
+    advances: tuple[TfrAdvancePaid, ...] = (),
 ) -> TfrRevaluation:
     """Return the revaluation of a positive fund for *year*.
+
+    An advance is "detratta, a tutti gli effetti" (art. 2120 c. 9 c.c.) from
+    the day it is paid: until then the fund held it, so it is revalued for
+    the months before, as an employment ended that day would be, and not
+    after.  An advance beyond the fund takes the quotas of the year, which
+    are not revalued.
 
     Args:
         moment: When the run revalues the fund.
@@ -147,6 +178,10 @@ def revalue(
         rules: The revaluation rules of the bundle.
         year: Year of the run.
         ended: Last day of the employment, on a termination.
+        taxed: Whether the employer charges the substitute tax to the fund;
+            otherwise the inputs give it as ``worker_substitute_tax``, for
+            the tax return of the worker.
+        advances: Advances paid in *year*, in day order.
 
     Returns:
         The final revaluation, or a not-computed one when a termination has
@@ -157,19 +192,33 @@ def revalue(
     inputs: dict[str, Decimal | str] = {"moment": moment, "fund": fund}
     if moment == TERMINATION and ended is None:
         return not_computed(moment, "termination_not_computed", inputs, missing=False)
+    parts, left = _advanced_parts(fund, advances)
+    if advances:
+        inputs |= {
+            "advances_of_year": sum((a.amount for a in advances), _ZERO),
+            "fund_left": left,
+        }
     rate = _rate(rules, year, ended)
-    if rules is None or rate is None:
+    rates = [_rate(rules, year, advance.paid_on) for advance, _ in parts]
+    if rules is None or rate is None or None in rates:
         return not_computed(moment, "price_index_not_published", inputs, missing=False)
+    known = [present(r) for r in rates]
     inputs |= _index_inputs(rules, rate, ended)
-    if rate < 0:
+    if min((rate, *known)) < 0:
         return not_computed(moment, "negative_rate", inputs, missing=False)
-    amount = money(fund * rate)
-    tax = money(amount * rules.substitute_tax.rate)
+    before = sum((part * r for (_, part), r in zip(parts, known, strict=True)), _ZERO)
+    amount = money(left * rate + before)
+    if advances:
+        inputs["revaluation_of_advances"] = money(before)
+    due = money(amount * rules.substitute_tax.rate)
+    tax = due if taxed else _ZERO
     inputs |= {
         "substitute_tax_rate": rules.substitute_tax.rate,
         "substitute_tax": tax,
         "net_revaluation": amount - tax,
     }
+    if not taxed:
+        inputs["worker_substitute_tax"] = due
     return TfrRevaluation(
         moment,
         "revalued",

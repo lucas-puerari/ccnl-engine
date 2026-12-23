@@ -31,19 +31,25 @@ from ccnl_engine.limitation.models import (
     MonetaryImpact,
     NoteLimitation,
 )
+from ccnl_engine.personal_withholding.fine.absence.models import (
+    AbsenceFineCap,
+)
 from ccnl_engine.personal_withholding.fine.models import FineCap
 from ccnl_engine.personal_withholding.union.models import UnionDues
 from ccnl_engine.provenance.source.rule.models import RuleProvenance
+from ccnl_engine.severance.advance.models import TfrAdvanceRule
 from ccnl_engine.sickness.integration.models import SicknessRules
 from ccnl_engine.termination.notice.models import NoticeRules
 from ccnl_engine.variable_pay.commission.models import (
     CommissionGuarantee,
     CommissionLevels,
+    CommissionPay,
 )
 from ccnl_engine.working_time.availability.models import IntermittentAvailability
 from ccnl_engine.working_time.models import TimeSupplements
 from ccnl_engine.working_time.standby.models import StandbyRules
 from ccnl_engine.working_time.subsector.models import SubsectorRules
+from ccnl_engine.working_time.tfr.models import SupplementTfrRule
 from ccnl_engine.working_time.training.models import PaidTraining
 from ccnl_engine.working_time.travel.models import CcnlTravelAllowance
 
@@ -144,20 +150,23 @@ class CCNLWorkRules(BaseModel):
     employer of the legacy section (``EmployerProfile.legacy_section_applicable``;
     Logistica art. 77 c. 8: six months of the net pay and six at half).
     ``commission_levels`` names the levels paid partly by commission (their
-    extra months hold the commission average), ``commission_guarantee`` their
-    monthly minimum (Commercio art. 217); ``intermittent_availability`` the
+    extra months hold the commission average), ``commission_pay`` the CCNL
+    whose institutes hold it, each on its window, ``commission_guarantee`` the
+    monthly minimum (Commercio art. 221); ``intermittent_availability`` the
     lavoro intermittente allowance; ``capability_basis`` the capabilities
     whose amount the CCNL hands to the employer; ``board_prices`` the price
     of the meals and lodging the worker takes, ``live_in_board`` the shares
     of the pay the board of a live-in worker is valued at (Commercio art.
-    233); ``fine_caps`` the caps of the disciplinary fines of some levels;
+    233); ``fine_caps`` the caps of the disciplinary fines of some levels,
+    ``absence_fine_cap`` that of the fine for an unjustified absence by its days;
     ``union_dues`` the share of the base salary withheld on a signed
     delegation; ``hire_cohorts`` the rules the workers hired by a day keep
     (Commercio, agenzie di scommesse protocol arts. 5, 6 and 9);
     ``paid_training`` the training outside the shift paid out of the working
     time; ``probation_exit`` the pay past the last day of an employment ended in
     probation; ``study_permits`` the hours of the paid study permits (Commercio
-    arts. 169, 174 and 95).
+    arts. 169, 174 and 95); ``tfr_advance`` the advance on the TFR a worker
+    may ask for (Lavoro domestico art. 41 c. 2).
     """
 
     model_config = ConfigDict(extra="forbid", frozen=True)
@@ -181,6 +190,7 @@ class CCNLWorkRules(BaseModel):
     hire_cohorts: tuple[HireCohort, ...] = ()
     insured_absence: InsuredAbsenceRules | None = None
     standby_rules: StandbyRules | None = None
+    supplement_tfr: SupplementTfrRule | None = None
     travel_allowance: CcnlTravelAllowance | None = None
     notice: NoticeRules | None = None
     sunday_holidays: SundayHolidayPay | None = None
@@ -188,15 +198,18 @@ class CCNLWorkRules(BaseModel):
     legacy_holiday_payment: LegacyHolidayPayment | None = None
     capability_basis: dict[str, CapabilityBasis] = Field(default_factory=dict)
     commission_levels: CommissionLevels | None = None
+    commission_pay: CommissionPay | None = None
     commission_guarantee: CommissionGuarantee | None = None
     intermittent_availability: IntermittentAvailability | None = None
     board_prices: BoardPrices | None = None
     live_in_board: LiveInBoardShares | None = None
     fine_caps: tuple[FineCap, ...] = ()
+    absence_fine_cap: AbsenceFineCap | None = None
     union_dues: UnionDues | None = None
     paid_training: PaidTraining | None = None
     study_permits: StudyPermits | None = None
     probation_exit: ProbationExitPay | None = None
+    tfr_advance: TfrAdvanceRule | None = None
 
 
 class CCNLCoverage(BaseModel):

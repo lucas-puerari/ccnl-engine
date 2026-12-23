@@ -19,7 +19,7 @@ from typing import TYPE_CHECKING
 
 from ccnl_engine.absence.policies import DAILY_DIVISORS
 from ccnl_engine.compensation.sunday_holiday.rules import clause_of, monthly_pay
-from ccnl_engine.variable_pay.travel.agreed.services import run_pay_share
+from ccnl_engine.variable_pay.reflection.services import run_pay_share
 
 if TYPE_CHECKING:
     from ccnl_engine.period.context.services import RunContext

@@ -51,7 +51,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Last renewal** | 2025-04-14 |
-| **Last review** | 2026-11-16 |
+| **Last review** | 2026-12-23 |
 | **Latest salary tranche** | 2027-01-01 |
 
 ## Review history
@@ -63,6 +63,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-11-14 | claude-opus-5-5 (ai) | Art. 30 of the renewal of 9 July 2018 (CNEL 90438, scanned pp. 35, 39, 40) and the renewals of 2021 (CNEL 133946) and 2025 (CNEL 216350). | corrected | Added the 30 and 24 month tracks; the apprentice accrues no seniority increment (art. 30 p. 40); limitations apprenticeship_duration_by_agreement and apprentice_seniority removed. |
 | 2026-11-16 | claude-opus-5-5 (ai) | Number of monthly pays: the article on the additional months located in the cited file by sha256. | corrected | Sourced: 13 monthly pays. |
 | 2026-11-16 | claude-opus-5-5 (ai) | Arts. 36, 47 and 105: the renewal of 9 March 2021 (CNEL 133946, pp. 11-12) and the agreement of 9 July 2018 (CNEL 90438, pp. 73, 85), read from the OCR of the scanned PDFs by sha256; the renewal of 8 April 2025 (CNEL 216350) leaves them unchanged. | corrected | Replaced the unsourced overtime rates with the 2022 table; applied night, shift, holiday and travel. |
+| 2026-12-23 | claude-opus-5-6 (ai) | The holidays paid on a Sunday: Art. 67 - Riposo settimanale e giorni festivi, PDF p. 110-111. | corrected | Art. 67 letter b) lists the 'giorno del Patrono della località dove ha sede lo stabilimento' and pays a 26th for 'una o più festività di cui alle lettere a) e b)' on a Sunday, unless the day is moved. |
 
 ## Salary table
 

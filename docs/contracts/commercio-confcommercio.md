@@ -41,7 +41,7 @@ Derived from the capability registry. The scenario features and the ones outside
 |---|---|---|
 | **Extraction method** | 🤖 AI-assisted | How the values were read from the sources |
 | **Extraction review** | 🔴 Unverified | Whether a person checked the extracted file against its sources |
-| **Rule provenance** | 103 verified / 10 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md#provenance-status)) |
+| **Rule provenance** | 105 verified / 10 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md#provenance-status)) |
 | **Ruleset confidence** | 🟢 Verified | The confidence the ruleset declares as a whole |
 | **Readiness** | 🔍 Reviewed | Whether runs of this contract can be paid in `operational` mode ([tiers](../trust/what-is-verified.md#the-three-tiers)) |
 
@@ -50,7 +50,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Last renewal** | 2024-03-22 |
-| **Last review** | 2026-12-22 |
+| **Last review** | 2026-12-23 |
 | **Latest salary tranche** | 2027-02-01 |
 
 ## Review history
@@ -137,6 +137,9 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-12-22 | gpt-6-sol (ai) | The rates and bases of the contributo di assistenza contrattuale (art. 259), and a search for a primary source of them. | flagged | NOT CONFIRMED BY A PRIMARY SOURCE, so no earlier entry is named as rechecked: art. 259 (PDF p. 250) leaves the measure to separate agreements. The values are what documents of the associations and bilateral bodies of Milano, Lazio and Bolzano print.<br>Corrected: in Lazio the base is paga base, contingenza and terzo elemento, not the gross pay (ascom_covelco_lazio).<br>A search of the sites of INPS, CNEL and the parties found no signed agreement, no convention under L. 311/1973 and no INPS circular with the rates. The regulation of the bilateral body of Bolzano prints 0.40% and 0.40%, 'o altra misura eventualmente concordata con le parti sociali', and is not signed. |
 | 2026-12-22 | gpt-6-sol (ai) | The sickness of the operatori di vendita, protocol 1 art. 12, read again in the signed text; the reviewer was asked to name every point the text leaves open. | flagged | Confirmed: 8, 5 and 3 months, 12, 8 and 4 over six years, the full and half rates, the windows of 12 and 18 months, one illness by calendar months.<br>OPEN, so no earlier entry is named as rechecked: art. 12 (PDF pp. 498-499) adds up several illnesses and prints months alone. The 152, 243 and 365 days that hold then are the file's own conversion, and the text does not say how the months of full pay are split over several illnesses.<br>OPEN: the text does not say whether a relapse uses the months of the first illness, nor whether the day the sixth year is completed is already 'oltre 6 anni' (the file: yes to both). |
 | 2026-12-22 | gpt-6-sol (ai) | The hire cohorts of protocol 2 (agenzie di scommesse) arts. 5, 6 and 9 and of Allegato 4 (Trieste and Gorizia), on the values without the 304 days; the reviewer was asked to name every point the text leaves open. | flagged | Corrected before this reading: the 304 days summed over the calendar year are removed; each illness of the betting cohort has ten calendar months.<br>OPEN, work_rules.hire_cohorts[0], betting agencies: art. 9 (PDF p. 515) says 'fino ad un massimo di mesi 10' and not whether they are of each illness or of all together, nor whether the days back at work before a relapse use them. The file takes each illness and the sick days alone, the reading more favourable to the worker. Every other field agrees with the text.<br>OPEN, work_rules.hire_cohorts[1] and [2], Trieste and Gorizia: Allegato 4 (PDF p. 289) says '100% della retribuzione' and not whether the pay is gross or net, nor how the days of the extended period add up; the file takes the gross pay. Two readings of 22 December, not asked to name the open points, had found the same values right. Every other field agrees with the text.<br>No earlier entry is named as rechecked. |
+| 2026-12-23 | claude-opus-5-6 (ai) | Art. 256 of the signed 2026 text, last paragraph: the employer that ends the notice of a resignation early. | corrected | Added: the employer that ends the notice of a resignation early by its own choice owes the days left with the ratei of the 13th and 14th (PDF p. 249); the days left were read as the worker's debt. |
+| 2026-12-23 | claude-opus-5-6 (ai) | The clauses a reading of the whole signed 2026 text found missing or misread in the data: arts. 50, 54, 81, 97, 133, 157, 161, 165, 204, 208, 225 c. 4, art. 6 of the protocol of the operatori di vendita and annex 3 on the apprenticeship. | corrected | Corrected: 4 October and the patron saint day are in the list of art. 157 (PDF p. 185) and their Sunday was not paid, with a note that said 4 October was not in the list; 4 October 2026 was a Sunday.<br>Corrected: art. 208 (PDF p. 222) counts a fraction of month of 15 days or more as a month 'a tutti gli effetti contrattuali'. The ferie of such a month were left out and the permits asked for a month served every day, so two unpaid days lost the month.<br>Corrected: art. 54 (PDF p. 75) pays the apprentice to level VI at VII 'per la prima metà' only; the file paid VII for the whole training.<br>Corrected: a suspension of more than 30 consecutive days moves the end of the training, and the notice at that end is of 30 days (art. 50, PDF p. 72).<br>Corrected: the holidays of the maternity and parental leave reach the whole daily quota (art. 204, PDF p. 221).<br>Added: Fon.Te 1.05% on a contratto di sostegno all'occupazione (art. 81, PDF p. 92); the 14th less an extra month already received (art. 225 c. 4, PDF p. 233); the elastic clauses of the part time and their allowance (art. 97, PDF pp. 98-99); the 24 hours of permits the week of a motorway fuel station absorbs (art. 133, PDF pp. 170-171); the apprentices of the operatori di vendita (annex 3, PDF pp. 445-446), under the sickness rules of their protocol.<br>OPEN: a patron on a Sunday that is another holiday of the list is paid as a second holiday, the reading more favourable to the worker; the text does not name the case.<br>OPEN: the text does not say whether the halfway step of the apprenticeship moves with its end; the file moves the end alone.<br>OPEN, not in the file: the permits of a flexible week under arts. 141 and 142 depend on the programme the second-level agreement set. |
+| 2026-12-23 | claude-opus-5-6 (ai) | The commissions in the institutes on the retribuzione di fatto and in the minimum of the staff paid by commission. | corrected | Corrected: an average stated for a worker of levels 1 to 7 was dropped with no message; art. 224 puts it in the tredicesima and art. 225 in the quattordicesima.<br>Corrected: the ratei of the extra months paid at the end to an operatore di vendita left the average out.<br>Added: the average in the ferie (art. 164), the premiums on the hour (art. 152), the notice (art. 252 with art. 2121 c.c.), the sickness, the injury, the maternity, the permits, the holidays on a Sunday and the residual leave (art. 212).<br>Corrected: the minimum of art. 221 did not count the commissions the days off are paid with.<br>OPEN: arts. 157, 161, 165, 194, 195 and 204 name no window for the average; twelve months are taken.<br>OPEN: the quattordicesima holds the fixed part in force, not its average of twelve months (art. 225). |
 
 ## Salary table
 
@@ -176,26 +179,35 @@ Latest effective values per level (monthly gross, EUR).
 ## Apprenticeship
 
 **livelli_2_5** (type: `under_classification`)  
-Destination levels: `2`, `3`, `4`, `5`
+Destination levels: `2`, `3`, `4`, `5`  
+under-level: `1`
 
 **livello_6** (type: `under_classification`)  
 Destination levels: `6`
 
 **tabella_b_48_mesi** (type: `under_classification`)  
-Destination levels: `2`, `3`
+Destination levels: `2`, `3`  
+under-level: `1`
 
 **tabella_b_42_mesi** (type: `under_classification`)  
-Destination levels: `4`
+Destination levels: `4`  
+under-level: `1`
 
 **farmacista_parafarmacia** (type: `under_classification`)  
 Destination levels: `2`
+
+**operatori_vendita_1** (type: `under_classification`)  
+Destination levels: `OV1`
+
+**operatori_vendita_2** (type: `under_classification`)  
+Destination levels: `OV2`
 
 ## Known simplifications
 
 Each simplification below is a model limitation of the registry. An open limitation with a monetary impact (`yes` or `unknown`) makes every result it applies to not payable, with an `open_limitation` blocker; the result lists every applicable limitation in `assurance.limitations`.
 
 !!! note "commercio-confcommercio/profile_specific_apprenticeship · base_salary · impact yes · resolved"
-    Apprenticeship (Art. 53 TU 2019, unchanged in 2024): sottoinquadramento, two levels below the destination for the first half and one level below for the second half; eligible destinations II-VI (Art. 62); durations II-V 36 months, VI 24 months (Art. 64). Track 'livelli_2_5' (18+18 months), track 'livello_6' (VII for the first 12 months; the second half stays at VII by the general one-level-below rule, lexplain.it reads it as VI: adopted the literal text). The Art. 68 Tabella B profiles (PDF pp. 82-83) are tracks 'tabella_b_48_mesi' (levels 2 and 3, 24+24 months) and 'tabella_b_42_mesi' (level 4, 21+21 months); an apprentice of levels 2, 3 and 4 states Apprentice.track ('livelli_2_5' for the 36 months). The farmacista di parafarmacia hired from 1 November 2024 (accordo 31/10/2024) states the track 'farmacista_parafarmacia': second level for the whole 36 months.
+    Apprenticeship (Art. 53 TU 2019, unchanged in 2024): sottoinquadramento, two levels below the destination for the first half and one level below for the second half; eligible destinations II-VI (Art. 62); durations II-V 36 months, VI 24 months (Art. 64). Track 'livelli_2_5' (18+18 months), track 'livello_6' (VII for the first 12 months; then VI: art. 54 of the 2026 text sets the VII 'per la prima metà della durata' only; read until 23 December 2026 as VII throughout by the general one-level-below rule). The Art. 68 Tabella B profiles (PDF pp. 82-83) are tracks 'tabella_b_48_mesi' (levels 2 and 3, 24+24 months) and 'tabella_b_42_mesi' (level 4, 21+21 months); an apprentice of levels 2, 3 and 4 states Apprentice.track ('livelli_2_5' for the 36 months). The farmacista di parafarmacia hired from 1 November 2024 (accordo 31/10/2024) states the track 'farmacista_parafarmacia': second level for the whole 36 months. A suspension over 30 days moves the end of every track (art. 50, Apprentice.suspension_days). The operatori di vendita follow annex 3 on the apprenticeship: tracks 'operatori_vendita_1' and 'operatori_vendita_2'.
 
     **Applies when:** a fact the request cannot express: never recorded on a run.
 
@@ -209,11 +221,11 @@ Each simplification below is a model limitation of the registry. An open limitat
     **Remediation:** Resolved: the art. 191 holiday top-ups count the art. 154 local patron saint day the employer states (EmployerProfile.patron_saint_day), read on 2026-11-10.
 
 !!! note "commercio-confcommercio/sales_operators_commissions · base_salary · impact yes · resolved"
-    Operatori di vendita paid also by commission (protocollo aggiuntivo, artt. 15-16): the commissions of the month are BonusEvent of kind 'commission', pay of the period in the TFR base; the tredicesima and quattordicesima hold the monthly average of the commissions stated as PeriodFacts.commission_average (artt. 220-221, protocol art. 15). The minimum of art. 217 (105% of the paga base, for an operatore of its fixed monthly) is paid as work_rules.commission_guarantee: a month with commissions states PeriodFacts.commission_fixed_part (the table for an operatore paid the table), and the run tops the fixed part and the commissions up to it. The contingenza does not count towards the minimum.
+    Operatori di vendita paid also by commission (protocollo aggiuntivo, artt. 15-16): the commissions of the month are BonusEvent of kind 'commission', pay of the period in the TFR base. Every institute on the retribuzione di fatto holds their average of twelve months, stated as CommissionFacts.twelve_month_average (protocol art. 15 and nota a verbale, PDF pp. 503 and 491): the extra months, the ferie, the permits, the sickness, the injury, the holidays on a Sunday, the notice and the premiums on the hour. The minimum of art. 221 (105% of the paga base, for an operatore of its fixed monthly) is paid as work_rules.commission_guarantee: a month with commissions states CommissionFacts.fixed_part (the table for an operatore paid the table). The contingenza does not count towards the minimum.
 
     **Applies when:** a fact the request cannot express: never recorded on a run.
 
-    **Remediation:** Resolved: commissions as BonusEvent kind 'commission'; the commission average in the extra months; the art. 217 minimum as work_rules.commission_guarantee with PeriodFacts.commission_fixed_part (review of 2026-11-28).
+    **Remediation:** Resolved: commissions as BonusEvent kind 'commission'; work_rules.commission_pay with the averages of CommissionFacts (review of 2026-12-23); the art. 221 minimum as work_rules.commission_guarantee with CommissionFacts.fixed_part.
 
 !!! note "commercio-confcommercio/notice_daily_quota · termination_notice · impact yes · resolved"
     NOTICE INDEMNITY BY THE DAY: a notice in calendar days is paid at the monthly pay over 30 for each day, the default of the engine (decision of 2026-11-15). Art. 209 of the Testo Unico 30 July 2019 refers the monthly pay to all the days of the calendar month, but art. 210 sets the daily quota at 1/26 'in tutti i casi': which of them measures a day of notice is not settled, so the indemnity of a notice not worked in full may be understated.
@@ -223,11 +235,11 @@ Each simplification below is a model limitation of the registry. An open limitat
     **Remediation:** Resolved by the maintainer decision of 2026-11-15: a day of notice is a calendar day of the month, paid at the monthly pay over 30, as art. 209 refers the monthly pay to all the days of the calendar month; the 1/26 daily quota of art. 210 measures the working days of the absences and deductions, not the calendar days of a notice.
 
 !!! note "commercio-confcommercio/commission_fixed_part · base_salary · impact yes · resolved"
-    Art. 217 c. 1: the fixed part of the staff paid by commission is set by the employer case by case and communicated in writing. The caller states it as PeriodFacts.commission_fixed_part (full time); it replaces the paga base of the level, and a regular run pays the shortfall to 105% of the paga base between it and the commissions of the month (work_rules.commission_guarantee). The year-end conguaglio is not modelled.
+    Art. 221 c. 1: the fixed part of the staff paid by commission is set by the employer case by case and communicated in writing. The caller states it as CommissionFacts.fixed_part (full time); it replaces the paga base of the level, and a regular run pays the shortfall to 105% of the paga base between it and the commissions of the month (work_rules.commission_guarantee). The year-end conguaglio is not modelled.
 
     **Applies when:** a fact the request cannot express: never recorded on a run.
 
-    **Remediation:** Resolved: PeriodFacts.commission_fixed_part and work_rules.commission_guarantee (review of 2026-11-28).
+    **Remediation:** Resolved: CommissionFacts.fixed_part and work_rules.commission_guarantee (review of 2026-11-28).
 
 !!! warning "commercio-confcommercio/vacancy_allowance_2027 · base_salary · impact yes · awaiting_publication"
     INDENNITÀ DI VACANZA CONTRATTUALE (art. 4, PDF pp. 26-27): the CCNL expires on 31 March 2027. Without a renewal, 'dopo un periodo di sei mesi dalla data di scadenza', or from the platform when later, the worker is owed for fourteen months 'un elemento provvisorio della retribuzione', 30% of the forecast IPCA net of imported energy of the year on the minimi and the ex contingenza. The forecast of 2027 is not published and the renewal is not known: the runs from 1 October 2027 do not hold it.
@@ -437,6 +449,10 @@ Each simplification below is a model limitation of the registry. An open limitat
     FIRST- AND THIRD-LEVEL APPRENTICES (Art. 69): modelled in dual_apprenticeship (first level 50/50/65/70% of the qualified worker's pay by year of the contract, third level two then one level below the destination by half of the programme; training at the employer 10%, school hours unpaid). The INPS contributions of these apprentices are those of D.Lgs. 81/2015 artt. 43 and 45: a third-level apprentice pays those of the professionalising one, a first-level one the employer rate of INPS circ. 108/2018 par. 3.4 (5%, or the 1.5% and 3% of a firm with up to nine employees in the first two years), without NASpI, the 0.30% and the dismissal contribution.
     
     OPERATORI DI VENDITA (protocollo aggiuntivo, TU 2019 printed p. 460): 'il personale con qualifica di Operatore di Vendita ha diritto a dieci scatti triennali', 15,50 (I categoria) and 14,46 (II categoria) from 1 October 1986, the cadence and count of the other levels; levels OV1 and OV2, ladder operatori_vendita, from the tables of the accordo integrativo of 28 March 2024 (scan pp. 64-65).
+    
+    COMMISSIONS, WHAT THE CALLER STATES AND WHAT STAYS OUT (arts. 152, 164, 212, 221, 224, 225, protocol art. 15): each average is a field of CommissionFacts; on a worker with a commission in the month, with the object stated or at level OV1 or OV2, a run that pays an institute without its average pays the fixed part and is incomplete (a missing_fact that names the field), zero being none. (1) Art. 225 averages 'gli elementi fissi e variabili' of the twelve months before the quattordicesima: the engine averages the commissions and pays the fixed part in force. After an increase inside the twelve months it pays more than the clause: at level 4 in June 2026, with 35.00 more from 1 November 2025, 4 months of 12, 11.67 more. (2) Art. 152 pays the overtime hour at the 'quota oraria della retribuzione di fatto di cui all’art. 212', which holds the commissions, and for this worker the maggiorazione on the same: both take the average of the last half-year the article names. The other reading, the sales of the hour being paid by their own commission, would leave the hour without it: 800 / 168 = 4.76 an hour less at an average of 800. The half-year is also taken for the supplementary hours (art. 96, hour and 35% on art. 212), the elastic clauses (art. 97) and the premium of the ordinary night hours (art. 154), which name no window (general criterion); the Sunday, holiday and rest-day premiums on the normale retribuzione hold no commissions. (3) UNDERPAYMENT WITH NO WARNING: the year to date does not keep the commissions by kind, so a commission posted only in an earlier month is not seen, and a tredicesima without CommissionFacts is paid on the fixed pay alone. State the object in every run of a worker paid by commission, zero included.
+    
+    PATRON SAINT DAY ON 4 OCTOBER (art. 157, PDF p. 185): where the patron is celebrated on 4 October, a Sunday in 2026, the day is in the list twice, as San Francesco and as the patron. The engine pays two quotas, 140.23 at level 4 in October 2026; the other reading, one day off lost and one quota, pays 70.12. The text does not name the case and the reading more favourable to the worker is taken (general criterion).
     
     DIARIA FISSA OF THE OPERATORI DI VENDITA ON THE PAID DAYS WITHOUT AN EVENT (protocol 1 art. 11, arts. 213 and 214): half of the diaria is pay, and the weekday holidays, the union permits and assemblies, the working days at a poll and the leaves of arts. 171 and 173 are paid as worked. The engine cannot count these days: a holiday may be spent travelling with the diaria, or fall inside another absence that already holds the half. PeriodFacts.agreed_diaria_days states them, each paid a 26th of half the monthly average; unstated, a regular run with an average pays none and gives the notice agreed_diaria_days_unknown.
     

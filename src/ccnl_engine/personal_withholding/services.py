@@ -5,6 +5,8 @@ The run withholds them last, from the net pay its other lines leave
 
 - a salary assignment, a delegation and a maintenance order withhold their
   monthly amount on the regular payslip of the month only;
+- an advance the employer recovers withholds its installment after them
+  (:mod:`~ccnl_engine.personal_withholding.advance.rules`);
 - the garnishments of a legal fraction apply to the net of every run but an
   adjustment: the extra months and the termination run are pay ("somme
   dovute ... comprese quelle dovute a causa di licenziamento", art. 545
@@ -31,18 +33,22 @@ from decimal import Decimal
 from itertools import starmap
 from typing import TYPE_CHECKING
 
-from ccnl_engine.decision.models import (
-    CalculationDecision,
-    CalculationIssue,
-    CalculationStatus,
-    IssueCause,
-)
+from ccnl_engine.decision.models import CalculationDecision, CalculationStatus
 from ccnl_engine.ledger.models import AccountKind
 from ccnl_engine.pay_item.facade import EmployeeWithholdingItem
 from ccnl_engine.pay_item.services import _make_entry, _require_resolution
+from ccnl_engine.personal_withholding.advance.rules import (
+    advance_withheld,
+    is_advance,
+    settled_whole,
+)
 from ccnl_engine.personal_withholding.inputs import (
     FEATURE,
     INSTALLMENT_KINDS,
+)
+from ccnl_engine.personal_withholding.issue.services import (
+    residual_issue,
+    unassigned_issue,
 )
 from ccnl_engine.personal_withholding.models import WithheldToDate
 from ccnl_engine.personal_withholding.rules import DueWithholding, allocate
@@ -50,6 +56,7 @@ from ccnl_engine.run.types import RunKind
 from ccnl_engine.withholding.cap.services import run_net
 
 if TYPE_CHECKING:
+    from ccnl_engine.decision.models import CalculationIssue
     from ccnl_engine.ledger.models import LedgerEntry
     from ccnl_engine.pay_item.facade import PayItem
     from ccnl_engine.period.context.services import RunContext
@@ -57,17 +64,14 @@ if TYPE_CHECKING:
     from ccnl_engine.personal_withholding.rules import Withheld
 
 __all__ = [
-    "UNASSIGNED",
     "PersonalWithholdingPostings",
     "post_personal_withholdings",
 ]
 
-#: Issue of two garnishments of one kind without their assigned amounts.
-UNASSIGNED = "personal_withholding_unassigned"
-
 _ZERO = Decimal(0)
 _KIND = "employee_withholding_item"
-_TFR_KIND = "tfr_settlement_item"
+#: Pay items of the TFR paid: the settlement and an advance on it.
+_TFR_KINDS = frozenset({"tfr_settlement_item", "tfr_advance_item"})
 
 
 @dataclass(frozen=True)
@@ -95,17 +99,29 @@ def _base(entries: tuple[LedgerEntry, ...]) -> tuple[Decimal, Decimal]:
     """Return the net pay the limits apply to and the net TFR of the run.
 
     Returns:
-        The net of the run without the TFR settled and its separate tax,
+        The net of the run without the TFR paid and its separate tax,
         and that TFR net of the tax.
     """
-    tfr = tuple(e for e in entries if e.pay_item_kind == _TFR_KIND)
+    tfr = tuple(e for e in entries if e.pay_item_kind in _TFR_KINDS)
     tfr_net = run_net(tfr)
     return run_net(entries) - tfr_net, tfr_net
+
+
+def _ends(ctx: RunContext) -> bool:
+    """Return whether the run holds the pay of the end of the employment.
+
+    Returns:
+        ``True`` for the last run and for the run of the month the employment
+        ends in, also when the runs before it are not in the opening state.
+    """
+    return ctx.installment_run.final or ctx.closes_employment
 
 
 def _applies(ctx: RunContext, withholding: PersonalWithholding) -> bool:
     if withholding.starts_on > ctx.request.payment_date:
         return False
+    if settled_whole(withholding, final=_ends(ctx)):
+        return True
     if withholding.kind in INSTALLMENT_KINDS:
         return ctx.run_kind is RunKind.REGULAR
     return ctx.run_kind is not RunKind.ADJUSTMENT
@@ -115,6 +131,8 @@ def _active(
     ctx: RunContext, residuals: dict[str, Decimal]
 ) -> list[PersonalWithholding]:
     """Return the deductions the run applies, in the order of notification.
+
+    The advances of the employer come after those of the third parties.
 
     Returns:
         Those whose ``starts_on`` has come, that the kind of the run
@@ -126,7 +144,7 @@ def _active(
             for w in ctx.request.personal_withholdings
             if _applies(ctx, w) and residuals[w.withholding_id]
         ),
-        key=lambda w: (w.notified_on, w.withholding_id),
+        key=lambda w: (is_advance(w), w.notified_on, w.withholding_id),
     )
 
 
@@ -141,27 +159,35 @@ def _residuals(ctx: RunContext) -> dict[str, Decimal]:
     }
 
 
-def _unassigned_issue(active: list[PersonalWithholding]) -> CalculationIssue | None:
-    """Report two garnishments of one kind without their assigned amounts.
-
-    Art. 553 c.p.c.: the ordinanze di assegnazione set what each takes.
+def _allocated(
+    ctx: RunContext,
+    active: list[PersonalWithholding],
+    residuals: dict[str, Decimal],
+    base: Decimal,
+    tfr_net: Decimal,
+) -> list[tuple[PersonalWithholding, Withheld]]:
+    """Return what the run withholds of each deduction of ``active``.
 
     Returns:
-        A missing-fact issue when such a pair lacks an amount, else None.
+        The third parties within the legal limits of ``base``, then the
+        advances of the employer from the net they leave.
     """
-    kinds = [w.kind for w in active if w.kind not in INSTALLMENT_KINDS]
-    shared = {k for k in kinds if kinds.count(k) > 1}
-    if not any(w.kind in shared and w.installment is None for w in active):
-        return None
-    return CalculationIssue(
-        code=UNASSIGNED,
-        capability=FEATURE,
-        message="personal_withholdings: state the installment the ordinanza "
-        "di assegnazione sets for each garnishment of one kind (art. 553 c.p.c.)",
-        status=CalculationStatus.INCOMPLETE,
-        cause=IssueCause.FACT,
-        fact="installment",
-    )
+    others = [w for w in active if not is_advance(w)]
+    dues = [
+        DueWithholding(w.kind, w.installment, residuals[w.withholding_id])
+        for w in others
+    ]
+    year = ctx.request.payment_date.year
+    allocated = list(zip(others, allocate(base, dues, year), strict=True))
+    left = base - sum((w.amount for _, w in allocated), _ZERO)
+    final = _ends(ctx)
+    for advance in active[len(others) :]:
+        withheld = advance_withheld(
+            advance, residuals[advance.withholding_id], left, tfr_net, final=final
+        )
+        allocated.append((advance, withheld))
+        left -= withheld.amount
+    return allocated
 
 
 def _decision(
@@ -219,27 +245,6 @@ def _line(
     return item, entry
 
 
-def _residual_issue(
-    withholding: PersonalWithholding, residual: Decimal, tfr_net: Decimal
-) -> CalculationIssue:
-    return CalculationIssue(
-        code="personal_withholding_residual",
-        capability=FEATURE,
-        message=(
-            f"personal_withholdings: {residual} of the {withholding.kind.value} "
-            f"{withholding.withholding_id} is still due at the end of the "
-            f"employment.  The run settles {tfr_net} of TFR net of its tax, "
-            "which the engine does not withhold: art. 545 c. 4 c.p.c. extends "
-            "a garnishment to the indemnities due because of the dismissal, "
-            "and art. 55 c. 2 and 43 c. 3 DPR 180/1950 retain them up to the "
-            "whole residual of a salary assignment; tell the creditor and "
-            "settle the TFR share outside the engine"
-        ),
-        status=CalculationStatus.PROVISIONAL,
-        cause=IssueCause.RULE,
-    )
-
-
 def post_personal_withholdings(
     ctx: RunContext, entries: tuple[LedgerEntry, ...]
 ) -> PersonalWithholdingPostings:
@@ -263,28 +268,22 @@ def post_personal_withholdings(
     base, tfr_net = _base(entries)
     residuals = _residuals(ctx)
     active = _active(ctx, residuals)
-    dues = [
-        DueWithholding(w.kind, w.installment, residuals[w.withholding_id])
-        for w in active
-    ]
+    final = ctx.installment_run.final
     lines, decisions = [], []
-    for withholding, withheld in zip(
-        active, allocate(base, dues, ctx.request.payment_date.year), strict=True
-    ):
+    for withholding, withheld in _allocated(ctx, active, residuals, base, tfr_net):
         key = withholding.withholding_id
         decisions.append(_decision(ctx, withholding, withheld, base, residuals[key]))
         if withheld.amount:
             lines.append(_line(ctx, withholding, withheld.amount))
             residuals[key] -= withheld.amount
             carried[key] = carried.get(key, _ZERO) + withheld.amount
-    final = ctx.installment_run.final
-    unassigned = _unassigned_issue(active)
+    unassigned = unassigned_issue(active)
     issues = (
         *(() if unassigned is None else (unassigned,)),
         *(
-            _residual_issue(w, residuals[w.withholding_id], tfr_net)
+            residual_issue(w, residuals[w.withholding_id], tfr_net)
             for w in stated
-            if final and residuals[w.withholding_id]
+            if (_ends(ctx) if is_advance(w) else final) and residuals[w.withholding_id]
         ),
     )
     return PersonalWithholdingPostings(

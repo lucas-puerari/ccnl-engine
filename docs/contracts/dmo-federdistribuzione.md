@@ -50,7 +50,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Last renewal** | 2025-09-29 |
-| **Last review** | 2026-12-22 |
+| **Last review** | 2026-12-23 |
 | **Latest salary tranche** | 2027-02-01 |
 
 ## Review history
@@ -87,6 +87,8 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-12-10 | claude-opus-5-5 (ai) | Coverage notes and provenance texts that named a resolved or removed limitation, or called unmodelled what the file now models: wording only, no value changed. | corrected | The operatori di vendita levels called commission pay and its guarantee unmodelled; work_rules.commission_guarantee holds them.<br>The sickness transformation called the exempt events of c. 3 unmodelled; they are an input (SicknessEpisode.short_absence_exempt), as coverage note 9 says. |
 | 2026-12-13 | gpt-6-sol (ai) | Independent recheck, by a separate model, of the values the same-process reviews from 24 October 2026 checked. | corrected | R1 — MATCH ferie / UNVERIFIABLE express hourly termination rule for permits. R2 — MISMATCH ferie part-month ≥15 days (missing 26/12 days); MATCH ex-festività/ROL figures and ramp. R3 — MISMATCH literal IV April 2023 printed base (+€0.50/month); source-internal arithmetic supports JSON; other rows MATCH. R4 — MATCH 42/182 and 45/195. R5 — MATCH 24 notice bands, start dates and TFR exclusion. R6 — MISMATCH ordinary-night 15% premium base for individual elements; other checked premiums/base MATCH. R7 — MATCH seniority values/count; UNVERIFIABLE express apprentice-level amount provision. R8 — MATCH apprentice sickness percentages, event cap and probation. R9 — MATCH OV1/OV2 tables and increments. R10 — MATCH provincial-elements note; provincial amounts not in national source. R11 — MATCH June optional carry limit; year-end payout is alternative. R12 — MATCH 48-hour threshold, 15%/20% weekday tiers. R13 — MATCH support-contract 1.05% and 24-month continuation. R14 — MATCH source-grounded corrected wording; runtime completeness UNVERIFIABLE from PDF.<br>Corrected: a fraction of month of 15 days or more accrues a twelfth of the ferie (art. 187: half_or_more); the night 15% is on the retribuzione di fatto, individual elements included (art. 134: premium_on_actual_pay). Kept: the IV base of April 2023 follows the total of the same row of Allegato 11 (1,646.68 less 524.22 = 1,122.46), the printed 1,112.46 being a misprint; it is before the window. |
 | 2026-12-22 | claude-opus-5-6 (ai) | Fon.Te. enrolment fee: the fund's operating instructions of 28 November 2025 (p. 11) against art. 95 of the testo unico of 29 September 2025 (p. 61). | corrected | The enrolment fee of Fon.Te., 11.88 EUR of the employer and 3.62 of the worker, was not modelled; the CCNL text is silent on it and the fund's instructions set it for all member employees. |
+| 2026-12-23 | claude-opus-5-6 (ai) | The holidays paid on a Sunday: Art. 137 - Festività; Art. 193 - Quota giornaliera, PDF p. 44, 58. | corrected | Art. 137 lists 'La solennità del Patrono del luogo ove si svolge il lavoro' (item 9); c. 4 pays 'una delle festività sopra elencate' on a Sunday a daily quota; art. 193, divisor 26. |
+| 2026-12-23 | claude-opus-5-6 (ai) | The month served in part of the ferie and of the permits: Art. 187 c. 1, PDF p. 56, and the clause of the permits, PDF p. 45 (page images). | corrected | Art. 187 c. 1 counts as a whole month a fraction of 15 days or more 'a tutti gli effetti contrattuali': the file left it open or asked for a month served whole. |
 
 ## Salary table
 
@@ -142,11 +144,11 @@ Destination levels: `IV`
 Each simplification below is a model limitation of the registry. An open limitation with a monetary impact (`yes` or `unknown`) makes every result it applies to not payable, with an `open_limitation` blocker; the result lists every applicable limitation in `assurance.limitations`.
 
 !!! note "dmo-federdistribuzione/commission_guarantee · base_salary · impact yes · resolved"
-    Art. 201: the fixed part of the commission-paid staff is stated as PeriodFacts.commission_fixed_part, and a regular run tops it and the commissions of the month up to 105% of the paga base (work_rules.commission_guarantee), as for Commercio art. 217. The una tantum of Art. 197 (July 2024 and 2025) is historic and outside the TFR base (c. 6).
+    Art. 201: the fixed part of the commission-paid staff is stated as CommissionFacts.fixed_part, and a regular run tops it and the commissions of the month up to 105% of the paga base (work_rules.commission_guarantee), as for Commercio art. 217. The una tantum of Art. 197 (July 2024 and 2025) is historic and outside the TFR base (c. 6).
 
     **Applies when:** a fact the request cannot express: never recorded on a run.
 
-    **Remediation:** Resolved: work_rules.commission_guarantee with PeriodFacts.commission_fixed_part (review of 2026-11-28).
+    **Remediation:** Resolved: work_rules.commission_guarantee with CommissionFacts.fixed_part (review of 2026-11-28).
 
 !!! note "dmo-federdistribuzione/health_and_bilateral_funds · bilateral_funds · impact yes · resolved"
     HEALTH AND BILATERAL FUNDS (artt. 18-20, pp. 15-16): E.Bi.Di.M. 0.10% + 0.05% of paga base and contingenza on 14 months, Fondo EST EUR 10 (13 from April 2025) + 2 a month for the permanent non-quadri, Cassa QuAS EUR 350/370/390 + 56 a year for the quadri; the elements of an employer that does not pay them (0.30%, EUR 16 and 37 on 14 months) when it states so in EmployerProfile.contractual_funds.

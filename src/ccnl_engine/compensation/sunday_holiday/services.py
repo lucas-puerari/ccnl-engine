@@ -42,8 +42,10 @@ from ccnl_engine.compensation.sunday_holiday.rules import (
     whole_year,
 )
 from ccnl_engine.compensation.sunday_holiday.supplements import month_supplements
+from ccnl_engine.compensation.sunday_holiday.suspension.rules import owed_days
 from ccnl_engine.pay_item.rounding.policies import money
 from ccnl_engine.run.models import RunKind
+from ccnl_engine.variable_pay.reflection.services import run_commission
 
 if TYPE_CHECKING:
     from ccnl_engine.compensation.sunday_holiday.models import SundayHolidayPay
@@ -95,14 +97,18 @@ def _paid(
     """
     excluded = frozenset() if clause is None else clause.excluded
     own = {} if clause is None else clause.own_exclusions(found, days)
-    monthly = monthly_pay(ctx.regular_chain, excluded)
+    commission = run_commission(ctx)
+    monthly = monthly_pay(ctx.regular_chain, excluded) + commission
     inputs: dict[str, Decimal | str] = {
         "days": ",".join(d.isoformat() for d in days),
         **({"half_days": ",".join(d.isoformat() for d in half)} if half else {}),
         "divisor": by,
         "monthly": monthly,
     }
-    pays = {d: monthly_pay(ctx.regular_chain, codes) for d, codes in own.items()}
+    pays = {
+        d: monthly_pay(ctx.regular_chain, codes) + commission
+        for d, codes in own.items()
+    }
     global_days = (
         set()
         if clause is None
@@ -201,7 +207,7 @@ def sunday_holiday(ctx: RunContext) -> SundayHoliday:
     rules = ctx.contract.ccnl.work_rules
     clause = clause_of(ctx)
     ex = _ex_november_fourth(ctx, clause)
-    found = sundays(ctx)
+    found = owed_days(clause, sundays(ctx), ctx.request.events)
     days = [
         d
         for code, d in found

@@ -85,6 +85,7 @@ def test_addizionali_emilia_romagna_modena() -> None:
             employer=EmployerProfile(
                 inail_rate=InailCoverage.NOT_APPLICABLE,
                 provincial_pay_element=False,
+                patron_saint_day="06-24",
                 headcount=Headcount(100),
             ),
         )
@@ -97,6 +98,7 @@ def test_addizionali_emilia_romagna_modena() -> None:
             employer=EmployerProfile(
                 inail_rate=InailCoverage.NOT_APPLICABLE,
                 provincial_pay_element=False,
+                patron_saint_day="06-24",
                 headcount=Headcount(100),
             ),
             facts=PeriodFacts(regione="IT-45", comune_belfiore="F257"),

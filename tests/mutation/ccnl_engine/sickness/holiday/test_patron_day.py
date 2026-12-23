@@ -55,7 +55,7 @@ def test_unstated_patron_is_an_unknown_optional_fact() -> None:
     """Unknown leaves the local holiday unpaid without blocking other pay."""
     policy = EMPLOYER_DEFAULTS["EmployerProfile.patron_saint_day"]
     assert policy.policy is DefaultPolicy.REQUIRES_FACT
-    assert policy.enforcement is FactEnforcement.PENDING
+    assert policy.enforcement is FactEnforcement.REPORTED
     assert EmployerProfile(headcount=Headcount(1)).patron_saint_day is None
 
 

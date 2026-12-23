@@ -23,26 +23,30 @@ from ccnl_engine.absence.models import DailyDivisorMethod
 from ccnl_engine.compensation.proration.rules import month_working_days
 from ccnl_engine.contribution.rate.rules import resolve_rates
 from ccnl_engine.employment.inputs import Apprentice
-from ccnl_engine.errors import DataIntegrityError
 from ccnl_engine.run.models import RunKind
 from ccnl_engine.sickness.cumulation.worker import worker_of
 from ccnl_engine.sickness.day.models import SickPayRules
 from ccnl_engine.sickness.fund.rules import fund_rules
 from ccnl_engine.sickness.holiday.category.rules import category_holidays
 from ccnl_engine.sickness.holiday.rules import covered_holidays
+from ccnl_engine.sickness.indemnity.services import (
+    daily_base,
+    fixed_term_rule,
+    inps_rates,
+    inps_rule,
+)
 from ccnl_engine.sickness.models import SicknessHistory
+from ccnl_engine.sickness.seasonal.rules import paid_by_inps
 from ccnl_engine.sickness.short.rules import applied_rules
 from ccnl_engine.sickness.term.rules import DailyQuota, SicknessTerms
 from ccnl_engine.sickness.variant.rules import section_unstated
 from ccnl_engine.sickness.wage.rules import derived_wages
-from ccnl_engine.variable_pay.travel.agreed.services import run_pay_share
+from ccnl_engine.variable_pay.reflection.services import run_pay_share
 
 if TYPE_CHECKING:
     from ccnl_engine.agreement.facade import CCNL
     from ccnl_engine.capability.rule.services import Rule
     from ccnl_engine.period.context.services import RunContext
-    from ccnl_engine.sickness.base.models import RegimeDailyBase
-    from ccnl_engine.sickness.indemnity.models import InpsSickPayRates
 
 __all__ = ["sickness_rules", "sickness_terms"]
 
@@ -123,7 +127,7 @@ def sickness_terms(ctx: RunContext) -> SicknessTerms:
         ``None`` and an episode posts nothing.
     """
     ccnl = ctx.contract.ccnl
-    competence = ctx.contract.tctx.competence
+    competence, contract = ctx.contract.tctx.competence, ctx.request.contract_type
     ccnl_rules = None if ccnl.work_rules is None else ccnl.work_rules.sickness_rules
     ccnl_rules, unstated = applied_rules(ccnl_rules, ctx)
     ccnl_rules, fund_unstated = fund_rules(
@@ -132,12 +136,12 @@ def sickness_terms(ctx: RunContext) -> SicknessTerms:
     rules = None
     cover_fact = None
     if ccnl_rules is not None:
-        inps = _inps_rates(ctx, ccnl_rules.inps_regime)
+        inps = inps_rates(ctx, ccnl_rules.inps_regime)
         category = ctx.worker_category
         cover = inps.covers(
             str(ccnl.meta.tax_sector),
             None if category is None else str(category),
-            ctx.request.contract_type.type,
+            contract.type,
             ccnl.meta.ccnl_id,
         )
         rules = SickPayRules(
@@ -145,7 +149,8 @@ def sickness_terms(ctx: RunContext) -> SicknessTerms:
             inps_cover=cover,
             ccnl=ccnl_rules,
             worker=worker_of(ctx),
-            fixed_term=ctx.request.contract_type.type == "fixed_term",
+            fixed_term=contract.type == "fixed_term",
+            seasonal_direct=paid_by_inps(contract, ccnl_rules.seasonal_advanced),
             holidays=covered_holidays(
                 ccnl_rules,
                 ctx.repo.load_national_holidays(),
@@ -175,8 +180,8 @@ def sickness_terms(ctx: RunContext) -> SicknessTerms:
             ctx.request.employer,
         ),
         cover_fact=cover_fact,
-        fixed_term=ctx.request.contract_type.type == "fixed_term",
-        apprentice=isinstance(ctx.request.contract_type, Apprentice),
+        fixed_term=contract.type == "fixed_term",
+        apprentice=isinstance(contract, Apprentice),
         employee_rate=_employee_rate(ctx),
         paid_by_the_hour=ctx.proration.hourly is not None,
         hourly_chain=ctx.full_time_chain,
@@ -185,7 +190,7 @@ def sickness_terms(ctx: RunContext) -> SicknessTerms:
         ),
         category=ctx.worker_category,
         monthly_payments=ccnl.parameters.additional_months,
-        daily_base=_daily_base(ctx, regime),
+        daily_base=daily_base(ctx, regime),
         holidays=ctx.repo.load_national_holidays(),
         short_unstated=unstated,
         fund_unstated=fund_unstated,
@@ -193,40 +198,10 @@ def sickness_terms(ctx: RunContext) -> SicknessTerms:
         reference_wages=derived_wages(
             ctx,
             ccnl_rules,
-            fixed_term=ctx.request.contract_type.type == "fixed_term",
+            fixed_term=contract.type == "fixed_term",
         ),
         agreed_share=run_pay_share(ctx),
     )
-
-
-def _daily_base(ctx: RunContext, regime: str | None) -> RegimeDailyBase | None:
-    """Return the daily base of the INPS regime the CCNL names.
-
-    Returns:
-        The base of the regime, ``None`` for the general one.
-    """
-    rates = ctx.repo.load_sick_pay_rates()
-    found = next((r for r in rates.regimes if r.id == regime), None)
-    return None if found is None else found.daily_base
-
-
-def _inps_rates(ctx: RunContext, regime: str | None) -> InpsSickPayRates:
-    """Return the INPS indemnity table of the regime the CCNL names.
-
-    Returns:
-        The bundled table, with the bands of ``regime`` when one is named.
-
-    Raises:
-        DataIntegrityError: When the bundled table has no such regime.
-    """
-    try:
-        return ctx.repo.load_sick_pay_rates().for_regime(regime)
-    except KeyError:
-        msg = (
-            f"{_name(ctx.contract.ccnl)}: work_rules.sickness_rules.inps_regime "
-            f"{regime!r} is not a regime of the INPS sick-pay rates"
-        )
-        raise DataIntegrityError(msg) from None
 
 
 def _employee_rate(ctx: RunContext) -> Decimal:
@@ -264,37 +239,6 @@ def sickness_rules(ctx: RunContext) -> tuple[Rule, ...]:
             f"{name}:work_rules.absence_rules",
             None if absence is None else absence.provenance,
         ),
-        _inps_rule(ctx, None if sickness is None else sickness.inps_regime),
-        *_fixed_term_rule(ctx),
-    )
-
-
-def _fixed_term_rule(ctx: RunContext) -> tuple[Rule, ...]:
-    """Return the D.L. 463/1983 art. 5 rule of a fixed-term contract.
-
-    Returns:
-        ``inps/sick-pay-rates:fixed_term`` for a fixed-term contract, else
-        nothing.
-    """
-    if ctx.request.contract_type.type != "fixed_term":
-        return ()
-    limit = _inps_rates(ctx, None).fixed_term
-    return (
-        (
-            "inps/sick-pay-rates:fixed_term",
-            None if limit is None else limit.provenance,
-        ),
-    )
-
-
-def _inps_rule(ctx: RunContext, regime: str | None) -> Rule:
-    """Return the INPS indemnity bands a sick day reads, with their provenance.
-
-    Returns:
-        ``inps/sick-pay-rates:bands``, or ``:regimes[<id>]`` for a regime.
-    """
-    name = "bands" if regime is None else f"regimes[{regime}]"
-    return (
-        f"inps/sick-pay-rates:{name}",
-        _inps_rates(ctx, regime).bands_provenance,
+        inps_rule(ctx, None if sickness is None else sickness.inps_regime),
+        *fixed_term_rule(ctx),
     )
