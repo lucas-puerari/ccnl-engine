@@ -51,12 +51,14 @@ from ccnl_engine.sickness.models import SicknessEpisode
 from ccnl_engine.termination.inputs import TerminationTFREvent
 from ccnl_engine.termination.notice.inputs import NoticeIndemnityEvent
 from ccnl_engine.variable_pay.arrears.inputs import ArrearsEvent
+from ccnl_engine.variable_pay.crew.inputs import AbsentTeammateEvent
 from ccnl_engine.variable_pay.inputs import (
     BilateralFundEvent,
     BonusEvent,
     FringeEvent,
     WelfareEvent,
 )
+from ccnl_engine.variable_pay.piecework.inputs import PieceworkEvent
 from ccnl_engine.variable_pay.travel.inputs import TravelAllowanceEvent
 from ccnl_engine.working_time.availability.inputs import (
     IntermittentAvailabilityEvent,
@@ -77,6 +79,7 @@ from ccnl_engine.working_time.training.inputs import TrainingHoursEvent
 __all__ = [
     "WORK_EVENT_TYPES",
     "AbsenceEvent",
+    "AbsentTeammateEvent",
     "ArrearsEvent",
     "BilateralFundEvent",
     "BoardLodgingEvent",
@@ -109,6 +112,7 @@ __all__ = [
     "ParentalLeaveEvent",
     "ParentalLeaveTaken",
     "PaternityLeaveEvent",
+    "PieceworkEvent",
     "PollingDutyEvent",
     "PresenceWorkEvent",
     "ShiftKind",

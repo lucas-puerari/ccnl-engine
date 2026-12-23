@@ -34,6 +34,7 @@ from ccnl_engine.compensation.meal.handlers import _handle_meal_indennity
 from ccnl_engine.compensation.polling_duty.handlers import _handle_polling_duty
 from ccnl_engine.event.facade import (
     AbsenceEvent,
+    AbsentTeammateEvent,
     ArrearsEvent,
     BilateralFundEvent,
     BoardLodgingEvent,
@@ -59,6 +60,7 @@ from ccnl_engine.event.facade import (
     OvertimeEvent,
     ParentalLeaveEvent,
     PaternityLeaveEvent,
+    PieceworkEvent,
     PollingDutyEvent,
     PresenceWorkEvent,
     ShiftWorkEvent,
@@ -95,6 +97,8 @@ from ccnl_engine.variable_pay.benefit.handlers import (
     _handle_fringe,
     _handle_welfare,
 )
+from ccnl_engine.variable_pay.crew.handlers import _handle_absent_teammate
+from ccnl_engine.variable_pay.piecework.handlers import _handle_piecework
 from ccnl_engine.variable_pay.travel.handlers import _handle_travel_allowance
 from ccnl_engine.working_time.availability.handlers import _handle_availability
 from ccnl_engine.working_time.handlers import _handle_standard
@@ -146,4 +150,6 @@ _HANDLER_REGISTRY: dict[type, _EventHandlerFn] = {
     TrainingHoursEvent: _handle_training_hours,
     PollingDutyEvent: _handle_polling_duty,
     StudyPermitEvent: _handle_study_permit,
+    PieceworkEvent: _handle_piecework,
+    AbsentTeammateEvent: _handle_absent_teammate,
 }

@@ -8,6 +8,7 @@ from typing import TYPE_CHECKING
 from ccnl_engine.balance.cash.account.models import RegimeCapAccount
 from ccnl_engine.event.facade import (
     AbsenceEvent,
+    AbsentTeammateEvent,
     ArrearsEvent,
     BilateralFundEvent,
     BoardLodgingEvent,
@@ -32,6 +33,7 @@ from ccnl_engine.event.facade import (
     OvertimeEvent,
     ParentalLeaveEvent,
     PaternityLeaveEvent,
+    PieceworkEvent,
     PollingDutyEvent,
     PresenceWorkEvent,
     ShiftWorkEvent,
@@ -106,6 +108,8 @@ EVENT_FEATURES: dict[type, str] = {
     TrainingHoursEvent: "paid_training",
     PollingDutyEvent: "polling_duty",
     StudyPermitEvent: "leave",
+    PieceworkEvent: "piecework",
+    AbsentTeammateEvent: "absent_teammate",
 }
 
 

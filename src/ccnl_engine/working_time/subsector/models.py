@@ -19,6 +19,7 @@ from ccnl_engine.leave.flexibility.models import FlexibilityPermits
 from ccnl_engine.provenance.source.rule.models import RuleProvenance
 from ccnl_engine.sickness.integration.models import SicknessRules
 from ccnl_engine.termination.notice.models import NoticeRules
+from ccnl_engine.variable_pay.crew.models import CrewCover
 from ccnl_engine.working_time.models import TimeSupplements
 from ccnl_engine.working_time.standby.models import StandbyRules
 from ccnl_engine.working_time.travel.models import CcnlTravelAllowance
@@ -65,6 +66,8 @@ class SubsectorRules(BaseModel):
             the sub-sector, in place of the CCNL's (Commercio, agenti
             immobiliari FIMAA protocol art. 5: 45 minutes a week up to 44
             hours, 70 up to 48).
+        crew_cover: The pay of an absent member the crew shares in the
+            sub-sector (Federmeccanica, steel plants, art. 9).
     """
 
     model_config = ConfigDict(extra="forbid", frozen=True)
@@ -88,3 +91,4 @@ class SubsectorRules(BaseModel):
     additional_months: TimeSeries | None = None
     standby_rules: StandbyRules | None = None
     leave_flexibility: FlexibilityPermits | None = None
+    crew_cover: CrewCover | None = None

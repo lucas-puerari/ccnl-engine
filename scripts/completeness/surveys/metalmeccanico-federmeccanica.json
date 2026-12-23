@@ -435,6 +435,61 @@
     },
     {
       "id": "piecework",
+      "variant": "average",
+      "clause": "Sez. IV Tit. III art. 10, p. 124; Tit. I art. 7, p. 57",
+      "text": 1,
+      "page": 124,
+      "quote": "verrà computato l’utile medio di cottimo realizzato nei periodi di paga del trimestre",
+      "requirement_ids": [
+        "piecework_average_in_leave_and_travel"
+      ]
+    },
+    {
+      "id": "piecework",
+      "variant": "concottimisti",
+      "clause": "Sez. IV Tit. IV art. 2 point 22, p. 131",
+      "text": 1,
+      "page": 131,
+      "quote": "La misura della partecipazione di cui sopra si intende riferita alle caratteristiche di ciascuna azienda",
+      "requirement_ids": [
+        "piecework_concottimisti"
+      ]
+    },
+    {
+      "id": "piecework",
+      "variant": "contingent_changes",
+      "clause": "Sez. IV Tit. IV art. 2 point 15, p. 130",
+      "text": 1,
+      "page": 130,
+      "quote": "verranno corrisposti benefici in proporzione al grado di variazione riscontrato",
+      "requirement_ids": [
+        "piecework_contingent_changes"
+      ]
+    },
+    {
+      "id": "piecework",
+      "variant": "kept_by_the_hour",
+      "clause": "Sez. IV Tit. IV art. 2 point 21, p. 131",
+      "text": 1,
+      "page": 131,
+      "quote": "ha diritto alla conservazione dell’utile di cottimo",
+      "requirement_ids": [
+        "piecework_kept_by_the_hour"
+      ]
+    },
+    {
+      "id": "piecework",
+      "variant": "long_jobs",
+      "clause": "Sez. IV Tit. IV art. 2 points 19-20, p. 131",
+      "text": 1,
+      "page": 131,
+      "quote": "acconti di circa il 90 per cento del presumibile guadagno",
+      "requirement_ids": [
+        "piecework_long_jobs"
+      ]
+    },
+    {
+      "id": "piecework",
       "variant": "minimum",
       "clause": "Sez. IV Tit. IV art. 2, p. 128",
       "text": 1,
@@ -442,6 +497,39 @@
       "quote": "un utile di cottimo non inferiore alle seguenti percentuali dei",
       "requirement_ids": [
         "piecework_minimum"
+      ]
+    },
+    {
+      "id": "piecework",
+      "variant": "overtime_base",
+      "clause": "Sez. IV Tit. III art. 7, p. 121",
+      "text": 1,
+      "page": 121,
+      "quote": "computate sulla retribuzione come sopra definita aumentata della percentuale minima contrattuale di cottimo",
+      "requirement_ids": [
+        "piecework_overtime_base"
+      ]
+    },
+    {
+      "id": "piecework",
+      "variant": "settling",
+      "clause": "Sez. IV Tit. IV art. 2 points 12 and 18, pp. 130-131",
+      "text": 1,
+      "page": 130,
+      "quote": "guadagno di cottimo realizzato con le tariffe in corso di assestamento",
+      "requirement_ids": [
+        "piecework_settling"
+      ]
+    },
+    {
+      "id": "piecework",
+      "variant": "thirteenth",
+      "clause": "Sez. IV Tit. IV art. 7, p. 135",
+      "text": 1,
+      "page": 135,
+      "quote": "Per i lavoratori retribuiti a cottimo si farà riferimento al guadagno medio orario",
+      "requirement_ids": [
+        "piecework_thirteenth_average"
       ]
     },
     {
@@ -578,6 +666,50 @@
     },
     {
       "id": "steel",
+      "variant": "absent_teammate",
+      "clause": "Sez. IV Tit. II art. 9, p. 77",
+      "text": 1,
+      "page": 77,
+      "quote": "la retribuzione globale di fatto che sarebbe spettata allo stesso verrà ripartita tra i lavoratori della squadra",
+      "requirement_ids": [
+        "steel_absent_teammate"
+      ]
+    },
+    {
+      "id": "steel",
+      "variant": "crew_changes",
+      "clause": "Sez. IV Tit. II art. 8, p. 77",
+      "text": 1,
+      "page": 77,
+      "quote": "si seguirà la procedura stabilita dall’articolo 7, Sezione quarta, Titolo VII",
+      "requirement_ids": [
+        "steel_crew_changes"
+      ]
+    },
+    {
+      "id": "steel",
+      "variant": "extra_hours",
+      "clause": "Sez. IV Tit. II art. 7 point 2, p. 77",
+      "text": 1,
+      "page": 77,
+      "quote": "retribuite con una retribuzione oraria uguale a quella media realizzata nel periodo di paga in corso",
+      "requirement_ids": [
+        "steel_extra_hours"
+      ]
+    },
+    {
+      "id": "steel",
+      "variant": "indirect_work",
+      "clause": "Sez. IV Tit. II art. 7 point 1.A, p. 76",
+      "text": 1,
+      "page": 76,
+      "quote": "inferiore all’85 per cento dell’utile medio orario di cottimo",
+      "requirement_ids": [
+        "steel_indirect_work"
+      ]
+    },
+    {
+      "id": "steel",
       "variant": "rest_past_seventh_holiday",
       "clause": "Sez. IV Tit. III art. 5, p. 112",
       "text": 1,
@@ -585,6 +717,17 @@
       "quote": "a compenso delle festività individualmente lavorate nello stesso periodo oltre il numero di 7",
       "requirement_ids": [
         "steel_rest_past_seventh_holiday"
+      ]
+    },
+    {
+      "id": "steel",
+      "variant": "weekly_stop",
+      "clause": "Sez. IV Tit. II art. 7 point 1.B, p. 77",
+      "text": 1,
+      "page": 77,
+      "quote": "verranno retribuiti con una retribuzione pari a quella media oraria realizzata per le ore ordinarie",
+      "requirement_ids": [
+        "steel_weekly_stop"
       ]
     },
     {

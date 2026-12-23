@@ -48,6 +48,7 @@ from ccnl_engine.event.facade import (
 )
 from ccnl_engine.event.types import WORK_EVENT_TYPES
 from ccnl_engine.events import (
+    AbsentTeammateEvent,
     BoardLodgingEvent,
     BoardTakenEvent,
     DisabilityPermitEvent,
@@ -66,6 +67,7 @@ from ccnl_engine.events import (
     NursingRestEvent,
     ParentalLeaveEvent,
     PaternityLeaveEvent,
+    PieceworkEvent,
     PollingDutyEvent,
     PresenceWorkEvent,
     SicknessEpisode,
@@ -419,6 +421,8 @@ _FACTS_ONLY = frozenset({
     DisciplinaryFineEvent,
     TfrAdvanceEvent,
     PresenceWorkEvent,
+    PieceworkEvent,
+    AbsentTeammateEvent,
 })
 
 

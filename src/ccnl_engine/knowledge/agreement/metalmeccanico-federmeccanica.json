@@ -4408,7 +4408,7 @@
     "effective_until": null,
     "source": "https://www.uilmnazionale.it/wp-content/uploads/2025/11/20251122-CCNL-Federmeccanica-Assistal-Fim-Fiom-Uilm_Ipotesi-di-accordo-siglata.pdf",
     "verification_status": "unverified",
-    "source_hash": "e58a80641d526db6229499c4faa705067c2ccc3c05017b97e0341419728e37dc",
+    "source_hash": "f728b71ba96962984753bcb2327997aab9856ec1edb9c3452fd97a1418ce422a",
     "published_at": "2026-09-08",
     "source_type": "contracting_party"
   },
@@ -8841,7 +8841,37 @@
       "sickness_days": 10
     },
     "subsector_rules": {
-      "general": {}
+      "general": {},
+      "steel": {
+        "crew_cover": {
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "fim-ccnl-federmeccanica-2025-11-22",
+                "title": "CCNL 22 novembre 2025 per l’industria metalmeccanica privata e della installazione di impianti, stesura definitiva firmata il 29 luglio 2026 (FIM-CISL)",
+                "kind": "associazione",
+                "url": "https://www.fim-cisl.it/wp-content/uploads/2026/09/CCNL-FedermeccanicaAssistal-2025_28.pdf",
+                "sha256": "4feefd5872effa1335bcc60799a3a99279c7194a079c1482472fb4a5dd47bf6d"
+              },
+              "page": "77",
+              "section": "Sez. Quarta, Titolo II, Art. 9 - Sostituzione di personale di squadra assente negli stabilimenti siderurgici",
+              "quote": "la retribuzione globale di fatto che sarebbe spettata allo stesso verrà ripartita tra i lavoratori della squadra che hanno partecipato al lavoro in sostituzione del lavoratore assente"
+            },
+            "transformation": "Read on the page image; the same in the text of 2021. The day's pay of the absent member in equal parts: the text names no other measure. The chiarimento a verbale limits it, for the same absent member, to the day the absence starts on. It is pay for work done that the CCNL owes whenever the case occurs, so it is in the TFR; the other reading, an occasional sum left out of it, takes 28.73 / 13.5 = 2.13 off a day shared by three.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-23T15:48:56Z",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T15:48:56Z",
+              "verification_status": "verified",
+              "effective_from": "2025-11-22",
+              "review_id": "2026-12-23-ai-metalmeccanico-federmeccanica-piecework"
+            }
+          }
+        }
+      }
     },
     "supplement_tfr": {
       "overtime": "excluded",
@@ -8969,6 +8999,114 @@
       },
       "reference": "june",
       "payments": 13
+    },
+    "piecework": {
+      "minimum_by_level": {
+        "D1": {
+          "periods": [
+            {
+              "valid_from": "2024-06-01",
+              "valid_until": null,
+              "value": "0.0087",
+              "provenance": null
+            }
+          ]
+        },
+        "D2": {
+          "periods": [
+            {
+              "valid_from": "2024-06-01",
+              "valid_until": null,
+              "value": "0.0093",
+              "provenance": null
+            }
+          ]
+        },
+        "C1": {
+          "periods": [
+            {
+              "valid_from": "2024-06-01",
+              "valid_until": null,
+              "value": "0.0093",
+              "provenance": null
+            }
+          ]
+        },
+        "C2": {
+          "periods": [
+            {
+              "valid_from": "2024-06-01",
+              "valid_until": null,
+              "value": "0.0098",
+              "provenance": null
+            }
+          ]
+        },
+        "C3": {
+          "periods": [
+            {
+              "valid_from": "2024-06-01",
+              "valid_until": null,
+              "value": "0.0097",
+              "provenance": null
+            }
+          ]
+        },
+        "B1": {
+          "periods": [
+            {
+              "valid_from": "2024-06-01",
+              "valid_until": null,
+              "value": "0.0096",
+              "provenance": null
+            }
+          ]
+        }
+      },
+      "guarantees": {
+        "settling": {
+          "share": "0.80"
+        },
+        "long_settling": {
+          "share": "0.85"
+        },
+        "indirect_work": {
+          "share": "0.85",
+          "with_minimum": false
+        },
+        "average": {
+          "share": "1",
+          "with_minimum": false
+        }
+      },
+      "apprentices": false,
+      "premium_role": "cottimista",
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "fim-ccnl-federmeccanica-2025-11-22",
+            "title": "CCNL 22 novembre 2025 per l’industria metalmeccanica privata e della installazione di impianti, stesura definitiva firmata il 29 luglio 2026 (FIM-CISL)",
+            "kind": "associazione",
+            "url": "https://www.fim-cisl.it/wp-content/uploads/2026/09/CCNL-FedermeccanicaAssistal-2025_28.pdf",
+            "sha256": "4feefd5872effa1335bcc60799a3a99279c7194a079c1482472fb4a5dd47bf6d"
+          },
+          "page": "128-131",
+          "section": "Sez. Quarta, Titolo IV, Art. 2 - Regolamentazione del lavoro a cottimo",
+          "quote": "il conseguimento di un utile di cottimo non inferiore alle seguenti percentuali dei minimi di paga base"
+        },
+        "transformation": "The table of p. 128 read on the page image, as pp. 129-131 and 76-77: D1 0.87%, D2 0.93%, C1 0.93%, C2 0.98%, C3 0.97%, B1 0.96%, from 1 June 2024; no share for B2 and above. Point 4: the single worker who misses the minimum 'per cause a lui non imputabili' is topped up to it, and point 3 gives the same share to the other forms of pay by output. Point 17: the settled tariffs are counted together at the end of the pay period, without the hours of interruption that do not depend on the worker; so the minimum is measured on the hours worked by piecework: the monthly minimo over 173, times the share, times the hours. Point 18: the settling tariffs are counted apart. Point 12: in the settling period the profit is at least 80% of the average of the quarter before, 85% for the time past two months. The text does not say whether the minimum of point 2 is due as well while a tariff settles; point 18 speaks of the 'integrazione prevista dal punto 4' for those tariffs too, so the higher of the two is paid. The clauses are the same in the text of 2021 (printed pp. 165-167 and 83, sha256 620e1859...), whose table has the same shares from 1 June 2024 and higher ones before. Steel, Sez. Quarta, Titolo II art. 7 point 1.A (p. 76): the crew put on indirect works during the shift has at least 85% of the average hourly profit of the current period at the place left. P. 121: for 'i lavoratori normalmente lavoranti a cottimo e per i concottimisti' the percentages of overtime, night, holiday and shift work are on the hour 'aumentata della percentuale minima contrattuale di cottimo': the role cottimista of Employment.roles, for both; the share is of the minimo, as in point 2, so the scatti are not raised by it. Points 19 and 20: a long job is counted at its end, or when the worker leaves; the advances of 'circa il 90 per cento del presumibile guadagno' are the profit the firm states for each period, which the run brings up to the minimum of its hours, and the last event takes them off; an excess of the advances is not taken back, as the text does not say how, and a notice names it. The hours of the whole job are then at the minimo of the day of the count. The average is paid whole for the hours of ferie (p. 124) and of work by the hour in a trasferta (p. 57), on that of the quarter before. An apprentice 'non potrà essere retribuito a cottimo' (p. 223).",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-23T15:48:56Z",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-23T15:48:56Z",
+          "verification_status": "verified",
+          "effective_from": "2025-11-22",
+          "review_id": "2026-12-23-ai-metalmeccanico-federmeccanica-piecework"
+        }
+      }
     }
   },
   "verification": {
@@ -10216,6 +10354,28 @@
         "findings": [
           "Hours of travel outside the working hours were paid nothing, with no word on it.",
           "The 10% increase and the ten days of illness away were not applied."
+        ]
+      },
+      {
+        "id": "2026-12-23-ai-metalmeccanico-federmeccanica-piecework",
+        "date": "2026-12-23",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "The piecework (Section four, Title IV art. 2, pp. 128-131) the premiums of a pieceworker (p. 121), the indirect works of the steel crews and the pay of an absent member (Title II arts. 7 and 9, pp. 76-77).",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.piecework",
+          "work_rules.subsector_rules.steel.crew_cover"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.fim-cisl.it/wp-content/uploads/2026/09/CCNL-FedermeccanicaAssistal-2025_28.pdf",
+            "sha256": "4feefd5872effa1335bcc60799a3a99279c7194a079c1482472fb4a5dd47bf6d"
+          }
+        ],
+        "findings": [
+          "A piecework profit under the minimum was paid as stated, with no word on it."
         ]
       }
     ],
