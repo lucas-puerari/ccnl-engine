@@ -363,8 +363,10 @@ unpaid absences of the run together, those without `hourly_rate`:
   Mondays to Saturdays, a holiday on a weekday included: a whole week is six
   days also for a worker on five. A week stated as five days is deducted as
   stated, with the non-blocking notice `absence_week_of_five_twenty_sixths`,
-  once per run, which gives both amounts. Five is right when the Saturday was
-  worked or paid; otherwise end the absence on the Saturday and state six.
+  once per run, which gives both amounts and their difference. Five is right
+  when the Saturday was worked or paid; otherwise end the absence on the
+  Saturday and state six. A payroll that withholds the hours states their rate
+  (`hourly_rate`).
 
 The second rule is the reading of the engine, modelled on one signed text
 (Attività minerarie operai art. 9 c. 5, the days of presence paid when they do

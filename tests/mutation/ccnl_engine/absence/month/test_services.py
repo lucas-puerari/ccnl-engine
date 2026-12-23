@@ -50,8 +50,9 @@ _D = Decimal
 _HIRED = date(2015, 1, 1)
 _COMMERCIO, _LOGISTICA = "commercio-confcommercio", "logistica-trasporto-confetra"
 _METAL = "metalmeccanico-federmeccanica"
+_FIPE = "pubblici-esercizi-fipe-angem"
 _COMMERCIO_CCNL = load_ccnl(_COMMERCIO)
-_LEVELS = {_COMMERCIO: "4", _LOGISTICA: "3S", _METAL: "C3"}
+_LEVELS = {_COMMERCIO: "4", _LOGISTICA: "3S", _METAL: "C3", _FIPE: "4"}
 
 
 def _run(
@@ -350,10 +351,33 @@ def test_a_week_of_five_twenty_sixths_has_one_notice() -> None:
         "the CCNL deducts a day of absence at 1/26 of the month, which counts "
         "the days from Monday to Saturday, and the absences from 2026-07-06 "
         "state 10 working days: they deduct 709.10, 12 days with the Saturdays "
-        "would deduct 850.92; the days stated are right when the Saturday was "
-        "worked or paid, otherwise end the absence on the Saturday "
-        "(AbsenceEvent.end_date) and count it in AbsenceEvent.working_days"
+        "would deduct 850.92, 141.82 more; the days stated are right when the "
+        "Saturday was worked or paid, otherwise end the absence on the Saturday "
+        "(AbsenceEvent.end_date) and count it in AbsenceEvent.working_days; a "
+        "payroll that withholds the hours states their rate in "
+        "AbsenceEvent.hourly_rate"
     )
+
+
+def test_the_week_of_a_real_payslip() -> None:
+    """FIPE 4, hired on 20 July 2026: a week of 40 hours, a payroll's 393.65.
+
+    1,692.69 of paga base and contingenza: 11 Mondays to Saturdays of 26 are
+    716.14, 5 are 325.52 and 6 are 390.62, 65.10 more.  The observed payslip
+    withheld the hours, 40 at 1/172: 393.65 without its provincial element.
+    """
+    hired = date(2026, 7, 20)
+    five = _run(_FIPE, _off(20, 24, 5), hired=hired)
+    assert five.period_gross == _D("716.14")
+    assert _deducted(five) == _D("325.52")
+    (notice,) = _notices(five)
+    assert "325.52, 6 days with the Saturdays would deduct 390.62, 65.10 more" in (
+        notice.message
+    )
+    six = _run(_FIPE, _off(20, 25, 6), hired=hired)
+    assert (_deducted(six), _notices(six)) == (_D("390.62"), [])
+    hours = _run(_FIPE, _off(20, 24, 5, rate="9.84122"), hired=hired)
+    assert (_deducted(hours), _notices(hours)) == (_D("393.65"), [])
 
 
 def test_no_notice_without_a_week_of_five_at_a_twenty_sixth() -> None:

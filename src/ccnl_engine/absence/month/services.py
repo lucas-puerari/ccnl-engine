@@ -176,13 +176,17 @@ def _by_quota(
     one = next(iter(quotas.values()))
     divided = _quota_pay(one, terms)
     day = _day_quota(one, method, terms, first)
-    limit = min(money(deduction_limit(divided, day, left, of_month)), pay)
+
+    def limit_with(more: int) -> Decimal:
+        return min(money(deduction_limit(divided, day, left - more, of_month)), pay)
+
+    limit = limit_with(0)
     amounts = tuple(
         money(q.amount * (1 - paid_share_of(derived[i], terms)))
         for i, q in quotas.items()
     )
     over = sum(amounts, _ZERO) > limit
-    notices = five_day_notice(derived, quotas, limit, month[-1])
+    notices = five_day_notice(derived, quotas, limit_with, month[-1])
     if not over and not notices:
         return {}
     if not over:
