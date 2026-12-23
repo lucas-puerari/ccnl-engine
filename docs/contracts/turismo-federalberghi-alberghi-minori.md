@@ -51,7 +51,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Last renewal** | 2024-07-05 |
-| **Last review** | 2026-12-22 |
+| **Last review** | 2026-12-23 |
 | **Latest salary tranche** | 2027-11-01 |
 
 ## Review history
@@ -92,6 +92,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-12-22 | claude-opus-5-6 (ai) | Art. 177 bis c. 7 of the renewal of 5 July 2024, PDF p. 50 read again by OCR for the minor hotels, and art. 199 c. 1, p. 57. | corrected | The extension had no data, so a day past the 90 statutory ones was refused: c. 7, in the general part, adds three months on request at the last pay, 90 days paid by the employer. |
 | 2026-12-22 | claude-opus-5-6 (ai) | Arts. 114, 162, 227, 244-249 and 282-287 and Annex G of the 2010 text, read on the clean Federalberghi copy (PDF pp. 117-118, 145, 184, 191-192, 206-207, 346), against the renewals of 2014 and 2024. | corrected | The Fon.Te. enrolment fee of art. 162 c. 4 was not charged: 11.88 EUR of the firm and 3.62 of the worker in the month of joining.<br>The contributo di assistenza of the Commissione nazionale had no data: 0.10% each of the pay, posted only when the employer names it, since a worker may refuse it in writing.<br>A worker on the flexibility extended to 12 and 24 weeks accrued 104 hours of permits: art. 114 c. 5 raises the pool to 116.<br>The note on the premio di anzianità said Annex G is in none of the texts: it is on p. 346 of the Federalberghi copy. Its last step, the third decade, was reached by 31 May 2016 by every worker it protects. The clause is in the general or hotel part and makes no exception for the small businesses. |
 | 2026-12-22 | claude-opus-5-6 (ai) | Arts. 82, 146, 205, 209, 210, 260 and 261 of the 2010 text, read on the clean Federalberghi copy (PDF pp. 104, 135, 179-180, 199-200), against the renewals of 2014 and 2024. | corrected | Arts. 209 and 260 owe a seasonal worker a share of the pay set by the territorial agreement, and a run without it gave no issue: the employer now states the rate, and an unstated one is a blocker in a seasonal business.<br>Art. 146 (Quadrifor, 50 and 25 EUR a year for a quadro) had no data: a fund posted only when the employer names it, since the convention that starts it was not found.<br>Arts. 210 and 261 give 15 days of notice to the open-ended staff of a seasonal business, with no exception for the small ones: the option seasonal_business and the bands of the main file were missing here. |
+| 2026-12-23 | claude-opus-5-6 (ai) | Overtime and premiums in the TFR base: arts. 70, 74, 75, 76, 196 and 197 of the 2010 text, read on the page images (pp. 97-99, 162-163), against the renewals of 2014 and 2024. | corrected | Every overtime and premium stayed out of the TFR base, while art. 196 leaves the matter to art. 2120 c. 2 c.c., which puts in the pay that is not occasional.<br>The supplementary hours (art. 70 c. 5) and the hours of the flexible and elastic clauses (art. 76 c. 1) stay out by the CCNL itself. |
 
 ## Salary table
 

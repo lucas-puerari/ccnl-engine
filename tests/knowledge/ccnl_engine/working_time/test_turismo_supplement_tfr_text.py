@@ -75,12 +75,15 @@ def _run(
     *events: NightShiftEvent | OvertimeEvent,
     fund: PensionFundEnrolment | None = None,
     roles: frozenset[str] = frozenset(),
+    ccnl: str = "turismo-federalberghi",
 ) -> PeriodResult:
     return PayrollEngine.bundled().calculate_period(
         PeriodInput(
             run=PayrollRun.regular(2026, 9),
             payment_date=date(2026, 9, 27),
-            employment=_EMPLOYMENT(roles=roles, pension_fund=fund or NoPensionFund()),
+            employment=_EMPLOYMENT(
+                ccnl_id=ccnl, roles=roles, pension_fund=fund or NoPensionFund()
+            ),
             employer=_EMPLOYER,
             facts=PeriodFacts(events=events),
         )
@@ -123,6 +126,19 @@ def test_the_nights_are_in_the_tfr_when_regular(
 
     assert _tfr(result) == (Decimal(quota), Decimal("9.22"), Decimal(accrued))
     assert not _codes(result)
+
+
+def test_the_small_hotels_have_the_same_rule() -> None:
+    """Art. 222 (p. 182) lowers the paga base by 6.71 and nothing else.
+
+    1,695.69 - 6.71 = 1,688.98; a night is 1,688.98 / 172 x 6 x 0.25 =
+    14.73, ten 147.30; (1,688.98 + 147.30) / 13.5 = 136.02, less 1,836 x
+    0.005 = 9.18: 126.84.
+    """
+    small = "turismo-federalberghi-alberghi-minori"
+    result = _run(*_nights(regular=True), ccnl=small)
+
+    assert _tfr(result) == (Decimal("136.02"), Decimal("9.18"), Decimal("126.84"))
 
 
 def test_unstated_nights_stay_out_with_one_notice() -> None:
