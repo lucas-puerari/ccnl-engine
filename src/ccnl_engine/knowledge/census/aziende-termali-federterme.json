@@ -810,7 +810,7 @@
       "calculation": "seniority",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Compute pre-1980 frozen increments and legacy max; collect exact test."
+      "remediation": "Compute pre-1980 frozen increments and legacy max; collect exact test. For staff in force on 31 December 1979 the text caps the biennial increments, frozen ones included, at \"13 scatti se impiegati, 10 scatti se intermedi\" (A) and \"sei scatti\" for the operai (B); a passage from operaio to intermedio or impiegato keeps the ordinary five (point 3)."
     },
     {
       "id": "shift_work_continuous",
@@ -1058,7 +1058,7 @@
       "calculation": "termination_tfr",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Implement or verify old operative/intermediate service transitional TFR fractions with a collected test."
+      "remediation": "Implement or verify old operative/intermediate service transitional TFR fractions with a collected test. The text: for the \"personale inquadrato nelle qualifiche di intermedi ed operai\" 25/30 until 31 December 1983, 26/30 from 1984, 27/30 from 1985, 28/30 from 1986, 30/30 from 1987."
     },
     {
       "id": "termination_tfr_probation",

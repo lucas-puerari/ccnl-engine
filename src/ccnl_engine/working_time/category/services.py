@@ -151,7 +151,27 @@ def resolve_worked_event(
         amount=_standard_event_gross(paid.event) + paid.apart,
     )
     return replace(
-        paid, decisions=(*paid.decisions, decision), issues=(*paid.issues, issue)
+        paid,
+        decisions=(*paid.decisions, decision),
+        issues=(*paid.issues, *_shared_issues(priced), issue),
+        limitations=tuple(
+            text
+            for text in priced[0].limitations
+            if all(text in found.limitations for found in priced)
+        ),
+    )
+
+
+def _shared_issues(priced: list[WorkResolution]) -> tuple[CalculationIssue, ...]:
+    """Return the issues the event has whatever the category.
+
+    Returns:
+        Those of the first resolution whose code every other one has: the
+        hours of the event the engine does not post, for one.
+    """
+    codes = [{issue.code for issue in found.issues} for found in priced]
+    return tuple(
+        issue for issue in priced[0].issues if all(issue.code in each for each in codes)
     )
 
 
@@ -169,7 +189,9 @@ def _hour_multiplier(event: OvertimeEvent, priced: list[WorkResolution]) -> Deci
 
 
 def _issue(event: TimeWorkEvent) -> CalculationIssue:
+    left = "no supplement is added"
     if isinstance(event, OvertimeEvent):
+        left = "the hours are paid without it"
         work, capability = f"{event.kind.value} overtime", "overtime"
     elif isinstance(event, NightShiftEvent):
         work, capability = "night work", "night_work"
@@ -182,8 +204,8 @@ def _issue(event: TimeWorkEvent) -> CalculationIssue:
         message=(
             f"the CCNL sets the premium of the {work} of "
             f"{event.event_date.isoformat()} by the category of the worker, which "
-            "neither the level nor the request gives: the hours are paid without "
-            "it; state Employment.category"
+            f"neither the level nor the request gives: {left}; state "
+            "Employment.category"
         ),
         status=CalculationStatus.INCOMPLETE,
         capability=capability,

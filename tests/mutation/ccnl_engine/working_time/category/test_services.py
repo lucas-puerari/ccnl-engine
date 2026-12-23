@@ -16,7 +16,11 @@ from typing import TYPE_CHECKING
 
 import pytest
 
-from ccnl_engine.decision.models import CalculationStatus
+from ccnl_engine.decision.models import (
+    CalculationIssue,
+    CalculationStatus,
+    IssueCause,
+)
 from ccnl_engine.employment.category.models import WorkerCategory
 from ccnl_engine.errors import MissingRequiredFactError, MissingRuleError
 from ccnl_engine.events import (
@@ -26,6 +30,7 @@ from ccnl_engine.events import (
     OvertimeEvent,
     ShiftWorkEvent,
 )
+from ccnl_engine.working_time.category import services
 from ccnl_engine.working_time.category.models import CategoryPremiums
 from ccnl_engine.working_time.category.services import (
     PREMIUM_CATEGORY_UNKNOWN,
@@ -35,6 +40,7 @@ from ccnl_engine.working_time.category.services import (
 from ccnl_engine.working_time.hourly.services import hourly_terms
 from ccnl_engine.working_time.inputs import HolidayWorkKind, OvertimeKind, ShiftKind
 from ccnl_engine.working_time.overtime.models import CCNLOvertimeBands
+from ccnl_engine.working_time.services import WorkResolution
 from tests.knowledge.ccnl_engine.employment.builders import march_run
 from tests.mutation.ccnl_engine.working_time.category.builders import (
     LATERIZI,
@@ -121,12 +127,56 @@ def test_a_supplement_that_differs_is_zero(
     found = resolve_worked_event(event, CCNLOvertimeBands(), hourly)
 
     assert getattr(found.event, "supplement_amount", None) == 0
-    (issue,) = found.issues
+    issue = found.issues[-1]
     assert (issue.code, issue.capability) == (_CODE, capability)
     assert f"the premium of the {work} of {event.event_date}" in issue.message
+    assert "gives: no supplement is added; state" in issue.message
     (decision,) = found.decisions
     assert decision.capability == capability
     assert decision.amount == 0
+
+
+def test_the_hours_no_category_settles_are_still_named() -> None:
+    """Terme does not say if the rest-day hours are paid on top of the pay."""
+    event = HolidayWorkEvent(SUNDAY, hours=_D(8), kind=HolidayWorkKind.REST_DAY)
+
+    stated, unknown = (march_run(TERME, "4", c, event) for c in (_O, None))
+
+    code = "supplement_hours_not_posted"
+    assert [i.message for i in unknown.issues if i.code == code] == [
+        i.message for i in stated.issues if i.code == code
+    ]
+    assert code in {i.code for i in unknown.issues}
+    assert _asked(unknown) == ["holiday_work"]
+
+
+@pytest.mark.parametrize("both", [True, False])
+def test_only_what_every_category_carries_is_kept(
+    monkeypatch: pytest.MonkeyPatch, *, both: bool
+) -> None:
+    """An issue or a limitation of one category only says nothing of the event."""
+    note = CalculationIssue(
+        "note", "a note", CalculationStatus.PROVISIONAL, cause=IssueCause.RULE
+    )
+    amounts = iter([_D(1), _D(2), _D(1), _D(2)])
+
+    def priced(event: NightShiftEvent, *_: object) -> WorkResolution:
+        amount = next(amounts)
+        has = both or amount == 1
+        return WorkResolution(
+            replace(event, supplement_amount=amount),
+            issues=(note,) if has else (),
+            limitations=("a limit",) if has else (),
+        )
+
+    monkeypatch.setattr(services, "resolve_work_event", priced)
+    hourly = hourly_terms(context(TERME, "4", _NIGHT))
+
+    found = resolve_worked_event(_NIGHT, CCNLOvertimeBands(), hourly)
+
+    kept = ["note"] if both else []
+    assert [i.code for i in found.issues] == [*kept, _CODE]
+    assert found.limitations == (("a limit",) if both else ())
 
 
 def test_the_hours_paid_on_top_are_kept() -> None:
