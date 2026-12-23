@@ -13,9 +13,8 @@ from typing import TYPE_CHECKING
 
 from ccnl_engine.absence.insured.injury_integration import (
     holiday_extra,
-    integration_target,
     netted_apart,
-    tops_up,
+    part_integration,
 )
 from ccnl_engine.absence.insured.rules import InsuredPay, MonthPay
 from ccnl_engine.pay_item.rounding.policies import money
@@ -85,23 +84,17 @@ def injury_pay(
     integration = _ZERO
     topped_up: frozenset[date] = frozenset()
     for part in netted_apart(rules, rates) if rules is not None and days else ():
-        target = integration_target(
+        amount, reached = part_integration(
             part,
             pay,
             injury_on,
-            indemnified_from,
-            last,
+            (indemnified_from, last),
             pay.owed(after, last) - owed_waiting,
+            shares,
+            holidays,
         )
-        if target is not None:
-            covered = {d for d in shares if tops_up(part, injury_on, d)}
-            insurer = pay.grossed(
-                money(sum((shares[d] for d in covered), _ZERO)),
-                net_basis=part.net_basis,
-            )
-            amount = money(max(target - insurer, _ZERO))
-            integration += amount
-            topped_up |= covered if amount else frozenset()
+        integration += amount
+        topped_up |= reached
     if rules is not None and rules.holiday is not None:
         integration += holiday_extra(
             rules,
