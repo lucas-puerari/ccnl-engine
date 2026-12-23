@@ -2,7 +2,7 @@
 
 Each production CCNL (the three pilots, Ristorazione collettiva, Turismo,
 Pubblici esercizi, the ANCE operai, the Cooperative sociali and the
-Logistica Confetra), and the Autoscuole, has a
+Logistica Confetra), and the Autoscuole and the Terme, has a
 packet for each scenario of the minimum set of the validation review, ready
 to hand to a payroll provider.  Until a provider
 computes them they are ``engine_provisional``: valid, covering nothing,
@@ -51,7 +51,12 @@ _PILOTS = (
     "pubblici-esercizi-fipe-angem",
     "logistica-trasporto-confetra",
     "autoscuole-unasca",
+    "aziende-termali-federterme",
 )
+#: CCNLs without a pension fund of the sector: Terme, art. 76 II, dissolved.
+_NO_PENSION_FUND = frozenset({"aziende-termali-federterme"})
+#: A second run of a scenario: PagheOpen on its own pay table and INPS row.
+_EXTRA = {"aziende-termali-federterme_ordinary_month_own_table"}
 _PACKETS: dict[str, dict[str, Any]] = {
     path.stem: json.loads(path.read_text(encoding="utf-8"))
     for path in sorted(FOLDER.glob("*.json"))
@@ -60,12 +65,22 @@ _PACKETS: dict[str, dict[str, Any]] = {
 
 def test_every_production_ccnl_has_a_packet_for_every_scenario() -> None:
     """6 production CCNLs by 7 scenarios, one file each, named after both."""
-    assert set(_PACKETS) == {f"{c}_{s}" for c in _PILOTS for s in SCENARIOS}
+    minimum = {f"{c}_{s}" for c in _PILOTS for s in SCENARIOS}
+    assert set(_PACKETS) == minimum | _EXTRA
     assert all(p["inputs"]["scenario"] in k for k, p in _PACKETS.items())
 
 
 _PROVIDED = {
     "autoscuole-unasca_ordinary_month": ("net", "tax", "tfr"),
+    "aziende-termali-federterme_ordinary_month": ("net", "tax", "tfr"),
+    "aziende-termali-federterme_ordinary_month_own_table": (
+        "base_salary",
+        "employee_contributions",
+        "employer_contributions",
+        "employer_cost",
+        "gross",
+        "tfr",
+    ),
     "commercio-confcommercio_ordinary_month": ("gross", "net", "tax", "tfr"),
     "cooperative-sociali_ordinary_month": ("gross", "net", "tax", "tfr"),
     "logistica-trasporto-confetra_ordinary_month": (
@@ -120,7 +135,7 @@ def test_the_packets_are_valid_and_cover_only_provider_outputs() -> None:
 
 
 def test_the_employer_cost_packets_compare_the_employer_side() -> None:
-    """Employer contributions, TFR and employer cost, with a pension fund."""
+    """Employer contributions, TFR and employer cost, with the fund of the CCNL."""
     for ccnl in _PILOTS:
         packet = _PACKETS[f"{ccnl}_employer_cost"]
         assert [o["output"] for o in packet["outputs"]] == [
@@ -128,7 +143,8 @@ def test_the_employer_cost_packets_compare_the_employer_side() -> None:
             "tfr",
             "employer_cost",
         ]
-        assert packet["inputs"]["pension_fund"] != "none"
+        without = packet["inputs"]["pension_fund"] == "none"
+        assert without == (ccnl in _NO_PENSION_FUND)
 
 
 @pytest.mark.parametrize("name", sorted(_PACKETS))
