@@ -12,8 +12,8 @@
   "anticipate dal datore di lavoro".
 - ABI (2019, PDF 84972532ec2c), art. 62 (pp. 136-137): "l'intero trattamento
   economico" for 6 to 22 months, less what INAIL owes the worker.
-- Confimi (2021, PDF 53af5610412d), arts. 47-48 (pp. 170-175): 100% of the net
-  pay for 122, 153 or 214 days, then 80%, INAIL's part advanced.
+- Confimi (2021, PDF 53af5610412d), arts. 47-48 (pp. 170-175): the net pay in
+  full for the period art. 48 pays a sickness, INAIL's part advanced.
 - Legno-lapidei artigianato (2014, PDF d5b66672860a), art. 49 (pp. 48-49):
   "fino al 100% della retribuzione netta dal 1º giorno e sino a guarigione
   clinica".
@@ -259,30 +259,33 @@ def test_abi() -> None:
 def test_confimi() -> None:
     """2,201.35 / 26 = 84.667: 3 days 254.00; 5 days 423.34 less the INAIL net.
 
-    305.39 paid net stand for 305.39 / 0.9051 = 337.41 gross: 85.93. In the
-    probation the law alone: 60% of 254.00, INAIL paying the worker.
+    305.39 paid net stand for 305.39 / 0.9051 = 337.41 gross: 85.93. The same in
+    the probation: art. 47 is of the "lavoratore assente per infortunio".
     """
     paid = _injury(_CONFIMI, "5", _OPERAIO)
     assert paid == ("254.00", "305.39", "85.93", "yes", ())
-    probation = _injury(_CONFIMI, "5", _OPERAIO, hired=_IN_PROBATION)
-    assert probation[:4] == ("152.40", "305.39", "0", "no")
+    assert _injury(_CONFIMI, "5", _OPERAIO, hired=_IN_PROBATION) == paid
 
 
 @pytest.mark.census("metalmeccanico-confimi-pmi")
 def test_confimi_after_122_days() -> None:
-    """9 January: 11 May is the 122nd day, the 80% of July is below INAIL's net.
+    """9 January: 11 May is the 122nd day, 11 July the 183rd, still in full.
 
-    From three years 153 days: in May the month 2,260.63 less 2,025.42 / 0.9051
-    = 2,237.79: 22.84. In July the 183rd day is past too: two open points.
+    June: 2,251.35 less 1,952.04 / 0.9051 = 2,156.71: 94.64; at the 80% of
+    art. 48 nothing. July to the 11th: 10 days 865.90 less 11 of INAIL 715.75 /
+    0.9051 = 790.80: 75.10. From three years to 10 October: 24 days 2,132.89
+    less 1,869.87 / 0.9051 = 2,065.93: 66.96.
     """
     end = _injury(_CONFIMI, "5", _OPERAIO, date(2026, 5, 11))
     assert end.issues == ()
     past = _injury(_CONFIMI, "5", _OPERAIO, date(2026, 5, 12))
     assert past.issues == (_OPEN,)
+    june = _injury(_CONFIMI, "5", _OPERAIO, date(2026, 6, 30))
+    assert (june.top_up, june.issues) == ("94.64", (_OPEN,))
     july = _injury(_CONFIMI, "5", _OPERAIO, date(2026, 7, 28))
-    assert (july.top_up, july.issues) == ("0.00", (_OPEN, _OPEN))
-    longer = _injury(_CONFIMI, "5", _OPERAIO, date(2026, 5, 31), hired=date(2022, 1, 1))
-    assert (longer.top_up, longer.issues) == ("22.84", ())
+    assert (july.top_up, july.issues) == ("75.10", (_OPEN, _OPEN))
+    longer = _injury(_CONFIMI, "5", _OPERAIO, date(2026, 7, 28), hired=date(2022, 1, 1))
+    assert (longer.top_up, longer.issues) == ("66.96", (_OPEN,))
 
 
 @pytest.mark.census("legno-lapidei-artigianato-confartigianato")

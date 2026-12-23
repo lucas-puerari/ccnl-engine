@@ -2391,7 +2391,7 @@
     "effective_until": null,
     "source": "https://www.fim-cisl.it/2025/10/29/metalmeccanica-piccola-industria-firmato-il-rinnovo-del-ccnl-confimi/",
     "verification_status": "unverified",
-    "source_hash": "90ede93fbed5c632d7fdcf8b1351d36efe9a98e3dfae8b3b0210fafef19ea279",
+    "source_hash": "99158cfb50a9901897d0c57c6b780574fcc3728f4f59eefe15cc09d7fa2cc1c6",
     "published_at": "2026-09-18",
     "source_type": "contracting_party"
   },
@@ -3726,7 +3726,6 @@
         "carenza_rate": "1",
         "advanced": true,
         "net_basis": true,
-        "after_probation": "everyone",
         "seniority_bands": [
           {
             "seniority_months_from": 0,
@@ -3737,13 +3736,13 @@
               },
               {
                 "day_from": 123,
-                "rate": "0.80",
-                "open_point": "From this day art. 48 pays the sickness at 80%, and the run does the same for the injury. Art. 47 sends to art. 48 for the length of the period (\"per un periodo pari a quanto previsto ai fini del trattamento economico\"): on the other reading the top-up stays at 100% of the net pay."
+                "rate": "1",
+                "open_point": "From this day art. 48 pays the sickness at 80%. Art. 47 fixes the level of the injury itself (\"fino al raggiungimento del normale trattamento economico complessivo netto\") and takes from art. 48 the period alone, so the run stays at 100% of the net pay; on the other reading the top-up is up to 80%."
               },
               {
                 "day_from": 184,
                 "rate": "0",
-                "open_point": "The top-up ends with the shorter job retention of art. 48 (183, 274 or 365 days). With the prolonged one (274, 411 or 548 days, one unbroken absence among its cases) the 80% goes on."
+                "open_point": "The top-up ends with the shorter job retention of art. 48 (183, 274 or 365 days). With the prolonged one (274, 411 or 548 days, one unbroken absence among its cases) it goes on."
               }
             ]
           },
@@ -3756,13 +3755,13 @@
               },
               {
                 "day_from": 154,
-                "rate": "0.80",
-                "open_point": "From this day art. 48 pays the sickness at 80%, and the run does the same for the injury. Art. 47 sends to art. 48 for the length of the period (\"per un periodo pari a quanto previsto ai fini del trattamento economico\"): on the other reading the top-up stays at 100% of the net pay."
+                "rate": "1",
+                "open_point": "From this day art. 48 pays the sickness at 80%. Art. 47 fixes the level of the injury itself (\"fino al raggiungimento del normale trattamento economico complessivo netto\") and takes from art. 48 the period alone, so the run stays at 100% of the net pay; on the other reading the top-up is up to 80%."
               },
               {
                 "day_from": 275,
                 "rate": "0",
-                "open_point": "The top-up ends with the shorter job retention of art. 48 (183, 274 or 365 days). With the prolonged one (274, 411 or 548 days, one unbroken absence among its cases) the 80% goes on."
+                "open_point": "The top-up ends with the shorter job retention of art. 48 (183, 274 or 365 days). With the prolonged one (274, 411 or 548 days, one unbroken absence among its cases) it goes on."
               }
             ]
           },
@@ -3775,13 +3774,13 @@
               },
               {
                 "day_from": 215,
-                "rate": "0.80",
-                "open_point": "From this day art. 48 pays the sickness at 80%, and the run does the same for the injury. Art. 47 sends to art. 48 for the length of the period (\"per un periodo pari a quanto previsto ai fini del trattamento economico\"): on the other reading the top-up stays at 100% of the net pay."
+                "rate": "1",
+                "open_point": "From this day art. 48 pays the sickness at 80%. Art. 47 fixes the level of the injury itself (\"fino al raggiungimento del normale trattamento economico complessivo netto\") and takes from art. 48 the period alone, so the run stays at 100% of the net pay; on the other reading the top-up is up to 80%."
               },
               {
                 "day_from": 366,
                 "rate": "0",
-                "open_point": "The top-up ends with the shorter job retention of art. 48 (183, 274 or 365 days). With the prolonged one (274, 411 or 548 days, one unbroken absence among its cases) the 80% goes on."
+                "open_point": "The top-up ends with the shorter job retention of art. 48 (183, 274 or 365 days). With the prolonged one (274, 411 or 548 days, one unbroken absence among its cases) it goes on."
               }
             ]
           }
@@ -3800,7 +3799,7 @@
             "section": "Art. 47, Infortuni sul lavoro e malattie professionali; art. 48, Trattamento economico",
             "quote": "Il lavoratore infortunato ha diritto all'intera retribuzione per la prima giornata nella quale abbandona il lavoro. Inoltre, le aziende corrisponderanno al lavoratore assente per infortunio o malattia professionale una integrazione di quanto egli percepisce, in forza di disposizioni legislative e/o di altre norme, fino al raggiungimento del normale trattamento economico complessivo netto che il lavoratore, se avesse lavorato per un periodo pari a quanto previsto ai fini del trattamento economico dall'art. 48 [...] al lavoratore assente per infortunio sul lavoro sarà garantita l'erogazione delle spettanze come avviene per le assenze per malattia. A compensazione delle anticipazioni così effettuate, gli importi delle prestazioni di competenza dell'ente assicurativo vengono liquidati direttamente all'azienda. [art. 48] A tal fine il lavoratore non in prova avrà diritto, nei limiti massimi di conservazione del posto di lavoro [...] alla intera retribuzione globale per i primi 122 giorni di calendario e all'80% della retribuzione globale per i giorni residui, per anzianità di servizio fino a tre anni compiuti; [...] 153 giorni [...] 214 giorni"
           },
-          "transformation": "The whole net pay for 122, 153 or 214 calendar days by seniority, then 80% to 183, 274 or 365 days, then INAIL alone. Art. 47 names the level of the top-up (the whole net pay) and takes only the length from art. 48: on the other reading the top-up stays at 100% on the days art. 48 pays 80%. The firm advances the INAIL indemnity, which INAIL pays to it. Probation: \"il lavoratore non in prova avrà diritto [...] al seguente trattamento economico\" governs the pay of art. 48, whose period art. 47 takes, so a worker in the probation has none; on the other reading, art. 47 speaking of the \"lavoratore assente per infortunio\", he has it too. The renewal hypothesis of 6 August 2026 changes the job retention of the disabled from 2027 and leaves both articles' pay (\"omissis\").",
+          "transformation": "The whole net pay for the period art. 48 pays a sickness, to 183, 274 or 365 days by seniority, then INAIL alone. Art. 47 fixes the level itself, the \"normale trattamento economico complessivo netto\", and takes from art. 48 the \"periodo\" alone: the 80% art. 48 pays a sickness after 122, 153 or 214 days is not the injury's. On the other reading the top-up is up to 80% on those days; the run tells it. The firm advances the INAIL indemnity, which INAIL pays to it. Probation: the treatment is of the \"lavoratore assente per infortunio\", with no exception; \"non in prova\" is in the sentence of art. 48 on the sickness. On the other reading a worker in the probation has the law alone. The renewal hypothesis of 6 August 2026 changes the job retention of the disabled from 2027 and leaves both articles' pay (\"omissis\").",
           "extraction": {
             "method": "ai",
             "model": "claude-opus-5-6",
