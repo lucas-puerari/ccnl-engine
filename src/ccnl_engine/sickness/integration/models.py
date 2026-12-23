@@ -110,8 +110,7 @@ class SicknessRules(BaseModel):
             ``None`` pays it as the other waiting days.
         integration_follows_indemnity: The integration is due only with the
             INPS indemnity: an illness INPS denies has none, and its first
-            waiting day is not paid (Turismo art. 228 cc. 4-5;
-            :mod:`~ccnl_engine.sickness.day.recognition`).
+            waiting day is not paid (Turismo art. 228 cc. 4-5).
         max_duration_days: Calendar days after which sick leave exceeds the
             comporto period; the days beyond it are not modelled.
         cumulation: Treatment chain, comporto window and seniority bands of
