@@ -74,7 +74,12 @@ def _notice(
     more = target.base_salary.value_at(day) - level.base_salary.value_at(day)
     who = "a worker" if passage.category is None else f"the {passage.category} category"
     condition = passage.condition
-    asks = f"; it is of the workers {condition}" if condition else ""
+    asks = (
+        f"; it is of the workers {condition}: the run does not know who meets "
+        "this condition, so the notice also reaches who does not"
+        if condition
+        else ""
+    )
     since = "the start at the level" if stated else "the hire"
     return CalculationIssue(
         code=LEVEL_PASSAGE_REACHED,

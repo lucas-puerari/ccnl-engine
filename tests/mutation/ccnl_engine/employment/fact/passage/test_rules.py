@@ -66,7 +66,9 @@ def test_the_notice() -> None:
     assert issue.message == (
         "the CCNL moves the impiegato category from level D1 to level D2 after "
         "18 months; it is of the workers without a company agreement that says "
-        "otherwise. Counted from the hire, 2024-12-31, they end on 2026-06-30. "
+        "otherwise: the run does not know who meets this condition, so the "
+        "notice also reaches who does not. Counted from the hire, 2024-12-31, "
+        "they end on 2026-06-30. "
         "The minimo of D2 is 194.43 a month higher at full time, and the "
         "amounts shown keep D1: state the new level when the passage is due, or "
         "Employment.level_started_on when the worker entered the level later"
