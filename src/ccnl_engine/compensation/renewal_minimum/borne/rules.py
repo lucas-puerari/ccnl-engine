@@ -30,7 +30,7 @@ if TYPE_CHECKING:
     from ccnl_engine.pay_item.facade import PayItem
     from ccnl_engine.regime.models import PreferentialTaxRegime
 
-__all__ = ["borne_increment", "with_taxed"]
+__all__ = ["borne_increment", "top_up", "topped_up_increment", "with_taxed"]
 
 _ZERO = Decimal(0)
 
@@ -54,15 +54,53 @@ def borne_increment(
         employer pay for them included, to the cent; the whole of it when
         they take nothing away.
     """
-    lost = _ZERO
-    for item in items:
-        if isinstance(item, AbsenceDeduction):
-            lost += item.amount
-        elif isinstance(item, (AbsenceIntegrationItem, SicknessItem)):
-            lost -= item.amount
+    lost = _deducted(items) - top_up(items)
     if lost <= _ZERO:
         return increment
     return money(increment * max(pay - lost, _ZERO) / pay)
+
+
+def topped_up_increment(
+    worked: Decimal,
+    items: tuple[PayItem, ...],
+    pay: Decimal,
+    increment: Decimal,
+    month: Decimal,
+) -> Decimal:
+    """Return the increment the employer bears for a worker paid by the hour.
+
+    The run pays the hours worked and deducts no day of an absence, so what
+    the employer pays for it comes on top.  It is computed on the monthly pay
+    and carries the increment in the proportion of that pay.
+
+    Args:
+        worked: The increment inside the hours worked.
+        items: The items of the absences of the run.
+        pay: The pay of the hours worked.
+        increment: The increment inside a whole month.
+        month: The pay of a whole month.
+
+    Returns:
+        The two parts together, each to the cent.
+    """
+    others = tuple(i for i in items if isinstance(i, AbsenceDeduction))
+    kept = borne_increment(worked, pay, others) if worked else _ZERO
+    return kept + money(increment * top_up(items) / month)
+
+
+def top_up(items: tuple[PayItem, ...]) -> Decimal:
+    """Return what the employer pays for the absences of ``items``.
+
+    Returns:
+        The top-ups and the waiting days.
+    """
+    paid = (AbsenceIntegrationItem, SicknessItem)
+    return sum((i.amount for i in items if isinstance(i, paid)), _ZERO)
+
+
+def _deducted(items: tuple[PayItem, ...]) -> Decimal:
+    deductions = (i.amount for i in items if isinstance(i, AbsenceDeduction))
+    return sum(deductions, _ZERO)
 
 
 def with_taxed(
