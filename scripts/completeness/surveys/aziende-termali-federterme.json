@@ -836,6 +836,17 @@
     },
     {
       "id": "sunday_holiday",
+      "variant": "patron_injured_operaio",
+      "clause": "Art. 30 III",
+      "text": 0,
+      "page": 42,
+      "quote": "integrerà il trattamento corrisposto dagli istituti\nassistenziali fino a raggiungere la retribuzione normale",
+      "requirement_ids": [
+        "sunday_holiday_patron_injured_operaio"
+      ]
+    },
+    {
+      "id": "sunday_holiday",
       "variant": "patron_sick_operaio",
       "clause": "Art. 30 III",
       "text": 0,
