@@ -344,11 +344,14 @@
         "section": "Art. 5 c. 5-6"
       },
       "discriminant": "probation (contract worker facts)",
-      "rule": "",
-      "calculation": "",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement rule, eligibility and amount for base_salary_probation in the viaggiante bundle and calculation pipeline; collect an exact variant-specific pytest node."
+      "rule": "src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra-viaggiante.json#work_rules.absence_rules",
+      "calculation": "src/ccnl_engine",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/termination/test_logistica_travelling_probation_text.py::test_the_probation_ends_without_notice_and_pays_the_days[dismissal]",
+        "tests/knowledge/ccnl_engine/termination/test_logistica_travelling_probation_text.py::test_the_probation_ends_without_notice_and_pays_the_days[resignation]"
+      ],
+      "remediation": "Art. 5 c. 5 pays the service rendered. C. 6 pays to the half or to the end of the month 'all'impiegato': the travelling staff are operai, so it is read as not theirs. Recheck at the next renewal"
     },
     {
       "id": "base_salary_rider_cohorts",
@@ -1670,11 +1673,14 @@
         "section": "Art. 5 c. 4"
       },
       "discriminant": "probation (contract worker facts)",
-      "rule": "",
-      "calculation": "",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement rule, eligibility and amount for termination_notice_probation in the viaggiante bundle and calculation pipeline; collect an exact variant-specific pytest node."
+      "rule": "src/ccnl_engine/termination/notice/protection/rules.py",
+      "calculation": "src/ccnl_engine",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/termination/test_logistica_travelling_probation_text.py::test_the_probation_ends_without_notice_and_pays_the_days[dismissal]",
+        "tests/knowledge/ccnl_engine/termination/test_logistica_travelling_probation_text.py::test_the_probation_ends_without_notice_and_pays_the_days[resignation]"
+      ],
+      "remediation": "Art. 5 c. 4: no notice in the probation, the statutory rule of the engine (EmploymentPeriod.probation_until); recheck at the next renewal"
     },
     {
       "id": "termination_notice_travelling_q1",

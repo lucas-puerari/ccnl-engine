@@ -206,6 +206,21 @@
       "remediation": "Recheck the linked collected node against this clause when source changes."
     },
     {
+      "id": "base_salary_probation",
+      "institute": "base_salary",
+      "variant": "probation",
+      "source": {
+        "document_id": "confetra-com-wp-content-uploads-nuovo-testo-unico-del-ccnl-logistica-trasporto-e",
+        "section": "Art. 5 c. 5-6"
+      },
+      "discriminant": "probation",
+      "rule": "",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Art. 5 c. 6: an impiegato dismissed in the probation past the first month (two for quadri and level 1) is paid to the half or to the end of the month. The run pays the days employed. Open: the clause of Autoscuole art. 5 (work_rules.probation_exit) pays any exit; this one needs the dismissal, the category and the first months"
+    },
+    {
       "id": "base_salary_third_element_pre_1981",
       "institute": "base_salary",
       "variant": "third_element_pre_1981",
