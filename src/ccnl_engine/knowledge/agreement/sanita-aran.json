@@ -1959,7 +1959,7 @@
     "effective_until": "2024-12-31",
     "source": "https://www.quotidianosanita.it/allegati/allegato1736872056.pdf",
     "verification_status": "unverified",
-    "source_hash": "a37c210f2b4790d5a7b97f5e8409fe32236f01bcbbd1cf19beeb79af6b75dd49",
+    "source_hash": "c11f511787e1b51b6578d8b8ceee63cde18ba673a1387a12cf20ec86da9a2c9c",
     "published_at": "2026-09-07",
     "source_type": "commercial_secondary"
   },
@@ -2568,7 +2568,7 @@
           "section": "Art. 53, commi 1–4 e 9",
           "quote": "a. 2 mesi per dipendenti con anzianità di servizio fino a 5 anni; b. 3 mesi per dipendenti con anzianità di servizio fino a 10 anni; c. 4 mesi per dipendenti con anzianità di servizio oltre 10 anni. 2. In caso di dimissioni del dipendente i termini di cui al comma 1 sono ridotti alla metà. 3. I termini di preavviso decorrono dal primo o dal sedicesimo giorno di ciascun mese."
         },
-        "transformation": "Bands proposed by a delegated search and checked band by band against the PDF by a separate session. A start day the text does not set is read as the day after the notice; the ratei of the extra months and the TFR treatment are set only where the text states them. The resignation, half of the dismissal terms (Art. 53 c. 2), gives 1 month 15 days in the middle band and is left out.",
+        "transformation": "Bands proposed by a delegated search and checked band by band against the PDF by a separate session. A start day the text does not set is read as the day after the notice. Art. 53 c. 9 (p. 81) computes the indemnity on 'la retribuzione fissa e le stesse voci di trattamento accessorio' of a hospital stay and does not name the 13th. The run adds its rateo: art. 2121 c.c. computes the indemnity of art. 2118 with 'ogni altro compenso di carattere continuativo', and the 13th and 14th are such pay, and art. 2 c. 2 D.Lgs. 165/2001 applies that chapter of the civil code to public employment, save the special rules of the decree. The TFR treatment is not stated. The resignation, half of the dismissal terms (Art. 53 c. 2), gives 1 month 15 days in the middle band and is left out.",
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-5",
@@ -2765,6 +2765,27 @@
         "checked": [
           "work_rules.time_supplements",
           "work_rules.capability_basis"
+        ]
+      },
+      {
+        "id": "2026-12-22-ai-sanita-aran-notice-extra-months",
+        "date": "2026-12-22",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Art. 53 cc. 4 and 9 (PDF pp. 80-81): the pay of the indemnity in lieu of notice, against arts. 2118 and 2121 c.c. and art. 2 c. 2 D.Lgs. 165/2001 (Normattiva).",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.notice"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.aranagenzia.it/wp-content/uploads/2025/10/2025_10_27_COMP-SANITA_2022-2024.pdf",
+            "sha256": "44703973da37ba07c1c1455795c18e710a596de00a28d59bbc462662f678235d"
+          }
+        ],
+        "findings": [
+          "The provenance did not say why the run pays the rateo of the 13th, which c. 9 does not name. The amount stays and the reason is written; the reading is worker-favourable and open to the opposite one, that 'retribuzione fissa' is the monthly pay alone."
         ]
       }
     ],
