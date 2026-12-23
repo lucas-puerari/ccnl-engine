@@ -122,13 +122,15 @@ def test_it_takes_the_place_of_the_equalisation_element(ccnl: str) -> None:
 
 
 @_BOTH
-def test_it_stays_out_of_the_tfr_base(ccnl: str) -> None:
-    """Art. 37 c. 2 is 'composta tassativamente' and does not name it."""
-    bases = {
+def test_it_is_in_the_tfr_base(ccnl: str) -> None:
+    """In the place of the premi art. 37 c. 2 lists: the base grows by it."""
+    owed, plain = (
         decision.inputs["base"]
         for option in ("special_transport", "not_due")
         for decision in _run(ccnl, option).decisions
         if decision.capability == "tfr"
-    }
+    )
 
-    assert len(bases) == 1
+    assert isinstance(owed, Decimal)
+    assert isinstance(plain, Decimal)
+    assert owed - plain == _DUE[ccnl]

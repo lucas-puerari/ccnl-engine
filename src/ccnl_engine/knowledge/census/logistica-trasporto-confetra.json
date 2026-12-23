@@ -557,7 +557,7 @@
       "scenarios": [
         "tests/knowledge/ccnl_engine/compensation/test_logistica_special_transport_text.py::test_a_special_transport_firm_owes_the_substitute_allowance[logistica-trasporto-confetra]"
       ],
-      "remediation": "Recheck arts. 37, 45 and 61 at the next renewal. Read here: 14 payments a year, and out of the TFR; the other readings and their amounts are in the provenance of the allowance"
+      "remediation": "Look for art. 45 of the CCNL of 1 March 1991, cited by arts. 37 and 61: it could settle the TFR base. Recheck arts. 37, 45 and 61 at the next renewal. Read here: 14 payments a year, and in the TFR; the other readings and their amounts are in the provenance of the allowance"
     },
     {
       "id": "fourteenth_month_june_and_prorated",
