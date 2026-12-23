@@ -54,6 +54,7 @@ def test_annual_and_extra_permits_are_scaled() -> None:
         Decimal("124.8"),
         Decimal("148.8"),
     ]
+    assert [str(h.hours) for h in permit.seniority_hours] == ["9.6", "48.0"]
     assert {h.hours for h in permit.extra_hours} == {Decimal("9.6"), Decimal("4.8")}
 
 

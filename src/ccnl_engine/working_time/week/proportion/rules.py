@@ -71,7 +71,7 @@ def proportional_permits(leave: LeaveRules, share: Decimal) -> LeaveRules:
     """Return ``leave`` with the yearly hours of each permit times ``share``.
 
     Returns:
-        The leave rules whose annual and extra hours are those of the longer
+        The leave rules whose annual, extra and seniority hours are those of the longer
         week; the ferie are unchanged.
     """
     permits = tuple(
@@ -84,6 +84,10 @@ def proportional_permits(leave: LeaveRules, share: Decimal) -> LeaveRules:
                 "extra_hours": tuple(
                     h.model_copy(update={"hours": h.hours * share})
                     for h in permit.extra_hours
+                ),
+                "seniority_hours": tuple(
+                    h.model_copy(update={"hours": h.hours * share})
+                    for h in permit.seniority_hours
                 ),
             }
         )
