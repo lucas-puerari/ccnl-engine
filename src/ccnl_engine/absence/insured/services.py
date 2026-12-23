@@ -29,6 +29,7 @@ if TYPE_CHECKING:
     from ccnl_engine.decision.models import CalculationIssue
     from ccnl_engine.employer.inputs import EmployerProfile
     from ccnl_engine.employment.category.models import WorkerCategory
+    from ccnl_engine.employment.period.inputs import EmploymentPeriod
     from ccnl_engine.period.context.services import RunContext
     from ccnl_engine.provenance.source.models import SourceLocation
     from ccnl_engine.seniority.inputs import SeniorityFact
@@ -54,6 +55,7 @@ class InsuredTerms:
         weekly_hours: Full-time weekly hours, for the INAIL daily base.
         permanent: Whether the contract is permanent.
         apprentice: Whether the contract is an apprenticeship.
+        period: The employment, with its hire and its probation, when stated.
         rule: Identifier of the CCNL rule.
         rule_version: Version of the CCNL ruleset.
         source: Location of the CCNL rule, if recorded: the maternity
@@ -95,6 +97,7 @@ class InsuredTerms:
     vertical: bool = False
     employer: EmployerProfile | None = None
     apprentice: bool = False
+    period: EmploymentPeriod | None = None
     hourly_clause: ParentalHourlyClause | None = None
     part_time: Decimal | None = None
     paid_by_the_hour: bool = False
@@ -198,6 +201,7 @@ def insured_terms(ctx: RunContext) -> InsuredTerms:
             None if rules is None else rules.seasonal_advanced,
         ),
         apprentice=isinstance(ctx.request.contract_type, Apprentice),
+        period=ctx.request.employment_period,
         hourly_clause=None if work is None else work.parental_hourly,
         part_time=part_time_ratio(ctx.request),
         rule=f"{name}:work_rules.insured_absence",

@@ -61,8 +61,9 @@ Proof of each total of the `production` CCNLs: `independent` (a provider output 
 
 | CCNL | base_salary | gross | employee_contributions | employer_contributions | tax | net | tfr | employer_cost |
 |---|---|---|---|---|---|---|---|---|
+| `turismo-federalberghi` | independent | independent | explained | explained | explained | explained | independent | explained |
 
-Totals with an independent match: 0 of 0; net 0 of 0; employer cost 0 of 0.
+Totals with an independent match: 3 of 8; net 0 of 1; employer cost 0 of 1.
 
 <!-- validation-summary:end -->
 
@@ -98,6 +99,6 @@ Totals with an independent match: 0 of 0; net 0 of 0; employer cost 0 of 0.
 | `sanita-aran` | reviewed | primary | ordinary month | permanent, full time | — | — | base_salary (source-linked) | — | — | match | 2026-12-22 | 2027-01-31 |
 | `studi-professionali-confprofessioni` | reviewed | primary | conguaglio, extra month, ordinary month, termination | permanent, full time | — | headcount 6-15, minimo tranche of December, trattamento integrativo and somma esente bands | base_salary (source-linked), employee_contributions (hand oracle), employer_contributions (hand oracle), employer_cost (hand oracle), gross (hand oracle), net (hand oracle), tax (hand oracle), tfr (hand oracle) | — | — | match | 2026-12-23 | 2027-04-30 |
 | `terziario-confesercenti` | reviewed | primary | conguaglio, extra month, ordinary month, termination | permanent, full time | — | headcount above 15, tranche of November, trattamento integrativo and somma esente bands | base_salary (source-linked), employee_contributions (hand oracle), employer_contributions (hand oracle), employer_cost (hand oracle), gross (hand oracle), net (hand oracle), tax (hand oracle), tfr (hand oracle) | fixed_allowances (source-linked) | — | match | 2026-12-23 | 2027-03-31 |
-| `turismo-federalberghi` | reviewed | payslip or official example, primary, validation packet | conguaglio, extra month, ordinary month, termination | permanent, full time | — | headcount 6-15, minimo tranche of May, trattamento integrativo and somma esente bands | base_salary (provider output), employee_contributions (provider output), employer_contributions (provider output), employer_cost (provider output), gross (provider output), net (provider output), tax (provider output), tfr (provider output) | fixed_allowances (source-linked) | — | explained variance, match | 2026-12-23 | 2027-04-30 |
+| `turismo-federalberghi` | production | payslip or official example, primary, validation packet | conguaglio, extra month, ordinary month, termination | permanent, full time | — | headcount 6-15, minimo tranche of May, trattamento integrativo and somma esente bands | base_salary (provider output), employee_contributions (provider output), employer_contributions (provider output), employer_cost (provider output), gross (provider output), net (provider output), tax (provider output), tfr (provider output) | fixed_allowances (source-linked) | — | explained variance, match | 2026-12-23 | 2027-04-30 |
 
 29 CCNLs listed; 0 without any evidence.

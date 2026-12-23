@@ -173,7 +173,8 @@ on `code`, `feature` and `detail`, not on the sentence.
 
 A result is payable when every fact it reads is stated and every rule it
 executes is at least `derived`. Two CCNLs reach it in CI: Metalmeccanico
-Federmeccanica, the `production` ruleset, in `operational` mode, and Concia
+Federmeccanica, a `reviewed` ruleset the tests read as `production`, in
+`operational` mode, and Concia
 UNIC, a `reviewed` one, in `simulation`
 (`tests/integration/ccnl_engine/api/test_engine_modes.py`, whose employer
 owes no INAIL premium). The ordinary month of the Federmeccanica validation
@@ -479,7 +480,7 @@ Both modes compute the same amounts.
 
 An operational engine returns the result with its blockers instead of
 refusing before the calculation, so the amounts and every other blocker stay
-inspectable. With <!-- trust:readiness-production -->0<!-- /trust:readiness-production -->
+inspectable. With <!-- trust:readiness-production -->1<!-- /trust:readiness-production -->
 `production` rulesets, only those CCNLs are payable in operational mode: the
 gate opens one CCNL at a time, as each is promoted.
 
