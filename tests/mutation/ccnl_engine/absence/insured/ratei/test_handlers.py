@@ -86,8 +86,8 @@ def test_the_waiting_days_are_the_employers() -> None:
 
 
 def test_above_half_pay_the_ratei_are_the_workers() -> None:
-    """October is past day 90, at half pay: INAIL is above it and keeps it all."""
-    result = _month(10, date(2026, 10, 31), "8.39", "5.03")
+    """November is past the three months, at half pay: the worker keeps it all."""
+    result = _month(11, date(2026, 11, 30), "8.39", "5.03")
     assert result.closing_state.accrual.leave.insurer_ferie == 0
     assert _paid(result) is not None
     assert _recorded(result) == 0
@@ -95,18 +95,19 @@ def test_above_half_pay_the_ratei_are_the_workers() -> None:
 
 @pytest.mark.parametrize(
     ("last", "paid"),
-    [(date(2026, 9, 29), "145.99"), (date(2026, 12, 31), "152.28")],
+    [(date(2026, 10, 1), "6.29"), (date(2026, 12, 31), "195.07")],
     ids=["ends-with-the-full-pay", "goes-on-at-half-pay"],
 )
 def test_the_half_pay_days_leave_the_part_recorded(last: date, paid: str) -> None:
-    """29 September is day 90: its 29 days at 60% are recorded, 145.99 and 87.52.
+    """Three months from 2 July end on 1 October: that day alone is recorded.
 
-    The 30th, at half pay and 75%, is paid (6.29) and is the worker's.
+    At 75% it is 6.29 and 3.77.  The other 30 days, at half pay, are paid and
+    are the worker's: 31 days of 8.39 at 75% are 195.07.
     """
-    result = _month(9, last, "8.39", "5.03")
+    result = _month(10, last, "8.39", "5.03")
     assert _paid(result) == Decimal(paid)
-    assert _recorded(result) == Decimal("73.00")
-    assert result.closing_state.accrual.leave.insurer_ferie == Decimal("87.52")
+    assert _recorded(result) == Decimal("3.15")
+    assert result.closing_state.accrual.leave.insurer_ferie == Decimal("3.77")
 
 
 def test_the_part_not_stated_is_a_notice() -> None:

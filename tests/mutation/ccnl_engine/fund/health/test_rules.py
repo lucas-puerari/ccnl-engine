@@ -12,8 +12,8 @@ import pytest
 from ccnl_engine.employment.fixed_term.inputs import FixedTerm
 from ccnl_engine.employment.inputs import Permanent
 from ccnl_engine.fund.contractual.policies import falls_short
+from ccnl_engine.fund.health.coverage.rules import excluded as _excluded
 from ccnl_engine.fund.health.models import ContractualFund
-from ccnl_engine.fund.health.rules import excluded
 from ccnl_engine.inputs import EmploymentPeriod, WeeklyHours
 
 if TYPE_CHECKING:
@@ -77,6 +77,15 @@ def test_a_fund_of_more_than_the_months_leaves_out_exactly_those(
     """'Superiore a 12 mesi': a day more than the twelve months."""
     fund = _fund(minimum_fixed_term_months=12, fixed_term_over_months=True)
     assert excluded(fund, _ctx(FixedTerm(renewals=0), ends)) is out
+
+
+def excluded(fund: ContractualFund, ctx: RunContext) -> bool:
+    """Read the request and the day of a run.
+
+    Returns:
+        Whether the fund leaves the worker out.
+    """
+    return _excluded(fund, ctx.request, ctx.contract.tctx.competence)
 
 
 def test_the_length_binds_only_a_fixed_term() -> None:

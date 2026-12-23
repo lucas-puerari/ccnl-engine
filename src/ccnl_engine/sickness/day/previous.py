@@ -38,10 +38,10 @@ def used_before(
     rules: SickPayRules,
     walk: DayWalker,
 ) -> InpsDays:
-    """Return the INPS days paid before ``first``, walking every earlier day.
+    """Return the sick days counted before ``first``, walking every one.
 
     Returns:
-        The days paid per calendar year by the earlier episodes and by the
+        The days per calendar year of the earlier episodes and of the
         days of ``episode`` before ``first``.
     """
     inps = InpsDays()
