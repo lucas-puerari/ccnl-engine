@@ -14,8 +14,8 @@ Testo unico of 25 September 2025 (PDF 99d743d09249):
 
 The runs are of June 2026, whose 2 June is a Tuesday: no holiday on a day off
 adds to the pay.  At 3rd Super the minimo is 1970.37, the EPA 30.00, the EDR
-of 2021 10.00 and an increment 24.79, and at C3 1971.51, 50.00, 10.00 and
-24.79.  1.5% of 1970.37 is 29.56 and of 1971.51 is 29.57.
+of 2021 10.00 and an increment 24.79, and at C3 1971.61, 50.00, 10.00 and
+24.79.  1.5% of 1970.37 is 29.56 and of 1971.61 is 29.57.
 """
 
 from __future__ import annotations
