@@ -29,6 +29,7 @@ from ccnl_engine.seniority.freeze.rules import (
     months_without_freeze,
 )
 from ccnl_engine.seniority.services import seniority_months_at
+from ccnl_engine.working_time.flat_pay.rules import job_shared
 
 if TYPE_CHECKING:
     from datetime import date
@@ -128,6 +129,7 @@ def base_chain(
             )
         ),
     )
+    chain = job_shared(chain, contract.ccnl, request.weekly_hours)
     chain = with_seasonal_supplement(chain, contract.ccnl, request)
     lodging = request.service_lodging
     return with_lodging(chain, lodging, contract.tctx.competence), scaling

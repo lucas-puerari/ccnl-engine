@@ -632,7 +632,7 @@
       "calculation": "operational_allowance",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Compute annual operational allowance based on listed fixed pay and July-to-June accrual. Implement the missing ANAS bundle value and engine path, then collect a clause-specific ANAS pytest test."
+      "remediation": "Compute annual operational allowance based on listed fixed pay and July-to-June accrual. Implement the missing ANAS bundle value and engine path, then collect a clause-specific ANAS pytest test. Art. 97 c. 2 A (PDF p. 143) lists it in the fixed pay, so the notice indemnity leaves it out too."
     },
     {
       "id": "overtime_authorized_annual_limit",

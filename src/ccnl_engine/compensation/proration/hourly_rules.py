@@ -49,6 +49,29 @@ def selected_hourly_rate(
     )
 
 
+def paid_hourly_rate(
+    rate: Decimal | None,
+    request: PeriodCalculationRequest,
+    spec: HourlyPay,
+    name: str,
+) -> tuple[Decimal | None, tuple[Rule, ...]]:
+    """Return what an hour of a selected rate is paid, and the rule of its rise.
+
+    Returns:
+        ``rate`` with the hourly elements the caller states, raised in the
+        sub-sectors of ``HourlyPay.subsector_rise``, with that rule;
+        ``None`` for a worker without a selected rate.
+    """
+    if rate is None:
+        return None, ()
+    paid = rate + (request.hourly_pay_elements or Decimal(0))
+    rise = spec.subsector_rise
+    if rise is None or request.employer.subsector not in rise.subsectors:
+        return paid, ()
+    rule: Rule = (f"{name}:hourly_pay.subsector_rise", rise.provenance)
+    return paid * (1 + rise.rate), (rule,)
+
+
 def hourly_ratio(weekly: WeeklyHours | None, full: WeeklyHours | None) -> Decimal:
     """Return the part-time share used by the hourly divisor.
 
@@ -60,20 +83,23 @@ def hourly_ratio(weekly: WeeklyHours | None, full: WeeklyHours | None) -> Decima
     return Decimal(1)
 
 
-def reject_hourly_absences(request: PeriodCalculationRequest) -> None:
-    """Reject an absence event of a worker paid by the hour.
+def reject_deducted_absences(request: PeriodCalculationRequest, fact: str) -> None:
+    """Reject an absence event of a worker whose pay already leaves it out.
+
+    Args:
+        request: The period request.
+        fact: Public fact whose value holds the time worked alone.
 
     Raises:
-        InvalidInputError: When the request carries an ``AbsenceEvent``: its
-            hours are not among the hours worked, so it would deduct them
-            twice.
+        InvalidInputError: When the request carries an ``AbsenceEvent``: the
+            absent time is not in ``fact``, so it would be deducted twice.
     """
     for i, event in enumerate(request.events):
         if isinstance(event, AbsenceEvent):
             msg = (
-                "the CCNL pays the worker by the hour: the absent hours are "
-                "already excluded from PeriodFacts.ordinary_hours_worked, an "
-                "AbsenceEvent would deduct them a second time"
+                "the CCNL pays the worker for the time worked: the absent "
+                f"hours are already excluded from {fact}, an AbsenceEvent "
+                "would deduct them a second time"
             )
             raise InvalidInputError(
                 msg, field=f"PeriodFacts.events[{i}]", feature="base_salary"

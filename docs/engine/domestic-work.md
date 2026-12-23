@@ -106,6 +106,50 @@ One case is an open limitation, recorded on every tredicesima run:
   Cas.Sa.Colf on the hours the run states, and a competence year states the
   hours of a regular month.
 
+## Leaves of a domestic worker
+
+INPS pays the workers of domestic and family services their indemnities itself
+(D.L. 663/1979 art. 1 c. 6), so the family advances nothing. The file states it
+as `insured_absence.inps_pays_directly`: a maternity leave, the ten days of the
+father and a gender-violence leave deduct their days, post no indemnity, ask
+for no `rmgg` or base pay, and still accrue the ferie, the tredicesima and the
+TFR of days worked (arts. 21 and 25).
+
+| Leave | On the payslip | Accruals |
+|---|---|---|
+| Maternity, ten days of the father, gender violence | The days deducted; INPS pays the worker | In full |
+| Up to four months after the maternity (art. 25 c. 7) | The days deducted | None, TFR included |
+| Work injury | Three days in full, then INAIL | The tredicesima for 10, 45 or 180 days by seniority (arts. 29 and 39 c. 3) |
+
+The parental leave of the law does not reach domestic work (D.Lgs. 151/2001
+art. 62): a `ParentalLeaveEvent` is the unpaid leave of art. 25 c. 7. The engine
+does not check its four months, nor that it follows the maternity at once.
+
+The tredicesima accrues in a maternity leave or an injury "per la parte non
+liquidata dagli enti preposti" (art. 39 c. 3). The part INPS or INAIL pays is
+not known to the run, which pays the whole rateo: an upper bound.
+
+## Notice
+
+Art. 40 sets the days by weekly hours and service. On top of them:
+
+- `NoticeIndemnityEvent.maternity_leave_ended_on` doubles the notice of a
+  dismissal received within 30 days of the end of the leave (c. 2);
+- `Employment.service_lodging` states the independent dwelling of the
+  employer: 30 days up to a year of service, 60 beyond it (c. 3);
+- the role `first_hire_other_region` in `Employment.roles` gives three days of
+  notice on a dismissal within the probation (art. 12 c. 4);
+- a resignation with `naspi_case` `PROTECTED_MATERNITY` owes no notice and has
+  no indemnity: art. 62 does not extend art. 55 to domestic work.
+
+## A shared job
+
+Two workers may share one job (lavoro ripartito, art. 8). Under art. 14 c. 2 the
+pay does not depend on the hours, so state `SharedWeeklyHours(value,
+job_hours)` as `weekly_hours`: each worker takes the share of the hours worked,
+board and lodging included. B super at 15 of the 30 hours is €368.70 a month.
+Elsewhere the full time already scales the pay, and `WeeklyHours` is enough.
+
 ## Usage
 
 Pass `weekly_hours` on `Employment` and the `contributable_hours` of the run

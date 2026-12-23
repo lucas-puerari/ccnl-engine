@@ -25,6 +25,7 @@ from ccnl_engine.apprenticeship.progress.rules import request_half
 from ccnl_engine.compensation.element.indemnity import indemnity_allowances
 from ccnl_engine.compensation.presence.rules import ferie_day_rate
 from ccnl_engine.compensation.rest_extension.ratei.rules import permit_service
+from ccnl_engine.compensation.service_percentage.policies import service_percentage
 from ccnl_engine.decision.models import (
     CalculationDecision,
     CalculationIssue,
@@ -52,6 +53,7 @@ from ccnl_engine.leave.settlement.models import (
 )
 from ccnl_engine.leave.settlement.rounding import rounded_ferie
 from ccnl_engine.leave.settlement.services import settle_leave
+from ccnl_engine.leave.types import LeaveBucket
 from ccnl_engine.pay_item.rounding.policies import money
 from ccnl_engine.run.models import RunKind
 from ccnl_engine.seniority.services import seniority_months_at
@@ -83,7 +85,10 @@ def leave_terms(ctx: RunContext) -> LeaveTerms:
     """
     bands = CCNLOvertimeBands.of(ctx.contract.ccnl, ctx.contract.tctx.competence.year)
     ratio = part_time_ratio(ctx.request)
-    return LeaveTerms(leave_rules(ctx), bands.ruleset, bands.version, ratio)
+    request = ctx.request
+    spec = service_percentage(ctx.contract.ccnl, request.roles, request.level_code)
+    apart = frozenset() if spec is None else frozenset({LeaveBucket.GIORNATE_PERMESSO})
+    return LeaveTerms(leave_rules(ctx), bands.ruleset, bands.version, ratio, apart)
 
 
 def _accrual_facts(ctx: RunContext) -> AccrualFacts:
@@ -96,10 +101,10 @@ def _accrual_facts(ctx: RunContext) -> AccrualFacts:
     """
     request = ctx.request
     absences = [e for e in request.events if isinstance(e, AbsenceEvent)]
-    # An extraordinary leave and a recall to arms accrue no leave.
+    # An extraordinary leave, a recall, an unpaid parental leave accrue no leave.
     suspended = frozenset(
         day for event in absences if event.suspends_accrual for day in event.days
-    ) | unaccrued_days(request.events)
+    ) | unaccrued_days(request.events, ctx.contract.ccnl)
     month, period = request.period_id, request.employment_period
     week = request.full_time_weekly_hours
     known = all(e.suspends_accrual is not None for e in absences)
@@ -181,7 +186,7 @@ def run_leave(ctx: RunContext) -> RunLeave:
     if rules is not None and rules.flexibility is not None:
         account = accrue_weeks(account, rules.flexibility, ctx.request.events, month)
     for event in ctx.request.events:
-        if isinstance(event, LeaveTakenEvent):
+        if isinstance(event, LeaveTakenEvent) and terms.counts(event.bucket):
             account = account.taken(event.bucket, event.event_date.year, event.quantity)
     if not ctx.closes_employment:
         flex = _flexibility_payout(ctx, account, terms, month)

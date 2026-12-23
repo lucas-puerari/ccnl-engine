@@ -178,7 +178,7 @@ def _daily_amount(event: TravelAllowanceEvent, terms: TravelTerms | None) -> Dec
         return special
     if rules.daily_share is not None:
         share = rules.daily_share
-        monthly = terms.monthly(share.base, share.excluded)
+        monthly = terms.monthly(share.base, share.excluded, share.included)
         return _discounted_daily(event, rules, share_amount(event, share, monthly))
     hours = band_hours(event, rules)
     band = rules.band_of(hours)

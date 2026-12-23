@@ -36,6 +36,7 @@ from ccnl_engine import (
 )
 from ccnl_engine.catalog.loaders import load_ccnl
 from ccnl_engine.compensation.element.services import _resolve_chain
+from ccnl_engine.compensation.option_element.rules import with_option_elements
 from ccnl_engine.employment.category.models import WorkerCategory
 from ccnl_engine.employment.fact.services import level_start_issue
 from ccnl_engine.employment.inputs import Apprentice
@@ -59,7 +60,8 @@ def test_the_apprentice_moves_to_level_six_after_24_months(
     month: date, months: int, base: str, pct: str, epa: str, edr: str
 ) -> None:
     """75% and 85% of the 6J minimum, then level 6 at 100% from month 24."""
-    ccnl = load_ccnl("logistica-trasporto-confetra")
+    raw = load_ccnl("logistica-trasporto-confetra")
+    ccnl, _ = with_option_elements(raw, "6J", {}, month)
     chain, scaling = _resolve_chain(
         ccnl,
         ccnl.level_by_code("6J"),

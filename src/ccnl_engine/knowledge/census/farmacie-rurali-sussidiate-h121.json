@@ -829,11 +829,13 @@
         "section": "Art. 69"
       },
       "discriminant": "indemnity_extra_months",
-      "rule": "src/ccnl_engine/knowledge/agreement/farmacie-rurali-sussidiate-h121.json#work_rules.notice",
+      "rule": "ccnl/farmacie-rurali-sussidiate-h121:termination_notice",
       "calculation": "termination_notice",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Collect specific rural-bundle payroll test for termination_notice_indemnity_extra_months and confirm complete clause values."
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/termination/notice/debt/test_rules.py::test_farmacie_rurali_debt_is_without_the_ratei"
+      ],
+      "remediation": "Art. 69; recheck at the next renewal."
     },
     {
       "id": "termination_notice_levels",

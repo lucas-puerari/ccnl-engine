@@ -234,7 +234,7 @@ def ccnl_rules(file: str, data: Mapping[str, object]) -> Iterator[PayableRule]:
     Yields:
         One rule per salary period, allowance, seniority block,
         additional-months period, the accrual rule, the hourly pay and
-        each of its percentages, the absence and
+        each of its percentages, the service percentage, the absence and
         sickness rules, one per first-tier overtime band, one per
         employer fund rate period, the solidarity fund and the assistance
         contribution.
@@ -264,6 +264,7 @@ def ccnl_rules(file: str, data: Mapping[str, object]) -> Iterator[PayableRule]:
         record = raccordo.get("provenance")
         yield _rule(file, "raccordo_element", ("base_salary",), record)
     yield from _hourly_rules(file, params.get("hourly_pay"))
+    yield from _percentage_rules(file, params.get("service_percentage"))
     yield from _work_rules(file, data.get("work_rules"))
     yield from _leave_rules(file, data.get("work_rules"))
     yield from _overtime_rules(file, data.get("work_rules"))
@@ -286,15 +287,35 @@ def _hourly_rules(file: str, hourly: object) -> Iterator[PayableRule]:
     """Yield the hourly pay of a CCNL and its percentages on the hours.
 
     Yields:
-        One ``base_salary`` rule for the clause and one per percentage.
+        One ``base_salary`` rule for the clause, one for the rise of its
+        rates in some sub-sectors and one per percentage.
     """
     if not isinstance(hourly, dict):
         return
     yield _rule(file, "hourly_pay", ("base_salary",), hourly.get("provenance"))
+    rise = hourly.get("subsector_rise")
+    if isinstance(rise, dict):
+        path = "hourly_pay.subsector_rise"
+        yield _rule(file, path, ("base_salary",), rise.get("provenance"))
     percentages = hourly.get("percentages")
     for entry in percentages if isinstance(percentages, list) else []:
         path = f"hourly_pay.percentages[{entry.get('code')}]"
         yield _rule(file, path, ("base_salary",), entry.get("provenance"))
+
+
+def _percentage_rules(file: str, percentage: object) -> Iterator[PayableRule]:
+    """Yield the pay of the staff paid by the service percentage.
+
+    Yields:
+        One ``base_salary`` rule for the clause and one for the fourteenth.
+    """
+    if not isinstance(percentage, dict):
+        return
+    for key, path in (
+        ("provenance", "service_percentage"),
+        ("fourteenth_provenance", "service_percentage.fourteenth_share"),
+    ):
+        yield _rule(file, path, ("base_salary",), percentage.get(key))
 
 
 def _work_rules(file: str, work_rules: object) -> Iterator[PayableRule]:

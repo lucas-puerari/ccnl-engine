@@ -125,6 +125,10 @@ class TravelDailyShare(BaseModel):
         excluded: Codes of the allowances the monthly pay of ``base`` leaves
             out (Logistica art. 79: the EDR of 2021, without effect on any
             institute); empty for none.
+        included: Codes of the allowances the minimo of the CCNL's table
+            comprises beside the base (Lavoro domestico art. 34 c. 2 a: the
+            minimo of the levels D and D super is "comprensiva [...] di [...]
+            indennità di funzione"); only with ``base`` ``"minimum"``.
         mission_quotas: The quotas the hours of the whole mission count, the
             diaria being one quota (Energia art. 42); ``None`` pays each day.
         habitual_rate: Share of every day paid of a worker whose job is
@@ -178,6 +182,7 @@ class TravelDailyShare(BaseModel):
         default=None, gt=Decimal(0), lt=Decimal(24)
     )
     excluded: tuple[str, ...] = ()
+    included: tuple[str, ...] = ()
     mission_quotas: MissionQuotas | None = None
     habitual_rate: Decimal | None = Field(default=None, gt=Decimal(0), le=Decimal(5))
     day_trip_hour_rate: Decimal | None = Field(
@@ -194,6 +199,9 @@ class TravelDailyShare(BaseModel):
     def _partial_pair(self) -> Self:
         if (self.partial_from_hours is None) != (self.partial_rate is None):
             msg = "a partial day of the diaria needs its hours and its rate"
+            raise ValueError(msg)
+        if self.included and self.base != "minimum":
+            msg = "only a share of the minimo names the allowances it includes"
             raise ValueError(msg)
         if (self.day_trip_hour_rate is None) != (self.day_trip_hour_divisor is None):
             msg = "the hourly share of a day trip needs its rate and its divisor"

@@ -68,6 +68,7 @@ from ccnl_engine.employment.period.inputs import (
 )
 from ccnl_engine.employment.rest_day.inputs import Weekday
 from ccnl_engine.employment.rota.inputs import Rota
+from ccnl_engine.employment.sharing.inputs import SharedWeeklyHours
 from ccnl_engine.employment.spell.models import EmploymentSpell
 from ccnl_engine.extra_month.balance.inputs import ImportedRatei
 from ccnl_engine.extra_month.schedule.models import ExtraMonthKind
@@ -189,6 +190,7 @@ __all__ = [
     "SeniorityPromotion",
     "SenioritySource",
     "ServiceLodging",
+    "SharedWeeklyHours",
     "ShortfallDeferralRequest",
     "StateOrigin",
     "StateProducer",

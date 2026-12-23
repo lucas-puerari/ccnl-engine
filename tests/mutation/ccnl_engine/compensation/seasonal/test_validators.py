@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass, field
 from datetime import date
+from decimal import Decimal
 from typing import TYPE_CHECKING, cast
 
 import pytest
@@ -11,8 +12,10 @@ import pytest
 from ccnl_engine import EmployerProfile, Headcount
 from ccnl_engine.catalog.loaders import load_ccnl
 from ccnl_engine.compensation.seasonal.validators import (
+    SEASONAL_RATE_EXCLUDED,
     SEASONAL_UNSTATED,
     seasonal_business_issue,
+    seasonal_rate_excluded_issue,
 )
 from ccnl_engine.decision.models import CalculationStatus
 from ccnl_engine.inputs import (
@@ -59,9 +62,13 @@ def _ctx(
     subsector: str | None = None,
     options: dict[str, str] | None = None,
     ccnl: CCNL = _FIPE,
+    rate: str | None = None,
 ) -> RunContext:
     employer = EmployerProfile(
-        headcount=Headcount(20), subsector=subsector, options=options or {}
+        headcount=Headcount(20),
+        subsector=subsector,
+        options=options or {},
+        seasonal_rate=None if rate is None else Decimal(rate),
     )
     request = _Request(contract, period, employer)
     return cast("RunContext", _Ctx(request, _Contract(ccnl)))
@@ -124,3 +131,40 @@ def test_the_notice_names_what_the_default_leaves_out(
 def test_no_notice_when_nothing_is_left_out(ctx: RunContext) -> None:
     """Nothing lost by the default, or the choice stated."""
     assert seasonal_business_issue(ctx) is None
+
+
+def test_a_rate_the_balneari_are_not_paid_is_said() -> None:
+    """Art. 240 c. 3: the rate stated is left out, and the run says so."""
+    issue = seasonal_rate_excluded_issue(
+        _ctx(subsector="stabilimenti_balneari", rate="0.25")
+    )
+
+    assert issue is not None
+    assert SEASONAL_RATE_EXCLUDED == "seasonal_rate_excluded"
+    assert (issue.code, issue.capability) == (SEASONAL_RATE_EXCLUDED, "base_salary")
+    assert (issue.status, issue.fact) == (
+        CalculationStatus.PROVISIONAL,
+        "seasonal_rate",
+    )
+    assert not issue.blocks
+    assert issue.message == (
+        "the CCNL leaves the seasonal supplement out of the sub-sector "
+        "stabilimenti_balneari: the EmployerProfile.seasonal_rate stated is not "
+        "paid; state a supplement a territorial agreement owes to this "
+        "sub-sector as a second-level element"
+    )
+
+
+@pytest.mark.parametrize(
+    "ctx",
+    [
+        _ctx(subsector="stabilimenti_balneari"),
+        _ctx(subsector="stabilimenti_balneari", rate="0"),
+        _ctx(subsector="alberghi_diurni", rate="0.25"),
+        _ctx(rate="0.25", ccnl=load_ccnl("commercio-confcommercio")),
+    ],
+    ids=["unstated", "zero", "day-hotel", "no-supplement"],
+)
+def test_a_rate_paid_or_not_stated_has_no_notice(ctx: RunContext) -> None:
+    """Nothing is left out."""
+    assert seasonal_rate_excluded_issue(ctx) is None

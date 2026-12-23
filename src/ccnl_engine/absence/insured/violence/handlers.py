@@ -157,7 +157,9 @@ def _handle_gender_violence_leave(
         units + hour_units, deduction + hourly, indemnity, len(shares), own + diaria
     )
     effect.decisions = [
-        _decision(FEATURE, terms, span, pay, modelled=True, advanced=True)
+        _decision(
+            FEATURE, terms, span, pay, modelled=True, advanced=not terms.inps_direct
+        )
     ]
     effect.issues = issues
     effect.limitations = base.limitations

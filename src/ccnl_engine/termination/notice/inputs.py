@@ -49,14 +49,18 @@ class NoticeIndemnityEvent:
             without the notice worked, whether the employer withholds the
             indemnity the worker owes (art. 2118 c.c.) from the final pay;
             ``None`` when not stated.
+        maternity_leave_ended_on: Last day of the compulsory maternity leave
+            of a worker dismissed after it, for a CCNL that lengthens the
+            notice then (Lavoro domestico art. 40 c. 2); ``None`` for none.
 
     Raises:
-        InvalidInputError: When ``received_on`` is not a date or
+        InvalidInputError: When a day is not a date or
             ``withheld_from_worker`` is neither a bool nor ``None``.
     """
 
     received_on: date
     withheld_from_worker: bool | None = None
+    maternity_leave_ended_on: date | None = None
 
     def __post_init__(self) -> None:  # noqa: D105
         require_date(
@@ -66,6 +70,13 @@ class NoticeIndemnityEvent:
             require_bool(
                 self.withheld_from_worker,
                 "NoticeIndemnityEvent.withheld_from_worker",
+                feature=_NOTICE,
+            )
+
+        if self.maternity_leave_ended_on is not None:
+            require_date(
+                self.maternity_leave_ended_on,
+                "NoticeIndemnityEvent.maternity_leave_ended_on",
                 feature=_NOTICE,
             )
 

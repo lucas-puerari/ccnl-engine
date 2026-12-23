@@ -20,6 +20,7 @@ from ccnl_engine.event.handlers import EventEffect, _EventHandlerCtx
 if TYPE_CHECKING:
     from ccnl_engine.leave.inputs import LeaveTakenEvent
     from ccnl_engine.leave.models import LeaveRules
+    from ccnl_engine.leave.types import LeaveBucket
 
 __all__ = ["LEAVE", "LeaveTerms", "_handle_leave_taken"]
 
@@ -41,12 +42,25 @@ class LeaveTerms:
         version: Ruleset version.
         part_time_ratio: Weekly over full-time hours of a part-time worker,
             ``None`` for a full-time one or when either is not stated.
+        by_event: Buckets of days a clause grants for an event, paid as such
+            and without a balance: the leaves of arts. 138-140 of the
+            Pubblici esercizi for the staff paid by the service percentage,
+            whose pay does not hold them (art. 141).
     """
 
     rules: LeaveRules | None
     ruleset: str
     version: str
     part_time_ratio: Decimal | None = None
+    by_event: frozenset[LeaveBucket] = frozenset()
+
+    def counts(self, bucket: LeaveBucket) -> bool:
+        """Return whether the leave taken from ``bucket`` has a balance.
+
+        Returns:
+            ``False`` for a bucket of :attr:`by_event`.
+        """
+        return bucket not in self.by_event
 
 
 def _handle_leave_taken(event: LeaveTakenEvent, ctx: _EventHandlerCtx) -> EventEffect:
@@ -57,7 +71,9 @@ def _handle_leave_taken(event: LeaveTakenEvent, ctx: _EventHandlerCtx) -> EventE
     """
     terms = ctx.leave
     rules = None if terms is None else terms.rules
-    modelled = rules is not None and event.bucket in rules.buckets
+    modelled = (rules is not None and event.bucket in rules.buckets) or (
+        terms is not None and not terms.counts(event.bucket)
+    )
     provenance = None if rules is None else rules.provenance
     decision = CalculationDecision(
         capability=LEAVE,

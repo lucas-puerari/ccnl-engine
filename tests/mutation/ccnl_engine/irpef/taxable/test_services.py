@@ -34,12 +34,14 @@ def _inp(**changes: object) -> Any:  # noqa: ANN401
         "event_irpef_base": _D(0),
         "event_separate_base": _D(0),
         "event_apart_inps_base": _D(0),
+        "event_inps_base": _D(0),
         "monthly_gross": _D(2000),
         "upcoming_gross": _D(12000),
         "upcoming_elements": _D(0),
         "upcoming_substitute": _D(0),
         "additional_month": False,
         "impatriati": None,
+        "rules": SimpleNamespace(inps=SimpleNamespace(base_whole_euro=True)),
     }
     facts.update(changes)
     return SimpleNamespace(**facts)
@@ -54,7 +56,10 @@ def test_the_pdr_beyond_the_cap_left_is_its_excess() -> None:
         fringe=SimpleNamespace(pdr=_D(1000)), earnings=SimpleNamespace(taxable=_D(0))
     )
 
-    split = pdr_split(_inp(event_substitute_base=_D(2500), opening=opening), _RATE)
+    inp = _inp(
+        event_substitute_base=_D(2500), event_inps_base=_D(2500), opening=opening
+    )
+    split = pdr_split(inp, _D("413.55"), _RATE)
 
     assert split == _PdrSplit(
         eligible=_D(2000),
@@ -67,7 +72,8 @@ def test_the_pdr_beyond_the_cap_left_is_its_excess() -> None:
 
 def test_the_pdr_within_the_cap_is_taxed_net_of_its_inps() -> None:
     """AdE circ. 28/E/2016 par. 1.4: 1,000 at 9.757% leaves 902.43 to the rate."""
-    split = pdr_split(_inp(event_substitute_base=_D(1000)), _D("0.09757"))
+    inp = _inp(event_substitute_base=_D(1000), event_inps_base=_D(1000))
+    split = pdr_split(inp, _D("292.71"), _D("0.09757"))
 
     assert split == _PdrSplit(
         eligible=_D("902.43"),
@@ -79,8 +85,9 @@ def test_the_pdr_within_the_cap_is_taxed_net_of_its_inps() -> None:
 
 def test_the_inps_of_the_pdr_is_no_deduction_of_the_ordinary_taxable() -> None:
     """The run: 2,000 gross with 1,000 of PdR and 275.70 INPS keeps 1,816.20."""
-    inp = _inp(event_substitute_base=_D(1000))
-    with_pdr = taxable_income(inp, _D("275.70"), _RATE, pdr_split(inp, _RATE))
+    inp = _inp(event_substitute_base=_D(1000), event_inps_base=_D(1000))
+    inps = _D("275.70")
+    with_pdr = taxable_income(inp, inps, _RATE, pdr_split(inp, inps, _RATE))
     plain = taxable_income(_inp(), _D("183.80"), _RATE, _NO_PDR)
 
     assert with_pdr.period == plain.period == _D("1816.20")
@@ -143,11 +150,126 @@ def test_lett_b_withholds_the_premiums_net_of_the_inps_of_the_run(
 def test_the_inps_of_the_pay_taxed_apart_is_no_ordinary_deduction() -> None:
     """Art. 19 c. 2 TUIR: 1000 taxed apart at 9.49% gives 94.90 back."""
     rate = _D("0.0949")
-    plain = taxable_income(_inp(), _D("189.80"), rate, pdr_split(_inp(), rate))
-    inp = _inp(event_apart_inps_base=_D(1000))
-    apart = taxable_income(inp, _D("284.70"), rate, pdr_split(inp, rate))
+    plain = taxable_income(_inp(), _D("189.80"), rate, _NO_PDR)
+    inp = _inp(event_apart_inps_base=_D(1000), event_inps_base=_D(1000))
+    apart = taxable_income(inp, _D("284.70"), rate, _NO_PDR)
 
     assert (apart.period, apart.apart_inps) == (plain.period, _D("94.90"))
+
+
+def _alone(**changes: object) -> Any:  # noqa: ANN401
+    """Return the facts of a run without ordinary pay.
+
+    Returns:
+        :func:`_inp` with no monthly pay.
+    """
+    return _inp(monthly_gross=_D(0), **changes)
+
+
+def test_the_pay_taxed_apart_alone_takes_the_whole_inps() -> None:
+    """751.88 of notice: the INPS is 9.44% of 752, 70.99, not 70.98 of 751.88."""
+    amount = _D("751.88")
+    inp = _alone(event_inps_base=amount, event_apart_inps_base=amount)
+
+    found = taxable_income(inp, _D("70.99"), _D("0.0944"), _NO_PDR)
+
+    assert (found.period, found.apart_inps) == (_D(0), _D("70.99"))
+
+
+def test_the_pdr_alone_takes_the_whole_inps() -> None:
+    """751.88 of PdR leave 680.89 to the substitute tax and nothing else."""
+    amount = _D("751.88")
+    inp = _alone(event_inps_base=amount, event_substitute_base=amount)
+    inps, rate = _D("70.99"), _D("0.0944")
+
+    split = pdr_split(inp, inps, rate)
+
+    assert (split.inps, split.eligible) == (inps, _D("680.89"))
+    assert taxable_income(inp, inps, rate, split).period == _D(0)
+
+
+def test_the_two_shares_of_the_inps_add_up_to_it() -> None:
+    """94.91 on 500 of notice and 500 of PdR: 47.46 and the 47.45 left."""
+    half, inps, rate = _D(500), _D("94.91"), _D("0.0949")
+    inp = _alone(
+        event_inps_base=_D(1000), event_apart_inps_base=half, event_substitute_base=half
+    )
+
+    split = pdr_split(inp, inps, rate)
+    found = taxable_income(inp, inps, rate, split)
+
+    assert (split.inps, found.apart_inps) == (_D("47.46"), _D("47.45"))
+    assert found.period == _D(0)
+
+
+def test_a_pdr_left_ordinary_has_no_share_of_its_own() -> None:
+    """An employer that withholds no tax: the PdR stays in the ordinary taxable."""
+    half, inps = _D(500), _D("94.91")
+    inp = _alone(
+        event_inps_base=_D(1000), event_apart_inps_base=half, event_substitute_base=half
+    )
+    ordinary = _PdrSplit(eligible=_D(0), excess=half, substitute_tax=_D(0))
+
+    found = taxable_income(inp, inps, _D("0.0949"), ordinary)
+
+    assert found.apart_inps == _D("47.46")
+    assert found.period == _D("452.55")
+
+
+def test_a_pay_above_the_base_of_the_run_is_at_the_rate() -> None:
+    """An absence of 700 leaves a base of 300 under 1,000 of notice: 94.90."""
+    inp = _alone(event_inps_base=_D(300), event_apart_inps_base=_D(1000))
+
+    found = taxable_income(inp, _D("28.47"), _D("0.0949"), _NO_PDR)
+
+    assert found.apart_inps == _D("94.90")
+
+
+def test_a_run_without_pay_shares_nothing() -> None:
+    """No base, no INPS: the taxable is zero."""
+    assert taxable_income(_alone(), _D(0), _RATE, _NO_PDR).period == _D(0)
+
+
+@pytest.mark.parametrize(
+    ("whole_euro", "share"), [(True, "91.70"), (False, "91.68")], ids=["euro", "cent"]
+)
+def test_the_share_is_taken_on_the_base_as_rounded(
+    *, whole_euro: bool, share: str
+) -> None:
+    """1,000 of 2,000.49 with 183.40: over 2,000, or 2,000.49 to the cent."""
+    rules = SimpleNamespace(inps=SimpleNamespace(base_whole_euro=whole_euro))
+    inp = _inp(
+        monthly_gross=_D("1000.49"),
+        event_inps_base=_D(1000),
+        event_apart_inps_base=_D(1000),
+        rules=rules,
+    )
+
+    found = taxable_income(inp, _D("183.40"), _D("0.0917"), _NO_PDR)
+
+    assert found.apart_inps == _D(share)
+
+
+def test_a_base_rounded_to_zero_is_not_divided_by() -> None:
+    """0.40 of base, 0.30 of it apart: three quarters of 0.04."""
+    inp = _inp(
+        monthly_gross=_D("0.10"),
+        event_inps_base=_D("0.30"),
+        event_apart_inps_base=_D("0.30"),
+    )
+
+    assert taxable_income(inp, _D("0.04"), _RATE, _NO_PDR).apart_inps == _D("0.03")
+
+
+def test_a_domestic_worker_owes_nothing_on_a_part_of_the_pay() -> None:
+    """The contributions go by the hour worked: no share on the notice."""
+    inp = _inp(
+        event_apart_inps_base=_D(1000),
+        event_inps_base=_D(1000),
+        rules=SimpleNamespace(inps=None),
+    )
+
+    assert taxable_income(inp, _D(50), _D(0), _NO_PDR).apart_inps == _D(0)
 
 
 def test_the_projection_adds_the_elements_and_leaves_out_the_taxed_increment() -> None:

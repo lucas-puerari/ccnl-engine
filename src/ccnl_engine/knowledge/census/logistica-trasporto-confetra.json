@@ -280,9 +280,9 @@
       "discriminant": "cooperative_optional",
       "rule": "ccnl/logistica-trasporto-confetra:bonus_pdr",
       "calculation": "bonus_pdr",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement bonus_pdr/cooperative_optional per Accordo cooperazione (text 0 p. 120), including eligibility, formula and a collected variant-specific test."
+      "remediation": "Accordo cooperazione of 30 May 2019, point 2 (pp. 119-120): 'è data facoltà di accedere alla seguente modalità', the ROL, ex festività and holidays on a Saturday or a Sunday 'potranno essere sostituite con l'erogazione di un premio di risultato': the clause lets a cooperative that meets the requirements of point 1 choose the swap, and its amount follows from the hours swapped and from results the caller knows, so it owes nothing by itself. A cooperative that chose it states the premio as a BonusEvent of kind productivity_bonus"
     },
     {
       "id": "bonus_pdr_local_results",
@@ -312,7 +312,7 @@
       "calculation": "cash_handling",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Implement cash_handling/cassiere_and_others per Art. 15 (text 0 p. 40), including eligibility, formula and a collected variant-specific test."
+      "remediation": "Art. 15 cc. 1-3 (p. 40): 5% for the cassiere and 4% for the others who normally handle money, on the minimo, the scatti and the other increases; not owed when the firm exempted the worker in writing. Open: art. 61 c. 2 keeps it out of the retribuzione of Sezione prima (12 months, out of the hourly base) while art. 74 counts it in the retribuzione globale of Sezione seconda (13th and 14th): two role allowances by section"
     },
     {
       "id": "disciplinary_deduction_damage_caps_and_fifths",
@@ -338,11 +338,13 @@
         "section": "Art. 38"
       },
       "discriminant": "without_territorial_agreement",
-      "rule": "ccnl/logistica-trasporto-confetra:equalisation_element",
-      "calculation": "equalisation_element",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement equalisation_element/without_territorial_agreement per Art. 38 (text 0 p. 56), including eligibility, formula and a collected variant-specific test."
+      "rule": "src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra.json#levels[*].fixed_allowances[ELEMENTO_PEREQUATIVO]",
+      "calculation": "src/ccnl_engine: equalisation_element",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_logistica_section_elements_text.py::test_no_territorial_agreement_owes_the_equalisation_element[logistica-trasporto-confetra]"
+      ],
+      "remediation": "Open in the text: 'Trascorso tale termine l'importo diventerà definitivo e non riassorbibile' names no day the engine can compute; the caller keeps the option equalisation_element no_agreement while the element is owed"
     },
     {
       "id": "fixed_allowance_artisan_non_bilateral",
@@ -372,11 +374,14 @@
         "section": "Sezione artigiana art. 2"
       },
       "discriminant": "artisan_sanarti_failure",
-      "rule": "ccnl/logistica-trasporto-confetra:fixed_allowance",
-      "calculation": "fixed_allowance",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "The fund, its shares and its element are in parameters.health_funds and tested. Open: the engine counts a fixed term from 1 January to 31 December as shorter than 12 months (fund/contractual/policies.py ends_within reads the end as a day not worked), while art. 2 (p. 107) covers a contract 'di durata almeno pari a 12 mesi'. The element of 25 euros follows the same coverage"
+      "rule": "src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra.json#parameters.health_funds[sanarti]",
+      "calculation": "src/ccnl_engine: fixed_allowance",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/fund/test_logistica_artisan_funds_text.py::test_a_fixed_term_of_the_whole_year_is_in_sanarti",
+        "tests/knowledge/ccnl_engine/fund/test_logistica_artisan_funds_text.py::test_the_elements_of_a_part_timer_follow_the_hours"
+      ],
+      "remediation": "Recheck the interconfederal agreement on SAN.ARTI. at the next renewal of the section"
     },
     {
       "id": "fixed_allowance_changed_schedule_week",
@@ -423,7 +428,8 @@
       "calculation": "src/ccnl_engine: fixed_allowance",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_logistica_pay_tables_text.py::test_the_edr_of_2011[logistica-trasporto-confetra]"
+        "tests/knowledge/ccnl_engine/compensation/test_logistica_pay_tables_text.py::test_the_edr_of_2011[logistica-trasporto-confetra]",
+        "tests/knowledge/ccnl_engine/compensation/test_logistica_section_elements_text.py::test_the_edr_2011_follows_the_section[logistica-trasporto-confetra]"
       ],
       "remediation": "Recheck the pay tables (pp. 80-85) at the next renewal"
     },
@@ -551,11 +557,13 @@
         "section": "Sezione artigiana art. 2"
       },
       "discriminant": "artisan_sanarti",
-      "rule": "ccnl/logistica-trasporto-confetra:healthcare_fund",
-      "calculation": "healthcare_fund",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "The fund, its shares and its element are in parameters.health_funds and tested. Open: the engine counts a fixed term from 1 January to 31 December as shorter than 12 months (fund/contractual/policies.py ends_within reads the end as a day not worked), while art. 2 (p. 107) covers a contract 'di durata almeno pari a 12 mesi'. Correct the boundary for every CCNL with minimum_fixed_term_months, then add the scenario of the exact year"
+      "rule": "src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra.json#parameters.health_funds[sanarti]",
+      "calculation": "src/ccnl_engine: healthcare_fund",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/fund/test_logistica_artisan_funds_text.py::test_a_fixed_term_of_the_whole_year_is_in_sanarti"
+      ],
+      "remediation": "Recheck the interconfederal agreement on SAN.ARTI. at the next renewal of the section"
     },
     {
       "id": "healthcare_fund_sanilog",
@@ -605,7 +613,7 @@
       "calculation": "meal_allowance",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Implement meal_allowance/warehouse_six_cents per Art. 75 (text 0 p. 94), including eligibility, formula and a collected variant-specific test."
+      "remediation": "Art. 75 (p. 94), Sezione seconda: 0.06 for each day worked without a canteen. Open: c. 4 counts it in the 13th, the 14th, the ferie, the holidays, the notice indemnity and the TFR, which a daily presence allowance does not reach, and no input states whether the workplace has a canteen"
     },
     {
       "id": "night_work_guard_shift_and_other",
@@ -673,7 +681,7 @@
       "calculation": "on_call",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Implement on_call/warehouse_monthly_and_callout per Art. 76 (text 0 p. 95), including eligibility, formula and a collected variant-specific test."
+      "remediation": "Art. 76 (p. 95), Sezione seconda: 25.82 a month for twelve months to the staff on call, and the minimum pay of a call: c. 5 half a day of retribuzione di fatto under 4 hours at night or on a holiday, the whole day beyond, to an impiegato; c. 7 two hours to an operaio called on a working day without work. Open: no event states a call"
     },
     {
       "id": "overtime_cooperative_quarter",
@@ -1105,11 +1113,13 @@
         "section": "Art. 17 norma transitoria"
       },
       "discriminant": "pre_2000_eight_biennia",
-      "rule": "ccnl/logistica-trasporto-confetra:seniority",
-      "calculation": "seniority",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement seniority/pre_2000_eight_biennia per Art. 17 norma transitoria (text 0 p. 41), including eligibility, formula and a collected variant-specific test."
+      "rule": "src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra.json#parameters.seniority_increments.in_service_cohort",
+      "calculation": "src/ccnl_engine: seniority",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_logistica_section_elements_text.py::test_the_staff_hired_before_june_2000_has_eight_increments[logistica-trasporto-confetra]"
+      ],
+      "remediation": "Recheck the norme transitorie of art. 17 (p. 41) at the next renewal"
     },
     {
       "id": "sickness_cooperative_events",

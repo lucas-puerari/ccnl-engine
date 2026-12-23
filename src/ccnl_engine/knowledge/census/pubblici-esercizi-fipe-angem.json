@@ -137,9 +137,11 @@
       "discriminant": "maitre_percentage",
       "rule": "ccnl/pubblici-esercizi-fipe-angem:base_salary",
       "calculation": "base_salary",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement rule and input facts for base_salary/maitre_percentage; collect a specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_fipe_service_percentage_text.py::test_the_maitre_has_the_fixed_integration_on_top"
+      ],
+      "remediation": "Art. 175 (PDF pp. 123-124): the fixed monthly integration is only territorial, stated as an IndividualElement on top of the percentage received; that a maitre has 5-20% more than each waiter (c. 2) is not checked, the engine sees one worker"
     },
     {
       "id": "base_salary_night_venues_service",
@@ -152,9 +154,13 @@
       "discriminant": "night_venues_service",
       "rule": "ccnl/pubblici-esercizi-fipe-angem:base_salary",
       "calculation": "base_salary",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement base_salary/night_venues_service per Articolo 270, including eligibility and amount; collect a variant-specific pytest node."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_fipe_service_percentage_text.py::test_the_hours_pay_the_supplement_alone[night-venue-overtime]",
+        "tests/knowledge/ccnl_engine/compensation/test_fipe_service_percentage_text.py::test_the_hours_pay_the_supplement_alone[night-venue]",
+        "tests/knowledge/ccnl_engine/compensation/test_fipe_service_percentage_text.py::test_the_percentage_received_is_the_pay_of_the_month[night-venue]"
+      ],
+      "remediation": "The caller states the amount received (PeriodFacts.service_percentage_pay), which is the pay owed: the engine does not check it against the 16% and 18% of the article, because the points of each worker are left to the territorial agreements (art. 167 c. 1) and the net bills are not a fact of the run. The limits are in the note of parameters.service_percentage. The role percentualista_locale_notturno leaves out the 25% of art. 124, held in the percentage (c. 2); the 60% of the night overtime stays owed"
     },
     {
       "id": "base_salary_percentualist_fixed_pay_option",
@@ -185,9 +191,22 @@
       "discriminant": "percentualist_indirect_pay",
       "rule": "ccnl/pubblici-esercizi-fipe-angem:base_salary",
       "calculation": "base_salary",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement base_salary/percentualist_indirect_pay per Articolo 179, including eligibility and amount; collect a variant-specific pytest node."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_fipe_service_percentage_text.py::test_the_days_not_worked_are_paid_on_the_table[ferie]",
+        "tests/knowledge/ccnl_engine/compensation/test_fipe_service_percentage_text.py::test_the_days_not_worked_are_paid_on_the_table[holiday]",
+        "tests/knowledge/ccnl_engine/compensation/test_fipe_service_percentage_text.py::test_the_days_not_worked_are_paid_on_the_table[permits]",
+        "tests/knowledge/ccnl_engine/compensation/test_fipe_service_percentage_text.py::test_the_end_pays_the_ratei_and_the_notice_on_the_table",
+        "tests/knowledge/ccnl_engine/compensation/test_fipe_service_percentage_text.py::test_the_extra_months_are_on_the_table[fourteenth]",
+        "tests/knowledge/ccnl_engine/compensation/test_fipe_service_percentage_text.py::test_the_extra_months_are_on_the_table[thirteenth]",
+        "tests/knowledge/ccnl_engine/compensation/test_fipe_service_percentage_text.py::test_the_hours_pay_the_supplement_alone[holiday]",
+        "tests/knowledge/ccnl_engine/compensation/test_fipe_service_percentage_text.py::test_the_hours_pay_the_supplement_alone[night-overtime]",
+        "tests/knowledge/ccnl_engine/compensation/test_fipe_service_percentage_text.py::test_the_hours_pay_the_supplement_alone[night]",
+        "tests/knowledge/ccnl_engine/compensation/test_fipe_service_percentage_text.py::test_the_hours_pay_the_supplement_alone[overtime]",
+        "tests/knowledge/ccnl_engine/compensation/test_fipe_service_percentage_text.py::test_the_seasonal_supplement_is_measured_on_the_table",
+        "tests/knowledge/ccnl_engine/compensation/test_fipe_service_percentage_text.py::test_the_sickness_is_integrated_on_the_table_without_a_deduction"
+      ],
+      "remediation": "Art. 179 (PDF p. 125). The notice indemnity is on the table pay (c. 3) with a notice, since the run does not hold the three-year average of art. 2121 c.c. that c. 2 asks for; the TFR accrues on the pay of each month, percentage included"
     },
     {
       "id": "base_salary_quadri_allowance",
@@ -217,9 +236,11 @@
       "discriminant": "service_banquets",
       "rule": "ccnl/pubblici-esercizi-fipe-angem:base_salary",
       "calculation": "base_salary",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement base_salary/service_banquets per Articolo 170, including eligibility and amount; collect a variant-specific pytest node."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_fipe_service_percentage_text.py::test_the_percentage_received_is_the_pay_of_the_month[banquets]"
+      ],
+      "remediation": "The caller states the amount received (PeriodFacts.service_percentage_pay), which is the pay owed: the engine does not check it against the 12% of the article, because the points of each worker are left to the territorial agreements (art. 167 c. 1) and the net bills are not a fact of the run. The limits are in the note of parameters.service_percentage. The part a territorial agreement gives to the internal staff (c. 2) is stated in the amount of each"
     },
     {
       "id": "base_salary_service_bar",
@@ -232,9 +253,11 @@
       "discriminant": "service_bar",
       "rule": "ccnl/pubblici-esercizi-fipe-angem:base_salary",
       "calculation": "base_salary",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement base_salary/service_bar per Articolo 169, including eligibility and amount; collect a variant-specific pytest node."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_fipe_service_percentage_text.py::test_the_percentage_received_is_the_pay_of_the_month[bar]"
+      ],
+      "remediation": "The caller states the amount received (PeriodFacts.service_percentage_pay), which is the pay owed: the engine does not check it against the 10-22% of the article, because the points of each worker are left to the territorial agreements (art. 167 c. 1) and the net bills are not a fact of the run. The limits are in the note of parameters.service_percentage"
     },
     {
       "id": "base_salary_service_family",
@@ -247,9 +270,11 @@
       "discriminant": "service_family",
       "rule": "ccnl/pubblici-esercizi-fipe-angem:base_salary",
       "calculation": "base_salary",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement base_salary/service_family per Articolo 173, including eligibility and amount; collect a variant-specific pytest node."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_fipe_service_percentage_text.py::test_the_percentage_received_is_the_pay_of_the_month[restaurant]"
+      ],
+      "remediation": "Art. 173 (PDF p. 123) gives the relatives of the employer who serve at the tables the percentage 'nella misura dovuta al percentualista dipendente': no pay of their own, the same role and amount received as an employee. The caller states the amount received (PeriodFacts.service_percentage_pay), which is the pay owed: the engine does not check it against the limits of the article, because the points of each worker are left to the territorial agreements (art. 167 c. 1) and the net bills are not a fact of the run. The limits are in the note of parameters.service_percentage"
     },
     {
       "id": "base_salary_service_local_agreements",
@@ -262,9 +287,11 @@
       "discriminant": "service_local_agreements",
       "rule": "ccnl/pubblici-esercizi-fipe-angem:base_salary",
       "calculation": "base_salary",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement base_salary/service_local_agreements per Articolo 174, including eligibility and amount; collect a variant-specific pytest node."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_fipe_service_percentage_text.py::test_the_percentage_received_is_the_pay_of_the_month[restaurant]"
+      ],
+      "remediation": "Art. 174 (PDF p. 123) freezes the measures of the provincial agreements in force on 31 October 1973: a worker paid by one of them states the amount received like any other. The frozen measures are not collected: no calculation would read them"
     },
     {
       "id": "base_salary_service_percentage",
@@ -277,9 +304,12 @@
       "discriminant": "service_percentage",
       "rule": "ccnl/pubblici-esercizi-fipe-angem:base_salary",
       "calculation": "base_salary",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement rule and input facts for base_salary/service_percentage; collect a specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_fipe_service_percentage_text.py::test_the_percentage_received_is_the_pay_of_the_month[restaurant]",
+        "tests/knowledge/ccnl_engine/compensation/test_fipe_service_percentage_text.py::test_the_scatti_are_paid_on_top_of_the_percentage"
+      ],
+      "remediation": "The caller states the amount received (PeriodFacts.service_percentage_pay), which is the pay owed: the engine does not check it against the limits of the article, because the points of each worker are left to the territorial agreements (art. 167 c. 1) and the net bills are not a fact of the run. The limits are in the note of parameters.service_percentage. A worker of role percentualista without the amount has a missing_fact blocker; a month below the table pay a notice, no article from 166 to 179 setting a guaranteed minimum"
     },
     {
       "id": "base_salary_service_restaurant",
@@ -292,9 +322,11 @@
       "discriminant": "service_restaurant",
       "rule": "ccnl/pubblici-esercizi-fipe-angem:base_salary",
       "calculation": "base_salary",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement base_salary/service_restaurant per Articolo 168, including eligibility and amount; collect a variant-specific pytest node."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_fipe_service_percentage_text.py::test_the_percentage_received_is_the_pay_of_the_month[restaurant]"
+      ],
+      "remediation": "The caller states the amount received (PeriodFacts.service_percentage_pay), which is the pay owed: the engine does not check it against the 10-15% (12% and 17% in the bottiglierie and birrerie) of the article, because the points of each worker are left to the territorial agreements (art. 167 c. 1) and the net bills are not a fact of the run. The limits are in the note of parameters.service_percentage"
     },
     {
       "id": "base_salary_small_firms",
@@ -581,9 +613,9 @@
       "discriminant": "alberghi_diurni_caution_withholding",
       "rule": "ccnl/pubblici-esercizi-fipe-angem:fixed_term",
       "calculation": "fixed_term",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Art. 256 cc. 2-3 (PDF p. 173) lets the employer withhold, against an unjustified early resignation, an amount whose measure 'sarà determinata dai contratti integrativi territoriali', repaid at the term: the amount is only territorial, the CCNL sets none, not even a ceiling. Collect the applicable territorial agreement, or a maintainer decision on an optional input for the amount, with art. 97 cc. 2-3"
+      "remediation": "Art. 256 cc. 2-3 (PDF p. 173) allows the employer ('la facoltà') a withholding against an unjustified early resignation, repaid at the term, whose measure 'sarà determinata dai contratti integrativi territoriali': an amount set by territorial agreements, none in the national text, which owes nothing by itself"
     },
     {
       "id": "fixed_term_alberghi_diurni_early_closure",
@@ -598,7 +630,7 @@
       "calculation": "fixed_term",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Art. 255 c. 1 (PDF p. 173) repeats art. 96 c. 1 for the sub-sector: work_rules.notice.fixed_term_end already prices it. Waits for the maintainer decision on arts. 96-97 (scope of the 100% and tax regime of the indemnity); then collect a test with the sub-sector"
+      "remediation": "Art. 255 c. 1 (PDF p. 173) owes half of the pay left without naming a seasonal business: paid by work_rules.notice.fixed_term_end.closure_subsectors. Only the INPS base of the indemnity is open (art. 12 c. 4 lett. b) L. 153/1969 against INPS circ. 263/1997 letter C; contributions are charged now): it waits for the maintainer decision, then link tests/knowledge/ccnl_engine/termination/test_fipe_special_parts_end_text.py::test_an_early_closure_owes_half_of_the_pay_left"
     },
     {
       "id": "fixed_term_alberghi_diurni_early_termination",
@@ -613,7 +645,7 @@
       "calculation": "fixed_term",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Art. 256 c. 1 (PDF p. 173) repeats art. 97 c. 1 for the sub-sector: work_rules.notice.fixed_term_end already prices it. Waits for the maintainer decision on arts. 96-97 (scope of the 100% and tax regime of the indemnity); then collect a test with the sub-sector"
+      "remediation": "Art. 256 c. 1 (PDF p. 173) owes the whole pay left on any fixed term, its heading naming no seasonal business: paid by work_rules.notice.fixed_term_end. Only the INPS base of the indemnity is open (art. 12 c. 4 lett. b) L. 153/1969 against INPS circ. 263/1997 letter C; contributions are charged now): it waits for the maintainer decision, then link tests/knowledge/ccnl_engine/termination/test_fipe_special_parts_end_text.py::test_an_unjustified_early_end_owes_the_pay_left"
     },
     {
       "id": "fixed_term_balneari_caution_withholding",
@@ -626,9 +658,9 @@
       "discriminant": "balneari_caution_withholding",
       "rule": "ccnl/pubblici-esercizi-fipe-angem:fixed_term",
       "calculation": "fixed_term",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Art. 242 cc. 2-3 (PDF p. 166) lets the employer withhold, against an unjustified early resignation, an amount whose measure 'sarà determinata dagli Accordi Integrativi Provinciali', repaid at the term: the amount is only territorial, the CCNL sets none, not even a ceiling. Collect the applicable territorial agreement, or a maintainer decision on an optional input for the amount, with art. 97 cc. 2-3"
+      "remediation": "Art. 242 cc. 2-3 (PDF p. 166) allows the employer ('la facoltà') a withholding against an unjustified early resignation, repaid at the term, whose measure 'sarà determinata dagli Accordi Integrativi Provinciali': an amount set by territorial agreements, none in the national text, which owes nothing by itself"
     },
     {
       "id": "fixed_term_balneari_early_closure",
@@ -643,7 +675,7 @@
       "calculation": "fixed_term",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Art. 241 c. 1 (PDF p. 165-166) repeats art. 96 c. 1 for the sub-sector: work_rules.notice.fixed_term_end already prices it. Waits for the maintainer decision on arts. 96-97 (scope of the 100% and tax regime of the indemnity); then collect a test with the sub-sector"
+      "remediation": "Art. 241 c. 1 (PDF p. 165-166) owes half of the pay left without naming a seasonal business: paid by work_rules.notice.fixed_term_end.closure_subsectors. Only the INPS base of the indemnity is open (art. 12 c. 4 lett. b) L. 153/1969 against INPS circ. 263/1997 letter C; contributions are charged now): it waits for the maintainer decision, then link tests/knowledge/ccnl_engine/termination/test_fipe_special_parts_end_text.py::test_an_early_closure_owes_half_of_the_pay_left"
     },
     {
       "id": "fixed_term_balneari_early_termination",
@@ -658,7 +690,7 @@
       "calculation": "fixed_term",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Art. 242 c. 1 (PDF p. 166) repeats art. 97 c. 1 for the sub-sector: work_rules.notice.fixed_term_end already prices it. Waits for the maintainer decision on arts. 96-97 (scope of the 100% and tax regime of the indemnity); then collect a test with the sub-sector"
+      "remediation": "Art. 242 c. 1 (PDF p. 166) owes the whole pay left on any fixed term, its heading naming no seasonal business: paid by work_rules.notice.fixed_term_end. Only the INPS base of the indemnity is open (art. 12 c. 4 lett. b) L. 153/1969 against INPS circ. 263/1997 letter C; contributions are charged now): it waits for the maintainer decision, then link tests/knowledge/ccnl_engine/termination/test_fipe_special_parts_end_text.py::test_an_unjustified_early_end_owes_the_pay_left"
     },
     {
       "id": "fixed_term_seasonal",
@@ -697,9 +729,9 @@
       "discriminant": "seasonal_caution_withholding",
       "rule": "ccnl/pubblici-esercizi-fipe-angem:fixed_term",
       "calculation": "fixed_term",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Art. 97 cc. 2-3 (PDF p. 88) lets the employer withhold, against an unjustified early resignation, an amount 'determinata dai contratti integrativi territoriali' up to 50% of the art. 95 supplement, repaid at the term: the measure is territorial, no national amount exists. Collect the applicable provincial agreement and model the withholding and its repayment on the seasonal supplement."
+      "remediation": "Art. 97 cc. 2-3 (PDF p. 88) allows the employer ('la facoltà') a withholding against an unjustified early resignation, repaid at the term, whose measure for the Pubblici Esercizi 'non potrà superare il 50 per cento della maggiorazione di cui all'articolo95' and 'sarà determinata dai contratti integrativi territoriali': an amount set by territorial agreements, none in the national text, which owes nothing by itself"
     },
     {
       "id": "fixed_term_seasonal_early_closure",
@@ -1074,9 +1106,11 @@
       "discriminant": "percentualist_paid_permits",
       "rule": "ccnl/pubblici-esercizi-fipe-angem:leave",
       "calculation": "leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement leave/percentualist_paid_permits per Articolo 141, including eligibility and amount; collect a variant-specific pytest node."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_fipe_service_percentage_text.py::test_the_days_not_worked_are_paid_on_the_table[leaves-138-140]"
+      ],
+      "remediation": "Art. 141 (PDF p. 108): the working days of the leaves of arts. 138-140 are stated as a LeaveTakenEvent of the bucket giornate_permesso, paid a 26th of the table pay each and without a balance"
     },
     {
       "id": "leave_renewal_fractional_months",
@@ -1613,6 +1647,23 @@
       "remediation": "Recheck the linked test against Articolo 182 when the text changes"
     },
     {
+      "id": "seniority_increments_station_cafe_recognised_service",
+      "institute": "seniority_increments",
+      "variant": "station_cafe_recognised_service",
+      "source": {
+        "document_id": "fipe-ccnl-2018-02-08",
+        "section": "Articolo 238"
+      },
+      "discriminant": "station_cafe_recognised_service",
+      "rule": "ccnl/pubblici-esercizi-fipe-angem:seniority_increments",
+      "calculation": "seniority_increments",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_fipe_station_cafe_service_text.py::test_the_service_with_the_former_concessionaire_counts"
+      ],
+      "remediation": "Art. 238 (PDF p. 161): 'il riconoscimento, a tutti gli effetti, al personale dipendente, dell'anzianità di servizio prestato in via continuativa nello stesso caffè ristoratore' of the FS stations, or with the same concessionaire in another. The caller states the first day of that service in SeniorityFact.since, apart from the hire; recheck at the next renewal"
+    },
+    {
       "id": "sickness_alberghi_diurni",
       "institute": "sickness",
       "variant": "alberghi_diurni",
@@ -1712,9 +1763,13 @@
       "discriminant": "balneari_extra_20_percent",
       "rule": "ccnl/pubblici-esercizi-fipe-angem:temporary_work",
       "calculation": "temporary_work",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Art. 164 c. 4 (PDF p. 120): 'Il personale extra assunto negli stabilimenti balneari per prestazioni temporanee, per rinforzi o sostituzioni, ha diritto alla retribuzione maggiorata del 20 per cento'. The extra rates of c. 3 are in parameters.hourly_pay.rates; open: whether the 20% raises that rate or the ordinary pay of the level, and a rate raised by the sub-sector (EmployerProfile.subsector stabilimenti_balneari). Until then the caller states the 20% as PeriodFacts.hourly_pay_elements. Close it with the other rows of the balneari and collect a test"
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_fipe_extras_text.py::test_the_extra_staff_of_the_balneari_is_paid_a_fifth_more[elements]",
+        "tests/knowledge/ccnl_engine/compensation/test_fipe_extras_text.py::test_the_extra_staff_of_the_balneari_is_paid_a_fifth_more[level-4]",
+        "tests/knowledge/ccnl_engine/compensation/test_fipe_extras_text.py::test_the_extra_staff_of_the_balneari_is_paid_a_fifth_more[low-category]"
+      ],
+      "remediation": "Recheck parameters.hourly_pay.subsector_rise against art. 164 c. 4 (PDF p. 120) at the next renewal. The clause does not name the pay it raises: the rate of c. 3 with the hourly elements the caller states. The 20% is not to be stated again in PeriodFacts.hourly_pay_elements"
     },
     {
       "id": "temporary_work_extra_hourly_rate",
@@ -1824,21 +1879,6 @@
       "remediation": "Recheck the linked test against Articolo 209 when the text changes"
     },
     {
-      "id": "termination_pay_contract_catering_change",
-      "institute": "termination_pay",
-      "variant": "contract_catering_change",
-      "source": {
-        "document_id": "fipe-ccnl-2018-02-08",
-        "section": "Articolo 238"
-      },
-      "discriminant": "contract_catering_change",
-      "rule": "ccnl/pubblici-esercizi-fipe-angem:termination_pay",
-      "calculation": "termination_pay",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Mislabelled: art. 238 (PDF p. 161) is not a catering change of contractor but the caffè ristoratori of the FS stations: 'il riconoscimento, a tutti gli effetti, al personale dipendente, dell'anzianità di servizio prestato in via continuativa nello stesso caffè ristoratore' and 'i trattamenti di fine rapporto del personale suddetto dovranno essere accantonati, mediante polizza di capitalizzazione da stipularsi nei modi e nei termini stabiliti dal Regolamento sottoscritto dalle Organizzazioni stipulanti in data 21 novembre 1972'. The seniority is stated by SeniorityFact (recognised_from); the TFR vehicle and any yield of the policy follow the regulation of 21 November 1972, which is not in the national text: acquire it, then model the station-cafe TFR funding and collect a test"
-    },
-    {
       "id": "termination_pay_seniority_exclusion_2018_2021",
       "institute": "termination_pay",
       "variant": "seniority_exclusion_2018_2021",
@@ -1852,6 +1892,21 @@
       "state": "not_applicable",
       "scenarios": [],
       "remediation": "Owed only for periods before the window (2026-2027) (text 0, p. 149: \"dalla data cel 1° gennaio 2018 - fino al 31 ottobre 2021 (6) Per quant'altro non espressamente previsto in materia di trattamento di fine rapporto si applicano \"): TFR exclusion only accrual 1 January 2018–31 October 2021. Pointer: termination_pay_seniority_exclusion_2018_2021 / Articolo 217"
+    },
+    {
+      "id": "termination_pay_station_cafe_tfr_policy",
+      "institute": "termination_pay",
+      "variant": "station_cafe_tfr_policy",
+      "source": {
+        "document_id": "fipe-ccnl-2018-02-08",
+        "section": "Articolo 238"
+      },
+      "discriminant": "station_cafe_tfr_policy",
+      "rule": "ccnl/pubblici-esercizi-fipe-angem:termination_pay",
+      "calculation": "termination_pay",
+      "state": "not_applicable",
+      "scenarios": [],
+      "remediation": "Art. 238 (PDF p. 161): the TFR of the staff of the caffè ristoratori of the FS stations 'dovranno essere accantonati, mediante polizza di capitalizzazione da stipularsi nei modi e nei termini stabiliti dal Regolamento sottoscritto dalle Organizzazioni stipulanti in data 21 novembre 1972'. It says how the employer funds the TFR and sets no amount of its own: the TFR due stays the one of art. 217 (termination_pay_tfr). The regulation is not in the CCNL text and was not read"
     },
     {
       "id": "termination_pay_tfr",

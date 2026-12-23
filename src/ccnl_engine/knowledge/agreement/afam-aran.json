@@ -6078,7 +6078,7 @@
     "effective_until": null,
     "source": "https://www.aranagenzia.it/wp-content/uploads/2026/07/2026_07_01_CCNL_C_IR_2025-2027.pdf",
     "verification_status": "unverified",
-    "source_hash": "54119dc57f491e8942534510212717dfe2f98e6a9ab3605dcd1042973bdbd400",
+    "source_hash": "793c436a62ae1fff1a3dcd83045cc54f9084cc9bc18a9989bc92e639810ebdbe",
     "published_at": "2026-09-07",
     "source_type": "official_primary"
   },
@@ -6523,6 +6523,28 @@
         ],
         "findings": [
           "The provenance said that the ratei of the extra months are set only where the text states them, while the run always pays them. The clause is not reproduced with a clause on the pay of the indemnity: the rateo rests on the civil code. The amount does not change."
+        ]
+      },
+      {
+        "id": "2026-12-23-gpt-afam-aran-notice-pay",
+        "date": "2026-12-23",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "scope": "Blind reading by a separate model of the text named in the sources alone: on which pay the notice not given is owed by the employer and by the worker, and whether the indemnity is in the TFR. The model was asked what the clauses say and leave open, without the reading of this file; its quotes were then looked up in the text.",
+        "independence": "separate_model",
+        "checked": [
+          "work_rules.notice.tfr_base",
+          "work_rules.notice.provenance"
+        ],
+        "outcome": "flagged",
+        "sources": [
+          {
+            "url": "https://www.aranagenzia.it/wp-content/uploads/2024/09/Afam_Raccolta-sistematica_Gennaio_2017.pdf",
+            "sha256": "2be9f6c0127f627e8f27b3668955df1e5c7bcab618243980163efda1f30a1d8b"
+          }
+        ],
+        "findings": [
+          "Not verifiable: the only text at hand, the ARAN collection of 2017, gives the terms (art. 16) and names the indemnity (art. 11 c. 4) but no pay for it, no debt of the worker and no TFR rule."
         ]
       }
     ]

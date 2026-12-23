@@ -6,7 +6,41 @@ from dataclasses import dataclass
 from decimal import Decimal
 
 from ccnl_engine.compensation.element.types import MonthlyPayChain
+from ccnl_engine.decision.models import CalculationIssue, CalculationStatus
 from ccnl_engine.pay_item.rounding.policies import money
+
+__all__ = ["HOURS_UNKNOWN", "PAID_BY_THE_HOUR", "HourlyBasis"]
+
+#: Reason of a ``base_salary`` decision paid on the ordinary hours worked.
+PAID_BY_THE_HOUR = "pay_chain_paid_by_the_hour"
+#: Reason of a ``base_salary`` decision paid by the hour without the hours.
+HOURS_UNKNOWN = "hourly_pay_hours_unknown"
+_HOURS_ISSUE = CalculationIssue(
+    code=HOURS_UNKNOWN,
+    capability="base_salary",
+    message=(
+        "the CCNL pays the worker by the ordinary hour worked, which the run "
+        "does not state: the pay of the month is undetermined, the amounts "
+        "shown leave it out; state PeriodFacts.ordinary_hours_worked, with the "
+        "hours of each service (ContributableHours.services) where the CCNL "
+        "pays a minimum per service"
+    ),
+    status=CalculationStatus.INCOMPLETE,
+    fact="ordinary_hours_worked",
+)
+_ELEMENTS_NOTICE = CalculationIssue(
+    code="hourly_rate_elements_unknown",
+    capability="base_salary",
+    message=(
+        "the worker is paid by the national hourly rate of the CCNL, which "
+        "applies where no territorial agreement or better condition sets "
+        "another; the run pays the national rate: state the hourly amount "
+        "they add as PeriodFacts.hourly_pay_elements, zero for none"
+    ),
+    status=CalculationStatus.PROVISIONAL,
+    fact="hourly_pay_elements",
+    blocks=False,
+)
 
 
 @dataclass(frozen=True)
@@ -34,6 +68,51 @@ class HourlyBasis:
     holiday_hours: Decimal | None = None
     rate: Decimal | None = None
     elements_unknown: bool = False
+
+    @property
+    def by_hours(self) -> bool:
+        """Whether the pay follows the hours worked."""
+        return True
+
+    @property
+    def nothing_due(self) -> bool:
+        """Whether the caller states a month without any pay due."""
+        return False
+
+    @property
+    def missing(self) -> bool:
+        """Whether the hours are not stated."""
+        return self.hours is None
+
+    @property
+    def reason(self) -> str:
+        """Reason of the ``base_salary`` decision."""
+        return HOURS_UNKNOWN if self.missing else PAID_BY_THE_HOUR
+
+    def inputs(self) -> dict[str, Decimal | str]:
+        """Return the decision inputs of the run.
+
+        Returns:
+            The hours worked, the divisor and the paid holiday hours.
+        """
+        inputs: dict[str, Decimal | str] = {
+            "ordinary_hours_worked": "none" if self.hours is None else self.hours,
+            "hourly_divisor": self.divisor,
+        }
+        if self.holiday_hours is not None:
+            inputs["paid_holiday_hours"] = self.holiday_hours
+        return inputs
+
+    def issue(self) -> CalculationIssue | None:
+        """Return the issue of the hours or of the elements not stated.
+
+        Returns:
+            An incomplete missing-fact issue without the hours, a notice
+            without the elements of a selected rate, ``None`` otherwise.
+        """
+        if self.missing:
+            return _HOURS_ISSUE
+        return _ELEMENTS_NOTICE if self.elements_unknown else None
 
     def apply(self, chain: MonthlyPayChain) -> MonthlyPayChain:
         """Return the chain paid on the hours worked.
