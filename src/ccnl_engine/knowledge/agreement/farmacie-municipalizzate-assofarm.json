@@ -470,6 +470,29 @@
         "findings": [
           "The clause names the holidays 'stabiliti dalla legge': 4 October is one from 2026 and its Sunday was missing."
         ]
+      },
+      {
+        "id": "2026-12-23-ai-overtime-rates",
+        "date": "2026-12-23",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Overtime: art. 22 of the CCNL 2022-2024, PDF p. 21, and of the renewal of 15 September 2026, p. 15 (page images); art. 13, p. 17, and art. 2 of the renewal (OCR).",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.time_supplements.overtime_bands"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.assofarm.it/wp-content/uploads/2024/12/CCNL2022.2024.signedcorrect.pdf",
+            "sha256": "31dbf30a09f942830176634dff56320a55b830e07cee11f5629595192d852365"
+          }
+        ],
+        "findings": [
+          "Overtime on a holiday at night was 50%, which is not in the text: 40%.",
+          "Overtime on a holiday stayed at 30%: 40% from 15 September 2026.",
+          "20% and 40% match."
+        ]
       }
     ]
   },
@@ -3869,13 +3892,13 @@
       "overtime_bands": [
         {
           "code": "OT_DIURNO",
-          "description": "Straordinario feriale diurno",
+          "description": "Straordinario diurno feriale",
           "kind": "percentage",
           "rate": {
             "periods": [
               {
                 "valid_from": "2022-07-01",
-                "value": 0.2,
+                "value": "0.20",
                 "provenance": null,
                 "valid_until": null
               }
@@ -3885,33 +3908,41 @@
             "weekday"
           ],
           "provenance": {
-            "status": "derived",
+            "status": "verified",
             "location": {
               "source_document": {
-                "document_id": "ccnl-farmacie-municipalizzate-2022",
-                "title": "CCNL Farmacie Municipalizzate (Assofarm) 2022-2024",
-                "kind": "tabella_retributiva",
-                "url": "https://www.assofarm.it/wp-content/uploads/2024/12/CCNL2022.2024.signedcorrect.pdf"
+                "document_id": "ccnl-2022-2024.pdf",
+                "title": "Articolo 20",
+                "kind": "associazione",
+                "url": "https://www.assofarm.it/wp-content/uploads/2024/12/CCNL2022.2024.signedcorrect.pdf",
+                "sha256": "31dbf30a09f942830176634dff56320a55b830e07cee11f5629595192d852365"
               },
-              "section": "Art. straordinario — maggiorazione 20%"
+              "page": "21",
+              "section": "Art. 22 c. 2",
+              "quote": "Ogni ora di lavoro straordinario diurno viene compensata con la retribuzione individuale oraria maggiorata del 20% se prestato nei giorni feriali"
             },
+            "transformation": "Weekday overtime by day: 20%. Art. 13 c. 8 (p. 17) leaves out of the holiday rate 'le domeniche se sostituite dal giorno di riposo compensativo': 20%. The renewal of 15 September 2026 has the same rate (p. 15).",
             "extraction": {
-              "method": "manual",
-              "extraction_timestamp": "2026-09-08T00:00:00",
-              "verification_status": "unverified",
-              "effective_from": "2022-07-01"
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-23T14:45:59Z",
+              "effective_from": "2022-07-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T14:45:59Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-23-ai-overtime-rates"
             }
           }
         },
         {
           "code": "OT_NOTTURNO",
-          "description": "Straordinario feriale notturno",
+          "description": "Straordinario notturno, dalle 22 alle 6",
           "kind": "percentage",
           "rate": {
             "periods": [
               {
                 "valid_from": "2022-07-01",
-                "value": 0.4,
+                "value": "0.40",
                 "provenance": null,
                 "valid_until": null
               }
@@ -3921,35 +3952,77 @@
             "night"
           ],
           "provenance": {
-            "status": "derived",
+            "status": "verified",
             "location": {
               "source_document": {
-                "document_id": "ccnl-farmacie-municipalizzate-2022",
-                "title": "CCNL Farmacie Municipalizzate (Assofarm) 2022-2024",
-                "kind": "tabella_retributiva",
-                "url": "https://www.assofarm.it/wp-content/uploads/2024/12/CCNL2022.2024.signedcorrect.pdf"
+                "document_id": "ccnl-2022-2024.pdf",
+                "title": "Articolo 20",
+                "kind": "associazione",
+                "url": "https://www.assofarm.it/wp-content/uploads/2024/12/CCNL2022.2024.signedcorrect.pdf",
+                "sha256": "31dbf30a09f942830176634dff56320a55b830e07cee11f5629595192d852365"
               },
-              "section": "Art. straordinario — maggiorazione 40%"
+              "page": "21",
+              "section": "Art. 22 cc. 3-4",
+              "quote": "Il lavoro straordinario compiuto fra le ore 22 e le ore 6 viene considerato notturno e compensato con la retribuzione individuale oraria, maggiorata del 40%."
             },
+            "transformation": "Overtime at night: 40%. C. 4 leaves out the staff called to the night service, paid by art. 21: a notice says so. The renewal of 15 September 2026 has the same rate (p. 15).",
             "extraction": {
-              "method": "manual",
-              "extraction_timestamp": "2026-09-08T00:00:00",
-              "verification_status": "unverified",
-              "effective_from": "2022-07-01"
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-23T14:45:59Z",
+              "effective_from": "2022-07-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T14:45:59Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-23-ai-overtime-rates"
             }
-          }
+          },
+          "exception": "the staff called to the night service of the pharmacy, paid by art. 21"
         },
         {
           "code": "OT_FESTIVO",
-          "description": "Straordinario festivo",
+          "description": "Straordinario diurno festivo",
           "kind": "percentage",
           "rate": {
             "periods": [
               {
                 "valid_from": "2022-07-01",
-                "value": 0.3,
+                "value": "0.30",
                 "provenance": null,
-                "valid_until": null
+                "valid_until": "2026-09-15"
+              },
+              {
+                "valid_from": "2026-09-15",
+                "valid_until": null,
+                "value": "0.40",
+                "provenance": {
+                  "status": "verified",
+                  "location": {
+                    "source_document": {
+                      "document_id": "assofarm-ipotesi-2027-2029",
+                      "title": "Ipotesi di accordo di rinnovo CCNL Farmacie comunali 2027-2029, 15 settembre 2026",
+                      "kind": "associazione",
+                      "url": "https://www.assofarm.it/wp-content/uploads/2026/09/CCNL-Assofarm-2027-2029-firmato.pdf",
+                      "pages": [],
+                      "published_on": "2026-09-15",
+                      "sha256": "063a3548487866acce38f2771d8b29271b07a993c954294288b244854be1aae5"
+                    },
+                    "page": "15",
+                    "section": "Art. 22 c. 2",
+                    "quote": "maggiorata del 20% se prestato nei giorni feriali e del 40% se prestato nei giorni festivi"
+                  },
+                  "transformation": "Overtime on a holiday by day: 40% from the signing of the renewal (art. 2 c. 1).",
+                  "extraction": {
+                    "method": "ai",
+                    "model": "claude-opus-5-6",
+                    "extraction_timestamp": "2026-12-23T14:45:59Z",
+                    "effective_from": "2026-09-15",
+                    "verified_by": "claude-opus-5-6",
+                    "verified_at": "2026-12-23T14:45:59Z",
+                    "verification_status": "verified",
+                    "review_id": "2026-12-23-ai-overtime-rates"
+                  }
+                }
               }
             ]
           },
@@ -3957,21 +4030,29 @@
             "holiday"
           ],
           "provenance": {
-            "status": "derived",
+            "status": "verified",
             "location": {
               "source_document": {
-                "document_id": "ccnl-farmacie-municipalizzate-2022",
-                "title": "CCNL Farmacie Municipalizzate (Assofarm) 2022-2024",
-                "kind": "tabella_retributiva",
-                "url": "https://www.assofarm.it/wp-content/uploads/2024/12/CCNL2022.2024.signedcorrect.pdf"
+                "document_id": "ccnl-2022-2024.pdf",
+                "title": "Articolo 20",
+                "kind": "associazione",
+                "url": "https://www.assofarm.it/wp-content/uploads/2024/12/CCNL2022.2024.signedcorrect.pdf",
+                "sha256": "31dbf30a09f942830176634dff56320a55b830e07cee11f5629595192d852365"
               },
-              "section": "Art. straordinario — maggiorazione 30%"
+              "page": "21",
+              "section": "Art. 22 c. 2",
+              "quote": "maggiorata del 20% se prestato nei giorni feriali e del 30% se prestato nei giorni festivi"
             },
+            "transformation": "Overtime on a holiday by day: 30%, and 40% from the signing of the renewal, 15 September 2026 (art. 2 c. 1).",
             "extraction": {
-              "method": "manual",
-              "extraction_timestamp": "2026-09-08T00:00:00",
-              "verification_status": "unverified",
-              "effective_from": "2022-07-01"
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-23T14:45:59Z",
+              "effective_from": "2022-07-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T14:45:59Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-23-ai-overtime-rates"
             }
           }
         },
@@ -3983,7 +4064,7 @@
             "periods": [
               {
                 "valid_from": "2022-07-01",
-                "value": 0.5,
+                "value": "0.40",
                 "provenance": null,
                 "valid_until": null
               }
@@ -3996,20 +4077,29 @@
             "status": "derived",
             "location": {
               "source_document": {
-                "document_id": "ccnl-farmacie-municipalizzate-2022",
-                "title": "CCNL Farmacie Municipalizzate (Assofarm) 2022-2024",
-                "kind": "tabella_retributiva",
-                "url": "https://www.assofarm.it/wp-content/uploads/2024/12/CCNL2022.2024.signedcorrect.pdf"
+                "document_id": "ccnl-2022-2024.pdf",
+                "title": "Articolo 20",
+                "kind": "associazione",
+                "url": "https://www.assofarm.it/wp-content/uploads/2024/12/CCNL2022.2024.signedcorrect.pdf",
+                "sha256": "31dbf30a09f942830176634dff56320a55b830e07cee11f5629595192d852365"
               },
-              "section": "Art. straordinario — maggiorazione notturno festivo"
+              "page": "21",
+              "section": "Art. 22 cc. 2, 3 and 5",
+              "quote": "maggiorata del 40%. [...] E' escluso il cumulo tra le diverse maggiorazioni."
             },
+            "transformation": "No rate is printed for the night of a holiday and the premiums are not added up: the larger, 40% of the night. The 50% held before is not in the text. The renewal of 15 September 2026 has the same rate (p. 15).",
             "extraction": {
-              "method": "manual",
-              "extraction_timestamp": "2026-09-08T00:00:00",
-              "verification_status": "unverified",
-              "effective_from": "2022-07-01"
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-23T14:45:59Z",
+              "effective_from": "2022-07-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T14:45:59Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-23-ai-overtime-rates"
             }
-          }
+          },
+          "exception": "the staff called to the night service of the pharmacy, paid by art. 21"
         }
       ],
       "hourly_base_provenance": {
