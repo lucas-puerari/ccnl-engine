@@ -1409,11 +1409,13 @@
         "section": "Art. 38 cc. 4-5"
       },
       "discriminant": "all",
-      "rule": "src/ccnl_engine/knowledge/agreement/gomma-plastica-federazione-gomma-plastica.json#work_rules",
-      "calculation": "workplace_injury",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement Art. 38 cc. 4-5 variant all and collect specific test."
+      "rule": "src/ccnl_engine/knowledge/agreement/gomma-plastica-federazione-gomma-plastica.json#work_rules.insured_absence.injury",
+      "calculation": "src/ccnl_engine: workplace_injury",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_injury_net_pay_text.py::test_gomma"
+      ],
+      "remediation": "Recheck art. 38 cc. 4-5 and art. 39 c. 9 at the next renewal"
     }
   ]
 }
