@@ -546,7 +546,9 @@
         "checked": [
           "work_rules.time_supplements.overtime_bands",
           "work_rules.time_supplements.hourly_base_method",
-          "work_rules.time_supplements.individual_elements"
+          "work_rules.time_supplements.individual_elements",
+          "work_rules.time_supplements.hourly_base_excluded",
+          "work_rules.time_supplements.hourly_base_yearly_payments"
         ],
         "outcome": "corrected",
         "sources": [
@@ -2657,7 +2659,7 @@
     "effective_from": "2024-07-23",
     "source": "https://www.uilposte.it/wp-content/uploads/2025/01/CCNL-Posteitaliane-Uilposte2024.pdf",
     "verification_status": "unverified",
-    "source_hash": "fcefc23d6a296033eab273ea19fda301a96c82430f47d39c0a564f54b36d6001",
+    "source_hash": "1843efe396769aaffe3e2bd243b5a74c177acc2166e43cb0071db9c837c0e2c8",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
