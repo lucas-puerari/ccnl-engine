@@ -164,6 +164,10 @@
       {
         "kind": "source",
         "text": "AGREED ALLOWANCES (arts. 50, 52 and 59 II; PDF pp. 58-60): the lodging where there is none, the worker's own vehicle and the operaio's own tools are paid 'una indennità da concordarsi': the CCNL sets no amount and the caller states it as an IndividualElement."
+      },
+      {
+        "kind": "info",
+        "text": "FIVE PER CENT ON THE RENEWAL (L. 199/2025 art. 1 c. 7; Agenzia delle Entrate circ. 2/E of 24 February 2026, par. 1). The circular does not name the holidays taken. OUR READING: the pay of the ferie is the ordinary pay of the month, 'retribuzione diretta', and its share of the increase bears the 5%. In the other reading it bears the ordinary IRPEF: for a week of ferie in March 2026, level 5, 26.72 of increase and about 6.43 less net."
       }
     ]
   },
@@ -4437,7 +4441,7 @@
     "effective_from": "2024-10-01",
     "source": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/AziendeTermali_CCNL_2024_2027_08102024.pdf",
     "verification_status": "unverified",
-    "source_hash": "b065ba62990dbee9b2c6027dd00d4d5c1bc21baf4ede40d9a7602d45d8a9d892",
+    "source_hash": "82fc51a1a702b34165661bc1b0ae83dda7350b004707877ccd6f7a3a36a3c704",
     "published_at": "2026-09-12",
     "source_type": "commercial_secondary"
   },
@@ -8031,6 +8035,43 @@
           "MATCH: a worker enrolled by an earlier employer owes none again. No text says it in so many words: the other reading, a fee at each new enrolment, is declared in the entry.",
           "Noted: the enrolment may fall in the month after the hiring. The run of the month of hiring has the fee: declared.",
           "Noted: a fixed term longer than three months may be enrolled at the worker's written request, with the same fee."
+        ]
+      },
+      {
+        "id": "2026-12-23-gpt-terme-renewal-recheck",
+        "date": "2026-12-23",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "scope": "Fourth recheck by a separate model in two parts. First, the page of the date, arts. 82 and 83 (PDF p. 69) and art. 84 (p. 70). Then the line of the date and pp. 69-70 with L. 199/2025 art. 1 cc. 7-11 and Agenzia delle Entrate circ. 2/E of 24 February 2026, par. 1: which increases bear the 5% in 2026, from which minimo, and how much for levels 5, 3 and 1. It had neither the file nor our answer.",
+        "independence": "separate_model",
+        "checked": [
+          "parameters.renewals"
+        ],
+        "outcome": "confirmed",
+        "rechecks": [
+          "2026-12-23-ai-aziende-termali-federterme-renewal-2024"
+        ],
+        "sources": [
+          {
+            "url": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/AziendeTermali_CCNL_2024_2027_08102024.pdf",
+            "sha256": "5032131e3e3742dabdea2ad11a074fb602c965cb9e0b34c77d73d04e9623c0a5"
+          },
+          {
+            "url": "https://www.gazzettaufficiale.it/atto/serie_generale/caricaArticolo?art.codiceRedazionale=26A00149&art.dataPubblicazioneGazzetta=2026-01-21&art.flagTipoArticolo=0&art.idArticolo=1&art.idGruppo=1&art.idSottoArticolo=1&art.idSottoArticolo1=10&art.progressivo=1&art.versione=1",
+            "sha256": "e05f6f864509f87e7488cdae075fe3a1f2632f6f4577b87ee05479a1ed193c1d"
+          },
+          {
+            "url": "https://www.agenziaentrate.gov.it/portale/documents/20143/9680913/Circolare+n.+2+del+24+febbraio+2026.pdf/a340d513-97f7-061b-108f-cbf31ceb21d9",
+            "sha256": "5847d45c1c1c7f21b4574bf2487289ac4268fb14b661f5165efe2a73030109d1"
+          }
+        ],
+        "findings": [
+          "MATCH: signed on 8 October 2024, in force from 1 October 2024; the nine minimi of the first column of art. 82 are the ones before the renewal. Every tranche from October 2024 counts in the pay of 2026, as in the example of the circular.",
+          "MATCH, the increase the engine taxes: March 115.78, 142.19 and 207.19 at levels 5, 3 and 1; July 146.95, 180.47 and 262.97; December 178.13, 218.75 and 318.75. The 13th and the 14th count; the seniority increments, the contingenza, the EDR, the overtime and the TFR do not.",
+          "December at level 5: the tranches as printed add up to 178.12 and the table prints 178.13. The file and the engine take 178.13, the final minimo less the old one, 1.002,82 - 824,69.",
+          "For 1° SA the first part wrote 65,62 for the last tranche; the page prints 65,63.",
+          "Declared after it, with its amount: the circular does not name the holidays taken. The text gives no rule of its own for part time and apprentices: the reader taxes the increase each is paid, as the engine does.",
+          "DIFFERENCE, open, in the engine and not in this file: the circular counts an absence with the job kept 'per la sola parte integrata dal datore di lavoro'; the engine taxes the increase of the whole month in a sickness, a maternity leave or an unpaid absence too."
         ]
       }
     ],
