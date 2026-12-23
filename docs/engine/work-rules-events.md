@@ -239,7 +239,9 @@ not stated): a dismissal without just cause
 or a death (art. 2118 c.c.), a resignation for just cause (art. 2119 c. 1).
 A dismissal for just cause and a mutual agreement owe none; a resignation
 without just cause makes the worker owe the unworked days at the measure of
-the indemnity: the employer states whether it withholds them
+the indemnity, or at the monthly pay without the ratei of the extra months
+where the clause names that pay alone (`worker_debt_without_ratei`; Farmacie
+private art. 75): the employer states whether it withholds them
 (`NoticeIndemnityEvent.withheld_from_worker`, else `notice_owed_by_worker`
 names the fact), and the run then takes them off the net pay left after every
 other line, the TFR settled included, without moving the INPS base, the
