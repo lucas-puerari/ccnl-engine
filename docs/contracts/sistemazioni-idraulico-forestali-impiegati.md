@@ -45,7 +45,7 @@ Derived from the capability registry. The scenario features and the ones outside
 |---|---|---|
 | **Extraction method** | 🤖 AI-assisted | How the values were read from the sources |
 | **Extraction review** | 🔴 Unverified | Whether a person checked the extracted file against its sources |
-| **Rule provenance** | 30 verified / 4 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md#provenance-status)) |
+| **Rule provenance** | 33 verified / 2 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md#provenance-status)) |
 | **Ruleset confidence** | 🔴 Unverified | The confidence the ruleset declares as a whole |
 | **Readiness** | 🧪 Exploratory | Whether runs of this contract can be paid in `operational` mode ([tiers](../trust/what-is-verified.md#the-three-tiers)) |
 
@@ -74,6 +74,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-12-19 | claude-opus-5-5 (ai) | Art. 44 A of the CCNL 2021-2024 (PDF pp. 75-76, printed 74-75), unchanged by the renewal of 4 December 2025: sick pay and comporto of the impiegati. | corrected | The bundle paid the whole pay for 180 days to every impiegato: the CCNL pays 3, 5 or 6 months in full and as many at half pay by seniority, over the sickness of the last 12 months.<br>The comporto of 12 months in 24 is confirmed. |
 | 2026-12-23 | claude-opus-5-6 (ai) | Arts. 35, 36 and 37 of the CCNL 2021-2024 (PDF pp. 67-71; pp. 69 and 71 read on the page image): the category of each level and the premiums. | corrected | No level named its category, so a run that did not state it left out the night, Sunday and holiday premiums and assumed the INPS rates.<br>The three supplement bands were for the impiegati only: a quadro of level I6Q was refused on that work. Art. 37 does not set the quadri apart. |
 | 2026-12-23 | claude-opus-5-6 (ai) | 4 October in the list of the holidays, coordinated text of the renewal of 4 December 2025, PDF p. 39. | confirmed | 4 October searched on 23 December 2026: the coordinated text of the renewal of 4 December 2025 (PDF p. 39, sha256 2d18f9e2...) has a closed list of holidays without it. |
+| 2026-12-23 | claude-opus-5-6 (ai) | Overtime: art. 37, PDF p. 71, and arts. 10 and 11, p. 38; renewal of 2025, p. 17 (page images); art. 39, p. 72 (text layer). | corrected | Overtime on a holiday was 50%: 60%.<br>Overtime on a Sunday was that of a working day: 60%.<br>Overtime on a holiday at night had no rate and was refused: 65%.<br>The hour held the indennità di funzione of the quadri, which art. 39 c. 3 does not list.<br>30% and 50% match. |
 
 ## Salary table
 

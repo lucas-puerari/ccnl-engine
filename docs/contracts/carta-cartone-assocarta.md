@@ -43,7 +43,7 @@ Derived from the capability registry. The scenario features and the ones outside
 |---|---|---|
 | **Extraction method** | 🤖 AI-assisted | How the values were read from the sources |
 | **Extraction review** | 🔴 Unverified | Whether a person checked the extracted file against its sources |
-| **Rule provenance** | 21 verified / 62 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md#provenance-status)) |
+| **Rule provenance** | 26 verified / 59 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md#provenance-status)) |
 | **Ruleset confidence** | 🔴 Unverified | The confidence the ruleset declares as a whole |
 | **Readiness** | 🧪 Exploratory | Whether runs of this contract can be paid in `operational` mode ([tiers](../trust/what-is-verified.md#the-three-tiers)) |
 
@@ -68,6 +68,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-12-17 | claude-opus-5-5 (ai) | Art. 31 and art. 95 of the 2021 text (IPSOA reproduction) by sha256; the ipotesi of 10 February 2026 (CNEL 246200) by OCR, for work_rules.notice. | corrected | Art. 31 bands encoded as derived: the full text is a third-party reproduction, the 2026 renewal an ipotesi that leaves arts. 31 and 95 unchanged. |
 | 2026-12-19 | claude-opus-5-5 (ai) | Art. 11 of the 2021 text (IPSOA reproduction) by sha256, for work_rules.union_dues; the ipotesi of 10 February 2026 (CNEL 246200) checked by OCR for amendments. | corrected | The union dues of art. 11 were missing: 1% of the contractual salary each month, encoded as derived (third-party reproduction). |
 | 2026-12-23 | claude-opus-5-6 (ai) | 4 October in the ipotesi of 10 February 2026, PDF pp. 1 and 4 (page images). | confirmed | 4 October searched on 23 December 2026: the ipotesi of 10 February 2026 (CNEL G022, 246200, PDF p. 4, sha256 6568c6df...) adds '4 ottobre' to the list of art. 43, 'per il ciclo continuo può essere sostituito con la giornata di Pasqua a livello aziendale'. It applies 'all'atto della firma definitiva', which was not found: the day stays out until then. |
+| 2026-12-23 | claude-opus-5-6 (ai) | Overtime: art. 21, PDF p. 35 and 36, and art. 41 of the renewal of 2026, p. 3 (page images); art. 49, p. 151 (text layer). | corrected | Overtime on a holiday was 80%, the rate of the Sunday with the rest on another day: 55%.<br>Overtime on that Sunday was 30%: 80%.<br>Overtime on a holiday at night had no rate and was refused: 55%.<br>30% by day and 55% at night match.<br>Not modelled: the minimum of three and four hours of the overtime apart from the normal time. |
 
 ## Salary table
 
