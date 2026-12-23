@@ -32,7 +32,7 @@ from ccnl_engine.leave.permit.models import PermitHours
 from ccnl_engine.working_time.week.long.models import LONG_WEEK_RATE
 from ccnl_engine.working_time.week.long.rules import long_week_bands, with_role_rate
 from ccnl_engine.working_time.week.proportion.rules import (
-    proportional_increments,
+    proportional_changes,
     proportional_permits,
     scaled,
 )
@@ -120,9 +120,7 @@ def with_week_divisor(
     changes: dict[str, object] = {"hourly_divisor": divisor}
     leave = rules.leave_rules
     if share is not None and week.direct_proportion:
-        changes["seniority_increments"] = proportional_increments(
-            params.seniority_increments, share
-        )
+        changes.update(proportional_changes(params, share))
         leave = None if leave is None else proportional_permits(leave, share)
     return ccnl.model_copy(
         update={
