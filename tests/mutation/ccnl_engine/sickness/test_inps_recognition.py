@@ -2,9 +2,10 @@
 
 Metalmeccanico C3 operaio, 20-28 February 2026 of an episode from Friday
 20 February (as ``test_handlers``): carenza 166.02, INPS 50% 249.03, the
-employer's integration to 100% 249.03.  Without the recognition the
-employer advances no INPS share and keeps paying its own integration and
-the carenza.  Pubblici esercizi generalità, level 5, 9-20 March 2026: the
+employer's integration to the net pay 498.06 - 249.03 / 0.9051 = 222.92.
+Without the recognition the employer advances no INPS share and pays the
+carenza and its half, 249.03: no indemnity free of contributions to gross up.
+Pubblici esercizi generalità, level 5, 9-20 March 2026: the
 CCNL target equals the INPS 80%, so without the recognition only the
 carenza is paid.
 """
@@ -106,19 +107,19 @@ def _total(result: PeriodResult, kind: str) -> Decimal:
 def test_a_recognised_or_unknown_illness_advances_the_inps_share(
     recognized: bool | None,
 ) -> None:
-    """INPS 249.03 advanced, the employer tops up 249.03 over 166.02 carenza."""
+    """INPS 249.03 advanced, the employer tops up 222.92 over 166.02 carenza."""
     result = _metal(recognized)
     assert _sick(result) == {
         "abs": Decimal("664.08"),
         "inps": Decimal("249.03"),
-        "intg": Decimal("249.03"),
+        "intg": Decimal("222.92"),
         "crnz": Decimal("166.02"),
     }
     assert _decision(result).inputs["inps_recognized"] == str(recognized).lower()
 
 
 def test_an_unrecognised_illness_advances_no_inps_share() -> None:
-    """No INPS item; the integration and the carenza stay as they are."""
+    """No INPS item; the carenza stays and the integration is the gross half."""
     result = _metal(False)
     sick = _sick(result)
     assert sick.get("inps", _ZERO) == _ZERO

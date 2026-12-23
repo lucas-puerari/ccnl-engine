@@ -655,6 +655,29 @@
           "Art. 177 names the ratei of the 13th and the 14th for the employer and for the worker alike; art. 178 keeps the indemnity out of the TFR.",
           "Open: art. 177 sends to art. 160, the daily quota, for a pay that art. 158 defines."
         ]
+      },
+      {
+        "id": "2026-12-23-ai-month-of-leave",
+        "date": "2026-12-23",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "The month served in part of the ferie and of the permits: Art. 152, PDF p. 93, and the clause of the permits, PDF p. 71 (page images).",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.leave_rules.ferie_accrual.month_credit",
+          "work_rules.leave_rules.permits.ex_festivita.month_credit",
+          "work_rules.leave_rules.permits.rol.month_credit"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.ebnaip.it/public/ccnl/1_CCNL_CONTRATTO_COLLETTIVO_NAZIONALE_LAVORO_2025.pdf",
+            "sha256": "560d16410d3e41dc0bfb00bfe2a40ef65f2cd900234aeaee92018ed9fa21ead5"
+          }
+        ],
+        "findings": [
+          "Art. 152 counts as a whole month a fraction of 15 days or more 'a tutti gli effetti contrattuali': the file left it open or asked for a month served whole."
+        ]
       }
     ]
   },
@@ -2427,7 +2450,7 @@
     "source": "https://www.fiaip.it/wp-content/uploads/2025/06/250519-Ipotesi-di-accordo-Fiaip-OOSS-firmata-1.pdf",
     "source_type": "contracting_party",
     "verification_status": "unverified",
-    "source_hash": "aa6683848776a84631a1efcd4099ed2f424efbd5061a884432b75d312933953b"
+    "source_hash": "5fdb1bf462eb8ae895dc5309856866a1795ad96489117a15d3d8486f62b054ec"
   },
   "work_rules": {
     "sickness_rules": {
@@ -2708,7 +2731,7 @@
         }
       },
       "ferie_accrual": {
-        "month_credit": null,
+        "month_credit": "half_or_more",
         "provenance": {
           "status": "verified",
           "location": {
@@ -2732,7 +2755,8 @@
             "verified_at": "2026-11-14T00:00:00Z",
             "verification_status": "verified",
             "review_id": "2026-11-14-ai-leave"
-          }
+          },
+          "transformation": "A fraction of month of 15 days or more counts as a whole month (half_or_more): Art. 152 (PDF p. 93): 'le frazioni di anno saranno computate, a tutti gli effetti contrattuali, per dodicesimi, computandosi come mese intero le frazioni di mese superiori o uguali a 15 giorni.' The clause of the ferie counts the months 'di effettivo servizio prestato' and gives no rule of its own for a month served in part."
         }
       },
       "permits": [
@@ -2743,7 +2767,7 @@
               "hours": "32"
             }
           ],
-          "month_credit": "whole_month",
+          "month_credit": "half_or_more",
           "provenance": {
             "status": "verified",
             "location": {
@@ -2767,7 +2791,8 @@
               "verified_at": "2026-11-14T00:00:00Z",
               "verification_status": "verified",
               "review_id": "2026-11-14-ai-leave"
-            }
+            },
+            "transformation": "A fraction of month of 15 days or more counts as a whole month (half_or_more): Art. 152 (PDF p. 93): 'le frazioni di anno saranno computate, a tutti gli effetti contrattuali, per dodicesimi, computandosi come mese intero le frazioni di mese superiori o uguali a 15 giorni.' The clause of the permits (art. 105, PDF p. 71) gives 'un dodicesimo dei permessi [...] per ogni mese intero di servizio prestato, non computandosi a tal fine i periodi in cui non è dovuta, a carico del datore di lavoro, retribuzione': the days without pay are not served, and the 15 days are counted without them. In support, the clause of the permits names it: 'per ogni mese intero di servizio prestato, così come previsto all'articolo 152 (Computo anzianità frazione annua)'. The other reading, only a month served whole counts ('per ogni mese intero'), would lose the twelfth for one day without pay: the general clause, written for every contractual effect, and the reading that favours the worker (general criterion) are taken."
           }
         },
         {
@@ -2777,7 +2802,7 @@
               "hours": "56"
             }
           ],
-          "month_credit": "whole_month",
+          "month_credit": "half_or_more",
           "provenance": {
             "status": "verified",
             "location": {
@@ -2801,7 +2826,8 @@
               "verified_at": "2026-11-14T00:00:00Z",
               "verification_status": "verified",
               "review_id": "2026-11-14-ai-leave"
-            }
+            },
+            "transformation": "A fraction of month of 15 days or more counts as a whole month (half_or_more): Art. 152 (PDF p. 93): 'le frazioni di anno saranno computate, a tutti gli effetti contrattuali, per dodicesimi, computandosi come mese intero le frazioni di mese superiori o uguali a 15 giorni.' The clause of the permits (art. 105, PDF p. 71) gives 'un dodicesimo dei permessi [...] per ogni mese intero di servizio prestato, non computandosi a tal fine i periodi in cui non è dovuta, a carico del datore di lavoro, retribuzione': the days without pay are not served, and the 15 days are counted without them. In support, the clause of the permits names it: 'per ogni mese intero di servizio prestato, così come previsto all'articolo 152 (Computo anzianità frazione annua)'. The other reading, only a month served whole counts ('per ogni mese intero'), would lose the twelfth for one day without pay: the general clause, written for every contractual effect, and the reading that favours the worker (general criterion) are taken."
           }
         }
       ],

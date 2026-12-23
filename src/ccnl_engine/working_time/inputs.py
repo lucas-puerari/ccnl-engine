@@ -11,7 +11,6 @@ from ccnl_engine.validators import (
     require_bool,
     require_date,
     require_decimal,
-    require_str,
 )
 from ccnl_engine.working_time.event_kinds import (
     HolidayWorkKind,
@@ -40,7 +39,7 @@ __all__ = [
 
 @dataclass(frozen=True)
 class OvertimeEvent:
-    """Overtime hours: INPS + IRPEF + TFR on computed gross.
+    """Overtime hours: INPS + IRPEF on the gross, TFR as the CCNL says.
 
     Attributes:
         event_date: Calendar date the overtime was worked; the events of one
@@ -56,7 +55,7 @@ class OvertimeEvent:
         kind: When the hours were worked, selecting the CCNL band.
         non_occasional: Whether the overtime is worked 'a titolo non
             occasionale', which a CCNL may count in the TFR (operai agricoli
-            OTD: 10%); ``False`` is occasional overtime.
+            OTD: 10%) and the law does; ``None`` counts as occasional.
         banked: Whether the worker elected compensatory rest for these hours.
             Only an agreement with an overtime bank rule can pay the premium
             alone; the hours accrue to ``LeaveRules.banked_overtime``, if any.
@@ -86,7 +85,7 @@ class OvertimeEvent:
     hourly_rate: Decimal | None = None
     multiplier: Decimal | None = None
     kind: OvertimeKind = OvertimeKind.WEEKDAY
-    non_occasional: bool = False
+    non_occasional: bool | None = None
     banked: bool = False
     weekly_hours_before: Decimal | None = None
     exempt_quota_hours_before: Decimal | None = None
@@ -167,6 +166,8 @@ class NightShiftEvent:
             (Farmacie art. 19: ``doors_open``, ``doors_closed`` and their
             ``_beyond_8`` hours), for a CCNL that pays it by the service;
             ``None`` when not stated.
+        regular: Whether the work is not occasional, which puts its pay in the
+            TFR of a CCNL silent on it; ``None`` counts as occasional.
     """
 
     event_date: date
@@ -175,6 +176,7 @@ class NightShiftEvent:
     before_22: bool = False
     shifts: int | None = None
     service: str | None = None
+    regular: bool | None = None
 
     def __post_init__(self) -> None:  # noqa: D105
         check_supplement(
@@ -184,15 +186,10 @@ class NightShiftEvent:
             "NightShiftEvent",
             "night_shift",
             self.shifts,
+            self.service,
+            self.regular,
         )
         require_bool(self.before_22, "NightShiftEvent.before_22", feature="night_shift")
-        require_str(
-            self.service,
-            "NightShiftEvent.service",
-            feature="night_shift",
-            non_blank=True,
-            optional=True,
-        )
 
 
 @dataclass(frozen=True)
@@ -200,9 +197,7 @@ class HolidayWorkEvent:
     """Holiday or weekly rest-day supplement: INPS + IRPEF on the supplement.
 
     Public holidays and weekly rest days as the CCNL names them, within the
-    substitute tax cap; no TFR (art. 2120 c.c. excludes accidental pay).
-    Where the CCNL also pays the hours themselves, the engine does not post
-    them: the run reports it.
+    substitute tax cap.
 
     Attributes:
         event_date: Calendar date the holiday or rest day was worked.
@@ -218,6 +213,8 @@ class HolidayWorkEvent:
             Tabella E1.8); ``None`` when not stated.
         service: The band of a CCNL that pays it by the service (Farmacie
             municipalizzate art. 13: the first 96 hours of the year or beyond).
+        regular: Whether the work is not occasional, which puts its pay in the
+            TFR of a CCNL silent on it; ``None`` counts as occasional.
     """
 
     event_date: date
@@ -227,6 +224,7 @@ class HolidayWorkEvent:
     in_periodic_shift: bool | None = None
     shifts: int | None = None
     service: str | None = None
+    regular: bool | None = None
 
     def __post_init__(self) -> None:  # noqa: D105
         feature = "holiday_work"
@@ -237,6 +235,8 @@ class HolidayWorkEvent:
             "HolidayWorkEvent",
             feature,
             self.shifts,
+            self.service,
+            self.regular,
         )
         kind = parse_enum(
             self.kind, HolidayWorkKind, "HolidayWorkEvent.kind", feature=feature
@@ -248,8 +248,6 @@ class HolidayWorkEvent:
                 "HolidayWorkEvent.in_periodic_shift",
                 feature=feature,
             )
-        path = "HolidayWorkEvent.service"
-        require_str(self.service, path, feature=feature, non_blank=True, optional=True)
 
 
 @dataclass(frozen=True)
@@ -257,8 +255,7 @@ class ShiftWorkEvent:
     """Shift-work allowance: INPS + IRPEF on the supplement amount.
 
     Covers the indennita di turno and the other shift-work pay set by the
-    CCNL, eligible for the 15% substitute tax within the 1,500 EUR annual
-    cap.  TFR is not accrued, as for the other work-time supplements.
+    CCNL, within the substitute tax cap.
 
     Attributes:
         event_date: Calendar date the shift was worked.
@@ -272,6 +269,8 @@ class ShiftWorkEvent:
             (Sanità art. 67 c. 2: "per ogni giornata di effettivo lavoro").
         service: The kind of rotation, by the code of the CCNL band, for a
             CCNL that pays it by the rotation (Mobilità AF art. 30).
+        regular: Whether the work is not occasional, which puts its pay in the
+            TFR of a CCNL silent on it; ``None`` counts as regular.
     """
 
     event_date: date
@@ -280,6 +279,7 @@ class ShiftWorkEvent:
     kind: ShiftKind | None = None
     shifts: int | None = None
     service: str | None = None
+    regular: bool | None = None
 
     def __post_init__(self) -> None:  # noqa: D105
         feature = "shift_work"
@@ -290,11 +290,11 @@ class ShiftWorkEvent:
             "ShiftWorkEvent",
             feature,
             self.shifts,
+            self.service,
+            self.regular,
         )
         if self.kind is not None:
             kind = parse_enum(
                 self.kind, ShiftKind, "ShiftWorkEvent.kind", feature=feature
             )
             object.__setattr__(self, "kind", kind)
-        path = "ShiftWorkEvent.service"
-        require_str(self.service, path, feature=feature, non_blank=True, optional=True)

@@ -71,11 +71,14 @@
         "section": "Art. 134"
       },
       "discriminant": "termination_fraction",
-      "rule": "src/ccnl_engine/knowledge/agreement/ced-assoced.json#work_rules.leave_rules.ferie_accrual",
-      "calculation": "annual_leave",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Check payable monthly fractions of unused leave at termination; test. Add an exact ced-assoced calculation test for this clause and its stated values/boundaries; collect its pytest node ID before promotion."
+      "rule": "src/ccnl_engine/knowledge/agreement/ced-assoced.json#work_rules.leave_rules.ferie_accrual.month_credit",
+      "calculation": "src/ccnl_engine: leave",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/leave/test_month_fraction_general_clause_text.py::test_the_month_counts_from_the_day_the_clause_names[ced-assoced]",
+        "tests/knowledge/ccnl_engine/leave/test_month_fraction_general_clause_text.py::test_an_unpaid_absence_takes_its_own_days_only[ced-assoced]"
+      ],
+      "remediation": "Recheck the linked tests against the cited clause when the text changes."
     },
     {
       "id": "apprenticeship_early_resignation_damages",
