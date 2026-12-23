@@ -273,7 +273,9 @@ dependants two fifths of the band until the day before the discharge (INPS circ.
 132/2021 point 2.3). `has_dependants=False` states it; not stated, the band is
 paid whole with a `sickness_dependants_unknown` notice. The CCNL makes up the
 reduction, unless its integration follows the indemnity
-(`integration_follows_indemnity`, Turismo art. 228 c. 4).
+(`integration_follows_indemnity`, Turismo art. 228 c. 4). A day hospital is a day
+of a stay for INPS (same circular), but a stay of a single day is read as its own
+discharge and is paid whole, for every CCNL: a known limit.
 
 INPS pays the sickness and the maternity, paternity, parental and gender-violence
 leave of a seasonal worker itself, unless the CCNL has the employer advance them

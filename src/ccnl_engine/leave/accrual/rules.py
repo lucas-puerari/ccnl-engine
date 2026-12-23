@@ -116,7 +116,7 @@ def _permit(
     """
     if permit.patron_day:
         return (*_patron(permit, facts), before)
-    service = facts.permit_service or facts.service
+    service = facts.service
     if permit.absences_by_day:
         service = facts.employment or service
     credited, exact, summed = month_credit(permit.month_credit, service, before)
