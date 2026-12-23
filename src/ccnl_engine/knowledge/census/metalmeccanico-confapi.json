@@ -1015,6 +1015,25 @@
       "remediation": "Distinguish ordinary 40-44/48 hours from overtime beyond daily schedules; test."
     },
     {
+      "id": "overtime_sunday_rest_on_another_day",
+      "institute": "overtime",
+      "variant": "sunday_rest_on_another_day",
+      "source": {
+        "document_id": "ccnl-unionmeccanica-confapi-2017",
+        "section": "Art. 29 rows f) and m), PDF p. 101; art. 32, PDF p. 104"
+      },
+      "discriminant": "OvertimeEvent.kind",
+      "rule": "work_rules.time_supplements.overtime_bands",
+      "calculation": "overtime",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_sunday_rest_elsewhere_text.py::test_the_overtime_of_a_sunday[metalmeccanico-confapi]",
+        "tests/knowledge/ccnl_engine/working_time/test_sunday_rest_elsewhere_text.py::test_the_overtime_of_a_holiday_with_a_rest[metalmeccanico-confapi]",
+        "tests/knowledge/ccnl_engine/working_time/test_sunday_rest_elsewhere_text.py::test_the_kind_stated_on_the_weekly_rest_day"
+      ],
+      "remediation": "Recheck rows f) and m): SUNDAY and NIGHT_SUNDAY are the Sunday with the rest on another day (35%, at night 55%, in shifts 50%); REST_DAY and NIGHT_HOLIDAY the day without it."
+    },
+    {
       "id": "paid_break_shift_meal",
       "institute": "paid_break",
       "variant": "shift_meal",
@@ -1738,6 +1757,23 @@
         "tests/knowledge/ccnl_engine/compensation/test_patron_saint_sunday_text.py::test_the_fourth_of_october_on_a_sunday_pays_a_day_more[metalmeccanico-confapi]"
       ],
       "remediation": "Recheck the linked tests against the cited clause when the text changes; the patron saint day is EmployerProfile.patron_saint_day, and a run without it gives a notice."
+    },
+    {
+      "id": "sunday_work_ordinary_hours_with_rest",
+      "institute": "sunday_work",
+      "variant": "ordinary_hours_with_rest",
+      "source": {
+        "document_id": "ccnl-unionmeccanica-confapi-2017",
+        "section": "Art. 29 row d), PDF p. 101"
+      },
+      "discriminant": "HolidayWorkEvent.kind",
+      "rule": "work_rules.time_supplements.supplement_bands",
+      "calculation": "holiday_work",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_sunday_rest_elsewhere_text.py::test_the_ordinary_hours_of_a_sunday[metalmeccanico-confapi]"
+      ],
+      "remediation": "Recheck the 10%, the premium alone."
     },
     {
       "id": "termination_notice_appalto_rehire",
