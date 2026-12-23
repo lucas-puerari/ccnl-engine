@@ -50,7 +50,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Last renewal** | 2024-07-22 |
-| **Last review** | 2026-12-19 |
+| **Last review** | 2026-12-23 |
 | **Latest salary tranche** | 2027-06-01 |
 
 ## Review history
@@ -70,6 +70,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-12-19 | claude-opus-5-5 (ai) | Art. 37 of the CCNL of 28 July 2014 (PDF p. 60) and its letter b) as amended by the renewal of 22 July 2024 (p. 4): what the comporto count leaves out. | corrected | The comporto counted every sick day: the hospital stays up to 60 days and the life-saving therapy days of a serious illness up to the comporto of the band are now left out. |
 | 2026-12-19 | claude-opus-5-5 (ai) | Capitolo VII art. 65 of the CCNL of 28 July 2014 (PDF p. 123): the EAR of the quadri; the renewals of 2020 and 2024 checked for changes. | corrected | The bundle had no EAR for the quadri: 172 EUR a month added on level A, every worker of which is a quadro (p. 112). |
 | 2026-12-19 | claude-opus-5-5 (ai) | Art. 37 of the CCNL of 28 July 2014 (PDF pp. 60-61), the sick pay by seniority, its prolongation by the hospital stays and its restart; the renewals of 2016, 2020 and 2024 checked for changes. | corrected | The bundle paid 100% of the gross pay for 180 days and nothing after: art. 37 pays the net pay in full, then 66% and 50% up to the comporto by seniority (3/3/2, 4/3/3, 7/5 months).<br>The comporto and its exclusions move from comporto_windows to the cumulation, which also restarts the pay after two months of work and prolongs the 50% by the hospital stays.<br>The therapy days of letter b) keep the job, not the pay: new engine flag therapy_unpaid. |
+| 2026-12-23 | claude-opus-5-6 (ai) | The holidays paid on a Sunday: cap. VII, art. 34, PDF p. 102. | corrected | Page image: art. 34 letter c) lists the 'S. Patrono della località dove ha sede lo stabilimento o l'azienda' and pays 'una festività di cui alle lettere b) e c)' on a Sunday a day of pay; the turnisti of the semicontinuous shifts are left out, not told apart.<br>The divisor (L. 90/1954 and the CCNL absences) was not read again. |
 
 ## Salary table
 
