@@ -8,9 +8,12 @@ CCNL Turismo of 20 February 2010, pages read on the images:
   retribuzione mensile per ventisei';
 - art. 151 (p. 135): 'La retribuzione oraria si ottiene dividendo la
   retribuzione per: [...] 172 per il personale con orario normale di quaranta
-  ore settimanali'.
+  ore settimanali';
+- art. 126 c. 1 (pp. 121-122): the ordinary hours of a Sunday take 'dieci per
+  cento della quota oraria della paga base e della contingenza'.
 
 The words do not settle it: the superminimo is in, by the general criterion.
+Art. 126 names its own base, so there the superminimo stays out.
 
 Hand oracle, August 2026, a level 4 with a superminimo of 100.00 a month:
 
@@ -18,6 +21,8 @@ Hand oracle, August 2026, a level 4 with a superminimo of 100.00 a month:
   = 1,788.98;
 - ten hours of overtime by day, x 1.30: 135.72 and 135.21; on the holiday of
   15 August, x 1.50: 156.60 and 156.02;
+- eight ordinary hours of a Sunday, x 0.10: 1,695.69 / 172 x 0.8 = 7.89 and
+  1,688.98 / 172 x 0.8 = 7.86;
 - an unpaid day, 1,795.69 / 26 = 69.07 and 1,788.98 / 26 = 68.81;
 - the cap of a fine, three hours: 1,795.69 / 172 x 3 = 31.32 and
   1,788.98 / 172 x 3 = 31.20.
@@ -33,10 +38,12 @@ import pytest
 from ccnl_engine.events import (
     AbsenceEvent,
     DisciplinaryFineEvent,
+    HolidayWorkEvent,
+    HolidayWorkKind,
     OvertimeEvent,
     OvertimeKind,
 )
-from ccnl_engine.inputs import IndividualElement
+from ccnl_engine.inputs import IndividualElement, Weekday
 from tests.knowledge.ccnl_engine.turismo_cases import MAIN, SMALL, amount, run
 
 _EMPLOYMENT = {
@@ -63,6 +70,24 @@ def test_the_superminimo_is_in_the_hour_and_in_its_premium(
         ccnl=ccnl,
         employment=_EMPLOYMENT,
         events=(OvertimeEvent(day, Decimal(10), kind=kind),),
+    )
+
+    assert amount(result, "_evt0") == Decimal(due)
+
+
+@pytest.mark.parametrize(("ccnl", "due"), [(MAIN, "7.89"), (SMALL, "7.86")])
+def test_the_premium_of_a_sunday_is_on_the_paga_base_alone(ccnl: str, due: str) -> None:
+    """Eight ordinary hours of Sunday 9 August, the rest on a Saturday."""
+    work = HolidayWorkEvent(
+        date(2026, 8, 9), hours=Decimal(8), kind=HolidayWorkKind.SUNDAY
+    )
+    result = run(
+        "regular",
+        8,
+        ccnl=ccnl,
+        employment=_EMPLOYMENT,
+        weekly_rest_day=Weekday.SATURDAY,
+        events=(work,),
     )
 
     assert amount(result, "_evt0") == Decimal(due)

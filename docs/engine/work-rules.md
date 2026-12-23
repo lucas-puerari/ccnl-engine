@@ -165,11 +165,13 @@ allowance paid in cash). The individual elements of the worker
 (`Employment.individual_elements`: superminimi, merito, assegni ad
 personam) enter the base as `time_supplements.individual_elements` says:
 in the hour and its maggiorazioni (`included`: chimica art. 15 punto 1,
-Federmeccanica art. 3, Confapi art. 38, Studi artt. 95 and 135), in neither
-(`excluded`: Turismo art. 148, FIPE art. 157), or in the hour only
+Federmeccanica art. 3, Confapi art. 38, Studi artt. 95 and 135, Turismo
+artt. 148 and 151), in neither (`excluded`: FIPE art. 157), or in the hour only
 (`hour_only`: Commercio and Terziario art. 149, the hour at the
 retribuzione di fatto, the maggiorazione on the normale retribuzione; the
-decision reports the restated `multiplier_on_hour`). Every derived decision
+decision reports the restated `multiplier_on_hour`). A band whose own `base` is
+the paga base, with the contingenza at most, never counts them (Turismo art. 126
+and Terme art. 24 X: the 10% of a Sunday). Every derived decision
 reports `individual_elements` (`included`, `not_included` or `none`); a
 worker with individual elements under a CCNL without the verified rule has
 no derived rate. A CCNL that sets `hourly_divisor_weekly_hours` (Turismo, Pubblici
