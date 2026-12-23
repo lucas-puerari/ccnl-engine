@@ -102,6 +102,7 @@ def _sanilog(
             payment_date=date(2026, 3, 27),
             employment=Employment(
                 ccnl_id=ccnl,
+                roles=frozenset(),
                 level_code=level,
                 contract_type=contract,
                 employment_period=EmploymentPeriod(

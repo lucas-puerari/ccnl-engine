@@ -47,6 +47,7 @@ def _night(hours: str, overlap: bool | None) -> object:
         period_id=PeriodId(year=2026, month=3),
         payment_date=date(2026, 3, 28),
         ccnl_id="logistica-trasporto-confetra-viaggiante",
+        roles=frozenset(),
         level_code="I110",
         opening_state=PeriodState.zero(),
         events=(event,),
