@@ -64,6 +64,19 @@ def _item(
     return item, AccountKind.CASH_EARNINGS
 
 
+def _never_in_tfr(amount: Decimal, ctx: _EventHandlerCtx) -> Decimal:
+    """Return the part of a deduction the TFR base never had.
+
+    Returns:
+        The share of the elements out of the TFR in ``amount``, negative
+        like it; 0 for a line that pays.
+    """
+    pay = None if ctx.insured is None else ctx.insured.pay
+    if pay is None or amount > _ZERO:
+        return _ZERO
+    return money(amount * pay.outside_tfr)
+
+
 def post_lines(
     lines: tuple[tuple[str, Decimal, str, Decimal], ...], ctx: _EventHandlerCtx
 ) -> EventEffect:
@@ -83,8 +96,6 @@ def post_lines(
     resolutions: dict[str, PolicyResolution] = {}
     deltas = [_ZERO, _ZERO, _ZERO]
     hourly = ctx.insured is not None and ctx.insured.paid_by_the_hour
-    pay = None if ctx.insured is None else ctx.insured.pay
-    never_in_tfr = _ZERO if pay is None else pay.outside_tfr
     for suffix, amount, kind, units in lines:
         if amount == _ZERO or (hourly and amount < _ZERO):
             continue
@@ -108,7 +119,7 @@ def post_lines(
         treatment = _treatment_from_resolution(resolution)
         for axis, delta in enumerate(_treatment_deltas(treatment, amount)):
             deltas[axis] += delta
-        if amount < _ZERO and treatment.tfr:
-            deltas[1] -= money(amount * never_in_tfr)
+        if treatment.tfr:
+            deltas[1] -= _never_in_tfr(amount, ctx)
     effect.inps_delta, effect.tfr_delta, effect.irpef_delta = deltas
     return effect
