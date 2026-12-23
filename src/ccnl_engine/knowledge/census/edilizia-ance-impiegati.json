@@ -371,11 +371,13 @@
         "section": "Art. 81 TUTELA DELLA MATERNITA’ E DELLA PATERNITA’"
       },
       "discriminant": "Applicable all office-worker/quadri/apprentice facts and effective period; Top up maternity leave pay to full salary.; Maternity and paternity leave paid at 100% of wages including office staff.",
-      "rule": "Not modelled in the bundle",
-      "calculation": "No confirmed calculation for this variant",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Model maternity_pay (all) in the agreement and payroll, checking the cited 2026–27 clause and territorial applicability; add exact scenarios."
+      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-ance-impiegati.json#work_rules.insured_absence.maternity",
+      "calculation": "maternity",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_building_maternity_text.py::test_a_month_of_leave_is_topped_up_to_the_whole_pay[edilizia-ance-impiegati]"
+      ],
+      "remediation": "100% for the whole leave. A father in place of the mother is stated with the same event."
     },
     {
       "id": "meal_allowance_territory",
