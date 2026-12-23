@@ -1156,7 +1156,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/impianti-sportivi-sport",
       "ruleset_version": "2024.1",
-      "source_hash": "3567948b911c0bcdc540f7caf56a95c8d8ab8b559f56e1036b6893cc1792c5ea",
+      "source_hash": "fe6df1885dc25550078fdb51d690282223a93b6ef3c057ea9b4179cc3182cd80",
       "source_type": "commercial_secondary",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/impianti-sportivi-sport.json.gz"
