@@ -33,7 +33,7 @@ from ccnl_engine.personal_withholding.fine.rules import (
     cap_amount,
     cap_name,
     ccnl_cap,
-    past_the_bands,
+    lower_cap,
 )
 
 if TYPE_CHECKING:
@@ -109,14 +109,7 @@ def _limit(event: DisciplinaryFineEvent, ctx: _EventHandlerCtx) -> _Limit:
     clause = ccnl_cap(event, ctx.hourly)
     if clause is not None:
         return _with_ccnl_cap(event, ctx, base, legal, clause)
-    if not past_the_bands(event, ctx.hourly):
-        return legal
-    issue = _notice(
-        "disciplinary_fine_absence_uncapped",
-        f"the CCNL caps no fine for an unjustified absence of {event.absence_days} "
-        f"days: the fine is checked against four hours of base pay only ({_SOURCE})",
-    )
-    return replace(legal, issues=(issue,))
+    return legal
 
 
 def _with_ccnl_cap(
@@ -134,16 +127,16 @@ def _with_ccnl_cap(
         of a part-time worker, or the fine would pass the cap of an
         unjustified absence the event does not rule out.
     """
-    cap = cap_amount(clause.rule, event, ctx.hourly, base)
+    rule, cap = lower_cap(clause, event, ctx.hourly, base)
     if cap is None:
         issue = _notice(
             "disciplinary_fine_ccnl_cap_unchecked",
-            f"the CCNL caps the fine at {cap_name(clause.rule)} and has no "
+            f"the CCNL caps the fine at {cap_name(rule)} and has no "
             "verified rule on the day: the fine is checked against four hours of "
             f"base pay only ({_SOURCE})",
         )
         return replace(legal, issues=(issue,))
-    hours, share = clause.rule.hours, clause.rule.daily_share
+    hours, share = rule.hours, rule.daily_share
     measure = (
         {"ccnl_cap_hours": hours}
         if hours is not None
@@ -154,8 +147,8 @@ def _with_ccnl_cap(
         limit = replace(
             limit,
             amount=cap,
-            name=f"{cap_name(clause.rule)}, {cap} (CCNL)",
-            source=clause.rule.provenance.location,
+            name=f"{cap_name(rule)}, {cap} (CCNL)",
+            source=rule.provenance.location,
         )
     if ctx.hourly.part_time and hours is None:
         issue = _notice(

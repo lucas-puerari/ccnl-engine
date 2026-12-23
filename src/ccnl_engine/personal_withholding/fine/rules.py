@@ -10,8 +10,12 @@ pay whatever the days of the absence, up to three: the clause refers it to
 lower cap is the reading more favourable to the worker.  Terme caps every
 fine at three hours of the hourly base (art. 62 II b).  Turismo has the three
 hours too (art. 138 c. 1 c) and caps the fine for an unjustified absence at a
-share of the pay the days lose (art. 139 c. 2): that one takes the place of the
-three hours, the special clause over the general one.
+share of the pay the days lose (art. 139 c. 2).  Art. 138 c. 7 a) names those
+absences among the cases of its own fine and art. 139 sets aside none of it: the
+two caps hold together and the lower one stops the fine, the reading more
+favourable to the worker.  Past the days of art. 139 the three hours hold alone.
+Federmeccanica counts its three hours on the minimo tabellare alone (Titolo VII
+art. 8 c).
 """
 
 from __future__ import annotations
@@ -37,7 +41,7 @@ __all__ = [
     "cap_name",
     "ccnl_cap",
     "daily_pay",
-    "past_the_bands",
+    "lower_cap",
 ]
 
 
@@ -50,10 +54,13 @@ class CcnlFineCap:
         absence_rule: The lowest cap of a fine for an unjustified absence when
             the event does not say whether it is one, or of how many days; else
             ``None``.
+        ceiling: The cap of every fine, which holds next to ``rule`` when that
+            one is of the absence alone; else ``None``.
     """
 
     rule: FineCap
     absence_rule: FineCap | None = None
+    ceiling: FineCap | None = None
 
 
 def _absence_clause(terms: HourlyTerms) -> tuple[AbsenceFineCap, str] | None:
@@ -64,25 +71,15 @@ def _absence_clause(terms: HourlyTerms) -> tuple[AbsenceFineCap, str] | None:
     return clause, terms.level_code
 
 
-def past_the_bands(event: DisciplinaryFineEvent, terms: HourlyTerms) -> bool:
-    """Return whether the absence is longer than any the CCNL caps the fine of.
-
-    Returns:
-        ``True`` for stated days past the last band of the clause.
-    """
-    clause, days = _absence_clause(terms), event.absence_days
-    if clause is None or days is None:
-        return False
-    return absence_cap(*clause, days) is None
-
-
 def ccnl_cap(event: DisciplinaryFineEvent, terms: HourlyTerms) -> CcnlFineCap | None:
     """Return the CCNL cap of the fine at the worker's level.
 
     Returns:
         The cap of the reason of the fine, the one of the other fines when
-        the reason is not stated or has no cap of its own; ``None`` when the
-        CCNL caps no fine of the level, or none for an absence that long.
+        the reason is not stated or has no cap of its own; for an absence of
+        stated days the cap of its days with the one of every fine as the
+        ceiling, or the latter alone past the last band; ``None`` when the
+        CCNL caps no fine of the level.
     """
     work = None if terms.ccnl is None else terms.ccnl.work_rules
     caps = {
@@ -94,9 +91,9 @@ def ccnl_cap(event: DisciplinaryFineEvent, terms: HourlyTerms) -> CcnlFineCap | 
     lowest = None
     if clause is not None and event.unjustified_absence is not False:
         lowest = absence_cap(*clause, event.absence_days or 1)
-        if event.absence_days is not None:
-            return None if lowest is None else CcnlFineCap(lowest)
     rule = caps.get(bool(event.unjustified_absence), caps.get(False))
+    if event.absence_days is not None and lowest is not None:
+        return CcnlFineCap(lowest, ceiling=rule)
     if rule is None:
         return None
     unstated = event.unjustified_absence is None
@@ -119,19 +116,45 @@ def daily_pay(
     return None if days is None else base.monthly / days
 
 
+def _of_minimum(base: HourlyBase) -> HourlyBase:
+    return base.without({code for code, _ in base.components} - {"base_salary"})
+
+
 def cap_amount(
     cap: FineCap, event: DisciplinaryFineEvent, terms: HourlyTerms, base: HourlyBase
 ) -> Decimal | None:
     """Return the most the fine may reach under ``cap``, to the cent.
 
     Returns:
-        The hours of the cap at the hourly base, or its share of a day of
-        pay; ``None`` for a share without a verified daily rule.
+        The hours of the cap at the hourly base, or at its minimo alone, or
+        the share of a day of pay; ``None`` for a share without a verified
+        daily rule.
     """
     if cap.hours is not None:
-        return money(cap.hours * base.rate)
+        return money(cap.hours * (_of_minimum(base) if cap.of_minimum else base).rate)
     day = daily_pay(event, terms, base)
     return None if day is None else money((cap.daily_share or 0) * day)
+
+
+def lower_cap(
+    clause: CcnlFineCap,
+    event: DisciplinaryFineEvent,
+    terms: HourlyTerms,
+    base: HourlyBase,
+) -> tuple[FineCap, Decimal | None]:
+    """Return the cap of ``clause`` that stops the fine first and its amount.
+
+    Returns:
+        The rule, or its ceiling when lower; the rule with ``None`` when its
+        amount cannot be derived.
+    """
+    cap = cap_amount(clause.rule, event, terms, base)
+    if cap is None or clause.ceiling is None:
+        return clause.rule, cap
+    ceiling = cap_amount(clause.ceiling, event, terms, base)
+    if ceiling is None or cap <= ceiling:
+        return clause.rule, cap
+    return clause.ceiling, ceiling
 
 
 def cap_name(cap: FineCap) -> str:
@@ -141,5 +164,5 @@ def cap_name(cap: FineCap) -> str:
         The hours of pay, or the share of a day of pay.
     """
     if cap.hours is not None:
-        return f"{cap.hours} hours of pay"
+        return f"{cap.hours} hours of {'the minimo' if cap.of_minimum else 'pay'}"
     return f"{cap.daily_share:.0%} of a day of pay"

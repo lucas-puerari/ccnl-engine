@@ -222,9 +222,12 @@ def _handle_sickness_episode(
     issues = issues if notice is None else (*issues, notice)
     rules = terms.rules
     if rules is not None and terms.holidays is not None:
-        employer = None if ctx.insured is None else ctx.insured.employer
         missing = legacy_section_issue(
-            rules.ccnl.holiday, terms.holidays, *span, employer, "sickness"
+            rules.ccnl.holiday,
+            terms.holidays,
+            *span,
+            None if ctx.insured is None else ctx.insured.employer,
+            "sickness",
         )
         if missing is not None:
             issues = (*issues, missing)
@@ -270,6 +273,7 @@ def _handle_sickness_episode(
     effect.counted_units = sum(pay.units, _ZERO)
     effect.sick_days = pay.sick_days
     effect.paid_sick_gap = pay.paid_gap
+    effect.insurer_ratei = pay.insurer_ratei
     effect.inps_delta, effect.tfr_delta, effect.irpef_delta = deltas
     length = terms.history.offset(event) + event.days
     absence = None if ctx.insured is None else ctx.insured.absence

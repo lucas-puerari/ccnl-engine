@@ -925,8 +925,18 @@
           "section": "Art. 13 commi 5-10 - Premio di risultato, elemento di garanzia",
           "quote": "(10) Qualora, nonostante la presentazione di una piattaforma integrativa ai sensi delle disposizioni dei precedenti articoli, non venga definito un accordo sul premio di risultato entro il 31 ottobre 2026, il datore di lavoro erogherà, con la retribuzione del mese di novembre 2027, i seguenti importi: [...] Si applicano a tali importi le disposizioni di cui ai commi 5, 6, 7 e 8 del presente articolo. (11) In alternativa, alle modalità e alle somme descritte al comma 10, a seguito di accordo aziendale/territoriale, l'azienda destinerà la somma di euro 140,00 a strumenti di welfare di cui alla normativa vigente. Tale somma sarà riproporzionata per il personale a tempo parziale."
         },
-        "transformation": "The table of comma 10 (livello / Euro: A, B 186,00; 1, 2, 3 158,00; 4, 5 140,00; 6S, 6, 7 112,00) by level code (Qa and Qb for A and B, 6s for 6S), paid with the November 2027 pay; commi 5-8 apply ('Si applicano a tali importi le disposizioni di cui ai commi 5, 6, 7 e 8'): in proportion to a part-time (comma 6), outside every legal and contractual institute, the TFR included (comma 7). Readings settled by the maintainer decision of 2026-12-05 (note on art. 13 c. 10): the condition of comma 10 (a platform presented and no agreement on the premio di risultato by 31 October 2026) is read from the employer's second-level facts of 2026 (EmployerProfile.second_level_premium, second_level_elements); the eligibility of comma 5 ('in forza nel mese precedente la scadenza', six months in the LUL) is read as in service in October 2027 with six months of service by 1 October; the proportion 'alle giornate di effettiva prestazione lavorativa' of 2026 (c. 5, the same words as Turismo art. 13 c. 5) is the days of employment less the unpaid absence days over 365 (worked_days, maintainer decision of 2026-12-07 for Turismo, worker-favourable reading); the absorption of comma 8 (treatments granted after 1 June 2024) deducts only the individual elements of the run. The option guarantee_element settles it in cash (default, with a notice), as the 140 EUR welfare of c. 11 in proportion to a part time, or not at all when no platform was presented (c. 10); the renewal has no crisis exemption like Turismo c. 13."
-      }
+        "transformation": "The table of comma 10 (livello / Euro: A, B 186,00; 1, 2, 3 158,00; 4, 5 140,00; 6S, 6, 7 112,00) by level code (Qa and Qb for A and B, 6s for 6S), paid with the November 2027 pay; commi 5-8 apply ('Si applicano a tali importi le disposizioni di cui ai commi 5, 6, 7 e 8'): in proportion to a part-time (comma 6), outside every legal and contractual institute, the TFR included (comma 7). Readings settled by the maintainer decision of 2026-12-05 (note on art. 13 c. 10): the condition of comma 10 (a platform presented and no agreement on the premio di risultato by 31 October 2026) is read from the employer's second-level facts of 2026 (EmployerProfile.second_level_premium, second_level_elements); the eligibility of comma 5 ('in forza nel mese precedente la scadenza', six months in the LUL) is read as in service in October 2027 with six months of service by 1 October; the proportion 'alle giornate di effettiva prestazione lavorativa' of 2026 (c. 5, the same words as Turismo art. 13 c. 5) is the days of employment less the unpaid absence days over 365 (worked_days, maintainer decision of 2026-12-07 for Turismo, worker-favourable reading); the absorption of comma 8 (treatments granted after 1 June 2024) deducts only the individual elements of the run. The option guarantee_element settles it in cash (default, with a notice), as the 140 EUR welfare of c. 11 in proportion to a part time, or not at all when no platform was presented (c. 10); the renewal has no crisis exemption like Turismo c. 13. A seasonal business (option seasonal_business) owes it only by a local agreement: art. 11 c. 6 of the 2018 text (PDF p. 27), which the renewal of 5 June 2024 leaves in force, 'Salvo diverse intese locali, per le aziende stagionali continuano a trovare applicazione le norme di cui all'articolo 95 del presente CCNL, con conseguente inapplicabilità delle disposizioni inerenti il premio di risultato'. Such an agreement is stated with the option guarantee_element (cash or welfare). The stabilimenti balneari, which art. 240 c. 3 leaves out of art. 95, have nothing in its place and keep the element (general criterion). The other reading, the comma for the premio alone, pays a level 4 140 in November 2027.",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-23T11:36:33Z",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-23T11:36:33Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-23-ai-pubblici-esercizi-fipe-angem-guarantee-element-seasonal"
+        }
+      },
+      "local_for_seasonal_business": true
     },
     "parental_leave_accrual": {
       "kinds": [
@@ -7392,7 +7402,7 @@
     "effective_until": null,
     "source": "https://www.fipe.it/wp-content/uploads/2025/02/Tabelle-retributive-2024.pdf",
     "verification_status": "unverified",
-    "source_hash": "d478f0bfe2384c1dad2d620b7622853c370bddbab881b01e6b1cebb5f720c56f",
+    "source_hash": "f12bb50b9fceccf36e470da612baf8f168e6add85d4f6f82787e651cf7b3e993",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -9453,15 +9463,16 @@
             "section": "Art. 144 c. 1 c) - Sanzioni disciplinari",
             "quote": "c) multa non superiore all'importo di tre ore di lavoro;"
           },
-          "transformation": "Three hours of the hourly base of the CCNL (art. 160), below the four of art. 7 c. 4 L. 300/1970, for every fine but that of an unjustified absence of up to five days.",
+          "transformation": "Three hours of the hourly base of the CCNL (art. 160), below the four of art. 7 c. 4 L. 300/1970, for every fine, that of an unjustified absence included (absence_fine_cap, the lower of the two).",
           "extraction": {
             "method": "ai",
             "model": "claude-opus-5-6",
-            "extraction_timestamp": "2026-12-23T07:50:22Z",
+            "extraction_timestamp": "2026-12-23T11:36:33Z",
             "effective_from": "2018-02-08",
             "verified_by": "claude-opus-5-6",
-            "verified_at": "2026-12-23T07:50:22Z",
-            "review_id": "2026-12-23-ai-pubblici-esercizi-fipe-angem-absences-fines-notice"
+            "verified_at": "2026-12-23T11:36:33Z",
+            "review_id": "2026-12-23-ai-pubblici-esercizi-fipe-angem-absence-fine-cap",
+            "verification_status": "verified"
           }
         }
       }
@@ -9492,16 +9503,17 @@
           "section": "Art. 145 c. 2 - Assenze non giustificate",
           "quote": "(2) Nel caso di assenza non giustificata oltre alla mancata corresponsione della retribuzione potrà essere applicata, nel caso di assenza fino a tre giorni, una multa non eccedente l'importo del cinque per cento della retribuzione non corrisposta e nel caso di assenza fino a cinque giorni una multa non eccedente l'importo del dieci per cento della retribuzione non corrisposta."
         },
-        "transformation": "5% of the pay of one to three days, 10% of that of four and five (DisciplinaryFineEvent.unjustified_absence true with absence_days), the day at 1/26 of the month (art. 159). The clause is the special one and takes the place of the three hours of art. 144, the four of the law staying above it.",
-        "note": "The band is that of the whole absence, not a share a day by day. A longer absence has no cap here (art. 144 c. 7 a) stops at five days too): the four hours of the law are the only one, with a notice. The reading not taken: art. 144 c. 7 a) (p. 111) names the unjustified absences of up to five days among the cases of the fine, whose cap is the three hours of c. 1 c), so the lower of the two would hold.",
+        "transformation": "5% of the pay of one to three days, 10% of that of four and five (DisciplinaryFineEvent.unjustified_absence true with absence_days), the day at 1/26 of the month (art. 159). The three hours of art. 144 c. 1 c) (p. 110) are the cap of every fine and hold next to it: art. 144 c. 7 a) names among the cases of its fine the unjustified absences 'fino ad un massimo di cinque giorni', and art. 145 c. 2 does not set that cap aside. The lower of the two stops the fine (general criterion).",
+        "note": "The band is that of the whole absence, not a share a day by day. Up to four days the share is below the three hours; at five days they come first: level 4 in March 2026, 28.83 and not 31.78. The reading not taken: art. 145 as the special clause, in place of the three hours. Past five days art. 145 has no share and the three hours hold alone. Arts. 144 and 145 read to the end on the page images.",
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-6",
-          "extraction_timestamp": "2026-12-23T07:50:22Z",
+          "extraction_timestamp": "2026-12-23T11:36:33Z",
           "effective_from": "2018-02-08",
           "verified_by": "claude-opus-5-6",
-          "verified_at": "2026-12-23T07:50:22Z",
-          "review_id": "2026-12-23-ai-pubblici-esercizi-fipe-angem-absences-fines-notice"
+          "verified_at": "2026-12-23T11:36:33Z",
+          "review_id": "2026-12-23-ai-pubblici-esercizi-fipe-angem-absence-fine-cap",
+          "verification_status": "verified"
         }
       }
     }
@@ -10608,6 +10620,53 @@
         "findings": [
           "Every overtime and premium stayed out of the TFR base, with a notice that the clause was not read.",
           "Art. 217 names neither overtime nor premiums (c. 5 left out the scatti only, from 1 January 2018 to 31 October 2021) and c. 2 sends the calculation to L. 297/1982, so art. 2120 c. 2 c.c. decides: every sum paid 'a titolo non occasionale' is in, regular overtime too. The part-time bands of arts. 79 and 82 have their own rule."
+        ]
+      },
+      {
+        "id": "2026-12-23-ai-pubblici-esercizi-fipe-angem-guarantee-element-seasonal",
+        "date": "2026-12-23",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Art. 11 c. 6 of the 2018 text (PDF p. 27) and the guarantee element of the renewal of 5 June 2024 (art. 13 c. 10, p. 7).",
+        "independence": "same_process",
+        "checked": [
+          "parameters.equalisation_element"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.confcommerciomilano.it/export/sites/unione/doc/contratti_lavoro/contrattazione_collettiva/ccnl_ristorazione_2018.pdf",
+            "sha256": "32a2831b6ff1965adf82da1714f46ac6dc46102971012d6f646368837f72cf85"
+          },
+          {
+            "url": "https://www.fipe.it/wp-content/uploads/2024/06/Contratto-CCNL-05_06_24.pdf",
+            "sha256": "b133dcca1351c72309389e53eeea21cb9b0459c82736423749206d6f11235c43"
+          }
+        ],
+        "findings": [
+          "Art. 11 c. 6 of the 2018 text (page image, PDF p. 27) keeps the premio di risultato from the seasonal businesses: the guarantee element of November 2027 was paid to them and no longer is, unless a local agreement is stated. Level 4: 140 before, nothing now. The stabilimenti balneari, which art. 240 c. 3 leaves out of art. 95, keep it."
+        ]
+      },
+      {
+        "id": "2026-12-23-ai-pubblici-esercizi-fipe-angem-absence-fine-cap",
+        "date": "2026-12-23",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Arts. 144 and 145 of the 2018 text, on the page images (PDF pp. 110-112).",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.absence_fine_cap",
+          "work_rules.fine_caps"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.confcommerciomilano.it/export/sites/unione/doc/contratti_lavoro/contrattazione_collettiva/ccnl_ristorazione_2018.pdf",
+            "sha256": "32a2831b6ff1965adf82da1714f46ac6dc46102971012d6f646368837f72cf85"
+          }
+        ],
+        "findings": [
+          "The fine for an unjustified absence stops at the three hours of every fine too, by the general criterion: art. 144 c. 7 a) names those absences among the cases of its own fine and art. 145 c. 2 does not set the cap aside. Level 4 in March 2026, five days: 31.78 before, 28.83 now; six days and more, which had the four hours of the law alone, 28.83 too. Up to four days nothing changes."
         ]
       },
       {

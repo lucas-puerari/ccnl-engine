@@ -37,6 +37,7 @@ if TYPE_CHECKING:
     from ccnl_engine.variable_pay.models import TravelAllowanceRules
     from ccnl_engine.variable_pay.travel.terms import TravelTerms
     from ccnl_engine.working_time.availability.handlers import AvailabilityTerms
+    from ccnl_engine.working_time.presence.handlers import PresenceTerms
     from ccnl_engine.working_time.standby.handlers import StandbyTerms
 
 
@@ -87,7 +88,8 @@ class _EventHandlerCtx:
     and the episodes a sickness episode is paid with, updated after each;
     ``travel_allowance`` the exempt caps a travel allowance is assessed with;
     ``standby`` the CCNL standby rates and the worker's level;
-    ``availability`` the intermittent availability rule and pay; ``leave``
+    ``availability`` the intermittent availability rule and pay; ``presence``
+    the rule of the work in a night of presence; ``leave``
     the CCNL leave rules a leave taken is decided with; ``notice`` the
     CCNL notice the indemnity of a termination is computed with;
     ``polling_duty`` what a day of electoral duty is paid on;
@@ -115,6 +117,7 @@ class _EventHandlerCtx:
     travel_allowance: TravelAllowanceRules | None = None
     standby: StandbyTerms | None = None
     availability: AvailabilityTerms | None = None
+    presence: PresenceTerms | None = None
     ccnl_travel: TravelTerms | None = None
     leave: LeaveTerms | None = None
     notice: NoticeTerms | None = None
@@ -162,6 +165,10 @@ class EventEffect:
         sick_days: Sick days within the comporto the episode paid.
         paid_sick_gap: Deduction of the sick days the CCNL pays less what is
             paid for them (``EpisodePay.paid_gap``).
+        insurer_ratei: Part of an insurer indemnity for the ratei of the
+            extra months, which the CCNL withholds when it pays them.
+        insurer_ferie: Part of an INAIL indemnity for the ferie, which the CCNL
+            withholds as they are taken.
         limitations: Ids of the engine limitations whose path it took.
         work_tfr: Place in the TFR base of the overtime or premium it pays.
     """
@@ -187,6 +194,8 @@ class EventEffect:
     counted_units: Decimal = _ZERO
     sick_days: frozenset[date] = frozenset()
     paid_sick_gap: Decimal = _ZERO
+    insurer_ratei: Decimal = _ZERO
+    insurer_ferie: Decimal = _ZERO
     limitations: tuple[str, ...] = ()
     work_tfr: TfrShare = field(default_factory=TfrShare)
 

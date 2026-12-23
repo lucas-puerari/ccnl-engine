@@ -5,7 +5,7 @@ from enum import StrEnum
 
 from pydantic import BaseModel, ConfigDict, Field
 
-from ccnl_engine.absence.paid import PaidAbsence
+from ccnl_engine.absence.paid import AbsenceReason
 from ccnl_engine.employment.category.models import WorkerCategory
 from ccnl_engine.provenance.source.rule.models import RuleProvenance
 
@@ -74,7 +74,8 @@ class AbsenceRules(BaseModel):
     month of at least half its payable days is paid the monthly pay less
     the quotas of the days not covered (Attività minerarie operai art. 9
     c. 5), the others being paid the quotas of the days covered;
-    ``paid_reasons`` the absences of a reason the employer pays a share of;
+    ``reasons`` the absences the CCNL names, paid in part or out of the
+    seniority;
     ``hours_at_hourly_quota`` whether a daily rule deducts an absence of
     hours (a late arrival) at the hourly quota of the hourly base
     (Commercio arts. 215 and 240: "le spettanze corrispondenti al ritardo");
@@ -90,6 +91,6 @@ class AbsenceRules(BaseModel):
     provenance: RuleProvenance | None = None
     week_days_methods: tuple[WeekDaysMethod, ...] = ()
     half_month_categories: tuple[WorkerCategory, ...] = ()
-    paid_reasons: tuple[PaidAbsence, ...] = ()
+    reasons: tuple[AbsenceReason, ...] = ()
     hours_at_hourly_quota: bool = False
     quota_per_absent_day: bool = False

@@ -52,7 +52,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Last renewal** | 2026-02-10 |
-| **Last review** | 2026-12-19 |
+| **Last review** | 2026-12-23 |
 | **Latest salary tranche** | 2028-09-01 |
 
 ## Review history
@@ -67,6 +67,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-11-28 | claude-opus-5-5 (ai) | Arts. 49 and 100 bis of the CCNL of 2021 (CNEL 138131) against the signed ipotesi of 10/02/2026 (CNEL 246200), read in full by sha256, and the unitary communiqué. | confirmed | The EMC stays in the minimi: no clause of the renewal absorbs it. The residual is resolved. |
 | 2026-12-17 | claude-opus-5-5 (ai) | Art. 31 and art. 95 of the 2021 text (IPSOA reproduction) by sha256; the ipotesi of 10 February 2026 (CNEL 246200) by OCR, for work_rules.notice. | corrected | Art. 31 bands encoded as derived: the full text is a third-party reproduction, the 2026 renewal an ipotesi that leaves arts. 31 and 95 unchanged. |
 | 2026-12-19 | claude-opus-5-5 (ai) | Art. 11 of the 2021 text (IPSOA reproduction) by sha256, for work_rules.union_dues; the ipotesi of 10 February 2026 (CNEL 246200) checked by OCR for amendments. | corrected | The union dues of art. 11 were missing: 1% of the contractual salary each month, encoded as derived (third-party reproduction). |
+| 2026-12-23 | claude-opus-5-6 (ai) | 4 October in the ipotesi of 10 February 2026, PDF pp. 1 and 4 (page images). | confirmed | 4 October searched on 23 December 2026: the ipotesi of 10 February 2026 (CNEL G022, 246200, PDF p. 4, sha256 6568c6df...) adds '4 ottobre' to the list of art. 43, 'per il ciclo continuo può essere sostituito con la giornata di Pasqua a livello aziendale'. It applies 'all'atto della firma definitiva', which was not found: the day stays out until then. |
 
 ## Salary table
 

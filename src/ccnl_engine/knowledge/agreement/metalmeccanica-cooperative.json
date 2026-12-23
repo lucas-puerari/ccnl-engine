@@ -470,6 +470,27 @@
           "Art. 7 (p. 100): overtime is the work 'eseguito dopo l'orario giornaliero', so the 'prime due ore' (25%, turnisti at night 40%) and the 'ore successive' (30%, 45%) are those of a day; the engine now places them from the events of the day.",
           "Saturday overtime (p. 100) had no band and took the weekday one: past two hours the clause pays 50%, not 30%. OT_SABATO and OT_SABATO_OLTRE_2_ORE added."
         ]
+      },
+      {
+        "id": "2026-12-23-ai-fourth-of-october",
+        "date": "2026-12-23",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "4 October in the list of the holidays, edition of February 2026, PDF p. 102.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.sunday_holidays"
+        ],
+        "outcome": "confirmed",
+        "sources": [
+          {
+            "url": "https://www.lps.coop/wp-content/uploads/2026/02/CCNL-METALMECCANICO-COOPERATIVO.pdf",
+            "sha256": "50e98d09f15723cb0e66a73537e7501e9b26b12964b0b02e2a208a576ae534c5"
+          }
+        ],
+        "findings": [
+          "4 October searched on 23 December 2026: the edition of February 2026 (PDF p. 102, sha256 50e98d09...) has a closed list of holidays without it."
+        ]
       }
     ]
   },
@@ -2401,7 +2422,7 @@
     "effective_until": null,
     "source": "https://geps.it/rinnovo-ccnl-metalmeccanica-cooperative-2025-2028-10377/",
     "verification_status": "unverified",
-    "source_hash": "53540085c82b7192a585b4862b7286f3387e909f5f6ff68a850176e7b4f512b8",
+    "source_hash": "510b66f31dbbc24619085915b297d1d90f9ee2d0952898328b7196c76220e9a0",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -3662,7 +3683,8 @@
           "extraction_timestamp": "2026-11-14T00:00:00Z",
           "effective_from": "2025-07-22",
           "verification_status": "unverified"
-        }
+        },
+        "note": "4 October searched on 23 December 2026: the edition of February 2026 (PDF p. 102, sha256 50e98d09...) has a closed list of holidays without it."
       }
     },
     "travel_allowance": {
