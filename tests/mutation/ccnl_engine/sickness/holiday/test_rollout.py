@@ -134,13 +134,13 @@ def test_stated_patron_day_tops_up_sickness_but_unknown_does_not() -> None:
 
 
 def test_federmeccanica_target_covers_only_letter_b_national_holidays() -> None:
-    """The 2027 Monday 4 October and letter a holidays are outside art. 9(b,c)."""
+    """4 October is item 6 of letter b in the 2025 text; letter a stays out."""
     work = load_ccnl("metalmeccanico-federmeccanica").work_rules
     assert work is not None
     rules = work.sickness_rules
     assert rules is not None
     days = covered_holidays(rules, load_national_holidays(), 2027)
-    assert date(2027, 10, 4) not in days
+    assert date(2027, 10, 4) in days
     assert date(2027, 5, 1) not in days
     assert date(2027, 6, 2) not in days
     assert date(2026, 4, 25) not in days
@@ -149,30 +149,31 @@ def test_federmeccanica_target_covers_only_letter_b_national_holidays() -> None:
 
 
 def test_federmeccanica_may_first_is_excluded_from_holiday_top_up() -> None:
-    """May 1, 2026 is letter a: 83.01 * 80% = 66.41 (55.33 + 11.08).
+    """May 1, 2026 is letter a: 83.01 * 80% = 66.41 less 55.33 / 0.9051: 5.28.
 
-    A blanket target would instead pay 83.01 (integration 27.68).
+    A blanket target would instead pay the gross 83.01 (integration 27.68).
     """
     assert _holiday_case(
         "metalmeccanico-federmeccanica", "C3", date(2025, 12, 1), date(2026, 5, 1)
     ) == {
         "abs": Decimal("83.01"),
         "inps": Decimal("55.33"),
-        "intg": Decimal("11.08"),
+        "intg": Decimal("5.28"),
     }
 
 
 def test_federmeccanica_easter_monday_receives_holiday_top_up() -> None:
-    """April 6, 2026 is letter b: 83.01 * 20% = 16.60 extra.
+    """April 6, 2026 is letter b: the gross 83.01 less INPS 55.33, 27.68.
 
-    The April integration increases from 71.98 to 88.58 with the target.
+    April 1 is day 122, whole: 83.01 - 55.33 / 0.9051 = 21.88; the 2nd to the
+    4th at 80%: 199.22 - 166.00 / 0.9051 = 15.81; together 65.37.
     """
     assert _holiday_case(
         "metalmeccanico-federmeccanica", "C3", date(2025, 12, 1), date(2026, 4, 6)
     ) == {
         "abs": Decimal("415.05"),
         "inps": Decimal("276.66"),
-        "intg": Decimal("88.58"),
+        "intg": Decimal("65.37"),
     }
 
 

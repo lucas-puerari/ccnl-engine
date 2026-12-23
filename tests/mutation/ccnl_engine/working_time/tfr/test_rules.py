@@ -1,0 +1,190 @@
+"""The place of overtime and premiums in the TFR base, rule by rule.
+
+Each share is of 100.00.  The CCNL of the cases is Turismo Federalberghi,
+whose rule and bands the tests replace.
+"""
+
+from __future__ import annotations
+
+from datetime import date
+from decimal import Decimal
+from functools import cache
+
+import pytest
+
+from ccnl_engine.agreement.models import CCNL  # noqa: TC001
+from ccnl_engine.catalog.loaders import load_ccnl
+from ccnl_engine.decision.models import CalculationStatus
+from ccnl_engine.events import (
+    HolidayWorkEvent,
+    NightShiftEvent,
+    OvertimeEvent,
+    OvertimeKind,
+    ShiftKind,
+    ShiftWorkEvent,
+)
+from ccnl_engine.types import present
+from ccnl_engine.working_time.hourly.policies import HourlyTerms
+from ccnl_engine.working_time.overtime.policies import CCNLOvertimeBands
+from ccnl_engine.working_time.services import resolve_work_event
+from ccnl_engine.working_time.tfr.models import SupplementTfr, SupplementTfrRule
+from ccnl_engine.working_time.tfr.policies import stated_band_tfr
+from ccnl_engine.working_time.tfr.rules import (
+    SUPPLEMENT_REGULARITY_UNSTATED,
+    SUPPLEMENT_TFR_NOT_READ,
+    TfrShare,
+    tfr_notices,
+    tfr_share,
+)
+
+_DAY = date(2026, 9, 7)
+_100 = Decimal("100.00")
+_IN = TfrShare(included=_100)
+_OUT = TfrShare()
+_NOT_READ = TfrShare(not_read=_100)
+_UNSTATED = TfrShare(unstated=_100)
+_INCLUDED = SupplementTfr.INCLUDED
+_EXCLUDED = SupplementTfr.EXCLUDED
+_IF_REGULAR = SupplementTfr.IF_REGULAR
+
+
+@cache
+def _ccnl(overtime: SupplementTfr | None, premiums: SupplementTfr = _EXCLUDED) -> CCNL:
+    ccnl = load_ccnl("turismo-federalberghi")
+    rules = present(ccnl.work_rules)
+    rule = None
+    if overtime is not None:
+        provenance = present(rules.supplement_tfr).provenance
+        rule = SupplementTfrRule(
+            overtime=overtime, premiums=premiums, provenance=provenance
+        )
+    return ccnl.model_copy(
+        update={"work_rules": rules.model_copy(update={"supplement_tfr": rule})}
+    )
+
+
+def _night(*, regular: bool | None = None) -> NightShiftEvent:
+    return NightShiftEvent(_DAY, _100, regular=regular)
+
+
+def _overtime(
+    kind: OvertimeKind = OvertimeKind.WEEKDAY, *, regular: bool | None = None
+) -> OvertimeEvent:
+    return OvertimeEvent(_DAY, Decimal(1), kind=kind, non_occasional=regular)
+
+
+@pytest.mark.parametrize(
+    ("event", "expected"),
+    [
+        pytest.param(_night(), _UNSTATED, id="night"),
+        pytest.param(_night(regular=True), _IN, id="regular-night"),
+        pytest.param(_night(regular=False), _OUT, id="occasional-night"),
+        pytest.param(HolidayWorkEvent(_DAY, _100), _UNSTATED, id="holiday"),
+        pytest.param(
+            HolidayWorkEvent(_DAY, _100, regular=True), _IN, id="regular-holiday"
+        ),
+        pytest.param(ShiftWorkEvent(_DAY, _100), _IN, id="shift"),
+        pytest.param(
+            ShiftWorkEvent(_DAY, _100, regular=False), _OUT, id="occasional-shift"
+        ),
+    ],
+)
+def test_a_silent_ccnl_takes_the_regular_premiums(
+    event: NightShiftEvent | HolidayWorkEvent | ShiftWorkEvent, expected: TfrShare
+) -> None:
+    """Art. 2120 c. 2 c.c.: in "a titolo non occasionale"; a rota is regular."""
+    assert tfr_share(_ccnl(_EXCLUDED, _IF_REGULAR), event, _100, None) == expected
+
+
+@pytest.mark.parametrize("kind", list(OvertimeKind))
+def test_the_hours_within_the_normal_week_follow_the_premiums(
+    kind: OvertimeKind,
+) -> None:
+    """Supplementary, elastic and multi-week hours are not overtime."""
+    within = kind.value.startswith(("supplementare", "elastica", "plurisettimanale"))
+    found = tfr_share(_ccnl(_EXCLUDED, _INCLUDED), _overtime(kind), _100, None)
+    assert found == (_IN if within else _OUT)
+
+
+def test_the_overtime_follows_its_own_value() -> None:
+    """In when regular, out with a notice when the event does not say."""
+    ccnl = _ccnl(_IF_REGULAR)
+    assert tfr_share(ccnl, _overtime(regular=True), _100, None) == _IN
+    assert tfr_share(ccnl, _overtime(), _100, None) == _UNSTATED
+    assert tfr_share(ccnl, _night(), _100, None) == _OUT
+
+
+def test_the_band_prevails_over_the_rule() -> None:
+    """Terme art. 43: a closed list with one premium in it."""
+    ccnl = _ccnl(_EXCLUDED)
+    assert tfr_share(ccnl, _night(), _100, None) == _OUT
+    assert tfr_share(ccnl, _night(regular=False), _100, _INCLUDED) == _IN
+    assert tfr_share(_ccnl(_INCLUDED, _INCLUDED), _night(), _100, _EXCLUDED) == _OUT
+
+
+def test_a_clause_not_read_leaves_the_pay_out() -> None:
+    """Regular or not, the pay stays out and is reported; no CCNL, nothing."""
+    for event in (_night(regular=True), _overtime()):
+        assert tfr_share(_ccnl(None), event, _100, None) == _NOT_READ
+        assert tfr_share(None, event, _100, None) == _OUT
+
+
+def test_the_overtime_with_a_tfr_rate_of_its_own_is_not_reported() -> None:
+    """Operai agricoli art. 58: 10% on those hours, computed apart."""
+    plain = load_ccnl("operai-agricoli-florovivaisti")
+    rule = present(plain.parameters.fixed_term_pay)
+    paid = plain.model_copy(
+        update={
+            "parameters": plain.parameters.model_copy(
+                update={"hourly_pay": rule.hourly_pay}
+            )
+        }
+    )
+    assert tfr_share(paid, _overtime(), _100, None) == _OUT
+    assert tfr_share(paid, _night(), _100, None) == _NOT_READ
+    assert tfr_share(plain, _overtime(), _100, None) == _NOT_READ
+
+
+def test_the_shares_add_up() -> None:
+    """Each amount is summed apart."""
+    assert TfrShare(Decimal("200.00"), _100, _100) == _IN + _NOT_READ + _UNSTATED + _IN
+
+
+def test_the_notices_give_the_amounts_and_block_nothing() -> None:
+    """One notice for each reason, none without an amount left out."""
+    not_read, unstated = tfr_notices(_NOT_READ + TfrShare(unstated=Decimal("7.50")))
+
+    assert (not_read.code, unstated.code) == (
+        SUPPLEMENT_TFR_NOT_READ,
+        SUPPLEMENT_REGULARITY_UNSTATED,
+    )
+    assert "of 100.00 are" in not_read.message
+    assert "of 7.50 are" in unstated.message
+    for name in (
+        "NightShiftEvent.regular",
+        "HolidayWorkEvent.regular",
+        "OvertimeEvent.non_occasional",
+    ):
+        assert name in unstated.message
+    for notice in (not_read, unstated):
+        assert not notice.blocks
+        assert notice.fact is None
+        assert notice.capability == "tfr"
+        assert notice.status is CalculationStatus.FINAL
+    assert tfr_notices(_IN) == ()
+
+
+def test_the_band_of_an_amount_the_caller_states() -> None:
+    """Art. 216 c. 2 has its value with the caller's amount too."""
+    ccnl = load_ccnl("turismo-federalberghi")
+    staff = HourlyTerms(ccnl=ccnl, roles=frozenset({"qualifica_notturna"}))
+    other = HourlyTerms(ccnl=ccnl, roles=frozenset())
+
+    assert stated_band_tfr(_night(), staff) is _INCLUDED
+    assert stated_band_tfr(_night(), other) is None
+    assert stated_band_tfr(_night(), HourlyTerms(ccnl=ccnl)) is None
+    assert stated_band_tfr(ShiftWorkEvent(_DAY, _100), staff) is None
+    day_shift = ShiftWorkEvent(_DAY, _100, kind=ShiftKind.DAY)
+    assert stated_band_tfr(day_shift, staff) is None
+    found = resolve_work_event(_night(), CCNLOvertimeBands(), staff)
+    assert found.tfr == _IN

@@ -40,6 +40,7 @@ from ccnl_engine.regime.handlers import (
     apply_preferential_regime,
 )
 from ccnl_engine.working_time.category.services import resolve_worked_event
+from ccnl_engine.working_time.tfr.rules import TfrShare
 from ccnl_engine.working_time.tourism.services import special_supplement_lines
 
 
@@ -94,12 +95,11 @@ def _hours_apart(
     evt_id = f"{ctx.evt_id}_hours"
     item, kind = _standard_event_item(paid, apart, evt_id, ctx.cp, ctx.payment_date)
     resolution = _require_resolution(ctx.resolver, kind, ctx.context)
-    di, dt, dirpef = _treatment_deltas(treatment, apart)
+    di, _, dirpef = _treatment_deltas(treatment, apart)
     return EventEffect(
         items=[item],
         intents=[_make_standard_event_intent(paid, apart, evt_id, kind, resolution)],
         inps_delta=di,
-        tfr_delta=dt,
         irpef_delta=dirpef,
     )
 
@@ -145,6 +145,7 @@ def _handle_standard(
     issues: list[CalculationIssue] = []
     limitations: tuple[str, ...] = ()
     apart = in_kind = _ZERO
+    share = TfrShare()
     if not isinstance(event, (SickLeaveEvent, BonusEvent)):
         resolved = resolve_worked_event(event, ctx.overtime_bands, ctx.hourly)
         event = resolved.event
@@ -152,6 +153,7 @@ def _handle_standard(
         issues.extend(resolved.issues)
         limitations = resolved.limitations
         apart = resolved.apart
+        share = resolved.tfr
         if isinstance(event, AbsenceEvent):
             in_kind = in_kind_unpaid(event, ctx.hourly)
     gross = _standard_event_gross(event)
@@ -194,7 +196,8 @@ def _handle_standard(
         items=[item, *special.items, *hours.items],
         intents=[*intents, *special.intents, *hours.intents],
         inps_delta=di + hours.inps_delta,
-        tfr_delta=dt + hours.tfr_delta - in_kind,
+        tfr_delta=dt + share.included - in_kind,
+        work_tfr=share,
         irpef_delta=dirpef + hours.irpef_delta,
         separate_irpef_delta=dirpef if _premium(event) else _ZERO,
         substitute_delta=substitute_delta,
