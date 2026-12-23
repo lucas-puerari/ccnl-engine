@@ -273,6 +273,13 @@ Each simplification below is a model limitation of the registry. An open limitat
 
     **Remediation:** Resolved: the extra deduction is an input of the enrolment.
 
+!!! note "inps_minimum_extra_month · inps_employee · impact unknown · resolved"
+    A thirteenth or a fourteenth paid by a run of its own is contributed on its pay, and the ordinary run of the same month is still raised to the minimum daily pay of D.L. 463/1983 art. 7 c. 1 when it is below it. No source found says for every employee whether the extra month counts toward the minimum of the month it is paid in. Reading not taken: it counts, as INPS circ. 196/1995 says for the Fondo Volo, so all or part of the raise of the ordinary run is not due and the contributions shown are too high. The base of the run of the extra month is the same in both readings. Largest difference measured in 2026 at autoscuole-unasca level 1, June: 271 euros of base, 26.44 for the worker and 80.31 for the employer.
+
+    **Applies when:** `inps_employee` applies; the run takes the engine code path.
+
+    **Remediation:** Closed as a declared reading, not by a source: general criterion for a silent text. The run of the extra month and the raised ordinary run carry the notice inps_minimum_base_extra_month, which does not block. An INPS text for every employee that counts the extra month in its month would lower the raise of the ordinary run. An adjustment and the ratei settled at termination stay blocked, since there the reading can move the base of the run.
+
 ### Without monetary impact
 
 !!! note ""
