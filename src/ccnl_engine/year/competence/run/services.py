@@ -5,6 +5,7 @@ from __future__ import annotations
 from dataclasses import dataclass, field, replace
 from typing import TYPE_CHECKING
 
+from ccnl_engine.absence.named.rules import with_named_leaves
 from ccnl_engine.calendar.schedule.models import PayrollSchedule
 from ccnl_engine.employment.change.services import hours_ratio, month_segments
 from ccnl_engine.errors import InvalidInputError
@@ -145,6 +146,7 @@ def plan_year(
     events = tuple(
         event for facts in plan.facts_by_run.values() for event in facts.events
     )
+    events = events if ccnl is None else with_named_leaves(events, ccnl)
     ended_on = None if period is None else period.ended_on
     if ended_on is not None and extra_payment_dates is not None:
         paid = tuple(
