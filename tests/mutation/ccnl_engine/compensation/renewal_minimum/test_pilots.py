@@ -1,4 +1,4 @@
-"""Hand oracle: the renewal increment inside the minimo of six pilot CCNLs.
+"""Hand oracle: the renewal increment inside the minimo of seven CCNLs.
 
 A full-time permanent worker of the middle level, March 2026, private
 sector, 2025 employment income 25,000 EUR.  The increment is the minimo of
@@ -11,7 +11,8 @@ March 2026 less the minimo before the first renewal signed from 1 January
 - studi 3S: 1,722.01 - 1,525.23 = 196.78, tax 9.84;
 - commercio 4: 1,257.46 - 1,122.46 = 135.00, tax 6.75;
 - terziario IV: 1,781.68 - 1,646.68 = 135.00, tax 6.75;
-- confapi 5: 2,195.87 - 2,173.76 = 22.11, tax 1.11.
+- confapi 5: 2,195.87 - 2,173.76 = 22.11, tax 1.11;
+- materiali Confapi 4: 2,096.25 - 1,964.21 = 132.04, tax 6.60.
 
 Turismo (year) and Federmeccanica (June) have oracles of their own.
 """
@@ -83,6 +84,7 @@ def _decision(ccnl_id: str, level: str) -> CalculationDecision:
         ("commercio-confcommercio", "4", "1122.46", "135.00", "6.75"),
         ("terziario-confesercenti", "IV", "1646.68", "135.00", "6.75"),
         ("metalmeccanico-confapi", "5", "2173.77", "22.10", "1.11"),
+        ("materiali-costruzione-lapidei-confapi", "4", "1964.21", "132.04", "6.60"),
     ],
 )
 def test_the_increment_and_its_tax(
