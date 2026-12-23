@@ -35,6 +35,7 @@ if TYPE_CHECKING:
     from ccnl_engine.regime.room.rules import SubstituteRoom
     from ccnl_engine.sickness.models import SicknessEpisode
     from ccnl_engine.termination.notice.services import NoticeTerms
+    from ccnl_engine.variable_pay.arrears.models import ApartArrears
     from ccnl_engine.variable_pay.models import TravelAllowanceRules
     from ccnl_engine.variable_pay.travel.terms import TravelTerms
     from ccnl_engine.working_time.availability.handlers import AvailabilityTerms
@@ -152,6 +153,8 @@ class EventEffect:
         apart_inps_delta: Part of ``inps_delta`` taxed apart (art. 17 TUIR):
             its employee contributions reduce that taxable, not the
             ordinary one (art. 19 c. 2).
+        apart_arrears: Arrears taxed apart, whose tax waits for those
+            contributions.
         fringe_value: Total fringe benefit value (FringeEvent only).
         fringe_inps: Fringe INPS-taxable portion (FringeEvent only).
         fringe_irpef: Fringe IRPEF-taxable portion (FringeEvent only).
@@ -186,6 +189,7 @@ class EventEffect:
     separate_irpef_delta: Decimal = _ZERO
     substitute_delta: Decimal = _ZERO
     apart_inps_delta: Decimal = _ZERO
+    apart_arrears: tuple[ApartArrears, ...] = ()
     fringe_value: Decimal = _ZERO
     fringe_inps: Decimal = _ZERO
     fringe_irpef: Decimal = _ZERO

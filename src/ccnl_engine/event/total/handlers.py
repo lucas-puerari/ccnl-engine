@@ -66,6 +66,7 @@ if TYPE_CHECKING:
     from ccnl_engine.pay_item.facade import PayItem
     from ccnl_engine.regime.room.rules import SubstituteRoom
     from ccnl_engine.sickness.models import SicknessEpisode
+    from ccnl_engine.variable_pay.arrears.models import ApartArrears
 
 #: Catalog feature each event type executes.  A bonus has none of its own:
 #: its PdR substitute tax is the ``bonus_pdr`` decision of the run.
@@ -117,7 +118,8 @@ def _has_effect(effect: EventEffect) -> bool:
     Returns:
         ``True`` when ``effect`` changes the payslip or records a decision.
     """
-    return bool(effect.decisions) or any(i.amount for i in effect.intents)
+    decided = bool(effect.decisions or effect.apart_arrears)
+    return decided or any(i.amount for i in effect.intents)
 
 
 @dataclass(frozen=True)
@@ -128,7 +130,8 @@ class _EventTotals:
     handler had an effect (see :func:`_has_effect`).  ``separate_irpef_base``
     is the part of ``irpef_base`` withheld apart from the pay of the period
     (art. 23 c. 2 lett. b) DPR 600/1973); ``apart_inps_base`` the part of
-    ``inps_base`` taxed apart (art. 17 TUIR).  ``leave`` is the leave account
+    ``inps_base`` taxed apart (art. 17 TUIR), ``apart_arrears`` the arrears
+    in it.  ``leave`` is the leave account
     after the run, set by :func:`~ccnl_engine.leave.services.run_leave`;
     ``None`` leaves the account of the opening state unchanged.
     ``paid_sick_gap`` is the deduction of the sick days the CCNL pays less
@@ -148,6 +151,7 @@ class _EventTotals:
     work_time_cap_used: Decimal = _ZERO
     separate_irpef_base: Decimal = _ZERO
     apart_inps_base: Decimal = _ZERO
+    apart_arrears: tuple[ApartArrears, ...] = ()
     decisions: tuple[CalculationDecision, ...] = ()
     issues: tuple[CalculationIssue, ...] = ()
     executed_features: frozenset[str] = frozenset()
@@ -179,6 +183,7 @@ class _EventAccumulator:
     irpef: Decimal = _ZERO
     separate_irpef: Decimal = _ZERO
     apart_inps: Decimal = _ZERO
+    apart_arrears: tuple[ApartArrears, ...] = ()
     substitute: Decimal = _ZERO
     fringe_value: Decimal = _ZERO
     fringe_inps: Decimal = _ZERO
@@ -216,6 +221,7 @@ class _EventAccumulator:
         self.irpef += result.irpef_delta
         self.separate_irpef += result.separate_irpef_delta
         self.apart_inps += result.apart_inps_delta
+        self.apart_arrears += result.apart_arrears
         self.substitute += result.substitute_delta
         self.fringe_value += result.fringe_value
         self.fringe_inps += result.fringe_inps
@@ -275,6 +281,7 @@ class _EventAccumulator:
             work_time_cap_used=self.work_time_cap.used - self.opening_cap.used,
             separate_irpef_base=self.separate_irpef,
             apart_inps_base=self.apart_inps,
+            apart_arrears=self.apart_arrears,
             decisions=tuple(self.decisions),
             issues=(*self.issues, *tfr_notices(self.work_tfr)),
             executed_features=frozenset(self.executed),
