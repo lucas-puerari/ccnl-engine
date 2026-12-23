@@ -33,6 +33,7 @@ _FACTS = RegimeFacts(
     special_supplement=True,
 )
 _DAY = date(2026, 3, 10)
+_SUNDAY = date(2026, 3, 8)
 _RATE = CalculationDecision(
     capability="night_work",
     status=CalculationStatus.FINAL,
@@ -60,10 +61,13 @@ def test_night_hours_pay_15_percent_of_hour_and_premium() -> None:
         OvertimeEvent(_DAY, Decimal(2), kind=OvertimeKind.HOLIDAY),
         OvertimeEvent(_DAY, Decimal(2), kind=OvertimeKind.NIGHT),
         OvertimeEvent(_DAY, Decimal(2), kind=OvertimeKind.NIGHT_HOLIDAY),
+        OvertimeEvent(_SUNDAY, Decimal(2), kind=OvertimeKind.SUNDAY),
+        OvertimeEvent(_SUNDAY, Decimal(2), kind=OvertimeKind.NIGHT_SUNDAY),
+        OvertimeEvent(_SUNDAY, Decimal(2), kind=OvertimeKind.REST_DAY),
     ],
 )
 def test_holiday_and_night_overtime_pay_on_their_gross(event: OvertimeEvent) -> None:
-    """The overtime gross, 15 here, the hour included: 2.25."""
+    """The overtime gross, 15 here, the hour included: 2.25; a Sunday counts."""
     assert _run(event) == SpecialSupplement("paid", Decimal("2.25"), Decimal(15))
 
 
@@ -71,6 +75,7 @@ def test_holiday_and_night_overtime_pay_on_their_gross(event: OvertimeEvent) -> 
     "event",
     [
         OvertimeEvent(_DAY, Decimal(2)),
+        OvertimeEvent(_SUNDAY, Decimal(2)),
         OvertimeEvent(_DAY, Decimal(2), kind=OvertimeKind.REST_DAY),
         HolidayWorkEvent(_DAY, hours=Decimal(8)),
         ShiftWorkEvent(_DAY, hours=Decimal(8), kind=ShiftKind.DAY),
