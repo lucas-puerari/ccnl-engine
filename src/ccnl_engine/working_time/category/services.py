@@ -5,7 +5,8 @@ impiegati, at a level that holds both (Terme art. 24: Sunday overtime at 50%
 or 65%).  Without ``Employment.category`` the event is priced in each of the
 categories: the premium they share is paid; when they differ, or only one of
 them has a premium, none is chosen.  The hours are then paid without it and
-the run names the missing fact, for that work only.
+the run names the missing fact, for that work only
+(:data:`PREMIUM_CATEGORY_UNKNOWN`).
 """
 
 from __future__ import annotations

@@ -292,6 +292,10 @@
       {
         "kind": "info",
         "text": "TAXES OF THE TFR: the household is not a withholding agent (D.P.R. 600/1973 art. 23), so the settlement is paid without the separate tax and without the 17% on the revaluations, which the worker settles with the tax return (D.Lgs. 47/2000 art. 11 c. 4). The tfr_revaluation decision gives the 17% on the revaluation of the year as worker_substitute_tax, for information; the 17% on the revaluations of the earlier years and the separate tax are not computed."
+      },
+      {
+        "kind": "info",
+        "text": "TFR (Art. 41): a TfrAdvanceEvent pays an advance of c. 2, takes it off the settlement of the year, revalues it up to its payment (a month counts from its 15th day), and reports one above 70% of the TFR accrued or a second one in the year."
       }
     ]
   },
@@ -1087,7 +1091,7 @@
     "effective_until": null,
     "source": "https://lavorodomestico.assindatcolf.it/wp-content/uploads/2026/04/CCNL.pdf",
     "verification_status": "unverified",
-    "source_hash": "b94c9ec087f2fbd600a51143f8c437db17b2bb417b4d91bcb284c7052d944def",
+    "source_hash": "e2dbe36615805b8f1e37427d07212f2d8e2b761835e1049824bf3c71e6baaed8",
     "published_at": "2026-10-08",
     "source_type": "commercial_secondary"
   },
@@ -2052,6 +2056,37 @@
         "divisor": "30",
         "max_days": 15
       }
+    },
+    "tfr_advance": {
+      "max_share": "0.70",
+      "once_a_year": true,
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "ccnl-lavoro-domestico-2025-10-28",
+            "title": "CCNL sulla disciplina del rapporto di lavoro domestico, 28 ottobre 2025 (testo Assindatcolf)",
+            "kind": "associazione",
+            "url": "https://lavorodomestico.assindatcolf.it/wp-content/uploads/2026/04/CCNL.pdf",
+            "published_on": "2025-10-28",
+            "sha256": "122ca6a72196a835976abac7fb988dc1502973941d52891a546512347fdc9dcf"
+          },
+          "page": "47",
+          "section": "Art. 41 c. 2 - Trattamento di fine rapporto (T.F.R.)",
+          "quote": "2. I datori di lavoro anticiperanno, a richiesta del lavoratore e per non più di una volta all'anno, il T.F.R. nella misura massima del 70% di quanto maturato."
+        },
+        "transformation": "70% = 0.70 of the TFR accrued; one request a year. The clause bounds what the worker may demand: an advance the employer agrees to pay beyond it is paid with a notice, and only one above the TFR accrued is refused. 'Quanto maturato' is the fund at 31 December of the year before plus the quotas of the year, the run's own included, less the advances of the year, without the revaluation, which accrues at 31 December or at the end (art. 2120 cc. 4-5 c.c.); the year is the calendar year. Open reading: the text does not say how the revaluation of the year treats an advance. Under the general criterion of the maintainer for an ambiguous clause, the reading favourable to the worker, not a decision on this clause, an advance is revalued up to its payment and not after, at the rate of an employment ended that day (a month counts from its 15th day, art. 2120 c. 5 c.c., so 700 EUR paid on 10 January get none and from the 15th 2.54 EUR): art. 41 c. 1 has the 1,5% 'mensilmente riproporzionato' and art. 2120 c. 9 c.c. takes the advance off 'a tutti gli effetti', which it can only do from the day it is paid. On level BS convivente, a fund of 1000 EUR, 700 paid in January 2026 and the end on 31 March: 6.85 EUR. The other readings: 4.31, the advance off the fund from 1 January; 5.65, the same with the advance taken first from the quota of January.",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-23T05:18:50Z",
+          "effective_from": "2025-11-01",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-23T05:18:50Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-23-ai-domestic-tfr-advance"
+        }
+      }
     }
   },
   "verification": {
@@ -2566,6 +2601,28 @@
         ],
         "independence": "same_process",
         "checked": [
+          "coverage.notes"
+        ]
+      },
+      {
+        "id": "2026-12-23-ai-domestic-tfr-advance",
+        "date": "2026-12-23",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "The advance on the TFR of art. 41 c. 2, against the signed CCNL of 28 October 2025 (PDF p. 47) and art. 2120 c.c. on Normattiva.",
+        "outcome": "confirmed",
+        "sources": [
+          {
+            "url": "https://lavorodomestico.assindatcolf.it/wp-content/uploads/2026/04/CCNL.pdf",
+            "sha256": "122ca6a72196a835976abac7fb988dc1502973941d52891a546512347fdc9dcf"
+          }
+        ],
+        "findings": [
+          "Open: the text does not say how the revaluation of the year treats an advance; the general criterion favourable to the worker gives it the months before its payment."
+        ],
+        "independence": "same_process",
+        "checked": [
+          "work_rules.tfr_advance",
           "coverage.notes"
         ]
       }

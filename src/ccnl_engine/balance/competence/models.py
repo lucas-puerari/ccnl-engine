@@ -185,6 +185,7 @@ class EmploymentAccrualState:
         | None = None,
         windows: tuple[ExtraMonthWindow, ...] | None = None,
         notice_spans: tuple[tuple[Span, ...], tuple[Span, ...]] | None = None,
+        tfr_advances: tuple[tfr.TfrAdvancePaid, ...] = (),
     ) -> EmploymentAccrualState:
         """Return the state with ``run_id`` closed and its INPS base added.
 
@@ -204,6 +205,7 @@ class EmploymentAccrualState:
             windows: Extra-month windows after the run, ``None`` to keep them.
             notice_spans: Ferie and work injury spans after the run,
                 ``None`` to keep the state's.
+            tfr_advances: TFR advances the run paid, added to its year.
 
         Returns:
             A new state with ``run_id`` appended; it is validated again.
@@ -231,7 +233,9 @@ class EmploymentAccrualState:
                 if sickness_episodes is None
                 else sickness_episodes
             ),
-            tfr_quotas=tfr.quotas_with(self.tfr_quotas, run_id.year, tfr_quota),
+            tfr_quotas=tfr.quotas_with(
+                self.tfr_quotas, run_id.year, tfr_quota, tfr_advances
+            ),
             leave=self.leave if leave is None else leave,
             extra_month_windows=self.extra_month_windows
             if windows is None

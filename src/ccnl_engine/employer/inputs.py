@@ -141,7 +141,8 @@ class EmployerProfile:
             ``None`` means unknown; a rule restricted to that section is
             withheld with a ``missing_fact`` blocker, and an element it pays
             at another amount (Logistica EDR 2011 and holidays on a day off,
-            arts. 60 and 71) is paid as outside it, with the same blocker.
+            arts. 60 and 71, and the pay of a day, arts. 61 and 73) is paid
+            as outside it, with the same blocker.
         permit_carryover: How the employer settles the permits not taken
             within their year, on a CCNL that leaves the choice
             (``LeaveRules.permit_deadline``, Commercio Art. 158): ``True``

@@ -161,7 +161,8 @@ class OpeningBalances:
         tfr_quotas: TFR the payments and competence runs accrued with the
             employer, per competence year (the quotas net of the
             additional IVS, posted to the company or to the Fondo
-            Tesoreria INPS).  ``None`` means not known: a termination in
+            Tesoreria INPS), with the advances on the TFR paid in the year
+            (``TfrQuotaYtd.advances``).  ``None`` means not known: a termination in
             ``tax_year`` or earlier whose TFR the engine computes then has a
             ``missing_fact tfr_quotas`` blocker; the runs of the next years
             count their own.

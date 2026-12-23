@@ -38,11 +38,66 @@
       ]
     },
     {
+      "id": "leave",
+      "variant": "permits_of_a_longer_week",
+      "clause": "Sez. IV Tit. II art. 6, p. 75",
+      "text": 1,
+      "page": 75,
+      "quote": "ai fini di tutti gli istituti contrattuali si applica il principio della proporzionalità diretta",
+      "requirement_ids": [
+        "leave_permits_of_a_longer_week"
+      ]
+    },
+    {
+      "id": "minimum_pay",
+      "variant": "longer_week",
+      "clause": "Sez. IV Tit. II art. 6, p. 75",
+      "text": 1,
+      "page": 75,
+      "quote": "saranno retribuite senza le maggiorazioni previste",
+      "requirement_ids": [
+        "minimum_pay_longer_week"
+      ]
+    },
+    {
       "id": "overtime",
       "variant": "exempt_quota",
       "clause": "Art. 7, signed renewal, p. 35: 8% exempt-quota overtime supplement",
       "requirement_ids": [
         "overtime_exempt_quota"
+      ]
+    },
+    {
+      "id": "overtime",
+      "variant": "longer_week",
+      "clause": "Sez. IV Tit. II art. 6, p. 75",
+      "text": 1,
+      "page": 75,
+      "quote": "oltre la quarantesima ora e fino al normale orario individuale",
+      "requirement_ids": [
+        "overtime_longer_week"
+      ]
+    },
+    {
+      "id": "overtime",
+      "variant": "sunday_rest_on_another_day",
+      "clause": "Sez. IV Tit. III art. 7 rows f) and m), pp. 120-121",
+      "text": 1,
+      "page": 120,
+      "quote": "straordinario festivo con riposo compensativo",
+      "requirement_ids": [
+        "overtime_sunday_rest_on_another_day"
+      ]
+    },
+    {
+      "id": "overtime",
+      "variant": "weekday_holiday_with_rest",
+      "clause": "Sez. IV Tit. III art. 7 row f), p. 120",
+      "text": 1,
+      "page": 120,
+      "quote": "straordinario festivo con riposo compensativo",
+      "requirement_ids": [
+        "overtime_weekday_holiday_with_rest"
       ]
     },
     {
@@ -101,6 +156,28 @@
       ]
     },
     {
+      "id": "sunday_holiday",
+      "variant": "fourth_of_october",
+      "clause": "Sez. IV Tit. III art. 9, pp. 123-124",
+      "text": 1,
+      "page": 123,
+      "quote": "S. Francesco (4 ottobre)",
+      "requirement_ids": [
+        "sunday_holiday_fourth_of_october"
+      ]
+    },
+    {
+      "id": "sunday_work",
+      "variant": "ordinary_hours_with_rest",
+      "clause": "Sez. IV Tit. III art. 7 rows d) and i), p. 120",
+      "text": 1,
+      "page": 120,
+      "quote": "festivo con riposo compensativo",
+      "requirement_ids": [
+        "sunday_work_ordinary_hours_with_rest"
+      ]
+    },
+    {
       "id": "termination_notice",
       "variant": "suspended_by_injury",
       "clause": "Sez. IV Tit. VI art. 1, p. 157",
@@ -109,6 +186,17 @@
       "quote": "infortunio sul lavoro sospende il decorso del preavviso nel caso di licenziamento",
       "requirement_ids": [
         "termination_notice_suspended_by_injury"
+      ]
+    },
+    {
+      "id": "welfare",
+      "variant": "equalising_element_part_time",
+      "clause": "Sez. IV Tit. IV art. 13, p. 138",
+      "text": 1,
+      "page": 138,
+      "quote": "onnicomprensiva e non incidente sul Tfr",
+      "requirement_ids": [
+        "welfare_equalising_element_part_time"
       ]
     },
     {

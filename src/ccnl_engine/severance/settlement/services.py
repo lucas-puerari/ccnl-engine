@@ -5,8 +5,9 @@ asks the engine for the TFR it pays and the tax it withholds:
 
 - the TFR due is the fund at 31 December of the year before
   (``Employment.tfr_fund``), the quotas the runs of the termination year
-  accrued with the employer (the accrual state, the run's own included)
-  and the revaluation of the fund for the termination year, net of its
+  accrued with the employer (the accrual state, the run's own included),
+  less the advances paid in it (art. 2120 c. 9 c.c.), and the
+  revaluation of the fund for the termination year, net of its
   17% substitute tax (art. 2120 c. 4-5 c.c., D.Lgs. 47/2000 art. 11);
 - the taxable is the TFR less the revaluations already taxed at the
   substitute rate (art. 19 c. 1 TUIR): the fund less its stated
@@ -45,6 +46,7 @@ from ccnl_engine.decision.models import (
     CalculationDecision,
     CalculationIssue,
 )
+from ccnl_engine.severance.advance.rules import advances_of_year, total
 from ccnl_engine.severance.settlement.decision.services import (
     _issues,
     _payout_decision,
@@ -59,6 +61,7 @@ from ccnl_engine.severance.settlement.fund.services import (
     _rules_of,
 )
 from ccnl_engine.severance.settlement.gap.models import (
+    _ADVANCES_ABOVE_TFR,
     _FUND_UNKNOWN,
     _PERIOD_UNKNOWN,
     _QUOTAS_UNKNOWN,
@@ -171,7 +174,10 @@ def tfr_settlement(
         return TfrSettlement(None, _QUOTAS_UNKNOWN)
     quotas = before + run_quota
     revaluation = _revaluation(ctx, fund)
-    payout = fund.amount + quotas + (revaluation or _ZERO)
+    advances = total(advances_of_year(ctx))
+    payout = fund.amount + quotas - advances + (revaluation or _ZERO)
+    if payout < _ZERO:
+        return TfrSettlement(None, _ADVANCES_ABOVE_TFR)
     rules = _rules_of(ctx, year)
     months = (
         None
@@ -195,6 +201,8 @@ def tfr_settlement(
             "not_computed" if months is None else Decimal(months) / _MONTHS
         ),
     }
+    if advances:
+        inputs["advances_of_year"] = advances
     settlement = TfrSettlement(payout, None, revaluation is None, inputs=inputs)
     return _with_tax(settlement, (ctx, rules), fund, quotas, months, event)
 

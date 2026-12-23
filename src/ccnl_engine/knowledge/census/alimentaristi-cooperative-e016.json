@@ -442,9 +442,9 @@
       "calculation": "src/ccnl_engine: commissions",
       "state": "unverified",
       "scenarios": [
-        "tests/mutation/ccnl_engine/variable_pay/commission/test_role_and_runs.py::test_the_tredicesima_of_a_vp_holds_the_average"
+        "tests/mutation/ccnl_engine/variable_pay/commission/window/test_rules.py::test_the_viaggiatore_reads_the_average_in_the_tredicesima_only[vp]"
       ],
-      "remediation": "Bundle repo/src/ccnl_engine/knowledge/agreement/alimentaristi-cooperative-e016.json#work_rules.commission_levels is read by the engine; collect an exact E016 clause-specific payroll pytest node for all quoted values, eligibility and 2026–27 dates (none established for the complete variant). Existing collected nodes cover only part of the variant: tests/mutation/ccnl_engine/variable_pay/commission/test_role_and_runs.py::test_the_tredicesima_of_a_vp_holds_the_average."
+      "remediation": "Bundle repo/src/ccnl_engine/knowledge/agreement/alimentaristi-cooperative-e016.json#work_rules.commission_levels is read by the engine; collect an exact E016 clause-specific payroll pytest node for all quoted values, eligibility and 2026–27 dates (none established for the complete variant). Existing collected nodes cover only part of the variant: tests/mutation/ccnl_engine/variable_pay/commission/window/test_rules.py::test_the_viaggiatore_reads_the_average_in_the_tredicesima_only[vp]."
     },
     {
       "id": "contract_vacancy_annex_1993_30_50_percent",
