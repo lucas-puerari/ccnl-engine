@@ -99,7 +99,7 @@
       "valid_to": "2027-12-31",
       "ruleset_id": "ccnl/agenzie-viaggio-fiavet",
       "ruleset_version": "2026.2",
-      "source_hash": "39af98cd63547997f5d9527b854f78c74c88fef7314920f0bf1fa42f7279dd2f",
+      "source_hash": "5db41c2fb51cd213f838575d794e6cc197cb76722fb76cfb3ed928bbdd3da160",
       "source_type": "institutional_secondary",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/agenzie-viaggio-fiavet.json.gz"
@@ -252,7 +252,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/autoscuole-unasca",
       "ruleset_version": "2026.13",
-      "source_hash": "6b197e0543d0114fa116f15d2f64cf720c025b493035ea26a137f6c76e5b2d02",
+      "source_hash": "ea9f40765c95deb3f61febc5aacd9418b03da614ce156a136e2f57efe4c3de4f",
       "source_type": "contracting_party",
       "owner": "maintainer",
       "wheel_resource": "agreement/autoscuole-unasca.json.gz"
@@ -286,7 +286,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/aziende-termali-federterme",
       "ruleset_version": "2024.1",
-      "source_hash": "0ffb90502ca88d5b9411dcf79b60c69af4cf20244ed562b39fcc43dbd3b2fcb2",
+      "source_hash": "6dc908de80014a7bee5a42ac599957b1facf53966d1f593010698a26c49b82c4",
       "source_type": "commercial_secondary",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/aziende-termali-federterme.json.gz"
@@ -490,7 +490,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/commercio-confcommercio",
       "ruleset_version": "2026.2",
-      "source_hash": "30dfd0d5a9eab7ab3dd20e61ecc5a3370d0c427ac442f7f4ca68d8cb8fa9ba16",
+      "source_hash": "9bb44384ae8ef1f650bc3956e506ae12448fc589a4c23035e4de0b1ca4d412d5",
       "source_type": "contracting_party",
       "owner": "maintainer",
       "wheel_resource": "agreement/commercio-confcommercio.json.gz"
@@ -1802,7 +1802,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/pubblici-esercizi-fipe-angem",
       "ruleset_version": "2026.2",
-      "source_hash": "950f66ca2cc7f5e029ce56292d0f8c4cc5680ac168e4dcca377866d15c0807c9",
+      "source_hash": "244f6890035a25411cfb621153854ae59dd41fc35f33c30e4cfb781492a84bd9",
       "source_type": "contracting_party",
       "owner": "maintainer",
       "wheel_resource": "agreement/pubblici-esercizi-fipe-angem.json.gz"
@@ -2978,7 +2978,7 @@
       "valid_to": null,
       "ruleset_id": null,
       "ruleset_version": null,
-      "source_hash": "a86f519fad3a459b2cdcf2ea320914e6d2b6a3845056d86829c40af9b3d4efe7",
+      "source_hash": "d39fa48de9070184f80b896dc25e0244df9a8b0d386993c5f3d91a4368bd9784",
       "source_type": null,
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "census/commercio-confcommercio.json.gz",
