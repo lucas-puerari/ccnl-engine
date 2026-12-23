@@ -29,7 +29,6 @@ from scripts.provenance.reference_case.check import (
     count_by_status as count_cases,
 )
 from scripts.provenance.reference_case.generated import is_generated
-from scripts.provenance.replay.check import INPUT_KEYS
 from scripts.provenance.rules import (
     STATUSES,
     ccnl_rules,
@@ -246,23 +245,22 @@ def _runnable(path: Path) -> bool:
     case = load_case(path)
     inputs = case.get("inputs")
     expected = case.get("expected")
-    allowed = (
-        INPUT_KEYS | {"scenario", "opening"}
-        if is_generated(case)
-        else _INPUT_KEYS | _OPTIONAL_INPUT_KEYS
-    )
     return (
         isinstance(inputs, dict)
         and isinstance(expected, dict)
-        and _INPUT_KEYS <= set(inputs) <= allowed
+        and _INPUT_KEYS <= set(inputs) <= _INPUT_KEYS | _OPTIONAL_INPUT_KEYS
         and bool(expected)
         and set(expected) <= _EXPECTED_KEYS
     )
 
 
 def test_case_declares_runnable_inputs() -> None:
-    """Every case carries the inputs the runner uses and pins some of its values."""
-    assert [p.stem for p in _ALL_CASES if not _runnable(p)] == []
+    """Every case carries the inputs the runner uses and pins some of its values.
+
+    One on a generated payslip has the inputs of its validation packet.
+    """
+    own = [p for p in _ALL_CASES if not is_generated(load_case(p))]
+    assert [p.stem for p in own if not _runnable(p)] == []
 
 
 _RULES = inventory()

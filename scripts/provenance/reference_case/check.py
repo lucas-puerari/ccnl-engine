@@ -56,7 +56,7 @@ from scripts.provenance.reference_case.generated import (
     GENERATED_KIND,
     generated_errors,
     is_generated,
-    names,
+    packet_of,
 )
 
 if TYPE_CHECKING:
@@ -168,9 +168,6 @@ class CaseEvidence:
         axes: The complete outputs it validates.
         elements: The components and rates it pins.
         kind: Kind of the source of a ``verified`` case.
-        entered: Totals of a generated payslip that follow from values typed
-            into the program: they prove nothing.
-        explained: Totals that differ from it, with the causes stated.
     """
 
     file: str
@@ -178,8 +175,6 @@ class CaseEvidence:
     axes: tuple[str, ...]
     elements: tuple[str, ...] = ()
     kind: str | None = None
-    entered: tuple[str, ...] = ()
-    explained: tuple[str, ...] = ()
 
     @property
     def generated(self) -> bool:
@@ -237,7 +232,7 @@ def verification_errors(case: Mapping[str, object]) -> list[str]:
     if status == "verified":
         errors.extend(_verified_errors(source, case.get("tolerance")))
         if is_generated(case):
-            errors.extend(generated_errors(case, source))
+            errors.extend(generated_errors(case, AXIS_OF))
     elif is_generated(case):
         errors.append(f"a source of kind {GENERATED_KIND!r} makes a 'verified' case")
     return errors
@@ -339,7 +334,7 @@ def _iso_date(value: object) -> bool:
 
 
 def _ccnl_id(case: Mapping[str, object]) -> str | None:
-    inputs = case.get("inputs")
+    inputs = (packet_of(case) if is_generated(case) else case).get("inputs")
     ccnl_id = inputs.get("ccnl_id") if isinstance(inputs, dict) else None
     return ccnl_id if isinstance(ccnl_id, str) else None
 
@@ -364,28 +359,14 @@ def index(cases_dir: Path = CASES_DIR) -> dict[str, tuple[CaseEvidence, ...]]:
 
 
 def _evidence(file: str, case: Mapping[str, object]) -> CaseEvidence:
-    """Return the evidence of a valid case.
-
-    Returns:
-        The evidence, with the totals a generated payslip does not prove.
-    """
     status, source = str(case["verification"]), case.get("source")
     kind = source.get("kind") if isinstance(source, dict) else None
-    entered: tuple[str, ...] = ()
-    explained: tuple[str, ...] = ()
-    if isinstance(source, dict) and is_generated(case):
-        entered = names(source.get("entered"))
-        differences = case.get("differences")
-        if isinstance(differences, dict):
-            explained = tuple(AXIS_OF[key] for key in differences)
     return CaseEvidence(
         file,
         status,
-        names(case.get("axes")),
-        names(case.get("elements")),
+        tuple(str(a) for a in _labels(case, "axes") or ()),
+        tuple(str(e) for e in _labels(case, "elements") or ()),
         str(kind) if status == "verified" else None,
-        entered,
-        explained,
     )
 
 

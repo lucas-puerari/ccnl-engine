@@ -10,8 +10,7 @@ transcription of a signed source; a `hand oracle` recomputes the
 pipeline from the same sources; only a `provider output` (a real
 payslip, an official worked example, the output of another payroll
 program) is independent of them. A `payslip generated on fictitious
-data` is weaker than a real one: nobody was paid with it, and what
-was typed into the program is not credited.
+data` is weaker than a real one: nobody was paid with it.
 `Totals` lists the complete outputs compared; `Components` the parts
 of a total (fixed allowances, bases, tax components) and `Rates and
 rules` the rates compared: neither covers the total it belongs to.

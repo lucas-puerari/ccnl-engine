@@ -508,7 +508,7 @@ pins. Each expected value belongs to a declared axis or element, and each
 declared one is backed by an expected value: fixed allowances alone never
 claim the `gross` axis, an INPS rate never the contributions. A `verified` case names in `source` the
 `kind` of output (`observed_payslip`, `official_worked_example` or
-`independent_payroll_output`), an
+`provider_output`), an
 immutable reference to it (the `sha256` of the document or the `path` of a
 file versioned in the repository), who checked it and when (`verified_by`,
 `verified_at`), how its expected values were produced without the engine
@@ -529,34 +529,30 @@ edit to the JSON file.
 
 A CCNL with no real payslip and no official example may be compared with a
 payslip that another payroll program computed on fictitious data: a
-`verified` case whose `source.kind` is `independent_payroll_output`. It is
-weaker evidence than a real payslip: nobody was paid with it, the program may
-share our reading of a rule, and what we typed into it proves nothing. So it
-is never called an observed payslip, it is counted apart
-(`verification.generated_cases`, the axis `program_compared`), and
+`verified` case whose `source.kind` is `provider_output`. It is weaker
+evidence than a real payslip: nobody was paid with it, the program may share
+our reading of a rule, and what we typed into it proves nothing. So it is
+counted apart (`verification.generated_cases`, the axis `program_compared`)
+and never called an observed payslip.
+
+The comparison is recorded once, in a
+[validation packet](../trust/validation-packet.md) that `source.path` names:
+program and version, with the ISO date of its tables, in `versions.provider`,
+the `sha256` of the payslip, the inputs, the amounts of the engine and the
+result of each total. A total that follows from values we typed (pay table,
+rates) is `pending` there, with the reason, and covers nothing. The case adds
+the amounts of the payslip (`expected`) and the causes of each difference.
 `scripts/provenance/reference_case/generated.py` requires:
 
-- in `source`, the `program`, its `version`, the day of its tables
-  (`tables_dated`), the `sha256` of the saved payslip and `data`:
-  `fictitious`;
-- in `source`, `entered` and `computed`: each axis once, in the first when
-  it follows from values we typed (pay table, rates), in the second when the
-  program worked it out. `independence` says in words what was typed. Tax,
-  net and TFR must be computed; the validation matrix credits only computed
-  totals that match;
-- the axes `gross`, `employee_contributions`, `tax`, `net` and `tfr`, with a
-  `tolerance` of at most 0.05;
-- in `expected`, the amounts of the payslip. Where the engine differs beyond
-  the tolerance, `differences` holds for that value the amount of the
-  `engine` and its `causes`, each with `amount` (engine less payslip),
-  `explanation`, `document`, `page` and `quote`; the causes add up to the
-  whole difference, and the engine must keep giving the recorded amount.
+- gross, employee contributions, tax, net and TFR, with a `tolerance` of at
+  most 0.05; tax, net and TFR worked out by the program, so never `pending`;
+- for each total the packet explains, `differences`: a list of causes by
+  total, each with `amount` (engine less payslip), `document`, `page` and
+  `quote`, which add up to the whole difference. The engine must keep giving
+  the amount of the packet, to the cent.
 
 A CCNL with a real payslip or an official example keeps that one: the gate
-refuses a generated payslip beside it. The `inputs` are those of a
-[validation packet](validation-packet.md), run by
-`tests/knowledge/ccnl_engine/period/validation_packet/test_generated_payslip.py`.
-
+refuses a generated payslip beside it.
 
 ## Quality gates
 

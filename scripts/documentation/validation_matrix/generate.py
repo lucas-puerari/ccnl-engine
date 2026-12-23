@@ -52,8 +52,6 @@ from typing import TYPE_CHECKING, Any, Final
 if TYPE_CHECKING:
     from collections.abc import Iterable
 
-    from scripts.provenance.reference_case.check import CaseEvidence
-
 sys.path.insert(0, str(Path(__file__).resolve().parents[3]))
 
 from scripts.documentation.validation_matrix.demo import render
@@ -181,7 +179,8 @@ def _add_reference_cases(rows: dict[str, Row]) -> None:
         row = rows[ccnl]
         for case in cases:
             if case.generated:
-                _add_generated(row, case)
+                # The totals it proves are those its validation packet covers.
+                row.sources.add("payslip generated on fictitious data")
                 continue
             verified = case.verification == "verified"
             row.sources.add("payslip or official example" if verified else "primary")
@@ -190,20 +189,6 @@ def _add_reference_cases(rows: dict[str, Row]) -> None:
             independence = "provider output" if verified else "source-linked"
             row.pin(case.axes + case.elements, independence)
             row.outcomes.add("match")
-
-
-def _add_generated(row: Row, case: CaseEvidence) -> None:
-    """Add a payslip another program generated on fictitious data.
-
-    Only the totals the program computed and the engine matched count.
-    """
-    row.sources.add("payslip generated on fictitious data")
-    row.cycles.add("ordinary month")
-    row.relationships.add("permanent, full time")
-    unproven = {*case.entered, *case.explained}
-    credited = [axis for axis in case.axes if axis not in unproven]
-    row.pin(credited, "provider output")
-    row.outcomes.add("explained variance" if case.explained else "match")
 
 
 def _add_payslips(rows: dict[str, Row]) -> None:
@@ -305,8 +290,7 @@ def build_page(rows: dict[str, Row]) -> str:
         "pipeline from the same sources; only a `provider output` (a real",
         "payslip, an official worked example, the output of another payroll",
         "program) is independent of them. A `payslip generated on fictitious",
-        "data` is weaker than a real one: nobody was paid with it, and what",
-        "was typed into the program is not credited.",
+        "data` is weaker than a real one: nobody was paid with it.",
         "`Totals` lists the complete outputs compared; `Components` the parts",
         "of a total (fixed allowances, bases, tax components) and `Rates and",
         "rules` the rates compared: neither covers the total it belongs to.",

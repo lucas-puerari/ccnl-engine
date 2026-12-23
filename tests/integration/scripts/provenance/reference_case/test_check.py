@@ -140,7 +140,7 @@ def test_a_generated_payslip_clears_a_production_ccnl_and_is_counted_apart(
 ) -> None:
     """It is evidence where there is no payslip, never counted as one."""
     knowledge = _knowledge(tmp_path / "k", x="production")
-    folder = _cases(tmp_path, a=generated_case())
+    folder = _cases(tmp_path, a=generated_case(tmp_path))
 
     assert production_errors(knowledge, folder) == []
     assert verified_count_errors(knowledge, folder) == [
@@ -151,14 +151,12 @@ def test_a_generated_payslip_clears_a_production_ccnl_and_is_counted_apart(
     ]
     (evidence,) = index(folder)["x"]
     assert evidence.generated
-    assert evidence.to_json()["kind"] == "independent_payroll_output"
-    assert evidence.entered == ("gross", "employee_contributions")
-    assert evidence.explained == ("net",)
+    assert evidence.to_json()["kind"] == "provider_output"
 
 
 def test_a_generated_payslip_does_not_stand_beside_a_real_one(tmp_path: Path) -> None:
     """A CCNL with a verified case or a replayed payslip refuses it."""
-    alone = generated_case()
+    alone = generated_case(tmp_path)
     folder = _cases(tmp_path, a=alone)
     message = (
         "reference_case/a.json: x has a payslip or an official example, "
