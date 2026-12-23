@@ -691,8 +691,8 @@ def _year(name: str) -> CompetenceYearResult:
                 headcount=Headcount(s.headcount),
                 provincial_pay_element=s.provincial_pay_element,
                 inps_sector=s.inps_sector,
-                # Chimica: a premio di partecipazione, no elemento perequativo.
-                second_level_premium=True if s.ccnl == _CHIMICA else None,
+                # A company premium: no element of guarantee is owed.
+                second_level_premium=s.ccnl in {_CHIMICA, _ALIMENTARI} or None,
                 contractual_funds=frozenset() if s.ccnl == _METAL else None,
                 # The permits of 2026 are carried to 2027 (art. 158): the
                 # year of the oracle pays none of them.
