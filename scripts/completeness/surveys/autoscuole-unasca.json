@@ -870,13 +870,13 @@
     },
     {
       "id": "sickness",
-      "variant": "all",
+      "variant": "ratei_withheld",
       "clause": "Art. 23 D c. 5",
       "text": 0,
       "page": 25,
       "quote": "La parte di indennità afferente i ratei di 13a e 14a",
       "requirement_ids": [
-        "sickness_ratei_withheld_early"
+        "sickness_ratei_withheld"
       ]
     },
     {
@@ -892,13 +892,24 @@
     },
     {
       "id": "workplace_injury",
-      "variant": "ratei_and_ferie",
+      "variant": "ratei",
       "clause": "Art. 23 D c. 5",
       "text": 0,
       "page": 25,
       "quote": "trattasi di indennità INAIL anche quella afferente le ferie",
       "requirement_ids": [
-        "workplace_injury_ratei_and_ferie"
+        "workplace_injury_ratei"
+      ]
+    },
+    {
+      "id": "workplace_injury",
+      "variant": "ferie",
+      "clause": "Art. 23 D c. 5",
+      "text": 0,
+      "page": 25,
+      "quote": "trattasi di indennità INAIL anche quella afferente le ferie",
+      "requirement_ids": [
+        "workplace_injury_ferie"
       ]
     }
   ],

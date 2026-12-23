@@ -15,13 +15,14 @@ INPS pays on the month before: 1509.81 and the two twelfths of the 13th and
 205.89.  INPS pays 17 days at 50% and 10 at 66.66%: 890.47, of which six
 sevenths for the month, 763.26, and one seventh for the ratei, 127.21.  The
 worker's INPS rate is 9.19% and a third of the 0.80% of the FIS, 9.4567%:
-763.26 / 0.905433 = 842.98.  Owed: 1509.81 - 205.89 - 842.98 - 127.21 =
-333.73.
+763.26 / 0.905433 = 842.98.  Owed: 1509.81 - 205.89 - 842.98 =
+460.94; the ratei are withheld with the 13th and 14th.
 
 With 300 of overtime in May the base is 1809.81 and 301.635 over 30, 70.3815:
 INPS pays 1067.40, of which one seventh for the ratei, 152.49.  The part of the
 month is 763.256 (c. 4 leaves that of the overtime to the worker), 842.97 over
-0.905433: 1303.92 - 842.97 - 152.49 = 308.46.
+0.905433: 1303.92 - 842.97 = 460.95, 460.94 with the
+days at 50% and at 66.66% each to the cent.
 
 Art. 41 c. 14 (p. 44): the comporto of a fixed-term worker is "un terzo della
 durata del contratto a termine con un minimo di 60 giorni" and the pay of the
@@ -31,9 +32,9 @@ six months, 70 for seven, 120 for twelve, 30 of them at half.
 Level 4, one illness from 10 April to 30 June 2026: 8 June is day 60.  INPS pays
 the 30 days of June at 66.66%, 1174.17.  For six months of contract the company
 tops up the six working days to the 8th: 68.6277 x 6 = 411.77, less the INPS of
-eight days, 313.11: six sevenths, 268.38 / 0.905433 = 296.41, and one seventh,
-44.73.  Paid: 70.63, and nothing from the 9th.  For a year of contract the whole
-June is owed: 1509.81 - 1006.44 / 0.905433 - 167.74 = 230.51.
+eight days, 313.11: six sevenths, 268.38 / 0.905433 = 296.41.  Paid: 115.36,
+and nothing from the 9th.  For a year of contract the whole June is owed:
+1509.81 - 1006.44 / 0.905433 = 398.25.
 """
 
 from datetime import date, timedelta
@@ -135,20 +136,20 @@ def _june_sickness(paid_in_may: str) -> dict[str, Decimal]:
 
 @pytest.mark.census("autoscuole-unasca")
 def test_a_month_of_sickness() -> None:
-    """The INPS part of the month is grossed up, that of the ratei is not."""
+    """The INPS part of the month, grossed up, is set against the pay."""
     items = _june_sickness("1509.81")
     assert items["abs"] == Decimal("1509.81")
     assert items["crnz"] == Decimal("205.89")
     assert items["inps"] == Decimal("890.47")
-    assert items["intg"] == Decimal("333.73")
+    assert items["intg"] == Decimal("460.94")
 
 
 @pytest.mark.census("autoscuole-unasca")
 def test_the_overtime_of_the_month_before_stays_with_the_worker() -> None:
-    """INPS pays 176.93 more; the top-up falls by the ratei alone, 25.27."""
+    """INPS pays 176.93 more and the top-up is the same."""
     items = _june_sickness("1809.81")
     assert items["inps"] == Decimal("1067.40")
-    assert items["intg"] == Decimal("308.46")
+    assert items["intg"] == Decimal("460.94")
 
 
 @pytest.mark.census("autoscuole-unasca")
@@ -247,7 +248,7 @@ def test_a_fixed_term_needs_its_planned_length() -> None:
 
 
 @pytest.mark.census("autoscuole-unasca")
-@pytest.mark.parametrize(("months", "top_up"), [(6, "70.63"), (12, "230.51")], ids=str)
+@pytest.mark.parametrize(("months", "top_up"), [(6, "115.36"), (12, "398.25")], ids=str)
 def test_the_top_up_stops_at_day_sixty(months: int, top_up: str) -> None:
     """INPS goes on; the company pays the days up to the comporto alone."""
     illness = SicknessEpisode(
