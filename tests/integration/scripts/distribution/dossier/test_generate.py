@@ -60,6 +60,7 @@ def test_the_dossier_gathers_every_section() -> None:
     assert coverage["metalmeccanico-federmeccanica"]["employer_cost"] == ("hand oracle")
     assert dossier["sign_off"]["human_signed_off"] == []
     assert dossier["gold_cases"]["verified_reference_cases"]
+    assert "generated_payslip_cases" in dossier["gold_cases"]
     page = render(dossier)
     assert page.startswith("# Validation dossier")
     assert "| `metalmeccanico-federmeccanica` | provider output |" in page

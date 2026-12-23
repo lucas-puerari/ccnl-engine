@@ -33,7 +33,7 @@ def month_absences(ctx: RunContext, suspended: frozenset[date]) -> MonthAbsences
     holidays = ctx.repo.load_national_holidays().in_year(month.year)
     work = ccnl.work_rules
     rules = None if work is None else work.absence_rules
-    paid = set() if rules is None else {p.reason for p in rules.paid_reasons}
+    paid = set() if rules is None else {r.reason for r in rules.reasons if r.shares}
     return unpaid_absences(
         working_days(month, request.full_time_week_days or _WEEK_DAYS, holidays),
         [

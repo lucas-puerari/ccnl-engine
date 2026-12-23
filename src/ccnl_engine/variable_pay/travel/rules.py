@@ -13,9 +13,10 @@ from ccnl_engine.variable_pay.travel.agreed.rules import agreed_clause
 if TYPE_CHECKING:
     from ccnl_engine.variable_pay.travel.inputs import TravelAllowanceEvent
     from ccnl_engine.variable_pay.travel.terms import TravelTerms
+    from ccnl_engine.working_time.travel.hours.models import TravelHoursTiers
     from ccnl_engine.working_time.travel.models import CcnlTravelAllowance
 
-__all__ = ["capped", "divided_band", "tfr_part", "travel_hours_pay"]
+__all__ = ["capped", "divided_band", "tfr_part", "travel_hours_pay", "travel_wage"]
 
 _ZERO = Decimal(0)
 _FEATURE = "travel_allowance"
@@ -32,9 +33,10 @@ def travel_hours_pay(
 
     Returns:
         ``travel_hours`` times ``travel_hours_share`` of the hourly base of
-        the worker; zero when the event states its own amount, the CCNL
-        pays no such share, the worker or the place has no allowance, or
-        the ``daily`` amount of the day absorbs the hours.
+        the worker, the first span of a CCNL with two at all of it; zero
+        when the event states its own amount, the CCNL pays no such share,
+        the worker or the place has no allowance, or the ``daily`` amount of
+        the day absorbs the hours.
 
     Raises:
         MissingRuleError: When the CCNL pays the hours and the event does not
@@ -61,7 +63,48 @@ def travel_hours_pay(
         _FEATURE,
         rules.travel_hours_base,
     )
-    return money(event.travel_hours * share * base.rate)
+    hours = event.travel_hours * share
+    if rules.travel_hours_tiers is not None:
+        hours += _whole_hours(event, rules.travel_hours_tiers) * (1 - share)
+    return money(hours * base.rate)
+
+
+def _whole_hours(event: TravelAllowanceEvent, tiers: TravelHoursTiers) -> Decimal:
+    """Return the hours of travel outside the working hours paid whole.
+
+    The hours travelled within the working hours, already in the monthly pay,
+    use the span first.
+
+    Returns:
+        The hours of the first span left, at most ``travel_hours``.
+
+    Raises:
+        MissingRuleError: When the event does not state the hours of travel
+            within the working hours.
+    """
+    if event.travel_hours_at_work is None:
+        msg = (
+            "the CCNL pays whole the first hours of travel of the day: state "
+            "TravelAllowanceEvent.travel_hours_at_work, 0 for none"
+        )
+        raise MissingRuleError(msg, as_of=event.event_date, feature=_FEATURE)
+    left = max(_ZERO, tiers.whole_hours - event.travel_hours_at_work)
+    return min(left, event.travel_hours or _ZERO)
+
+
+def travel_wage(
+    event: TravelAllowanceEvent, terms: TravelTerms | None, hours_pay: Decimal
+) -> Decimal:
+    """Return the pay of the travel hours of the event that is wage.
+
+    Returns:
+        ``hours_pay`` for each day when the CCNL pays the hours as wage
+        (:class:`TravelHoursTiers`), else zero.
+    """
+    rules = None if terms is None else terms.resolved(event.event_date)
+    if rules is None or rules.travel_hours_tiers is None:
+        return _ZERO
+    return money(hours_pay * event.days)
 
 
 def divided_band(

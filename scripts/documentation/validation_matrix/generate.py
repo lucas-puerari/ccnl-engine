@@ -178,6 +178,10 @@ def _add_reference_cases(rows: dict[str, Row]) -> None:
     for ccnl, cases in index().items():
         row = rows[ccnl]
         for case in cases:
+            if case.generated:
+                # The totals it proves are those its validation packet covers.
+                row.sources.add("payslip generated on fictitious data")
+                continue
             verified = case.verification == "verified"
             row.sources.add("payslip or official example" if verified else "primary")
             row.cycles.add("ordinary month")
@@ -284,7 +288,9 @@ def build_page(rows: dict[str, Row]) -> str:
         "divergences of the review log. `primary` evidence checks the",
         "transcription of a signed source; a `hand oracle` recomputes the",
         "pipeline from the same sources; only a `provider output` (a real",
-        "payslip, an official worked example) is independent of them.",
+        "payslip, an official worked example, the output of another payroll",
+        "program) is independent of them. A `payslip generated on fictitious",
+        "data` is weaker than a real one: nobody was paid with it.",
         "`Totals` lists the complete outputs compared; `Components` the parts",
         "of a total (fixed allowances, bases, tax components) and `Rates and",
         "rules` the rates compared: neither covers the total it belongs to.",
@@ -397,7 +403,7 @@ def summary(rows: dict[str, Row]) -> str:
         "",
         (
             "Totals matched against any independent output (provider packets, "
-            "real payslips, official worked examples), per CCNL:"
+            "real or generated payslips, official worked examples), per CCNL:"
         ),
         "",
     ]
