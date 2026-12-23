@@ -211,6 +211,14 @@ FACT_DEFAULTS: Mapping[str, FieldDefault] = {
         "the totals hold no earlier employment of the tax year: the next run "
         "adds the days of its own"
     ),
+    "OpeningBalances.insurer_ferie": requires_fact(
+        "workplace_injury",
+        "opening_balances.insurer_ferie",
+        FactEnforcement.REPORTED,
+        "unknown part of the INAIL indemnities for ferie still to take: a CCNL "
+        "that withholds it withholds nothing, with the notice "
+        "insurer_ferie_unknown",
+    ),
     "OpeningBalances.leave_balances": requires_fact(
         "termination_residual_leave",
         "opening_balances.leave_balances",
