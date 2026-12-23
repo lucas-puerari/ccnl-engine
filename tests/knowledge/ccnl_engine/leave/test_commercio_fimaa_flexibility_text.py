@@ -12,8 +12,14 @@ January 2026, a level 4 worker of a FIMAA agency, programme from January:
 weeks of 44, 48, 49 and 40 hours earn 45 + 70 + 0 + 0 = 115 minutes, 23
 twelfths of an hour credited to the flessibilita bucket of 2026.  A week
 of 42 hours in a programme of point 2 earns its 70 minutes.  A week
-over 48 hours is beyond the regime; another Commercio employer has no
-flexibility permits (the clause is of the FIMAA protocol only).
+over 48 hours is beyond the regime.
+
+Another Commercio employer grants none in a programme of art. 140 (PDF pp.
+174-175).  A second-level agreement may set a longer one, with 45 minutes a
+week under art. 141 (up to 48 hours, 16 weeks) and art. 142 point 1 (up to
+44, 24 weeks) and 70 under art. 142 point 2 (up to 48, 24 weeks): the hours
+alone do not tell which one holds, so the run credits nothing and says it is
+incomplete.
 """
 
 from __future__ import annotations
@@ -100,7 +106,7 @@ def test_a_short_week_of_the_longer_programme_earns_seventy_minutes() -> None:
 
 @pytest.mark.census("commercio-confcommercio")
 def test_another_employer_has_no_flexibility_permits() -> None:
-    """The general text of the CCNL sets no permit for a flexible week."""
+    """Arts. 140 to 142 differ by the agreement: no permit is guessed."""
     weeks, credited = _run(None)
 
     assert {reason for reason, _ in weeks} == {"flexibility_not_modelled"}
