@@ -311,11 +311,11 @@
         "section": "Articoli 130 e 137"
       },
       "discriminant": "accrual_fraction_15_day",
-      "rule": "ccnl/studi-professionali-confprofessioni:base_salary",
-      "calculation": "base_salary",
-      "state": "absent",
+      "rule": "src/ccnl_engine/knowledge/agreement/studi-professionali-confprofessioni.json#work_rules.leave_rules.ferie_accrual.month_credit",
+      "calculation": "src/ccnl_engine: leave",
+      "state": "unverified",
       "scenarios": [],
-      "remediation": "Implement a full month for fractions of 15 days or more when prorating contractual accruals; distinguish from the daily 26th divisor."
+      "remediation": "The month of the ferie and of the permits is tested (tests/knowledge/ccnl_engine/leave/test_month_fraction_general_clause_text.py::test_the_month_counts_from_the_day_the_clause_names); collect a test of the 13th and of the 14th with a month served in part."
     },
     {
       "id": "base_salary_agile_equal_pay",

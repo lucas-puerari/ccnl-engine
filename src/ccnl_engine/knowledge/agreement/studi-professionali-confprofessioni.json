@@ -2430,7 +2430,7 @@
     "effective_until": null,
     "source": "https://confprofessioni.eu/wp-content/uploads/2025/11/CCNL-Studi-2024-integrale-definitivo.pdf",
     "verification_status": "unverified",
-    "source_hash": "dc62c46a0a9bda4328811d5c056aa270f77ce185e21bf6ac3a741b889f336800",
+    "source_hash": "4489577af24fc56c0fd25cab4da7c2e8f0be48c2bc6cbef71929b0d5512de0ac",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -2865,7 +2865,7 @@
         }
       },
       "ferie_accrual": {
-        "month_credit": null,
+        "month_credit": "half_or_more",
         "provenance": {
           "status": "verified",
           "location": {
@@ -2891,7 +2891,8 @@
             "verification_status": "verified",
             "review_id": "2026-10-19-ai-leave"
           },
-          "note": "Twelfths per month of effective service. The cross-reference to article 120 points to the comporto article and the month-fraction rule of the ferie is not stated: a partial month accrues nothing and the balance is marked inexact."
+          "note": "Twelfths per month of effective service. The cross-reference to article 120 points to the comporto article: the month served in part follows art. 130.",
+          "transformation": "A fraction of month of 15 days or more counts as a whole month (half_or_more): Art. 130 (PDF p. 68): 'le frazioni di anno saranno computate, a tutti gli effetti contrattuali, per dodicesimi, computandosi come mese intero le frazioni di mese superiore o uguali a 15 (quindici) giorni.' The clause of the ferie counts the months 'di effettivo servizio prestato' and gives no rule of its own for a month served in part."
         }
       },
       "permits": [
@@ -2902,7 +2903,7 @@
               "hours": "32"
             }
           ],
-          "month_credit": null,
+          "month_credit": "half_or_more",
           "provenance": {
             "status": "verified",
             "location": {
@@ -2928,7 +2929,8 @@
               "verification_status": "verified",
               "review_id": "2026-10-19-ai-leave"
             },
-            "note": "32 hours a year, apart from the ROL. The month rule of Art. 91 (whole months) is stated for the ROL, not for these hours: a partial month accrues nothing and the balance is marked inexact. Paid by the day (day_hours 8): Art. 98 (p. 51) pays the permits not used with 'un importo pari alla retribuzione normale giornaliera comprensiva di ogni elemento accessorio', one daily pay for each of the four festività the 32 hours replace, 8 hours each."
+            "note": "32 hours a year, apart from the ROL. Paid by the day (day_hours 8): Art. 98 (p. 51) pays the permits not used with 'un importo pari alla retribuzione normale giornaliera comprensiva di ogni elemento accessorio', one daily pay for each of the four festività the 32 hours replace, 8 hours each.",
+            "transformation": "A fraction of month of 15 days or more counts as a whole month (half_or_more): Art. 130 (PDF p. 68): 'le frazioni di anno saranno computate, a tutti gli effetti contrattuali, per dodicesimi, computandosi come mese intero le frazioni di mese superiore o uguali a 15 (quindici) giorni.' The clause of these hours (art. 98) has no month rule of its own. In support, the text of 10 April 2026 (PDF pp. 90 and 120, sha256 35cc1ec4...) has the same two clauses. The other reading, only a month served whole counts ('per ogni mese intero'), would lose the twelfth for one day without pay: the general clause, written for every contractual effect, and the reading that favours the worker (general criterion) are taken."
           },
           "day_hours": "8"
         },
@@ -2939,7 +2941,7 @@
               "hours": "40"
             }
           ],
-          "month_credit": "whole_month",
+          "month_credit": "half_or_more",
           "ramp": {
             "hired_after": "2024-02-16",
             "hired_until": "2027-02-15",
@@ -3014,7 +3016,7 @@
               "verification_status": "verified",
               "review_id": "2026-10-31-ai-leave-accrual"
             },
-            "transformation": "40 hours: the reduction of the week of five days (lett. A, Monday to Friday), the schedule the file assumes for the 22 days of ferie (Art. 99); the six-day week of lett. B has 66 hours, not modelled. Whole months only (c.6, p. 47: 'un dodicesimo dei permessi di cui al presente articolo per ogni mese intero di servizio prestato')."
+            "transformation": "40 hours: the reduction of the week of five days (lett. A, Monday to Friday), the schedule the file assumes for the 22 days of ferie (Art. 99); the six-day week of lett. B has 66 hours, not modelled. A fraction of month of 15 days or more counts as a whole month (half_or_more): Art. 130 (PDF p. 68): 'le frazioni di anno saranno computate, a tutti gli effetti contrattuali, per dodicesimi, computandosi come mese intero le frazioni di mese superiore o uguali a 15 (quindici) giorni.' The clause of the permits (art. 91 c. 6, PDF p. 47) gives 'un dodicesimo dei permessi [...] per ogni mese intero di servizio prestato, non computandosi a tal fine i periodi in cui non è dovuta, a carico del datore di lavoro, retribuzione': the days without pay are not served, and the 15 days are counted without them. In support, the text of 10 April 2026 (PDF pp. 90 and 120, sha256 35cc1ec4...) has the same two clauses. The other reading, only a month served whole counts ('per ogni mese intero'), would lose the twelfth for one day without pay: the general clause, written for every contractual effect, and the reading that favours the worker (general criterion) are taken."
           },
           "entry_ramp": [
             {
@@ -4860,6 +4862,29 @@
         ],
         "findings": [
           "The enrolment fee of Fon.Te., 11.88 EUR of the employer and 3.62 of the worker, was not modelled; art. 18 c. 1 d) refers it to the fund."
+        ]
+      },
+      {
+        "id": "2026-12-23-ai-month-of-leave",
+        "date": "2026-12-23",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "The month served in part of the ferie and of the permits: Art. 130, PDF p. 68, and the clause of the permits, PDF p. 47 (page images).",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.leave_rules.ferie_accrual.month_credit",
+          "work_rules.leave_rules.permits.ex_festivita.month_credit",
+          "work_rules.leave_rules.permits.rol.month_credit"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://confprofessioni.eu/wp-content/uploads/2025/11/CCNL-Studi-2024-integrale-definitivo.pdf",
+            "sha256": "89c22bb20be410166e3538e3cdc14b011e712ce93d00ed94b54dfb67a4e8b544"
+          }
+        ],
+        "findings": [
+          "Art. 130 counts as a whole month a fraction of 15 days or more 'a tutti gli effetti contrattuali': the file left it open or asked for a month served whole."
         ]
       }
     ],

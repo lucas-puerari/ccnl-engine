@@ -103,11 +103,14 @@
         "section": "Art. 145"
       },
       "discriminant": "termination",
-      "rule": "src/ccnl_engine/knowledge/agreement/dmo-federdistribuzione.json#work_rules.leave_rules",
-      "calculation": "annual_leave",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Test monthly accrual on termination and cash out at actual monthly pay /26."
+      "rule": "src/ccnl_engine/knowledge/agreement/dmo-federdistribuzione.json#work_rules.leave_rules.ferie_accrual.month_credit",
+      "calculation": "src/ccnl_engine: leave",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/leave/test_month_fraction_general_clause_text.py::test_the_month_counts_from_the_day_the_clause_names[dmo-federdistribuzione]",
+        "tests/knowledge/ccnl_engine/leave/test_month_fraction_general_clause_text.py::test_an_unpaid_absence_takes_its_own_days_only[dmo-federdistribuzione]"
+      ],
+      "remediation": "Recheck the linked tests against the cited clause when the text changes."
     },
     {
       "id": "apprentice_pay_first_level",

@@ -4604,7 +4604,7 @@
     "effective_until": null,
     "source": "https://www.federdistribuzione.it/app/uploads/2026/04/Testo-Unico-CCNL-DMO.pdf",
     "verification_status": "unverified",
-    "source_hash": "7fffe07cd5178cdaa68b1c9eaff056aa92faaacd47dbeed5485d2462bc62b3da",
+    "source_hash": "a698a6fac284cbf0a8e785cada26921db5005278001f7e164c8475795ab7a2b3",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -5248,7 +5248,7 @@
             "verification_status": "verified",
             "review_id": "2026-12-13-gpt-dmo-federdistribuzione-recheck"
           },
-          "note": "Twelfths of the 26 days per month of effective service. The text does not say how a month served in part counts for the ferie: month_credit is left open, so a partial month accrues nothing and the balance is marked inexact.",
+          "note": "Twelfths of the 26 days per month of effective service. A fraction of month of 15 days or more counts as a whole month (art. 187 c. 1).",
           "transformation": "Twelfths of the 26 days of art. 142 for each month of service; a fraction of month of 15 days or more counts as a whole month (art. 187, 'a tutti gli effetti contrattuali')."
         }
       },
@@ -5260,7 +5260,7 @@
               "hours": "32"
             }
           ],
-          "month_credit": "whole_month",
+          "month_credit": "half_or_more",
           "provenance": {
             "status": "derived",
             "location": {
@@ -5286,7 +5286,7 @@
               "verification_status": "verified",
               "review_id": "2026-10-31-ai-leave-accrual"
             },
-            "transformation": "32 hours = the 4 abolished festivities of comma 1 times a working day of 8 hours: the clause grants the hours in groups of 4 or 8 in place of the 4 festivities and states no total. Whole months only, Art. 141 c.7 (p. 45): 'un dodicesimo dei permessi di cui al presente articolo per ogni mese intero di servizio prestato'. Accrued in full by every worker, the hires after 1 March 2011 included (c.8 keeps 'il godimento delle ore di permesso di cui al primo comma')."
+            "transformation": "32 hours = the 4 abolished festivities of comma 1 times a working day of 8 hours: the clause grants the hours in groups of 4 or 8 in place of the 4 festivities and states no total. Accrued in full by every worker, the hires after 1 March 2011 included (c.8 keeps 'il godimento delle ore di permesso di cui al primo comma'). A fraction of month of 15 days or more counts as a whole month (half_or_more): Art. 187 c. 1 (PDF p. 56): 'le frazioni di anno saranno computate, a tutti gli effetti contrattuali, per dodicesimi, computandosi come mese intero le frazioni di mese superiori o uguali a 15 giorni.' The clause of the permits (art. 141 c. 7, PDF p. 45) gives 'un dodicesimo dei permessi [...] per ogni mese intero di servizio prestato, non computandosi a tal fine i periodi in cui non è dovuta, a carico del datore di lavoro, retribuzione': the days without pay are not served, and the 15 days are counted without them. In support, the parties read the 13th and the 14th through it (notes 8 and 9, p. 59). The other reading, only a month served whole counts ('per ogni mese intero'), would lose the twelfth for one day without pay: the general clause, written for every contractual effect, and the reading that favours the worker (general criterion) are taken."
           },
           "week_absorption": [
             {
@@ -5361,7 +5361,7 @@
               "headcount_above": 15
             }
           ],
-          "month_credit": "whole_month",
+          "month_credit": "half_or_more",
           "ramp": {
             "hired_after": "2011-03-01",
             "steps": [
@@ -5431,7 +5431,8 @@
               "verification_status": "verified",
               "review_id": "2026-10-31-ai-leave-accrual"
             },
-            "note": "56 hours a year up to 15 employees, 72 above (EmployerProfile.headcount). Whole months only (Art. 141 c.7, p. 45: 'per ogni mese intero di servizio prestato'). Part time: the hours in proportion to the weekly hours."
+            "note": "56 hours a year up to 15 employees, 72 above (EmployerProfile.headcount). Part time: the hours in proportion to the weekly hours.",
+            "transformation": "A fraction of month of 15 days or more counts as a whole month (half_or_more): Art. 187 c. 1 (PDF p. 56): 'le frazioni di anno saranno computate, a tutti gli effetti contrattuali, per dodicesimi, computandosi come mese intero le frazioni di mese superiori o uguali a 15 giorni.' The clause of the permits (art. 141 c. 7, PDF p. 45) gives 'un dodicesimo dei permessi [...] per ogni mese intero di servizio prestato, non computandosi a tal fine i periodi in cui non è dovuta, a carico del datore di lavoro, retribuzione': the days without pay are not served, and the 15 days are counted without them. In support, the parties read the 13th and the 14th through it (notes 8 and 9, p. 59). The other reading, only a month served whole counts ('per ogni mese intero'), would lose the twelfth for one day without pay: the general clause, written for every contractual effect, and the reading that favours the worker (general criterion) are taken."
           },
           "week_absorption": [
             {
@@ -6875,6 +6876,28 @@
         ],
         "findings": [
           "The enrolment fee of Fon.Te., 11.88 EUR of the employer and 3.62 of the worker, was not modelled; the CCNL text is silent on it and the fund's instructions set it for all member employees."
+        ]
+      },
+      {
+        "id": "2026-12-23-ai-month-of-leave",
+        "date": "2026-12-23",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "The month served in part of the ferie and of the permits: Art. 187 c. 1, PDF p. 56, and the clause of the permits, PDF p. 45 (page images).",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.leave_rules.permits.ex_festivita.month_credit",
+          "work_rules.leave_rules.permits.rol.month_credit"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.federdistribuzione.it/app/uploads/2026/04/Testo-Unico-CCNL-DMO.pdf",
+            "sha256": "9bb56adb31c2f6aa2c65c48dbe60774701367658177dd544391ccf2da70fbbaf"
+          }
+        ],
+        "findings": [
+          "Art. 187 c. 1 counts as a whole month a fraction of 15 days or more 'a tutti gli effetti contrattuali': the file left it open or asked for a month served whole."
         ]
       }
     ],
