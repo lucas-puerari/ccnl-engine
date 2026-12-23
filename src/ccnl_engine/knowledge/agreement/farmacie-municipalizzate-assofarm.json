@@ -449,6 +449,27 @@
         "findings": [
           "The base pay of 1C was 2,266.37, the sum of the tranches; both tables print 2,266.38. The other ten levels match the columns of 1 July 2022, 2023 and 2024 on p. 44."
         ]
+      },
+      {
+        "id": "2026-12-23-ai-fourth-of-october",
+        "date": "2026-12-23",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "4 October among the holidays: art. 13 cc. 5-6 of the renewal of 22 October 2026, PDF p. 12, and art. 1 of L. 151/2025.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.sunday_holidays"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.assofarm.it/wp-content/uploads/2026/10/03299_54dfff78-a8e5-49c5-9e3d-880f4e4c5a1b-1.pdf",
+            "sha256": "f2d483ad43109956a4cc7e51bda2dfe5883da8e4cf43222464fb433e3f200c87"
+          }
+        ],
+        "findings": [
+          "The clause names the holidays 'stabiliti dalla legge': 4 October is one from 2026 and its Sunday was missing."
+        ]
       }
     ]
   },
@@ -3838,7 +3859,7 @@
     "effective_from": "2022-07-01",
     "source": "https://www.assofarm.it/wp-content/uploads/2024/12/CCNL2022.2024.signedcorrect.pdf",
     "verification_status": "unverified",
-    "source_hash": "f329c17354978a108b4eb79fed276c909446e26fe662ff266c8871e1132624de",
+    "source_hash": "4c197e6b0d4ec8428c92ca032dc7f915a479960f7c6c62a42b9357b4801277f7",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -4478,6 +4499,14 @@
         "12-26",
         "patron"
       ],
+      "added_from": [
+        {
+          "valid_from": "2026-01-01",
+          "holidays": [
+            "10-04"
+          ]
+        }
+      ],
       "provenance": {
         "status": "derived",
         "location": {
@@ -4492,14 +4521,15 @@
           "section": "art. 13, c. 6",
           "quote": "6. Quando una delle festività non domenicali coincida con la domenica, è dovuto a ciascun lavoratore, in aggiunta al normale trattamento economico, un importo pari ad una giornata di retribuzione, (non si applica per la festività civile del 4° novembre in quanto “assorbita” per il concorso alla formazione del monte ore di riduzione orario di lavoro)."
         },
-        "transformation": "L'art. 13, c. 6 paga le festività non domenicali quando cadono di domenica ed esclude il 4 novembre. L'art. 13, c. 5 del CCNL 2022–2024 (https://www.assofarm.it/wp-content/uploads/2024/12/CCNL2022.2024.signedcorrect.pdf; sha256 31dbf30a09f942830176634dff56320a55b830e07cee11f5629595192d852365) definisce i giorni festivi come quelli stabiliti dalla legge più il Santo Patrono del luogo di lavoro. I codici elencano tali festività nazionali non domenicali e patron; includono le tre festività civili pagate per legge. La clausola prevede una giornata di retribuzione ma non nomina un divisore, né stabilisce gli altri flag.",
+        "transformation": "L'art. 13, c. 6 paga le festività non domenicali quando cadono di domenica ed esclude il 4 novembre. L'art. 13, c. 5 del CCNL 2022–2024 (https://www.assofarm.it/wp-content/uploads/2024/12/CCNL2022.2024.signedcorrect.pdf; sha256 31dbf30a09f942830176634dff56320a55b830e07cee11f5629595192d852365) definisce i giorni festivi come quelli stabiliti dalla legge più il Santo Patrono del luogo di lavoro. I codici elencano tali festività nazionali non domenicali e patron; includono le tre festività civili pagate per legge. La clausola prevede una giornata di retribuzione ma non nomina un divisore, né stabilisce gli altri flag. Il 4 ottobre è festivo per legge dal 2026 (L. 151/2025 art. 1 c. 2, che lo inserisce nell'art. 2 L. 260/1949): il c. 5 non ha un elenco proprio, quindi lo comprende (decisione del 2026-11-17).",
         "extraction": {
           "method": "ai",
           "model": "gpt-6-sol",
           "extraction_timestamp": "2026-11-14T00:00:00Z",
           "effective_from": "2026-09-15",
           "verification_status": "unverified"
-        }
+        },
+        "note": "L'accordo di rinnovo del 22 ottobre 2026 (PDF p. 12, sha256 f2d483ad...) conferma i cc. 5-7. A patron saint of 4 October on a Sunday is two holidays of the clause and pays two quotas (general criterion, the worker-favourable reading): 171.54 at the level of the linked test; one quota, 85.77, for the single day, is the other reading."
       }
     },
     "capability_basis": {
