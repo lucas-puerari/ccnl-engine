@@ -3050,7 +3050,7 @@
     "effective_until": null,
     "source": "https://associazionedomina.it/wp-content/uploads/2026/02/TABELLA-minimi-retributivi-2026.pdf",
     "verification_status": "unverified",
-    "source_hash": "0daa89d4fb7af90da72ca2994e4c2162b25b905b334e824dff7f21f83cb08d8e",
+    "source_hash": "d9d4cb986ea75a345eed34068a4fde5ede81962da84e87c684d798d7be2d7e4d",
     "published_at": "2026-10-07",
     "source_type": "commercial_secondary"
   },
@@ -4395,6 +4395,7 @@
     "readiness": "reviewed",
     "owner": "maintainer",
     "verified_cases": 0,
+    "generated_cases": 1,
     "reviews": [
       {
         "id": "2026-09-18-human",
@@ -5157,6 +5158,33 @@
         "independence": "same_process",
         "checked": [
           "coverage.notes"
+        ]
+      },
+      {
+        "id": "2026-12-23-gpt-domestic-maternity-thirteenth",
+        "date": "2026-12-23",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "scope": "The tredicesima in a compulsory maternity leave and in an injury, read by a separate model on the pages of the CCNL and the laws, with no value of this file.",
+        "independence": "separate_model",
+        "checked": [
+          "coverage.notes"
+        ],
+        "outcome": "confirmed",
+        "rechecks": [
+          "2026-12-23-ai-domestic-maternity-thirteenth"
+        ],
+        "sources": [
+          {
+            "url": "https://lavorodomestico.assindatcolf.it/wp-content/uploads/2026/04/CCNL.pdf",
+            "sha256": "122ca6a72196a835976abac7fb988dc1502973941d52891a546512347fdc9dcf"
+          }
+        ],
+        "findings": [
+          "Same reading of the accrual: five months of maternity leave are five twelfths, also when the contract ends in the leave or after it.",
+          "The reader has the household pay what the public body has not paid as tredicesima, and takes nothing off without proof of such an amount: no text it was given separates it, and D.P.R. 1403/1971 art. 5 says only that the conventional pay holds a share. The file pays the whole, as the maintainer chose, and declares the other reading.",
+          "The estimate of the INPS share is the same as here (one thirteenth, 26 days a month): 446.40 at 54 weekly hours, 330.67 at 40, 248.00 at 30. The reader calls it a hypothesis and not a rule.",
+          "An injury: the same words, up to the end of the job protection; the part of INAIL is not quantified."
         ]
       }
     ],

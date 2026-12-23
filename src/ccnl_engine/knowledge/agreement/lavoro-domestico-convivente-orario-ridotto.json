@@ -109,7 +109,7 @@
       },
       {
         "kind": "info",
-        "text": "BOARD AND LODGING: every level carries the allowance vitto_alloggio, the valore convenzionale of board and lodging provided in kind (Art. 36 c. 3, Tabella F 2026: 2,33 + 2,33 + 2,00 per day, x 30 = 199,80 per month). A regular run pays no cash for it and counts it in the TFR base (Art. 41 c. 1); the tredicesima pays it in cash (Art. 39 c. 1, chiarimento a verbale 5). It is not reduced for reduced hours (Art. 14 c. 2: intera retribuzione in natura). A shared job (Art. 8): the value is scaled by the hours with the pay, since the run is not told who lives in: level B super at 15 of 30 hours has 468.60 of tredicesima and 34.71 of TFR a month. When both workers live in, Art. 14 c. 2 gives it whole to each: 568.50 and 42.11, 99.90 and 7.40 more. A worker who does not live in is owed no such value."
+        "text": "BOARD AND LODGING: every level carries the allowance vitto_alloggio, the valore convenzionale of board and lodging provided in kind (Art. 36 c. 3, Tabella F 2026: 2,33 + 2,33 + 2,00 per day, x 30 = 199,80 per month: 'I valori mensili si ottengono moltiplicando per 30 quelli giornalieri', PDF p. 44). A regular run pays no cash for it and counts it in the TFR base (Art. 41 c. 1); the tredicesima pays it in cash (Art. 39 c. 1, chiarimento a verbale 5). It is not reduced for reduced hours (Art. 14 c. 2: intera retribuzione in natura). A shared job (Art. 8): the value is scaled by the hours with the pay, since the run is not told who lives in: level B super at 15 of 30 hours has 468.60 of tredicesima and 34.71 of TFR a month. When both workers live in, Art. 14 c. 2 gives it whole to each: 568.50 and 42.11, 99.90 and 7.40 more. A worker who does not live in is owed no such value."
       },
       {
         "kind": "info",
@@ -1198,7 +1198,7 @@
     "effective_until": null,
     "source": "https://lavorodomestico.assindatcolf.it/wp-content/uploads/2026/04/CCNL.pdf",
     "verification_status": "unverified",
-    "source_hash": "9af76a4e26702f145409169e2a9ab16ad4cdcf3c27866ec1e78bb7aa611ee3ad",
+    "source_hash": "013ca02ca7a57fa3d539e6637a8a651a4cc500781f279fbcc0677b93a5d14ee3",
     "published_at": "2026-10-08",
     "source_type": "commercial_secondary"
   },
@@ -2276,6 +2276,7 @@
     "readiness": "reviewed",
     "owner": "maintainer",
     "verified_cases": 0,
+    "generated_cases": 1,
     "reviews": [
       {
         "id": "2026-09-18-human",
@@ -3006,6 +3007,34 @@
         "independence": "same_process",
         "checked": [
           "coverage.notes"
+        ]
+      },
+      {
+        "id": "2026-12-23-gpt-domestic-maternity-thirteenth",
+        "date": "2026-12-23",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "scope": "The tredicesima in a compulsory maternity leave and in an injury, read by a separate model on the pages of the CCNL and the laws, with no value of this file. The one difference was then read on the page image by the process that keeps this file.",
+        "independence": "separate_model",
+        "checked": [
+          "coverage.notes"
+        ],
+        "outcome": "confirmed",
+        "rechecks": [
+          "2026-12-23-ai-domestic-maternity-thirteenth"
+        ],
+        "sources": [
+          {
+            "url": "https://lavorodomestico.assindatcolf.it/wp-content/uploads/2026/04/CCNL.pdf",
+            "sha256": "122ca6a72196a835976abac7fb988dc1502973941d52891a546512347fdc9dcf"
+          }
+        ],
+        "findings": [
+          "Same reading of the accrual: five months of maternity leave are five twelfths, also when the contract ends in the leave or after it.",
+          "The reader has the household pay what the public body has not paid as tredicesima, and takes nothing off without proof of such an amount: no text it was given separates it, and D.P.R. 1403/1971 art. 5 says only that the conventional pay holds a share. The file pays the whole, as the maintainer chose, and declares the other reading.",
+          "The estimate of the INPS share is the same as here (one thirteenth, 26 days a month): 446.40 at 54 weekly hours, 330.67 at 40, 248.00 at 30. The reader calls it a hypothesis and not a rule.",
+          "An injury: the same words, up to the end of the job protection; the part of INAIL is not quantified.",
+          "One difference, settled on the text: the reader took board and lodging for 26 days a month (173.16). Its pages did not include art. 36 c. 3 (PDF p. 44), which sets 30: 'I valori mensili si ottengono moltiplicando per 30 quelli giornalieri', 199.80. No amount changes."
         ]
       }
     ],
