@@ -24,6 +24,7 @@ from ccnl_engine.employer.inputs import EmployerProfile, Headcount
 from ccnl_engine.employer.option.models import PATRON_PERMITS
 from ccnl_engine.employment.category.models import WorkerCategory
 from ccnl_engine.employment.fact.inputs import WeeklyHours
+from ccnl_engine.errors import InvalidInputError
 from ccnl_engine.inputs import EmploymentPeriod
 from ccnl_engine.leave.balance.models import LeaveAccount, LeaveBalance
 from ccnl_engine.leave.inputs import LeaveTakenEvent
@@ -56,6 +57,7 @@ def _run(
     part_time: int | None = None,
     events: tuple[object, ...] = (),
     year: int = 2026,
+    legacy: bool | None = None,
 ) -> PeriodResult:
     opening = PeriodState.zero()
     opening = replace(
@@ -68,6 +70,7 @@ def _run(
                 patron_saint_day=patron,
                 inps_sector=TaxSector.INDUSTRIA,
                 options=options or {},
+                legacy_section_applicable=legacy,
             ),
             period_id=PeriodId(year, month),
             payment_date=date(year, month, 27),
@@ -260,6 +263,29 @@ def test_the_closing_run_pays_ferie_rounded_days_and_hours() -> None:
     )
     assert paid["patrono"] == (Decimal(10), money(10 * pay / Decimal(168)))
     assert all(b.settled for b in _balances(october).values())
+
+
+def test_section_two_pays_the_ferie_left_at_a_twenty_second() -> None:
+    """Art. 73 c. 5 sets the day at 1/26: the higher 1/22 of art. 61 is kept.
+
+    The 13.5 days left are paid the same by a firm of either section.
+    """
+    ferie = LeaveBalance(_FERIE, 2026, Decimal(198), Decimal(60))
+    gone = date(2026, 10, 31)
+    one, two = (_run(10, ferie, ended=gone, legacy=x) for x in (False, True))
+    pay = _decision(two, "termination_residual_leave")[2]
+
+    assert _paid(two)["ferie"] == (Decimal("13.5"), money(Decimal("13.5") * pay / 22))
+    assert _paid(two)["ferie"] == _paid(one)["ferie"]
+
+
+def test_section_two_cannot_replace_the_patron_with_permits() -> None:
+    """The faculty of art. 60 c. 7 is of Sezione prima; art. 71 has none."""
+    assert (_PATRON, 2026) in _balances(_run(9, options=_PERMITS, legacy=False))
+    kept = _run(9, options={PATRON_PERMITS: "holiday"}, legacy=True)
+    assert (_PATRON, 2026) not in _balances(kept)
+    with pytest.raises(InvalidInputError, match="the section in force alone"):
+        _run(9, options=_PERMITS, legacy=True)
 
 
 def test_each_year_of_ferie_rounds_on_its_own() -> None:

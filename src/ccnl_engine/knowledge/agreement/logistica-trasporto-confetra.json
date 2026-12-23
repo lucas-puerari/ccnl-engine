@@ -5964,7 +5964,7 @@
     "effective_until": null,
     "source": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
     "verification_status": "unverified",
-    "source_hash": "d4fb4648b8acab1b77c78a40c5a30fcc43987689642ded0db44bfdacf1cf0469",
+    "source_hash": "82ae0e4608759653ac217dfd24ebdf7a79ead9731c3c3b330d1e6633f64104c9",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -7386,16 +7386,16 @@
             "section": "Art. 24 c. 4; Art. 61 c. 3",
             "quote": "La risoluzione del rapporto di lavoro, per qualsiasi motivo, non pregiudica il diritto alle ferie e il lavoratore avrà diritto alle stesse o alla indennità sostitutiva per i giorni maturati e non goduti. [...] La retribuzione giornaliera del personale si ottiene dividendo la retribuzione mensile per 22. [...] La retribuzione oraria si ottiene dividendo la retribuzione mensile per 168."
           },
-          "transformation": "The ferie left are paid at the monthly pay over 22 a day, the permit hours left at the monthly pay over 168 (the hourly divisor).",
+          "transformation": "The ferie left are paid at the monthly pay over 22 a day, the permit hours left at the monthly pay over 168 (the hourly divisor). An employer of Sezione seconda pays the ferie left at the same 1/22: art. 73 c. 5 (p. 94) sets its day at 1/26, which on the 22 working days a year of art. 24 c. 1 would lower the pay below that of the days taken, and the text does not say how the two are read together. The higher amount is kept (general criterion: worker-favourable reading).",
           "extraction": {
             "method": "ai",
-            "model": "claude-opus-5-5",
-            "extraction_timestamp": "2026-12-16T14:00:00Z",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-23T04:02:55Z",
             "effective_from": "2025-01-01",
-            "verified_by": "claude-opus-5-5",
-            "verified_at": "2026-12-16T14:00:00Z",
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-23T04:02:55Z",
             "verification_status": "verified",
-            "review_id": "2026-12-16-ai-logistica-leave-and-extra-month-days"
+            "review_id": "2026-12-23-ai-logistica-section-leave-options"
           }
         }
       },
@@ -9820,6 +9820,27 @@
           "An unstated section keeps the quota of art. 60, with a missing fact in the months where the two sections pay another amount.",
           "The base of the elemento perequativo (art. 38 c. 5) is not defined by the text: both readings on the EPA are now in its provenance; the amounts do not change.",
           "Not corrected here: art. 73 c. 5 sets the daily pay of Sezione seconda at 1/26, while the absences are deducted at 1/22 for both sections."
+        ]
+      },
+      {
+        "id": "2026-12-23-ai-logistica-section-leave-options",
+        "date": "2026-12-23",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "What Sezione seconda says on the pay of the ferie left (arts. 24, 61 c. 3 and 73 c. 5) of the testo unico.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.leave_rules.termination"
+        ],
+        "outcome": "confirmed",
+        "sources": [
+          {
+            "url": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
+            "sha256": "99d743d0924958c9cea8e80ec97377763090ad2b3b84d1a4bb8aa5900f0d6e24"
+          }
+        ],
+        "findings": [
+          "Sezione seconda, ferie left at the termination: the 1/22 of art. 61 c. 3 is kept over the 1/26 of art. 73 c. 5, which on 22 working days would lower the pay; both are now in the provenance. The amounts do not change."
         ]
       }
     ],
