@@ -10,11 +10,11 @@ Groups are ordered by the workers they cover, then by their weak (`assumed` or `
 |---|---:|---:|---:|---:|---:|---:|---|
 | pubblica-amministrazione | 14 | 7 548 000 | 0 | 316 | 358 | 0 | `funzioni-centrali-aran` |
 | terziario | 44 | 5 131 055 | 0 | 762 | 2497 | 4 | `commercio-confcommercio`, `sanita-privata-aiop-aris` |
-| industria | 47 | 5 087 600 | 0 | 1335 | 3951 | 13 | `logistica-trasporto-confetra`, `metalmeccanico-federmeccanica` |
+| industria | 47 | 5 087 600 | 0 | 1334 | 3952 | 13 | `logistica-trasporto-confetra`, `metalmeccanico-federmeccanica` |
 | lavoro-domestico | 3 | 1 800 000 | 0 | 20 | 112 | 0 | `lavoro-domestico-non-convivente` |
 | artigianato | 8 | 1 244 505 | 0 | 164 | 460 | 2 | `metalmeccanico-artigianato` |
 | agricoltura | 8 | 748 860 | 0 | 77 | 295 | 5 | `operai-agricoli-florovivaisti` |
-| edilizia | 4 | 710 000 | 0 | 66 | 260 | 0 | `edilizia-ance` |
+| edilizia | 4 | 710 000 | 0 | 65 | 261 | 0 | `edilizia-ance` |
 | credito | 3 | 348 000 | 0 | 21 | 149 | 0 | `bancari-abi` |
 | spettacolo | 4 | 8 300 | 0 | 18 | 224 | 1 | none |
 | enti-pubblici-economici | 1 | 4 000 | 0 | 9 | 61 | 0 | none |
@@ -135,7 +135,7 @@ Groups are ordered by the workers they cover, then by their weak (`assumed` or `
 | [`funivie-anef`](../contracts/funivie-anef.md) | 15 000 | exploratory | 0 | 16 | 39 | party or official | none | none |
 | [`marittimi-industria-armatoriale`](../contracts/marittimi-industria-armatoriale.md) | 15 000 | exploratory | 0 | 8 | 42 | party or official | none | none |
 | [`anas`](../contracts/anas.md) | 7 000 | exploratory | 0 | 22 | 36 | party or official | none | none |
-| [`materiali-costruzione-lapidei-confapi`](../contracts/materiali-costruzione-lapidei-confapi.md) | 5 000 | exploratory | 0 | 10 | 74 | party or official | none | none |
+| [`materiali-costruzione-lapidei-confapi`](../contracts/materiali-costruzione-lapidei-confapi.md) | 5 000 | exploratory | 0 | 9 | 75 | party or official | none | none |
 | [`attivita-minerarie-assorisorse`](../contracts/attivita-minerarie-assorisorse.md) | 3 000 | exploratory | 0 | 2 | 54 | party or official | none | none |
 | [`tabacco-apti`](../contracts/tabacco-apti.md) | 2 000 | exploratory | 0 | 29 | 44 | party or official | none | none |
 
@@ -180,7 +180,7 @@ Groups are ordered by the workers they cover, then by their weak (`assumed` or `
 | [`edilizia-ance`](../contracts/edilizia-ance.md) (anchor) | 550 000 | reviewed | 0 | 10 | 59 | party or official | maintainer | 2027-02-28 |
 | [`edilizia-cooperative-ancpl`](../contracts/edilizia-cooperative-ancpl.md) | 90 000 | exploratory | 0 | 5 | 73 | party or official | none | none |
 | [`edilizia-pmi-confapi-aniem`](../contracts/edilizia-pmi-confapi-aniem.md) | 70 000 | exploratory | 0 | 28 | 39 | party or official | maintainer | 2027-03-01 |
-| [`edilizia-ance-impiegati`](../contracts/edilizia-ance-impiegati.md) | none | reviewed | 0 | 23 | 89 | party or official | maintainer | 2027-02-28 |
+| [`edilizia-ance-impiegati`](../contracts/edilizia-ance-impiegati.md) | none | reviewed | 0 | 22 | 90 | party or official | maintainer | 2027-02-28 |
 
 ## credito
 

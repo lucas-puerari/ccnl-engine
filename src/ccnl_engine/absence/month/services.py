@@ -15,7 +15,7 @@ from typing import TYPE_CHECKING
 from ccnl_engine.absence.inputs import AbsenceEvent
 from ccnl_engine.absence.models import DailyDivisorMethod
 from ccnl_engine.absence.month.models import MonthDeduction
-from ccnl_engine.absence.month.policies import five_day_notice
+from ccnl_engine.absence.month.policies import day_quota, five_day_notice, hours_left
 from ccnl_engine.absence.month.room.rules import held_days
 from ccnl_engine.absence.month.rules import (
     deduction_limit,
@@ -30,7 +30,6 @@ from ccnl_engine.absence.month.rules import (
     whole_month_pay,
 )
 from ccnl_engine.absence.policies import (
-    DAILY_DIVISORS,
     RULE_PATH,
     absence_decision,
     paid_share_of,
@@ -38,7 +37,6 @@ from ccnl_engine.absence.policies import (
     unpaid_part,
     verified_rules,
 )
-from ccnl_engine.compensation.proration.rules import month_working_days
 from ccnl_engine.decision.models import (
     CalculationDecision,
     CalculationStatus,
@@ -123,22 +121,6 @@ def _quota_pay(quota: AbsenceQuota, terms: HourlyTerms) -> Decimal:
     return paid + (chain.seniority if SENIORITY in codes else _ZERO)
 
 
-def _day_quota(
-    quota: AbsenceQuota, method: DailyDivisorMethod, terms: HourlyTerms, day: date
-) -> Decimal:
-    """Return the pay of one payable day the limit leaves to a day worked.
-
-    Returns:
-        The daily quota; zero for a CCNL that deducts by the hour (Chimica art.
-        20) and for a part-time worker, whose day is another: the pay limits them.
-    """
-    if method is DailyDivisorMethod.BY_HOURLY or terms.part_time:
-        return _ZERO
-    if method is DailyDivisorMethod.BY_MONTH_HOURS:
-        return quota.base.monthly / month_working_days(day)
-    return quota.base.monthly / DAILY_DIVISORS[method]
-
-
 def _by_quota(
     derived: _Derived,
     terms: HourlyTerms,
@@ -158,11 +140,16 @@ def _by_quota(
     if isinstance(rules, str):  # pragma: no cover - resolve_absence rejected it
         return {}
     method = rules.daily_divisor_method
-    left = payable(set(month) - absent, method, terms.full_time_week_days)
-    of_month = payable(month, method, terms.full_time_week_days)
+    week = terms.full_time_week_days
+    left: Decimal | int = payable(set(month) - absent, method, week)
+    if method is DailyDivisorMethod.BY_HOURLY:
+        others = absent - {day for event in derived.values() for day in event.days}
+        days = payable(set(month) - others, method, week)
+        left = hours_left(days, derived.values(), present(rules.daily_hours))
+    of_month = payable(month, method, week)
     one = next(iter(quotas.values()))
     divided = _quota_pay(one, terms)
-    day = _day_quota(one, method, terms, first)
+    day = day_quota(one, rules, terms, first)
     per_day = rules.quota_per_absent_day
 
     def limit_with(more: int) -> Decimal:

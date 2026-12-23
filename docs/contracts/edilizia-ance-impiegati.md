@@ -44,7 +44,7 @@ Derived from the capability registry. The scenario features and the ones outside
 |---|---|---|
 | **Extraction method** | 🤖 AI-assisted | How the values were read from the sources |
 | **Extraction review** | 🔴 Unverified | Whether a person checked the extracted file against its sources |
-| **Rule provenance** | 89 verified / 23 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md#provenance-status)) |
+| **Rule provenance** | 90 verified / 22 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md#provenance-status)) |
 | **Ruleset confidence** | 🟢 Verified | The confidence the ruleset declares as a whole |
 | **Readiness** | 🔍 Reviewed | Whether runs of this contract can be paid in `operational` mode ([tiers](../trust/what-is-verified.md#the-three-tiers)) |
 
@@ -100,6 +100,7 @@ fessionalizzante è quello di un livello inferiore a quello della categoria per 
 | 2026-12-22 | claude-opus-5-6 (ai) | Arts. 71, 72, 76 and 77 and the apprenticeship annex of the coordinated text of the CCNL of 21 February 2025 (PDF pp. 53-56, 66, 84): the notice of the impiegati. | corrected | The notice was not encoded because the 2010 categories had no level; art. 77 of the 2025 text gives the parameter table that maps each category to levels 1 to 7.<br>The resignation terms are a second table and not half of the first: 2a categoria over five years owes one month against two of a dismissal, and one month and a half for a dismissal answers one month for a resignation. |
 | 2026-12-22 | claude-opus-5-6 (ai) | The apprenticeship annex of the coordinated text of the CCNL of 21 February 2025 (PDF p. 84, page image): the withdrawal at the end of the training. | corrected | The annex sends the length to art. 71 by the level of the apprentice and starts it from the end of the training: an act given before it no longer starts the notice early. |
 | 2026-12-23 | claude-opus-5-6 (ai) | The holidays paid on a Sunday: Art. 61 - Festività - Riposo settimanale; Art. 43 - Orario di lavoro - Permessi individuali, PDF p. 44, 51. | corrected | Art. 61 point 3) lists '4 ottobre – San Francesco (dall’anno 2026)' and the 'ricorrenza del Santo Patrono'; a coincidence with a Sunday pays the monthly pay over 25.<br>Art. 43 (PDF p. 44): 4 November, 1/25 with the November pay, unchanged. |
+| 2026-12-23 | claude-opus-5-6 (ai) | Arts. 43 and 44 of the text of 21 February 2025 (PDF pp. 42 and 43, page images), on the hourly quota of an absence. | corrected | The rule was derived from the text of 2010 and refused an absence: art. 44 of the text of 2025 gives the same 1/173, for all the institutes.<br>The month pays at least the hours worked: 184 hours of July are over the 173 of the month. The letter of the clause alone would leave nothing for a day worked. |
 
 ## Salary table
 

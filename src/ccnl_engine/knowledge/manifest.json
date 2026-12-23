@@ -745,7 +745,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/edilizia-ance-impiegati",
       "ruleset_version": "2026.2",
-      "source_hash": "f162d2a34de2940fec75f6efed6db6e74b12ec82b97cf1d2337978deb9dc95de",
+      "source_hash": "86c63f4528f96435f612e7ff151a4cc5edd801ba836fe05d36ce19d63fd7903c",
       "source_type": "contracting_party",
       "owner": "maintainer",
       "wheel_resource": "agreement/edilizia-ance-impiegati.json.gz"
@@ -1445,7 +1445,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/materiali-costruzione-lapidei-confapi",
       "ruleset_version": "2026.2",
-      "source_hash": "fb5f5a3246ad278e1eb82ab55e4eef9b5865ba22d261fba3044eb3686a0539f2",
+      "source_hash": "34607609eca4b8118398f3c3da59fa02f4eee30f0f936713aa0cc5180a86ea05",
       "source_type": "contracting_party",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/materiali-costruzione-lapidei-confapi.json.gz"

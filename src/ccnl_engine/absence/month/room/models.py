@@ -18,7 +18,8 @@ class MonthRoom:
         pay: Pay of the month the absences reduce.
         limit: The most the absences of whole days deduct together: the pay
             less one quota for each day paid.
-        days_left: Payable days no absence covers.
+        days_left: Payable days no absence covers, a part of a day when the
+            hours are deducted.
         covered: Whether suspensions and absences without pay hold every
             payable day of the month: nothing of its pay is left.
         last_leave: Position in the events of the leave that takes the rest
@@ -30,7 +31,7 @@ class MonthRoom:
 
     pay: Decimal
     limit: Decimal
-    days_left: int
+    days_left: Decimal | int
     covered: bool
     last_leave: int | None = None
     taken: Decimal = _ZERO

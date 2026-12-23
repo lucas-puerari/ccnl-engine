@@ -462,17 +462,56 @@ def test_a_run_without_what_the_month_needs_settles_nothing() -> None:
     assert month_deductions((event,), replace(terms, pay_chain=zero)) == {}
 
 
-@pytest.mark.parametrize("part_time", [False, True])
-def test_hours_have_only_the_pay_as_limit(part_time: bool) -> None:
-    """1,680 / 168 = 10 an hour, July: 176 hours off of 184 are 1,760, over it.
+@pytest.mark.parametrize(
+    ("hours", "last", "deducted"),
+    [("176", 30, "1600.00"), ("172", 30, "1560.00"), ("168", 29, "1520.00")],
+)
+def test_the_hours_worked_keep_their_quota(
+    hours: str, last: int, deducted: str
+) -> None:
+    """1,680 / 168 = 10 an hour, July has 184 hours: 8 worked are 80.
 
-    Each hour not worked is deducted, up to the pay: 12 days are 96 hours.
+    176 hours off would deduct 1,760, over the pay: 1,600 are.  With 172 the
+    12 worked keep 120, with 168 the 16 worked keep 160.
     """
-    terms = _terms(DailyDivisorMethod.BY_HOURLY, part_time=part_time)
+    terms = _terms(DailyDivisorMethod.BY_HOURLY)
+    event = AbsenceEvent(date(2026, 7, 1), _D(hours), end_date=date(2026, 7, last))
+    assert month_deductions((event,), terms)[0].amount == _D(deducted)
+
+
+def test_the_decision_of_the_hours_states_the_part_of_a_day_left() -> None:
+    """172 hours of 184: 12 worked are a day and a half."""
+    terms = _terms(DailyDivisorMethod.BY_HOURLY)
+    event = AbsenceEvent(date(2026, 7, 1), _D(172), end_date=date(2026, 7, 30))
+    assert month_deductions((event,), terms)[0].days_left == _D("1.5")
+
+
+def test_up_to_half_of_the_month_the_hours_are_all_deducted() -> None:
+    """11 days of 23 are 88 hours at 10, all deducted; the twelfth adds none.
+
+    96 hours would leave 720 for the 88 worked: past half the deduction stays
+    at 880 until the hours worked keep their own quota.
+    """
+    terms = _terms(DailyDivisorMethod.BY_HOURLY)
+    half = AbsenceEvent(date(2026, 7, 1), _D(88), end_date=date(2026, 7, 15))
+    assert month_deductions((half,), terms) == {}
+    more = AbsenceEvent(date(2026, 7, 1), _D(96), end_date=date(2026, 7, 16))
+    assert month_deductions((more,), terms)[0].amount == _D("880.00")
+
+
+def test_an_absence_at_the_rate_of_the_caller_holds_its_days_too() -> None:
+    """21 days of 8 hours, and the 30th at the rate of the caller: one day left."""
+    terms = _terms(DailyDivisorMethod.BY_HOURLY)
+    event = AbsenceEvent(date(2026, 7, 1), _D(168), end_date=date(2026, 7, 29))
+    rated = AbsenceEvent(date(2026, 7, 30), _D(8), hourly_rate=_D(10))
+    assert month_deductions((event, rated), terms)[0].amount == _D("1600.00")
+
+
+def test_a_part_time_worker_of_an_hourly_ccnl_has_only_the_pay_as_limit() -> None:
+    """The day of a part-time worker is not of eight hours: 176 take the pay."""
+    terms = _terms(DailyDivisorMethod.BY_HOURLY, part_time=True)
     event = AbsenceEvent(date(2026, 7, 1), _D(176), end_date=date(2026, 7, 30))
     assert month_deductions((event,), terms)[0].amount == _D("1680.00")
-    half = AbsenceEvent(date(2026, 7, 1), _D(96), end_date=date(2026, 7, 16))
-    assert month_deductions((half,), terms) == {}
 
 
 def test_a_part_time_worker_by_the_hour_has_no_day_left() -> None:
@@ -553,7 +592,11 @@ def _terms(method: DailyDivisorMethod, *, part_time: bool = False) -> HourlyTerm
     assert ccnl.work_rules is not None
     assert ccnl.work_rules.absence_rules is not None
     rules = ccnl.work_rules.absence_rules.model_copy(
-        update={"daily_divisor_method": method, "quota_per_absent_day": False}
+        update={
+            "daily_divisor_method": method,
+            "quota_per_absent_day": False,
+            "daily_hours": _D(8),
+        }
     )
     work = ccnl.work_rules.model_copy(update={"absence_rules": rules})
     chain = MonthlyPayChain(base=_D("1680.00"), seniority=_D(0), allowances=())
