@@ -1530,7 +1530,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/metalmeccanico-federmeccanica",
       "ruleset_version": "2026.3",
-      "source_hash": "76fe2e156600b0b599b0f361fbf69023a5e8c49b1c7e55c5919f99b0ada67cde",
+      "source_hash": "2b6eee1c80e46dab2b788cfab5b1601d208914880aea71c2ee4e04539e71c18f",
       "source_type": "contracting_party",
       "owner": "maintainer",
       "wheel_resource": "agreement/metalmeccanico-federmeccanica.json.gz"

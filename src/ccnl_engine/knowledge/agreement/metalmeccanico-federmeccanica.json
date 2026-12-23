@@ -207,7 +207,7 @@
       },
       {
         "kind": "info",
-        "text": "APPRENTICE SENIORITY (Disciplina dell'apprendistato professionalizzante, Art. 13, p. 272 of the CCNL 5 February 2021): the apprenticeship counts for the aumenti periodici of the worker kept in service for 65% of its length; no increment during it (seniority_increments.apprentice_amount 0.00)."
+        "text": "APPRENTICE SENIORITY (Disciplina dell'apprendistato professionalizzante, Art. 13, p. 272 of the CCNL 5 February 2021): the apprenticeship counts for the aumenti periodici of the worker kept in service for 65% of its length; no increment during it (seniority_increments.apprentice_amount 0.00). Dual apprentices kept in service: the first level counts for 50% of its length for every institute (definitive text of 22 November 2025, annex of the first level, art. 8, p. 231), the third level whole and for 65% in the aumenti periodici (annex of the third level, art. 7, p. 235). The caller states the seniority so counted."
       },
       {
         "kind": "info",
@@ -4084,7 +4084,7 @@
           "section": "Apprendistato di primo livello, Art. 5",
           "quote": "Per le ore di formazione a carico del datore di lavoro è riconosciuta all’apprendista una retribuzione pari al 10 per cento del minimo tabellare di cui al comma precedente [...] La retribuzione per le ore di lavoro svolte dall’apprendista, oltre il c.d. “orario ordinamentale”, sarà determinata dall’applicazione delle percentuali di seguito riportate sul minimo tabellare del livello D2"
         },
-        "transformation": "Qualifica di istruzione e formazione professionale: second year 55%, third 60%. The table is read on the page image: the text layer has 59% where the page prints 55%. Year of the school course: Apprentice.school_year. Conventional level D2 whatever the destination.",
+        "transformation": "Qualifica di istruzione e formazione professionale: second year 55%, third 60%. The table is read on the page image: the text layer has 59% where the page prints 55%. Year of the school course: Apprentice.school_year. Conventional level D2 whatever the destination. Art. 5 pays the hours of the year in equal monthly quotas, whatever the hours of the month (p. 230): with the hours of the year in Apprentice.hours each month is that quota.",
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-6",
@@ -4152,7 +4152,7 @@
           "section": "Apprendistato di primo livello, Art. 5",
           "quote": "Per le ore di formazione a carico del datore di lavoro è riconosciuta all’apprendista una retribuzione pari al 10 per cento del minimo tabellare di cui al comma precedente [...] La retribuzione per le ore di lavoro svolte dall’apprendista, oltre il c.d. “orario ordinamentale”, sarà determinata dall’applicazione delle percentuali di seguito riportate sul minimo tabellare del livello D2"
         },
-        "transformation": "Diploma di istruzione e formazione professionale o di istruzione secondaria superiore: second year 55%, third 60%, fourth 65%, fifth (state five-year courses only) 70%. The table is read on the page image: the text layer has 59% where the page prints 55%. Year of the school course: Apprentice.school_year. Conventional level D2 whatever the destination.",
+        "transformation": "Diploma di istruzione e formazione professionale o di istruzione secondaria superiore: second year 55%, third 60%, fourth 65%, fifth (state five-year courses only) 70%. The table is read on the page image: the text layer has 59% where the page prints 55%. Year of the school course: Apprentice.school_year. Conventional level D2 whatever the destination. Art. 5 pays the hours of the year in equal monthly quotas, whatever the hours of the month (p. 230): with the hours of the year in Apprentice.hours each month is that quota.",
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-6",
@@ -4207,7 +4207,7 @@
           "section": "Apprendistato di primo livello, Art. 5",
           "quote": "Per le ore di formazione a carico del datore di lavoro è riconosciuta all’apprendista una retribuzione pari al 10 per cento del minimo tabellare di cui al comma precedente [...] La retribuzione per le ore di lavoro svolte dall’apprendista, oltre il c.d. “orario ordinamentale”, sarà determinata dall’applicazione delle percentuali di seguito riportate sul minimo tabellare del livello D2"
         },
-        "transformation": "Diploma for a holder of the IeFP qualifica of the same field, one year: 65%. The table is read on the page image: the text layer has 59% where the page prints 55%. Year of the school course: Apprentice.school_year. Conventional level D2 whatever the destination.",
+        "transformation": "Diploma for a holder of the IeFP qualifica of the same field, one year: 65%. The table is read on the page image: the text layer has 59% where the page prints 55%. Year of the school course: Apprentice.school_year. Conventional level D2 whatever the destination. Art. 5 pays the hours of the year in equal monthly quotas, whatever the hours of the month (p. 230): with the hours of the year in Apprentice.hours each month is that quota.",
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-6",
@@ -4267,7 +4267,7 @@
           "section": "Apprendistato di primo livello, Art. 5",
           "quote": "Per le ore di formazione a carico del datore di lavoro è riconosciuta all’apprendista una retribuzione pari al 10 per cento del minimo tabellare di cui al comma precedente [...] La retribuzione per le ore di lavoro svolte dall’apprendista, oltre il c.d. “orario ordinamentale”, sarà determinata dall’applicazione delle percentuali di seguito riportate sul minimo tabellare del livello D2"
         },
-        "transformation": "Corso integrativo per l'ammissione all'esame di Stato: first year 65%, second 70%. The table is read on the page image: the text layer has 59% where the page prints 55%. Year of the school course: Apprentice.school_year. Conventional level D2 whatever the destination.",
+        "transformation": "Corso integrativo per l'ammissione all'esame di Stato: first year 65%, second 70%. The table is read on the page image: the text layer has 59% where the page prints 55%. Year of the school course: Apprentice.school_year. Conventional level D2 whatever the destination. Art. 5 pays the hours of the year in equal monthly quotas, whatever the hours of the month (p. 230): with the hours of the year in Apprentice.hours each month is that quota.",
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-6",
@@ -4322,7 +4322,7 @@
           "section": "Apprendistato di primo livello, Art. 5",
           "quote": "Per le ore di formazione a carico del datore di lavoro è riconosciuta all’apprendista una retribuzione pari al 10 per cento del minimo tabellare di cui al comma precedente [...] La retribuzione per le ore di lavoro svolte dall’apprendista, oltre il c.d. “orario ordinamentale”, sarà determinata dall’applicazione delle percentuali di seguito riportate sul minimo tabellare del livello D2"
         },
-        "transformation": "Certificato di specializzazione tecnica superiore, one year: 70%. The table is read on the page image: the text layer has 59% where the page prints 55%. Year of the school course: Apprentice.school_year. Conventional level D2 whatever the destination.",
+        "transformation": "Certificato di specializzazione tecnica superiore, one year: 70%. The table is read on the page image: the text layer has 59% where the page prints 55%. Year of the school course: Apprentice.school_year. Conventional level D2 whatever the destination. Art. 5 pays the hours of the year in equal monthly quotas, whatever the hours of the month (p. 230): with the hours of the year in Apprentice.hours each month is that quota.",
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-6",
@@ -4408,7 +4408,7 @@
     "effective_until": null,
     "source": "https://www.uilmnazionale.it/wp-content/uploads/2025/11/20251122-CCNL-Federmeccanica-Assistal-Fim-Fiom-Uilm_Ipotesi-di-accordo-siglata.pdf",
     "verification_status": "unverified",
-    "source_hash": "76fe2e156600b0b599b0f361fbf69023a5e8c49b1c7e55c5919f99b0ada67cde",
+    "source_hash": "2b6eee1c80e46dab2b788cfab5b1601d208914880aea71c2ee4e04539e71c18f",
     "published_at": "2026-09-08",
     "source_type": "contracting_party"
   },
