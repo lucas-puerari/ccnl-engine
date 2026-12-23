@@ -1798,7 +1798,7 @@
     "effective_until": null,
     "source": "https://www.fabi.it/wp-content/uploads/2025/01/CCNL-BCC-testo-coordinato-19-dicembre-2024.pdf",
     "verification_status": "unverified",
-    "source_hash": "84d050323e4b658c3391479781dc5c4fc7721a5733f098c2a510103dfd67c687",
+    "source_hash": "2bfcc5a0a1c25f4143c4a5c6db95f7540023bc955ec39215ca65c44e16ac5523",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -2001,7 +2001,9 @@
           },
           "applies_to_kinds": [
             "weekday",
-            "night"
+            "sunday",
+            "night",
+            "night_sunday"
           ],
           "provenance": {
             "status": "derived",
@@ -2018,7 +2020,7 @@
               "section": "Artt. 98 e 128",
               "quote": "criteri di autogestione individuale da parte dell’interessato che tengano conto delle esigenze operative. [...] il criterio di autogestione individuale, di cui al presente articolo, può essere inteso anche in termini compensativi corrispondenti a intere giornate o parti delle stesse"
             },
-            "transformation": "The overtime of art. 128 stands in the part of the aree professionali; a quadro direttivo manages the time and is given it back in days or parts of them (art. 98). No pay for the hours past the normal ones (rate 0, hour not paid). The yearly payment for a heavy commitment has no amount in the text.",
+            "transformation": "The overtime of art. 128 stands in the part of the aree professionali; a quadro direttivo manages the time and is given it back in days or parts of them (art. 98). No pay for the hours past the normal ones (rate 0, hour not paid). The yearly payment for a heavy commitment has no amount in the text. A Sunday whose weekly rest falls on another day has been given back.",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
@@ -2053,7 +2055,6 @@
           },
           "applies_to_kinds": [
             "saturday",
-            "sunday",
             "holiday",
             "rest_day",
             "night_holiday"
@@ -2160,7 +2161,16 @@
               "verification_status": "verified",
               "review_id": "2026-11-28-ai-bcc-credito-cooperativo-time-supplements"
             }
-          }
+          },
+          "levels": [
+            "3AP4",
+            "3AP3",
+            "3AP2",
+            "3AP1",
+            "2AP2",
+            "2AP1",
+            "1AP"
+          ]
         },
         {
           "code": "U_REST_DAY_1",
@@ -2201,7 +2211,16 @@
               "verification_status": "verified",
               "review_id": "2026-11-28-ai-bcc-credito-cooperativo-time-supplements"
             }
-          }
+          },
+          "levels": [
+            "3AP4",
+            "3AP3",
+            "3AP2",
+            "3AP1",
+            "2AP2",
+            "2AP1",
+            "1AP"
+          ]
         },
         {
           "code": "U_DAY_SHIFT_2",
@@ -2244,6 +2263,102 @@
             }
           },
           "per_shift": true
+        },
+        {
+          "code": "U_QUADRI_HOLIDAY",
+          "description": "Quadri direttivi: work on a holiday not given back with time off, the plain hour",
+          "work": "holiday",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2024-07-09",
+                "valid_until": null,
+                "value": "0"
+              }
+            ]
+          },
+          "hours_paid_apart": true,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "bcc-testo-coordinato-2024-12-19-first-cisl",
+                "title": "CCNL Federcasse 9 luglio 2024, testo coordinato 19 dicembre 2024 (FIRST CISL)",
+                "kind": "associazione",
+                "url": "https://www.firstcisl.it/creditocooperativo/wp-content/uploads/sites/18/2025/10/20241219-CCNL-Federcasse-Testo-coordinato-AP-QD.pdf",
+                "published_on": "2024-12-19",
+                "sha256": "3246e5ed065ca4a53d6369ff751e0b0314c86a8f7cdc685d588e8782dd01a429"
+              },
+              "page": "113",
+              "section": "Art. 98",
+              "quote": "In caso di prestazione in uno di questi giorni, sarà concesso esonero dal servizio in altro giorno; non potendosi procedere a tal esonero, sarà pagata una quota corrispondente di retribuzione"
+            },
+            "transformation": "Holidays, the rest day and Saturday not given back with time off are paid with the 'quota corrispondente di retribuzione': the hour without a premium (rate 0, hour paid).",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-23T13:05:16Z",
+              "effective_from": "2024-07-09",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T13:05:16Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-23-ai-quadri-overtime"
+            }
+          },
+          "levels": [
+            "QD4",
+            "QD3",
+            "QD2",
+            "QD1"
+          ]
+        },
+        {
+          "code": "U_QUADRI_REST_DAY",
+          "description": "Quadri direttivi: work on a rest day not given back with time off, the plain hour",
+          "work": "rest_day",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2024-07-09",
+                "valid_until": null,
+                "value": "0"
+              }
+            ]
+          },
+          "hours_paid_apart": true,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "bcc-testo-coordinato-2024-12-19-first-cisl",
+                "title": "CCNL Federcasse 9 luglio 2024, testo coordinato 19 dicembre 2024 (FIRST CISL)",
+                "kind": "associazione",
+                "url": "https://www.firstcisl.it/creditocooperativo/wp-content/uploads/sites/18/2025/10/20241219-CCNL-Federcasse-Testo-coordinato-AP-QD.pdf",
+                "published_on": "2024-12-19",
+                "sha256": "3246e5ed065ca4a53d6369ff751e0b0314c86a8f7cdc685d588e8782dd01a429"
+              },
+              "page": "113",
+              "section": "Art. 98",
+              "quote": "In caso di prestazione in uno di questi giorni, sarà concesso esonero dal servizio in altro giorno; non potendosi procedere a tal esonero, sarà pagata una quota corrispondente di retribuzione"
+            },
+            "transformation": "Holidays, the rest day and Saturday not given back with time off are paid with the 'quota corrispondente di retribuzione': the hour without a premium (rate 0, hour paid).",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-23T13:05:16Z",
+              "effective_from": "2024-07-09",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T13:05:16Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-23-ai-quadri-overtime"
+            }
+          },
+          "levels": [
+            "QD4",
+            "QD3",
+            "QD2",
+            "QD1"
+          ]
         }
       ]
     },
@@ -3859,7 +3974,8 @@
         "scope": "Overtime of the quadri direttivi: Artt. 98 e 128 and Art. 98, PDF pages 113, 114, 138 and 113 (page images read).",
         "independence": "same_process",
         "checked": [
-          "work_rules.time_supplements.overtime_bands"
+          "work_rules.time_supplements.overtime_bands",
+          "work_rules.time_supplements.supplement_bands"
         ],
         "outcome": "corrected",
         "sources": [
@@ -3869,8 +3985,8 @@
           }
         ],
         "findings": [
-          "The four levels of the quadri direttivi took the overtime of the aree professionali, hour and premium.",
-          "Past the normal hours of a working day nothing is due; the hours of a holiday, a rest day or a Saturday are stated only when they are not given back with time off, and are paid without a premium."
+          "The four levels of the quadri direttivi took the overtime of the aree professionali, hour and premium, and the premiums of the ordinary hours on a holiday, a rest day or a Sunday, which stand in the same part of the text.",
+          "Past the normal hours of a working day nothing is due; the hours of a holiday, a rest day or a Saturday are stated only when they are not given back with time off, and are paid without a premium. A Sunday with the weekly rest on another day has been given back."
         ]
       }
     ],
