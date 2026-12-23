@@ -67,7 +67,7 @@ on unverified sources, or be well sourced and not cleared for production.
 - ✅ `pension_fund_contribution` (native)
 - ✅ `assistance_contribution` (native)
 
-**Scenario features: computed when the request declares the event, the fact or the termination** (35):
+**Scenario features: computed when the request declares the event, the fact or the termination** (36):
 
 - ✅ `maternity_leave` (native)
 - ✅ `paternity_leave` (native)
@@ -80,6 +80,7 @@ on unverified sources, or be well sourced and not cleared for production.
 - ✅ `meal_indennity` (native)
 - ✅ `hardship_allowance` (native)
 - ✅ `paid_training` (native)
+- ✅ `presence_work` (native)
 - ✅ `polling_duty` (native)
 - ✅ `termination_notice` (native)
 - ✅ `extraordinary_leave` (native)
