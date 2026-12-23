@@ -5367,7 +5367,7 @@
         "date": "2026-12-23",
         "reviewer": "claude-opus-5-6",
         "reviewer_kind": "ai",
-        "scope": "Overtime of the workers with funzioni direttive: art. 22, PDF p. 118 to 120 (page images of p. 119 and 120), and the note to the tables, p. 149.",
+        "scope": "Overtime of the workers with funzioni direttive: art. 22, PDF p. 118 to 120 (page images of p. 119 and 120), and the note to the tables, p. 149 (page image).",
         "independence": "same_process",
         "checked": [
           "work_rules.time_supplements.overtime_bands"
@@ -5380,8 +5380,9 @@
           }
         ],
         "findings": [
-          "The level 1Q and the level 1 with funzioni direttive took the overtime with its premium: art. 22 leaves them out and gives them the monthly allowance of EUR 70 and 50 in its place.",
-          "Kept as they were: the premiums for ordinary night and holiday work of the same workers. The article covers them too, but only for those whose hours cannot be measured, and an hour stated for them has been measured: the reading that favours the worker."
+          "The level 1Q and the level 1 with funzioni direttive took the overtime with its premium: art. 22 leaves them out and gives them the monthly allowance of EUR 70 and 50 in its place. P. 149 gives the 70 to every worker of level 1Q, so the text treats the whole level as left out.",
+          "Reading: art. 22 names the workers whose hours 'non è misurabile o predeterminabile'. Were the hours of a 1Q measured, four hours of March 2026 on a weekday would be 62.17 and not 0.00.",
+          "Open: the exclusion is from 'dette norme', which are also the premiums of the ordinary night and holiday hours. They are left as they were, the reading that favours the worker: eight ordinary hours on a holiday stay 144.22 at 1Q, with the hours and the 45%."
         ]
       }
     ],
