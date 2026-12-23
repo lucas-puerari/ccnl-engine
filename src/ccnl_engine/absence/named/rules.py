@@ -1,0 +1,127 @@
+"""The unpaid leaves a CCNL keeps out of the seniority.
+
+Autoscuole art. 23 F c. 3: "Durante tale periodo non decorrerà retribuzione,
+né si avrà decorrenza di anzianità di servizio per alcun istituto di legge e/o
+di contratto".  An ``AbsenceEvent`` of the reason of such a clause
+(``AbsenceRules.reasons``) suspends the accrual without the caller saying so.
+The seniority of the worker is a fact of the caller, which the run ages: the
+run that sees the leave end asks for it without the leave.
+"""
+
+from __future__ import annotations
+
+import calendar
+from dataclasses import replace
+from typing import TYPE_CHECKING
+
+from ccnl_engine.absence.inputs import AbsenceEvent
+from ccnl_engine.decision.models import CalculationIssue, CalculationStatus, IssueCause
+from ccnl_engine.errors import InvalidInputError
+
+if TYPE_CHECKING:
+    from collections.abc import Iterable
+
+    from ccnl_engine.absence.paid import AbsenceReason
+    from ccnl_engine.agreement.facade import CCNL
+    from ccnl_engine.event.types import WorkEvent
+    from ccnl_engine.period.context.services import RunContext
+
+__all__ = [
+    "LEAVE_IN_SENIORITY",
+    "leave_seniority_issue",
+    "suspending_leave",
+    "tfr_goes_on",
+    "with_named_leaves",
+]
+
+#: Notice of a leave the seniority stated may still count.
+LEAVE_IN_SENIORITY = "leave_in_seniority"
+
+
+def suspending_leave(ccnl: CCNL | None, event: object) -> AbsenceReason | None:
+    """Return the clause of the CCNL that keeps ``event`` out of the seniority.
+
+    Returns:
+        The clause, ``None`` for another event or reason.
+    """
+    work = None if ccnl is None else ccnl.work_rules
+    rules = None if work is None else work.absence_rules
+    if rules is None or not isinstance(event, AbsenceEvent):
+        return None
+    return next(
+        (r for r in rules.reasons if r.suspends_accrual and r.reason == event.reason),
+        None,
+    )
+
+
+def tfr_goes_on(ccnl: CCNL | None, event: object) -> bool:
+    """Return whether ``event`` is a leave whose months count for the TFR alone.
+
+    Returns:
+        ``True`` for a named leave with ``tfr_accrues``.
+    """
+    leave = suspending_leave(ccnl, event)
+    return leave is not None and leave.tfr_accrues
+
+
+def with_named_leaves(events: Iterable[WorkEvent], ccnl: CCNL) -> tuple[WorkEvent, ...]:
+    """Return ``events`` with the leaves the CCNL names suspending the accrual.
+
+    Returns:
+        The events, ``suspends_accrual`` filled where the caller left it out.
+
+    Raises:
+        InvalidInputError: When the caller says such a leave accrues.
+    """
+    named: list[WorkEvent] = []
+    for event in events:
+        if suspending_leave(ccnl, event) is None or not isinstance(event, AbsenceEvent):
+            named.append(event)
+            continue
+        if event.suspends_accrual is False:
+            path = "AbsenceEvent.suspends_accrual"
+            msg = (
+                f"{path} is False for the leave {event.reason!r}, which the CCNL "
+                "keeps out of the seniority: leave it out or state True"
+            )
+            raise InvalidInputError(msg, field=path, feature="absence")
+        named.append(replace(event, suspends_accrual=True))
+    return tuple(named)
+
+
+def leave_seniority_issue(ctx: RunContext) -> CalculationIssue | None:
+    """Return the notice that a leave ended and the seniority may count it.
+
+    A leave stated to the last day of the month may go on in the next one:
+    it gives no notice.
+
+    Returns:
+        A notice that does not block when a leave the CCNL keeps out of the
+        seniority ends before the last day of the month of the run and
+        ``Employment.seniority`` is stated; ``None`` otherwise.
+    """
+    request = ctx.request
+    month = request.period_id
+    last = calendar.monthrange(month.year, month.month)[1]
+    for event in request.events:
+        clause = suspending_leave(ctx.contract.ccnl, event)
+        if clause is None or not isinstance(event, AbsenceEvent):
+            continue
+        end = event.days[-1]
+        if request.seniority is None or end.day == last:
+            continue
+        counted = "increments" if clause.tfr_accrues else "increments and the notice"
+        return CalculationIssue(
+            code=LEAVE_IN_SENIORITY,
+            capability="seniority",
+            message=(
+                f"the leave {event.reason!r} ended on {end} is out of the "
+                "seniority: state Employment.seniority without its months, or "
+                f"the {counted} count them"
+            ),
+            status=CalculationStatus.PROVISIONAL,
+            source=clause.provenance.location,
+            cause=IssueCause.CONDITION,
+            blocks=False,
+        )
+    return None
