@@ -10,6 +10,7 @@ from pydantic import BaseModel, ConfigDict, Field, model_validator
 
 from ccnl_engine.absence.insured.inputs import MaternityVariableKind
 from ccnl_engine.absence.insured.maternity_holiday import MaternityHoliday
+from ccnl_engine.employment.category.models import WorkerCategory
 from ccnl_engine.provenance.source.rule.models import RuleProvenance
 from ccnl_engine.sickness.window.rules import months_after
 
@@ -32,6 +33,9 @@ class MaternityRules(BaseModel):
             periodo di congedo di maternità").  The leave is longer than five
             months when the birth is late or early (D.Lgs. 151/2001 art. 16
             c. 1 b and d).
+        integration_categories: Categories the top-up is for, every one when
+            empty (Multiservizi art. 52: "Per le lavoratrici con mansioni
+            impiegatizie").
         next_integration_rate: Target share after the first integration period.
         next_integration_days: Length of that following period in calendar days.
         parental_sixth_month: Whether the following period also covers parental
@@ -63,6 +67,7 @@ class MaternityRules(BaseModel):
     integration_days: int | None = Field(default=None, ge=1)
     integration_months: int | None = Field(default=None, ge=1)
     integration_whole_leave: bool = False
+    integration_categories: tuple[WorkerCategory, ...] = ()
     next_integration_rate: Share | None = None
     next_integration_days: int | None = Field(default=None, ge=1)
     parental_sixth_month: bool = False
@@ -93,6 +98,24 @@ class MaternityRules(BaseModel):
             return None
         return started_on + timedelta(days=self.integration_days - 1)
 
+    def without_top_up(self) -> MaternityRules:
+        """Return the rules of a worker the top-up of the leave is not for.
+
+        Returns:
+            The same rules with no share, length or category; the holidays stay.
+        """
+        return self.model_copy(
+            update={
+                "integration_rate": None,
+                "integration_days": None,
+                "integration_months": None,
+                "integration_whole_leave": False,
+                "integration_categories": (),
+                "next_integration_rate": None,
+                "next_integration_days": None,
+            }
+        )
+
     @model_validator(mode="after")
     def _check_next_period(self) -> Self:
         lengths = (self.integration_days, self.integration_months)
@@ -110,6 +133,10 @@ class MaternityRules(BaseModel):
             raise ValueError(msg)
         if self.parental_sixth_month and self.next_integration_rate is None:
             msg = "parental sixth month requires a following maternity period"
+            raise ValueError(msg)
+        no_length = not stated and not self.integration_whole_leave
+        if self.integration_categories and (no_length or self.parental_sixth_month):
+            msg = "a top-up by category requires a length, and no parental month"
             raise ValueError(msg)
         others = (self.paternity_holiday, self.parental_holiday)
         if any(h is not None and h.categories for h in others):

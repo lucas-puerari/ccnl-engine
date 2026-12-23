@@ -140,6 +140,8 @@ the compulsory leave with no length of its own. With the last one the top-up
 follows the dates of the event, so a late birth is topped up to its end. The
 run cannot tell why a leave is longer: an extension ordered under
 D.Lgs. 151/2001 art. 17 is topped up too when the event includes it.
+`integration_categories` limits the top-up to the categories the clause names;
+the others have the INPS indemnity alone.
 
 The bundle holds the CCNL treatment of turismo Federalberghi (art. 179:
 100% of the net pay for five months; art. 172: INAIL advanced to permanent
