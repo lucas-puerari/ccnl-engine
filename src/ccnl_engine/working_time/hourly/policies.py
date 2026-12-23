@@ -283,9 +283,7 @@ class HourlyTerms:
             state = "included" if included else "not_included"
             parts_of_base += personal if included else ()
         if overtime:
-            parts_of_base += rateo(
-                parts_of_base, supplements.hourly_base_yearly_payments
-            )
+            parts_of_base += rateo(parts_of_base, supplements, part_time=self.part_time)
         monthly = sum((v for _, v in parts_of_base), Decimal(0))
         base = HourlyBase(
             monthly / divisor, monthly, divisor, named, parts_of_base, state
