@@ -177,8 +177,8 @@ decision reports the restated `multiplier_on_hour`). A band whose own `base` is
 the paga base, with the contingenza at most, never counts them (Turismo art. 126
 and Terme art. 24 X: the 10% of a Sunday). Every derived decision
 reports `individual_elements` (`included`, `not_included` or `none`); a
-worker with individual elements under a CCNL without the verified rule has
-no derived rate. A CCNL that sets `hourly_divisor_weekly_hours` (Turismo, Pubblici
+worker with individual elements under a CCNL without a `verified` or `derived`
+rule has no derived rate. A CCNL that sets `hourly_divisor_weekly_hours` (Turismo, Pubblici
 Esercizi, Terziario: 40) derives nothing for an employment whose stated
 full-time week differs, whose divisor is not modelled.
 
