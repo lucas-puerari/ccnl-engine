@@ -658,6 +658,7 @@ def _year(name: str) -> CompetenceYearResult:
                 full_time_weekly_hours=None if hours is None else _FULL_TIME,
             ),
             employer=EmployerProfile(
+                legacy_section_applicable=False if s.ccnl == _LOGISTICA else None,
                 inail_rate=InailCoverage.NOT_APPLICABLE,
                 headcount=Headcount(s.headcount),
                 provincial_pay_element=s.provincial_pay_element,
