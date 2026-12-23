@@ -144,6 +144,10 @@ class LeaveAccount:
             employment: ``False`` for balances imported without the leave
             of the previous provider, which leaves the residual paid at the
             end of the employment unknown.
+        insurer_ferie: Part of the INAIL indemnities for ferie still to take,
+            which a CCNL may withhold as they are taken (Autoscuole art. 23 D
+            c. 5); ``None`` when not known, or after a run of a CCNL without
+            the clause, which needs no such part.
 
     Raises:
         InvalidInputError: When a balance is not a :class:`LeaveBalance`,
@@ -152,6 +156,7 @@ class LeaveAccount:
 
     balances: tuple[LeaveBalance, ...] = ()
     known: bool = True
+    insurer_ferie: Decimal | None = _ZERO
 
     def __post_init__(self) -> None:  # noqa: D105
         path = "LeaveAccount.balances"
@@ -170,6 +175,13 @@ class LeaveAccount:
             raise InvalidInputError(msg, field=path, feature=_FEATURE)
         object.__setattr__(self, "balances", balances)
         require_bool(self.known, "LeaveAccount.known", feature=_FEATURE)
+        require_decimal(
+            self.insurer_ferie,
+            "LeaveAccount.insurer_ferie",
+            feature=_FEATURE,
+            minimum=_ZERO,
+            optional=True,
+        )
 
     def balance(self, bucket: LeaveBucket, year: int) -> LeaveBalance:
         """Return the balance of ``bucket`` accrued in ``year``.

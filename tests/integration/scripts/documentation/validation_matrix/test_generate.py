@@ -17,7 +17,7 @@ from scripts.documentation.validation_matrix.generate import (
     matrix,
     summary,
 )
-from scripts.provenance.reference_case.check import AXES, AXIS_OF
+from scripts.provenance.reference_case.check import AXES, AXIS_OF, CaseEvidence
 from scripts.provenance.replay.check import credited_records
 
 if TYPE_CHECKING:
@@ -45,12 +45,12 @@ def test_every_production_ccnl_is_listed_with_evidence() -> None:
 def test_the_independence_of_each_kind_of_evidence_is_kept_apart() -> None:
     """Metalmeccanico has all three kinds; a source-linked case is no output."""
     metal = matrix()["metalmeccanico-federmeccanica"]
-    autoscuole = matrix()["autoscuole-unasca"]
+    concia = matrix()["concia-unic"]
 
     assert metal.independence == {"hand oracle", "provider output", "source-linked"}
     assert {"termination", "extra month"} <= metal.cycles
     assert {"tfr", "employer_cost", "net"} <= metal.outputs.keys()
-    assert autoscuole.independence == {"source-linked"}
+    assert concia.independence == {"source-linked"}
 
 
 def test_an_output_keeps_the_independence_of_its_own_evidence() -> None:
@@ -81,6 +81,22 @@ def test_the_page_shows_the_strongest_independence_of_each_output() -> None:
 
 def _row() -> Row:
     return Row(readiness="production", last_review="—", review_due="—")
+
+
+def test_a_generated_payslip_is_named_and_credits_nothing_by_itself(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """The source names it; the totals come from its validation packet."""
+    case = CaseEvidence("a", "verified", ("net",), (), "provider_output")
+    monkeypatch.setattr(generate, "_agreements", lambda: {"a": _row()})
+    monkeypatch.setattr(generate, "index", lambda: {"a": (case,)})
+    for other in ("_add_payslips", "_add_oracles", "_add_packets"):
+        monkeypatch.setattr(generate, other, lambda _: None)
+
+    row = matrix()["a"]
+
+    assert row.sources == {"payslip generated on fictitious data"}
+    assert not row.outputs
 
 
 def test_fixed_allowances_do_not_cover_the_gross() -> None:
@@ -154,7 +170,8 @@ def test_a_packet_pins_its_outputs_with_its_independence(
     """Each covered triple of a validation packet lands on its CCNL row."""
     triple = ("commercio-confcommercio", "net", "provider output")
     monkeypatch.setattr(
-        "scripts.documentation.validation_matrix.generate.coverage", lambda: {triple}
+        "scripts.documentation.validation_matrix.generate.coverage",
+        lambda **_: {triple},
     )
 
     row = matrix()["commercio-confcommercio"]
@@ -211,9 +228,11 @@ def test_each_production_total_shows_its_strongest_proof() -> None:
     """A provider match beats an explained difference, which beats a hand oracle."""
     row = generate.Row(readiness="production", last_review="", review_due="")
     row.pin(["base_salary", "net"], "provider output")
+    row.pin(["gross"], "provider output")
+    row.explained.add("gross")
     row.pin(["gross", "net", "tax"], "hand oracle")
 
-    lines = generate.production_coverage({"x": row}, {"x": {"gross"}})
+    lines = generate.production_coverage({"x": row})
     table = next(line for line in lines if line.startswith("| `x`"))
 
     assert table.split(" | ")[1:4] == ["independent", "explained", "—"]
@@ -223,10 +242,30 @@ def test_each_production_total_shows_its_strongest_proof() -> None:
     )
 
 
+def test_an_explained_difference_is_no_independent_match() -> None:
+    """Turismo: gross and TFR match PagheOpen, a payslip the base; net is explained."""
+    row = matrix()["turismo-federalberghi"]
+
+    assert row.explained == {
+        "employee_contributions",
+        "employer_contributions",
+        "tax",
+        "net",
+        "employer_cost",
+    }
+    assert row.covered("net", "provider output")
+    assert "- `turismo-federalberghi`: base_salary, gross, tfr\n" in summary(matrix())
+
+
+def test_a_match_in_another_scenario_beats_an_explained_difference() -> None:
+    """Federmeccanica: March matches the net the termination explains."""
+    assert matrix()["metalmeccanico-federmeccanica"].explained == set()
+
+
 def test_an_exploratory_ccnl_is_not_counted() -> None:
     """Only the production CCNLs enter the proof table and its counts."""
     row = generate.Row(readiness="reviewed", last_review="", review_due="")
     row.pin(["net"], "provider output")
 
-    lines = generate.production_coverage({"x": row}, {})
+    lines = generate.production_coverage({"x": row})
     assert lines[-1].startswith("Totals with an independent match: 0 of 0")

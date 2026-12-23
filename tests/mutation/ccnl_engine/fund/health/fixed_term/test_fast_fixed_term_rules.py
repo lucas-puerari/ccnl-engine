@@ -15,7 +15,16 @@ from typing import TYPE_CHECKING
 import pytest
 
 from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.fund.health.fixed_term.rules import idle_months, opted_in_fixed_term
+from ccnl_engine.decision.models import (
+    CalculationIssue,
+    CalculationStatus,
+    IssueCause,
+)
+from ccnl_engine.fund.health.fixed_term.rules import (
+    idle_months,
+    idle_year_notice,
+    opted_in_fixed_term,
+)
 from ccnl_engine.inputs import EmploymentPeriod, FixedTerm, Permanent
 
 if TYPE_CHECKING:
@@ -128,6 +137,33 @@ def test_no_idle_months_without_the_charge_or_the_period() -> None:
     assert idle_months(fund.model_copy(update={"fixed_term_opt_in": None}), ctx) == 0  # type: ignore[arg-type]
     ctx.request.employment_period = None
     assert idle_months(fund, ctx) == 0  # type: ignore[arg-type]
+
+
+def test_the_run_of_the_end_says_which_year_it_counts() -> None:
+    """An end in December too: no month left here, some in a year to June."""
+    ctx = _ctx(FixedTerm(), date(2026, 12, 31), date(2026, 12, 1))
+    funds = (_fund(), _fund("ebnt"), _fund().model_copy(update={"code": "other"}))
+    assert idle_year_notice(funds, ctx) == (  # type: ignore[arg-type]
+        CalculationIssue(
+            code="fund_idle_months_calendar_year",
+            message=(
+                "the worker bears the contribution of fast, other for the months of "
+                "the year not worked: the amount shown counts the months from the "
+                "end to December; ask the fund whether its own year ends in another "
+                "month"
+            ),
+            status=CalculationStatus.PROVISIONAL,
+            cause=IssueCause.CONDITION,
+            capability="contractual_funds",
+            blocks=False,
+        ),
+    )
+
+
+def test_no_word_on_the_year_before_the_end() -> None:
+    """The month before the end withholds nothing for the months left."""
+    ctx = _ctx(FixedTerm(), date(2026, 9, 30), date(2026, 8, 1))
+    assert idle_year_notice((_fund(),), ctx) == ()  # type: ignore[arg-type]
 
 
 def test_the_clause_of_turismo() -> None:

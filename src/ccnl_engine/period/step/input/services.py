@@ -20,9 +20,7 @@ from ccnl_engine.compensation.hourly.supplementary.rules import supplementary_tf
 from ccnl_engine.compensation.meal.services import meal_benefit
 from ccnl_engine.compensation.meal.site.rules import site_meal_exempt
 from ccnl_engine.compensation.polling_duty.rules import polling_duty_terms
-from ccnl_engine.contribution.additional_ivs.services import (
-    additional_ivs_position,
-)
+from ccnl_engine.contribution.additional_ivs.services import additional_ivs_position
 from ccnl_engine.contribution.domestic.services import _domestic_hourly_rate
 from ccnl_engine.contribution.enam.services import enam_stipendio
 from ccnl_engine.contribution.fpls.services import fpls_days
@@ -45,6 +43,7 @@ from ccnl_engine.period.step.input.projection import upcoming_adjustments
 from ccnl_engine.period.step.input.terms import (
     availability_terms,
     event_hourly_terms,
+    presence_terms,
     standby_terms,
     travel_terms,
 )
@@ -112,6 +111,7 @@ def variable_events(
         travel_allowance=var_pay.travel_allowance,
         standby=standby_terms(ctx),
         availability=availability_terms(ctx),
+        presence=presence_terms(ctx),
         ccnl_travel=travel_terms(ctx),
         leave=leave_terms(ctx),
         notice=notice_terms(ctx),

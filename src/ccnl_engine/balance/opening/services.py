@@ -123,9 +123,11 @@ def _accrual(balances: OpeningBalances) -> EmploymentAccrualState:
             else balances.sickness_known_from
         ),
         leave=(
-            LeaveAccount(known=False)
+            LeaveAccount(known=False, insurer_ferie=balances.insurer_ferie)
             if balances.leave_balances is None
-            else LeaveAccount(balances.leave_balances)
+            else LeaveAccount(
+                balances.leave_balances, insurer_ferie=balances.insurer_ferie
+            )
         ),
     )
 

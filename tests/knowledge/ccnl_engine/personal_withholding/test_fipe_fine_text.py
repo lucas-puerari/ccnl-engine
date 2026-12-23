@@ -8,8 +8,10 @@ cento della retribuzione non corrisposta".
 
 Level 4 in March 2026, 1,652.69 a month in both files: an hour is a 172nd,
 9.6087, and a day a 26th, 63.565.  Three hours are 28.83, the four of the law
-38.43.  An unjustified absence of one day 5% of 63.565 = 3.18, of five days 10%
-of 317.825 = 31.78; of six days no cap of the CCNL, the 38.43 of the law.
+38.43.  An unjustified absence of one day 5% of 63.565 = 3.18, of four days 10%
+of 254.26 = 25.43.  Five days would be 31.78: art. 144 c. 7 a) names those
+absences among the cases of its fine and art. 145 does not set the three hours
+aside, so they stop it first, as past the five days (general criterion).
 """
 
 from __future__ import annotations
@@ -29,17 +31,19 @@ from tests.knowledge.ccnl_engine.fipe_cases import CATERING, MAIN, run
     [
         (False, None, "28.83", "110"),
         (True, 1, "3.18", "112"),
-        (True, 5, "31.78", "112"),
-        (True, 6, "38.43", None),
+        (True, 4, "25.43", "112"),
+        (True, 5, "28.83", "110"),
+        (True, 6, "28.83", "110"),
     ],
-    ids=["other-reason", "one-day", "five-days", "six-days"],
+    ids=["other-reason", "one-day", "four-days", "five-days", "six-days"],
 )
 def test_a_fine_stops_at_the_cap_of_its_reason(
-    ccnl: str, absence: bool, days: int | None, cap: str, page: str | None
+    ccnl: str, absence: bool, days: int | None, cap: str, page: str
 ) -> None:
     """A fine of 50.00 is withheld up to the cap, with its page."""
     event = DisciplinaryFineEvent(date(2026, 3, 10), Decimal(50), absence, days)
     result = run(3, ccnl=ccnl, events=(event,))
     (decision,) = (d for d in result.decisions if d.capability == "disciplinary_fine")
     assert decision.amount == Decimal(cap)
-    assert (decision.source.page if decision.source else None) == page
+    assert decision.source is not None
+    assert decision.source.page == page

@@ -1,4 +1,4 @@
-"""The CCNL terms the event handlers of a run read: travel, standby, availability."""
+"""The CCNL terms the event handlers of a run read: travel, standby, presence."""
 
 from __future__ import annotations
 
@@ -7,12 +7,15 @@ from decimal import Decimal
 from typing import TYPE_CHECKING
 
 from ccnl_engine.compensation.sunday_holiday.services import sunday_holiday
+from ccnl_engine.errors import InvalidInputError
 from ccnl_engine.variable_pay.travel.inputs import TravelAllowanceEvent
 from ccnl_engine.variable_pay.travel.terms import TravelTerms
 from ccnl_engine.working_time.availability.handlers import AvailabilityTerms
 from ccnl_engine.working_time.hourly.components import cash_pay, components
 from ccnl_engine.working_time.hourly.services import hourly_terms
+from ccnl_engine.working_time.inputs import OvertimeEvent
 from ccnl_engine.working_time.overtime.policies import CCNLOvertimeBands
+from ccnl_engine.working_time.presence.handlers import PresenceTerms
 from ccnl_engine.working_time.standby.handlers import StandbyTerms
 from ccnl_engine.working_time.supplement.models import HourlyBaseMethod
 
@@ -23,6 +26,7 @@ if TYPE_CHECKING:
 __all__ = [
     "availability_terms",
     "event_hourly_terms",
+    "presence_terms",
     "standby_terms",
     "travel_terms",
 ]
@@ -99,3 +103,31 @@ def availability_terms(ctx: RunContext) -> AvailabilityTerms:
         cash_pay(ctx.regular_chain),
         ccnl.parameters.additional_months,
     )
+
+
+def presence_terms(ctx: RunContext) -> PresenceTerms:
+    """Return the CCNL rule of the work in a night of presence.
+
+    Returns:
+        The terms of the run.
+
+    Raises:
+        InvalidInputError: When a worker paid for the presence has an
+            ``OvertimeEvent``: such work "non saranno considerate lavoro
+            straordinario" (CCNL lavoro domestico art. 11 c. 2).
+    """
+    ccnl = ctx.contract.ccnl
+    rule = None if ccnl.work_rules is None else ccnl.work_rules.presence_work
+    level = ctx.request.level_code
+    if (
+        rule is not None
+        and level in rule.presence_levels
+        and any(isinstance(e, OvertimeEvent) for e in ctx.request.events)
+    ):
+        msg = (
+            f"level {level} is paid for a presence: the work asked for in it is "
+            "not overtime, state it as a PresenceWorkEvent"
+        )
+        raise InvalidInputError(msg, field="PeriodFacts.events", feature="overtime")
+    bands = CCNLOvertimeBands.of(ccnl, ctx.contract.tctx.competence.year)
+    return PresenceTerms(rule, level, bands.ruleset, bands.version)
