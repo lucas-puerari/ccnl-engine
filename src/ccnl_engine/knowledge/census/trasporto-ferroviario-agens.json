@@ -928,11 +928,13 @@
         "section": "artt. 73-75"
       },
       "discriminant": "holiday_night_50",
-      "rule": "src/ccnl_engine/knowledge/agreement/trasporto-ferroviario-agens.json#work_rules.time_supplements.overtime_bands[1]",
+      "rule": "src/ccnl_engine/knowledge/agreement/trasporto-ferroviario-agens.json#work_rules.time_supplements.overtime_bands",
       "calculation": "overtime",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Collect a CCNL-specific pytest node for holiday-night overtime at 50% and verify band applicability; bundle field src/ccnl_engine/knowledge/agreement/trasporto-ferroviario-agens.json#work_rules.time_supplements.overtime_bands[1]."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_ferroviario_overtime_text.py::test_overtime_by_kind_of_day[night-holiday]"
+      ],
+      "remediation": "Recheck at the next renewal."
     },
     {
       "id": "overtime_mobile_monthly",
@@ -975,9 +977,14 @@
       "discriminant": "night_holiday",
       "rule": "src/ccnl_engine/knowledge/agreement/trasporto-ferroviario-agens.json#work_rules.time_supplements.overtime_bands",
       "calculation": "overtime",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Replace the conflicting overtime rate (bundle: 20% weekday or 50% holiday-night) with the quoted rate and conditions; collect a CCNL-specific pytest node."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_ferroviario_overtime_text.py::test_overtime_by_kind_of_day[holiday]",
+        "tests/knowledge/ccnl_engine/working_time/test_ferroviario_overtime_text.py::test_overtime_by_kind_of_day[night-sunday]",
+        "tests/knowledge/ccnl_engine/working_time/test_ferroviario_overtime_text.py::test_overtime_by_kind_of_day[night]",
+        "tests/knowledge/ccnl_engine/working_time/test_ferroviario_overtime_text.py::test_overtime_by_kind_of_day[rest-day]"
+      ],
+      "remediation": "Recheck at the next renewal."
     },
     {
       "id": "overtime_part_time_elastic",
@@ -1050,9 +1057,12 @@
       "discriminant": "weekday_day",
       "rule": "src/ccnl_engine/knowledge/agreement/trasporto-ferroviario-agens.json#work_rules.time_supplements.overtime_bands",
       "calculation": "overtime",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Replace the conflicting overtime rate (bundle: 20% weekday or 50% holiday-night) with the quoted rate and conditions; collect a CCNL-specific pytest node."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_ferroviario_overtime_text.py::test_overtime_by_kind_of_day[sunday]",
+        "tests/knowledge/ccnl_engine/working_time/test_ferroviario_overtime_text.py::test_overtime_by_kind_of_day[weekday]"
+      ],
+      "remediation": "Recheck at the next renewal."
     },
     {
       "id": "paid_leave_abolished_holidays",

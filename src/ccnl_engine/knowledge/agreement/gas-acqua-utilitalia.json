@@ -2384,13 +2384,13 @@
       "overtime_bands": [
         {
           "code": "OT_DIURNO",
-          "description": "Straordinario feriale diurno",
+          "description": "Straordinario feriale diurno, dalle 6 alle 22",
           "kind": "percentage",
           "rate": {
             "periods": [
               {
                 "valid_from": "2022-01-01",
-                "value": 0.3,
+                "value": "0.30",
                 "provenance": null,
                 "valid_until": null
               }
@@ -2400,33 +2400,49 @@
             "weekday"
           ],
           "provenance": {
-            "status": "derived",
+            "status": "verified",
             "location": {
               "source_document": {
-                "document_id": "ccnl-gas-acqua-2024",
-                "title": "CCNL Gas e Acqua (Utilitalia / FederGasAcqua) 2022-2025",
-                "kind": "tabella_retributiva",
-                "url": "https://sosvavsrl.it/media/attachments/2024/05/24/ccnl.pdf"
+                "document_id": "ccnl-gas-acqua-2025",
+                "title": "CCNL Gas Acqua 2025-2027, testo coordinato",
+                "kind": "associazione",
+                "url": "https://www.smatorino.it/wp-content/uploads/2026/08/CCNL-GAS-ACQUA-2025.pdf",
+                "sha256": "a9bfe082f2d84f22b016c2423c6c041179ca9494b8f5d8dd57449d04b01c3292"
               },
-              "section": "Art. straordinario — maggiorazione 30%"
+              "page": "105",
+              "section": "Art. 27 c. 12",
+              "quote": "lavoro straordinario feriale diurno: 30%"
             },
+            "transformation": "Weekday overtime by day: 30%.",
             "extraction": {
-              "method": "manual",
-              "extraction_timestamp": "2026-09-08T00:00:00",
-              "verification_status": "unverified",
-              "effective_from": "2022-01-01"
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-23T14:24:08Z",
+              "effective_from": "2022-01-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T14:24:08Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-23-ai-overtime-rates"
             }
-          }
+          },
+          "levels": [
+            "1",
+            "2",
+            "3",
+            "4",
+            "5",
+            "6"
+          ]
         },
         {
           "code": "OT_NOTTURNO",
-          "description": "Straordinario feriale notturno",
+          "description": "Straordinario feriale notturno, dalle 22 alle 6",
           "kind": "percentage",
           "rate": {
             "periods": [
               {
                 "valid_from": "2022-01-01",
-                "value": 0.35,
+                "value": "0.35",
                 "provenance": null,
                 "valid_until": null
               }
@@ -2436,71 +2452,317 @@
             "night"
           ],
           "provenance": {
-            "status": "derived",
+            "status": "verified",
             "location": {
               "source_document": {
-                "document_id": "ccnl-gas-acqua-2024",
-                "title": "CCNL Gas e Acqua (Utilitalia / FederGasAcqua) 2022-2025",
-                "kind": "tabella_retributiva",
-                "url": "https://sosvavsrl.it/media/attachments/2024/05/24/ccnl.pdf"
+                "document_id": "ccnl-gas-acqua-2025",
+                "title": "CCNL Gas Acqua 2025-2027, testo coordinato",
+                "kind": "associazione",
+                "url": "https://www.smatorino.it/wp-content/uploads/2026/08/CCNL-GAS-ACQUA-2025.pdf",
+                "sha256": "a9bfe082f2d84f22b016c2423c6c041179ca9494b8f5d8dd57449d04b01c3292"
               },
-              "section": "Art. straordinario — maggiorazione notturno 35%"
+              "page": "105",
+              "section": "Art. 27 c. 12",
+              "quote": "lavoro straordinario feriale notturno: 35%"
             },
+            "transformation": "Weekday overtime at night: 35%.",
             "extraction": {
-              "method": "manual",
-              "extraction_timestamp": "2026-09-08T00:00:00",
-              "verification_status": "unverified",
-              "effective_from": "2022-01-01"
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-23T14:24:08Z",
+              "effective_from": "2022-01-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T14:24:08Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-23-ai-overtime-rates"
             }
-          }
+          },
+          "levels": [
+            "1",
+            "2",
+            "3",
+            "4",
+            "5",
+            "6"
+          ]
         },
         {
           "code": "OT_FESTIVO",
-          "description": "Straordinario festivo",
+          "description": "Straordinario festivo diurno, lavoratori non addetti a turni",
           "kind": "percentage",
           "rate": {
             "periods": [
               {
                 "valid_from": "2022-01-01",
-                "value": 0.38,
+                "value": "0.38",
                 "provenance": null,
                 "valid_until": null
               }
             ]
           },
           "applies_to_kinds": [
-            "holiday"
+            "holiday",
+            "sunday"
           ],
           "provenance": {
             "status": "derived",
             "location": {
               "source_document": {
-                "document_id": "ccnl-gas-acqua-2024",
-                "title": "CCNL Gas e Acqua (Utilitalia / FederGasAcqua) 2022-2025",
-                "kind": "tabella_retributiva",
-                "url": "https://sosvavsrl.it/media/attachments/2024/05/24/ccnl.pdf"
+                "document_id": "ccnl-gas-acqua-2025",
+                "title": "CCNL Gas Acqua 2025-2027, testo coordinato",
+                "kind": "associazione",
+                "url": "https://www.smatorino.it/wp-content/uploads/2026/08/CCNL-GAS-ACQUA-2025.pdf",
+                "sha256": "a9bfe082f2d84f22b016c2423c6c041179ca9494b8f5d8dd57449d04b01c3292"
               },
-              "section": "Art. straordinario — maggiorazione festivo 38%"
+              "page": "105",
+              "section": "Art. 27 cc. 11-12",
+              "quote": "È considerato lavoro straordinario festivo quello compiuto in uno dei giorni riconosciuti festivi a norma dell’Art. 29 del presente CCNL dai lavoratori non addetti a turni ovvero nel giorno stabilito di riposo per i lavoratori addetti a turni. [...] lavoro straordinario festivo diurno: 38%"
             },
+            "transformation": "Overtime on a holiday by day: 38%. Art. 29 (p. 107) lists 'Tutte le domeniche (o i giorni destinati al riposo settimanale)': read so that a Sunday stays festivo with the rest on another day. The other reading, the rest day in its place, is 30%.",
             "extraction": {
-              "method": "manual",
-              "extraction_timestamp": "2026-09-08T00:00:00",
-              "verification_status": "unverified",
-              "effective_from": "2022-01-01"
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-23T14:24:08Z",
+              "effective_from": "2022-01-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T14:24:08Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-23-ai-overtime-rates"
             }
-          }
+          },
+          "shift_workers": false,
+          "levels": [
+            "1",
+            "2",
+            "3",
+            "4",
+            "5",
+            "6"
+          ]
         },
         {
           "code": "OT_NOTTURNO_FESTIVO",
-          "description": "Straordinario notturno festivo",
+          "description": "Straordinario festivo notturno, lavoratori non addetti a turni",
           "kind": "percentage",
           "rate": {
             "periods": [
               {
                 "valid_from": "2022-01-01",
-                "value": 0.45,
+                "value": "0.45",
                 "provenance": null,
                 "valid_until": null
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "night_holiday",
+            "night_sunday"
+          ],
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-gas-acqua-2025",
+                "title": "CCNL Gas Acqua 2025-2027, testo coordinato",
+                "kind": "associazione",
+                "url": "https://www.smatorino.it/wp-content/uploads/2026/08/CCNL-GAS-ACQUA-2025.pdf",
+                "sha256": "a9bfe082f2d84f22b016c2423c6c041179ca9494b8f5d8dd57449d04b01c3292"
+              },
+              "page": "105",
+              "section": "Art. 27 cc. 11-12",
+              "quote": "È considerato lavoro straordinario festivo quello compiuto in uno dei giorni riconosciuti festivi a norma dell’Art. 29 del presente CCNL dai lavoratori non addetti a turni ovvero nel giorno stabilito di riposo per i lavoratori addetti a turni. [...] lavoro straordinario festivo notturno: 45%"
+            },
+            "transformation": "Overtime on a holiday at night: 45%. Art. 29 (p. 107) lists 'Tutte le domeniche (o i giorni destinati al riposo settimanale)': read so that a Sunday stays festivo with the rest on another day. The other reading, the rest day in its place, is 35%.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-23T14:24:08Z",
+              "effective_from": "2022-01-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T14:24:08Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-23-ai-overtime-rates"
+            }
+          },
+          "shift_workers": false,
+          "levels": [
+            "1",
+            "2",
+            "3",
+            "4",
+            "5",
+            "6"
+          ]
+        },
+        {
+          "code": "OT_RIPOSO",
+          "description": "Straordinario diurno nel giorno di riposo",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2022-01-01",
+                "valid_until": null,
+                "value": "0.38"
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "rest_day"
+          ],
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-gas-acqua-2025",
+                "title": "CCNL Gas Acqua 2025-2027, testo coordinato",
+                "kind": "associazione",
+                "url": "https://www.smatorino.it/wp-content/uploads/2026/08/CCNL-GAS-ACQUA-2025.pdf",
+                "sha256": "a9bfe082f2d84f22b016c2423c6c041179ca9494b8f5d8dd57449d04b01c3292"
+              },
+              "page": "105",
+              "section": "Art. 27 cc. 11-12",
+              "quote": "È considerato lavoro straordinario festivo quello compiuto in uno dei giorni riconosciuti festivi a norma dell’Art. 29 del presente CCNL dai lavoratori non addetti a turni ovvero nel giorno stabilito di riposo per i lavoratori addetti a turni. [...] lavoro straordinario festivo diurno: 38%"
+            },
+            "transformation": "The rest day is festivo for the workers on shifts by c. 11 and for the others by art. 29 (p. 107): 38%.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-23T14:24:08Z",
+              "effective_from": "2022-01-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T14:24:08Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-23-ai-overtime-rates"
+            }
+          },
+          "hour_paid": true,
+          "levels": [
+            "1",
+            "2",
+            "3",
+            "4",
+            "5",
+            "6"
+          ]
+        },
+        {
+          "code": "OT_FESTIVITA_TURNISTI",
+          "description": "Straordinario diurno dei turnisti in una festività o di domenica",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2022-01-01",
+                "valid_until": null,
+                "value": "0.30"
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "holiday",
+            "sunday"
+          ],
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-gas-acqua-2025",
+                "title": "CCNL Gas Acqua 2025-2027, testo coordinato",
+                "kind": "associazione",
+                "url": "https://www.smatorino.it/wp-content/uploads/2026/08/CCNL-GAS-ACQUA-2025.pdf",
+                "sha256": "a9bfe082f2d84f22b016c2423c6c041179ca9494b8f5d8dd57449d04b01c3292"
+              },
+              "page": "105",
+              "section": "Art. 27 cc. 11-12",
+              "quote": "È considerato lavoro straordinario festivo quello compiuto in uno dei giorni riconosciuti festivi a norma dell’Art. 29 del presente CCNL dai lavoratori non addetti a turni ovvero nel giorno stabilito di riposo per i lavoratori addetti a turni. [...] lavoro straordinario feriale diurno: 30%"
+            },
+            "transformation": "For a worker on shifts the overtime is festivo on the rest day alone: a holiday or a Sunday of the turn is feriale, 30%.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-23T14:24:08Z",
+              "effective_from": "2022-01-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T14:24:08Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-23-ai-overtime-rates"
+            }
+          },
+          "hour_paid": true,
+          "shift_workers": true,
+          "levels": [
+            "1",
+            "2",
+            "3",
+            "4",
+            "5",
+            "6"
+          ]
+        },
+        {
+          "code": "OT_DOMENICA_NOTTE_TURNISTI",
+          "description": "Straordinario notturno dei turnisti di domenica",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2022-01-01",
+                "valid_until": null,
+                "value": "0.35"
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "night_sunday"
+          ],
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-gas-acqua-2025",
+                "title": "CCNL Gas Acqua 2025-2027, testo coordinato",
+                "kind": "associazione",
+                "url": "https://www.smatorino.it/wp-content/uploads/2026/08/CCNL-GAS-ACQUA-2025.pdf",
+                "sha256": "a9bfe082f2d84f22b016c2423c6c041179ca9494b8f5d8dd57449d04b01c3292"
+              },
+              "page": "105",
+              "section": "Art. 27 cc. 11-12",
+              "quote": "È considerato lavoro straordinario festivo quello compiuto in uno dei giorni riconosciuti festivi a norma dell’Art. 29 del presente CCNL dai lavoratori non addetti a turni ovvero nel giorno stabilito di riposo per i lavoratori addetti a turni. [...] lavoro straordinario feriale notturno: 35%"
+            },
+            "transformation": "For a worker on shifts a Sunday of the turn is feriale: 35% at night.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-23T14:24:08Z",
+              "effective_from": "2022-01-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T14:24:08Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-23-ai-overtime-rates"
+            }
+          },
+          "hour_paid": true,
+          "shift_workers": true,
+          "levels": [
+            "1",
+            "2",
+            "3",
+            "4",
+            "5",
+            "6"
+          ]
+        },
+        {
+          "code": "OT_RIPOSO_NOTTE_TURNISTI",
+          "description": "Straordinario notturno dei turnisti nel giorno di riposo",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2022-01-01",
+                "valid_until": null,
+                "value": "0.45"
               }
             ]
           },
@@ -2511,20 +2773,94 @@
             "status": "derived",
             "location": {
               "source_document": {
-                "document_id": "ccnl-gas-acqua-2024",
-                "title": "CCNL Gas e Acqua (Utilitalia / FederGasAcqua) 2022-2025",
-                "kind": "tabella_retributiva",
-                "url": "https://sosvavsrl.it/media/attachments/2024/05/24/ccnl.pdf"
+                "document_id": "ccnl-gas-acqua-2025",
+                "title": "CCNL Gas Acqua 2025-2027, testo coordinato",
+                "kind": "associazione",
+                "url": "https://www.smatorino.it/wp-content/uploads/2026/08/CCNL-GAS-ACQUA-2025.pdf",
+                "sha256": "a9bfe082f2d84f22b016c2423c6c041179ca9494b8f5d8dd57449d04b01c3292"
               },
-              "section": "Art. straordinario — maggiorazione notturno festivo 45%"
+              "page": "105",
+              "section": "Art. 27 cc. 11-12",
+              "quote": "È considerato lavoro straordinario festivo quello compiuto in uno dei giorni riconosciuti festivi a norma dell’Art. 29 del presente CCNL dai lavoratori non addetti a turni ovvero nel giorno stabilito di riposo per i lavoratori addetti a turni. [...] lavoro straordinario festivo notturno: 45%"
             },
+            "transformation": "For a worker on shifts the night is festivo on the rest day, 45%. The kind night_holiday holds a holiday of the turn too, which c. 11 leaves feriale, 35%: a notice says so.",
             "extraction": {
-              "method": "manual",
-              "extraction_timestamp": "2026-09-08T00:00:00",
-              "verification_status": "unverified",
-              "effective_from": "2022-01-01"
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-23T14:24:08Z",
+              "effective_from": "2022-01-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T14:24:08Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-23-ai-overtime-rates"
             }
-          }
+          },
+          "hour_paid": true,
+          "shift_workers": true,
+          "exception": "a worker on shifts on a holiday that is not the rest day of the turn (35%)",
+          "levels": [
+            "1",
+            "2",
+            "3",
+            "4",
+            "5",
+            "6"
+          ]
+        },
+        {
+          "code": "OT_LIVELLI_7_8_Q",
+          "description": "Livelli 7, 8 e Q: nessun compenso per il lavoro straordinario",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2022-01-01",
+                "valid_until": null,
+                "value": "0"
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "weekday",
+            "night",
+            "holiday",
+            "night_holiday",
+            "rest_day",
+            "sunday",
+            "night_sunday"
+          ],
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-gas-acqua-2025",
+                "title": "CCNL Gas Acqua 2025-2027, testo coordinato",
+                "kind": "associazione",
+                "url": "https://www.smatorino.it/wp-content/uploads/2026/08/CCNL-GAS-ACQUA-2025.pdf",
+                "sha256": "a9bfe082f2d84f22b016c2423c6c041179ca9494b8f5d8dd57449d04b01c3292"
+              },
+              "page": "105",
+              "section": "Art. 27 c. 16",
+              "quote": "La presente normativa non trova applicazione nei confronti dei lavoratori inquadrati nei livelli superiori al 6°."
+            },
+            "transformation": "The clause names the levels: 7, 8 and Q (quadri) take no pay for overtime. A better treatment in place is the multiplier of the event.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-23T14:24:08Z",
+              "effective_from": "2022-01-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T14:24:08Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-23-ai-overtime-rates"
+            }
+          },
+          "hour_paid": false,
+          "levels": [
+            "7",
+            "8",
+            "Q"
+          ]
         }
       ],
       "hourly_base_excluded": [
@@ -3635,6 +3971,30 @@
         "findings": [
           "Art. 29 c. 1 lists 4 ottobre (S. Francesco), 'in vigore dal 1° gennaio 2026', and the Santo Patrono; c. 4 pays 'uno dei giorni festivi sopra indicati' on a Sunday or on the fixed rest day.",
           "Art. 35, daily pay: the hourly pay times the weekly hours over the working days of the week, as the divisors in force."
+        ]
+      },
+      {
+        "id": "2026-12-23-ai-overtime-rates",
+        "date": "2026-12-23",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Overtime: art. 27, PDF p. 104 and 105 (p. 105 as a page image); art. 29, p. 107 (text layer).",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.time_supplements.overtime_bands"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.smatorino.it/wp-content/uploads/2026/08/CCNL-GAS-ACQUA-2025.pdf",
+            "sha256": "a9bfe082f2d84f22b016c2423c6c041179ca9494b8f5d8dd57449d04b01c3292"
+          }
+        ],
+        "findings": [
+          "Levels 7, 8 and Q were paid every hour of overtime: art. 27 c. 16 leaves out the levels above the 6th.",
+          "Overtime of a worker on shifts on a holiday of the turn was 38%: it is feriale, 30%, and the rest day is festivo.",
+          "Overtime on a Sunday with the rest on another day took the weekday rate: 38% and 45% off shifts.",
+          "30%, 35%, 38% and 45% match the text; the source was a company summary."
         ]
       }
     ]
