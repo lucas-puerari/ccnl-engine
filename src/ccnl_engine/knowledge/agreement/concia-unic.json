@@ -7,7 +7,7 @@
     "effective_until": null,
     "published_at": "2026-09-11",
     "source": "https://www.filctemcgil.it/images/download/CONTRATTI/concia/240307_CONCIA_RINNOVO%20CCNL%202023-2026.pdf",
-    "source_hash": "b3d618fdfde2018d4b429bad466864224108bbd898f6640c375653274d425596",
+    "source_hash": "46304d8b9a051e053c7813ca3589e62563768b6f5a89c915da8b94f60585319d",
     "verification_status": "verified",
     "source_type": "contracting_party"
   },
@@ -3084,107 +3084,15 @@
   "apprenticeship": [
     {
       "type": "under_classification",
-      "name": "professionalizzante_A_B1_B2",
+      "name": "professionalizzante_36",
       "destination_levels": [
         "A",
         "B1",
-        "B2"
-      ],
-      "periods": [
-        {
-          "months_from": 0,
-          "months_until": 18,
-          "levels_below": 2
-        },
-        {
-          "months_from": 18,
-          "months_until": 36,
-          "levels_below": 1
-        },
-        {
-          "months_from": 36,
-          "months_until": null,
-          "levels_below": 0
-        }
-      ]
-    },
-    {
-      "type": "under_classification",
-      "name": "professionalizzante_C1_C2",
-      "destination_levels": [
+        "B2",
         "C1",
-        "C2"
-      ],
-      "periods": [
-        {
-          "months_from": 0,
-          "months_until": 17,
-          "levels_below": 2
-        },
-        {
-          "months_from": 17,
-          "months_until": 34,
-          "levels_below": 1
-        },
-        {
-          "months_from": 34,
-          "months_until": null,
-          "levels_below": 0
-        }
-      ]
-    },
-    {
-      "type": "under_classification",
-      "name": "professionalizzante_D1",
-      "destination_levels": [
-        "D1"
-      ],
-      "periods": [
-        {
-          "months_from": 0,
-          "months_until": 16,
-          "levels_below": 2
-        },
-        {
-          "months_from": 16,
-          "months_until": 32,
-          "levels_below": 1
-        },
-        {
-          "months_from": 32,
-          "months_until": null,
-          "levels_below": 0
-        }
-      ]
-    },
-    {
-      "type": "under_classification",
-      "name": "professionalizzante_D2",
-      "destination_levels": [
-        "D2"
-      ],
-      "periods": [
-        {
-          "months_from": 0,
-          "months_until": 14,
-          "levels_below": 2
-        },
-        {
-          "months_from": 14,
-          "months_until": 28,
-          "levels_below": 1
-        },
-        {
-          "months_from": 28,
-          "months_until": null,
-          "levels_below": 0
-        }
-      ]
-    },
-    {
-      "type": "under_classification",
-      "name": "professionalizzante_E1",
-      "destination_levels": [
+        "C2",
+        "D1",
+        "D2",
         "E1"
       ],
       "periods": [
@@ -3203,7 +3111,33 @@
           "months_until": null,
           "levels_below": 0
         }
-      ]
+      ],
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "cnel-b101-148617",
+            "title": "CCNL per gli addetti delle aziende conciarie, testo definitivo 21 gennaio 2021 (vigenza 1/11/2019-30/6/2023), deposito CNEL B101 n. 148617 (PDF in the fileContent of the archive API response)",
+            "kind": "cnel",
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/148617",
+            "published_on": "2021-01-21",
+            "sha256": "e5f478479583edd9fd8614480cc5ee5d6dc130ad29271067522ed444c8bd9cde"
+          },
+          "page": "40",
+          "section": "Art. 25 b), table of the periods",
+          "quote": "nel primo periodo, inquadramento a due categorie e p.o. inferiori a quella finale e corrispondente retribuzione; nel secondo periodo, inquadramento ad una categoria e p.o. inferiore a quella finale e corrispondente retribuzione; nel terzo periodo, inquadramento ad una categoria e p.o inferiore a quella finale, mentre la retribuzione sarà pari a quella prevista per la categoria di destinazione finale. [tabella] E1ª, D2ª, D1ª, C2ª, C1ª, B2ª, B1ª, A: 36 mesi, 12 12 12"
+        },
+        "transformation": "The clause calls 'categorie' the steps E2, E1, D2, D1, C2, C1, B2, B1 and A, so each category with its organisational position is a step. In the third period the pay is that of the destination. The renewal of 7 March 2024 does not change art. 25, and the consolidated text 2023-2026 deposited with UGL (CNEL 216342, PDF p. 17) has the same table. The other count, on the six categories A to F of art. 26, pays up to 252.18 less a month (March 2026), but leaves one category only below E1 and E2. In the third period the increment of seniority is paid at the amount of the destination: at the step of the classification it is at most 3.10 less. To A the third period pays the allowance of the quadri too (art. 46 g), as part of the pay of the destination: the clause ends 'La retribuzione spettante è composta dal minimo tabellare, dall’IPO e dall’EDR', and that reading pays 25.82 less a month.",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-23T14:27:04Z",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-23T14:27:04Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-23-ai-concia-apprentice-periods"
+        }
+      }
     },
     {
       "type": "under_classification",
@@ -3227,7 +3161,33 @@
           "months_until": null,
           "levels_below": 0
         }
-      ]
+      ],
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "cnel-b101-148617",
+            "title": "CCNL per gli addetti delle aziende conciarie, testo definitivo 21 gennaio 2021 (vigenza 1/11/2019-30/6/2023), deposito CNEL B101 n. 148617 (PDF in the fileContent of the archive API response)",
+            "kind": "cnel",
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/148617",
+            "published_on": "2021-01-21",
+            "sha256": "e5f478479583edd9fd8614480cc5ee5d6dc130ad29271067522ed444c8bd9cde"
+          },
+          "page": "40",
+          "section": "Art. 25 b), table of the periods",
+          "quote": "nel primo periodo, inquadramento a due categorie e p.o. inferiori a quella finale e corrispondente retribuzione; nel secondo periodo, inquadramento ad una categoria e p.o. inferiore a quella finale e corrispondente retribuzione; nel terzo periodo, inquadramento ad una categoria e p.o inferiore a quella finale, mentre la retribuzione sarà pari a quella prevista per la categoria di destinazione finale. [tabella] E2ª: 30 mesi, 10 10 10"
+        },
+        "transformation": "The clause calls 'categorie' the steps E2, E1, D2, D1, C2, C1, B2, B1 and A, so each category with its organisational position is a step. In the third period the pay is that of the destination. The renewal of 7 March 2024 does not change art. 25, and the consolidated text 2023-2026 deposited with UGL (CNEL 216342, PDF p. 17) has the same table. The other count, on the six categories A to F of art. 26, pays up to 252.18 less a month (March 2026), but leaves one category only below E1 and E2. In the third period the increment of seniority is paid at the amount of the destination: at the step of the classification it is at most 3.10 less. ",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-23T14:27:04Z",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-23T14:27:04Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-23-ai-concia-apprentice-periods"
+        }
+      }
     }
   ],
   "work_rules": {
@@ -4440,7 +4400,7 @@
       },
       {
         "kind": "info",
-        "text": "APPRENTICESHIP: under_classification per MySolution sintesi 2017 p. 5 (Allegato apprendistato). 6 tracks by destination level, all with levels_below 2 → 1 → 0. D1 period-2: source table prints E2, but 10 of 11 destination tracks are monotone 2->1->0; E2 (order 3) below D1 (order 6) would cut pay mid-track, so D2 (order 5, exactly 1 below D1) is the only consistent reading. Max 36 months per D.Lgs. 167/2011 as amended 26/04/2012 (footnote in source)."
+        "text": "APPRENTICESHIP (art. 25 b, PDF p. 40 of the definitive text of 21 January 2021): three periods of 12 months, of 10 to E2. Two steps below, then one, then the pay of the destination; a step is a category with its organisational position (art. 26, p. 48). In the third period the apprentice is still classified one step below: only the pay is that of the destination."
       },
       {
         "kind": "info",
@@ -4871,6 +4831,35 @@
         "findings": [
           "The sick day followed the hours of the month, which no clause gives it: it goes to 1/26, declared.",
           "Art. 60 is silent on the quota of a sick, injured, maternity or paternity day, so the reading is ours. The other one is the working hours of the month: at level D1 in 2026 the maternity leave of 10-31 March leaves 1,989.08 instead of 1,981.42, and the injury of 4-13 March 1,612.58 instead of 1,667.72."
+        ]
+      },
+      {
+        "id": "2026-12-23-ai-concia-apprentice-periods",
+        "date": "2026-12-23",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Arts. 25 b (PDF p. 40) and 26 (p. 48) of the definitive text of 21 January 2021 and art. 25 b of the consolidated text 2023-2026 (CNEL 216342, PDF p. 17), read on the images of the pages; the renewal of 7 March 2024 searched on its OCR for a change of art. 25.",
+        "independence": "same_process",
+        "checked": [
+          "apprenticeship"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/148617",
+            "sha256": "e5f478479583edd9fd8614480cc5ee5d6dc130ad29271067522ed444c8bd9cde"
+          },
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/216342",
+            "sha256": "57be2d06e4f1da59606e35c9587db8dd213c8bfbd34ad766a726c69c82a57bd4"
+          },
+          {
+            "url": "https://www.filctemcgil.it/images/download/CONTRATTI/concia/240307_CONCIA_RINNOVO%20CCNL%202023-2026.pdf",
+            "sha256": "4988c9f804760f367b02e333503187e4a89d5e74e8db95ee4a7ffc1ad774a117"
+          }
+        ],
+        "findings": [
+          "The periods of the apprentices came from a summary of 2017 and lasted 18, 17, 16 and 14 months. The signed table gives 12 months to every destination but E2, which has 10."
         ]
       }
     ],
