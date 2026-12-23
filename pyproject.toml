@@ -260,6 +260,8 @@ source_paths = [
     # Event handlers that move money: overtime, night and holiday work,
     # sick pay, travel allowances, arrears and termination funds and TFR.
     "src/ccnl_engine/working_time/handlers.py",
+    "src/ccnl_engine/working_time/category/services.py",
+    "src/ccnl_engine/period/context/agreement/category/services.py",
     "src/ccnl_engine/sickness/pay/handlers.py",
     "src/ccnl_engine/variable_pay/travel/handlers.py",
     "src/ccnl_engine/variable_pay/arrears/handlers.py",
