@@ -677,7 +677,7 @@
         "tests/knowledge/ccnl_engine/leave/test_commercio_fimaa_flexibility_text.py::test_the_hours_left_are_paid_as_overtime_six_months_later",
         "tests/knowledge/ccnl_engine/leave/test_commercio_fimaa_flexibility_text.py::test_the_weeks_of_a_fimaa_agency"
       ],
-      "remediation": "Recheck the linked tests against protocol 4 art. 5 when the text changes. Simplification: the clause sets the permit by the regime of the programme (point 1, up to 44 hours: 45 minutes a week over the contractual hours; point 2, up to 48: 70 minutes), the engine by the hours of the week, as no input states the regime: a week of 41 to 44 hours under a programme of point 2 is credited 45 minutes where the clause owes 70. Remediation: an employer option naming the regime (EmployerProfile.options), unstated paying the 70 minutes of point 2 with a notice"
+      "remediation": "Recheck the linked tests against protocol 4 art. 5 when the text changes. The caller states the limit of the programme (FlexibilityWeekEvent.programme_hours): 45 minutes a week up to 44 hours, 70 up to 48. The limit of 24 weeks a year is not checked."
     },
     {
       "id": "leave_agenzie_scommesse",
