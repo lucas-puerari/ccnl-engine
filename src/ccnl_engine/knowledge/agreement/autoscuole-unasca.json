@@ -383,6 +383,33 @@
           "The Ente bilaterale is owed for the workers 'non in prova' (art. 2 punto 2): the months of the probation were charged.",
           "Minimi, contingenza, function allowance, increments, extra months and apprentice levels match the signed text."
         ]
+      },
+      {
+        "id": "2026-12-23-ai-autoscuole-leave",
+        "date": "2026-12-23",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Arts. 12, 13, 21, 22, 24, 26 and 48 of the CCNL of 28 February 2023 on the page images (pp. 16, 21-22, 28, 30, 58).",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.leave_rules",
+          "work_rules.study_permits",
+          "work_rules.insured_absence.maternity",
+          "work_rules.insured_absence.parental"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.unasca.it/PDF/ccnl/CCNL_AUTOSCUOLE_-_SCUOLE_NAUTICHE_-_STUDI_DI_CONSULENZA_AUTOMOBILISTICA_FIRMATO_IL_28-02-2023.pdf",
+            "sha256": "e8bf8811c5a57113fb301082daf1b1cdf034da400c31c9292779e6e7042ddae4"
+          }
+        ],
+        "findings": [
+          "The file held no leave: no ferie or abolished holidays accrued, and the leave left at the end was not paid.",
+          "The maternity leave had the INPS indemnity alone, without the 100% of the net pay of art. 24 c. 2.",
+          "The parental leave had the INPS indemnity alone, without the 40% of the monthly pay of the first 30 days of art. 24 c. 6.",
+          "Art. 48 grants three months at the last pay, the leave INPS already pays by law: the clause adds nothing of the employer."
+        ]
       }
     ]
   },
@@ -2368,12 +2395,12 @@
   ],
   "ruleset": {
     "id": "ccnl/autoscuole-unasca",
-    "version": "2026.4",
+    "version": "2026.5",
     "effective_from": "2022-02-01",
     "effective_until": null,
     "source": "https://www.unasca.it/PDF/ccnl/Verbale_di_Accordo_Rettifica_tabelle14-03-2023.pdf",
     "verification_status": "unverified",
-    "source_hash": "9b282a429c36f3a8a4ee8295eb57c678a8194f18ac131edeca0d4460d1ab5f19",
+    "source_hash": "672344514e217fc0c558194ac63ac2e6941657bc132c94fb709e844ffd818cd3",
     "published_at": "2026-09-12",
     "source_type": "contracting_party"
   },
@@ -3408,6 +3435,309 @@
             "verified_by": "claude-opus-5-6",
             "verified_at": "2026-12-23T01:28:51Z",
             "review_id": "2026-12-23-ai-autoscuole-2023-clauses",
+            "effective_from": "2023-02-28"
+          }
+        }
+      },
+      "maternity": {
+        "integration_rate": "1",
+        "net_basis": true,
+        "integration_days": 150,
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "ccnl-autoscuole-2023",
+              "title": "CCNL Autoscuole, scuole nautiche e studi di consulenza automobilistica, firmato il 28 febbraio 2023 (UNASCA, scansione firmata)",
+              "kind": "associazione",
+              "url": "https://www.unasca.it/PDF/ccnl/CCNL_AUTOSCUOLE_-_SCUOLE_NAUTICHE_-_STUDI_DI_CONSULENZA_AUTOMOBILISTICA_FIRMATO_IL_28-02-2023.pdf",
+              "published_on": "2023-02-28",
+              "sha256": "e8bf8811c5a57113fb301082daf1b1cdf034da400c31c9292779e6e7042ddae4"
+            },
+            "page": "28",
+            "section": "Art. 24 cc. 2 e 8",
+            "quote": "Durante il periodo di astensione obbligatoria dal lavoro [...] la lavoratrice ha diritto a una indennita a carico dell'INPS pari all'80% della retribuzione. Tale indennità verrà integrata dal datore di lavoro in modo da raggiungere il 100% della retribuzione mensile netta cui la lavoratrice avrebbe avuto diritto in caso di normale svolgimento del rapporto, salvo che l'indennità economica dell'INPS non raggiunga un importo superiore."
+          },
+          "transformation": "The compulsory leave, five months or 150 days of 30-day months, topped up to the net monthly pay: the INPS share, free of contributions, counts for its amount over one less the worker's INPS rate. Adoption and fostering are the same (c. 8).",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-23T01:43:33Z",
+            "verification_status": "verified",
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-23T01:43:33Z",
+            "review_id": "2026-12-23-ai-autoscuole-leave",
+            "effective_from": "2023-02-28"
+          }
+        }
+      },
+      "parental": {
+        "rate": "0.4",
+        "max_days": 30,
+        "of_monthly_pay": true,
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "ccnl-autoscuole-2023",
+              "title": "CCNL Autoscuole, scuole nautiche e studi di consulenza automobilistica, firmato il 28 febbraio 2023 (UNASCA, scansione firmata)",
+              "kind": "associazione",
+              "url": "https://www.unasca.it/PDF/ccnl/CCNL_AUTOSCUOLE_-_SCUOLE_NAUTICHE_-_STUDI_DI_CONSULENZA_AUTOMOBILISTICA_FIRMATO_IL_28-02-2023.pdf",
+              "published_on": "2023-02-28",
+              "sha256": "e8bf8811c5a57113fb301082daf1b1cdf034da400c31c9292779e6e7042ddae4"
+            },
+            "page": "28, 30",
+            "section": "Art. 24 c. 6; art. 26 c. 1",
+            "quote": "Tale indennità verrà integrata dal datore di lavoro in modo da raggiungere il 40% della retribuzione mensile cui la lavoratrice avrebbe avuto diritto in caso di normale svolgimento del rapporto, per i primi 30 giorni di congedo parentale, salvo che l'indennita economica dell'INPS non raggiunga un importo superiore."
+          },
+          "transformation": "40% of a thirtieth of the gross monthly pay for the first 30 days, less the INPS indemnity of the day, whose base holds the ratei of the extra months. The days INPS pays at 80% are above it. Art. 26 c. 1 repeats the rule for the parent of a disabled child.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-23T01:43:33Z",
+            "verification_status": "verified",
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-23T01:43:33Z",
+            "review_id": "2026-12-23-ai-autoscuole-leave",
+            "effective_from": "2023-02-28"
+          }
+        }
+      }
+    },
+    "leave_rules": {
+      "default_annual_days": "22",
+      "entitlement_tiers": [
+        {
+          "service_months_min": 0,
+          "annual_days": "22"
+        }
+      ],
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "ccnl-autoscuole-2023",
+            "title": "CCNL Autoscuole, scuole nautiche e studi di consulenza automobilistica, firmato il 28 febbraio 2023 (UNASCA, scansione firmata)",
+            "kind": "associazione",
+            "url": "https://www.unasca.it/PDF/ccnl/CCNL_AUTOSCUOLE_-_SCUOLE_NAUTICHE_-_STUDI_DI_CONSULENZA_AUTOMOBILISTICA_FIRMATO_IL_28-02-2023.pdf",
+            "published_on": "2023-02-28",
+            "sha256": "e8bf8811c5a57113fb301082daf1b1cdf034da400c31c9292779e6e7042ddae4"
+          },
+          "page": "21",
+          "section": "Art. 22 c. 2",
+          "quote": "Il lavoratore ha diritto, per ogni anno solare (1° gennaio - 31 dicembre), ad un periodo di riposo retribuito pari a 22 o a 26 giorni lavorativi, a seconda che l'orario di lavoro sia ripartito su 5 o 6 giorni lavorativi, indipendentemente dall'anzianità di servizio."
+        },
+        "transformation": "22 days on a five-day week, the default, at any seniority.",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-23T01:43:33Z",
+          "verification_status": "verified",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-23T01:43:33Z",
+          "review_id": "2026-12-23-ai-autoscuole-leave",
+          "effective_from": "2023-02-28"
+        }
+      },
+      "week_days_annual_days": [
+        {
+          "days": 6,
+          "annual_days": "26",
+          "ferie_divisor": "26",
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-autoscuole-2023",
+                "title": "CCNL Autoscuole, scuole nautiche e studi di consulenza automobilistica, firmato il 28 febbraio 2023 (UNASCA, scansione firmata)",
+                "kind": "associazione",
+                "url": "https://www.unasca.it/PDF/ccnl/CCNL_AUTOSCUOLE_-_SCUOLE_NAUTICHE_-_STUDI_DI_CONSULENZA_AUTOMOBILISTICA_FIRMATO_IL_28-02-2023.pdf",
+                "published_on": "2023-02-28",
+                "sha256": "e8bf8811c5a57113fb301082daf1b1cdf034da400c31c9292779e6e7042ddae4"
+              },
+              "page": "16, 21",
+              "section": "Art. 22 c. 2; art. 13 c. 3",
+              "quote": "22 o a 26 giorni lavorativi, a seconda che l'orario di lavoro sia ripartito su 5 o 6 giorni lavorativi [...] La retribuzione giornaliera si ottiene dividendo la retribuzione mensile per 22 [...] o per 26, in caso di lavoratori il cui orario normale di lavoro è ripartito su 6 giorni."
+            },
+            "transformation": "26 days on a six-day week, each worth the monthly pay over 26.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-23T01:43:33Z",
+              "verification_status": "verified",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T01:43:33Z",
+              "review_id": "2026-12-23-ai-autoscuole-leave",
+              "effective_from": "2023-02-28"
+            }
+          }
+        }
+      ],
+      "ferie_accrual": {
+        "month_credit": "more_than_half",
+        "settlement_step": "0.01",
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "ccnl-autoscuole-2023",
+              "title": "CCNL Autoscuole, scuole nautiche e studi di consulenza automobilistica, firmato il 28 febbraio 2023 (UNASCA, scansione firmata)",
+              "kind": "associazione",
+              "url": "https://www.unasca.it/PDF/ccnl/CCNL_AUTOSCUOLE_-_SCUOLE_NAUTICHE_-_STUDI_DI_CONSULENZA_AUTOMOBILISTICA_FIRMATO_IL_28-02-2023.pdf",
+              "published_on": "2023-02-28",
+              "sha256": "e8bf8811c5a57113fb301082daf1b1cdf034da400c31c9292779e6e7042ddae4"
+            },
+            "page": "21",
+            "section": "Art. 22 cc. 4-5",
+            "quote": "4) Nell'anno di assunzione ed in quello di cessazione, le frazioni di anno saranno conteggiate per dodicesimi. Le frazioni di mese fino a 15 giorni non saranno conteggiate, mentre saranno considerate mese intero quelle superiori. 5) [...] il conteggio per dodicesimi sarà fatto con arrotondamento alla mezza giornata superiore nel caso che le ferie siano interamente usufruite e al secondo decimale superiore nel caso di pagamento per cessazione di rapporto. Il periodo di prova va computato"
+          },
+          "transformation": "A twelfth of the days for each month of more than 15 days, the probation included. The days paid at the end of the employment round up to the second decimal. The half day of the ferie wholly enjoyed is a rule on the days off, not on an amount: the balance keeps the twelfths.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-23T01:43:33Z",
+            "verification_status": "verified",
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-23T01:43:33Z",
+            "review_id": "2026-12-23-ai-autoscuole-leave",
+            "effective_from": "2023-02-28"
+          }
+        }
+      },
+      "permits": [
+        {
+          "bucket": "ex_festivita",
+          "annual_hours": [
+            {
+              "hours": "32"
+            }
+          ],
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-autoscuole-2023",
+                "title": "CCNL Autoscuole, scuole nautiche e studi di consulenza automobilistica, firmato il 28 febbraio 2023 (UNASCA, scansione firmata)",
+                "kind": "associazione",
+                "url": "https://www.unasca.it/PDF/ccnl/CCNL_AUTOSCUOLE_-_SCUOLE_NAUTICHE_-_STUDI_DI_CONSULENZA_AUTOMOBILISTICA_FIRMATO_IL_28-02-2023.pdf",
+                "published_on": "2023-02-28",
+                "sha256": "e8bf8811c5a57113fb301082daf1b1cdf034da400c31c9292779e6e7042ddae4"
+              },
+              "page": "16",
+              "section": "Art. 12 c. 1",
+              "quote": "Quattro gruppi di otto ore di permesso individuale retribuito in sostituzione delle 4 festività abolite dalla legge n. 54/77, verranno fruiti dal lavoratore in ragione d'anno (1° gennaio - 31 dicembre)."
+            },
+            "transformation": "Four groups of eight hours, 32 a year, by twelfths of the year ('in ragione d'anno'). The clause gives no rule for a fraction of a month.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-23T01:43:33Z",
+              "verification_status": "verified",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T01:43:33Z",
+              "review_id": "2026-12-23-ai-autoscuole-leave",
+              "effective_from": "2023-02-28"
+            }
+          }
+        }
+      ],
+      "termination": {
+        "ferie_divisor": "22",
+        "permits_hourly": true,
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "ccnl-autoscuole-2023",
+              "title": "CCNL Autoscuole, scuole nautiche e studi di consulenza automobilistica, firmato il 28 febbraio 2023 (UNASCA, scansione firmata)",
+              "kind": "associazione",
+              "url": "https://www.unasca.it/PDF/ccnl/CCNL_AUTOSCUOLE_-_SCUOLE_NAUTICHE_-_STUDI_DI_CONSULENZA_AUTOMOBILISTICA_FIRMATO_IL_28-02-2023.pdf",
+              "published_on": "2023-02-28",
+              "sha256": "e8bf8811c5a57113fb301082daf1b1cdf034da400c31c9292779e6e7042ddae4"
+            },
+            "page": "16, 22",
+            "section": "Art. 22 c. 6; art. 13 c. 3",
+            "quote": "La risoluzione del rapporto di lavoro, per qualsiasi motivo, non pregiudica il diritto alle ferie e il lavoratore avrà diritto alle stesse od alla indennità sostitutiva per i giorni maturati e non goduti. [...] La retribuzione giornaliera si ottiene dividendo la retribuzione mensile per 22 [...] La retribuzione oraria si ottiene dividendo la retribuzione mensile per 170."
+          },
+          "transformation": "The ferie left are paid at a day of the monthly pay, the hours of the abolished holidays at the monthly pay over 170. Art. 22 speaks of the ferie alone: art. 12 c. 3 pays the permits not taken in full, so those left at the end are paid at the same measure.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-23T01:43:33Z",
+            "verification_status": "verified",
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-23T01:43:33Z",
+            "review_id": "2026-12-23-ai-autoscuole-leave",
+            "effective_from": "2023-02-28"
+          }
+        }
+      },
+      "permit_deadline": {
+        "carry_until_month": 1,
+        "carry_years": 1,
+        "buckets": [
+          "ex_festivita"
+        ],
+        "carry_fixed": true,
+        "permits_hourly": true,
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "ccnl-autoscuole-2023",
+              "title": "CCNL Autoscuole, scuole nautiche e studi di consulenza automobilistica, firmato il 28 febbraio 2023 (UNASCA, scansione firmata)",
+              "kind": "associazione",
+              "url": "https://www.unasca.it/PDF/ccnl/CCNL_AUTOSCUOLE_-_SCUOLE_NAUTICHE_-_STUDI_DI_CONSULENZA_AUTOMOBILISTICA_FIRMATO_IL_28-02-2023.pdf",
+              "published_on": "2023-02-28",
+              "sha256": "e8bf8811c5a57113fb301082daf1b1cdf034da400c31c9292779e6e7042ddae4"
+            },
+            "page": "16",
+            "section": "Art. 12 c. 3",
+            "quote": "I permessi non usufruiti entro l'anno di maturazione decadranno e saranno pagati con la retribuzione in atto al momento della scadenza entro il mese di gennaio successivo."
+          },
+          "transformation": "The hours not taken by 31 December are paid with the January pay at the hourly quota. Art. 22 c. 1 lets the abolished holidays left over 'per esigenze tecnico organizzative' be taken until 30 April with the ferie: the payment by January of art. 12 c. 3, the clause of the institute, is applied.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-23T01:43:33Z",
+            "verification_status": "verified",
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-23T01:43:33Z",
+            "review_id": "2026-12-23-ai-autoscuole-leave",
+            "effective_from": "2023-02-28"
+          }
+        }
+      }
+    },
+    "study_permits": {
+      "exam_preparation": {
+        "hours": "30",
+        "years": 1,
+        "part_time_proportional": true,
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "ccnl-autoscuole-2023",
+              "title": "CCNL Autoscuole, scuole nautiche e studi di consulenza automobilistica, firmato il 28 febbraio 2023 (UNASCA, scansione firmata)",
+              "kind": "associazione",
+              "url": "https://www.unasca.it/PDF/ccnl/CCNL_AUTOSCUOLE_-_SCUOLE_NAUTICHE_-_STUDI_DI_CONSULENZA_AUTOMOBILISTICA_FIRMATO_IL_28-02-2023.pdf",
+              "published_on": "2023-02-28",
+              "sha256": "e8bf8811c5a57113fb301082daf1b1cdf034da400c31c9292779e6e7042ddae4"
+            },
+            "page": "21, 46",
+            "section": "Art. 21 cc. 1-2; art. 42 c. 14",
+            "quote": "2. I lavoratori studenti, compresi quelli universitari, hanno inoltre diritto a 30 ore annue di permessi retribuiti per la preparazione degli esami. [...] le clausole del presente contratto, compatibilmente con le particolari caratteristiche del rapporto, hanno applicazione proporzionale alla durata della prestazione"
+          },
+          "transformation": "30 hours a calendar year, on top of the paid day of each exam (c. 1), in proportion for a part-time worker.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-23T01:43:33Z",
+            "verification_status": "verified",
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-23T01:43:33Z",
+            "review_id": "2026-12-23-ai-autoscuole-leave",
             "effective_from": "2023-02-28"
           }
         }

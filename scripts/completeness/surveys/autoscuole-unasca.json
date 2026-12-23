@@ -680,6 +680,17 @@
       "requirement_ids": [
         "una_tantum_renewal_2026"
       ]
+    },
+    {
+      "id": "annual_leave",
+      "variant": "excess_recovery",
+      "clause": "Art. 22 c. 7",
+      "text": 0,
+      "page": 22,
+      "quote": "ferie superiori a quelli maturati, il datore di lavoro",
+      "requirement_ids": [
+        "annual_leave_excess_recovery"
+      ]
     }
   ],
   "exclusions": [

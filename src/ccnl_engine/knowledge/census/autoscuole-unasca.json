@@ -11,11 +11,28 @@
         "section": "Art. 12"
       },
       "discriminant": "abolished_festivals",
+      "rule": "src/ccnl_engine/knowledge/agreement/autoscuole-unasca.json#work_rules.leave_rules.permits",
+      "calculation": "src/ccnl_engine/leave/deadline/rules.py",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/leave/test_autoscuole_leave_text.py::test_january_pays_the_abolished_holidays_left"
+      ],
+      "remediation": "Recheck art. 12 on a renewal."
+    },
+    {
+      "id": "annual_leave_excess_recovery",
+      "institute": "annual_leave",
+      "variant": "excess_recovery",
+      "source": {
+        "document_id": "autoscuole-unasca-ccnl-2023",
+        "section": "Art. 22 c. 7"
+      },
+      "discriminant": "excess_recovery",
       "rule": "not represented by autoscuole-unasca bundle",
       "calculation": "not computed",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Accrue 4 × 8 paid hours yearly; pay unspent hours at expiry in January; add balance and cessation tests. Implement calculation and collect a focused pytest node."
+      "remediation": "At the end of the employment withhold the ferie taken beyond the accrual, at a day of the monthly pay (art. 22 c. 7, 'avrà diritto di trattenere'). leave/settlement/services.py answers leave_taken_beyond_accrual and pays nothing: it needs a rule on LeaveTermination and a negative settlement item."
     },
     {
       "id": "annual_leave_five_six_day",
@@ -26,11 +43,16 @@
         "section": "Art. 22"
       },
       "discriminant": "five_six_day",
-      "rule": "not represented by autoscuole-unasca bundle",
-      "calculation": "not computed",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Accrue 22/26 paid workdays by 5/6-day week with >15-day monthly proration; test both. Implement calculation and collect a focused pytest node."
+      "rule": "src/ccnl_engine/knowledge/agreement/autoscuole-unasca.json#work_rules.leave_rules",
+      "calculation": "src/ccnl_engine/leave/accrual",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/leave/test_autoscuole_leave_text.py::test_the_ferie_of_the_year[five-days]",
+        "tests/knowledge/ccnl_engine/leave/test_autoscuole_leave_text.py::test_the_ferie_of_the_year[six-days]",
+        "tests/knowledge/ccnl_engine/leave/test_autoscuole_leave_text.py::test_the_ferie_of_the_year[16-days]",
+        "tests/knowledge/ccnl_engine/leave/test_autoscuole_leave_text.py::test_the_ferie_of_the_year[15-days]"
+      ],
+      "remediation": "Recheck art. 22 on a renewal."
     },
     {
       "id": "annual_leave_termination_payment",
@@ -41,11 +63,14 @@
         "section": "Art. 22 c. 6"
       },
       "discriminant": "termination_payment",
-      "rule": "not represented by autoscuole-unasca bundle",
-      "calculation": "not computed",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Settle accrued unused vacation and recover vacation taken in excess; test end-of-contract balances. Implement calculation and collect a focused pytest node."
+      "rule": "src/ccnl_engine/knowledge/agreement/autoscuole-unasca.json#work_rules.leave_rules.termination",
+      "calculation": "src/ccnl_engine/leave/settlement/services.py",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/leave/test_autoscuole_leave_text.py::test_the_leave_left_at_the_end[five-days]",
+        "tests/knowledge/ccnl_engine/leave/test_autoscuole_leave_text.py::test_the_leave_left_at_the_end[six-days]"
+      ],
+      "remediation": "Recheck arts. 12 and 22 on a renewal."
     },
     {
       "id": "base_salary_contingency",
@@ -373,11 +398,13 @@
         "section": "Art. 24 c. 2"
       },
       "discriminant": "obligatory",
-      "rule": "not represented by autoscuole-unasca bundle",
-      "calculation": "not computed",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Top up INPS 80% to 100% of counterfactual net monthly remuneration, except if INPS exceeds target; test offset. Implement calculation and collect a focused pytest node."
+      "rule": "src/ccnl_engine/knowledge/agreement/autoscuole-unasca.json#work_rules.insured_absence.maternity",
+      "calculation": "src/ccnl_engine/absence/insured/rules.py",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/leave/test_autoscuole_leave_text.py::test_the_maternity_leave"
+      ],
+      "remediation": "Recheck art. 24 on a renewal."
     },
     {
       "id": "night_work_driving_instructor",
@@ -583,11 +610,13 @@
         "section": "Art. 21"
       },
       "discriminant": "student",
-      "rule": "not represented by autoscuole-unasca bundle",
-      "calculation": "not computed",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Pay exam days and 30 annual exam-preparation hours for enrolled students; test balance. Implement calculation and collect a focused pytest node."
+      "rule": "src/ccnl_engine/knowledge/agreement/autoscuole-unasca.json#work_rules.study_permits",
+      "calculation": "src/ccnl_engine/leave/study/handlers.py",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/leave/test_autoscuole_leave_text.py::test_the_hours_to_prepare_an_exam"
+      ],
+      "remediation": "Recheck art. 21 on a renewal."
     },
     {
       "id": "paid_leave_union_meetings_small_company",
@@ -613,11 +642,13 @@
         "section": "Art. 24 c. 6"
       },
       "discriminant": "first_thirty_days",
-      "rule": "not represented by autoscuole-unasca bundle",
-      "calculation": "not computed",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Integrate statutory INPS 30% up to 40% of monthly remuneration for first 30 parental days; test offset. Implement calculation and collect a focused pytest node."
+      "rule": "src/ccnl_engine/knowledge/agreement/autoscuole-unasca.json#work_rules.insured_absence.parental",
+      "calculation": "src/ccnl_engine/absence/insured/parental/top_up.py",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/leave/test_autoscuole_leave_text.py::test_the_parental_leave_reaches_forty_percent"
+      ],
+      "remediation": "Recheck arts. 24 and 26 on a renewal."
     },
     {
       "id": "pension_contribution_priamo",
@@ -920,11 +951,13 @@
         "section": "Art. 48"
       },
       "discriminant": "three_months",
-      "rule": "not represented by autoscuole-unasca bundle",
-      "calculation": "not computed",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Pay last remuneration for up to three months of certified protective leave, accruing holidays, 13th, seniority and TFR. Implement calculation and collect a focused pytest node."
+      "rule": "src/ccnl_engine/knowledge/absence",
+      "calculation": "src/ccnl_engine/absence/insured/violence/rules.py",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/leave/test_autoscuole_leave_text.py::test_the_leave_for_gender_violence"
+      ],
+      "remediation": "Recheck art. 48 on a renewal."
     },
     {
       "id": "welfare_benefits_annual",

@@ -8,7 +8,7 @@
 | **Tax sector** | `terziario` |
 | **Last renewal** | 2026-11-18 |
 | **Workers (est.)** | — |
-| **Ruleset version** | `2026.4` |
+| **Ruleset version** | `2026.5` |
 | **Readiness** | 🧪 Exploratory |
 
 [← Contracts index](index.md)
@@ -42,7 +42,7 @@ Derived from the capability registry. The scenario features and the ones outside
 |---|---|---|
 | **Extraction method** | 🤖 AI-assisted | How the values were read from the sources |
 | **Extraction review** | 🔴 Unverified | Whether a person checked the extracted file against its sources |
-| **Rule provenance** | 22 verified / 40 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md#provenance-status)) |
+| **Rule provenance** | 24 verified / 41 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md#provenance-status)) |
 | **Ruleset confidence** | 🔴 Unverified | The confidence the ruleset declares as a whole |
 | **Readiness** | 🧪 Exploratory | Whether runs of this contract can be paid in `operational` mode ([tiers](../trust/what-is-verified.md#the-three-tiers)) |
 
@@ -69,6 +69,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-12-23 | claude-opus-5-6 (ai) | The renewal of 18 November 2026 (9 pages, text and page images 8 and 9) against the file: every article it rewrites, the minimi of art. 52 and the una tantum. | corrected | The renewal was not in the file: the minimi stayed at the tables of 1 February 2022 after 1 November 2026 (level 4 1,509.81 in place of 1,649.81 a month).<br>Added the table of 1 November 2026: each level reconciles to the printed total with the contingenza and the EDR.<br>Added the una tantum of January and March 2027 and the renewal for the 5% regime of its increments.<br>Open: the clause of the una tantum names neither its period nor the share of a hire within it; the reading is in its provenance. |
 | 2026-12-23 | claude-opus-5-6 (ai) | Arts. 11, 12, 13, 16 and 23 of the CCNL of 28 February 2023 on the page images (pp. 15-18 and 22-25) against the file. | corrected | The Saturday of a five-day week (art. 16 c. 9, 40%) was not in the file: its overtime had no band and was left out of the pay.<br>4 October 2026 is a Sunday and art. 11 c. 2 brings into the list the holidays the law adds: the further day was not paid.<br>The treatment of art. 23 D covers the work injury too: the file had the sickness alone and an injured worker got the statutory pay.<br>Art. 23 D c. 1 names the workers 'non in prova': the sickness rule paid the days of the probation too.<br>The element of 4 November of the workers in service on 3 July 2013 (art. 12) was not in the file. |
 | 2026-12-23 | claude-opus-5-6 (ai) | Arts. 2, 6, 13-19, 42 c. 13 and 43 c. 5 of the CCNL of 28 February 2023 on the page images (pp. 7, 12, 16-20, 46, 50), with the tables of the rectification of 14 March 2023, against the file and the pay the engine computes. | corrected | Sunday overtime (art. 16 c. 4) was paid at the weekday 15%: the 55% and 80% bands named the holidays alone.<br>The night hours of a holiday and of a Sunday with a rest on another day had no band under their own event kinds and stopped the run.<br>The Ente bilaterale is owed for the workers 'non in prova' (art. 2 punto 2): the months of the probation were charged.<br>Minimi, contingenza, function allowance, increments, extra months and apprentice levels match the signed text. |
+| 2026-12-23 | claude-opus-5-6 (ai) | Arts. 12, 13, 21, 22, 24, 26 and 48 of the CCNL of 28 February 2023 on the page images (pp. 16, 21-22, 28, 30, 58). | corrected | The file held no leave: no ferie or abolished holidays accrued, and the leave left at the end was not paid.<br>The maternity leave had the INPS indemnity alone, without the 100% of the net pay of art. 24 c. 2.<br>The parental leave had the INPS indemnity alone, without the 40% of the monthly pay of the first 30 days of art. 24 c. 6.<br>Art. 48 grants three months at the last pay, the leave INPS already pays by law: the clause adds nothing of the employer. |
 
 ## Salary table
 
