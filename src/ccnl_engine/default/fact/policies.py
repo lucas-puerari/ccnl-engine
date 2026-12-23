@@ -37,6 +37,7 @@ _ACCOUNTS = (
     "taxable",
     "inps_employee",
     "pension_deducted",
+    "renewal_taxed",
     "irpef_withheld",
     "surtax_withheld",
     "municipal_advance_withheld",
