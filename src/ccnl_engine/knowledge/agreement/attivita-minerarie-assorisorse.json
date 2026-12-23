@@ -405,7 +405,8 @@
         "checked": [
           "base_salary",
           "fixed_allowances",
-          "employer_funds"
+          "employer_funds",
+          "renewals"
         ],
         "outcome": "corrected",
         "sources": [
@@ -431,7 +432,8 @@
           "The indennità di funzione of level 1S was missing: 70.00 from 2020, 90.00 with the renewal.",
           "Fondenergia is added: employer 4%, worker 1.20%.",
           "The base of the first tranche differs by one to five cents from the table of 2025 stored for levels 1S, 3, 4 and 6 (2022 text, p. 9): both are kept as printed.",
-          "The commission on the classification was to end by April 2026 (p. 5): no result was found, the levels stay as they are. No una tantum in the text."
+          "The commission on the classification was to end by April 2026 (p. 5): no result was found, the levels stay as they are. No una tantum in the text.",
+          "The increases of the minimi are measured against the table of January 2025, for the 5% tax of L. 199/2025 art. 1 c. 7. The 20.00 of the quadri stay under ordinary tax: the engine measures the minimo alone."
         ]
       }
     ]
@@ -711,6 +713,25 @@
               "review_id": "2026-12-23-ai-attivita-minerarie-renewal-2025"
             }
           }
+        }
+      }
+    ],
+    "renewals": [
+      {
+        "signed_on": "2025-07-11",
+        "tables_from": "2025-12-01",
+        "source": {
+          "source_document": {
+            "document_id": "filctem-b282-ccnl-attivita-minerarie-2025-2028",
+            "title": "Ipotesi di rinnovo CCNL Attività Minerarie 2025-2028, 11 luglio 2025 (ASSORISORSE, FILCTEM, FEMCA, UILTEC), scansione firmata, copia FILCTEM-CGIL",
+            "kind": "associazione",
+            "url": "https://www.filctemcgil.it/images/download/CONTRATTI/miniere/250711_ATTIVITA%20MINERARIE_RINNOVO%20CCNL%202025-2028.pdf",
+            "published_on": "2025-07-11",
+            "sha256": "ac6d4ba308485a0ffde054a582207cc6d072dc99c08ca5d4334d3d9ca85e08ce"
+          },
+          "page": "8",
+          "section": "Art. 17 - Minimi di retribuzione; signed 'Addì 11 luglio 2025' in Rome (p. 1)",
+          "quote": "5 2.103,19 135 2.123,19 2.183,19 2.263,19 2.334,19"
         }
       }
     ]
@@ -3354,7 +3375,7 @@
               "quote": "si coglie l'opportunità di valorizzare maggiormente i ruoli dei quadri riconoscendo un aumento relativo alla loro indennità di 20 euro lordi mensili."
             },
             "transformation": "70.00 + 20.00 = 90.00 a month, for the whole level 1S: the qualifica of quadro 'viene riconosciuta ai lavoratori inquadrati nel 1° livello S' (art. 15 c. 2 of the text of 2004). It is part of the monthly pay (parte impiegati art. 6 c. 1), so also of the thirteenth (art. 8), and of the TFR base (art. 15 c. 2, last item).",
-            "note": "The clause states no date: the general criterion takes the start of the contract, 1 April 2025 (art. 53), the reading that favours the worker; from the signature, 11 July 2025, the difference is EUR 20.00 a month for April to June 2025 and part of July. No month of 2026 depends on it. The allowance absorbs the ERS the worker had before (art. 15 c. 9), an individual element.",
+            "note": "The clause states no date: the general criterion takes the start of the contract, 1 April 2025 (art. 53), the reading that favours the worker; from the signature, 11 July 2025, the difference is EUR 20.00 a month for April to June 2025 and part of July. No month of 2026 depends on it. The allowance absorbs the ERS the worker had before (art. 15 c. 9), an individual element. The percentages of an apprentice apply to minimo, contingenza and EDR only (text of 2004, art. 25 D 9): this allowance is not reduced.",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
@@ -3365,7 +3386,8 @@
               "verified_at": "2026-12-23T00:00:00Z",
               "review_id": "2026-12-23-ai-attivita-minerarie-renewal-2025"
             }
-          }
+          },
+          "apprenticeship_pct_relevant": false
         }
       ],
       "provenance": {
@@ -3396,7 +3418,7 @@
     "effective_until": null,
     "source": "https://www.filctemcgil.it/images/download/CONTRATTI/miniere/220713_ATTIVITA%20MINERARIE_RINNOVO%20CCNL%202022-2025.pdf",
     "verification_status": "unverified",
-    "source_hash": "27edf6857f46f8b52c6f531974f5e39fca1f847e685dfa56ca52e928ba2ff2e8",
+    "source_hash": "abbb13251c3b28c7a200845914a85d2d97acbdf529071c8acbbd9e23f9530a44",
     "published_at": "2026-09-18",
     "source_type": "contracting_party"
   },
