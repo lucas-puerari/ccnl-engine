@@ -4511,7 +4511,7 @@
     "effective_until": null,
     "source": "https://www.uilmnazionale.it/wp-content/uploads/2025/11/20251122-CCNL-Federmeccanica-Assistal-Fim-Fiom-Uilm_Ipotesi-di-accordo-siglata.pdf",
     "verification_status": "unverified",
-    "source_hash": "8f4b7133277361a7ebaa06c27f9fafd2ba004503e8974a1714af03c81725a82e",
+    "source_hash": "5036ecfe68f3dd480e8c9b356f060e8a54748406badca1fb8a090e1fc1a604c2",
     "published_at": "2026-09-08",
     "source_type": "contracting_party"
   },
@@ -6009,7 +6009,7 @@
               "section": "Sez. IV Tit. II art. 6, punti II e III",
               "quote": "le ore prestate oltre la quarantesima ora e fino al normale orario individuale saranno retribuite senza le maggiorazioni previste dall’articolo 7, Sezione quarta, Titolo III per il lavoro straordinario, ai fini di tutti gli istituti contrattuali si applica il principio della proporzionalità diretta"
             },
-            "transformation": "A discontinuous worker hired for a normal week of 44 hours (Employment.full_time_weekly_hours): the minimo is of 173 hours a month, 40 a week, so the monthly pay is times 44/40 = 1.1 and its hourly quota is over 173 x 1.1 = 190.3. The scatti and the hours of the permits follow, the overtime premiums start past the 44 hours. The proportion is written for points II and III; it is read for every discontinuous worker hired for a longer week, not only for those already in service. The other reading pays the minimo of 40 hours: 442.29 a month less for a C3 of 48 hours in June 2026.",
+            "transformation": "A discontinuous worker hired for a normal week of 44 hours (Employment.full_time_weekly_hours): the minimo is of 173 hours a month, 40 a week, so the monthly pay is times 44/40 = 1.1 and its hourly quota is over 173 x 1.1 = 190.3. The scatti and the hours of the permits follow, the overtime premiums start past the 44 hours. The proportion is written for points II and III; it is read for every discontinuous worker hired for a longer week, not only for those already in service. The other reading pays the minimo of 40 hours: 442.29 a month less for a C3 of 48 hours in June 2026. The text names no divisor for these weeks. The other reading divides the raised pay by 173: an hour of overtime at 25% of a C3 with one scatto is worth 1.62 more in June 2026.",
             "note": "Two readings. Point III cites 'i commi secondo e terzo del punto II', which name the workers 'già assunti' at 10 and 9 hours a day: read closely, it says nothing of who is hired at 44 or 48 hours today, and a C3 of 48 hours with one scatto would lose 448.21 a month in October 2026. Taken: every worker of those weeks, whom point II c. 1 lets a firm hire today and whose hours past the fortieth 'saranno retribuite'.",
             "extraction": {
               "method": "ai",
@@ -6042,7 +6042,7 @@
               "section": "Sez. IV Tit. II art. 6, punti II e III",
               "quote": "le ore prestate oltre la quarantesima ora e fino al normale orario individuale saranno retribuite senza le maggiorazioni previste dall’articolo 7, Sezione quarta, Titolo III per il lavoro straordinario, ai fini di tutti gli istituti contrattuali si applica il principio della proporzionalità diretta"
             },
-            "transformation": "A discontinuous worker hired for a normal week of 48 hours (Employment.full_time_weekly_hours): the minimo is of 173 hours a month, 40 a week, so the monthly pay is times 48/40 = 1.2 and its hourly quota is over 173 x 1.2 = 207.6. The scatti and the hours of the permits follow, the overtime premiums start past the 48 hours. The proportion is written for points II and III; it is read for every discontinuous worker hired for a longer week, not only for those already in service. The other reading pays the minimo of 40 hours: 442.29 a month less for a C3 of 48 hours in June 2026.",
+            "transformation": "A discontinuous worker hired for a normal week of 48 hours (Employment.full_time_weekly_hours): the minimo is of 173 hours a month, 40 a week, so the monthly pay is times 48/40 = 1.2 and its hourly quota is over 173 x 1.2 = 207.6. The scatti and the hours of the permits follow, the overtime premiums start past the 48 hours. The proportion is written for points II and III; it is read for every discontinuous worker hired for a longer week, not only for those already in service. The other reading pays the minimo of 40 hours: 442.29 a month less for a C3 of 48 hours in June 2026. The text names no divisor for these weeks. The other reading divides the raised pay by 173: an hour of overtime at 25% of a C3 with one scatto is worth 3.24 more in June 2026.",
             "note": "Two readings. Point III cites 'i commi secondo e terzo del punto II', which name the workers 'già assunti' at 10 and 9 hours a day: read closely, it says nothing of who is hired at 44 or 48 hours today, and a C3 of 48 hours with one scatto would lose 448.21 a month in October 2026. Taken: every worker of those weeks, whom point II c. 1 lets a firm hire today and whose hours past the fortieth 'saranno retribuite'.",
             "extraction": {
               "method": "ai",
@@ -9257,7 +9257,7 @@
   },
   "verification": {
     "confidence": "verified",
-    "readiness": "reviewed",
+    "readiness": "production",
     "verified_cases": 1,
     "reviews": [
       {
@@ -9963,6 +9963,40 @@
         ]
       },
       {
+        "id": "2026-12-22-gpt-metalmeccanico-federmeccanica-cometa-recheck",
+        "date": "2026-12-22",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "scope": "The enrolment fee of Cometa and the shares of the fund, compared by a separate model with the CCNL of 5 February 2021 (PDF p. 183, art. 15) and with the fund's vademecum of October 2026 (pp. 10, 12 and 13). A second reading of the same model, on 23 December 2026, had pp. 139-141 of the definitive text and not the vademecum.",
+        "independence": "separate_model",
+        "rechecks": [
+          "2026-12-22-ai-metalmeccanico-federmeccanica-cometa-enrolment-fee"
+        ],
+        "checked": [
+          "parameters.employer_funds"
+        ],
+        "outcome": "flagged",
+        "sources": [
+          {
+            "url": "https://www.fim-cisl.it/wp-content/uploads/2026/09/CCNL-FedermeccanicaAssistal-2025_28.pdf",
+            "sha256": "4feefd5872effa1335bcc60799a3a99279c7194a079c1482472fb4a5dd47bf6d"
+          },
+          {
+            "url": "https://www.fiom-cgil.it/images/CCNL/INDUSTRIA/2021_02_05-CCNL-federmeccanica.pdf",
+            "sha256": "ff182dd8aeb42b15b236c48775030a12720b9affabba460d38e426ec7be5c151"
+          },
+          {
+            "url": "https://www.cometafondo.it/wp-content/uploads/2026/10/Vademecum-Aziende.pdf",
+            "sha256": "ed597a09cf72a65a446fca5961de830f31def2c9a6851b82771e0d919cfc9ebd"
+          }
+        ],
+        "findings": [
+          "MATCH: 5.16 euro of the employer and 5.16 of the worker, once for each new enrolment; 2%, 1.2% and 2.2% of the minimo; what the worker pays above the least share is on the TFR base (vademecum p. 13).",
+          "Flagged: the reading of 23 December disputes the month. The CCNL says 'all'atto dell'iscrizione', not a quarterly window. The vademecum is kept, because the fund collects the fee and says when: 'contestualmente al primo versamento' (p. 10), and p. 12 gives the month of the first contribution. The reading that had the vademecum confirms the month. The amount is the same.",
+          "2026-01-01 is the first year of the file, not the day the fee was born: the CCNL of 2021 already has it."
+        ]
+      },
+      {
         "id": "2026-12-23-ai-patron-saint-holiday",
         "date": "2026-12-23",
         "reviewer": "claude-opus-5-6",
@@ -10611,6 +10645,170 @@
         "findings": [
           "No value moved: the ferie, the hourly parental leave and the renewal cited texts the definitive one replaces.",
           "The readings of the week of 48 hours, of the Saturday and of the Sunday with the rest on another day did not name the amount of the other one."
+        ]
+      },
+      {
+        "id": "2026-12-23-gpt-metalmeccanico-federmeccanica-recheck",
+        "date": "2026-12-23",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "scope": "Two readings of the definitive text on the page images by a separate model. The first answered open questions on seven groups of clauses without the file. The second read 139 pages in ten parts and then compared the values; an eleventh part read the laws on Normattiva. The model that wrote the file judged each difference on the page image.",
+        "independence": "separate_model",
+        "rechecks": [
+          "2026-12-23-ai-patron-saint-holiday",
+          "2026-12-23-ai-metalmeccanico-federmeccanica-injury-sickness-notice",
+          "2026-12-23-ai-metalmeccanico-federmeccanica-discontinuous-weeks",
+          "2026-12-23-ai-metalmeccanico-federmeccanica-saint-francis-sunday",
+          "2026-12-23-ai-metalmeccanico-federmeccanica-sunday-rest",
+          "2026-12-23-ai-metalmeccanico-federmeccanica-seniority-permits",
+          "2026-12-23-ai-metalmeccanico-federmeccanica-supplement-tfr",
+          "2026-12-23-ai-metalmeccanico-federmeccanica-apprentice-injury-probation",
+          "2026-12-23-ai-metalmeccanico-federmeccanica-fine-cap",
+          "2026-12-23-ai-metalmeccanico-federmeccanica-holiday-overtime-rest",
+          "2026-12-23-ai-metalmeccanico-federmeccanica-fixed-term-sickness",
+          "2026-12-23-ai-metalmeccanico-federmeccanica-yearly-quotas",
+          "2026-12-23-ai-metalmeccanico-federmeccanica-disability-violence-bank",
+          "2026-12-23-ai-metalmeccanico-federmeccanica-dual-apprentices",
+          "2026-12-23-ai-metalmeccanico-federmeccanica-child-sickness",
+          "2026-12-23-ai-metalmeccanico-federmeccanica-military-recall",
+          "2026-12-23-ai-metalmeccanico-federmeccanica-first-level-permits",
+          "2026-12-23-ai-metalmeccanico-federmeccanica-union-dues",
+          "2026-12-23-ai-metalmeccanico-federmeccanica-standby-calls",
+          "2026-12-23-ai-metalmeccanico-federmeccanica-yearly-element",
+          "2026-12-23-ai-metalmeccanico-federmeccanica-cash-handling",
+          "2026-12-23-ai-metalmeccanico-federmeccanica-insured-permits",
+          "2026-12-23-ai-metalmeccanico-federmeccanica-travel",
+          "2026-12-23-ai-metalmeccanico-federmeccanica-piecework",
+          "2026-12-23-ai-metalmeccanico-federmeccanica-level-passages"
+        ],
+        "checked": [
+          "dual_apprenticeship[*]",
+          "levels",
+          "levels[*].fixed_allowances[MANEGGIO_DENARO]",
+          "parameters.health_funds",
+          "parameters.holiday_bonus",
+          "work_rules.absence_rules.reasons",
+          "work_rules.fine_caps",
+          "work_rules.insured_absence.gender_violence",
+          "work_rules.insured_absence.injury",
+          "work_rules.insured_absence.marriage_leave",
+          "work_rules.insured_absence.maternity.holiday",
+          "work_rules.insured_absence.medical_permit",
+          "work_rules.insured_absence.military_recall",
+          "work_rules.leave_rules.banked_overtime",
+          "work_rules.leave_rules.entitlement_tiers",
+          "work_rules.leave_rules.permits",
+          "work_rules.leave_rules.permits[rol].first_level_hours",
+          "work_rules.notice",
+          "work_rules.piecework",
+          "work_rules.sickness_rules",
+          "work_rules.sickness_rules.cumulation.disability",
+          "work_rules.sickness_rules.cumulation.fixed_term_proportion",
+          "work_rules.standby_rules.managers",
+          "work_rules.standby_rules.travel_share",
+          "work_rules.subsector_rules.steel.crew_cover",
+          "work_rules.sunday_holidays",
+          "work_rules.supplement_tfr",
+          "work_rules.time_supplements.hourly_divisor_weekly_hours",
+          "work_rules.time_supplements.overtime_bands",
+          "work_rules.time_supplements.overtime_bank_share",
+          "work_rules.time_supplements.supplement_bands",
+          "work_rules.time_supplements.week_divisors",
+          "work_rules.travel_allowance",
+          "work_rules.union_dues"
+        ],
+        "outcome": "flagged",
+        "sources": [
+          {
+            "url": "https://www.fim-cisl.it/wp-content/uploads/2026/09/CCNL-FedermeccanicaAssistal-2025_28.pdf",
+            "sha256": "4feefd5872effa1335bcc60799a3a99279c7194a079c1482472fb4a5dd47bf6d"
+          }
+        ],
+        "findings": [
+          "MATCH: the 27 minimi of 2026-2028; every row of the overtime, night and holiday table; the 18 amounts of the standby, the 5.00 a call and the 85% of the travel; notice, fine cap, union dues and yearly quotas; the holidays, patron saint and 4 October included, and the 1/26 of a Sunday; the days of the sickness, of the disability and of the fixed term; the shares of the two dual apprenticeships and the 40 hours of the first level; the shares of the piecework; the trasferta; the cash allowance and the yearly element; the months of the passages of level.",
+          "Flagged, work injury (pp. 156-160): the second reading would keep the whole net pay for all the 183, 274 or 365 days. Its quote leaves out 'secondo quanto previsto dal solo 3° comma del paragrafo Trattamento economico', the comma of the 122, 153 or 214 days and of the 80% after them. The file keeps the 80%; the blind reading of the same day (hours-ferie-injury) follows the reference and has the same bands.",
+          "Flagged, Sunday with the rest on another day (row d): the reader would pay no premium. The file keeps 10%, better for the worker, and declares the other reading: 1.30 an hour.",
+          "Flagged, weeks of 44 and 48 hours (p. 75): the proportion is written for who was already in service. The file reads it for every worker hired for those weeks and declares the other reading: 442.29 a month.",
+          "Flagged, seniority of 'oltre' three, six, ten and eighteen years: the reader starts the day after the anniversary. The file starts with the month in which the years are complete, better for the worker by a month at most.",
+          "Flagged, gender violence (p. 183): the text says three months and not 90 days at the cost of the employer. 90 days kept and declared.",
+          "Flagged, permits for a sick child (pp. 163-164): the reader takes three days for each parent. The file keeps three for each child and declares the other reading: 206.88 for a second child.",
+          "Flagged, managers in the standby (pp. 64-67, 118): the reader leaves B2, B3 and A1 out. The file pays who does not state the role and asks for it: 59.27 for a whole week.",
+          "The comparison did not settle on the pages given: whether a top-up to a holiday is gross or net, the start dates before 2025, and the premiums of the regular hours in the TFR, for which the reader of the law points to art. 2120 c.c. The file declares its reading of each."
+        ]
+      },
+      {
+        "id": "2026-12-23-gpt-metalmeccanico-federmeccanica-permits-recheck",
+        "date": "2026-12-23",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "scope": "The permits of a year or a month served in part (pp. 113-114), the leaves out of the seniority (pp. 177-184) and the apprenticeship in the scatti (pp. 226-227), read alone on the page images by a separate model, with open questions and without the file.",
+        "independence": "separate_model",
+        "rechecks": [
+          "2026-12-23-ai-metalmeccanico-federmeccanica-permits-by-days"
+        ],
+        "checked": [
+          "parameters.seniority_increments",
+          "work_rules.leave_rules.permits"
+        ],
+        "outcome": "confirmed",
+        "sources": [
+          {
+            "url": "https://www.fim-cisl.it/wp-content/uploads/2026/09/CCNL-FedermeccanicaAssistal-2025_28.pdf",
+            "sha256": "4feefd5872effa1335bcc60799a3a99279c7194a079c1482472fb4a5dd47bf6d"
+          }
+        ],
+        "findings": [
+          "MATCH: 104 hours over the days served give 4.33 hours to who is hired on 16 June and 3.76 on 18 June. The text says 'in misura proporzionalmente ridotta' and names no divisor: a convention, declared.",
+          "MATCH: the unpaid leaves of arts. 11 and 14 stop the permits; the study permits do not.",
+          "MATCH: 65% of the whole apprenticeship counts for the scatti: 23.4 months of 36, so the first one comes after one month. No limit by date for an apprenticeship started since October 2017."
+        ]
+      },
+      {
+        "id": "2026-12-23-gpt-metalmeccanico-federmeccanica-hours-ferie-injury-recheck",
+        "date": "2026-12-23",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "scope": "Overtime, night and holiday premiums, hours bank, part time and weeks of 44 and 48 hours, ferie and permits, work injury, maternity and hourly parental leave, read by a separate model on 23 page images (pp. 50-51, 75, 111-114, 116, 119-122, 124-125, 132, 134, 138, 156-158, 160, 162-163), with open questions and without the file. Pages 115 and 123 were not given; the reading in ten parts has them.",
+        "independence": "separate_model",
+        "rechecks": [
+          "2026-12-22-ai-metalmeccanico-federmeccanica-daily-overtime",
+          "2026-12-23-ai-metalmeccanico-federmeccanica-maternity-length",
+          "2026-12-23-ai-metalmeccanico-federmeccanica-equalising-element-weeks",
+          "2026-12-23-ai-metalmeccanico-federmeccanica-whole-contract"
+        ],
+        "checked": [
+          "parameters.equalisation_element",
+          "work_rules.insured_absence.injury",
+          "work_rules.insured_absence.maternity",
+          "work_rules.leave_rules",
+          "work_rules.parental_hourly",
+          "work_rules.time_supplements",
+          "work_rules.time_supplements.overtime_bands[OT_DIURNO_EXTRA]",
+          "work_rules.time_supplements.overtime_bands[OT_NOTTURNO_TURNI_EXTRA]",
+          "work_rules.time_supplements.overtime_bands[OT_SABATO]",
+          "work_rules.time_supplements.overtime_bands[OT_SABATO_OLTRE_2_ORE]",
+          "work_rules.time_supplements.week_divisors"
+        ],
+        "outcome": "flagged",
+        "sources": [
+          {
+            "url": "https://www.fim-cisl.it/wp-content/uploads/2026/09/CCNL-FedermeccanicaAssistal-2025_28.pdf",
+            "sha256": "4feefd5872effa1335bcc60799a3a99279c7194a079c1482472fb4a5dd47bf6d"
+          }
+        ],
+        "findings": [
+          "MATCH: overtime starts past the hours of the day, and the 'prime due ore' are those of a day; every row of the table in both columns with the three notes; the hour over 173 with the scatti and the monthly allowances; 15, 25, 20 and 30% in the flexible week and 8 points more from the 81st hour; 8 points more past the 40 or 48 exempt hours.",
+          "MATCH: a Sunday worked with a compensatory rest on another day takes the 10% of row d); the file declares the reading without a premium. Without the rest it takes row c).",
+          "Flagged, night of twelve hours (note 3, p. 121): the last eight are night work. The file goes by the clock and the caller states the hours.",
+          "Flagged, top-up of a holiday to 'l'intera retribuzione globale' (p. 124): gross or net is not said. The file takes the gross and declares the net.",
+          "MATCH: half of the premium at once for the banked hours; 10 and 20% for the supplementary hours, 10 and 15% for the elastic clauses.",
+          "MATCH: four weeks of ferie, the added days until 2026 and the 8 or 40 hours of permits from 2027, 104 and 124 hours, 24 months of conto ore at the pay then in force. No divisor for the day of ferie left is on these pages: the 21.625 stays a declared convention.",
+          "MATCH: hourly parental leave by groups of 2 or 4 hours, 1 or 2 up to 20 hours a week, on 1/173.",
+          "MATCH, work injury: day 130 at 80% and day 190 with the INAIL indemnity alone, for two years of service. The reader rejects the whole pay to day 183, because art. 1 names the third comma.",
+          "Flagged, elemento perequativo at 44 and 48 hours: the reader would pay 485 whatever the week, as art. 13 has a fixed sum. The file keeps 533.50 and 582, on 'ai fini di tutti gli istituti contrattuali' (p. 75), and declares the other reading.",
+          "Flagged, hour of the weeks of 44 and 48 hours: the reader would divide the raised pay by 173 and calls the text unresolved. The file keeps 190.3 and 207.6, the same hour as at 40, and now declares the other reading with its amount.",
+          "Flagged, Saturday past two hours: the reader would raise the first two hours too in the case agreed with the union, and pay 30% in the third for repair and maintenance. Both were declared already.",
+          "Flagged, compulsory leave longer than five months: the text sends to the better treatment and does not say which one it is. The file keeps the whole pay and declares the other reading."
         ]
       }
     ],
