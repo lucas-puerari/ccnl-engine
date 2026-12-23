@@ -77,6 +77,7 @@ def terminate(
     sickness: tuple[SicknessEpisode, ...] = (),
     training_hours: Decimal | None = None,
     naspi_case: NaspiCase | None = None,
+    early_end: bool | None = None,
 ) -> PeriodResult:
     """Return the run of the month the employment ends in, without a notice given.
 
@@ -121,7 +122,11 @@ def terminate(
             ),
             facts=PeriodFacts(
                 events=(
-                    NoticeIndemnityEvent(act, withheld_from_worker=True),
+                    NoticeIndemnityEvent(
+                        act,
+                        withheld_from_worker=not early_end,
+                        ended_by_employer=early_end,
+                    ),
                     *sickness,
                 )
             ),

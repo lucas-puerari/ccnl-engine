@@ -152,14 +152,14 @@ def test_no_multiplier_takes_the_ccnl_band() -> None:
     assert (
         result.capability_report.rule_sources["overtime"] is ProvenanceStatus.VERIFIED
     )
-    assert result.issues == ()
+    assert _codes(result) == ["supplement_tfr_not_read"]
 
 
 def test_weekday_hours_split_at_the_daily_tier() -> None:
     """Weekday: 2 h x 15.00 x 1.25 + 8 h x 15.00 x 1.30 = 193.50."""
     result = _run(_overtime())
     assert _overtime_paid(result) == Decimal("193.50")
-    assert result.issues == ()
+    assert _codes(result) == ["supplement_tfr_not_read"]
     (band,) = (d for d in result.decisions if d.reason_code == CCNL_BAND_APPLIED)
     assert band.status is CalculationStatus.FINAL
     assert band.inputs["hour_tiers"] == (
@@ -171,7 +171,7 @@ def test_explicit_multiplier_equal_to_the_band_raises_no_issue() -> None:
     """A caller 1.25 matches OT_DIURNO: caller-supplied, no difference."""
     result = _run(_overtime(Decimal("1.25")))
     assert _overtime_paid(result) == Decimal("187.50")
-    assert result.issues == ()
+    assert _codes(result) == ["supplement_tfr_not_read"]
     assert not [d for d in result.decisions if d.reason_code == CCNL_BAND_APPLIED]
 
 

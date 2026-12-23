@@ -46,7 +46,9 @@ from ccnl_engine.inputs import (
     SenioritySource,
 )
 
-pytestmark = pytest.mark.census
+pytestmark = pytest.mark.census(
+    "turismo-federalberghi", "turismo-federalberghi-alberghi-minori"
+)
 
 _HIRED = date(2025, 1, 1)
 _DAY = date(2026, 9, 7)

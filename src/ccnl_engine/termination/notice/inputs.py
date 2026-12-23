@@ -52,15 +52,22 @@ class NoticeIndemnityEvent:
         maternity_leave_ended_on: Last day of the compulsory maternity leave
             of a worker dismissed after it, for a CCNL that lengthens the
             notice then (Lavoro domestico art. 40 c. 2); ``None`` for none.
+        ended_by_employer: On a resignation, whether the employer ended the
+            employment before the notice was over by its own choice, not at
+            the worker's request: the days left are then the employer's debt
+            (Commercio art. 256, Turismo art. 189 c. 2); ``None`` reads the
+            days left as not worked by the worker.
 
     Raises:
-        InvalidInputError: When a day is not a date or
-            ``withheld_from_worker`` is neither a bool nor ``None``.
+        InvalidInputError: When a day is not a date,
+            ``withheld_from_worker`` or ``ended_by_employer`` is neither a
+            bool nor ``None``, or both are ``True``.
     """
 
     received_on: date
     withheld_from_worker: bool | None = None
     maternity_leave_ended_on: date | None = None
+    ended_by_employer: bool | None = None
 
     def __post_init__(self) -> None:  # noqa: D105
         require_date(
@@ -72,7 +79,21 @@ class NoticeIndemnityEvent:
                 "NoticeIndemnityEvent.withheld_from_worker",
                 feature=_NOTICE,
             )
-
+        if self.ended_by_employer is not None:
+            require_bool(
+                self.ended_by_employer,
+                "NoticeIndemnityEvent.ended_by_employer",
+                feature=_NOTICE,
+            )
+        if self.ended_by_employer and self.withheld_from_worker:
+            msg = (
+                "NoticeIndemnityEvent: a worker whose notice the employer ended "
+                "early (ended_by_employer) owes no indemnity to withhold "
+                "(withheld_from_worker)"
+            )
+            raise InvalidInputError(
+                msg, field="NoticeIndemnityEvent.withheld_from_worker", feature=_NOTICE
+            )
         if self.maternity_leave_ended_on is not None:
             require_date(
                 self.maternity_leave_ended_on,
