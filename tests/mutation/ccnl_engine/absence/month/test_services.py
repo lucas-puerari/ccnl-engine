@@ -52,7 +52,17 @@ _COMMERCIO, _LOGISTICA = "commercio-confcommercio", "logistica-trasporto-confetr
 _METAL = "metalmeccanico-federmeccanica"
 _FIPE = "pubblici-esercizi-fipe-angem"
 _COMMERCIO_CCNL = load_ccnl(_COMMERCIO)
-_LEVELS = {_COMMERCIO: "4", _LOGISTICA: "3S", _METAL: "C3", _FIPE: "4"}
+_LEVELS = {
+    _COMMERCIO: "4",
+    _LOGISTICA: "3S",
+    _METAL: "C3",
+    _FIPE: "4",
+    "pubblici-esercizi-fipe-angem-ristorazione-collettiva": "4",
+    "terziario-confesercenti": "IV",
+    "turismo-confesercenti": "4",
+    "turismo-federalberghi": "4",
+    "turismo-federalberghi-alberghi-minori": "4",
+}
 
 
 def _run(
@@ -75,7 +85,9 @@ def _run(
                 contract_type=Permanent(),
                 employment_period=EmploymentPeriod(hired, ended),
                 seniority=SeniorityFact.since(hired, SenioritySource.EMPLOYER_RECORDS),
-                category=WorkerCategory.OPERAIO,
+                category=WorkerCategory.IMPIEGATO
+                if ccnl_id == "terziario-confesercenti"
+                else WorkerCategory.OPERAIO,
                 pension_fund=NoPensionFund(),
                 tfr_treasury_fund=False,
                 roles=frozenset(),
@@ -250,6 +262,34 @@ def test_a_worked_day_is_paid_its_quota(
     and leaves the day worked its own: 1,843.66 - 70.91.
     """
     assert _deducted(_run(ccnl_id, event)) == _D(expected)
+
+
+@pytest.mark.parametrize(
+    ("ccnl_id", "seventeen", "one_worked"),
+    [
+        ("turismo-federalberghi", "1173.55", "1725.81"),
+        ("turismo-federalberghi-alberghi-minori", "1169.16", "1719.36"),
+        ("turismo-confesercenti", "1173.55", "1725.81"),
+        ("terziario-confesercenti", "1205.47", "1772.75"),
+        (_FIPE, "1149.98", "1691.14"),
+        (
+            "pubblici-esercizi-fipe-angem-ristorazione-collettiva",
+            "1123.82",
+            "1652.68",
+        ),
+    ],
+)
+def test_the_clause_deducts_one_quota_for_each_day_of_absence(
+    ccnl_id: str, seventeen: str, one_worked: str
+) -> None:
+    """17/26 of the month, and the month less 1/26 with one day worked.
+
+    Pay of July 2026: Turismo 1,794.84 (17 x 69.032 = 1,173.55; less 69.03,
+    1,725.81), small hotels 1,788.13, Confesercenti terziario 1,843.66,
+    Pubblici esercizi 1,758.79, ristorazione collettiva 1,718.79.
+    """
+    assert _deducted(_run(ccnl_id, _off(1, 20, 17))) == _D(seventeen)
+    assert _deducted(_run(ccnl_id, _off(1, 30, 26))) == _D(one_worked)
 
 
 def test_the_limit_is_in_the_decision() -> None:

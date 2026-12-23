@@ -1768,7 +1768,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/pubblici-esercizi-fipe-angem-ristorazione-collettiva",
       "ruleset_version": "2026.2",
-      "source_hash": "c5a92565916a24f9700a646b90601b787e09d6a5741bba46ac3435994f4e7f51",
+      "source_hash": "37d40d99783d990d725b060f0375187bbfb6a0a2d5c7bae5941a8b3f04c649e9",
       "source_type": "contracting_party",
       "owner": "maintainer",
       "wheel_resource": "agreement/pubblici-esercizi-fipe-angem-ristorazione-collettiva.json.gz"
@@ -1785,7 +1785,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/pubblici-esercizi-fipe-angem",
       "ruleset_version": "2026.2",
-      "source_hash": "a020a257dbe8e6879fed29289e4998f4577aee7b0d2f61b6deae9ceab5973039",
+      "source_hash": "d478f0bfe2384c1dad2d620b7622853c370bddbab881b01e6b1cebb5f720c56f",
       "source_type": "contracting_party",
       "owner": "maintainer",
       "wheel_resource": "agreement/pubblici-esercizi-fipe-angem.json.gz"
@@ -2074,7 +2074,7 @@
       "valid_to": "2027-03-31",
       "ruleset_id": "ccnl/terziario-confesercenti",
       "ruleset_version": "2026.2",
-      "source_hash": "68a86ee9288a7a2c1b9e9ff417bc9e098c1384566758bf1bd945f360007b5ae4",
+      "source_hash": "317829f259faf6e9a043e9ff1506bf52a0709486d0a4bc3d57c2096b012ddd87",
       "source_type": "contracting_party",
       "owner": "maintainer",
       "wheel_resource": "agreement/terziario-confesercenti.json.gz"
@@ -2176,7 +2176,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/turismo-confesercenti",
       "ruleset_version": "2026.2",
-      "source_hash": "3e2216b369f54473c5820987881ececd374ae3a27acace19373c8dc6f99ef084",
+      "source_hash": "753a54093683b9d2012bd825e8b37713f904c3c0a2278d99a0021326f71a7eb2",
       "source_type": "commercial_secondary",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/turismo-confesercenti.json.gz"

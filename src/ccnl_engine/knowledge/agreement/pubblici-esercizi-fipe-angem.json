@@ -7392,7 +7392,7 @@
     "effective_until": null,
     "source": "https://www.fipe.it/wp-content/uploads/2025/02/Tabelle-retributive-2024.pdf",
     "verification_status": "unverified",
-    "source_hash": "a020a257dbe8e6879fed29289e4998f4577aee7b0d2f61b6deae9ceab5973039",
+    "source_hash": "d478f0bfe2384c1dad2d620b7622853c370bddbab881b01e6b1cebb5f720c56f",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -8098,8 +8098,10 @@
           "verified_by": "claude-opus-5-5",
           "verified_at": "2026-10-11T19:46:50Z",
           "review_id": "2026-10-11-ai"
-        }
-      }
+        },
+        "transformation": "Art. 159 c. 2 (p. 116): 'Tale indice è valido a tutti i fini contrattuali ivi compresi i casi di trattenuta per assenze non retribuite': each day of absence deducts 1/26 in a month of 27 working days too. The clause prices a day of absence and leaves no work unpaid (art. 36 Cost., art. 2094 c.c.): absent on 26 working days of the 27 of July 2026 the 4th level keeps one quota for the day worked, 67.65 in the pubblici esercizi and 66.11 in the ristorazione collettiva. The other reading deducts 26/26 and pays nothing for it."
+      },
+      "quota_per_absent_day": true
     },
     "leave_rules": {
       "default_annual_days": "26",
@@ -10639,6 +10641,32 @@
         ],
         "findings": [
           "A month of 2026 wholly in an unpaid leave charged the employer 12.0 EUR and the 10% of solidarity. Nothing is due: the regulation suspends the contribution."
+        ]
+      },
+      {
+        "id": "2026-12-23-ai-pubblici-esercizi-fipe-angem-quota-per-absent-day",
+        "date": "2026-12-23",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Art. 159 cc. 1-2 of the 2018 text (p. 116, OCR of the scan), on the deduction of an unpaid absence past half of the month; the renewal of 5 June 2024 (OCR of the scan) searched for a change of the article.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.absence_rules"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.confcommerciomilano.it/export/sites/unione/doc/contratti_lavoro/contrattazione_collettiva/ccnl_ristorazione_2018.pdf",
+            "sha256": "32a2831b6ff1965adf82da1714f46ac6dc46102971012d6f646368837f72cf85"
+          },
+          {
+            "url": "https://www.fipe.it/wp-content/uploads/2024/06/Contratto-CCNL-05_06_24.pdf",
+            "sha256": "b133dcca1351c72309389e53eeea21cb9b0459c82736423749206d6f11235c43"
+          }
+        ],
+        "findings": [
+          "An unpaid absence of 1 to 20 July 2026 (17 working days) deducted 1,082.33 EUR at the 4th level, one quota less than the days: the clause deducts 17/26, 1,149.98 EUR.",
+          "The renewal does not replace art. 159."
         ]
       }
     ],
