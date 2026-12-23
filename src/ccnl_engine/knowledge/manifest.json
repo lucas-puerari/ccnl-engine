@@ -1955,7 +1955,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/scuole-private-laiche-aninsei",
       "ruleset_version": "2026.2",
-      "source_hash": "2657f2a3c5759f839e7c3feff46e3f5f01a56227d36ec9678b47164930392c62",
+      "source_hash": "6c8c5aaea7eac1a4087b626dcaccee91e1090fce6923da59ec4346845c017ee2",
       "source_type": "contracting_party",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/scuole-private-laiche-aninsei.json.gz"
@@ -4681,7 +4681,7 @@
       "valid_to": null,
       "ruleset_id": null,
       "ruleset_version": null,
-      "source_hash": "e2a931104afdd68bdfa36ec0604e6b9bc150e370b16e1ed14720a27a51e378b8",
+      "source_hash": "49a3d5322a18539c119506883aa16f315f0e91fdc0758776a3b7a73feba47e07",
       "source_type": null,
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "census/scuole-private-laiche-aninsei.json.gz",
