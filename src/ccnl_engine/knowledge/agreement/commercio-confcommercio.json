@@ -1251,7 +1251,9 @@
           "4": "1122.46",
           "5": "1014.11",
           "6": "910.44",
-          "7": "779.47"
+          "7": "779.47",
+          "OV1": "1059.56",
+          "OV2": "887.96"
         },
         "minimum_before_source": {
           "source_document": {
@@ -1264,7 +1266,7 @@
           },
           "page": "64",
           "section": "Accordo integrativo 28/03/2024, table 'Paga base dal 1/4/2023'",
-          "quote": "IV 1122,46 524,22 1646,68"
+          "quote": "IV 1122,46 524,22 1646,68 [...] Operatori di vendita I categoria 1059,56 530,04 1589,60 II categoria 887,96 526,11 1414,07"
         }
       }
     ],
@@ -5156,7 +5158,7 @@
     "effective_until": null,
     "source": "https://uiltucs.it/wp-content/uploads/2022/02/testo-unico-CCNL-TDS-Confcommercio-2019.pdf",
     "verification_status": "unverified",
-    "source_hash": "14175cfac744c7832dd1f69ca1f1c71b5eab29b5e9b98ca34c8d97b295ab4591",
+    "source_hash": "30dfd0d5a9eab7ab3dd20e61ecc5a3370d0c427ac442f7f4ca68d8cb8fa9ba16",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -11677,6 +11679,27 @@
           "An unpaid absence of 1 to 20 July 2026 (17 working days) deducted 1,134.56 EUR at the 4th level, one quota less than the days: the clause deducts 17/26, 1,205.47 EUR.",
           "Art. 239 counts the days of the unjustified absences only: the extension to the others rests on art. 214 and is declared.",
           "The note took the pay of the day worked from the clause: it is our reading, from art. 36 Cost. and art. 2094 c.c., and the note now says so. The clause taken alone deducts 26/26 for 26 days of absence. No amount changes."
+        ]
+      },
+      {
+        "id": "2026-12-23-ai-commercio-operators-renewal",
+        "date": "2026-12-23",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Paga base of the operatori di vendita before the renewal of 22 March 2024 (accordo integrativo of 28 March 2024, PDF p. 64), read on the page image.",
+        "independence": "same_process",
+        "checked": [
+          "renewals"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://uiltucs.it/wp-content/uploads/2024/07/Ccnl_Tds_Confcommercio_2023-2027_e_accordo_integrativo.pdf",
+            "sha256": "980356a766c5fad7450dd234052a9f311a2b66d732cb72b6632b354ffaf18001"
+          }
+        ],
+        "findings": [
+          "The table 'Paga base dal 1/4/2023' lists the two categories of operatori di vendita below the levels; the file had copied the levels only, so their increment was not measured and the 5% tax of L. 199/2025 not applied."
         ]
       }
     ],
