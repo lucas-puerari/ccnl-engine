@@ -1,0 +1,194 @@
+"""Which stated average of the commissions each institute of a worker reads."""
+
+from __future__ import annotations
+
+from decimal import Decimal
+from types import SimpleNamespace
+from typing import TYPE_CHECKING, cast
+
+import pytest
+
+from ccnl_engine.catalog.loaders import load_ccnl
+from ccnl_engine.errors import InvalidInputError
+from ccnl_engine.variable_pay.commission.inputs import CommissionFacts
+from ccnl_engine.variable_pay.commission.window.rules import (
+    Window,
+    check_commission,
+    commission_worker,
+    field_of,
+    month_commissions,
+    reads_average_only,
+    window_amount,
+)
+from ccnl_engine.variable_pay.inputs import BonusEvent
+from tests.knowledge.ccnl_engine.variable_pay import (
+    test_commercio_commission_averages_text as text,
+)
+
+if TYPE_CHECKING:
+    from ccnl_engine.agreement.facade import CCNL
+    from ccnl_engine.period.requests import PeriodCalculationRequest
+
+_COMMERCIO = load_ccnl("commercio-confcommercio")
+_COOPERATIVE = load_ccnl("alimentaristi-cooperative-e016")
+_BARE = _COMMERCIO.model_copy(update={"work_rules": None})
+_VP = frozenset({"viaggiatore_piazzista"})
+_ALL = CommissionFacts(
+    twelve_month_average=Decimal(1),
+    year_average=Decimal(2),
+    leave_amount=Decimal(3),
+    notice_average=Decimal(4),
+    half_year_average=Decimal(5),
+)
+
+
+def _request(
+    level: str = "4",
+    facts: CommissionFacts | None = None,
+    events: tuple[object, ...] = (),
+    roles: frozenset[str] | None = None,
+) -> PeriodCalculationRequest:
+    return cast(
+        "PeriodCalculationRequest",
+        SimpleNamespace(level_code=level, commission=facts, events=events, roles=roles),
+    )
+
+
+def _sales(amount: str) -> BonusEvent:
+    return BonusEvent(text._SALES.event_date, Decimal(amount), kind="commission")
+
+
+_BONUS = BonusEvent(text._SALES.event_date, Decimal(9), kind="bonus")
+
+
+@pytest.mark.parametrize(
+    ("window", "level_4", "sales_operator"),
+    [
+        (Window.THIRTEENTH, "2", "1"),
+        (Window.FOURTEENTH, "1", "1"),
+        (Window.LEAVE, "3", "1"),
+        (Window.NOTICE, "4", "1"),
+        (Window.OVERTIME, "5", "1"),
+        (Window.OTHER, "1", "1"),
+    ],
+)
+def test_each_institute_reads_its_window(
+    window: Window, level_4: str, sales_operator: str
+) -> None:
+    """Level 4 by the articles, OV1 the twelve months of protocol art. 15."""
+    for level, amount in (("4", level_4), ("OV1", sales_operator)):
+        request = _request(level, _ALL)
+        assert window_amount(_COMMERCIO, request, window) == Decimal(amount)
+
+
+def test_an_unstated_average_is_none_and_no_commissions_zero() -> None:
+    """None asks for the fact; a worker without commissions holds zero."""
+    thirteenth = Window.THIRTEENTH
+    stated = _request(facts=CommissionFacts(twelve_month_average=Decimal(1)))
+    assert window_amount(_COMMERCIO, stated, thirteenth) is None
+    assert window_amount(_COMMERCIO, _request("OV2"), thirteenth) is None
+    assert field_of(_COMMERCIO, _request(), thirteenth) is None
+    assert window_amount(_COMMERCIO, _request(), thirteenth) == 0
+
+
+def test_who_is_paid_by_commission() -> None:
+    """The object stated, a commission in the month, or an OV level."""
+    assert not commission_worker(_COMMERCIO, _request())
+    assert not commission_worker(_COMMERCIO, _request(events=(_BONUS,)))
+    assert commission_worker(_COMMERCIO, _request(events=(_sales("0.01"),)))
+    assert commission_worker(_COMMERCIO, _request(facts=CommissionFacts()))
+    assert commission_worker(_COMMERCIO, _request("OV1"))
+    for ccnl in (_BARE, _COOPERATIVE):
+        assert not commission_worker(ccnl, _request("OV1", _ALL))
+        assert not reads_average_only(ccnl, "OV1")
+
+
+def test_the_commissions_of_the_month_add_up() -> None:
+    """10 and 5.50; another bonus and another event are left out."""
+    events = (_sales("10"), _BONUS, object(), _sales("5.50"))
+    assert month_commissions(_request(events=events)) == Decimal("15.50")
+
+
+@pytest.mark.parametrize(
+    ("ccnl", "level", "roles", "window", "field"),
+    [
+        (_COOPERATIVE, "2", _VP, Window.THIRTEENTH, "twelve_month_average"),
+        (_COOPERATIVE, "2", _VP, Window.FOURTEENTH, None),
+        (_COOPERATIVE, "2", frozenset(), Window.THIRTEENTH, None),
+        (_COOPERATIVE, "2", None, Window.THIRTEENTH, None),
+        (_COOPERATIVE, "1", _VP, Window.THIRTEENTH, None),
+        (_BARE, "4", None, Window.THIRTEENTH, None),
+    ],
+    ids=["vp", "fourteenth", "no-role", "unstated-role", "level", "no-rules"],
+)
+@pytest.mark.census("alimentaristi-cooperative-e016")
+def test_the_viaggiatore_reads_the_average_in_the_tredicesima_only(
+    ccnl: CCNL,
+    level: str,
+    roles: frozenset[str] | None,
+    window: Window,
+    field: str | None,
+) -> None:
+    """Protocollo V.P. art. 2, by level, role and extra month."""
+    assert field_of(ccnl, _request(level, roles=roles), window) == field
+
+
+def test_a_clause_without_a_role_holds_for_the_whole_level() -> None:
+    """With no role in the clause the level is enough."""
+    work = _COOPERATIVE.work_rules
+    assert work is not None
+    assert work.commission_levels is not None
+    levels = work.commission_levels.model_copy(update={"role": None})
+    changed = work.model_copy(update={"commission_levels": levels})
+    ccnl = _COOPERATIVE.model_copy(update={"work_rules": changed})
+    assert field_of(ccnl, _request("2"), Window.THIRTEENTH) == "twelve_month_average"
+
+
+@pytest.mark.parametrize(
+    ("ccnl", "request_", "field"),
+    [
+        (_COMMERCIO, _request("OV1", CommissionFacts(leave_amount=Decimal(0))), None),
+        (
+            _COOPERATIVE,
+            _request("2", CommissionFacts(twelve_month_average=Decimal(1))),
+            "twelve_month_average",
+        ),
+        (
+            _COOPERATIVE,
+            _request("2", CommissionFacts(year_average=Decimal(1)), roles=_VP),
+            "year_average",
+        ),
+    ],
+    ids=["ferie-of-OV1", "not-a-vp", "year-of-a-vp"],
+)
+def test_an_amount_no_clause_reads_is_refused(
+    ccnl: CCNL, request_: PeriodCalculationRequest, field: str | None
+) -> None:
+    """The error names the field, the CCNL and the level."""
+    field = field or "leave_amount"
+    with pytest.raises(InvalidInputError) as raised:
+        check_commission(ccnl, request_)
+    assert raised.value.field == f"CommissionFacts.{field}"
+    assert raised.value.feature == "sales_commission"
+    assert str(raised.value).startswith(
+        f"no clause of {ccnl.meta.ccnl_id} reads CommissionFacts.{field} for a "
+        f"worker of level {request_.level_code}"
+    )
+
+
+def test_the_amounts_a_clause_reads_are_accepted() -> None:
+    """Every field at level 4, the average at OV1 and of a V.P., none at all."""
+    average = CommissionFacts(twelve_month_average=Decimal(1), fixed_part=Decimal(1))
+    check_commission(_COMMERCIO, _request("4", _ALL))
+    check_commission(_COMMERCIO, _request("OV1", average))
+    check_commission(_COOPERATIVE, _request("2", average, roles=_VP))
+    check_commission(_BARE, _request())
+
+
+@pytest.mark.parametrize("name", list(CommissionFacts.__dataclass_fields__))
+def test_a_negative_amount_is_refused(name: str) -> None:
+    """Zero is none; a negative amount is an error on its field."""
+    assert getattr(CommissionFacts(**{name: Decimal(0)}), name) == 0
+    with pytest.raises(InvalidInputError) as raised:
+        CommissionFacts(**{name: Decimal("-0.01")})
+    assert raised.value.field == f"CommissionFacts.{name}"

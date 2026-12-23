@@ -138,6 +138,7 @@ from ccnl_engine.tax_credit.foreign.inputs import EarlierYearTax, ForeignTaxPaid
 from ccnl_engine.termination.inputs import TerminationTFREvent
 from ccnl_engine.termination.notice.inputs import NoticeIndemnityEvent
 from ccnl_engine.variable_pay.arrears.inputs import ArrearsEvent
+from ccnl_engine.variable_pay.commission.inputs import CommissionFacts
 from ccnl_engine.variable_pay.inputs import (
     BilateralFundEvent,
     BonusEvent,
@@ -412,6 +413,7 @@ def _facts(events: tuple[WorkEvent, ...]) -> PeriodFacts:
         regione="IT-45",
         comune_belfiore="F257",
         family_composition=_family(),
+        commission=CommissionFacts(twelve_month_average=Decimal("800.00")),
     )
 
 

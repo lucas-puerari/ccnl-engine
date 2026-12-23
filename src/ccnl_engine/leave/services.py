@@ -57,7 +57,7 @@ from ccnl_engine.leave.types import LeaveBucket
 from ccnl_engine.pay_item.rounding.policies import money
 from ccnl_engine.run.models import RunKind
 from ccnl_engine.seniority.services import seniority_months_at
-from ccnl_engine.variable_pay.travel.agreed.services import run_pay_share
+from ccnl_engine.variable_pay.reflection.services import run_pay_share
 from ccnl_engine.working_time.overtime.policies import CCNLOvertimeBands
 
 if TYPE_CHECKING:

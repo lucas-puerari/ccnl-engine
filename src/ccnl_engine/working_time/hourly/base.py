@@ -79,6 +79,22 @@ class HourlyBase:
             hour_divisor=self.divisor,
         )
 
+    def plus(self, code: str, amount: Decimal) -> HourlyBase:
+        """Return the base with one more monthly element.
+
+        Returns:
+            The base unchanged for a zero amount.
+        """
+        if not amount:
+            return self
+        monthly = self.monthly + amount
+        return replace(
+            self,
+            rate=monthly / self.divisor,
+            monthly=monthly,
+            components=(*self.components, (code, amount)),
+        )
+
     def inputs(self) -> dict[str, Decimal | str]:
         """Return the decision inputs that show how the rate was built.
 

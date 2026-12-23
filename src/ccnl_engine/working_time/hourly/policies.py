@@ -87,13 +87,12 @@ class HourlyTerms:
         pay_chain: Pay chain of the run, at the worker's hours.
         level_code: Level of the worker, selecting the bands of a level.
         roles: Roles of the worker; ``None`` when not stated.
-        full_time_weekly_hours: Full-time week of the employment, when
-            stated.
-        part_time: Whether the employment is part time.
-        apprentice: Whether the worker is an apprentice.
+        full_time_weekly_hours: Full-time week, when stated.
+        part_time, apprentice: Whether the employment is one.
         work_province: ISO 3166-2:IT province of work, when stated.
         ruleset, version: Ruleset identifier of the CCNL, and its version.
         by_category: The premiums of each category, when it is not known.
+        commission: Average commissions in the retribuzione di fatto.
     """
 
     ccnl: CCNL | None = None
@@ -108,6 +107,7 @@ class HourlyTerms:
     ruleset: str = "ccnl"
     version: str = "none"
     by_category: tuple[CategoryPremiums, ...] = ()
+    commission: Decimal = Decimal(0)
 
     @property
     def supplements(self) -> TimeSupplements | None:

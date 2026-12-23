@@ -43,6 +43,7 @@ from ccnl_engine.severance.provision.models import TfrFundBalance
 from ccnl_engine.surtax.jurisdiction.types import check_surtax_codes
 from ccnl_engine.territorial.province import check_province_code
 from ccnl_engine.validators import require_decimal, require_instances
+from ccnl_engine.variable_pay.commission.inputs import CommissionFacts
 
 if TYPE_CHECKING:
     from ccnl_engine.calendar.payment.models import PaymentId
@@ -122,8 +123,8 @@ class PeriodCalculationRequest:
         individual_elements: Pay agreed above the CCNL minimum.
         hourly_pay_elements: Additional hourly remuneration elements (permits,
             a territorial extra rate), not monthly pay; ``None`` is unknown.
-        commission_average: Average monthly commissions, ``commission_fixed_part``
-            the fixed part; ``agreed_diaria_*``, ``service_percentage_*``: PeriodFacts.
+        commission: Fixed part and averages of a worker paid by commission;
+            ``agreed_diaria_*``, ``service_percentage_*``: PeriodFacts.
         category: Worker category declared on the employment.  ``None``
             takes the category fixed by the level, if any.  Must match the
             level's category when the level fixes one, and is required when
@@ -191,8 +192,7 @@ class PeriodCalculationRequest:
     ordinary_hours_worked: ContributableHours | None = None
     paid_holiday_days: PaidHolidayDays | None = None
     hourly_pay_elements: Decimal | None = None
-    commission_average: Decimal | None = None
-    commission_fixed_part: Decimal | None = None
+    commission: CommissionFacts | None = None
     agreed_diaria_average: Decimal | None = None
     agreed_diaria_days: Decimal | None = None
     service_percentage_pay: Decimal | None = None

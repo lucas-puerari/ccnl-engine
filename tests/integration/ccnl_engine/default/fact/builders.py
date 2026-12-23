@@ -37,6 +37,7 @@ from ccnl_engine.events import (
     SicknessEpisode,
 )
 from ccnl_engine.inputs import (
+    CommissionFacts,
     ContributableHours,
     EmploymentPeriod,
     EmploymentSector,
@@ -61,6 +62,8 @@ from tests.knowledge.ccnl_engine.seniority.builders import new_hire
 
 if TYPE_CHECKING:
     from collections.abc import Callable, Mapping
+
+    from ccnl_engine.event.types import WorkEvent
 
 
 __all__ = ["fixed_term_cases"]
@@ -957,10 +960,16 @@ def _live_in(charged: bool | None) -> PeriodInput:
     return replace(run, employment=employment, facts=PeriodFacts(events=(board,)))
 
 
+_FERIE = LeaveTakenEvent(date(2026, 3, 9), LeaveBucket.FERIE, Decimal(3))
+_STUDY = LeaveTakenEvent(date(2026, 3, 9), LeaveBucket.ROL, Decimal(8))
+_DISMISSED = NoticeIndemnityEvent(date(2026, 3, 31))
+_OVERTIME = OvertimeEvent(date(2026, 3, 10), Decimal(10))
+
+
 def _operatore(facts: PeriodFacts) -> PeriodInput:
     """Return the March run of a Commercio operatore di vendita, level OV1.
 
-    A fact left out adds a notice, no blocker.
+    A diaria left out adds a notice, no blocker; no commissions unless stated.
 
     Returns:
         The March run with ``facts``.
@@ -972,7 +981,49 @@ def _operatore(facts: PeriodFacts) -> PeriodInput:
         category=None,
         roles=frozenset(),
     )
+    if facts.commission is None:
+        facts = replace(
+            facts, commission=CommissionFacts(twelve_month_average=Decimal(0))
+        )
     return replace(_march(PeriodState.zero()), employment=employment, facts=facts)
+
+
+def _by_commission(
+    field: str, *events: WorkEvent, stated: bool, kind: RunKind = RunKind.REGULAR
+) -> PeriodInput:
+    """Return a run of a Commercio level 4 paid by commission.
+
+    Returns:
+        The March run with ``events``, or the extra month ``kind``, every
+        average stated but ``field`` when ``stated`` is false.
+    """
+    names = ("twelve_month_average", "year_average", "leave_amount", "notice_average")
+    amounts = dict.fromkeys((*names, "half_year_average"), Decimal(800))
+    if not stated:
+        del amounts[field]
+    run = _march(PeriodState.zero())
+    ended = any(isinstance(e, NoticeIndemnityEvent) for e in events)
+    employment = replace(
+        _EMPLOYMENT,
+        ccnl_id="commercio-confcommercio",
+        level_code="4",
+        category=None,
+        roles=frozenset(),
+        employment_period=EmploymentPeriod(
+            date(2018, 1, 1), date(2026, 3, 31), ended_by=TerminationCause.DISMISSAL
+        )
+        if ended
+        else _EMPLOYMENT.employment_period,
+    )
+    run = replace(
+        run,
+        employment=employment,
+        facts=PeriodFacts(events=events, commission=CommissionFacts(**amounts)),
+    )
+    if kind is RunKind.THIRTEENTH:
+        december = PayrollRun.thirteenth(2026, 12)
+        return replace(run, run=december, payment_date=date(2026, 12, 20))
+    return run
 
 
 def _fined(absence: bool | None) -> PeriodInput:
@@ -1356,6 +1407,41 @@ def sickness_cases[C](
         ),
         "DisciplinaryFineEvent.unjustified_absence": (
             case(_fined(True), _fined(None)),
+        ),
+        "CommissionFacts.twelve_month_average": (
+            case(
+                _by_commission("twelve_month_average", _STUDY, stated=True),
+                _by_commission("twelve_month_average", _STUDY, stated=False),
+                "twelve_month_average",
+            ),
+        ),
+        "CommissionFacts.year_average": (
+            case(
+                _by_commission("year_average", stated=True, kind=RunKind.THIRTEENTH),
+                _by_commission("year_average", stated=False, kind=RunKind.THIRTEENTH),
+                "year_average",
+            ),
+        ),
+        "CommissionFacts.leave_amount": (
+            case(
+                _by_commission("leave_amount", _FERIE, stated=True),
+                _by_commission("leave_amount", _FERIE, stated=False),
+                "leave_amount",
+            ),
+        ),
+        "CommissionFacts.notice_average": (
+            case(
+                _by_commission("notice_average", _DISMISSED, stated=True),
+                _by_commission("notice_average", _DISMISSED, stated=False),
+                "notice_average",
+            ),
+        ),
+        "CommissionFacts.half_year_average": (
+            case(
+                _by_commission("half_year_average", _OVERTIME, stated=True),
+                _by_commission("half_year_average", _OVERTIME, stated=False),
+                "half_year_average",
+            ),
         ),
         "PeriodFacts.agreed_diaria_average": (
             case(_diaria_ferie(Decimal(1000)), _diaria_ferie(None)),
