@@ -1132,12 +1132,22 @@
       "variant": "hotel_tfr_accrual",
       "clause": "Art. 196",
       "requirement_ids": [
-        "severance_hotel_tfr_accrual",
-        "severance_overtime_and_premiums_in_base"
+        "severance_hotel_tfr_accrual"
       ],
       "text": 0,
       "page": 163,
       "quote": "fr<lzioni di mesI! pari\nII 'l\\1per\"Ìoll ai quindici giomi di calendario ~aHuUlO ~ollsiderate come mese\nìntt!"
+    },
+    {
+      "id": "severance",
+      "variant": "overtime_and_premiums_in_base",
+      "clause": "Art. 196 commi 2, 5",
+      "requirement_ids": [
+        "severance_overtime_and_premiums_in_base"
+      ],
+      "text": 0,
+      "page": 163,
+      "quote": "si applicano le nonne della legge 29 maggio 1982 Il. 297."
     },
     {
       "id": "base_salary",
@@ -1428,7 +1438,7 @@
     {
       "id": "fixed_term_end",
       "variant": "worker_leaves_early",
-      "clause": "Art. 211 comma 2; art. 262 comma 2",
+      "clause": "Art. 211 commi 2-3; art. 262 commi 2-3",
       "requirement_ids": [
         "fixed_term_end_worker_leaves_early"
       ],
@@ -1505,7 +1515,7 @@
     {
       "id": "sickness",
       "variant": "not_recognised_by_inps",
-      "clause": "Art. 228 commi 4-5; art. 278 comma 4",
+      "clause": "Art. 228 commi 4-5; art. 278 commi 4-5",
       "requirement_ids": [
         "sickness_not_recognised_by_inps"
       ],

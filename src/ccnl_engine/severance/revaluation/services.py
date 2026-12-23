@@ -3,7 +3,10 @@
 Art. 2120 c. 4 c.c. revalues the TFR, excluding the quota accrued in the
 year, at 31 December of each year by 1.5% plus 75% of the yearly increase
 of the ISTAT FOI index; D.Lgs. 47/2000 art. 11 cc. 3-4 taxes the
-revaluation at 17%, charged to the fund.  Both change the TFR fund, not the
+revaluation at 17%, charged to the fund.  An employer that is not a
+withholding agent (a household) charges nothing: "l'imposta sostitutiva [...]
+è complessivamente liquidata dal soggetto percettore nella dichiarazione dei
+redditi" (c. 4).  Both change the TFR fund, not the
 pay of the run: the revaluation is a decision of the December regular run,
 never a ledger entry.  The run that ends the employment before 31 December
 revalues the fund for a fraction of the year (c. 5): the fixed 1.5% for
@@ -27,6 +30,7 @@ from ccnl_engine.decision.models import (
 from ccnl_engine.employment.fact.inputs import PublicEndOfService
 from ccnl_engine.provenance.source.rule.models import RuleProvenance
 from ccnl_engine.run.models import RunKind
+from ccnl_engine.severance.advance.rules import advances_of_year
 from ccnl_engine.severance.revaluation.rules import (
     TERMINATION,
     YEAR_END,
@@ -98,7 +102,9 @@ def run_tfr_revaluation(ctx: RunContext) -> TfrRevaluation | None:
 
     The fund revalued is the one at 31 December of the year before
     (``Employment.tfr_fund``); an employment that starts in the year of
-    the run has none.
+    the run has none.  An advance of the year, the run's own included, is
+    revalued up to its payment and not after
+    (:func:`~ccnl_engine.severance.revaluation.rules.revalue`).
 
     Returns:
         ``None`` on a run that does not revalue the fund; otherwise the
@@ -133,7 +139,15 @@ def run_tfr_revaluation(ctx: RunContext) -> TfrRevaluation | None:
     ended = None
     if moment == TERMINATION:
         ended = None if period is None else period.ended_on
-    return revalue(moment, stated.amount, rules, year, ended)
+    return revalue(
+        moment,
+        stated.amount,
+        rules,
+        year,
+        ended,
+        taxed=ctx.withholding_agent,
+        advances=advances_of_year(ctx),
+    )
 
 
 def tfr_revaluation_decisions(ctx: RunContext) -> tuple[CalculationDecision, ...]:

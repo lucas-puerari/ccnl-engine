@@ -138,6 +138,8 @@ class SundayHolidayPay(BaseModel):
             too (Lavoro domestico art. 16 c. 2: "indipendentemente dal fatto
             che in tali giornate fosse prevista, o meno, la prestazione
             lavorativa"); the pay of the month holds the others.
+        unpaid_in_suspension: Day codes not paid on a day of a disciplinary
+            suspension (:mod:`~.suspension.rules`; Turismo art. 127 c. 6).
         by_category: The clause of a worker category in place of this one
             (operai paid in hours, impiegati a 26th); on a CCNL that has it
             an unknown category reads no clause.
@@ -169,6 +171,7 @@ class SundayHolidayPay(BaseModel):
     week_hours_divisor: Decimal | None = Field(default=None, gt=0)
     sunday_paid: tuple[str, ...] | None = None
     unworked_day_levels: tuple[str, ...] = ()
+    unpaid_in_suspension: tuple[str, ...] = ()
     by_category: dict[WorkerCategory, SundayHolidayPay] = Field(default_factory=dict)
     legacy_section: SundayHolidayPay | None = None
     provenance: RuleProvenance

@@ -13,6 +13,7 @@ from ccnl_engine.decision.models import (
 )
 from ccnl_engine.employment.fact.inputs import PublicEndOfService
 from ccnl_engine.provenance.source.rule.models import RuleProvenance
+from ccnl_engine.withholding.agent.rules import not_withholding_agent_decision
 
 if TYPE_CHECKING:
     from ccnl_engine.period.context.services import RunContext
@@ -81,8 +82,13 @@ def _tax_decision(ctx: RunContext, settlement: TfrSettlement) -> CalculationDeci
 
     Returns:
         A final ``average_rate`` (or ``caller_rate``) decision with the
-        tax, or an incomplete one with the reason of the gap.
+        tax, an incomplete one with the reason of the gap, or a nil one for
+        an employer that is not a withholding agent.
     """
+    if settlement.untaxed:
+        return not_withholding_agent_decision(
+            CAPABILITY, ctx.fiscal_year, settlement.inputs
+        )
     rules = ctx.contract.year_rules.tfr_settlement
     gap = settlement.tax_gap or settlement.payout_gap
     if gap is not None:

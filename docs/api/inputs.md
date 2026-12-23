@@ -80,6 +80,8 @@ state types.
 
 ::: ccnl_engine.inputs.TfrQuotaYtd
 
+::: ccnl_engine.inputs.TfrAdvancePaid
+
 ::: ccnl_engine.inputs.EmployerActivity
 
 ::: ccnl_engine.inputs.AgriculturalZone

@@ -3,8 +3,9 @@
 from __future__ import annotations
 
 from decimal import Decimal
+from typing import Self
 
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import BaseModel, ConfigDict, Field, model_validator
 
 from ccnl_engine.employment.category.models import WorkerCategory
 from ccnl_engine.provenance.source.rule.models import RuleProvenance
@@ -26,7 +27,10 @@ class WeekDivisor(BaseModel):
     is paid, on the elements of the hourly base (Laterizi art. 68: the
     discontinuous worker is paid the 40-hour pay plus "tante quote orarie
     quante sono le ore retribuibili oltre le 40", 50/40 at 50 hours);
-    ``None`` keeps the pay of the CCNL week.  ``role_rate`` adds a
+    ``None`` keeps the pay of the CCNL week.  ``direct_proportion`` gives the
+    same share to the scatti and to the hours of the permits (Federmeccanica
+    Sez. IV Tit. II art. 6: "ai fini di tutti gli istituti contrattuali si
+    applica il principio della proporzionalità diretta").  ``role_rate`` adds a
     maggiorazione of the hours past the CCNL week for the holders of a role
     (Laterizi art. 68: 5% for "mansioni collegate col ciclo produttivo").
     """
@@ -38,7 +42,23 @@ class WeekDivisor(BaseModel):
     provenance: RuleProvenance
     categories: frozenset[WorkerCategory] | None = None
     pay_share: Decimal | None = Field(default=None, gt=Decimal(1), le=Decimal(2))
+    direct_proportion: bool = False
     role_rate: LongWeekRate | None = None
+
+    @model_validator(mode="after")
+    def _share_stated(self) -> Self:
+        """Reject a direct proportion without the share it follows.
+
+        Returns:
+            The validated instance.
+
+        Raises:
+            ValueError: When ``direct_proportion`` has no ``pay_share``.
+        """
+        if self.direct_proportion and self.pay_share is None:
+            msg = "direct_proportion needs the pay_share of the week"
+            raise ValueError(msg)
+        return self
 
 
 def overlapping(divisors: tuple[WeekDivisor, ...]) -> bool:

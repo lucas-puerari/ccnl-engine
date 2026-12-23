@@ -18,6 +18,8 @@ from ccnl_engine import (
 from ccnl_engine.inputs import (
     ContributableHours,
     EmploymentPeriod,
+    NoPensionFund,
+    PeriodState,
     Permanent,
     SeniorityFact,
     ServiceLodging,
@@ -28,6 +30,7 @@ from ccnl_engine.inputs import (
 if TYPE_CHECKING:
     from ccnl_engine import PeriodResult
     from ccnl_engine.event.types import WorkEvent
+    from ccnl_engine.inputs import TfrFundBalance
 
 _ENGINE = PayrollEngine.bundled()
 #: Full-time week of each domestic CCNL (art. 14 cc. 1-2).
@@ -52,11 +55,14 @@ def domestic_month(
     job_hours: Decimal | None = None,
     paid_hours: Decimal | None = None,
     lodging: ServiceLodging | None = None,
+    tfr_fund: TfrFundBalance | None = None,
+    opening: PeriodState | None = None,
 ) -> PeriodResult:
     """Return the run of ``month`` of a domestic worker, full time by default.
 
     ``job_hours`` are those of a job the worker shares, ``paid_hours`` the
-    hours of the month the contributions are paid on, all by default.
+    hours of the month the contributions are paid on, all by default;
+    ``opening`` is the closing state of the run before.
 
     Returns:
         The period result of ``run``, the regular one by default, with
@@ -79,8 +85,11 @@ def domestic_month(
                 seniority=seniority,
                 roles=roles,
                 service_lodging=lodging,
+                tfr_fund=tfr_fund,
+                pension_fund=NoPensionFund(),
             ),
             employer=EmployerProfile(headcount=Headcount(1)),
+            opening_state=opening or PeriodState.zero(),
             facts=PeriodFacts(
                 contributable_hours=ContributableHours(
                     week * 52 / 12 if paid_hours is None else paid_hours

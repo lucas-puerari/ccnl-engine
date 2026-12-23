@@ -13,7 +13,8 @@ from decimal import Decimal
 import pytest
 
 from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.leave.accrual.rules import AccrualFacts, MonthService, accrue_month
+from ccnl_engine.leave.accrual.models import AccrualFacts, MonthService
+from ccnl_engine.leave.accrual.rules import accrue_month
 from ccnl_engine.leave.balance.models import LeaveAccount
 from ccnl_engine.leave.types import LeaveBucket
 

@@ -89,7 +89,7 @@ as the allowance `vitto_alloggio`, flagged `in_kind`:
 | Tredicesima | Paid in cash: 1,193.84 + 199.80 = €1,393.64 for a full year | art. 39 c. 1, chiarimento a verbale 5 |
 | Ratei at termination | Included in the tredicesima ratei | art. 39 c. 2 |
 | Notice indemnity and ferie left | Included in the monthly pay they are measured on | arts. 17 c. 6 and 40 c. 4, chiarimento a verbale 5, art. 2121 c. 3 c.c. |
-| Unpaid absence | A day off is 1/26 of the cash pay, €40.52 for level B super; 1/26 of the value in kind, €7.68, leaves the TFR base. Hours stated without `working_days` leave it | art. 19 c. 6, chiarimento a verbale 1 |
+| Unpaid absence | A day off is 1/26 of the cash pay, €40.52 for level B super; 1/26 of the value in kind, €7.68, leaves the TFR base. Hours stated without `working_days` leave it. A month without pay takes off the whole value, an almost empty one the same share as the cash | art. 19 c. 6, chiarimento a verbale 1 |
 | Reduced hours | Not reduced | art. 14 c. 2 |
 
 Two values are paid in cash on the days the request states:
@@ -106,6 +106,16 @@ One case is an open limitation, recorded on every tredicesima run:
   tredicesima carries contributable hours; the engine charges INPS and
   Cas.Sa.Colf on the hours the run states, and a competence year states the
   hours of a regular month.
+
+## Advance on the TFR
+
+The worker may ask once a year for up to 70% of the TFR accrued (art. 41 c.
+2): state it as a `TfrAdvanceEvent` on the run that pays it. A second one in
+the year, or one above 70%, is paid with a notice. Level B super convivente
+with a fund of €1,000.00 and an advance of €700.00 on 20 January 2026: at an
+end on 31 March the €300.00 left are revalued by 1.4373% and the €700.00 by
+the 0.3630% of January, €6.85 instead of €14.37. See
+[Advance during the employment](pay-components.md#advance-during-the-employment).
 
 ## Leaves of a domestic worker
 
@@ -229,12 +239,21 @@ credits of an ordinary payslip all go through the withholding agent:
 | Addizionale comunale | D.Lgs. 360/1998 art. 1 c. 5 | none |
 | Trattamento integrativo | D.L. 3/2020 art. 1 c. 3 | none |
 | Somma esente, ulteriore detrazione | L. 207/2024 art. 1 c. 7 | none |
+| Separate tax of the TFR | art. 23 c. 2 lett. d DPR 600/1973 | none |
+| 17% on the TFR revaluations | D.Lgs. 47/2000 art. 11 c. 4 | none |
 
 The net pay is therefore the gross less the employee INPS contributions and the
 worker share of the Cas.Sa.Colf contribution (and any other non-tax deduction,
 such as unpaid absences). Convivente level A, September 2026, 40 weekly hours
 and 173 contributable hours: gross €908.10, employee INPS 173 × €0.31 = €53.63,
 Cas.Sa.Colf 173 × €0.02 = €3.46, net €851.01.
+
+The worker settles the 17% on the revaluations with the tax return (art. 11 c.
+4). Level B super convivente with a fund of €1,000.00, employment ended on 31
+January 2026: the revaluation of €3.63 is paid whole, and its 17%, €0.62, is in
+the `tfr_revaluation` decision as `worker_substitute_tax`, for information. The
+17% on the revaluations of the earlier years and the separate tax are not
+computed.
 
 The engine takes this from the CCNL: `CCNLMeta.withholding_agent` is false for
 the `lavoro-domestico` tax sector. For such a run:

@@ -52,7 +52,7 @@ function makeCombobox(wrapId, selectId, placeholderKey) {
   }
   function choose(val) {
     sel.value = val;
-    input.value = labelOf(val);
+    input.value = input.title = labelOf(val);
     sel.dispatchEvent(new Event("change"));
   }
   function open() {
@@ -94,7 +94,7 @@ function makeCombobox(wrapId, selectId, placeholderKey) {
   const combo = {
     enable() { input.disabled = false; input.value = labelOf(sel.value); },
     // Set the value without a change event, keeping the visible text in sync.
-    set(val) { sel.value = options().some(o => o.value === val) ? val : ""; input.value = labelOf(sel.value); },
+    set(val) { sel.value = options().some(o => o.value === val) ? val : ""; input.value = input.title = labelOf(sel.value); },
     refresh() { input.placeholder = t(placeholderKey); if (!isOpen) input.value = labelOf(sel.value); },
   };
   _combos[selectId] = combo;
@@ -108,7 +108,7 @@ const EXAMPLES = [
   {
     key: "full_time",
     params: {
-      ccnl: "metalmeccanico-federmeccanica", level: "C1", contract: "permanent",
+      ccnl: "metalmeccanico-federmeccanica", level: "C1", contract: "permanent", category: "operaio",
       part_time_pct: 100, seniority_months: 0, headcount: 200,
       regione: "IT-25", comune: "F205",
     },
@@ -126,7 +126,7 @@ const EXAMPLES = [
     params: {
       ccnl: "metalmeccanico-federmeccanica", level: "C1", contract: "apprentice",
       apprentice_months: 12, track: "professionalizzante_36",
-      part_time_pct: 100, seniority_months: 18, headcount: 200,
+      part_time_pct: 100, seniority_months: 12, headcount: 200,
       regione: "IT-25", comune: "F205",
     },
   },
@@ -134,8 +134,7 @@ const EXAMPLES = [
     key: "domestic",
     params: {
       ccnl: "lavoro-domestico-non-convivente", level: "B", contract: "permanent",
-      part_time_pct: 63, seniority_months: 0, headcount: 1,
-      regione: "IT-25", comune: "F205",
+      part_time_pct: 62.5, seniority_months: 0, headcount: 1,
     },
   },
 ];
@@ -168,6 +167,7 @@ function nameExample(example) {
 // is what the calculation uses.
 function fillForm(p) {
   _combos["sel-ccnl"].set(p.ccnl);
+  refreshCcnl(p.ccnl);
   const levelSel = document.getElementById("sel-level");
   refreshLevels(levelSel, p.ccnl);
   levelSel.value = p.level;
@@ -183,11 +183,10 @@ function fillForm(p) {
   document.getElementById("inp-seniority").value =
     p.seniority_months === null || p.seniority_months === undefined ? "" : String(p.seniority_months);
   document.getElementById("inp-employees").value = String(p.headcount ?? 50);
-  document.getElementById("inp-fulltime").value = String(p.full_time_hours ?? 40);
+  if (p.full_time_hours) document.getElementById("inp-fulltime").value = String(p.full_time_hours);
   document.getElementById("chk-ivs").checked = Boolean(p.first_enrolled_after_1995);
   _combos["sel-regione"].set(p.regione || "");
   _combos["sel-comune"].set(p.comune || "");
-  refreshWorkProvince(p.ccnl);
   document.getElementById("sel-work-province").value = p.work_province || "";
   updateApprentice(p.track || "");
   document.getElementById("calc-btn").disabled = false;
@@ -206,6 +205,36 @@ function setPartTime(pct) {
   const v = Math.min(100, Math.max(1, Math.round((parseFloat(pct) || 100) * 10) / 10));
   document.getElementById("inp-parttime").value = String(v);
   document.getElementById("inp-parttime-pct").value = String(v);
+  refreshFullTime();
+}
+
+// What the CCNL chosen asks, as load_ccnl_form tells it.
+let _form = { household: false, full_time_hours: 40 };
+
+// The fields that hang on the CCNL.  A family has no size, no INPS category
+// and withholds no tax, so its form asks none of them, nor the residence.
+function refreshCcnl(ccnlId) {
+  if (ccnlId) _form = py("load_ccnl_form", ccnlId);
+  for (const id of ["div-category", "div-employees", "div-regione", "div-comune"]) show(id, !_form.household);
+  document.getElementById("inp-fulltime").value = String(_form.full_time_hours);
+  refreshFullTime();
+  refreshWorkProvince(ccnlId);
+  renderTier();
+}
+
+// The full time changes the pay of a part-timer, and of every domestic
+// worker, who is paid by the hour; otherwise it is that of the CCNL.
+function refreshFullTime() {
+  const pct = parseFloat(document.getElementById("inp-parttime-pct").value);
+  show("div-fulltime", _form.household || pct < 100);
+}
+
+// The readiness of the CCNL chosen, or what the symbols of the list mean.
+function renderTier() {
+  const chosen = _lists?.ccnls.find(c => c.id === selectedCcnl());
+  const present = new Set(_lists?.ccnls.map(c => c.readiness));
+  const tiers = chosen ? [chosen.readiness] : Object.keys(TIER_SYMBOL).filter(r => present.has(r));
+  document.getElementById("ccnl-tier").textContent = tiers.map(r => t(`form.tier.${r}`)).join(" · ");
 }
 
 // Level descriptions come from the CCNL data, often in English: the Italian
@@ -213,7 +242,11 @@ function setPartTime(pct) {
 function levelLabel(level) {
   const label = _lang === "it" ? t("form.level.option", { code: level.code })
     : `${level.code}: ${level.description}`;
-  return level.months ? `${label} ${t("form.level.partial", { months: level.months.join(", ") })}` : label;
+  return level.months ? `${label} ${t("form.level.partial", { months: monthNames(level.months) })}` : label;
+}
+
+function monthNames(months) {
+  return months.map(m => monthName(m).toLowerCase()).join(", ");
 }
 
 // An empty choice that follows the language of the page.
@@ -259,6 +292,10 @@ function refreshCategory(levelCode) {
   if (fixed) sel.value = fixed;
   else if (sel.disabled) sel.value = "";
   sel.disabled = Boolean(fixed);
+  // "From the level" is true only until a level that fixes none is chosen.
+  const key = levelCode && !fixed ? "form.category.not_stated" : "form.category.from_level";
+  sel.options[0].dataset.i18n = key;
+  sel.options[0].textContent = t(key);
 }
 
 // Sub-sectors a level is reserved to, by level code, for the chosen CCNL.
@@ -302,16 +339,16 @@ function readForm() {
     ccnl: selectedCcnl(),
     level: document.getElementById("sel-level").value,
     contract: document.getElementById("sel-contract").value,
-    category: document.getElementById("sel-category").value,
+    category: _form.household ? "" : document.getElementById("sel-category").value,
     part_time_pct: parseFloat(document.getElementById("inp-parttime-pct").value),
     apprentice_months: parseInt(document.getElementById("inp-apprentice-months").value, 10) || 0,
     track: document.getElementById("sel-apprentice-track").value,
     seniority_months: seniority === "" ? null : parseInt(seniority, 10),
-    headcount: parseInt(document.getElementById("inp-employees").value, 10),
-    full_time_hours: parseInt(document.getElementById("inp-fulltime").value, 10) || 40,
+    headcount: _form.household ? 1 : parseInt(document.getElementById("inp-employees").value, 10),
+    full_time_hours: parseInt(document.getElementById("inp-fulltime").value, 10) || _form.full_time_hours,
     first_enrolled_after_1995: document.getElementById("chk-ivs").checked,
-    regione: document.getElementById("sel-regione").value,
-    comune: document.getElementById("sel-comune").value,
+    regione: _form.household ? "" : document.getElementById("sel-regione").value,
+    comune: _form.household ? "" : document.getElementById("sel-comune").value,
     work_province: document.getElementById("sel-work-province").value,
     subsector: document.getElementById("subsector-field").hidden
       ? ""
@@ -349,6 +386,20 @@ function doCompute(params) {
   }
 }
 
+// What to tell the visitor of a refused scenario, or "".  The messages of
+// the engine are in English: those a visitor meets by using the form have
+// words of their own.
+function failureText(r, params) {
+  if (r.error_code) return t(`error.${r.error_code}`, { contract: params.contract });
+  if (!r.error) return "";
+  if (r.level_months_out_of_force) {
+    return t("error.level_months", { level: params.level, months: monthNames(r.level_months_out_of_force) });
+  }
+  if (!params.track && !document.getElementById("div-apprentice-track").hidden
+      && !document.getElementById("div-apprentice").hidden) return t("form.error.track");
+  return t("results.error", { msg: r.error });
+}
+
 function compute(example) {
   document.getElementById("error-box").hidden = true;
   const params = readForm();
@@ -359,8 +410,8 @@ function compute(example) {
   if (invalid) return;
 
   const r = doCompute(params);
-  if (r.error_code) { showError(t(`error.${r.error_code}`, { contract: params.contract })); return; }
-  if (r.error) { showError(t("results.error", { msg: r.error })); return; }
+  const failure = failureText(r, params);
+  if (failure) { showError(failure); return; }
   _lastResult = r;
   _lastParams = params;
   _lastExample = example || null;
@@ -392,13 +443,21 @@ function renderResult(r, example) {
   why.hidden = !example;
   renderScenario(r);
 
-  document.getElementById("kpi-gross").textContent = fmt(r.monthly_gross);
+  const partial = r.months_not_computed;
+  document.getElementById("partial-banner").textContent =
+    t("results.partial", { months: monthNames(partial), runs: r.runs });
+  show("partial-banner", partial.length > 0);
+
+  // The three figures are of the whole year, so that each can be taken off
+  // the other; the average divides by the same payments.
+  document.getElementById("kpi-gross").textContent = fmt(r.annual_gross, 0);
   document.getElementById("kpi-gross-sub").textContent =
-    t("kpi.gross_sub", { annual: fmt(r.annual_gross, 0), runs: r.runs });
-  document.getElementById("kpi-net").textContent = fmt(r.net_average);
+    t("kpi.gross_sub", { average: fmt(r.annual_gross / r.runs), runs: r.runs });
+  document.getElementById("kpi-net").textContent = fmt(r.annual_net, 0);
   document.getElementById("kpi-net-sub").textContent =
-    t("kpi.net_sub", { annual: fmt(r.annual_net, 0), runs: r.runs });
+    t("kpi.net_sub", { average: fmt(r.net_average), runs: r.runs });
   document.getElementById("kpi-cost").textContent = fmt(r.annual_employer_cost, 0);
+  document.getElementById("kpi-cost-sub").textContent = t(leavesOutInail(r) ? "kpi.cost_sub_inail" : "kpi.cost_sub");
   document.getElementById("kpi-explain").textContent = t(
     r.withholding_agent ? "kpi.explain" : "kpi.explain_domestic",
     { year: r.year, runs: r.runs },
@@ -409,18 +468,24 @@ function renderResult(r, example) {
   renderTrace(r);
   renderSources(r);
   renderBreakdown(r);
+  document.getElementById("engine-versions").textContent =
+    t("results.engine", { engine: r.engine_version, bundle: r.bundle_version });
   document.getElementById("snippet-code").textContent =
     py("scenario_snippet", JSON.stringify(_lastParams)).code;
 }
 
+function leavesOutInail(r) {
+  return r.blockers.some(b => b.feature === "inail");
+}
+
 function renderScenario(r) {
-  const pt = r.part_time_pct < 100 ? t("results.part_time", { pct: r.part_time_pct, hours: r.weekly_hours }) : "";
+  const pt = r.part_time_pct < 100
+    ? t("results.part_time", { pct: fmtNumber(r.part_time_pct), hours: fmtNumber(r.weekly_hours) }) : "";
   const items = [
     r.ccnl_name,
     t("form.level.option", { code: r.level_code }),
     t(`contract.${r.contract}`) + pt,
     t("results.year", { year: r.year }),
-    t("results.engine", { engine: r.engine_version, bundle: r.bundle_version }),
   ];
   document.getElementById("scenario-strip").innerHTML =
     items.map(v => `<span class="s-chip"><span class="val">${esc(v)}</span></span>`).join("");
@@ -430,11 +495,40 @@ function totalNames(totals) {
   return totals.map(k => t(`trust.total.${k}`)).join(", ");
 }
 
+// The words of what the engine does not know: the first test that holds for
+// a blocker names it, null hides one the breakdown already explains.
+const GAPS = [
+  [b => b.detail === "deferred_to_installments" || b.code === "run_not_computed", null],
+  [b => b.feature === "inail", "inail"],
+  [b => b.feature === "family_deductions", "family"],
+  [b => b.code === "requirement_unresolved" && b.feature?.startsWith("addizionale"), "residence"],
+  [b => b.feature?.startsWith("addizionale"), "municipal_rates"],
+  [b => ["tfr_treasury_fund", "tfr_fund", "pension_fund"].includes(b.detail), "funds"],
+  [b => ["opening_state", "other_employers", "current_year", "employment_income"].includes(b.detail), "income"],
+  [b => b.detail === "category", "category"],
+  [b => ["seniority", "apprenticeship_months"].includes(b.detail), "seniority"],
+  [b => b.detail === "roles", "role"],
+  [b => ["work_province", "provincial_pay_element"].includes(b.detail), "place"],
+  // Limits of the engine, not facts of the visitor.
+  [b => ["open_limitation", "missing_rule", "calculation_issue", "rule_source_weak"].includes(b.code), "rules"],
+];
+
+function gapsOf(blockers) {
+  const named = blockers.map(b => {
+    const rule = GAPS.find(([holds]) => holds(b));
+    return rule ? rule[1] : "other";
+  });
+  const order = [...new Set(GAPS.map(([, gap]) => gap)), "other"];
+  return order.filter(gap => gap && named.includes(gap));
+}
+
 function renderTrust(r) {
   document.getElementById("trust").classList.toggle("trust-payable", r.payability === "payable");
   document.getElementById("trust-payability").textContent = t(
     r.payability === "payable" ? "trust.payable" : "trust.not_payable",
   );
+  document.getElementById("trust-gaps").innerHTML =
+    gapsOf(r.blockers).map(gap => `<li>${esc(t(`trust.gap.${gap}`))}</li>`).join("");
   show("trust-blockers", r.blockers.length > 0);
   document.getElementById("trust-blocker-list").innerHTML = r.blockers.map(b =>
     `<li><code>${esc(b.code)}</code>: ${esc(b.detail)}</li>`,
@@ -464,7 +558,7 @@ async function loadChecks() {
 
 function renderMonths(r) {
   document.getElementById("months-body").innerHTML = r.months.map(m =>
-    `<tr><td>${esc(t(`months.kind.${m.kind}`, { month: m.month }))}</td>` +
+    `<tr><td>${esc(t(`months.kind.${m.kind}`, { month: monthName(m.month) }))}</td>` +
     `<td>${fmt(m.gross)}</td><td>${fmt(m.net)}</td><td>${fmt(m.employer_cost)}</td></tr>`,
   ).join("");
 }
@@ -473,20 +567,16 @@ function renderTrace(r) {
   document.getElementById("trace-note").textContent = t("trace.note", { year: r.year });
   const body = document.getElementById("trace-body");
   body.innerHTML = "";
-  let running = 0;
   for (const step of r.trace) {
     const isGross = step.category === "gross";
-    if (!isGross) running += step.amount;
     const div = document.createElement("div");
     div.className = "trace-step" + (isGross ? " is-gross" : "");
-    const detail = step.code ? `<div class="trace-detail">${esc(step.code)}</div>` : "";
+    const detail = step.code ? `<div class="trace-detail">${esc(step.code.replaceAll("_", " "))}</div>` : "";
     div.innerHTML = `
-      <span class="trace-cat cat-${esc(step.category)}">${esc(t(`trace.cat.${step.category}`))}</span>
       <div class="trace-info">
         <div class="trace-label">${esc(t(`trace.label.${step.category}`))}</div>${detail}
       </div>
-      <div class="trace-amount">${fmt(step.amount)}${
-        isGross ? "" : `<div class="trace-running">= ${fmt(running)}</div>`}</div>`;
+      <div class="trace-amount">${fmt(step.amount)}</div>`;
     body.appendChild(div);
   }
 }
@@ -501,7 +591,9 @@ function renderSources(r) {
     const title = s.url
       ? `<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.title)}</a>`
       : `${esc(s.title)} <span class="no-cite">(${esc(t("sources.unavailable"))})</span>`;
-    const meta = [t(`sources.kind.${s.kind}`), s.date].filter(Boolean).map(esc).join(" · ");
+    // "Other" says nothing of a document.
+    const kind = s.kind === "altro" ? "" : t(`sources.kind.${s.kind}`);
+    const meta = [kind, s.date && fmtDate(s.date)].filter(Boolean).map(esc).join(" · ");
     return `<div class="source-item"><div class="source-title">${title}</div>` +
       `<div class="source-meta">${meta}</div></div>`;
   }).join("");
@@ -541,11 +633,22 @@ function renderBreakdown(r) {
   if (a.pension_fund_employer) rows.push(row(t("breakdown.pension_employer"), a.pension_fund_employer));
   rows.push(row(t("breakdown.tfr"), a.tfr_accrual));
   rows.push(row(t("breakdown.cost"), r.annual_employer_cost, "total-row"));
+  const { regional, municipal } = r.surtax_due;
+  const years = { year: r.year, next: r.year + 1, previous: r.year - 1 };
+  if (regional !== null || municipal !== null) {
+    rows.push(row(t("breakdown.head.next_year", years), null, "section-head"));
+    if (regional !== null) rows.push(row(t("breakdown.regional_due"), regional));
+    if (municipal !== null) rows.push(row(t("breakdown.municipal_due"), municipal));
+  }
   document.getElementById("breakdown-body").innerHTML = rows.join("");
 
   const notes = [];
   if (!r.withholding_agent) notes.push(t("breakdown.note.domestic"));
-  else if (!a.surtax) notes.push(t("breakdown.note.surtax"));
+  else {
+    notes.push(t("breakdown.note.surtax", years));
+    if (regional === null || municipal === null) notes.push(t("breakdown.note.residence"));
+  }
+  if (leavesOutInail(r)) notes.push(t("breakdown.note.inail"));
   document.getElementById("breakdown-note").textContent = notes.join(" ");
 }
 
@@ -635,7 +738,8 @@ function wireForm() {
   document.getElementById("inp-parttime-pct").addEventListener("change", e => setPartTime(e.target.value));
   document.getElementById("sel-ccnl").addEventListener("change", () => {
     refreshLevels(document.getElementById("sel-level"), selectedCcnl());
-    refreshWorkProvince(selectedCcnl());
+    refreshCcnl(selectedCcnl());
+    document.getElementById("calc-btn").disabled = !document.getElementById("sel-level").value;
     updateApprentice("");
   });
   document.getElementById("sel-comune").addEventListener("change", syncRegionToComune);
@@ -672,6 +776,7 @@ function redrawSimulator() {
   for (const combo of Object.values(_combos)) combo.refresh();
   renderExamples();
   relabelLevels();
+  renderTier();
   if (_pyodide) refreshWorkProvince(selectedCcnl());
   if (_lastResult) renderResult(_lastResult, _lastExample);
 }
@@ -684,6 +789,7 @@ async function readySimulator() {
   populate("sel-comune", comuni, c => `${c.name} (${c.code})`);
   _provinces = _lists.provinces;
   wireForm();
+  refreshCcnl("");
   await loadChecks();
   const example = linkedExample();
   if (!example) return;

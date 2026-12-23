@@ -301,11 +301,11 @@ The run records a `tfr_revaluation` decision:
 
 | Reason | When | Amount |
 |---|---|---|
-| `revalued` | Fund of the year before stated, December index bundled (at a termination, the index of the last month counted) | Revaluation; `substitute_tax` and `net_revaluation` in the inputs |
+| `revalued` | Fund of the year before stated, December index bundled (at a termination, the index of the last month counted) | Revaluation; `substitute_tax` and `net_revaluation` in the inputs, `worker_substitute_tax` for a household |
 | `no_opening_fund` | A zero fund, or `tfr_fund=None` on an employment that starts in the year | `0` |
 | `required_fact_missing` | `tfr_fund=None` on an employment that started before the year or is not tracked | `None`, `missing_fact` `tfr_fund` |
 | `fund_of_another_year` | `tfr_fund.year` is not the year before the run | `None`, `missing_fact` `tfr_fund` |
-| `price_index_not_published` | The bundle has no December index of the year, or at a termination no index of the last month counted | `None` |
+| `price_index_not_published` | The bundle has no December index of the year, or at a termination no index of the last month counted, or none of the month of an advance | `None` |
 | `termination_not_computed` | A termination run of an employment without its last day | `None` |
 | `negative_rate` | The index fell enough to make the rate negative: no source says how it applies | `None` |
 
@@ -428,6 +428,17 @@ and stays final.
 
 Each gap leaves its decision `incomplete` and the run not payable.
 
+An employer that is not a withholding agent (a household) withholds no
+separate tax: the second decision is `not_withholding_agent` with a nil
+amount and asks for no fact of the tax. It charges no 17% to the
+revaluations either. Art. 11 c. 4 D.Lgs. 47/2000: "Se il trattamento di fine
+rapporto è corrisposto da soggetti diversi da quelli indicati nei predetti
+articoli, l'imposta sostitutiva di cui al comma 3 è complessivamente
+liquidata dal soggetto percettore nella dichiarazione dei redditi del periodo
+d'imposta in cui viene corrisposto". The `tfr_revaluation` decision gives the
+17% of its revaluation as `worker_substitute_tax`, as information. The worker
+also owes that of the earlier years, which the run does not compute.
+
 The tax of a fixed term of no more than two years of effective duration
 is lowered by 61.97 EUR a year, by the month (lire 120,000, art. 19 c. 1-ter
 TUIR), in proportion to the hours of a part time, down to zero at most; the
@@ -462,3 +473,33 @@ payout it did not compute into quotas and revaluations. Every value the
 caller gives is a `caller_override` decision.
 
 See [employer funds and contribution options](pay-components-funds.md) for the remaining tasks.
+### Advance during the employment
+
+A `TfrAdvanceEvent(event_date, amount)` pays an advance on the TFR with the
+run. It is paid whole, outside the INPS and TFR bases, and "viene detratta, a
+tutti gli effetti, dal trattamento di fine rapporto" (art. 2120 c. 9 c.c.):
+`PeriodState.accrual.tfr_quotas` keeps it with its year
+and its day (`TfrQuotaYtd.advances`), and the settlement of that year takes it
+off. From the next year on the caller states the fund net of it
+(`TfrFundBalance.amount`), so it is not taken twice.
+
+The TFR accrued is the fund of the year before, plus the quotas of the year,
+the run's own included, less the advances of the year; the revaluation of the
+year is left out.
+
+The fund held the sum until its payment, so an advance is revalued up to its
+payment, at the rate of an employment ended that day (a fraction of
+15 days or more counts as a month), and not after. The `tfr_revaluation`
+decision gives `advances_of_year`, `fund_left` and `revaluation_of_advances`.
+Two advances stop each at its own month. An advance beyond the fund takes the
+quotas of the year, which are not revalued.
+
+| Case | Result |
+|---|---|
+| Within the clause of the CCNL (`work_rules.tfr_advance`) | paid, `tfr_advance_paid` |
+| Above the share of the CCNL, or a second one in the year | paid, with a `tfr_advance_above_share` or `tfr_advance_second_of_year` notice that does not block: the clause bounds what the worker may demand |
+| Above the TFR accrued, or after the December run that revalued the fund | `InvalidInputError` |
+| Unknown fund, quotas or employment period | paid as stated, not checked, with a blocker |
+| Advances paid unchecked above the TFR of the whole employment | the settlement is not computed (`advances_above_tfr`) |
+| An employer that withholds tax | `OutOfScopeError`: the separate taxation of an advance (artt. 17 and 19 c. 4 TUIR) is not modelled |
+

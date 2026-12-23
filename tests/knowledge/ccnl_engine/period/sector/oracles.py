@@ -493,12 +493,23 @@ def _industria_june() -> tuple[Pay, ...]:
     return (*pays, Pay(_run(6), june, june))
 
 
-#: Sez. Quarta, Titolo III, Art. 9 (CCNL 5 February 2021, pp. 164-165): a
-#: festività on a Sunday and 4 November on the first Sunday of November pay
-#: "una quota giornaliera della retribuzione di fatto, pari a 1/26 della
-#: retribuzione mensile fissa": two in November 2026.
+def _metal_holidays(pays: tuple[Pay, ...]) -> tuple[Pay, ...]:
+    """Return the year ``pays`` with the Sunday holidays of the industria.
+
+    Sez. Quarta, Titolo III, Art. 9 (CCNL 5 February 2021, pp. 164-165; CCNL
+    22 November 2025, pp. 123-124, whose list has 4 October): a festività on a
+    Sunday and 4 November on the first Sunday of November pay "una quota
+    giornaliera della retribuzione di fatto, pari a 1/26 della retribuzione
+    mensile fissa": one in October 2026 and two in November.
+
+    Returns:
+        A copy of ``pays``.
+    """
+    return with_sunday_holidays(with_sunday_holidays(pays, 10, 1, 26), 11, 2, 26)
+
+
 INDUSTRIA_YEAR = sector_year(
-    with_sunday_holidays(_industria_year(), 11, 2, 26),
+    _metal_holidays(_industria_year()),
     _INDUSTRIA,
     _FULL_YEAR,
     terminated=False,
@@ -537,7 +548,7 @@ def _part_time_june() -> tuple[Pay, ...]:
 
 
 PART_TIME_YEAR = sector_year(
-    with_sunday_holidays(_part_time(_industria_year_without_overtime()), 11, 2, 26),
+    _metal_holidays(_part_time(_industria_year_without_overtime())),
     _INDUSTRIA,
     _FULL_YEAR,
     terminated=False,
@@ -611,7 +622,7 @@ def _apprentice_june() -> tuple[Pay, ...]:
 
 
 APPRENTICE_YEAR = sector_year(
-    with_sunday_holidays(_apprentice(_industria_year_without_overtime()), 11, 2, 26),
+    _metal_holidays(_apprentice(_industria_year_without_overtime())),
     _APPRENTICE,
     _FULL_YEAR,
     terminated=False,
@@ -640,7 +651,7 @@ def _fixed_term_year() -> tuple[Pay, ...]:
 
 
 FIXED_TERM_YEAR = sector_year(
-    with_sunday_holidays(_fixed_term_year(), 11, 2, 26),
+    _metal_holidays(_fixed_term_year()),
     _FIXED_TERM,
     _FULL_YEAR,
     terminated=True,
@@ -674,7 +685,7 @@ def _sickness_year() -> tuple[Pay, ...]:
 
 
 SICKNESS_YEAR = sector_year(
-    with_sunday_holidays(_sickness_year(), 11, 2, 26),
+    _metal_holidays(_sickness_year()),
     _INDUSTRIA,
     _FULL_YEAR,
     terminated=False,
@@ -707,6 +718,8 @@ def _mid_month() -> tuple[Pay, ...]:
     #: to September, 52 hours.
     leave = _metal_leave(_C3_FROM_JUNE, Decimal(20) * 8 / 12, Decimal(52))
     october = _cents(_C3_FROM_JUNE * 17 / 26) + _cents(_C3_FROM_JUNE * 8 / 12) + leave
+    #: 4 October, a festività on a Sunday (Art. 9): 1/26 on top.
+    october += _cents(_C3_FROM_JUNE / 26)
     return (*months, Pay(_run(10), october, october))
 
 

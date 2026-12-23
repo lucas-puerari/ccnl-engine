@@ -131,6 +131,7 @@ from ccnl_engine.seniority.inputs import (
     SeniorityPromotion,
     SenioritySource,
 )
+from ccnl_engine.severance.advance.inputs import TfrAdvanceEvent
 from ccnl_engine.severance.provision.models import TfrFundBalance
 from ccnl_engine.sickness.models import SeriousIllnessKind, SicknessEpisode
 from ccnl_engine.tax_credit.art15.inputs import Art15Expense, Art15Kind
@@ -261,6 +262,7 @@ _EVENTS: dict[type, WorkEvent] = {
         IntermittentAvailabilityEvent(_DAY, Decimal("0.5")),
         # Dated on the end of the employment, as every settlement is.
         TerminationTFREvent(date(2030, 12, 31), _AMOUNT, Decimal("0.23")),
+        TfrAdvanceEvent(_DAY, _AMOUNT),
         TravelAllowanceEvent(
             _DAY, 2, True, "one", daily_amount=Decimal("46.48"), tfr_base="whole"
         ),

@@ -61,6 +61,8 @@ class NoticeTerms:
         deferral: The sickness, work injuries and ferie a dismissal notice
             may not start in, by a CCNL that says so (:mod:`.deferral.rules`).
         ground: The ground of a dismissal, ``None`` when not stated.
+        disciplinary: Whether a dismissal is disciplinary, ``None`` when not
+            stated.
         roles: Roles of the worker, ``None`` when not stated.
         training_hours: Hours of the training a longer resignation notice
             follows (:mod:`.training`), ``None`` when not stated.
@@ -110,6 +112,7 @@ class NoticeTerms:
     absences: tuple[tuple[date, date], ...] = ()
     deferral: tuple[tuple[date, date], ...] = ()
     ground: DismissalGround | None = None
+    disciplinary: bool | None = None
     roles: frozenset[str] | None = None
     training_hours: Decimal | None = None
     weekly_hours: Decimal | None = None
@@ -215,6 +218,7 @@ def _period_terms(period: EmploymentPeriod | None) -> dict[str, Any]:
         "probation_until": period.probation_until,
         "hired_on": period.started_on,
         "ground": period.dismissal_ground,
+        "disciplinary": period.disciplinary_dismissal,
         "training_hours": period.training_hours,
         "protected_parent": period.naspi_case is NaspiCase.PROTECTED_MATERNITY,
     }
@@ -227,6 +231,7 @@ _PERIOD_TERMS = (
     "probation_until",
     "hired_on",
     "ground",
+    "disciplinary",
     "training_hours",
     "protected_parent",
 )

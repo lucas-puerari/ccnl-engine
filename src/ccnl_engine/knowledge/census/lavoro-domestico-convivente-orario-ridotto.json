@@ -969,11 +969,15 @@
         "section": "Art. 41 c. 2"
       },
       "discriminant": "advance",
-      "rule": "missing: src/ccnl_engine/knowledge/agreement/lavoro-domestico-convivente-orario-ridotto.json",
-      "calculation": "termination_tfr (not computed)",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Art. 41 c. 2: on request, once a year, at most 70% of the TFR accrued. An advance paid in the year must reduce the year-end fund and the settlement, and the run holds only the advances the caller states at the year end (TfrFundBalance.advances): add an event with its amount, carry the advances paid in the state, take them off the settlement and check the 70%"
+      "rule": "src/ccnl_engine/knowledge/agreement/lavoro-domestico-convivente-orario-ridotto.json#work_rules.tfr_advance",
+      "calculation": "termination_tfr",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/termination/test_domestic_tfr_advance_text.py::test_the_worker_may_ask_for_seventy_per_cent[lavoro-domestico-convivente-orario-ridotto-748.59]",
+        "tests/knowledge/ccnl_engine/termination/test_domestic_tfr_advance_text.py::test_a_second_advance_of_the_year_has_a_notice[lavoro-domestico-convivente-orario-ridotto]",
+        "tests/knowledge/ccnl_engine/termination/test_domestic_tfr_advance_text.py::test_the_end_of_the_same_year_pays_the_rest[lavoro-domestico-convivente-orario-ridotto]"
+      ],
+      "remediation": "Recheck the linked tests against art. 41 c. 2 when the text changes"
     },
     {
       "id": "termination_tfr_annual",
@@ -988,7 +992,8 @@
       "calculation": "termination_tfr",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/termination/test_domestic_termination_text.py::test_the_tfr_of_a_month_and_of_the_tredicesima[lavoro-domestico-convivente-orario-ridotto-69.42]"
+        "tests/knowledge/ccnl_engine/termination/test_domestic_termination_text.py::test_the_tfr_of_a_month_and_of_the_tredicesima[lavoro-domestico-convivente-orario-ridotto-69.42]",
+        "tests/knowledge/ccnl_engine/termination/test_domestic_tfr_tax_text.py::test_the_household_pays_the_tfr_whole[lavoro-domestico-convivente-orario-ridotto-80.99]"
       ],
       "remediation": "Recheck the linked tests against art. 41 c. 1 when the text changes"
     },

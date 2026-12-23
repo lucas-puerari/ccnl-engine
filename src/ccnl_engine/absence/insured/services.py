@@ -10,6 +10,7 @@ from ccnl_engine.absence.insured.rules import MonthPay
 from ccnl_engine.compensation.hourly.absence.rules import absence_terms
 from ccnl_engine.employment.full_time.rules import part_time_ratio
 from ccnl_engine.employment.inputs import Apprentice, Permanent
+from ccnl_engine.sickness.seasonal.rules import paid_by_inps, payer_notice
 from ccnl_engine.sickness.services import sickness_terms
 
 if TYPE_CHECKING:
@@ -25,6 +26,7 @@ if TYPE_CHECKING:
     from ccnl_engine.agreement.validity.rules import TimeSeries
     from ccnl_engine.compensation.element.types import MonthlyPayChain
     from ccnl_engine.compensation.hourly.absence.rules import AbsenceTerms
+    from ccnl_engine.decision.models import CalculationIssue
     from ccnl_engine.employer.inputs import EmployerProfile
     from ccnl_engine.employment.category.models import WorkerCategory
     from ccnl_engine.period.context.services import RunContext
@@ -73,6 +75,8 @@ class InsuredTerms:
             paid by the hour earn; ``None`` when none applies.
         hourly_chain: Full-time pay chain of a month, before the hours.
         contract_hours: Contracted weekly hours the worker states.
+        seasonal_direct: Whether INPS pays a seasonal worker directly, the
+            top-up of the CCNL staying with the employer; ``None`` unknown.
     """
 
     employed: tuple[date, date] | None
@@ -98,6 +102,33 @@ class InsuredTerms:
     seniority: SeniorityFact | None = None
     hourly_chain: MonthlyPayChain | None = None
     contract_hours: Decimal | None = None
+    seasonal_direct: bool | None = False
+
+    @property
+    def inps_advanced(self) -> bool:
+        """Whether the employer advances the INPS indemnities of the leaves."""
+        return not (self.inps_direct or self.seasonal_direct is True)
+
+    def advance(self, indemnity: Decimal) -> Decimal:
+        """Return the part of ``indemnity`` the employer advances.
+
+        D.Lgs. 151/2001 artt. 22 c. 2, 29 and 34 c. 4 pay the indemnities of
+        the maternity, paternity and parental leave as D.L. 663/1979 art. 1
+        says; D.Lgs. 80/2015 art. 24 c. 4 that of gender violence as maternity.
+
+        Returns:
+            All of it, or zero when INPS pays the worker directly.
+        """
+        return indemnity if self.inps_advanced else Decimal(0)
+
+    def payer(self, capability: str) -> tuple[CalculationIssue, ...]:
+        """Return the notice of a seasonal contract whose payer is not known.
+
+        Returns:
+            The notice of :func:`.payer_notice` for ``capability``.
+        """
+        advanced = None if self.rules is None else self.rules.seasonal_advanced
+        return payer_notice(self.seasonal_direct, advanced, capability)
 
     @property
     def inps_direct(self) -> bool:
@@ -162,6 +193,10 @@ def insured_terms(ctx: RunContext) -> InsuredTerms:
         hourly_divisor=ccnl.parameters.hourly_divisor.value_at(competence),
         weekly_hours=_DEFAULT_WEEKLY_HOURS if stated is None else stated.value,
         permanent=isinstance(ctx.request.contract_type, Permanent),
+        seasonal_direct=paid_by_inps(
+            ctx.request.contract_type,
+            None if rules is None else rules.seasonal_advanced,
+        ),
         apprentice=isinstance(ctx.request.contract_type, Apprentice),
         hourly_clause=None if work is None else work.parental_hourly,
         part_time=part_time_ratio(ctx.request),
