@@ -54,7 +54,7 @@ def test_the_day_off_takes_its_board_out_of_the_tfr(
         event,
         period=EmploymentPeriod(date(2025, 1, 1)),
     )
-    amounts = {i.kind: i.amount for i in result.pay_items}
+    amounts: dict[str, Decimal] = {i.kind: i.amount for i in result.pay_items}
 
     assert amounts[kind] == Decimal(amount)
     assert amounts["tfr_accrual_item"] == Decimal(tfr)
