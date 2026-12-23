@@ -61,6 +61,7 @@ class WorkKind(StrEnum):
     CORSO_RECUPERO = "corso_recupero"
     INSEGNAMENTO_AGGIUNTIVO = "insegnamento_aggiuntivo"
     NON_INSEGNAMENTO_AGGIUNTIVO = "non_insegnamento_aggiuntivo"
+    ASSEMBLEA = "assemblea"
 
 
 class OvertimeBand(BaseModel):
@@ -87,8 +88,7 @@ class OvertimeBand(BaseModel):
     ``False`` (Federmeccanica art. 7: a column for each); ``None``, to all;
     ``after_night_shift`` to that following a night shift of so many hours;
     ``role``, to an ``Employment.roles`` code, replacing the general band;
-    ``occasional`` to occasional overtime (``OvertimeEvent.non_occasional``
-    false) when ``True``, to the other when ``False``, to all when ``None``.
+    ``occasional`` alike (``OvertimeEvent.non_occasional`` is its contrary).
     ``hour_paid`` false pays the premium alone (Commercio art. 149, quadri).
     ``premium_on_actual_pay``: the individual elements count in the premium of
     an ``hour_only`` CCNL too (Commercio art. 96 and FIMAA art. 8).

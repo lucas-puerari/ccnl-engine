@@ -41,6 +41,9 @@ class OvertimeKind(StrEnum):
             orario d'obbligo (scuola, Tabella E1.6), paid at their band.
         EXTRA_TEACHING: Additional teaching hours of a teacher.
         EXTRA_NON_TEACHING: Additional non-teaching hours of a teacher.
+        UNION_MEETING: Paid hours of a union meeting outside the working hours
+            (Autoscuole art. 39 c. 1): no work, so no overtime to count; the
+            caller states those the clause owes.
     """
 
     WEEKDAY = "weekday"
@@ -61,6 +64,7 @@ class OvertimeKind(StrEnum):
     RECOVERY_COURSE = "corso_recupero"
     EXTRA_TEACHING = "insegnamento_aggiuntivo"
     EXTRA_NON_TEACHING = "non_insegnamento_aggiuntivo"
+    UNION_MEETING = "assemblea"
 
 
 #: Hours already in the pay, which take the premium of their band only.
