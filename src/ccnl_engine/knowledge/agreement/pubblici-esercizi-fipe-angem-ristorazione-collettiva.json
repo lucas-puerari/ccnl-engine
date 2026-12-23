@@ -632,6 +632,41 @@
           "review_id": "2026-12-13-gpt-pubblici-esercizi-fipe-angem-ristorazione-collettiva-fourteenth-july"
         }
       }
+    },
+    "employer_options": {
+      "seasonal_business": {
+        "choices": [
+          "ordinary",
+          "seasonal"
+        ],
+        "default": "ordinary",
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "fipe-ccnl-2018-02-08",
+              "title": "CCNL per i dipendenti da aziende dei settori Pubblici Esercizi, Ristorazione Collettiva e Commerciale e Turismo, 8 febbraio 2018 (scansione firmata)",
+              "kind": "associazione",
+              "url": "https://www.confcommerciomilano.it/export/sites/unione/doc/contratti_lavoro/contrattazione_collettiva/ccnl_ristorazione_2018.pdf",
+              "published_on": "2018-02-08",
+              "sha256": "32a2831b6ff1965adf82da1714f46ac6dc46102971012d6f646368837f72cf85"
+            },
+            "page": "85",
+            "section": "Titolo IV, Capo IV, Art. 89 c. 1 - Stagionalità",
+            "quote": "(1) Si considerano aziende di stagione quelle che osservano, nel corso dell'anno, uno o più periodi di chiusura al pubblico, nel rispetto delle vigenti disposizioni in materia."
+          },
+          "transformation": "A business with one or more periods of closing to the public in the year is a seasonal business ('seasonal'): the half pay left of art. 96 c. 1 is owed only by it. The ordinary business is the default, with a notice when the option is not stated. The option does not change the notice of art. 208, and the supplement of art. 95 is of 'il personale dei Pubblici Esercizi' alone.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-23T08:54:59Z",
+            "effective_from": "2018-02-08",
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-23T08:54:59Z",
+            "review_id": "2026-12-23-ai-pubblici-esercizi-fipe-angem-ristorazione-collettiva-absences-fines-notice"
+          }
+        }
+      }
     }
   },
   "levels": [
@@ -2787,7 +2822,7 @@
     "effective_until": null,
     "source": "https://www.fipe.it/wp-content/uploads/2025/02/Tabelle-retributive-2024.pdf",
     "verification_status": "unverified",
-    "source_hash": "a8a84a5a2868a8024fc1133af46da0b35c265ffc11537aa95a6c28da6d9b0e92",
+    "source_hash": "233460331e09d133a90558e80470d20c21ea28f4adf373b2c8e6cf90c4392e99",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -2964,6 +2999,144 @@
             },
             "note": "Art. 126 sets the overtime rate by time of day only (night: from midnight to 6, c. 2), so it covers overtime on a holiday: 30% by day, 60% by night. Whether the 20% of art. 132 (work on a festività, p. 103) is added is not stated: the overtime rate absorbs it (maintainer decision of 2026-12-05, note HOLIDAY OVERTIME)."
           }
+        },
+        {
+          "code": "OT_SUPPLEMENTARE_PT",
+          "description": "Lavoro supplementare a tempo parziale: 30% forfettario per tredicesima, quattordicesima, ferie e TFR (art. 79 c. 5)",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2024-06-01",
+                "value": "0.30",
+                "provenance": null,
+                "valid_until": null
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "supplementare"
+          ],
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "fipe-ccnl-2018-02-08",
+                "title": "CCNL per i dipendenti da aziende dei settori Pubblici Esercizi, Ristorazione Collettiva e Commerciale e Turismo, 8 febbraio 2018 (scansione firmata)",
+                "kind": "associazione",
+                "url": "https://www.confcommerciomilano.it/export/sites/unione/doc/contratti_lavoro/contrattazione_collettiva/ccnl_ristorazione_2018.pdf",
+                "published_on": "2018-02-08",
+                "sha256": "32a2831b6ff1965adf82da1714f46ac6dc46102971012d6f646368837f72cf85"
+              },
+              "page": "80",
+              "section": "Articolo 79 - Caratteristiche del rapporto",
+              "quote": "il conguaglio relativo alla tredicesima mensilità, alla quattordicesima mensilità, alla retribuzione del periodo di ferie ed al trattamento di fine rapporto avverrà, in via forfetaria, applicando al compenso per il lavoro supplementare la maggiorazione percentuale del trenta per cento"
+            },
+            "extraction": {
+              "method": "ai",
+              "extraction_timestamp": "2026-12-23T07:25:48Z",
+              "verification_status": "verified",
+              "effective_from": "2024-06-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T07:25:48Z",
+              "review_id": "2026-12-23-ai-pubblici-esercizi-fipe-angem-ristorazione-collettiva-supplement-tfr",
+              "model": "claude-opus-5-6"
+            },
+            "transformation": "Part-time supplementary hours paid at the hourly pay plus the flat 30% of art. 79 c. 5; the renewal of 5 June 2024 adds c. 6 only. Out of the TFR base: the 30% already settles the 'conguaglio relativo [...] al trattamento di fine rapporto', so the hours in the base would pay it twice."
+          },
+          "tfr": "excluded"
+        },
+        {
+          "code": "OT_CLAUSOLA_FLESSIBILE",
+          "description": "Part-time hours moved under an elastic clause: 1.5% of the hourly quota (art. 82 c. 6)",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2024-06-01",
+                "value": "0.015",
+                "provenance": null,
+                "valid_until": null
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "elastica_collocazione"
+          ],
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "fipe-ccnl-2018-02-08",
+                "title": "CCNL per i dipendenti da aziende dei settori Pubblici Esercizi, Ristorazione Collettiva e Commerciale e Turismo, 8 febbraio 2018 (scansione firmata)",
+                "kind": "associazione",
+                "url": "https://www.confcommerciomilano.it/export/sites/unione/doc/contratti_lavoro/contrattazione_collettiva/ccnl_ristorazione_2018.pdf",
+                "published_on": "2018-02-08",
+                "sha256": "32a2831b6ff1965adf82da1714f46ac6dc46102971012d6f646368837f72cf85"
+              },
+              "page": "81",
+              "section": "Articolo 82 - Clausole elastiche",
+              "quote": "verranno retribuite, per le sole ore in cui la variazione stessa viene effettuata, in misura non inferiore alla sola maggiorazione dell'1,5% da calcolare sulla quota oraria della retribuzione"
+            },
+            "extraction": {
+              "method": "ai",
+              "extraction_timestamp": "2026-12-23T07:25:48Z",
+              "verification_status": "verified",
+              "effective_from": "2024-06-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T07:25:48Z",
+              "review_id": "2026-12-23-ai-pubblici-esercizi-fipe-angem-ristorazione-collettiva-supplement-tfr",
+              "model": "claude-opus-5-6"
+            },
+            "transformation": "Hours moved under the clause are already in the pay (OvertimeKind.ELASTIC_PLACEMENT, premium only): 1.5% of the hourly quota. Art. 83 c. 1 keeps the premium out of every other institute. Out of the TFR base by art. 83 c. 1 (p. 82): 'Le maggiorazioni previste dal precedente articolo non rientrano nella retribuzione ed escludono il computo del compenso per la prestazione di lavoro a seguito dell’applicazione di clausole elastiche su ogni altro istituto'."
+          },
+          "tfr": "excluded"
+        },
+        {
+          "code": "OT_CLAUSOLA_ELASTICA",
+          "description": "Part-time hours added under an elastic clause: the hour plus 30% and 1.5% (art. 82 c. 7)",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2024-06-01",
+                "value": "0.315",
+                "provenance": null,
+                "valid_until": null
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "elastica_aumento"
+          ],
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "fipe-ccnl-2018-02-08",
+                "title": "CCNL per i dipendenti da aziende dei settori Pubblici Esercizi, Ristorazione Collettiva e Commerciale e Turismo, 8 febbraio 2018 (scansione firmata)",
+                "kind": "associazione",
+                "url": "https://www.confcommerciomilano.it/export/sites/unione/doc/contratti_lavoro/contrattazione_collettiva/ccnl_ristorazione_2018.pdf",
+                "published_on": "2018-02-08",
+                "sha256": "32a2831b6ff1965adf82da1714f46ac6dc46102971012d6f646368837f72cf85"
+              },
+              "page": "81",
+              "section": "Articolo 82 - Clausole elastiche",
+              "quote": "variazione in aumento della durata della prestazione verranno retribuite, per le sole ore in cui la variazione stessa viene effettuata, in misura non inferiore alla sola maggiorazione del 30% + 1,5% da calcolare sulla quota oraria della retribuzione"
+            },
+            "extraction": {
+              "method": "ai",
+              "extraction_timestamp": "2026-12-23T07:25:48Z",
+              "verification_status": "verified",
+              "effective_from": "2024-06-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T07:25:48Z",
+              "review_id": "2026-12-23-ai-pubblici-esercizi-fipe-angem-ristorazione-collettiva-supplement-tfr",
+              "model": "claude-opus-5-6"
+            },
+            "transformation": "An added hour is not in the monthly pay, so it is paid with 30% + 1.5% = 31.5% on the hourly quota (OvertimeKind.ELASTIC_INCREASE); maintainer decision of 2026-12-06 (general criterion: worker-favourable reading) reads 'sola maggiorazione' as the premium over the paid hour, as for Multiservizi. Out of the TFR base by art. 83 c. 1 (p. 82): 'Le maggiorazioni previste dal precedente articolo non rientrano nella retribuzione ed escludono il computo del compenso per la prestazione di lavoro a seguito dell’applicazione di clausole elastiche su ogni altro istituto'."
+          },
+          "tfr": "excluded"
         }
       ],
       "week_divisors": [
@@ -3344,7 +3517,42 @@
             "transformation": "72 = 104 - 32: the text states the 104-hour total holding the 32 hours of ex festività. Art. 114 c.13 (PDF p. 95 of the 2018 text, read on the page image): 'ai fini della determinazione dei ratei di permessi di cui al comma 2, 3 e 8, le frazioni di mese saranno cumulate. La somma così ottenuta comporterà la corresponsione di un rateo mensile per ogni trenta giorni di calendario, nonché per la eventuale frazione residua pari o superiore a quindici giorni'; c.14: 'I permessi di cui sopra non maturano per i periodi di assenza del lavoratore senza diritto alla retribuzione' (an unpaid absence suspends the accrual). The month fractions of each bucket are cumulated on its own balance (MonthCredit.CUMULATED)."
           }
         }
-      ]
+      ],
+      "permit_deadline": {
+        "carry_until_month": 9,
+        "carry_fixed": true,
+        "buckets": [
+          "ex_festivita",
+          "rol"
+        ],
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "fipe-ccnl-2018-02-08",
+              "title": "CCNL per i dipendenti da aziende dei settori Pubblici Esercizi, Ristorazione Collettiva e Commerciale e Turismo, 8 febbraio 2018 (scansione firmata)",
+              "kind": "associazione",
+              "url": "https://www.confcommerciomilano.it/export/sites/unione/doc/contratti_lavoro/contrattazione_collettiva/ccnl_ristorazione_2018.pdf",
+              "published_on": "2018-02-08",
+              "sha256": "32a2831b6ff1965adf82da1714f46ac6dc46102971012d6f646368837f72cf85"
+            },
+            "page": "95",
+            "section": "Art. 114 c. 12 - Riduzione dell'orario",
+            "quote": "(12) I permessi saranno fruiti, di norma, entro il 30 giugno dell'anno seguente a quello di maturazione. I permessi non goduti entro settembre dell'anno successivo a quello di maturazione, saranno pagati con la retribuzione in atto al momento della predetta scadenza."
+          },
+          "transformation": "The permits of a year, those of the abolished holidays included (c. 3: 'tali riduzioni sono comprensive delle 32 ore'), are paid with the September pay of the next year for what is left, at the pay in force then. The clause leaves the employer no choice (carry_fixed); 30 June is the ordinary time to take them and pays nothing of itself.",
+          "note": "The renewal of 5 June 2024 (p. 15) replaces c. 14 alone. C. 15, the permits of the staff paid by the percentuale di servizio (art. 141), is not modelled.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-23T07:50:22Z",
+            "effective_from": "2018-02-08",
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-23T07:50:22Z",
+            "review_id": "2026-12-23-ai-pubblici-esercizi-fipe-angem-ristorazione-collettiva-absences-fines-notice"
+          }
+        }
+      }
     },
     "sickness_rules": {
       "carenza_integration_rate": "1",
@@ -3364,21 +3572,60 @@
           },
           "page": "134, 136",
           "section": "Articolo 190 - Prestazioni; Articolo 194 - Conservazione del posto",
-          "quote": "indennità di malattia da corrispondersi dall'INPS nella misura dell'80 per cento [...] per i primi tre giorni di malattia (periodo di carenza) qualora la durata della malattia superi i cinque giorni"
+          "quote": "Ai sensi dell'articolo 1 della legge 29 febbraio 1980 n. 33 l'indennità suddetta è anticipata dal datore di lavoro al lavoratore con contratto a tempo indeterminato ed è posta a conguaglio con i contributi dovuti all'INPS [...] indennità di malattia da corrispondersi dall'INPS nella misura dell'80 per cento [...] per i primi tre giorni di malattia (periodo di carenza) qualora la durata della malattia superi i cinque giorni"
         },
         "extraction": {
           "method": "manual",
-          "extraction_timestamp": "2026-09-08T00:00:00",
+          "extraction_timestamp": "2026-12-23T07:50:22Z",
           "verification_status": "verified",
           "effective_from": "2024-06-01",
-          "verified_by": "claude-opus-5-5",
-          "verified_at": "2026-10-11T19:46:50Z",
-          "review_id": "2026-10-11-ai"
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-23T07:50:22Z",
+          "review_id": "2026-12-23-ai-pubblici-esercizi-fipe-angem-ristorazione-collettiva-absences-fines-notice",
+          "model": "claude-opus-5-6"
         },
-        "transformation": "Art. 190 c. 3: INPS pays the indemnity at 80% (regime pubblici_esercizi of sickness/indemnity/rates.json) and the CCNL adds no top-up, so the target is 0.8; the employer pays the normal pay for the three days of carenza only when the sickness lasts more than five days (carenza_min_days 5). Art. 194: 180 days a year, from 1 January to 31 December, the absences of several illnesses of the year summed ('Ove il lavoratore si ammali o si infortuni più volte nel corso dell'anno i relativi periodi di assenza sono cumulabili'): comporto_calendar_year."
+        "transformation": "Art. 190 c. 3: INPS pays the indemnity at 80% (regime pubblici_esercizi of sickness/indemnity/rates.json) and the CCNL adds no top-up, so the target is 0.8; the employer pays the normal pay for the three days of carenza only when the sickness lasts more than five days (carenza_min_days 5). Art. 194: 180 days a year, from 1 January to 31 December, the absences of several illnesses of the year summed ('Ove il lavoratore si ammali o si infortuni più volte nel corso dell'anno i relativi periodi di assenza sono cumulabili'): comporto_calendar_year. Art. 190 c. 3 a) has the indemnity advanced to permanent staff: a seasonal worker is paid by INPS (D.L. 663/1979 art. 1 c. 6), the waiting days staying with the employer.",
+        "note": "The clause names no other fixed-term worker: the indemnity is advanced to them, since D.L. 663/1979 art. 1 has the employer advance it and c. 6 takes out the seasonal ones only."
       },
       "carenza_min_days": 5,
-      "inps_regime": "pubblici_esercizi"
+      "inps_regime": "pubblici_esercizi",
+      "holiday": {
+        "rate": "1",
+        "gross_basis": true,
+        "excluded_days": [
+          "10-04"
+        ],
+        "includes_patron_saint": true,
+        "includes_fourth_november": true,
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "fipe-ccnl-2018-02-08",
+              "title": "CCNL per i dipendenti da aziende dei settori Pubblici Esercizi, Ristorazione Collettiva e Commerciale e Turismo, 8 febbraio 2018 (scansione firmata)",
+              "kind": "associazione",
+              "url": "https://www.confcommerciomilano.it/export/sites/unione/doc/contratti_lavoro/contrattazione_collettiva/ccnl_ristorazione_2018.pdf",
+              "published_on": "2018-02-08",
+              "sha256": "32a2831b6ff1965adf82da1714f46ac6dc46102971012d6f646368837f72cf85"
+            },
+            "page": "102-104",
+            "section": "Art. 131 cc. 1 and 4 - Festività; Art. 133 c. 5 - IV novembre",
+            "quote": "[Art. 131] (1) Le festività per le quali viene stabilito il trattamento economico di cui al presente articolo sono le seguenti: [...] Patrono della Città [...] (4) A tutto il personale assente nelle giornate di festività, per riposo settimanale, per malattia, infortunio, dovrà essere corrisposta una giornata di retribuzione contrattuale senza alcuna maggiorazione. [Art. 133, IV novembre] (5) Al lavoratore assente nella suddetta giornata per malattia, infortunio, gravidanza o puerperio [...] dovrà essere corrisposta [...] la integrazione delle indennità corrisposte dagli Istituti medesimi fino a raggiungere il cento per cento della retribuzione giornaliera."
+          },
+          "transformation": "On a weekday holiday of the list of art. 131 c. 1 falling in a sickness, the day reaches a whole day of contractual pay, gross ('una giornata di retribuzione contrattuale'), the insurer's share of the day netted.",
+          "note": "The list of c. 1 is closed ('sono le seguenti'): it names the 'Patrono della Città' (includes_patron_saint) and not 4 October, a holiday from 2026 by L. 151/2025 (excluded_days). Whether the day adds to the indemnity of the insurer or takes it in is not said: read as reaching a whole day, not two, since c. 4 owes 'una giornata'. 4 November has left the national calendar (L. 54/1977) and art. 133 c. 5 keeps the hundred per cent for it (includes_fourth_november). The renewal of 2024 leaves arts. 131-133 as they are. The staff paid by the percentuale di servizio (art. 132 c. 2) is not modelled. L. 90/1954 arts. 2 and 3 keep the pay of every holiday of L. 260/1949 art. 2, 4 October now among them, in a sickness or an injury of the private workers paid by the hours they work: the staff under this rule is paid by the month (arts. 159-160 draw the day and the hour from the monthly pay), and the extra and surroga staff, the only one paid by the hour, is hired for at most three days (art. 104 c. 1) at a rate that takes in every institute (art. 164 c. 3).",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-23T07:50:22Z",
+            "effective_from": "2018-02-08",
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-23T07:50:22Z",
+            "review_id": "2026-12-23-ai-pubblici-esercizi-fipe-angem-ristorazione-collettiva-absences-fines-notice"
+          }
+        }
+      },
+      "seasonal_advanced": false
     },
     "notice": {
       "bands": [
@@ -3570,20 +3817,52 @@
             "published_on": "2018-02-08",
             "sha256": "32a2831b6ff1965adf82da1714f46ac6dc46102971012d6f646368837f72cf85"
           },
-          "page": "143-144",
-          "section": "Artt. 208 (preavviso), 209 (indennità sostitutiva)",
-          "quote": "Tanto per il caso di licenziamento quanto per quello di dimissioni i termini di preavviso sono i seguenti: a) fino a 5 anni di servizio compiuti: livelli preavviso A e B quattro mesi 1 due mesi 2 e 3 un mese 4 e 5 20 giorni 6S, 6 e 7 15 giorni [...] Il datore di lavoro, in luogo del preavviso, potrà dare al personale licenziato, per l'intero periodo di preavviso stesso, la normale retribuzione"
+          "page": "143-145",
+          "section": "Artt. 208 (preavviso), 209 (indennità sostitutiva); Art. 210 c. 3 - Dimissioni",
+          "quote": "Tanto per il caso di licenziamento quanto per quello di dimissioni i termini di preavviso sono i seguenti: a) fino a 5 anni di servizio compiuti: livelli preavviso A e B quattro mesi 1 due mesi 2 e 3 un mese 4 e 5 20 giorni 6S, 6 e 7 15 giorni [...] Il datore di lavoro, in luogo del preavviso, potrà dare al personale licenziato, per l'intero periodo di preavviso stesso, la normale retribuzione [Art. 209] (4) Nei casi di licenziamento il preavviso non può avere inizio né durante la malattia né durante le ferie. [Art. 210] (3) Il datore di lavoro può rinunciare al preavviso se richiesto dal dimissionario facendo cessare subito il rapporto di lavoro. Quando il datore di lavoro voglia di sua iniziativa far cessare il rapporto prima della scadenza del termine di preavviso, potrà farlo corrispondendo però al dimissionario l'indennità relativa al periodo di anticipata risoluzione del rapporto."
         },
-        "transformation": "One table for dismissal and resignation by level and service (up to 5 years, 5 to 10, over 10), in months or days; levels A and B are the quadri Qa and Qb. Art. 209 pays the normale retribuzione of the period and does not name the extra months. The run adds their ratei: art. 2121 c.c. computes the indemnity of art. 2118 with 'ogni altro compenso di carattere continuativo', and the 13th and 14th are such pay. The law is read as the least the clause can give; no start day is set (day after the notice); the TFR treatment of the indemnity is not stated. Checked on the scanned page image.",
+        "transformation": "One table for dismissal and resignation by level and service (up to 5 years, 5 to 10, over 10), in months or days; levels A and B are the quadri Qa and Qb. Art. 209 pays the normale retribuzione of the period and does not name the extra months. The run adds their ratei: art. 2121 c.c. computes the indemnity of art. 2118 with 'ogni altro compenso di carattere continuativo', and the 13th and 14th are such pay. The law is read as the least the clause can give; no start day is set (day after the notice); the TFR treatment of the indemnity is not stated. Checked on the scanned page image. The notice of a dismissal starts after the sickness or the ferie in course (art. 209 c. 4). An employer who ends the employment before the notice of a resignation runs out owes the indemnity of the days left, unless the worker asked for it (art. 210 c. 3).",
         "extraction": {
           "method": "ai",
-          "model": "claude-opus-5-5",
-          "extraction_timestamp": "2026-11-01T11:49:14Z",
-          "verified_by": "claude-opus-5-5",
-          "verified_at": "2026-11-01T11:49:14Z",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-23T07:50:22Z",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-23T07:50:22Z",
           "verification_status": "verified",
-          "review_id": "2026-11-01-ai-notice",
+          "review_id": "2026-12-23-ai-pubblici-esercizi-fipe-angem-ristorazione-collettiva-absences-fines-notice",
           "effective_from": "2018-02-08"
+        }
+      },
+      "early_end_indemnity": true,
+      "start_deferred_on_dismissal": true,
+      "fixed_term_end": {
+        "closure_share": "0.5",
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "fipe-ccnl-2018-02-08",
+              "title": "CCNL per i dipendenti da aziende dei settori Pubblici Esercizi, Ristorazione Collettiva e Commerciale e Turismo, 8 febbraio 2018 (scansione firmata)",
+              "kind": "associazione",
+              "url": "https://www.confcommerciomilano.it/export/sites/unione/doc/contratti_lavoro/contrattazione_collettiva/ccnl_ristorazione_2018.pdf",
+              "published_on": "2018-02-08",
+              "sha256": "32a2831b6ff1965adf82da1714f46ac6dc46102971012d6f646368837f72cf85"
+            },
+            "page": "87-88",
+            "section": "Titolo IV, Capo IV, Art. 96 c. 1 - Cessazione anticipata dell'attività nelle aziende di stagione; Art. 97 c. 1 - Risoluzione anticipata del contratto a termine in aziende di stagione",
+            "quote": "Articolo 96 (1) Qualora il datore di lavoro, per giusta causa, sia costretto a chiudere anticipatamente l'esercizio o a ridurre il personale, competerà ai dipendenti un indennizzo pari alla metà della retribuzione che essi avrebbero dovuto percepire per effetto del contratto a termine, a meno che non provveda ad altra analoga occupazione per uguale durata e medesima retribuzione. [...] Articolo 97 (1) Nel caso di ingiustificata risoluzione anticipata del contratto a termine, il personale avrà diritto ad una indennità pari all'ammontare della retribuzione che avrebbe percepito dalla data di risoluzione fino al termine stabilito, a meno che il datore di lavoro non provveda ad altra analoga occupazione per uguale e medesima retribuzione."
+          },
+          "transformation": "Art. 97 c. 1: a fixed-term contract ended by a dismissal without just cause before its term (FixedTerm.term_ends_on) pays the pay left from the day after the last day to the term: the monthly pay of the notice indemnity with the rateo of the extra months, times the months and days left, a day a thirtieth. Art. 96 c. 1: a seasonal business (option seasonal_business 'seasonal', art. 89 c. 1) that closes early or reduces the staff for just cause (a dismissal with just cause on the ground closure or justified_reason) pays half of the same pay left (closure_share 0.5), the pay the closure takes away. Another like occupation for the same time and pay owes nothing: the employer states no event. The epidemics of art. 96 c. 2, left to the unions, are not modelled.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-23T08:54:59Z",
+            "effective_from": "2018-02-08",
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-23T08:54:59Z",
+            "review_id": "2026-12-23-ai-pubblici-esercizi-fipe-angem-ristorazione-collettiva-absences-fines-notice"
+          },
+          "note": "Art. 97 c. 1 names no kind of business, while its heading reads 'in aziende di stagione': it is read for every fixed-term contract, the reading more favourable to the worker (general criterion). The reading not taken owes nothing in an ordinary business, 0 in place of 2,892.21 EUR (level 4, one month and a half left in August 2026). INPS contributions are due on this indemnity (arts. 96-97): maintainer decision, 2026-12-23. It stands for the pay the worker does not earn to the term, the ground INPS circ. 263/1997 letter C keeps in the base. The reading not taken: not due, art. 12 c. 4 lett. b) L. 153/1969 leaving out the sums that arise from the end of the employment, among which letter B of the same circular lists those paid 'per cessazione del rapporto di lavoro a termine prima della scadenza', as sums that ease the leaving. On those 2,892.21 EUR the worker would not pay the 9.19% for the pension, 265.79 EUR, nor the employer its own share."
         }
       }
     },
@@ -3616,23 +3895,37 @@
             "published_on": "2018-02-08",
             "sha256": "32a2831b6ff1965adf82da1714f46ac6dc46102971012d6f646368837f72cf85"
           },
-          "page": "100-101, 116",
-          "section": "Art. 131 c.1, c.4 - Festività; Art. 133 c.4 - IV novembre; Art. 159 - Retribuzione giornaliera",
-          "quote": "(4) A tutto il personale assente nelle giornate di festività, per riposo settimanale, per malattia, infortunio, dovrà essere corrisposta una giornata di retribuzione contrattuale senza alcuna maggiorazione. [Art. 133] (4) Al lavoratore assente nella stessa giornata per riposo settimanale dovrà essere corrisposta una giornata di retribuzione contrattuale senza alcuna maggiorazione. [Art. 159] La retribuzione giornaliera si ottiene dividendo la retribuzione mensile per ventisei."
+          "page": "102-103, 116",
+          "section": "Art. 131 c.1, c.4, c.6 - Festività; Art. 133 c.4 - IV novembre; Art. 159 - Retribuzione giornaliera",
+          "quote": "(4) A tutto il personale assente nelle giornate di festività, per riposo settimanale, per malattia, infortunio, dovrà essere corrisposta una giornata di retribuzione contrattuale senza alcuna maggiorazione. (6) Il trattamento di cui al presente articolo non è dovuto nei casi di coincidenza delle festività sopra elencate con uno dei giorni di sospensione dal servizio o dalla retribuzione per provvedimenti disciplinari. [Art. 133] (4) Al lavoratore assente nella stessa giornata per riposo settimanale dovrà essere corrisposta una giornata di retribuzione contrattuale senza alcuna maggiorazione. [Art. 159] La retribuzione giornaliera si ottiene dividendo la retribuzione mensile per ventisei."
         },
-        "transformation": "The national and weekday holidays of art. 131 c.1 and 4 November (art. 133) falling on the worker's weekly rest day (Employment.weekly_rest_day): one day of the monthly pay of the chain over 26 (art. 159). The statutory holidays on a Sunday stay paid by L. 260/1949 art. 5 when the rest day is another day. The Patrono della Città is EmployerProfile.patron_saint_day: on the rest day it pays the same day.",
-        "note": "OCR (tesseract) of the 2018 signed scan; the 2024 renewal of 5 June 2024 amends arts. 114, 135, 161, 183-184 and 199-202, not arts. 131-133. 4 October, a holiday from 2026 (L. 151/2025), is not in the list: its rest day stays open. A rotating rest day is not modelled. The staff paid on the percentuale di servizio take the day on the art. 179 pay (art. 132 c.2), not modelled. The absence for sickness or injury on a holiday (same comma) is left to the sickness treatment.",
+        "transformation": "The national and weekday holidays of art. 131 c.1 and 4 November (art. 133) falling on the worker's weekly rest day (Employment.weekly_rest_day): one day of the monthly pay of the chain over 26 (art. 159). The statutory holidays on a Sunday stay paid by L. 260/1949 art. 5 when the rest day is another day. The Patrono della Città is EmployerProfile.patron_saint_day: on the rest day it pays the same day. On a day of an AbsenceEvent with the reason disciplinary_suspension the holidays of art. 131 owe nothing (c. 6, 'il trattamento di cui al presente articolo': unpaid_in_suspension); 4 November stands in art. 133, which has no such clause, and stays owed. An absence without a reason keeps the day and gives a notice.",
+        "note": "OCR (tesseract) of the 2018 signed scan; the 2024 renewal of 5 June 2024 amends arts. 114, 135, 161, 183-184 and 199-202, not arts. 131-133. 4 October, a holiday from 2026 (L. 151/2025), is not in the list: its rest day stays open. A rotating rest day is not modelled. The staff paid on the percentuale di servizio take the day on the art. 179 pay (art. 132 c.2), not modelled. The absence for sickness or injury on a holiday (same comma) is in the holiday target of the sickness and of the work injury. L. 260/1949 art. 5 (as replaced by L. 90/1954) owes the Sunday holiday without naming a suspension, and L. 90/1954 art. 2 keeps the holiday pay in a suspension 'indipendente dalla volontà del lavoratore': one that the worker's own conduct brings about is hardly that, but the law does not say it. The CCNL is followed (art. 131 c. 6). The reading not taken, the law owing the day all the same, pays 65.10 EUR more to a level 4 suspended on 1 November 2026.",
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-6",
-          "extraction_timestamp": "2026-12-23T04:54:00Z",
+          "extraction_timestamp": "2026-12-23T07:50:22Z",
           "effective_from": "2018-01-01",
           "verification_status": "verified",
           "verified_by": "claude-opus-5-6",
-          "verified_at": "2026-12-23T04:54:00Z",
-          "review_id": "2026-12-23-ai-patron-saint-holiday"
+          "verified_at": "2026-12-23T07:50:22Z",
+          "review_id": "2026-12-23-ai-pubblici-esercizi-fipe-angem-ristorazione-collettiva-absences-fines-notice"
         }
-      }
+      },
+      "unpaid_in_suspension": [
+        "04-25",
+        "05-01",
+        "06-02",
+        "01-01",
+        "01-06",
+        "easter_monday",
+        "08-15",
+        "11-01",
+        "12-08",
+        "12-25",
+        "12-26",
+        "patron"
+      ]
     },
     "capability_basis": {
       "shift_work": {
@@ -3714,6 +4007,226 @@
         "transformation": "The CCNL repeats the statutory half-average-daily-hours criterion over the immediately preceding four-week or monthly pay period; it does not equate a fixed number of hours to one day. The criterion uses the worker's average daily hours and thus scales with individual part-time hours. The two-day notice also matches the statutory hourly-leave notice; no distinct hourly modality is established by this clause.",
         "note": "Scanned PDF: the quote is read from the OCR of the page."
       }
+    },
+    "supplement_tfr": {
+      "overtime": "if_regular",
+      "premiums": "if_regular",
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "fipe-ccnl-2018-02-08",
+            "title": "CCNL per i dipendenti da aziende dei settori Pubblici Esercizi, Ristorazione Collettiva e Commerciale e Turismo, 8 febbraio 2018 (scansione firmata)",
+            "kind": "associazione",
+            "url": "https://www.confcommerciomilano.it/export/sites/unione/doc/contratti_lavoro/contrattazione_collettiva/ccnl_ristorazione_2018.pdf",
+            "published_on": "2018-02-08",
+            "sha256": "32a2831b6ff1965adf82da1714f46ac6dc46102971012d6f646368837f72cf85"
+          },
+          "page": "148",
+          "section": "Articolo 217 - Trattamento di fine rapporto",
+          "quote": "Il trattamento di cui al comma precedente verrà calcolato in base a quanto stabilito dalla legge 29 maggio 1982 n. 297."
+        },
+        "transformation": "Art. 217 names neither overtime nor premiums (c. 5 left out the scatti only, from 1 January 2018 to 31 October 2021) and c. 2 sends the calculation to L. 297/1982, so art. 2120 c. 2 c.c. decides: every sum paid 'a titolo non occasionale' is in, regular overtime too. The part-time bands of arts. 79 (p. 80) and 82 (p. 81) have their own rule: arts. 79 c. 5 and 83 c. 1 keep them out.",
+        "note": "Read on the scan (OCR checked). The renewal of 5 June 2024 does not amend art. 217 and cites it (p. 20). Arts. 77-84 are in the general part and art. 1 (II) names the ristorazione collettiva; its own title (Titolo X, from p. 152) says nothing of part time or of the TFR.",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-23T07:09:02Z",
+          "effective_from": "2018-02-08",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-23T07:09:02Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-23-ai-pubblici-esercizi-fipe-angem-ristorazione-collettiva-supplement-tfr"
+        }
+      }
+    },
+    "fine_caps": [
+      {
+        "levels": [
+          "Qa",
+          "Qb",
+          "1",
+          "2",
+          "3",
+          "4",
+          "5",
+          "6s",
+          "6",
+          "7"
+        ],
+        "hours": "3",
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "fipe-ccnl-2018-02-08",
+              "title": "CCNL per i dipendenti da aziende dei settori Pubblici Esercizi, Ristorazione Collettiva e Commerciale e Turismo, 8 febbraio 2018 (scansione firmata)",
+              "kind": "associazione",
+              "url": "https://www.confcommerciomilano.it/export/sites/unione/doc/contratti_lavoro/contrattazione_collettiva/ccnl_ristorazione_2018.pdf",
+              "published_on": "2018-02-08",
+              "sha256": "32a2831b6ff1965adf82da1714f46ac6dc46102971012d6f646368837f72cf85"
+            },
+            "page": "110",
+            "section": "Art. 144 c. 1 c) - Sanzioni disciplinari",
+            "quote": "c) multa non superiore all'importo di tre ore di lavoro;"
+          },
+          "transformation": "Three hours of the hourly base of the CCNL (art. 160), below the four of art. 7 c. 4 L. 300/1970, for every fine, that of an unjustified absence included (absence_fine_cap, the lower of the two).",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-23T11:36:33Z",
+            "effective_from": "2018-02-08",
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-23T11:36:33Z",
+            "review_id": "2026-12-23-ai-pubblici-esercizi-fipe-angem-ristorazione-collettiva-absence-fine-cap",
+            "verification_status": "verified"
+          }
+        }
+      }
+    ],
+    "absence_fine_cap": {
+      "bands": [
+        {
+          "days_to": 3,
+          "share": "0.05"
+        },
+        {
+          "days_to": 5,
+          "share": "0.10"
+        }
+      ],
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "fipe-ccnl-2018-02-08",
+            "title": "CCNL per i dipendenti da aziende dei settori Pubblici Esercizi, Ristorazione Collettiva e Commerciale e Turismo, 8 febbraio 2018 (scansione firmata)",
+            "kind": "associazione",
+            "url": "https://www.confcommerciomilano.it/export/sites/unione/doc/contratti_lavoro/contrattazione_collettiva/ccnl_ristorazione_2018.pdf",
+            "published_on": "2018-02-08",
+            "sha256": "32a2831b6ff1965adf82da1714f46ac6dc46102971012d6f646368837f72cf85"
+          },
+          "page": "112",
+          "section": "Art. 145 c. 2 - Assenze non giustificate",
+          "quote": "(2) Nel caso di assenza non giustificata oltre alla mancata corresponsione della retribuzione potrà essere applicata, nel caso di assenza fino a tre giorni, una multa non eccedente l'importo del cinque per cento della retribuzione non corrisposta e nel caso di assenza fino a cinque giorni una multa non eccedente l'importo del dieci per cento della retribuzione non corrisposta."
+        },
+        "transformation": "5% of the pay of one to three days, 10% of that of four and five (DisciplinaryFineEvent.unjustified_absence true with absence_days), the day at 1/26 of the month (art. 159). The three hours of art. 144 c. 1 c) (p. 110) are the cap of every fine and hold next to it: art. 144 c. 7 a) names among the cases of its fine the unjustified absences 'fino ad un massimo di cinque giorni', and art. 145 c. 2 does not set that cap aside. The lower of the two stops the fine (general criterion).",
+        "note": "The band is that of the whole absence, not a share a day by day. Up to four days the share is below the three hours; at five days they come first: level 4 in March 2026, 28.83 and not 31.78. The reading not taken: art. 145 as the special clause, in place of the three hours. Past five days art. 145 has no share and the three hours hold alone. Arts. 144 and 145 read to the end on the page images.",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-23T11:36:33Z",
+          "effective_from": "2018-02-08",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-23T11:36:33Z",
+          "review_id": "2026-12-23-ai-pubblici-esercizi-fipe-angem-ristorazione-collettiva-absence-fine-cap",
+          "verification_status": "verified"
+        }
+      }
+    },
+    "insured_absence": {
+      "injury": {
+        "carenza_rate": "0.60",
+        "advanced": true,
+        "advanced_permanent_only": true,
+        "integration_rate": "1",
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "ccnl-ristorazione-2018-confcommerciomilano",
+              "title": "CCNL 8 febbraio 2018, testo sottoscritto (Confcommercio Milano)",
+              "kind": "associazione",
+              "url": "https://www.confcommerciomilano.it/export/sites/unione/doc/contratti_lavoro/contrattazione_collettiva/ccnl_ristorazione_2018.pdf",
+              "sha256": "32a2831b6ff1965adf82da1714f46ac6dc46102971012d6f646368837f72cf85"
+            },
+            "page": "132–133 (PDF 134–135)",
+            "section": "Articolo 191, commi 3–5; Articolo 193, comma 1",
+            "quote": "il datore di lavoro è tenuto a corrispondere ai lavoratori soggetti all’obbligo assicurativo contro gli infortuni sul lavoro l’intera retribuzione per la giornata in cui avviene l’infortunio ed una in [...] (4) Fatto salvo quanto previsto al comma precedente, in caso di infortunio il datore di lavoro corrisponderà una integrazione dell'indennità corrisposta dall'INAIL fino a raggiungere il cento per cento della retribuzione, sin dal giorno di cui si verifica l'infortunio."
+          },
+          "transformation": "Art. 191 c. 3 (page image, PDF p. 134): the whole pay for the day of the injury and 60% of the normal daily pay for the three days after it (carenza). Cc. 4-5 (p. 135): the INAIL indemnity is topped up to 100% of the pay whenever INAIL pays it. Art. 193 c. 1: the employer advances the INAIL indemnity to the workers with an open-ended contract; c. 5 makes it subject to the authorisation of INAIL.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-23T09:08:23Z",
+            "effective_from": "2018-02-08",
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-23T09:08:23Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-23-ai-pubblici-esercizi-fipe-angem-ristorazione-collettiva-absences-fines-notice"
+          },
+          "note": "C. 4 sets the top-up 'fatto salvo quanto previsto al comma precedente': the three days of carenza stay at 60%, as c. 3 owes. The reading not taken: the top-up 'sin dal giorno di cui si verifica l'infortunio' brings them to 100% too, 78.12 EUR more for a level 4 hurt on 7 September 2026; c. 5 ties the top-up to the indemnity INAIL pays, and INAIL pays none for those days. The special part of collective catering (arts. 222-235) and the renewal of 5 June 2024 have no rule on the injury; arts. 251 and 267 say the same of the beach establishments and the day hotels."
+        },
+        "holiday": {
+          "rate": "1",
+          "gross_basis": true,
+          "excluded_days": [
+            "10-04"
+          ],
+          "includes_patron_saint": true,
+          "includes_fourth_november": true,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "fipe-ccnl-2018-02-08",
+                "title": "CCNL per i dipendenti da aziende dei settori Pubblici Esercizi, Ristorazione Collettiva e Commerciale e Turismo, 8 febbraio 2018 (scansione firmata)",
+                "kind": "associazione",
+                "url": "https://www.confcommerciomilano.it/export/sites/unione/doc/contratti_lavoro/contrattazione_collettiva/ccnl_ristorazione_2018.pdf",
+                "published_on": "2018-02-08",
+                "sha256": "32a2831b6ff1965adf82da1714f46ac6dc46102971012d6f646368837f72cf85"
+              },
+              "page": "102-104",
+              "section": "Art. 131 cc. 1 and 4 - Festività; Art. 133 c. 5 - IV novembre",
+              "quote": "[Art. 131] (1) Le festività per le quali viene stabilito il trattamento economico di cui al presente articolo sono le seguenti: [...] Patrono della Città [...] (4) A tutto il personale assente nelle giornate di festività, per riposo settimanale, per malattia, infortunio, dovrà essere corrisposta una giornata di retribuzione contrattuale senza alcuna maggiorazione. [Art. 133, IV novembre] (5) Al lavoratore assente nella suddetta giornata per malattia, infortunio, gravidanza o puerperio [...] dovrà essere corrisposta [...] la integrazione delle indennità corrisposte dagli Istituti medesimi fino a raggiungere il cento per cento della retribuzione giornaliera."
+            },
+            "transformation": "On a weekday holiday of the list of art. 131 c. 1 falling in a work injury, the day reaches a whole day of contractual pay, gross ('una giornata di retribuzione contrattuale'), the insurer's share of the day netted.",
+            "note": "The list of c. 1 is closed ('sono le seguenti'): it names the 'Patrono della Città' (includes_patron_saint) and not 4 October, a holiday from 2026 by L. 151/2025 (excluded_days). Whether the day adds to the indemnity of the insurer or takes it in is not said: read as reaching a whole day, not two, since c. 4 owes 'una giornata'. 4 November has left the national calendar (L. 54/1977) and art. 133 c. 5 keeps the hundred per cent for it (includes_fourth_november). The renewal of 2024 leaves arts. 131-133 as they are. The staff paid by the percentuale di servizio (art. 132 c. 2) is not modelled. L. 90/1954 arts. 2 and 3 keep the pay of every holiday of L. 260/1949 art. 2, 4 October now among them, in a sickness or an injury of the private workers paid by the hours they work: the staff under this rule is paid by the month (arts. 159-160 draw the day and the hour from the monthly pay), and the extra and surroga staff, the only one paid by the hour, is hired for at most three days (art. 104 c. 1) at a rate that takes in every institute (art. 164 c. 3).",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-23T09:08:23Z",
+              "effective_from": "2018-02-08",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T09:08:23Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-23-ai-pubblici-esercizi-fipe-angem-ristorazione-collettiva-absences-fines-notice"
+            }
+          }
+        }
+      },
+      "gender_violence": {
+        "employer_days": 90,
+        "employer_rate": "1",
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "pe2024",
+              "title": "CCNL Pubblici Esercizi FIPE, accordo di rinnovo 5 giugno 2024 (scansione firmata)",
+              "kind": "associazione",
+              "url": "https://www.fipe.it/wp-content/uploads/2024/06/Contratto-CCNL-05_06_24.pdf",
+              "published_on": "2024-06-05",
+              "sha256": "b133dcca1351c72309389e53eeea21cb9b0459c82736423749206d6f11235c43"
+            },
+            "page": "3",
+            "section": "Congedi per le donne vittime di violenza di genere (renewal of 5 June 2024, article without number)",
+            "quote": "Sussistendo le condizioni di cui al comma 1 dell'art. 24 del d.lgs. citato e a richiesta della lavoratrice, il congedo di cui al comma 1 sarà prorogato per ulteriori 90 giorni con diritto al pagamento di un'indennità pari al 100% della retribuzione di fatto."
+          },
+          "transformation": "employer_days 90 after the 90 statutory days INPS pays (art. 24 D.Lgs. 80/2015), read in the unit of the first period, 'un periodo massimo di 90 giorni lavorativi'. employer_rate 1: the clause names no payer and the INPS offset it states is that of the first period, so the extra days are the employer's, paid as the pay deducted for each day. The days are given on the worker's request: the caller passes them in the event only when asked.",
+          "note": "Quote read on the page image. The first period restates the law, whose 90 days are statutory data (knowledge/absence/insured/rates.json).",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-23T07:50:22Z",
+            "effective_from": "2024-06-05",
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-23T07:50:22Z",
+            "review_id": "2026-12-23-ai-pubblici-esercizi-fipe-angem-ristorazione-collettiva-absences-fines-notice"
+          }
+        }
+      },
+      "seasonal_advanced": false
     }
   },
   "verification": {
@@ -4244,6 +4757,93 @@
         ],
         "findings": [
           "Art. 131 c. 1 and c. 4 (page image, PDF p. 102) and art. 159 (PDF p. 116): the list of the festività holds the 'Patrono della Città', and 'a tutto il personale assente nelle giornate di festività, per riposo settimanale' a day of pay is owed: the weekly rest day, whatever day it is, over 26."
+        ]
+      },
+      {
+        "id": "2026-12-23-ai-pubblici-esercizi-fipe-angem-ristorazione-collettiva-absences-fines-notice",
+        "date": "2026-12-23",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Arts. 114 c. 12, 131 cc. 1, 4 and 6, 133 cc. 4-5, 144 c. 1 c), 145 c. 2, 190 c. 3, 209 c. 4 and 210 c. 3 of the CCNL of 8 February 2018, the leave for gender violence and art. 199 c. 10 of the renewal of 5 June 2024, on the page images. Arts. 89 c. 1, 96 c. 1 and 97 c. 1 on the fixed term ended early. Arts. 191 and 193 on the work injury.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.fine_caps",
+          "work_rules.absence_fine_cap",
+          "work_rules.notice",
+          "work_rules.leave_rules.permit_deadline",
+          "work_rules.sunday_holidays",
+          "work_rules.sickness_rules",
+          "work_rules.insured_absence.gender_violence",
+          "work_rules.insured_absence",
+          "parameters.employer_options.seasonal_business",
+          "work_rules.notice.fixed_term_end",
+          "work_rules.insured_absence.injury"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.confcommerciomilano.it/export/sites/unione/doc/contratti_lavoro/contrattazione_collettiva/ccnl_ristorazione_2018.pdf",
+            "sha256": "32a2831b6ff1965adf82da1714f46ac6dc46102971012d6f646368837f72cf85"
+          },
+          {
+            "url": "https://www.fipe.it/wp-content/uploads/2024/06/Contratto-CCNL-05_06_24.pdf",
+            "sha256": "b133dcca1351c72309389e53eeea21cb9b0459c82736423749206d6f11235c43"
+          }
+        ],
+        "findings": [
+          "The file had none of these clauses: a fine was checked against the four hours of the law alone, the permits left in September were never paid, the notice of a dismissal ran during the sickness and the ferie, and a notice of resignation cut short by the employer paid nothing.",
+          "A weekday holiday in a sickness stayed at the sickness treatment: art. 131 c. 4 owes a whole day, and art. 133 c. 5 the same for 4 November.",
+          "The renewal of 2024 adds 90 paid days to the leave for gender violence, on the page image of p. 3; its art. 199 c. 10 (p. 21) has INPS pay the maternity of a seasonal worker directly.",
+          "The reading not taken on the fine of an absence of four or five days (the three hours of art. 144) is in the note of absence_fine_cap.",
+          "A fixed term ended early paid nothing: arts. 96-97 are in the general part and cover collective catering too. The INPS base of the indemnity is the maintainer decision of 2026-12-23, the reading not taken in the provenance.",
+          "The readings not taken are stated with their amount: a holiday in a disciplinary suspension (65.10 EUR), 4 October in a sickness or an injury (nobody under the rule is paid by the hour).",
+          "A work injury had the statutory treatment alone: arts. 191 and 193 are in the general part, and the special part of collective catering (arts. 222-235) has no rule of its own. The top-up to 100% of the days INAIL pays was missing."
+        ]
+      },
+      {
+        "id": "2026-12-23-ai-pubblici-esercizi-fipe-angem-ristorazione-collettiva-supplement-tfr",
+        "date": "2026-12-23",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Overtime and premiums in the TFR base: Articolo 217 - Trattamento di fine rapporto (p. 147).",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.supplement_tfr",
+          "work_rules.time_supplements.overtime_bands"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.confcommerciomilano.it/export/sites/unione/doc/contratti_lavoro/contrattazione_collettiva/ccnl_ristorazione_2018.pdf",
+            "sha256": "32a2831b6ff1965adf82da1714f46ac6dc46102971012d6f646368837f72cf85"
+          }
+        ],
+        "findings": [
+          "Every overtime and premium stayed out of the TFR base, with a notice that the clause was not read.",
+          "Art. 217 names neither overtime nor premiums (c. 5 left out the scatti only, from 1 January 2018 to 31 October 2021) and c. 2 sends the calculation to L. 297/1982, so art. 2120 c. 2 c.c. decides: every sum paid 'a titolo non occasionale' is in, regular overtime too.",
+          "The bands of the part-time supplementary hours (30%, art. 79 c. 5, p. 80) and of the elastic clauses (art. 82, p. 81) were missing: without a multiplier the run was refused, and with one the hours would have entered the TFR base."
+        ]
+      },
+      {
+        "id": "2026-12-23-ai-pubblici-esercizi-fipe-angem-ristorazione-collettiva-absence-fine-cap",
+        "date": "2026-12-23",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Arts. 144 and 145 of the 2018 text, on the page images (PDF pp. 110-112).",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.absence_fine_cap",
+          "work_rules.fine_caps"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.confcommerciomilano.it/export/sites/unione/doc/contratti_lavoro/contrattazione_collettiva/ccnl_ristorazione_2018.pdf",
+            "sha256": "32a2831b6ff1965adf82da1714f46ac6dc46102971012d6f646368837f72cf85"
+          }
+        ],
+        "findings": [
+          "The fine for an unjustified absence stops at the three hours of every fine too, by the general criterion: art. 144 c. 7 a) names those absences among the cases of its own fine and art. 145 c. 2 does not set the cap aside. Level 4 in March 2026, five days: 31.78 before, 28.83 now; six days and more, which had the four hours of the law alone, 28.83 too. Up to four days nothing changes."
         ]
       }
     ],

@@ -102,8 +102,8 @@ def test_the_end_leaves_the_ferie_out() -> None:
 
     18 / 30 of the month 878.48, ratei 122.01 and 121.15, a twelfth of the
     ferie 13.33 hours x 8.446951 = 112.63, 1,234.27 in all.  The ferie and
-    the EDR (6.19, and 0.86 in the thirteenth) stay out: 1,114.59 / 13.5 =
-    82.56, less the 0.50% of L. 297/1982, 6.17.
+    the EDR of the month, 6.19, stay out; the thirteenth is listed whole:
+    1,115.45 / 13.5 = 82.63, less the 0.50% of L. 297/1982, 6.17.
     """
     result = terminate(
         Leaver(_ID, "5", date(2026, 3, 2), WorkerCategory.IMPIEGATO),
@@ -113,4 +113,4 @@ def test_the_end_leaves_the_ferie_out() -> None:
     )
 
     assert result.period_gross == Decimal("1234.27")
-    assert tfr_quota(result) == Decimal("76.39")
+    assert tfr_quota(result) == Decimal("76.46")

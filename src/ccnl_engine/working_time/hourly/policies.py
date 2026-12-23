@@ -30,7 +30,8 @@ superminimi, aumenti di merito, assegni ad personam) enter the base as the
 CCNL ``time_supplements.individual_elements`` rule says: in the hour and in
 its supplements, in neither, or in the hour only (Commercio art. 149: the
 hour at the retribuzione di fatto, the maggiorazione on the normale
-retribuzione).  A worker with individual elements under a CCNL whose rule
+retribuzione).  A band whose own base is the paga base, with the contingenza
+at most, never counts them.  A worker with individual elements under a CCNL whose rule
 is not verified has no derived base.  Every derived decision reports
 ``individual_elements``: ``included``, ``not_included`` or ``none``.
 """
@@ -72,15 +73,34 @@ if TYPE_CHECKING:
 
 __all__ = ["BASE_PATH", "HourlyBase", "HourlyTerms"]
 
+#: Bases of a band whose clause names the paga base alone, with the contingenza at
+#: most (Turismo art. 126, Terme art. 24 X: the ordinary hours of a Sunday).
+_PAGA_BASE_ALONE = frozenset({
+    HourlyBaseMethod.MINIMO_TABELLARE,
+    HourlyBaseMethod.MINIMO_E_CONTINGENZA,
+})
 #: Path of the hourly base method in a CCNL file.
 BASE_PATH = "work_rules.time_supplements.hourly_base_method"
 
 
+def _counts_individual(
+    where: IndividualInBase, method: HourlyBaseMethod | None, supplement: bool
+) -> bool:
+    """Return whether a base holds the individual elements of the worker.
+
+    Returns:
+        ``False`` for a band on the paga base alone, whatever the CCNL rule.
+    """
+    if method in _PAGA_BASE_ALONE:
+        return False
+    return where is IndividualInBase.INCLUDED or (
+        where is IndividualInBase.HOUR_ONLY and not supplement
+    )
+
+
 @dataclass(frozen=True)
 class HourlyTerms:
-    """What the hourly base of a run's worker is derived from.
-
-    The defaults derive nothing: every event needs the caller's value.
+    """What the hourly base of a run's worker is derived from; by default nothing.
 
     Attributes:
         ccnl: The CCNL of the run.
@@ -89,6 +109,7 @@ class HourlyTerms:
         level_code: Level of the worker, selecting the bands of a level.
         roles: Roles of the worker; ``None`` when not stated.
         full_time_weekly_hours: Full-time week, when stated.
+        tfs: Whether the worker is under the TFS, without a TFR.
         part_time, apprentice: Whether the employment is one.
         work_province: ISO 3166-2:IT province of work, when stated.
         ruleset, version: Ruleset identifier of the CCNL, and its version.
@@ -112,6 +133,7 @@ class HourlyTerms:
     ruleset: str = "ccnl"
     version: str = "none"
     by_category: tuple[CategoryPremiums, ...] = ()
+    tfs: bool = False
     commission: Decimal = Decimal(0)
     full_time_week_days: int | None = None
     employed: tuple[date, date] | None = None
@@ -207,7 +229,8 @@ class HourlyTerms:
             field: Caller field the base stands in for, named in the error.
             feature: Capability of the event, named in the error.
             method: Elements of a band with its own base; ``None`` for the
-                hourly base of the CCNL.
+                hourly base of the CCNL.  A band on the paga base, with or
+                without the contingenza, leaves the individual elements out.
             supplement: Whether the base is that of a maggiorazione, which a
                 CCNL of :attr:`IndividualInBase.HOUR_ONLY` computes without
                 the individual elements.
@@ -251,10 +274,7 @@ class HourlyTerms:
                     f"the CCNL ({self.ruleset}) does not say whether the "
                     "individual elements of the worker enter the hourly base",
                 )
-            where = rule.in_hourly_base
-            included = where is IndividualInBase.INCLUDED or (
-                where is IndividualInBase.HOUR_ONLY and not supplement
-            )
+            included = _counts_individual(rule.in_hourly_base, method, supplement)
             state = "included" if included else "not_included"
             parts_of_base += personal if included else ()
         if overtime:

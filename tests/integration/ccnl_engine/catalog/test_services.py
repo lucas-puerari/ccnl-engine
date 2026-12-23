@@ -47,11 +47,17 @@ def test_the_axes_keep_each_kind_of_evidence_apart() -> None:
     repo = BundledKnowledgeRepository()
 
     assert inspect_ruleset(repo, _METALMECCANICO).axes == AssuranceAxes(
-        source_checked=True, externally_compared=True, human_signed_off=False
+        source_checked=True,
+        externally_compared=True,
+        program_compared=False,
+        human_signed_off=False,
     )
     chimica = inspect_ruleset(repo, "chimica-farmaceutica-federchimica")
     assert chimica.axes == AssuranceAxes(
-        source_checked=True, externally_compared=False, human_signed_off=False
+        source_checked=True,
+        externally_compared=False,
+        program_compared=False,
+        human_signed_off=False,
     )
     assert not any(
         inspect_ruleset(repo, s.ccnl_id).axes.human_signed_off  # type: ignore[union-attr]

@@ -32,7 +32,7 @@ amounts are `Decimal` values in EUR, validated on construction.
 | `ShiftWorkEvent` | `supplement_amount` or `hours` and `kind` (`ShiftKind`) | Shift allowance; INPS and IRPEF, TFR as below |
 | `AbsenceEvent` | `hours`, `hourly_rate` (default `None`: the CCNL quota), `working_days`, `end_date`, `suspends_accrual`, `reason`, `no_pay_due` | Unpaid absence deducted from pay; reduces the INPS and TFR base |
 | `SicknessEpisode` | `episode_id`, `started_on`, `ended_on`, `relapse_of`, `prior_worked_days` (fixed-term), `hospital_stays`, `has_dependants`, `serious_illness` | Sickness episode; the engine derives the deduction, INPS indemnity, CCNL integration and carenza pay of the days in the run's month; see [Sickness](#sickness) |
-| `MaternityLeaveEvent` | `started_on`, `ended_on`, `maternity_base_pay` | Compulsory maternity leave; the engine derives the deduction, the INPS indemnity it advances and the CCNL top-up of the days in the run's month; see [Maternity leave and work injury](work-rules-events.md#maternity-leave-and-work-injury) |
+| `MaternityLeaveEvent` | `started_on`, `ended_on`, `maternity_base_pay`, `first_day_of_leave` | Compulsory maternity leave; the engine derives the deduction, the INPS indemnity it advances and the CCNL top-up of the days in the run's month; see [Maternity leave and work injury](work-rules-events.md#maternity-leave-and-work-injury) |
 | `PaternityLeaveEvent` | `days`, `paternity_base_pay` | Compulsory paternity leave (10 days, 20 for a multiple birth); the engine derives the deduction and the INPS indemnity it advances for the days in the run's month; see [Maternity leave and work injury](work-rules-events.md#maternity-leave-and-work-injury) |
 | `ParentalLeaveEvent` | `started_on`, `ended_on`, `child_born_on`, `taken` (`ParentalLeaveTaken`), `protection_ended_on`, `single_parent`, `parental_base_pay` | Parental leave of an employee for a child born to the couple; the engine derives the deduction and the INPS indemnity at 30% or 80% of each day; see [Maternity leave and work injury](work-rules-events.md#maternity-leave-and-work-injury) |
 | `DisabilityPermitEvent` | `days`, `hours` (`LeaveHours`: `day`, `hours`) | Days and hours of permit to assist a person with a serious disability (L. 104/1992 art. 33 c. 3); the engine deducts them and pays them back in full as the INPS indemnity it advances; see [Maternity leave and work injury](work-rules-events.md#maternity-leave-and-work-injury) |
@@ -50,6 +50,7 @@ amounts are `Decimal` values in EUR, validated on construction.
 | `BilateralFundEvent` | `employee_amount`, `employer_amount` | Bilateral or health fund contribution; see [Pay components](pay-components-funds.md#bilateral-funds-fondi-bilaterali) |
 | `ArrearsEvent` | `amount`, `separate_tax_rate` (optional), `reference_period` | Renewal arrears; see [Renewal arrears](work-rules-events.md#renewal-arrears) |
 | `TerminationTFREvent` | `amount`, `separate_tax_rate` (both optional) | TFR settlement at cessazione (art. 19 TUIR); see [TFR settlement](pay-components.md#settlement-at-the-termination) |
+| `PresenceWorkEvent` | `hours`, `night_hours`, `level_code`, `rest_day_or_holiday` | Work asked for in a night of presence, at the hourly pay of its level (`work_rules.presence_work`), with one premium; income for IRPEF, INPS and TFR; see [Night care and relief carers](domestic-work.md#night-care-and-relief-carers) |
 | `TfrAdvanceEvent` | `amount` | TFR paid in advance by an employer that withholds no tax; see [TFR advance](pay-components.md#advance-during-the-employment) |
 | `LeaveTakenEvent` | `bucket` (`LeaveBucket`: `ferie`, `rol`, `ex_festivita`), `quantity` (days of ferie, hours of a permit) | Paid leave taken: no pay of its own (the monthly pay holds it), it consumes the balance of its bucket; see [Paid leave](#paid-leave-ferie-rol-and-ex-festivita) |
 | `StudyPermitEvent` | `kind` (`StudyPermitKind`: `exam_preparation`, `right_to_study`), `hours`, `hours_taken_before` | Paid study permit: the monthly pay holds it; hours past the CCNL allowance, in proportion for a part-time worker when the CCNL says so, are refused |
@@ -169,11 +170,13 @@ allowance paid in cash). The individual elements of the worker
 (`Employment.individual_elements`: superminimi, merito, assegni ad
 personam) enter the base as `time_supplements.individual_elements` says:
 in the hour and its maggiorazioni (`included`: chimica art. 15 punto 1,
-Federmeccanica art. 3, Confapi art. 38, Studi artt. 95 and 135), in neither
-(`excluded`: Turismo art. 148, FIPE art. 157), or in the hour only
+Federmeccanica art. 3, Confapi art. 38, Studi artt. 95 and 135, Turismo
+artt. 148 and 151), in neither (`excluded`: FIPE art. 157), or in the hour only
 (`hour_only`: Commercio and Terziario art. 149, the hour at the
 retribuzione di fatto, the maggiorazione on the normale retribuzione; the
-decision reports the restated `multiplier_on_hour`). Every derived decision
+decision reports the restated `multiplier_on_hour`). A band whose own `base` is
+the paga base, with the contingenza at most, never counts them (Turismo art. 126
+and Terme art. 24 X: the 10% of a Sunday). Every derived decision
 reports `individual_elements` (`included`, `not_included` or `none`); a
 worker with individual elements under a CCNL without the verified rule has
 no derived rate. A CCNL that sets `hourly_divisor_weekly_hours` (Turismo, Pubblici
@@ -252,7 +255,8 @@ others, when not stated, stay out and the run has the notice
 
 A CCNL without the rule has not been read on this point: its supplements stay
 out of the base, with the notice `supplement_tfr_not_read`. Neither notice
-blocks the payslip.
+blocks the payslip. A public employee under the TFS accrues no TFR and has
+neither.
 
 ### Sickness
 
@@ -287,7 +291,7 @@ INPS pays the sickness and the maternity, paternity, parental and gender-violenc
 leave of a seasonal worker itself, unless the CCNL has the employer advance them
 (D.L. 663/1979 art. 1 c. 6). A contract is seasonal when `FixedTerm` states
 `naspi_exclusion` `SEASONAL` or `peak_period`. Where the clause of the CCNL was
-read (`seasonal_advanced`, today the two Turismo files) the payslip leaves the
+read (`seasonal_advanced`, today the Turismo and the Pubblici Esercizi files) the payslip leaves the
 indemnity out and keeps the integration; elsewhere the employer advances it with
 an `inps_seasonal_payer_unknown` notice.
 
@@ -518,6 +522,14 @@ inexact; incomplete with nothing paid when the CCNL accrues no leave
 (`termination_basis_not_sourced`, `permit_basis_not_sourced`), a bucket is
 overdrawn (`leave_taken_beyond_accrual`: the recovery is not sourced) or
 imported balances miss the leave (`missing_fact leave_balances`).
+
+A CCNL may let the employer withhold the ferie taken beyond the accrual
+(`leave_rules.termination.excess_recovery`, Autoscuole art. 22 c. 7). The
+employer states the choice in `EmploymentPeriod.recover_excess_ferie`: `True`
+withholds the days at the same day of pay, a negative item of the INPS, IRPEF
+and TFR base; `False` leaves them to the worker; not stated, the run settles no
+leave and has a `missing_fact recover_excess_ferie` blocker. A withholding above
+the pay of the run raises `OutOfScopeError` (`negative_net`).
 
 | CCNL | Ferie | Permits | Residual at termination |
 |---|---|---|---|

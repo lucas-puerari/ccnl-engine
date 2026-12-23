@@ -507,6 +507,27 @@
           "Confirmed: the indemnity 'entra nel trattamento di fine rapporto' (art. 47 c. 7), and the same clause measures the debt of either party.",
           "The clause makes the pay of 'elementi di cui all'art. 2121 del codice civile' and does not name the ratei: they rest on that article, which the model was not given."
         ]
+      },
+      {
+        "id": "2026-12-23-ai-fourth-of-october",
+        "date": "2026-12-23",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "4 October among the holidays: art. 24 cc. 1-2, PDF p. 25, and art. 1 of L. 151/2025 on Normattiva.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.sunday_holidays"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.faicisl.it/attachments/article/2385/CCNL%20CONSORZI%20AGRARI%202024%20-%202027.pdf",
+            "sha256": "592a52c168c4c1724cc49e7d01c1b010723c5673c5ee88ae06cf60a9074b04ea"
+          }
+        ],
+        "findings": [
+          "The clause sends to art. 2 of L. 260/1949, which L. 151/2025 art. 1 c. 2 amends to add 4 October from 1 January 2026: its Sunday was missing."
+        ]
       }
     ]
   },
@@ -2633,7 +2654,7 @@
     "effective_until": null,
     "source": "https://www.wolterskluwer.it/",
     "verification_status": "unverified",
-    "source_hash": "8fe9843724f93f91e7ccece91ff03595b9ad3d902297c9ac9c51d84a37ff9a36",
+    "source_hash": "29944c33fa319fbaa5959df2506f1985b5b9864a1c8cc4e80a5f3fb9d8f5b8c5",
     "published_at": "2026-09-07",
     "source_type": "commercial_secondary"
   },
@@ -3318,6 +3339,14 @@
         "12-26",
         "patron"
       ],
+      "added_from": [
+        {
+          "valid_from": "2026-01-01",
+          "holidays": [
+            "10-04"
+          ]
+        }
+      ],
       "divisor": 26,
       "on_rest_day": false,
       "on_saturday": false,
@@ -3338,14 +3367,15 @@
           "section": "art. 24, comma 2 (rinvio al comma 1)",
           "quote": "In caso di coincidenza con la domenica di festività nazionali e infrasettimanali previste dalle leggi richiamate nel precedente comma o della ricorrenza del Santo Patrono del luogo di lavoro, sarà corrisposto al personale un ventiseiesimo della retribuzione mensile. Lo stesso criterio verrà seguito nel caso di coincidenza della festività del Santo Patrono del luogo di lavoro con altra festività nazionale o infrasettimanale. Si considera coincidente con la domenica la festività del 4 novembre, celebrata per legge nella prima domenica del mese."
         },
-        "transformation": "Le festività nazionali e infrasettimanali richiamate dall'art. 24, comma 1, sono codificate nel calendario nazionale, inclusi 25 aprile, 1 maggio e 2 giugno; si aggiungono il Santo Patrono del luogo di lavoro e il 4 novembre celebrato nella prima domenica di novembre (11-04). La quota espressa è 1/26 della retribuzione mensile. La coincidenza del Patrono con un'altra festività è retribuita anche se non cade di domenica; il testo non estende la regola al sabato o al riposo settimanale non domenicale.",
+        "transformation": "Le festività nazionali e infrasettimanali richiamate dall'art. 24, comma 1, sono codificate nel calendario nazionale, inclusi 25 aprile, 1 maggio e 2 giugno; si aggiungono il Santo Patrono del luogo di lavoro e il 4 novembre celebrato nella prima domenica di novembre (11-04). La quota espressa è 1/26 della retribuzione mensile. La coincidenza del Patrono con un'altra festività è retribuita anche se non cade di domenica; il testo non estende la regola al sabato o al riposo settimanale non domenicale. Il 4 ottobre dal 2026: il c. 1 rinvia agli articoli 1 e 2 della legge 260/1949 e la L. 151/2025, art. 1 c. 2, inserisce la giornata nell'art. 2 di quella legge.",
         "extraction": {
           "method": "ai",
           "model": "gpt-6-sol",
           "extraction_timestamp": "2026-11-14T00:00:00Z",
           "effective_from": "2024-01-01",
           "verification_status": "unverified"
-        }
+        },
+        "note": "The clause names the laws that amended L. 260/1949 up to 2000, not L. 151/2025: a reading of the referral as fixed to that text would leave 4 October out and pay nothing for its Sunday. A patron saint of 4 October on a Sunday is two holidays of the clause and pays two quotas (general criterion, the worker-favourable reading): 161.90 at the level of the linked test; one quota, 80.95, for the single day, is the other reading."
       }
     },
     "parental_hourly": {

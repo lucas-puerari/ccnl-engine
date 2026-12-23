@@ -563,6 +563,71 @@
             }
           }
         }
+      },
+      {
+        "code": "PREVIDENZA_COOPERATIVA",
+        "description": "Previdenza Cooperativa - Fondo pensione negoziale dei lavoratori, soci e dipendenti, delle imprese cooperative",
+        "rate": {
+          "periods": [
+            {
+              "valid_from": "2025-01-01",
+              "valid_until": null,
+              "value": "0.0150"
+            }
+          ]
+        },
+        "employee_min_rate": {
+          "periods": [
+            {
+              "valid_from": "2025-01-01",
+              "valid_until": null,
+              "value": "0.0100"
+            }
+          ]
+        },
+        "contribution_base": "contractual_minimum",
+        "extra_months": false,
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "ccnl-logistica-testo-unico-2025",
+              "title": "CCNL Logistica, Trasporto Merci e Spedizione 6 dicembre 2024, testo unico (Verbale di accordo 25 settembre 2025)",
+              "kind": "associazione",
+              "url": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
+              "published_on": "2025-09-25",
+              "sha256": "99d743d0924958c9cea8e80ec97377763090ad2b3b84d1a4bb8aa5900f0d6e24"
+            },
+            "page": "102",
+            "section": "Parte speciale, Sezione terza (Cooperazione), Art. 50 - Previdenza complementare personale viaggiante",
+            "quote": "il contributo a carico del datore di lavoro è aumentato di 0,5% rispetto a quanto previsto all’art.50 della parte generale del presente CCNL."
+          },
+          "transformation": "1% of art. 50 c. 2 of the common part (pp. 63-64) plus 0.5% for the travelling staff enrolled in Previdenza Cooperativa: 1.5% of the employer, 1% of the worker, on the same base. The worker who joins after 1 January 2025 before turning 35 has 'un ulteriore 0,2%', 1.7%: PensionFundEnrolment.young_member. The article is of the travelling staff by its title, so the 0.2% is read as theirs alone. The employer enrols the worker in the fund of its section.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-23T09:18:11Z",
+            "effective_from": "2025-01-01",
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-23T09:18:11Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-23-ai-logistica-viaggiante-common-part"
+          }
+        },
+        "minimum_allowances": [
+          "EPA"
+        ],
+        "minimum_seniority": true,
+        "minimum_individual": true,
+        "young_member_rate": {
+          "periods": [
+            {
+              "valid_from": "2025-01-01",
+              "valid_until": null,
+              "value": "0.0170"
+            }
+          ]
+        }
       }
     ],
     "health_funds": [
@@ -836,7 +901,8 @@
       "equalisation_element": {
         "choices": [
           "not_due",
-          "no_agreement"
+          "no_agreement",
+          "special_transport"
         ],
         "default": "not_due",
         "provenance": {
@@ -854,7 +920,7 @@
             "section": "Art. 38 cc. 2 and 5 - Secondo livello di contrattazione",
             "quote": "L’azienda e/o l’associazione datoriale dovranno procedere a convocare un apposito incontro entro 20 giorni dalla data di ricevimento della piattaforma. La trattativa si dovrà sviluppare e concludere entro i successivi 70 giorni. [...] Laddove a livello territoriale non si pervenisse ad un accordo entro i termini previsti dalla procedura di cui al comma 2 del presente articolo, ai lavoratori interessati sarà corrisposto a titolo di elemento perequativo un’erogazione pari al 1,5% del minimo conglobato, provvisoria ed assorbibile da eventuali accordi di secondo livello sottoscritti nel triennio di riferimento. Trascorso tale termine l’importo diventerà definitivo e non riassorbibile da nessuna erogazione successiva concessa a titolo di contrattazione di secondo livello."
           },
-          "transformation": "Whether the terms of c. 2 passed in the territory without an agreement is a fact of the employer: no_agreement pays the element, not_due (the default: an agreement applies, or no procedure ran out) does not. An unstated choice takes the default with a notice that does not block the run. No clause of the sections of the cooperatives and of the artisans replaces art. 38. Open in the text: the day the triennio ends and the element 'diventerà definitivo'. The engine computes no such date; the caller keeps no_agreement for as long as the element is owed, also beside a later agreement once it is definitive.",
+          "transformation": "Whether the terms of c. 2 passed in the territory without an agreement is a fact of the employer: no_agreement pays the element, not_due (the default: an agreement applies, or no procedure ran out) does not. An unstated choice takes the default with a notice that does not block the run. No clause of the sections of the cooperatives and of the artisans replaces art. 38. Open in the text: the day the triennio ends and the element 'diventerà definitivo'. The engine computes no such date; the caller keeps no_agreement for as long as the element is owed, also beside a later agreement once it is definitive. special_transport is for the firms of art. 45 c. 1 (p. 61), which no territorial agreement covers: they pay the 9.80% of c. 2 in the place of the elemento perequativo.",
           "extraction": {
             "method": "ai",
             "model": "claude-opus-5-6",
@@ -1325,6 +1391,68 @@
           "apprenticeship_pct_relevant": false
         },
         {
+          "code": "INDENNITA_TRASPORTI_SPECIALI",
+          "description": "Indennità sostitutiva degli accordi integrativi, 9,80% del minimo (art. 45 c. 2, trasporti speciali)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2025-01-01",
+                "valid_until": "2026-01-01",
+                "value": "156.46"
+              },
+              {
+                "valid_from": "2026-01-01",
+                "valid_until": "2027-01-01",
+                "value": "159.71"
+              },
+              {
+                "valid_from": "2027-01-01",
+                "valid_until": "2027-06-01",
+                "value": "159.71"
+              },
+              {
+                "valid_from": "2027-06-01",
+                "valid_until": null,
+                "value": "160.52"
+              }
+            ]
+          },
+          "percentage_rate": "0.098",
+          "percentage_include_individual": false,
+          "option": "equalisation_element",
+          "option_choices": [
+            "special_transport"
+          ],
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-logistica-testo-unico-2025",
+                "title": "CCNL Logistica, Trasporto Merci e Spedizione 6 dicembre 2024, testo unico (Verbale di accordo 25 settembre 2025)",
+                "kind": "associazione",
+                "url": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
+                "published_on": "2025-09-25",
+                "sha256": "99d743d0924958c9cea8e80ec97377763090ad2b3b84d1a4bb8aa5900f0d6e24"
+              },
+              "page": "61",
+              "section": "Art. 45 c. 2 and dichiarazione a verbale - Trasporti speciali",
+              "quote": "Tenuto presente la non applicazione degli accordi integrativi per i settori di cui al comma precedente delle presenti disposizioni particolari, le imprese di detti settori corrisponderanno una indennità sostitutiva nella misura del 9,80% del minimo contrattuale conglobato. [...] Le parti si danno atto che l'indennità sostitutiva di cui al comma 2 viene calcolata a far data dall'1 febbraio 1977 sulla sola retribuzione tabellare in applicazione dell'accordo 24 giugno 1977."
+            },
+            "transformation": "9.80% a month of the minimo of the level, paid by a firm whose only trade is the carriage of meat, of milk or of monopoly goods, or a transport complementary or subsidiary to the railways (c. 1). The base is the minimo alone, 'sulla sola retribuzione tabellare': the EPA, the scatti and the individual elements stay out. Paid only when the employer states the choice special_transport of the option equalisation_element, in the place of the elemento perequativo: that one is owed where a territorial agreement was not reached in time, and c. 1 takes those agreements away from these firms. The text does not say the period: the minimo is a monthly amount, so the allowance is monthly. It is in the 14 mensilità and in the hourly and daily pay: it replaces the agreements whose premi are point 4 of art. 61 c. 1, a list that takes in 'eventuali altri aumenti comunque denominati'. The other reading, twelve payments, is less by EUR 319.42 a year at this level in 2026. It is in the TFR base. The list of art. 37 c. 2 is closed and names the 'premi di operosità previsti dagli accordi integrativi locali di cui all'art. 45 del CCNL 1.3.1991'; art. 45 c. 2 calls this allowance an 'indennità sostitutiva' of the accordi integrativi and does not name the premi. The text goes no further, so the reading that favours the worker is taken. The CCNL of 1 March 1991 was not found and not read: it could settle the point. The other reading, out of the base, is EUR 165.63 less TFR a year at this level in 2026. The 1.5% of art. 38 c. 5 is in the base on another ground: the list names the 'erogazioni di cui all'art.38'. In the sickness of Sezione prima the part of the INPS indemnity that stands for it is not set against the top-up: art. 63 c. 14 names points 1, 2, 3, 4 and 6 of art. 61 c. 1, not this allowance. For the TFR it is read with those premi and here it is not: two ambiguous clauses, each read in favour of the worker. Read as point 4 the worker would have less, 8.9% of the indemnity at this level in 2026. An apprentice is paid it whole, as the elemento perequativo: art. 57 c. 8 reduces the minimo contrattuale alone (worker-favourable reading; read on the apprentice's own minimo it would follow the percentage of the year).",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-23T09:40:10Z",
+              "verification_status": "verified",
+              "effective_from": "2025-01-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T09:40:10Z",
+              "review_id": "2026-12-23-ai-logistica-viaggiante-special-transport"
+            }
+          },
+          "apprenticeship_pct_relevant": false
+        },
+        {
           "code": "MANEGGIO_DENARO",
           "description": "Indennità di maneggio denaro, 4% (art. 15 c. 2)",
           "monthly": {
@@ -1340,7 +1468,8 @@
           "percentage_rate": "0.04",
           "percentage_base_allowances": [
             "EPA",
-            "ELEMENTO_PEREQUATIVO"
+            "ELEMENTO_PEREQUATIVO",
+            "INDENNITA_TRASPORTI_SPECIALI"
           ],
           "percentage_include_seniority": true,
           "months_per_year": 12,
@@ -1391,7 +1520,8 @@
           "percentage_rate": "0.04",
           "percentage_base_allowances": [
             "EPA",
-            "ELEMENTO_PEREQUATIVO"
+            "ELEMENTO_PEREQUATIVO",
+            "INDENNITA_TRASPORTI_SPECIALI"
           ],
           "percentage_include_seniority": true,
           "tfr_relevant": false,
@@ -1859,6 +1989,68 @@
           "apprenticeship_pct_relevant": false
         },
         {
+          "code": "INDENNITA_TRASPORTI_SPECIALI",
+          "description": "Indennità sostitutiva degli accordi integrativi, 9,80% del minimo (art. 45 c. 2, trasporti speciali)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2025-01-01",
+                "valid_until": "2026-01-01",
+                "value": "156.46"
+              },
+              {
+                "valid_from": "2026-01-01",
+                "valid_until": "2027-01-01",
+                "value": "159.71"
+              },
+              {
+                "valid_from": "2027-01-01",
+                "valid_until": "2027-06-01",
+                "value": "159.71"
+              },
+              {
+                "valid_from": "2027-06-01",
+                "valid_until": null,
+                "value": "160.52"
+              }
+            ]
+          },
+          "percentage_rate": "0.098",
+          "percentage_include_individual": false,
+          "option": "equalisation_element",
+          "option_choices": [
+            "special_transport"
+          ],
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-logistica-testo-unico-2025",
+                "title": "CCNL Logistica, Trasporto Merci e Spedizione 6 dicembre 2024, testo unico (Verbale di accordo 25 settembre 2025)",
+                "kind": "associazione",
+                "url": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
+                "published_on": "2025-09-25",
+                "sha256": "99d743d0924958c9cea8e80ec97377763090ad2b3b84d1a4bb8aa5900f0d6e24"
+              },
+              "page": "61",
+              "section": "Art. 45 c. 2 and dichiarazione a verbale - Trasporti speciali",
+              "quote": "Tenuto presente la non applicazione degli accordi integrativi per i settori di cui al comma precedente delle presenti disposizioni particolari, le imprese di detti settori corrisponderanno una indennità sostitutiva nella misura del 9,80% del minimo contrattuale conglobato. [...] Le parti si danno atto che l'indennità sostitutiva di cui al comma 2 viene calcolata a far data dall'1 febbraio 1977 sulla sola retribuzione tabellare in applicazione dell'accordo 24 giugno 1977."
+            },
+            "transformation": "9.80% a month of the minimo of the level, paid by a firm whose only trade is the carriage of meat, of milk or of monopoly goods, or a transport complementary or subsidiary to the railways (c. 1). The base is the minimo alone, 'sulla sola retribuzione tabellare': the EPA, the scatti and the individual elements stay out. Paid only when the employer states the choice special_transport of the option equalisation_element, in the place of the elemento perequativo: that one is owed where a territorial agreement was not reached in time, and c. 1 takes those agreements away from these firms. The text does not say the period: the minimo is a monthly amount, so the allowance is monthly. It is in the 14 mensilità and in the hourly and daily pay: it replaces the agreements whose premi are point 4 of art. 61 c. 1, a list that takes in 'eventuali altri aumenti comunque denominati'. The other reading, twelve payments, is less by EUR 319.42 a year at this level in 2026. It is in the TFR base. The list of art. 37 c. 2 is closed and names the 'premi di operosità previsti dagli accordi integrativi locali di cui all'art. 45 del CCNL 1.3.1991'; art. 45 c. 2 calls this allowance an 'indennità sostitutiva' of the accordi integrativi and does not name the premi. The text goes no further, so the reading that favours the worker is taken. The CCNL of 1 March 1991 was not found and not read: it could settle the point. The other reading, out of the base, is EUR 165.63 less TFR a year at this level in 2026. The 1.5% of art. 38 c. 5 is in the base on another ground: the list names the 'erogazioni di cui all'art.38'. In the sickness of Sezione prima the part of the INPS indemnity that stands for it is not set against the top-up: art. 63 c. 14 names points 1, 2, 3, 4 and 6 of art. 61 c. 1, not this allowance. For the TFR it is read with those premi and here it is not: two ambiguous clauses, each read in favour of the worker. Read as point 4 the worker would have less, 8.8% of the indemnity at this level in 2026. An apprentice is paid it whole, as the elemento perequativo: art. 57 c. 8 reduces the minimo contrattuale alone (worker-favourable reading; read on the apprentice's own minimo it would follow the percentage of the year).",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-23T09:40:10Z",
+              "verification_status": "verified",
+              "effective_from": "2025-01-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T09:40:10Z",
+              "review_id": "2026-12-23-ai-logistica-viaggiante-special-transport"
+            }
+          },
+          "apprenticeship_pct_relevant": false
+        },
+        {
           "code": "MANEGGIO_DENARO",
           "description": "Indennità di maneggio denaro, 4% (art. 15 c. 2)",
           "monthly": {
@@ -1874,7 +2066,8 @@
           "percentage_rate": "0.04",
           "percentage_base_allowances": [
             "EPA",
-            "ELEMENTO_PEREQUATIVO"
+            "ELEMENTO_PEREQUATIVO",
+            "INDENNITA_TRASPORTI_SPECIALI"
           ],
           "percentage_include_seniority": true,
           "months_per_year": 12,
@@ -1925,7 +2118,8 @@
           "percentage_rate": "0.04",
           "percentage_base_allowances": [
             "EPA",
-            "ELEMENTO_PEREQUATIVO"
+            "ELEMENTO_PEREQUATIVO",
+            "INDENNITA_TRASPORTI_SPECIALI"
           ],
           "percentage_include_seniority": true,
           "tfr_relevant": false,
@@ -2390,6 +2584,68 @@
           "apprenticeship_pct_relevant": false
         },
         {
+          "code": "INDENNITA_TRASPORTI_SPECIALI",
+          "description": "Indennità sostitutiva degli accordi integrativi, 9,80% del minimo (art. 45 c. 2, trasporti speciali)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2025-01-01",
+                "valid_until": "2026-01-01",
+                "value": "165.00"
+              },
+              {
+                "valid_from": "2026-01-01",
+                "valid_until": "2027-01-01",
+                "value": "168.41"
+              },
+              {
+                "valid_from": "2027-01-01",
+                "valid_until": "2027-06-01",
+                "value": "168.41"
+              },
+              {
+                "valid_from": "2027-06-01",
+                "valid_until": null,
+                "value": "169.27"
+              }
+            ]
+          },
+          "percentage_rate": "0.098",
+          "percentage_include_individual": false,
+          "option": "equalisation_element",
+          "option_choices": [
+            "special_transport"
+          ],
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-logistica-testo-unico-2025",
+                "title": "CCNL Logistica, Trasporto Merci e Spedizione 6 dicembre 2024, testo unico (Verbale di accordo 25 settembre 2025)",
+                "kind": "associazione",
+                "url": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
+                "published_on": "2025-09-25",
+                "sha256": "99d743d0924958c9cea8e80ec97377763090ad2b3b84d1a4bb8aa5900f0d6e24"
+              },
+              "page": "61",
+              "section": "Art. 45 c. 2 and dichiarazione a verbale - Trasporti speciali",
+              "quote": "Tenuto presente la non applicazione degli accordi integrativi per i settori di cui al comma precedente delle presenti disposizioni particolari, le imprese di detti settori corrisponderanno una indennità sostitutiva nella misura del 9,80% del minimo contrattuale conglobato. [...] Le parti si danno atto che l'indennità sostitutiva di cui al comma 2 viene calcolata a far data dall'1 febbraio 1977 sulla sola retribuzione tabellare in applicazione dell'accordo 24 giugno 1977."
+            },
+            "transformation": "9.80% a month of the minimo of the level, paid by a firm whose only trade is the carriage of meat, of milk or of monopoly goods, or a transport complementary or subsidiary to the railways (c. 1). The base is the minimo alone, 'sulla sola retribuzione tabellare': the EPA, the scatti and the individual elements stay out. Paid only when the employer states the choice special_transport of the option equalisation_element, in the place of the elemento perequativo: that one is owed where a territorial agreement was not reached in time, and c. 1 takes those agreements away from these firms. The text does not say the period: the minimo is a monthly amount, so the allowance is monthly. It is in the 14 mensilità and in the hourly and daily pay: it replaces the agreements whose premi are point 4 of art. 61 c. 1, a list that takes in 'eventuali altri aumenti comunque denominati'. The other reading, twelve payments, is less by EUR 336.82 a year at this level in 2026. It is in the TFR base. The list of art. 37 c. 2 is closed and names the 'premi di operosità previsti dagli accordi integrativi locali di cui all'art. 45 del CCNL 1.3.1991'; art. 45 c. 2 calls this allowance an 'indennità sostitutiva' of the accordi integrativi and does not name the premi. The text goes no further, so the reading that favours the worker is taken. The CCNL of 1 March 1991 was not found and not read: it could settle the point. The other reading, out of the base, is EUR 174.65 less TFR a year at this level in 2026. The 1.5% of art. 38 c. 5 is in the base on another ground: the list names the 'erogazioni di cui all'art.38'. In the sickness of Sezione prima the part of the INPS indemnity that stands for it is not set against the top-up: art. 63 c. 14 names points 1, 2, 3, 4 and 6 of art. 61 c. 1, not this allowance. For the TFR it is read with those premi and here it is not: two ambiguous clauses, each read in favour of the worker. Read as point 4 the worker would have less, 8.9% of the indemnity at this level in 2026. An apprentice is paid it whole, as the elemento perequativo: art. 57 c. 8 reduces the minimo contrattuale alone (worker-favourable reading; read on the apprentice's own minimo it would follow the percentage of the year).",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-23T09:40:10Z",
+              "verification_status": "verified",
+              "effective_from": "2025-01-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T09:40:10Z",
+              "review_id": "2026-12-23-ai-logistica-viaggiante-special-transport"
+            }
+          },
+          "apprenticeship_pct_relevant": false
+        },
+        {
           "code": "MANEGGIO_DENARO",
           "description": "Indennità di maneggio denaro, 4% (art. 15 c. 2)",
           "monthly": {
@@ -2405,7 +2661,8 @@
           "percentage_rate": "0.04",
           "percentage_base_allowances": [
             "EPA",
-            "ELEMENTO_PEREQUATIVO"
+            "ELEMENTO_PEREQUATIVO",
+            "INDENNITA_TRASPORTI_SPECIALI"
           ],
           "percentage_include_seniority": true,
           "months_per_year": 12,
@@ -2456,7 +2713,8 @@
           "percentage_rate": "0.04",
           "percentage_base_allowances": [
             "EPA",
-            "ELEMENTO_PEREQUATIVO"
+            "ELEMENTO_PEREQUATIVO",
+            "INDENNITA_TRASPORTI_SPECIALI"
           ],
           "percentage_include_seniority": true,
           "tfr_relevant": false,
@@ -2924,6 +3182,68 @@
           "apprenticeship_pct_relevant": false
         },
         {
+          "code": "INDENNITA_TRASPORTI_SPECIALI",
+          "description": "Indennità sostitutiva degli accordi integrativi, 9,80% del minimo (art. 45 c. 2, trasporti speciali)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2025-01-01",
+                "valid_until": "2026-01-01",
+                "value": "165.00"
+              },
+              {
+                "valid_from": "2026-01-01",
+                "valid_until": "2027-01-01",
+                "value": "168.41"
+              },
+              {
+                "valid_from": "2027-01-01",
+                "valid_until": "2027-06-01",
+                "value": "168.41"
+              },
+              {
+                "valid_from": "2027-06-01",
+                "valid_until": null,
+                "value": "169.27"
+              }
+            ]
+          },
+          "percentage_rate": "0.098",
+          "percentage_include_individual": false,
+          "option": "equalisation_element",
+          "option_choices": [
+            "special_transport"
+          ],
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-logistica-testo-unico-2025",
+                "title": "CCNL Logistica, Trasporto Merci e Spedizione 6 dicembre 2024, testo unico (Verbale di accordo 25 settembre 2025)",
+                "kind": "associazione",
+                "url": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
+                "published_on": "2025-09-25",
+                "sha256": "99d743d0924958c9cea8e80ec97377763090ad2b3b84d1a4bb8aa5900f0d6e24"
+              },
+              "page": "61",
+              "section": "Art. 45 c. 2 and dichiarazione a verbale - Trasporti speciali",
+              "quote": "Tenuto presente la non applicazione degli accordi integrativi per i settori di cui al comma precedente delle presenti disposizioni particolari, le imprese di detti settori corrisponderanno una indennità sostitutiva nella misura del 9,80% del minimo contrattuale conglobato. [...] Le parti si danno atto che l'indennità sostitutiva di cui al comma 2 viene calcolata a far data dall'1 febbraio 1977 sulla sola retribuzione tabellare in applicazione dell'accordo 24 giugno 1977."
+            },
+            "transformation": "9.80% a month of the minimo of the level, paid by a firm whose only trade is the carriage of meat, of milk or of monopoly goods, or a transport complementary or subsidiary to the railways (c. 1). The base is the minimo alone, 'sulla sola retribuzione tabellare': the EPA, the scatti and the individual elements stay out. Paid only when the employer states the choice special_transport of the option equalisation_element, in the place of the elemento perequativo: that one is owed where a territorial agreement was not reached in time, and c. 1 takes those agreements away from these firms. The text does not say the period: the minimo is a monthly amount, so the allowance is monthly. It is in the 14 mensilità and in the hourly and daily pay: it replaces the agreements whose premi are point 4 of art. 61 c. 1, a list that takes in 'eventuali altri aumenti comunque denominati'. The other reading, twelve payments, is less by EUR 336.82 a year at this level in 2026. It is in the TFR base. The list of art. 37 c. 2 is closed and names the 'premi di operosità previsti dagli accordi integrativi locali di cui all'art. 45 del CCNL 1.3.1991'; art. 45 c. 2 calls this allowance an 'indennità sostitutiva' of the accordi integrativi and does not name the premi. The text goes no further, so the reading that favours the worker is taken. The CCNL of 1 March 1991 was not found and not read: it could settle the point. The other reading, out of the base, is EUR 174.65 less TFR a year at this level in 2026. The 1.5% of art. 38 c. 5 is in the base on another ground: the list names the 'erogazioni di cui all'art.38'. In the sickness of Sezione prima the part of the INPS indemnity that stands for it is not set against the top-up: art. 63 c. 14 names points 1, 2, 3, 4 and 6 of art. 61 c. 1, not this allowance. For the TFR it is read with those premi and here it is not: two ambiguous clauses, each read in favour of the worker. Read as point 4 the worker would have less, 8.8% of the indemnity at this level in 2026. An apprentice is paid it whole, as the elemento perequativo: art. 57 c. 8 reduces the minimo contrattuale alone (worker-favourable reading; read on the apprentice's own minimo it would follow the percentage of the year).",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-23T09:40:10Z",
+              "verification_status": "verified",
+              "effective_from": "2025-01-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T09:40:10Z",
+              "review_id": "2026-12-23-ai-logistica-viaggiante-special-transport"
+            }
+          },
+          "apprenticeship_pct_relevant": false
+        },
+        {
           "code": "MANEGGIO_DENARO",
           "description": "Indennità di maneggio denaro, 4% (art. 15 c. 2)",
           "monthly": {
@@ -2939,7 +3259,8 @@
           "percentage_rate": "0.04",
           "percentage_base_allowances": [
             "EPA",
-            "ELEMENTO_PEREQUATIVO"
+            "ELEMENTO_PEREQUATIVO",
+            "INDENNITA_TRASPORTI_SPECIALI"
           ],
           "percentage_include_seniority": true,
           "months_per_year": 12,
@@ -2990,7 +3311,8 @@
           "percentage_rate": "0.04",
           "percentage_base_allowances": [
             "EPA",
-            "ELEMENTO_PEREQUATIVO"
+            "ELEMENTO_PEREQUATIVO",
+            "INDENNITA_TRASPORTI_SPECIALI"
           ],
           "percentage_include_seniority": true,
           "tfr_relevant": false,
@@ -3455,6 +3777,68 @@
           "apprenticeship_pct_relevant": false
         },
         {
+          "code": "INDENNITA_TRASPORTI_SPECIALI",
+          "description": "Indennità sostitutiva degli accordi integrativi, 9,80% del minimo (art. 45 c. 2, trasporti speciali)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2025-01-01",
+                "valid_until": "2026-01-01",
+                "value": "169.26"
+              },
+              {
+                "valid_from": "2026-01-01",
+                "valid_until": "2027-01-01",
+                "value": "172.77"
+              },
+              {
+                "valid_from": "2027-01-01",
+                "valid_until": "2027-06-01",
+                "value": "172.77"
+              },
+              {
+                "valid_from": "2027-06-01",
+                "valid_until": null,
+                "value": "173.65"
+              }
+            ]
+          },
+          "percentage_rate": "0.098",
+          "percentage_include_individual": false,
+          "option": "equalisation_element",
+          "option_choices": [
+            "special_transport"
+          ],
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-logistica-testo-unico-2025",
+                "title": "CCNL Logistica, Trasporto Merci e Spedizione 6 dicembre 2024, testo unico (Verbale di accordo 25 settembre 2025)",
+                "kind": "associazione",
+                "url": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
+                "published_on": "2025-09-25",
+                "sha256": "99d743d0924958c9cea8e80ec97377763090ad2b3b84d1a4bb8aa5900f0d6e24"
+              },
+              "page": "61",
+              "section": "Art. 45 c. 2 and dichiarazione a verbale - Trasporti speciali",
+              "quote": "Tenuto presente la non applicazione degli accordi integrativi per i settori di cui al comma precedente delle presenti disposizioni particolari, le imprese di detti settori corrisponderanno una indennità sostitutiva nella misura del 9,80% del minimo contrattuale conglobato. [...] Le parti si danno atto che l'indennità sostitutiva di cui al comma 2 viene calcolata a far data dall'1 febbraio 1977 sulla sola retribuzione tabellare in applicazione dell'accordo 24 giugno 1977."
+            },
+            "transformation": "9.80% a month of the minimo of the level, paid by a firm whose only trade is the carriage of meat, of milk or of monopoly goods, or a transport complementary or subsidiary to the railways (c. 1). The base is the minimo alone, 'sulla sola retribuzione tabellare': the EPA, the scatti and the individual elements stay out. Paid only when the employer states the choice special_transport of the option equalisation_element, in the place of the elemento perequativo: that one is owed where a territorial agreement was not reached in time, and c. 1 takes those agreements away from these firms. The text does not say the period: the minimo is a monthly amount, so the allowance is monthly. It is in the 14 mensilità and in the hourly and daily pay: it replaces the agreements whose premi are point 4 of art. 61 c. 1, a list that takes in 'eventuali altri aumenti comunque denominati'. The other reading, twelve payments, is less by EUR 345.54 a year at this level in 2026. It is in the TFR base. The list of art. 37 c. 2 is closed and names the 'premi di operosità previsti dagli accordi integrativi locali di cui all'art. 45 del CCNL 1.3.1991'; art. 45 c. 2 calls this allowance an 'indennità sostitutiva' of the accordi integrativi and does not name the premi. The text goes no further, so the reading that favours the worker is taken. The CCNL of 1 March 1991 was not found and not read: it could settle the point. The other reading, out of the base, is EUR 179.17 less TFR a year at this level in 2026. The 1.5% of art. 38 c. 5 is in the base on another ground: the list names the 'erogazioni di cui all'art.38'. In the sickness of Sezione prima the part of the INPS indemnity that stands for it is not set against the top-up: art. 63 c. 14 names points 1, 2, 3, 4 and 6 of art. 61 c. 1, not this allowance. For the TFR it is read with those premi and here it is not: two ambiguous clauses, each read in favour of the worker. Read as point 4 the worker would have less, 8.8% of the indemnity at this level in 2026. An apprentice is paid it whole, as the elemento perequativo: art. 57 c. 8 reduces the minimo contrattuale alone (worker-favourable reading; read on the apprentice's own minimo it would follow the percentage of the year).",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-23T09:40:10Z",
+              "verification_status": "verified",
+              "effective_from": "2025-01-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T09:40:10Z",
+              "review_id": "2026-12-23-ai-logistica-viaggiante-special-transport"
+            }
+          },
+          "apprenticeship_pct_relevant": false
+        },
+        {
           "code": "MANEGGIO_DENARO",
           "description": "Indennità di maneggio denaro, 4% (art. 15 c. 2)",
           "monthly": {
@@ -3470,7 +3854,8 @@
           "percentage_rate": "0.04",
           "percentage_base_allowances": [
             "EPA",
-            "ELEMENTO_PEREQUATIVO"
+            "ELEMENTO_PEREQUATIVO",
+            "INDENNITA_TRASPORTI_SPECIALI"
           ],
           "percentage_include_seniority": true,
           "months_per_year": 12,
@@ -3521,7 +3906,8 @@
           "percentage_rate": "0.04",
           "percentage_base_allowances": [
             "EPA",
-            "ELEMENTO_PEREQUATIVO"
+            "ELEMENTO_PEREQUATIVO",
+            "INDENNITA_TRASPORTI_SPECIALI"
           ],
           "percentage_include_seniority": true,
           "tfr_relevant": false,
@@ -4069,6 +4455,68 @@
           "apprenticeship_pct_relevant": false
         },
         {
+          "code": "INDENNITA_TRASPORTI_SPECIALI",
+          "description": "Indennità sostitutiva degli accordi integrativi, 9,80% del minimo (art. 45 c. 2, trasporti speciali)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2025-01-01",
+                "valid_until": "2026-01-01",
+                "value": "177.59"
+              },
+              {
+                "valid_from": "2026-01-01",
+                "valid_until": "2027-01-01",
+                "value": "181.24"
+              },
+              {
+                "valid_from": "2027-01-01",
+                "valid_until": "2027-06-01",
+                "value": "181.24"
+              },
+              {
+                "valid_from": "2027-06-01",
+                "valid_until": null,
+                "value": "182.15"
+              }
+            ]
+          },
+          "percentage_rate": "0.098",
+          "percentage_include_individual": false,
+          "option": "equalisation_element",
+          "option_choices": [
+            "special_transport"
+          ],
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-logistica-testo-unico-2025",
+                "title": "CCNL Logistica, Trasporto Merci e Spedizione 6 dicembre 2024, testo unico (Verbale di accordo 25 settembre 2025)",
+                "kind": "associazione",
+                "url": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
+                "published_on": "2025-09-25",
+                "sha256": "99d743d0924958c9cea8e80ec97377763090ad2b3b84d1a4bb8aa5900f0d6e24"
+              },
+              "page": "61",
+              "section": "Art. 45 c. 2 and dichiarazione a verbale - Trasporti speciali",
+              "quote": "Tenuto presente la non applicazione degli accordi integrativi per i settori di cui al comma precedente delle presenti disposizioni particolari, le imprese di detti settori corrisponderanno una indennità sostitutiva nella misura del 9,80% del minimo contrattuale conglobato. [...] Le parti si danno atto che l'indennità sostitutiva di cui al comma 2 viene calcolata a far data dall'1 febbraio 1977 sulla sola retribuzione tabellare in applicazione dell'accordo 24 giugno 1977."
+            },
+            "transformation": "9.80% a month of the minimo of the level, paid by a firm whose only trade is the carriage of meat, of milk or of monopoly goods, or a transport complementary or subsidiary to the railways (c. 1). The base is the minimo alone, 'sulla sola retribuzione tabellare': the EPA, the scatti and the individual elements stay out. Paid only when the employer states the choice special_transport of the option equalisation_element, in the place of the elemento perequativo: that one is owed where a territorial agreement was not reached in time, and c. 1 takes those agreements away from these firms. The text does not say the period: the minimo is a monthly amount, so the allowance is monthly. It is in the 14 mensilità and in the hourly and daily pay: it replaces the agreements whose premi are point 4 of art. 61 c. 1, a list that takes in 'eventuali altri aumenti comunque denominati'. The other reading, twelve payments, is less by EUR 362.48 a year at this level in 2026. It is in the TFR base. The list of art. 37 c. 2 is closed and names the 'premi di operosità previsti dagli accordi integrativi locali di cui all'art. 45 del CCNL 1.3.1991'; art. 45 c. 2 calls this allowance an 'indennità sostitutiva' of the accordi integrativi and does not name the premi. The text goes no further, so the reading that favours the worker is taken. The CCNL of 1 March 1991 was not found and not read: it could settle the point. The other reading, out of the base, is EUR 187.95 less TFR a year at this level in 2026. The 1.5% of art. 38 c. 5 is in the base on another ground: the list names the 'erogazioni di cui all'art.38'. In the sickness of Sezione prima the part of the INPS indemnity that stands for it is not set against the top-up: art. 63 c. 14 names points 1, 2, 3, 4 and 6 of art. 61 c. 1, not this allowance. For the TFR it is read with those premi and here it is not: two ambiguous clauses, each read in favour of the worker. Read as point 4 the worker would have less, 8.8% of the indemnity at this level in 2026. An apprentice is paid it whole, as the elemento perequativo: art. 57 c. 8 reduces the minimo contrattuale alone (worker-favourable reading; read on the apprentice's own minimo it would follow the percentage of the year).",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-23T09:40:10Z",
+              "verification_status": "verified",
+              "effective_from": "2025-01-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T09:40:10Z",
+              "review_id": "2026-12-23-ai-logistica-viaggiante-special-transport"
+            }
+          },
+          "apprenticeship_pct_relevant": false
+        },
+        {
           "code": "MANEGGIO_DENARO",
           "description": "Indennità di maneggio denaro, 4% (art. 15 c. 2)",
           "monthly": {
@@ -4085,7 +4533,8 @@
           "percentage_base_allowances": [
             "EPA",
             "EDR_2011",
-            "ELEMENTO_PEREQUATIVO"
+            "ELEMENTO_PEREQUATIVO",
+            "INDENNITA_TRASPORTI_SPECIALI"
           ],
           "percentage_include_seniority": true,
           "months_per_year": 12,
@@ -4137,7 +4586,8 @@
           "percentage_base_allowances": [
             "EPA",
             "EDR_2011_SEZIONE_SECONDA",
-            "ELEMENTO_PEREQUATIVO"
+            "ELEMENTO_PEREQUATIVO",
+            "INDENNITA_TRASPORTI_SPECIALI"
           ],
           "percentage_include_seniority": true,
           "tfr_relevant": false,
@@ -4685,6 +5135,68 @@
           "apprenticeship_pct_relevant": false
         },
         {
+          "code": "INDENNITA_TRASPORTI_SPECIALI",
+          "description": "Indennità sostitutiva degli accordi integrativi, 9,80% del minimo (art. 45 c. 2, trasporti speciali)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2025-01-01",
+                "valid_until": "2026-01-01",
+                "value": "178.30"
+              },
+              {
+                "valid_from": "2026-01-01",
+                "valid_until": "2027-01-01",
+                "value": "181.97"
+              },
+              {
+                "valid_from": "2027-01-01",
+                "valid_until": "2027-06-01",
+                "value": "181.97"
+              },
+              {
+                "valid_from": "2027-06-01",
+                "valid_until": null,
+                "value": "182.89"
+              }
+            ]
+          },
+          "percentage_rate": "0.098",
+          "percentage_include_individual": false,
+          "option": "equalisation_element",
+          "option_choices": [
+            "special_transport"
+          ],
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-logistica-testo-unico-2025",
+                "title": "CCNL Logistica, Trasporto Merci e Spedizione 6 dicembre 2024, testo unico (Verbale di accordo 25 settembre 2025)",
+                "kind": "associazione",
+                "url": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
+                "published_on": "2025-09-25",
+                "sha256": "99d743d0924958c9cea8e80ec97377763090ad2b3b84d1a4bb8aa5900f0d6e24"
+              },
+              "page": "61",
+              "section": "Art. 45 c. 2 and dichiarazione a verbale - Trasporti speciali",
+              "quote": "Tenuto presente la non applicazione degli accordi integrativi per i settori di cui al comma precedente delle presenti disposizioni particolari, le imprese di detti settori corrisponderanno una indennità sostitutiva nella misura del 9,80% del minimo contrattuale conglobato. [...] Le parti si danno atto che l'indennità sostitutiva di cui al comma 2 viene calcolata a far data dall'1 febbraio 1977 sulla sola retribuzione tabellare in applicazione dell'accordo 24 giugno 1977."
+            },
+            "transformation": "9.80% a month of the minimo of the level, paid by a firm whose only trade is the carriage of meat, of milk or of monopoly goods, or a transport complementary or subsidiary to the railways (c. 1). The base is the minimo alone, 'sulla sola retribuzione tabellare': the EPA, the scatti and the individual elements stay out. Paid only when the employer states the choice special_transport of the option equalisation_element, in the place of the elemento perequativo: that one is owed where a territorial agreement was not reached in time, and c. 1 takes those agreements away from these firms. The text does not say the period: the minimo is a monthly amount, so the allowance is monthly. It is in the 14 mensilità and in the hourly and daily pay: it replaces the agreements whose premi are point 4 of art. 61 c. 1, a list that takes in 'eventuali altri aumenti comunque denominati'. The other reading, twelve payments, is less by EUR 363.94 a year at this level in 2026. It is in the TFR base. The list of art. 37 c. 2 is closed and names the 'premi di operosità previsti dagli accordi integrativi locali di cui all'art. 45 del CCNL 1.3.1991'; art. 45 c. 2 calls this allowance an 'indennità sostitutiva' of the accordi integrativi and does not name the premi. The text goes no further, so the reading that favours the worker is taken. The CCNL of 1 March 1991 was not found and not read: it could settle the point. The other reading, out of the base, is EUR 188.71 less TFR a year at this level in 2026. The 1.5% of art. 38 c. 5 is in the base on another ground: the list names the 'erogazioni di cui all'art.38'. In the sickness of Sezione prima the part of the INPS indemnity that stands for it is not set against the top-up: art. 63 c. 14 names points 1, 2, 3, 4 and 6 of art. 61 c. 1, not this allowance. For the TFR it is read with those premi and here it is not: two ambiguous clauses, each read in favour of the worker. Read as point 4 the worker would have less, 8.8% of the indemnity at this level in 2026. An apprentice is paid it whole, as the elemento perequativo: art. 57 c. 8 reduces the minimo contrattuale alone (worker-favourable reading; read on the apprentice's own minimo it would follow the percentage of the year).",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-23T09:40:10Z",
+              "verification_status": "verified",
+              "effective_from": "2025-01-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T09:40:10Z",
+              "review_id": "2026-12-23-ai-logistica-viaggiante-special-transport"
+            }
+          },
+          "apprenticeship_pct_relevant": false
+        },
+        {
           "code": "MANEGGIO_DENARO",
           "description": "Indennità di maneggio denaro, 4% (art. 15 c. 2)",
           "monthly": {
@@ -4701,7 +5213,8 @@
           "percentage_base_allowances": [
             "EPA",
             "EDR_2011",
-            "ELEMENTO_PEREQUATIVO"
+            "ELEMENTO_PEREQUATIVO",
+            "INDENNITA_TRASPORTI_SPECIALI"
           ],
           "percentage_include_seniority": true,
           "months_per_year": 12,
@@ -4753,7 +5266,8 @@
           "percentage_base_allowances": [
             "EPA",
             "EDR_2011_SEZIONE_SECONDA",
-            "ELEMENTO_PEREQUATIVO"
+            "ELEMENTO_PEREQUATIVO",
+            "INDENNITA_TRASPORTI_SPECIALI"
           ],
           "percentage_include_seniority": true,
           "tfr_relevant": false,
@@ -5301,6 +5815,68 @@
           "apprenticeship_pct_relevant": false
         },
         {
+          "code": "INDENNITA_TRASPORTI_SPECIALI",
+          "description": "Indennità sostitutiva degli accordi integrativi, 9,80% del minimo (art. 45 c. 2, trasporti speciali)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2025-01-01",
+                "valid_until": "2026-01-01",
+                "value": "183.95"
+              },
+              {
+                "valid_from": "2026-01-01",
+                "valid_until": "2027-01-01",
+                "value": "187.74"
+              },
+              {
+                "valid_from": "2027-01-01",
+                "valid_until": "2027-06-01",
+                "value": "187.74"
+              },
+              {
+                "valid_from": "2027-06-01",
+                "valid_until": null,
+                "value": "188.68"
+              }
+            ]
+          },
+          "percentage_rate": "0.098",
+          "percentage_include_individual": false,
+          "option": "equalisation_element",
+          "option_choices": [
+            "special_transport"
+          ],
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-logistica-testo-unico-2025",
+                "title": "CCNL Logistica, Trasporto Merci e Spedizione 6 dicembre 2024, testo unico (Verbale di accordo 25 settembre 2025)",
+                "kind": "associazione",
+                "url": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
+                "published_on": "2025-09-25",
+                "sha256": "99d743d0924958c9cea8e80ec97377763090ad2b3b84d1a4bb8aa5900f0d6e24"
+              },
+              "page": "61",
+              "section": "Art. 45 c. 2 and dichiarazione a verbale - Trasporti speciali",
+              "quote": "Tenuto presente la non applicazione degli accordi integrativi per i settori di cui al comma precedente delle presenti disposizioni particolari, le imprese di detti settori corrisponderanno una indennità sostitutiva nella misura del 9,80% del minimo contrattuale conglobato. [...] Le parti si danno atto che l'indennità sostitutiva di cui al comma 2 viene calcolata a far data dall'1 febbraio 1977 sulla sola retribuzione tabellare in applicazione dell'accordo 24 giugno 1977."
+            },
+            "transformation": "9.80% a month of the minimo of the level, paid by a firm whose only trade is the carriage of meat, of milk or of monopoly goods, or a transport complementary or subsidiary to the railways (c. 1). The base is the minimo alone, 'sulla sola retribuzione tabellare': the EPA, the scatti and the individual elements stay out. Paid only when the employer states the choice special_transport of the option equalisation_element, in the place of the elemento perequativo: that one is owed where a territorial agreement was not reached in time, and c. 1 takes those agreements away from these firms. The text does not say the period: the minimo is a monthly amount, so the allowance is monthly. It is in the 14 mensilità and in the hourly and daily pay: it replaces the agreements whose premi are point 4 of art. 61 c. 1, a list that takes in 'eventuali altri aumenti comunque denominati'. The other reading, twelve payments, is less by EUR 375.48 a year at this level in 2026. It is in the TFR base. The list of art. 37 c. 2 is closed and names the 'premi di operosità previsti dagli accordi integrativi locali di cui all'art. 45 del CCNL 1.3.1991'; art. 45 c. 2 calls this allowance an 'indennità sostitutiva' of the accordi integrativi and does not name the premi. The text goes no further, so the reading that favours the worker is taken. The CCNL of 1 March 1991 was not found and not read: it could settle the point. The other reading, out of the base, is EUR 194.69 less TFR a year at this level in 2026. The 1.5% of art. 38 c. 5 is in the base on another ground: the list names the 'erogazioni di cui all'art.38'. In the sickness of Sezione prima the part of the INPS indemnity that stands for it is not set against the top-up: art. 63 c. 14 names points 1, 2, 3, 4 and 6 of art. 61 c. 1, not this allowance. For the TFR it is read with those premi and here it is not: two ambiguous clauses, each read in favour of the worker. Read as point 4 the worker would have less, 8.8% of the indemnity at this level in 2026. An apprentice is paid it whole, as the elemento perequativo: art. 57 c. 8 reduces the minimo contrattuale alone (worker-favourable reading; read on the apprentice's own minimo it would follow the percentage of the year).",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-23T09:40:10Z",
+              "verification_status": "verified",
+              "effective_from": "2025-01-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T09:40:10Z",
+              "review_id": "2026-12-23-ai-logistica-viaggiante-special-transport"
+            }
+          },
+          "apprenticeship_pct_relevant": false
+        },
+        {
           "code": "MANEGGIO_DENARO",
           "description": "Indennità di maneggio denaro, 4% (art. 15 c. 2)",
           "monthly": {
@@ -5317,7 +5893,8 @@
           "percentage_base_allowances": [
             "EPA",
             "EDR_2011",
-            "ELEMENTO_PEREQUATIVO"
+            "ELEMENTO_PEREQUATIVO",
+            "INDENNITA_TRASPORTI_SPECIALI"
           ],
           "percentage_include_seniority": true,
           "months_per_year": 12,
@@ -5369,7 +5946,8 @@
           "percentage_base_allowances": [
             "EPA",
             "EDR_2011_SEZIONE_SECONDA",
-            "ELEMENTO_PEREQUATIVO"
+            "ELEMENTO_PEREQUATIVO",
+            "INDENNITA_TRASPORTI_SPECIALI"
           ],
           "percentage_include_seniority": true,
           "tfr_relevant": false,
@@ -5917,6 +6495,68 @@
           "apprenticeship_pct_relevant": false
         },
         {
+          "code": "INDENNITA_TRASPORTI_SPECIALI",
+          "description": "Indennità sostitutiva degli accordi integrativi, 9,80% del minimo (art. 45 c. 2, trasporti speciali)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2025-01-01",
+                "valid_until": "2026-01-01",
+                "value": "184.05"
+              },
+              {
+                "valid_from": "2026-01-01",
+                "valid_until": "2027-01-01",
+                "value": "187.86"
+              },
+              {
+                "valid_from": "2027-01-01",
+                "valid_until": "2027-06-01",
+                "value": "187.86"
+              },
+              {
+                "valid_from": "2027-06-01",
+                "valid_until": null,
+                "value": "188.81"
+              }
+            ]
+          },
+          "percentage_rate": "0.098",
+          "percentage_include_individual": false,
+          "option": "equalisation_element",
+          "option_choices": [
+            "special_transport"
+          ],
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-logistica-testo-unico-2025",
+                "title": "CCNL Logistica, Trasporto Merci e Spedizione 6 dicembre 2024, testo unico (Verbale di accordo 25 settembre 2025)",
+                "kind": "associazione",
+                "url": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
+                "published_on": "2025-09-25",
+                "sha256": "99d743d0924958c9cea8e80ec97377763090ad2b3b84d1a4bb8aa5900f0d6e24"
+              },
+              "page": "61",
+              "section": "Art. 45 c. 2 and dichiarazione a verbale - Trasporti speciali",
+              "quote": "Tenuto presente la non applicazione degli accordi integrativi per i settori di cui al comma precedente delle presenti disposizioni particolari, le imprese di detti settori corrisponderanno una indennità sostitutiva nella misura del 9,80% del minimo contrattuale conglobato. [...] Le parti si danno atto che l'indennità sostitutiva di cui al comma 2 viene calcolata a far data dall'1 febbraio 1977 sulla sola retribuzione tabellare in applicazione dell'accordo 24 giugno 1977."
+            },
+            "transformation": "9.80% a month of the minimo of the level, paid by a firm whose only trade is the carriage of meat, of milk or of monopoly goods, or a transport complementary or subsidiary to the railways (c. 1). The base is the minimo alone, 'sulla sola retribuzione tabellare': the EPA, the scatti and the individual elements stay out. Paid only when the employer states the choice special_transport of the option equalisation_element, in the place of the elemento perequativo: that one is owed where a territorial agreement was not reached in time, and c. 1 takes those agreements away from these firms. The text does not say the period: the minimo is a monthly amount, so the allowance is monthly. It is in the 14 mensilità and in the hourly and daily pay: it replaces the agreements whose premi are point 4 of art. 61 c. 1, a list that takes in 'eventuali altri aumenti comunque denominati'. The other reading, twelve payments, is less by EUR 375.72 a year at this level in 2026. It is in the TFR base. The list of art. 37 c. 2 is closed and names the 'premi di operosità previsti dagli accordi integrativi locali di cui all'art. 45 del CCNL 1.3.1991'; art. 45 c. 2 calls this allowance an 'indennità sostitutiva' of the accordi integrativi and does not name the premi. The text goes no further, so the reading that favours the worker is taken. The CCNL of 1 March 1991 was not found and not read: it could settle the point. The other reading, out of the base, is EUR 194.82 less TFR a year at this level in 2026. The 1.5% of art. 38 c. 5 is in the base on another ground: the list names the 'erogazioni di cui all'art.38'. In the sickness of Sezione prima the part of the INPS indemnity that stands for it is not set against the top-up: art. 63 c. 14 names points 1, 2, 3, 4 and 6 of art. 61 c. 1, not this allowance. For the TFR it is read with those premi and here it is not: two ambiguous clauses, each read in favour of the worker. Read as point 4 the worker would have less, 8.8% of the indemnity at this level in 2026. An apprentice is paid it whole, as the elemento perequativo: art. 57 c. 8 reduces the minimo contrattuale alone (worker-favourable reading; read on the apprentice's own minimo it would follow the percentage of the year).",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-23T09:40:10Z",
+              "verification_status": "verified",
+              "effective_from": "2025-01-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T09:40:10Z",
+              "review_id": "2026-12-23-ai-logistica-viaggiante-special-transport"
+            }
+          },
+          "apprenticeship_pct_relevant": false
+        },
+        {
           "code": "MANEGGIO_DENARO",
           "description": "Indennità di maneggio denaro, 4% (art. 15 c. 2)",
           "monthly": {
@@ -5933,7 +6573,8 @@
           "percentage_base_allowances": [
             "EPA",
             "EDR_2011",
-            "ELEMENTO_PEREQUATIVO"
+            "ELEMENTO_PEREQUATIVO",
+            "INDENNITA_TRASPORTI_SPECIALI"
           ],
           "percentage_include_seniority": true,
           "months_per_year": 12,
@@ -5985,7 +6626,8 @@
           "percentage_base_allowances": [
             "EPA",
             "EDR_2011_SEZIONE_SECONDA",
-            "ELEMENTO_PEREQUATIVO"
+            "ELEMENTO_PEREQUATIVO",
+            "INDENNITA_TRASPORTI_SPECIALI"
           ],
           "percentage_include_seniority": true,
           "tfr_relevant": false,
@@ -6520,6 +7162,68 @@
           "apprenticeship_pct_relevant": false
         },
         {
+          "code": "INDENNITA_TRASPORTI_SPECIALI",
+          "description": "Indennità sostitutiva degli accordi integrativi, 9,80% del minimo (art. 45 c. 2, trasporti speciali)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2025-01-01",
+                "valid_until": "2026-01-01",
+                "value": "184.16"
+              },
+              {
+                "valid_from": "2026-01-01",
+                "valid_until": "2027-01-01",
+                "value": "187.97"
+              },
+              {
+                "valid_from": "2027-01-01",
+                "valid_until": "2027-06-01",
+                "value": "187.97"
+              },
+              {
+                "valid_from": "2027-06-01",
+                "valid_until": null,
+                "value": "188.93"
+              }
+            ]
+          },
+          "percentage_rate": "0.098",
+          "percentage_include_individual": false,
+          "option": "equalisation_element",
+          "option_choices": [
+            "special_transport"
+          ],
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-logistica-testo-unico-2025",
+                "title": "CCNL Logistica, Trasporto Merci e Spedizione 6 dicembre 2024, testo unico (Verbale di accordo 25 settembre 2025)",
+                "kind": "associazione",
+                "url": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
+                "published_on": "2025-09-25",
+                "sha256": "99d743d0924958c9cea8e80ec97377763090ad2b3b84d1a4bb8aa5900f0d6e24"
+              },
+              "page": "61",
+              "section": "Art. 45 c. 2 and dichiarazione a verbale - Trasporti speciali",
+              "quote": "Tenuto presente la non applicazione degli accordi integrativi per i settori di cui al comma precedente delle presenti disposizioni particolari, le imprese di detti settori corrisponderanno una indennità sostitutiva nella misura del 9,80% del minimo contrattuale conglobato. [...] Le parti si danno atto che l'indennità sostitutiva di cui al comma 2 viene calcolata a far data dall'1 febbraio 1977 sulla sola retribuzione tabellare in applicazione dell'accordo 24 giugno 1977."
+            },
+            "transformation": "9.80% a month of the minimo of the level, paid by a firm whose only trade is the carriage of meat, of milk or of monopoly goods, or a transport complementary or subsidiary to the railways (c. 1). The base is the minimo alone, 'sulla sola retribuzione tabellare': the EPA, the scatti and the individual elements stay out. Paid only when the employer states the choice special_transport of the option equalisation_element, in the place of the elemento perequativo: that one is owed where a territorial agreement was not reached in time, and c. 1 takes those agreements away from these firms. The text does not say the period: the minimo is a monthly amount, so the allowance is monthly. It is in the 14 mensilità and in the hourly and daily pay: it replaces the agreements whose premi are point 4 of art. 61 c. 1, a list that takes in 'eventuali altri aumenti comunque denominati'. The other reading, twelve payments, is less by EUR 375.94 a year at this level in 2026. It is in the TFR base. The list of art. 37 c. 2 is closed and names the 'premi di operosità previsti dagli accordi integrativi locali di cui all'art. 45 del CCNL 1.3.1991'; art. 45 c. 2 calls this allowance an 'indennità sostitutiva' of the accordi integrativi and does not name the premi. The text goes no further, so the reading that favours the worker is taken. The CCNL of 1 March 1991 was not found and not read: it could settle the point. The other reading, out of the base, is EUR 194.93 less TFR a year at this level in 2026. The 1.5% of art. 38 c. 5 is in the base on another ground: the list names the 'erogazioni di cui all'art.38'. In the sickness of Sezione prima the part of the INPS indemnity that stands for it is not set against the top-up: art. 63 c. 14 names points 1, 2, 3, 4 and 6 of art. 61 c. 1, not this allowance. For the TFR it is read with those premi and here it is not: two ambiguous clauses, each read in favour of the worker. Read as point 4 the worker would have less, 8.8% of the indemnity at this level in 2026. An apprentice is paid it whole, as the elemento perequativo: art. 57 c. 8 reduces the minimo contrattuale alone (worker-favourable reading; read on the apprentice's own minimo it would follow the percentage of the year).",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-23T09:40:10Z",
+              "verification_status": "verified",
+              "effective_from": "2025-01-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T09:40:10Z",
+              "review_id": "2026-12-23-ai-logistica-viaggiante-special-transport"
+            }
+          },
+          "apprenticeship_pct_relevant": false
+        },
+        {
           "code": "MANEGGIO_DENARO",
           "description": "Indennità di maneggio denaro, 4% (art. 15 c. 2)",
           "monthly": {
@@ -6536,7 +7240,8 @@
           "percentage_base_allowances": [
             "EPA",
             "EDR_2011",
-            "ELEMENTO_PEREQUATIVO"
+            "ELEMENTO_PEREQUATIVO",
+            "INDENNITA_TRASPORTI_SPECIALI"
           ],
           "percentage_include_seniority": true,
           "months_per_year": 12,
@@ -6588,7 +7293,8 @@
           "percentage_base_allowances": [
             "EPA",
             "EDR_2011_SEZIONE_SECONDA",
-            "ELEMENTO_PEREQUATIVO"
+            "ELEMENTO_PEREQUATIVO",
+            "INDENNITA_TRASPORTI_SPECIALI"
           ],
           "percentage_include_seniority": true,
           "tfr_relevant": false,
@@ -7136,6 +7842,68 @@
           "apprenticeship_pct_relevant": false
         },
         {
+          "code": "INDENNITA_TRASPORTI_SPECIALI",
+          "description": "Indennità sostitutiva degli accordi integrativi, 9,80% del minimo (art. 45 c. 2, trasporti speciali)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2025-01-01",
+                "valid_until": "2026-01-01",
+                "value": "189.07"
+              },
+              {
+                "valid_from": "2026-01-01",
+                "valid_until": "2027-01-01",
+                "value": "192.98"
+              },
+              {
+                "valid_from": "2027-01-01",
+                "valid_until": "2027-06-01",
+                "value": "192.98"
+              },
+              {
+                "valid_from": "2027-06-01",
+                "valid_until": null,
+                "value": "193.95"
+              }
+            ]
+          },
+          "percentage_rate": "0.098",
+          "percentage_include_individual": false,
+          "option": "equalisation_element",
+          "option_choices": [
+            "special_transport"
+          ],
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-logistica-testo-unico-2025",
+                "title": "CCNL Logistica, Trasporto Merci e Spedizione 6 dicembre 2024, testo unico (Verbale di accordo 25 settembre 2025)",
+                "kind": "associazione",
+                "url": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
+                "published_on": "2025-09-25",
+                "sha256": "99d743d0924958c9cea8e80ec97377763090ad2b3b84d1a4bb8aa5900f0d6e24"
+              },
+              "page": "61",
+              "section": "Art. 45 c. 2 and dichiarazione a verbale - Trasporti speciali",
+              "quote": "Tenuto presente la non applicazione degli accordi integrativi per i settori di cui al comma precedente delle presenti disposizioni particolari, le imprese di detti settori corrisponderanno una indennità sostitutiva nella misura del 9,80% del minimo contrattuale conglobato. [...] Le parti si danno atto che l'indennità sostitutiva di cui al comma 2 viene calcolata a far data dall'1 febbraio 1977 sulla sola retribuzione tabellare in applicazione dell'accordo 24 giugno 1977."
+            },
+            "transformation": "9.80% a month of the minimo of the level, paid by a firm whose only trade is the carriage of meat, of milk or of monopoly goods, or a transport complementary or subsidiary to the railways (c. 1). The base is the minimo alone, 'sulla sola retribuzione tabellare': the EPA, the scatti and the individual elements stay out. Paid only when the employer states the choice special_transport of the option equalisation_element, in the place of the elemento perequativo: that one is owed where a territorial agreement was not reached in time, and c. 1 takes those agreements away from these firms. The text does not say the period: the minimo is a monthly amount, so the allowance is monthly. It is in the 14 mensilità and in the hourly and daily pay: it replaces the agreements whose premi are point 4 of art. 61 c. 1, a list that takes in 'eventuali altri aumenti comunque denominati'. The other reading, twelve payments, is less by EUR 385.96 a year at this level in 2026. It is in the TFR base. The list of art. 37 c. 2 is closed and names the 'premi di operosità previsti dagli accordi integrativi locali di cui all'art. 45 del CCNL 1.3.1991'; art. 45 c. 2 calls this allowance an 'indennità sostitutiva' of the accordi integrativi and does not name the premi. The text goes no further, so the reading that favours the worker is taken. The CCNL of 1 March 1991 was not found and not read: it could settle the point. The other reading, out of the base, is EUR 200.13 less TFR a year at this level in 2026. The 1.5% of art. 38 c. 5 is in the base on another ground: the list names the 'erogazioni di cui all'art.38'. In the sickness of Sezione prima the part of the INPS indemnity that stands for it is not set against the top-up: art. 63 c. 14 names points 1, 2, 3, 4 and 6 of art. 61 c. 1, not this allowance. For the TFR it is read with those premi and here it is not: two ambiguous clauses, each read in favour of the worker. Read as point 4 the worker would have less, 8.8% of the indemnity at this level in 2026. An apprentice is paid it whole, as the elemento perequativo: art. 57 c. 8 reduces the minimo contrattuale alone (worker-favourable reading; read on the apprentice's own minimo it would follow the percentage of the year).",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-23T09:40:10Z",
+              "verification_status": "verified",
+              "effective_from": "2025-01-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T09:40:10Z",
+              "review_id": "2026-12-23-ai-logistica-viaggiante-special-transport"
+            }
+          },
+          "apprenticeship_pct_relevant": false
+        },
+        {
           "code": "MANEGGIO_DENARO",
           "description": "Indennità di maneggio denaro, 4% (art. 15 c. 2)",
           "monthly": {
@@ -7152,7 +7920,8 @@
           "percentage_base_allowances": [
             "EPA",
             "EDR_2011",
-            "ELEMENTO_PEREQUATIVO"
+            "ELEMENTO_PEREQUATIVO",
+            "INDENNITA_TRASPORTI_SPECIALI"
           ],
           "percentage_include_seniority": true,
           "months_per_year": 12,
@@ -7204,7 +7973,8 @@
           "percentage_base_allowances": [
             "EPA",
             "EDR_2011_SEZIONE_SECONDA",
-            "ELEMENTO_PEREQUATIVO"
+            "ELEMENTO_PEREQUATIVO",
+            "INDENNITA_TRASPORTI_SPECIALI"
           ],
           "percentage_include_seniority": true,
           "tfr_relevant": false,
@@ -7752,6 +8522,68 @@
           "apprenticeship_pct_relevant": false
         },
         {
+          "code": "INDENNITA_TRASPORTI_SPECIALI",
+          "description": "Indennità sostitutiva degli accordi integrativi, 9,80% del minimo (art. 45 c. 2, trasporti speciali)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2025-01-01",
+                "valid_until": "2026-01-01",
+                "value": "189.18"
+              },
+              {
+                "valid_from": "2026-01-01",
+                "valid_until": "2027-01-01",
+                "value": "193.10"
+              },
+              {
+                "valid_from": "2027-01-01",
+                "valid_until": "2027-06-01",
+                "value": "193.10"
+              },
+              {
+                "valid_from": "2027-06-01",
+                "valid_until": null,
+                "value": "194.08"
+              }
+            ]
+          },
+          "percentage_rate": "0.098",
+          "percentage_include_individual": false,
+          "option": "equalisation_element",
+          "option_choices": [
+            "special_transport"
+          ],
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-logistica-testo-unico-2025",
+                "title": "CCNL Logistica, Trasporto Merci e Spedizione 6 dicembre 2024, testo unico (Verbale di accordo 25 settembre 2025)",
+                "kind": "associazione",
+                "url": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
+                "published_on": "2025-09-25",
+                "sha256": "99d743d0924958c9cea8e80ec97377763090ad2b3b84d1a4bb8aa5900f0d6e24"
+              },
+              "page": "61",
+              "section": "Art. 45 c. 2 and dichiarazione a verbale - Trasporti speciali",
+              "quote": "Tenuto presente la non applicazione degli accordi integrativi per i settori di cui al comma precedente delle presenti disposizioni particolari, le imprese di detti settori corrisponderanno una indennità sostitutiva nella misura del 9,80% del minimo contrattuale conglobato. [...] Le parti si danno atto che l'indennità sostitutiva di cui al comma 2 viene calcolata a far data dall'1 febbraio 1977 sulla sola retribuzione tabellare in applicazione dell'accordo 24 giugno 1977."
+            },
+            "transformation": "9.80% a month of the minimo of the level, paid by a firm whose only trade is the carriage of meat, of milk or of monopoly goods, or a transport complementary or subsidiary to the railways (c. 1). The base is the minimo alone, 'sulla sola retribuzione tabellare': the EPA, the scatti and the individual elements stay out. Paid only when the employer states the choice special_transport of the option equalisation_element, in the place of the elemento perequativo: that one is owed where a territorial agreement was not reached in time, and c. 1 takes those agreements away from these firms. The text does not say the period: the minimo is a monthly amount, so the allowance is monthly. It is in the 14 mensilità and in the hourly and daily pay: it replaces the agreements whose premi are point 4 of art. 61 c. 1, a list that takes in 'eventuali altri aumenti comunque denominati'. The other reading, twelve payments, is less by EUR 386.20 a year at this level in 2026. It is in the TFR base. The list of art. 37 c. 2 is closed and names the 'premi di operosità previsti dagli accordi integrativi locali di cui all'art. 45 del CCNL 1.3.1991'; art. 45 c. 2 calls this allowance an 'indennità sostitutiva' of the accordi integrativi and does not name the premi. The text goes no further, so the reading that favours the worker is taken. The CCNL of 1 March 1991 was not found and not read: it could settle the point. The other reading, out of the base, is EUR 200.25 less TFR a year at this level in 2026. The 1.5% of art. 38 c. 5 is in the base on another ground: the list names the 'erogazioni di cui all'art.38'. In the sickness of Sezione prima the part of the INPS indemnity that stands for it is not set against the top-up: art. 63 c. 14 names points 1, 2, 3, 4 and 6 of art. 61 c. 1, not this allowance. For the TFR it is read with those premi and here it is not: two ambiguous clauses, each read in favour of the worker. Read as point 4 the worker would have less, 8.8% of the indemnity at this level in 2026. An apprentice is paid it whole, as the elemento perequativo: art. 57 c. 8 reduces the minimo contrattuale alone (worker-favourable reading; read on the apprentice's own minimo it would follow the percentage of the year).",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-23T09:40:10Z",
+              "verification_status": "verified",
+              "effective_from": "2025-01-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T09:40:10Z",
+              "review_id": "2026-12-23-ai-logistica-viaggiante-special-transport"
+            }
+          },
+          "apprenticeship_pct_relevant": false
+        },
+        {
           "code": "MANEGGIO_DENARO",
           "description": "Indennità di maneggio denaro, 4% (art. 15 c. 2)",
           "monthly": {
@@ -7768,7 +8600,8 @@
           "percentage_base_allowances": [
             "EPA",
             "EDR_2011",
-            "ELEMENTO_PEREQUATIVO"
+            "ELEMENTO_PEREQUATIVO",
+            "INDENNITA_TRASPORTI_SPECIALI"
           ],
           "percentage_include_seniority": true,
           "months_per_year": 12,
@@ -7820,7 +8653,8 @@
           "percentage_base_allowances": [
             "EPA",
             "EDR_2011_SEZIONE_SECONDA",
-            "ELEMENTO_PEREQUATIVO"
+            "ELEMENTO_PEREQUATIVO",
+            "INDENNITA_TRASPORTI_SPECIALI"
           ],
           "percentage_include_seniority": true,
           "tfr_relevant": false,
@@ -8368,6 +9202,68 @@
           "apprenticeship_pct_relevant": false
         },
         {
+          "code": "INDENNITA_TRASPORTI_SPECIALI",
+          "description": "Indennità sostitutiva degli accordi integrativi, 9,80% del minimo (art. 45 c. 2, trasporti speciali)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2025-01-01",
+                "valid_until": "2026-01-01",
+                "value": "189.28"
+              },
+              {
+                "valid_from": "2026-01-01",
+                "valid_until": "2027-01-01",
+                "value": "193.22"
+              },
+              {
+                "valid_from": "2027-01-01",
+                "valid_until": "2027-06-01",
+                "value": "193.22"
+              },
+              {
+                "valid_from": "2027-06-01",
+                "valid_until": null,
+                "value": "194.20"
+              }
+            ]
+          },
+          "percentage_rate": "0.098",
+          "percentage_include_individual": false,
+          "option": "equalisation_element",
+          "option_choices": [
+            "special_transport"
+          ],
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-logistica-testo-unico-2025",
+                "title": "CCNL Logistica, Trasporto Merci e Spedizione 6 dicembre 2024, testo unico (Verbale di accordo 25 settembre 2025)",
+                "kind": "associazione",
+                "url": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
+                "published_on": "2025-09-25",
+                "sha256": "99d743d0924958c9cea8e80ec97377763090ad2b3b84d1a4bb8aa5900f0d6e24"
+              },
+              "page": "61",
+              "section": "Art. 45 c. 2 and dichiarazione a verbale - Trasporti speciali",
+              "quote": "Tenuto presente la non applicazione degli accordi integrativi per i settori di cui al comma precedente delle presenti disposizioni particolari, le imprese di detti settori corrisponderanno una indennità sostitutiva nella misura del 9,80% del minimo contrattuale conglobato. [...] Le parti si danno atto che l'indennità sostitutiva di cui al comma 2 viene calcolata a far data dall'1 febbraio 1977 sulla sola retribuzione tabellare in applicazione dell'accordo 24 giugno 1977."
+            },
+            "transformation": "9.80% a month of the minimo of the level, paid by a firm whose only trade is the carriage of meat, of milk or of monopoly goods, or a transport complementary or subsidiary to the railways (c. 1). The base is the minimo alone, 'sulla sola retribuzione tabellare': the EPA, the scatti and the individual elements stay out. Paid only when the employer states the choice special_transport of the option equalisation_element, in the place of the elemento perequativo: that one is owed where a territorial agreement was not reached in time, and c. 1 takes those agreements away from these firms. The text does not say the period: the minimo is a monthly amount, so the allowance is monthly. It is in the 14 mensilità and in the hourly and daily pay: it replaces the agreements whose premi are point 4 of art. 61 c. 1, a list that takes in 'eventuali altri aumenti comunque denominati'. The other reading, twelve payments, is less by EUR 386.44 a year at this level in 2026. It is in the TFR base. The list of art. 37 c. 2 is closed and names the 'premi di operosità previsti dagli accordi integrativi locali di cui all'art. 45 del CCNL 1.3.1991'; art. 45 c. 2 calls this allowance an 'indennità sostitutiva' of the accordi integrativi and does not name the premi. The text goes no further, so the reading that favours the worker is taken. The CCNL of 1 March 1991 was not found and not read: it could settle the point. The other reading, out of the base, is EUR 200.38 less TFR a year at this level in 2026. The 1.5% of art. 38 c. 5 is in the base on another ground: the list names the 'erogazioni di cui all'art.38'. In the sickness of Sezione prima the part of the INPS indemnity that stands for it is not set against the top-up: art. 63 c. 14 names points 1, 2, 3, 4 and 6 of art. 61 c. 1, not this allowance. For the TFR it is read with those premi and here it is not: two ambiguous clauses, each read in favour of the worker. Read as point 4 the worker would have less, 8.7% of the indemnity at this level in 2026. An apprentice is paid it whole, as the elemento perequativo: art. 57 c. 8 reduces the minimo contrattuale alone (worker-favourable reading; read on the apprentice's own minimo it would follow the percentage of the year).",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-23T09:40:10Z",
+              "verification_status": "verified",
+              "effective_from": "2025-01-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T09:40:10Z",
+              "review_id": "2026-12-23-ai-logistica-viaggiante-special-transport"
+            }
+          },
+          "apprenticeship_pct_relevant": false
+        },
+        {
           "code": "MANEGGIO_DENARO",
           "description": "Indennità di maneggio denaro, 4% (art. 15 c. 2)",
           "monthly": {
@@ -8384,7 +9280,8 @@
           "percentage_base_allowances": [
             "EPA",
             "EDR_2011",
-            "ELEMENTO_PEREQUATIVO"
+            "ELEMENTO_PEREQUATIVO",
+            "INDENNITA_TRASPORTI_SPECIALI"
           ],
           "percentage_include_seniority": true,
           "months_per_year": 12,
@@ -8436,7 +9333,8 @@
           "percentage_base_allowances": [
             "EPA",
             "EDR_2011_SEZIONE_SECONDA",
-            "ELEMENTO_PEREQUATIVO"
+            "ELEMENTO_PEREQUATIVO",
+            "INDENNITA_TRASPORTI_SPECIALI"
           ],
           "percentage_include_seniority": true,
           "tfr_relevant": false,
@@ -8577,7 +9475,7 @@
     "effective_until": null,
     "source": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
     "verification_status": "unverified",
-    "source_hash": "0c71768de65a0f923cd10b4f4e9af2013facad4b5b6d6f1748aae51f8774027b",
+    "source_hash": "e2386ea12fe1f3cc4748cd4b50f9f2335274f4506d70a4fa96641ee91d5bb8b4",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -9105,6 +10003,49 @@
               "review_id": "2026-12-07-ai-logistica-trasporto-confetra-viaggiante-night-work"
             }
           }
+        },
+        {
+          "code": "RIPOSO_SPOSTATO",
+          "description": "Lavoro nel giorno di riposo spostato senza preavviso (art. 10 c. 3)",
+          "work": "rest_day",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2025-01-01",
+                "valid_until": null,
+                "value": "0.40"
+              }
+            ]
+          },
+          "hours_paid_apart": false,
+          "service": "riposo_spostato",
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-logistica-testo-unico-2025",
+                "title": "CCNL Logistica, Trasporto Merci e Spedizione 6 dicembre 2024, testo unico (Verbale di accordo 25 settembre 2025)",
+                "kind": "associazione",
+                "url": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
+                "published_on": "2025-09-25",
+                "sha256": "99d743d0924958c9cea8e80ec97377763090ad2b3b84d1a4bb8aa5900f0d6e24"
+              },
+              "page": "30",
+              "section": "Art. 10 c. 3 - Riposo settimanale",
+              "quote": "In caso di modificazioni dei turni di riposo, il lavoratore sarà preavvisato entro il terzo giorno precedente a quello fissato per il riposo stesso, con diritto, in difetto - per il giorno in cui avrebbe dovuto avere il riposo - ad una maggiorazione del 40%."
+            },
+            "transformation": "40% on the hourly base for the hours of the day the worker should have rested, when the rest is moved with a shorter notice; the hours are in the monthly pay, the rest being taken on another day. Service riposo_spostato of the event. Work on the rest day with no other rest is festivo overtime (art. 13 c. 4). C. 4 has the drivers under Regulation 561/2006 take the rest by its art. 8 and names no pay: the premium of c. 3 is theirs too.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-23T09:15:49Z",
+              "effective_from": "2025-01-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T09:15:49Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-23-ai-logistica-viaggiante-common-part"
+            }
+          }
         }
       ],
       "supplementary_excess": {
@@ -9467,7 +10408,7 @@
             "section": "Parte speciale, Sezione seconda, Art. 71 c. 5 (eligibility on p. 92)",
             "quote": "Qualora le festività indicate nelle lettere b) e c), ricorrano nel periodo di assenza dovuta a malattia o ad infortunio, compensato con retribuzione, ridotta ai sensi del successivo art.77 (trattamento malattia - infortunio), l'azienda integrerà tale trattamento fino a raggiungere per la giornata festiva l'intera retribuzione di fatto."
           },
-          "transformation": "For an employer covered by the legacy section, a listed weekday holiday in paid reduced sickness reaches 100% of actual daily remuneration; include the stated patron day and exclude the later 4 October holiday. Unknown eligibility withholds the target and blocks sickness. The injury treatment and conditional holiday target are modelled separately.",
+          "transformation": "For an employer covered by the legacy section, a listed weekday holiday in paid reduced sickness reaches 100% of actual daily remuneration; include the stated patron day and exclude the later 4 October holiday. Unknown eligibility withholds the target and blocks sickness. The injury treatment and conditional holiday target are modelled separately. Leaving out 4 October is in line with the law: L. 260/1949 art. 5, which L. 90/1954 art. 2 extends to sickness and injury, owes the whole holiday to workers paid 'in relazione alle ore di lavoro da essi compiute', and this section pays by the month (art. 73 c. 1, p. 94: 'La retribuzione sarà corrisposta con cadenza mensile').",
           "extraction": {
             "method": "ai",
             "model": "claude-opus-5-5",
@@ -9744,7 +10685,7 @@
               "section": "Parte speciale, Sezione seconda, Art. 71 c. 5 (eligibility on p. 92)",
               "quote": "Qualora le festività indicate nelle lettere b) e c), ricorrano nel periodo di assenza dovuta a malattia o ad infortunio, compensato con retribuzione, ridotta ai sensi del successivo art.77 (trattamento malattia - infortunio), l'azienda integrerà tale trattamento fino a raggiungere per la giornata festiva l'intera retribuzione di fatto."
             },
-            "transformation": "For legacy-section employers, top up a listed weekday holiday during reduced paid injury to full actual daily pay, after ordinary injury pay and INAIL. Include a stated patron day; exclude 4 October, which the agreement does not list. Unknown eligibility blocks the target.",
+            "transformation": "For legacy-section employers, top up a listed weekday holiday during reduced paid injury to full actual daily pay, after ordinary injury pay and INAIL. Include a stated patron day; exclude 4 October, which the agreement does not list. Unknown eligibility blocks the target. Leaving out 4 October is in line with the law: L. 260/1949 art. 5, which L. 90/1954 art. 2 extends to sickness and injury, owes the whole holiday to workers paid 'in relazione alle ore di lavoro da essi compiute', and this section pays by the month (art. 73 c. 1, p. 94: 'La retribuzione sarà corrisposta con cadenza mensile').",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
@@ -9834,7 +10775,7 @@
               "section": "Parte speciale, Sezione seconda, Art. 71 c. 5 (eligibility on p. 92)",
               "quote": "Qualora le festività indicate nelle lettere b) e c), ricorrano nel periodo di assenza dovuta a malattia o ad infortunio, compensato con retribuzione, ridotta ai sensi del successivo art.77 (trattamento malattia - infortunio), l'azienda integrerà tale trattamento fino a raggiungere per la giornata festiva l'intera retribuzione di fatto."
             },
-            "transformation": "For legacy-section employers, top up a listed weekday holiday during reduced paid injury to full actual daily pay, after ordinary injury pay and INAIL. Include a stated patron day; exclude 4 October, which the agreement does not list. Unknown eligibility blocks the target.",
+            "transformation": "For legacy-section employers, top up a listed weekday holiday during reduced paid injury to full actual daily pay, after ordinary injury pay and INAIL. Include a stated patron day; exclude 4 October, which the agreement does not list. Unknown eligibility blocks the target. Leaving out 4 October is in line with the law: L. 260/1949 art. 5, which L. 90/1954 art. 2 extends to sickness and injury, owes the whole holiday to workers paid 'in relazione alle ore di lavoro da essi compiute', and this section pays by the month (art. 73 c. 1, p. 94: 'La retribuzione sarà corrisposta con cadenza mensile').",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
@@ -9844,6 +10785,37 @@
               "verified_by": "claude-opus-5-5",
               "review_id": "2026-11-10-ai-travelling-injury-holiday"
             }
+          }
+        }
+      },
+      "gender_violence": {
+        "employer_days": 60,
+        "employer_rate": "1",
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "ccnl-logistica-testo-unico-2025",
+              "title": "CCNL Logistica, Trasporto Merci e Spedizione 6 dicembre 2024, testo unico (Verbale di accordo 25 settembre 2025)",
+              "kind": "associazione",
+              "url": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
+              "published_on": "2025-09-25",
+              "sha256": "99d743d0924958c9cea8e80ec97377763090ad2b3b84d1a4bb8aa5900f0d6e24"
+            },
+            "page": "63",
+            "section": "Art. 48 cc. 5-9 - Violenza di genere",
+            "quote": "l’astensione dal lavoro per motivi connessi al percorso di protezione per un periodo massimo di cinque mesi. [...] Il periodo di congedo, retribuito con un’indennità corrispondente all’ultima retribuzione (con riferimento alle voci fisse e continuative), è coperto da contribuzione figurativa ed è computato ai fini dell’anzianità di servizio a tutti gli effetti."
+          },
+          "transformation": "Five months: the three of art. 24 D.Lgs. 80/2015, 90 working days INPS pays, and two more, 60 working days on the same measure of 30 a month. C. 7 pays the whole period at the last pay and INPS stops at the 90 days, so the employer pays the 60 at 100%: the reading that favours the worker, as the clause does not name who pays them. Within three years, by days or hours (cc. 8-9).",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-23T09:15:49Z",
+            "effective_from": "2025-01-01",
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-23T09:15:49Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-23-ai-logistica-viaggiante-common-part"
           }
         }
       }
@@ -9944,7 +10916,7 @@
           "verification_status": "verified",
           "review_id": "2026-12-18-ai-logistica-travel-six-hours"
         },
-        "transformation": "Territorio nazionale 23.80, 35.02, 43.16 and estero 31.94, 45.05, 62.49 for 6-12, 12-18, 18-24 hours away (c. 3); six hours or less no allowance (c. 8: 'qualora la durata del servizio non superi nel complesso le sei ore continuative'), so the first band starts above 6 hours. C. 7: 'Le differenze in più rispetto ai valori esenti dall'IRPEF hanno natura retributiva e sono computabili esclusivamente nel T.F.R.': the part above the exemption enters the TFR base (above_exempt). Art. 16 c. 1 (p. 40): 'una indennità di euro 0,93 per ciascuna indennità di trasferta da 18 a 24 ore [...] L'indennità di lavoro notturno ha natura retributiva e viene computata esclusivamente ai fini del T.F.R.': 0.93 for each day of 18 hours or more, taxable and in the TFR base. Not modelled: the same allowance for a shorter trasferta overlapping the night hours. Art. 16 also pays the 0.93 for each trasferta allowance of an absence overlapping, even in part, the night hours (TravelAllowanceEvent.night_overlap).",
+        "transformation": "Territorio nazionale 23.80, 35.02, 43.16 and estero 31.94, 45.05, 62.49 for 6-12, 12-18, 18-24 hours away (c. 3); six hours or less no allowance (c. 8: 'qualora la durata del servizio non superi nel complesso le sei ore continuative'), so the first band starts above 6 hours. C. 7: 'Le differenze in più rispetto ai valori esenti dall'IRPEF hanno natura retributiva e sono computabili esclusivamente nel T.F.R.': the part above the exemption enters the TFR base (above_exempt). Art. 16 c. 1 (p. 40): 'una indennità di euro 0,93 per ciascuna indennità di trasferta da 18 a 24 ore [...] L'indennità di lavoro notturno ha natura retributiva e viene computata esclusivamente ai fini del T.F.R.': 0.93 for each day of 18 hours or more, taxable and in the TFR base. Art. 16 also pays the 0.93 for each trasferta allowance of an absence overlapping, even in part, the night hours (TravelAllowanceEvent.night_overlap).",
         "note": "Not modelled: the hours abroad and in Italy of one day cumulated (c. 5), and the sum of several short services (c. 9): the caller states the hours of the span."
       },
       "night_allowance": {
@@ -9957,7 +10929,44 @@
         ]
       },
       "night_from_hours": "18",
-      "night_on_overlap": true
+      "night_on_overlap": true,
+      "relocation_share": {
+        "rate": "1",
+        "divisor": "1",
+        "max_days": 1,
+        "family_share": "0.25",
+        "excluded": [
+          "EDR_2021"
+        ],
+        "tfr_base": "none",
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "ccnl-logistica-testo-unico-2025",
+              "title": "CCNL Logistica, Trasporto Merci e Spedizione 6 dicembre 2024, testo unico (Verbale di accordo 25 settembre 2025)",
+              "kind": "associazione",
+              "url": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
+              "published_on": "2025-09-25",
+              "sha256": "99d743d0924958c9cea8e80ec97377763090ad2b3b84d1a4bb8aa5900f0d6e24"
+            },
+            "page": "52",
+            "section": "Art. 33 c. 4 (Trasferimenti)",
+            "quote": "È inoltre dovuta la diaria, una tantum, nella misura di una intera retribuzione globale mensile, e, per i lavoratori con famiglia, un quarto della retribuzione mensile per ogni familiare a carico"
+          },
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-23T09:21:12Z",
+            "effective_from": "2025-01-01",
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-23T09:21:12Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-23-ai-logistica-viaggiante-relocation"
+          },
+          "transformation": "One month of pay paid once (rate 1, divisor 1, one day), plus a quarter of it for each dependant or child who moves with the worker. The EDR of 18 May 2021 is left out: 'non avrà incidenza su alcun istituto contrattuale' (p. 83). Out of the TFR base: the list of art. 37 c. 2 (p. 54) is 'composta tassativamente' of elements that do not include it. The refunds of cc. 3 and 5 are costs, not pay."
+        }
+      }
     },
     "parental_hourly": {
       "provenance": {
@@ -10133,6 +11142,104 @@
       },
       "reference": "month",
       "payments": 14
+    },
+    "study_permits": {
+      "exam_preparation": {
+        "hours": "30",
+        "years": 1,
+        "part_time_proportional": true,
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "ccnl-logistica-testo-unico-2025",
+              "title": "CCNL Logistica, Trasporto Merci e Spedizione 6 dicembre 2024, testo unico (Verbale di accordo 25 settembre 2025)",
+              "kind": "associazione",
+              "url": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
+              "published_on": "2025-09-25",
+              "sha256": "99d743d0924958c9cea8e80ec97377763090ad2b3b84d1a4bb8aa5900f0d6e24"
+            },
+            "page": "44, 71",
+            "section": "Art. 22 cc. 2-3 - Diritto allo studio; art. 56 c. 20 - Contratto a tempo parziale",
+            "quote": "I lavoratori studenti, compresi quelli universitari, hanno inoltre diritto a 30 ore annue di permessi retribuiti. [Art. 56] le clausole del presente contratto, compatibilmente con le particolari caratteristiche del rapporto, hanno applicazione proporzionale alla durata della prestazione"
+          },
+          "transformation": "30 hours a calendar year for the student workers, on top of the paid days of the exams (c. 2, no number). A part-time worker has them in proportion (art. 56 c. 20 keeps whole only the permits of art. 20 c. 3). The caller states the hours (StudyPermitEvent).",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-23T09:15:49Z",
+            "effective_from": "2025-01-01",
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-23T09:15:49Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-23-ai-logistica-viaggiante-common-part"
+          }
+        }
+      },
+      "right_to_study": {
+        "hours": "200",
+        "years": 3,
+        "part_time_proportional": true,
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "ccnl-logistica-testo-unico-2025",
+              "title": "CCNL Logistica, Trasporto Merci e Spedizione 6 dicembre 2024, testo unico (Verbale di accordo 25 settembre 2025)",
+              "kind": "associazione",
+              "url": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
+              "published_on": "2025-09-25",
+              "sha256": "99d743d0924958c9cea8e80ec97377763090ad2b3b84d1a4bb8aa5900f0d6e24"
+            },
+            "page": "44, 71",
+            "section": "Art. 22 cc. 6-8 - Diritto allo studio; art. 56 c. 20 - Contratto a tempo parziale",
+            "quote": "potranno usufruire, a richiesta, di permessi retribuiti nella misura massima di 200 ore triennali ciascuno, che potranno anche essere utilizzate in un solo anno sempre che il corso al quale il lavoratore intende partecipare comporti la frequenza per un numero di ore pari a o superiore a 300."
+          },
+          "transformation": "200 hours in three years, usable in one; in proportion for a part-time worker (art. 56 c. 20). The course of 300 hours, the 5% and 3% of the staff and the certificates (cc. 6-8) are the employer's checks, not modelled.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-23T09:15:49Z",
+            "effective_from": "2025-01-01",
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-23T09:15:49Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-23-ai-logistica-viaggiante-common-part"
+          }
+        }
+      }
+    },
+    "supplement_tfr": {
+      "overtime": "excluded",
+      "premiums": "excluded",
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "ccnl-logistica-testo-unico-2025",
+            "title": "CCNL Logistica, Trasporto Merci e Spedizione 6 dicembre 2024, testo unico (Verbale di accordo 25 settembre 2025)",
+            "kind": "associazione",
+            "url": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
+            "published_on": "2025-09-25",
+            "sha256": "99d743d0924958c9cea8e80ec97377763090ad2b3b84d1a4bb8aa5900f0d6e24"
+          },
+          "page": "54",
+          "section": "Art. 37 c. 2 - Trattamento di fine rapporto",
+          "quote": "La retribuzione annua da prendere in considerazione agli effetti del T.F.R. è quella composta tassativamente dai seguenti elementi"
+        },
+        "transformation": "Art. 37 c. 2 is a closed list ('tassativamente') and names neither the overtime nor the premiums of arts. 9, 10, 12, 13 and 56: all out, regular or not. The 'indennità di lavoro notturno a norma del precedente art. 16' of the list is the 0.93 of the travelling staff (p. 40), paid and counted by TravelAllowanceEvent, not the night premium of art. 12.",
+        "note": "Read on the text layer. Cass. order 30331 of 17 November 2025 (read in full in a republication) holds that a list of some pays does not by itself leave the others out: it needs an express will. Taken: 'composta tassativamente' is that will. The other reading, a list that is only an example, would put the regular premiums in. Eight regular hours of holiday work of an I110 (123.47) would then add 9.15 to the 128.68 of the month; the night premium of art. 12 is 0% for the travelling staff.",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-23T07:09:02Z",
+          "effective_from": "2025-01-01",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-23T07:09:02Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-23-ai-logistica-trasporto-confetra-viaggiante-supplement-tfr"
+        }
+      }
     }
   },
   "verification": {
@@ -11199,6 +12306,127 @@
           "The section prints its own levels for the travelling staff (art. 71 c. 6, p. 94: C3 to G1) and art. 73 c. 5 has no exception for them.",
           "An employer that does not state its section is now asked for it when the run divides the month by days.",
           "The ferie left at the termination stay at 1/22: the reason now rests on art. 24 cc. 1 and 1 bis and art. 24 bis a), which count the days without or with the Saturday. No amount changes."
+        ]
+      },
+      {
+        "id": "2026-12-23-ai-logistica-viaggiante-holiday-law",
+        "date": "2026-12-23",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "4 October in the sickness and the injury of the travelling staff of Sezione seconda: art. 71 (p. 93) and art. 73 c. 1 (p. 94) against L. 90/1954 art. 2.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.sickness_rules.holiday.provenance",
+          "work_rules.insured_absence.injury.holiday.provenance",
+          "work_rules.insured_absence.legacy_section_injury.holiday.provenance"
+        ],
+        "outcome": "confirmed",
+        "sources": [
+          {
+            "url": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
+            "sha256": "99d743d0924958c9cea8e80ec97377763090ad2b3b84d1a4bb8aa5900f0d6e24"
+          }
+        ],
+        "findings": [
+          "L. 260/1949 art. 5, extended to sickness and injury by L. 90/1954 art. 2, owes the whole holiday to workers paid by the hours they work. Both sections pay by the month (art. 61 cc. 1 and 4, art. 73 c. 1): leaving out 4 October stands. No amount changes.",
+          "Only Sezione seconda leaves out 4 October: art. 60 c. 1 b) takes into Sezione prima any holiday the authority adds.",
+          "Not covered: the cooperative section (art. 9 c. 3, p. 98) speaks of 'cooperative che utilizzano il sistema della retribuzione mensilizzata', so one may pay by the hour. The law would then owe the whole holiday in sickness and injury, and the engine does not model that pay."
+        ]
+      },
+      {
+        "id": "2026-12-23-ai-logistica-viaggiante-common-part",
+        "date": "2026-12-23",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Arts. 10 c. 3, 22 cc. 3 and 6, 48 cc. 5-9 and the cooperative arts. 9 c. 4 and 50 (pp. 30, 44, 63, 98, 102), read for the travelling staff.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.study_permits",
+          "work_rules.insured_absence.gender_violence",
+          "work_rules.time_supplements.supplement_bands",
+          "parameters.employer_funds"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
+            "sha256": "99d743d0924958c9cea8e80ec97377763090ad2b3b84d1a4bb8aa5900f0d6e24"
+          }
+        ],
+        "findings": [
+          "Arts. 10, 22 and 48 are in the common part and leave no worker out, but this file did not have them: the 40% of a rest moved without notice, the hours of study and the fourth and fifth month of the leave for gender violence added.",
+          "Before, a leave for gender violence past the 90 days of INPS and the hours of study were refused.",
+          "Previdenza Cooperativa was missing, so a driver of a cooperative could not be enrolled: added at 1.5% of the employer, 1.7% for who joined after 1 January 2025 before turning 35.",
+          "The 30% on the hours past the 504 a quarter of a cooperative (art. 9 c. 4) is the weekday overtime rate, already here."
+        ]
+      },
+      {
+        "id": "2026-12-23-ai-logistica-viaggiante-relocation",
+        "date": "2026-12-23",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Art. 33 cc. 3-5 (p. 52) with art. 37 c. 2 (p. 54): the diaria of a transfer, read for the travelling staff.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.travel_allowance.relocation_share"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
+            "sha256": "99d743d0924958c9cea8e80ec97377763090ad2b3b84d1a4bb8aa5900f0d6e24"
+          }
+        ],
+        "findings": [
+          "The diaria of a transfer was missing: one month of retribuzione globale and a quarter for each member of the family who moves along, added.",
+          "The quarter is read on the same monthly pay as the worker's diaria: the clause says 'retribuzione mensile' for the family and 'retribuzione globale mensile' for the worker, and defines no second pay.",
+          "It is left out of the TFR base, whose list in art. 37 c. 2 is closed."
+        ]
+      },
+      {
+        "id": "2026-12-23-ai-logistica-viaggiante-special-transport",
+        "date": "2026-12-23",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Art. 45 (p. 61) with arts. 37 c. 2, 38 c. 5 and 61 c. 1: the substitute allowance of the special transports.",
+        "independence": "same_process",
+        "checked": [
+          "levels[*].fixed_allowances[INDENNITA_TRASPORTI_SPECIALI]",
+          "parameters.employer_options.equalisation_element"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
+            "sha256": "99d743d0924958c9cea8e80ec97377763090ad2b3b84d1a4bb8aa5900f0d6e24"
+          }
+        ],
+        "findings": [
+          "The 9.80% of the minimo owed by the firms of the special transports was missing: added on every level, paid on the employer's choice.",
+          "The declaration limits the base to the minimo, so the EPA is out.",
+          "Three readings are declared in the provenance with the amounts of the other one: the 14 payments a year, the TFR base that keeps it in and the sickness that leaves its part of the INPS indemnity to the worker. The CCNL of 1 March 1991, which art. 37 c. 2 cites, was not found."
+        ]
+      },
+      {
+        "id": "2026-12-23-ai-logistica-trasporto-confetra-viaggiante-supplement-tfr",
+        "date": "2026-12-23",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Overtime and premiums in the TFR base: Art. 37 c. 2 - Trattamento di fine rapporto (p. 54).",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.supplement_tfr"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
+            "sha256": "99d743d0924958c9cea8e80ec97377763090ad2b3b84d1a4bb8aa5900f0d6e24"
+          }
+        ],
+        "findings": [
+          "Every overtime and premium stayed out of the TFR base, with a notice that the clause was not read.",
+          "Art. 37 c. 2 is a closed list ('tassativamente') and names neither the overtime nor the premiums of arts. 9, 10, 12, 13 and 56: all out, regular or not. The 'indennità di lavoro notturno a norma del precedente art. 16' of the list is the 0.93 of the travelling staff (p. 40), paid and counted by TravelAllowanceEvent, not the night premium of art. 12."
         ]
       }
     ],

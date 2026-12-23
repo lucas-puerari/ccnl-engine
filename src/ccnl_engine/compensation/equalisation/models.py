@@ -78,6 +78,13 @@ class EqualisationElement(BaseModel):
             of its own year up to the last day, when that year is the
             element's competence year (Igiene ambientale art. 2 lett. C
             c. 13: "per l'anno solare in corso, i ratei mensili").
+        local_for_seasonal_business: Whether a seasonal business (option
+            ``seasonal_business``) owes it only by a local or company
+            agreement, stated with the option ``guarantee_element`` (Turismo
+            art. 11 c. 8: "Salvo diverse intese locali o aziendali, per le
+            aziende stagionali [...] inapplicabilità delle disposizioni
+            inerenti il premio di risultato"), but in the sub-sectors out of
+            the seasonal supplement kept in its place.
         provenance: The clause.
     """
 
@@ -105,6 +112,7 @@ class EqualisationElement(BaseModel):
     employer_option: bool = False
     welfare_yearly: Decimal | None = Field(default=None, gt=0)
     termination_ratei: bool = False
+    local_for_seasonal_business: bool = False
     provenance: RuleProvenance
 
     @model_validator(mode="after")
