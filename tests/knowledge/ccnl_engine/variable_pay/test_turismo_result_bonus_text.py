@@ -12,7 +12,7 @@ Level 4, June 2026, 1695.69 and a premio of 500.00:
 
 - the worker's contributions go from 165.47 to 214.26, 48.79 more; the
   substitute tax of 1% on 500.00 - 48.79 = 451.21 is 4.51: the net rises by
-  446.70;
+  446.70 (446.71 in the small hotels, on 1688.98: a cent of rounding);
 - it does not enter the TFR base (500 / 13.5 = 37.04 would): the TFR moves
   only by the 0.50% of the INPS base the fund withholds, -2.50.
 """
@@ -33,14 +33,16 @@ from tests.knowledge.ccnl_engine.support import regular_period
 if TYPE_CHECKING:
     from ccnl_engine import PeriodResult
 
-pytestmark = pytest.mark.census("turismo-federalberghi")
+pytestmark = pytest.mark.parametrize(
+    "ccnl", ["turismo-federalberghi", "turismo-federalberghi-alberghi-minori"]
+)
 
 _PREMIO = BonusEvent(date(2026, 6, 10), Decimal(500), kind="productivity_bonus")
 
 
-def _june(*events: BonusEvent) -> PeriodResult:
+def _june(ccnl: str, *events: BonusEvent) -> PeriodResult:
     return regular_period(
-        ccnl_id="turismo-federalberghi",
+        ccnl_id=ccnl,
         month=6,
         events=events,
         prior_year=PriorYearTaxFacts(employment_income=Decimal(24000)),
@@ -53,9 +55,9 @@ def _account(result: PeriodResult, account: AccountKind) -> Decimal:
     )
 
 
-def test_the_premio_counts_for_no_other_institute() -> None:
+def test_the_premio_counts_for_no_other_institute(ccnl: str) -> None:
     """500.00 more of gross; no TFR on it, the same 13th and 14th ratei."""
-    plain, paid = _june(), _june(_PREMIO)
+    plain, paid = _june(ccnl), _june(ccnl, _PREMIO)
     tfr = AccountKind.TFR_ACCRUAL
 
     assert paid.period_gross - plain.period_gross == Decimal(500)
@@ -63,11 +65,12 @@ def test_the_premio_counts_for_no_other_institute() -> None:
     assert paid.extra_months == plain.extra_months
 
 
-def test_the_premio_takes_the_substitute_tax() -> None:
+def test_the_premio_takes_the_substitute_tax(ccnl: str) -> None:
     """1% of 451.21 = 4.51, the ordinary tax unchanged, 446.70 more of net."""
-    plain, paid = _june(), _june(_PREMIO)
+    more = "446.71" if ccnl.endswith("minori") else "446.70"
+    plain, paid = _june(ccnl), _june(ccnl, _PREMIO)
     ordinary = AccountKind.ORDINARY_TAX
 
     assert _account(paid, AccountKind.SUBSTITUTE_TAX) == Decimal("4.51")
     assert _account(paid, ordinary) == _account(plain, ordinary)
-    assert paid.period_net - plain.period_net == Decimal("446.70")
+    assert paid.period_net - plain.period_net == Decimal(more)
