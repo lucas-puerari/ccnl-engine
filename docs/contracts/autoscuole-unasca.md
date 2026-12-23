@@ -329,6 +329,8 @@ Each simplification below is a model limitation of the registry. An open limitat
     
     UNA TANTUM 2027 (renewal of 18 November 2026, art. 50): the text does not state who is owed it. Every worker in service in January and in March 2027 is paid the whole installment, a part time by the hours. A pro-rata on the months from January 2024 to October 2026 is the other reading for a worker hired from 1 January 2024: level 4 hired on 1 June 2025, 450 euro in place of 900.
     
+    QUADRI AND FONDO EST: art. 46 (p. 57) enrols 'tutti i lavoratori assunti a tempo indeterminato', quadri included, so a quadro has the 15 euro of the employer and the 2 of the worker. The regulation of the fund in force from 26 November 2026 leaves the quadri of every CCNL out (art. 2, p. 2: 'ad esclusione dei Quadri'): the fund may refuse the enrolment, so check with it first. On its reading the quadro keeps the 2 euro a month and the firm spends 16.50 less.
+    
 
 ## Raw data
 
