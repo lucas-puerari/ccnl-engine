@@ -6,6 +6,7 @@ from datetime import date
 from typing import TYPE_CHECKING
 
 from ccnl_engine.compensation.cohort.rules import hire_date, with_hire_cohort
+from ccnl_engine.compensation.legacy_section.rules import with_section_elements
 from ccnl_engine.decision.models import CalculationIssue, CalculationStatus
 from ccnl_engine.leave.models import LeaveEntitlementTier
 from ccnl_engine.seniority.rules import _resolve_seniority_count, _seniority_amount
@@ -116,6 +117,8 @@ def with_cohorts(
 ) -> CCNL:
     """Return ``ccnl`` with the rules of the worker's hire cohort.
 
+    The pay elements of the employer's section are selected first
+    (:func:`~ccnl_engine.compensation.legacy_section.rules.with_section_elements`).
     The sickness rules and days of ferie of the cohort
     (:class:`~ccnl_engine.agreement.cohort.models.HireCohort`) replace the
     CCNL's, and its increments for a level they price when they pay at
@@ -126,6 +129,7 @@ def with_cohorts(
     Returns:
         ``ccnl`` with the rules of the cohort, or unchanged.
     """
+    ccnl = with_section_elements(ccnl, request.employer.legacy_section_applicable)
     cohort = cohort_of(ccnl, request)
     work = ccnl.work_rules
     if cohort is not None and work is not None:

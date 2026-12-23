@@ -99,7 +99,7 @@
       },
       {
         "kind": "info",
-        "text": "SENIORITY INCREMENTS: biennial (24-month cadence), max 5 biennial periods. Amounts from Art. 17 consolidated text September 2025. Non-travelling staff."
+        "text": "SENIORITY INCREMENTS: biennial (24-month cadence), max 5 biennial periods. Amounts from Art. 17 consolidated text September 2025. Non-travelling staff. The staff hired before 1 June 2000 has a maximum of 8 (norma transitoria, p. 41), not at the firms of Sezione seconda."
       },
       {
         "kind": "info",
@@ -107,7 +107,7 @@
       },
       {
         "kind": "simplification",
-        "text": "EDR: the EDR of EUR 10.33/month (agreement 26 Jan 2001) is conglobated into the minimum pay tables (Art. 61 note). The EDR of art. 60 c. 8 (workers in service on 26 January 2011) and the EDR of the agreement of 18 May 2021 (13 mensilità, no effect on other institutes) are paid as allowances; The 2021 EDR 'non avrà incidenza su alcun istituto contrattuale' (renewal of 18 May 2021, CNEL deposit, PDF p. 3, scanned, https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/136045, sha256 0462ec99c68e13a4444203cfafba20142016ba20175c443fae43ccdeeb9feb39): absence_relevant false keeps it out of the daily quota of absences and sickness.",
+        "text": "EDR: the EDR of EUR 10.33/month (agreement 26 Jan 2001) is conglobated into the minimum pay tables (Art. 61 note). The EDR of art. 60 c. 8 (workers in service on 26 January 2011; art. 71 c. 6 sets half of it for the firms of Sezione seconda, EmployerProfile.legacy_section_applicable true) and the EDR of the agreement of 18 May 2021 (13 mensilità, no effect on other institutes) are paid as allowances; The 2021 EDR 'non avrà incidenza su alcun istituto contrattuale' (renewal of 18 May 2021, CNEL deposit, PDF p. 3, scanned, https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/136045, sha256 0462ec99c68e13a4444203cfafba20142016ba20175c443fae43ccdeeb9feb39): absence_relevant false keeps it out of the daily quota of absences and sickness.",
         "capability": "absence",
         "monetary_impact": "unknown",
         "limitation": {
@@ -147,7 +147,7 @@
       },
       {
         "kind": "simplification",
-        "text": "HEALTH AND BILATERAL FUNDS (artt. 51-52, pp. 64-65): Sanilog EUR 150 a year from the employer for the permanent workers with the 10% INPS solidarity, Ebilog EUR 3.50 + 0.50 a month, and the EAR of EUR 8 on 12 months of an employer that does not pay Ebilog, when it states so in EmployerProfile.contractual_funds. An employer of the artisan section (EmployerProfile.subsector artigianato) pays EBNA and SAN.ARTI. in their place; the FSBA (0.45% + 0.15%) is not modelled. A fixed term from 1 January to 31 December is read as shorter than the 12 months of SAN.ARTI.: state such a contribution apart.",
+        "text": "HEALTH AND BILATERAL FUNDS (artt. 51-52, pp. 64-65): Sanilog EUR 150 a year from the employer for the permanent workers with the 10% INPS solidarity, Ebilog EUR 3.50 + 0.50 a month, and the EAR of EUR 8 on 12 months of an employer that does not pay Ebilog, when it states so in EmployerProfile.contractual_funds. An employer of the artisan section (EmployerProfile.subsector artigianato) pays EBNA and SAN.ARTI. in their place; the FSBA (0.45% + 0.15%) is not modelled. An artisan firm that does not state its sub-sector is charged the Sanilog and the Ebilog of the main sector with no notice: state EmployerProfile.subsector.",
         "capability": "bilateral_funds",
         "monetary_impact": "yes",
         "limitation": {
@@ -468,6 +468,11 @@
           ]
         }
       },
+      "in_service_cohort": {
+        "in_service_on": "2000-05-31",
+        "maximum_count": 8,
+        "legacy_section": false
+      },
       "provenance": {
         "status": "verified",
         "location": {
@@ -491,7 +496,8 @@
           "verified_by": "claude-opus-5-5",
           "verified_at": "2026-10-11T19:57:35Z",
           "review_id": "2026-10-11-ai"
-        }
+        },
+        "transformation": "Norme transitorie, 'Ex CCNL autotrasporto, spedizione merci e logistica' (p. 41): 'Per i lavoratori assunti prima dell’1 giugno 2000 il numero di scatti è pari a 8': the staff in service on 31 May 2000 has a maximum of 8, except at the firms of Sezione seconda (EmployerProfile.legacy_section_applicable true), whose own transitional rule freezes the increments matured by 30 December 1983 and is not modelled."
       },
       "apprentice_level_amount": true
     },
@@ -921,7 +927,43 @@
           }
         }
       }
-    ]
+    ],
+    "employer_options": {
+      "equalisation_element": {
+        "choices": [
+          "not_due",
+          "no_agreement"
+        ],
+        "default": "not_due",
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "ccnl-logistica-testo-unico-2025",
+              "title": "CCNL Logistica, Trasporto Merci e Spedizione 6 dicembre 2024, testo unico (Verbale di accordo 25 settembre 2025)",
+              "kind": "associazione",
+              "url": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
+              "published_on": "2025-09-25",
+              "sha256": "99d743d0924958c9cea8e80ec97377763090ad2b3b84d1a4bb8aa5900f0d6e24"
+            },
+            "page": "56",
+            "section": "Art. 38 cc. 2 and 5 - Secondo livello di contrattazione",
+            "quote": "L’azienda e/o l’associazione datoriale dovranno procedere a convocare un apposito incontro entro 20 giorni dalla data di ricevimento della piattaforma. La trattativa si dovrà sviluppare e concludere entro i successivi 70 giorni. [...] Laddove a livello territoriale non si pervenisse ad un accordo entro i termini previsti dalla procedura di cui al comma 2 del presente articolo, ai lavoratori interessati sarà corrisposto a titolo di elemento perequativo un’erogazione pari al 1,5% del minimo conglobato, provvisoria ed assorbibile da eventuali accordi di secondo livello sottoscritti nel triennio di riferimento. Trascorso tale termine l’importo diventerà definitivo e non riassorbibile da nessuna erogazione successiva concessa a titolo di contrattazione di secondo livello."
+          },
+          "transformation": "Whether the terms of c. 2 passed in the territory without an agreement is a fact of the employer: no_agreement pays the element, not_due (the default: an agreement applies, or no procedure ran out) does not. An unstated choice takes the default with a notice that does not block the run. Open in the text: the day the triennio ends and the element 'diventerà definitivo'. The engine computes no such date; the caller keeps no_agreement for as long as the element is owed, also beside a later agreement once it is definitive.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-23T00:40:51Z",
+            "verification_status": "verified",
+            "effective_from": "2025-01-01",
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-23T00:40:51Z",
+            "review_id": "2026-12-23-ai-logistica-section-elements"
+          }
+        }
+      }
+    }
   },
   "levels": [
     {
@@ -1256,6 +1298,67 @@
           "absence_relevant": false,
           "apprenticeship_pct_relevant": false,
           "indemnity_relevant": false
+        },
+        {
+          "code": "ELEMENTO_PEREQUATIVO",
+          "description": "Elemento perequativo dell'1,5% del minimo conglobato senza accordo territoriale (art. 38 c. 5)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2025-01-01",
+                "valid_until": "2026-01-01",
+                "value": "21.97"
+              },
+              {
+                "valid_from": "2026-01-01",
+                "valid_until": "2027-01-01",
+                "value": "24.38"
+              },
+              {
+                "valid_from": "2027-01-01",
+                "valid_until": "2027-06-01",
+                "value": "24.38"
+              },
+              {
+                "valid_from": "2027-06-01",
+                "valid_until": null,
+                "value": "24.51"
+              }
+            ]
+          },
+          "percentage_rate": "0.015",
+          "percentage_include_individual": false,
+          "option": "equalisation_element",
+          "option_choices": [
+            "no_agreement"
+          ],
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-logistica-testo-unico-2025",
+                "title": "CCNL Logistica, Trasporto Merci e Spedizione 6 dicembre 2024, testo unico (Verbale di accordo 25 settembre 2025)",
+                "kind": "associazione",
+                "url": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
+                "published_on": "2025-09-25",
+                "sha256": "99d743d0924958c9cea8e80ec97377763090ad2b3b84d1a4bb8aa5900f0d6e24"
+              },
+              "page": "56",
+              "section": "Art. 38 c. 5 - Secondo livello di contrattazione",
+              "quote": "Laddove a livello territoriale non si pervenisse ad un accordo entro i termini previsti dalla procedura di cui al comma 2 del presente articolo, ai lavoratori interessati sarà corrisposto a titolo di elemento perequativo un’erogazione pari al 1,5% del minimo conglobato, provvisoria ed assorbibile da eventuali accordi di secondo livello sottoscritti nel triennio di riferimento. Trascorso tale termine l’importo diventerà definitivo e non riassorbibile da nessuna erogazione successiva concessa a titolo di contrattazione di secondo livello."
+            },
+            "transformation": "1.5% a month of the minimo of the level, where the contingenza and the EDR of 10.33 are conglobated (nota to art. 61); the EPA, the scatti and the individual elements stay out of its base. The text does not say the period: the minimo conglobato is a monthly amount, so the 1.5% is monthly. Art. 61 c. 1 point 5 counts the erogazioni of art. 38 in the retribuzione globale, so it is paid in the 14 mensilità, and art. 37 c. 2 in the TFR base (worker-favourable reading where the text is silent). Paid only when the employer states the option equalisation_element no_agreement. The monthly values are 1.5% of the minimo of each tranche.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-23T00:40:51Z",
+              "verification_status": "verified",
+              "effective_from": "2025-01-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T00:40:51Z",
+              "review_id": "2026-12-23-ai-logistica-section-elements"
+            }
+          }
         }
       ],
       "provenance": {
@@ -1647,6 +1750,7 @@
             ]
           },
           "in_service_on": "2011-01-26",
+          "legacy_section": false,
           "provenance": {
             "status": "verified",
             "location": {
@@ -1675,6 +1779,110 @@
             "transformation": "'ai lavoratori in servizio alla data del 26 gennaio 2011 è riconosciuto un elemento distinto della retribuzione non riassorbibile pari a 10 euro al 3° Super da riparametrare'; it 'incide su tutti gli istituti legali e contrattuali', so it is paid in the 14 mensilità. The amount follows the current level (the text does not say)."
           },
           "apprenticeship_pct_relevant": false
+        },
+        {
+          "code": "EDR_2011_SEZIONE_SECONDA",
+          "description": "EDR art. 71 c. 6 (Sezione seconda), lavoratori in servizio al 26 gennaio 2011",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2025-01-01",
+                "valid_until": null,
+                "value": "4.13"
+              }
+            ]
+          },
+          "in_service_on": "2011-01-26",
+          "legacy_section": true,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-logistica-testo-unico-2025",
+                "title": "CCNL Logistica, Trasporto Merci e Spedizione 6 dicembre 2024, testo unico (Verbale di accordo 25 settembre 2025)",
+                "kind": "associazione",
+                "url": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
+                "published_on": "2025-09-25",
+                "sha256": "99d743d0924958c9cea8e80ec97377763090ad2b3b84d1a4bb8aa5900f0d6e24"
+              },
+              "page": "93-94",
+              "section": "Art. 71 c. 6 (Sezione seconda), personale non viaggiante",
+              "quote": "6° 4,13"
+            },
+            "transformation": "'ai lavoratori in servizio alla data del 26 gennaio 2011 è riconosciuto un elemento distinto della retribuzione non riassorbibile pari a 5 euro mensili al 3° Super da riparametrare come tabella seguente': the EDR of the firms of Sezione seconda (EmployerProfile.legacy_section_applicable true), in place of the EDR of art. 60 c. 8. It 'incide su tutti gli istituti legali e contrattuali', so it is paid in the 14 mensilità; art. 37 c. 2 names it in the TFR base.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-23T00:40:51Z",
+              "verification_status": "verified",
+              "effective_from": "2011-01-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T00:40:51Z",
+              "review_id": "2026-12-23-ai-logistica-section-elements"
+            }
+          },
+          "apprenticeship_pct_relevant": false
+        },
+        {
+          "code": "ELEMENTO_PEREQUATIVO",
+          "description": "Elemento perequativo dell'1,5% del minimo conglobato senza accordo territoriale (art. 38 c. 5)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2025-01-01",
+                "valid_until": "2026-01-01",
+                "value": "23.89"
+              },
+              {
+                "valid_from": "2026-01-01",
+                "valid_until": "2027-01-01",
+                "value": "24.38"
+              },
+              {
+                "valid_from": "2027-01-01",
+                "valid_until": "2027-06-01",
+                "value": "24.38"
+              },
+              {
+                "valid_from": "2027-06-01",
+                "valid_until": null,
+                "value": "24.51"
+              }
+            ]
+          },
+          "percentage_rate": "0.015",
+          "percentage_include_individual": false,
+          "option": "equalisation_element",
+          "option_choices": [
+            "no_agreement"
+          ],
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-logistica-testo-unico-2025",
+                "title": "CCNL Logistica, Trasporto Merci e Spedizione 6 dicembre 2024, testo unico (Verbale di accordo 25 settembre 2025)",
+                "kind": "associazione",
+                "url": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
+                "published_on": "2025-09-25",
+                "sha256": "99d743d0924958c9cea8e80ec97377763090ad2b3b84d1a4bb8aa5900f0d6e24"
+              },
+              "page": "56",
+              "section": "Art. 38 c. 5 - Secondo livello di contrattazione",
+              "quote": "Laddove a livello territoriale non si pervenisse ad un accordo entro i termini previsti dalla procedura di cui al comma 2 del presente articolo, ai lavoratori interessati sarà corrisposto a titolo di elemento perequativo un’erogazione pari al 1,5% del minimo conglobato, provvisoria ed assorbibile da eventuali accordi di secondo livello sottoscritti nel triennio di riferimento. Trascorso tale termine l’importo diventerà definitivo e non riassorbibile da nessuna erogazione successiva concessa a titolo di contrattazione di secondo livello."
+            },
+            "transformation": "1.5% a month of the minimo of the level, where the contingenza and the EDR of 10.33 are conglobated (nota to art. 61); the EPA, the scatti and the individual elements stay out of its base. The text does not say the period: the minimo conglobato is a monthly amount, so the 1.5% is monthly. Art. 61 c. 1 point 5 counts the erogazioni of art. 38 in the retribuzione globale, so it is paid in the 14 mensilità, and art. 37 c. 2 in the TFR base (worker-favourable reading where the text is silent). Paid only when the employer states the option equalisation_element no_agreement. The monthly values are 1.5% of the minimo of each tranche.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-23T00:40:51Z",
+              "verification_status": "verified",
+              "effective_from": "2025-01-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T00:40:51Z",
+              "review_id": "2026-12-23-ai-logistica-section-elements"
+            }
+          }
         }
       ],
       "provenance": {
@@ -2045,6 +2253,7 @@
             ]
           },
           "in_service_on": "2011-01-26",
+          "legacy_section": false,
           "provenance": {
             "status": "verified",
             "location": {
@@ -2073,6 +2282,110 @@
             "transformation": "'ai lavoratori in servizio alla data del 26 gennaio 2011 è riconosciuto un elemento distinto della retribuzione non riassorbibile pari a 10 euro al 3° Super da riparametrare'; it 'incide su tutti gli istituti legali e contrattuali', so it is paid in the 14 mensilità. The amount follows the current level (the text does not say)."
           },
           "apprenticeship_pct_relevant": false
+        },
+        {
+          "code": "EDR_2011_SEZIONE_SECONDA",
+          "description": "EDR art. 71 c. 6 (Sezione seconda), lavoratori in servizio al 26 gennaio 2011",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2025-01-01",
+                "valid_until": null,
+                "value": "4.42"
+              }
+            ]
+          },
+          "in_service_on": "2011-01-26",
+          "legacy_section": true,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-logistica-testo-unico-2025",
+                "title": "CCNL Logistica, Trasporto Merci e Spedizione 6 dicembre 2024, testo unico (Verbale di accordo 25 settembre 2025)",
+                "kind": "associazione",
+                "url": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
+                "published_on": "2025-09-25",
+                "sha256": "99d743d0924958c9cea8e80ec97377763090ad2b3b84d1a4bb8aa5900f0d6e24"
+              },
+              "page": "93-94",
+              "section": "Art. 71 c. 6 (Sezione seconda), personale non viaggiante",
+              "quote": "5° 4,42"
+            },
+            "transformation": "'ai lavoratori in servizio alla data del 26 gennaio 2011 è riconosciuto un elemento distinto della retribuzione non riassorbibile pari a 5 euro mensili al 3° Super da riparametrare come tabella seguente': the EDR of the firms of Sezione seconda (EmployerProfile.legacy_section_applicable true), in place of the EDR of art. 60 c. 8. It 'incide su tutti gli istituti legali e contrattuali', so it is paid in the 14 mensilità; art. 37 c. 2 names it in the TFR base.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-23T00:40:51Z",
+              "verification_status": "verified",
+              "effective_from": "2011-01-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T00:40:51Z",
+              "review_id": "2026-12-23-ai-logistica-section-elements"
+            }
+          },
+          "apprenticeship_pct_relevant": false
+        },
+        {
+          "code": "ELEMENTO_PEREQUATIVO",
+          "description": "Elemento perequativo dell'1,5% del minimo conglobato senza accordo territoriale (art. 38 c. 5)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2025-01-01",
+                "valid_until": "2026-01-01",
+                "value": "25.55"
+              },
+              {
+                "valid_from": "2026-01-01",
+                "valid_until": "2027-01-01",
+                "value": "26.07"
+              },
+              {
+                "valid_from": "2027-01-01",
+                "valid_until": "2027-06-01",
+                "value": "26.07"
+              },
+              {
+                "valid_from": "2027-06-01",
+                "valid_until": null,
+                "value": "26.21"
+              }
+            ]
+          },
+          "percentage_rate": "0.015",
+          "percentage_include_individual": false,
+          "option": "equalisation_element",
+          "option_choices": [
+            "no_agreement"
+          ],
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-logistica-testo-unico-2025",
+                "title": "CCNL Logistica, Trasporto Merci e Spedizione 6 dicembre 2024, testo unico (Verbale di accordo 25 settembre 2025)",
+                "kind": "associazione",
+                "url": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
+                "published_on": "2025-09-25",
+                "sha256": "99d743d0924958c9cea8e80ec97377763090ad2b3b84d1a4bb8aa5900f0d6e24"
+              },
+              "page": "56",
+              "section": "Art. 38 c. 5 - Secondo livello di contrattazione",
+              "quote": "Laddove a livello territoriale non si pervenisse ad un accordo entro i termini previsti dalla procedura di cui al comma 2 del presente articolo, ai lavoratori interessati sarà corrisposto a titolo di elemento perequativo un’erogazione pari al 1,5% del minimo conglobato, provvisoria ed assorbibile da eventuali accordi di secondo livello sottoscritti nel triennio di riferimento. Trascorso tale termine l’importo diventerà definitivo e non riassorbibile da nessuna erogazione successiva concessa a titolo di contrattazione di secondo livello."
+            },
+            "transformation": "1.5% a month of the minimo of the level, where the contingenza and the EDR of 10.33 are conglobated (nota to art. 61); the EPA, the scatti and the individual elements stay out of its base. The text does not say the period: the minimo conglobato is a monthly amount, so the 1.5% is monthly. Art. 61 c. 1 point 5 counts the erogazioni of art. 38 in the retribuzione globale, so it is paid in the 14 mensilità, and art. 37 c. 2 in the TFR base (worker-favourable reading where the text is silent). Paid only when the employer states the option equalisation_element no_agreement. The monthly values are 1.5% of the minimo of each tranche.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-23T00:40:51Z",
+              "verification_status": "verified",
+              "effective_from": "2025-01-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T00:40:51Z",
+              "review_id": "2026-12-23-ai-logistica-section-elements"
+            }
+          }
         }
       ],
       "provenance": {
@@ -2429,6 +2742,67 @@
           "absence_relevant": false,
           "apprenticeship_pct_relevant": false,
           "indemnity_relevant": false
+        },
+        {
+          "code": "ELEMENTO_PEREQUATIVO",
+          "description": "Elemento perequativo dell'1,5% del minimo conglobato senza accordo territoriale (art. 38 c. 5)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2025-01-01",
+                "valid_until": "2026-01-01",
+                "value": "26.10"
+              },
+              {
+                "valid_from": "2026-01-01",
+                "valid_until": "2027-01-01",
+                "value": "26.64"
+              },
+              {
+                "valid_from": "2027-01-01",
+                "valid_until": "2027-06-01",
+                "value": "26.64"
+              },
+              {
+                "valid_from": "2027-06-01",
+                "valid_until": null,
+                "value": "26.78"
+              }
+            ]
+          },
+          "percentage_rate": "0.015",
+          "percentage_include_individual": false,
+          "option": "equalisation_element",
+          "option_choices": [
+            "no_agreement"
+          ],
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-logistica-testo-unico-2025",
+                "title": "CCNL Logistica, Trasporto Merci e Spedizione 6 dicembre 2024, testo unico (Verbale di accordo 25 settembre 2025)",
+                "kind": "associazione",
+                "url": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
+                "published_on": "2025-09-25",
+                "sha256": "99d743d0924958c9cea8e80ec97377763090ad2b3b84d1a4bb8aa5900f0d6e24"
+              },
+              "page": "56",
+              "section": "Art. 38 c. 5 - Secondo livello di contrattazione",
+              "quote": "Laddove a livello territoriale non si pervenisse ad un accordo entro i termini previsti dalla procedura di cui al comma 2 del presente articolo, ai lavoratori interessati sarà corrisposto a titolo di elemento perequativo un’erogazione pari al 1,5% del minimo conglobato, provvisoria ed assorbibile da eventuali accordi di secondo livello sottoscritti nel triennio di riferimento. Trascorso tale termine l’importo diventerà definitivo e non riassorbibile da nessuna erogazione successiva concessa a titolo di contrattazione di secondo livello."
+            },
+            "transformation": "1.5% a month of the minimo of the level, where the contingenza and the EDR of 10.33 are conglobated (nota to art. 61); the EPA, the scatti and the individual elements stay out of its base. The text does not say the period: the minimo conglobato is a monthly amount, so the 1.5% is monthly. Art. 61 c. 1 point 5 counts the erogazioni of art. 38 in the retribuzione globale, so it is paid in the 14 mensilità, and art. 37 c. 2 in the TFR base (worker-favourable reading where the text is silent). Paid only when the employer states the option equalisation_element no_agreement. The monthly values are 1.5% of the minimo of each tranche.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-23T00:40:51Z",
+              "verification_status": "verified",
+              "effective_from": "2025-01-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T00:40:51Z",
+              "review_id": "2026-12-23-ai-logistica-section-elements"
+            }
+          }
         }
       ],
       "provenance": {
@@ -2799,6 +3173,7 @@
             ]
           },
           "in_service_on": "2011-01-26",
+          "legacy_section": false,
           "provenance": {
             "status": "verified",
             "location": {
@@ -2827,6 +3202,110 @@
             "transformation": "'ai lavoratori in servizio alla data del 26 gennaio 2011 è riconosciuto un elemento distinto della retribuzione non riassorbibile pari a 10 euro al 3° Super da riparametrare'; it 'incide su tutti gli istituti legali e contrattuali', so it is paid in the 14 mensilità. The amount follows the current level (the text does not say)."
           },
           "apprenticeship_pct_relevant": false
+        },
+        {
+          "code": "EDR_2011_SEZIONE_SECONDA",
+          "description": "EDR art. 71 c. 6 (Sezione seconda), lavoratori in servizio al 26 gennaio 2011",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2025-01-01",
+                "valid_until": null,
+                "value": "4.63"
+              }
+            ]
+          },
+          "in_service_on": "2011-01-26",
+          "legacy_section": true,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-logistica-testo-unico-2025",
+                "title": "CCNL Logistica, Trasporto Merci e Spedizione 6 dicembre 2024, testo unico (Verbale di accordo 25 settembre 2025)",
+                "kind": "associazione",
+                "url": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
+                "published_on": "2025-09-25",
+                "sha256": "99d743d0924958c9cea8e80ec97377763090ad2b3b84d1a4bb8aa5900f0d6e24"
+              },
+              "page": "93-94",
+              "section": "Art. 71 c. 6 (Sezione seconda), personale non viaggiante",
+              "quote": "4° 4,63"
+            },
+            "transformation": "'ai lavoratori in servizio alla data del 26 gennaio 2011 è riconosciuto un elemento distinto della retribuzione non riassorbibile pari a 5 euro mensili al 3° Super da riparametrare come tabella seguente': the EDR of the firms of Sezione seconda (EmployerProfile.legacy_section_applicable true), in place of the EDR of art. 60 c. 8. It 'incide su tutti gli istituti legali e contrattuali', so it is paid in the 14 mensilità; art. 37 c. 2 names it in the TFR base.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-23T00:40:51Z",
+              "verification_status": "verified",
+              "effective_from": "2011-01-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T00:40:51Z",
+              "review_id": "2026-12-23-ai-logistica-section-elements"
+            }
+          },
+          "apprenticeship_pct_relevant": false
+        },
+        {
+          "code": "ELEMENTO_PEREQUATIVO",
+          "description": "Elemento perequativo dell'1,5% del minimo conglobato senza accordo territoriale (art. 38 c. 5)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2025-01-01",
+                "valid_until": "2026-01-01",
+                "value": "26.80"
+              },
+              {
+                "valid_from": "2026-01-01",
+                "valid_until": "2027-01-01",
+                "value": "27.35"
+              },
+              {
+                "valid_from": "2027-01-01",
+                "valid_until": "2027-06-01",
+                "value": "27.35"
+              },
+              {
+                "valid_from": "2027-06-01",
+                "valid_until": null,
+                "value": "27.49"
+              }
+            ]
+          },
+          "percentage_rate": "0.015",
+          "percentage_include_individual": false,
+          "option": "equalisation_element",
+          "option_choices": [
+            "no_agreement"
+          ],
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-logistica-testo-unico-2025",
+                "title": "CCNL Logistica, Trasporto Merci e Spedizione 6 dicembre 2024, testo unico (Verbale di accordo 25 settembre 2025)",
+                "kind": "associazione",
+                "url": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
+                "published_on": "2025-09-25",
+                "sha256": "99d743d0924958c9cea8e80ec97377763090ad2b3b84d1a4bb8aa5900f0d6e24"
+              },
+              "page": "56",
+              "section": "Art. 38 c. 5 - Secondo livello di contrattazione",
+              "quote": "Laddove a livello territoriale non si pervenisse ad un accordo entro i termini previsti dalla procedura di cui al comma 2 del presente articolo, ai lavoratori interessati sarà corrisposto a titolo di elemento perequativo un’erogazione pari al 1,5% del minimo conglobato, provvisoria ed assorbibile da eventuali accordi di secondo livello sottoscritti nel triennio di riferimento. Trascorso tale termine l’importo diventerà definitivo e non riassorbibile da nessuna erogazione successiva concessa a titolo di contrattazione di secondo livello."
+            },
+            "transformation": "1.5% a month of the minimo of the level, where the contingenza and the EDR of 10.33 are conglobated (nota to art. 61); the EPA, the scatti and the individual elements stay out of its base. The text does not say the period: the minimo conglobato is a monthly amount, so the 1.5% is monthly. Art. 61 c. 1 point 5 counts the erogazioni of art. 38 in the retribuzione globale, so it is paid in the 14 mensilità, and art. 37 c. 2 in the TFR base (worker-favourable reading where the text is silent). Paid only when the employer states the option equalisation_element no_agreement. The monthly values are 1.5% of the minimo of each tranche.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-23T00:40:51Z",
+              "verification_status": "verified",
+              "effective_from": "2025-01-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T00:40:51Z",
+              "review_id": "2026-12-23-ai-logistica-section-elements"
+            }
+          }
         }
       ],
       "provenance": {
@@ -3197,6 +3676,7 @@
             ]
           },
           "in_service_on": "2011-01-26",
+          "legacy_section": false,
           "provenance": {
             "status": "verified",
             "location": {
@@ -3225,6 +3705,110 @@
             "transformation": "'ai lavoratori in servizio alla data del 26 gennaio 2011 è riconosciuto un elemento distinto della retribuzione non riassorbibile pari a 10 euro al 3° Super da riparametrare'; it 'incide su tutti gli istituti legali e contrattuali', so it is paid in the 14 mensilità. The amount follows the current level (the text does not say)."
           },
           "apprenticeship_pct_relevant": false
+        },
+        {
+          "code": "EDR_2011_SEZIONE_SECONDA",
+          "description": "EDR art. 71 c. 6 (Sezione seconda), lavoratori in servizio al 26 gennaio 2011",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2025-01-01",
+                "valid_until": null,
+                "value": "4.88"
+              }
+            ]
+          },
+          "in_service_on": "2011-01-26",
+          "legacy_section": true,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-logistica-testo-unico-2025",
+                "title": "CCNL Logistica, Trasporto Merci e Spedizione 6 dicembre 2024, testo unico (Verbale di accordo 25 settembre 2025)",
+                "kind": "associazione",
+                "url": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
+                "published_on": "2025-09-25",
+                "sha256": "99d743d0924958c9cea8e80ec97377763090ad2b3b84d1a4bb8aa5900f0d6e24"
+              },
+              "page": "93-94",
+              "section": "Art. 71 c. 6 (Sezione seconda), personale non viaggiante",
+              "quote": "3° 4,88"
+            },
+            "transformation": "'ai lavoratori in servizio alla data del 26 gennaio 2011 è riconosciuto un elemento distinto della retribuzione non riassorbibile pari a 5 euro mensili al 3° Super da riparametrare come tabella seguente': the EDR of the firms of Sezione seconda (EmployerProfile.legacy_section_applicable true), in place of the EDR of art. 60 c. 8. It 'incide su tutti gli istituti legali e contrattuali', so it is paid in the 14 mensilità; art. 37 c. 2 names it in the TFR base.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-23T00:40:51Z",
+              "verification_status": "verified",
+              "effective_from": "2011-01-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T00:40:51Z",
+              "review_id": "2026-12-23-ai-logistica-section-elements"
+            }
+          },
+          "apprenticeship_pct_relevant": false
+        },
+        {
+          "code": "ELEMENTO_PEREQUATIVO",
+          "description": "Elemento perequativo dell'1,5% del minimo conglobato senza accordo territoriale (art. 38 c. 5)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2025-01-01",
+                "valid_until": "2026-01-01",
+                "value": "28.17"
+              },
+              {
+                "valid_from": "2026-01-01",
+                "valid_until": "2027-01-01",
+                "value": "28.75"
+              },
+              {
+                "valid_from": "2027-01-01",
+                "valid_until": "2027-06-01",
+                "value": "28.75"
+              },
+              {
+                "valid_from": "2027-06-01",
+                "valid_until": null,
+                "value": "28.90"
+              }
+            ]
+          },
+          "percentage_rate": "0.015",
+          "percentage_include_individual": false,
+          "option": "equalisation_element",
+          "option_choices": [
+            "no_agreement"
+          ],
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-logistica-testo-unico-2025",
+                "title": "CCNL Logistica, Trasporto Merci e Spedizione 6 dicembre 2024, testo unico (Verbale di accordo 25 settembre 2025)",
+                "kind": "associazione",
+                "url": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
+                "published_on": "2025-09-25",
+                "sha256": "99d743d0924958c9cea8e80ec97377763090ad2b3b84d1a4bb8aa5900f0d6e24"
+              },
+              "page": "56",
+              "section": "Art. 38 c. 5 - Secondo livello di contrattazione",
+              "quote": "Laddove a livello territoriale non si pervenisse ad un accordo entro i termini previsti dalla procedura di cui al comma 2 del presente articolo, ai lavoratori interessati sarà corrisposto a titolo di elemento perequativo un’erogazione pari al 1,5% del minimo conglobato, provvisoria ed assorbibile da eventuali accordi di secondo livello sottoscritti nel triennio di riferimento. Trascorso tale termine l’importo diventerà definitivo e non riassorbibile da nessuna erogazione successiva concessa a titolo di contrattazione di secondo livello."
+            },
+            "transformation": "1.5% a month of the minimo of the level, where the contingenza and the EDR of 10.33 are conglobated (nota to art. 61); the EPA, the scatti and the individual elements stay out of its base. The text does not say the period: the minimo conglobato is a monthly amount, so the 1.5% is monthly. Art. 61 c. 1 point 5 counts the erogazioni of art. 38 in the retribuzione globale, so it is paid in the 14 mensilità, and art. 37 c. 2 in the TFR base (worker-favourable reading where the text is silent). Paid only when the employer states the option equalisation_element no_agreement. The monthly values are 1.5% of the minimo of each tranche.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-23T00:40:51Z",
+              "verification_status": "verified",
+              "effective_from": "2025-01-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T00:40:51Z",
+              "review_id": "2026-12-23-ai-logistica-section-elements"
+            }
+          }
         }
       ],
       "provenance": {
@@ -3595,6 +4179,7 @@
             ]
           },
           "in_service_on": "2011-01-26",
+          "legacy_section": false,
           "provenance": {
             "status": "verified",
             "location": {
@@ -3623,6 +4208,110 @@
             "transformation": "'ai lavoratori in servizio alla data del 26 gennaio 2011 è riconosciuto un elemento distinto della retribuzione non riassorbibile pari a 10 euro al 3° Super da riparametrare'; it 'incide su tutti gli istituti legali e contrattuali', so it is paid in the 14 mensilità. The amount follows the current level (the text does not say)."
           },
           "apprenticeship_pct_relevant": false
+        },
+        {
+          "code": "EDR_2011_SEZIONE_SECONDA",
+          "description": "EDR art. 71 c. 6 (Sezione seconda), lavoratori in servizio al 26 gennaio 2011",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2025-01-01",
+                "valid_until": null,
+                "value": "5.00"
+              }
+            ]
+          },
+          "in_service_on": "2011-01-26",
+          "legacy_section": true,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-logistica-testo-unico-2025",
+                "title": "CCNL Logistica, Trasporto Merci e Spedizione 6 dicembre 2024, testo unico (Verbale di accordo 25 settembre 2025)",
+                "kind": "associazione",
+                "url": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
+                "published_on": "2025-09-25",
+                "sha256": "99d743d0924958c9cea8e80ec97377763090ad2b3b84d1a4bb8aa5900f0d6e24"
+              },
+              "page": "93-94",
+              "section": "Art. 71 c. 6 (Sezione seconda), personale non viaggiante",
+              "quote": "3° Super 5,00"
+            },
+            "transformation": "'ai lavoratori in servizio alla data del 26 gennaio 2011 è riconosciuto un elemento distinto della retribuzione non riassorbibile pari a 5 euro mensili al 3° Super da riparametrare come tabella seguente': the EDR of the firms of Sezione seconda (EmployerProfile.legacy_section_applicable true), in place of the EDR of art. 60 c. 8. It 'incide su tutti gli istituti legali e contrattuali', so it is paid in the 14 mensilità; art. 37 c. 2 names it in the TFR base.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-23T00:40:51Z",
+              "verification_status": "verified",
+              "effective_from": "2011-01-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T00:40:51Z",
+              "review_id": "2026-12-23-ai-logistica-section-elements"
+            }
+          },
+          "apprenticeship_pct_relevant": false
+        },
+        {
+          "code": "ELEMENTO_PEREQUATIVO",
+          "description": "Elemento perequativo dell'1,5% del minimo conglobato senza accordo territoriale (art. 38 c. 5)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2025-01-01",
+                "valid_until": "2026-01-01",
+                "value": "28.96"
+              },
+              {
+                "valid_from": "2026-01-01",
+                "valid_until": "2027-01-01",
+                "value": "29.56"
+              },
+              {
+                "valid_from": "2027-01-01",
+                "valid_until": "2027-06-01",
+                "value": "29.56"
+              },
+              {
+                "valid_from": "2027-06-01",
+                "valid_until": null,
+                "value": "29.71"
+              }
+            ]
+          },
+          "percentage_rate": "0.015",
+          "percentage_include_individual": false,
+          "option": "equalisation_element",
+          "option_choices": [
+            "no_agreement"
+          ],
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-logistica-testo-unico-2025",
+                "title": "CCNL Logistica, Trasporto Merci e Spedizione 6 dicembre 2024, testo unico (Verbale di accordo 25 settembre 2025)",
+                "kind": "associazione",
+                "url": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
+                "published_on": "2025-09-25",
+                "sha256": "99d743d0924958c9cea8e80ec97377763090ad2b3b84d1a4bb8aa5900f0d6e24"
+              },
+              "page": "56",
+              "section": "Art. 38 c. 5 - Secondo livello di contrattazione",
+              "quote": "Laddove a livello territoriale non si pervenisse ad un accordo entro i termini previsti dalla procedura di cui al comma 2 del presente articolo, ai lavoratori interessati sarà corrisposto a titolo di elemento perequativo un’erogazione pari al 1,5% del minimo conglobato, provvisoria ed assorbibile da eventuali accordi di secondo livello sottoscritti nel triennio di riferimento. Trascorso tale termine l’importo diventerà definitivo e non riassorbibile da nessuna erogazione successiva concessa a titolo di contrattazione di secondo livello."
+            },
+            "transformation": "1.5% a month of the minimo of the level, where the contingenza and the EDR of 10.33 are conglobated (nota to art. 61); the EPA, the scatti and the individual elements stay out of its base. The text does not say the period: the minimo conglobato is a monthly amount, so the 1.5% is monthly. Art. 61 c. 1 point 5 counts the erogazioni of art. 38 in the retribuzione globale, so it is paid in the 14 mensilità, and art. 37 c. 2 in the TFR base (worker-favourable reading where the text is silent). Paid only when the employer states the option equalisation_element no_agreement. The monthly values are 1.5% of the minimo of each tranche.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-23T00:40:51Z",
+              "verification_status": "verified",
+              "effective_from": "2025-01-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T00:40:51Z",
+              "review_id": "2026-12-23-ai-logistica-section-elements"
+            }
+          }
         }
       ],
       "provenance": {
@@ -3993,6 +4682,7 @@
             ]
           },
           "in_service_on": "2011-01-26",
+          "legacy_section": false,
           "provenance": {
             "status": "verified",
             "location": {
@@ -4021,6 +4711,110 @@
             "transformation": "'ai lavoratori in servizio alla data del 26 gennaio 2011 è riconosciuto un elemento distinto della retribuzione non riassorbibile pari a 10 euro al 3° Super da riparametrare'; it 'incide su tutti gli istituti legali e contrattuali', so it is paid in the 14 mensilità. The amount follows the current level (the text does not say)."
           },
           "apprenticeship_pct_relevant": false
+        },
+        {
+          "code": "EDR_2011_SEZIONE_SECONDA",
+          "description": "EDR art. 71 c. 6 (Sezione seconda), lavoratori in servizio al 26 gennaio 2011",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2025-01-01",
+                "valid_until": null,
+                "value": "5.54"
+              }
+            ]
+          },
+          "in_service_on": "2011-01-26",
+          "legacy_section": true,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-logistica-testo-unico-2025",
+                "title": "CCNL Logistica, Trasporto Merci e Spedizione 6 dicembre 2024, testo unico (Verbale di accordo 25 settembre 2025)",
+                "kind": "associazione",
+                "url": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
+                "published_on": "2025-09-25",
+                "sha256": "99d743d0924958c9cea8e80ec97377763090ad2b3b84d1a4bb8aa5900f0d6e24"
+              },
+              "page": "93-94",
+              "section": "Art. 71 c. 6 (Sezione seconda), personale non viaggiante",
+              "quote": "2° 5,54"
+            },
+            "transformation": "'ai lavoratori in servizio alla data del 26 gennaio 2011 è riconosciuto un elemento distinto della retribuzione non riassorbibile pari a 5 euro mensili al 3° Super da riparametrare come tabella seguente': the EDR of the firms of Sezione seconda (EmployerProfile.legacy_section_applicable true), in place of the EDR of art. 60 c. 8. It 'incide su tutti gli istituti legali e contrattuali', so it is paid in the 14 mensilità; art. 37 c. 2 names it in the TFR base.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-23T00:40:51Z",
+              "verification_status": "verified",
+              "effective_from": "2011-01-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T00:40:51Z",
+              "review_id": "2026-12-23-ai-logistica-section-elements"
+            }
+          },
+          "apprenticeship_pct_relevant": false
+        },
+        {
+          "code": "ELEMENTO_PEREQUATIVO",
+          "description": "Elemento perequativo dell'1,5% del minimo conglobato senza accordo territoriale (art. 38 c. 5)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2025-01-01",
+                "valid_until": "2026-01-01",
+                "value": "32.06"
+              },
+              {
+                "valid_from": "2026-01-01",
+                "valid_until": "2027-01-01",
+                "value": "32.72"
+              },
+              {
+                "valid_from": "2027-01-01",
+                "valid_until": "2027-06-01",
+                "value": "32.72"
+              },
+              {
+                "valid_from": "2027-06-01",
+                "valid_until": null,
+                "value": "32.89"
+              }
+            ]
+          },
+          "percentage_rate": "0.015",
+          "percentage_include_individual": false,
+          "option": "equalisation_element",
+          "option_choices": [
+            "no_agreement"
+          ],
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-logistica-testo-unico-2025",
+                "title": "CCNL Logistica, Trasporto Merci e Spedizione 6 dicembre 2024, testo unico (Verbale di accordo 25 settembre 2025)",
+                "kind": "associazione",
+                "url": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
+                "published_on": "2025-09-25",
+                "sha256": "99d743d0924958c9cea8e80ec97377763090ad2b3b84d1a4bb8aa5900f0d6e24"
+              },
+              "page": "56",
+              "section": "Art. 38 c. 5 - Secondo livello di contrattazione",
+              "quote": "Laddove a livello territoriale non si pervenisse ad un accordo entro i termini previsti dalla procedura di cui al comma 2 del presente articolo, ai lavoratori interessati sarà corrisposto a titolo di elemento perequativo un’erogazione pari al 1,5% del minimo conglobato, provvisoria ed assorbibile da eventuali accordi di secondo livello sottoscritti nel triennio di riferimento. Trascorso tale termine l’importo diventerà definitivo e non riassorbibile da nessuna erogazione successiva concessa a titolo di contrattazione di secondo livello."
+            },
+            "transformation": "1.5% a month of the minimo of the level, where the contingenza and the EDR of 10.33 are conglobated (nota to art. 61); the EPA, the scatti and the individual elements stay out of its base. The text does not say the period: the minimo conglobato is a monthly amount, so the 1.5% is monthly. Art. 61 c. 1 point 5 counts the erogazioni of art. 38 in the retribuzione globale, so it is paid in the 14 mensilità, and art. 37 c. 2 in the TFR base (worker-favourable reading where the text is silent). Paid only when the employer states the option equalisation_element no_agreement. The monthly values are 1.5% of the minimo of each tranche.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-23T00:40:51Z",
+              "verification_status": "verified",
+              "effective_from": "2025-01-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T00:40:51Z",
+              "review_id": "2026-12-23-ai-logistica-section-elements"
+            }
+          }
         }
       ],
       "provenance": {
@@ -4391,6 +5185,7 @@
             ]
           },
           "in_service_on": "2011-01-26",
+          "legacy_section": false,
           "provenance": {
             "status": "verified",
             "location": {
@@ -4419,6 +5214,110 @@
             "transformation": "'ai lavoratori in servizio alla data del 26 gennaio 2011 è riconosciuto un elemento distinto della retribuzione non riassorbibile pari a 10 euro al 3° Super da riparametrare'; it 'incide su tutti gli istituti legali e contrattuali', so it is paid in the 14 mensilità. The amount follows the current level (the text does not say)."
           },
           "apprenticeship_pct_relevant": false
+        },
+        {
+          "code": "EDR_2011_SEZIONE_SECONDA",
+          "description": "EDR art. 71 c. 6 (Sezione seconda), lavoratori in servizio al 26 gennaio 2011",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2025-01-01",
+                "valid_until": null,
+                "value": "6.03"
+              }
+            ]
+          },
+          "in_service_on": "2011-01-26",
+          "legacy_section": true,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-logistica-testo-unico-2025",
+                "title": "CCNL Logistica, Trasporto Merci e Spedizione 6 dicembre 2024, testo unico (Verbale di accordo 25 settembre 2025)",
+                "kind": "associazione",
+                "url": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
+                "published_on": "2025-09-25",
+                "sha256": "99d743d0924958c9cea8e80ec97377763090ad2b3b84d1a4bb8aa5900f0d6e24"
+              },
+              "page": "93-94",
+              "section": "Art. 71 c. 6 (Sezione seconda), personale non viaggiante",
+              "quote": "1° 6,03"
+            },
+            "transformation": "'ai lavoratori in servizio alla data del 26 gennaio 2011 è riconosciuto un elemento distinto della retribuzione non riassorbibile pari a 5 euro mensili al 3° Super da riparametrare come tabella seguente': the EDR of the firms of Sezione seconda (EmployerProfile.legacy_section_applicable true), in place of the EDR of art. 60 c. 8. It 'incide su tutti gli istituti legali e contrattuali', so it is paid in the 14 mensilità; art. 37 c. 2 names it in the TFR base.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-23T00:40:51Z",
+              "verification_status": "verified",
+              "effective_from": "2011-01-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T00:40:51Z",
+              "review_id": "2026-12-23-ai-logistica-section-elements"
+            }
+          },
+          "apprenticeship_pct_relevant": false
+        },
+        {
+          "code": "ELEMENTO_PEREQUATIVO",
+          "description": "Elemento perequativo dell'1,5% del minimo conglobato senza accordo territoriale (art. 38 c. 5)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2025-01-01",
+                "valid_until": "2026-01-01",
+                "value": "34.90"
+              },
+              {
+                "valid_from": "2026-01-01",
+                "valid_until": "2027-01-01",
+                "value": "35.62"
+              },
+              {
+                "valid_from": "2027-01-01",
+                "valid_until": "2027-06-01",
+                "value": "35.62"
+              },
+              {
+                "valid_from": "2027-06-01",
+                "valid_until": null,
+                "value": "35.80"
+              }
+            ]
+          },
+          "percentage_rate": "0.015",
+          "percentage_include_individual": false,
+          "option": "equalisation_element",
+          "option_choices": [
+            "no_agreement"
+          ],
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-logistica-testo-unico-2025",
+                "title": "CCNL Logistica, Trasporto Merci e Spedizione 6 dicembre 2024, testo unico (Verbale di accordo 25 settembre 2025)",
+                "kind": "associazione",
+                "url": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
+                "published_on": "2025-09-25",
+                "sha256": "99d743d0924958c9cea8e80ec97377763090ad2b3b84d1a4bb8aa5900f0d6e24"
+              },
+              "page": "56",
+              "section": "Art. 38 c. 5 - Secondo livello di contrattazione",
+              "quote": "Laddove a livello territoriale non si pervenisse ad un accordo entro i termini previsti dalla procedura di cui al comma 2 del presente articolo, ai lavoratori interessati sarà corrisposto a titolo di elemento perequativo un’erogazione pari al 1,5% del minimo conglobato, provvisoria ed assorbibile da eventuali accordi di secondo livello sottoscritti nel triennio di riferimento. Trascorso tale termine l’importo diventerà definitivo e non riassorbibile da nessuna erogazione successiva concessa a titolo di contrattazione di secondo livello."
+            },
+            "transformation": "1.5% a month of the minimo of the level, where the contingenza and the EDR of 10.33 are conglobated (nota to art. 61); the EPA, the scatti and the individual elements stay out of its base. The text does not say the period: the minimo conglobato is a monthly amount, so the 1.5% is monthly. Art. 61 c. 1 point 5 counts the erogazioni of art. 38 in the retribuzione globale, so it is paid in the 14 mensilità, and art. 37 c. 2 in the TFR base (worker-favourable reading where the text is silent). Paid only when the employer states the option equalisation_element no_agreement. The monthly values are 1.5% of the minimo of each tranche.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-23T00:40:51Z",
+              "verification_status": "verified",
+              "effective_from": "2025-01-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T00:40:51Z",
+              "review_id": "2026-12-23-ai-logistica-section-elements"
+            }
+          }
         }
       ],
       "provenance": {
@@ -4828,6 +5727,7 @@
             ]
           },
           "in_service_on": "2011-01-26",
+          "legacy_section": false,
           "provenance": {
             "status": "verified",
             "location": {
@@ -4856,6 +5756,110 @@
             "transformation": "'ai lavoratori in servizio alla data del 26 gennaio 2011 è riconosciuto un elemento distinto della retribuzione non riassorbibile pari a 10 euro al 3° Super da riparametrare'; it 'incide su tutti gli istituti legali e contrattuali', so it is paid in the 14 mensilità. The amount follows the current level (the text does not say)."
           },
           "apprenticeship_pct_relevant": false
+        },
+        {
+          "code": "EDR_2011_SEZIONE_SECONDA",
+          "description": "EDR art. 71 c. 6 (Sezione seconda), lavoratori in servizio al 26 gennaio 2011",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2025-01-01",
+                "valid_until": null,
+                "value": "6.45"
+              }
+            ]
+          },
+          "in_service_on": "2011-01-26",
+          "legacy_section": true,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-logistica-testo-unico-2025",
+                "title": "CCNL Logistica, Trasporto Merci e Spedizione 6 dicembre 2024, testo unico (Verbale di accordo 25 settembre 2025)",
+                "kind": "associazione",
+                "url": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
+                "published_on": "2025-09-25",
+                "sha256": "99d743d0924958c9cea8e80ec97377763090ad2b3b84d1a4bb8aa5900f0d6e24"
+              },
+              "page": "93-94",
+              "section": "Art. 71 c. 6 (Sezione seconda), personale non viaggiante",
+              "quote": "Quadro 6,45"
+            },
+            "transformation": "'ai lavoratori in servizio alla data del 26 gennaio 2011 è riconosciuto un elemento distinto della retribuzione non riassorbibile pari a 5 euro mensili al 3° Super da riparametrare come tabella seguente': the EDR of the firms of Sezione seconda (EmployerProfile.legacy_section_applicable true), in place of the EDR of art. 60 c. 8. It 'incide su tutti gli istituti legali e contrattuali', so it is paid in the 14 mensilità; art. 37 c. 2 names it in the TFR base.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-23T00:40:51Z",
+              "verification_status": "verified",
+              "effective_from": "2011-01-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T00:40:51Z",
+              "review_id": "2026-12-23-ai-logistica-section-elements"
+            }
+          },
+          "apprenticeship_pct_relevant": false
+        },
+        {
+          "code": "ELEMENTO_PEREQUATIVO",
+          "description": "Elemento perequativo dell'1,5% del minimo conglobato senza accordo territoriale (art. 38 c. 5)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2025-01-01",
+                "valid_until": "2026-01-01",
+                "value": "37.16"
+              },
+              {
+                "valid_from": "2026-01-01",
+                "valid_until": "2027-01-01",
+                "value": "37.92"
+              },
+              {
+                "valid_from": "2027-01-01",
+                "valid_until": "2027-06-01",
+                "value": "37.92"
+              },
+              {
+                "valid_from": "2027-06-01",
+                "valid_until": null,
+                "value": "38.12"
+              }
+            ]
+          },
+          "percentage_rate": "0.015",
+          "percentage_include_individual": false,
+          "option": "equalisation_element",
+          "option_choices": [
+            "no_agreement"
+          ],
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-logistica-testo-unico-2025",
+                "title": "CCNL Logistica, Trasporto Merci e Spedizione 6 dicembre 2024, testo unico (Verbale di accordo 25 settembre 2025)",
+                "kind": "associazione",
+                "url": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
+                "published_on": "2025-09-25",
+                "sha256": "99d743d0924958c9cea8e80ec97377763090ad2b3b84d1a4bb8aa5900f0d6e24"
+              },
+              "page": "56",
+              "section": "Art. 38 c. 5 - Secondo livello di contrattazione",
+              "quote": "Laddove a livello territoriale non si pervenisse ad un accordo entro i termini previsti dalla procedura di cui al comma 2 del presente articolo, ai lavoratori interessati sarà corrisposto a titolo di elemento perequativo un’erogazione pari al 1,5% del minimo conglobato, provvisoria ed assorbibile da eventuali accordi di secondo livello sottoscritti nel triennio di riferimento. Trascorso tale termine l’importo diventerà definitivo e non riassorbibile da nessuna erogazione successiva concessa a titolo di contrattazione di secondo livello."
+            },
+            "transformation": "1.5% a month of the minimo of the level, where the contingenza and the EDR of 10.33 are conglobated (nota to art. 61); the EPA, the scatti and the individual elements stay out of its base. The text does not say the period: the minimo conglobato is a monthly amount, so the 1.5% is monthly. Art. 61 c. 1 point 5 counts the erogazioni of art. 38 in the retribuzione globale, so it is paid in the 14 mensilità, and art. 37 c. 2 in the TFR base (worker-favourable reading where the text is silent). Paid only when the employer states the option equalisation_element no_agreement. The monthly values are 1.5% of the minimo of each tranche.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-23T00:40:51Z",
+              "verification_status": "verified",
+              "effective_from": "2025-01-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T00:40:51Z",
+              "review_id": "2026-12-23-ai-logistica-section-elements"
+            }
+          }
         }
       ],
       "provenance": {
@@ -4950,7 +5954,7 @@
     "effective_until": null,
     "source": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
     "verification_status": "unverified",
-    "source_hash": "db16f21bddb822867da0004c78633a29b7926f80659e329c225cb7c00dca543c",
+    "source_hash": "2b4fd43db93263d28907826f8a669572048a79c03f02954f4fe95876aed78c0e",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -8591,6 +9595,35 @@
         "findings": [
           "The whole INAIL indemnity stays set against the top-up, with no gross-up: B c. 5 bis recalls c. 12 of letter A and not c. 14. The text is ambiguous (B c. 9 speaks of the part of the indemnity used for the top-up): the reading that favours the worker applies, under the general criterion of 2026-12-06. Top-up of a full month, level 3 in March 2026, INAIL 1436.95: 509.89 on the whole indemnity, 383.69 under c. 14.",
           "Open: B c. 9 leaves the whole INAIL indemnity to the worker when it exceeds the treatment; the ratei part of the INAIL daily pay is not computed."
+        ]
+      },
+      {
+        "id": "2026-12-23-ai-logistica-section-elements",
+        "date": "2026-12-23",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "The pay elements by section of the employer and without a territorial agreement: arts. 17, 37, 38, 60 c. 8, 61 and 71 c. 6 of the testo unico (pp. 41, 54-56, 85-86, 93-94).",
+        "independence": "same_process",
+        "checked": [
+          "levels[*].fixed_allowances[EDR_2011]",
+          "levels[*].fixed_allowances[EDR_2011_SEZIONE_SECONDA]",
+          "levels[*].fixed_allowances[ELEMENTO_PEREQUATIVO]",
+          "parameters.employer_options.equalisation_element",
+          "parameters.seniority_increments.in_service_cohort"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
+            "sha256": "99d743d0924958c9cea8e80ec97377763090ad2b3b84d1a4bb8aa5900f0d6e24"
+          }
+        ],
+        "findings": [
+          "The EDR of the workers in service on 26 January 2011 was paid at the amounts of art. 60 c. 8 (Sezione prima) to every employer. Art. 71 c. 6 gives the firms of Sezione seconda half of them (3rd Super and C3: 5.00 and not 10.00): added, chosen by the section the employer states.",
+          "The norma transitoria of art. 17 for the staff hired before 1 June 2000, 8 increments and not 5, was missing: added for the firms of Sezione prima.",
+          "The elemento perequativo of art. 38 c. 5 was missing: added, owed only when the employer states that no territorial agreement was reached within the terms.",
+          "Open in the text: the day the elemento perequativo becomes definitive ('Trascorso tale termine'), whether its 1.5% is owed on the 14 mensilità and whether the 'minimo conglobato' includes the EPA. An unstated section keeps the EDR of art. 60 and the 8 increments, with a missing fact.",
+          "The note that a fixed term from 1 January to 31 December is shorter than 12 months for SAN.ARTI. (art. 2, p. 107) is no longer true and is removed."
         ]
       }
     ],

@@ -125,6 +125,11 @@ class Allowance(BaseModel):
     one of ``option_choices`` (Autoferrotranvieri trattamento integrativo:
     40 EUR with the company agreement, 20 without).
 
+    ``legacy_section`` keeps the allowance to the employers of the legacy
+    section of the CCNL (``True``, Logistica art. 71 c. 6) or to the others
+    (``False``, art. 60 c. 8), as
+    ``EmployerProfile.legacy_section_applicable`` states; ``None`` pays both.
+
     ``indemnity_relevant=False`` leaves the allowance out of the monthly pay
     the indemnity of the leave left at the termination and the notice
     indemnity are measured on (Autoferrotranvieri EDR 2024: "comprensivo
@@ -188,6 +193,7 @@ class Allowance(BaseModel):
     career_service: bool = False
     level_service: bool = False
     in_service_on: date | None = None
+    legacy_section: bool | None = None
     permanent_only: bool = False
     below_weekly_hours: Decimal | None = Field(default=None, gt=0)
     individual: bool = False
