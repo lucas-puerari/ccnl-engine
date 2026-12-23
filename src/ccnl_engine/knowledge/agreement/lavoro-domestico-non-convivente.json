@@ -222,7 +222,7 @@
       },
       {
         "kind": "info",
-        "text": "HOLIDAYS OF THE HOURLY WORKER (Art. 16 c. 2): a holiday from Monday to Saturday on a day without hours pays 1/26 of the monthly pay on top of the month, for every level but the night ones; the days are read from Employment.work_pattern, and a notice says when it is missing."
+        "text": "HOLIDAYS OF THE HOURLY WORKER (Art. 16 c. 2): a holiday from Monday to Saturday on a day without hours pays 1/26 of the monthly pay on top of the month, for every level but the night ones; the days are read from Employment.work_pattern, and a notice says when it is missing. The month is paid at the hourly pay x the weekly hours x 52 / 12, the 'retribuzione mensile' of chiarimento a verbale 1 (PDF p. 48), which already holds the holidays on the days worked: paying them on top would count them twice. A reading: the clauses do not say that the pay by the hour is levelled over the year. By the hours of each month, with a holiday at a sixth of the week, a BS of 30 hours on five days is owed 968.50 in January 2026 (20 days of 6 hours and two holidays of 5), as here, 983.40 in March and 894.00 in February against 968.50, and 11,800.80 in the year against 11,808.25 (tredicesima and patron saint apart)."
       },
       {
         "kind": "info",
@@ -623,12 +623,12 @@
           },
           "extraction": {
             "method": "ai",
-            "extraction_timestamp": "2026-12-23T16:14:26Z",
+            "extraction_timestamp": "2026-12-23T16:17:21Z",
             "effective_from": "2025-11-01",
             "model": "claude-opus-5-6",
             "verification_status": "verified",
             "verified_by": "claude-opus-5-6",
-            "verified_at": "2026-12-23T16:14:26Z",
+            "verified_at": "2026-12-23T16:17:21Z",
             "review_id": "2026-12-23-ai-domestic-open-rows"
           },
           "note": "Art. 52 c. 1 leaves the fund to a later agreement. The one fund found that takes these workers is Laborfonds, for those who work in Trentino-Alto Adige: its note filed with COVIP on 30 October 2026 (https://www.laborfonds.it/images/pdf/documenti-del-fondo/documenti-da-consultare-prima-dell-adesione/IT_03ParteI_InfoChiaveAderente_DestinatariEContributi.pdf, sha256 b7fa402283e2ffb032ac9362eba967a249027fe33103ee8a4601d7a1e46a40dd, p. 71) says 'Possono aderire al Fondo tutti i lavoratori dipendenti' under this CCNL, in its edition of 20 February 2014, at the same 1% and 0.55% of the TFR pay. The act that admits them was not found."
@@ -670,12 +670,12 @@
             },
             "extraction": {
               "method": "ai",
-              "extraction_timestamp": "2026-12-23T16:14:26Z",
+              "extraction_timestamp": "2026-12-23T16:17:21Z",
               "effective_from": "2026-01-01",
               "model": "claude-opus-5-6",
               "verification_status": "verified",
               "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-23T16:14:26Z",
+              "verified_at": "2026-12-23T16:17:21Z",
               "review_id": "2026-12-23-ai-domestic-open-rows"
             },
             "note": "The first contribution is that of the month after the enrolment ('a decorrere dal primo mese successivo all'adesione', scheda 'I destinatari e i contributi', p. 71). The sheet is in force from 1 November 2026."
@@ -3050,7 +3050,7 @@
     "effective_until": null,
     "source": "https://associazionedomina.it/wp-content/uploads/2026/02/TABELLA-minimi-retributivi-2026.pdf",
     "verification_status": "unverified",
-    "source_hash": "75b05b99c5681cf4de1a5c694749827c6cec39e59e64c2d68a8d41721df04500",
+    "source_hash": "47fd1b0751f42b1e1cb0fb0061516ad3015f77caf6bd85ae321caf9798764c25",
     "published_at": "2026-10-07",
     "source_type": "commercial_secondary"
   },
@@ -3090,7 +3090,7 @@
             },
             "extraction": {
               "method": "ai",
-              "extraction_timestamp": "2026-12-23T16:14:26Z",
+              "extraction_timestamp": "2026-12-23T16:17:21Z",
               "effective_from": "2025-11-01",
               "model": "claude-opus-5-6",
               "verification_status": "unverified"
@@ -3352,7 +3352,7 @@
             },
             "extraction": {
               "method": "ai",
-              "extraction_timestamp": "2026-12-23T16:14:26Z",
+              "extraction_timestamp": "2026-12-23T16:17:21Z",
               "effective_from": "2025-11-01",
               "model": "claude-opus-5-6",
               "verification_status": "unverified"
@@ -5009,6 +5009,7 @@
           "Art. 52 c. 2 and the Laborfonds sheet give the same 1% and 0.55% on the TFR pay. The act that admits the domestic workers to the fund was not found; the sheet cites the CCNL of 20 February 2014.",
           "The minimi of 2026 in the file are those of the table the Ministero del Lavoro publishes with the minutes of 11 February 2026, signed under art. 38 c. 2.",
           "Pages 27, 32, 46 and 53 of the CCNL, the table, the minutes and p. 71 of the Laborfonds sheet read as page images; the sheet of the costs too.",
+          "Art. 16 c. 2 (PDF p. 28, page image): the pay of the month, hourly pay x weekly hours x 52 / 12, holds the holidays on the days worked, so January 2026 owes nothing on top. By the hours of each month the year 2026 differs by one hour; declared as a reading.",
           "Extra hours of a part-timer up to 40 a week: the CCNL is silent and the 15% of D.Lgs. 81/2015 art. 6 c. 2 applies, as a reading; the plain hour is the other one (Normattiva, text of the page). The hours stay in the TFR base, though the clause calls the 15% comprensiva of deferred pay: 3.17 of TFR on five hours of a BS."
         ],
         "independence": "same_process",
