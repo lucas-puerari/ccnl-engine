@@ -424,6 +424,11 @@ One engine limitation stays open: for a CCNL without a cumulation, tiers
 and comporto count one relapse chain, not the CCNL window across episodes
 (`sickness_cumulation_window`).
 
+A tier counts months of 30 days. With `calendar_months` the months of one
+unbroken sickness are those of the calendar from its first day (Aziende
+termali art. 44: "fino a sei mesi", 181 to 184 days); the days of a relapse
+and of the sickness it continues still add up to months of 30 days.
+
 #### Sickness counted over several episodes
 
 `work_rules.sickness_rules.cumulation` holds the rules of a CCNL that
