@@ -78,9 +78,7 @@ BASE_PATH = "work_rules.time_supplements.hourly_base_method"
 
 @dataclass(frozen=True)
 class HourlyTerms:
-    """What the hourly base of a run's worker is derived from.
-
-    The defaults derive nothing: every event needs the caller's value.
+    """What the hourly base of a run's worker is derived from; by default nothing.
 
     Attributes:
         ccnl: The CCNL of the run.
@@ -89,6 +87,7 @@ class HourlyTerms:
         level_code: Level of the worker, selecting the bands of a level.
         roles: Roles of the worker; ``None`` when not stated.
         full_time_weekly_hours: Full-time week, when stated.
+        tfs: Whether the worker is under the TFS, without a TFR.
         part_time, apprentice: Whether the employment is one.
         work_province: ISO 3166-2:IT province of work, when stated.
         ruleset, version: Ruleset identifier of the CCNL, and its version.
@@ -112,6 +111,7 @@ class HourlyTerms:
     ruleset: str = "ccnl"
     version: str = "none"
     by_category: tuple[CategoryPremiums, ...] = ()
+    tfs: bool = False
     commission: Decimal = Decimal(0)
     full_time_week_days: int | None = None
     employed: tuple[date, date] | None = None

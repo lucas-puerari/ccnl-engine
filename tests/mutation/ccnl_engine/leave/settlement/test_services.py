@@ -31,6 +31,7 @@ from ccnl_engine.leave.types import LeaveBucket
 from ccnl_engine.pay_item.facade import CompetencePeriod
 from ccnl_engine.pay_item.loaders import load_policy_resolver
 from ccnl_engine.pay_item.policies import PolicyContext
+from ccnl_engine.provenance.source.rule.models import ProvenanceStatus, RuleProvenance
 
 _PERMIT = PermitRules(
     bucket=LeaveBucket.EX_FESTIVITA, annual_hours=(PermitHours(hours=Decimal(32)),)
@@ -374,3 +375,96 @@ def test_the_ferie_daily_extra_adds_to_each_residual_day() -> None:
         Decimal("867.25"),
         Decimal("113.25"),
     ]
+
+
+_CLAUSE = _RULES.model_copy(
+    update={
+        "termination": LeaveTermination(
+            ferie_divisor=Decimal(26),
+            permits_hourly=True,
+            excess_recovery=RuleProvenance(status=ProvenanceStatus.MISSING),
+        )
+    }
+)
+
+
+def _overdrawn(
+    bucket: LeaveBucket = LeaveBucket.FERIE, *, exact: bool = True
+) -> LeaveAccount:
+    excess = LeaveBalance(bucket, 2026, _ZERO, Decimal(24), exact=exact)
+    left = LeaveBalance(LeaveBucket.ROL, 2026, Decimal(12), _ZERO)
+    ferie_first = bucket is LeaveBucket.FERIE
+    return LeaveAccount((excess, left) if ferie_first else (left, excess))
+
+
+def test_the_ferie_in_excess_are_withheld() -> None:
+    """Two days at 1,783.75 / 26 = 137.21 off, one hour of 168 at 10.62 on."""
+    terms = replace(_terms(_CLAUSE), recover_excess=True)
+    settlement = settle_leave(_overdrawn(), terms)
+
+    ferie, rol = settlement.items
+    assert (ferie.amount, ferie.quantity) == (Decimal("-137.21"), Decimal(2))
+    assert ferie.source == "excess ferie at termination, days"
+    assert (rol.amount, rol.source) == (
+        Decimal("10.62"),
+        "residual rol at termination, hours",
+    )
+    assert settlement.inps_base == settlement.tfr_base == Decimal("-126.59")
+    assert (settlement.decision.reason_code, settlement.decision.amount) == (
+        "excess_leave_recovered",
+        Decimal("-126.59"),
+    )
+    assert settlement.account.unsettled() == ()
+
+
+def test_the_ferie_in_excess_are_waived() -> None:
+    """The hour left is paid and nothing is withheld."""
+    terms = replace(_terms(_CLAUSE), recover_excess=False)
+    settlement = settle_leave(_overdrawn(), terms)
+
+    assert [i.amount for i in settlement.items] == [Decimal("10.62")]
+    assert settlement.decision.reason_code == "excess_leave_waived"
+
+
+def test_an_inexact_excess_is_an_estimate() -> None:
+    """An inexact balance is withheld provisionally."""
+    terms = replace(_terms(_CLAUSE), recover_excess=True)
+    decision = settle_leave(_overdrawn(exact=False), terms).decision
+    assert decision.reason_code == "residual_leave_estimated"
+
+
+@pytest.mark.parametrize(
+    ("rules", "bucket", "recover", "reason"),
+    [
+        (_CLAUSE, LeaveBucket.FERIE, None, "excess_recovery_not_stated"),
+        (_CLAUSE, LeaveBucket.EX_FESTIVITA, True, "leave_taken_beyond_accrual"),
+        (_RULES, LeaveBucket.FERIE, True, "leave_taken_beyond_accrual"),
+    ],
+    ids=["not-stated", "permits", "no-clause"],
+)
+def test_an_excess_that_is_not_settled(
+    rules: LeaveRules, bucket: LeaveBucket, recover: bool | None, reason: str
+) -> None:
+    """Without the choice, the clause or for the permits: nothing is settled."""
+    account = _overdrawn(bucket)
+    settlement = settle_leave(account, replace(_terms(rules), recover_excess=recover))
+
+    assert (settlement.items, settlement.account) == ((), account)
+    assert settlement.decision.reason_code == reason
+    facts = [(i.fact, i.blocks) for i in settlement.issues]
+    assert facts == ([("recover_excess_ferie", True)] if recover is None else [])
+
+
+def test_the_missing_choice_is_named() -> None:
+    """The issue says what to state and that nothing is settled."""
+    (issue,) = settle_leave(_overdrawn(), _terms(_CLAUSE)).issues
+    assert (issue.code, issue.capability, issue.status) == (
+        "missing_fact",
+        "termination_residual_leave",
+        CalculationStatus.INCOMPLETE,
+    )
+    assert issue.message == (
+        "the ferie taken exceed those accrued and the CCNL lets the employer "
+        "withhold the days in excess at the end of the employment: state "
+        "EmploymentPeriod.recover_excess_ferie; nothing is settled"
+    )

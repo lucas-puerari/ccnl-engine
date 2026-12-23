@@ -105,6 +105,9 @@ class LeaveTermination(BaseModel):
             sostitutiva di ferie", not that of the permits); ``None``
             follows the policy of the pay item.
         provenance: Source of the basis.
+        excess_recovery: The clause that lets the employer withhold the ferie
+            taken beyond the accrual at the end (Autoscuole art. 22 c. 7:
+            "avrà diritto di trattenere"); ``None`` when the text has none.
     """
 
     model_config = ConfigDict(extra="forbid", frozen=True)
@@ -113,6 +116,7 @@ class LeaveTermination(BaseModel):
     permits_hourly: bool
     ferie_in_tfr: bool | None = None
     provenance: RuleProvenance | None = None
+    excess_recovery: RuleProvenance | None = None
 
 
 class WeekDaysPermit(BaseModel):

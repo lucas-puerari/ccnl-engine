@@ -2989,7 +2989,7 @@
     "effective_until": "2028-09-30",
     "source": "https://www.ediltecnico.it/ccnl-edilizia-artigianato-novita-su-campo-di-applicazione-classificazione-personale-e-apprendistato/",
     "verification_status": "unverified",
-    "source_hash": "653c662c764e7385a00422dd7690e7089a0eacf9d5f69c0ae0b3997d4e854680",
+    "source_hash": "f1a25d27e83ac01294a9935c32ef21086e8ff9a1661ab51220bc52b8edfe241d",
     "published_at": "2026-09-07",
     "source_type": "commercial_secondary"
   },
@@ -4366,7 +4366,8 @@
           "verified_at": "2026-12-07T14:00:00Z",
           "verification_status": "verified",
           "review_id": "2026-12-07-ai-edilizia-artigianato-cna-sunday-holidays"
-        }
+        },
+        "note": "4 October searched on 23 December 2026: the print of December 2025 (PDF p. 41, sha256 df6317b0...) has a closed list of holidays without it. Art. 20 pays the operaio the holidays 'a norma di legge': the caller counts 4 October among PeriodFacts.paid_holiday_days."
       }
     },
     "travel_allowance": {
@@ -5679,6 +5680,27 @@
         "findings": [
           "Art. 77 lists impiegati and operai at each level from 1 to 5; the file reserved them to operai, so an impiegato was refused although the note on the notice told him to state the category.",
           "Art. 77 says the levels are common 'esclusivamente per i minimi di retribuzione contrattuale': the rest goes by category."
+        ]
+      },
+      {
+        "id": "2026-12-23-ai-fourth-of-october",
+        "date": "2026-12-23",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "4 October in the list of the holidays, print of December 2025, PDF p. 41.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.sunday_holidays"
+        ],
+        "outcome": "confirmed",
+        "sources": [
+          {
+            "url": "https://www.filcacisl.it/sindacato/wp-content/uploads/2026/01/20251222_CCNL_web.pdf",
+            "sha256": "df6317b0b0054363ea554d724fb49a291b8079128f83bd8ca5904434d1b3d664"
+          }
+        ],
+        "findings": [
+          "4 October searched on 23 December 2026: the print of December 2025 (PDF p. 41, sha256 df6317b0...) has a closed list of holidays without it. Art. 20 pays the operaio the holidays 'a norma di legge': the caller counts 4 October among PeriodFacts.paid_holiday_days."
         ]
       }
     ]

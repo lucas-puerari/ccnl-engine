@@ -6416,7 +6416,7 @@
     "effective_until": null,
     "source": "https://www.redigo.info/2025/08/06/tabelle-retributive-ccnl-energia-e-petrolio/",
     "verification_status": "unverified",
-    "source_hash": "2830c0e16baa9cbb2ead0b7993a73d4f30f7c393ef168fc3a9da8e38dcdd05a7",
+    "source_hash": "fbe430ccd0af29f1b2006e032cd6d601ee5c9d5592c81286109cd9409ffe8e67",
     "published_at": "2026-09-07",
     "source_type": "commercial_secondary"
   },
@@ -7373,7 +7373,8 @@
           "verified_at": "2026-11-29T00:00:00Z",
           "verification_status": "verified",
           "review_id": "2026-11-29-ai-energia-sunday-holidays"
-        }
+        },
+        "note": "4 October: art. 30 adds to its list the holidays 'eventualmente riconosciute a norma di legge', so from 2026 (L. 151/2025) a 4 October on a Sunday gives the rest day, as the other holidays do, and no pay."
       }
     },
     "travel_allowance": {
@@ -8192,6 +8193,27 @@
         ],
         "findings": [
           "Art. 50 (pp. 108-109): the notice was not encoded; a dismissal adds the days missing to the 15th or the month's end."
+        ]
+      },
+      {
+        "id": "2026-12-23-ai-fourth-of-october",
+        "date": "2026-12-23",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Art. 30, PDF pp. 90-91, on 4 October.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.sunday_holidays"
+        ],
+        "outcome": "confirmed",
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/21006",
+            "sha256": "129ad0c91a836a05cdcdbcb8a8f1d4a7a920521459adc98f6995bab0c4af12de"
+          }
+        ],
+        "findings": [
+          "4 October: art. 30 adds to its list the holidays 'eventualmente riconosciute a norma di legge', so from 2026 (L. 151/2025) a 4 October on a Sunday gives the rest day, as the other holidays do, and no pay."
         ]
       }
     ]
