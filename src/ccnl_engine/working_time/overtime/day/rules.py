@@ -93,12 +93,15 @@ class DayEvents:
         holiday_work: The holiday and rest-day work.
         rest_day: Day of the weekly rest; ``None`` when not known.
         shifts: The shift work.
+        supplementary_week: Hours the contract of a part time leaves up to the
+            full time in a week; ``None`` when not known.
     """
 
     overtime: tuple[OvertimeEvent, ...] = ()
     holiday_work: tuple[HolidayWorkEvent, ...] = ()
     rest_day: Weekday | None = None
     shifts: tuple[ShiftWorkEvent, ...] = ()
+    supplementary_week: Decimal | None = None
 
 
 def daily_overtime_before(

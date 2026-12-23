@@ -23,6 +23,10 @@ hours under a daily rule is deducted at the hourly quota only when the rule
 says so (``hours_at_hourly_quota``); otherwise it, and any absence of days of
 a part-time worker under a daily rule (whose day is not a 26th of the
 full-time month), are not derived either.  Every refusal names its reason.
+
+A benefit in kind of the global pay is not cash the run paid: the deduction
+leaves it out, and the days without pay take its value off the TFR base
+(:func:`in_kind_unpaid`).
 """
 
 from __future__ import annotations
@@ -37,6 +41,7 @@ from ccnl_engine.compensation.proration.rules import month_working_days
 from ccnl_engine.decision.models import CalculationDecision, CalculationStatus
 from ccnl_engine.pay_item.rounding.policies import money
 from ccnl_engine.provenance.source.rule.models import ProvenanceStatus
+from ccnl_engine.working_time.hourly.components import in_kind
 from ccnl_engine.working_time.hourly.policies import (
     BASE_PATH,
     Unstated,
@@ -55,6 +60,8 @@ __all__ = [
     "DAILY_DIVISORS",
     "RULE_PATH",
     "AbsenceQuota",
+    "absence_decision",
+    "in_kind_unpaid",
     "resolve_absence",
     "unpaid_part",
     "verified_rules",
@@ -96,14 +103,23 @@ class AbsenceQuota:
     base: HourlyBase
 
 
+def _rules(terms: HourlyTerms) -> AbsenceRules | None:
+    """Return the absence rule of the CCNL.
+
+    Returns:
+        The rule, ``None`` without a CCNL or without one in it.
+    """
+    work = None if terms.ccnl is None else terms.ccnl.work_rules
+    return None if work is None else work.absence_rules
+
+
 def verified_rules(terms: HourlyTerms, day: date) -> AbsenceRules | str:
     """Return the verified absence rule of the CCNL, or why not.
 
     Returns:
         The rule, or the reason it cannot be applied.
     """
-    work = None if terms.ccnl is None else terms.ccnl.work_rules
-    rules = None if work is None else work.absence_rules
+    rules = _rules(terms)
     record = None if rules is None else rules.provenance
     if (
         rules is None
@@ -150,6 +166,28 @@ def _units(
     return Decimal(event.working_days), days
 
 
+def in_kind_unpaid(event: AbsenceEvent, terms: HourlyTerms) -> Decimal:
+    """Return the value in kind the days of an unpaid absence do not mature.
+
+    Lavoro domestico art. 19 c. 6: "In caso di permesso non retribuito, non è
+    dovuta l'indennità sostitutiva del vitto e dell'alloggio"; the TFR of
+    art. 41 c. 1 counts that value among the pay received.  An absence of
+    hours (``working_days`` not stated) leaves the board and lodging of its
+    day where they are.
+
+    Returns:
+        The working days at the daily quota of the benefits in kind of the
+        global pay, rounded; 0 without them, without whole days or when the
+        CCNL divides the month otherwise.
+    """
+    rules = _rules(terms)
+    divisor = None if rules is None else DAILY_DIVISORS.get(rules.daily_divisor_method)
+    if divisor is None or event.working_days is None:
+        return Decimal(0)
+    value = sum(in_kind(terms.pay_chain).values(), Decimal(0))
+    return money(value * event.working_days / divisor)
+
+
 def resolve_absence(event: AbsenceEvent, terms: HourlyTerms) -> AbsenceQuota:
     """Return the CCNL deduction of an absence without ``hourly_rate``.
 
@@ -168,7 +206,7 @@ def resolve_absence(event: AbsenceEvent, terms: HourlyTerms) -> AbsenceQuota:
     if isinstance(units, str | Unstated):
         reject_underived(_FIELD, _FEATURE, day, units)
     count, days = units
-    base = terms.base(day, _FIELD, _FEATURE)
+    base = terms.base(day, _FIELD, _FEATURE).without(in_kind(terms.chain))
     if days is None:
         return AbsenceQuota(
             money(count * base.rate),
@@ -197,8 +235,7 @@ def absence_decision(
     Returns:
         An ``absence`` decision citing the CCNL absence rule.
     """
-    work = None if terms.ccnl is None else terms.ccnl.work_rules
-    rules = None if work is None else work.absence_rules
+    rules = _rules(terms)
     record = None if rules is None else rules.provenance
     return CalculationDecision(
         capability=_FEATURE,
@@ -226,8 +263,7 @@ def unpaid_part(event: AbsenceEvent, terms: HourlyTerms, rate: Decimal) -> Absen
         share of its reason (``AbsenceRules.paid_reasons``), ``rate`` itself
         for an absence the CCNL does not pay.
     """
-    work = None if terms.ccnl is None else terms.ccnl.work_rules
-    rules = None if work is None else work.absence_rules
+    rules = _rules(terms)
     paid = () if rules is None else rules.paid_reasons
     share = paid_share(paid, event.reason, event.event_date)
     return replace(event, hourly_rate=rate * (1 - share))

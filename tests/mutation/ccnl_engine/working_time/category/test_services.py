@@ -192,10 +192,10 @@ def test_the_hours_paid_on_top_are_kept() -> None:
 
 
 def test_a_premium_common_to_the_categories_is_paid() -> None:
-    """Row 1 of the table is 40% in both columns: 26.30 and no question."""
+    """Row 1 of the table is 40% in both columns: 26.25 and no question."""
     result = march_run(TERME, "4", None, OvertimeEvent(WEEKDAY, _D(2)))
 
-    assert _paid(result) == [_D("26.30")]
+    assert _paid(result) == [_D("26.25")]
     assert _asked(result) == []
 
 

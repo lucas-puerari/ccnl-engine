@@ -361,6 +361,24 @@
       "remediation": "Art. 49 c. 3 (PDF p. 52): a second-level agreement may set the indemnity of board and lodging. The clause owes nothing by itself; a search on 22 December 2026 found no such agreement. Until one exists Tabella F applies"
     },
     {
+      "id": "board_lodging_unpaid_absence",
+      "institute": "board_lodging",
+      "variant": "unpaid_absence",
+      "source": {
+        "document_id": "ccnl-lavoro-domestico-2025-10-28",
+        "section": "Art. 19 c. 6"
+      },
+      "discriminant": "unpaid_absence",
+      "rule": "src/ccnl_engine/knowledge/agreement/lavoro-domestico-non-convivente.json#work_rules.absence_rules",
+      "calculation": "board_lodging",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_domestic_unpaid_absence_text.py::test_the_days_off_leave_the_cash_and_the_board[lavoro-domestico-non-convivente-BS_NOTTE-1-46.59-100.51-1164.79]",
+        "tests/knowledge/ccnl_engine/absence/test_domestic_unpaid_absence_text.py::test_the_days_off_leave_the_cash_and_the_board[lavoro-domestico-non-convivente-BS_NOTTE-26-1211.38-0.00-0.00]"
+      ],
+      "remediation": "Recheck the linked tests against art. 19 c. 6 when the text changes"
+    },
+    {
       "id": "leave_bereavement",
       "institute": "leave",
       "variant": "bereavement",

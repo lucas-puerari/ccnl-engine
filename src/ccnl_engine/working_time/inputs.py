@@ -61,24 +61,22 @@ class OvertimeEvent:
             Only an agreement with an overtime bank rule can pay the premium
             alone; the hours accrue to ``LeaveRules.banked_overtime``, if any.
         weekly_hours_before: Total hours already worked in the week before
-            this event; when supplied, weekly overtime tiers can be split
-            across the event. Does not include the hours of this event.
+            this event, its own left out, which split it among weekly tiers.
         exempt_quota_hours_before: Overtime hours worked earlier in the
             calendar year under the CCNL regime of the 'quote esenti'
-            (Federmeccanica art. 7); stating it places the event in that
-            regime, ``None`` for overtime outside it.
+            (Federmeccanica art. 7); ``None`` for overtime outside it.
         in_periodic_shift: Whether the worker is a turnista, which chooses
             the yearly exempt quota; ``None`` when not stated.
         supplementary_hours_before: Part-time supplementary hours worked
             earlier in the year, where the rate rises past a yearly share.
         agreed_annual_hours: Annual part-time hours, which set that share.
         multiweek_hours_before: Hours of the multi-week schedule worked
-            earlier in its period (at most 12 months from its activation),
-            for a CCNL whose premiums rise past a threshold of hours.
+            earlier in its period (at most 12 months), for rising premiums.
         daily_hours_before: Hours already worked in the day before this event,
             ordinary and overtime, for tiers on them (Portieri art. 53 c. 2).
-        yearly_overtime_hours_before: Overtime hours of the event's kind
-            worked earlier in the calendar year, for yearly tiers.
+        yearly_overtime_hours_before: The year's earlier hours of the kind.
+        weekly_supplementary_hours_before: Supplementary hours of the week
+            before this event, when an earlier run paid them (Autoscuole).
         annual_overtime_hours_before: The same of every kind, for a yearly
             limit (ANCE art. 19: 250 hours); ``None`` checks no limit.
     """
@@ -99,6 +97,7 @@ class OvertimeEvent:
     yearly_overtime_hours_before: Decimal | None = None
     annual_overtime_hours_before: Decimal | None = None
     daily_hours_before: Decimal | None = None
+    weekly_supplementary_hours_before: Decimal | None = None
 
     def __post_init__(self) -> None:  # noqa: D105
         feature = "overtime"
@@ -127,6 +126,7 @@ class OvertimeEvent:
             "yearly_overtime_hours_before",
             "annual_overtime_hours_before",
             "daily_hours_before",
+            "weekly_supplementary_hours_before",
         ):
             require_decimal(
                 getattr(self, name),

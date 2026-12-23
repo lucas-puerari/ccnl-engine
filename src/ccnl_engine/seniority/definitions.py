@@ -25,6 +25,11 @@ class PromotionRepricing(BaseModel):
             only the later ones take the new amounts (Noleggio autobus art.
             47 c. 5: "mantiene l'importo in cifra fissa degli aumenti
             maturati nel livello di provenienza").
+        up_to_maximum: ``True`` when the amount kept counts as a number of
+            increments of the new level, fractions included: the later ones
+            add up to the maximum count at the new amount, the last one in
+            part (Autoscuole art. 17 c. 5: "sarà diviso per il valore dello
+            scatto corrispondente al nuovo livello").
         provenance: Source of the clause.
     """
 
@@ -32,7 +37,15 @@ class PromotionRepricing(BaseModel):
 
     at_next_increment: bool
     kept_fixed: bool = False
+    up_to_maximum: bool = False
     provenance: RuleProvenance
+
+    @model_validator(mode="after")
+    def _check_maximum(self) -> Self:
+        if self.up_to_maximum and not self.kept_fixed:
+            msg = "up_to_maximum counts the increments kept_fixed keeps"
+            raise ValueError(msg)
+        return self
 
 
 class SeniorityTier(BaseModel):

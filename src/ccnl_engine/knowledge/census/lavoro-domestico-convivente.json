@@ -413,6 +413,24 @@
       "remediation": "Recheck the linked tests against art. 27 c. 9 when the text changes"
     },
     {
+      "id": "board_lodging_unpaid_absence",
+      "institute": "board_lodging",
+      "variant": "unpaid_absence",
+      "source": {
+        "document_id": "ccnl-lavoro-domestico-2025-10-28",
+        "section": "Art. 19 c. 6"
+      },
+      "discriminant": "unpaid_absence",
+      "rule": "src/ccnl_engine/knowledge/agreement/lavoro-domestico-convivente.json#work_rules.absence_rules",
+      "calculation": "board_lodging",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_domestic_unpaid_absence_text.py::test_the_days_off_leave_the_cash_and_the_board[lavoro-domestico-convivente-BS-1-40.52-89.26-1012.87]",
+        "tests/knowledge/ccnl_engine/absence/test_domestic_unpaid_absence_text.py::test_the_days_off_leave_the_cash_and_the_board[lavoro-domestico-convivente-BS-26-1053.39-0.00-0.00]"
+      ],
+      "remediation": "Recheck the linked tests against art. 19 c. 6 when the text changes"
+    },
+    {
       "id": "leave_bereavement",
       "institute": "leave",
       "variant": "bereavement",

@@ -14,7 +14,7 @@ from ccnl_engine.provenance.source.rule.models import RuleProvenance
 from ccnl_engine.seniority.age.models import SeniorityAge
 from ccnl_engine.seniority.cadence.models import CadenceChange
 from ccnl_engine.seniority.cohort.apprentice import ApprenticeCohort
-from ccnl_engine.seniority.cohort.models import InServiceCohort
+from ccnl_engine.seniority.cohort.models import FrozenCohort, InServiceCohort
 from ccnl_engine.seniority.definitions import PromotionRepricing, SeniorityTier
 from ccnl_engine.seniority.freeze.models import SeniorityFreeze
 from ccnl_engine.seniority.validators import (
@@ -68,6 +68,8 @@ class SeniorityIncrements(BaseModel):
     Confesercenti from 1 January 2018), flat mode only.
     ``in_service_cohort`` raises the maximum of the staff in service on a day
     (BCC artt. 101, 113: 12 instead of 8).
+    ``frozen_cohort`` names the staff whose old increments keep an amount only
+    the payslip shows (Terme art. 36, in service on 31 December 1979).
     ``apprentice_level_amount`` pays an apprentice the amounts of the level
     he is classified at (Autoscuole: "nelle misure previste dal livello di
     appartenenza") instead of ``apprentice_amount``;
@@ -119,6 +121,7 @@ class SeniorityIncrements(BaseModel):
     cadence_change: CadenceChange | None = None
     hired_until: date | None = None
     in_service_cohort: InServiceCohort | None = None
+    frozen_cohort: FrozenCohort | None = None
     apprentice_level_amount: bool = False
     apprentice_pct_scaled: bool = False
     apprenticeship_credit_share: Decimal | None = Field(default=None, ge=0, le=1)
