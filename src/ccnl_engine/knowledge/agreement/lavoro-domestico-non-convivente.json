@@ -84,7 +84,7 @@
       },
       {
         "kind": "simplification",
-        "text": "SINGLE PERIOD 2026-01-01. Pre-2026 tranches out of scope. Post-2026 CCNL 2025-2028 tranches not yet modelled: +30 on BS from Jan 2027, +15 from Jan 2028, +15 from Sep 2028 (other levels proportional — exact amounts require official ASSINDATCOLF/DOMINA table for those periods).",
+        "text": "SINGLE PERIOD 2026-01-01. Pre-2026 tranches out of scope. Post-2026 CCNL 2025-2028 tranches not yet modelled: art. 55 c. 1 gives an amount to live-in BS only, +30 from Jan 2027, +15 from Jan 2028, +15 from Sep 2028 (BS of this file and every other level in proportion — exact amounts require official ASSINDATCOLF/DOMINA table for those periods).",
         "capability": "base_salary",
         "monetary_impact": "yes",
         "limitation": {
@@ -242,7 +242,7 @@
       },
       {
         "kind": "info",
-        "text": "PENSION FUND (Art. 52): a worker who joins Laborfonds, the fund of those who work in Trentino-Alto Adige, pays at least 0.55% of the TFR pay and the employer 1%, from the month after the enrolment, plus 2.58 EUR each once. The employer also owes the 10% solidarity contribution on its part (D.Lgs. 252/2005 art. 16 c. 1). Two limits: the fund covers that region alone, and the act that admits the domestic workers was not found (the note of the fund, filed with COVIP on 30 October 2026, cites the CCNL of 20 February 2014, not the one in force). No fund was found for the workers of the other regions, so a run that does not state the enrolment takes the worker as not enrolled."
+        "text": "PENSION FUND (Art. 52): a worker who joins Laborfonds, the fund of those who work in Trentino-Alto Adige, pays at least 0.55% of the TFR pay and the employer 1%, from the month after the enrolment, plus 2.58 EUR each once. The employer also owes the 10% solidarity contribution on its part (D.Lgs. 252/2005 art. 16 c. 1). Two limits: the fund covers that region alone, and the act that admits the domestic workers was not found (the note of the fund, filed with COVIP on 30 October 2026, cites the CCNL of 20 February 2014, not the one in force). No fund was found for the workers of the other regions, so a run that does not state the enrolment takes the worker as not enrolled. The 2.58 from January to October 2026 is inferred from the equal amounts of the sheets of July 2025 and November 2026; nothing is due for the contractual contribution alone, which this CCNL does not have. The 10% is taken on the 2.58 of the employer too: 1.70 in the month of the fee for level C super on 40 hours who joins in March 2026. A reading: art. 16 c. 1 does not name a fee, and by the other the month has 1.44."
       }
     ]
   },
@@ -654,7 +654,7 @@
           },
           "timing": "next_month",
           "provenance": {
-            "status": "verified",
+            "status": "derived",
             "location": {
               "source_document": {
                 "document_id": "laborfonds-nota-costi-2026-11",
@@ -670,15 +670,15 @@
             },
             "extraction": {
               "method": "ai",
-              "extraction_timestamp": "2026-12-23T16:17:21Z",
+              "extraction_timestamp": "2026-12-23T18:15:39Z",
               "effective_from": "2026-01-01",
               "model": "claude-opus-5-6",
               "verification_status": "verified",
               "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-23T16:17:21Z",
-              "review_id": "2026-12-23-ai-domestic-open-rows"
+              "verified_at": "2026-12-23T18:15:39Z",
+              "review_id": "2026-12-23-ai-domestic-recheck-fixes"
             },
-            "note": "The first contribution is that of the month after the enrolment ('a decorrere dal primo mese successivo all'adesione', scheda 'I destinatari e i contributi', p. 71). The sheet is in force from 1 November 2026."
+            "transformation": "January to October 2026 is inferred from equal amounts before and after: no sheet of those months was found. The sheet in force from 1 July 2025 (https://web.archive.org/web/20250717092613id_/https://www.laborfonds.it/images/pdf/documenti-del-fondo/documenti-da-consultare-prima-dell-adesione/IT_02ParteI_InfoChiaveAderente_SchedaCosti.pdf, sha256 e5f285762886dc9db2994fac1d3539848e44589af4d4e05ed719644bc86536e2, p. 1) and the accounts of 2025 (https://www.laborfonds.it/images/pdf/bilanci/IT_Bilancio2025.pdf, sha256 22a1f91953633c3a39b1c5d89e05166da69c31ed9680b65846ef9d3eabd11909, PDF p. 62) have the same 5.16, 2.58 each, as the sheet in force from 1 November 2026. The first contribution is that of the month after the enrolment ('a decorrere dal primo mese successivo all'adesione', scheda 'I destinatari e i contributi', p. 71). All three except the 'adesione determinata dal solo versamento di contributi contrattuali': art. 52 has no such contribution, so a domestic worker who joins owes the fee."
           }
         }
       }
@@ -3050,7 +3050,7 @@
     "effective_until": null,
     "source": "https://associazionedomina.it/wp-content/uploads/2026/02/TABELLA-minimi-retributivi-2026.pdf",
     "verification_status": "unverified",
-    "source_hash": "8b44e206b5c0e50102214ebe0e64701d557acaa0e5039929aca79fef7f7559a4",
+    "source_hash": "42da24eaf107a928a557a998594ff6c13a8d550fc519cdd16c619ffbdebbdb09",
     "published_at": "2026-10-07",
     "source_type": "commercial_secondary"
   },
@@ -3702,7 +3702,7 @@
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-6",
-          "extraction_timestamp": "2026-12-23T18:12:49Z",
+          "extraction_timestamp": "2026-12-23T18:15:39Z",
           "verification_status": "verified",
           "effective_from": "2026-01-01",
           "verified_by": "claude-opus-5-5",
@@ -4019,10 +4019,10 @@
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-6",
-          "extraction_timestamp": "2026-12-23T18:12:49Z",
+          "extraction_timestamp": "2026-12-23T18:15:39Z",
           "effective_from": "2025-11-01",
           "verified_by": "claude-opus-5-6",
-          "verified_at": "2026-12-23T18:12:49Z",
+          "verified_at": "2026-12-23T18:15:39Z",
           "verification_status": "verified",
           "review_id": "2026-12-23-ai-domestic-recheck-fixes"
         }
@@ -5031,18 +5031,33 @@
           {
             "url": "https://lavorodomestico.assindatcolf.it/wp-content/uploads/2026/04/CCNL.pdf",
             "sha256": "122ca6a72196a835976abac7fb988dc1502973941d52891a546512347fdc9dcf"
+          },
+          {
+            "url": "https://web.archive.org/web/20250717092613id_/https://www.laborfonds.it/images/pdf/documenti-del-fondo/documenti-da-consultare-prima-dell-adesione/IT_02ParteI_InfoChiaveAderente_SchedaCosti.pdf",
+            "sha256": "e5f285762886dc9db2994fac1d3539848e44589af4d4e05ed719644bc86536e2"
+          },
+          {
+            "url": "https://www.laborfonds.it/images/pdf/documenti-del-fondo/documenti-da-consultare-prima-dell-adesione/IT_02ParteI_InfoChiaveAderente_SchedaCosti.pdf",
+            "sha256": "7d1db1f68c0d6ca97988cd260a71c3dddd5ff473df76d2cc498286cc15ad99d9"
+          },
+          {
+            "url": "https://www.laborfonds.it/images/pdf/bilanci/IT_Bilancio2025.pdf",
+            "sha256": "22a1f91953633c3a39b1c5d89e05166da69c31ed9680b65846ef9d3eabd11909"
           }
         ],
         "findings": [
           "Art. 39 c. 3 ends the tredicesima with the job protection in a sickness as in an injury: the sick days past the comporto accrued it.",
           "Art. 25 c. 1 with D.Lgs. 151/2001 art. 55 c. 1 gives the resignation in the protected period the notice indemnity; by the other reading, applied until now, art. 62 c. 1 does not list art. 55 and nothing is owed.",
           "Readings declared with both amounts: the days of a transfer, the rateo in the notice indemnity, board and lodging, the allowances of art. 34.",
-          "Pages 22, 32, 36, 38, 40, 41, 45, 46 and 56 of the CCNL read as page images, the others from its text; arts. 55 and 62 of the decree on Normattiva, text in force (https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2001-03-26;151~art55)."
+          "The fee of Laborfonds, 2.58 each, rested on the sheet in force from 1 November 2026: the sheet in force from 1 July 2025 (p. 1, an Internet Archive copy) and the accounts of 2025 (PDF p. 62), read as page images, have the same amount. The months between are inferred.",
+          "Pages 22, 32, 36, 38, 40, 41, 45, 46 and 56 of the CCNL read as page images, the others from its text; arts. 55 and 62 of the decree on Normattiva, text in force (https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2001-03-26;151~art55).",
+          "The 30.00 of January 2027 is the increase of live-in level BS alone (art. 55 c. 1): the note gave it to the BS of this file too."
         ],
         "independence": "same_process",
         "checked": [
           "work_rules.sickness_rules",
           "work_rules.notice",
+          "parameters.employer_funds",
           "coverage.notes"
         ]
       }
