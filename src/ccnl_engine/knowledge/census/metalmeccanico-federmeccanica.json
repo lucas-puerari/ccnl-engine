@@ -175,14 +175,20 @@
       "variant": "weekday_holiday_with_rest",
       "source": {
         "document_id": "fim-ccnl-federmeccanica-2025-11-22",
-        "section": "Sez. IV Tit. III art. 7 row f), p. 120"
+        "section": "Sez. IV Tit. III art. 7 rows f) and m), pp. 120-121"
       },
       "discriminant": "OvertimeEvent.kind",
       "rule": "work_rules.time_supplements.overtime_bands",
       "calculation": "overtime",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Overtime on a holiday of the week with the compensatory rest has 35%, and no kind of overtime says there is the rest: HOLIDAY pays 55%. For four hours of a C3 with one scatto 80.32 are paid and 69.95 are due, 10.37 too much."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_federmeccanica_holiday_rest_text.py::test_the_overtime_of_a_holiday_of_the_week[day-with-rest]",
+        "tests/knowledge/ccnl_engine/working_time/test_federmeccanica_holiday_rest_text.py::test_the_overtime_of_a_holiday_of_the_week[day-without-rest]",
+        "tests/knowledge/ccnl_engine/working_time/test_federmeccanica_holiday_rest_text.py::test_the_overtime_of_a_holiday_of_the_week[night-with-rest-shifts]",
+        "tests/knowledge/ccnl_engine/working_time/test_federmeccanica_holiday_rest_text.py::test_the_overtime_of_a_holiday_of_the_week[night-with-rest]",
+        "tests/knowledge/ccnl_engine/working_time/test_federmeccanica_holiday_rest_text.py::test_the_overtime_of_a_holiday_of_the_week[night-without-rest]"
+      ],
+      "remediation": "Recheck that the overtime of a holiday of the week with a compensatory rest has 35%, at night 55% and 50% in shifts."
     },
     {
       "id": "sickness_holiday",

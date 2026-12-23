@@ -3452,7 +3452,7 @@
     "effective_until": null,
     "source": "https://www.uilmnazionale.it/wp-content/uploads/2025/11/20251122-CCNL-Federmeccanica-Assistal-Fim-Fiom-Uilm_Ipotesi-di-accordo-siglata.pdf",
     "verification_status": "unverified",
-    "source_hash": "ce1dc5aacf9cf32f060424150372334b06a5a3cd266cc5a81e9d96cbc5eee203",
+    "source_hash": "487a271d6c52a79a09f5d9b8451f9714ee6e7df6560fe8b6bf097fce6ac7f176",
     "published_at": "2026-09-08",
     "source_type": "contracting_party"
   },
@@ -3971,7 +3971,7 @@
         },
         {
           "code": "OT_FESTIVO_RIPOSO",
-          "description": "Straordinario festivo di domenica con riposo compensativo",
+          "description": "Straordinario festivo con riposo compensativo",
           "kind": "percentage",
           "rate": {
             "periods": [
@@ -3984,7 +3984,8 @@
             ]
           },
           "applies_to_kinds": [
-            "sunday"
+            "sunday",
+            "holiday_compensatory_rest"
           ],
           "provenance": {
             "status": "verified",
@@ -4002,22 +4003,22 @@
               "quote": "f) straordinario festivo con riposo compensativo ... 35% 35%"
             },
             "transformation": "Same percentage in both columns.",
-            "note": "Same row and rates in the definitive text of the CCNL of 22 November 2025 (pp. 120-121, page images). Sundays are festive days for art. 9 (p. 123); a Sunday worked with the weekly rest on another day is the festive work 'con riposo compensativo'.",
+            "note": "Same row and rates in the definitive text of the CCNL of 22 November 2025 (pp. 120-121, page images). Sundays are festive days for art. 9 (p. 123); a Sunday worked with the weekly rest on another day is the festive work 'con riposo compensativo'. The row names no day: it is also the row of a holiday of the week whose overtime gives a compensatory rest.",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
-              "extraction_timestamp": "2026-12-23T06:44:12Z",
+              "extraction_timestamp": "2026-12-23T11:02:46Z",
               "verification_status": "verified",
               "effective_from": "2021-06-01",
               "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-23T06:44:12Z",
-              "review_id": "2026-12-23-ai-metalmeccanico-federmeccanica-sunday-rest"
+              "verified_at": "2026-12-23T11:02:46Z",
+              "review_id": "2026-12-23-ai-metalmeccanico-federmeccanica-holiday-overtime-rest"
             }
           }
         },
         {
           "code": "OT_NOTTURNO_FESTIVO_RIPOSO",
-          "description": "Straordinario notturno festivo di domenica con riposo compensativo",
+          "description": "Straordinario notturno festivo con riposo compensativo",
           "kind": "percentage",
           "rate": {
             "periods": [
@@ -4030,7 +4031,8 @@
             ]
           },
           "applies_to_kinds": [
-            "night_sunday"
+            "night_sunday",
+            "night_holiday_compensatory_rest"
           ],
           "shift_workers": false,
           "provenance": {
@@ -4049,22 +4051,22 @@
               "quote": "m) straordinario notturno festivo con riposo compensativo ... 55% 50%"
             },
             "transformation": "Column of the work not in shifts.",
-            "note": "Same row and rates in the definitive text of the CCNL of 22 November 2025 (pp. 120-121, page images). Sundays are festive days for art. 9 (p. 123); a Sunday worked with the weekly rest on another day is the festive work 'con riposo compensativo'.",
+            "note": "Same row and rates in the definitive text of the CCNL of 22 November 2025 (pp. 120-121, page images). Sundays are festive days for art. 9 (p. 123); a Sunday worked with the weekly rest on another day is the festive work 'con riposo compensativo'. The row names no day: it is also the row of a holiday of the week whose overtime gives a compensatory rest.",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
-              "extraction_timestamp": "2026-12-23T06:44:12Z",
+              "extraction_timestamp": "2026-12-23T11:02:46Z",
               "verification_status": "verified",
               "effective_from": "2021-06-01",
               "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-23T06:44:12Z",
-              "review_id": "2026-12-23-ai-metalmeccanico-federmeccanica-sunday-rest"
+              "verified_at": "2026-12-23T11:02:46Z",
+              "review_id": "2026-12-23-ai-metalmeccanico-federmeccanica-holiday-overtime-rest"
             }
           }
         },
         {
           "code": "OT_NOTTURNO_FESTIVO_RIPOSO_TURNI",
-          "description": "Straordinario notturno festivo di domenica con riposo compensativo dei turnisti",
+          "description": "Straordinario notturno festivo con riposo compensativo dei turnisti",
           "kind": "percentage",
           "rate": {
             "periods": [
@@ -4077,7 +4079,8 @@
             ]
           },
           "applies_to_kinds": [
-            "night_sunday"
+            "night_sunday",
+            "night_holiday_compensatory_rest"
           ],
           "shift_workers": true,
           "provenance": {
@@ -4096,16 +4099,16 @@
               "quote": "m) straordinario notturno festivo con riposo compensativo ... 55% 50%"
             },
             "transformation": "Column of the shift work.",
-            "note": "Same row and rates in the definitive text of the CCNL of 22 November 2025 (pp. 120-121, page images). Sundays are festive days for art. 9 (p. 123); a Sunday worked with the weekly rest on another day is the festive work 'con riposo compensativo'.",
+            "note": "Same row and rates in the definitive text of the CCNL of 22 November 2025 (pp. 120-121, page images). Sundays are festive days for art. 9 (p. 123); a Sunday worked with the weekly rest on another day is the festive work 'con riposo compensativo'. The row names no day: it is also the row of a holiday of the week whose overtime gives a compensatory rest.",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
-              "extraction_timestamp": "2026-12-23T06:44:12Z",
+              "extraction_timestamp": "2026-12-23T11:02:46Z",
               "verification_status": "verified",
               "effective_from": "2021-06-01",
               "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-23T06:44:12Z",
-              "review_id": "2026-12-23-ai-metalmeccanico-federmeccanica-sunday-rest"
+              "verified_at": "2026-12-23T11:02:46Z",
+              "review_id": "2026-12-23-ai-metalmeccanico-federmeccanica-holiday-overtime-rest"
             }
           }
         },
@@ -8479,6 +8482,27 @@
         "findings": [
           "The extra ferie of 1 and 5 days end on 31 December 2026; from 1 January 2027 there are 8 and 40 hours of permits instead.",
           "The 8 hours of the rotations of 15 or more shifts also cover those with Saturday and Sunday: the scan of the ipotesi had been read as striking the words out."
+        ]
+      },
+      {
+        "id": "2026-12-23-ai-metalmeccanico-federmeccanica-holiday-overtime-rest",
+        "date": "2026-12-23",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "The overtime of a holiday of the week with a compensatory rest: Section four, Title III, art. 7, rows f) and m) (pp. 120-121 of the definitive text).",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.time_supplements.overtime_bands"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.fim-cisl.it/wp-content/uploads/2026/09/CCNL-FedermeccanicaAssistal-2025_28.pdf",
+            "sha256": "4feefd5872effa1335bcc60799a3a99279c7194a079c1482472fb4a5dd47bf6d"
+          }
+        ],
+        "findings": [
+          "No kind of overtime said that a holiday of the week gives the rest, so it could be paid only at rows e) and l), 55% and 75%, in place of 35% and 55%."
         ]
       }
     ],
