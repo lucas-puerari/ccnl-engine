@@ -125,7 +125,10 @@ whose month it touches. The run deducts the days at the CCNL daily quota
   waiting-period rate (60% by law), from the fourth day the INAIL
   indemnity, 60% of the daily base to the ninetieth day and 75% after it
   (`work_injury_item` when the CCNL makes the employer advance it), and the
-  CCNL top-up. Where the CCNL withholds the part of the indemnity for the 13th
+  CCNL top-up. The top-up can differ by worker category, also within a
+  sub-sector (`injury_rules_by_category`), and a day from which the text
+  leaves it open is told by the run (`injury_top_up_open`). Where the CCNL
+  withholds the part of the indemnity for the 13th
   and 14th when it pays them (`extra_months_withheld`), the caller states their
   daily pay in the INAIL base (`WorkInjuryEvent.inail_extra_months_pay`) and
   that of the ferie (`inail_ferie_pay`): the run pays those parts and records

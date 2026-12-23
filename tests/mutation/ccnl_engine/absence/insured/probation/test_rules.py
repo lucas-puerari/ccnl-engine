@@ -8,6 +8,7 @@ from decimal import Decimal
 
 import pytest
 
+from ccnl_engine.absence.insured.injury_integration import worker_rules
 from ccnl_engine.absence.insured.injury_models import (
     InjuryIntegrationBand,
     InjuryRules,
@@ -142,3 +143,27 @@ def test_nothing_is_asked_otherwise(
 ) -> None:
     """The answer would change nothing."""
     assert probation_issues(rules, terms, day) == ()
+
+
+@pytest.mark.parametrize(
+    ("permanent", "apprentice", "left_out", "paid"),
+    [
+        (True, False, True, True),
+        (False, True, True, True),
+        (False, False, True, False),
+        (False, False, False, True),
+    ],
+    ids=["permanent", "apprentice", "fixed-term", "clause-for-all"],
+)
+def test_a_clause_can_leave_the_fixed_term_out(
+    *, permanent: bool, apprentice: bool, left_out: bool, paid: bool
+) -> None:
+    """The law alone, and no question on a probation that changes nothing."""
+    rules = _rules("everyone").model_copy(update={"not_fixed_term": left_out})
+    injury_on = date(2026, 3, 10)
+    terms = replace(
+        _terms(apprentice=apprentice, until=date(2026, 3, 5)), permanent=permanent
+    )
+    assert bool(worker_rules(rules, terms, injury_on).integration_bands) is paid
+    unknown = replace(terms, period=EmploymentPeriod(_HIRED))
+    assert bool(probation_issues(rules, unknown, injury_on)) is paid
