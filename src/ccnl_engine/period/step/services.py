@@ -20,7 +20,6 @@ from ccnl_engine.compensation.legacy_holiday.services import legacy_holiday_paym
 from ccnl_engine.compensation.loyalty.notice import loyalty_award
 from ccnl_engine.compensation.meal.services import meal_benefit_decisions
 from ccnl_engine.compensation.raccordo.services import erc_settlement
-from ccnl_engine.compensation.renewal_minimum.borne.services import settled_renewal
 from ccnl_engine.compensation.season_end.services import season_end_bonus
 from ccnl_engine.compensation.second_level.rules import second_level_decisions
 from ccnl_engine.compensation.sunday_holiday.services import sunday_holiday
@@ -140,7 +139,6 @@ def run_events(ctx: RunContext) -> RunEvents:
     )
     paid = (*legacy_holiday_payment(ctx), monetised_permit_payment(ctx))
     leave = run_leave(ctx)
-    withheld = withheld_ratei(ctx, events.totals)
     parts = (  # noqa: RUF005
         settlement,
         erc,
@@ -152,19 +150,16 @@ def run_events(ctx: RunContext) -> RunEvents:
         loyalty_award(ctx),
         holiday_bonus(ctx),
         season_end_bonus(ctx),
-        withheld,
+        withheld_ratei(ctx, events.totals),
         withheld_ferie(ctx, events.totals.insurer_ferie, leave.account),
     ) + paid
     totals = events.totals
     for part in parts:
         totals = part.added_to(totals)
-    renewal = settled_renewal(ctx, totals, events.items, withheld.items)
     return RunEvents(
-        renewal.added_to(totals),
+        totals,
         events.items + tuple(item for part in parts for item in part.items),
-        events.entries
-        + tuple(entry for part in parts for entry in part.entries)
-        + renewal.entries,
+        events.entries + tuple(entry for part in parts for entry in part.entries),
     )
 
 

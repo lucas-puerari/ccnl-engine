@@ -9,18 +9,14 @@ from ccnl_engine.compensation.renewal_minimum.borne.rules import (
     borne_increment,
     with_taxed,
 )
-from ccnl_engine.compensation.renewal_minimum.services import (
-    renewal_minimum,
-    renewal_settlement,
-)
-from ccnl_engine.contribution.minimum_base.services import run_minimum_base
-from ccnl_engine.contribution.rate.rules import resolve_rates
-from ccnl_engine.extra_month.settlement.services import ExtraMonthSettlement
-from ccnl_engine.pay_item.rounding.policies import contribution_base, money
+from ccnl_engine.compensation.renewal_minimum.services import renewal_settlement
 from ccnl_engine.run.models import RunKind
 
 if TYPE_CHECKING:
-    from ccnl_engine.event.total.handlers import _EventTotals
+    from ccnl_engine.compensation.renewal_minimum.rules import (
+        RenewalMinimumAssessment,
+    )
+    from ccnl_engine.extra_month.settlement.services import ExtraMonthSettlement
     from ccnl_engine.pay_item.facade import PayItem
     from ccnl_engine.period.context.services import RunContext
 
@@ -28,13 +24,33 @@ __all__ = ["settled_renewal"]
 
 _ZERO = Decimal(0)
 _EXTRA = frozenset({RunKind.THIRTEENTH, RunKind.FOURTEENTH})
+#: Prefixes of the items an insurer already paid, withheld by a later run.
+_RATEI, _FERIE = "insurer_ratei_", "insurer_ferie_"
+
+
+def _reduces(ctx: RunContext, item: PayItem) -> bool:
+    """Return whether ``item`` counts on the pay that holds the increment.
+
+    The ratei an insurer paid are those of an extra month: the run of a month
+    withholds them from ratei it pays apart from its minimo.  The ferie it
+    paid are days of the month, but at the end of the employment they come
+    off the ferie paid out.
+
+    Returns:
+        ``True`` for every other item.
+    """
+    if item.item_id.startswith(_RATEI):
+        return ctx.run_kind in _EXTRA
+    if item.item_id.startswith(_FERIE):
+        return not ctx.closes_employment
+    return True
 
 
 def settled_renewal(
     ctx: RunContext,
-    totals: _EventTotals,
-    absences: tuple[PayItem, ...],
-    withheld: tuple[PayItem, ...],
+    assessment: RenewalMinimumAssessment,
+    items: tuple[PayItem, ...],
+    taxable: Decimal,
 ) -> ExtraMonthSettlement:
     """Take the renewal increment the employer bears out of the ordinary base.
 
@@ -43,43 +59,21 @@ def settled_renewal(
 
     Args:
         ctx: The run.
-        totals: The totals of the run but for the renewal.
-        absences: The items of the events of the run.
-        withheld: What the run withholds of an extra month an insurer already
-            paid.  A thirteenth or a fourteenth is that extra month; the run
-            of a month pays it apart from its minimo, so there it takes
-            nothing from the increment.
+        assessment: The assessment of its minimo, with an increment to tax.
+        items: The pay items of the run.
+        taxable: Its ordinary taxable with the increment still inside.
 
     Returns:
         The settlement of the increment inside the employer pay, never above
-        the taxable of the run; empty when the regime is not assessed.
+        ``taxable``.
     """
-    assessment = renewal_minimum(ctx)
-    if assessment is None:
-        return ExtraMonthSettlement()
-    whole = assessment.taxed_increment
-    if whole is not None:
-        chain = ctx.chain
-        items = absences + withheld if ctx.run_kind in _EXTRA else absences
-        pay = chain.base + chain.seniority + chain.absence_total
-        taxed = min(borne_increment(whole, pay, items), _taxable(ctx, totals))
-        assessment = with_taxed(assessment, taxed, ctx.var_pay_rules.rinnovo)
-    return renewal_settlement(ctx, assessment)
-
-
-def _taxable(ctx: RunContext, totals: _EventTotals) -> Decimal:
-    """Return the taxable of the run before the increment leaves it.
-
-    Returns:
-        The IRPEF base less the employee INPS on the base of the run, raised
-        to its minimum; never below zero.
-    """
-    gross = ctx.monthly_gross
-    rules = ctx.contract.year_rules
-    whole_euro = rules.inps is None or rules.inps.base_whole_euro
-    base = gross + totals.inps_base
-    minimum = run_minimum_base(ctx, totals.inps_base)
-    base = base if minimum is None else minimum.raise_to_minimum(base)
-    rates = resolve_rates(rules, ctx.request.contract_type, ctx.worker_category)
-    own = money(contribution_base(base, whole_euro=whole_euro) * rates.employee_rate)
-    return max(gross + totals.irpef_base - own, _ZERO)
+    chain = ctx.chain
+    taxed = borne_increment(
+        assessment.taxed_increment or _ZERO,
+        chain.base + chain.seniority + chain.absence_total,
+        tuple(item for item in items if _reduces(ctx, item)),
+    )
+    taxed = min(taxed, max(taxable, _ZERO))
+    return renewal_settlement(
+        ctx, with_taxed(assessment, taxed, ctx.var_pay_rules.rinnovo)
+    )

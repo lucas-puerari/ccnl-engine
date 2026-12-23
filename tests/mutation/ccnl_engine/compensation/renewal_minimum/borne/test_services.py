@@ -13,6 +13,7 @@ from typing import TYPE_CHECKING
 import pytest
 
 from ccnl_engine import (
+    CompetenceYearPlan,
     EmployerProfile,
     Employment,
     Headcount,
@@ -23,11 +24,16 @@ from ccnl_engine import (
 )
 from ccnl_engine.balance.models import PeriodState
 from ccnl_engine.compensation.renewal_minimum.borne.services import settled_renewal
-from ccnl_engine.event.total.handlers import _EventTotals
-from ccnl_engine.events import AbsenceEvent, MaternityLeaveEvent, SicknessEpisode
+from ccnl_engine.events import (
+    AbsenceEvent,
+    LeaveBucket,
+    MaternityLeaveEvent,
+    SicknessEpisode,
+)
 from ccnl_engine.inputs import (
     EmploymentPeriod,
     EmploymentSector,
+    LeaveBalance,
     NoPensionFund,
     Permanent,
     PriorYearTaxFacts,
@@ -43,6 +49,7 @@ from ccnl_engine.period.requests import PeriodCalculationRequest
 from ccnl_engine.period.services import bundled_policies, bundled_repository
 from ccnl_engine.results import AccountKind
 from ccnl_engine.run.types import PeriodId
+from tests.knowledge.ccnl_engine.balance.builders import fresh_tax_year
 
 if TYPE_CHECKING:
     from ccnl_engine.decision.models import CalculationDecision
@@ -169,17 +176,29 @@ def test_the_waiver_keeps_its_decision_and_taxes_nothing() -> None:
     assert decision.amount == 0
 
 
-def _totals(inps: str, irpef: str) -> _EventTotals:
-    zero = _D(0)
-    return _EventTotals(_D(inps), zero, _D(irpef), zero, zero, zero, zero)
+def _deducted(item_id: str) -> AbsenceDeduction:
+    return AbsenceDeduction(
+        item_id=item_id,
+        competence_period=CompetencePeriod(year=2026, month=7),
+        payment_date=date(2026, 7, 28),
+        quantity=_D(1),
+        amount=_D("169.57"),
+        absence_days=_D(0),
+    )
 
 
 def _taxed(
-    totals: _EventTotals,
     run: PayrollRun,
-    absences: tuple[AbsenceDeduction, ...] = (),
-    withheld: tuple[AbsenceDeduction, ...] = (),
+    item_id: str = "x",
+    *,
+    taxable: str = "1500",
+    ended: date | None = None,
 ) -> Decimal:
+    """Return what a run taxes with a tenth of its 1,695.69 deducted.
+
+    Returns:
+        The increment taken out of the ordinary base.
+    """
     ctx = build_context(
         PeriodCalculationRequest(
             employer=EmployerProfile(headcount=Headcount(20)),
@@ -189,7 +208,7 @@ def _taxed(
             ccnl_id="turismo-federalberghi",
             level_code="4",
             category=WorkerCategory.IMPIEGATO,
-            employment_period=EmploymentPeriod(_HIRED),
+            employment_period=EmploymentPeriod(_HIRED, ended),
             seniority=SeniorityFact.since(_HIRED, SenioritySource.EMPLOYER_RECORDS),
             sector=EmploymentSector.PRIVATE,
             opening_state=PeriodState.zero(),
@@ -198,43 +217,130 @@ def _taxed(
         bundled_repository(),
         bundled_policies(),
     )
-    return settled_renewal(ctx, totals, absences, withheld).renewal_taxed
-
-
-def _deducted(amount: str) -> AbsenceDeduction:
-    return AbsenceDeduction(
-        item_id="x",
-        competence_period=CompetencePeriod(year=2026, month=7),
-        payment_date=date(2026, 7, 28),
-        quantity=_D(1),
-        amount=_D(amount),
-        absence_days=_D(0),
-    )
+    assert ctx.renewal is not None
+    settled = settled_renewal(ctx, ctx.renewal, (_deducted(item_id),), _D(taxable))
+    assert settled.irpef_base == -settled.renewal_taxed
+    return settled.renewal_taxed
 
 
 def test_never_above_the_taxable_of_the_run() -> None:
-    """Pay taken back leaves 295.69, 195.69 and 95.69 taxable by IRPEF.
+    """130.50 when the taxable holds it, else the taxable, never below zero."""
+    july = PayrollRun.regular(2026, 7)
+    assert _taxed(july) == _D("130.50")
+    assert _taxed(july, taxable="130.49") == _D("130.49")
+    assert _taxed(july, taxable="0.50") == _D("0.50")
+    assert _taxed(july, taxable="-20") == 0
 
-    The INPS of the worker is 9.7567% of 1,696 euro: 165.47.  What is left is
-    130.22, 30.22 and nothing.
+
+def test_the_ratei_an_insurer_paid_belong_to_the_extra_month() -> None:
+    """They take a tenth of the 14th, and of the 13th, not of July."""
+    ratei = "insurer_ratei_x"
+    assert _taxed(PayrollRun.fourteenth(2026, 6), ratei) == _D("130.50")
+    assert _taxed(PayrollRun.thirteenth(2026, 12), ratei) == _D("130.50")
+    assert _taxed(PayrollRun.regular(2026, 7), ratei) == _D("145.00")
+
+
+def test_the_ferie_an_insurer_paid_belong_to_the_month_they_are_taken() -> None:
+    """They take a tenth of July, nothing at the end of the employment."""
+    july, ferie = PayrollRun.regular(2026, 7), "insurer_ferie_x"
+    assert _taxed(july, ferie) == _D("130.50")
+    assert _taxed(july, ferie, ended=date(2026, 7, 31)) == _D("145.00")
+
+
+def _last_month(taken: int, *, waived: bool) -> PeriodResult:
+    """Return November 2026 of an Autoscuole worker hired and gone within it.
+
+    Returns:
+        The run that withholds the ferie ``taken`` in excess, in twelfths.
     """
-    july = PayrollRun.regular(2026, 7)
-    assert _taxed(_totals("0", "0"), july) == _D("145.00")
-    assert _taxed(_totals("0", "-1400"), july) == _D("130.22")
-    assert _taxed(_totals("0", "-1500"), july) == _D("30.22")
-    assert _taxed(_totals("0", "-1600"), july) == 0
+    waivers = frozenset({SubstituteTaxRegime.RINNOVO}) if waived else frozenset()
+    hired = date(2026, 11, 1)
+    return PayrollEngine.bundled().calculate_period(
+        PeriodInput(
+            run=PayrollRun.regular(2026, 11),
+            payment_date=date(2026, 11, 28),
+            employment=Employment(
+                ccnl_id="autoscuole-unasca",
+                level_code="4",
+                category=WorkerCategory.IMPIEGATO,
+                contract_type=Permanent(),
+                employment_period=EmploymentPeriod(
+                    hired, date(2026, 11, 30), recover_excess_ferie=True
+                ),
+                seniority=SeniorityFact.since(hired, SenioritySource.EMPLOYER_RECORDS),
+                pension_fund=NoPensionFund(),
+                full_time_week_days=5,
+                sector=EmploymentSector.PRIVATE,
+            ),
+            employer=EmployerProfile(headcount=Headcount(20)),
+            prior_year=PriorYearTaxFacts(
+                employment_income=_INCOME, waived_regimes=waivers
+            ),
+            opening_state=fresh_tax_year(
+                2026,
+                leave_balances=(
+                    LeaveBalance(LeaveBucket.FERIE, 2026, _D(0), _D(taken)),
+                    LeaveBalance(LeaveBucket.EX_FESTIVITA, 2026, _D(0), _D(0)),
+                ),
+            ),
+        )
+    )
 
 
-def test_the_taxable_bears_the_inps_on_the_minimum_base() -> None:
-    """195.69 left also for INPS: 9.7567% of 1,511, 26 days of 58.13, is 147.42."""
-    july = PayrollRun.regular(2026, 7)
-    assert _taxed(_totals("-1500", "-1500"), july) == _D("48.27")
+@pytest.mark.parametrize(("taken", "taxed"), [(300, "140.00"), (310, "78.95")])
+def test_ferie_in_excess_never_take_the_taxable_below_zero(
+    taken: int, taxed: str
+) -> None:
+    """The run closes on the taxable its own contributions leave.
+
+    With 310 twelfths withheld the taxable is 78.95, less than the 140.00 of
+    the increment: all of it is taxed at 5% and none stays ordinary.
+    """
+    earnings = _last_month(taken, waived=False).closing_state.cash.earnings
+    waived = _last_month(taken, waived=True).closing_state.cash.earnings
+    assert earnings.renewal_taxed == _D(taxed)
+    assert earnings.taxable == waived.taxable - _D(taxed)
 
 
-def test_what_an_insurer_paid_leaves_only_the_extra_month_it_belongs_to() -> None:
-    """The ratei INPS paid, 169.569 of 1,695.69: a tenth of the fourteenth."""
-    paid = (_deducted("169.57"),)
-    none = _totals("0", "0")
-    assert _taxed(none, PayrollRun.fourteenth(2026, 6), withheld=paid) == _D("130.50")
-    assert _taxed(none, PayrollRun.regular(2026, 7), withheld=paid) == _D("145.00")
-    assert _taxed(none, PayrollRun.regular(2026, 7), absences=paid) == _D("130.50")
+def test_the_ratei_lost_to_an_absence_are_lost_once() -> None:
+    """September and November without pay nor ratei: 10/12 of the 13th.
+
+    145 x 10/12 = 120.83; the two months tax nothing.
+    """
+    gone = {
+        month: PeriodFacts(
+            events=(
+                AbsenceEvent(
+                    date(2026, month, 1),
+                    _D(176),
+                    end_date=date(2026, month, 30),
+                    no_pay_due=True,
+                    suspends_accrual=True,
+                ),
+            )
+        )
+        for month in (9, 11)
+    }
+    year = PayrollEngine.bundled().calculate_competence_year(
+        CompetenceYearPlan(
+            year=2026,
+            employment=Employment(
+                ccnl_id="turismo-federalberghi",
+                level_code="4",
+                category=WorkerCategory.IMPIEGATO,
+                contract_type=Permanent(),
+                employment_period=EmploymentPeriod(_HIRED),
+                seniority=SeniorityFact.since(_HIRED, SenioritySource.EMPLOYER_RECORDS),
+                pension_fund=NoPensionFund(),
+                sector=EmploymentSector.PRIVATE,
+            ),
+            employer=EmployerProfile(headcount=Headcount(20)),
+            prior_year=PriorYearTaxFacts(employment_income=_INCOME),
+            periods=gone,
+        )
+    )
+    taxed = [_decision(r).inputs["eligible_amount"] for r in year.period_results]
+    whole = _D(145)
+    assert taxed[-6:] == [whole, 0, whole, 0, whole, _D("120.83")]
+    last = year.period_results[-1].closing_state.cash.earnings
+    assert last.renewal_taxed == 4 * _D(110) + 7 * whole + _D("120.83")
