@@ -252,7 +252,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/autoscuole-unasca",
       "ruleset_version": "2026.13",
-      "source_hash": "ed1ba5c37481263555c9a4c9192d76175ccb274a0f695473a8f3beb09fca5e73",
+      "source_hash": "58f44a916b154c103500a26e800e42aa9710e5140f4c1ed9af73ff361b60dcaf",
       "source_type": "contracting_party",
       "owner": "maintainer",
       "wheel_resource": "agreement/autoscuole-unasca.json.gz"
@@ -1496,7 +1496,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/metalmeccanico-confapi",
       "ruleset_version": "2026.2",
-      "source_hash": "0df2def95847bbafbf4a00ccdc80fca3c28c55c09fa138ca3fdc422bda49a3a6",
+      "source_hash": "e4e97efd31872c83bcfae5b5ce25d9a026a2f13751061d41fbb33bc1b1c59943",
       "source_type": "contracting_party",
       "owner": "maintainer",
       "wheel_resource": "agreement/metalmeccanico-confapi.json.gz"
@@ -2681,7 +2681,7 @@
       "valid_to": null,
       "ruleset_id": null,
       "ruleset_version": null,
-      "source_hash": "0240cd23819698b5113864c6d5864ed3832ea2eb35fef555aae433f54f7b729d",
+      "source_hash": "783d346bda461ff46f69e94d0f98d721bccbcdcf62159f581114ae2656875c66",
       "source_type": null,
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "census/autoscuole-unasca.json.gz",

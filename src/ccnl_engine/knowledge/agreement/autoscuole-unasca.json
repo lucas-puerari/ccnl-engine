@@ -772,6 +772,37 @@
         "findings": [
           "No value moves. A reading by a separate model took the 60 euro of point 4 as an increase the file lacked. They are the 30 + 30 of point 1, unpaid until then, brought into the pay: the table of point 2 has them in the 1509.81 'a regime dal 01/02/2022', and the renewal of 2026 adds its 140.00 to that figure."
         ]
+      },
+      {
+        "id": "2026-12-23-ai-autoscuole-recheck-fixes",
+        "date": "2026-12-23",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "The claims of a reading by a separate model, checked on the page images: arts. 12, 14, 16, 23, 24, 42, 46 and 50 of the CCNL of 28 February 2023 (pp. 16-19, 25, 28, 47, 57, 58, 60), the renewal of 18 November 2026 and art. 34 D.Lgs. 151/2001 on Normattiva.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.leave_rules.banked_overtime",
+          "work_rules.time_supplements.overtime_bank_provenance",
+          "work_rules.time_supplements.overtime_bands",
+          "work_rules.insured_absence.parental",
+          "work_rules.parental_hourly",
+          "parameters.health_funds",
+          "levels[*].fixed_allowances"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.unasca.it/PDF/ccnl/CCNL_AUTOSCUOLE_-_SCUOLE_NAUTICHE_-_STUDI_DI_CONSULENZA_AUTOMOBILISTICA_FIRMATO_IL_28-02-2023.pdf",
+            "sha256": "e8bf8811c5a57113fb301082daf1b1cdf034da400c31c9292779e6e7042ddae4"
+          }
+        ],
+        "findings": [
+          "Corrected: the banked overtime left at the end of the year was kept with the permits of the abolished holidays, paid in January and counted in the TFR. Art. 16 c. 14 pays it 'alla fine di ogni anno': an account of its own, paid with December, out of the TFR like the overtime.",
+          "The quote of art. 42 c. 25 left out 'al di fuori degli orari o degli schemi concordati'. The value was right.",
+          "Corrected: the 15 euro of the employer to Fondo Est started on 1 January 2018; they are of the text in force from 1 January 2021, and before it the amount was 10. No amount of 2026 changes. The fund's regulation still asks for 10: declared.",
+          "The note on the parental leave by the hour said the CCNL has no rule on it: art. 24 cc. 4-5 allows it and refers to the law. Declared.",
+          "Declared with the other reading and its amount: the base of the cash allowance, the workers owed the element for the 4 November, the parental top-up for a child over six and to the father."
+        ]
       }
     ],
     "owner": "maintainer",
@@ -985,6 +1016,11 @@
             "periods": [
               {
                 "valid_from": "2018-01-01",
+                "valid_until": "2021-01-01",
+                "value": "10.00"
+              },
+              {
+                "valid_from": "2021-01-01",
                 "valid_until": null,
                 "value": "15.00"
               }
@@ -1032,15 +1068,15 @@
             "section": "Art. 46 - Fondo EST",
             "quote": "A decorrere dal 1° gennaio 2018 le parti hanno individuato il Fondo EST come fondo di riferimento, integrativo rispetto alle prestazioni garantite dal SSN, al quale sono iscritti tutti i lavoratori assunti a tempo indeterminato. La contribuzione è pari ad € 15,00 mensili a carico dell'azienda ed € 2,00 mensili a carico del lavoratore. L'azienda che omette il versamento del contributo, è tenuta ad erogare al lavoratore un Elemento Distintivo della Retribuzione non assorbibile di importo pari ad € 16,00 lordi per 14 mensilità, che rientra nella retribuzione globale di fatto."
           },
-          "transformation": "15 EUR a month from the employer and 2 from the worker, for the permanent workers, from 1 January 2018; the worker share leaves the IRPEF base and the employer share owes the 10% INPS solidarity contribution, as for any health fund (TUIR art. 51 c. 2 lett. a; L. 166/1991 art. 9-bis). A firm that does not pay owes the element of 16 EUR on 14 months, in the retribuzione globale di fatto and so in the TFR base. Read by OCR of the signed scan and checked on the image.",
+          "transformation": "15 euro a month from the employer and 2 from the worker, for the permanent workers. 1 January 2018 is the day the fund was chosen ('A decorrere dal 1° gennaio 2018 le parti hanno individuato il Fondo EST'); art. 50 (p. 60) gives the 2023 text effect from 1 January 2021. Before it the employer owed 10: extract of the CCNL of 16 December 2016 published by the fund (sha256 828fb850...), '10 euro mensili a carico del datore di lavoro, e di 2 euro a carico del lavoratore'. The renewal of 18 November 2026 does not touch art. 46. The fund has not taken the change in: par. 4.1.7 of its regulation in force from 26 November 2026 (p. 6, sha256 813e3b86...) still applies the CCNL of December 2016 and asks for 12 euro, 10 and 2. The signed CCNL sets the amount, since the regulation itself leaves it to the parties ('potrà essere modificata solo ad opera delle parti stipulanti'). An employer that pays what the fund asks for spends 3.30 a month less, solidarity contribution included; the pay of the worker is the same. The regulation also asks for 30 euro a worker, once, when the firm first joins: the text of 2023 does not name them and they are not posted. The worker share leaves the IRPEF base and the employer share owes the 10% INPS solidarity contribution, as for any health fund (TUIR art. 51 c. 2 lett. a; L. 166/1991 art. 9-bis). A firm that does not pay owes the element of 16 euro on 14 months, in the retribuzione globale di fatto and so in the TFR base.",
           "extraction": {
             "method": "ai",
             "model": "claude-opus-5-6",
-            "extraction_timestamp": "2026-12-23T02:21:19Z",
+            "extraction_timestamp": "2026-12-23T12:45:00Z",
             "verification_status": "verified",
             "verified_by": "claude-opus-5-6",
-            "verified_at": "2026-12-23T02:21:19Z",
-            "review_id": "2026-12-23-ai-autoscuole-tables",
+            "verified_at": "2026-12-23T12:45:00Z",
+            "review_id": "2026-12-23-ai-autoscuole-recheck-fixes",
             "effective_from": "2023-02-28"
           }
         }
@@ -1711,7 +1747,7 @@
               "section": "Art. 12, Soppressione del 4 novembre dai giorni festivi",
               "quote": "Ai lavoratori in servizio alla data di sottoscrizione del presente rinnovo è riconosciuto un elemento distinto della retribuzione non riassorbibile pari a € 3 mensili al IV livello da riparametrare come da tabella seguente. Tale importo, da erogarsi a decorrere dal mese di agosto 2013, incide su tutti gli istituti legali e contrattuali."
             },
-            "transformation": "The 'presente rinnovo' is the one of 3 July 2013, whose text the 2023 edition carries on: the element runs from August 2013 and the Confetra circular of that renewal (n. 161/2013, sha256 ce7f07e9...) gives the same table and the date of the signature. A worker hired after 3 July 2013 has none. Read on the date of the 2023 text it would go to everyone in service on 28 February 2023, which the August 2013 start rules out. 14 months, in the TFR and in every quota ('incide su tutti gli istituti'). Under that other reading a worker hired from 4 July 2013 to 28 February 2023 would have 4.44 euro more a month, for 14 months.",
+            "transformation": "The clause pays the element 'a decorrere dal mese di agosto 2013': its 'presente rinnovo' is the renewal of 3 July 2013, carried over into the 2023 edition, and not the text signed on 28 February 2023. The Confetra circular of that renewal (n. 161/2013, sha256 ce7f07e9...) gives the same table and the date of the signature. The document settles it. Read on the date of the 2023 text, the element would also go to who was hired from 4 July 2013 to 28 February 2023: 4.44 euro a month, for 14 months. 14 months, in the TFR and in every quota ('incide su tutti gli istituti').",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
@@ -2059,7 +2095,7 @@
               "section": "Art. 12, Soppressione del 4 novembre dai giorni festivi",
               "quote": "Ai lavoratori in servizio alla data di sottoscrizione del presente rinnovo è riconosciuto un elemento distinto della retribuzione non riassorbibile pari a € 3 mensili al IV livello da riparametrare come da tabella seguente. Tale importo, da erogarsi a decorrere dal mese di agosto 2013, incide su tutti gli istituti legali e contrattuali."
             },
-            "transformation": "The 'presente rinnovo' is the one of 3 July 2013, whose text the 2023 edition carries on: the element runs from August 2013 and the Confetra circular of that renewal (n. 161/2013, sha256 ce7f07e9...) gives the same table and the date of the signature. A worker hired after 3 July 2013 has none. Read on the date of the 2023 text it would go to everyone in service on 28 February 2023, which the August 2013 start rules out. 14 months, in the TFR and in every quota ('incide su tutti gli istituti'). Under that other reading a worker hired from 4 July 2013 to 28 February 2023 would have 3.47 euro more a month, for 14 months.",
+            "transformation": "The clause pays the element 'a decorrere dal mese di agosto 2013': its 'presente rinnovo' is the renewal of 3 July 2013, carried over into the 2023 edition, and not the text signed on 28 February 2023. The Confetra circular of that renewal (n. 161/2013, sha256 ce7f07e9...) gives the same table and the date of the signature. The document settles it. Read on the date of the 2023 text, the element would also go to who was hired from 4 July 2013 to 28 February 2023: 3.47 euro a month, for 14 months. 14 months, in the TFR and in every quota ('incide su tutti gli istituti').",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
@@ -2407,7 +2443,7 @@
               "section": "Art. 12, Soppressione del 4 novembre dai giorni festivi",
               "quote": "Ai lavoratori in servizio alla data di sottoscrizione del presente rinnovo è riconosciuto un elemento distinto della retribuzione non riassorbibile pari a € 3 mensili al IV livello da riparametrare come da tabella seguente. Tale importo, da erogarsi a decorrere dal mese di agosto 2013, incide su tutti gli istituti legali e contrattuali."
             },
-            "transformation": "The 'presente rinnovo' is the one of 3 July 2013, whose text the 2023 edition carries on: the element runs from August 2013 and the Confetra circular of that renewal (n. 161/2013, sha256 ce7f07e9...) gives the same table and the date of the signature. A worker hired after 3 July 2013 has none. Read on the date of the 2023 text it would go to everyone in service on 28 February 2023, which the August 2013 start rules out. 14 months, in the TFR and in every quota ('incide su tutti gli istituti'). Under that other reading a worker hired from 4 July 2013 to 28 February 2023 would have 3.00 euro more a month, for 14 months.",
+            "transformation": "The clause pays the element 'a decorrere dal mese di agosto 2013': its 'presente rinnovo' is the renewal of 3 July 2013, carried over into the 2023 edition, and not the text signed on 28 February 2023. The Confetra circular of that renewal (n. 161/2013, sha256 ce7f07e9...) gives the same table and the date of the signature. The document settles it. Read on the date of the 2023 text, the element would also go to who was hired from 4 July 2013 to 28 February 2023: 3.00 euro a month, for 14 months. 14 months, in the TFR and in every quota ('incide su tutti gli istituti').",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
@@ -2755,7 +2791,7 @@
               "section": "Art. 12, Soppressione del 4 novembre dai giorni festivi",
               "quote": "Ai lavoratori in servizio alla data di sottoscrizione del presente rinnovo è riconosciuto un elemento distinto della retribuzione non riassorbibile pari a € 3 mensili al IV livello da riparametrare come da tabella seguente. Tale importo, da erogarsi a decorrere dal mese di agosto 2013, incide su tutti gli istituti legali e contrattuali."
             },
-            "transformation": "The 'presente rinnovo' is the one of 3 July 2013, whose text the 2023 edition carries on: the element runs from August 2013 and the Confetra circular of that renewal (n. 161/2013, sha256 ce7f07e9...) gives the same table and the date of the signature. A worker hired after 3 July 2013 has none. Read on the date of the 2023 text it would go to everyone in service on 28 February 2023, which the August 2013 start rules out. 14 months, in the TFR and in every quota ('incide su tutti gli istituti'). Under that other reading a worker hired from 4 July 2013 to 28 February 2023 would have 2.78 euro more a month, for 14 months.",
+            "transformation": "The clause pays the element 'a decorrere dal mese di agosto 2013': its 'presente rinnovo' is the renewal of 3 July 2013, carried over into the 2023 edition, and not the text signed on 28 February 2023. The Confetra circular of that renewal (n. 161/2013, sha256 ce7f07e9...) gives the same table and the date of the signature. The document settles it. Read on the date of the 2023 text, the element would also go to who was hired from 4 July 2013 to 28 February 2023: 2.78 euro a month, for 14 months. 14 months, in the TFR and in every quota ('incide su tutti gli istituti').",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
@@ -3103,7 +3139,7 @@
               "section": "Art. 12, Soppressione del 4 novembre dai giorni festivi",
               "quote": "Ai lavoratori in servizio alla data di sottoscrizione del presente rinnovo è riconosciuto un elemento distinto della retribuzione non riassorbibile pari a € 3 mensili al IV livello da riparametrare come da tabella seguente. Tale importo, da erogarsi a decorrere dal mese di agosto 2013, incide su tutti gli istituti legali e contrattuali."
             },
-            "transformation": "The 'presente rinnovo' is the one of 3 July 2013, whose text the 2023 edition carries on: the element runs from August 2013 and the Confetra circular of that renewal (n. 161/2013, sha256 ce7f07e9...) gives the same table and the date of the signature. A worker hired after 3 July 2013 has none. Read on the date of the 2023 text it would go to everyone in service on 28 February 2023, which the August 2013 start rules out. 14 months, in the TFR and in every quota ('incide su tutti gli istituti'). Under that other reading a worker hired from 4 July 2013 to 28 February 2023 would have 2.64 euro more a month, for 14 months.",
+            "transformation": "The clause pays the element 'a decorrere dal mese di agosto 2013': its 'presente rinnovo' is the renewal of 3 July 2013, carried over into the 2023 edition, and not the text signed on 28 February 2023. The Confetra circular of that renewal (n. 161/2013, sha256 ce7f07e9...) gives the same table and the date of the signature. The document settles it. Read on the date of the 2023 text, the element would also go to who was hired from 4 July 2013 to 28 February 2023: 2.64 euro a month, for 14 months. 14 months, in the TFR and in every quota ('incide su tutti gli istituti').",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
@@ -3451,7 +3487,7 @@
               "section": "Art. 12, Soppressione del 4 novembre dai giorni festivi",
               "quote": "Ai lavoratori in servizio alla data di sottoscrizione del presente rinnovo è riconosciuto un elemento distinto della retribuzione non riassorbibile pari a € 3 mensili al IV livello da riparametrare come da tabella seguente. Tale importo, da erogarsi a decorrere dal mese di agosto 2013, incide su tutti gli istituti legali e contrattuali."
             },
-            "transformation": "The 'presente rinnovo' is the one of 3 July 2013, whose text the 2023 edition carries on: the element runs from August 2013 and the Confetra circular of that renewal (n. 161/2013, sha256 ce7f07e9...) gives the same table and the date of the signature. A worker hired after 3 July 2013 has none. Read on the date of the 2023 text it would go to everyone in service on 28 February 2023, which the August 2013 start rules out. 14 months, in the TFR and in every quota ('incide su tutti gli istituti'). Under that other reading a worker hired from 4 July 2013 to 28 February 2023 would have 2.22 euro more a month, for 14 months.",
+            "transformation": "The clause pays the element 'a decorrere dal mese di agosto 2013': its 'presente rinnovo' is the renewal of 3 July 2013, carried over into the 2023 edition, and not the text signed on 28 February 2023. The Confetra circular of that renewal (n. 161/2013, sha256 ce7f07e9...) gives the same table and the date of the signature. The document settles it. Read on the date of the 2023 text, the element would also go to who was hired from 4 July 2013 to 28 February 2023: 2.22 euro a month, for 14 months. 14 months, in the TFR and in every quota ('incide su tutti gli istituti').",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
@@ -3669,7 +3705,7 @@
     "effective_until": null,
     "source": "https://www.unasca.it/PDF/ccnl/Verbale_di_Accordo_Rettifica_tabelle14-03-2023.pdf",
     "verification_status": "unverified",
-    "source_hash": "ed1ba5c37481263555c9a4c9192d76175ccb274a0f695473a8f3beb09fca5e73",
+    "source_hash": "58f44a916b154c103500a26e800e42aa9710e5140f4c1ed9af73ff361b60dcaf",
     "published_at": "2026-09-12",
     "source_type": "contracting_party"
   },
@@ -3803,7 +3839,7 @@
           "section": "par. 2.1",
           "quote": "in assenza di una contrattazione collettiva che disciplini compiutamente il congedo parentale su base oraria, i genitori lavoratori dipendenti possono fruire del congedo parentale ad ore in misura pari alla metà dell’orario medio giornaliero"
         },
-        "transformation": "The CCNL text read sets no rule on the parental leave by the hour, nor the hours of a day of leave: the general criterion of art. 32 c. 1-ter D.Lgs. 151/2001 applies (documents read: https://w, sha256 c01d0de466fd8a094e6bdccdda21b3ae0dd0db7ddd887acd2367c936ebb2ac8b)."
+        "transformation": "Art. 24 cc. 4-5 (p. 28) allows the leave by the hour 'secondo quanto previsto dalle vigenti disposizioni di legge', with a notice of 2 days. It does not say how many hours make a day of leave, so the general criterion of art. 32 c. 1-ter D.Lgs. 151/2001 applies (documents read: https://w, sha256 c01d0de466fd8a094e6bdccdda21b3ae0dd0db7ddd887acd2367c936ebb2ac8b)."
       }
     },
     "time_supplements": {
@@ -4727,15 +4763,15 @@
           "section": "Art. 16 cc. 8 e 11-15",
           "quote": "14. Le ore non godute come permessi compensativi dovranno essere retribuite alla fine di ogni anno. 15. Le maggiorazioni per le prestazioni di lavoro straordinario verranno comunque pagate con la retribuzione del mese di effettuazione della prestazione lavorativa."
         },
-        "transformation": "The worker who banks the hours is paid the whole premium with the month of the work. The hours become permits, kept with those of the abolished holidays (leave_rules.banked_overtime): the ones left at the end of the year are paid at the hourly quota in January. The limits (20 hours a month to recover in six months, c. 8; from 231 to 300 hours a year, c. 11) are of the agreement on the hours, stated by the caller with OvertimeEvent.banked. C. 14 pays them 'alla fine di ogni anno': the hours left are known when the year is over, so the January pay settles them, with the permits. The other reading pays them with December: the same amount (17.76 for two hours at level 4 in 2026), one payslip and one tax year before.",
+        "transformation": "The worker who banks the hours is paid the whole premium with the month of the work. The hours go to an account of their own (leave_rules.banked_overtime). The limits (20 hours a month to recover in six months, c. 8; from 231 to 300 hours a year, c. 11) are of the agreement on the hours, stated by the caller with OvertimeEvent.banked.",
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-6",
-          "extraction_timestamp": "2026-12-23T02:21:19Z",
+          "extraction_timestamp": "2026-12-23T12:10:00Z",
           "verification_status": "verified",
           "verified_by": "claude-opus-5-6",
-          "verified_at": "2026-12-23T02:21:19Z",
-          "review_id": "2026-12-23-ai-autoscuole-tables",
+          "verified_at": "2026-12-23T12:10:00Z",
+          "review_id": "2026-12-23-ai-autoscuole-recheck-fixes",
           "effective_from": "2023-02-28"
         }
       },
@@ -5345,7 +5381,7 @@
             "section": "Art. 24 c. 6; art. 26 c. 1",
             "quote": "il congedo parentale da diritto ad un indennità, a carico dell'INPS, pari al del 30% della retribuzione, nei limiti e nei termini previsti dalla normative fino al compimento del 6° anno del bambino. Tale indennità verrà integrata dal datore di lavoro in modo da raggiungere il 40% della retribuzione mensile cui la lavoratrice avrebbe avuto diritto in caso di normale svolgimento del rapporto, per i primi 30 giorni di congedo parentale, salvo che l'indennita economica dell'INPS non raggiunga un importo superiore."
           },
-          "transformation": "40% of a thirtieth of the gross monthly pay for the first 30 days, less the INPS indemnity of the day, whose base holds the ratei of the extra months. The days INPS pays at 80% are above it. Art. 26 c. 1 repeats the rule for the parent of a disabled child. Paid at any age of the child at which INPS pays the leave. C. 6 names the sixth year, the limit of the law when it was written, but cites art. 34 D.Lgs. 151/2001 'e s.m.i.', and art. 26 c. 1 repeats the rule with no age: general criterion, the reading more favourable to the worker. The other one stops at the sixth birthday: 75.49 less for the 30 days of June 2026 at level 4.",
+          "transformation": "40% of a thirtieth of the gross monthly pay for the first 30 days, less the INPS indemnity of the day, whose base holds the ratei of the extra months. The days INPS pays at 80% are above it. Art. 26 c. 1 repeats the rule for the parent of a disabled child. Paid at any age of the child at which INPS pays the leave, now up to the fourteenth year (art. 34 c. 1 D.Lgs. 151/2001, text in force from 1 January 2026). C. 6 gives the rule by three groups of words: it opens 'Ai sensi dell'art. 34 D. Lgs. n. 151/2001 e s.m.i.', so with the later changes of the law; the indemnity is due 'nei limiti e nei termini previsti dalla normative', of which the sixth year was the one then in force; and it tops up 'Tale indennità', whatever INPS pays. Art. 26 c. 1 repeats it with no age. The other reading takes 'fino al compimento del 6° anno del bambino' as a limit of the CCNL: 75.49 less for the 30 days of June 2026 at level 4. Owed to the father too: c. 6 says 'la lavoratrice', but c. 3 gives the leave to 'ciascun genitore'. Read for the mother alone, a father has 75.49 less for the same 30 days.",
           "extraction": {
             "method": "ai",
             "model": "claude-opus-5-6",
@@ -5590,7 +5626,37 @@
           }
         }
       },
-      "banked_overtime": "ex_festivita"
+      "banked_overtime": {
+        "bucket": "banca_ore",
+        "year_end": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "ccnl-autoscuole-2023",
+              "title": "CCNL Autoscuole, scuole nautiche e studi di consulenza automobilistica, firmato il 28 febbraio 2023 (UNASCA, scansione firmata)",
+              "kind": "associazione",
+              "url": "https://www.unasca.it/PDF/ccnl/CCNL_AUTOSCUOLE_-_SCUOLE_NAUTICHE_-_STUDI_DI_CONSULENZA_AUTOMOBILISTICA_FIRMATO_IL_28-02-2023.pdf",
+              "published_on": "2023-02-28",
+              "sha256": "e8bf8811c5a57113fb301082daf1b1cdf034da400c31c9292779e6e7042ddae4"
+            },
+            "page": "19",
+            "section": "Art. 16 c. 14",
+            "quote": "Le ore non godute come permessi compensativi dovranno essere retribuite alla fine di ogni anno."
+          },
+          "transformation": "The hours left are paid at the hourly quota with the December pay of their year: 19.41 for two hours at level 4 in December 2026. Not in January with the permits of the abolished holidays, for which art. 12 c. 3 says so in words ('entro il mese di gennaio successivo'). C. 14 ends the account also for the hours whose six months (c. 8) are not over. The hours worked after the December pay was prepared enter by calculating December again, since a run takes the events of its own month alone; hours of an earlier year in the opening balances are paid by the first run. Out of the TFR base, as the overtime they are (work_rules.supplement_tfr).",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-23T12:10:00Z",
+            "verification_status": "verified",
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-23T12:10:00Z",
+            "review_id": "2026-12-23-ai-autoscuole-recheck-fixes",
+            "effective_from": "2023-02-28"
+          }
+        },
+        "in_tfr": false
+      }
     },
     "study_permits": {
       "exam_preparation": {

@@ -3691,7 +3691,7 @@
     "effective_until": null,
     "source": "https://www.uilmnazionale.it/wp-content/uploads/2026/06/20260604-CCNL-Unionmeccanica-Confapi-2025-2028.pdf",
     "verification_status": "unverified",
-    "source_hash": "0df2def95847bbafbf4a00ccdc80fca3c28c55c09fa138ca3fdc422bda49a3a6",
+    "source_hash": "e4e97efd31872c83bcfae5b5ce25d9a026a2f13751061d41fbb33bc1b1c59943",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -5170,7 +5170,9 @@
           }
         }
       ],
-      "banked_overtime": "rol"
+      "banked_overtime": {
+        "bucket": "rol"
+      }
     },
     "sickness_rules": {
       "carenza_integration_rate": "1",

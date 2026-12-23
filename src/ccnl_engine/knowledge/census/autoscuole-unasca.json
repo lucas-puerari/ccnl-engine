@@ -564,10 +564,14 @@
       },
       "discriminant": "compensatory_bank",
       "rule": "src/ccnl_engine/knowledge/agreement/autoscuole-unasca.json#work_rules.time_supplements.overtime_bank_share; src/ccnl_engine/knowledge/agreement/autoscuole-unasca.json#work_rules.leave_rules.banked_overtime",
-      "calculation": "src/ccnl_engine/leave/accrual/banked.py",
+      "calculation": "src/ccnl_engine/leave/bank/services.py",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_autoscuole_exit_text.py::test_banked_hours_pay_the_premium_then_the_hours_left"
+        "tests/knowledge/ccnl_engine/leave/test_autoscuole_bank_text.py::test_the_hours_left_are_paid_in_december",
+        "tests/knowledge/ccnl_engine/leave/test_autoscuole_bank_text.py::test_the_hours_of_an_earlier_year_are_paid_by_the_first_run",
+        "tests/knowledge/ccnl_engine/leave/test_autoscuole_bank_text.py::test_the_hours_banked_in_december",
+        "tests/knowledge/ccnl_engine/leave/test_autoscuole_bank_text.py::test_the_hours_rested_are_not_paid",
+        "tests/knowledge/ccnl_engine/leave/test_autoscuole_bank_text.py::test_the_end_of_the_employment_pays_the_bank"
       ],
       "remediation": "Recheck art. 16 cc. 8-15 on a renewal."
     },
