@@ -2091,7 +2091,7 @@
       "valid_to": "2027-03-31",
       "ruleset_id": "ccnl/terziario-confesercenti",
       "ruleset_version": "2026.2",
-      "source_hash": "9287a5615c81e8a4520a16f2e969153ff3052d4e8f76ea7e877af50c3063d335",
+      "source_hash": "d1c8b3981ee244a9aefa5ab36cde5c9221779510c896bbd040feb701d0f0a16b",
       "source_type": "contracting_party",
       "owner": "maintainer",
       "wheel_resource": "agreement/terziario-confesercenti.json.gz"
