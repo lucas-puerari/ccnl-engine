@@ -58,7 +58,7 @@ def test_an_injury_of_ten_payable_days(ccnl: str) -> None:
 
     parts = [amount(result, part) for part in ("_abs", "_crnz", "_inail", "_intg")]
     assert parts == [
-        Decimal("-651.03"),
+        Decimal("651.03"),
         Decimal("117.19"),
         Decimal("314.92"),
         Decimal("140.80"),
