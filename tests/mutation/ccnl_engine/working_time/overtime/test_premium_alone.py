@@ -64,3 +64,37 @@ def test_the_individual_pay_is_in_the_hour_and_not_in_the_premium(
     )
 
     assert decision.amount == Decimal(with_it if superminimo else without)
+
+
+@pytest.mark.parametrize(
+    ("ccnl_id", "level", "paid"),
+    [
+        ("dmo-federdistribuzione", "IV", "12.00"),
+        ("chimica-affini-pmi-unionchimica", "H", "13.44"),
+    ],
+)
+def test_a_stated_share_of_the_hour_is_the_premium_alone(
+    ccnl_id: str, level: str, paid: str
+) -> None:
+    """A multiplier of 0.30 stated for four hours, with the superminimo of 168.
+
+    DMO leaves the superminimo out of the maggiorazione: 4 x 30% x 1680 / 168.
+    Unionchimica art. 17 divides the whole 1848 of a quadro by 165, not 175:
+    4 x 30% x 11.20.
+    """
+    ccnl = load_ccnl(ccnl_id)
+    chain = MonthlyPayChain(
+        base=Decimal(1512),
+        seniority=Decimal(168),
+        allowances=((_SUPERMINIMO, Decimal(168)),),
+    )
+    event = OvertimeEvent(
+        date(2026, 3, 8), Decimal(4), None, Decimal("0.30"), OvertimeKind.HOLIDAY
+    )
+    rate = resolve_overtime_rate(event, CCNLOvertimeBands.of(ccnl, 2026, level))
+
+    _, (decision,) = hourly_paid(
+        event, rate, HourlyTerms(ccnl=ccnl, chain=chain, level_code=level)
+    )
+
+    assert decision.amount == Decimal(paid)
