@@ -5,11 +5,16 @@ from decimal import Decimal
 
 import pytest
 
+from ccnl_engine.catalog.loaders import load_ccnl
 from ccnl_engine.compensation.element.types import MonthlyPayChain
+from ccnl_engine.decision.models import CalculationStatus
 from ccnl_engine.employer.inputs import EmployerProfile, Headcount
 from ccnl_engine.employment.period.inputs import EmploymentPeriod
 from ccnl_engine.errors import InvalidInputError
-from ccnl_engine.extra_month.offset.services import offset_fourteenth
+from ccnl_engine.extra_month.offset.services import (
+    offset_fourteenth,
+    prior_extra_issue,
+)
 from ccnl_engine.period.requests import PeriodCalculationRequest
 from ccnl_engine.period.results import PeriodResult
 from ccnl_engine.period.services import (
@@ -131,3 +136,24 @@ def test_negative_historical_amount_is_rejected() -> None:
     """Negative credit is invalid rather than raising the July amount."""
     with pytest.raises(InvalidInputError):
         _july(Decimal(-1))
+
+
+@pytest.mark.parametrize(
+    ("ccnl_id", "status", "blocks"),
+    [
+        ("studi-professionali-confprofessioni", CalculationStatus.INCOMPLETE, True),
+        ("commercio-confcommercio", CalculationStatus.PROVISIONAL, False),
+    ],
+    ids=["studi", "commercio"],
+)
+def test_a_rare_clause_gives_a_notice(
+    ccnl_id: str, status: CalculationStatus, *, blocks: bool
+) -> None:
+    """An unknown amount stops the run, but for a ``notice_only`` rule."""
+    rule = load_ccnl(ccnl_id).parameters.fourteenth_prior_extra_offset
+    issue = prior_extra_issue(rule, None, None)
+
+    assert issue is not None
+    assert (issue.status, issue.blocks) == (status, blocks)
+    assert issue.fact == "prior_extra_month_amount"
+    assert prior_extra_issue(rule, None, Decimal(0)) is None

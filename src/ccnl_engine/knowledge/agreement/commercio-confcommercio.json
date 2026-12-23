@@ -90,7 +90,7 @@
       },
       {
         "kind": "simplification",
-        "text": "Apprenticeship (Art. 53 TU 2019, unchanged in 2024): sottoinquadramento, two levels below the destination for the first half and one level below for the second half; eligible destinations II-VI (Art. 62); durations II-V 36 months, VI 24 months (Art. 64). Track 'livelli_2_5' (18+18 months), track 'livello_6' (VII for the first 12 months; the second half stays at VII by the general one-level-below rule, lexplain.it reads it as VI: adopted the literal text). The Art. 68 Tabella B profiles (PDF pp. 82-83) are tracks 'tabella_b_48_mesi' (levels 2 and 3, 24+24 months) and 'tabella_b_42_mesi' (level 4, 21+21 months); an apprentice of levels 2, 3 and 4 states Apprentice.track ('livelli_2_5' for the 36 months). The farmacista di parafarmacia hired from 1 November 2024 (accordo 31/10/2024) states the track 'farmacista_parafarmacia': second level for the whole 36 months.",
+        "text": "Apprenticeship (Art. 53 TU 2019, unchanged in 2024): sottoinquadramento, two levels below the destination for the first half and one level below for the second half; eligible destinations II-VI (Art. 62); durations II-V 36 months, VI 24 months (Art. 64). Track 'livelli_2_5' (18+18 months), track 'livello_6' (VII for the first 12 months; then VI: art. 54 of the 2026 text sets the VII 'per la prima metà della durata' only; read until 23 December 2026 as VII throughout by the general one-level-below rule). The Art. 68 Tabella B profiles (PDF pp. 82-83) are tracks 'tabella_b_48_mesi' (levels 2 and 3, 24+24 months) and 'tabella_b_42_mesi' (level 4, 21+21 months); an apprentice of levels 2, 3 and 4 states Apprentice.track ('livelli_2_5' for the 36 months). The farmacista di parafarmacia hired from 1 November 2024 (accordo 31/10/2024) states the track 'farmacista_parafarmacia': second level for the whole 36 months. A suspension over 30 days moves the end of every track (art. 50, Apprentice.suspension_days). The operatori di vendita follow annex 3 on the apprenticeship: tracks 'operatori_vendita_1' and 'operatori_vendita_2'.",
         "capability": "base_salary",
         "monetary_impact": "yes",
         "limitation": {
@@ -655,6 +655,40 @@
               "review_id": "2026-12-19-ai-commercio-fonte-enrolment-fee"
             }
           }
+        },
+        "support_contract_rate": {
+          "periods": [
+            {
+              "valid_from": "2026-01-01",
+              "valid_until": null,
+              "value": "0.0105",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "confcommercio-ccnl-terziario-2026",
+                    "title": "CCNL terziario, distribuzione e servizi, testo 2026 (Confcommercio)",
+                    "kind": "associazione",
+                    "url": "https://www.confcommercio.it/documents/20126/64376/CCNL_dipendenti-terziario-distribuzione-servizi_2026.pdf/f0e7f8ce-b355-e3bf-fe51-6200636391a8?version=1.0&t=1",
+                    "sha256": "5701a97dd70639aa718f949c7899aff33d313cb04e18b073649399a46dc6eb51"
+                  },
+                  "page": "92",
+                  "section": "Art. 81 - Contratto a tempo determinato di sostegno all'occupazione",
+                  "quote": "La contribuzione a carico del datore di lavoro per il fondo di previdenza complementare Fon.Te è pari per tutta la durata del contratto all’1,05%, comprensivo della quota associativa pari a 22,00 euro della retribuzione utile per il computo del TFR. La medesima contribuzione sarà applicata anche in caso di trasformazione a tempo indeterminato per i primi 24 mesi."
+                },
+                "transformation": "Employer rate of Fon.Te 1.05% of the TFR base for a contratto di sostegno all'occupazione and the first 24 months after its conversion, stated by PensionFundEnrolment.support_contract.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-6",
+                  "extraction_timestamp": "2026-12-23T04:22:17Z",
+                  "verification_status": "verified",
+                  "verified_by": "claude-opus-5-6",
+                  "verified_at": "2026-12-23T04:22:17Z",
+                  "review_id": "2026-12-23-ai-commercio-whole-text"
+                }
+              }
+            }
+          ]
         }
       }
     ],
@@ -1322,7 +1356,36 @@
           }
         }
       }
-    ]
+    ],
+    "fourteenth_prior_extra_offset": {
+      "entry_on": "2023-04-01",
+      "notice_only": true,
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "confcommercio-ccnl-terziario-2026",
+            "title": "CCNL terziario, distribuzione e servizi, testo 2026 (Confcommercio)",
+            "kind": "associazione",
+            "url": "https://www.confcommercio.it/documents/20126/64376/CCNL_dipendenti-terziario-distribuzione-servizi_2026.pdf/f0e7f8ce-b355-e3bf-fe51-6200636391a8?version=1.0&t=1",
+            "sha256": "5701a97dd70639aa718f949c7899aff33d313cb04e18b073649399a46dc6eb51"
+          },
+          "page": "233, 251",
+          "section": "Art. 225 - Quattordicesima mensilità; art. 261 - Decorrenza e durata",
+          "quote": "Non hanno diritto alla quattordicesima mensilità tutti i lavoratori che alla data dell’entrata in vigore del presente contratto già percepiscono mensilità di retribuzione oltre la tredicesima mensilità; ove la parte di retribuzione eccedente la tredicesima non raggiunga l’intero importo di una mensilità, i lavoratori hanno diritto alla differenza tra l’ammontare della quattordicesima mensilità e l’importo in atto percepito. Non sono assorbiti nella quattordicesima mensilità le gratifiche, indennità o premi erogati a titolo di merito individuale o collettivo."
+        },
+        "transformation": "The monthly pay beyond the 13th that the worker already received at the entry of the contract (Employment.prior_extra_month_amount, the merit awards left out) is subtracted from the 14th, in the twelfths accrued, never below zero. The entry is 1 April 2023: art. 261, 'il presente rinnovo per la parte economica decorre dal 1° aprile 2023' (the changes of the normative part from 1 April 2024: the earlier date takes the 14th from fewer workers, general criterion of 2026-12-06). A worker hired later had no such pay at that date. The case is rare: without the amount the 14th is paid whole, with a notice.",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-23T04:22:17Z",
+          "verification_status": "verified",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-23T04:22:17Z",
+          "review_id": "2026-12-23-ai-commercio-whole-text"
+        }
+      }
+    }
   },
   "levels": [
     {
@@ -4643,15 +4706,37 @@
         },
         {
           "months_from": 18,
-          "months_until": 36,
-          "levels_below": 1
-        },
-        {
-          "months_from": 36,
           "months_until": null,
-          "levels_below": 0
+          "levels_below": 1
         }
-      ]
+      ],
+      "training_months": 36,
+      "suspension_extension_over_days": 30,
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "confcommercio-ccnl-terziario-2026",
+            "title": "CCNL terziario, distribuzione e servizi, testo 2026 (Confcommercio)",
+            "kind": "associazione",
+            "url": "https://www.confcommercio.it/documents/20126/64376/CCNL_dipendenti-terziario-distribuzione-servizi_2026.pdf/f0e7f8ce-b355-e3bf-fe51-6200636391a8?version=1.0&t=1",
+            "sha256": "5701a97dd70639aa718f949c7899aff33d313cb04e18b073649399a46dc6eb51"
+          },
+          "page": "72, 75",
+          "section": "Art. 50 - Disciplina generale; art. 54 - Livelli di inquadramento professionale e trattamento economico",
+          "quote": "La malattia, l’infortunio o altre cause di sospensione involontaria del rapporto superiore a 30 giorni consecutivi comportano la proroga del termine di scadenza del contratto di apprendistato [...] In tale ipotesi il datore di lavoro comunicherà al lavoratore la nuova scadenza del contratto di apprendistato."
+        },
+        "transformation": "The training lasts 36 months; each involuntary suspension of more than 30 consecutive days (Apprentice.suspension_days) moves its end by the whole suspension, and until then the apprentice stays at the last level of the track; after it the worker is paid at the destination level. The clause moves 'il termine di scadenza' only, so the month of the halfway step does not move (the text does not say; the other reading would delay the higher level: general criterion of 2026-12-06).",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-23T04:22:17Z",
+          "verification_status": "verified",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-23T04:22:17Z",
+          "review_id": "2026-12-23-ai-commercio-whole-text"
+        }
+      }
     },
     {
       "type": "under_classification",
@@ -4662,15 +4747,42 @@
       "periods": [
         {
           "months_from": 0,
-          "months_until": 24,
+          "months_until": 12,
           "levels_below": 1
         },
         {
-          "months_from": 24,
+          "months_from": 12,
           "months_until": null,
           "levels_below": 0
         }
-      ]
+      ],
+      "training_months": 24,
+      "suspension_extension_over_days": 30,
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "confcommercio-ccnl-terziario-2026",
+            "title": "CCNL terziario, distribuzione e servizi, testo 2026 (Confcommercio)",
+            "kind": "associazione",
+            "url": "https://www.confcommercio.it/documents/20126/64376/CCNL_dipendenti-terziario-distribuzione-servizi_2026.pdf/f0e7f8ce-b355-e3bf-fe51-6200636391a8?version=1.0&t=1",
+            "sha256": "5701a97dd70639aa718f949c7899aff33d313cb04e18b073649399a46dc6eb51"
+          },
+          "page": "72, 75",
+          "section": "Art. 50 - Disciplina generale; art. 54 - Livelli di inquadramento professionale e trattamento economico",
+          "quote": "La malattia, l’infortunio o altre cause di sospensione involontaria del rapporto superiore a 30 giorni consecutivi comportano la proroga del termine di scadenza del contratto di apprendistato [...] In tale ipotesi il datore di lavoro comunicherà al lavoratore la nuova scadenza del contratto di apprendistato."
+        },
+        "transformation": "The training lasts 24 months; each involuntary suspension of more than 30 consecutive days (Apprentice.suspension_days) moves its end by the whole suspension, and until then the apprentice stays at the last level of the track; after it the worker is paid at the destination level. The clause moves 'il termine di scadenza' only, so the month of the halfway step does not move (the text does not say; the other reading would delay the higher level: general criterion of 2026-12-06). Destination VI (art. 54, PDF p. 75): 'l’inquadramento e il conseguente trattamento economico sono al settimo livello per la prima metà della durata del rapporto di apprendistato': VII for 12 months, then VI. The other reading, the general 'un livello inferiore' for the second half too, would pay VII throughout and leave the words 'per la prima metà' without effect; the one more favourable to the worker is taken (general criterion of 2026-12-06).",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-23T04:22:17Z",
+          "verification_status": "verified",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-23T04:22:17Z",
+          "review_id": "2026-12-23-ai-commercio-whole-text"
+        }
+      }
     },
     {
       "type": "under_classification",
@@ -4687,13 +4799,8 @@
         },
         {
           "months_from": 24,
-          "months_until": 48,
-          "levels_below": 1
-        },
-        {
-          "months_from": 48,
           "months_until": null,
-          "levels_below": 0
+          "levels_below": 1
         }
       ],
       "provenance": {
@@ -4713,7 +4820,7 @@
           "section": "Art. 53, Livelli di inquadramento professionale e trattamento economico; Art. 68, Qualifiche con durata fino a 5 anni, Tabella B",
           "quote": "2 livelli inferiori a quello in cui è inquadrata la mansione professionale per cui è svolto l’apprendistato per la prima metà del periodo di apprendistato; 1 livello inferiore a quello in cui è inquadrata la mansione professionale per cui è svolto l’apprendistato per la seconda metà [...] una durata fino a 48 mesi [...] 48 mesi [...] inquadramento finale al II livello [...] inquadramento finale al III livello"
         },
-        "transformation": "48 months for the Tabella B profiles ending at level II (estimatore nelle aziende di arte e antichità, collaudatore e/o accettatore) and at level III (macellaio specializzato provetto, disegnatore tecnico, figurista, vetrinista, the operai specializzati provetti of maintenance and non-food warehouses, the tecnici riparatori): two levels below the destination for 24 months, one below for 24 more; selected by Apprentice.track.",
+        "transformation": "48 months for the Tabella B profiles ending at level II (estimatore nelle aziende di arte e antichità, collaudatore e/o accettatore) and at level III (macellaio specializzato provetto, disegnatore tecnico, figurista, vetrinista, the operai specializzati provetti of maintenance and non-food warehouses, the tecnici riparatori): two levels below the destination for 24 months, one below for 24 more; selected by Apprentice.track. Art. 50 (2026 text, PDF p. 72): 'La malattia, l’infortunio o altre cause di sospensione involontaria del rapporto superiore a 30 giorni consecutivi comportano la proroga del termine di scadenza del contratto di apprendistato [...] In tale ipotesi il datore di lavoro comunicherà al lavoratore la nuova scadenza del contratto di apprendistato.' The training lasts 48 months; each involuntary suspension of more than 30 consecutive days (Apprentice.suspension_days) moves its end by the whole suspension, and until then the apprentice stays at the last level of the track; after it the worker is paid at the destination level. The clause moves 'il termine di scadenza' only, so the month of the halfway step does not move (the text does not say; the other reading would delay the higher level: general criterion of 2026-12-06).",
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-5",
@@ -4721,7 +4828,9 @@
           "verification_status": "unverified",
           "effective_from": "2019-07-30"
         }
-      }
+      },
+      "training_months": 48,
+      "suspension_extension_over_days": 30
     },
     {
       "type": "under_classification",
@@ -4737,13 +4846,8 @@
         },
         {
           "months_from": 21,
-          "months_until": 42,
-          "levels_below": 1
-        },
-        {
-          "months_from": 42,
           "months_until": null,
-          "levels_below": 0
+          "levels_below": 1
         }
       ],
       "provenance": {
@@ -4763,7 +4867,7 @@
           "section": "Art. 53, Livelli di inquadramento professionale e trattamento economico; Art. 68, Qualifiche con durata fino a 5 anni, Tabella B",
           "quote": "2 livelli inferiori a quello in cui è inquadrata la mansione professionale per cui è svolto l’apprendistato per la prima metà del periodo di apprendistato; 1 livello inferiore a quello in cui è inquadrata la mansione professionale per cui è svolto l’apprendistato per la seconda metà [...] una durata fino a 48 mesi [...] specialista di macelleria, gastronomia, salumeria, pescheria, formaggi, pasticceria, anche con funzioni di vendita 42 mesi 200 ore per inquadramento finale al IV livello"
         },
-        "transformation": "42 months for the Tabella B profiles ending at level IV (specialista di macelleria, gastronomia, salumeria, pescheria, formaggi, pasticceria): two levels below the destination for 21 months, one below for 21 more; selected by Apprentice.track.",
+        "transformation": "42 months for the Tabella B profiles ending at level IV (specialista di macelleria, gastronomia, salumeria, pescheria, formaggi, pasticceria): two levels below the destination for 21 months, one below for 21 more; selected by Apprentice.track. Art. 50 (2026 text, PDF p. 72): 'La malattia, l’infortunio o altre cause di sospensione involontaria del rapporto superiore a 30 giorni consecutivi comportano la proroga del termine di scadenza del contratto di apprendistato [...] In tale ipotesi il datore di lavoro comunicherà al lavoratore la nuova scadenza del contratto di apprendistato.' The training lasts 42 months; each involuntary suspension of more than 30 consecutive days (Apprentice.suspension_days) moves its end by the whole suspension, and until then the apprentice stays at the last level of the track; after it the worker is paid at the destination level. The clause moves 'il termine di scadenza' only, so the month of the halfway step does not move (the text does not say; the other reading would delay the higher level: general criterion of 2026-12-06).",
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-5",
@@ -4771,7 +4875,9 @@
           "verification_status": "unverified",
           "effective_from": "2019-07-30"
         }
-      }
+      },
+      "training_months": 42,
+      "suspension_extension_over_days": 30
     },
     {
       "type": "under_classification",
@@ -4782,11 +4888,6 @@
       "periods": [
         {
           "months_from": 0,
-          "months_until": 36,
-          "levels_below": 0
-        },
-        {
-          "months_from": 36,
           "months_until": null,
           "levels_below": 0
         }
@@ -4805,7 +4906,96 @@
           "section": "Accordo 31 ottobre 2024 (Allegato apprendistato n. 1)",
           "quote": "Le Parti, con riferimento alla specifica figura del farmacista di parafarmacia, in deroga a quanto previsto dall’art. 54 del vigente CCNL TDS, convengono che il livello di inquadramento professionale e il conseguente trattamento economico saranno, per tutta la durata dei 36 mesi, quelli del secondo livello."
         },
-        "transformation": "The farmacista di parafarmacia (art. 115, second level, n. 27) hired as apprentice from 1 November 2024 is classified and paid at the second level for the whole 36 months, without the under-classification of art. 54; selected by Apprentice.track."
+        "transformation": "The farmacista di parafarmacia (art. 115, second level, n. 27) hired as apprentice from 1 November 2024 is classified and paid at the second level for the whole 36 months, without the under-classification of art. 54; selected by Apprentice.track. Art. 50 (2026 text, PDF p. 72): 'La malattia, l’infortunio o altre cause di sospensione involontaria del rapporto superiore a 30 giorni consecutivi comportano la proroga del termine di scadenza del contratto di apprendistato [...] In tale ipotesi il datore di lavoro comunicherà al lavoratore la nuova scadenza del contratto di apprendistato.' The training lasts 36 months; each involuntary suspension of more than 30 consecutive days (Apprentice.suspension_days) moves its end by the whole suspension, and until then the apprentice stays at the last level of the track; after it the worker is paid at the destination level. The clause moves 'il termine di scadenza' only, so the month of the halfway step does not move (the text does not say; the other reading would delay the higher level: general criterion of 2026-12-06)."
+      },
+      "training_months": 36,
+      "suspension_extension_over_days": 30
+    },
+    {
+      "type": "under_classification",
+      "name": "operatori_vendita_1",
+      "destination_levels": [
+        "OV1"
+      ],
+      "periods": [
+        {
+          "months_from": 0,
+          "months_until": 18,
+          "levels_below": 1
+        },
+        {
+          "months_from": 18,
+          "months_until": null,
+          "levels_below": 0
+        }
+      ],
+      "training_months": 36,
+      "suspension_extension_over_days": 30,
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "confcommercio-ccnl-terziario-2026",
+            "title": "CCNL terziario, distribuzione e servizi, testo 2026 (Confcommercio)",
+            "kind": "associazione",
+            "url": "https://www.confcommercio.it/documents/20126/64376/CCNL_dipendenti-terziario-distribuzione-servizi_2026.pdf/f0e7f8ce-b355-e3bf-fe51-6200636391a8?version=1.0&t=1",
+            "sha256": "5701a97dd70639aa718f949c7899aff33d313cb04e18b073649399a46dc6eb51"
+          },
+          "page": "445-446",
+          "section": "Allegato apprendistato n. 3 - Operatori di vendita (Protocollo 25 febbraio 2013), points 3 and 5",
+          "quote": "apprendistato finalizzato alla 1a categoria: - 1 livello inferiore per i primi 18 mesi; - livello di inquadramento corrispondente alla qualifica finale per 18 mesi - apprendistato finalizzato alla 2a categoria: - livello di inquadramento corrispondente alla qualifica finale per l’intero periodo"
+        },
+        "transformation": "36 months (point 5): the first 18 one level below the first category, at the second (OV2), the other 18 at the first (OV1). Art. 50 (2026 text, PDF p. 72): 'La malattia, l’infortunio o altre cause di sospensione involontaria del rapporto superiore a 30 giorni consecutivi comportano la proroga del termine di scadenza del contratto di apprendistato [...] In tale ipotesi il datore di lavoro comunicherà al lavoratore la nuova scadenza del contratto di apprendistato.' The training lasts 36 months; each involuntary suspension of more than 30 consecutive days (Apprentice.suspension_days) moves its end by the whole suspension, and until then the apprentice stays at the last level of the track; after it the worker is paid at the destination level. The clause moves 'il termine di scadenza' only, so the month of the halfway step does not move (the text does not say; the other reading would delay the higher level: general criterion of 2026-12-06). Point 2 of the annex gives the apprentice 'lo stesso trattamento normativo previsto dalla disciplina contrattuale nazionale del Terziario e dal Protocollo aggiuntivo degli Operatori di Vendita': the sickness, injury, permits and notice are those of the protocol.",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-23T04:22:17Z",
+          "verification_status": "verified",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-23T04:22:17Z",
+          "review_id": "2026-12-23-ai-commercio-whole-text"
+        }
+      }
+    },
+    {
+      "type": "under_classification",
+      "name": "operatori_vendita_2",
+      "destination_levels": [
+        "OV2"
+      ],
+      "periods": [
+        {
+          "months_from": 0,
+          "months_until": null,
+          "levels_below": 0
+        }
+      ],
+      "training_months": 36,
+      "suspension_extension_over_days": 30,
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "confcommercio-ccnl-terziario-2026",
+            "title": "CCNL terziario, distribuzione e servizi, testo 2026 (Confcommercio)",
+            "kind": "associazione",
+            "url": "https://www.confcommercio.it/documents/20126/64376/CCNL_dipendenti-terziario-distribuzione-servizi_2026.pdf/f0e7f8ce-b355-e3bf-fe51-6200636391a8?version=1.0&t=1",
+            "sha256": "5701a97dd70639aa718f949c7899aff33d313cb04e18b073649399a46dc6eb51"
+          },
+          "page": "445-446",
+          "section": "Allegato apprendistato n. 3 - Operatori di vendita (Protocollo 25 febbraio 2013), points 3 and 5",
+          "quote": "apprendistato finalizzato alla 1a categoria: - 1 livello inferiore per i primi 18 mesi; - livello di inquadramento corrispondente alla qualifica finale per 18 mesi - apprendistato finalizzato alla 2a categoria: - livello di inquadramento corrispondente alla qualifica finale per l’intero periodo"
+        },
+        "transformation": "36 months (point 5) at the second category (OV2) throughout. Art. 50 (2026 text, PDF p. 72): 'La malattia, l’infortunio o altre cause di sospensione involontaria del rapporto superiore a 30 giorni consecutivi comportano la proroga del termine di scadenza del contratto di apprendistato [...] In tale ipotesi il datore di lavoro comunicherà al lavoratore la nuova scadenza del contratto di apprendistato.' The training lasts 36 months; each involuntary suspension of more than 30 consecutive days (Apprentice.suspension_days) moves its end by the whole suspension, and until then the apprentice stays at the last level of the track; after it the worker is paid at the destination level. The clause moves 'il termine di scadenza' only, so the month of the halfway step does not move (the text does not say; the other reading would delay the higher level: general criterion of 2026-12-06). Point 2 of the annex gives the apprentice 'lo stesso trattamento normativo previsto dalla disciplina contrattuale nazionale del Terziario e dal Protocollo aggiuntivo degli Operatori di Vendita': the sickness, injury, permits and notice are those of the protocol.",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-23T04:22:17Z",
+          "verification_status": "verified",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-23T04:22:17Z",
+          "review_id": "2026-12-23-ai-commercio-whole-text"
+        }
       }
     }
   ],
@@ -4816,7 +5006,7 @@
     "effective_until": null,
     "source": "https://uiltucs.it/wp-content/uploads/2022/02/testo-unico-CCNL-TDS-Confcommercio-2019.pdf",
     "verification_status": "unverified",
-    "source_hash": "32a12574999aef0312fbe05e8ff88004a083bb4981cb61d920b8b577cec7b4e5",
+    "source_hash": "4f80744d57882760cb73aae2ba8fbfc78033cbdc284510ff177d18c4c553838c",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -5597,6 +5787,94 @@
               "review_id": "2026-12-17-ai-commercio-confcommercio-fimaa-overtime"
             }
           }
+        },
+        {
+          "code": "OT_CLAUSOLA_COLLOCAZIONE",
+          "description": "Part-time hours moved under an elastic clause: 1.5% of the hourly retribuzione di fatto (art. 97 c. 8)",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2024-03-22",
+                "valid_until": null,
+                "value": "0.015"
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "elastica_collocazione"
+          ],
+          "premium_on_actual_pay": true,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "confcommercio-ccnl-terziario-2026",
+                "title": "CCNL terziario, distribuzione e servizi, testo 2026 (Confcommercio)",
+                "kind": "associazione",
+                "url": "https://www.confcommercio.it/documents/20126/64376/CCNL_dipendenti-terziario-distribuzione-servizi_2026.pdf/f0e7f8ce-b355-e3bf-fe51-6200636391a8?version=1.0&t=1",
+                "sha256": "5701a97dd70639aa718f949c7899aff33d313cb04e18b073649399a46dc6eb51"
+              },
+              "page": "98",
+              "section": "Art. 97 - Clausole elastiche",
+              "quote": "Le ore di lavoro ordinarie, richieste a seguito dell’applicazione di tali clausole verranno retribuite, per le sole ore in cui la variazione stessa viene effettuata, in misura non inferiore alla sola maggiorazione dell’1,5% da calcolare sulla quota di retribuzione di fatto di cui all’art. 212."
+            },
+            "transformation": "The hours moved are already in the pay (OvertimeKind.ELASTIC_PLACEMENT, premium only): 1.5% of the hourly retribuzione di fatto, individual elements included. 'Le maggiorazioni previste dal presente articolo non rientrano nella retribuzione di fatto di cui all’art. 212 ed escludono il computo del compenso [...] su ogni altro istituto'.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-23T04:22:17Z",
+              "effective_from": "2024-03-22",
+              "verification_status": "verified",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T04:22:17Z",
+              "review_id": "2026-12-23-ai-commercio-whole-text"
+            }
+          }
+        },
+        {
+          "code": "OT_CLAUSOLA_AUMENTO",
+          "description": "Part-time hours added under an elastic clause: the hour plus 36.5% (art. 97 c. 10)",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2024-03-22",
+                "valid_until": null,
+                "value": "0.365"
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "elastica_aumento"
+          ],
+          "premium_on_actual_pay": true,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "confcommercio-ccnl-terziario-2026",
+                "title": "CCNL terziario, distribuzione e servizi, testo 2026 (Confcommercio)",
+                "kind": "associazione",
+                "url": "https://www.confcommercio.it/documents/20126/64376/CCNL_dipendenti-terziario-distribuzione-servizi_2026.pdf/f0e7f8ce-b355-e3bf-fe51-6200636391a8?version=1.0&t=1",
+                "sha256": "5701a97dd70639aa718f949c7899aff33d313cb04e18b073649399a46dc6eb51"
+              },
+              "page": "98",
+              "section": "Art. 97 - Clausole elastiche",
+              "quote": "verranno retribuite con la quota oraria della retribuzione di fatto di cui all’art. 212 del CCNL secondo le modalità previste dall’art. 215 lett. a), e la maggiorazione forfetariamente e convenzionalmente determinata almeno nella misura del 36,5% (35%+ 1,5%) da calcolare sulla quota oraria della retribuzione di fatto di cui all’art. 212."
+            },
+            "transformation": "Added hours paid at the hourly retribuzione di fatto plus 36.5% of it (OvertimeKind.ELASTIC_INCREASE). 'Le maggiorazioni previste dal presente articolo non rientrano nella retribuzione di fatto di cui all’art. 212 ed escludono il computo del compenso [...] su ogni altro istituto'.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-23T04:22:17Z",
+              "effective_from": "2024-03-22",
+              "verification_status": "verified",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T04:22:17Z",
+              "review_id": "2026-12-23-ai-commercio-whole-text"
+            }
+          }
         }
       ],
       "supplement_bands": [
@@ -5904,7 +6182,40 @@
             }
           }
         }
-      ]
+      ],
+      "elastic_allowance": {
+        "minimum_yearly": "155",
+        "band_rates": {
+          "OT_CLAUSOLA_COLLOCAZIONE": "0",
+          "OT_CLAUSOLA_AUMENTO": "0.35"
+        },
+        "tfr_relevant": true,
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "confcommercio-ccnl-terziario-2026",
+              "title": "CCNL terziario, distribuzione e servizi, testo 2026 (Confcommercio)",
+              "kind": "associazione",
+              "url": "https://www.confcommercio.it/documents/20126/64376/CCNL_dipendenti-terziario-distribuzione-servizi_2026.pdf/f0e7f8ce-b355-e3bf-fe51-6200636391a8?version=1.0&t=1",
+              "sha256": "5701a97dd70639aa718f949c7899aff33d313cb04e18b073649399a46dc6eb51"
+            },
+            "page": "98-99",
+            "section": "Art. 97 - Clausole elastiche",
+            "quote": "In alternativa alle maggiorazioni dell’1,5% previste dai commi 8 e 10 del presente articolo, a fronte dell’applicazione di clausole elastiche le parti interessate possono concordare un’indennità annuale in ogni caso pari ad almeno 120 euro non cumulabili, da corrispondere per quote mensili. L’indennità di cui al presente comma sarà pari ad almeno 155 euro non cumulabili, da corrispondere per quote mensili, a decorrere dal 1° gennaio 2025."
+          },
+          "transformation": "With the allowance agreed (Employment.elastic_clause_allowance, at least 155 EUR a year from 1 January 2025) the run pays a twelfth of it every month, whole whatever the part-time hours and not on the 13th and 14th ('per quote mensili'), and the 1.5% leaves both bands: nothing on the hours moved, 35% on the hours added. The article keeps out of every other institute 'le maggiorazioni', not the allowance, which therefore enters the TFR base (art. 2120 c.c.; general criterion of 2026-12-06).",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-23T04:22:17Z",
+            "verification_status": "verified",
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-23T04:22:17Z",
+            "review_id": "2026-12-23-ai-commercio-whole-text"
+          }
+        }
+      }
     },
     "absence_rules": {
       "daily_divisor_method": "by_26",
@@ -5974,33 +6285,32 @@
         "transformation": ""
       },
       "ferie_accrual": {
-        "month_credit": null,
+        "month_credit": "half_or_more",
         "provenance": {
           "status": "verified",
           "location": {
             "source_document": {
-              "document_id": "uiltucs-tu2019",
-              "title": "CCNL per i dipendenti da aziende del Terziario della Distribuzione e dei Servizi, Testo Unico 30 luglio 2019",
+              "document_id": "confcommercio-ccnl-terziario-2026",
+              "title": "CCNL terziario, distribuzione e servizi, testo 2026 (Confcommercio)",
               "kind": "associazione",
-              "url": "https://uiltucs.it/wp-content/uploads/2022/02/testo-unico-CCNL-TDS-Confcommercio-2019.pdf",
-              "published_on": "2019-07-30",
-              "sha256": "76420e3a21e002e2cb37b71db515356ee260a239c7cf38e7df94f68b8f730016"
+              "url": "https://www.confcommercio.it/documents/20126/64376/CCNL_dipendenti-terziario-distribuzione-servizi_2026.pdf/f0e7f8ce-b355-e3bf-fe51-6200636391a8?version=1.0&t=1",
+              "sha256": "5701a97dd70639aa718f949c7899aff33d313cb04e18b073649399a46dc6eb51"
             },
-            "page": "159",
-            "section": "Art. 162 - Normativa per cessazione rapporto",
-            "quote": "In caso di licenziamento o di dimissioni, spetteranno al lavoratore tanti dodicesimi del periodo di ferie al quale ha diritto, quanti sono i mesi di effettivo servizio prestato per l’anno di competenza."
+            "page": "190, 222",
+            "section": "Art. 165 - Normativa per cessazione rapporto; art. 208 - Computo anzianità frazione annua",
+            "quote": "spetteranno al lavoratore tanti dodicesimi del periodo di ferie al quale ha diritto, quanti sono i mesi di effettivo servizio prestato per l’anno di competenza [...] le frazioni di anno saranno computate, a tutti gli effetti contrattuali, per dodicesimi, computandosi come mese intero le frazioni di mese superiori o uguali a 15 giorni."
           },
+          "transformation": "Twelfths of the yearly ferie by month of service; a fraction of month of 15 days or more counts as a whole month (art. 208, 'a tutti gli effetti contrattuali', the scatti left out).",
           "extraction": {
             "method": "ai",
-            "model": "claude-opus-5-5",
-            "extraction_timestamp": "2026-10-19T08:50:55Z",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-23T04:22:17Z",
             "effective_from": "1993-11-01",
-            "verified_by": "claude-opus-5-5",
-            "verified_at": "2026-10-19T08:50:55Z",
             "verification_status": "verified",
-            "review_id": "2026-10-19-ai-leave"
-          },
-          "note": "Twelfths per month of effective service. The text does not say how a month served in part counts for the ferie (the 15-day rule of the file's accrual_rule comes from the tredicesima, Art. 204): month_credit is left open, so a partial month accrues nothing and the balance is marked inexact."
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-23T04:22:17Z",
+            "review_id": "2026-12-23-ai-commercio-whole-text"
+          }
         }
       },
       "permits": [
@@ -6011,7 +6321,7 @@
               "hours": "32"
             }
           ],
-          "month_credit": "whole_month",
+          "month_credit": "half_or_more",
           "provenance": {
             "status": "derived",
             "location": {
@@ -6034,7 +6344,7 @@
               "verification_status": "unverified",
               "effective_from": "1993-11-01"
             },
-            "transformation": "32 hours = the 4 abolished festivities of comma 1 times a working day of 8 hours: the clause grants the hours in groups of 4 or 8 in place of the 4 festivities and states no total. Whole months only, Art. 158 (p. 156): 'un dodicesimo dei permessi di cui al presente articolo per ogni mese intero di servizio prestato'. Accrued in full by every worker, the hires after 1 March 2011 included."
+            "transformation": "32 hours = the 4 abolished festivities of comma 1 times a working day of 8 hours: the clause grants the hours in groups of 4 or 8 in place of the 4 festivities and states no total. By month of service, Art. 158 (p. 156): 'un dodicesimo dei permessi di cui al presente articolo per ogni mese intero di servizio prestato'. Accrued in full by every worker, the hires after 1 March 2011 included. A fraction of month of 15 days or more counts as a whole month (half_or_more): art. 208 (2026 text, PDF p. 222) counts the fractions of year 'a tutti gli effetti contrattuali, per dodicesimi, computandosi come mese intero le frazioni di mese superiori o uguali a 15 giorni', and the parties read the words 'mesi interi di servizio prestato' of the 13th and of the 14th through it (footnotes 18 and 19 to arts. 224 and 225: 'Vedi art. 208'). Art. 161 (PDF p. 187) has no such footnote (its footnote gives the dates of the hours only) and leaves out one thing: 'non computandosi, a tal fine, i periodi in cui non è dovuta, a carico del datore di lavoro, retribuzione', so those days are not served and the 15 days are counted without them. The other reading, only a month served every day, would lose a twelfth to a hire on the 2nd; the one more favourable to the worker is taken (general criterion of 2026-12-06)."
           },
           "week_absorption": [
             {
@@ -6111,9 +6421,22 @@
             {
               "hours": "72",
               "headcount_above": 15
+            },
+            {
+              "hours": "32",
+              "subsectors": [
+                "distribuzione_carburanti_autostradale"
+              ]
+            },
+            {
+              "hours": "48",
+              "headcount_above": 15,
+              "subsectors": [
+                "distribuzione_carburanti_autostradale"
+              ]
             }
           ],
-          "month_credit": "whole_month",
+          "month_credit": "half_or_more",
           "ramp": {
             "hired_after": "2011-03-01",
             "steps": [
@@ -6184,8 +6507,8 @@
               "verification_status": "verified",
               "review_id": "2026-12-17-ai-commercio-confcommercio-apprentice-rol"
             },
-            "note": "56 hours a year up to 15 employees, 72 above (EmployerProfile.headcount). Whole months only (Art. 158, 'per ogni mese intero di servizio prestato'). Part time: the hours in proportion to the weekly hours (Art. 91 via Art. 86).",
-            "transformation": " An apprentice accrues the ROL of art. 161 c. 3-4 at 0 in the first half of the apprenticeship and at 50% in the second (art. 53 of the 2026 text, PDF p. 75: 'riconosciute in misura pari al 50% decorso un periodo pari alla metà della durata del contratto e in misura pari al 100% dal termine del periodo di apprendistato'): apprentice_shares of the rol bucket, the half read from the under-classification track; the ex festività of the first paragraph in full."
+            "note": "56 hours a year up to 15 employees, 72 above (EmployerProfile.headcount). Part time: the hours in proportion to the weekly hours (Art. 91 via Art. 86).",
+            "transformation": "An apprentice accrues the ROL of art. 161 c. 3-4 at 0 in the first half of the apprenticeship and at 50% in the second (art. 53 of the 2026 text, PDF p. 75: 'riconosciute in misura pari al 50% decorso un periodo pari alla metà della durata del contratto e in misura pari al 100% dal termine del periodo di apprendistato'): apprentice_shares of the rol bucket, the half read from the under-classification track; the ex festività of the first paragraph in full. A fraction of month of 15 days or more counts as a whole month (half_or_more): art. 208 (2026 text, PDF p. 222) counts the fractions of year 'a tutti gli effetti contrattuali, per dodicesimi, computandosi come mese intero le frazioni di mese superiori o uguali a 15 giorni', and the parties read the words 'mesi interi di servizio prestato' of the 13th and of the 14th through it (footnotes 18 and 19 to arts. 224 and 225: 'Vedi art. 208'). Art. 161 (PDF p. 187) has no such footnote (its footnote gives the dates of the hours only) and leaves out one thing: 'non computandosi, a tal fine, i periodi in cui non è dovuta, a carico del datore di lavoro, retribuzione', so those days are not served and the 15 days are counted without them. The other reading, only a month served every day, would lose a twelfth to a hire on the 2nd; the one more favourable to the worker is taken (general criterion of 2026-12-06). Motorway fuel stations (EmployerProfile.subsector 'distribuzione_carburanti_autostradale'; art. 133, 2026 text PDF pp. 170-171: 'per i dipendenti da gestori di impianti di distribuzione di carburante esclusivamente autostradali l’orario di lavoro è fissato in 40 ore settimanali. Tale orario settimanale si realizza attraverso l’assorbimento di 24 ore di permesso retribuito di cui al terzo comma dell’art. 161'): the 56 hours of the third paragraph less 24 are 32, the 72 above fifteen employees 48. The share of a worker hired after 1 March 2011 applies to the hours left."
           },
           "week_absorption": [
             {
@@ -6384,33 +6707,32 @@
           }
         },
         "ferie_accrual": {
-          "month_credit": null,
+          "month_credit": "half_or_more",
           "provenance": {
             "status": "verified",
             "location": {
               "source_document": {
-                "document_id": "uiltucs-tu2019",
-                "title": "CCNL per i dipendenti da aziende del Terziario della Distribuzione e dei Servizi, Testo Unico 30 luglio 2019",
+                "document_id": "confcommercio-ccnl-terziario-2026",
+                "title": "CCNL terziario, distribuzione e servizi, testo 2026 (Confcommercio)",
                 "kind": "associazione",
-                "url": "https://uiltucs.it/wp-content/uploads/2022/02/testo-unico-CCNL-TDS-Confcommercio-2019.pdf",
-                "published_on": "2019-07-30",
-                "sha256": "76420e3a21e002e2cb37b71db515356ee260a239c7cf38e7df94f68b8f730016"
+                "url": "https://www.confcommercio.it/documents/20126/64376/CCNL_dipendenti-terziario-distribuzione-servizi_2026.pdf/f0e7f8ce-b355-e3bf-fe51-6200636391a8?version=1.0&t=1",
+                "sha256": "5701a97dd70639aa718f949c7899aff33d313cb04e18b073649399a46dc6eb51"
               },
-              "page": "159",
-              "section": "Art. 162 - Normativa per cessazione rapporto",
-              "quote": "In caso di licenziamento o di dimissioni, spetteranno al lavoratore tanti dodicesimi del periodo di ferie al quale ha diritto, quanti sono i mesi di effettivo servizio prestato per l’anno di competenza."
+              "page": "190, 222",
+              "section": "Art. 165 - Normativa per cessazione rapporto; art. 208 - Computo anzianità frazione annua",
+              "quote": "spetteranno al lavoratore tanti dodicesimi del periodo di ferie al quale ha diritto, quanti sono i mesi di effettivo servizio prestato per l’anno di competenza [...] le frazioni di anno saranno computate, a tutti gli effetti contrattuali, per dodicesimi, computandosi come mese intero le frazioni di mese superiori o uguali a 15 giorni."
             },
+            "transformation": "Twelfths of the yearly ferie by month of service; a fraction of month of 15 days or more counts as a whole month (art. 208, 'a tutti gli effetti contrattuali', the scatti left out).",
             "extraction": {
               "method": "ai",
-              "model": "claude-opus-5-5",
-              "extraction_timestamp": "2026-10-19T08:50:55Z",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-23T04:22:17Z",
               "effective_from": "1993-11-01",
-              "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-10-19T08:50:55Z",
               "verification_status": "verified",
-              "review_id": "2026-10-19-ai-leave"
-            },
-            "note": "Twelfths per month of effective service. The text does not say how a month served in part counts for the ferie (the 15-day rule of the file's accrual_rule comes from the tredicesima, Art. 204): month_credit is left open, so a partial month accrues nothing and the balance is marked inexact."
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T04:22:17Z",
+              "review_id": "2026-12-23-ai-commercio-whole-text"
+            }
           }
         },
         "permits": [
@@ -6421,7 +6743,7 @@
                 "hours": "32"
               }
             ],
-            "month_credit": "whole_month",
+            "month_credit": "half_or_more",
             "provenance": {
               "status": "derived",
               "location": {
@@ -6436,7 +6758,7 @@
                 "section": "Protocollo aggiuntivo per operatori di vendita, Art. 6 - Permessi retribuiti",
                 "quote": "Con le stesse modalità saranno fruiti ulteriori permessi per complessive 9 giornate all’anno"
               },
-              "transformation": "Art. 6 of the protocol, in place of the permits of arts. 161-162 for levels OV1 and OV2: the four abolished holidays as 'altrettanti giorni ovvero mezze giornate di permesso individuale retribuito', and 'ulteriori permessi per complessive 9 giornate all'anno' (2 from 1 July 1984, 2 from 1985, 2 from 1986, 3 from 1992). Days of 8 hours, the 40-hour week of art. 4 on five days: ex festività 32 hours, the other permits 72 hours, with no headcount threshold, no ramp for new hires and no absorption by a shorter week, which the protocol does not set. 'un dodicesimo dei permessi ... per ogni mese intero di servizio prestato' (whole_month); 'non oltre il trenta giugno dell'anno successivo' and paid when they lapse, as for the other workers. Ferie and the termination keep the general rules, which the protocol does not derogate.",
+              "transformation": "Art. 6 of the protocol, in place of the permits of arts. 161-162 for levels OV1 and OV2: the four abolished holidays as 'altrettanti giorni ovvero mezze giornate di permesso individuale retribuito', and 'ulteriori permessi per complessive 9 giornate all'anno' (2 from 1 July 1984, 2 from 1985, 2 from 1986, 3 from 1992). Days of 8 hours, the 40-hour week of art. 4 on five days: ex festività 32 hours, the other permits 72 hours, with no headcount threshold, no ramp for new hires and no absorption by a shorter week, which the protocol does not set. 'un dodicesimo dei permessi ... per ogni mese intero di servizio prestato'; 'non oltre il trenta giugno dell'anno successivo' and paid when they lapse, as for the other workers. Ferie and the termination keep the general rules, which the protocol does not derogate. A fraction of month of 15 days or more counts as a whole month (half_or_more): art. 208 (2026 text, PDF p. 222) counts the fractions of year 'a tutti gli effetti contrattuali, per dodicesimi, computandosi come mese intero le frazioni di mese superiori o uguali a 15 giorni', and the parties read the words 'mesi interi di servizio prestato' of the 13th and of the 14th through it (footnotes 18 and 19 to arts. 224 and 225: 'Vedi art. 208'). Art. 6 of the protocol (PDF p. 495) has no such footnote (its footnote gives the dates of the hours only) and leaves out one thing: 'non computandosi, a tal fine, i periodi in cui non è dovuta, a carico del datore di lavoro, retribuzione', so those days are not served and the 15 days are counted without them. The other reading, only a month served every day, would lose a twelfth to a hire on the 2nd; the one more favourable to the worker is taken (general criterion of 2026-12-06).",
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
@@ -6453,7 +6775,7 @@
                 "hours": "72"
               }
             ],
-            "month_credit": "whole_month",
+            "month_credit": "half_or_more",
             "provenance": {
               "status": "derived",
               "location": {
@@ -6468,7 +6790,7 @@
                 "section": "Protocollo aggiuntivo per operatori di vendita, Art. 6 - Permessi retribuiti",
                 "quote": "Con le stesse modalità saranno fruiti ulteriori permessi per complessive 9 giornate all’anno"
               },
-              "transformation": "Art. 6 of the protocol, in place of the permits of arts. 161-162 for levels OV1 and OV2: the four abolished holidays as 'altrettanti giorni ovvero mezze giornate di permesso individuale retribuito', and 'ulteriori permessi per complessive 9 giornate all'anno' (2 from 1 July 1984, 2 from 1985, 2 from 1986, 3 from 1992). Days of 8 hours, the 40-hour week of art. 4 on five days: ex festività 32 hours, the other permits 72 hours, with no headcount threshold, no ramp for new hires and no absorption by a shorter week, which the protocol does not set. 'un dodicesimo dei permessi ... per ogni mese intero di servizio prestato' (whole_month); 'non oltre il trenta giugno dell'anno successivo' and paid when they lapse, as for the other workers. Ferie and the termination keep the general rules, which the protocol does not derogate.",
+              "transformation": "Art. 6 of the protocol, in place of the permits of arts. 161-162 for levels OV1 and OV2: the four abolished holidays as 'altrettanti giorni ovvero mezze giornate di permesso individuale retribuito', and 'ulteriori permessi per complessive 9 giornate all'anno' (2 from 1 July 1984, 2 from 1985, 2 from 1986, 3 from 1992). Days of 8 hours, the 40-hour week of art. 4 on five days: ex festività 32 hours, the other permits 72 hours, with no headcount threshold, no ramp for new hires and no absorption by a shorter week, which the protocol does not set. 'un dodicesimo dei permessi ... per ogni mese intero di servizio prestato'; 'non oltre il trenta giugno dell'anno successivo' and paid when they lapse, as for the other workers. Ferie and the termination keep the general rules, which the protocol does not derogate. A fraction of month of 15 days or more counts as a whole month (half_or_more): art. 208 (2026 text, PDF p. 222) counts the fractions of year 'a tutti gli effetti contrattuali, per dodicesimi, computandosi come mese intero le frazioni di mese superiori o uguali a 15 giorni', and the parties read the words 'mesi interi di servizio prestato' of the 13th and of the 14th through it (footnotes 18 and 19 to arts. 224 and 225: 'Vedi art. 208'). Art. 6 of the protocol (PDF p. 495) has no such footnote (its footnote gives the dates of the hours only) and leaves out one thing: 'non computandosi, a tal fine, i periodi in cui non è dovuta, a carico del datore di lavoro, retribuzione', so those days are not served and the 15 days are counted without them. The other reading, only a month served every day, would lose a twelfth to a hire on the 2nd; the one more favourable to the worker is taken (general criterion of 2026-12-06).",
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
@@ -6578,33 +6900,32 @@
           }
         },
         "ferie_accrual": {
-          "month_credit": null,
+          "month_credit": "half_or_more",
           "provenance": {
             "status": "verified",
             "location": {
               "source_document": {
-                "document_id": "uiltucs-tu2019",
-                "title": "CCNL per i dipendenti da aziende del Terziario della Distribuzione e dei Servizi, Testo Unico 30 luglio 2019",
+                "document_id": "confcommercio-ccnl-terziario-2026",
+                "title": "CCNL terziario, distribuzione e servizi, testo 2026 (Confcommercio)",
                 "kind": "associazione",
-                "url": "https://uiltucs.it/wp-content/uploads/2022/02/testo-unico-CCNL-TDS-Confcommercio-2019.pdf",
-                "published_on": "2019-07-30",
-                "sha256": "76420e3a21e002e2cb37b71db515356ee260a239c7cf38e7df94f68b8f730016"
+                "url": "https://www.confcommercio.it/documents/20126/64376/CCNL_dipendenti-terziario-distribuzione-servizi_2026.pdf/f0e7f8ce-b355-e3bf-fe51-6200636391a8?version=1.0&t=1",
+                "sha256": "5701a97dd70639aa718f949c7899aff33d313cb04e18b073649399a46dc6eb51"
               },
-              "page": "159",
-              "section": "Art. 162 - Normativa per cessazione rapporto",
-              "quote": "In caso di licenziamento o di dimissioni, spetteranno al lavoratore tanti dodicesimi del periodo di ferie al quale ha diritto, quanti sono i mesi di effettivo servizio prestato per l’anno di competenza."
+              "page": "190, 222",
+              "section": "Art. 165 - Normativa per cessazione rapporto; art. 208 - Computo anzianità frazione annua",
+              "quote": "spetteranno al lavoratore tanti dodicesimi del periodo di ferie al quale ha diritto, quanti sono i mesi di effettivo servizio prestato per l’anno di competenza [...] le frazioni di anno saranno computate, a tutti gli effetti contrattuali, per dodicesimi, computandosi come mese intero le frazioni di mese superiori o uguali a 15 giorni."
             },
+            "transformation": "Twelfths of the yearly ferie by month of service; a fraction of month of 15 days or more counts as a whole month (art. 208, 'a tutti gli effetti contrattuali', the scatti left out).",
             "extraction": {
               "method": "ai",
-              "model": "claude-opus-5-5",
-              "extraction_timestamp": "2026-10-19T08:50:55Z",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-23T04:22:17Z",
               "effective_from": "1993-11-01",
-              "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-10-19T08:50:55Z",
               "verification_status": "verified",
-              "review_id": "2026-10-19-ai-leave"
-            },
-            "note": "Twelfths per month of effective service. The text does not say how a month served in part counts for the ferie (the 15-day rule of the file's accrual_rule comes from the tredicesima, Art. 204): month_credit is left open, so a partial month accrues nothing and the balance is marked inexact."
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T04:22:17Z",
+              "review_id": "2026-12-23-ai-commercio-whole-text"
+            }
           }
         },
         "permits": [
@@ -6615,7 +6936,7 @@
                 "hours": "32"
               }
             ],
-            "month_credit": "whole_month",
+            "month_credit": "half_or_more",
             "provenance": {
               "status": "derived",
               "location": {
@@ -6630,7 +6951,7 @@
                 "section": "Protocollo aggiuntivo per operatori di vendita, Art. 6 - Permessi retribuiti",
                 "quote": "Con le stesse modalità saranno fruiti ulteriori permessi per complessive 9 giornate all’anno"
               },
-              "transformation": "Art. 6 of the protocol, in place of the permits of arts. 161-162 for levels OV1 and OV2: the four abolished holidays as 'altrettanti giorni ovvero mezze giornate di permesso individuale retribuito', and 'ulteriori permessi per complessive 9 giornate all'anno' (2 from 1 July 1984, 2 from 1985, 2 from 1986, 3 from 1992). Days of 8 hours, the 40-hour week of art. 4 on five days: ex festività 32 hours, the other permits 72 hours, with no headcount threshold, no ramp for new hires and no absorption by a shorter week, which the protocol does not set. 'un dodicesimo dei permessi ... per ogni mese intero di servizio prestato' (whole_month); 'non oltre il trenta giugno dell'anno successivo' and paid when they lapse, as for the other workers. Ferie and the termination keep the general rules, which the protocol does not derogate.",
+              "transformation": "Art. 6 of the protocol, in place of the permits of arts. 161-162 for levels OV1 and OV2: the four abolished holidays as 'altrettanti giorni ovvero mezze giornate di permesso individuale retribuito', and 'ulteriori permessi per complessive 9 giornate all'anno' (2 from 1 July 1984, 2 from 1985, 2 from 1986, 3 from 1992). Days of 8 hours, the 40-hour week of art. 4 on five days: ex festività 32 hours, the other permits 72 hours, with no headcount threshold, no ramp for new hires and no absorption by a shorter week, which the protocol does not set. 'un dodicesimo dei permessi ... per ogni mese intero di servizio prestato'; 'non oltre il trenta giugno dell'anno successivo' and paid when they lapse, as for the other workers. Ferie and the termination keep the general rules, which the protocol does not derogate. A fraction of month of 15 days or more counts as a whole month (half_or_more): art. 208 (2026 text, PDF p. 222) counts the fractions of year 'a tutti gli effetti contrattuali, per dodicesimi, computandosi come mese intero le frazioni di mese superiori o uguali a 15 giorni', and the parties read the words 'mesi interi di servizio prestato' of the 13th and of the 14th through it (footnotes 18 and 19 to arts. 224 and 225: 'Vedi art. 208'). Art. 6 of the protocol (PDF p. 495) has no such footnote (its footnote gives the dates of the hours only) and leaves out one thing: 'non computandosi, a tal fine, i periodi in cui non è dovuta, a carico del datore di lavoro, retribuzione', so those days are not served and the 15 days are counted without them. The other reading, only a month served every day, would lose a twelfth to a hire on the 2nd; the one more favourable to the worker is taken (general criterion of 2026-12-06).",
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
@@ -6647,7 +6968,7 @@
                 "hours": "72"
               }
             ],
-            "month_credit": "whole_month",
+            "month_credit": "half_or_more",
             "provenance": {
               "status": "derived",
               "location": {
@@ -6662,7 +6983,7 @@
                 "section": "Protocollo aggiuntivo per operatori di vendita, Art. 6 - Permessi retribuiti",
                 "quote": "Con le stesse modalità saranno fruiti ulteriori permessi per complessive 9 giornate all’anno"
               },
-              "transformation": "Art. 6 of the protocol, in place of the permits of arts. 161-162 for levels OV1 and OV2: the four abolished holidays as 'altrettanti giorni ovvero mezze giornate di permesso individuale retribuito', and 'ulteriori permessi per complessive 9 giornate all'anno' (2 from 1 July 1984, 2 from 1985, 2 from 1986, 3 from 1992). Days of 8 hours, the 40-hour week of art. 4 on five days: ex festività 32 hours, the other permits 72 hours, with no headcount threshold, no ramp for new hires and no absorption by a shorter week, which the protocol does not set. 'un dodicesimo dei permessi ... per ogni mese intero di servizio prestato' (whole_month); 'non oltre il trenta giugno dell'anno successivo' and paid when they lapse, as for the other workers. Ferie and the termination keep the general rules, which the protocol does not derogate.",
+              "transformation": "Art. 6 of the protocol, in place of the permits of arts. 161-162 for levels OV1 and OV2: the four abolished holidays as 'altrettanti giorni ovvero mezze giornate di permesso individuale retribuito', and 'ulteriori permessi per complessive 9 giornate all'anno' (2 from 1 July 1984, 2 from 1985, 2 from 1986, 3 from 1992). Days of 8 hours, the 40-hour week of art. 4 on five days: ex festività 32 hours, the other permits 72 hours, with no headcount threshold, no ramp for new hires and no absorption by a shorter week, which the protocol does not set. 'un dodicesimo dei permessi ... per ogni mese intero di servizio prestato'; 'non oltre il trenta giugno dell'anno successivo' and paid when they lapse, as for the other workers. Ferie and the termination keep the general rules, which the protocol does not derogate. A fraction of month of 15 days or more counts as a whole month (half_or_more): art. 208 (2026 text, PDF p. 222) counts the fractions of year 'a tutti gli effetti contrattuali, per dodicesimi, computandosi come mese intero le frazioni di mese superiori o uguali a 15 giorni', and the parties read the words 'mesi interi di servizio prestato' of the 13th and of the 14th through it (footnotes 18 and 19 to arts. 224 and 225: 'Vedi art. 208'). Art. 6 of the protocol (PDF p. 495) has no such footnote (its footnote gives the dates of the hours only) and leaves out one thing: 'non computandosi, a tal fine, i periodi in cui non è dovuta, a carico del datore di lavoro, retribuzione', so those days are not served and the 15 days are counted without them. The other reading, only a month served every day, would lose a twelfth to a hire on the 2nd; the one more favourable to the worker is taken (general criterion of 2026-12-06).",
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
@@ -7179,6 +7500,7 @@
       ],
       "starts": "first_or_sixteenth",
       "tfr_base": false,
+      "apprentice_end_days": 30,
       "provenance": {
         "status": "verified",
         "location": {
@@ -7194,7 +7516,7 @@
           "section": "Artt. 247 (termini di preavviso in caso di licenziamento), 248 (indennità sostitutiva), 249 (trattamento di fine rapporto), 254 (dimissioni e preavviso)",
           "quote": "I termini di preavviso, a decorrere dal primo o dal sedicesimo giorno di ciascun mese, sono i seguenti [...] una indennità equivalente all'importo della retribuzione di fatto di cui all'art. 208 corrispondente al periodo di cui all'articolo precedente, comprensiva dei ratei di 13a e 14a mensilità [...] sono escluse dalla quota annua della retribuzione utile ai fini del calcolo del trattamento di fine rapporto [...] l'indennità sostitutiva del preavviso, di cui agli artt. 200, 248, 251 e 252"
         },
-        "transformation": "Art. 247 for dismissal and art. 254 for resignation, in calendar days, by 'fino a cinque anni di servizio compiuti' (up to 60 months), 'oltre i cinque anni e fino a dieci' (up to 120) and 'oltre i dieci anni'; level groups Quadri and I, II and III, IV and V, VI and VII. The indemnity of art. 248 is the pay of the calendar days of notice with the ratei of the 13th and 14th; art. 249 leaves it out of the TFR base. Operatori di vendita (Protocollo aggiuntivo art. 19, 2026 text PDF p. 504): 'a) fino a 5 anni di servizio compiuti: 30 giorni; b) oltre 5 anni e fino a 10 anni di servizio compiuti: 45 giorni; c) oltre 10 anni di servizio compiuti: 60 giorni', for dismissal and resignation, 'dalla fine o dalla metà di ciascun mese' (the start of art. 251, first_or_sixteenth): bands of levels OV1 and OV2.",
+        "transformation": "Art. 247 for dismissal and art. 254 for resignation, in calendar days, by 'fino a cinque anni di servizio compiuti' (up to 60 months), 'oltre i cinque anni e fino a dieci' (up to 120) and 'oltre i dieci anni'; level groups Quadri and I, II and III, IV and V, VI and VII. The indemnity of art. 248 is the pay of the calendar days of notice with the ratei of the 13th and 14th; art. 249 leaves it out of the TFR base. Operatori di vendita (Protocollo aggiuntivo art. 19, 2026 text PDF p. 504): 'a) fino a 5 anni di servizio compiuti: 30 giorni; b) oltre 5 anni e fino a 10 anni di servizio compiuti: 45 giorni; c) oltre 10 anni di servizio compiuti: 60 giorni', for dismissal and resignation, 'dalla fine o dalla metà di ciascun mese' (the start of art. 251, first_or_sixteenth): bands of levels OV1 and OV2. End of the training of an apprentice (art. 50, 2026 text PDF p. 72: 'Alla scadenza del contratto, qualora una delle parti intenda recedere dal rapporto, sarà tenuta, a comunicarlo con un preavviso scritto pari a 30 giorni decorrente dalla scadenza del periodo di formazione'): apprentice_end_days 30, whatever the service.",
         "note": "Art. 209 refers the monthly pay to all the days of the calendar month and art. 210 sets the daily quota at 1/26 'in tutti i casi': which of the two measures the calendar days of the notice is not stated; a calendar day of notice is paid at a thirtieth of the monthly pay (maintainer decision of 2026-11-15). Art. 254 lets the employer withhold the indemnity of a resignation without notice 'dalle competenze nette'.",
         "extraction": {
           "method": "ai",
@@ -7221,34 +7543,35 @@
         "12-08",
         "12-25",
         "12-26",
-        "11-04"
+        "11-04",
+        "10-04",
+        "patron"
       ],
       "divisor": "26",
       "provenance": {
         "status": "derived",
         "location": {
           "source_document": {
-            "document_id": "uiltucs-tu2019",
-            "title": "CCNL per i dipendenti da aziende del Terziario della Distribuzione e dei Servizi, Testo Unico 30 luglio 2019",
+            "document_id": "confcommercio-ccnl-terziario-2026",
+            "title": "CCNL terziario, distribuzione e servizi, testo 2026 (Confcommercio)",
             "kind": "associazione",
-            "url": "https://uiltucs.it/wp-content/uploads/2022/02/testo-unico-CCNL-TDS-Confcommercio-2019.pdf",
-            "pages": [],
-            "published_on": "2019-07-30",
-            "jurisdiction": "it",
-            "sha256": "76420e3a21e002e2cb37b71db515356ee260a239c7cf38e7df94f68b8f730016"
+            "url": "https://www.confcommercio.it/documents/20126/64376/CCNL_dipendenti-terziario-distribuzione-servizi_2026.pdf/f0e7f8ce-b355-e3bf-fe51-6200636391a8?version=1.0&t=1",
+            "sha256": "5701a97dd70639aa718f949c7899aff33d313cb04e18b073649399a46dc6eb51"
           },
-          "page": "154, 197",
-          "section": "Art. 154 - Festività; Art. 210 - Quota giornaliera",
-          "quote": "In caso di coincidenza di una delle festività sopra elencate con una domenica, in aggiunta alla retribuzione mensile sarà corrisposto ai lavoratori un ulteriore importo pari alla quota giornaliera della retribuzione di fatto di cui all'art. 208. Per la festività civile del 4 novembre la cui celebrazione è stata spostata alla prima domenica del mese, ai sensi dell'art. 1, secondo comma, della Legge 5 marzo 1977, n. 54, il lavoratore beneficerà del trattamento previsto per le festività che coincidono con la domenica. [Art. 210] La quota giornaliera della retribuzione, sia normale che di fatto, si ottiene, in tutti i casi, dividendo l'importo mensile per il divisore convenzionale 26"
+          "page": "185-186",
+          "section": "Art. 157 - Festività; art. 214 - Quota giornaliera",
+          "quote": "4) 4 ottobre - Festa di San Francesco d’Assisi, patrono d’Italia [...] 9) la solennità del Patrono del luogo ove si svolge il lavoro. [...] In caso di coincidenza di una delle festività sopra elencate con una domenica, in aggiunta alla retribuzione mensile sarà corrisposto ai lavoratori un ulteriore importo pari alla quota giornaliera della retribuzione di fatto di cui all’art. 212."
         },
-        "transformation": "The national and weekday holidays of art. 154 (but the Patrono) on a Sunday, and 4 November on the first Sunday of November: the retribuzione di fatto of art. 208 (every continuing element of the chain) over 26 (art. 210).",
-        "note": "4 October, a holiday from 2026 (L. 151/2025), is not in the art. 154 list: its Sunday stays open. The Patrono is not in the national calendar and is not paid.",
+        "transformation": "Every holiday of the art. 157 list on a Sunday, and 4 November on the first Sunday of November ('il lavoratore beneficerà del trattamento previsto per le festività che coincidono con la domenica'): the retribuzione di fatto of art. 212 (every continuing element of the chain) over 26. 4 October is a national holiday from 2026 (L. 151/2025). The patron saint day is the one the employer states (EmployerProfile.patron_saint_day). The clause pays the quota for each listed holiday, so a patron on 4 October (Bologna) that is a Sunday is two holidays of the list and two quotas; one quota for the one day is the other reading (general criterion of 2026-12-06).",
         "extraction": {
           "method": "ai",
-          "model": "claude-opus-5-5",
-          "extraction_timestamp": "2026-11-03T14:00:00Z",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-23T04:22:17Z",
           "effective_from": "2019-07-30",
-          "verification_status": "unverified"
+          "verification_status": "verified",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-23T04:22:17Z",
+          "review_id": "2026-12-23-ai-commercio-whole-text"
         }
       }
     },
@@ -7371,6 +7694,66 @@
             "review_id": "2026-11-08-gpt-commercio-confcommercio-insured-absence"
           },
           "transformation": "integration_days 150: the compulsory leave of art. 16 D.Lgs. 151/2001 (five months) the clause refers to; for the operatori di vendita the 100% is of the pay with half of the diaria fissa (protocol art. 11), which the INPS indemnity does not hold"
+        },
+        "holiday": {
+          "rate": "1",
+          "includes_patron_saint": true,
+          "includes_sundays": true,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "confcommercio-ccnl-terziario-2026",
+                "title": "CCNL terziario, distribuzione e servizi, testo 2026 (Confcommercio)",
+                "kind": "associazione",
+                "url": "https://www.confcommercio.it/documents/20126/64376/CCNL_dipendenti-terziario-distribuzione-servizi_2026.pdf/f0e7f8ce-b355-e3bf-fe51-6200636391a8?version=1.0&t=1",
+                "sha256": "5701a97dd70639aa718f949c7899aff33d313cb04e18b073649399a46dc6eb51"
+              },
+              "page": "221",
+              "section": "Art. 204 - Congedo di maternità e di paternità",
+              "quote": "Ai sensi della Legge 31 marzo 1954, n. 90, per le festività cadenti nel periodo di assenza obbligatoria e facoltativa, la lavoratrice ha diritto a un’indennità integrativa di quella a carico dell’INPS, da corrispondersi a carico del datore di lavoro in modo da raggiungere complessivamente il 100% (cento per cento) della quota giornaliera della retribuzione di fatto di cui all’art. 212."
+            },
+            "transformation": "A holiday of the compulsory leave reaches the whole daily quota of the gross retribuzione di fatto, INPS indemnity and ordinary integration of the day included: the measure is the gross quota ('100% della quota giornaliera della retribuzione di fatto'), where the ordinary integration of the same article reaches the net pay. The clause names the festività of the leave without leaving out the Sundays, so a holiday on a Sunday is topped up to one daily quota (monthly pay / 26); the further quota of art. 157 for a listed holiday on a Sunday is paid apart (general criterion of 2026-12-06, the more favourable reading). The stated patron saint day and 4 October, a holiday from 2026 (L. 151/2025) and in the list of art. 157, are covered.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-23T04:22:17Z",
+              "verification_status": "verified",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T04:22:17Z",
+              "review_id": "2026-12-23-ai-commercio-whole-text"
+            }
+          }
+        },
+        "parental_holiday": {
+          "rate": "1",
+          "includes_patron_saint": true,
+          "includes_sundays": true,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "confcommercio-ccnl-terziario-2026",
+                "title": "CCNL terziario, distribuzione e servizi, testo 2026 (Confcommercio)",
+                "kind": "associazione",
+                "url": "https://www.confcommercio.it/documents/20126/64376/CCNL_dipendenti-terziario-distribuzione-servizi_2026.pdf/f0e7f8ce-b355-e3bf-fe51-6200636391a8?version=1.0&t=1",
+                "sha256": "5701a97dd70639aa718f949c7899aff33d313cb04e18b073649399a46dc6eb51"
+              },
+              "page": "221",
+              "section": "Art. 204 - Congedo di maternità e di paternità",
+              "quote": "Ai sensi della Legge 31 marzo 1954, n. 90, per le festività cadenti nel periodo di assenza obbligatoria e facoltativa, la lavoratrice ha diritto a un’indennità integrativa di quella a carico dell’INPS, da corrispondersi a carico del datore di lavoro in modo da raggiungere complessivamente il 100% (cento per cento) della quota giornaliera della retribuzione di fatto di cui all’art. 212."
+            },
+            "transformation": "A holiday of the optional leave INPS indemnifies reaches the whole daily quota, the INPS indemnity of the day included. The clause names the festività of the leave without leaving out the Sundays, so a holiday on a Sunday is topped up to one daily quota (monthly pay / 26); the further quota of art. 157 for a listed holiday on a Sunday is paid apart (general criterion of 2026-12-06, the more favourable reading). The stated patron saint day and 4 October, a holiday from 2026 (L. 151/2025) and in the list of art. 157, are covered.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-23T04:22:17Z",
+              "verification_status": "verified",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T04:22:17Z",
+              "review_id": "2026-12-23-ai-commercio-whole-text"
+            }
+          }
         }
       },
       "gender_violence": {
@@ -10859,6 +11242,43 @@
           "OPEN, work_rules.hire_cohorts[0], betting agencies: art. 9 (PDF p. 515) says 'fino ad un massimo di mesi 10' and not whether they are of each illness or of all together, nor whether the days back at work before a relapse use them. The file takes each illness and the sick days alone, the reading more favourable to the worker. Every other field agrees with the text.",
           "OPEN, work_rules.hire_cohorts[1] and [2], Trieste and Gorizia: Allegato 4 (PDF p. 289) says '100% della retribuzione' and not whether the pay is gross or net, nor how the days of the extended period add up; the file takes the gross pay. Two readings of 22 December, not asked to name the open points, had found the same values right. Every other field agrees with the text.",
           "No earlier entry is named as rechecked."
+        ]
+      },
+      {
+        "id": "2026-12-23-ai-commercio-whole-text",
+        "date": "2026-12-23",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "The clauses a reading of the whole signed 2026 text found missing or misread in the data: arts. 50, 54, 81, 97, 133, 157, 161, 165, 204, 208, 225 c. 4, art. 6 of the protocol of the operatori di vendita and annex 3 on the apprenticeship.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.sunday_holidays",
+          "work_rules.leave_rules",
+          "work_rules.leave_rules_by_level",
+          "work_rules.notice",
+          "work_rules.insured_absence.maternity",
+          "work_rules.time_supplements",
+          "parameters.employer_funds",
+          "parameters.fourteenth_prior_extra_offset",
+          "apprenticeship"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.confcommercio.it/documents/20126/64376/CCNL_dipendenti-terziario-distribuzione-servizi_2026.pdf/f0e7f8ce-b355-e3bf-fe51-6200636391a8?version=1.0&t=1",
+            "sha256": "5701a97dd70639aa718f949c7899aff33d313cb04e18b073649399a46dc6eb51"
+          }
+        ],
+        "findings": [
+          "Corrected: 4 October and the patron saint day are in the list of art. 157 (PDF p. 185) and their Sunday was not paid, with a note that said 4 October was not in the list; 4 October 2026 was a Sunday.",
+          "Corrected: art. 208 (PDF p. 222) counts a fraction of month of 15 days or more as a month 'a tutti gli effetti contrattuali'. The ferie of such a month were left out and the permits asked for a month served every day, so two unpaid days lost the month.",
+          "Corrected: art. 54 (PDF p. 75) pays the apprentice to level VI at VII 'per la prima metà' only; the file paid VII for the whole training.",
+          "Corrected: a suspension of more than 30 consecutive days moves the end of the training, and the notice at that end is of 30 days (art. 50, PDF p. 72).",
+          "Corrected: the holidays of the maternity and parental leave reach the whole daily quota (art. 204, PDF p. 221).",
+          "Added: Fon.Te 1.05% on a contratto di sostegno all'occupazione (art. 81, PDF p. 92); the 14th less an extra month already received (art. 225 c. 4, PDF p. 233); the elastic clauses of the part time and their allowance (art. 97, PDF pp. 98-99); the 24 hours of permits the week of a motorway fuel station absorbs (art. 133, PDF pp. 170-171); the apprentices of the operatori di vendita (annex 3, PDF pp. 445-446), under the sickness rules of their protocol.",
+          "OPEN: a patron on a Sunday that is another holiday of the list is paid as a second holiday, the reading more favourable to the worker; the text does not name the case.",
+          "OPEN: the text does not say whether the halfway step of the apprenticeship moves with its end; the file moves the end alone.",
+          "OPEN, not in the file: the permits of a flexible week under arts. 141 and 142 depend on the programme the second-level agreement set."
         ]
       }
     ],
