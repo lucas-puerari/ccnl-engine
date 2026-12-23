@@ -8,7 +8,8 @@ so they compute the competence year and read the run the inputs name, and
 so does any packet whose ``opening`` is ``zero_balances_at_january``: the
 tax year opens with imported balances that carry nothing from the year
 before (no INPS base of other employers, no recovery, no surtax
-installment), and each run opens with the closing state of the one before.
+installment, and no leave when ``leave_carried`` is ``none``, else the
+leave left is not known), and each run opens with the closing state of the one before.
 
 The pilot packets are ``engine_provisional``: their values are what the
 engine computes today, waiting for a payroll provider to compute the same
@@ -77,6 +78,7 @@ def compute_result(inputs: dict[str, Any]) -> PeriodResult:
                 inps_bases=(InpsBaseYtd(request.run.year, Decimal(0), Decimal(0)),),
                 recoveries=(),
                 surtax_obligations=(),
+                leave_balances=() if inputs.get("leave_carried") == "none" else None,
             )
         )
         if computed
