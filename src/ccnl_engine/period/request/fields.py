@@ -66,6 +66,7 @@ def period_field_specs(request: PeriodCalculationRequest) -> tuple[FieldSpec, ..
         ("commission_fixed_part", request.commission_fixed_part, Decimal, True),
         ("agreed_diaria_average", request.agreed_diaria_average, Decimal, True),
         ("agreed_diaria_days", request.agreed_diaria_days, Decimal, True),
+        ("service_percentage_pay", request.service_percentage_pay, Decimal, True),
         ("full_time_weekly_hours", request.full_time_weekly_hours, WeeklyHours, True),
         ("work_pattern", request.work_pattern, WorkPattern, True),
         ("weekly_rest_day", request.weekly_rest_day, Weekday, False),

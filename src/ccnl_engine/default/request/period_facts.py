@@ -65,6 +65,15 @@ PERIOD_FACT_DEFAULTS: dict[str, FieldDefault] = {
         "none of them, with a provisional agreed_diaria_days notice that does "
         "not block; a level without an agreed diaria rejects days",
     ),
+    "PeriodFacts.service_percentage_pay": requires_fact(
+        "base_salary",
+        "facts.service_percentage_pay",
+        _PERIOD_REPORTED,
+        "unknown percentage of service: the pay of the month of a worker paid "
+        "by it (Pubblici esercizi, role percentualista) is left out, with a "
+        "missing_fact service_percentage_pay blocker; zero is a month without "
+        "percentage; for any other worker a stated amount is rejected",
+    ),
     "PeriodFacts.hourly_pay_elements": requires_fact(
         "leave",
         "facts.hourly_pay_elements",
