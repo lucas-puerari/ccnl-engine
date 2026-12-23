@@ -288,6 +288,10 @@
       {
         "kind": "info",
         "text": "UNPAID ABSENCE (Art. 19 c. 6): AbsenceEvent with working_days deducts 1/26 of the cash pay a day, and the value of board and lodging in kind leaves the TFR base for those days."
+      },
+      {
+        "kind": "info",
+        "text": "TAXES OF THE TFR: the household is not a withholding agent (D.P.R. 600/1973 art. 23), so the settlement is paid without the separate tax and without the 17% on the revaluations, which the worker settles with the tax return (D.Lgs. 47/2000 art. 11 c. 4). The tfr_revaluation decision gives the 17% on the revaluation of the year as worker_substitute_tax, for information; the 17% on the revaluations of the earlier years and the separate tax are not computed."
       }
     ]
   },
@@ -1083,7 +1087,7 @@
     "effective_until": null,
     "source": "https://lavorodomestico.assindatcolf.it/wp-content/uploads/2026/04/CCNL.pdf",
     "verification_status": "unverified",
-    "source_hash": "d9ac0183372cc63c1c1fe6430c790f0de9fcab43afdf93087c22972e5c121ed9",
+    "source_hash": "b94c9ec087f2fbd600a51143f8c437db17b2bb417b4d91bcb284c7052d944def",
     "published_at": "2026-10-08",
     "source_type": "commercial_secondary"
   },
@@ -2540,6 +2544,28 @@
           "work_rules.absence_rules",
           "work_rules.notice",
           "work_rules.travel_allowance",
+          "coverage.notes"
+        ]
+      },
+      {
+        "id": "2026-12-23-ai-domestic-tfr-tax",
+        "date": "2026-12-23",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "The taxes of the TFR a household pays: art. 41 c. 1 of the signed CCNL of 28 October 2025 (PDF p. 47), art. 11 D.Lgs. 47/2000 and art. 23 D.P.R. 600/1973 on Normattiva, text in force on 2026-06-01.",
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://lavorodomestico.assindatcolf.it/wp-content/uploads/2026/04/CCNL.pdf",
+            "sha256": "122ca6a72196a835976abac7fb988dc1502973941d52891a546512347fdc9dcf"
+          }
+        ],
+        "findings": [
+          "The TFR settlement asked for the facts of a separate taxation the household does not withhold, and blocked.",
+          "It took 17% off the revaluation of the year: art. 11 c. 4 D.Lgs. 47/2000 has the worker pay it with the tax return."
+        ],
+        "independence": "same_process",
+        "checked": [
           "coverage.notes"
         ]
       }

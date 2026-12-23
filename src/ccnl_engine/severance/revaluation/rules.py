@@ -5,7 +5,9 @@ of the yearly increase of the ISTAT FOI index; c. 5, at a termination
 within the year, by the fixed 1.5% for the months of service of the year
 (a fraction of 15 days or more counts as a whole month) plus 75% of the
 increase of the index of the last month counted over December of the year
-before.  D.Lgs. 47/2000 art. 11 cc. 3-4 taxes the revaluation at 17%.
+before.  D.Lgs. 47/2000 art. 11 cc. 3-4 taxes the revaluation at 17%,
+charged to the fund by a withholding agent; the worker of another employer
+pays it with the tax return, and the fund keeps the whole revaluation.
 """
 
 from __future__ import annotations
@@ -138,6 +140,8 @@ def revalue(
     rules: TfrRevaluationRules | None,
     year: int,
     ended: date | None = None,
+    *,
+    taxed: bool = True,
 ) -> TfrRevaluation:
     """Return the revaluation of a positive fund for *year*.
 
@@ -147,6 +151,9 @@ def revalue(
         rules: The revaluation rules of the bundle.
         year: Year of the run.
         ended: Last day of the employment, on a termination.
+        taxed: Whether the employer charges the substitute tax to the fund;
+            otherwise the inputs give it as ``worker_substitute_tax``, for
+            the tax return of the worker.
 
     Returns:
         The final revaluation, or a not-computed one when a termination has
@@ -164,12 +171,15 @@ def revalue(
     if rate < 0:
         return not_computed(moment, "negative_rate", inputs, missing=False)
     amount = money(fund * rate)
-    tax = money(amount * rules.substitute_tax.rate)
+    due = money(amount * rules.substitute_tax.rate)
+    tax = due if taxed else _ZERO
     inputs |= {
         "substitute_tax_rate": rules.substitute_tax.rate,
         "substitute_tax": tax,
         "net_revaluation": amount - tax,
     }
+    if not taxed:
+        inputs["worker_substitute_tax"] = due
     return TfrRevaluation(
         moment,
         "revalued",
