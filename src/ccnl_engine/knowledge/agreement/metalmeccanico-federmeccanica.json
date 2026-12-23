@@ -3452,7 +3452,7 @@
     "effective_until": null,
     "source": "https://www.uilmnazionale.it/wp-content/uploads/2025/11/20251122-CCNL-Federmeccanica-Assistal-Fim-Fiom-Uilm_Ipotesi-di-accordo-siglata.pdf",
     "verification_status": "unverified",
-    "source_hash": "22b6d4a5a8c6f76e2da1f50b4bc69359f82f4fc0ce53286c2cba3dc892ad5cfc",
+    "source_hash": "ea2f66913dc556fb1d1f97c3ab96a0ecde52cd501388da5440c193913754755a",
     "published_at": "2026-09-08",
     "source_type": "contracting_party"
   },
@@ -6949,7 +6949,7 @@
           },
           "page": "123-124",
           "section": "Sez. IV Tit. III art. 9 - Festività",
-          "quote": "6) S. Francesco (4 ottobre); [...] c) il giorno del S. Patrono del luogo ove è ubicata la sede di lavoro o un’altra festività da concordarsi all’inizio di ogni anno tra le Organizzazioni locali competenti in sostituzione di quella del S. Patrono [...] Qualora, invece, una delle festività cada di domenica, ai lavoratori è dovuto, in aggiunta alla normale retribuzione mensile, l'importo di una quota giornaliera della retribuzione di fatto, pari a 1/26 della retribuzione mensile fissa."
+          "quote": "6) S. Francesco (4 ottobre); [...] c) il giorno del S. Patrono del luogo ove è ubicata la sede di lavoro o un’altra festività da concordarsi all’inizio di ogni anno tra le Organizzazioni locali competenti in sostituzione di quella del S. Patrono [...] Qualora, invece, una delle festività cada di domenica, ai lavoratori è dovuto, in aggiunta alla normale retribuzione mensile, l'importo di una quota giornaliera della retribuzione di fatto, pari a 1/26 della retribuzione mensile fissa. [...] Per quanto riguarda la festività (4 novembre) la cui celebrazione ha luogo nella prima domenica di novembre, il lavoratore beneficerà del trattamento previsto per le festività che coincidono con la domenica."
         },
         "transformation": "The festività of letters a), b) and c) of art. 9 on a Sunday, and 4 November on the first Sunday of November: the monthly pay of the chain over 26. The patron saint day of the place of work, or the day agreed in its place, 29 June in Rome, is EmployerProfile.patron_saint_day: on a Sunday it pays the same quota.",
         "note": "Read on the page images. 4 October is in the list of letter b) and is a holiday from 1 January 2026 (L. 151/2025): in 2026 it falls on a Sunday. The text of 2021 had the other days with the same quota.",
