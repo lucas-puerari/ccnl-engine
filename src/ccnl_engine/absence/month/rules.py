@@ -1,0 +1,170 @@
+"""How much of the pay of a month its unpaid absences may deduct.
+
+A daily quota divides the month by a fixed number of days (22, 25, 26, 30)
+or hours, and the calendar rarely agrees with it.  Three rules close the gap:
+
+- the absences without pay (``AbsenceEvent.no_pay_due``) that together cover
+  every payable day of the employed month deduct the whole pay of the month,
+  whatever the divisor: no divisor is needed when nothing is due;
+- in a month almost empty the days left are paid one quota each
+  (:func:`deduction_limit`).  At 1/22, 22 days of absence out of 23 would
+  otherwise deduct everything, the day worked included;
+- the deduction is never above the pay.
+
+The second rule is the reading of the engine, modelled on the clause of one
+CCNL (Attività minerarie operai art. 9 c. 5: "si procede alla
+corresponsione delle quote giornaliere corrispondenti alle presenze, quando
+queste non raggiungono metà mese").  The other CCNLs do not state it, and
+Commercio art. 239 deducts "tante quote giornaliere [...] quante sono le
+giornate di assenza" for the unjustified ones.  An absence of up to half of
+the month is not touched: each day deducts its quota.
+
+Beside a sickness or another suspension with its own pay in the same run
+none of the three applies: each absence deducts its quota, and a total above
+the pay is rejected.
+
+Limits:
+
+- in a month with fewer payable days than the divisor the days left are paid
+  more than their quota (February 2026 has 24 Mondays to Saturdays: 23 days
+  of absence leave 3/26 for the one day worked, 24 leave nothing);
+- with two payable days or more over the divisor (a week of six days at 1/22
+  in a month of 24 days or more), between half and about two thirds of the
+  month the days worked are paid a little less than one quota each, never
+  less than the quotas alone would leave: 14 days of absence of 27 leave nine
+  quotas for 13 days worked;
+- a CCNL that deducts each hour not worked (Chimica art. 20) keeps the hours,
+  the pay alone being the limit: no day is counted there.
+"""
+
+from __future__ import annotations
+
+from datetime import timedelta
+from decimal import Decimal
+from typing import TYPE_CHECKING
+
+from ccnl_engine.absence.models import DailyDivisorMethod
+from ccnl_engine.compensation.proration.rules import payable_days
+from ccnl_engine.pay_item.rounding.policies import money
+
+if TYPE_CHECKING:
+    from collections.abc import Iterable
+    from datetime import date
+
+    from ccnl_engine.absence.inputs import AbsenceEvent
+
+__all__ = [
+    "deduction_limit",
+    "month_method",
+    "payable",
+    "shares",
+    "span_days",
+    "week_of_five",
+]
+
+_SIX_DAYS = 6
+_FRIDAY = 4
+_WEEK = 5
+
+
+def span_days(first: date, last: date) -> tuple[date, ...]:
+    """List the calendar days of a span.
+
+    Returns:
+        The days from ``first`` to ``last``, both included.
+    """
+    return tuple(first + timedelta(days=n) for n in range((last - first).days + 1))
+
+
+def payable(
+    days: Iterable[date], method: DailyDivisorMethod, week_days: int | None
+) -> int:
+    """Return how many of ``days`` the divisor of ``method`` counts.
+
+    Args:
+        days: Calendar days.
+        method: Daily divisor method of the CCNL.
+        week_days: Days of the full-time week, when stated.
+
+    Returns:
+        The days :func:`payable_days` counts; Mondays to Saturdays too for a
+        stated week of six days under a divisor of 22.
+    """
+    if week_days == _SIX_DAYS and method is DailyDivisorMethod.BY_22:
+        method = DailyDivisorMethod.BY_26
+    return sum(payable_days(method, day, day) for day in days)
+
+
+def month_method(
+    method: DailyDivisorMethod | None, week_days: int | None
+) -> DailyDivisorMethod:
+    """Return the method whose days a month without pay must cover.
+
+    Args:
+        method: Verified daily divisor method of the CCNL, ``None`` without.
+        week_days: Days of the full-time week, when stated.
+
+    Returns:
+        ``method``; the Mondays to Saturdays of ``by_26`` for a CCNL without
+        a verified one and for a stated week of six days, except for the
+        calendar days of ``by_30``.
+    """
+    if method is DailyDivisorMethod.BY_30:
+        return method
+    if method is None or week_days == _SIX_DAYS:
+        return DailyDivisorMethod.BY_26
+    return method
+
+
+def deduction_limit(pay: Decimal, quota: Decimal, left: int, month: int) -> Decimal:
+    """Return the most the absences of a month deduct.
+
+    Args:
+        pay: Pay of the month the absences reduce.
+        quota: Pay of one payable day.
+        left: Payable days no absence covers.
+        month: Payable days of the employed span of the month.
+
+    Returns:
+        ``pay`` less one quota per day left, never less than the quotas of
+        half of the month nor more than ``pay``: an absence up to half
+        deducts all its quotas, and the deduction never falls as it grows.
+    """
+    return min(pay, max(pay - left * quota, month // 2 * quota))
+
+
+def shares(total: Decimal, weights: tuple[Decimal, ...]) -> tuple[Decimal, ...]:
+    """Split ``total`` by ``weights``, to the cent.
+
+    Returns:
+        One amount per weight; the heaviest takes the cents left, so the
+        amounts add up to ``total``.
+    """
+    weight = sum(weights, Decimal(0))
+    parts = [money(total * w / weight) for w in weights]
+    parts[weights.index(max(weights))] += total - sum(parts, Decimal(0))
+    return tuple(parts)
+
+
+def week_of_five(event: AbsenceEvent, last: date) -> int | None:
+    """Return the days of ``event`` in weeks of six, when it counts five.
+
+    Args:
+        event: An unpaid absence.
+        last: Last employed day of the month: a Saturday after it is of
+            another run, or of none.
+
+    Returns:
+        The Mondays to Saturdays of an absence that covers a whole Monday to
+        Friday and states only its Mondays to Fridays, the Saturday after a
+        last Friday included; ``None`` for any other absence.
+    """
+    days = event.days
+    weekdays = [day for day in days if day.weekday() <= _FRIDAY]
+    whole = any(day.weekday() == 0 and (days[-1] - day).days >= _FRIDAY for day in days)
+    if not whole or event.working_days != len(weekdays):
+        return None
+    saturdays = sum(1 for day in days if day.weekday() == _WEEK)
+    after = days[-1].weekday() == _FRIDAY and days[-1] < last
+    six = len(weekdays) + saturdays + after
+    return six if six > len(weekdays) else None

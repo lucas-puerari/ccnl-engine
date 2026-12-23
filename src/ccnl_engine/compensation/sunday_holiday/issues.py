@@ -28,12 +28,18 @@ from ccnl_engine.compensation.sunday_holiday.coincidence import (
     patron_day,
     unworked_weekdays,
 )
-from ccnl_engine.compensation.sunday_holiday.rules import clause_of, employed, rest_day
+from ccnl_engine.compensation.sunday_holiday.rules import (
+    clause_of,
+    employed,
+    rest_day,
+    sundays,
+)
 from ccnl_engine.compensation.sunday_holiday.services import (
     CAPABILITY,
     no_quota,
     sunday_holiday,
 )
+from ccnl_engine.compensation.sunday_holiday.suspension.rules import suspension_issue
 from ccnl_engine.decision.models import (
     CalculationIssue,
     CalculationStatus,
@@ -216,12 +222,20 @@ def sunday_holiday_issues(ctx: RunContext) -> tuple[CalculationIssue | None, ...
     """Return the missing facts of the holiday quota of the run.
 
     Returns:
-        The patron option and day, the section and the weekdays worked, each
-        ``None`` where absent.
+        The patron option and day, the section, the weekdays worked and the
+        reason of an absence, each ``None`` where absent.
     """
+    suspension = (
+        None
+        if no_quota(ctx)
+        else suspension_issue(
+            clause_of(ctx), sundays(ctx), ctx.request.events, CAPABILITY
+        )
+    )
     return (
         patron_option_issue(ctx),
         _patron_day_issue(ctx),
         _section_issue(ctx),
         _weekdays_issue(ctx),
+        suspension,
     )

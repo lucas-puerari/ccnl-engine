@@ -30,8 +30,9 @@ def in_second_half(
 ) -> bool | None:
     """Return whether the apprentice has served half the apprenticeship.
 
-    The length is where the last period of the under-classification track
-    starts: the destination level (Commercio art. 54).
+    The length is the ``training_months`` of the under-classification track
+    (Commercio art. 53), else where its last period starts: the destination
+    level.
 
     Returns:
         ``True`` from half the length on, ``False`` before it; ``None`` for
@@ -40,7 +41,7 @@ def in_second_half(
     track = select_track(ccnl, ccnl.level_by_code(level_code), contract, category)
     if not isinstance(track, ApprenticeshipUnderClassification):
         return None
-    length = max(p.months_from for p in track.periods)
+    length = track.training_months or max(p.months_from for p in track.periods)
     return contract.months_elapsed * 2 >= length
 
 

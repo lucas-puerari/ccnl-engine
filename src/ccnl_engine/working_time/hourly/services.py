@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+from calendar import monthrange
+from datetime import date
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
@@ -23,6 +25,20 @@ def _hours(fact: WeeklyHours | None) -> Decimal | None:
     return None if fact is None else Decimal(fact.value)
 
 
+def _employed(ctx: RunContext) -> tuple[date, date]:
+    """Return the employed days of the month of the run.
+
+    Returns:
+        The first and the last; the whole month without employment dates.
+    """
+    month, period = ctx.request.period_id, ctx.request.employment_period
+    first = date(month.year, month.month, 1)
+    last = first.replace(day=monthrange(month.year, month.month)[1])
+    if period is None:
+        return first, last
+    return max(first, period.started_on), min(last, period.ended_on or last)
+
+
 def hourly_terms(ctx: RunContext) -> HourlyTerms:
     """Return what the hourly base of the run's worker is derived from.
 
@@ -30,8 +46,8 @@ def hourly_terms(ctx: RunContext) -> HourlyTerms:
         The CCNL with its ruleset identity, the full-time chain and the
         chain of the run, the level, the roles, the full-time week, whether
         the employment is part time or an apprenticeship, the province of
-        work, the premiums by category when it is not known, and whether the
-        worker is under the TFS.
+        work, the premiums by category when it is not known, the employed
+        days of the month, and whether the worker is under the TFS.
     """
     ccnl, request = ctx.contract.ccnl, ctx.request
     weekly = _hours(request.weekly_hours)
@@ -55,6 +71,8 @@ def hourly_terms(ctx: RunContext) -> HourlyTerms:
         ),
         by_category=_by_category(ctx),
         tfs=request.public_end_of_service is PublicEndOfService.TFS,
+        full_time_week_days=request.full_time_week_days,
+        employed=_employed(ctx),
     )
 
 

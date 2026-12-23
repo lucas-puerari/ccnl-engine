@@ -91,4 +91,12 @@ SICKNESS_DEFAULTS: Mapping[str, FieldDefault] = {
         "unknown exemption: a short absence the CCNL could pay less has a "
         "missing_fact short_absence_exempt blocker and is paid unreduced",
     ),
+    "SicknessEpisode.has_dependants": requires_fact(
+        "sickness",
+        "event.has_dependants",
+        FactEnforcement.REPORTED,
+        "unknown dependants: the days of a hospital stay have the whole INPS "
+        "indemnity, with a sickness_dependants_unknown notice; False pays two "
+        "fifths of it until the day before the discharge",
+    ),
 }

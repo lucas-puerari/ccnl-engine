@@ -122,11 +122,13 @@ def with_sickness_variant(
     the injury rules of the level in ``injury_rules_by_level`` those of
     ``insured_absence``.
 
-    An apprentice takes ``apprentice_sickness_rules``, else the rules of
-    the worker's level in ``sickness_rules_by_level``, else those of the
-    category in ``sickness_rules_by_category`` (a permanent contract only,
-    when the rules say so); a worker of no such kind keeps
-    ``sickness_rules``.
+    A level of ``sickness_rules_by_level`` has its rules, its apprentices
+    included (Commercio, annex 3 on the apprenticeship of the operatori di
+    vendita, point 2: "lo stesso trattamento normativo previsto [...] dal
+    Protocollo aggiuntivo"); any other apprentice takes
+    ``apprentice_sickness_rules``, else the rules of the category in
+    ``sickness_rules_by_category`` (a permanent contract only, when the
+    rules say so); a worker of no such kind keeps ``sickness_rules``.
 
     Returns:
         ``ccnl`` unchanged, or a copy whose ``sickness_rules`` are the rules
@@ -138,11 +140,9 @@ def with_sickness_variant(
     work = ccnl.work_rules
     if work is None:
         return ccnl
-    rules = None
-    if isinstance(contract_type, Apprentice):
+    rules = None if level_code is None else work.sickness_rules_by_level.get(level_code)
+    if rules is None and isinstance(contract_type, Apprentice):
         rules = work.apprentice_sickness_rules
-    if rules is None and level_code is not None:
-        rules = work.sickness_rules_by_level.get(level_code)
     if rules is None and category is not None:
         rules = work.sickness_rules_by_category.get(category)
         if rules is not None and rules.permanent_only:

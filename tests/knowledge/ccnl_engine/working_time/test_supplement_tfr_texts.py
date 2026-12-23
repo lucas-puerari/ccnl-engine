@@ -7,7 +7,8 @@ Commercio, art. 253 (p. 245): out 'i compensi per lavoro straordinario e per
 lavoro festivo'; night and Sunday work are not named.  Level 4 1,781.68, over
 168: 10.605238.  Month 131.98; nights 15%: 12.73 x 10, 1,908.98 / 13.5 =
 141.41; a Sunday 30%: 25.45, 1,807.13 / 13.5 = 133.86.  The 35% of the
-supplementary hours holds the TFR (art. 96).
+supplementary hours holds the TFR (art. 96); the elastic clauses count in no
+other institute (art. 97).
 
 FIPE, art. 217 (PDF p. 148): the TFR of L. 297/1982, so what is not occasional.
 Level 4 1,692.69, over 172: 9.841221.  Month 125.38; nights 25%: 19.68 x 10,
@@ -145,6 +146,18 @@ def _notices(result: PeriodResult) -> list[str]:
             _overtime(OvertimeKind.SUPPLEMENTARY),
             "131.98",
             id="commercio-supplementary",
+        ),
+        pytest.param(
+            _COMMERCIO,
+            _overtime(OvertimeKind.ELASTIC_INCREASE),
+            "131.98",
+            id="commercio-elastic-increase",
+        ),
+        pytest.param(
+            _COMMERCIO,
+            _overtime(OvertimeKind.ELASTIC_PLACEMENT),
+            "131.98",
+            id="commercio-elastic-placement",
         ),
         pytest.param(_FIPE, (), "125.38", id="fipe-month"),
         pytest.param(_FIPE, _nights(), "139.96", id="fipe-nights"),

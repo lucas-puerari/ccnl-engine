@@ -79,7 +79,7 @@
     },
     {
       "output": "tax",
-      "value": "58.90",
+      "value": "63.55",
       "perimeter": "IRPEF and surtaxes withheld in the run net of refunds, before tax credits",
       "tolerance": "0.01",
       "rounding": "half_up_cents",
@@ -87,7 +87,7 @@
     },
     {
       "output": "net",
-      "value": "1601.78",
+      "value": "1597.13",
       "perimeter": "Net pay of the run, before advances and deductions unrelated to payroll",
       "tolerance": "0.01",
       "rounding": "half_up_cents",
@@ -112,10 +112,10 @@
   ],
   "review": {
     "reviewer": "claude-opus-5-5",
-    "date": "2026-12-11",
+    "date": "2026-12-23",
     "owner": "maintainer",
-    "review_by": "2027-06-11",
-    "rewritten_because": "withholding projection keeps the 5% renewal increment out and the fund elementi distinti in (AdE circ. 2/E/2026 par. 1)"
+    "review_by": "2027-06-23",
+    "rewritten_because": "4 October 2026, a holiday of art. 157 on a Sunday, pays a further 26th in October"
   },
   "versions": {
     "engine": "0.6.0",

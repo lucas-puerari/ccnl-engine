@@ -255,7 +255,11 @@ Commercio art. 256), else the run raises `notice_early_end_rule_missing`; a
 resignation's resignation band needs the
 same facts as a dismissal (a CCNL notice, the service, the role when a band
 of the level is for roles), else the issue of the missing fact and no debt
-stated. A level whose every band is for some categories (Tabacco art. 39:
+stated. Where the CCNL makes the worker who leaves a fixed-term contract
+early, or is dismissed for his own fault, owe the pay left to the term
+(`fixed_term_end.worker_owes`; Turismo arts. 211 and 262 cc. 2-3), the same
+statement decides whether the run withholds it; a dismissal for just cause
+makes that debt only with `EmploymentPeriod.disciplinary_dismissal=True`. A level whose every band is for some categories (Tabacco art. 39:
 level 3B holds impiegati and operai), those of a role the worker does not
 hold left out (Vetro art. 73: the qualifica speciale), needs the category
 (`Employment.category`); without it the run raises
@@ -333,11 +337,81 @@ The INAIL minimum daily pay, the special premiums and the employer's
 own reductions (OT23) are not modelled: they are in the applied rate or
 outside the ordinary position.
 
+### Unpaid absences and the pay of the month
+
+A daily quota divides the month by a fixed number (22, 25, 26, 30, or
+hours), and the calendar rarely agrees with it. The engine reads all the
+unpaid absences of the run together, those without `hourly_rate`:
+
+- **No work and no pay in the whole month.** Absences with
+  `no_pay_due=True` that together cover every payable day of the employed
+  month deduct the whole pay of the month: no divisor is needed, so the rule
+  also holds for a part-time worker and for a CCNL without a verified daily
+  quota.
+  For a worker hired or leaving in the month it is the pay of the days
+  employed. An element that absences do not reduce (`absence_relevant`
+  false, the Logistica EDR of 2021) is still paid. An absence the employer
+  pays in part (`paid_reasons`) never counts. The decision is
+  `whole_month_without_pay`. The payable days are those the divisor counts:
+  an absence from Monday 2 to 28 February 2026 leaves out a Sunday, on which
+  nothing is due, and is a whole month. A Saturday counts with 26 and with a
+  stated week of six days (`Employment.full_time_week_days`), every calendar
+  day with 30, and a holiday on a weekday always. Without a verified divisor
+  the days are the Mondays to Saturdays, so an absence of August 2026 starts on
+  Saturday 1 also when that Saturday is not worked. Work on a day left out, or the pay of
+  a holiday on a Sunday or a free Saturday, is paid by itself. The board and
+  lodging in kind of a domestic worker leaves the TFR base whole.
+- **In a month almost empty the days worked are paid their quota.** An
+  absence up to half of the payable days deducts one quota a day. Past half
+  the absences deduct at most the pay less one quota for each payable day not
+  covered, and never less than half of the month deducts. Commercio, July
+  2026, 27 Mondays to Saturdays, 1,843.66 a month: 26 days of absence deduct
+  1,772.75, not 1,843.66. A CCNL that deducts by the hour has only the pay as
+  a limit.
+- **`working_days` are the days the divisor counts.** With 26 they are the
+  Mondays to Saturdays, a holiday on a weekday included: a whole week is six
+  days also for a worker on five. A week stated as five days is deducted as
+  stated, with the non-blocking notice `absence_week_of_five_twenty_sixths`,
+  once per run, which gives both amounts and their difference. Five is right
+  when the Saturday was worked or paid; otherwise end the absence on the
+  Saturday and state six. A payroll that withholds the hours states their rate
+  (`hourly_rate`).
+
+The second rule is the reading of the engine, modelled on one signed text
+(Attività minerarie operai art. 9 c. 5, the days of presence paid when they do
+not reach half of the month). The other CCNLs do not state it, and Commercio
+art. 239 deducts "tante quote giornaliere [...] quante sono le giornate di
+assenza" for the unjustified ones. The week of six
+days is stated by Commercio art. 162 and FIPE art. 134 for the ferie: on
+absences the texts are silent, so the engine only gives the notice.
+
+Limits:
+
+- in a month with fewer payable days than the divisor the days worked are
+  paid more than their quota. February 2026 has 24 Mondays to Saturdays: 23
+  days of absence leave 3/26 for the one day worked, 24 leave nothing;
+- a CCNL that deducts by the hour can leave a worked day unpaid in a month
+  with more hours than its divisor (184 against 173); so can a part-time
+  worker deducted by the hour;
+- with a week of six days at 1/22 (Logistica, travelling staff), in a month of
+  24 payable days or more and between half and about two thirds of it, the
+  days worked are paid a little less than one quota each: in July 2026 14 days
+  of absence of 27 leave nine quotas for 13 days worked. They are never paid
+  less than the quotas alone would leave (eight);
+- the pay of a holiday on a Sunday or a free Saturday stays in a month without
+  pay: Logistica, 3rd Super, August 2026, 96.56 for Saturday 15 (art. 60),
+  beside the 10.00 of the EDR of 2021. In which absences that holiday is due is
+  a rule of its own (L. 260/1949, L. 90/1954 and the lists of the CCNLs) that
+  the engine does not apply here;
+- beside a sickness or another suspension with its own pay in the same run,
+  none of these rules applies.
+
 ### Absences are bounded by the pay of the run
 
 Unpaid absences that deduct more than the monthly pay of the run raise
 `InvalidInputError` before any amount is computed: check the hours and the
-hourly rate. The sick days of `SicknessEpisode` are capped at the monthly
+hourly rate. The amounts the engine derives are already
+[within the pay](#unpaid-absences-and-the-pay-of-the-month). The sick days of `SicknessEpisode` are capped at the monthly
 pay by construction ([Sickness](work-rules.md#sickness)). An `AbsenceEvent` on a day of
 an episode raises `InvalidInputError`; on another day of the month it is
 deducted at the caller's rate beside the sick days at the CCNL quota, with

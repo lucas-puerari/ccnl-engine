@@ -2680,7 +2680,7 @@
     "effective_until": null,
     "source": "https://www.fondoeasi.it/fondo-easi/ccnl-ced-ced-ict-professioni-digitali-e-stp/stesura-ccnl-ced-09-marzo-2022.pdf",
     "verification_status": "unverified",
-    "source_hash": "e2e78a4e2b90f41faa79eac573e9ab8df630c9d0e3d10e3334191424a1643515",
+    "source_hash": "3298d498bb33fda94a53122de7965cd1c5a6a74d8afe26ec825df37e5bf545d7",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -3242,7 +3242,7 @@
               "hours": "32"
             }
           ],
-          "month_credit": "whole_month",
+          "month_credit": "half_or_more",
           "provenance": {
             "status": "verified",
             "location": {
@@ -3267,7 +3267,8 @@
               "verified_at": "2026-11-14T00:00:00Z",
               "verification_status": "verified",
               "review_id": "2026-11-14-ai-permits"
-            }
+            },
+            "transformation": "A fraction of month of 15 days or more counts as a whole month (half_or_more): Art. 161 (PDF p. 104): 'le frazioni di anno saranno computate, a tutti gli effetti contrattuali, per dodicesimi, computandosi come mese intero le frazioni di mese superiori o uguali a 15 giorni.' The clause of the permits (art. 119, repeated in the renewal of 28 July 2025, PDF p. 26, sha256 e197c24e..., PDF p. 86) gives 'un dodicesimo dei permessi [...] per ogni mese intero di servizio prestato, non computandosi a tal fine i periodi in cui non è dovuta, a carico del datore di lavoro, retribuzione': the days without pay are not served, and the 15 days are counted without them. The other reading, only a month served whole counts ('per ogni mese intero'), would lose the twelfth for one day without pay: the general clause, written for every contractual effect, and the reading that favours the worker (general criterion) are taken."
           }
         },
         {
@@ -3281,7 +3282,7 @@
               "headcount_above": 15
             }
           ],
-          "month_credit": "whole_month",
+          "month_credit": "half_or_more",
           "ramp": {
             "hired_after": "2022-03-09",
             "steps": [
@@ -3349,7 +3350,8 @@
               "verified_at": "2026-11-14T00:00:00Z",
               "verification_status": "verified",
               "review_id": "2026-11-14-ai-permits"
-            }
+            },
+            "transformation": "A fraction of month of 15 days or more counts as a whole month (half_or_more): Art. 161 (PDF p. 104): 'le frazioni di anno saranno computate, a tutti gli effetti contrattuali, per dodicesimi, computandosi come mese intero le frazioni di mese superiori o uguali a 15 giorni.' The clause of the permits (art. 119, repeated in the renewal of 28 July 2025, PDF p. 26, sha256 e197c24e..., PDF p. 86) gives 'un dodicesimo dei permessi [...] per ogni mese intero di servizio prestato, non computandosi a tal fine i periodi in cui non è dovuta, a carico del datore di lavoro, retribuzione': the days without pay are not served, and the 15 days are counted without them. The other reading, only a month served whole counts ('per ogni mese intero'), would lose the twelfth for one day without pay: the general clause, written for every contractual effect, and the reading that favours the worker (general criterion) are taken."
           }
         }
       ],
@@ -3388,7 +3390,7 @@
         }
       },
       "ferie_accrual": {
-        "month_credit": null,
+        "month_credit": "half_or_more",
         "provenance": {
           "status": "verified",
           "location": {
@@ -3413,7 +3415,8 @@
             "verified_at": "2026-11-14T00:00:00Z",
             "verification_status": "verified",
             "review_id": "2026-11-14-ai-leave-termination"
-          }
+          },
+          "transformation": "A fraction of month of 15 days or more counts as a whole month (half_or_more): Art. 161 (PDF p. 104): 'le frazioni di anno saranno computate, a tutti gli effetti contrattuali, per dodicesimi, computandosi come mese intero le frazioni di mese superiori o uguali a 15 giorni.' The clause of the ferie counts the months 'di effettivo servizio prestato' and gives no rule of its own for a month served in part."
         }
       },
       "termination": {
@@ -4764,6 +4767,29 @@
         ],
         "findings": [
           "'Superiore a 12 mesi' was written as at least 13 months, which left out a term of 12 months and some days: it is more than 12."
+        ]
+      },
+      {
+        "id": "2026-12-23-ai-month-of-leave",
+        "date": "2026-12-23",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "The month served in part of the ferie and of the permits: Art. 161, PDF p. 104, and the clause of the permits, PDF p. 86 (page images).",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.leave_rules.ferie_accrual.month_credit",
+          "work_rules.leave_rules.permits.ex_festivita.month_credit",
+          "work_rules.leave_rules.permits.rol.month_credit"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.fondoeasi.it/fondo-easi/ccnl-ced-ced-ict-professioni-digitali-e-stp/stesura-ccnl-ced-09-marzo-2022.pdf",
+            "sha256": "1ee460e786c76ced31b09153adf30a99ccb59c8587b4080b5cfb7045d150661e"
+          }
+        ],
+        "findings": [
+          "Art. 161 counts as a whole month a fraction of 15 days or more 'a tutti gli effetti contrattuali': the file left it open or asked for a month served whole."
         ]
       }
     ]

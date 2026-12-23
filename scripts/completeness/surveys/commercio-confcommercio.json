@@ -1319,6 +1319,39 @@
       ]
     },
     {
+      "id": "sunday_holiday",
+      "variant": "patrono",
+      "clause": "Art. 157",
+      "text": 0,
+      "page": 185,
+      "quote": "la solennità del Patrono del luogo ove si svolge il lavoro",
+      "requirement_ids": [
+        "sunday_holiday_patrono"
+      ]
+    },
+    {
+      "id": "sunday_holiday",
+      "variant": "sospensione_disciplinare",
+      "clause": "Art. 157",
+      "text": 0,
+      "page": 185,
+      "quote": "Nulla è dovuto ad alcun titolo al prestatore d’opera",
+      "requirement_ids": [
+        "sunday_holiday_sospensione_disciplinare"
+      ]
+    },
+    {
+      "id": "leave",
+      "variant": "flessibilita_aggiuntiva",
+      "clause": "Art. 141; Art. 142",
+      "text": 0,
+      "page": 176,
+      "quote": "pari a 70 minuti per ciascuna",
+      "requirement_ids": [
+        "leave_flessibilita_aggiuntiva"
+      ]
+    },
+    {
       "id": "severance",
       "variant": "overtime_and_premiums_in_base",
       "clause": "Art. 253 (p. 245)",
