@@ -1,0 +1,291 @@
+"""The unpaid absences of a run, deducted against the pay of the month.
+
+:func:`month_deductions` reads all of them before the first is posted, and
+:func:`priced_absence` returns each as deducted.  Only the absences without
+the caller's ``hourly_rate`` are considered: an amount the caller states is
+posted as stated, and rejected when it exceeds the pay.
+"""
+
+from __future__ import annotations
+
+from dataclasses import replace
+from decimal import Decimal
+from typing import TYPE_CHECKING
+
+from ccnl_engine.absence.inputs import AbsenceEvent
+from ccnl_engine.absence.models import DailyDivisorMethod
+from ccnl_engine.absence.month.models import MonthDeduction
+from ccnl_engine.absence.month.policies import five_day_notice
+from ccnl_engine.absence.month.rules import (
+    deduction_limit,
+    month_method,
+    payable,
+    shares,
+    span_days,
+)
+from ccnl_engine.absence.policies import (
+    DAILY_DIVISORS,
+    RULE_PATH,
+    absence_decision,
+    paid_share_of,
+    resolve_absence,
+    unpaid_part,
+    verified_rules,
+)
+from ccnl_engine.compensation.proration.rules import month_working_days
+from ccnl_engine.decision.models import (
+    CalculationDecision,
+    CalculationStatus,
+)
+from ccnl_engine.pay_item.rounding.policies import money
+from ccnl_engine.types import present
+from ccnl_engine.working_time.hourly.components import SENIORITY, in_kind
+
+if TYPE_CHECKING:
+    from collections.abc import Mapping
+    from datetime import date
+
+    from ccnl_engine.absence.policies import AbsenceQuota
+    from ccnl_engine.decision.models import CalculationIssue
+    from ccnl_engine.working_time.hourly.policies import HourlyTerms
+
+__all__ = [
+    "WHOLE_MONTH_ABSENCE",
+    "month_deductions",
+    "priced_absence",
+]
+
+#: Reason of the decision of a month wholly covered by absences without pay.
+WHOLE_MONTH_ABSENCE = "whole_month_without_pay"
+_ZERO = Decimal(0)
+type _Derived = dict[int, AbsenceEvent]
+
+
+def _month_pay(terms: HourlyTerms) -> Decimal:
+    """Return the pay of the run the absences reduce.
+
+    Returns:
+        The base, the seniority and the cash allowances of the pay chain of
+        the run, a partly employed month already prorated; the allowances
+        the CCNL keeps whole (``Allowance.absence_relevant`` false, the
+        Logistica EDR of 2021) stay out.
+    """
+    chain = terms.pay_chain
+    if chain is None:
+        return _ZERO
+    return money(chain.base + chain.seniority + chain.absence_total)
+
+
+def _in_kind(terms: HourlyTerms) -> Decimal:
+    """Return the monthly value of the benefits in kind of the global pay.
+
+    Returns:
+        The board and lodging of a live-in domestic worker, zero without.
+    """
+    return sum(in_kind(terms.pay_chain).values(), _ZERO)
+
+
+def _whole_month(
+    derived: _Derived, terms: HourlyTerms, month: tuple[date, ...], pay: Decimal
+) -> dict[int, MonthDeduction]:
+    """Return the deductions of the absences that together cover the month.
+
+    Returns:
+        ``pay`` shared by the days of each absence with ``no_pay_due`` and no
+        share paid by the employer (``AbsenceRules.paid_reasons``); empty when
+        a payable day of ``month`` is in none of them.  A Sunday left out, or
+        a Saturday the divisor does not count, is no payable day; a holiday
+        on a weekday is.
+    """
+    unpaid = {
+        i: tuple(day for day in event.days if day in month)
+        for i, event in derived.items()
+        if event.no_pay_due and not paid_share_of(event, terms)
+    }
+    covered = {day for days in unpaid.values() for day in days}
+    rules = verified_rules(terms, month[0])
+    method = month_method(
+        None if isinstance(rules, str) else rules.daily_divisor_method,
+        terms.full_time_week_days,
+    )
+    if not unpaid or payable(set(month) - covered, method, None):
+        return {}
+    days = tuple(Decimal(len(days)) for days in unpaid.values())
+    parts = zip(shares(pay, days), shares(_in_kind(terms), days), strict=True)
+    return {
+        i: MonthDeduction(cash, True, pay, days_left=0, in_kind=kind)
+        for i, (cash, kind) in zip(unpaid, parts, strict=True)
+    }
+
+
+def _quota_pay(quota: AbsenceQuota, terms: HourlyTerms) -> Decimal:
+    """Return the pay of the run the quotas of the CCNL divide.
+
+    The quota base can leave out an allowance the month pays (Logistica
+    maneggio denaro), which then pays no day worked, or count a benefit in
+    kind (the board of a live-in domestic worker), which is no cash.
+
+    Returns:
+        The elements of the quota base in the pay chain of the run.
+    """
+    chain = present(terms.pay_chain)
+    codes = {code for code, _ in quota.base.components}
+    paid = sum((v for a, v in chain.allowances if a.code in codes), chain.base)
+    return paid + (chain.seniority if SENIORITY in codes else _ZERO)
+
+
+def _day_quota(
+    quota: AbsenceQuota, method: DailyDivisorMethod, terms: HourlyTerms, day: date
+) -> Decimal:
+    """Return the pay of one payable day the limit leaves to a day worked.
+
+    Returns:
+        The daily quota; zero for a CCNL that deducts "ogni ora non lavorata"
+        (Chimica art. 20) and for a part-time worker, whose day is not the
+        day of the full-time quota: the pay alone limits them.
+    """
+    if method is DailyDivisorMethod.BY_HOURLY or terms.part_time:
+        return _ZERO
+    if method is DailyDivisorMethod.BY_MONTH_HOURS:
+        return quota.base.monthly / month_working_days(day)
+    return quota.base.monthly / DAILY_DIVISORS[method]
+
+
+def _by_quota(
+    derived: _Derived,
+    terms: HourlyTerms,
+    month: tuple[date, ...],
+    pay: Decimal,
+    absent: frozenset[date],
+) -> dict[int, MonthDeduction]:
+    """Return the deductions the quotas of the CCNL do not settle alone.
+
+    Returns:
+        Every absence, with its amount when together they exceed what the
+        month allows (:func:`deduction_limit`); empty when the quotas hold
+        and no notice is due.
+    """
+    first = next(iter(derived.values())).event_date
+    quotas = {i: resolve_absence(event, terms) for i, event in derived.items()}
+    rules = verified_rules(terms, first)
+    if isinstance(rules, str):  # pragma: no cover - resolve_absence rejected it
+        return {}
+    method = rules.daily_divisor_method
+    left = payable(set(month) - absent, method, terms.full_time_week_days)
+    of_month = payable(month, method, terms.full_time_week_days)
+    one = next(iter(quotas.values()))
+    divided = _quota_pay(one, terms)
+    day = _day_quota(one, method, terms, first)
+
+    def limit_with(more: int) -> Decimal:
+        return min(money(deduction_limit(divided, day, left - more, of_month)), pay)
+
+    limit = limit_with(0)
+    amounts = tuple(
+        money(q.amount * (1 - paid_share_of(derived[i], terms)))
+        for i, q in quotas.items()
+    )
+    over = sum(amounts, _ZERO) > limit
+    notices = five_day_notice(derived, quotas, limit_with, month[-1])
+    if not over and not notices:
+        return {}
+    if not over:
+        return {
+            i: MonthDeduction(None, False, divided, left, notice=notice)
+            for i, notice in notices.items()
+        }
+    kind = money(_in_kind(terms) * limit / pay)
+    parts = zip(shares(limit, amounts), shares(kind, amounts), strict=True)
+    return {
+        i: MonthDeduction(part, False, divided, left, in_kind, notices.get(i))
+        for i, (part, in_kind) in zip(quotas, parts, strict=True)
+    }
+
+
+def month_deductions(
+    events: tuple[object, ...], terms: HourlyTerms
+) -> Mapping[int, MonthDeduction]:
+    """Return what the absences of a run deduct when their quotas do not settle it.
+
+    Args:
+        events: The events of the run.
+        terms: The hourly terms of the run, with the employed span.
+
+    Returns:
+        By position in ``events``, the deductions of a month without any
+        work or pay, those the pay of the month limits, and the notice on a
+        week of five days; nothing for an absence deducted at its quota.
+    """
+    absences = {i: e for i, e in enumerate(events) if isinstance(e, AbsenceEvent)}
+    derived = {i: e for i, e in absences.items() if e.hourly_rate is None}
+    pay = _month_pay(terms)
+    if not derived or terms.employed is None or pay <= _ZERO:
+        return {}
+    month = span_days(*terms.employed)
+    whole = _whole_month(derived, terms, month, pay)
+    rest = {i: event for i, event in derived.items() if i not in whole}
+    if whole or not rest:
+        return whole
+    absent = frozenset(day for event in absences.values() for day in event.days)
+    return _by_quota(rest, terms, month, pay, absent)
+
+
+def _whole_month_decision(
+    found: MonthDeduction, terms: HourlyTerms, gross: Decimal
+) -> CalculationDecision:
+    """Return the decision of an absence of a month without work or pay.
+
+    It cites no clause: the month is not divided, so no quota applies.
+
+    Returns:
+        An ``absence`` decision.
+    """
+    return CalculationDecision(
+        capability="absence",
+        status=CalculationStatus.FINAL,
+        reason_code=WHOLE_MONTH_ABSENCE,
+        rule=terms.rule_of(RULE_PATH),
+        rule_version=terms.version,
+        inputs={"no_pay_due": "true", "month_pay": found.month_pay},
+        amount=gross,
+    )
+
+
+def priced_absence(
+    event: AbsenceEvent, terms: HourlyTerms
+) -> tuple[AbsenceEvent, tuple[CalculationDecision, ...], tuple[CalculationIssue, ...]]:
+    """Return ``event`` with the rate it is deducted at.
+
+    Args:
+        event: An unpaid absence of the run.
+        terms: The hourly terms of the run, with the ``deduction`` of the
+            event when its month settles it.
+
+    Returns:
+        The event, its decision (none for the caller's rate) and its notice.
+    """
+    if event.hourly_rate is not None:
+        return unpaid_part(event, terms, event.hourly_rate), (), ()
+    found = terms.deduction
+    amount = None if found is None else found.amount
+    settled = (
+        None if amount is None else replace(event, hourly_rate=amount / event.hours)
+    )
+    if found is not None and found.whole_month and settled is not None:
+        gross = -money(event.hours * (settled.hourly_rate or _ZERO))
+        return settled, (_whole_month_decision(found, terms, gross),), ()
+    quota = resolve_absence(event, terms)
+    paid = settled or unpaid_part(event, terms, quota.hourly_rate)
+    gross = -money(paid.hours * (paid.hourly_rate or _ZERO))
+    decision = absence_decision(quota, terms, gross)
+    if settled is not None and found is not None:
+        decision = replace(
+            decision,
+            inputs={
+                **decision.inputs,
+                "month_pay": found.month_pay,
+                "days_left": Decimal(found.days_left),
+            },
+        )
+    notice = None if found is None else found.notice
+    return paid, (decision,), () if notice is None else (notice,)

@@ -1,14 +1,24 @@
-"""The fact a fixed-term sickness episode lacks to be paid on its own days."""
+"""The facts a sickness episode lacks: its fixed term, who pays, how much."""
 
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from ccnl_engine.sickness.hospital.rules import dependants_issue
+from ccnl_engine.sickness.seasonal.rules import payer_notice
+
 if TYPE_CHECKING:
+    from ccnl_engine.decision.models import CalculationIssue
     from ccnl_engine.sickness.day.models import SickPayRules
     from ccnl_engine.sickness.models import SicknessEpisode
+    from ccnl_engine.sickness.pay.handlers import EpisodePay
 
-__all__ = ["AGRICULTURAL_DAYS_UNKNOWN", "PRIOR_WORK_UNKNOWN", "fixed_term_fact"]
+__all__ = [
+    "AGRICULTURAL_DAYS_UNKNOWN",
+    "PRIOR_WORK_UNKNOWN",
+    "fixed_term_fact",
+    "payer_issues",
+]
 
 #: A fixed-term episode does not state the days of work before it.
 PRIOR_WORK_UNKNOWN = "sickness_fixed_term_prior_work_unknown"
@@ -53,4 +63,21 @@ def fixed_term_fact(
             "prior_worked_days, the days are paid without that limit"
         ),
         "prior_worked_days",
+    )
+
+
+def payer_issues(
+    episode: SicknessEpisode, pay: EpisodePay, rules: SickPayRules | None
+) -> tuple[CalculationIssue, ...]:
+    """Return the notices on the measure and the payer of the INPS indemnity.
+
+    Returns:
+        Those of a hospital stay without stated dependants and of a seasonal
+        contract whose payer is not known, when INPS pays a day of the run.
+    """
+    if rules is None or not any(s.inps_rate for s in pay.segments):
+        return ()
+    return (
+        *dependants_issue(episode, pay, rules),
+        *payer_notice(rules.seasonal_direct, rules.ccnl.seasonal_advanced, "sickness"),
     )
