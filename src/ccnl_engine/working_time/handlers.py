@@ -6,7 +6,7 @@ from dataclasses import replace
 from decimal import Decimal
 
 from ccnl_engine.absence.named.rules import tfr_goes_on
-from ccnl_engine.absence.policies import in_kind_unpaid
+from ccnl_engine.absence.tfr.rules import tfr_beside_deduction
 from ccnl_engine.decision.models import CalculationDecision, CalculationIssue
 from ccnl_engine.event.facade import (
     AbsenceEvent,
@@ -156,18 +156,18 @@ def _handle_standard(
     decisions: list[CalculationDecision] = []
     issues: list[CalculationIssue] = []
     limitations: tuple[str, ...] = ()
-    apart = in_kind = _ZERO
+    apart = beside = _ZERO
     share = TfrShare()
     if not isinstance(event, (SickLeaveEvent, BonusEvent)):
         resolved = resolve_worked_event(event, ctx.overtime_bands, ctx.hourly)
-        event = resolved.event
         decisions.extend(resolved.decisions)
         issues.extend(resolved.issues)
         limitations = resolved.limitations
         apart = resolved.apart
         share = TfrShare() if ctx.hourly.tfs else resolved.tfr
-        if isinstance(event, AbsenceEvent):
-            in_kind = in_kind_unpaid(event, ctx.hourly)
+        if isinstance(event, AbsenceEvent) and isinstance(resolved.event, AbsenceEvent):
+            beside = tfr_beside_deduction(event, resolved.event, ctx.hourly)
+        event = resolved.event
     gross = _standard_event_gross(event)
     item, kind = _standard_event_item(
         event, gross, ctx.evt_id, ctx.cp, ctx.payment_date
@@ -208,7 +208,7 @@ def _handle_standard(
         items=[item, *special.items, *hours.items],
         intents=[*intents, *special.intents, *hours.intents],
         inps_delta=di + hours.inps_delta,
-        tfr_delta=share.included + _tfr_delta(event, dt - in_kind, ctx),
+        tfr_delta=share.included + _tfr_delta(event, dt - beside, ctx),
         work_tfr=share,
         irpef_delta=dirpef + hours.irpef_delta,
         separate_irpef_delta=dirpef if _premium(event) else _ZERO,

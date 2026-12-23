@@ -130,7 +130,9 @@ class _EventTotals:
     after the run, set by :func:`~ccnl_engine.leave.services.run_leave`;
     ``None`` leaves the account of the opening state unchanged.
     ``paid_sick_gap`` is the deduction of the sick days the CCNL pays less
-    what is paid for them.
+    what is paid for them; ``insurer_ratei`` the part of the insurer
+    indemnities for the ratei of the extra months, ``insurer_ferie`` that
+    for the ferie.
     """
 
     inps_base: Decimal
@@ -150,6 +152,8 @@ class _EventTotals:
     limitations: frozenset[str] = frozenset()
     leave: LeaveAccount | None = None
     paid_sick_gap: Decimal = _ZERO
+    insurer_ratei: Decimal = _ZERO
+    insurer_ferie: Decimal = _ZERO
 
 
 @dataclass
@@ -183,6 +187,8 @@ class _EventAccumulator:
     sickness_changed: bool = False
     sick_units: Decimal = _ZERO
     paid_sick_gap: Decimal = _ZERO
+    insurer_ratei: Decimal = _ZERO
+    insurer_ferie: Decimal = _ZERO
     sick_days: set[date] = field(default_factory=set)
     limitations: set[str] = field(default_factory=set)
     work_tfr: TfrShare = field(default_factory=TfrShare)
@@ -221,6 +227,8 @@ class _EventAccumulator:
             self.sickness_changed = True
         self.sick_units += result.sick_units
         self.paid_sick_gap += result.paid_sick_gap
+        self.insurer_ratei += result.insurer_ratei
+        self.insurer_ferie += result.insurer_ferie
         self.sick_days.update(result.sick_days)
 
     def totals(self) -> _EventTotals:
@@ -248,4 +256,6 @@ class _EventAccumulator:
             ),
             limitations=frozenset(self.limitations),
             paid_sick_gap=self.paid_sick_gap,
+            insurer_ratei=self.insurer_ratei,
+            insurer_ferie=self.insurer_ferie,
         )

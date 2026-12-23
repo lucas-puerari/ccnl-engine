@@ -61,6 +61,11 @@ class ImportedRatei:
             it matured at, above 0 and up to ``matured`` (0 with nothing
             matured); ``None`` pays them at the hours of the run that pays
             the extra month.
+        insurer_ratei: Part of the INPS and INAIL indemnities paid up to
+            ``through`` that stands for these ratei, still to withhold when
+            the extra month is paid, for a CCNL that withholds it (Autoscuole
+            art. 23 D c. 5); ``0`` when there is none, ``None`` when not
+            known: nothing is withheld and the paying run says so.
 
     Raises:
         InvalidInputError: When a field is not of its type or out of range,
@@ -73,6 +78,7 @@ class ImportedRatei:
     matured: Decimal
     liquidated: Decimal = _ZERO
     weighted: Decimal | None = None
+    insurer_ratei: Decimal | None = None
 
     def __post_init__(self) -> None:  # noqa: D105
         object.__setattr__(self, "kind", _kind(self.kind))
@@ -106,6 +112,13 @@ class ImportedRatei:
                 maximum=self.matured,
                 optional=name == "weighted",
             )
+        require_decimal(
+            self.insurer_ratei,
+            f"{_PATH}.insurer_ratei",
+            feature=_FEATURE,
+            minimum=_ZERO,
+            optional=True,
+        )
         if self.weighted == _ZERO and self.matured > _ZERO:
             msg = (
                 f"weighted is 0 for {self.matured} matured ratei: a rateo matures "
@@ -133,4 +146,5 @@ class ImportedRatei:
                 if self.weighted is None or not self.matured
                 else self.liquidated * self.weighted / self.matured
             ),
+            insurer_ratei=self.insurer_ratei,
         )

@@ -50,7 +50,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Last renewal** | 2024-07-11 |
-| **Last review** | 2026-12-22 |
+| **Last review** | 2026-12-23 |
 | **Latest salary tranche** | 2026-07-01 |
 
 ## Review history
@@ -75,6 +75,7 @@ lavoratore non apprendista avente inquadramento corrispondente a quello al cui c
 | 2026-12-11 | claude-opus-5-5 (ai) | Art. 32 notice and page 7 classification in the cached agreement cited in the bundle | confirmed | Three inclusive service brackets apply to both causes; VIIQ is a 7th-level quadro. Article 32 starts at midmonth or month end and only states that notice counts toward TFR seniority. |
 | 2026-12-22 | claude-opus-5-6 (ai) | Art. 32 cc. 1-9 and art. 33 cc. 1-2 of section 15, personale di terra (PDF pp. 26-27, page images): the notice in the service for the TFR and the pay useful for the TFR. | corrected | Art. 32 c. 7 is the sentence other CCNL are read with as the indemnity in the TFR base: the flag was unset and is now true.<br>Art. 33 c. 2 gives an exclusive list of the pay useful for the TFR without the indemnity; the list is the same as the pay of the indemnity in art. 32 c. 5. The reading is worker-favourable and open to the opposite one. |
 | 2026-12-22 | claude-opus-5-6 (ai) | Art. 14 c. 6 (PDF p. 14) and art. 32 c. 5 (p. 27) of section 15, personale di terra: which institutes count the EAR. | corrected | The EAR was in the pay of the notice and unused leave indemnities and in the daily quota of an absence or a sickness: art. 14 c. 6 makes it 'omnicomprensivo di ogni sua incidenza economica su tutti gli istituti diretti, indiretti e differiti' and keeps it out of every institute that has the pay as its base, 'con l'eccezione del solo TFR', and art. 32 c. 5 does not list it. It is now out of all of them, as the EDR 2024 of Autoferrotranvieri, whose clause is the same. |
+| 2026-12-23 | claude-opus-5-6 (ai) | Art. 14 c. 6 on the EAR (PDF p. 14) of section 15, personale di terra. Whether each is owed in a month wholly without pay. | corrected | EAR: In a month wholly without pay it is not owed either (the general rule of the engine: nothing is due in a month that has no pay at all), while a month with one day paid keeps it whole. The clause does not say so for an unpaid leave: on the other reading that month still pays 46.01 to 84.20 by level. |
 
 ## Salary table
 
@@ -284,6 +285,13 @@ Each simplification below is a model limitation of the registry. An open limitat
     **Applies when:** `pension_fund_contribution` applies; the run takes the engine code path.
 
     **Remediation:** Resolved: the extra deduction is an input of the enrolment.
+
+!!! note "inps_minimum_extra_month · inps_employee · impact unknown · resolved"
+    A thirteenth or a fourteenth paid by a run of its own is contributed on its pay, and the ordinary run of the same month is still raised to the minimum daily pay of D.L. 463/1983 art. 7 c. 1 when it is below it. No source found says for every employee whether the extra month counts toward the minimum of the month it is paid in. Reading not taken: it counts, as INPS circ. 196/1995 says for the Fondo Volo, so all or part of the raise of the ordinary run is not due and the contributions shown are too high. The base of the run of the extra month is the same in both readings. Largest difference measured in 2026 (full time, no apprentices): sistemazioni-idraulico-forestali-impiegati level I1, June and December, 438 euros of base each, 38.72 for the worker and 112.26 for the employer.
+
+    **Applies when:** `inps_employee` applies; the run takes the engine code path.
+
+    **Remediation:** Closed as a declared reading, not by a source: general criterion for a silent text. The run of the extra month and the raised ordinary run carry the notice inps_minimum_base_extra_month, which does not block. An INPS text for every employee that counts the extra month in its month would lower the raise of the ordinary run. An adjustment and the ratei settled at termination stay blocked, since there the reading can move the base of the run.
 
 ### Without monetary impact
 

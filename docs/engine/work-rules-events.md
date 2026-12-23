@@ -125,7 +125,14 @@ whose month it touches. The run deducts the days at the CCNL daily quota
   waiting-period rate (60% by law), from the fourth day the INAIL
   indemnity, 60% of the daily base to the ninetieth day and 75% after it
   (`work_injury_item` when the CCNL makes the employer advance it), and the
-  CCNL top-up.
+  CCNL top-up. Where the CCNL withholds the part of the indemnity for the 13th
+  and 14th when it pays them (`extra_months_withheld`), the caller states their
+  daily pay in the INAIL base (`WorkInjuryEvent.inail_extra_months_pay`) and
+  that of the ferie (`inail_ferie_pay`): the run pays those parts and records
+  them. The first is withheld with the extra months, the second as the ferie
+  are taken, each day an equal share of the days left, and at the end of the
+  employment (`LeaveAccount.insurer_ferie`). The engine never derives them:
+  without them the run has a `missing_fact` notice and withholds nothing.
 
 A top-up on the net pay grosses the insurer share up by the worker's INPS
 rate. A month whose employed days are all indemnified (after the injury
@@ -359,8 +366,12 @@ unpaid absences of the run together, those without `hourly_rate`:
   also holds for a part-time worker and for a CCNL without a verified daily
   quota.
   For a worker hired or leaving in the month it is the pay of the days
-  employed. An element that absences do not reduce (`absence_relevant`
-  false, the Logistica EDR of 2021) is still paid. An absence the employer
+  employed. It includes the elements no daily quota counts
+  (`absence_relevant` false, the Logistica EDR of 2021), which one day worked
+  keeps whole; so does a holiday of the month paid by itself, on a Sunday or
+  a day off. An element a clause owes all the same (`owed_without_pay`, the
+  Assaeroporti EDR) stays. A territorial element that has lost its days by
+  its own divisor loses only the rest. An absence the employer
   pays in part (`AbsenceRules.reasons`) never counts. The decision is
   `whole_month_without_pay`. The payable days are those the divisor counts:
   an absence from Monday 2 to 28 February 2026 leaves out a Sunday, on which

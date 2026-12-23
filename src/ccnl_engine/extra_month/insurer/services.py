@@ -1,0 +1,208 @@
+"""The ratei an insurer already paid, withheld by the run of the extra month.
+
+INPS and INAIL pay on a base that holds the 13th and the 14th.  Autoscuole
+art. 23 D c. 5 (p. 25): "La parte di indennità afferente i ratei di 13a e 14a
+mensilità [...] sarà trattenuta dall'azienda all'atto del loro pagamento".
+The run of the illness gives that part (``_EventTotals.insurer_ratei``), in
+equal shares to the extra months of the CCNL; the window of each keeps it
+(:attr:`ExtraMonthWindow.insurer_ratei`) and the run that pays the extra
+month, or liquidates it at the end of the employment, withholds it.  The part
+of a month whose extra month is already paid is withheld by its own run.
+
+It bears no contributions and is not taxed twice, so it leaves the INPS and
+IRPEF bases; the TFR keeps the whole extra month (art. 2120 c. 3 c.c.).
+"""
+
+from __future__ import annotations
+
+import calendar
+from dataclasses import replace
+from datetime import date
+from decimal import Decimal
+from typing import TYPE_CHECKING
+
+from ccnl_engine.decision.models import (
+    CalculationIssue,
+    CalculationStatus,
+)
+from ccnl_engine.extra_month.balance.services import calendar_extras
+from ccnl_engine.extra_month.insurer.results import WithheldRatei, withholding
+from ccnl_engine.extra_month.schedule.models import ExtraMonthKind
+from ccnl_engine.extra_month.services import run_schedule
+from ccnl_engine.pay_item.rounding.policies import money
+from ccnl_engine.run.models import RunKind
+from ccnl_engine.sickness.base.normal.types import CountedIndemnity
+
+if TYPE_CHECKING:
+    from ccnl_engine.agreement.facade import CCNL
+    from ccnl_engine.event.total.handlers import _EventTotals
+    from ccnl_engine.extra_month.balance.models import ExtraMonthWindow
+    from ccnl_engine.extra_month.schedule.models import ExtraMonthSchedule
+    from ccnl_engine.period.context.services import RunContext
+    from ccnl_engine.run.models import PayrollRun
+
+__all__ = [
+    "RATEI_UNKNOWN",
+    "recorded_ratei",
+    "withheld_ratei",
+]
+
+_ZERO = Decimal(0)
+_EXTRA = frozenset({RunKind.THIRTEENTH, RunKind.FOURTEENTH})
+#: Notice of an extra month whose insurer part is not known.
+RATEI_UNKNOWN = "insurer_ratei_unknown"
+_UNKNOWN = CalculationIssue(
+    code=RATEI_UNKNOWN,
+    message=(
+        "The CCNL withholds from this extra month the part of the INPS and "
+        "INAIL indemnities for its ratei, and the opening state does not know "
+        "that of the months before: nothing is withheld for them. It does not "
+        "matter without a sickness or an injury in those months; else state "
+        "ImportedRatei.insurer_ratei in OpeningBalances.extra_month_windows."
+    ),
+    status=CalculationStatus.PROVISIONAL,
+    fact="insurer_ratei",
+    capability="sickness",
+    blocks=False,
+)
+
+
+def _withholds(ccnl: CCNL) -> bool:
+    """Return whether the CCNL withholds the ratei an insurer paid.
+
+    Returns:
+        ``True`` with the clause on the sickness or on the work injury.
+    """
+    work = ccnl.work_rules
+    if work is None:
+        return False
+    sick, insured = work.sickness_rules, work.insured_absence
+    injury = None if insured is None else insured.injury
+    return (
+        sick is not None and sick.counted_indemnity is CountedIndemnity.MONTHLY_PAY
+    ) or (injury is not None and injury.extra_months_withheld)
+
+
+def _share(ctx: RunContext, run: PayrollRun, ratei: Decimal) -> Decimal:
+    """Return the part of ``ratei`` of one extra month.
+
+    Returns:
+        An equal share of the extra months of the CCNL, to the cent.
+    """
+    extras = calendar_extras(ctx, run.year)
+    return money(ratei / len(extras)) if extras else _ZERO
+
+
+def _window_start(ctx: RunContext, extra: ExtraMonthSchedule, year: int) -> date:
+    """Return the first day the window of ``extra`` paid in ``year`` counts.
+
+    Returns:
+        Its start, or the hire within it.
+    """
+    period = ctx.request.employment_period
+    schedule = run_schedule(extra.kind, extra.payment_month, extra.max_fraction)
+    return schedule.accrual_window(
+        year, None if period is None else period.started_on
+    ).start
+
+
+def _before(
+    ctx: RunContext, run: PayrollRun, kind: ExtraMonthKind, year: int
+) -> Decimal | None:
+    """Return the insurer part of the window of ``kind`` before the run.
+
+    Returns:
+        That of the opening state; zero for a window that opens in the month
+        of the run; ``None`` when not known.
+    """
+    for window in ctx.request.opening_state.accrual.extra_month_windows:
+        if (window.kind, window.payment_year) == (kind, year):
+            return window.insurer_ratei
+    starts = (
+        _window_start(ctx, extra, year)
+        for extra in calendar_extras(ctx, run.year)
+        if extra.kind is kind
+    )
+    opens = any(start >= date(run.year, run.month, 1) for start in starts)
+    return _ZERO if opens else None
+
+
+def recorded_ratei(
+    ctx: RunContext, windows: tuple[ExtraMonthWindow, ...] | None, ratei: Decimal
+) -> tuple[ExtraMonthWindow, ...] | None:
+    """Return ``windows`` with the insurer part of their ratei after the run.
+
+    Args:
+        ctx: The run.
+        windows: The windows it leaves in the state, ``None`` to keep those
+            of the opening state.
+        ratei: The part of the insurer indemnities of the run for the ratei.
+
+    Returns:
+        Each window with the part before the run plus its share of ``ratei``
+        when it counts the month; ``None`` stays not known.
+    """
+    run = ctx.request.run
+    if windows is None or run is None:
+        return windows
+    last = date(run.year, run.month, calendar.monthrange(run.year, run.month)[1])
+    recorded = []
+    for window in windows:
+        part = _before(ctx, run, window.kind, window.payment_year)
+        if part is not None and window.through == last:
+            part += _share(ctx, run, ratei)
+        recorded.append(replace(window, insurer_ratei=part))
+    return tuple(recorded)
+
+
+def _due(ctx: RunContext, ratei: Decimal) -> tuple[Decimal | None, ...]:
+    """Return the insurer part of each extra month the run pays or closes.
+
+    Returns:
+        For an extra-month run that of its window; for the run of a month
+        that of each extra month liquidated, the month included, and the
+        share of the month in an extra month already paid.
+    """
+    run = ctx.request.run
+    if run is None:
+        return ()
+    if run.run_kind in _EXTRA:
+        return (_before(ctx, run, ExtraMonthKind(run.run_kind.value), run.year),)
+    share = _share(ctx, run, ratei)
+    due: list[Decimal | None] = []
+    for settled in ctx.settlements:
+        if settled.accrued > 0:
+            part = _before(ctx, run, settled.kind, settled.window.end.year)
+            due.append(None if part is None else part + share)
+    closed = ctx.request.opening_state.accrual.competence_runs
+    paid = {(r.kind.value, r.year) for r in closed if r.kind in _EXTRA}
+    due.extend(
+        share
+        for extra in calendar_extras(ctx, run.year)
+        if run.month <= extra.payment_month and (extra.kind.value, run.year) in paid
+    )
+    return tuple(due)
+
+
+def withheld_ratei(ctx: RunContext, totals: _EventTotals) -> WithheldRatei:
+    """Withhold the insurer part of the extra months the run pays.
+
+    Returns:
+        One deduction of the parts known, and a notice when one is not;
+        nothing for a CCNL without the clause.
+    """
+    if not _withholds(ctx.contract.ccnl):
+        return WithheldRatei()
+    due = _due(ctx, totals.insurer_ratei)
+    issues = (_UNKNOWN,) if None in due else ()
+    amount = sum((part for part in due if part is not None), _ZERO)
+    if not amount:
+        return WithheldRatei(issues=issues)
+    withheld = withholding(
+        ctx,
+        "insurer_ratei",
+        amount,
+        "ratei of the extra months already in the INPS or INAIL indemnity",
+        "work_rules.sickness_rules.counted_indemnity",
+    )
+    return replace(withheld, issues=issues)
