@@ -614,15 +614,14 @@ def _provider_totals(case: dict[str, str]) -> dict[str, Decimal]:
     """Return the payslip totals the engine can be compared on.
 
     Returns:
-        Gross, employee contributions, net and tax (IRPEF and surtaxes), each
-        when the case states it.
+        Gross, employee contributions, tax (IRPEF and surtaxes) and net, in
+        the order of the payslip, each when the case states it.
     """
     totals = {
         name: Decimal(case[key])
         for name, key in (
             ("gross", "gross"),
             ("employee_contributions", "employee_contributions"),
-            ("net", "net"),
         )
         if key in case
     }
@@ -633,6 +632,8 @@ def _provider_totals(case: dict[str, str]) -> dict[str, Decimal]:
     ]
     if "irpef" in case:
         totals["tax"] = sum(taxes, Decimal(0))
+    if "net" in case:
+        totals["net"] = Decimal(case["net"])
     return totals
 
 

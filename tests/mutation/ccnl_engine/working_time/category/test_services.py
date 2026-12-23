@@ -234,7 +234,7 @@ def test_a_value_the_caller_states_asks_nothing(event: WorkEvent) -> None:
 
 def test_work_no_category_has_a_premium_for_is_refused() -> None:
     """The refusal of the CCNL without a rule stays, with its own message."""
-    event = OvertimeEvent(WEEKDAY, _D(2), kind=OvertimeKind.ELASTIC_PLACEMENT)
+    event = OvertimeEvent(WEEKDAY, _D(2), kind=OvertimeKind.MULTIWEEK)
 
     with pytest.raises(MissingRuleError, match="no first-tier percentage"):
         march_run(TERME, "4", None, event)

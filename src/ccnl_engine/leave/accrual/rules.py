@@ -19,127 +19,28 @@ the balance inexact (:attr:`~ccnl_engine.leave.balance.models.LeaveBalance.exact
 from __future__ import annotations
 
 import calendar
-from dataclasses import dataclass
 from datetime import date, timedelta
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
+from ccnl_engine.leave.accrual.abolished.rules import festivity_twelfths
 from ccnl_engine.leave.accrual.credit.rules import month_credit
+from ccnl_engine.leave.accrual.models import MonthService
 from ccnl_engine.leave.accrual.ramp import ramp_factor
 from ccnl_engine.leave.types import LeaveBucket
 
 if TYPE_CHECKING:
     from ccnl_engine.employment.period.inputs import EmploymentPeriod
-    from ccnl_engine.leave.accrual.patron import PatronDay
+    from ccnl_engine.leave.accrual.models import AccrualFacts
     from ccnl_engine.leave.balance.models import LeaveAccount
     from ccnl_engine.leave.models import LeaveRules
     from ccnl_engine.leave.permit.models import PermitRules
 
-__all__ = ["AccrualFacts", "MonthService", "accrue_month", "month_service"]
+__all__ = ["accrue_month", "month_service"]
 
 _ZERO = Decimal(0)
 _TWELVE = Decimal(12)
 _SUNDAY = 6
-
-
-@dataclass(frozen=True)
-class MonthService:
-    """Days of a month the worker served toward the leave accrual.
-
-    Attributes:
-        served: Days of the employment in the month, less the days of the
-            absences that suspend the accrual.
-        days: Calendar days of the month.
-        known: Whether every absence of the month states its effect on the
-            accrual.
-        working: Days from Monday to Saturday among the ``served`` ones, the
-            days worked counted in twenty-sixths.
-    """
-
-    served: int
-    days: int
-    known: bool = True
-    working: int = 0
-
-    @property
-    def whole(self) -> bool:
-        """Whether the worker served every day of the month."""
-        return self.served >= self.days
-
-
-@dataclass(frozen=True)
-class AccrualFacts:
-    """Facts of a run the accrual of its month reads.
-
-    Attributes:
-        year: Competence year of the run.
-        month: Competence month of the run.
-        service: Days of the month served.
-        headcount: Employees of the employer.
-        hired_on: First day of the employment, ``None`` when not stated.
-        seniority_months: Months of recognised service, ``None`` when not
-            known.
-        part_time_ratio: Weekly hours over the full-time hours of a part
-            time worker, ``None`` for a full-time worker.
-        full_time_week: Full-time weekly hours of the contract, ``None``
-            when not stated.
-        subsector: Sub-sector of the employer, ``None`` when not stated.
-        qualifying_shifts: Whether the worker works in a system of at least
-            15 weekly shifts including night and/or weekend shifts; ``None``
-            when unknown.
-        weekly_shifts: Weekly shifts of the rotation, ``None`` when unknown.
-        roles: Role codes of the worker (``Employment.roles``), ``None`` when
-            not stated.
-        entry_pay: Whether the worker was hired on the entry pay of the CCNL
-            (``Permanent.entry_pay``; Studi art. 56, the contratto di
-            reimpiego).
-        seasonal_term: Whether the contract is a seasonal or peak fixed term
-            (Pubblici esercizi artt. 89-90), ``None`` when not known.
-        patron: The patron day of an employer that replaced that holiday
-            with permits, ``None`` when it keeps the holiday.
-        apprentice_half: Whether an apprentice has served half the
-            apprenticeship; ``None`` for any other worker.
-        apprenticeship_over: Whether the worker is an apprentice whose
-            training has ended (the run continues it as a permanent
-            contract).
-    """
-
-    year: int
-    month: int
-    service: MonthService
-    headcount: int
-    hired_on: date | None = None
-    seniority_months: int | None = None
-    part_time_ratio: Decimal | None = None
-    full_time_week: Decimal | None = None
-    subsector: str | None = None
-    qualifying_shifts: bool | None = None
-    weekly_shifts: int | None = None
-    roles: frozenset[str] | None = None
-    entry_pay: bool = False
-    seasonal_term: bool | None = False
-    patron: PatronDay | None = None
-    apprentice_half: bool | None = None
-    apprenticeship_over: bool = False
-
-    @property
-    def last_day(self) -> date:
-        """Last day of the competence month."""
-        return date(self.year, self.month, self.service.days)
-
-    def months_since_hire(self) -> int | None:
-        """Return the whole months from the hire to the end of the month.
-
-        Returns:
-            The months completed on the last day of the competence month,
-            ``None`` without a hire date.
-        """
-        hired = self.hired_on
-        if hired is None:
-            return None
-        end = self.last_day
-        months = (end.year - hired.year) * 12 + end.month - hired.month
-        return months if end.day >= hired.day else months - 1
 
 
 def month_service(
@@ -209,11 +110,20 @@ def _permit(
         The yearly hours of the employer size, times the share of a new
         hire and the part-time ratio of a bucket counted in hours, when the
         month is credited; the hours of a year at once on the patron day of
-        a bucket accrued then.
+        a bucket accrued then, a quarter on each abolished festivity.  A
+        bucket that counts the absences by day follows the month rule on the
+        days of the employment, less the share of the days without pay.
     """
     if permit.patron_day:
         return (*_patron(permit, facts), before)
-    credited, exact, summed = month_credit(permit.month_credit, facts.service, before)
+    service = facts.service
+    if permit.absences_by_day:
+        service = facts.employment or service
+    credited, exact, summed = month_credit(permit.month_credit, service, before)
+    if permit.absences_by_day:
+        credited *= 1 - facts.unpaid_share
+    if permit.abolished_festivities:
+        credited, exact = festivity_twelfths(facts.festivities), service.known
     hours = permit.hours_for(
         facts.headcount,
         facts.full_time_week,

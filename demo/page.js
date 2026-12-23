@@ -16,12 +16,14 @@ function toggleTheme() {
   try { localStorage.setItem("ccnl_theme", next); } catch (e) { /* storage blocked */ }
   applyTheme(next);
 }
+
 function applyTheme(theme) {
   document.documentElement.setAttribute("data-theme", theme);
   const btn = document.getElementById("btn-theme");
   btn.querySelector(".icon-sun").style.display  = theme === "ccnl-dark"  ? "" : "none";
   btn.querySelector(".icon-moon").style.display = theme === "ccnl-light" ? "" : "none";
 }
+
 // ── Language ────────────────────────────────────────────────────────────────
 
 let _strings = {};
@@ -59,8 +61,8 @@ function applyTranslations() {
     const val = _strings[el.dataset.i18nAria];
     if (val !== undefined) el.setAttribute("aria-label", val);
   }
-  document.getElementById("btn-it").classList.toggle("active", _lang === "it");
-  document.getElementById("btn-en").classList.toggle("active", _lang === "en");
+  document.getElementById("btn-it").setAttribute("aria-pressed", String(_lang === "it"));
+  document.getElementById("btn-en").setAttribute("aria-pressed", String(_lang === "en"));
   document.documentElement.lang = _lang;
 }
 
@@ -84,7 +86,25 @@ function fmt(v, digits = 2) {
   return new Intl.NumberFormat(_lang === "en" ? "en-GB" : "it-IT", {
     style: "currency", currency: "EUR",
     minimumFractionDigits: digits, maximumFractionDigits: digits,
+    // Italian leaves 1658,59 ungrouped by default, beside 26.200,06.
+    useGrouping: "always",
   }).format(v);
+}
+
+function fmtNumber(v) {
+  return new Intl.NumberFormat(_lang === "en" ? "en-GB" : "it-IT", { maximumFractionDigits: 2 }).format(v);
+}
+
+function fmtDate(iso) {
+  return new Intl.DateTimeFormat(_lang === "en" ? "en-GB" : "it-IT", { dateStyle: "medium", timeZone: "UTC" })
+    .format(new Date(iso));
+}
+
+// The name of a month 1-12, capitalised as at the start of a cell.
+function monthName(month) {
+  const name = new Intl.DateTimeFormat(_lang === "en" ? "en-GB" : "it-IT", { month: "long" })
+    .format(new Date(2026, month - 1, 1));
+  return name.charAt(0).toUpperCase() + name.slice(1);
 }
 
 function esc(s) {
