@@ -217,6 +217,9 @@ class InsuredAbsenceRules(BaseModel):
     indemnities of the maternity, paternity and gender-violence leave itself
     (D.L. 663/1979 art. 1 c. 6 for domestic work): the payslip carries the
     deduction of the days alone.  ``None`` when the employer advances them.
+    ``seasonal_advanced`` whether the employer advances them to a seasonal
+    worker too (:mod:`ccnl_engine.sickness.seasonal.rules`); ``None``: the
+    clause has not been read.
     ``gender_violence`` the days the CCNL adds to the leave of art. 24
     D.Lgs. 80/2015, paid by the employer; ``military_recall`` what a recall
     to arms does to the employment.  ``legacy_section_injury``
@@ -234,6 +237,7 @@ class InsuredAbsenceRules(BaseModel):
     parental_none: RuleProvenance | None = None
     parental_unpaid: RuleProvenance | None = None
     inps_pays_directly: RuleProvenance | None = None
+    seasonal_advanced: bool | None = None
     paternity: PaternityRules | None = None
     gender_violence: GenderViolenceRules | None = None
     military_recall: MilitaryRecallRules | None = None

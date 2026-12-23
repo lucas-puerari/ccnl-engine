@@ -36,6 +36,7 @@ from ccnl_engine.sickness.day.previous import used_before
 from ccnl_engine.sickness.day.recognition import denied_day, recognised_share
 from ccnl_engine.sickness.day.worker import worker_rate
 from ccnl_engine.sickness.holiday.rules import gross_holiday_boundary
+from ccnl_engine.sickness.hospital.rules import paid_share
 from ccnl_engine.sickness.window.rules import window_start
 
 if TYPE_CHECKING:
@@ -54,6 +55,7 @@ __all__ = [
 ]
 
 _ZERO = Decimal(0)
+_ONE = Decimal(1)
 
 
 class SickDayKind(StrEnum):
@@ -87,6 +89,8 @@ class SickDaySegment:
         inps_direct: Whether INPS pays its share to the worker directly,
             so the employer does not advance it.
         daily_share: Additional employer fraction of the reference-date wage.
+        lost: Share of the daily pay INPS does not pay in a hospital stay and
+            the CCNL does not make up; the integration is measured before it.
     """
 
     first: date
@@ -97,6 +101,7 @@ class SickDaySegment:
     worker_rate: Decimal
     inps_direct: bool = False
     daily_share: Decimal = _ZERO
+    lost: Decimal = _ZERO
 
     @property
     def employer_rate(self) -> Decimal:
@@ -113,6 +118,7 @@ class _Day:
     worker_rate: Decimal
     inps_direct: bool = False
     daily_share: Decimal = _ZERO
+    lost: Decimal = _ZERO
 
 
 @dataclass(frozen=True)
@@ -166,6 +172,21 @@ def _fixed_term_limit(
     return _FixedTermLimit(worked, max(employed, 0), short)
 
 
+def _paid_by_inps(
+    index: int,
+    rules: SickPayRules,
+    limit: _FixedTermLimit | agricultural.AgriculturalLimit | None,
+) -> bool:
+    """Return whether INPS pays the indemnity of day ``index`` to the worker.
+
+    Returns:
+        ``True`` for a seasonal worker the employer does not advance it to, and
+        past the days it advances to another fixed-term worker.
+    """
+    after = None if limit is None else limit.direct_after
+    return rules.seasonal_direct is True or (after is not None and index > after)
+
+
 def _classify(
     index: int,
     day: date,
@@ -175,11 +196,13 @@ def _classify(
     daily_share: Decimal = _ZERO,
     *,
     hospital: bool = False,
+    share: Decimal = _ONE,
 ) -> _Day:
     """Return the kind, INPS rate and worker rate of sick day ``index``.
 
     A day of the probation of a CCNL that pays after it has the INPS share
     alone; a day of a hospital stay adds the hospital share of the CCNL.
+    ``share`` is the fraction of the band INPS pays on it (:mod:`..hospital`).
 
     Returns:
         The treatment; an ``employer_share`` adds to the INPS rate it pays.
@@ -194,19 +217,16 @@ def _classify(
         return _Day(SickDayKind.CARENZA, _ZERO, carenza, daily_share=daily_share)
     band = rules.inps.band_rate(index) if rules.inps_cover else _ZERO
     paid = band > _ZERO and inps.take(day, rules.inps.annual_max_days)
-    rate = band if paid else _ZERO
-    direct = (
-        paid
-        and limit is not None
-        and limit.direct_after is not None
-        and index > limit.direct_after
-    )
+    rate = band * share if paid else _ZERO
+    direct = paid and _paid_by_inps(index, rules, limit)
     if ccnl.beyond_comporto:
         return _Day(SickDayKind.BEYOND_COMPORTO, rate, rate, direct)
     if on_probation:
         return _Day(SickDayKind.INDEMNIFIED, rate, rate, direct, daily_share)
-    worker = worker_rate(ccnl, rules.ccnl, rate, paid, stay)
-    return _Day(SickDayKind.INDEMNIFIED, rate, worker, direct, daily_share)
+    follows = rules.ccnl.integration_follows_indemnity and day not in rules.holidays
+    lost = band - rate if paid and follows else _ZERO
+    worker = worker_rate(ccnl, rules.ccnl, rate + lost, paid, stay) - lost
+    return _Day(SickDayKind.INDEMNIFIED, rate, worker, direct, daily_share, lost)
 
 
 def _walk(
@@ -255,7 +275,10 @@ def _walk(
         )
         stay = any(start <= day <= end for start, end in stays)
         treated = (treatment, limit)
-        kind = _classify(index, day, rules, inps, treated, extra, hospital=stay)
+        part = paid_share(rules, episode, day)
+        kind = _classify(
+            index, day, rules, inps, treated, extra, hospital=stay, share=part
+        )
         yield day, index, denied_day(kind, index, day, rules)
 
 
@@ -277,41 +300,14 @@ def classify_days(
         last = segments[-1] if segments else None
         if (
             last is not None
-            and last.kind is treatment.kind
-            and (last.inps_rate, last.worker_rate, last.inps_direct, last.daily_share)
-            == (
-                treatment.inps_rate,
-                treatment.worker_rate,
-                treatment.inps_direct,
-                treatment.daily_share,
-            )
+            and all(getattr(last, k) == v for k, v in vars(treatment).items())
             and not gross_holiday_boundary(
                 rules.ccnl.holiday, rules.holidays, day, last.last
             )
         ):
-            segments[-1] = SickDaySegment(
-                last.first,
-                day,
-                last.first_index,
-                last.kind,
-                last.inps_rate,
-                last.worker_rate,
-                last.inps_direct,
-                last.daily_share,
-            )
+            segments[-1] = replace(last, last=day)
             continue
-        segments.append(
-            SickDaySegment(
-                day,
-                day,
-                index,
-                treatment.kind,
-                treatment.inps_rate,
-                treatment.worker_rate,
-                treatment.inps_direct,
-                treatment.daily_share,
-            )
-        )
+        segments.append(SickDaySegment(day, day, index, **vars(treatment)))
     return tuple(segments)
 
 

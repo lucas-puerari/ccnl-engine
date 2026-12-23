@@ -731,8 +731,8 @@
       "institute": "fourteenth_month",
       "variant": "ordinary_july_payment",
       "source": {
-        "document_id": "uiltucs-it-pdf-turismo-ccnl_turismo_confcommercio_2010-pdf",
-        "section": "Art. 161"
+        "document_id": "intranet-federalberghi-it-pubblicazioni-ccnl-20turismo-ccnl-20turismo-205-20lugl",
+        "section": "Art. 161 (2024)"
       },
       "discriminant": "service in twelve months before 1 July",
       "rule": "ccnl/turismo-federalberghi-alberghi-minori:fourteenth_month",
@@ -1051,8 +1051,8 @@
       "institute": "insured_absence",
       "variant": "maternity",
       "source": {
-        "document_id": "uiltucs-it-pdf-turismo-ccnl_turismo_confcommercio_2010-pdf",
-        "section": "Art. 179"
+        "document_id": "intranet-federalberghi-it-pubblicazioni-ccnl-20turismo-ccnl-20turismo-205-20lugl",
+        "section": "Art. 179 (2024)"
       },
       "discriminant": "maternity",
       "rule": "work_rules.insured_absence.maternity",
@@ -1199,8 +1199,8 @@
       "institute": "maternity",
       "variant": "mandatory_five_month_net_topup",
       "source": {
-        "document_id": "uiltucs-it-pdf-turismo-ccnl_turismo_confcommercio_2010-pdf",
-        "section": "Art. 179"
+        "document_id": "intranet-federalberghi-it-pubblicazioni-ccnl-20turismo-ccnl-20turismo-205-20lugl",
+        "section": "Art. 179 (2024)"
       },
       "discriminant": "mandatory maternity leave beginning after August 2003",
       "rule": "ccnl/turismo-federalberghi-alberghi-minori:maternity",
@@ -1218,11 +1218,13 @@
         "section": "Art. 178 comma 10 (2024)"
       },
       "discriminant": "seasonal_paid_by_inps",
-      "rule": "work_rules.insured_absence",
+      "rule": "work_rules.insured_absence.seasonal_advanced",
       "calculation": "maternity",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Art. 178 c. 10 (2024 text, p. 54) and D.L. 663/1979 art. 1 c. 6: INPS pays the maternity indemnity straight to the workers hired for a fixed term for seasonal work. The run advances it: a month at level 4, 1,897.78. A rule of the law, of every CCNL. Missing: the direct payment for a contract stated as seasonal. The amounts are on the pay table of turismo-federalberghi."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/agreement/test_turismo_small_hotels_shared_rules.py::test_the_block_is_the_one_of_the_main_file[work_rules.insured_absence]"
+      ],
+      "remediation": "Recheck the linked test against art. 178 c. 10 (2024 text, p. 54) and D.L. 663/1979 art. 1 c. 6 when they change; the parental leave follows by D.Lgs. 151/2001 art. 34 c. 4"
     },
     {
       "id": "meal_lodging_historical_2014_breakfast",
@@ -2127,9 +2129,11 @@
       "discriminant": "reduced_inps_indemnity",
       "rule": "work_rules.sickness_rules",
       "calculation": "sickness",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Arts. 228 c. 4 (p. 184) and 278 c. 4 (p. 203): when INPS pays a reduced indemnity the employer does not make up the part left out. The indemnity of a worker in hospital with no dependants is reduced by law and the run pays it whole: 14 days of March 2026 at level 4, 337.25 against 134.90. A rule of the law, of every CCNL. Missing: the reduction and who counts as a dependant. The amounts are on the pay table of turismo-federalberghi."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/sickness/test_turismo_inps_indemnity_text.py::test_the_reduction_in_hospital_stays_on_the_worker[turismo-federalberghi-alberghi-minori-alone]"
+      ],
+      "remediation": "Recheck the linked test against arts. 228 c. 4 and 278 c. 4 (2010 text, pp. 184 and 203) and INPS circ. 132/2021 point 2.3 when they change; the caller states SicknessEpisode.has_dependants"
     },
     {
       "id": "sickness_seasonal_paid_by_inps",
@@ -2140,11 +2144,13 @@
         "section": "Art. 228 comma 1 lettera a"
       },
       "discriminant": "seasonal_paid_by_inps",
-      "rule": "work_rules.sickness_rules",
+      "rule": "work_rules.sickness_rules.seasonal_advanced",
       "calculation": "sickness",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Art. 228 c. 1 a) (2010 text, p. 184) and D.L. 663/1979 art. 1 c. 6: INPS pays its indemnity straight to the workers hired for a fixed term for seasonal work. The run puts it in the payslip as an advance of the employer: 14 days of July 2026 at level 4, 344.36. A rule of the law, of every CCNL. Missing: the direct payment for a contract stated as seasonal. The amounts are on the pay table of turismo-federalberghi."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/sickness/test_turismo_inps_indemnity_text.py::test_inps_pays_the_sickness_of_a_seasonal_worker[turismo-federalberghi-alberghi-minori-seasonal]"
+      ],
+      "remediation": "Recheck the linked test against art. 228 c. 1 a) (2010 text, p. 184) and D.L. 663/1979 art. 1 c. 6 when they change; other fixed-term workers are still advanced the indemnity"
     },
     {
       "id": "sub_sector_alpine_huts",
@@ -2555,8 +2561,8 @@
       "institute": "thirteenth_month",
       "variant": "ordinary_accrual",
       "source": {
-        "document_id": "uiltucs-it-pdf-turismo-ccnl_turismo_confcommercio_2010-pdf",
-        "section": "Art. 160"
+        "document_id": "intranet-federalberghi-it-pubblicazioni-ccnl-20turismo-ccnl-20turismo-205-20lugl",
+        "section": "Art. 160 (2024)"
       },
       "discriminant": "Christmas bonus, partial service and unpaid absence",
       "rule": "ccnl/turismo-federalberghi-alberghi-minori:thirteenth_month",
