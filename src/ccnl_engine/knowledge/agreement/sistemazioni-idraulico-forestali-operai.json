@@ -421,6 +421,27 @@
         "findings": [
           "The agreement already relies on the 2021-2024 terms; the 2023 PDF reproduces this article."
         ]
+      },
+      {
+        "id": "2026-12-23-ai-fourth-of-october",
+        "date": "2026-12-23",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "4 October in the list of the holidays, coordinated text of the renewal of 4 December 2025, PDF p. 39.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.sunday_holidays"
+        ],
+        "outcome": "confirmed",
+        "sources": [
+          {
+            "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL-Idraulico-Forestale-2025-2028.pdf",
+            "sha256": "2d18f9e215d4d51cfee66aa514c1c83a7d60e1d7c48b1b1f1a9764f00658e1e6"
+          }
+        ],
+        "findings": [
+          "4 October searched on 23 December 2026: the coordinated text of the renewal of 4 December 2025 (PDF p. 39, sha256 2d18f9e2...) has a closed list of holidays without it."
+        ]
       }
     ]
   },
@@ -1312,7 +1333,7 @@
     "source": "https://redigo.info/",
     "verification_status": "unverified",
     "published_at": "2026-09-11",
-    "source_hash": "7ad1845bea626c3707b27c7f5cc3b8749d8edbb456b082d4ab5c4e59450ab1b0",
+    "source_hash": "b6d66e8454f24ca72418d54fffeed47f9c1d0caae2758019f93c896d4437e7da",
     "source_type": "commercial_secondary"
   },
   "work_rules": {
@@ -1892,7 +1913,8 @@
           "extraction_timestamp": "2026-11-14T00:00:00Z",
           "effective_from": null,
           "verification_status": "unverified"
-        }
+        },
+        "note": "4 October searched on 23 December 2026: the coordinated text of the renewal of 4 December 2025 (PDF p. 39, sha256 2d18f9e2...) has a closed list of holidays without it."
       }
     },
     "parental_hourly": {

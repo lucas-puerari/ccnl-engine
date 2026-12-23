@@ -73,7 +73,7 @@ def _whole_month(
     Returns:
         The pay of the month (:func:`~ccnl_engine.absence.month.rules.whole_month_pay`)
         shared by the days of each absence with ``no_pay_due`` and no
-        share paid by the employer (``AbsenceRules.paid_reasons``); empty when
+        share paid by the employer (``AbsenceRules.reasons``); empty when
         a payable day of ``month`` is in none of them.  A Sunday left out, or
         a Saturday the divisor does not count, is no payable day; a holiday
         on a weekday is.

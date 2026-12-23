@@ -22,6 +22,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from ccnl_engine.absence.named.rules import leave_seniority_issue
 from ccnl_engine.agreement.cohort.rules import cohort_issue
 from ccnl_engine.apprenticeship.completion import benefit_hire_issue
 from ccnl_engine.compensation.entry.step.rules import chain_entry, hired_within_wait
@@ -273,4 +274,5 @@ def fact_issues(ctx: RunContext) -> tuple[CalculationIssue | None, ...]:
         una_tantum_hire_issue(ctx),
         welfare_issue(ctx),
         probation_length_issue(ctx),
+        leave_seniority_issue(ctx),
     )

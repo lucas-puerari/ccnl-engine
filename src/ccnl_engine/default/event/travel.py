@@ -100,6 +100,11 @@ TRAVEL_DEFAULTS: Mapping[str, FieldDefault] = {
         "working hours (Laterizi art. 89): there, unstated, the event "
         "without daily_amount is rejected"
     ),
+    "TravelAllowanceEvent.travel_hours_at_work": absence_is_fact(
+        "read only by a CCNL that pays whole the first hours of travel of a "
+        "day (Terme art. 40): there, unstated, the event with travel_hours "
+        "and without daily_amount is rejected"
+    ),
     "TravelAllowanceEvent.night_overlap": absence_is_fact(
         "read only by a CCNL that pays the night allowance on an absence "
         "overlapping the night hours (Logistica art. 16): there, unstated "
