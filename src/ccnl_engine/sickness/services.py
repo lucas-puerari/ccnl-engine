@@ -7,9 +7,10 @@ adjustment or extra-month run posts no monthly pay, so an episode passed
 to it is rejected and no day is counted twice.
 
 The sick days are deducted and paid with the daily quota of the CCNL
-absence rule, the one a partial month is prorated with, on the pay chain of
-a fully employed month.  INPS cover follows the INPS rules of the bundle
-for the CCNL's tax sector, the worker's category and the contract type.
+sickness rule, else of its absence rule, the one a partial month is prorated
+with, on the pay chain of a fully employed month.  INPS cover follows the
+INPS rules of the bundle for the CCNL's tax sector, the worker's category and
+the contract type.
 """
 
 from __future__ import annotations
@@ -64,30 +65,38 @@ def _name(ccnl: CCNL) -> str:
     return f"ccnl/{ccnl.meta.ccnl_id}" if ccnl.ruleset is None else ccnl.ruleset.id
 
 
-def _method(ccnl: CCNL) -> DailyDivisorMethod | None:
+def _method(ccnl: CCNL, *, partial: bool = False) -> DailyDivisorMethod | None:
     """Return the daily-quota method of a sick day.
+
+    Args:
+        ccnl: The CCNL of the worker.
+        partial: Whether the run pays part of its month.
 
     Returns:
         The method of the sickness rules when they set their own, else the
-        one of the CCNL absence rule, ``None`` without either.
+        one of the CCNL absence rule, ``None`` without either.  A partial
+        month paid by the working days of the month keeps them for its sick
+        days: in other parts they could deduct more than it pays.
     """
     work = ccnl.work_rules
     if work is None:
         return None
     sickness, absence = work.sickness_rules, work.absence_rules
-    if sickness is not None and sickness.daily_divisor_method is not None:
-        return sickness.daily_divisor_method
-    return None if absence is None else absence.daily_divisor_method
+    general = None if absence is None else absence.daily_divisor_method
+    if partial and general is DailyDivisorMethod.BY_MONTH_HOURS:
+        return general
+    own = None if sickness is None else sickness.daily_divisor_method
+    return general if own is None else own
 
 
-def _quota(ccnl: CCNL, day: date) -> DailyQuota | None:
+def _quota(ccnl: CCNL, day: date, *, partial: bool = False) -> DailyQuota | None:
     """Return the daily quota of a sick day in force on ``day``.
 
     Returns:
         The quota, ``None`` without a method, or for ``by_hourly`` without
         the hourly divisor or the daily hours.
     """
-    method = _method(ccnl)
+    method = _method(ccnl, partial=partial)
     if method is None:
         return None
     if method is DailyDivisorMethod.BY_MONTH_HOURS:
@@ -165,7 +174,7 @@ def sickness_terms(ctx: RunContext) -> SicknessTerms:
         employed=_employed(ctx),
         history=SicknessHistory(ctx.opening.accrual.sickness_episodes),
         rules=rules,
-        quota=_quota(ccnl, competence),
+        quota=_quota(ccnl, competence, partial=ctx.proration.partial),
         chain=ctx.regular_chain,
         rule=f"{_name(ccnl)}:work_rules.sickness_rules",
         rule_version=(

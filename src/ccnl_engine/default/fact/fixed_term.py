@@ -58,9 +58,11 @@ FIXED_TERM_DEFAULTS: Mapping[str, FieldDefault] = {
         FactEnforcement.REPORTED,
         "unknown planned length: a sickness episode of a CCNL that scales the "
         "sick pay and the comporto of a short contract by it (Chimica art. 40 "
-        "B-C) raises MissingRequiredFactError; from the event a CCNL pays a "
-        "short contract less at (Terme art. 44) it has a missing_fact "
-        "planned_months blocker; other runs do not read it",
+        "B-C) raises MissingRequiredFactError; one whose days pass those of the "
+        "shortest contract, where the CCNL scales them in direct proportion "
+        "(Federmeccanica), has a missing_fact planned_months blocker, and so "
+        "from the event a CCNL pays a "
+        "short contract less at (Terme art. 44); other runs do not read it",
     ),
     "FixedTerm.term_ends_on": requires_fact(
         "termination_notice",
