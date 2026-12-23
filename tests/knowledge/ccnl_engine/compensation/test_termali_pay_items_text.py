@@ -96,11 +96,13 @@ def _run(
     worker: Employment,
     *events: WorkEvent,
     hours: ContributableHours | None = None,
+    run: PayrollRun | None = None,
 ) -> PeriodResult:
+    run = run or PayrollRun.regular(2026, 3)
     return ENGINE.calculate_period(
         PeriodInput(
-            run=PayrollRun.regular(2026, 3),
-            payment_date=date(2026, 3, 27),
+            run=run,
+            payment_date=date(run.year, run.month, 27),
             employment=worker,
             employer=EMPLOYER,
             facts=PeriodFacts(events=events, ordinary_hours_worked=hours),
@@ -289,6 +291,30 @@ def test_the_cash_handling_is_seven_per_cent() -> None:
 
     assert paid.period_gross - month.period_gross == Decimal("109.97")
     assert _tfr(paid) <= _tfr(month)
+
+
+@pytest.mark.census("aziende-termali-federterme")
+@pytest.mark.parametrize(
+    ("run", "due"),
+    [
+        (PayrollRun.fourteenth(2026, 6), "112.42"),
+        (PayrollRun.thirteenth(2026, 12), "114.87"),
+    ],
+    ids=["fourteenth", "thirteenth"],
+)
+def test_the_cash_handling_is_in_the_extra_months(run: PayrollRun, due: str) -> None:
+    """Art. 37 I: "pari alla retribuzione mensile di fatto percepita".
+
+    7% of 1,091.20 + 514.86 in June and of 1,126.20 + 514.86 in December.
+    Art. 43 II lists the two months whole, so the TFR takes it with them.
+    """
+    period = EmploymentPeriod(date(2025, 1, 1), None)
+    role = frozenset({"maneggio_denaro"})
+    paid = _run(_worker("4", _IMPIEGATO, period, roles=role), run=run)
+    month = _run(_worker("4", _IMPIEGATO, period), run=run)
+
+    assert paid.period_gross - month.period_gross == Decimal(due)
+    assert _tfr(paid) > _tfr(month)
 
 
 @pytest.mark.census("aziende-termali-federterme")

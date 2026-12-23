@@ -598,7 +598,7 @@
           "section": "Art. 38",
           "quote": "Alle lavoratrici ed ai lavoratori assunti a tempo determinato in relazione alla stagione termale viene corrisposto, contestualmente al trattamento di fine rapporto, un importo commisurato come segue: - 1°, 2° e 3° livello: Euro 8,52 per ogni mese di durata del rapporto di lavoro. - 4° S, 4°, 5° e 6° livello: Euro 5,68 per ogni mese di durata del rapporto di lavoro. III. Quando si debba determinare il premio spettante in frazione di mese, si procede alla corresponsione delle quote giornaliere (26 esimi) rapportate alla presenza effettiva. IV. Il predetto importo non sarà considerato utile ai fini della determinazione dei vari istituti, legali e contrattuali né del trattamento di fine rapporto."
         },
-        "transformation": "The amount of the level for each calendar month of the contract, a fraction of a month by its days from Monday to Saturday over 26. The quadri of 1SA and 1SB are not named and are paid none.",
+        "transformation": "The amount of the level for each calendar month of the contract, a fraction of a month by its days from Monday to Saturday over 26. The quadri of 1SA and 1SB are not named and are paid none. Readings, with the other one at level 5. The months are those of the calendar: from 15 October to 20 March 4 months and 32 days, 29.71; counted from the day of the hire they are 5 months and 5 days, 29.49. Point III speaks of 'presenza effettiva': the days of the part months are those of the contract, and an absence among them is not taken off; the other reading takes off 5.68 / 26 = 0.22 a day.",
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-6",
@@ -1040,7 +1040,7 @@
                     "verification_status": "verified",
                     "review_id": "2026-11-07-ai-aziende-termali-federterme-corrections"
                   },
-                  "transformation": "Art. 43 II (PDF p. 51) takes 'esclusivamente' the elements it lists for the TFR: the EDR is not one."
+                  "transformation": "Art. 43 II (PDF p. 51) takes 'esclusivamente' the elements it lists for the TFR: the EDR of the month is not one; the thirteenth, which holds it, is listed whole."
                 }
               }
             ]
@@ -1064,7 +1064,8 @@
             }
           },
           "months_per_year": 13,
-          "tfr_relevant": false
+          "tfr_relevant": false,
+          "extra_months_in_tfr": true
         }
       ],
       "category": "operaio",
@@ -1300,7 +1301,7 @@
                     "verification_status": "verified",
                     "review_id": "2026-11-07-ai-aziende-termali-federterme-corrections"
                   },
-                  "transformation": "Art. 43 II (PDF p. 51) takes 'esclusivamente' the elements it lists for the TFR: the EDR is not one."
+                  "transformation": "Art. 43 II (PDF p. 51) takes 'esclusivamente' the elements it lists for the TFR: the EDR of the month is not one; the thirteenth, which holds it, is listed whole."
                 }
               }
             ]
@@ -1324,7 +1325,8 @@
             }
           },
           "months_per_year": 13,
-          "tfr_relevant": false
+          "tfr_relevant": false,
+          "extra_months_in_tfr": true
         },
         {
           "code": "MANEGGIO_DENARO",
@@ -1344,8 +1346,8 @@
           "percentage_base_allowances": [
             "CONTINGENZA"
           ],
-          "months_per_year": 12,
           "tfr_relevant": false,
+          "extra_months_in_tfr": true,
           "provenance": {
             "status": "verified",
             "location": {
@@ -1360,7 +1362,7 @@
               "section": "Art. 49, I",
               "quote": "L’impiegato, la cui normale mansione consiste nel maneggio di denaro, per pagamenti e riscossioni, con responsabilità, per errori, anche finanziaria, ha diritto ad una particolare indennità mensile pari al 7% del minimo di stipendio della categoria di appartenenza e delle indennità di contingenza."
             },
-            "transformation": "7% of the minimo and the contingenza of the level, with the role 'maneggio_denaro' of Employment.roles, which the caller states for an impiegato alone; twelve times a year: \"indennità mensile\". Not in the closed list of the TFR (art. 43 II).",
+            "transformation": "7% of the minimo and the contingenza of the level, with the role 'maneggio_denaro' of Employment.roles, which the caller states for an impiegato alone. Paid each month and in the thirteenth and the fourteenth, which art. 37 I (PDF p. 47) sets at the 'retribuzione mensile di fatto percepita'; the other reading, an 'indennità mensile' for the twelve months alone, takes 109.97 off each of the two at level 4 (March 2026). Art. 43 II does not list the indemnity for the TFR, but lists the two extra months whole.",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
@@ -1607,7 +1609,7 @@
                     "verification_status": "verified",
                     "review_id": "2026-11-07-ai-aziende-termali-federterme-corrections"
                   },
-                  "transformation": "Art. 43 II (PDF p. 51) takes 'esclusivamente' the elements it lists for the TFR: the EDR is not one."
+                  "transformation": "Art. 43 II (PDF p. 51) takes 'esclusivamente' the elements it lists for the TFR: the EDR of the month is not one; the thirteenth, which holds it, is listed whole."
                 }
               }
             ]
@@ -1631,7 +1633,8 @@
             }
           },
           "months_per_year": 13,
-          "tfr_relevant": false
+          "tfr_relevant": false,
+          "extra_months_in_tfr": true
         },
         {
           "code": "MANEGGIO_DENARO",
@@ -1651,8 +1654,8 @@
           "percentage_base_allowances": [
             "CONTINGENZA"
           ],
-          "months_per_year": 12,
           "tfr_relevant": false,
+          "extra_months_in_tfr": true,
           "provenance": {
             "status": "verified",
             "location": {
@@ -1667,7 +1670,7 @@
               "section": "Art. 49, I",
               "quote": "L’impiegato, la cui normale mansione consiste nel maneggio di denaro, per pagamenti e riscossioni, con responsabilità, per errori, anche finanziaria, ha diritto ad una particolare indennità mensile pari al 7% del minimo di stipendio della categoria di appartenenza e delle indennità di contingenza."
             },
-            "transformation": "7% of the minimo and the contingenza of the level, with the role 'maneggio_denaro' of Employment.roles, which the caller states for an impiegato alone; twelve times a year: \"indennità mensile\". Not in the closed list of the TFR (art. 43 II).",
+            "transformation": "7% of the minimo and the contingenza of the level, with the role 'maneggio_denaro' of Employment.roles, which the caller states for an impiegato alone. Paid each month and in the thirteenth and the fourteenth, which art. 37 I (PDF p. 47) sets at the 'retribuzione mensile di fatto percepita'; the other reading, an 'indennità mensile' for the twelve months alone, takes 109.97 off each of the two at level 4 (March 2026). Art. 43 II does not list the indemnity for the TFR, but lists the two extra months whole.",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
@@ -1914,7 +1917,7 @@
                     "verification_status": "verified",
                     "review_id": "2026-11-07-ai-aziende-termali-federterme-corrections"
                   },
-                  "transformation": "Art. 43 II (PDF p. 51) takes 'esclusivamente' the elements it lists for the TFR: the EDR is not one."
+                  "transformation": "Art. 43 II (PDF p. 51) takes 'esclusivamente' the elements it lists for the TFR: the EDR of the month is not one; the thirteenth, which holds it, is listed whole."
                 }
               }
             ]
@@ -1938,7 +1941,8 @@
             }
           },
           "months_per_year": 13,
-          "tfr_relevant": false
+          "tfr_relevant": false,
+          "extra_months_in_tfr": true
         },
         {
           "code": "MANEGGIO_DENARO",
@@ -1958,8 +1962,8 @@
           "percentage_base_allowances": [
             "CONTINGENZA"
           ],
-          "months_per_year": 12,
           "tfr_relevant": false,
+          "extra_months_in_tfr": true,
           "provenance": {
             "status": "verified",
             "location": {
@@ -1974,7 +1978,7 @@
               "section": "Art. 49, I",
               "quote": "L’impiegato, la cui normale mansione consiste nel maneggio di denaro, per pagamenti e riscossioni, con responsabilità, per errori, anche finanziaria, ha diritto ad una particolare indennità mensile pari al 7% del minimo di stipendio della categoria di appartenenza e delle indennità di contingenza."
             },
-            "transformation": "7% of the minimo and the contingenza of the level, with the role 'maneggio_denaro' of Employment.roles, which the caller states for an impiegato alone; twelve times a year: \"indennità mensile\". Not in the closed list of the TFR (art. 43 II).",
+            "transformation": "7% of the minimo and the contingenza of the level, with the role 'maneggio_denaro' of Employment.roles, which the caller states for an impiegato alone. Paid each month and in the thirteenth and the fourteenth, which art. 37 I (PDF p. 47) sets at the 'retribuzione mensile di fatto percepita'; the other reading, an 'indennità mensile' for the twelve months alone, takes 109.97 off each of the two at level 4 (March 2026). Art. 43 II does not list the indemnity for the TFR, but lists the two extra months whole.",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
@@ -2221,7 +2225,7 @@
                     "verification_status": "verified",
                     "review_id": "2026-11-07-ai-aziende-termali-federterme-corrections"
                   },
-                  "transformation": "Art. 43 II (PDF p. 51) takes 'esclusivamente' the elements it lists for the TFR: the EDR is not one."
+                  "transformation": "Art. 43 II (PDF p. 51) takes 'esclusivamente' the elements it lists for the TFR: the EDR of the month is not one; the thirteenth, which holds it, is listed whole."
                 }
               }
             ]
@@ -2245,7 +2249,8 @@
             }
           },
           "months_per_year": 13,
-          "tfr_relevant": false
+          "tfr_relevant": false,
+          "extra_months_in_tfr": true
         },
         {
           "code": "MANEGGIO_DENARO",
@@ -2265,8 +2270,8 @@
           "percentage_base_allowances": [
             "CONTINGENZA"
           ],
-          "months_per_year": 12,
           "tfr_relevant": false,
+          "extra_months_in_tfr": true,
           "provenance": {
             "status": "verified",
             "location": {
@@ -2281,7 +2286,7 @@
               "section": "Art. 49, I",
               "quote": "L’impiegato, la cui normale mansione consiste nel maneggio di denaro, per pagamenti e riscossioni, con responsabilità, per errori, anche finanziaria, ha diritto ad una particolare indennità mensile pari al 7% del minimo di stipendio della categoria di appartenenza e delle indennità di contingenza."
             },
-            "transformation": "7% of the minimo and the contingenza of the level, with the role 'maneggio_denaro' of Employment.roles, which the caller states for an impiegato alone; twelve times a year: \"indennità mensile\". Not in the closed list of the TFR (art. 43 II).",
+            "transformation": "7% of the minimo and the contingenza of the level, with the role 'maneggio_denaro' of Employment.roles, which the caller states for an impiegato alone. Paid each month and in the thirteenth and the fourteenth, which art. 37 I (PDF p. 47) sets at the 'retribuzione mensile di fatto percepita'; the other reading, an 'indennità mensile' for the twelve months alone, takes 109.97 off each of the two at level 4 (March 2026). Art. 43 II does not list the indemnity for the TFR, but lists the two extra months whole.",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
@@ -2528,7 +2533,7 @@
                     "verification_status": "verified",
                     "review_id": "2026-11-07-ai-aziende-termali-federterme-corrections"
                   },
-                  "transformation": "Art. 43 II (PDF p. 51) takes 'esclusivamente' the elements it lists for the TFR: the EDR is not one."
+                  "transformation": "Art. 43 II (PDF p. 51) takes 'esclusivamente' the elements it lists for the TFR: the EDR of the month is not one; the thirteenth, which holds it, is listed whole."
                 }
               }
             ]
@@ -2552,7 +2557,8 @@
             }
           },
           "months_per_year": 13,
-          "tfr_relevant": false
+          "tfr_relevant": false,
+          "extra_months_in_tfr": true
         },
         {
           "code": "MANEGGIO_DENARO",
@@ -2572,8 +2578,8 @@
           "percentage_base_allowances": [
             "CONTINGENZA"
           ],
-          "months_per_year": 12,
           "tfr_relevant": false,
+          "extra_months_in_tfr": true,
           "provenance": {
             "status": "verified",
             "location": {
@@ -2588,7 +2594,7 @@
               "section": "Art. 49, I",
               "quote": "L’impiegato, la cui normale mansione consiste nel maneggio di denaro, per pagamenti e riscossioni, con responsabilità, per errori, anche finanziaria, ha diritto ad una particolare indennità mensile pari al 7% del minimo di stipendio della categoria di appartenenza e delle indennità di contingenza."
             },
-            "transformation": "7% of the minimo and the contingenza of the level, with the role 'maneggio_denaro' of Employment.roles, which the caller states for an impiegato alone; twelve times a year: \"indennità mensile\". Not in the closed list of the TFR (art. 43 II).",
+            "transformation": "7% of the minimo and the contingenza of the level, with the role 'maneggio_denaro' of Employment.roles, which the caller states for an impiegato alone. Paid each month and in the thirteenth and the fourteenth, which art. 37 I (PDF p. 47) sets at the 'retribuzione mensile di fatto percepita'; the other reading, an 'indennità mensile' for the twelve months alone, takes 109.97 off each of the two at level 4 (March 2026). Art. 43 II does not list the indemnity for the TFR, but lists the two extra months whole.",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
@@ -2835,7 +2841,7 @@
                     "verification_status": "verified",
                     "review_id": "2026-11-07-ai-aziende-termali-federterme-corrections"
                   },
-                  "transformation": "Art. 43 II (PDF p. 51) takes 'esclusivamente' the elements it lists for the TFR: the EDR is not one."
+                  "transformation": "Art. 43 II (PDF p. 51) takes 'esclusivamente' the elements it lists for the TFR: the EDR of the month is not one; the thirteenth, which holds it, is listed whole."
                 }
               }
             ]
@@ -2859,7 +2865,8 @@
             }
           },
           "months_per_year": 13,
-          "tfr_relevant": false
+          "tfr_relevant": false,
+          "extra_months_in_tfr": true
         },
         {
           "code": "MANEGGIO_DENARO",
@@ -2879,8 +2886,8 @@
           "percentage_base_allowances": [
             "CONTINGENZA"
           ],
-          "months_per_year": 12,
           "tfr_relevant": false,
+          "extra_months_in_tfr": true,
           "provenance": {
             "status": "verified",
             "location": {
@@ -2895,7 +2902,7 @@
               "section": "Art. 49, I",
               "quote": "L’impiegato, la cui normale mansione consiste nel maneggio di denaro, per pagamenti e riscossioni, con responsabilità, per errori, anche finanziaria, ha diritto ad una particolare indennità mensile pari al 7% del minimo di stipendio della categoria di appartenenza e delle indennità di contingenza."
             },
-            "transformation": "7% of the minimo and the contingenza of the level, with the role 'maneggio_denaro' of Employment.roles, which the caller states for an impiegato alone; twelve times a year: \"indennità mensile\". Not in the closed list of the TFR (art. 43 II).",
+            "transformation": "7% of the minimo and the contingenza of the level, with the role 'maneggio_denaro' of Employment.roles, which the caller states for an impiegato alone. Paid each month and in the thirteenth and the fourteenth, which art. 37 I (PDF p. 47) sets at the 'retribuzione mensile di fatto percepita'; the other reading, an 'indennità mensile' for the twelve months alone, takes 109.97 off each of the two at level 4 (March 2026). Art. 43 II does not list the indemnity for the TFR, but lists the two extra months whole.",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
@@ -3142,7 +3149,7 @@
                     "verification_status": "verified",
                     "review_id": "2026-11-07-ai-aziende-termali-federterme-corrections"
                   },
-                  "transformation": "Art. 43 II (PDF p. 51) takes 'esclusivamente' the elements it lists for the TFR: the EDR is not one."
+                  "transformation": "Art. 43 II (PDF p. 51) takes 'esclusivamente' the elements it lists for the TFR: the EDR of the month is not one; the thirteenth, which holds it, is listed whole."
                 }
               }
             ]
@@ -3166,7 +3173,8 @@
             }
           },
           "months_per_year": 13,
-          "tfr_relevant": false
+          "tfr_relevant": false,
+          "extra_months_in_tfr": true
         }
       ],
       "category": "quadro",
@@ -3402,7 +3410,7 @@
                     "verification_status": "verified",
                     "review_id": "2026-11-07-ai-aziende-termali-federterme-corrections"
                   },
-                  "transformation": "Art. 43 II (PDF p. 51) takes 'esclusivamente' the elements it lists for the TFR: the EDR is not one."
+                  "transformation": "Art. 43 II (PDF p. 51) takes 'esclusivamente' the elements it lists for the TFR: the EDR of the month is not one; the thirteenth, which holds it, is listed whole."
                 }
               }
             ]
@@ -3426,7 +3434,8 @@
             }
           },
           "months_per_year": 13,
-          "tfr_relevant": false
+          "tfr_relevant": false,
+          "extra_months_in_tfr": true
         }
       ],
       "category": "quadro",
@@ -5796,7 +5805,7 @@
           "section": "Art. 40, I to III; art. 41, III and IV",
           "quote": "Le ore di effettivo viaggio saranno compensate con la normale retribuzione fino ad un massimo di otto ore; le ore di effettivo viaggio eccedenti le otto ore, saranno compensate con il 50% della retribuzione normale. [...] Inoltre alla lavoratrice/al lavoratore trasferito è dovuta una indennità pari ad una mensilità di retribuzione se avente familiari a carico e mezza mensilità se non avente carichi di famiglia. IV. Nel caso che l’Azienda metta a disposizione del lavoratore un alloggio nella nuova sede di lavoro tali indennità sono ridotte alla metà."
         },
-        "transformation": "The hours of travel of a day at the hourly quota (art. 35 II b): 100% up to 8 hours, 50% later. A transfer pays a whole month of pay with dependants, half a month without, half of it with a lodging of the employer. No daily allowance: the costs are refunded. Neither is in the closed list of the TFR (art. 43 II).",
+        "transformation": "The hours of travel of a day at the hourly quota (art. 35 II b): 100% up to 8 hours, 50% later. A transfer pays a whole month of pay with dependants, half a month without, half of it with a lodging of the employer. No daily allowance: the costs are refunded. Neither is in the closed list of the TFR (art. 43 II). The 8 hours are of travel ('le ore di effettivo viaggio'), those travelled within the working hours, already in the month, included: with 5 hours after 6 of travel at work, 2 are paid whole and 3 at half, 29.56 at level 5. The words settle it, not the general criterion: every hour of travel of the day counts, and point III only forbids adding up different days. The reading not taken counts the 5 alone, 42.23.",
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-6",
@@ -5830,7 +5839,7 @@
                 "section": "Art. 69, V",
                 "quote": "le parti convengono che il contributo associativo alle OO.SS non potrà essere inferiore all’1% della retribuzione globale di fatto"
               },
-              "transformation": "1% of the whole monthly pay, the least the clause sets, on the twelve monthly payslips: the clause names no number of payments.",
+              "transformation": "1% of the whole monthly pay, the least the clause sets, on the twelve monthly payslips: the clause names no number of payments. The other reading takes them on the thirteenth and the fourteenth too, 14.64 and 14.54 more a year at level 5 (March 2026).",
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-6",
@@ -5867,7 +5876,7 @@
             "section": "Art. 48, V",
             "quote": "I permessi retribuiti potranno essere richiesti per un massimo di 90 ore pro-capite per triennio utilizzabili anche in un solo anno, sempreché il corso al quale il lavoratore intende partecipare si svolga per un numero di ore doppio di quelle richieste come permesso retribuito."
           },
-          "transformation": "90 hours in three years; the clause sets no proportion for a part-time worker.",
+          "transformation": "90 hours in three years; the clause sets no proportion for a part-time worker. The other reading takes them in proportion to the hours: 45 at half time.",
           "extraction": {
             "method": "ai",
             "model": "claude-opus-5-6",
@@ -6616,7 +6625,7 @@
         "date": "2026-12-23",
         "reviewer": "claude-opus-5-6",
         "reviewer_kind": "ai",
-        "scope": "Arts. 19 V (PDF p. 34), 23-bis (p. 39), 38 (pp. 47-48), 40 and 41 (pp. 49-50), 48 (p. 57), 49 (p. 58) and 69 V (p. 64), read on the OCR of the pages.",
+        "scope": "Arts. 19 V (PDF p. 34), 23-bis (p. 39), 37 I (p. 47), 38 (pp. 47-48), 40 and 41 (pp. 49-50), 43 II (p. 51), 48 (p. 57), 49 (p. 58) and 69 V (p. 64), read on the OCR of the pages.",
         "independence": "same_process",
         "checked": [
           "work_rules.travel_allowance",
@@ -6635,7 +6644,8 @@
           }
         ],
         "findings": [
-          "The hours of travel, the transfers, the bonus of the end of the season, the extra workers, the cash handling, the 45 hours of the discontinuous workers, the study permits and the union dues had no data."
+          "The hours of travel, the transfers, the bonus of the end of the season, the extra workers, the cash handling, the 45 hours of the discontinuous workers, the study permits and the union dues had no data.",
+          "The EDR inside the thirteenth was out of the TFR, though art. 43 II lists the thirteenth whole."
         ]
       }
     ]

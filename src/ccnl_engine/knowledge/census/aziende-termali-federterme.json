@@ -221,7 +221,9 @@
       "calculation": "cash_handling",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_termali_pay_items_text.py::test_the_cash_handling_is_seven_per_cent"
+        "tests/knowledge/ccnl_engine/compensation/test_termali_pay_items_text.py::test_the_cash_handling_is_seven_per_cent",
+        "tests/knowledge/ccnl_engine/compensation/test_termali_pay_items_text.py::test_the_cash_handling_is_in_the_extra_months[fourteenth]",
+        "tests/knowledge/ccnl_engine/compensation/test_termali_pay_items_text.py::test_the_cash_handling_is_in_the_extra_months[thirteenth]"
       ],
       "remediation": "Recheck art. 49 (PDF p. 58) at the next renewal: 7% of the minimo and the contingenza"
     },
