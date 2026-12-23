@@ -137,9 +137,11 @@
       "discriminant": "maitre_percentage",
       "rule": "ccnl/pubblici-esercizi-fipe-angem:base_salary",
       "calculation": "base_salary",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement rule and input facts for base_salary/maitre_percentage; collect a specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_fipe_service_percentage_text.py::test_the_maitre_has_the_fixed_integration_on_top"
+      ],
+      "remediation": "Art. 175 (PDF pp. 123-124): the fixed monthly integration is only territorial, stated as an IndividualElement on top of the percentage received; that a maitre has 5-20% more than each waiter (c. 2) is not checked, the engine sees one worker"
     },
     {
       "id": "base_salary_night_venues_service",
@@ -152,9 +154,13 @@
       "discriminant": "night_venues_service",
       "rule": "ccnl/pubblici-esercizi-fipe-angem:base_salary",
       "calculation": "base_salary",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement base_salary/night_venues_service per Articolo 270, including eligibility and amount; collect a variant-specific pytest node."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_fipe_service_percentage_text.py::test_the_hours_pay_the_supplement_alone[night-venue-overtime]",
+        "tests/knowledge/ccnl_engine/compensation/test_fipe_service_percentage_text.py::test_the_hours_pay_the_supplement_alone[night-venue]",
+        "tests/knowledge/ccnl_engine/compensation/test_fipe_service_percentage_text.py::test_the_percentage_received_is_the_pay_of_the_month[night-venue]"
+      ],
+      "remediation": "The caller states the amount received (PeriodFacts.service_percentage_pay), which is the pay owed: the engine does not check it against the 16% and 18% of the article, because the points of each worker are left to the territorial agreements (art. 167 c. 1) and the net bills are not a fact of the run. The limits are in the note of parameters.service_percentage. The role percentualista_locale_notturno leaves out the 25% of art. 124, held in the percentage (c. 2); the 60% of the night overtime stays owed"
     },
     {
       "id": "base_salary_percentualist_fixed_pay_option",
@@ -185,9 +191,22 @@
       "discriminant": "percentualist_indirect_pay",
       "rule": "ccnl/pubblici-esercizi-fipe-angem:base_salary",
       "calculation": "base_salary",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement base_salary/percentualist_indirect_pay per Articolo 179, including eligibility and amount; collect a variant-specific pytest node."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_fipe_service_percentage_text.py::test_the_days_not_worked_are_paid_on_the_table[ferie]",
+        "tests/knowledge/ccnl_engine/compensation/test_fipe_service_percentage_text.py::test_the_days_not_worked_are_paid_on_the_table[holiday]",
+        "tests/knowledge/ccnl_engine/compensation/test_fipe_service_percentage_text.py::test_the_days_not_worked_are_paid_on_the_table[permits]",
+        "tests/knowledge/ccnl_engine/compensation/test_fipe_service_percentage_text.py::test_the_end_pays_the_ratei_and_the_notice_on_the_table",
+        "tests/knowledge/ccnl_engine/compensation/test_fipe_service_percentage_text.py::test_the_extra_months_are_on_the_table[fourteenth]",
+        "tests/knowledge/ccnl_engine/compensation/test_fipe_service_percentage_text.py::test_the_extra_months_are_on_the_table[thirteenth]",
+        "tests/knowledge/ccnl_engine/compensation/test_fipe_service_percentage_text.py::test_the_hours_pay_the_supplement_alone[holiday]",
+        "tests/knowledge/ccnl_engine/compensation/test_fipe_service_percentage_text.py::test_the_hours_pay_the_supplement_alone[night-overtime]",
+        "tests/knowledge/ccnl_engine/compensation/test_fipe_service_percentage_text.py::test_the_hours_pay_the_supplement_alone[night]",
+        "tests/knowledge/ccnl_engine/compensation/test_fipe_service_percentage_text.py::test_the_hours_pay_the_supplement_alone[overtime]",
+        "tests/knowledge/ccnl_engine/compensation/test_fipe_service_percentage_text.py::test_the_seasonal_supplement_is_measured_on_the_table",
+        "tests/knowledge/ccnl_engine/compensation/test_fipe_service_percentage_text.py::test_the_sickness_is_integrated_on_the_table_without_a_deduction"
+      ],
+      "remediation": "Art. 179 (PDF p. 125). The notice indemnity is on the table pay (c. 3) with a notice, since the run does not hold the three-year average of art. 2121 c.c. that c. 2 asks for; the TFR accrues on the pay of each month, percentage included"
     },
     {
       "id": "base_salary_quadri_allowance",
@@ -217,9 +236,11 @@
       "discriminant": "service_banquets",
       "rule": "ccnl/pubblici-esercizi-fipe-angem:base_salary",
       "calculation": "base_salary",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement base_salary/service_banquets per Articolo 170, including eligibility and amount; collect a variant-specific pytest node."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_fipe_service_percentage_text.py::test_the_percentage_received_is_the_pay_of_the_month[banquets]"
+      ],
+      "remediation": "The caller states the amount received (PeriodFacts.service_percentage_pay), which is the pay owed: the engine does not check it against the 12% of the article, because the points of each worker are left to the territorial agreements (art. 167 c. 1) and the net bills are not a fact of the run. The limits are in the note of parameters.service_percentage. The part a territorial agreement gives to the internal staff (c. 2) is stated in the amount of each"
     },
     {
       "id": "base_salary_service_bar",
@@ -232,9 +253,11 @@
       "discriminant": "service_bar",
       "rule": "ccnl/pubblici-esercizi-fipe-angem:base_salary",
       "calculation": "base_salary",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement base_salary/service_bar per Articolo 169, including eligibility and amount; collect a variant-specific pytest node."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_fipe_service_percentage_text.py::test_the_percentage_received_is_the_pay_of_the_month[bar]"
+      ],
+      "remediation": "The caller states the amount received (PeriodFacts.service_percentage_pay), which is the pay owed: the engine does not check it against the 10-22% of the article, because the points of each worker are left to the territorial agreements (art. 167 c. 1) and the net bills are not a fact of the run. The limits are in the note of parameters.service_percentage"
     },
     {
       "id": "base_salary_service_family",
@@ -247,9 +270,11 @@
       "discriminant": "service_family",
       "rule": "ccnl/pubblici-esercizi-fipe-angem:base_salary",
       "calculation": "base_salary",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement base_salary/service_family per Articolo 173, including eligibility and amount; collect a variant-specific pytest node."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_fipe_service_percentage_text.py::test_the_percentage_received_is_the_pay_of_the_month[restaurant]"
+      ],
+      "remediation": "Art. 173 (PDF p. 123) gives the relatives of the employer who serve at the tables the percentage 'nella misura dovuta al percentualista dipendente': no pay of their own, the same role and amount received as an employee. The caller states the amount received (PeriodFacts.service_percentage_pay), which is the pay owed: the engine does not check it against the limits of the article, because the points of each worker are left to the territorial agreements (art. 167 c. 1) and the net bills are not a fact of the run. The limits are in the note of parameters.service_percentage"
     },
     {
       "id": "base_salary_service_local_agreements",
@@ -262,9 +287,11 @@
       "discriminant": "service_local_agreements",
       "rule": "ccnl/pubblici-esercizi-fipe-angem:base_salary",
       "calculation": "base_salary",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement base_salary/service_local_agreements per Articolo 174, including eligibility and amount; collect a variant-specific pytest node."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_fipe_service_percentage_text.py::test_the_percentage_received_is_the_pay_of_the_month[restaurant]"
+      ],
+      "remediation": "Art. 174 (PDF p. 123) freezes the measures of the provincial agreements in force on 31 October 1973: a worker paid by one of them states the amount received like any other. The frozen measures are not collected: no calculation would read them"
     },
     {
       "id": "base_salary_service_percentage",
@@ -277,9 +304,12 @@
       "discriminant": "service_percentage",
       "rule": "ccnl/pubblici-esercizi-fipe-angem:base_salary",
       "calculation": "base_salary",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement rule and input facts for base_salary/service_percentage; collect a specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_fipe_service_percentage_text.py::test_the_percentage_received_is_the_pay_of_the_month[restaurant]",
+        "tests/knowledge/ccnl_engine/compensation/test_fipe_service_percentage_text.py::test_the_scatti_are_paid_on_top_of_the_percentage"
+      ],
+      "remediation": "The caller states the amount received (PeriodFacts.service_percentage_pay), which is the pay owed: the engine does not check it against the limits of the article, because the points of each worker are left to the territorial agreements (art. 167 c. 1) and the net bills are not a fact of the run. The limits are in the note of parameters.service_percentage. A worker of role percentualista without the amount has a missing_fact blocker; a month below the table pay a notice, no article from 166 to 179 setting a guaranteed minimum"
     },
     {
       "id": "base_salary_service_restaurant",
@@ -292,9 +322,11 @@
       "discriminant": "service_restaurant",
       "rule": "ccnl/pubblici-esercizi-fipe-angem:base_salary",
       "calculation": "base_salary",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement base_salary/service_restaurant per Articolo 168, including eligibility and amount; collect a variant-specific pytest node."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_fipe_service_percentage_text.py::test_the_percentage_received_is_the_pay_of_the_month[restaurant]"
+      ],
+      "remediation": "The caller states the amount received (PeriodFacts.service_percentage_pay), which is the pay owed: the engine does not check it against the 10-15% (12% and 17% in the bottiglierie and birrerie) of the article, because the points of each worker are left to the territorial agreements (art. 167 c. 1) and the net bills are not a fact of the run. The limits are in the note of parameters.service_percentage"
     },
     {
       "id": "base_salary_small_firms",
@@ -1074,9 +1106,11 @@
       "discriminant": "percentualist_paid_permits",
       "rule": "ccnl/pubblici-esercizi-fipe-angem:leave",
       "calculation": "leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement leave/percentualist_paid_permits per Articolo 141, including eligibility and amount; collect a variant-specific pytest node."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_fipe_service_percentage_text.py::test_the_days_not_worked_are_paid_on_the_table[leaves-138-140]"
+      ],
+      "remediation": "Art. 141 (PDF p. 108): the working days of the leaves of arts. 138-140 are stated as a LeaveTakenEvent of the bucket giornate_permesso, paid a 26th of the table pay each and without a balance"
     },
     {
       "id": "leave_renewal_fractional_months",

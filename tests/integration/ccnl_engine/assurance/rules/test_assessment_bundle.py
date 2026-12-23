@@ -150,12 +150,16 @@ def _contractual(result: PeriodResult) -> bool:
 
     Returns:
         True when the pension fund decision has reason ``contractual_only``
-        or a fact of the contractual contribution is missing.
+        or a fact of the contractual contribution is missing, the category
+        of a pay that goes by it included (``pay_category_unknown``).
     """
     return any(
         d.capability == _PENSION and d.reason_code == "contractual_only"
         for d in result.decisions
-    ) or any(i.code.startswith("contractual_fund_") for i in result.issues)
+    ) or any(
+        i.code.startswith("contractual_fund_") or i.code == "pay_category_unknown"
+        for i in result.issues
+    )
 
 
 def _open_gaps(result: PeriodResult) -> list[str]:

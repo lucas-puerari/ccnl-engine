@@ -27,6 +27,7 @@ from ccnl_engine.inputs import (
     SeniorityFact,
     SenioritySource,
     WeeklyHours,
+    WorkerCategory,
 )
 from ccnl_engine.results import AccountKind
 
@@ -41,6 +42,7 @@ def _run(hours: int | None) -> PeriodResult:
             employment=Employment(
                 ccnl_id="multiservizi-anip",
                 level_code="2",
+                category=WorkerCategory.OPERAIO,
                 contract_type=Permanent(),
                 employment_period=EmploymentPeriod(_HIRED, None),
                 seniority=SeniorityFact.since(_HIRED, SenioritySource.EMPLOYER_RECORDS),

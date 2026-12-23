@@ -34,6 +34,7 @@ run has the same ``missing_fact`` blocker as the Prevedi amount per hour.
 
 from __future__ import annotations
 
+from dataclasses import replace
 from datetime import date, timedelta
 from decimal import Decimal
 from typing import TYPE_CHECKING
@@ -48,16 +49,22 @@ from ccnl_engine.compensation.proration.hourly import HourlyBasis
 from ccnl_engine.compensation.proration.hourly_rules import (
     hourly_ratio,
     paid_holiday_hours,
-    reject_hourly_absences,
+    reject_deducted_absences,
     selected_hourly_rate,
     service_hours,
 )
 from ccnl_engine.compensation.proration.hourly_rules import (
     hourly_rule as _hourly_rule,
 )
+from ccnl_engine.compensation.proration.policies import (
+    PAYING_KINDS,
+    partial_span,
+    unposted,
+)
 from ccnl_engine.compensation.proration.results import FULL_MONTH, RunProration
 from ccnl_engine.compensation.proration.rules import MonthProration
-from ccnl_engine.run.models import PayrollRun, RunKind
+from ccnl_engine.compensation.service_percentage.policies import percentage_basis
+from ccnl_engine.run.models import RunKind
 from ccnl_engine.types import present
 
 if TYPE_CHECKING:
@@ -65,86 +72,11 @@ if TYPE_CHECKING:
     from ccnl_engine.capability.rule.services import Rule
     from ccnl_engine.compensation.probation_exit.models import ProbationExitPay
     from ccnl_engine.employment.category.models import WorkerCategory
-    from ccnl_engine.employment.period.inputs import EmploymentPeriod
     from ccnl_engine.period.requests import PeriodCalculationRequest
 
 __all__ = ["run_proration"]
 
-#: Who posts the monthly pay of an adjustment run's month.
-_CORRECTED_RUN = "corrected_run"
 _ZERO = Decimal(0)
-#: Kinds of run that may post the monthly pay of their month.
-_PAYING_KINDS = frozenset({RunKind.REGULAR, RunKind.TERMINATION})
-
-
-def _posted_by(request: PeriodCalculationRequest, run_kind: RunKind) -> str | None:
-    """Return the run that posts the monthly pay instead of this one.
-
-    Returns:
-        ``corrected_run`` for an adjustment, the regular run of the month
-        for a termination run after it, ``None`` otherwise.
-    """
-    if run_kind is RunKind.ADJUSTMENT:
-        return _CORRECTED_RUN
-    if run_kind is not RunKind.TERMINATION:
-        return None
-    month = request.period_id
-    regular = PayrollRun.regular(month.year, month.month).identifier
-    closed = request.opening_state.accrual.competence_runs
-    return str(regular) if regular in closed else None
-
-
-def _unposted(
-    request: PeriodCalculationRequest, run_kind: RunKind
-) -> RunProration | None:
-    """Return the proration of a run that posts no monthly pay, if it is one.
-
-    Returns:
-        A proration naming the run that posts the monthly pay, or marking a
-        month not worked; ``None`` when the run may post it.
-    """
-    posted_by = _posted_by(request, run_kind)
-    if posted_by is not None:
-        return RunProration(span=None, posted_by=posted_by)
-    if _idle(request, run_kind):
-        return RunProration(span=None, idle=True)
-    return None
-
-
-def _idle(request: PeriodCalculationRequest, run_kind: RunKind) -> bool:
-    """Return whether the run would post the pay of a month not worked.
-
-    Returns:
-        ``True`` for a regular or termination run of a month outside the
-        months of the work pattern; ``False`` for an extra-month run, whose
-        rateo already leaves out the months not worked.
-    """
-    pattern = request.work_pattern
-    return (
-        run_kind in _PAYING_KINDS
-        and pattern is not None
-        and not pattern.works_in(request.period_id.month)
-    )
-
-
-def _partial_span(
-    request: PeriodCalculationRequest, run_kind: RunKind
-) -> tuple[date, date] | None:
-    """Return the employed span of a partly employed month the run pays.
-
-    Returns:
-        ``None`` for an extra-month run, an untracked employment or a fully
-        employed month.
-    """
-    period: EmploymentPeriod | None = request.employment_period
-    month = request.period_id
-    if (
-        run_kind not in _PAYING_KINDS
-        or period is None
-        or period.covers_month(month.year, month.month)
-    ):
-        return None
-    return period.span_in_month(month.year, month.month)
 
 
 def _hourly_basis(
@@ -169,7 +101,7 @@ def _hourly_basis(
     )
     if selected is None and worker_category not in spec.categories:
         return None
-    reject_hourly_absences(request)
+    reject_deducted_absences(request, "PeriodFacts.ordinary_hours_worked")
     name = f"ccnl/{ccnl.meta.ccnl_id}" if ccnl.ruleset is None else ccnl.ruleset.id
     month = request.period_id
     day = date(month.year, month.month, 1)
@@ -229,19 +161,51 @@ def run_proration(
     """Return the proration of the run of ``request``.
 
     Returns:
+        That of :func:`_table_proration`; on a run that posts the monthly
+        pay of a worker paid by the service percentage, with the percentage
+        received in place of the base of the table.
+    """
+    table = _table_proration(request, ccnl, run_kind, worker_category)
+    if run_kind not in PAYING_KINDS or not table.posts_pay:
+        return table
+    month = request.period_id
+    basis = percentage_basis(
+        request, ccnl, date(month.year, month.month, 1), table.apply
+    )
+    if basis is None:
+        return table
+    name = f"ccnl/{ccnl.meta.ccnl_id}" if ccnl.ruleset is None else ccnl.ruleset.id
+    provenance = present(ccnl.parameters.service_percentage).provenance
+    return replace(
+        table,
+        rules=((f"{name}:service_percentage", provenance), *table.rules),
+        source=provenance.location,
+        hourly=basis,
+    )
+
+
+def _table_proration(
+    request: PeriodCalculationRequest,
+    ccnl: CCNL,
+    run_kind: RunKind,
+    worker_category: WorkerCategory | None,
+) -> RunProration:
+    """Return the proration of a worker paid by the table or by the hour.
+
+    Returns:
         A proration that posts no monthly pay when another run posts it or
         the month is not worked;
         the hourly basis of a worker paid by the hour on a run that posts
         the monthly pay; :data:`FULL_MONTH` unless the run pays a partly
         employed month.
     """
-    unposted = _unposted(request, run_kind)
-    if unposted is not None:
-        return unposted
-    span = _partial_span(request, run_kind)
+    other = unposted(request, run_kind)
+    if other is not None:
+        return other
+    span = partial_span(request, run_kind)
     by_hour = (
         _hourly_basis(request, ccnl, span, worker_category)
-        if run_kind in _PAYING_KINDS
+        if run_kind in PAYING_KINDS
         else None
     )
     if by_hour is not None:

@@ -20,6 +20,7 @@ from ccnl_engine.catalog.loaders import load_ccnl
 from ccnl_engine.compensation.element.services import _resolve_chain
 from ccnl_engine.compensation.element.types import MonthlyPayChain
 from ccnl_engine.compensation.entry.transition import transitioned_level
+from ccnl_engine.compensation.option_element.rules import with_option_elements
 from ccnl_engine.employment.category.models import WorkerCategory
 from ccnl_engine.employment.fact.services import level_start_issue
 from ccnl_engine.employment.inputs import Apprentice, Permanent
@@ -34,7 +35,8 @@ from ccnl_engine.seniority.inputs import (
 
 
 def _chain(month: date, started_on: date | None) -> MonthlyPayChain:
-    ccnl = load_ccnl("logistica-trasporto-confetra")
+    raw = load_ccnl("logistica-trasporto-confetra")
+    ccnl, _ = with_option_elements(raw, "6J", {}, month)
     chain, _ = _resolve_chain(
         ccnl,
         ccnl.level_by_code("6J"),
@@ -181,7 +183,9 @@ def test_period_selects_hire_cohort_from_employment_period() -> None:
             employer=EmployerProfile(headcount=Headcount(50)),
             facts=PeriodFacts(regione="IT-25", comune_belfiore="F205"),
         ).calculation_request()
-        ccnl = load_ccnl(request.ccnl_id)
+        ccnl, _ = with_option_elements(
+            load_ccnl(request.ccnl_id), request.level_code, {}, date(2025, 7, 1)
+        )
         assert request.employment_period is not None
         chain, _ = _resolve_chain(
             ccnl,

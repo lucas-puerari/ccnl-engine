@@ -975,11 +975,17 @@
         "section": "Articolo 10"
       },
       "discriminant": "mixed_levels",
-      "rule": "ccnl/multiservizi-anip:worker_category",
+      "rule": "src/ccnl_engine/knowledge/agreement/multiservizi-anip.json#levels[*].category; parameters.seniority_increments.amount_by_level_by_category",
       "calculation": "worker_category",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Verify the variant against the signed CNEL deposits and the specific bundle/engine path; collect a discriminating pytest node before claiming implementation or absence."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/employment/test_multiservizi_levels_text.py::test_the_scatti_of_each_category[operaio]",
+        "tests/knowledge/ccnl_engine/employment/test_multiservizi_levels_text.py::test_the_scatti_of_each_category[impiegato]",
+        "tests/knowledge/ccnl_engine/employment/test_multiservizi_levels_text.py::test_the_notice_of_each_category[operaio-of-3]",
+        "tests/knowledge/ccnl_engine/employment/test_multiservizi_levels_text.py::test_the_notice_of_each_category[impiegato-of-3]",
+        "tests/knowledge/ccnl_engine/employment/test_multiservizi_levels_text.py::test_the_notice_of_each_category[impiegato-of-6]"
+      ],
+      "remediation": "Levels 2 to 6 hold impiegati and operai (Art. 10, PDF pp. 22-33): the declared category selects the scatti and the notice; a run without it is refused."
     },
     {
       "id": "worker_category_new_sector_nine_months",

@@ -19,9 +19,7 @@ if TYPE_CHECKING:
 
 __all__ = [
     "FULL_MONTH",
-    "HOURS_UNKNOWN",
     "MONTH_NOT_WORKED",
-    "PAID_BY_THE_HOUR",
     "POSTED_BY_ANOTHER_RUN",
     "PRORATED",
     "RULE_MISSING",
@@ -34,40 +32,10 @@ PRORATED = "pay_chain_prorated"
 RULE_MISSING = "partial_month_rule_missing"
 #: Reason of a ``base_salary`` decision of a run that posts no monthly pay.
 POSTED_BY_ANOTHER_RUN = "monthly_pay_posted_by_another_run"
-#: Reason of a ``base_salary`` decision paid on the ordinary hours worked.
-PAID_BY_THE_HOUR = "pay_chain_paid_by_the_hour"
-#: Reason of a ``base_salary`` decision paid by the hour without the hours.
-HOURS_UNKNOWN = "hourly_pay_hours_unknown"
 #: Reason of a ``base_salary`` decision of a month a vertical part time
 #: does not work.
 MONTH_NOT_WORKED = "vertical_part_time_month_not_worked"
 _NONE = "none"
-_HOURS_ISSUE = CalculationIssue(
-    code=HOURS_UNKNOWN,
-    capability="base_salary",
-    message=(
-        "the CCNL pays the worker by the ordinary hour worked, which the run "
-        "does not state: the pay of the month is undetermined, the amounts "
-        "shown leave it out; state PeriodFacts.ordinary_hours_worked, with the "
-        "hours of each service (ContributableHours.services) where the CCNL "
-        "pays a minimum per service"
-    ),
-    status=CalculationStatus.INCOMPLETE,
-    fact="ordinary_hours_worked",
-)
-_ELEMENTS_NOTICE = CalculationIssue(
-    code="hourly_rate_elements_unknown",
-    capability="base_salary",
-    message=(
-        "the worker is paid by the national hourly rate of the CCNL, which "
-        "applies where no territorial agreement or better condition sets "
-        "another; the run pays the national rate: state the hourly amount "
-        "they add as PeriodFacts.hourly_pay_elements, zero for none"
-    ),
-    status=CalculationStatus.PROVISIONAL,
-    fact="hourly_pay_elements",
-    blocks=False,
-)
 
 
 @dataclass(frozen=True)
@@ -121,7 +89,7 @@ class RunProration:
         CCNL rule to prorate with.
         """
         if self.hourly is not None:
-            return self.hourly.hours is None
+            return self.hourly.missing
         return self.partial and self.proration is None
 
     @property
@@ -132,7 +100,7 @@ class RunProration:
         if self.idle:
             return MONTH_NOT_WORKED
         if self.hourly is not None:
-            return HOURS_UNKNOWN if self.missing else PAID_BY_THE_HOUR
+            return self.hourly.reason
         if not self.partial:
             return None
         return RULE_MISSING if self.missing else PRORATED
@@ -173,13 +141,8 @@ class RunProration:
             return {"monthly_pay_posted_by": self.posted_by}
         if self.idle:
             return {"month_worked": "false"}
-        hourly = self.hourly
-        if hourly is not None:
-            hours = _NONE if hourly.hours is None else hourly.hours
-            inputs = {"ordinary_hours_worked": hours, "hourly_divisor": hourly.divisor}
-            if hourly.holiday_hours is not None:
-                inputs["paid_holiday_hours"] = hourly.holiday_hours
-            return inputs
+        if self.hourly is not None:
+            return self.hourly.inputs()
         if self.span is None:
             return {}
         first, last = self.span
@@ -203,9 +166,7 @@ class RunProration:
             ``missing_fact`` issue of a run paid by the hour without the hours.
         """
         if self.hourly is not None:
-            if self.missing:
-                return _HOURS_ISSUE
-            return _ELEMENTS_NOTICE if self.hourly.elements_unknown else None
+            return self.hourly.issue()
         if not self.missing or self.span is None:
             return self.notice
         first, last = self.span

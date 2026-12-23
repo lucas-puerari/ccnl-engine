@@ -60,20 +60,23 @@ def hourly_ratio(weekly: WeeklyHours | None, full: WeeklyHours | None) -> Decima
     return Decimal(1)
 
 
-def reject_hourly_absences(request: PeriodCalculationRequest) -> None:
-    """Reject an absence event of a worker paid by the hour.
+def reject_deducted_absences(request: PeriodCalculationRequest, fact: str) -> None:
+    """Reject an absence event of a worker whose pay already leaves it out.
+
+    Args:
+        request: The period request.
+        fact: Public fact whose value holds the time worked alone.
 
     Raises:
-        InvalidInputError: When the request carries an ``AbsenceEvent``: its
-            hours are not among the hours worked, so it would deduct them
-            twice.
+        InvalidInputError: When the request carries an ``AbsenceEvent``: the
+            absent time is not in ``fact``, so it would be deducted twice.
     """
     for i, event in enumerate(request.events):
         if isinstance(event, AbsenceEvent):
             msg = (
-                "the CCNL pays the worker by the hour: the absent hours are "
-                "already excluded from PeriodFacts.ordinary_hours_worked, an "
-                "AbsenceEvent would deduct them a second time"
+                "the CCNL pays the worker for the time worked: the absent "
+                f"hours are already excluded from {fact}, an AbsenceEvent "
+                "would deduct them a second time"
             )
             raise InvalidInputError(
                 msg, field=f"PeriodFacts.events[{i}]", feature="base_salary"
