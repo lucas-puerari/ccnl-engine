@@ -3,7 +3,9 @@
 Art. 35: "Gli impiegati forestali si classificano in sei livelli"; art. 36:
 the quadri are "nell'ambito del predetto livello degli impiegati", the sixth
 (level I6Q).  Art. 37 has one column of premiums: 50% at night and on a
-holiday.  Four hours of night at level I1 are 1,414.57 / 169 x 4 x 50% = 16.74.
+holiday.  Four hours of night at level I1 are 1,414.57 / 169 x 4 x 50% = 16.74;
+at I6 and I6Q (2,018.65 + 132.20) / 169 x 4 x 50% = 25.45, as art. 39 c. 3 does not list the
+indennità di funzione among the elements of the hour.
 """
 
 from __future__ import annotations
@@ -37,7 +39,7 @@ def test_the_levels_hold_impiegati_and_the_quadri_of_the_sixth() -> None:
     [
         ("I1", "16.74", "1988.20"),
         ("I6", "25.45", "2893.33"),
-        ("I6Q", "26.67", "3032.09"),
+        ("I6Q", "25.45", "3030.36"),
     ],
 )
 def test_the_category_is_not_asked(level: str, premium: str, cost: str) -> None:
