@@ -11,23 +11,50 @@ hours with 20% on top of the normal pay.
 1 November 2026 is a Sunday; level 4, 1,695.69 a month, 172 hours.  With the
 rest on Sunday the day is of c. 4: 1,695.69 / 26 = 65.22.  With the rest on
 Monday it is a working day: at home for the holiday, the monthly pay holds it;
-at work for 8 hours, 1,695.69 / 172 * 8 = 78.87 and 20% of it, 15.77; sick, c. 4
-owes the day and the run says it does not price it.
+at work for 8 hours, 1,695.69 / 172 * 8 = 78.87 and 20% of it, 15.77; sick or
+hurt, c. 4 owes the day.
+
+An operaio, a day 65.2188, small hotels 1,688.98 / 26 = 64.9608.  INPS pays the
+same days whatever the rest is: the circular 134368/1981, point 7.2.1, leaves
+out "le domeniche" (reproduction of proia.it).  Its daily base is 65.2188 +
+1,695.69 x 2 / 300 = 76.5234 (76.2207), the half 38.2617 (38.1104).
+
+- Sick from Monday 26 October to Tuesday 10 November, rest on Monday.  Days
+  counted: Sunday 1, 3 to 8, 10, eight in all, 521.75 (519.69).  INPS eight
+  weekdays, 306.09 (304.88).  Employer: the whole of the 1st, 65.22; of the 4th
+  (art. 128 c. 5) 65.22 - 38.26 = 26.96; from the 5th 75% of five days, 244.57,
+  less INPS 191.31 / 0.902433 = 211.99, 32.58; together 124.76 (124.27).
+- Sick from Monday 9 to Sunday 15 November: with the rest on Monday the waiting
+  days hold two days of pay, 130.44, and four are left, Sunday among them; with
+  the rest on Sunday 195.66 and three.  Six days in both, and INPS 114.79.
+- Hurt on 26 October: from the fourth day INAIL pays 39.4347 a day (1,695.69 / 172
+  x 40 / 6 x 60%), and the employer the rest of the 1st and of the 4th:
+  130.44 - 78.87 = 51.57, in place of 65.22 - 39.43 = 25.79 for the 4th alone.
 """
 
 from __future__ import annotations
 
 from datetime import date
 from decimal import Decimal
+from typing import TYPE_CHECKING
 
 import pytest
 
-from ccnl_engine.events import HolidayWorkEvent, SicknessEpisode
-from ccnl_engine.inputs import Weekday
+from ccnl_engine.events import (
+    HolidayWorkEvent,
+    InpsSicknessBase,
+    SicknessEpisode,
+    WorkInjuryEvent,
+)
+from ccnl_engine.inputs import Weekday, WorkerCategory
 from tests.knowledge.ccnl_engine.turismo_cases import MAIN, SMALL, run
+
+if TYPE_CHECKING:
+    from ccnl_engine.period.results import PeriodResult
 
 _ALL_SAINTS = date(2026, 11, 1)
 _MONTH = Decimal("1695.69")
+_PAY = {MAIN: _MONTH, SMALL: Decimal("1688.98")}
 
 
 def test_a_day_off_for_the_holiday_is_in_the_monthly_pay() -> None:
@@ -47,17 +74,76 @@ def test_the_holiday_worked_has_its_hours_and_the_premium() -> None:
     assert result.period_gross == _MONTH + Decimal("78.87") + Decimal("15.77")
 
 
-@pytest.mark.parametrize("ccnl", [MAIN, SMALL])
-def test_the_holiday_of_a_sick_worker_is_reported_as_missing(ccnl: str) -> None:
-    """C. 4: the run is not final and names the day."""
-    sick = SicknessEpisode("s", date(2026, 10, 26), date(2026, 11, 10))
-    result = run(
-        "regular", 11, ccnl=ccnl, events=(sick,), weekly_rest_day=Weekday.MONDAY
-    )
-    (issue,) = (
-        i for i in result.issues if i.code == "sunday_holiday_in_absence_unpriced"
-    )
+def _parts(result: PeriodResult) -> dict[str, str]:
+    return {
+        i.item_id.rsplit("_", 1)[1]: str(i.amount)
+        for i in result.pay_items
+        if "_evt0_" in i.item_id
+    }
 
-    assert issue.blocks
-    assert "2026-11-01" in issue.message
-    assert "Art. 127" in issue.message
+
+def _sick(
+    first: date, last: date, rest: Weekday, ccnl: str = MAIN
+) -> tuple[dict[str, str], set[str]]:
+    base = InpsSicknessBase(
+        theoretical_pay=_PAY[ccnl], recurring_annual=Decimal(0), paid_days=26
+    )
+    episode = SicknessEpisode(
+        "s", first, last, inps_recognized=True, inps_base=base, prior_worked_days=200
+    )
+    result = run(
+        "regular",
+        11,
+        ccnl=ccnl,
+        events=(episode,),
+        weekly_rest_day=rest,
+        employment={"category": WorkerCategory.OPERAIO},
+    )
+    return _parts(result), {i.code for i in result.issues}
+
+
+@pytest.mark.parametrize(
+    ("ccnl", "deducted", "inps", "employer"),
+    [
+        (MAIN, "521.75", "306.09", "124.76"),
+        (SMALL, "519.69", "304.88", "124.27"),
+    ],
+)
+def test_the_holiday_of_a_sick_worker_is_a_whole_day(
+    ccnl: str, deducted: str, inps: str, employer: str
+) -> None:
+    """C. 4: nothing is missing any more, and the run says nothing."""
+    parts, codes = _sick(date(2026, 10, 26), date(2026, 11, 10), Weekday.MONDAY, ccnl)
+
+    assert parts == {"abs": deducted, "inps": inps, "intg": employer}
+    assert not {c for c in codes if c.startswith("sunday_holiday")}
+
+
+@pytest.mark.parametrize(
+    ("rest", "waiting", "employer"),
+    [(Weekday.SUNDAY, "195.66", "19.54"), (Weekday.MONDAY, "130.44", "68.45")],
+)
+def test_the_sunday_is_a_day_of_the_sickness(
+    rest: Weekday, waiting: str, employer: str
+) -> None:
+    """Six days either way; INPS pays Thursday to Saturday in both."""
+    parts, _ = _sick(date(2026, 11, 9), date(2026, 11, 15), rest)
+
+    assert parts == {
+        "abs": "391.31",
+        "crnz": waiting,
+        "inps": "114.79",
+        "intg": employer,
+    }
+
+
+@pytest.mark.parametrize(
+    ("rest", "employer"), [(Weekday.SUNDAY, "25.79"), (Weekday.MONDAY, "51.57")]
+)
+def test_the_holiday_of_an_injured_worker(rest: Weekday, employer: str) -> None:
+    """The 1st joins the 4th when the Sunday is a working day."""
+    hurt = WorkInjuryEvent(date(2026, 10, 26), date(2026, 11, 10))
+    parts = _parts(run("regular", 11, events=(hurt,), weekly_rest_day=rest))
+
+    assert (parts["abs"], parts["inail"]) == ("521.75", "394.35")
+    assert parts["intg"] == employer

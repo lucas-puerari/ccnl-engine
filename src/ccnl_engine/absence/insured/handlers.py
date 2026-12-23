@@ -265,7 +265,8 @@ def _handle_work_injury(event: WorkInjuryEvent, ctx: _EventHandlerCtx) -> EventE
             load_national_holidays(),
             span[0].year,
             terms.employer,
-        ),
+        )
+        | terms.sunday_holidays,
     )
     pay, rules = with_hourly_injury(pay, rules, terms, event.injury_on, span)
     advanced = (

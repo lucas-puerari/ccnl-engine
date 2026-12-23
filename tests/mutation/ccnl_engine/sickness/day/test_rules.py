@@ -30,6 +30,7 @@ from ccnl_engine.sickness.indemnity.models import (
 from ccnl_engine.sickness.integration.models import SicknessRules
 from ccnl_engine.sickness.integration.tier import SicknessTier
 from ccnl_engine.sickness.models import SicknessEpisode, SicknessHistory
+from ccnl_engine.sickness.term.rules import DailyQuota
 
 _HALF = Decimal("0.50")
 _TWO_THIRDS = Decimal("0.6666")
@@ -290,12 +291,25 @@ def test_units_follow_the_ccnl_divisor(
         SickDaySegment(first, last, 1, SickDayKind.INDEMNIFIED, _ZERO, _ONE)
         for first, last in spans
     )
-    assert segment_units(segments, method, divisor, hours) == expected
+    assert segment_units(segments, DailyQuota(method, divisor, hours)) == expected
 
 
 def test_no_segment_has_no_unit() -> None:
     """An empty classification is worth nothing."""
-    assert segment_units((), DailyDivisorMethod.BY_26, Decimal(26)) == ()
+    assert segment_units((), DailyQuota(DailyDivisorMethod.BY_26, Decimal(26))) == ()
+
+
+def test_the_units_leave_out_the_rest_of_the_worker() -> None:
+    """9-14 March and Sunday 15, rest on Monday: Tuesday to Saturday, and one."""
+    segments = tuple(
+        SickDaySegment(first, last, 1, SickDayKind.INDEMNIFIED, _ZERO, _ONE)
+        for first, last in (
+            (date(2026, 3, 9), date(2026, 3, 14)),
+            (date(2026, 3, 15), date(2026, 3, 15)),
+        )
+    )
+    quota = DailyQuota(DailyDivisorMethod.BY_26, Decimal(26), rest_day=0)
+    assert segment_units(segments, quota) == (Decimal(5), Decimal(1))
 
 
 def test_an_employer_share_adds_to_the_inps_rate() -> None:

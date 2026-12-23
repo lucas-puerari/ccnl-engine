@@ -22,6 +22,7 @@ from ccnl_engine.compensation.change.rules import (
 from ccnl_engine.compensation.element.types import MonthlyPayChain
 from ccnl_engine.compensation.models import Allowance
 from ccnl_engine.employment.category.models import WorkerCategory
+from ccnl_engine.employment.rest_day.inputs import Weekday
 from ccnl_engine.errors import InvalidInputError
 from ccnl_engine.inputs import (
     SeniorityFact,
@@ -137,8 +138,16 @@ def test_the_stretches_keep_an_amount_equal_on_every_one() -> None:
     }
 
 
-def test_a_month_without_an_employment_period_is_the_calendar_month() -> None:
-    """March 2026: 26 Mondays to Saturdays, 14 from Monday 16."""
+@pytest.mark.parametrize(
+    ("rest", "after"), [(Weekday.SUNDAY, 14), (Weekday.MONDAY, 13)]
+)
+def test_a_month_without_an_employment_period_is_the_calendar_month(
+    rest: Weekday, after: int
+) -> None:
+    """March 2026: 26 Mondays to Saturdays, 14 from Monday 16.
+
+    With the rest on Monday, 26 Tuesdays to Sundays and 13 from the 16th.
+    """
     request = cast(
         "PeriodCalculationRequest",
         SimpleNamespace(
@@ -151,6 +160,7 @@ def test_a_month_without_an_employment_period_is_the_calendar_month() -> None:
             ),
             period_id=PeriodId(year=2026, month=3),
             employment_period=None,
+            weekly_rest_day=rest,
             level_code="4",
             roles=None,
             category=None,
@@ -160,7 +170,7 @@ def test_a_month_without_an_employment_period_is_the_calendar_month() -> None:
         request, load_ccnl("commercio-confcommercio"), RunKind.REGULAR
     )
     assert change is not None
-    assert change.share == Decimal(14) / Decimal(26)
+    assert change.share == Decimal(after) / Decimal(26)
     assert change.from_level == "5"
 
 
@@ -191,6 +201,7 @@ def test_the_rejection_names_the_promotion(ccnl: str, reason: str) -> None:
             ),
             period_id=PeriodId(year=2026, month=3),
             employment_period=None,
+            weekly_rest_day=Weekday.SUNDAY,
             level_code="4",
             roles=None,
             category=None,
@@ -245,6 +256,7 @@ def test_the_rejection_names_what_the_stretches_change(
             month_segments=stretches,
             period_id=PeriodId(year=2026, month=3),
             employment_period=None,
+            weekly_rest_day=Weekday.SUNDAY,
             roles=None,
             category=None,
         ),

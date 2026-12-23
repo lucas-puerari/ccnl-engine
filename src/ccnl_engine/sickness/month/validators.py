@@ -100,7 +100,7 @@ def _posted_units(employed: tuple[date, date], quota: DailyQuota) -> Decimal:
     month_end = calendar.monthrange(last.year, last.month)[1]
     if first.day == 1 and last.day == month_end:
         return quota.divisor
-    units = Decimal(payable_days(quota.method, first, last))
+    units = Decimal(payable_days(quota.method, first, last, quota.rest_day))
     return min(units * (quota.daily_hours or Decimal(1)), quota.divisor)
 
 
@@ -116,7 +116,7 @@ def _quota_issue(
         The issue, ``None`` when the deduction matches.
     """
     worked = any(
-        day not in sick and payable_days(quota.method, day, day)
+        day not in sick and payable_days(quota.method, day, day, quota.rest_day)
         for day in _days(*employed)
     )
     posted = _posted_units(employed, quota)

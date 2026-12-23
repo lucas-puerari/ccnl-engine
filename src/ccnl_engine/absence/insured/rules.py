@@ -103,7 +103,8 @@ class MonthPay:
             return _ZERO, _ZERO
         divisor = self.quota.divisor
         per_day = self.quota.daily_hours or _ONE
-        days = Decimal(payable_days(self.quota.method, first, last))
+        quota = self.quota
+        days = Decimal(payable_days(quota.method, first, last, quota.rest_day))
         month_end = calendar.monthrange(last.year, last.month)[1]
         whole = first.day == 1 and last.day == month_end and first.month == last.month
         units = divisor if whole else min(days * per_day, divisor)

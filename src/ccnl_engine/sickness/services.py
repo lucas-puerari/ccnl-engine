@@ -21,6 +21,7 @@ from typing import TYPE_CHECKING
 
 from ccnl_engine.absence.models import DailyDivisorMethod
 from ccnl_engine.compensation.proration.rules import month_working_days
+from ccnl_engine.compensation.sunday_holiday.absence.rules import worked_sundays
 from ccnl_engine.contribution.rate.rules import resolve_rates
 from ccnl_engine.employment.inputs import Apprentice
 from ccnl_engine.run.models import RunKind
@@ -80,8 +81,10 @@ def _method(ccnl: CCNL) -> DailyDivisorMethod | None:
     return None if absence is None else absence.daily_divisor_method
 
 
-def _quota(ccnl: CCNL, day: date) -> DailyQuota | None:
+def _quota(ccnl: CCNL, day: date, rest_day: int) -> DailyQuota | None:
     """Return the daily quota of a sick day in force on ``day``.
+
+    ``rest_day`` is the weekly rest of the worker, without a quota.
 
     Returns:
         The quota, ``None`` without a method, or for ``by_hourly`` without
@@ -91,17 +94,17 @@ def _quota(ccnl: CCNL, day: date) -> DailyQuota | None:
     if method is None:
         return None
     if method is DailyDivisorMethod.BY_MONTH_HOURS:
-        return DailyQuota(method, month_working_days(day))
+        return DailyQuota(method, month_working_days(day, rest_day), rest_day=rest_day)
     fixed = _FIXED_DIVISORS.get(method)
     if fixed is not None:
-        return DailyQuota(method, fixed)
+        return DailyQuota(method, fixed, rest_day=rest_day)
     rules = None if ccnl.work_rules is None else ccnl.work_rules.absence_rules
     hours = None if rules is None else rules.daily_hours
     period = ccnl.parameters.hourly_divisor.period_at(day)
     divisor = None if period is None else period.value
     if divisor is None or hours is None:
         return None
-    return DailyQuota(method, divisor, hours)
+    return DailyQuota(method, divisor, hours, rest_day)
 
 
 def _employed(ctx: RunContext) -> tuple[date, date] | None:
@@ -156,7 +159,8 @@ def sickness_terms(ctx: RunContext) -> SicknessTerms:
                 ctx.repo.load_national_holidays(),
                 competence.year,
                 ctx.request.employer,
-            ),
+            )
+            | worked_sundays(ctx, ccnl_rules.holiday),
         )
         cover_fact = _CATEGORY if cover is None and category is None else None
     provenance = None if ccnl_rules is None else ccnl_rules.provenance
@@ -165,7 +169,7 @@ def sickness_terms(ctx: RunContext) -> SicknessTerms:
         employed=_employed(ctx),
         history=SicknessHistory(ctx.opening.accrual.sickness_episodes),
         rules=rules,
-        quota=_quota(ccnl, competence),
+        quota=_quota(ccnl, competence, ctx.request.weekly_rest_day.number),
         chain=ctx.regular_chain,
         rule=f"{_name(ccnl)}:work_rules.sickness_rules",
         rule_version=(

@@ -163,9 +163,13 @@ def weekdays_only(terms: SicknessTerms) -> bool:
 
     An operaio is paid the weekdays, the Saturday of a short week included,
     not the Sundays and the national holidays (INPS circ. 134368/1981 point
-    7.3); an impiegato, and a lavoratore dello spettacolo, every day but the
-    holidays falling on a Sunday (points 7.2 and 7.3; circ. 132/2021 par.
-    2.3).
+    7.2.1: "le giornate feriali comprese nel periodo di malattia [...] con
+    esclusione, quindi, delle domeniche"); an impiegato, and a lavoratore dello
+    spettacolo, every day but the holidays falling on a Sunday (point 7.2.2;
+    circ. 132/2021 par. 2.3).  INPS publishes the circular without the annex
+    that holds these points: they are read on the reproduction of proia.it.
+    The points name the Sunday and no other weekly rest, so the days are the
+    same for a worker who rests on another day.
 
     Returns:
         ``True`` for an operaio under the general base.

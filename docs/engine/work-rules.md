@@ -346,9 +346,13 @@ The payable days of each class are counted with the CCNL daily quota of an
 unpaid absence (`work_rules.absence_rules.daily_divisor_method`), the same
 count as a hire or termination month, unless the sickness rules set their
 own (`work_rules.sickness_rules.daily_divisor_method`: the CCNL lavoro
-domestico pays sickness in thirtieths and absences in twenty-sixths), and
-never exceed one monthly pay,
-however many episodes the month holds: the episodes of a run are taken by
+domestico pays sickness in thirtieths and absences in twenty-sixths). For a worker who rests on another day
+than Sunday (`Employment.weekly_rest_day`) that day is left out and the Sunday
+counts: a holiday on it takes the holiday clause of the sickness or of the
+injury, unless the holiday quota already pays it on its own.
+
+The days never exceed one monthly pay, however many episodes the month holds:
+the episodes of a run are taken by
 first day, whatever their order in the facts, and the days past the pay
 left by the earlier ones are dropped. Their pay is rounded once on the days
 counted so far, not band by band, so the sick days of a month never deduct
@@ -373,9 +377,14 @@ records one `sickness` decision with the classified days in its inputs.
 INPS pays its share on the retribuzione media globale giornaliera (RMGG) of
 the month immediately before the illness (INPS circ. 134368 A.G.O. 14 of 28
 January 1981, point 11; circ. 55 of 4 April 2024, Allegato 1), on the days
-it pays (point 7.3): an operaio the weekdays, the Saturday of a short week
+it pays (points 7.2.1 and 7.2.2, read on the reproduction of proia.it: INPS
+publishes the circular without the annex that holds them): an operaio the
+weekdays, the Saturday of a short week
 included, not the Sundays and the national holidays; an impiegato, and a
 lavoratore dello spettacolo, every day but the holidays falling on a Sunday.
+The points name the Sunday and no other rest, so these days are the same for a
+worker who rests on another day; without a stated base the INPS share follows
+the payable days of the CCNL instead.
 The national holidays are those of L. 260/1949 as amended
 (`knowledge/calendar/holiday/national.json`: 4 October from 2026). `SicknessEpisode.inps_base`
 (`InpsSicknessBase`) states the pay of that month as the payroll history
