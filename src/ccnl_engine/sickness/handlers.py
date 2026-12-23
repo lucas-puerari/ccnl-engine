@@ -269,6 +269,7 @@ def _handle_sickness_episode(
     )
     effect.sick_days = pay.sick_days
     effect.paid_sick_gap = pay.paid_gap
+    effect.insurer_ratei = pay.insurer_ratei
     effect.inps_delta, effect.tfr_delta, effect.irpef_delta = deltas
     length = terms.history.offset(event) + event.days
     absence = None if ctx.insured is None else ctx.insured.absence

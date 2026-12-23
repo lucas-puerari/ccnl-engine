@@ -44,6 +44,7 @@ from ccnl_engine.employment.fact.category.rules import (
 from ccnl_engine.employment.fact.services import fact_issues
 from ccnl_engine.extra_month.balance.services import run_windows
 from ccnl_engine.extra_month.decision.services import accrual_issue, run_accruals
+from ccnl_engine.extra_month.insurer.services import recorded_ratei
 from ccnl_engine.extra_month.liquidation.services import settlement_issues
 from ccnl_engine.extra_month.progress.services import run_extra_month_progress
 from ccnl_engine.fund.health.run import run_funds
@@ -116,7 +117,7 @@ def _closing(
             employment_spells=ctx.employment_spells,
             entry_absences=entry_absences(ctx),
             uncomputed=ctx.request.uncovered_runs,
-            windows=run_windows(ctx),
+            windows=recorded_ratei(ctx, run_windows(ctx), events.totals.insurer_ratei),
             notice_spans=notice_spans(ctx),
             tfr_advances=advances_of_run(ctx),
         ),
