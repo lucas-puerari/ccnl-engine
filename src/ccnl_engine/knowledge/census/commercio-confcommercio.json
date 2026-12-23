@@ -674,7 +674,6 @@
       "state": "implemented",
       "scenarios": [
         "tests/knowledge/ccnl_engine/leave/test_commercio_fimaa_flexibility_text.py::test_a_short_week_of_the_longer_programme_earns_seventy_minutes",
-        "tests/knowledge/ccnl_engine/leave/test_commercio_fimaa_flexibility_text.py::test_another_employer_has_no_flexibility_permits",
         "tests/knowledge/ccnl_engine/leave/test_commercio_fimaa_flexibility_text.py::test_the_hours_left_are_paid_as_overtime_six_months_later",
         "tests/knowledge/ccnl_engine/leave/test_commercio_fimaa_flexibility_text.py::test_the_weeks_of_a_fimaa_agency"
       ],
@@ -759,9 +758,13 @@
       "discriminant": "FlexibilityWeekEvent",
       "rule": "ccnl/commercio-confcommercio:leave",
       "calculation": "leave",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Open: a week over the normal hours earns 45 minutes of permits under art. 141 and art. 142 point 1 and 70 under art. 142 point 2, none under art. 140; the programmes of arts. 141 and 142 point 2 both reach 48 hours, so the run needs to know which one the second-level agreement set. The run credits nothing and is incomplete."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/leave/test_commercio_flexibility_text.py::test_the_permit_of_each_programme[141]",
+        "tests/knowledge/ccnl_engine/leave/test_commercio_flexibility_text.py::test_the_permit_of_each_programme[142-1]",
+        "tests/knowledge/ccnl_engine/leave/test_commercio_flexibility_text.py::test_the_permit_of_each_programme[142-2]"
+      ],
+      "remediation": "Recheck the linked test against arts. 140 to 145 when the text changes"
     },
     {
       "id": "leave_operatori_vendita",

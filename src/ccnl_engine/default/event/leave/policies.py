@@ -39,7 +39,11 @@ LEAVE_DEFAULTS: Mapping[str, FieldDefault] = {
     ),
     "FlexibilityWeekEvent.programme_hours": absence_is_fact(
         "the permit of the band the hours of the week reach, with a notice where "
-        "the CCNL sets it by the programme and a longer one would earn more"
+        "the CCNL sets it by the programme and another one would earn more"
+    ),
+    "FlexibilityWeekEvent.programme_weeks": absence_is_fact(
+        "the least permit of the programmes the week can be of, with a notice "
+        "where the weeks a year of the programme change it"
     ),
     "GenderViolenceLeaveEvent.days": absence_is_fact("no day taken whole"),
     "GenderViolenceLeaveEvent.hours": absence_is_fact("no day taken by the hour"),
