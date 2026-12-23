@@ -1201,7 +1201,8 @@
           "extraction_timestamp": "2026-09-07T15:03:36",
           "verification_status": "unverified",
           "effective_from": "2020-01-01"
-        }
+        },
+        "transformation": "Category: art. 55 c. 3 of the CCNL of 24 July 2019 (PDF p. 30) keeps the 'differenziazioni tra mansioni impiegatizie e mansioni non impiegatizie'. Art. 54 as rewritten by the renewal of 2024 (signed copy, p. 18) gives this level 'funzioni di direzione esecutiva': impiegato."
       }
     },
     {
@@ -1415,14 +1416,14 @@
           "extraction_timestamp": "2026-09-07T15:03:36",
           "verification_status": "unverified",
           "effective_from": "2020-01-01"
-        }
+        },
+        "transformation": "Category: art. 55 c. 3 of the CCNL of 24 July 2019 (PDF p. 30) keeps the 'differenziazioni tra mansioni impiegatizie e mansioni non impiegatizie'. Art. 54 as rewritten by the renewal of 2024 (signed copy, p. 19) gives this level 'funzioni di coordinamento e controllo' of services and offices: impiegato."
       }
     },
     {
       "code": "3",
       "order": 6,
       "description": "Level 3 — Qualified employee",
-      "category": "impiegato",
       "base_salary": {
         "periods": [
           {
@@ -1629,14 +1630,14 @@
           "extraction_timestamp": "2026-09-07T15:03:36",
           "verification_status": "unverified",
           "effective_from": "2020-01-01"
-        }
+        },
+        "transformation": "Category: art. 55 c. 3 of the CCNL of 24 July 2019 (PDF p. 30) keeps the 'differenziazioni tra mansioni impiegatizie e mansioni non impiegatizie'. Art. 54 as rewritten by the renewal of 2024 (signed copy, pp. 19-20) has at this level the 'mansioni di concetto' and, apart from them, the 'lavoratori specializzati provetti' of a 'tecnico pratica' training, though every job it names is clerical. The caller states the category."
       }
     },
     {
       "code": "4",
       "order": 5,
       "description": "Level 4 — Employee",
-      "category": "impiegato",
       "base_salary": {
         "periods": [
           {
@@ -1843,14 +1844,14 @@
           "extraction_timestamp": "2026-09-07T15:03:36",
           "verification_status": "unverified",
           "effective_from": "2020-01-01"
-        }
+        },
+        "transformation": "Category: art. 55 c. 3 of the CCNL of 24 July 2019 (PDF p. 30) keeps the 'differenziazioni tra mansioni impiegatizie e mansioni non impiegatizie'. Art. 54 as rewritten by the renewal of 2024 (signed copy, p. 21) has at this level work 'di natura amministrativa, tecnico-pratica o di vendita', though every job it names is clerical. The caller states the category."
       }
     },
     {
       "code": "5",
       "order": 4,
-      "description": "Level 5 — Qualified clerical employee",
-      "category": "impiegato",
+      "description": "Level 5 — Executive tasks with practical preparation",
       "base_salary": {
         "periods": [
           {
@@ -2057,14 +2058,14 @@
           "extraction_timestamp": "2026-09-07T15:03:36",
           "verification_status": "unverified",
           "effective_from": "2020-01-01"
-        }
+        },
+        "transformation": "Category: art. 55 c. 3 of the CCNL of 24 July 2019 (PDF p. 30) keeps the 'differenziazioni tra mansioni impiegatizie e mansioni non impiegatizie'. Art. 54 as rewritten by the renewal of 2024 (signed copy, pp. 21-22) has at this level both the 'fatturista' and the 'autista'. The caller states the category."
       }
     },
     {
       "code": "6S",
       "order": 3,
-      "description": "Level 6S — Super clerical employee",
-      "category": "impiegato",
+      "description": "Level 6S — Practical and technical skills, work of normal complexity",
       "base_salary": {
         "periods": [
           {
@@ -2271,14 +2272,14 @@
           "extraction_timestamp": "2026-09-07T15:03:36",
           "verification_status": "unverified",
           "effective_from": "2020-01-01"
-        }
+        },
+        "transformation": "Category: art. 55 c. 3 of the CCNL of 24 July 2019 (PDF p. 30) keeps the 'differenziazioni tra mansioni impiegatizie e mansioni non impiegatizie'. Art. 54 as rewritten by the renewal of 2024 (signed copy, p. 22) has at this level the 'trasferimento manuale di pratiche, anche mediante guida di mezzi di trasporto' and names no category. The caller states the category."
       }
     },
     {
       "code": "6",
       "order": 2,
-      "description": "Level 6 — Clerical employee",
-      "category": "impiegato",
+      "description": "Level 6 — Caretakers, doorkeepers and simple attendance",
       "base_salary": {
         "periods": [
           {
@@ -2485,7 +2486,8 @@
           "extraction_timestamp": "2026-09-07T15:03:36",
           "verification_status": "unverified",
           "effective_from": "2020-01-01"
-        }
+        },
+        "transformation": "Category: art. 55 c. 3 of the CCNL of 24 July 2019 (PDF p. 30) keeps the 'differenziazioni tra mansioni impiegatizie e mansioni non impiegatizie'. Art. 54 as rewritten by the renewal of 2024 (signed copy, p. 22) has at this level the 'custode' and the 'portiere' and names no category. The caller states the category."
       }
     },
     {
@@ -2792,7 +2794,7 @@
     "effective_until": "2027-12-31",
     "source": "https://cdcpcnelblg01sa.blob.core.windows.net/archivio/2019//20108.pdf",
     "verification_status": "unverified",
-    "source_hash": "d00297f6e8eb913c03be05d7d9d8e0141d09c7b9044b7fc8649cb0bf01465452",
+    "source_hash": "915640a1fa858ef40f2c59a8e46f53f3ae02e2d12032805c2275dfe2da6dd19c",
     "published_at": "2026-09-07",
     "source_type": "institutional_secondary"
   },
@@ -3928,6 +3930,31 @@
         ],
         "findings": [
           "The enrolment fee of art. 160 c. 3, 11.88 EUR of the employer and 3.62 of the worker, was not modelled. The rates of the bundle (0.55% each of the TFR base) match the clause."
+        ]
+      },
+      {
+        "id": "2026-12-23-ai-agenzie-viaggio-fiavet-categories",
+        "date": "2026-12-23",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Arts. 54 and 55: the category each level admits, on the page images of the signed renewal of 2024 (pp. 18-23) and of the CCNL of 24 July 2019 (PDF pp. 28-30).",
+        "independence": "same_process",
+        "checked": [
+          "levels"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://azstcnesa0002prodwe001.blob.core.windows.net/archivio-contratti/archivio%2F2024%2F6eb60a17-3cc4-4200-8c8f-570a782c3c87%2F20396.pdf",
+            "sha256": "94af654d45d4283882ea04209791add98ba5446b8605fdd0e9f82206157a866a"
+          },
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/109727",
+            "sha256": "1b62f2f580ad1224285f10d899341f6dcf89b51914dd0b7eac5572dd9b2cca2b"
+          }
+        ],
+        "findings": [
+          "Levels 3 to 6 were reserved to the impiegati: a driver of level 5 stated as operaio was refused, and one whose category was not stated was taken for an impiegato, with the INPS sickness base and rate of an impiegato."
         ]
       }
     ]
