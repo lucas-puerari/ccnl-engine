@@ -20,6 +20,13 @@ ROLE_DEFAULTS: Mapping[str, FieldDefault] = {
         "a garnishment takes the legal fraction; two of one kind without their "
         "ordinanze's amounts (art. 553 c.p.c.) report an installment blocker",
     ),
+    "PersonalWithholding.whole_at_end": requires_fact(
+        "personal_withholdings",
+        "personal_withholdings.whole_at_end",
+        FactEnforcement.REPORTED,
+        "the last run withholds the installment of an advance only, with a "
+        "provisional employer_advance_residual issue naming whole_at_end",
+    ),
     "Employment.holiday_company_offset": requires_fact(
         "base_salary",
         "employment.holiday_company_offset",
@@ -47,6 +54,15 @@ ROLE_DEFAULTS: Mapping[str, FieldDefault] = {
         "may waive in writing (FIA, impiegati agricoli): nothing is posted "
         "for it, with a missing_fact fund_opt_ins blocker; an empty set "
         "states that the worker pays none",
+    ),
+    "Employment.funds_joined_before": requires_fact(
+        "contractual_funds",
+        "employment.funds_joined_before",
+        FactEnforcement.REPORTED,
+        "unknown earlier enrolment in a fund whose fee is owed at the first "
+        "one (QuAS, Turismo art. 144 c. 3): the fee is charged in the month of "
+        "hiring with a non-blocking fund_first_enrolment_unknown notice; an "
+        "empty set states that the worker was in none",
     ),
     "Employment.roles": requires_fact(
         "base_salary",

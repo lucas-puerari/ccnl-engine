@@ -3,7 +3,10 @@
 Art. 2120 c. 4 c.c. revalues the TFR, excluding the quota accrued in the
 year, at 31 December of each year by 1.5% plus 75% of the yearly increase
 of the ISTAT FOI index; D.Lgs. 47/2000 art. 11 cc. 3-4 taxes the
-revaluation at 17%, charged to the fund.  Both change the TFR fund, not the
+revaluation at 17%, charged to the fund.  An employer that is not a
+withholding agent (a household) charges nothing: "l'imposta sostitutiva [...]
+è complessivamente liquidata dal soggetto percettore nella dichiarazione dei
+redditi" (c. 4).  Both change the TFR fund, not the
 pay of the run: the revaluation is a decision of the December regular run,
 never a ledger entry.  The run that ends the employment before 31 December
 revalues the fund for a fraction of the year (c. 5): the fixed 1.5% for
@@ -133,7 +136,9 @@ def run_tfr_revaluation(ctx: RunContext) -> TfrRevaluation | None:
     ended = None
     if moment == TERMINATION:
         ended = None if period is None else period.ended_on
-    return revalue(moment, stated.amount, rules, year, ended)
+    return revalue(
+        moment, stated.amount, rules, year, ended, taxed=ctx.withholding_agent
+    )
 
 
 def tfr_revaluation_decisions(ctx: RunContext) -> tuple[CalculationDecision, ...]:

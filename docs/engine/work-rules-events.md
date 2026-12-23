@@ -255,7 +255,11 @@ Commercio art. 256), else the run raises `notice_early_end_rule_missing`; a
 resignation's resignation band needs the
 same facts as a dismissal (a CCNL notice, the service, the role when a band
 of the level is for roles), else the issue of the missing fact and no debt
-stated. A level whose every band is for some categories (Tabacco art. 39:
+stated. Where the CCNL makes the worker who leaves a fixed-term contract
+early, or is dismissed for his own fault, owe the pay left to the term
+(`fixed_term_end.worker_owes`; Turismo arts. 211 and 262 cc. 2-3), the same
+statement decides whether the run withholds it; a dismissal for just cause
+makes that debt only with `EmploymentPeriod.disciplinary_dismissal=True`. A level whose every band is for some categories (Tabacco art. 39:
 level 3B holds impiegati and operai), those of a role the worker does not
 hold left out (Vetro art. 73: the qualifica speciale), needs the category
 (`Employment.category`); without it the run raises

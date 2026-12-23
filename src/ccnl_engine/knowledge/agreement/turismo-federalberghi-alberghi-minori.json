@@ -810,7 +810,16 @@
             "page": "48",
             "quote": "A decorrere dal 1° gennaio 2025, la relativa quota contributiva annua è fissata in euro 360 a carico del datore di lavoro e in euro 50 a carico del Quadro. A decorrere dal 1° gennaio 2026, la relativa quota contributiva annua è fissata in euro 380 a carico del datore di lavoro e in euro 50 a carico del Quadro. (3) La quota costitutiva una tantum a carico del datore di lavoro, da corrispondere all'atto della prima iscrizione del Quadro, è fissata in euro 302,00, elevati a euro 340,00 a decorrere dal 1° gennaio 2009."
           },
-          "note": "Not in the repo coverage note. Annual amount; payment schedule set by the QuAS regulation (not checked). The entry fee of c. 3 is read on the page image: due once, in the month of the hiring."
+          "note": "Not in the repo coverage note. Annual amount; payment schedule set by the QuAS regulation (not checked). The entry fee of c. 3 is read on the page image: due once, in the month of the hiring. 'Da corrispondere all'atto della prima iscrizione del Quadro' (c. 3): a quadro an earlier employer enrolled owes none (first_only, Employment.funds_joined_before).",
+          "extraction": {
+            "method": "ai",
+            "extraction_timestamp": "2026-12-23T06:10:10Z",
+            "verification_status": "verified",
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-23T06:10:10Z",
+            "review_id": "2026-12-23-ai-turismo-federalberghi-alberghi-minori-absences-and-early-end",
+            "model": "claude-opus-5-6"
+          }
         },
         "enrolment_fee": {
           "employer": {
@@ -826,7 +835,8 @@
                 "value": "340.00"
               }
             ]
-          }
+          },
+          "first_only": true
         }
       },
       {
@@ -4936,6 +4946,10 @@
       {
         "kind": "info",
         "text": "SEASONAL STAFF (Arts. 209 and 260, 2010 text, Federalberghi copy, PDF pp. 180 and 200): the territorial agreement sets a supplement on the pay of the staff hired for the season. State it as EmployerProfile.seasonal_rate, zero when no agreement sets one, and a business that closes to the public in the year with the option seasonal_business 'seasonal'. No provincial rate is in the bundle. An agreement that also counts its own provincial element, or covers every fixed term, as Bolzano does (2 August 2024, art. 15: 8% on paga base, contingenza and elemento provinciale), is not a seasonal_rate: state the provincial element and the amount of the supplement as SecondLevelElement entries (EmployerProfile.second_level_elements), with a seasonal_rate of zero."
+      },
+      {
+        "kind": "info",
+        "text": "INAIL ADVANCE NOT REFUNDED (Art. 172 cc. 3-4, 2010 text, PDF pp. 149-150): 'l'anticipazione sarà detratta dalla retribuzione, ratealmente', and at the end of the employment 'complessivamente, dalle competenze di fine rapporto'. State it as PersonalWithholding of kind employer_advance with whole_at_end true; the amount and the instalment are the employer's, since the text gives neither."
       }
     ]
   },
@@ -4946,7 +4960,7 @@
     "effective_until": null,
     "source": "https://intranet.federalberghi.it/pubblicazioni/CCNL%20Turismo/CCNL%20Turismo%205%20luglio%202024/ccnl%20turismo%20-%20ipotesi%20di%20accordo%205%20luglio%202024.pdf",
     "verification_status": "unverified",
-    "source_hash": "41084802c862a4f8e3a7f5195563aa4e7329bb4daf12711814f149a4f2ee2621",
+    "source_hash": "6daa68df8bebe83e62c46c974bcc7e68afc0ad3c8e890ec22bda4d525b892e68",
     "published_at": "2026-11-01",
     "source_type": "contracting_party"
   },
@@ -5510,20 +5524,24 @@
               },
               "page": "182",
               "section": "Art. 220 - Lavoro festivo",
-              "quote": "Al personale che presta la propria opera nelle festività di cui all'articolo 127 è dovuta, oltre alla normale retribuzione, quella per le ore di servizio effettivamente prestate, con la maggiorazione del venti per cento per lavoro festivo."
+              "quote": "Al personale che presta la propria opera nelle festività di cui all'articolo 127 è dovuta, oltre alla normale retribuzione, quella per le ore di servizio effettivamente prestate, con la maggiorazione del venti per cento per lavoro festivo. [Art. 128, PDF p. 123] (2) Al lavoratore chiamato a prestare servizio nella predetta giornata spetta oltre al trattamento economico mensile, la retribuzione per le ore di servizio effettivamente prestato senza alcuna maggiorazione ovvero, in alternativa, il godimento del corrispondente riposo compensativo"
             },
             "note": "Quote read on the OCR of the scanned page, recognition glitches corrected.",
             "extraction": {
               "method": "ai",
-              "model": "claude-opus-5-5",
-              "extraction_timestamp": "2026-10-19T09:00:00Z",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-23T06:10:10Z",
               "verification_status": "verified",
               "effective_from": "2010-01-01",
-              "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-10-19T09:00:00Z",
-              "review_id": "2026-10-19-ai-hourly-rates"
-            }
-          }
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T06:10:10Z",
+              "review_id": "2026-12-23-ai-turismo-federalberghi-alberghi-minori-absences-and-early-end"
+            },
+            "transformation": "On 4 November (art. 128 c. 2) the hours worked are paid apart with no premium (no_premium_days); the rest in their place is a choice of the business the caller makes by not stating the hours."
+          },
+          "no_premium_days": [
+            "11-04"
+          ]
         },
         {
           "code": "TUR_DOMENICA",
@@ -5660,38 +5678,6 @@
           "verified_at": "2026-12-23T04:26:42Z",
           "verification_status": "verified",
           "review_id": "2026-12-23-ai-turismo-federalberghi-alberghi-minori-perimeter-and-gaps"
-        }
-      }
-    },
-    "supplement_tfr": {
-      "overtime": "if_regular",
-      "premiums": "if_regular",
-      "provenance": {
-        "status": "verified",
-        "location": {
-          "source_document": {
-            "document_id": "ccnl-turismo-2010",
-            "title": "CCNL Turismo 20 febbraio 2010, testo firmato (UILTuCS)",
-            "kind": "associazione",
-            "url": "http://www.uiltucs.it/pdf/turismo/CCNL_Turismo_Confcommercio_2010.pdf",
-            "published_on": "2010-02-20",
-            "sha256": "47f71f5f3f9eb7975837a888f08f8694ca5b1d9e403c85226446c080b7e0f9e4"
-          },
-          "page": "162-163",
-          "section": "Articolo 196 - Trattamento di fine rapporto",
-          "quote": "Per i periodi di servizio prestati a partire dal 1° giugno 1982 il trattamento di cui al comma precedente verrà calcolato in base a quanto stabilito dalla legge 29 maggio 1982 n. 297"
-        },
-        "transformation": "Art. 196 names no pay left out and c. 5 sends the rest to L. 297/1982, so art. 2120 c. 2 c.c. decides: every sum paid 'a titolo non occasionale' is in, regular overtime too. The bands of arts. 70, 74 and 75 have their own rule.",
-        "note": "Read on the page images. The renewals of 18 January 2014 and 5 July 2024 do not replace art. 196. Arts. 222 and 273 (pp. 182 and 202) only lower the paga base of the small hotels and campsites: art. 196 holds for them as it stands.",
-        "extraction": {
-          "method": "ai",
-          "model": "claude-opus-5-6",
-          "extraction_timestamp": "2026-12-23T05:57:31Z",
-          "effective_from": "2010-02-20",
-          "verified_by": "claude-opus-5-6",
-          "verified_at": "2026-12-23T05:57:31Z",
-          "verification_status": "verified",
-          "review_id": "2026-12-23-ai-turismo-federalberghi-alberghi-minori-supplement-tfr"
         }
       }
     },
@@ -5965,20 +5951,20 @@
             "sha256": "47f71f5f3f9eb7975837a888f08f8694ca5b1d9e403c85226446c080b7e0f9e4"
           },
           "page": "184",
-          "section": "Art. 228 c.1 b), c.2, c.5 - Trattamento di malattia (alberghi); identical art. 278 (campeggi)",
-          "quote": "misura del ~etlnlllacillque per cento pt!r i giomi dal qmu10 .\\1 ventesimo e dd [...] (2) L'integrilzione è dovuta per Cl!l1tottanta giollli all'anno solare. [...] i successivi due giomi. Nel caso però che la I1lnlnHia sia riconosciuta per il"
+          "section": "Art. 228 c.1 b), c.2, c.4, c.5 - Trattamento di malattia (alberghi); identical art. 278 (campeggi)",
+          "quote": "b) ad una integrazione dell'indennità a carico dell'INPS da corrispondersi dal datore di lavoro, a suo carico, in modo da raggiungere complessivamente la misura del settantacinque per cento per i giorni dal quarto al ventesimo e del cento per cento per i giorni dal ventunesimo in poi, della retribuzione giornaliera netta [...] (2) L'integrazione è dovuta per centottanta giorni all'anno solare [...] (4) L'integrazione non è dovuta se l'INPS non riconosce per qualsiasi motivo l'indennità a suo carico [...] (5) Il periodo di carenza stabilito dall'Istituto Nazionale Previdenza Sociale è a carico del lavoratore per il primo giorno ed a carico del datore di lavoro per i successivi due giorni. Nel caso però che la malattia sia riconosciuta per il periodo eccedente i detti tre giorni l'intero periodo di carenza sarà a carico del datore di lavoro."
         },
-        "transformation": "Integration up to 75% for days 4-20 and 100% from day 21 of the net daily pay (c.1 b); due for 180 days in a calendar year (c.2); the carenza is paid by the employer for days 2-3, and day 1 too when the illness lasts more than three days (c.5: 'a carico del lavoratore per il primo giorno ed a carico del datore di lavoro per i successivi due giorni. Nel caso però che la malattia sia riconosciuta per il periodo eccedente i detti tre giorni l'intero periodo di carenza sarà a carico del datore di lavoro'): carenza_first_day_min_days 3, read on the OCR of p. 184 on 2026-11-05.",
+        "transformation": "Integration up to 75% for days 4-20 and 100% from day 21 of the net daily pay (c.1 b); due for 180 days in a calendar year (c.2); the carenza is paid by the employer for days 2-3, and day 1 too when the illness lasts more than three days (c.5: 'a carico del lavoratore per il primo giorno ed a carico del datore di lavoro per i successivi due giorni. Nel caso però che la malattia sia riconosciuta per il periodo eccedente i detti tre giorni l'intero periodo di carenza sarà a carico del datore di lavoro'): carenza_first_day_min_days 3, read on the OCR of p. 184 on 2026-11-05. With SicknessEpisode.inps_recognized false the days past the waiting ones have no integration (c. 4) and the first waiting day stays on the worker (c. 5): integration_follows_indemnity. Not stated, the illness is taken as recognised.",
         "note": "Not changed by the 2014 and 2024 renewals. Hotels are on the general INPS regime.",
         "extraction": {
           "method": "ai",
-          "model": "claude-opus-5-5",
-          "extraction_timestamp": "2026-10-13T07:33:05Z",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-23T06:10:10Z",
           "effective_from": "2010-01-01",
-          "verified_by": "claude-opus-5-5",
-          "verified_at": "2026-10-13T07:33:05Z",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-23T06:10:10Z",
           "verification_status": "verified",
-          "review_id": "2026-10-13-ai-production"
+          "review_id": "2026-12-23-ai-turismo-federalberghi-alberghi-minori-absences-and-early-end"
         }
       },
       "holiday": {
@@ -5999,24 +5985,26 @@
               "published_on": "2010-02-20",
               "sha256": "47f71f5f3f9eb7975837a888f08f8694ca5b1d9e403c85226446c080b7e0f9e4"
             },
-            "page": "122-123",
-            "section": "Art. 127 cc. 1, 4 - Festività",
-            "quote": "(4) A tutto il personale assente nelle giornate di festività, per riposo settimanale, per malattia, infortunio, dovrà essere corrisposta una giornata di retribuzione contrattuale senza alcuna maggiorazione."
+            "page": "122-124",
+            "section": "Art. 127 cc. 1, 4 - Festività; Art. 128 c. 5 - IV novembre",
+            "quote": "(4) A tutto il personale assente nelle giornate di festività, per riposo settimanale, per malattia, infortunio, dovrà essere corrisposta una giornata di retribuzione contrattuale senza alcuna maggiorazione. [Art. 128, IV novembre] (5) Al lavoratore assente nella suddetta giornata per malattia, infortunio, gravidanza o puerperio [...] dovrà essere corrisposta [...] la integrazione delle indennità corrisposte dagli Istituti medesimi fino a raggiungere il cento per cento della retribuzione giornaliera."
           },
           "transformation": "On a weekday holiday of the list of art. 127 c. 1 falling in a sickness, the day reaches a whole day of contractual pay, gross ('una giornata di retribuzione contrattuale'), the insurer's share of the day netted.",
-          "note": "The list of c. 1 is closed ('sono le seguenti'): it names the 'Patrono della Città' (includes_patron_saint) and not 4 October, a holiday from 2026 by L. 151/2025 (excluded_days). Whether the day adds to the indemnity of the insurer or takes it in is not said: read as reaching a whole day, not two, since c. 4 owes 'una giornata'. 4 November (art. 128 c. 5) is no longer in the national calendar and is not covered here.",
+          "note": "The list of c. 1 is closed ('sono le seguenti'): it names the 'Patrono della Città' (includes_patron_saint) and not 4 October, a holiday from 2026 by L. 151/2025 (excluded_days). Whether the day adds to the indemnity of the insurer or takes it in is not said: read as reaching a whole day, not two, since c. 4 owes 'una giornata'. 4 November has left the national calendar (L. 54/1977), and art. 128 c. 5 keeps the hundred per cent for it (includes_fourth_november). C. 5 speaks of an integration of the insurer's indemnity: on a sickness INPS denies it could owe nothing, and it is read as the days of art. 127 c. 4, a whole day of pay (general criterion).",
           "extraction": {
             "method": "ai",
             "model": "claude-opus-5-6",
-            "extraction_timestamp": "2026-12-23T04:26:42Z",
+            "extraction_timestamp": "2026-12-23T06:10:10Z",
             "effective_from": "2010-02-20",
             "verified_by": "claude-opus-5-6",
-            "verified_at": "2026-12-23T04:26:42Z",
+            "verified_at": "2026-12-23T06:10:10Z",
             "verification_status": "verified",
-            "review_id": "2026-12-23-ai-turismo-federalberghi-alberghi-minori-perimeter-and-gaps"
+            "review_id": "2026-12-23-ai-turismo-federalberghi-alberghi-minori-absences-and-early-end"
           }
-        }
-      }
+        },
+        "includes_fourth_november": true
+      },
+      "integration_follows_indemnity": true
     },
     "insured_absence": {
       "maternity": {
@@ -6100,23 +6088,24 @@
                 "published_on": "2010-02-20",
                 "sha256": "47f71f5f3f9eb7975837a888f08f8694ca5b1d9e403c85226446c080b7e0f9e4"
               },
-              "page": "122-123",
-              "section": "Art. 127 cc. 1, 4 - Festività",
-              "quote": "(4) A tutto il personale assente nelle giornate di festività, per riposo settimanale, per malattia, infortunio, dovrà essere corrisposta una giornata di retribuzione contrattuale senza alcuna maggiorazione."
+              "page": "122-124",
+              "section": "Art. 127 cc. 1, 4 - Festività; Art. 128 c. 5 - IV novembre",
+              "quote": "(4) A tutto il personale assente nelle giornate di festività, per riposo settimanale, per malattia, infortunio, dovrà essere corrisposta una giornata di retribuzione contrattuale senza alcuna maggiorazione. [Art. 128, IV novembre] (5) Al lavoratore assente nella suddetta giornata per malattia, infortunio, gravidanza o puerperio [...] dovrà essere corrisposta [...] la integrazione delle indennità corrisposte dagli Istituti medesimi fino a raggiungere il cento per cento della retribuzione giornaliera."
             },
             "transformation": "On a weekday holiday of the list of art. 127 c. 1 falling in a work injury, the day reaches a whole day of contractual pay, gross ('una giornata di retribuzione contrattuale'), the insurer's share of the day netted.",
-            "note": "The list of c. 1 is closed ('sono le seguenti'): it names the 'Patrono della Città' (includes_patron_saint) and not 4 October, a holiday from 2026 by L. 151/2025 (excluded_days). Whether the day adds to the indemnity of the insurer or takes it in is not said: read as reaching a whole day, not two, since c. 4 owes 'una giornata'. 4 November (art. 128 c. 5) is no longer in the national calendar and is not covered here.",
+            "note": "The list of c. 1 is closed ('sono le seguenti'): it names the 'Patrono della Città' (includes_patron_saint) and not 4 October, a holiday from 2026 by L. 151/2025 (excluded_days). Whether the day adds to the indemnity of the insurer or takes it in is not said: read as reaching a whole day, not two, since c. 4 owes 'una giornata'. 4 November has left the national calendar (L. 54/1977), and art. 128 c. 5 keeps the hundred per cent for it (includes_fourth_november). C. 5 speaks of an integration of the insurer's indemnity: on a sickness INPS denies it could owe nothing, and it is read as the days of art. 127 c. 4, a whole day of pay (general criterion).",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
-              "extraction_timestamp": "2026-12-23T04:26:42Z",
+              "extraction_timestamp": "2026-12-23T06:10:10Z",
               "effective_from": "2010-02-20",
               "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-23T04:26:42Z",
+              "verified_at": "2026-12-23T06:10:10Z",
               "verification_status": "verified",
-              "review_id": "2026-12-23-ai-turismo-federalberghi-alberghi-minori-perimeter-and-gaps"
+              "review_id": "2026-12-23-ai-turismo-federalberghi-alberghi-minori-absences-and-early-end"
             }
-          }
+          },
+          "includes_fourth_november": true
         }
       },
       "gender_violence": {
@@ -6371,20 +6360,20 @@
             "sha256": "47f71f5f3f9eb7975837a888f08f8694ca5b1d9e403c85226446c080b7e0f9e4"
           },
           "page": "158-159",
-          "section": "Parte generale, Titolo VIII, Capo II, Art. 187 - Preavviso; Art. 188 - Indennità sostitutiva del preavviso",
-          "quote": "(1) Tanto per il caso di licenziamento quanto per quello di dimissioni i termini di preavviso sono i seguenti: a) fino a 5 anni di servizio compiuti: livelli preavviso A e B quattro mesi 1 due mesi 2 e 3 un mese 4 e 5 20 giorni 6S, 6 e 7 15 giorni b) oltre i 5 anni e fino a 10 anni di servizio compiuti: livelli preavviso A e B cinque mesi 1 tre mesi 2 e 3 45 giorni 4 e 5 30 giorni 6S, 6 e 7 20 giorni c) oltre i 10 anni di servizio compiuti: livelli preavviso A e B sei mesi 1 quattro mesi 2 e 3 due mesi 4 e 5 45 giorni 6S, 6 e 7 20 giorni [...] (1) Il datore di lavoro, in luogo del preavviso, potrà dare al personale licenziato, per l'intero periodo di preavviso stesso, la normale retribuzione salvo quanto diversamente previsto per i pubblici esercizi all'articolo 321."
+          "section": "Parte generale, Titolo VIII, Capo II, Art. 187 - Preavviso; Art. 188 - Indennità sostitutiva del preavviso; Capo III, Art. 189 - Dimissioni",
+          "quote": "(1) Tanto per il caso di licenziamento quanto per quello di dimissioni i termini di preavviso sono i seguenti: a) fino a 5 anni di servizio compiuti: livelli preavviso A e B quattro mesi 1 due mesi 2 e 3 un mese 4 e 5 20 giorni 6S, 6 e 7 15 giorni b) oltre i 5 anni e fino a 10 anni di servizio compiuti: livelli preavviso A e B cinque mesi 1 tre mesi 2 e 3 45 giorni 4 e 5 30 giorni 6S, 6 e 7 20 giorni c) oltre i 10 anni di servizio compiuti: livelli preavviso A e B sei mesi 1 quattro mesi 2 e 3 due mesi 4 e 5 45 giorni 6S, 6 e 7 20 giorni [...] (1) Il datore di lavoro, in luogo del preavviso, potrà dare al personale licenziato, per l'intero periodo di preavviso stesso, la normale retribuzione salvo quanto diversamente previsto per i pubblici esercizi all'articolo 321. [Art. 187] (2) Durante il periodo di preavviso per licenziamento, il dipendente avrà diritto ad un permesso straordinario di due ore giornaliere per le pratiche relative alla ricerca di altra occupazione. [Art. 189] (2) Il datore di lavoro può rinunciare al preavviso se richiesto dal dimissionario facendo cessare subito il rapporto di lavoro. Quando il datore di lavoro voglia di sua iniziativa far cessare il rapporto prima della scadenza del termine di preavviso, potrà farlo corrispondendo però al dimissionario l'indennità relativa al periodo di anticipata risoluzione del rapporto."
         },
-        "transformation": "Art. 187 (read on the page images: the text layer is a poor OCR): 'fino a 5 anni' is up to 60 months of service, 'oltre i 5 anni e fino a 10' up to 120, 'oltre i 10 anni' any longer; levels A and B: 4, 5, 6 months; 1: 2, 3, 4 months; 2 and 3: 1 month, 45 days, 2 months; 4 and 5: 20, 30, 45 days; 6S, 6 and 7: 15, 20, 20 days; the same for dismissal and resignation. Art. 188 pays 'la normale retribuzione' of the whole notice: a notice of months is that many monthly pays; a notice of days is the pay of those days. Accordo apprendistato 17 aprile 2012, art. 1 c. 4 (p. 2, read on the page image): 'un preavviso di trenta giorni decorrente dalla scadenza del periodo di formazione' (apprentice_end_days 30). Art. 188 c. 4 (p. 159, read on the page image): 'Nei casi di licenziamento il preavviso non può avere inizio né durante la malattia né durante le ferie': the notice of a dismissal received during a sickness, a work injury or ferie starts after them (start_deferred_on_dismissal), with no interruption once started; the injury is read with the sickness (general criterion, more favourable to the worker).",
-        "note": "Art. 210 (Parte speciale, aziende alberghiere, p. 179) sets 15 days of notice for the staff hired open-ended by seasonal hotels ('nelle aziende stagionali'); seasonal_bands, for the employer that chooses 'seasonal' for the option seasonal_business. The renewals of 18 January 2014 and 5 July 2024 cited by this file do not amend Art. 187.",
+        "transformation": "Art. 187 (read on the page images: the text layer is a poor OCR): 'fino a 5 anni' is up to 60 months of service, 'oltre i 5 anni e fino a 10' up to 120, 'oltre i 10 anni' any longer; levels A and B: 4, 5, 6 months; 1: 2, 3, 4 months; 2 and 3: 1 month, 45 days, 2 months; 4 and 5: 20, 30, 45 days; 6S, 6 and 7: 15, 20, 20 days; the same for dismissal and resignation. Art. 188 pays 'la normale retribuzione' of the whole notice: a notice of months is that many monthly pays; a notice of days is the pay of those days. Accordo apprendistato 17 aprile 2012, art. 1 c. 4 (p. 2, read on the page image): 'un preavviso di trenta giorni decorrente dalla scadenza del periodo di formazione' (apprentice_end_days 30). Art. 188 c. 4 (p. 159, read on the page image): 'Nei casi di licenziamento il preavviso non può avere inizio né durante la malattia né durante le ferie': the notice of a dismissal received during a sickness, a work injury or ferie starts after them (start_deferred_on_dismissal), with no interruption once started; the injury is read with the sickness (general criterion, more favourable to the worker). Art. 189 c. 2 (p. 159, read on the page image): the employer that ends the notice of a resignation early by its own choice owes the days left, when NoticeIndemnityEvent.ended_by_employer states it (early_end_indemnity); a notice the worker asked to be released from owes nothing.",
+        "note": "Art. 210 (Parte speciale, aziende alberghiere, p. 179) sets 15 days of notice for the staff hired open-ended by seasonal hotels ('nelle aziende stagionali'); seasonal_bands, for the employer that chooses 'seasonal' for the option seasonal_business. The renewals of 18 January 2014 and 5 July 2024 cited by this file do not amend Art. 187. Art. 187 c. 2 (p. 159, read on the page image) does not say whether the two hours a day of the 'permesso straordinario' are paid. One reading: they are, being a right the text gives with no deduction. The other: they are not, since arts. 133 and 134 write 'congedo straordinario retribuito' for a paid leave. General criterion, the reading more favourable to the worker: paid, the run takes nothing off. On the other reading the employer states the hours as an AbsenceEvent.",
         "extraction": {
           "method": "ai",
-          "model": "claude-opus-5-5",
-          "extraction_timestamp": "2026-10-31T00:00:00",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-23T06:10:10Z",
           "effective_from": "2010-02-20",
           "verification_status": "verified",
-          "verified_by": "claude-opus-5-5",
-          "verified_at": "2026-10-31T21:00:00Z",
-          "review_id": "2026-10-31-ai"
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-23T06:10:10Z",
+          "review_id": "2026-12-23-ai-turismo-federalberghi-alberghi-minori-absences-and-early-end"
         }
       },
       "fixed_term_end": {
@@ -6403,21 +6392,50 @@
             "section": "Art. 211 c. 1 (aziende alberghiere) and art. 262 c. 1 (complessi turistico-ricettivi dell'aria aperta) - Indennizzi",
             "quote": "(1) Nel contratto a tempo determinato o di stagione, ove il dipendente venga licenziato senza giustificato motivo o per effetto di chiusura dell'azienda per colpa e fatto dell'imprenditore, durante il periodo di stagione, avrà diritto ad un indennizzo pari all'ammontare della retribuzione che gli sarebbe spettata dal giorno del licenziamento al termine del periodo di ingaggio, meno le somme già percepite."
           },
-          "transformation": "A fixed-term contract (seasonal or not: 'a tempo determinato o di stagione') ended by a dismissal without just cause before its term (FixedTerm.term_ends_on) pays the pay left from the day after the last day to the term: the monthly pay of the notice indemnity with the rateo of the extra months, times the months and days left, a day a thirtieth. The pay of the days worked is already paid, so 'meno le somme già percepite' takes nothing more off. A closure by the employer's fault is a dismissal without just cause. A closure for just cause (force majeure, art. 213) is left to the local organisations and owes nothing here (no closure_share). C. 2 (the worker who leaves owes the employer the same) is not modelled.",
+          "transformation": "A fixed-term contract (seasonal or not: 'a tempo determinato o di stagione') ended by a dismissal without just cause before its term (FixedTerm.term_ends_on) pays the pay left from the day after the last day to the term: the monthly pay of the notice indemnity with the rateo of the extra months, times the months and days left, a day a thirtieth. The pay of the days worked is already paid, so 'meno le somme già percepite' takes nothing more off. A closure by the employer's fault is a dismissal without just cause. A closure for just cause (force majeure, art. 213) is left to the local organisations and owes nothing here (no closure_share). Cc. 2-3, the same indemnity owed by the worker, are in worker_owes.",
           "extraction": {
             "method": "ai",
             "model": "claude-opus-5-6",
-            "extraction_timestamp": "2026-12-23T04:26:42Z",
+            "extraction_timestamp": "2026-12-23T06:10:10Z",
             "effective_from": "2010-02-20",
             "verified_by": "claude-opus-5-6",
-            "verified_at": "2026-12-23T04:26:42Z",
+            "verified_at": "2026-12-23T06:10:10Z",
             "verification_status": "verified",
-            "review_id": "2026-12-23-ai-turismo-federalberghi-alberghi-minori-perimeter-and-gaps"
+            "review_id": "2026-12-23-ai-turismo-federalberghi-alberghi-minori-absences-and-early-end"
+          }
+        },
+        "worker_owes": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "ccnl-turismo-2010",
+              "title": "CCNL Turismo 20 febbraio 2010, testo firmato (UILTuCS)",
+              "kind": "associazione",
+              "url": "http://www.uiltucs.it/pdf/turismo/CCNL_Turismo_Confcommercio_2010.pdf",
+              "published_on": "2010-02-20",
+              "sha256": "47f71f5f3f9eb7975837a888f08f8694ca5b1d9e403c85226446c080b7e0f9e4"
+            },
+            "page": "180, 199",
+            "section": "Art. 211 cc. 2-3 (aziende alberghiere) and art. 262 cc. 2-3 (complessi turistico-ricettivi dell'aria aperta) - Indennizzi",
+            "quote": "[Art. 211 and art. 262, same words] (2) Uguale indennizzo, ad eccezione del viaggio, spetterà al datore di lavoro in caso di constatato ingiusto allontanamento da parte del personale, con diritto ad esso datore di lavoro di trattenersi l'ammontare di tale indennizzo sulle somme in sue mani di spettanza del dipendente. (3) Tale diritto permane anche nel verificarsi dell'ipotesi di licenziamento per colpa del dipendente."
+          },
+          "transformation": "The worker who leaves a fixed-term contract before its term without a just reason, or is dismissed for his own fault, owes the indemnity of c. 1: the pay left to the term, with no travel expense. It is withheld only when the employer states it (NoticeIndemnityEvent.withheld_from_worker); not stated, the run is incomplete and nothing is withheld.",
+          "note": "'Constatato ingiusto allontanamento': a resignation with EmploymentPeriod.just_cause false, or not stated, is read as unjust with the fact asked; a resignation of a protected parent is not. 'Per colpa del dipendente' (c. 3): a dismissal for just cause is not of itself a fault, so the debt arises with disciplinary_dismissal true and a notice asks for it otherwise. Whether a judge may reduce the sum (art. 1384 c.c.) is not modelled.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-23T06:10:10Z",
+            "effective_from": "2010-02-20",
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-23T06:10:10Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-23-ai-turismo-federalberghi-alberghi-minori-absences-and-early-end"
           }
         }
       },
       "apprentice_end_days": 30,
-      "start_deferred_on_dismissal": true
+      "start_deferred_on_dismissal": true,
+      "early_end_indemnity": true
     },
     "sunday_holidays": {
       "holidays": [
@@ -6449,20 +6467,34 @@
             "sha256": "47f71f5f3f9eb7975837a888f08f8694ca5b1d9e403c85226446c080b7e0f9e4"
           },
           "page": "122-123, 134",
-          "section": "Art. 127 c.1, c.4 - Festività; Art. 128 c.4 - IV novembre; Art. 150 - Retribuzione giornaliera",
-          "quote": "[Art. 127] (1) Le festività per le quali viene stabilito il trattamento economico di cui al presente articolo sono le seguenti: [...] Patrono della Città [...] (4) A tutto il personale assente nelle giornate di festività, per riposo settimanale, per malattia, infortunio, dovrà essere corrisposta una giornata di retribuzione contrattuale senza alcuna maggiorazione. [Art. 128] (4) Al lavoratore assente nella stessa giornata per riposo settimanale dovrà essere corrisposta una giornata di retribuzione contrattuale senza alcuna maggiorazione. [Art. 150] (1) La retribuzione giornaliera si ottiene dividendo la retribuzione mensile per ventisei."
+          "section": "Art. 127 c.1, c.4, c.6 - Festività; Art. 128 c.4 - IV novembre; Art. 150 - Retribuzione giornaliera",
+          "quote": "[Art. 127] (1) Le festività per le quali viene stabilito il trattamento economico di cui al presente articolo sono le seguenti: [...] Patrono della Città [...] (4) A tutto il personale assente nelle giornate di festività, per riposo settimanale, per malattia, infortunio, dovrà essere corrisposta una giornata di retribuzione contrattuale senza alcuna maggiorazione. (6) Il trattamento di cui al presente articolo non è dovuto nei casi di coincidenza delle festività sopra elencate con uno dei giorni di sospensione dal servizio o dalla retribuzione per provvedimenti disciplinari. [Art. 128] (4) Al lavoratore assente nella stessa giornata per riposo settimanale dovrà essere corrisposta una giornata di retribuzione contrattuale senza alcuna maggiorazione. [Art. 150] (1) La retribuzione giornaliera si ottiene dividendo la retribuzione mensile per ventisei."
         },
-        "transformation": "The national and weekday holidays of art. 127 c.1, the Patrono della Città among them (EmployerProfile.patron_saint_day), and 4 November (art. 128) falling on the worker's weekly rest day (Employment.weekly_rest_day): one day of the monthly pay of the chain over 26 (art. 150). The statutory holidays on a Sunday stay paid by L. 260/1949 art. 5 when the rest day is another day.",
-        "note": "OCR text of the 2010 signed agreement; the 2014 renewal (guide of 18 January 2014) and the 2024 ipotesi of 5 July 2024 leave arts. 127-128 unchanged. 4 October, a holiday from 2026 (L. 151/2025), is not in the closed list of c. 1 and is not paid on the rest day. A rotating rest day is not modelled. The absence for sickness or injury on a holiday (same comma) is in sickness_rules.holiday and insured_absence.injury.holiday.",
+        "transformation": "The national and weekday holidays of art. 127 c.1, the Patrono della Città among them (EmployerProfile.patron_saint_day), and 4 November (art. 128) falling on the worker's weekly rest day (Employment.weekly_rest_day): one day of the monthly pay of the chain over 26 (art. 150). The statutory holidays on a Sunday stay paid by L. 260/1949 art. 5 when the rest day is another day. On a day of an AbsenceEvent with the reason disciplinary_suspension the holidays of art. 127 owe nothing (c. 6, 'il trattamento di cui al presente articolo': unpaid_in_suspension); 4 November stands in art. 128, which has no such clause, and stays owed. An absence without a reason keeps the day and gives a notice.",
+        "note": "OCR text of the 2010 signed agreement; the 2014 renewal (guide of 18 January 2014) and the 2024 ipotesi of 5 July 2024 leave arts. 127-128 unchanged. 4 October, a holiday from 2026 (L. 151/2025), is not in the closed list of c. 1 and is not paid on the rest day. A rotating rest day is not modelled. The absence for sickness or injury on a holiday (same comma) is in sickness_rules.holiday and insured_absence.injury.holiday. C. 6 and the law: L. 260/1949 art. 5 (as replaced by L. 90/1954) owes the Sunday holiday to the workers paid by the month without naming a suspension, and L. 90/1954 art. 2 keeps the pay of the holidays in a suspension independent of the worker's will; a disciplinary one is not, so c. 6 is read as in line with it. The other reading, by which the law owes the day whatever the reason, pays one day more.",
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-6",
-          "extraction_timestamp": "2026-12-23T04:50:28Z",
+          "extraction_timestamp": "2026-12-23T06:10:10Z",
           "effective_from": "2010-01-01",
           "verification_status": "unverified",
-          "review_id": "2026-12-23-ai-turismo-federalberghi-alberghi-minori-perimeter-and-gaps"
+          "review_id": "2026-12-23-ai-turismo-federalberghi-alberghi-minori-absences-and-early-end"
         }
-      }
+      },
+      "unpaid_in_suspension": [
+        "04-25",
+        "05-01",
+        "06-02",
+        "01-01",
+        "01-06",
+        "easter_monday",
+        "08-15",
+        "11-01",
+        "12-08",
+        "12-25",
+        "12-26",
+        "patron"
+      ]
     },
     "parental_hourly": {
       "effective_from": "2024-07-01",
@@ -6825,6 +6857,122 @@
           "verified_at": "2026-12-23T04:26:42Z",
           "verification_status": "verified",
           "review_id": "2026-12-23-ai-turismo-federalberghi-alberghi-minori-perimeter-and-gaps"
+        }
+      }
+    },
+    "fine_caps": [
+      {
+        "levels": [
+          "A",
+          "B",
+          "1",
+          "2",
+          "3",
+          "4",
+          "5",
+          "6s",
+          "6",
+          "7"
+        ],
+        "hours": "3",
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "ccnl-turismo-2010",
+              "title": "CCNL Turismo 20 febbraio 2010, testo firmato (UILTuCS)",
+              "kind": "associazione",
+              "url": "http://www.uiltucs.it/pdf/turismo/CCNL_Turismo_Confcommercio_2010.pdf",
+              "published_on": "2010-02-20",
+              "sha256": "47f71f5f3f9eb7975837a888f08f8694ca5b1d9e403c85226446c080b7e0f9e4"
+            },
+            "page": "130",
+            "section": "Art. 138 c. 1 c) - Sanzioni disciplinari",
+            "quote": "c) multa non superiore all'importo di tre ore di lavoro;"
+          },
+          "transformation": "Three hours of the hourly base of the CCNL (art. 151, the month over 172), below the four of art. 7 c. 4 L. 300/1970, for every fine but that of an unjustified absence of up to five days.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-23T06:10:10Z",
+            "effective_from": "2010-02-20",
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-23T06:10:10Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-23-ai-turismo-federalberghi-alberghi-minori-absences-and-early-end"
+          }
+        }
+      }
+    ],
+    "absence_fine_cap": {
+      "bands": [
+        {
+          "days_to": 3,
+          "share": "0.05"
+        },
+        {
+          "days_to": 5,
+          "share": "0.10"
+        }
+      ],
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "ccnl-turismo-2010",
+            "title": "CCNL Turismo 20 febbraio 2010, testo firmato (UILTuCS)",
+            "kind": "associazione",
+            "url": "http://www.uiltucs.it/pdf/turismo/CCNL_Turismo_Confcommercio_2010.pdf",
+            "published_on": "2010-02-20",
+            "sha256": "47f71f5f3f9eb7975837a888f08f8694ca5b1d9e403c85226446c080b7e0f9e4"
+          },
+          "page": "131",
+          "section": "Art. 139 c. 2 - Assenze non giustificate",
+          "quote": "(2) Nel caso di assenza non giustificata oltre alla mancata corresponsione della retribuzione potrà essere applicata, nel caso di assenza fino a tre giorni, una multa non eccedente l'importo del cinque per cento della retribuzione non corrisposta e nel caso di assenza fino a cinque giorni una multa non eccedente l'importo del dieci per cento della retribuzione non corrisposta."
+        },
+        "transformation": "5% of the pay of one to three days, 10% of that of four and five (DisciplinaryFineEvent.unjustified_absence true with absence_days), the day at 1/26 of the month. The clause is the special one and takes the place of the three hours of art. 138, the four of the law staying above it.",
+        "note": "The band is that of the whole absence, not a share a day by day. A longer absence has no cap here (art. 138 c. 7 a) stops at five days too): the four hours of the law are the only one, with a notice. The reading not taken: art. 138 c. 7 a) (p. 130) names the unjustified absences of up to five days among the cases of the fine, whose cap is the three hours of c. 1 c), so the lower of the two would hold; at level 4 in March 2026 a fine for five days would stop at 28.85 and not 31.81. Art. 139 c. 2 sets an amount of its own for its own case and is taken as the special clause. The four hours of art. 7 c. 4 L. 300/1970 stay above both.",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-23T06:10:10Z",
+          "effective_from": "2010-02-20",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-23T06:10:10Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-23-ai-turismo-federalberghi-alberghi-minori-absences-and-early-end"
+        }
+      }
+    },
+    "supplement_tfr": {
+      "overtime": "if_regular",
+      "premiums": "if_regular",
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "ccnl-turismo-2010",
+            "title": "CCNL Turismo 20 febbraio 2010, testo firmato (UILTuCS)",
+            "kind": "associazione",
+            "url": "http://www.uiltucs.it/pdf/turismo/CCNL_Turismo_Confcommercio_2010.pdf",
+            "published_on": "2010-02-20",
+            "sha256": "47f71f5f3f9eb7975837a888f08f8694ca5b1d9e403c85226446c080b7e0f9e4"
+          },
+          "page": "162-163",
+          "section": "Articolo 196 - Trattamento di fine rapporto",
+          "quote": "Per i periodi di servizio prestati a partire dal 1° giugno 1982 il trattamento di cui al comma precedente verrà calcolato in base a quanto stabilito dalla legge 29 maggio 1982 n. 297"
+        },
+        "transformation": "Art. 196 names no pay left out and c. 5 sends the rest to L. 297/1982, so art. 2120 c. 2 c.c. decides: every sum paid 'a titolo non occasionale' is in, regular overtime too. The bands of arts. 70, 74 and 75 have their own rule.",
+        "note": "Read on the page images. The renewals of 18 January 2014 and 5 July 2024 do not replace art. 196. Arts. 222 and 273 (pp. 182 and 202) only lower the paga base of the small hotels and campsites: art. 196 holds for them as it stands.",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-23T05:57:31Z",
+          "effective_from": "2010-02-20",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-23T05:57:31Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-23-ai-turismo-federalberghi-alberghi-minori-supplement-tfr"
         }
       }
     }
@@ -7694,6 +7842,50 @@
         "findings": [
           "Every overtime and premium stayed out of the TFR base, while art. 196 leaves the matter to art. 2120 c. 2 c.c., which puts in the pay that is not occasional.",
           "The supplementary hours (art. 70 c. 5) and the hours of the flexible and elastic clauses (art. 76 c. 1) stay out by the CCNL itself."
+        ]
+      },
+      {
+        "id": "2026-12-23-ai-turismo-federalberghi-alberghi-minori-absences-and-early-end",
+        "date": "2026-12-23",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Art. 144 c. 3 of the ipotesi of 5 July 2024 and arts. 127 c. 6, 128 cc. 2 and 5, 138 c. 1 c), 139 c. 2, 172 cc. 3-4, 187 c. 2, 189 c. 2, 211 cc. 2-3, 228 cc. 4-5, 262 cc. 2-3 and 278 cc. 4-5 of the 2010 text, on the page images; no change in the renewals of 2014 and 2024.",
+        "independence": "same_process",
+        "checked": [
+          "parameters.health_funds",
+          "work_rules.absence_fine_cap",
+          "work_rules.fine_caps",
+          "work_rules.insured_absence",
+          "work_rules.notice",
+          "work_rules.sickness_rules",
+          "work_rules.sunday_holidays",
+          "work_rules.time_supplements"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "http://www.uiltucs.it/pdf/turismo/CCNL_Turismo_Confcommercio_2010.pdf",
+            "sha256": "47f71f5f3f9eb7975837a888f08f8694ca5b1d9e403c85226446c080b7e0f9e4"
+          },
+          {
+            "url": "https://intranet.federalberghi.it/pubblicazioni/CCNL%20Turismo/CCNL%20Turismo%2018%20gennaio%202014/ccnl%20turismo%2018%2001%2014%20versione%20guida.pdf",
+            "sha256": "c81ff0334a9dbed9ec45136ced81d7e1db51a3d0f082badf511969a1fd049356"
+          },
+          {
+            "url": "https://intranet.federalberghi.it/pubblicazioni/CCNL%20Turismo/CCNL%20Turismo%205%20luglio%202024/ccnl%20turismo%20-%20ipotesi%20di%20accordo%205%20luglio%202024.pdf",
+            "sha256": "a84052fc9e3063cf5379ae1e6374eaa0cbfdcd6de5abaf57513b0395805dea0b"
+          }
+        ],
+        "findings": [
+          "Arts. 228 cc. 4-5 and 278 cc. 4-5: a sickness INPS does not recognise kept the integration and the pay of the first day.",
+          "Art. 128 c. 5: a sick or injured worker was not brought to the whole day on 4 November.",
+          "Art. 128 c. 2: the hours worked on 4 November had the 20% of art. 220.",
+          "Art. 127 c. 6: the holidays in a disciplinary suspension were paid.",
+          "Arts. 138 c. 1 c) and 139 c. 2: the caps of a fine, three hours and 5% or 10% of the pay an unjustified absence loses, were not modelled.",
+          "Arts. 211 cc. 2-3 and 262 cc. 2-3: the indemnity the worker owes for an early end was not modelled.",
+          "Art. 189 c. 2: the days left of a resignation notice the employer ends early were read as a debt of the worker.",
+          "Art. 187 c. 2: the two hours a day to look for work in the notice of a dismissal are paid by the general criterion; the text is silent and the file did not say so.",
+          "Art. 144 c. 3 (2024): the joining fee of the QuAS is for the first enrolment of the quadro, and the engine charged it at every hiring."
         ]
       }
     ]

@@ -1,4 +1,7 @@
-"""The withholding of the notice indemnity a resigning worker owes.
+"""The withholding of the indemnity a worker owes for leaving early.
+
+It is the notice not worked, or the pay left to the term of a fixed-term
+contract (:mod:`~ccnl_engine.termination.notice.fixed_term.debt.rules`).
 
 The run withholds it after every other line, the personal withholdings
 included, from the net pay they leave, the TFR settled in the run
@@ -105,8 +108,9 @@ def withhold_worker_debt(
                 code="notice_worker_debt_residual",
                 capability=NOTICE,
                 message=(
-                    f"the worker owes {left} of the notice indemnity that the "
-                    "final pay does not cover: recover it outside the payroll"
+                    f"the worker owes {left} of the indemnity for the early end "
+                    "that the final pay does not cover: recover it outside the "
+                    "payroll"
                 ),
                 status=CalculationStatus.PROVISIONAL,
                 cause=IssueCause.RULE,
