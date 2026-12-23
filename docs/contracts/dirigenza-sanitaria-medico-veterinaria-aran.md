@@ -54,7 +54,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Last renewal** | 2026-02-27 |
-| **Last review** | 2026-12-05 |
+| **Last review** | 2026-12-22 |
 | **Latest salary tranche** | 2024-01-01 |
 
 ## Review history
@@ -74,6 +74,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-12-04 | claude-opus-5-5 (ai) | Posizione parte fissa (art. 14), specificità (art. 15) of the CCNL 27.2.2026 and esclusività (art. 64) of the CCNL 23.1.2024, from the signed ARAN texts. | corrected | The file paid no indennità di esclusività (3.199,37 to 23.461,08 a year) and no parte fissa of the posizione; the specificità of the ex II livello was missing. |
 | 2026-12-05 | claude-opus-5-5 (ai) | The tariffa oraria of overtime of the dirigenza (art. 30 CCNL 19.12.2019, art. 31 CCNL 23.1.2024, art. 8 CCNL 27.2.2026) against the signed texts. | corrected | The rate of 34,73 for 'straordinario notturno o festivo' was applied to night holiday overtime only; it now prices night or holiday overtime.<br>The rate of 40,07 for 'straordinario notturno-festivo' was missing.<br>The rates started on 1.3.2026: the rates of 1.1.2020 and 1.2.2024 are added, and the days before 1.1.2020 are a declared gap. |
 | 2026-12-05 | claude-opus-5-5 (ai) | The clausola di garanzia of the retribuzione di posizione (art. 92 CCNL 19.12.2019, art. 71 CCNL 23.1.2024, art. 17 CCNL 27.2.2026) against the signed texts. | corrected | The guaranteed minimum was an outside-input limitation: it is now a top-up by incarico and years of service as dirigente, absorbed by the stated parte variabile. |
+| 2026-12-22 | claude-opus-5-6 (ai) | Art. 20 cc. 4 and 9 (PDF pp. 27-28), with arts. 41 and 59 of the CCNL of 23 January 2024: the pay of the indemnity in lieu of notice and its place in the TFR, against arts. 2118 and 2121 c.c. (Normattiva). | corrected | The provenance said that the ratei of the extra months are set only where the text states them, while the run always pays them. The clause reaches the pay by reference to a list without the 13th: the rateo rests on the civil code, and the opposite reading is written next to it. The amount does not change. |
 
 ## Salary table
 

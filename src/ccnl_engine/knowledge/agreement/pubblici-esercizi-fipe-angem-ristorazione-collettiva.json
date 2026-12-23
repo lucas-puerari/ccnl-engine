@@ -2787,7 +2787,7 @@
     "effective_until": null,
     "source": "https://www.fipe.it/wp-content/uploads/2025/02/Tabelle-retributive-2024.pdf",
     "verification_status": "unverified",
-    "source_hash": "09a0adc51dbfa570eb459b4c4aeaa75d56d71a5d67bd91e40688b3f3e29f7e6e",
+    "source_hash": "2c0fd53d7581d5df68d76d47b91f412b17909ff1a6c0dbc4759c4b5174368de5",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -3574,7 +3574,7 @@
           "section": "Artt. 208 (preavviso), 209 (indennità sostitutiva)",
           "quote": "Tanto per il caso di licenziamento quanto per quello di dimissioni i termini di preavviso sono i seguenti: a) fino a 5 anni di servizio compiuti: livelli preavviso A e B quattro mesi 1 due mesi 2 e 3 un mese 4 e 5 20 giorni 6S, 6 e 7 15 giorni [...] Il datore di lavoro, in luogo del preavviso, potrà dare al personale licenziato, per l'intero periodo di preavviso stesso, la normale retribuzione"
         },
-        "transformation": "One table for dismissal and resignation by level and service (up to 5 years, 5 to 10, over 10), in months or days; levels A and B are the quadri Qa and Qb. Art. 209 pays the normale retribuzione of the period, without the ratei of the extra months; no start day is set (day after the notice); the TFR treatment of the indemnity is not stated. Checked on the scanned page image.",
+        "transformation": "One table for dismissal and resignation by level and service (up to 5 years, 5 to 10, over 10), in months or days; levels A and B are the quadri Qa and Qb. Art. 209 pays the normale retribuzione of the period and does not name the extra months. The run adds their ratei: art. 2121 c.c. computes the indemnity of art. 2118 with 'ogni altro compenso di carattere continuativo', and the 13th and 14th are such pay. The law is read as the least the clause can give; no start day is set (day after the notice); the TFR treatment of the indemnity is not stated. Checked on the scanned page image.",
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-5",
@@ -4198,6 +4198,27 @@
         "findings": [
           "The enrolment fee of 15.50 EUR, 11.88 of the employer and 3.62 of the worker, was not modelled. Art. 185 is in the general part and its c. 1 covers 'aziende dei Settori regolamentati dal presente Contratto', among them the contract catering of art. 1 c. 1 par. II: no special rule for the mense.",
           "The different splits of p. 11 of the instructions (cleaning firms, ANASTE, private pharmacies, small chemical industry) do not concern this CCNL."
+        ]
+      },
+      {
+        "id": "2026-12-22-ai-pubblici-esercizi-fipe-angem-ristorazione-collettiva-notice-extra-months",
+        "date": "2026-12-22",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Art. 209 (PDF p. 144, page image): the pay of the indemnity in lieu of notice, against arts. 2118 and 2121 c.c. (Normattiva).",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.notice"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.confcommerciomilano.it/export/sites/unione/doc/contratti_lavoro/contrattazione_collettiva/ccnl_ristorazione_2018.pdf",
+            "sha256": "32a2831b6ff1965adf82da1714f46ac6dc46102971012d6f646368837f72cf85"
+          }
+        ],
+        "findings": [
+          "The provenance said the indemnity has no ratei of the extra months, while the run pays them (14 payments over 12). The amount is right and stays; the text now says why."
         ]
       }
     ],

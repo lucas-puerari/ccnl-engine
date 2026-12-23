@@ -31,9 +31,11 @@ from ccnl_engine.termination.notice.rules import add_months
 if TYPE_CHECKING:
     from datetime import date
 
+    from ccnl_engine.employment.fixed_term.inputs import FixedTerm
     from ccnl_engine.termination.notice.fixed_term.models import FixedTermEnd
+    from ccnl_engine.termination.notice.models import NoticeRules
 
-__all__ = ["CLOSURE_GROUNDS", "months_left", "owed_share"]
+__all__ = ["CLOSURE_GROUNDS", "held_to_term", "months_left", "owed_share"]
 
 _DAY = timedelta(days=1)
 _MONTH_DAYS = Decimal(30)
@@ -41,6 +43,17 @@ _WHOLE = Decimal(1)
 #: The grounds of a dismissal for just cause that art. 96 pays half for: the
 #: early closure of the business and the reduction of its staff.
 CLOSURE_GROUNDS = frozenset({DismissalGround.CLOSURE, DismissalGround.JUSTIFIED_REASON})
+
+
+def held_to_term(rules: NoticeRules | None, contract: FixedTerm | None) -> bool:
+    """Return whether the notice of a resignation ends by the agreed term.
+
+    Returns:
+        ``True`` for a fixed-term ``contract`` under a CCNL that says so
+        (:attr:`.FixedTermResignation.within_term`).
+    """
+    clause = None if rules is None else rules.fixed_term_resignation
+    return contract is not None and clause is not None and clause.within_term
 
 
 def months_left(ended_on: date, term_ends_on: date) -> Decimal:

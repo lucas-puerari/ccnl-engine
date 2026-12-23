@@ -48,7 +48,7 @@ def _injury() -> InjuryRules:
 _INJURY = _injury()
 
 
-def _rates(months: int | None) -> list[tuple[int, Decimal]]:
+def _rates(months: int | None) -> list[tuple[int | None, Decimal]]:
     rules = _INJURY.for_worker(apprentice=False, seniority_months=months)
     assert rules.seniority_bands == ()
     return [(b.day_from, b.rate) for b in rules.integration_bands]

@@ -51,7 +51,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Last renewal** | 2025-12-18 |
-| **Last review** | 2026-12-05 |
+| **Last review** | 2026-12-22 |
 | **Latest salary tranche** | 2027-07-01 |
 
 ## Review history
@@ -72,6 +72,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-12-05 | claude-opus-5-5 (ai) | The trasferta of art. 50 against the signed text, read by the maintainer decision of 2026-12-05. | corrected | The file had no travel allowance. |
 | 2026-12-05 | claude-opus-5-5 (ai) | The una tantum 2025 of the renewal against the signed CCNL text. | corrected | The una tantum 2025 was an open limitation: it is now paid in March 2026. |
 | 2026-12-05 | claude-opus-5-5 (ai) | The comporto of several episodes of art. 48 against the signed CCNL text. | corrected | The cumulation of episodes was the engine limitation sickness_cumulation_window: an anchored window of 48 months holds it. |
+| 2026-12-22 | claude-opus-5-6 (ai) | Art. 80 (PDF p. 99, page image) and art. 116 (p. 153): the pay of the indemnity in lieu of notice and its place in the TFR, against arts. 2118 and 2121 c.c. (Normattiva). | corrected | The provenance said that the ratei of the extra months are set only where the text states them, while the run always pays them. The clause does not name the 13th: the rateo rests on the civil code. The amount does not change. |
 
 ## Salary table
 

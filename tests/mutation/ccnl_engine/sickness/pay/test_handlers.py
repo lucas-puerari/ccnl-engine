@@ -105,6 +105,15 @@ def test_net_basis_grosses_up_the_inps_share() -> None:
     assert _grossed(share, _rules(net_basis=False), terms) == share
 
 
+def test_only_the_counted_part_of_the_share_is_grossed_up() -> None:
+    """274.11 * 0.5 = 137.055: 137.06, or 151.88 over 0.9024."""
+    terms = SicknessTerms(employee_rate=Decimal("0.0976"))
+    share, half = Decimal("274.11"), Decimal("0.5")
+    net, gross = _rules(net_basis=True), _rules(net_basis=False)
+    assert _grossed(share, net, terms, half) == Decimal("151.88")
+    assert _grossed(share, gross, terms, half) == Decimal("137.06")
+
+
 def test_the_quota_adds_the_seniority_to_the_base() -> None:
     """13 of 26 days of 2000.00 base and 100.00 seniority: 1000.00 + 50.00."""
     chain = MonthlyPayChain(

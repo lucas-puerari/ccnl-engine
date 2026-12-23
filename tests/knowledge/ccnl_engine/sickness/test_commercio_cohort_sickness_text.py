@@ -5,7 +5,13 @@ assunto antecedentemente al 1.1.2000, con una anzianità di servizio
 superiore a 10 anni conserva il diritto [...] alla conservazione del posto
 fino ad un massimo di mesi 10 e alla corresponsione dell'intero trattamento
 economico", or the INPS indemnity topped up "al 100% della retribuzione
-giornaliera netta".  Ten months as calendar days, 10 x 365 / 12 = 304.
+giornaliera netta".  Ten months of each illness from its first
+day: from 1 January to 31 October 304 days, from 1 February to 30 November
+303, from 1 March to 31 December 306, from 1 December 2025 to 30 September
+304.  The clause does not sum several illnesses: one of January leaves the
+303 days of the next.  A relapse on 1 February of an illness of 1 to 10
+January has the 304 days of the ten months from 1 January, 10 used: its last
+day is the 294th.
 
 Allegato 4 (PDF p. 289), Trieste and Gorizia: "i datori di lavoro
 integreranno, per i lavoratori in servizio alla data del 1° ottobre 1976,
@@ -94,6 +100,7 @@ def _days(
     rules: SicknessRules,
     episode: SicknessEpisode = _EPISODE,
     days: tuple[int, ...] = _DAYS,
+    earlier: tuple[SicknessEpisode, ...] = (),
 ) -> list[tuple[int, Decimal, bool]]:
     """Return the rate of each of ``days`` and whether it is past the comporto.
 
@@ -101,7 +108,7 @@ def _days(
         ``(day, rate, beyond_comporto)`` of each day.
     """
     treatment = SickPayRules(load_sick_pay_rates(), True, rules).treatment(
-        episode, SicknessHistory(())
+        episode, SicknessHistory(earlier)
     )
     rows = []
     for index in days:
@@ -164,7 +171,11 @@ def test_the_ten_months_of_art_9(
         (
             date(1966, 9, 30),
             "IT-TS",
-            [(i, Decimal(1) if i <= 180 else Decimal("0.5"), i > 270) for i in _DAYS],
+            [
+                *((i, Decimal(1), False) for i in _DAYS if i <= 180),
+                *((i, Decimal("0.5"), False) for i in _DAYS if 180 < i <= 270),
+                *((i, Decimal(0), True) for i in _DAYS if i > 270),
+            ],
             False,
         ),
         (date(1976, 10, 2), "IT-TS", _GENERAL, True),
@@ -193,7 +204,7 @@ def test_the_sickness_of_allegato_4(
                 (240, Decimal(1), False),
                 (250, Decimal("0.5"), False),
                 (270, Decimal("0.5"), False),
-                (271, Decimal("0.5"), True),
+                (271, Decimal(0), True),
             ],
         ),
         (
@@ -217,3 +228,53 @@ def test_a_serious_illness_keeps_the_sixty_days_of_art_197(
     rules = _rules(date(1966, 9, 30), None, province)
 
     assert _days(rules, episode, (200, 240, 250, 270, 271)) == days
+
+
+@pytest.mark.census("commercio-confcommercio")
+@pytest.mark.parametrize(
+    ("first", "earlier", "last"),
+    [
+        (date(2026, 1, 1), (), 304),
+        (date(2026, 2, 1), (), 303),
+        (date(2026, 3, 1), (), 306),
+        (date(2025, 12, 1), (), 304),
+        (
+            date(2026, 2, 1),
+            (SicknessEpisode("january", date(2026, 1, 1), date(2026, 1, 10)),),
+            303,
+        ),
+    ],
+    ids=["january", "february", "march", "over-two-years", "two-illnesses"],
+)
+def test_the_last_day_of_the_ten_months(
+    first: date, earlier: tuple[SicknessEpisode, ...], last: int
+) -> None:
+    """Each illness ends its own ten months by the calendar."""
+    rules = _rules(date(1999, 12, 31), "agenzie_scommesse", None)
+    episode = SicknessEpisode("long", first, date(2026, 12, 31))
+    inside = (episode.ended_on - first).days + 1 == last
+    days = (last,) if inside else (last, last + 1)
+
+    beyond = [past for _, _, past in _days(rules, episode, days, earlier)]
+
+    assert beyond == [False, True][: len(days)]
+
+
+@pytest.mark.census("commercio-confcommercio")
+def test_a_relapse_continues_the_ten_months() -> None:
+    """Ten days of January and 294 of the relapse are the 304 days."""
+    rules = _rules(date(1999, 12, 31), "agenzie_scommesse", None)
+    january = SicknessEpisode("january", date(2026, 1, 1), date(2026, 1, 10))
+    relapse = SicknessEpisode(
+        "relapse", date(2026, 2, 1), date(2026, 12, 31), relapse_of="january"
+    )
+    treatment = SickPayRules(load_sick_pay_rates(), True, rules).treatment(
+        relapse, SicknessHistory((january,))
+    )
+
+    beyond = [
+        treatment(10 + n, date(2026, 1, 31) + timedelta(days=n)).beyond_comporto
+        for n in (294, 295)
+    ]
+
+    assert beyond == [False, True]

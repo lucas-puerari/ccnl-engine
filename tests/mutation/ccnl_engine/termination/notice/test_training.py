@@ -21,6 +21,7 @@ from ccnl_engine import (
     PeriodInput,
 )
 from ccnl_engine.catalog.loaders import load_ccnl
+from ccnl_engine.employment.category.models import WorkerCategory
 from ccnl_engine.employment.period.inputs import TerminationCause
 from ccnl_engine.errors import InvalidInputError
 from ccnl_engine.events import NoticeIndemnityEvent
@@ -35,7 +36,7 @@ from ccnl_engine.termination.notice.band.models import NoticeBand
 from ccnl_engine.termination.notice.service.rules import service_band
 from ccnl_engine.termination.notice.services import NoticeTerms, _period_terms
 from ccnl_engine.termination.notice.training.models import TrainingExtension
-from ccnl_engine.termination.notice.training.rules import extended
+from ccnl_engine.termination.notice.training.rules import extended, extension
 
 _CED = "ced-assoced"
 _R, _D = TerminationCause.RESIGNATION, TerminationCause.DISMISSAL
@@ -104,6 +105,25 @@ def test_a_stated_indemnity_grows_too() -> None:
     added = TrainingExtension(levels=("1",), days=15)
 
     assert extended(band, added).indemnity_months == Decimal("1.5")
+
+
+def test_an_extension_may_name_categories() -> None:
+    """Tessile PMI: at the second level the impiegati alone, not the unknown."""
+    named = TrainingExtension(
+        levels=("2",), categories=(WorkerCategory.IMPIEGATO,), months=1
+    )
+    every = TrainingExtension(levels=("3",), months=1)
+
+    def found(level: str, category: WorkerCategory | None) -> TrainingExtension | None:
+        return extension(
+            (named, every), level, category, Decimal(8), 12, date(2026, 3, 2)
+        )
+
+    assert found("2", WorkerCategory.IMPIEGATO) is named
+    assert found("2", WorkerCategory.OPERAIO) is None
+    assert found("2", None) is None
+    assert found("3", None) is every
+    assert found("4", WorkerCategory.IMPIEGATO) is None
 
 
 def _issues(level: str, hours: Decimal | None) -> set[str]:

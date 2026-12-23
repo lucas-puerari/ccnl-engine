@@ -490,6 +490,28 @@
         "findings": [
           "Unit productivity is included in normally earned variable pay; activity-dependent and group or individual target pay is excluded. Reviewed in the same process, not independently."
         ]
+      },
+      {
+        "id": "2026-12-22-ai-poste-italiane-k700-notice-ratei",
+        "date": "2026-12-22",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Art. 83 (PDF p. 151) and art. 78 (pp. 147-148): the pay of the indemnity in lieu of notice and its place in the TFR, against arts. 2118 and 2121 c.c. (Normattiva).",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.notice"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.uilposte.it/wp-content/uploads/2025/01/CCNL-Posteitaliane-Uilposte2024.pdf",
+            "sha256": "84ca233b59d12f2026028da61615d216d540f7c94a72b04c85713ade1115a437"
+          }
+        ],
+        "findings": [
+          "The provenance said that the ratei of the extra months are set only where the text states them, while the run always pays them. The clause does not name the extra months: the ratei rest on the civil code. The amount does not change.",
+          "tfr_base was unset, as if the text were silent: the CCNL lists the TFR pay without the indemnity. It stays out of the base."
+        ]
       }
     ]
   },
@@ -2586,7 +2608,7 @@
     "effective_from": "2024-07-23",
     "source": "https://www.uilposte.it/wp-content/uploads/2025/01/CCNL-Posteitaliane-Uilposte2024.pdf",
     "verification_status": "unverified",
-    "source_hash": "5a33f63a162813ed2fdcce603baa142d439e1a306d5eba246e8970a0dc9a3f88",
+    "source_hash": "ac20256b664bd466d6ec53fede1f70d4c9b080cf95d7153bbeaebbc0d369b9db",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -3628,7 +3650,7 @@
         }
       ],
       "starts": "first_or_sixteenth",
-      "tfr_base": null,
+      "tfr_base": false,
       "provenance": {
         "status": "verified",
         "location": {
@@ -3643,7 +3665,7 @@
           "section": "Art. 83 - Preavviso",
           "quote": "I termini di detto preavviso sono stabiliti come segue:\n anni di servizio   mesi di preavviso\n fino a 5    2\n oltre 5 e fino a 10   3\n oltre 10   4\nII. In caso di dimissioni i termini di preavviso sono ridotti alla metà.\nIII. I termini di preavviso decorrono dall’1 o dal 16 di ciascun mese."
         },
-        "transformation": "Bands proposed by a delegated search and checked band by band against the PDF by a separate session. The resignation bands halve the dismissal ones (c. II): one month, one month and 15 days (half of three months, the notice running from the 1st or the 16th, c. III), two months; they tell a resignation notice worked in full from one the worker owes. A start day the text does not set is read as the day after the notice; the ratei of the extra months and the TFR treatment are set only where the text states them.",
+        "transformation": "Bands proposed by a delegated search and checked band by band against the PDF by a separate session. The resignation bands halve the dismissal ones (c. II): one month, one month and 15 days (half of three months, the notice running from the 1st or the 16th, c. III), two months; they tell a resignation notice worked in full from one the worker owes. A start day the text does not set is read as the day after the notice. C. IV pays 'l'importo della retribuzione per il periodo di mancato preavviso' and does not name the extra months. The run adds their ratei: art. 2121 c.c. computes the indemnity of art. 2118 with 'ogni altro compenso di carattere continuativo', and the 13th and the 14th are such pay. Art. 78 (pp. 147-148) lists the items useful for the TFR, without the indemnity: tfr_base false read from that list.",
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-5",

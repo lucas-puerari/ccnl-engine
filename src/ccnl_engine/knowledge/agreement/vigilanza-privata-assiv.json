@@ -170,9 +170,13 @@
         "text": "REST-DAY WORK (GPG art. 73, ADAPT PDF p. 55, https://www.bollettinoadapt.it/wp-content/uploads/2019/10/ccnl2013.pdf sha256 c6b3a6176dee20e6a727e4da153bd3511850275e991e0e344f92e1d1b4c0df79): 30% of normal daily pay when rest is recovered within seven days, or 40% in its place after seven consecutive days of work. Bands GPG_RIPOSO_SETTIMANALE and GPG_RIPOSO_SETTIMANALE_OLTRE_7 select by event service, once per day; monthly minimum and scatti /26 (arts. 105, 115). Third pay elements are not inferred."
       },
       {
-        "kind": "missing",
-        "text": "TERMINATION NOTICE NOT MODELLED: the notice of this CCNL is not encoded, and a termination reports notice_rule_missing. Reason: the old article explicitly specifies an over-ten-year band only for Q/level 1, leaving other levels' over-ten-year notice ambiguous; later 2023/2024 renewal texts could also affect applicability.",
-        "capability": "termination_notice"
+        "kind": "info",
+        "capability": "termination_notice",
+        "text": "TERMINATION NOTICE (art. 139 of the CCNL of 8 April 2013): Quadro and level 1 2, 3, 4 months up to 5, up to 10, over 10 years; level 2 1 month; the others 15 days. Over ten years the article names the Quadro and the first level alone: the others keep the term before it. From the next 1st or 16th, the same for resignation."
+      },
+      {
+        "kind": "info",
+        "text": "TERMINATION NOTICE, special cases not read: 'le ferie non possono essere concesse durante il periodo di preavviso di licenziamento' (p. 61), which the caller keeps to; past the comporto the employer may dismiss 'senza obbligo di preavviso' (p. 84): the run pays the notice there too, since art. 2110 c. 2 c.c. lets the employer withdraw 'a norma dell'art. 2118', the article of the notice (worker-favourable reading); 180 days without the decree of guard or the licence end the employment 'senza preavviso o indennità sostitutiva' (p. 82): the employer then requests no NoticeIndemnityEvent."
       }
     ]
   },
@@ -572,6 +576,50 @@
           "work_rules.time_supplements.supplement_bands",
           "coverage.notes",
           "meta.signatories"
+        ]
+      },
+      {
+        "id": "2026-12-22-ai-assiv-notice-note",
+        "date": "2026-12-22",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Art. 139 of the CCNL of 8 April 2013 (PDF p. 96, page image) against the bands of the bundle.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.notice"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.bollettinoadapt.it/wp-content/uploads/2019/10/ccnl2013.pdf",
+            "sha256": "c6b3a6176dee20e6a727e4da153bd3511850275e991e0e344f92e1d1b4c0df79"
+          }
+        ],
+        "findings": [
+          "The bands are those of the article; the note that called the notice not modelled was older than them and is replaced."
+        ]
+      },
+      {
+        "id": "2026-12-22-ai-vigilanza-privata-assiv-notice-special-cases",
+        "date": "2026-12-22",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "The notice article read a second time by an independent reader, and the clauses outside it that touch the notice (page images).",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.notice",
+          "coverage"
+        ],
+        "outcome": "confirmed",
+        "sources": [
+          {
+            "url": "https://www.bollettinoadapt.it/wp-content/uploads/2019/10/ccnl2013.pdf",
+            "sha256": "c6b3a6176dee20e6a727e4da153bd3511850275e991e0e344f92e1d1b4c0df79"
+          }
+        ],
+        "findings": [
+          "The terms agree with the second reading.",
+          "The coverage did not name the ferie during a dismissal notice nor the dismissal past the comporto without notice, nor the end after 180 days without the decree or the licence."
         ]
       }
     ]
@@ -2349,7 +2397,7 @@
     "effective_until": null,
     "source": "https://www.univigilanza.it/download.aspx?file=/public/ccnl/Tabelle_Retributive_Accordo_Integrativo_Filcams_Fisascat_UILTuCS_16_Febbraio_2024.pdf",
     "verification_status": "unverified",
-    "source_hash": "a78c9ac44e77d4d71e7b3b5e7142439787ee6780d74b9fe56779060e6ad598ac",
+    "source_hash": "04ad4bbdf409dcb829aac95c1aa272406ad1296e8d8f4d7f0fa4840900582c8a",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },

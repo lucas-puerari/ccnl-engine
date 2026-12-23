@@ -72,15 +72,12 @@ class OvertimeBand(BaseModel):
     * ``indennita_per_hour``: supplement = rate * hours (fixed EUR/hour).
     * ``indennita_per_shift``: supplement = rate * shift count (fixed EUR/shift).
 
-    ``applies_to_kinds`` lists its work kinds; ``hour_threshold_per_day`` /
-    ``_week`` / ``_year`` (overtime of the year) keep it to the hours beyond;
+    ``applies_to_kinds``: its work kinds; ``hour_threshold_per_day`` / ``_week``
+    / ``_year`` (overtime of the year) keep it to the hours beyond;
     ``daily_count`` says which hours of the day (:class:`DailyCount`) count.
-    ``required_context_kinds``, when non-empty, makes this a conditional band:
-    it is only applied when ALL listed kinds also have non-zero declared hours.
-    ``levels``, when non-empty, restricts the band to those level codes (a
-    PA table of hourly amounts by area); empty, it applies to every level.
-    ``subsectors`` (``EmployerProfile.subsector``) and ``categories`` restrict
-    it alike (Alimentari art. 31: tables by industry and category).
+    ``required_context_kinds``: applied only when ALL have declared hours.
+    ``levels``, when non-empty, restricts the band to those level codes.
+    ``subsectors`` and ``categories`` restrict it alike (Alimentari art. 31).
     ``premium_base`` selects the monthly elements for the percentage premium
     when they differ from those used to pay the ordinary hour; ``hour_base``
     those of the hour itself in place of the CCNL method (Cooperative
@@ -93,6 +90,8 @@ class OvertimeBand(BaseModel):
     ``occasional`` to occasional overtime (``OvertimeEvent.non_occasional``
     false) when ``True``, to the other when ``False``, to all when ``None``.
     ``hour_paid`` false pays the premium alone (Commercio art. 149, quadri).
+    ``premium_on_actual_pay``: the individual elements count in the premium of
+    an ``hour_only`` CCNL too (Commercio art. 96 and FIMAA art. 8).
     ``exception``: a case the clause leaves out and no event states (notice).
     """
 
@@ -118,6 +117,7 @@ class OvertimeBand(BaseModel):
     after_night_shift: Decimal | None = Field(default=None, gt=Decimal(0))
     occasional: bool | None = None
     hour_paid: bool = True
+    premium_on_actual_pay: bool = False
     exception: str | None = None
     provenance: RuleProvenance | None = None
 

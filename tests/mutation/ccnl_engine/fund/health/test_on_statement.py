@@ -3,8 +3,11 @@
 Level 4 hired in 2025, 1257.46 + 524.22 = 1,781.68 a month.  The contributo
 di assistenza contrattuale takes 1.20% of the gross pay from the employer,
 21.38, and 0.10% from the worker, 1.78.  In Bolzano each pays 0.40% of paga
-base and contingenza, 7.13.  The worker's share comes off the net pay after
-the tax: 1,525.43 with EBT and Fondo Est alone, 1,523.65 with it.
+base and contingenza, 7.13.  In Lazio the 1.20% and the 0.10% are of paga base,
+contingenza and terzo elemento: a superminimo of 200 EUR leaves them at 21.38
+and 1.78, where the gross pay gives 23.78 and 1.98.  The worker's share comes
+off the net pay after the tax: 1,525.43 with EBT and Fondo Est alone, 1,523.65
+with it.
 """
 
 from __future__ import annotations
@@ -31,6 +34,7 @@ from ccnl_engine.fund.health.default import ON_STATEMENT, by_default, statement_
 from ccnl_engine.fund.health.models import ContractualFund
 from ccnl_engine.inputs import (
     EmploymentPeriod,
+    IndividualElement,
     NoPensionFund,
     Permanent,
     SeniorityFact,
@@ -43,6 +47,7 @@ if TYPE_CHECKING:
 _HIRED = date(2025, 1, 1)
 _NATIONAL = "ascom_covelco"
 _BOLZANO = "ascom_covelco_bolzano"
+_LAZIO = "ascom_covelco_lazio"
 _USUAL = frozenset({"ebt", "fondo_est"})
 
 
@@ -50,6 +55,7 @@ def _run(
     funds: frozenset[str] | None,
     province: str | None = "IT-MI",
     run: PayrollRun | None = None,
+    elements: tuple[IndividualElement, ...] = (),
 ) -> PeriodResult:
     return PayrollEngine.bundled().calculate_period(
         PeriodInput(
@@ -64,6 +70,7 @@ def _run(
                 seniority=SeniorityFact.since(_HIRED, SenioritySource.EMPLOYER_RECORDS),
                 pension_fund=NoPensionFund(),
                 tfr_treasury_fund=False,
+                individual_elements=elements,
             ),
             employer=EmployerProfile(headcount=Headcount(20), contractual_funds=funds),
             facts=PeriodFacts(work_province=province),
@@ -120,9 +127,31 @@ def test_the_shares_of_bolzano() -> None:
 
 @pytest.mark.census("commercio-confcommercio")
 @pytest.mark.parametrize(
+    ("code", "expected"),
+    [(_LAZIO, ("21.38", "1.78")), (_NATIONAL, ("23.78", "1.98"))],
+    ids=["lazio", "gross-pay"],
+)
+def test_the_base_of_lazio(code: str, expected: tuple[str, str]) -> None:
+    """The superminimo is in the gross pay and not in the base of Lazio."""
+    superminimo = IndividualElement(
+        "superminimo", Decimal(200), absorbable=True, as_of=date(2026, 1, 1)
+    )
+    result = _run(_USUAL | {code}, "IT-RM", elements=(superminimo,))
+
+    assert _shares(result) == dict(
+        zip(("er", "emp"), map(Decimal, expected), strict=True)
+    )
+
+
+@pytest.mark.census("commercio-confcommercio")
+@pytest.mark.parametrize(
     ("province", "listed"),
-    [("IT-MI", _NATIONAL), ("IT-BZ", f"{_NATIONAL}, {_BOLZANO}")],
-    ids=["milano", "bolzano"],
+    [
+        ("IT-MI", _NATIONAL),
+        ("IT-BZ", f"{_NATIONAL}, {_BOLZANO}"),
+        ("IT-RM", f"{_NATIONAL}, {_LAZIO}"),
+    ],
+    ids=["milano", "bolzano", "roma"],
 )
 def test_unnamed_it_is_a_notice(province: str, listed: str) -> None:
     """No funds stated: nothing is withheld and a notice names the funds."""

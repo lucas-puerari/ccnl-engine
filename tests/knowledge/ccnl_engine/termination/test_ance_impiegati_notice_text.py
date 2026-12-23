@@ -29,17 +29,21 @@ import pytest
 from ccnl_engine.inputs import TerminationCause, WorkerCategory
 from tests.knowledge.ccnl_engine.termination.builders import (
     Leaver,
+    apprentice_until,
     decision,
     length,
     terminate,
     tfr_quota,
 )
 
+pytestmark = pytest.mark.census("edilizia-ance-impiegati")
+
 _ID = "edilizia-ance-impiegati"
 _D, _R = TerminationCause.DISMISSAL, TerminationCause.RESIGNATION
 _MONTH, _HALF = (1, 0), (1, 15)
 _WORKER = Leaver(_ID, "5", date(2025, 6, 1), WorkerCategory.IMPIEGATO)
 _ACT = date(2026, 3, 10)
+_TRAINED = date(2026, 3, 20)
 
 
 @pytest.mark.parametrize(
@@ -87,3 +91,37 @@ def test_the_indemnity_stays_out_of_the_tfr() -> None:
 
     assert decision(just, "notice_not_owed").amount == 0
     assert tfr_quota(paid) - tfr_quota(just) == Decimal("-21.48")
+
+
+@pytest.mark.parametrize(
+    ("cause", "reason", "amount"),
+    [
+        (_D, "notice_indemnity_due", "3498.60"),
+        (_R, "notice_withheld_from_worker", "2332.40"),
+    ],
+    ids=["dismissal", "resignation"],
+)
+def test_the_end_of_an_apprenticeship(
+    cause: TerminationCause, reason: str, amount: str
+) -> None:
+    """The annex, PDF p. 84: from the end of the training, by the level.
+
+    "Con preavviso decorrente dal medesimo termine [...] si rinvia agli artt.
+    32 e 71 [...] con riferimento al livello di inquadramento
+    dell'apprendista".  Training to 20 March, act of 10 March: from the 21st
+    and not from the 16th, 1 month and a half of 2332.40 to 5 May; one month
+    for a resignation.
+    """
+    leaver = Leaver(
+        _ID,
+        "5",
+        date(2023, 3, 21),
+        WorkerCategory.IMPIEGATO,
+        apprentice_until(_TRAINED),
+    )
+    due = decision(terminate(leaver, _ACT, cause, ended=_TRAINED), reason)
+
+    assert due.amount == Decimal(amount)
+    if cause is _D:
+        assert due.inputs["notice_first_day"] == "2026-03-21"
+        assert due.inputs["notice_last_day"] == "2026-05-05"

@@ -11,9 +11,10 @@ contingenza 530.04).  The INAIL day is 1717.04 / 168 * 40 / 6 = 68.1365.
 January: the two working days of carenza (Saturday 10 and Monday 12) are paid
 in full, 1717.04 * 2 / 26 = 132.08, where level 4 takes 60%.  March, days 52
 to 82: the full pay 1717.04 less the INAIL 60% of 31 days, 1267.34, is
-449.70.  July, days 174 to 204, is past the five months of full pay: at half
-pay, below the INAIL 75%, the employer adds nothing; over six years of
-service the eight months still run.
+449.70.  July is past the five calendar months of full pay, which run from 10
+January, the day after the injury, to 9 June: at half pay, below the INAIL
+75%, the employer adds nothing; over six years of service the eight months
+still run.
 """
 
 from __future__ import annotations
@@ -78,7 +79,7 @@ def _lines(level: str, month: int, hired: date) -> dict[str, Decimal]:
 
 @pytest.mark.census("commercio-confcommercio")
 @pytest.mark.parametrize(
-    ("months", "half", "none"), [(12, 152, 243), (71, 152, 243), (72, 243, 365)]
+    ("months", "half", "none"), [(12, 5, 8), (71, 5, 8), (72, 8, 12)]
 )
 def test_the_bands_of_the_table(months: int, half: int, none: int) -> None:
     """Full from the day after, half after 5 or 8 months, then nothing."""
@@ -90,10 +91,12 @@ def test_the_bands_of_the_table(months: int, half: int, none: int) -> None:
         )
         assert rules.carenza_rate == Decimal(1)
         assert rules.net_basis is False
-        assert [(b.day_from, b.rate) for b in rules.integration_bands] == [
-            (4, Decimal(1)),
-            (half, Decimal("0.5")),
-            (none, Decimal(0)),
+        assert [
+            (b.day_from, b.month_from, b.rate) for b in rules.integration_bands
+        ] == [
+            (4, None, Decimal(1)),
+            (None, half, Decimal("0.5")),
+            (None, none, Decimal(0)),
         ]
 
 

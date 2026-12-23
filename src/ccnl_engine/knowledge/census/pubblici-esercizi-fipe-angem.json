@@ -13,9 +13,15 @@
       "discriminant": "balneari_low_categories",
       "rule": "ccnl/pubblici-esercizi-fipe-angem:base_salary",
       "calculation": "base_salary",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement rule and input facts for base_salary/balneari_low_categories; collect a specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_fipe_seaside_day_hotels_text.py::test_the_low_categories_have_the_reduced_pay[first-second]",
+        "tests/knowledge/ccnl_engine/working_time/test_fipe_seaside_day_hotels_text.py::test_the_low_categories_have_the_reduced_pay[third-fourth]",
+        "tests/knowledge/ccnl_engine/working_time/test_fipe_seaside_day_hotels_text.py::test_the_low_categories_keep_the_rules_of_the_balneari",
+        "tests/knowledge/ccnl_engine/working_time/test_fipe_seaside_day_hotels_text.py::test_the_low_categories_take_the_table_of_the_aziende_minori",
+        "tests/knowledge/ccnl_engine/working_time/test_fipe_seaside_day_hotels_text.py::test_the_supplements_of_the_special_parts[seaside-low-category]"
+      ],
+      "remediation": "Recheck the linked tests against arts. 162 and 249 (PDF pp. 118 and 167) of the CCNL of 8 February 2018 when the text changes; the employer states the sub-sector stabilimenti_balneari_terza_quarta_categoria, whose table is the one of the aziende minori: update both together at the next renewal"
     },
     {
       "id": "base_salary_catering_transfer_guarantee",
@@ -161,9 +167,12 @@
       "discriminant": "percentualist_fixed_pay_option",
       "rule": "ccnl/pubblici-esercizi-fipe-angem:base_salary",
       "calculation": "base_salary",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement base_salary/percentualist_fixed_pay_option per Articolo 176, including eligibility and amount; collect a variant-specific pytest node."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_fipe_fixed_pay_option_text.py::test_the_fixed_pay_is_the_table_of_the_level[fourteenth]",
+        "tests/knowledge/ccnl_engine/compensation/test_fipe_fixed_pay_option_text.py::test_the_fixed_pay_is_the_table_of_the_level[month]"
+      ],
+      "remediation": "Recheck the linked test against art. 176 (PDF pp. 124-125) when the text changes: a waiter on fixed pay is a worker of the level without a role of the percentage-paid staff"
     },
     {
       "id": "base_salary_percentualist_indirect_pay",
@@ -574,7 +583,7 @@
       "calculation": "fixed_term",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Implement fixed_term/alberghi_diurni_caution_withholding per Articolo 256; collect a specific pytest node."
+      "remediation": "Art. 256 cc. 2-3 (PDF p. 173) lets the employer withhold, against an unjustified early resignation, an amount whose measure 'sarà determinata dai contratti integrativi territoriali', repaid at the term: the amount is only territorial, the CCNL sets none, not even a ceiling. Collect the applicable territorial agreement, or a maintainer decision on an optional input for the amount, with art. 97 cc. 2-3"
     },
     {
       "id": "fixed_term_alberghi_diurni_early_closure",
@@ -589,7 +598,7 @@
       "calculation": "fixed_term",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Implement fixed_term/alberghi_diurni_early_closure per Articolo 255, including eligibility and amount; collect a variant-specific pytest node."
+      "remediation": "Art. 255 c. 1 (PDF p. 173) repeats art. 96 c. 1 for the sub-sector: work_rules.notice.fixed_term_end already prices it. Waits for the maintainer decision on arts. 96-97 (scope of the 100% and tax regime of the indemnity); then collect a test with the sub-sector"
     },
     {
       "id": "fixed_term_alberghi_diurni_early_termination",
@@ -604,7 +613,7 @@
       "calculation": "fixed_term",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Implement fixed_term/alberghi_diurni_early_termination per Articolo 256, including eligibility and amount; collect a variant-specific pytest node."
+      "remediation": "Art. 256 c. 1 (PDF p. 173) repeats art. 97 c. 1 for the sub-sector: work_rules.notice.fixed_term_end already prices it. Waits for the maintainer decision on arts. 96-97 (scope of the 100% and tax regime of the indemnity); then collect a test with the sub-sector"
     },
     {
       "id": "fixed_term_balneari_caution_withholding",
@@ -619,7 +628,7 @@
       "calculation": "fixed_term",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Implement fixed_term/balneari_caution_withholding per Articolo 242; collect a specific pytest node."
+      "remediation": "Art. 242 cc. 2-3 (PDF p. 166) lets the employer withhold, against an unjustified early resignation, an amount whose measure 'sarà determinata dagli Accordi Integrativi Provinciali', repaid at the term: the amount is only territorial, the CCNL sets none, not even a ceiling. Collect the applicable territorial agreement, or a maintainer decision on an optional input for the amount, with art. 97 cc. 2-3"
     },
     {
       "id": "fixed_term_balneari_early_closure",
@@ -634,7 +643,7 @@
       "calculation": "fixed_term",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Implement fixed_term/balneari_early_closure per Articolo 241, including eligibility and amount; collect a variant-specific pytest node."
+      "remediation": "Art. 241 c. 1 (PDF p. 165-166) repeats art. 96 c. 1 for the sub-sector: work_rules.notice.fixed_term_end already prices it. Waits for the maintainer decision on arts. 96-97 (scope of the 100% and tax regime of the indemnity); then collect a test with the sub-sector"
     },
     {
       "id": "fixed_term_balneari_early_termination",
@@ -649,7 +658,7 @@
       "calculation": "fixed_term",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Implement fixed_term/balneari_early_termination per Articolo 242, including eligibility and amount; collect a variant-specific pytest node."
+      "remediation": "Art. 242 c. 1 (PDF p. 166) repeats art. 97 c. 1 for the sub-sector: work_rules.notice.fixed_term_end already prices it. Waits for the maintainer decision on arts. 96-97 (scope of the 100% and tax regime of the indemnity); then collect a test with the sub-sector"
     },
     {
       "id": "fixed_term_seasonal",
@@ -664,11 +673,16 @@
       "calculation": "fixed_term",
       "state": "implemented",
       "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_fipe_seasonal_supplement_text.py::test_a_better_provincial_rate_takes_the_place_of_the_band",
         "tests/knowledge/ccnl_engine/compensation/test_fipe_seasonal_supplement_text.py::test_an_unstated_term_of_a_seasonal_worker_is_a_missing_fact",
         "tests/knowledge/ccnl_engine/compensation/test_fipe_seasonal_supplement_text.py::test_the_seasonal_fixed_term_pay_is_raised_by_the_engagement[one-month-20]",
         "tests/knowledge/ccnl_engine/compensation/test_fipe_seasonal_supplement_text.py::test_the_seasonal_fixed_term_pay_is_raised_by_the_engagement[ordinary-business]",
         "tests/knowledge/ccnl_engine/compensation/test_fipe_seasonal_supplement_text.py::test_the_seasonal_fixed_term_pay_is_raised_by_the_engagement[season-8]",
-        "tests/knowledge/ccnl_engine/compensation/test_fipe_seasonal_supplement_text.py::test_the_seasonal_fixed_term_pay_is_raised_by_the_engagement[two-months-15]"
+        "tests/knowledge/ccnl_engine/compensation/test_fipe_seasonal_supplement_text.py::test_the_seasonal_fixed_term_pay_is_raised_by_the_engagement[two-months-15]",
+        "tests/knowledge/ccnl_engine/working_time/test_fipe_seaside_day_hotels_text.py::test_the_balneari_have_no_seasonal_supplement[day-hotel]",
+        "tests/knowledge/ccnl_engine/working_time/test_fipe_seaside_day_hotels_text.py::test_the_balneari_have_no_seasonal_supplement[seaside-low-category]",
+        "tests/knowledge/ccnl_engine/working_time/test_fipe_seaside_day_hotels_text.py::test_the_balneari_have_no_seasonal_supplement[seaside-stated-rate]",
+        "tests/knowledge/ccnl_engine/working_time/test_fipe_seaside_day_hotels_text.py::test_the_balneari_have_no_seasonal_supplement[seaside]"
       ],
       "remediation": "Recheck parameters.seasonal_supplement against art. 95 c. 1 (PDF p. 87) at the next renewal; the employer states the seasonal business (option seasonal_business, art. 89 c. 1) and the agreed term; a more favourable provincial agreement is EmployerProfile.seasonal_rate, paid in place of a lower band."
     },
@@ -895,9 +909,11 @@
       "discriminant": "alberghi_diurni",
       "rule": "ccnl/pubblici-esercizi-fipe-angem:holiday_work",
       "calculation": "holiday_work",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement holiday_work/alberghi_diurni per Articolo 264, including eligibility and amount; collect a variant-specific pytest node."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_fipe_seaside_day_hotels_text.py::test_the_supplements_of_the_special_parts[day-hotel-holiday]"
+      ],
+      "remediation": "Recheck the linked tests against art. 264 (PDF p. 175) of the CCNL of 8 February 2018 when the text changes"
     },
     {
       "id": "holiday_work_balneari",
@@ -910,9 +926,11 @@
       "discriminant": "balneari",
       "rule": "ccnl/pubblici-esercizi-fipe-angem:holiday_work",
       "calculation": "holiday_work",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement holiday_work/balneari per Articolo 247, including eligibility and amount; collect a variant-specific pytest node."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_fipe_seaside_day_hotels_text.py::test_the_supplements_of_the_special_parts[seaside-holiday]"
+      ],
+      "remediation": "Recheck the linked tests against art. 247 (PDF p. 167) of the CCNL of 8 February 2018 when the text changes"
     },
     {
       "id": "holiday_work_ordinary",
@@ -1230,9 +1248,11 @@
       "discriminant": "alberghi_diurni",
       "rule": "ccnl/pubblici-esercizi-fipe-angem:night_work",
       "calculation": "night_work",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement rule and input facts for night_work/alberghi_diurni; collect a specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_fipe_seaside_day_hotels_text.py::test_the_supplements_of_the_special_parts[day-hotel-night-work]"
+      ],
+      "remediation": "Recheck the linked tests against art. 261 (PDF p. 174) of the CCNL of 8 February 2018 when the text changes"
     },
     {
       "id": "night_work_alberghi_diurni_23_to_24",
@@ -1245,9 +1265,9 @@
       "discriminant": "alberghi_diurni_23_to_24",
       "rule": "ccnl/pubblici-esercizi-fipe-angem:night_work",
       "calculation": "night_work",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement night_work/alberghi_diurni_23_to_24 per Articolo 262, including eligibility and amount; collect a variant-specific pytest node."
+      "remediation": "Art. 262 c. 2 (PDF pp. 174-175): 'per i lavoratori notturni [...] le maggiorazioni per lavoro notturno previste dall'articolo 261 sono applicate per le ore di lavoro notturno svolte dalle ore 23:00 alle ore 6:00 del mattino': the rate is the 25% of art. 261; the clause only widens which hours are night hours for a night worker. The caller states the night hours of each NightShiftEvent (the engine reads no clock times), so the hour from 23 to 24 is posted as a night hour at the same rate: nothing of its own to compute, as for art. 123 c. 2"
     },
     {
       "id": "night_work_night_worker_23_to_24",
@@ -1292,9 +1312,13 @@
       "discriminant": "alberghi_diurni",
       "rule": "ccnl/pubblici-esercizi-fipe-angem:overtime",
       "calculation": "overtime",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement rule and input facts for overtime/alberghi_diurni; collect a specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_fipe_seaside_day_hotels_text.py::test_the_seasonal_overtime_may_be_rested[alberghi_diurni]",
+        "tests/knowledge/ccnl_engine/working_time/test_fipe_seaside_day_hotels_text.py::test_the_supplements_of_the_special_parts[day-hotel-day]",
+        "tests/knowledge/ccnl_engine/working_time/test_fipe_seaside_day_hotels_text.py::test_the_supplements_of_the_special_parts[day-hotel-night]"
+      ],
+      "remediation": "Recheck the linked tests against art. 263 (PDF p. 175) of the CCNL of 8 February 2018 when the text changes"
     },
     {
       "id": "overtime_balneari_day_night",
@@ -1307,9 +1331,14 @@
       "discriminant": "balneari_day_night",
       "rule": "ccnl/pubblici-esercizi-fipe-angem:overtime",
       "calculation": "overtime",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement overtime/balneari_day_night per Articolo 246, including eligibility and amount; collect a variant-specific pytest node."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_fipe_seaside_day_hotels_text.py::test_the_seasonal_overtime_may_be_rested[stabilimenti_balneari]",
+        "tests/knowledge/ccnl_engine/working_time/test_fipe_seaside_day_hotels_text.py::test_the_supplements_of_the_special_parts[seaside-day]",
+        "tests/knowledge/ccnl_engine/working_time/test_fipe_seaside_day_hotels_text.py::test_the_supplements_of_the_special_parts[seaside-impiegato]",
+        "tests/knowledge/ccnl_engine/working_time/test_fipe_seaside_day_hotels_text.py::test_the_supplements_of_the_special_parts[seaside-night]"
+      ],
+      "remediation": "Recheck the linked tests against arts. 160, 245 and 246 (PDF pp. 116, 166-167) of the CCNL of 8 February 2018 when the text changes"
     },
     {
       "id": "overtime_day_night",
@@ -1522,9 +1551,15 @@
       "discriminant": "renewal_fixed_term",
       "rule": "ccnl/pubblici-esercizi-fipe-angem:pension_fund",
       "calculation": "pension_fund",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Mislabelled: the 2024 renewal does not touch art. 185 (Fon.Te.); the quoted text is art. 186 c. 8 (p. 18), Fondo Est: 'E' consentita l'iscrizione di lavoratori dipendenti assunti con contratto a tempo determinato di durata iniziale superiore a tre mesi, a condizione che il lavoratore ne faccia richiesta [...] assumendo a proprio carico l'intero onere relativo ai periodi dell'anno non lavorati ed autorizzando la trattenuta del relativo importo dalle competenze di fine rapporto'. Implement in health_funds: an opt-in coverage of the fixed terms whose stated initial term exceeds three months (Employment.fund_opt_ins; minimum_fixed_term_months counts whole months, 'superiore a tre mesi' needs a strict bound), the monthly 12 EUR (15 EUR from 2027) and the enrolment fee of c. 3-4 by the employer on the months worked, and the worker's share of the unworked months of the year withheld from the final settlement, which has no engine home yet; collect a test of each"
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/fund/test_fipe_fondo_est_fixed_term_text.py::test_a_fixed_term_on_request_joins_and_bears_the_months_left[end]",
+        "tests/knowledge/ccnl_engine/fund/test_fipe_fondo_est_fixed_term_text.py::test_a_fixed_term_on_request_joins_and_bears_the_months_left[hiring]",
+        "tests/knowledge/ccnl_engine/fund/test_fipe_fondo_est_fixed_term_text.py::test_a_fixed_term_on_request_joins_and_bears_the_months_left[july]",
+        "tests/knowledge/ccnl_engine/fund/test_fipe_fondo_est_fixed_term_text.py::test_a_fixed_term_without_the_request_has_no_fondo_est",
+        "tests/knowledge/ccnl_engine/fund/test_fipe_fondo_est_fixed_term_text.py::test_a_term_of_three_months_cannot_join"
+      ],
+      "remediation": "Named after art. 185 but about art. 186 c. 8 of the renewal of 5 June 2024 (p. 18), Fondo Est: recheck health_funds.fondo_est.fixed_term_opt_in at the next renewal. The months of the year not worked are read as those left after the end; the regulation of Fondo Est may set another year"
     },
     {
       "id": "seniority_increments_all_levels",
@@ -1897,9 +1932,14 @@
       "discriminant": "quadrifor",
       "rule": "ccnl/pubblici-esercizi-fipe-angem:training_fund",
       "calculation": "training_fund",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Art. 155 (PDF pp. 114-115): 'Il contributo annuo a favore di Quadrifor è pari a euro 75,00, di cui euro 50,00 a carico dell'azienda ed euro 25,00 a carico del Quadro' but 'La decorrenza della contribuzione di cui al comma precedente sarà stabilita dalle parti, previa definizione di apposita convenzione e relativa armonizzazione statutaria'. No FIPE-Quadrifor convention or start date was found (2026 research; the Quadrifor regulation covers the CCNL Terziario only) and the 2024 renewal does not touch art. 155: acquire the convention and its start date, then add the fund for Qa and Qb and collect a test"
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/fund/test_fipe_quadrifor_text.py::test_a_firm_that_does_not_name_it_posts_nothing",
+        "tests/knowledge/ccnl_engine/fund/test_fipe_quadrifor_text.py::test_a_twelfth_of_each_share_when_named",
+        "tests/knowledge/ccnl_engine/fund/test_fipe_quadrifor_text.py::test_unstated_funds_name_it_to_a_quadro_alone[4-False]",
+        "tests/knowledge/ccnl_engine/fund/test_fipe_quadrifor_text.py::test_unstated_funds_name_it_to_a_quadro_alone[Qa-True]"
+      ],
+      "remediation": "Art. 155 c. 3 leaves the start to a convention that was not found: the fund is posted only when the employer names it, with a notice when no funds are stated. If the convention is found, set its date"
     },
     {
       "id": "travel_reimbursement_alberghi_diurni_return",
