@@ -89,6 +89,7 @@ as the allowance `vitto_alloggio`, flagged `in_kind`:
 | Tredicesima | Paid in cash: 1,193.84 + 199.80 = €1,393.64 for a full year | art. 39 c. 1, chiarimento a verbale 5 |
 | Ratei at termination | Included in the tredicesima ratei | art. 39 c. 2 |
 | Notice indemnity and ferie left | Included in the monthly pay they are measured on | arts. 17 c. 6 and 40 c. 4, chiarimento a verbale 5, art. 2121 c. 3 c.c. |
+| Overtime and premiums (night, Sunday, holiday) | Paid on the global pay, board and lodging included, and in the TFR base whether regular or not: ten hours of Sunday overtime of level B super, €85.69, take the TFR of the month from €92.83 to €99.18 | art. 41 c. 1 |
 | Unpaid absence | A day off is 1/26 of the cash pay, €40.52 for level B super; 1/26 of the value in kind, €7.68, leaves the TFR base. Hours stated without `working_days` leave it. A month without pay takes off the whole value, an almost empty one the same share as the cash | art. 19 c. 6, chiarimento a verbale 1 |
 | Reduced hours | Not reduced | art. 14 c. 2 |
 

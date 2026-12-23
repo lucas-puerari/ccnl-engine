@@ -31,9 +31,9 @@ def _items(result: PeriodResult, kind: str) -> list[Decimal]:
 @pytest.mark.parametrize(
     ("ccnl_id", "hours", "base", "tfr", "thirteenth"),
     [
-        (_REDUCED, 15, "368.70", "34.71", "468.60"),
-        (_REDUCED, 10, "245.80", "23.14", "312.40"),
-        (_REDUCED, 20, "491.59", "46.28", "624.79"),
+        (_REDUCED, 15, "368.70", "36.05", "468.60"),
+        (_REDUCED, 10, "245.80", "24.48", "312.40"),
+        (_REDUCED, 20, "491.59", "47.62", "624.79"),
     ],
 )
 def test_each_worker_of_a_shared_job_is_paid_by_the_hours(
@@ -42,9 +42,9 @@ def test_each_worker_of_a_shared_job_is_paid_by_the_hours(
     """Art. 8 c. 4, two workers of level BS on one job of 30 weekly hours.
 
     15 hours: 737.39 / 2 = 368.70 and 199.80 / 2 = 99.90 of board and lodging,
-    468.60 of tredicesima and 468.60 / 13.5 = 34.71 of TFR.  Two weekday hours
-    of overtime are at the hourly pay of the job, 937.19 / 130 x 1.25 x 2 =
-    18.02, whoever works them.
+    468.60 of tredicesima.  Two weekday hours of overtime are at the hourly
+    pay of the job, 937.19 / 130 x 1.25 x 2 = 18.02, whoever works them, and in
+    the TFR base (art. 41 c. 1): (468.60 + 18.02) / 13.5 = 36.05.
     """
     overtime = OvertimeEvent(_DAY, Decimal(2), kind=OvertimeKind.WEEKDAY)
     week = Decimal(hours)

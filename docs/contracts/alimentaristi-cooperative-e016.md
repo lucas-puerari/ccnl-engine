@@ -43,7 +43,7 @@ Derived from the capability registry. The scenario features and the ones outside
 |---|---|---|
 | **Extraction method** | 🤖 AI-assisted | How the values were read from the sources |
 | **Extraction review** | 🔴 Unverified | Whether a person checked the extracted file against its sources |
-| **Rule provenance** | 55 verified / 28 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md#provenance-status)) |
+| **Rule provenance** | 63 verified / 28 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md#provenance-status)) |
 | **Ruleset confidence** | 🔴 Unverified | The confidence the ruleset declares as a whole |
 | **Readiness** | 🧪 Exploratory | Whether runs of this contract can be paid in `operational` mode ([tiers](../trust/what-is-verified.md#the-three-tiers)) |
 
@@ -68,6 +68,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-12-02 | claude-opus-5-5 (ai) | Protocollo aggiuntivo V.P., art. 5 (14th) and art. 8 (diaria fissa), TU 2019-2023 PDF p. 63, located in the cited file by sha256. | corrected | Applied: the 14th of the V.P. on minimo, contingenza and scatti: the IAR is left out of it ('La 14ma mensilità del viaggiatore o piazzista sarà computata sul minimo tabellare, l'indennità di contingenza e sugli aumenti biennali di anzianità').<br> The diaria fissa is stated by the caller: half as pay ad ogni effetto, half as a travel allowance. |
 | 2026-12-22 | claude-opus-5-6 (ai) | Art. 56 of the CCNL 2019-2023 (PDF p. 55) with the classification (pp. 30-31), arts. 24 and 57 (pp. 34, 55); the renewal of 14 May 2024 (PDF pp. 53-57, OCR and page image of p. 56). | corrected | The earlier note gave the notice of the operai in working hours: those are the terms of the sugar industry alone (p. 90); art. 56 sets calendar days by level for everyone.<br>The renewal of 2024 does not print art. 56 among the articles it changes. |
 | 2026-12-23 | claude-opus-5-6 (ai) | The holidays paid on a Sunday: Art. 32 - Giorni festivi - Festività infrasettimanali e nazionali, PDF p. 42. | corrected | Art. 32 point d) lists the Santo Patrono and pays 'una delle giornate festive sopra indicate' on a Sunday a 26th; the local organisations may replace a patron on a Sunday with another day by January. |
+| 2026-12-23 | claude-opus-5-6 (ai) | Art. 5 C on the page images of the signed agreement of 14 May 2024 (pp. 3-4) and of the text of 2 December 2020 (p. 8). | corrected | The element was missing: 50.37 (1A) to 21.90 (6) a month from 1 January 2023 and 75.55 to 32.85 from 1 January 2027, on 12 months, to the workers of a firm without the premio per obiettivi.<br>It has no effect on the other institutes: absence_relevant and indemnity_relevant are false. The clause does not name the absences, and the other reading is declared. |
 
 ## Salary table
 

@@ -11,6 +11,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from ccnl_engine.compensation.accrual_rule.rules import with_fixed_term_accrual
 from ccnl_engine.compensation.category_months.rules import (
     subsector_months,
     with_category_months,
@@ -34,8 +35,10 @@ def year_ccnl(ccnl: CCNL, plan: CompetenceYearPlan) -> CCNL:
     Returns:
         ``ccnl`` with the ``additional_months`` of the sub-sector, then of
         the worker's category, as :func:`_category_months` resolves it
-        (a change between categories paid differently raises there).
+        (a change between categories paid differently raises there), and
+        the ratei of a fixed term by the clause the CCNL has for it.
     """
+    ccnl = with_fixed_term_accrual(ccnl, plan.employment.contract_type)
     return _category_months(subsector_months(ccnl, plan.employer.subsector), plan)
 
 

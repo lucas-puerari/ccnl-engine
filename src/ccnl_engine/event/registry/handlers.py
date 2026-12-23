@@ -101,7 +101,7 @@ from ccnl_engine.variable_pay.crew.handlers import _handle_absent_teammate
 from ccnl_engine.variable_pay.piecework.handlers import _handle_piecework
 from ccnl_engine.variable_pay.travel.handlers import _handle_travel_allowance
 from ccnl_engine.working_time.availability.handlers import _handle_availability
-from ccnl_engine.working_time.handlers import _handle_standard
+from ccnl_engine.working_time.handlers import _handle_absence, _handle_standard
 from ccnl_engine.working_time.presence.handlers import _handle_presence_work
 from ccnl_engine.working_time.standby.handlers import _handle_standby
 from ccnl_engine.working_time.training.handlers import _handle_training_hours
@@ -118,7 +118,7 @@ _HANDLER_REGISTRY: dict[type, _EventHandlerFn] = {
     StandbyEvent: _handle_standby,
     IntermittentAvailabilityEvent: _handle_availability,
     PresenceWorkEvent: _handle_presence_work,
-    AbsenceEvent: _handle_standard,
+    AbsenceEvent: _handle_absence,
     SickLeaveEvent: _handle_standard,
     BonusEvent: _handle_standard,
     WelfareEvent: _handle_welfare,

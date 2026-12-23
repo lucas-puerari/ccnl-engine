@@ -1,4 +1,4 @@
-"""Hand oracle: the renewal increment inside the minimo of six pilot CCNLs.
+"""Hand oracle: the renewal increment inside the minimo of seven CCNLs.
 
 A full-time permanent worker of the middle level, March 2026, private
 sector, 2025 employment income 25,000 EUR.  The increment is the minimo of
@@ -10,8 +10,12 @@ March 2026 less the minimo before the first renewal signed from 1 January
 - FIPE 3: 1,757.14 - 1,659.07 (1,130.81 + 528.26) = 98.07, tax 4.90;
 - studi 3S: 1,722.01 - 1,525.23 = 196.78, tax 9.84;
 - commercio 4: 1,257.46 - 1,122.46 = 135.00, tax 6.75;
+- commercio, operatori di vendita, accordo integrativo p. 64: I categoria
+  1,187.00 - 1,059.56 = 127.44, tax 6.37; II categoria 994.96 - 887.96 =
+  107.00, tax 5.35;
 - terziario IV: 1,781.68 - 1,646.68 = 135.00, tax 6.75;
-- confapi 5: 2,195.87 - 2,173.76 = 22.11, tax 1.11.
+- confapi 5: 2,195.87 - 2,173.76 = 22.11, tax 1.11;
+- attività minerarie 5: 2,183.19 - 2,103.19 = 80.00, tax 4.00.
 
 Turismo (year) and Federmeccanica (June) have oracles of their own.
 """
@@ -81,8 +85,11 @@ def _decision(ccnl_id: str, level: str) -> CalculationDecision:
         ("pubblici-esercizi-fipe-angem", "3", "1659.07", "98.07", "4.90"),
         ("studi-professionali-confprofessioni", "3S", "1525.23", "196.78", "9.84"),
         ("commercio-confcommercio", "4", "1122.46", "135.00", "6.75"),
+        ("commercio-confcommercio", "OV1", "1059.56", "127.44", "6.37"),
+        ("commercio-confcommercio", "OV2", "887.96", "107.00", "5.35"),
         ("terziario-confesercenti", "IV", "1646.68", "135.00", "6.75"),
         ("metalmeccanico-confapi", "5", "2173.77", "22.10", "1.11"),
+        ("attivita-minerarie-assorisorse", "5", "2103.19", "80.00", "4.00"),
     ],
 )
 def test_the_increment_and_its_tax(
