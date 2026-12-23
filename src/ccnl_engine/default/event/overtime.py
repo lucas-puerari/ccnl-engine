@@ -11,10 +11,30 @@ if TYPE_CHECKING:
 
     from ccnl_engine.default.models import FieldDefault
 
-__all__ = ["OVERTIME_DEFAULTS"]
+__all__ = ["FROM_CCNL", "OCCASIONAL", "OVERTIME_DEFAULTS"]
+
+OCCASIONAL = (
+    "occasional work, out of the TFR where the CCNL is silent, with the notice "
+    "supplement_regularity_unstated"
+)
+FROM_CCNL = (
+    "the value the CCNL sets, derived from its sourced rule; where the CCNL "
+    "sets none the engine applies, the event is rejected"
+)
 
 #: Classification of the yearly facts of an overtime event.
 OVERTIME_DEFAULTS: Mapping[str, FieldDefault] = {
+    "OvertimeEvent.hourly_rate": absence_is_fact(FROM_CCNL),
+    "OvertimeEvent.non_occasional": absence_is_fact(OCCASIONAL),
+    "OvertimeEvent.banked": absence_is_fact(
+        "no election to bank overtime: pay the ordinary overtime hour and "
+        "its full premium; a rest election must be stated by the caller"
+    ),
+    "OvertimeEvent.weekly_hours_before": absence_is_fact(
+        "unknown preceding hours of the week: threshold-only overtime bands "
+        "cannot be selected without this timesheet fact or a caller multiplier; "
+        "the event is rejected when no unthresholded band applies"
+    ),
     "OvertimeEvent.exempt_quota_hours_before": absence_is_fact(
         "agreed overtime, outside the regime of the quote esenti: no premium "
         "past the yearly exempt quota"
@@ -58,6 +78,14 @@ OVERTIME_DEFAULTS: Mapping[str, FieldDefault] = {
         "unknown earlier supplementary hours of the year: a CCNL whose rate "
         "rises past a share of the annual part-time hours pays the base band "
         "with a missing_fact supplementary_hours_before",
+    ),
+    "OvertimeEvent.weekly_supplementary_hours_before": requires_fact(
+        "overtime",
+        "event.weekly_supplementary_hours_before",
+        FactEnforcement.REPORTED,
+        "no supplementary hours of the week in an earlier run: where a CCNL "
+        "pays the premium from a later hour of the week, a week that starts in "
+        "the month before has the notice overtime_supplementary_week_unknown",
     ),
     "OvertimeEvent.agreed_annual_hours": requires_fact(
         "overtime",

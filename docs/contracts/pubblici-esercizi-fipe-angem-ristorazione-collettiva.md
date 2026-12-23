@@ -53,7 +53,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Last renewal** | 2024-06-26 |
-| **Last review** | 2026-12-22 |
+| **Last review** | 2026-12-23 |
 | **Latest salary tranche** | 2027-12-01 |
 
 ## Review history
@@ -82,6 +82,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-12-13 | gpt-6-sol (ai) | Independent check, by a separate model on the OCR of the signed CCNL of 8 February 2018 and the renewal of 5 June 2024, of the day the quattordicesima is paid (art. 184 cc. 1-2). | confirmed | MATCH: art. 184 c. 1 (p. 126) takes the pay 'in atto al 30 giugno'; c. 2 pays the quattordicesima 'con la retribuzione del mese di luglio'; the renewal of 5 June 2024 replaces only c. 6 (p. 17).<br>UNVERIFIABLE by the text: the competence month and the exact day; the engine keeps June as the competence and the base, and pays it on the day of the ordinary July payslip. |
 | 2026-12-22 | claude-opus-5-6 (ai) | The Fon.Te. enrolment fee of the ristorazione collettiva: art. 185 of the CCNL of 8 February 2018 (PDF p. 129, page image) and its field of application, against the fund's operating instructions of 28 November 2025 (p. 11). | corrected | The enrolment fee of 15.50 EUR, 11.88 of the employer and 3.62 of the worker, was not modelled. Art. 185 is in the general part and its c. 1 covers 'aziende dei Settori regolamentati dal presente Contratto', among them the contract catering of art. 1 c. 1 par. II: no special rule for the mense.<br>The different splits of p. 11 of the instructions (cleaning firms, ANASTE, private pharmacies, small chemical industry) do not concern this CCNL. |
 | 2026-12-22 | claude-opus-5-6 (ai) | Art. 209 (PDF p. 144, page image): the pay of the indemnity in lieu of notice, against arts. 2118 and 2121 c.c. (Normattiva). | corrected | The provenance said the indemnity has no ratei of the extra months, while the run pays them (14 payments over 12). The amount is right and stays; the text now says why. |
+| 2026-12-23 | claude-opus-5-6 (ai) | The holidays paid on a Sunday or on the weekly rest day: Art. 131 c.1, c.4 - Festività; Art. 133 c.4 - IV novembre; Art. 159 - Retribuzione giornaliera, PDF p. 100-101, 116. | corrected | Art. 131 c. 1 and c. 4 (page image, PDF p. 102) and art. 159 (PDF p. 116): the list of the festività holds the 'Patrono della Città', and 'a tutto il personale assente nelle giornate di festività, per riposo settimanale' a day of pay is owed: the weekly rest day, whatever day it is, over 26. |
 
 ## Salary table
 

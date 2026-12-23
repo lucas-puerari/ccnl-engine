@@ -21,6 +21,7 @@ from ccnl_engine.agreement.types import NoteKind
 from ccnl_engine.compensation.board.live_in.models import LiveInBoardShares
 from ccnl_engine.compensation.board.price.models import BoardPrices
 from ccnl_engine.compensation.legacy_holiday.models import LegacyHolidayPayment
+from ccnl_engine.compensation.probation_exit.models import ProbationExitPay
 from ccnl_engine.compensation.sunday_holiday.models import SundayHolidayPay
 from ccnl_engine.employment.category.models import WorkerCategory
 from ccnl_engine.leave.models import LeaveRules
@@ -43,6 +44,7 @@ from ccnl_engine.working_time.availability.models import IntermittentAvailabilit
 from ccnl_engine.working_time.models import TimeSupplements
 from ccnl_engine.working_time.standby.models import StandbyRules
 from ccnl_engine.working_time.subsector.models import SubsectorRules
+from ccnl_engine.working_time.tfr.models import SupplementTfrRule
 from ccnl_engine.working_time.training.models import PaidTraining
 from ccnl_engine.working_time.travel.models import CcnlTravelAllowance
 
@@ -154,7 +156,8 @@ class CCNLWorkRules(BaseModel):
     delegation; ``hire_cohorts`` the rules the workers hired by a day keep
     (Commercio, agenzie di scommesse protocol arts. 5, 6 and 9);
     ``paid_training`` the training outside the shift paid out of the working
-    time; ``study_permits`` the hours of the paid study permits (Commercio
+    time; ``probation_exit`` the pay past the last day of an employment ended in
+    probation; ``study_permits`` the hours of the paid study permits (Commercio
     arts. 169, 174 and 95).
     """
 
@@ -179,6 +182,7 @@ class CCNLWorkRules(BaseModel):
     hire_cohorts: tuple[HireCohort, ...] = ()
     insured_absence: InsuredAbsenceRules | None = None
     standby_rules: StandbyRules | None = None
+    supplement_tfr: SupplementTfrRule | None = None
     travel_allowance: CcnlTravelAllowance | None = None
     notice: NoticeRules | None = None
     sunday_holidays: SundayHolidayPay | None = None
@@ -194,6 +198,7 @@ class CCNLWorkRules(BaseModel):
     union_dues: UnionDues | None = None
     paid_training: PaidTraining | None = None
     study_permits: StudyPermits | None = None
+    probation_exit: ProbationExitPay | None = None
 
 
 class CCNLCoverage(BaseModel):

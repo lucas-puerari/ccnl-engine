@@ -8,6 +8,9 @@ from __future__ import annotations
 
 from datetime import date
 
+import pytest
+from pydantic import ValidationError
+
 from ccnl_engine.catalog.loaders import load_ccnl
 from ccnl_engine.sickness.cumulation.exclusions import CountExclusions, excluded_days
 from ccnl_engine.sickness.models import SicknessEpisode
@@ -86,3 +89,34 @@ def test_without_therapy_days_only_the_serious_episodes() -> None:
     )
     episode = _episode(date(2026, 3, 1), date(2026, 3, 31), therapy=(date(2026, 3, 6),))
     assert excluded_days((episode,), _FIRST, _LAST, hospital=False, other=other) == 0
+
+
+def test_the_stated_days_alone() -> None:
+    """Autoscuole art. 23 A c. 8: the days of T.B.C., no serious illness."""
+    assert _OTHER is not None
+    stated = CountExclusions(therapy_days=True, provenance=_OTHER.provenance)
+    serious = _episode(date(2026, 1, 1), date(2026, 2, 28), serious=True)
+    illness = _episode(
+        date(2026, 3, 1),
+        date(2026, 3, 31),
+        therapy=(date(2026, 3, 6), date(2026, 3, 20)),
+    )
+    episodes = (serious, illness)
+
+    assert excluded_days(episodes, _FIRST, _LAST, hospital=False, other=stated) == 2
+
+
+@pytest.mark.parametrize(
+    ("after", "most"), [(None, 90), (30, 0)], ids=["no-start", "no-maximum"]
+)
+def test_the_days_of_a_serious_illness_go_together(
+    after: int | None, most: int
+) -> None:
+    """A maximum without the length of the episode, or the contrary."""
+    assert _OTHER is not None
+    with pytest.raises(ValidationError, match="go together"):
+        CountExclusions(
+            serious_after_days=after,
+            serious_max_days=most,
+            provenance=_OTHER.provenance,
+        )

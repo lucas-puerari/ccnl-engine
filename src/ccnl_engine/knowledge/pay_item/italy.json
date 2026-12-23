@@ -42,9 +42,9 @@
     "effective_until": null,
     "tax": "ordinary",
     "contribution": "included",
-    "tfr": "excluded",
+    "tfr": "special",
     "cost": "employee_cash",
-    "legal_basis": "Art. 51 TUIR"
+    "legal_basis": "Art. 51 TUIR; art. 2120 c. 2 c.c. (TFR as the CCNL says)"
   },
   {
     "policy_id": "it/deduction/absence",
