@@ -162,7 +162,7 @@ does not report its gap as well.
 
 A `derived` rule (taken from a cited document location, with no recorded
 human check) lowers the evidence axis but does not block on its own. Only
-<!-- trust:rules-verified -->8632<!-- /trust:rules-verified --> payable rules of
+<!-- trust:rules-verified -->8699<!-- /trust:rules-verified --> payable rules of
 the bundle are `verified`, so requiring `verified` would block almost every
 result; the evidence axis keeps the difference visible instead.
 
@@ -290,7 +290,7 @@ blocks the runs after it and the conguaglio of its year
 ## Model limitations
 
 A known simplification of the model is data, not a comment. The registry has
-<!-- trust:limitations-total -->207<!-- /trust:limitations-total --> `ModelLimitation`
+<!-- trust:limitations-total -->208<!-- /trust:limitations-total --> `ModelLimitation`
 entries: one per `simplification` note of a CCNL file that can move an
 amount, and <!-- trust:limitations-engine -->35<!-- /trust:limitations-engine -->
 engine limitations of code paths several CCNLs share
@@ -307,10 +307,10 @@ limits, the `rulesets` and dates it affects, a `monetary_impact` (`yes`,
 `no`, `unknown`), a `status` (`open`, `resolved`), its `source` and a
 `remediation`.
 
-The <!-- trust:simplification-notes -->221<!-- /trust:simplification-notes -->
+The <!-- trust:simplification-notes -->222<!-- /trust:simplification-notes -->
 simplification notes of the bundle each state their impact on what the engine
 computes from the bundle:
-<!-- trust:simplification-yes -->113<!-- /trust:simplification-yes --> `yes`,
+<!-- trust:simplification-yes -->114<!-- /trust:simplification-yes --> `yes`,
 <!-- trust:simplification-unknown -->59<!-- /trust:simplification-unknown --> `unknown`
 and <!-- trust:simplification-no -->49<!-- /trust:simplification-no --> `no` (the
 engine refuses the case, or takes the value from the caller). A file whose
@@ -382,6 +382,8 @@ Issues that lower the calculation axis include:
 | `pay_category_unknown` | `incomplete` | The CCNL pays the operai by the hour and the impiegati by the month (construction), the level fixes no category and none was declared: the amounts are those of a worker paid by the month. It stands for every other issue that asks for the category |
 | `premium_category_unknown` | `incomplete` | The CCNL sets the premium of some work of the run by worker category, the level fixes no category and none was declared: the hours are paid without the premium. A run without that work has no such issue |
 | `seniority_category_unknown` | `incomplete` | The CCNL sets the seniority increments of the level by worker category (Servizi postali, Multiservizi, Cooperative e consorzi agricoli), the seniority is stated, the level fixes no category and none was declared: the increments are left out of the pay. When operai and impiegati have the same amount it is paid and there is no such issue |
+| `frozen_increments_unknown` | `incomplete` | The worker was in service when the CCNL froze the increments already matured and set a maximum of its own for that staff (Aziende termali art. 36: 31 December 1979), and `SeniorityFact.earned` is not stated: the amount shown is the one of the later staff. The message names the category too when it is not known |
+| `absence_holiday_category_unknown` | `incomplete` | The CCNL tops up a holiday in a sickness or a maternity leave for some categories only (Aziende termali art. 30: the operai, on the patron saint's day), the day falls in the absence, is not paid in full otherwise, and the category is not known: it is paid without the top-up |
 | `employer_rate_category_assumed` | `provisional` | The sector sets INPS employer rates by worker category (artigianato: impiegati and quadri 24.71%), the level fixes no category and none was declared, so the general rate (26.93%, the operai rate) applied |
 | `somma_esente_band_assumed` | `provisional` | The worker has employment income from other employers this tax year; the percentage of the somma esente is taken on the income of this employer alone |
 | `withholding_shortfall_unrecovered` | `provisional` | The pay of the run cannot cover the tax due; the worker must be told the amount |

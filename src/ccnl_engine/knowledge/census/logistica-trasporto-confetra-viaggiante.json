@@ -448,11 +448,13 @@
         "section": "Artigiana Art. 1"
       },
       "discriminant": "artisan_fsba (contract worker facts)",
-      "rule": "",
-      "calculation": "",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement rule, eligibility and amount for bilateral_funds_artisan_fsba in the viaggiante bundle and calculation pipeline; collect an exact variant-specific pytest node."
+      "rule": "src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra-viaggiante.json#parameters.solidarity_funds",
+      "calculation": "src/ccnl_engine/fund/solidarity",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/fund/test_logistica_fsba_text.py::test_the_drivers_of_an_artisan_firm"
+      ],
+      "remediation": "Recheck the Regolamento FSBA art. 3 and art. 1 of the artisan section at the next renewal"
     },
     {
       "id": "bilateral_funds_ebilog",

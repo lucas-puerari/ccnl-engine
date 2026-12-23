@@ -247,7 +247,9 @@ def test_the_clause_needs_the_level_and_its_rule() -> None:
     assert ccnl_cap(_fine("1"), HourlyTerms(level_code="OV2")) is None
     assert ccnl_cap(_fine("1"), replace(terms, ccnl=bare)) is None
     assert ccnl_cap(_fine("1"), replace(terms, level_code="4")) is None
-    assert ccnl_cap(_fine("1", absence=True), replace(terms, ccnl=only_half)) is None
+    general = ccnl_cap(_fine("1", absence=True), replace(terms, ccnl=only_half))
+    assert general is not None
+    assert general.rule.daily_share == Decimal("0.5")
 
 
 def test_the_day_of_pay_needs_the_absence_rule() -> None:

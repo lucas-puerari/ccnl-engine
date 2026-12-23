@@ -45,6 +45,7 @@ from ccnl_engine.inputs import (
     CurrentYearTaxFacts,
     Dependent,
     DependentRelationship,
+    EarnedIncrements,
     EmploymentPeriod,
     FamilyComposition,
     FixedTerm,
@@ -699,6 +700,51 @@ def _apprenticeship_credit(duration: int | None) -> PeriodInput:
     return _january(employment)
 
 
+def _staff_of_1979(earned: EarnedIncrements | None) -> PeriodInput:
+    """Return the January run of an operaio of the Terme hired in 1975.
+
+    Returns:
+        The run, with the increments the payslip prints or without them.
+    """
+    hired = date(1975, 1, 1)
+    seniority = SeniorityFact.since(hired, SenioritySource.EMPLOYER_RECORDS)
+    employment = replace(
+        CONCIA_D2,
+        ccnl_id="aziende-termali-federterme",
+        level_code="5",
+        category=WorkerCategory.OPERAIO,
+        seniority=replace(seniority, earned=earned),
+        employment_period=EmploymentPeriod(hired),
+    )
+    return _january(employment)
+
+
+def _third_event_of(months: int | None) -> PeriodInput:
+    """Return the January run of a Terme fixed term with three sickness events.
+
+    Returns:
+        The run, with the planned length of the contract stated or not.
+    """
+    events = tuple(
+        SicknessEpisode(
+            episode_id=f"event-{n + 1}",
+            started_on=date(2026, 1, 5 + 7 * n),
+            ended_on=date(2026, 1, 7 + 7 * n),
+            short_absence_exempt=False,
+        )
+        for n in range(3)
+    )
+    employment = replace(
+        CONCIA_D2,
+        ccnl_id="aziende-termali-federterme",
+        level_code="5",
+        category=WorkerCategory.OPERAIO,
+        contract_type=FixedTerm(planned_months=months),
+        employment_period=EmploymentPeriod(date(2026, 1, 1)),
+    )
+    return _january(employment, events=events)
+
+
 DEFAULT_CASES: Mapping[str, tuple[DefaultCase, ...]] = {
     "Employment.prior_extra_month_amount": (
         DefaultCase(
@@ -1118,6 +1164,17 @@ DEFAULT_CASES: Mapping[str, tuple[DefaultCase, ...]] = {
             _apprenticeship_credit(None),
             "apprenticeship_months",
             PayrollEngine(repository=_FractionalCreditRepository()),
+        ),
+    ),
+    "FixedTerm.planned_months": tuple(
+        DefaultCase(_third_event_of(months), _third_event_of(None), "planned_months")
+        for months in (4, 5)
+    ),
+    "SeniorityFact.earned": (
+        DefaultCase(
+            _staff_of_1979(EarnedIncrements(6, Decimal("68.16"))),
+            _staff_of_1979(None),
+            "earned",
         ),
     ),
     "SeniorityFact.birth_date": tuple(

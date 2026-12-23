@@ -129,6 +129,7 @@ def test_the_firm_pays_ebna_and_sanarti_in_place_of_the_general_funds() -> None:
     }
 
 
+@pytest.mark.census("logistica-trasporto-confetra")
 def test_ebna_is_whole_for_a_part_timer() -> None:
     """'dovuta per intero anche per i lavoratori con contratto part-time'."""
     assert _items(_PAID, weekly_hours=20)["ebna_er"] == Decimal("11.65")

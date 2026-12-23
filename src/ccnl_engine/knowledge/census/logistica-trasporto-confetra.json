@@ -231,11 +231,14 @@
         "section": "Sezione artigiana art. 1"
       },
       "discriminant": "artisan_ebna_fsba",
-      "rule": "ccnl/logistica-trasporto-confetra:bilateral_funds",
-      "calculation": "bilateral_funds",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "EBNA (11.65 a month, whole for a part-timer) is in parameters.health_funds and tested. Open: the FSBA (0.45% of the firm and 0.15% of the worker, p. 106), which needs the craft INPS sector among the sectors of the CCNL"
+      "rule": "src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra.json#parameters.solidarity_funds",
+      "calculation": "src/ccnl_engine/fund/solidarity",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/fund/test_logistica_fsba_text.py::test_the_staff_of_an_artisan_firm",
+        "tests/knowledge/ccnl_engine/fund/test_logistica_artisan_funds_text.py::test_ebna_is_whole_for_a_part_timer"
+      ],
+      "remediation": "Recheck the Regolamento FSBA art. 3 and art. 1 of the artisan section at the next renewal"
     },
     {
       "id": "bilateral_funds_ebilog",

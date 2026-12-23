@@ -1639,6 +1639,8 @@
       "calculation": "termination_notice",
       "state": "unverified",
       "scenarios": [
+        "tests/knowledge/ccnl_engine/termination/test_commercio_early_end_text.py::test_a_notice_worked_to_its_end_leaves_nothing",
+        "tests/knowledge/ccnl_engine/termination/test_commercio_early_end_text.py::test_the_employer_pays_the_days_it_took_off",
         "tests/knowledge/ccnl_engine/termination/test_commercio_notice_text.py::test_the_tables_of_arts_251_and_256[dismissal-Q-60-60]",
         "tests/knowledge/ccnl_engine/termination/test_commercio_notice_text.py::test_the_tables_of_arts_251_and_256[resignation-7-121-15]",
         "tests/knowledge/ccnl_engine/termination/test_commercio_notice_text.py::test_the_terms_run_from_the_first_or_the_sixteenth",
@@ -1646,7 +1648,7 @@
         "tests/mutation/ccnl_engine/termination/test_notice.py::test_the_calendar_day_tables_of_the_terziario[commercio-confcommercio-1-61-90-60]",
         "tests/mutation/ccnl_engine/termination/test_notice.py::test_the_calendar_day_tables_of_the_terziario[commercio-confcommercio-2-121-60-45]"
       ],
-      "remediation": "Open: a dismissing employer that ends the notice of a resignation early owes the days left (art. 256 last paragraph); the conventional seniority of Allegato 6 (PDF p. 294) is not an input; the elemento distinto of a fund the employer omits is part of the retribuzione di fatto (arts. 24, 106, 107, 108) and does not reach the notice, the twelfths, the ferie and the permits. Tested so far: Recheck the linked tables test against arts. 251 and 256 when the text changes"
+      "remediation": "Open: the conventional seniority of Allegato 6 (PDF p. 294) is not an input; the elemento distinto of a fund the employer omits is part of the retribuzione di fatto (arts. 24, 106, 107, 108) and does not reach the notice, the twelfths, the ferie and the permits. Tested so far: Recheck the linked tables test against arts. 251 and 256 when the text changes"
     },
     {
       "id": "termination_notice_operatori_vendita",

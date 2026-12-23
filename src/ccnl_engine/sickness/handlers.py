@@ -45,6 +45,7 @@ from ccnl_engine.pay_item.services import (
 )
 from ccnl_engine.sickness.carenza_adjustment import carenza_adjustment
 from ccnl_engine.sickness.day.rules import SickDayKind
+from ccnl_engine.sickness.holiday.category.rules import holiday_category_issue
 from ccnl_engine.sickness.holiday.rules import legacy_section_issue
 from ccnl_engine.sickness.issue.handlers import (
     CUMULATION_LIMITATION,
@@ -229,6 +230,11 @@ def _handle_sickness_episode(
             issues = (*issues, missing)
         elif terms.section_unstated:
             issues = (*issues, section_issue())
+    asked = holiday_category_issue(
+        "sickness", terms.category_holidays, () if pay is None else pay.segments
+    )
+    if asked is not None:
+        issues = (*issues, asked)
     effect = EventEffect(
         decisions=[episode_decision(event, span, pay, terms, issues)],
         issues=list(issues),

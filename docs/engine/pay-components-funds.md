@@ -72,11 +72,11 @@ from the default.
 |---|---|
 | the option is not named, the CCNL fixes a default | the default applies: it is the fact, no blocker |
 | the option is not named, no default | `missing_fact options` blocker on the runs that read it |
-| a code the CCNL does not declare, or a choice it does not offer | `InvalidInputError` on `EmployerProfile.options` |
+| a code the CCNL does not declare, a choice it does not offer, or an alternative of the section in force stated by a firm of the legacy section (`legacy_section_applicable`) | `InvalidInputError` on `EmployerProfile.options` |
 
 | Option | CCNL | Choices | Effect |
 |---|---|---|---|
-| `patron_permits` | Logistica Confetra, personale viaggiante (art. 60 c. 7) | `holiday` (default), `permits` | `permits`: the patron saint day is a working day, with no coincidence quota of art. 60 c. 2. The 10 hours of permits that replace it are not accrued yet: the run of the month of the patron day reports the open limitation `patron_permit_accrual` and is not payable |
+| `patron_permits` | Logistica Confetra, personale viaggiante, Sezione prima only (art. 60 c. 7) | `holiday` (default), `permits` | `permits`: the patron saint day is a working day, with no coincidence quota of art. 60 c. 2. The 10 hours of permits that replace it are not accrued yet: the run of the month of the patron day reports the open limitation `patron_permit_accrual` and is not payable |
 
 ## Bilateral funds (*fondi bilaterali*)
 

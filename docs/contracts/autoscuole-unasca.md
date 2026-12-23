@@ -6,10 +6,10 @@
 | **Sector** | autoscuole e consulenza automobilistica |
 | **Family** | `servizi-automobilistici` |
 | **Tax sector** | `terziario` |
-| **Last renewal** | 2023-02-28 |
+| **Last renewal** | 2026-11-18 |
 | **Workers (est.)** | — |
-| **Ruleset version** | `2026.1` |
-| **Readiness** | 🧪 Exploratory |
+| **Ruleset version** | `2026.10` |
+| **Readiness** | 🔍 Reviewed |
 
 [← Contracts index](index.md)
 
@@ -32,9 +32,9 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Core payroll path** | ✅ |
-| **Limits of this contract** | — |
+| **Limits of this contract** | sickness |
 
-0 documented simplification(s) and 0 missing feature(s): see [Known simplifications](#known-simplifications).
+1 documented simplification(s) and 0 missing feature(s): see [Known simplifications](#known-simplifications).
 
 ## Assurance
 
@@ -42,17 +42,17 @@ Derived from the capability registry. The scenario features and the ones outside
 |---|---|---|
 | **Extraction method** | 🤖 AI-assisted | How the values were read from the sources |
 | **Extraction review** | 🔴 Unverified | Whether a person checked the extracted file against its sources |
-| **Rule provenance** | 6 verified / 41 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md#provenance-status)) |
-| **Ruleset confidence** | 🔴 Unverified | The confidence the ruleset declares as a whole |
-| **Readiness** | 🧪 Exploratory | Whether runs of this contract can be paid in `operational` mode ([tiers](../trust/what-is-verified.md#the-three-tiers)) |
+| **Rule provenance** | 68 verified / 9 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md#provenance-status)) |
+| **Ruleset confidence** | 🟢 Verified | The confidence the ruleset declares as a whole |
+| **Readiness** | 🔍 Reviewed | Whether runs of this contract can be paid in `operational` mode ([tiers](../trust/what-is-verified.md#the-three-tiers)) |
 
 ## Freshness
 
 | | |
 |---|---|
-| **Last renewal** | 2023-02-28 |
-| **Last review** | 2026-12-22 |
-| **Latest salary tranche** | 2022-02-01 |
+| **Last renewal** | 2026-11-18 |
+| **Last review** | 2026-12-23 |
+| **Latest salary tranche** | 2026-11-01 |
 
 ## Review history
 
@@ -66,6 +66,15 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-12-11 | claude-opus-5-5 (ai) | Ordinary sickness under art. 23, PDF pp. 23 and 25. | confirmed | Checked the source scan through its searchable OCR PDF with pdftotext: seniority bands, 24/30-month rolling windows and full/half-pay blocks; month-to-day conversion uses the engine's 30-day convention. T.B.C. exclusion and requested unpaid leave remain outside the ordinary rule. |
 | 2026-12-16 | claude-opus-5-5 (ai) | The notice of art. 32 of the signed CCNL 2023 and the classification of the renewal of 18 November 2026 for level 1. | corrected | Art. 32 (p. 34): quadri 4 months, every other worker 2, halved on the resignation of an impiegato, from the 1st or the 16th; the renewal does not replace it.<br>Corrected: level 1 named only impiegato; its profiles are fattorino, addetto alle pulizie and usciere, and the apprenticeship clause names operai of levels 5 to 1, so level 1 names no category. |
 | 2026-12-22 | claude-opus-5-6 (ai) | Art. 23 A) c. 7 and D) c. 1 of the CCNL of 28 February 2023, page images 23 and 25: the seniority of the long comporto and pay. | corrected | Corrected: 'non superiore a 5 anni' and 'superiore a 5 anni': 61 to 60 months.<br>The higher band was granted up to a month late: completed months are counted, so the seniority exceeds N years from 12 x N. |
+| 2026-12-23 | claude-opus-5-6 (ai) | The renewal of 18 November 2026 (9 pages, text and page images 8 and 9) against the file: every article it rewrites, the minimi of art. 52 and the una tantum. | corrected | The renewal was not in the file: the minimi stayed at the tables of 1 February 2022 after 1 November 2026 (level 4 1,509.81 in place of 1,649.81 a month).<br>Added the table of 1 November 2026: each level reconciles to the printed total with the contingenza and the EDR.<br>Added the una tantum of January and March 2027 and the renewal for the 5% regime of its increments.<br>Open: the clause of the una tantum names neither its period nor the share of a hire within it; the reading is in its provenance. |
+| 2026-12-23 | claude-opus-5-6 (ai) | Arts. 11, 12, 13, 16 and 23 of the CCNL of 28 February 2023 on the page images (pp. 15-18 and 22-25) against the file. | corrected | The Saturday of a five-day week (art. 16 c. 9, 40%) was not in the file: its overtime had no band and was left out of the pay.<br>4 October 2026 is a Sunday and art. 11 c. 2 brings into the list the holidays the law adds: the further day was not paid.<br>The treatment of art. 23 D covers the work injury too: the file had the sickness alone and an injured worker got the statutory pay.<br>Art. 23 D c. 1 names the workers 'non in prova': the sickness rule paid the days of the probation too.<br>The element of 4 November of the workers in service on 3 July 2013 (art. 12) was not in the file. |
+| 2026-12-23 | claude-opus-5-6 (ai) | Arts. 2, 6, 13-19, 42 c. 13 and 43 c. 5 of the CCNL of 28 February 2023 on the page images (pp. 7, 12, 16-20, 46, 50), with the tables of the rectification of 14 March 2023, against the file and the pay the engine computes. | corrected | Sunday overtime (art. 16 c. 4) was paid at the weekday 15%: the 55% and 80% bands named the holidays alone.<br>The night hours of a holiday and of a Sunday with a rest on another day had no band under their own event kinds and stopped the run.<br>The Ente bilaterale is owed for the workers 'non in prova' (art. 2 punto 2): the months of the probation were charged.<br>Minimi, contingenza, function allowance, increments, extra months and apprentice levels match the signed text. |
+| 2026-12-23 | claude-opus-5-6 (ai) | Arts. 12, 13, 21, 22, 24, 26 and 48 of the CCNL of 28 February 2023 on the page images (pp. 16, 21-22, 28, 30, 58). | corrected | The file held no leave: no ferie or abolished holidays accrued, and the leave left at the end was not paid.<br>The maternity leave had the INPS indemnity alone, without the 100% of the net pay of art. 24 c. 2.<br>The parental leave had the INPS indemnity alone, without the 40% of the monthly pay of the first 30 days of art. 24 c. 6.<br>Art. 48 grants three months at the last pay, the leave INPS already pays by law: the clause adds nothing of the employer. |
+| 2026-12-23 | claude-opus-5-6 (ai) | Arts. 7, 8, 14, 20, 23 B, 26, 30, 33, 35, 36, 39 and 42 of the CCNL of 28 February 2023 on the page images (pp. 12-14, 17, 20-21, 24, 30, 34-37, 39, 46-47); Nota informativa of the fund Priamo of 29 October 2026, PDF p. 18. | corrected | The 1% every employer owes Priamo for every worker was missing, with the 1.50% more of a member.<br>The cash allowance, the union dues and the part-time supplements (18% and 15%) were missing: a part-time worker's extra hours stopped the run.<br>The divisor of the days without pay (22, 26 on a six-day week) was right but not verified, so an unpaid absence stopped the run: read again on the page image. |
+| 2026-12-23 | claude-opus-5-6 (ai) | Art. 23 A and D of the CCNL of 28 February 2023 on the page images (pp. 23-25). | corrected | The top-up counted the INPS indemnity at its own amount. Art. 23 D c. 3 raises the part of the monthly pay by the worker's contributions, and c. 5 withholds the part of the 13th and 14th at its amount: a month of sickness at level 4 paid 413.45 of top-up and owes 333.73.<br>The days of tuberculosis, which c. 8 leaves out of the counts, were counted. |
+| 2026-12-23 | claude-opus-5-6 (ai) | The tables of the rectification of 14 March 2023 (page image 1) and arts. 5, 6, 13, 15-19, 22, 32, 43 and 46 of the CCNL of 28 February 2023 on the page images (pp. 7, 11-12, 15-20, 22, 34, 50, 57-58) against every table, allowance, increment and band of the file. | corrected | The eighteen minimi of 2021 and 2022 match the table and its totals to the cent, as do the contingenza, the EDR, the function allowance and the increments of seniority.<br>The overtime a worker banks (art. 16 cc. 8-15) and the pay to the half or the end of the month of an exit in probation (art. 5 c. 5) were not computed.<br>A promotion repriced the increments of seniority already matured; art. 17 c. 5 keeps their amount.<br>The record of 16 December 2026 on the notice had no 'checked' and no 'independence', which a verified file must state: filled from its scope, the weakest independence. |
+| 2026-12-23 | claude-opus-5-6 (ai) | Arts. 50 and 51 of the renewal of 18 November 2026 (pp. 8-9): who is owed the una tantum. | corrected | A worker hired from January 2024 was paid the months of service over 34. The clause writes no period and no reduction: the whole installment is owed to the worker in service in its month. |
+| 2026-12-23 | claude-opus-5-6 (ai) | Art. 42 of the CCNL of 28 February 2023, opening sentence and c. 17, page images 45 and 46, after a blind reading by a separate model. | corrected | The 18% was paid from the first supplementary hour: the opening sentence of art. 42 starts it from the second of the week. |
 
 ## Salary table
 
@@ -73,12 +82,12 @@ Latest effective values per level (monthly gross, EUR).
 
 | Level | Description | Base salary (monthly) | Effective from |
 |---|---|---:|:---:|
-| `Q` | Quadri — dirigenti intermedi con ampia discrezionalità e autonomia decisionale (legge 190/85) | € 1,577.20 | 2022-02-01 |
-| `5` | 5° livello — impiegati tecnici e amministrativi con autonomia gestionale e responsabilità del proprio settore | € 1,227.87 | 2022-02-01 |
-| `4` | 4° livello — impiegati con funzioni tecnicoamministrative e autonomia di iniziativa entro direttive prestabilite | € 1,057.07 | 2022-02-01 |
-| `3` | 3° livello — impiegati con mansioni esecutive richiedenti conoscenze teorico-pratiche (es. insegnante di autoscuola) | € 987.04 | 2022-02-01 |
-| `2` | 2° livello — impiegati con mansioni esecutive (es. responsabile di segreteria, istruttore di guida) | € 938.41 | 2022-02-01 |
-| `1` | 1° livello — lavoratori con mansioni che richiedono semplici capacità pratiche (fattorino, addetto pulizie, usciere) | € 788.61 | 2022-02-01 |
+| `Q` | Quadri — dirigenti intermedi con ampia discrezionalità e autonomia decisionale (legge 190/85) | € 1,784.61 | 2026-11-01 |
+| `5` | 5° livello — impiegati tecnici e amministrativi con autonomia gestionale e responsabilità del proprio settore | € 1,389.65 | 2026-11-01 |
+| `4` | 4° livello — impiegati con funzioni tecnicoamministrative e autonomia di iniziativa entro direttive prestabilite | € 1,197.07 | 2026-11-01 |
+| `3` | 3° livello — impiegati con mansioni esecutive richiedenti conoscenze teorico-pratiche (insegnante di autoscuola; dal 1° novembre 2026 anche istruttore di guida su veicoli sotto 3,5 t) | € 1,116.67 | 2026-11-01 |
+| `2` | 2° livello — impiegati con mansioni esecutive (addetto segreteria, operazioni non complesse di studio; istruttore di guida fino al 31 ottobre 2026) | € 1,061.82 | 2026-11-01 |
+| `1` | 1° livello — lavoratori con mansioni che richiedono semplici capacità pratiche (fattorino, addetto pulizie, usciere) | € 892.31 | 2026-11-01 |
 
 ## Seniority increments
 
@@ -114,6 +123,13 @@ Destination levels: `5`
 ## Known simplifications
 
 Each simplification below is a model limitation of the registry. An open limitation with a monetary impact (`yes` or `unknown`) makes every result it applies to not payable, with an `open_limitation` blocker; the result lists every applicable limitation in `assurance.limitations`.
+
+!!! warning "autoscuole-unasca/sickness_ratei_withheld_early · sickness · impact yes · open"
+    SICKNESS, art. 23: a contractual month is 30 days. The part of the INPS indemnity for the ratei of the 13th and 14th is withheld in the month of the sickness, not when those months are paid (D c. 5): the yearly pay is the same. The indemnity INPS pays for tuberculosis is not computed.
+
+    **Applies when:** `sickness` applies.
+
+    **Remediation:** Art. 23 D c. 5: carry the part of the INPS indemnity for the ratei of the 13th and 14th in the period state and withhold it in the run that pays those months, or at the end of the employment. Today the run of the sickness withholds it.
 
 !!! note "apprentice_seniority_simplified · seniority · impact unknown · resolved"
     Apprentices accrue only the CCNL apprentice-specific seniority increment, paid in full: the apprenticeship percentage no longer reduces it a second time. A CCNL that declares no apprentice amount pays none and carries its own open limitation <ccnl_id>/apprentice_seniority, recorded when the level pays matured increments.
@@ -275,11 +291,10 @@ Each simplification below is a model limitation of the registry. An open limitat
 |---|---|---|---|
 | https://www.unasca.it/PDF/ccnl/CCNL_AUTOSCUOLE_-_SCUOLE_NAUTICHE_-_STUDI_DI_CONSULENZA_AUTOMOBILISTICA_FIRMATO_IL_28-02-2023.pdf | altro | 2023-02-28 | [↗](https://www.unasca.it/PDF/ccnl/CCNL_AUTOSCUOLE_-_SCUOLE_NAUTICHE_-_STUDI_DI_CONSULENZA_AUTOMOBILISTICA_FIRMATO_IL_28-02-2023.pdf) |
 | https://www.unasca.it/PDF/ccnl/Verbale_di_Accordo_Rettifica_tabelle14-03-2023.pdf | tabella_retributiva | 2023-03-14 | [↗](https://www.unasca.it/PDF/ccnl/Verbale_di_Accordo_Rettifica_tabelle14-03-2023.pdf) |
+| Ipotesi di accordo di rinnovo del CCNL Autoscuole 2024/2026, 18 novembre 2026, ratificata il 25 novembre 2026 (UNASCA) | associazione | 2026-11-18 | [↗](https://www.unasca.it/PDF/ccnl/CCNL%20AUT-STU%20IPOTESI%20DI%20ACCORDO%2018-11-2026.pdf) |
 
 ??? note "Coverage notes"
-    Ordinary sickness uses 30-day approximations for contractual months. The exclusion of T.B.C. episodes from rolling counts and requested unpaid post-limit leave are not modelled.
-    
-    Salary model: SPLIT. Paga base (minimo tabellare) is a time series with 3 tranches (2021-01-01, 2021-09-01, 2022-02-01). Contingenza (frozen) and EDR (10.33) are fixed_allowances per level. Q level additionally carries indennità di funzione 25.82 EUR (Art. 6). Source: verbale di rettifica 14/03/2023 (authoritative; annuls salary table in main CCNL).
+    Salary model: SPLIT. Paga base (minimo tabellare) is a time series with 4 tranches (2021-01-01, 2021-09-01, 2022-02-01, 2026-11-01). Contingenza (frozen) and EDR (10.33) are fixed_allowances per level. Q level additionally carries indennità di funzione 25.82 EUR (Art. 6). Source of the first three: verbale di rettifica 14/03/2023 (authoritative; annuls salary table in main CCNL); of the fourth: art. 52 of the renewal of 18 November 2026.
     
     Verbale di rettifica 14/03/2023: level 5 increment per tranche = 34.67 EUR (not 32.67 as printed in first table of both main CCNL and verbale). The second table of the verbale prints derived totals: 1158.53+34.67+34.67+445.84+10.33=1684.04 confirming 34.67. lavoro-economia.it propagated the typo and shows 1680.04 for a-regime; the correct value is 1684.04.
     
@@ -289,9 +304,9 @@ Each simplification below is a model limitation of the registry. An open limitat
     
     Seniority: 5 scatti biennali (cadence_months=24, maximum_count=5). Amounts from Art. 17 CCNL: Q=23.76, 5°=18.59, 4°=16.01, 3°=14.98, 2°=14.46, 1°=12.39 EUR.
     
-    Contingenza values from Art. 13 CCNL, Art. 4 (frozen since 1993 interconfederale): Q=452.81, 5°=445.84, 4°=442.41, 3°=439.83, 2°=439.83, 1°=437.56 EUR.
+    Contingenza: art. 13 c. 4 (p. 17), Q 452.81, 5° 445.84, 4° 442.41, 3° and 2° 439.83, 1° 437.56.
     
-    EDR: 10.33 EUR/month, uniform all levels. Elemento Distinto della Retribuzione from 1992 interconfederale CGIL/CISL/UIL/Confindustria (ITL 20,000 converted). Confirmed absorbed in verbale totals: per-level Art. 12 EDR amounts do not appear as additive — verbale derived totals match paga base + contingenza + 10.33 + (Q: 25.82) exactly.
+    EDR: 10.33 EUR/month, uniform all levels. Elemento Distinto della Retribuzione from 1992 interconfederale CGIL/CISL/UIL/Confindustria (ITL 20,000 converted). The Art. 12 element (EDR_4_NOVEMBRE) is another one, paid only to the workers in service on 3 July 2013 and so out of the table — verbale derived totals match paga base + contingenza + 10.33 + (Q: 25.82) exactly.
     
     Q indennità di funzione: 25.82 EUR/month x 14 mensilità. PRIMARY SOURCE confirmed from Art. 6 CCNL ('Ai dipendenti classificati come quadri spetta un’indennità di funzione pari a euro 25,82 mensili lorde per quattordici mensilità').
     
@@ -299,11 +314,13 @@ Each simplification below is a model limitation of the registry. An open limitat
     
     tax_sector: terziario. Following IC35 (autorimesse) precedent for transport/services CCNL with UNASCA/CONFARCA. Sector uses standard terziario INPS rates.
     
-    Contract in ultra-vigenza since 01/01/2024 (expired 31/12/2023 per Art. 50). Negotiations broke down July 2026. Salary amounts remain operative per Art. 2074 c.c.
+    RENEWAL 2024-2026 (ipotesi of 18 November 2026, sha256 d71199d2...): the parties lifted the reserve on 25 November 2026, as the CCNL page of UNASCA states ('sottoscritto il 18 novembre 2026 e ratificato il 25.11.2026', read on 2026-12-23). New minimi from 1 November 2026 (art. 52) and an una tantum in January and March 2027. Two dates: art. 50 (p. 8) runs the renewal from 1 November to 31 December 2026, art. 51 (p. 9) from 1 January 2024 to 31 December 2026; the minimi change on 1 November in both. It rewrites arts. 1-6, 9, 15 and 21; every other article of 2023 stays. Changes with an effect on pay: art. 5 (probation of level 1, one month in place of ten working days), art. 6 (new profiles: the driving instructor under 3.5 t moves from level 2 to 3, the 18 months at level 4 of the post-2017 instructor-teacher are gone; better classifications in force are kept), art. 9 c. 1 (a week with a part-time Saturday counts as five days). Arts. 15 and 21 keep their rates and hours.
     
     APPRENTICE SENIORITY (Apprendistato professionalizzante, punto 5 lett. h, p. 50 of the signed CCNL of 28 February 2023, read on the page image): 'L'intero periodo di apprendistato professionalizzante è utile ai fini della maturazione dell'anzianità aziendale, anche ai fini degli aumenti periodici di anzianità; tali aumenti saranno corrisposti nelle misure previste dal livello di appartenenza': the apprentice accrues the scatti of art. 17 at the amount of the level he is classified at (seniority_increments.apprentice_level_amount).
     
     TERMINATION NOTICE: art. 32, quadri 4 months and the other workers 2, halved on the resignation of an impiegato. Level 1 holds operai and impiegati: on resignation the worker's category (Employment.category) sets its notice. The quadro who resigns gives half, 2 months: L. 190/1985 art. 2 c. 2 applies to quadri the rules of the impiegati.
+    
+    UNA TANTUM 2027 (renewal of 18 November 2026, art. 50): the text does not state who is owed it. Every worker in service in January and in March 2027 is paid the whole installment, a part time by the hours. A pro-rata on the months from January 2024 to October 2026 is the other reading for a worker hired from 1 January 2024: level 4 hired on 1 June 2025, 450 euro in place of 900.
     
 
 ## Raw data

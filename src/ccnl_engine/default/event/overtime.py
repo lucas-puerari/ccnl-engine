@@ -59,6 +59,14 @@ OVERTIME_DEFAULTS: Mapping[str, FieldDefault] = {
         "rises past a share of the annual part-time hours pays the base band "
         "with a missing_fact supplementary_hours_before",
     ),
+    "OvertimeEvent.weekly_supplementary_hours_before": requires_fact(
+        "overtime",
+        "event.weekly_supplementary_hours_before",
+        FactEnforcement.REPORTED,
+        "no supplementary hours of the week in an earlier run: where a CCNL "
+        "pays the premium from a later hour of the week, a week that starts in "
+        "the month before has the notice overtime_supplementary_week_unknown",
+    ),
     "OvertimeEvent.agreed_annual_hours": requires_fact(
         "overtime",
         "event.agreed_annual_hours",

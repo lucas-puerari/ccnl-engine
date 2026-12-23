@@ -188,7 +188,7 @@ class YearTreatment:
         )
 
     @cached_property
-    def _events(self) -> tuple[int, int]:
+    def ranks(self) -> tuple[int, int]:
         """Lowest and highest possible carenza event ranks of the episode.
 
         The lowest rank follows every earlier event not known exempt, the
@@ -222,13 +222,13 @@ class YearTreatment:
         events = self.rules.carenza_by_event
         if self.episode.short_absence_exempt and (not events or events.exemptions):
             return self.rules.carenza_integration_rate
-        rate = _ONE if events is None else events.rate_of(self._events[1], waiting_day)
+        rate = _ONE if events is None else events.rate_of(self.ranks[1], waiting_day)
         return min(self.rules.carenza_integration_rate, rate)
 
     @property
     def exemption_reach(self) -> bool:
         """Whether an unstated exemption could lower the carenza paid."""
-        low, high = self._events
+        low, high = self.ranks
         events = self.rules.carenza_by_event
         exempt = self.episode.short_absence_exempt is True
         if exempt or not events or not events.exemptions:
