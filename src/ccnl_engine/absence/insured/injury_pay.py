@@ -14,6 +14,7 @@ from typing import TYPE_CHECKING
 from ccnl_engine.absence.insured.injury_integration import (
     holiday_extra,
     integration_target,
+    netted_apart,
     tops_up,
 )
 from ccnl_engine.absence.insured.rules import InsuredPay, MonthPay
@@ -73,21 +74,18 @@ def injury_pay(
     carenza = money(carenza_rate * owed_waiting)
     indemnified_from = max(after, waiting_end + timedelta(days=1))
     daily = pay.monthly / hourly_divisor * weekly_hours / Decimal(rates.weekly_days)
-    indemnity = covered = _ZERO
-    insured = rules is None or rules.inail_indemnity
-    day = indemnified_from
-    while insured and day <= last:
-        share = rates.rate_on((day - injury_on).days) * daily
-        indemnity += share
-        if rules is None or tops_up(rules, injury_on, day):
-            covered += share
-        day += timedelta(days=1)
-    indemnity = money(indemnity)
     days = _days(indemnified_from, last)
+    insured = rules is None or rules.inail_indemnity
+    shares = {
+        day: rates.rate_on((day - injury_on).days) * daily
+        for n in range(days if insured else 0)
+        for day in (indemnified_from + timedelta(days=n),)
+    }
+    indemnity = money(sum(shares.values(), _ZERO))
     integration = _ZERO
-    if rules is not None and days:
+    for part in netted_apart(rules, rates) if rules is not None and days else ():
         target = integration_target(
-            rules,
+            part,
             pay,
             injury_on,
             indemnified_from,
@@ -95,8 +93,12 @@ def injury_pay(
             pay.owed(after, last) - owed_waiting,
         )
         if target is not None:
-            insurer = pay.grossed(money(covered), net_basis=rules.net_basis)
-            integration = money(max(target - insurer, _ZERO))
+            covered = sum(
+                (s for day, s in shares.items() if tops_up(part, injury_on, day)),
+                _ZERO,
+            )
+            insurer = pay.grossed(money(covered), net_basis=part.net_basis)
+            integration += money(max(target - insurer, _ZERO))
     if rules is not None and rules.holiday is not None:
         integration += holiday_extra(
             rules,
