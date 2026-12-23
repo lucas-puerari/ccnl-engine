@@ -39,6 +39,37 @@ def worker_rules(
     return probation_rules(rules, terms, injury_on)
 
 
+def netted_apart(rules: InjuryRules, rates: InjuryRates) -> tuple[InjuryRules, ...]:
+    """Return the bands of ``rules`` whose top-ups are netted apart.
+
+    A half pay that includes the INAIL indemnity is below the 60% or 75% INAIL
+    pays: what INAIL pays above it is the worker's, not set against the top-up
+    of the full-pay days of the same month (Commercio protocol art. 12,
+    Logistica art. 63).
+
+    Returns:
+        ``rules`` alone, or the bands from the lowest INAIL rate up and
+        those below it, each with the other ones at ``0``.
+    """
+    lowest = min(b.rate for b in rates.bands)
+    bands = rules.integration_bands
+    if not rules.inail_indemnity or not any(_ZERO < b.rate < lowest for b in bands):
+        return (rules,)
+    return tuple(
+        rules.model_copy(
+            update={
+                "integration_bands": tuple(
+                    b
+                    if (b.rate < lowest) is below
+                    else b.model_copy(update={"rate": _ZERO})
+                    for b in bands
+                )
+            }
+        )
+        for below in (False, True)
+    )
+
+
 def integration_target(
     rules: InjuryRules,
     pay: MonthPay,
