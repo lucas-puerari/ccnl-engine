@@ -111,7 +111,7 @@ def _advance(
             "4",
             _IMPIEGATO,
             date(2026, 9, 30),
-            ("1346.31", "269.26", "6"),
+            ("1346.31", "403.89", "9"),
             "1391.19",
         ),
     ],
@@ -127,8 +127,8 @@ def test_the_advance_ends_with_the_treatment(
     """The month it ends holds its days alone, the next one nothing.
 
     Energia: seven months to 9 August, 2,448.02 x 9 / 31.  Metalmeccanica: 183
-    days to 11 July, 2,007.90 x 11 / 31.  Autoscuole: 240 days to 6 September,
-    1,346.31 x 6 / 30.
+    days to 11 July, 2,007.90 x 11 / 31.  Autoscuole: eight months to
+    9 September, 1,346.31 x 9 / 30.
     """
     assert _advance(ccnl_id, level, category, last) == ending
     following = date(2026, 9, 30) if last.month == 8 else date(2026, last.month + 1, 31)

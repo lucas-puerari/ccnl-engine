@@ -115,7 +115,7 @@
       },
       {
         "kind": "simplification",
-        "text": "SIGNATORIES AND LATER TRANCHES: ANIP is not among the signatories of the renewal of 13 June 2025 and its tables of 6 August 2025 (CNEL K511, deposits 234754 and 234752), whose level 2 tranches run from 1 July 2025 (+40.00, 819.21), 1 May 2026 (+35.00) and 1 October 2026 (+35.00). A search dated 2026-12-11 (Filcams, Uiltrasporti, Fisascat, Confindustria; anip.it unreachable) found no ANIP accession and no separate ANIP agreement, which are not excluded. From July 2025 the file applies the ANIP-signed fifth tranche of the 8 June 2021 renewal (CNEL 139292 p. 34) and leaves out the unsigned tranches: one limitation from July 2025 covers both decorrenze, the first unsigned tranche (July 2025) and the later ones (May and October 2026). With an accession the 2025 renewal minima would apply instead, from their own dates.",
+        "text": "SIGNATORIES AND LATER TRANCHES: ANIP is not among the signatories of the renewal of 13 June 2025 and its tables of 6 August 2025 (CNEL K511, deposits 234754 and 234752), whose level 2 tranches run from 1 July 2025 (+40.00, 819.21), 1 May 2026 (+35.00) and 1 October 2026 (+35.00). A search dated 2026-12-11 (Filcams, Uiltrasporti, Fisascat, Confindustria; anip.it unreachable) found no ANIP accession and no separate ANIP agreement, which are not excluded. The companies of the four associations that signed (AGCI Servizi, Confcooperative Lavoro e Servizi, Legacoop Produzione e Servizi, Unionservizi Confapi) are in multiservizi-cooperative-confapi. From July 2025 this file applies the ANIP-signed fifth tranche of the 8 June 2021 renewal (CNEL 139292 p. 34) and leaves out the unsigned tranches: at level 2 the tabellare since October 2026 is 779.21 here and 889.21 there. Whether an ANIP company owes the new minimi all the same (by accession, by its own practice or as the measure of a sufficient pay) is open: this file does not say so. One limitation from July 2025 covers the first unsigned tranche and the later ones (May and October 2026).",
         "capability": "base_salary",
         "monetary_impact": "yes",
         "limitation": {
@@ -124,7 +124,7 @@
             "trigger": "run",
             "effective_from": "2025-07-01"
           },
-          "remediation": "Source an ANIP accession to the 13 June 2025 renewal, or an ANIP-signed later agreement, with its decorrenza; then add its minima from their dates (July 2025, May 2026, October 2026).",
+          "remediation": "A company of AGCI Servizi, Confcooperative Lavoro e Servizi, Legacoop Produzione e Servizi or Unionservizi Confapi uses multiservizi-cooperative-confapi: level 2 is 889.21 there against 779.21 here since October 2026. For an ANIP company, source an accession to the 13 June 2025 renewal, or an ANIP-signed later agreement, with its decorrenza; then add its minima from their dates (July 2025, May 2026, October 2026).",
           "status": "unsourced",
           "searched": [
             {
@@ -7832,7 +7832,7 @@
     "effective_until": null,
     "source": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/139292",
     "verification_status": "unverified",
-    "source_hash": "8dbb4db1ae3f08bf792e094842e8facb56cf48586931866b2624b622f2bf681a",
+    "source_hash": "c6adbb12fa9e94f121052f583ccfd20b469574f6adcbf05e5f33bc794b209c09",
     "published_at": "2026-09-07",
     "source_type": "official_primary"
   },
@@ -10064,6 +10064,31 @@
         "findings": [
           "Art. 10 names impiegati and operai at each level from II to VI; the file reserved 2, 3 and 4 to operai and 5 and 6 to impiegati, so the other category was refused.",
           "The scatti of the impiegati of levels 2 to 6 moved from the default to the impiegato amounts: a run without the category would have been paid them without a word."
+        ]
+      },
+      {
+        "id": "2026-12-23-ai-multiservizi-anip-renewal-file",
+        "date": "2026-12-23",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "The signatories of the renewal of 13 June 2025 and of the tables of 6 August 2025, first page of both.",
+        "independence": "same_process",
+        "checked": [
+          "coverage.notes"
+        ],
+        "outcome": "confirmed",
+        "sources": [
+          {
+            "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/234754",
+            "sha256": "c48ac1d26759f53553270b626d7acddcb35621707554d8a7e7306f48bf29976d"
+          },
+          {
+            "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/234752",
+            "sha256": "8f40d0cf7097274493e8baba4949ccc3aa6e4aff1756caf6eb84fa5a3d1c4e61"
+          }
+        ],
+        "findings": [
+          "ANIP signed neither text: the minimi of this file do not change. The notice names the file of the four associations that signed."
         ]
       },
       {

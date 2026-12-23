@@ -162,7 +162,7 @@ does not report its gap as well.
 
 A `derived` rule (taken from a cited document location, with no recorded
 human check) lowers the evidence axis but does not block on its own. Only
-<!-- trust:rules-verified -->8760<!-- /trust:rules-verified --> payable rules of
+<!-- trust:rules-verified -->9029<!-- /trust:rules-verified --> payable rules of
 the bundle are `verified`, so requiring `verified` would block almost every
 result; the evidence axis keeps the difference visible instead.
 
@@ -193,7 +193,7 @@ residence and empty family are stated, is not payable:
   sets one;
 - a rule the run executes is `assumed`: the municipal surtax of a comune with
   no delibera for the year and, for most CCNLs, the base salary, since
-  <!-- trust:extra-months-assumed -->0 of 136<!-- /trust:extra-months-assumed -->
+  <!-- trust:extra-months-assumed -->0 of 137<!-- /trust:extra-months-assumed -->
   CCNLs cite no clause for their number of monthly payments;
 - for some CCNLs, an `open_limitation` that concerns every ordinary month (an
   INPS rate reused from another sector, a salary table read from a proxy
@@ -385,8 +385,6 @@ Issues that lower the calculation axis include:
 | `seniority_category_unknown` | `incomplete` | The CCNL sets the seniority increments of the level by worker category (Servizi postali, Multiservizi, Cooperative e consorzi agricoli), the seniority is stated, the level fixes no category and none was declared: the increments are left out of the pay. When operai and impiegati have the same amount it is paid and there is no such issue |
 | `frozen_increments_unknown` | `incomplete` | The worker was in service when the CCNL froze the increments already matured and set a maximum of its own for that staff (Aziende termali art. 36: 31 December 1979), and `SeniorityFact.earned` is not stated: the amount shown is the one of the later staff. The message names the category too when it is not known |
 | `absence_holiday_category_unknown` | `incomplete` | The CCNL tops up a holiday in a sickness or a maternity leave for some categories only (Aziende termali art. 30: the operai, on the patron saint's day), the day falls in the absence, is not paid in full otherwise, and the category is not known: it is paid without the top-up |
-| `injury_category_unknown` | `incomplete` | The CCNL pays a work injury by worker category (Metalmeccanica and Tessile-moda artigianato), the level fixes no category and none was declared: the general rule, the one of the operai, is paid |
-| `injury_top_up_open` | `provisional` | The injury has reached a day from which the text of the CCNL leaves the top-up open: a limit for some sectors only, a longer period on facts the run does not hold. The message says what the run pays and what the other reading gives |
 | `employer_rate_category_assumed` | `provisional` | The sector sets INPS employer rates by worker category (artigianato: impiegati and quadri 24.71%), the level fixes no category and none was declared, so the general rate (26.93%, the operai rate) applied |
 | `somma_esente_band_assumed` | `provisional` | The worker has employment income from other employers this tax year; the percentage of the somma esente is taken on the income of this employer alone |
 | `withholding_shortfall_unrecovered` | `provisional` | The pay of the run cannot cover the tax due; the worker must be told the amount |
@@ -481,7 +479,7 @@ Both modes compute the same amounts.
 
 An operational engine returns the result with its blockers instead of
 refusing before the calculation, so the amounts and every other blocker stay
-inspectable. With <!-- trust:readiness-production -->1<!-- /trust:readiness-production -->
+inspectable. With <!-- trust:readiness-production -->2<!-- /trust:readiness-production -->
 `production` rulesets, only those CCNLs are payable in operational mode: the
 gate opens one CCNL at a time, as each is promoted.
 

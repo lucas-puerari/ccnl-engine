@@ -5,6 +5,7 @@ from __future__ import annotations
 from dataclasses import replace
 from decimal import Decimal
 
+from ccnl_engine.absence.month.services import nothing_left
 from ccnl_engine.absence.named.rules import tfr_goes_on
 from ccnl_engine.absence.tfr.rules import tfr_beside_deduction
 from ccnl_engine.decision.models import CalculationDecision, CalculationIssue
@@ -186,14 +187,14 @@ def _handle_standard(
     ]
     substitute_delta = _ZERO
 
-    cap_used = _ZERO
+    cap_used = renewal_taxed = _ZERO
     regime = apply_preferential_regime(
         event, kind, treatment.substitute, ctx, gross, resolution.policy_id
     )
     if regime is not None:
         intents.extend(regime.intents)
         dirpef = regime.ordinary_amount
-        cap_used = regime.cap_used
+        cap_used, renewal_taxed = regime.cap_used, regime.renewal_taxed
         decisions.append(regime.decision)
         if regime.issue is not None:
             issues.append(regime.issue)
@@ -214,7 +215,21 @@ def _handle_standard(
         separate_irpef_delta=dirpef if _premium(event) else _ZERO,
         substitute_delta=substitute_delta,
         regime_cap_used=cap_used,
+        renewal_taxed=renewal_taxed,
         decisions=decisions,
         issues=issues,
         limitations=limitations,
     )
+
+
+def _handle_absence(event: AbsenceEvent, ctx: _EventHandlerCtx) -> EventEffect:
+    """Deduct an unpaid absence, or record that the month has nothing left.
+
+    Returns:
+        The decision alone when the other suspensions of the month deduct all
+        of its pay, the effect of :func:`_handle_standard` otherwise.
+    """
+    nothing = nothing_left(event, ctx.hourly)
+    if nothing is not None:
+        return EventEffect(decisions=[nothing])
+    return _handle_standard(event, ctx)
