@@ -519,11 +519,20 @@
         "section": "Art. 15"
       },
       "discriminant": "quadri_exempt",
-      "rule": "ccnl/organizzazioni-allevatori-aia:overtime",
+      "rule": "src/ccnl_engine/knowledge/agreement/organizzazioni-allevatori-aia.json#work_rules.time_supplements.overtime_bands",
       "calculation": "overtime",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement overtime/quadri_exempt for this CCNL with dated facts and a collected text-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_aia_quadri_overtime_text.py::test_four_overtime_hours[quadro-weekday]",
+        "tests/knowledge/ccnl_engine/working_time/test_aia_quadri_overtime_text.py::test_four_overtime_hours[quadro-night]",
+        "tests/knowledge/ccnl_engine/working_time/test_aia_quadri_overtime_text.py::test_four_overtime_hours[quadro-sunday]",
+        "tests/knowledge/ccnl_engine/working_time/test_aia_quadri_overtime_text.py::test_four_overtime_hours[quadro-holiday]",
+        "tests/knowledge/ccnl_engine/working_time/test_aia_quadri_overtime_text.py::test_four_overtime_hours[quadro-night-holiday]",
+        "tests/knowledge/ccnl_engine/working_time/test_aia_quadri_overtime_text.py::test_four_overtime_hours[level-three-weekday]",
+        "tests/knowledge/ccnl_engine/working_time/test_aia_quadri_overtime_text.py::test_four_overtime_hours[level-four-sunday]",
+        "tests/knowledge/ccnl_engine/working_time/test_aia_quadri_overtime_text.py::test_four_overtime_hours[level-four-night-sunday]"
+      ],
+      "remediation": "Arts. 6 and 15: levels 1/2 and 1/3. The rest day of the last paragraph is not kept by the engine."
     },
     {
       "id": "paid_leave_bereavement_three_days",

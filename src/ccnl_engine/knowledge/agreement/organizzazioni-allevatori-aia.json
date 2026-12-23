@@ -438,6 +438,29 @@
         "findings": [
           "4 October searched on 23 December 2026: the print of July 2025 (PDF p. 29, sha256 97354718...) has a closed list of holidays without it."
         ]
+      },
+      {
+        "id": "2026-12-23-ai-quadri-overtime",
+        "date": "2026-12-23",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Arts. 14 and 15, PDF p. 20 to 22 (page images): overtime of the quadri and on Sundays.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.time_supplements.overtime_bands"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.aia.it/download/ccnl/?wpdmdl=1787",
+            "sha256": "0d98962630c8e46ecb1c07a8e7f727c2d145e653d9430c1e78960cf914fdc528"
+          }
+        ],
+        "findings": [
+          "Art. 15 gives the quadri no pay past the normal hours: the levels 1/2 and 1/3 took the 30% and 50% with the hour. On Sundays and holidays the last paragraph leaves them the premium alone and the rest day.",
+          "Overtime on a Sunday took the weekday 30%: lett. c) counts Sundays as festive, 50%, and 70% at night.",
+          "The last paragraph does not take the hour out of festive overtime with no rest: art. 14 pays the hours worked on a holiday with the premium. The premium alone is paid where the event states the rest."
+        ]
       }
     ]
   },
@@ -2455,7 +2478,7 @@
     "effective_until": null,
     "source": "https://www.wolterskluwer.it/",
     "verification_status": "unverified",
-    "source_hash": "b6513ffb15e817dceccfd7b622362416edcd920a61a2bc967f1fa2c8fca8b3b6",
+    "source_hash": "551e0affd21901cce4eb252ae4b1d8993d1f35028d50847f7724dde450f1eb8e",
     "published_at": "2026-09-07",
     "source_type": "commercial_secondary"
   },
@@ -2504,7 +2527,20 @@
               "verification_status": "verified",
               "review_id": "2026-12-19-ai-aia-overtime-rates"
             }
-          }
+          },
+          "levels": [
+            "1/4",
+            "1/5",
+            "2/1",
+            "2/2",
+            "2/3",
+            "2/4A",
+            "2/4B",
+            "2/5",
+            "2/6",
+            "3/1",
+            "3/2"
+          ]
         },
         {
           "code": "OT_NOTTURNO",
@@ -2547,7 +2583,20 @@
               "verification_status": "verified",
               "review_id": "2026-12-19-ai-aia-overtime-rates"
             }
-          }
+          },
+          "levels": [
+            "1/4",
+            "1/5",
+            "2/1",
+            "2/2",
+            "2/3",
+            "2/4A",
+            "2/4B",
+            "2/5",
+            "2/6",
+            "3/1",
+            "3/2"
+          ]
         },
         {
           "code": "OT_FESTIVO",
@@ -2564,7 +2613,8 @@
             ]
           },
           "applies_to_kinds": [
-            "holiday"
+            "holiday",
+            "sunday"
           ],
           "provenance": {
             "status": "verified",
@@ -2589,8 +2639,22 @@
               "verified_at": "2026-12-19T20:00:00Z",
               "verification_status": "verified",
               "review_id": "2026-12-19-ai-aia-overtime-rates"
-            }
-          }
+            },
+            "transformation": " Art. 15 c. 1 lett. c) counts the Sundays as festive, so overtime on a Sunday takes this rate and not the weekday one. The last paragraph gives 'le sole maggiorazioni' with a compensatory rest day: read for the hours that rest is given for, which a HolidayWorkEvent of the kinds SUNDAY and HOLIDAY_COMPENSATORY_REST pays without the hour. Read for every hour on a holiday, it would pay the overtime at the premium alone, a third of the amount for the day hours."
+          },
+          "levels": [
+            "1/4",
+            "1/5",
+            "2/1",
+            "2/2",
+            "2/3",
+            "2/4A",
+            "2/4B",
+            "2/5",
+            "2/6",
+            "3/1",
+            "3/2"
+          ]
         },
         {
           "code": "OT_NOTTURNO_FESTIVO",
@@ -2607,7 +2671,8 @@
             ]
           },
           "applies_to_kinds": [
-            "night_holiday"
+            "night_holiday",
+            "night_sunday"
           ],
           "provenance": {
             "status": "verified",
@@ -2632,8 +2697,169 @@
               "verified_at": "2026-12-19T20:00:00Z",
               "verification_status": "verified",
               "review_id": "2026-12-19-ai-aia-overtime-rates"
+            },
+            "transformation": " Art. 15 c. 1 lett. c) counts the Sundays as festive, so overtime on a Sunday takes this rate and not the weekday one. The last paragraph gives 'le sole maggiorazioni' with a compensatory rest day: read for the hours that rest is given for, which a HolidayWorkEvent of the kinds SUNDAY and HOLIDAY_COMPENSATORY_REST pays without the hour. Read for every hour on a holiday, it would pay the overtime at the premium alone, a third of the amount for the day hours."
+          },
+          "levels": [
+            "1/4",
+            "1/5",
+            "2/1",
+            "2/2",
+            "2/3",
+            "2/4A",
+            "2/4B",
+            "2/5",
+            "2/6",
+            "3/1",
+            "3/2"
+          ]
+        },
+        {
+          "code": "OT_QUADRI",
+          "description": "Quadri: no pay for overtime on a working day or at night (art. 15)",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2023-11-01",
+                "valid_until": null,
+                "value": "0"
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "weekday",
+            "night"
+          ],
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "aia-ccnl.pdf",
+                "title": "CCNL Organizzazioni degli Allevatori 14 novembre 2023 (AIA)",
+                "kind": "associazione",
+                "url": "https://www.aia.it/download/ccnl/?wpdmdl=1787",
+                "sha256": "0d98962630c8e46ecb1c07a8e7f727c2d145e653d9430c1e78960cf914fdc528"
+              },
+              "page": "22",
+              "section": "Art. 15 - Lavoro straordinario",
+              "quote": "Il lavoro svolto dai Quadri oltre il normale orario di lavoro non dà diritto al compenso per il lavoro straordinario non essendo detto personale strettamente legato all’orario di lavoro."
+            },
+            "transformation": "Art. 6 (p. 7) puts the quadri, the Capi Servizio, at the levels 2 and 3 of area 1 and nobody else there, so the level says it. No pay past the normal hours (rate 0, hour not paid).",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-23T12:28:35Z",
+              "effective_from": "2023-11-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T12:28:35Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-23-ai-quadri-overtime"
             }
-          }
+          },
+          "levels": [
+            "1/2",
+            "1/3"
+          ],
+          "hour_paid": false
+        },
+        {
+          "code": "OT_FESTIVO_QUADRI",
+          "description": "Quadri: the 50% alone on Sundays and holidays (art. 15, last paragraph)",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2023-11-01",
+                "valid_until": null,
+                "value": "0.5"
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "holiday",
+            "sunday"
+          ],
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "aia-ccnl.pdf",
+                "title": "CCNL Organizzazioni degli Allevatori 14 novembre 2023 (AIA)",
+                "kind": "associazione",
+                "url": "https://www.aia.it/download/ccnl/?wpdmdl=1787",
+                "sha256": "0d98962630c8e46ecb1c07a8e7f727c2d145e653d9430c1e78960cf914fdc528"
+              },
+              "page": "21, 22",
+              "section": "Art. 15 - Lavoro straordinario",
+              "quote": "I dipendenti che prestano la propria opera nei giorni festivi sia in sede che in trasferta avranno diritto alle sole maggiorazioni di cui al 5° comma e al giorno di riposo compensativo."
+            },
+            "transformation": "The paragraph speaks of every employee, so the quadri keep the festive premiums, without the hour, which the paragraph before excludes, and with the rest day, which the engine does not keep.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-23T12:28:35Z",
+              "effective_from": "2023-11-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T12:28:35Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-23-ai-quadri-overtime"
+            }
+          },
+          "levels": [
+            "1/2",
+            "1/3"
+          ],
+          "hour_paid": false
+        },
+        {
+          "code": "OT_NOTTURNO_FESTIVO_QUADRI",
+          "description": "Quadri: the 70% alone at night on Sundays and holidays (art. 15, last paragraph)",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2023-11-01",
+                "valid_until": null,
+                "value": "0.7"
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "night_holiday",
+            "night_sunday"
+          ],
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "aia-ccnl.pdf",
+                "title": "CCNL Organizzazioni degli Allevatori 14 novembre 2023 (AIA)",
+                "kind": "associazione",
+                "url": "https://www.aia.it/download/ccnl/?wpdmdl=1787",
+                "sha256": "0d98962630c8e46ecb1c07a8e7f727c2d145e653d9430c1e78960cf914fdc528"
+              },
+              "page": "21, 22",
+              "section": "Art. 15 - Lavoro straordinario",
+              "quote": "I dipendenti che prestano la propria opera nei giorni festivi sia in sede che in trasferta avranno diritto alle sole maggiorazioni di cui al 5° comma e al giorno di riposo compensativo."
+            },
+            "transformation": "The paragraph speaks of every employee, so the quadri keep the festive premiums, without the hour, which the paragraph before excludes, and with the rest day, which the engine does not keep.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-23T12:28:35Z",
+              "effective_from": "2023-11-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T12:28:35Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-23-ai-quadri-overtime"
+            }
+          },
+          "levels": [
+            "1/2",
+            "1/3"
+          ],
+          "hour_paid": false
         }
       ],
       "hourly_base_provenance": {
