@@ -55,7 +55,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Last renewal** | 2024-03-01 |
-| **Last review** | 2026-12-22 |
+| **Last review** | 2026-12-23 |
 | **Latest salary tranche** | 2025-09-01 |
 
 ## Review history
@@ -69,6 +69,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-12-04 | claude-opus-5-5 (ai) | Hourly base, night, holiday and shift supplements, travel allowance: quotes located in the cited files by sha256, values read against the quotes. | corrected | Applied: hourly_base, bands[0:night], bands[1:holiday], none.shift_work.<br>Left out: travel: kind delegated applied by hand. |
 | 2026-12-05 | claude-opus-5-5 (ai) | Residuals the signed texts leave open, settled by the maintainer decisions of 2026-12-05: accrual_fraction_silent. | corrected | A fraction of a month of more than 15 days counts as a whole month for the extra-month ratei, the rule of the CCNLs that state one, where the texts read are silent (maintainer decision of 2026-12-05, parameters.accrual_rule). |
 | 2026-12-22 | claude-opus-5-6 (ai) | Arts. 57, 60 and 61 (PDF pp. 40 and 42): the pay of the indemnity in lieu of notice and its place in the TFR, against arts. 2118 and 2121 c.c. (Normattiva). | corrected | The provenance said that the ratei of the extra months are set only where the text states them, while the run always pays them. The clause makes the indemnity of every continuous element, the 13th among them. The amount does not change.<br>The indemnity was out of the TFR base while the text counts the notice there: it is now in it. |
+| 2026-12-23 | gpt-6-sol (ai) | Blind reading by a separate model of the text named in the sources alone: on which pay the notice not given is owed by the employer and by the worker, and whether the indemnity is in the TFR. The model was asked what the clauses say and leave open, without the reading of this file; its quotes were then looked up in the text. | flagged | The 13th is not named: it enters if it is an element paid 'con carattere continuativo' (art. 60 c. 2). Not confirmed by the text, nor denied.<br>Open: art. 57 c. 3 makes the notice paid in lieu 'utile a tutti gli effetti contrattuali', art. 60 c. 3 takes away the rights that would mature in it. The file records both readings for the TFR.<br>The text sets no debt of the worker and no withholding. |
 
 ## Salary table
 

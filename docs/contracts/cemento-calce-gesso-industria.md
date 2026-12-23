@@ -50,7 +50,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Last renewal** | 2025-05-08 |
-| **Last review** | 2026-12-22 |
+| **Last review** | 2026-12-23 |
 | **Latest salary tranche** | 2027-10-01 |
 
 ## Review history
@@ -70,6 +70,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-12-19 | claude-opus-5-5 (ai) | Arts. 29 B and 44 of the CCNL 2025 (PDF pp. 105 and 135), the indennità di funzione. | corrected | The bundle paid the 41.32 indennità di funzione to every AD3 worker; arts. 29 B and 44 pay it to the quadri only, a subset of the third level of the area direttiva. Now role 'quadro'. |
 | 2026-12-19 | claude-opus-5-5 (ai) | Art. 44 of the CCNL of 8 May 2025 (PDF pp. 133-135), the minimi of every level at the four dates and their start dates. | confirmed | Every cell of the minimi table matches, AE1 with the superminimo collettivo of 7.75 (p. 135); each tranche is the minimo before it plus the increase of p. 133.<br>The increases table dates the second and third tranches 01/12/2026 and 01/12/2027, the minimi table 01/10/2026 and 01/10/2027. Maintainer decision of 2026-12-19 (general criterion: worker-favourable reading): October, as the bundle had; the press of the renewal gives 1 October too. |
 | 2026-12-22 | claude-opus-5-6 (ai) | Arts. 76 and 50 (PDF pp. 185 and 141-142): the pay of the indemnity in lieu of notice and its place in the TFR, against arts. 2118 and 2121 c.c. (Normattiva). | corrected | The provenance said that the ratei of the extra months are set only where the text states them, while the run always pays them. The clause does not name the 13th: the rateo rests on the civil code. The amount does not change.<br>tfr_base was unset, as if the text were silent: the CCNL lists the TFR pay without the indemnity. It stays out of the base. |
+| 2026-12-23 | gpt-6-sol (ai) | Blind reading by a separate model of the text named in the sources alone: on which pay the notice not given is owed by the employer and by the worker, and whether the indemnity is in the TFR. The model was asked what the clauses say and leave open, without the reading of this file; its quotes were then looked up in the text. | flagged | Not confirmed by the text, nor denied: the clause does not say whether the ratei of the extra months enter. The run counts them by art. 2121 c.c., which the model was not given.<br>Confirmed: one sentence of art. 76 measures the debt of either party, and the TFR list of art. 50 is closed ('esclusivamente') and leaves the indemnity out. |
 
 ## Salary table
 

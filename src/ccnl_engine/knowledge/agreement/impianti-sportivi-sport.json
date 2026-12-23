@@ -2167,7 +2167,7 @@
     "source": "https://www.lavoro-economia.it/ccnl/ccnl.aspx?c=13",
     "verification_status": "unverified",
     "published_at": "2026-09-11",
-    "source_hash": "d06148706648f841b5bf0778db3ec1304cd0cf6057ccdf0ac32420b4c3124a63",
+    "source_hash": "0ca48de59fbaf30b4503eec356023585ad885cd012265195849f624eb23b12c2",
     "source_type": "commercial_secondary"
   },
   "work_rules": {
@@ -2958,14 +2958,15 @@
           "section": "Artt. 129–131 (and art. 136, p. 96)",
           "quote": "I termini di preavviso, a decorrere dal primo o dal sedicesimo giorno di ciascun mese, sono i seguenti:"
         },
-        "transformation": "Bands proposed by a delegated search and checked band by band against the PDF by a separate session. The resignation bands are left out where halving gives a fraction of a month (the engine computes only the indemnity the employer owes on a dismissal); a start day the text does not set is read as the day after the notice. Art. 130 (p. 94) pays the 'retribuzione di fatto di cui all'art. 117' of the period, 'comprensiva dei ratei di 13ª mensilità'. Art. 131 (p. 94) keeps 'l'indennità sostitutiva del preavviso' out of the TFR.",
+        "transformation": "Bands proposed by a delegated search and checked band by band against the PDF by a separate session. The resignation bands are left out where halving gives a fraction of a month (the engine computes only the indemnity the employer owes on a dismissal); a start day the text does not set is read as the day after the notice. Art. 130 (p. 94) pays the 'retribuzione di fatto di cui all'art. 117' of the period, 'comprensiva dei ratei di 13ª mensilità'. Art. 131 (p. 94) keeps 'l'indennità sostitutiva del preavviso' out of the TFR. Art. 136 (p. 96) lets the employer withhold from the worker who resigns without notice 'una somma pari all'importo di cui all'art. 132', and art. 131 names 'l'indennità sostitutiva del preavviso, di cui all'art. 132'. Art. 132 is the transfer of the firm: read as art. 130, since art. 131 names the indemnity itself and the other references of art. 136 are two articles ahead too (the notice 'dall'art. 131' is art. 129, the TFR 'di cui all'art. 133' is art. 131). The debt of the worker has the ratei of the 13th as well.",
         "extraction": {
           "method": "ai",
-          "model": "claude-opus-5-5",
-          "extraction_timestamp": "2026-11-01T12:51:22Z",
-          "verified_by": "claude-opus-5-5",
-          "verified_at": "2026-11-01T12:51:22Z",
-          "verification_status": "verified"
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-23T01:02:18Z",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-23T01:02:18Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-23-ai-impianti-sportivi-sport-notice-references"
         }
       }
     },
@@ -3775,6 +3776,50 @@
         ],
         "findings": [
           "The provenance said that the ratei of the extra months are set only where the text states them, while the run always pays them. The clause names the ratei of the 13th. The amount does not change."
+        ]
+      },
+      {
+        "id": "2026-12-23-gpt-impianti-sportivi-sport-notice-pay",
+        "date": "2026-12-23",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "scope": "Blind reading by a separate model of the text named in the sources alone: on which pay the notice not given is owed by the employer and by the worker, and whether the indemnity is in the TFR. The model was asked what the clauses say and leave open, without the reading of this file; its quotes were then looked up in the text.",
+        "independence": "separate_model",
+        "checked": [
+          "work_rules.notice.tfr_base",
+          "work_rules.notice.provenance"
+        ],
+        "outcome": "flagged",
+        "sources": [
+          {
+            "url": "https://www.cusi.it/wp-content/uploads/2024/02/CCNL-Sport-2024-2026.pdf",
+            "sha256": "aa156c97c7ab6cb27632cec71025d6bedb6fb7bc015799881379c1c9abff4bca"
+          }
+        ],
+        "findings": [
+          "Confirmed: art. 130 names the ratei of the 13th, art. 131 keeps the indemnity out of the TFR.",
+          "Open: arts. 131 and 136 send to art. 132, which is about the transfer of the firm: read as art. 130, and the debt of the worker rests on that reading."
+        ]
+      },
+      {
+        "id": "2026-12-23-ai-impianti-sportivi-sport-notice-references",
+        "date": "2026-12-23",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Arts. 129 to 133 and 136 (PDF pp. 93-96): the articles the clauses on the notice send to.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.notice.provenance"
+        ],
+        "outcome": "confirmed",
+        "sources": [
+          {
+            "url": "https://www.cusi.it/wp-content/uploads/2024/02/CCNL-Sport-2024-2026.pdf",
+            "sha256": "aa156c97c7ab6cb27632cec71025d6bedb6fb7bc015799881379c1c9abff4bca"
+          }
+        ],
+        "findings": [
+          "The references to art. 132 for the indemnity are read as art. 130, with the reason in the provenance; no value changes."
         ]
       }
     ]
