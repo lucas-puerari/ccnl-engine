@@ -184,11 +184,11 @@ Each simplification below is a model limitation of the registry. An open limitat
     **Remediation:** Resolved (2026-12-07): cumulation.prolonged with its full pay, cumulation.pay_count and cumulation.disability; hospital stays are SicknessEpisode.hospital_stays.
 
 !!! note "metalmeccanico-confapi/child_sickness_and_oncological_permits · sickness · impact yes · resolved"
-    Art. 58 bis: the child sickness leave of up to 3 days a year for a child up to 4 years is paid 50% from 2027 and 80% from 2028 (AbsenceEvent.reason child_sickness, absence_rules.paid_reasons). Art. 55 bis: the ten hours of oncological permits keep the normal pay (no absence is recorded).
+    Art. 58 bis: the child sickness leave of up to 3 days a year for a child up to 4 years is paid 50% from 2027 and 80% from 2028 (AbsenceEvent.reason child_sickness, absence_rules.reasons). Art. 55 bis: the ten hours of oncological permits keep the normal pay (no absence is recorded).
 
     **Applies when:** a fact the request cannot express: never recorded on a run.
 
-    **Remediation:** Resolved (2026-12-07): absence_rules.paid_reasons child_sickness on AbsenceEvent.reason; the oncological permit hours are paid as worked hours.
+    **Remediation:** Resolved (2026-12-07): absence_rules.reasons child_sickness on AbsenceEvent.reason; the oncological permit hours are paid as worked hours.
 
 !!! note "metalmeccanico-confapi/apprentice_seniority_credit · base_salary · impact yes · resolved"
     Art. 10 p. 49: 65% of the apprenticeship counts towards the seniority increments of the worker kept on (from 1 November 2018), modelled by apprenticeship_credit_share with the stated SeniorityFact.apprenticeship_months. The text does not say how a fractional credited month is rounded; the engine compares the exact credit with the increment threshold.

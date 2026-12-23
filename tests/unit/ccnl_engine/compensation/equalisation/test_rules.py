@@ -321,6 +321,7 @@ def _turismo_events(
                 second_level_premium=False,
                 second_level_elements=(),
                 options=options or {},
+                subsector=None,
             ),
         ),
     )
@@ -490,7 +491,10 @@ def test_the_fipe_guarantee_premium_of_november_2027(
             weekly_hours=None,
             full_time_weekly_hours=None,
             employer=SimpleNamespace(
-                second_level_premium=False, second_level_elements=(), options={}
+                second_level_premium=False,
+                second_level_elements=(),
+                options={},
+                subsector=None,
             ),
         ),
     )
