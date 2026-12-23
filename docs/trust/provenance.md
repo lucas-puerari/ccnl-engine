@@ -179,8 +179,8 @@ when they drift.
 
 | Status | CCNL rules | Fiscal blocks | Total |
 |---|---:|---:|---:|
-| `verified` | 8 367 | 387 | 8 754 |
-| `derived` | 2 785 | 52 | 2 837 |
+| `verified` | 8 373 | 387 | 8 760 |
+| `derived` | 2 782 | 52 | 2 834 |
 | `assumed` | 0 | 146 | 146 |
 | `missing` | 0 | 0 | 0 |
 
