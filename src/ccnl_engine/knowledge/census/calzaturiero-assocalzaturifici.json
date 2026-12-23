@@ -226,14 +226,18 @@
       "variant": "operai_monthly_actual_hours",
       "source": {
         "document_id": "ccnl-2024.pdf",
-        "section": "Art. 78"
+        "section": "Art. 78; Art. 44"
       },
       "discriminant": "operai monthly actual hours; La retribuzione normale sarà corrisposta agli operai in misura mensile, fermo restando",
-      "rule": "No executable bundle value for operai_monthly_actual_hours (La retribuzione normale sarà corrisposta agli operai in misura mensile, fermo restando)",
-      "calculation": "No clause-specific engine calculation is backed by bundle data",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Encode Art. 78 operai_monthly_actual_hours in the agreement bundle and add an engine calculation/selection path and a focused calzaturiero-assocalzaturifici pytest case."
+      "rule": "src/ccnl_engine/knowledge/agreement/calzaturiero-assocalzaturifici.json#work_rules.absence_rules",
+      "calculation": "base_salary",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_month_hours_text.py::test_calzaturiero[a day of July]",
+        "tests/knowledge/ccnl_engine/absence/test_month_hours_text.py::test_calzaturiero[all July but a day]",
+        "tests/knowledge/ccnl_engine/absence/test_month_hours_text.py::test_calzaturiero[a week of February]"
+      ],
+      "remediation": "Recheck arts. 44 and 78 at the next renewal."
     },
     {
       "id": "base_salary_part_time_pro_rata",
@@ -2090,11 +2094,13 @@
         "section": "Art. 55"
       },
       "discriminant": "inail net 100 percent; Al lavoratore sarà riconosciuto inoltre, a partire dal primo giorno di assenza e fino a guarigione clinica un trattamento assistenziale ad integrazione dell’indennità corrisposta dall’INAIL, fino a raggiungere il l00% della retribuzione netta di fatto.",
-      "rule": "No executable bundle value for inail_net_100_percent (Al lavoratore sarà riconosciuto inoltre, a partire dal primo giorno di assenza e fino a guarigione clinica un trattamento assistenziale ad integrazione dell’indennità corrisposta dall’INAIL, fino a raggiungere il l00% della retribuzione netta di fatto.)",
-      "calculation": "No clause-specific engine calculation is backed by bundle data",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Encode Art. 55 inail_net_100_percent in the agreement bundle and add an engine calculation/selection path and a focused calzaturiero-assocalzaturifici pytest case."
+      "rule": "src/ccnl_engine/knowledge/agreement/calzaturiero-assocalzaturifici.json#work_rules.insured_absence.injury",
+      "calculation": "src/ccnl_engine: workplace_injury",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_injury_net_pay_text.py::test_calzaturiero"
+      ],
+      "remediation": "Recheck art. 55 at the next renewal"
     }
   ]
 }

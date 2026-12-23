@@ -206,6 +206,27 @@
       "remediation": "Recheck the linked collected node against this clause when source changes."
     },
     {
+      "id": "base_salary_probation",
+      "institute": "base_salary",
+      "variant": "probation",
+      "source": {
+        "document_id": "confetra-com-wp-content-uploads-nuovo-testo-unico-del-ccnl-logistica-trasporto-e",
+        "section": "Art. 5 c. 5-6"
+      },
+      "discriminant": "probation",
+      "rule": "src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra.json#work_rules.probation_exit",
+      "calculation": "src/ccnl_engine/compensation/probation_exit",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/termination/test_logistica_probation_exit_text.py::test_an_exit_in_the_probation[first-half]",
+        "tests/knowledge/ccnl_engine/termination/test_logistica_probation_exit_text.py::test_an_exit_in_the_probation[second-half]",
+        "tests/knowledge/ccnl_engine/termination/test_logistica_probation_exit_text.py::test_an_exit_in_the_probation[operaio]",
+        "tests/knowledge/ccnl_engine/termination/test_logistica_probation_exit_text.py::test_an_exit_in_the_probation[resignation]",
+        "tests/knowledge/ccnl_engine/termination/test_logistica_probation_exit_text.py::test_an_exit_in_the_probation[first-month]"
+      ],
+      "remediation": "Recheck art. 5 at the next renewal"
+    },
+    {
       "id": "base_salary_third_element_pre_1981",
       "institute": "base_salary",
       "variant": "third_element_pre_1981",
@@ -298,9 +319,9 @@
       "discriminant": "local_results",
       "rule": "ccnl/logistica-trasporto-confetra:bonus_pdr",
       "calculation": "bonus_pdr",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement bonus_pdr/local_results per Art. 38 (text 0 p. 56), including eligibility, formula and a collected variant-specific test."
+      "remediation": "Art. 38 c. 4 (p. 56): 'Gli importi di tali erogazioni sono variabili e non predeterminabili'. The national text only lets a company or territorial agreement create the premium and sets no amount. One agreed there is a BonusEvent the caller states; whether it enters the TFR is the row termination_tfr_included_elements"
     },
     {
       "id": "cash_handling_cassiere_and_others",
@@ -530,11 +551,13 @@
         "section": "Art. 45"
       },
       "discriminant": "special_transport",
-      "rule": "ccnl/logistica-trasporto-confetra:fixed_allowance",
-      "calculation": "fixed_allowance",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement fixed_allowance/special_transport per Art. 45 (text 0 p. 61), including eligibility, formula and a collected variant-specific test."
+      "rule": "src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra.json#levels[*].fixed_allowances[INDENNITA_TRASPORTI_SPECIALI]",
+      "calculation": "src/ccnl_engine: fixed_allowance",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_logistica_special_transport_text.py::test_a_special_transport_firm_owes_the_substitute_allowance[logistica-trasporto-confetra]"
+      ],
+      "remediation": "Look for art. 45 of the CCNL of 1 March 1991, cited by arts. 37 and 61: it could settle the TFR base. Recheck arts. 37, 45 and 61 at the next renewal. Read here: 14 payments a year, and in the TFR; the other readings and their amounts are in the provenance of the allowance"
     },
     {
       "id": "fourteenth_month_june_and_prorated",
@@ -1072,11 +1095,15 @@
         "section": "Art. 33"
       },
       "discriminant": "worker_family_rent",
-      "rule": "ccnl/logistica-trasporto-confetra:relocation_allowance",
-      "calculation": "relocation_allowance",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement relocation_allowance/worker_family_rent per Art. 33 (text 0 p. 52), including eligibility, formula and a collected variant-specific test."
+      "rule": "src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra.json#work_rules.travel_allowance.relocation_share",
+      "calculation": "src/ccnl_engine: travel_allowance",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/variable_pay/test_logistica_relocation_text.py::test_the_diaria_of_a_transfer[section-one-one]",
+        "tests/knowledge/ccnl_engine/variable_pay/test_logistica_relocation_text.py::test_the_diaria_of_a_transfer[section-one-three]",
+        "tests/knowledge/ccnl_engine/variable_pay/test_logistica_relocation_text.py::test_the_diaria_of_a_transfer[section-two-one]"
+      ],
+      "remediation": "The refund of the journey (c. 3) and of up to four months of rent (c. 5) is a cost the worker bore, not pay: no run posts it. Recheck art. 33 at the next renewal"
     },
     {
       "id": "seniority_five_biennia",
@@ -1127,6 +1154,26 @@
         "tests/knowledge/ccnl_engine/compensation/test_logistica_section_elements_text.py::test_the_staff_hired_before_june_2000_has_eight_increments[logistica-trasporto-confetra]"
       ],
       "remediation": "Recheck the norme transitorie of art. 17 (p. 41) at the next renewal"
+    },
+    {
+      "id": "severance_overtime_and_premiums_in_base",
+      "institute": "severance",
+      "variant": "overtime_and_premiums_in_base",
+      "source": {
+        "document_id": "confetra-com-wp-content-uploads-nuovo-testo-unico-del-ccnl-logistica-trasporto-e",
+        "section": "Art. 37 c. 2"
+      },
+      "discriminant": "OvertimeEvent.non_occasional; .regular of NightShiftEvent, HolidayWorkEvent and ShiftWorkEvent",
+      "rule": "ccnl/logistica-trasporto-confetra:work_rules.supplement_tfr",
+      "calculation": "severance",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_supplement_tfr_texts.py::test_nights_not_stated_as_regular_stay_out[logistica]",
+        "tests/knowledge/ccnl_engine/working_time/test_supplement_tfr_texts.py::test_the_clause_sets_the_base[logistica-holiday]",
+        "tests/knowledge/ccnl_engine/working_time/test_supplement_tfr_texts.py::test_the_clause_sets_the_base[logistica-nights]",
+        "tests/knowledge/ccnl_engine/working_time/test_supplement_tfr_texts.py::test_the_clause_sets_the_base[logistica-overtime]"
+      ],
+      "remediation": "Recheck that the closed list ('tassativamente') names neither overtime nor premiums."
     },
     {
       "id": "sickness_cooperative_events",
@@ -1398,7 +1445,7 @@
       "calculation": "termination_tfr",
       "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Art. 37, norme transitorie (pp. 54-55): the indennità di anzianità matured 'fino al 31 maggio 1982'. L. 297/1982 art. 5 c. 1 computes it on that day and cumulates it with the TFR, revalued with it: it is part of the TFR fund at 31 December the caller states (Employment.tfr_fund), and no run computes it again (as Commercio)"
+      "remediation": "Art. 37, norme transitorie (pp. 54-55): the indennità di anzianità matured 'fino al 31 maggio 1982', from '27% della retribuzione mensile per ogni anno di anzianità, per lavoratori aventi anzianità fino a 5 anni' to a whole month a year. L. 297/1982 art. 5 c. 1 computes it on that day and cumulates it with the TFR, revalued with it. No run computes it: the TFR fund at 31 December the caller states (Employment.tfr_fund) must already hold it (as Commercio)"
     },
     {
       "id": "termination_tfr_warehouse_pre_1990",

@@ -58,13 +58,12 @@ if TYPE_CHECKING:
     from ccnl_engine.event.handlers import FringeThreshold
     from ccnl_engine.leave.handlers import LeaveTerms
     from ccnl_engine.pay_item.policies import PolicyContext, PolicyResolver
-    from ccnl_engine.regime.models import (
-        PreferentialTaxRegime,
-    )
+    from ccnl_engine.regime.models import PreferentialTaxRegime
     from ccnl_engine.termination.notice.services import NoticeTerms
     from ccnl_engine.variable_pay.models import TravelAllowanceRules
     from ccnl_engine.variable_pay.travel.terms import TravelTerms
     from ccnl_engine.working_time.availability.handlers import AvailabilityTerms
+    from ccnl_engine.working_time.presence.handlers import PresenceTerms
     from ccnl_engine.working_time.standby.handlers import StandbyTerms
 
 
@@ -117,7 +116,8 @@ def _check_event_date(
     if not date_ctx.contains(event.event_date):
         msg = (
             f"event {idx} ({type(event).__name__}) event_date {event.event_date} "
-            f"is outside period [{date_ctx.period_start}, {date_ctx.period_end}]"
+            f"is outside period [{date_ctx.period_start}, {date_ctx.period_end}]: "
+            "calculate the run of its month again with it"
         )
         raise InvalidInputError(msg)
     if isinstance(event, AbsenceEvent) and (
@@ -232,6 +232,7 @@ def _process_events(
     travel_allowance: TravelAllowanceRules | None = None,
     standby: StandbyTerms | None = None,
     availability: AvailabilityTerms | None = None,
+    presence: PresenceTerms | None = None,
     ccnl_travel: TravelTerms | None = None,
     leave: LeaveTerms | None = None,
     notice: NoticeTerms | None = None,
@@ -284,6 +285,7 @@ def _process_events(
         travel_allowance=travel_allowance,
         standby=standby,
         availability=availability,
+        presence=presence,
         ccnl_travel=ccnl_travel,
         leave=leave,
         notice=notice,

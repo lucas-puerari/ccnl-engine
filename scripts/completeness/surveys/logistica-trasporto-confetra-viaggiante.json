@@ -1510,6 +1510,17 @@
       "requirement_ids": [
         "night_work_platform_rider"
       ]
+    },
+    {
+      "id": "severance",
+      "variant": "overtime_and_premiums_in_base",
+      "clause": "Art. 37 c. 2",
+      "text": 0,
+      "page": 54,
+      "quote": "La retribuzione annua da prendere in considerazione agli effetti del T.F.R.",
+      "requirement_ids": [
+        "severance_overtime_and_premiums_in_base"
+      ]
     }
   ],
   "exclusions": [

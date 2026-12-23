@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from datetime import date, timedelta
 from decimal import Decimal
-from typing import Self
+from typing import Literal, Self
 
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
@@ -108,6 +108,9 @@ class InjuryRules(BaseModel):
             indemnity up to, ``None`` for no top-up.
         integration_bands: The top-up by day, in place of one
             ``integration_rate`` (DMO art. 172: 90% to the 20th day, then 100%).
+        after_probation: Whose treatment starts after the probation:
+            ``everyone`` (Autoscuole art. 23 D: "Ai lavoratori non in prova"),
+            ``apprentices`` (Federmeccanica annex, art. 10) or ``None``.
         apprentice_bands: An apprentice's ``integration_bands`` (art. 189: 80%, 90%).
         seniority_bands: The ``integration_bands`` by the seniority on the
             injury day, in place of one set (Chimica art. 40 C: 3, 4 or 5
@@ -130,6 +133,9 @@ class InjuryRules(BaseModel):
             contrattuali" after the 180th day).
         extra_month_bands: Those days by the seniority on the injury day,
             counted over the injuries of 365 days, in place of one limit.
+        extra_months_withheld: Whether the part of the INAIL indemnity for
+            the ratei of the extra months is withheld when they are paid, and
+            that for the ferie as they are taken (Autoscuole art. 23 D c. 5).
         provenance: Source of the clause.
     """
 
@@ -139,10 +145,12 @@ class InjuryRules(BaseModel):
     extra_months_until: int | None = Field(default=None, ge=1)
     extra_month_bands: tuple[InjuryExtraMonthBand, ...] = ()
     inail_indemnity: bool = True
+    extra_months_withheld: bool = False
     carenza_rate: Decimal | None = Field(default=None, gt=Decimal(0), le=Decimal(1))
     integration_rate: Decimal | None = Field(default=None, gt=Decimal(0), le=Decimal(1))
     integration_bands: tuple[InjuryIntegrationBand, ...] = ()
     apprentice_bands: tuple[InjuryIntegrationBand, ...] = ()
+    after_probation: Literal["everyone", "apprentices"] | None = None
     seniority_bands: tuple[InjurySeniorityBands, ...] = ()
     hourly_integration: HourlyInjuryIntegration | None = None
     net_basis: bool = False

@@ -246,6 +246,17 @@
       "description": "Ore di formazione fuori dal turno retribuite e non computate nell'orario di lavoro (apprendistato Turismo e Pubblici esercizi)"
     },
     {
+      "feature": "presence_work",
+      "layer": "work_rules",
+      "implementation": "native",
+      "applies_when": "event",
+      "handler": "event",
+      "evidence": "derived",
+      "variants": [],
+      "required_facts": [],
+      "description": "Prestazioni diverse dalla presenza richieste in una notte di presenza (lavoro domestico, art. 11 c. 2)"
+    },
+    {
       "feature": "polling_duty",
       "layer": "work_rules",
       "implementation": "native",

@@ -757,7 +757,7 @@
           "quote": "A decorrere dal 2008, ai lavoratori in forza al 1° gennaio di ogni anno nelle aziende prive di contrattazione di secondo livello riguardante il Premio di risultato o altri istituti retributivi comunque soggetti a contribuzione e che nel corso dell'anno precedente (1° gennaio – 31 dicembre) abbiano percepito un trattamento retributivo composto esclusivamente da importi retributivi fissati dal CCNL (lavoratori privi di superminimi collettivi o individuali, premi annui o altri importi retributivi comunque soggetti a contribuzione), è corrisposta, a titolo perequativo, con la retribuzione del mese di giugno, una cifra annua pari a 260 euro, onnicomprensiva e non incidente sul Tfr ovvero una cifra inferiore fino a concorrenza in caso di presenza di retribuzioni aggiuntive a quelle fissate dal CCNL, in funzione della durata, anche non consecutiva, del rapporto di lavoro nel corso dell'anno precedente. La frazione di mese superiore a 15 giorni sarà considerata, a questi effetti, come mese intero. [...] A decorrere dal 1° gennaio 2014 l'Elemento Perequativo è elevato a 485 euro. Nel caso di risoluzione del rapporto di lavoro antecedentemente al momento di corresponsione dell'elemento perequativo, fermo restando i criteri di maturazione dello stesso, il suddetto importo verrà corrisposto all'atto della liquidazione delle competenze. L'elemento perequativo come sopra definito sarà ad ogni effetto di competenza dell'anno di erogazione"
         },
         "transformation": "485 EUR a year with the June pay (paid_in_month 6) to the worker in service on 1 January, for the months of the year before with more than 15 days of service (month_min_days 16) over twelve, in a firm without second-level bargaining (EmployerProfile.second_level_premium false); a termination run before June pays it with the settlement. Paid as an ordinary bonus: INPS base, taxed with the run as income of its year, out of the TFR base and of the extra months ('onnicomprensiva e non incidente sul Tfr').",
-        "note": "Printed pp. 177-178 (PDF pp. 181-182). The ipotesi of 22 November 2025 (sha256 37152685c306...) does not amend Art. 13: no clause on the element was found in its OCR text. The texts are silent on part time and apprentices: the engine pays the whole amount to both, prorated only by the months of service, as the clause prorates it 'in funzione della durata' of the employment; the pay above the CCNL of the year before is read from the individual elements of the run.",
+        "note": "Printed pp. 177-178 (PDF pp. 181-182). The ipotesi of 22 November 2025 (sha256 37152685c306...) does not amend Art. 13: no clause on the element was found in its OCR text. The texts are silent on part time and apprentices: the engine pays the whole amount to both, prorated only by the months of service, as the clause prorates it 'in funzione della durata' of the employment; the pay above the CCNL of the year before is read from the individual elements of the run. Weeks of 44 and 48 hours of the discontinuous workers: 533.50 and 582, because Sez. IV Tit. II art. 6 c. III (definitive text of 22 November 2025, p. 75) says of them 'ai fini di tutti gli istituti contrattuali si applica il principio della proporzionalità diretta'; the other reading keeps 485, the flat 'cifra annua' of art. 13 (p. 138 there). Part time: 485 whole, 582 for a part time of 48 hours. The two differ because c. III speaks of those weeks alone, while the part-time clause (p. 49: 'un trattamento riproporzionato in ragione della ridotta entità della prestazione') is on the treatment in general and names no institute. On the other reading a part time of 20 hours of 40 has 242.50 and one of 24 has 291; the CCNL says 'non riproporzionabili' only of the welfare (p. 142). The reading more favourable to the worker is taken (general criterion).",
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-5",
@@ -3452,7 +3452,7 @@
     "effective_until": null,
     "source": "https://www.uilmnazionale.it/wp-content/uploads/2025/11/20251122-CCNL-Federmeccanica-Assistal-Fim-Fiom-Uilm_Ipotesi-di-accordo-siglata.pdf",
     "verification_status": "unverified",
-    "source_hash": "ea2f66913dc556fb1d1f97c3ab96a0ecde52cd501388da5440c193913754755a",
+    "source_hash": "182f87d008d10e54c93354253fa83f97a562673d25d9e79df06b3b62d50f09c1",
     "published_at": "2026-09-08",
     "source_type": "contracting_party"
   },
@@ -3971,7 +3971,7 @@
         },
         {
           "code": "OT_FESTIVO_RIPOSO",
-          "description": "Straordinario festivo di domenica con riposo compensativo",
+          "description": "Straordinario festivo con riposo compensativo",
           "kind": "percentage",
           "rate": {
             "periods": [
@@ -3984,7 +3984,8 @@
             ]
           },
           "applies_to_kinds": [
-            "sunday"
+            "sunday",
+            "holiday_compensatory_rest"
           ],
           "provenance": {
             "status": "verified",
@@ -4002,22 +4003,22 @@
               "quote": "f) straordinario festivo con riposo compensativo ... 35% 35%"
             },
             "transformation": "Same percentage in both columns.",
-            "note": "Same row and rates in the definitive text of the CCNL of 22 November 2025 (pp. 120-121, page images). Sundays are festive days for art. 9 (p. 123); a Sunday worked with the weekly rest on another day is the festive work 'con riposo compensativo'.",
+            "note": "Same row and rates in the definitive text of the CCNL of 22 November 2025 (pp. 120-121, page images). Sundays are festive days for art. 9 (p. 123); a Sunday worked with the weekly rest on another day is the festive work 'con riposo compensativo'. The row names no day: it is also the row of a holiday of the week whose overtime gives a compensatory rest.",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
-              "extraction_timestamp": "2026-12-23T06:44:12Z",
+              "extraction_timestamp": "2026-12-23T14:43:40Z",
               "verification_status": "verified",
               "effective_from": "2021-06-01",
               "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-23T06:44:12Z",
-              "review_id": "2026-12-23-ai-metalmeccanico-federmeccanica-sunday-rest"
+              "verified_at": "2026-12-23T14:43:40Z",
+              "review_id": "2026-12-23-ai-metalmeccanico-federmeccanica-holiday-overtime-rest"
             }
           }
         },
         {
           "code": "OT_NOTTURNO_FESTIVO_RIPOSO",
-          "description": "Straordinario notturno festivo di domenica con riposo compensativo",
+          "description": "Straordinario notturno festivo con riposo compensativo",
           "kind": "percentage",
           "rate": {
             "periods": [
@@ -4030,7 +4031,8 @@
             ]
           },
           "applies_to_kinds": [
-            "night_sunday"
+            "night_sunday",
+            "night_holiday_compensatory_rest"
           ],
           "shift_workers": false,
           "provenance": {
@@ -4049,22 +4051,22 @@
               "quote": "m) straordinario notturno festivo con riposo compensativo ... 55% 50%"
             },
             "transformation": "Column of the work not in shifts.",
-            "note": "Same row and rates in the definitive text of the CCNL of 22 November 2025 (pp. 120-121, page images). Sundays are festive days for art. 9 (p. 123); a Sunday worked with the weekly rest on another day is the festive work 'con riposo compensativo'.",
+            "note": "Same row and rates in the definitive text of the CCNL of 22 November 2025 (pp. 120-121, page images). Sundays are festive days for art. 9 (p. 123); a Sunday worked with the weekly rest on another day is the festive work 'con riposo compensativo'. The row names no day: it is also the row of a holiday of the week whose overtime gives a compensatory rest.",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
-              "extraction_timestamp": "2026-12-23T06:44:12Z",
+              "extraction_timestamp": "2026-12-23T14:43:40Z",
               "verification_status": "verified",
               "effective_from": "2021-06-01",
               "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-23T06:44:12Z",
-              "review_id": "2026-12-23-ai-metalmeccanico-federmeccanica-sunday-rest"
+              "verified_at": "2026-12-23T14:43:40Z",
+              "review_id": "2026-12-23-ai-metalmeccanico-federmeccanica-holiday-overtime-rest"
             }
           }
         },
         {
           "code": "OT_NOTTURNO_FESTIVO_RIPOSO_TURNI",
-          "description": "Straordinario notturno festivo di domenica con riposo compensativo dei turnisti",
+          "description": "Straordinario notturno festivo con riposo compensativo dei turnisti",
           "kind": "percentage",
           "rate": {
             "periods": [
@@ -4077,7 +4079,8 @@
             ]
           },
           "applies_to_kinds": [
-            "night_sunday"
+            "night_sunday",
+            "night_holiday_compensatory_rest"
           ],
           "shift_workers": true,
           "provenance": {
@@ -4096,16 +4099,16 @@
               "quote": "m) straordinario notturno festivo con riposo compensativo ... 55% 50%"
             },
             "transformation": "Column of the shift work.",
-            "note": "Same row and rates in the definitive text of the CCNL of 22 November 2025 (pp. 120-121, page images). Sundays are festive days for art. 9 (p. 123); a Sunday worked with the weekly rest on another day is the festive work 'con riposo compensativo'.",
+            "note": "Same row and rates in the definitive text of the CCNL of 22 November 2025 (pp. 120-121, page images). Sundays are festive days for art. 9 (p. 123); a Sunday worked with the weekly rest on another day is the festive work 'con riposo compensativo'. The row names no day: it is also the row of a holiday of the week whose overtime gives a compensatory rest.",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
-              "extraction_timestamp": "2026-12-23T06:44:12Z",
+              "extraction_timestamp": "2026-12-23T14:43:40Z",
               "verification_status": "verified",
               "effective_from": "2021-06-01",
               "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-23T06:44:12Z",
-              "review_id": "2026-12-23-ai-metalmeccanico-federmeccanica-sunday-rest"
+              "verified_at": "2026-12-23T14:43:40Z",
+              "review_id": "2026-12-23-ai-metalmeccanico-federmeccanica-holiday-overtime-rest"
             }
           }
         },
@@ -5034,11 +5037,13 @@
         },
         {
           "service_months_min": 120,
-          "annual_days": "21"
+          "annual_days": "21",
+          "valid_until": "2027-01-01"
         },
         {
           "service_months_min": 216,
-          "annual_days": "25"
+          "annual_days": "25",
+          "valid_until": "2027-01-01"
         }
       ],
       "provenance": {
@@ -5063,7 +5068,7 @@
           "verification_status": "unverified",
           "effective_from": "2021-06-01"
         },
-        "note": "Weeks of five working days (20/21/25); a six-day week gives 24/25/30, not modelled. The norme transitorie (p. 167) for workers of the former Disciplina speciale, Parte prima, in force at 31 December 2007 (seniority for the extra days counted from 1 January 2008; one extra day with ten years of service and age 55) are not modelled."
+        "note": "Weeks of five working days (20/21/25); a six-day week gives 24/25/30, not modelled. The norme transitorie (p. 167) for workers of the former Disciplina speciale, Parte prima, in force at 31 December 2007 (seniority for the extra days counted from 1 January 2008; one extra day with ten years of service and age 55) are not modelled. The extra days end on 31 December 2026: CCNL of 22 November 2025 (sha256 4feefd5872ef...), art. 10, p. 124: 'Le ferie aggiuntive di cui al comma precedente che maturerebbero a partire dal 1° gennaio 2027 confluiscono nell'istituto dei Par a fruizione individuale'; what accrued before stays ferie."
       },
       "ferie_accrual": {
         "month_credit": "more_than_half",
@@ -5150,27 +5155,26 @@
                 "status": "verified",
                 "location": {
                   "source_document": {
-                    "document_id": "uilm-federmeccanica-ipotesi-2025-11-22",
-                    "title": "Ipotesi di accordo di rinnovo del CCNL Federmeccanica-Assistal, 22 novembre 2025 (scansione firmata, UILM)",
+                    "document_id": "fim-ccnl-federmeccanica-2025-11-22",
+                    "title": "CCNL 22 novembre 2025 per l’industria metalmeccanica privata e della installazione di impianti, stesura definitiva firmata il 29 luglio 2026 (FIM-CISL)",
                     "kind": "associazione",
-                    "url": "https://www.uilmnazionale.it/wp-content/uploads/2025/11/20251122-CCNL-Federmeccanica-Assistal-Fim-Fiom-Uilm_Ipotesi-di-accordo-siglata.pdf",
-                    "published_on": "2025-11-22",
-                    "sha256": "37152685c30627ee755fa5593faee689db76fa42a70b87f30661e9561f40f4ec"
+                    "url": "https://www.fim-cisl.it/wp-content/uploads/2026/09/CCNL-FedermeccanicaAssistal-2025_28.pdf",
+                    "sha256": "4feefd5872effa1335bcc60799a3a99279c7194a079c1482472fb4a5dd47bf6d"
                   },
-                  "page": "33",
-                  "section": "Sez. Quarta, Titolo III, Art. 5 - Riduzione dell'orario (scanned page read on the image)",
-                  "quote": "sistemi di turnazione di 15 o più turni settimanali comprendendo il turno notturno [...] a decorrere dal 1° gennaio 2002, un permesso annuo retribuito di 8 ore, computato in ragione di anno di servizio o frazione di esso, assorbibile fino a concorrenza dalle eventuali riduzioni definite negli accordi aziendali"
+                  "page": "114",
+                  "section": "Sez. IV Tit. III art. 5",
+                  "quote": "sistemi di turnazione di 15 o più turni settimanali comprendendo il turno notturno e/o quelli di sabato e domenica, è inoltre riconosciuto, a decorrere dal 1° gennaio 2002, un permesso annuo retribuito di 8 ore, computato in ragione di anno di servizio o frazione di esso, assorbibile fino a concorrenza dalle eventuali riduzioni definite negli accordi aziendali"
                 },
-                "transformation": "8 hours a year more for the worker on a rotation of 15 or more weekly shifts including the night shift (Employment.qualifying_shifts); the renewal of 22 November 2025 strikes out 'e/o quelli di sabato e domenica', so a weekend rotation without night shifts does not qualify from then. Not for the settore siderurgico, whose turnisti have the 8 hours paid with the 13th (not modelled). The absorption by company reductions is not modelled.",
+                "transformation": "8 hours a year more for the worker on a rotation of 15 or more weekly shifts including the night shift or those of Saturday and Sunday (Employment.qualifying_shifts). The scan of the ipotesi had been read as striking out 'e/o quelli di sabato e domenica'; the definitive text keeps the words. Not for the settore siderurgico, whose turnisti have the 8 hours paid with the 13th. The absorption by company reductions is not modelled.",
                 "extraction": {
                   "method": "ai",
-                  "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-14T02:00:00Z",
-                  "effective_from": "2002-01-01",
-                  "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-11-14T02:00:00Z",
+                  "model": "claude-opus-5-6",
+                  "extraction_timestamp": "2026-12-23T06:58:48Z",
+                  "verified_by": "claude-opus-5-6",
+                  "verified_at": "2026-12-23T06:58:48Z",
                   "verification_status": "verified",
-                  "review_id": "2026-11-13-gpt-metalmeccanico-federmeccanica-par-siderurgico"
+                  "review_id": "2026-12-23-ai-metalmeccanico-federmeccanica-seniority-permits",
+                  "effective_from": "2002-01-01"
                 }
               }
             },
@@ -5282,6 +5286,70 @@
                   "quote": "Per gli stessi lavoratori turnisti addetti al settore siderurgico, tale permesso di 8 ore è monetizzato e riconosciuto a decorrere dal 1° gennaio 2000; la monetizzazione è corrisposta insieme alla tredicesima mensilità al valore retributivo sul quale la stessa è computata."
                 },
                 "transformation": "The 8 hours of the turnisti on 15 or more weekly shifts with nights (Employment.qualifying_shifts) of the settore siderurgico (subsector steel) are paid, not taken: the run paying the thirteenth pays 8 hours over the hourly divisor of that thirteenth, which carries its fraction of the year ('computato in ragione di anno di servizio o frazione di esso', previous page). The renewal of 22 November 2025 leaves the clause unchanged (p. 33)."
+              }
+            }
+          ],
+          "seniority_hours": [
+            {
+              "service_months_min": 120,
+              "hours": "8",
+              "valid_from": "2027-01-01",
+              "provenance": {
+                "status": "derived",
+                "location": {
+                  "source_document": {
+                    "document_id": "fim-ccnl-federmeccanica-2025-11-22",
+                    "title": "CCNL 22 novembre 2025 per l’industria metalmeccanica privata e della installazione di impianti, stesura definitiva firmata il 29 luglio 2026 (FIM-CISL)",
+                    "kind": "associazione",
+                    "url": "https://www.fim-cisl.it/wp-content/uploads/2026/09/CCNL-FedermeccanicaAssistal-2025_28.pdf",
+                    "sha256": "4feefd5872effa1335bcc60799a3a99279c7194a079c1482472fb4a5dd47bf6d"
+                  },
+                  "page": "114",
+                  "section": "Sez. IV Tit. III art. 5",
+                  "quote": "a decorrere dal 1° gennaio 2027 sono riconosciuti, in ragione di anno di servizio o frazione di esso, per tutti i lavoratori che maturano un’anzianità di servizio oltre i 10 anni e fino ai 18 anni compiuti, un permesso annuo retribuito di 8 ore e per tutti i lavoratori che maturano un’anzianità di servizio oltre i 18 anni, cinque permessi annui retribuiti di 8 ore, pari a 40 ore complessive, comprensivi del giorno di permesso già riconosciuto in ragione di un’anzianità di servizio oltre i 10 anni"
+                },
+                "transformation": "8 hours a year from 10 years of service. On top of the 104 hours (124 in the settore siderurgico: 'tutti i lavoratori'), a twelfth a month from the month the service is reached ('in ragione di anno di servizio o frazione di esso'), in place of the extra ferie of art. 10.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-6",
+                  "extraction_timestamp": "2026-12-23T06:58:48Z",
+                  "verified_by": "claude-opus-5-6",
+                  "verified_at": "2026-12-23T06:58:48Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-23-ai-metalmeccanico-federmeccanica-seniority-permits",
+                  "effective_from": "2027-01-01"
+                }
+              }
+            },
+            {
+              "service_months_min": 216,
+              "hours": "40",
+              "valid_from": "2027-01-01",
+              "provenance": {
+                "status": "derived",
+                "location": {
+                  "source_document": {
+                    "document_id": "fim-ccnl-federmeccanica-2025-11-22",
+                    "title": "CCNL 22 novembre 2025 per l’industria metalmeccanica privata e della installazione di impianti, stesura definitiva firmata il 29 luglio 2026 (FIM-CISL)",
+                    "kind": "associazione",
+                    "url": "https://www.fim-cisl.it/wp-content/uploads/2026/09/CCNL-FedermeccanicaAssistal-2025_28.pdf",
+                    "sha256": "4feefd5872effa1335bcc60799a3a99279c7194a079c1482472fb4a5dd47bf6d"
+                  },
+                  "page": "114",
+                  "section": "Sez. IV Tit. III art. 5",
+                  "quote": "a decorrere dal 1° gennaio 2027 sono riconosciuti, in ragione di anno di servizio o frazione di esso, per tutti i lavoratori che maturano un’anzianità di servizio oltre i 10 anni e fino ai 18 anni compiuti, un permesso annuo retribuito di 8 ore e per tutti i lavoratori che maturano un’anzianità di servizio oltre i 18 anni, cinque permessi annui retribuiti di 8 ore, pari a 40 ore complessive, comprensivi del giorno di permesso già riconosciuto in ragione di un’anzianità di servizio oltre i 10 anni"
+                },
+                "transformation": "40 hours a year from 18 years of service, the 8 of the 10 years included. On top of the 104 hours (124 in the settore siderurgico: 'tutti i lavoratori'), a twelfth a month from the month the service is reached ('in ragione di anno di servizio o frazione di esso'), in place of the extra ferie of art. 10.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-6",
+                  "extraction_timestamp": "2026-12-23T06:58:48Z",
+                  "verified_by": "claude-opus-5-6",
+                  "verified_at": "2026-12-23T06:58:48Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-23-ai-metalmeccanico-federmeccanica-seniority-permits",
+                  "effective_from": "2027-01-01"
+                }
               }
             }
           ]
@@ -5399,6 +5467,36 @@
           ],
           "long_illness_days": 91,
           "single_return_days": 61
+        },
+        "fixed_term_proportion": {
+          "months_until": 24,
+          "whole_months": 24,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "fim-ccnl-federmeccanica-2025-11-22",
+                "title": "CCNL 22 novembre 2025 per l’industria metalmeccanica privata e della installazione di impianti, stesura definitiva firmata il 29 luglio 2026 (FIM-CISL)",
+                "kind": "associazione",
+                "url": "https://www.fim-cisl.it/wp-content/uploads/2026/09/CCNL-FedermeccanicaAssistal-2025_28.pdf",
+                "sha256": "4feefd5872effa1335bcc60799a3a99279c7194a079c1482472fb4a5dd47bf6d"
+              },
+              "page": "47",
+              "section": "Sez. Quarta, Titolo I, Art. 4 A)",
+              "quote": "Per i contratti con durata fino a 24 mesi, nell’ambito della durata dei contratti medesimi, i periodi di conservazione del posto e di trattamento economico previsti dall’articolo 2, Sezione Quarta - Titolo VI per i lavoratori con anzianità di servizio fino a 3 anni compiuti si applicano secondo il principio di proporzionalità diretta."
+            },
+            "transformation": "The 183 days of comporto, the 274 of the comporto prolungato and the 122 of whole pay of the seniority up to three years, times the planned months of the contract, its extensions included ('nell’ambito della durata dei contratti medesimi'), over 24, the longest contract in proportion; the days past those of whole pay are paid 80% to the end of the comporto. A fraction is a whole day, in favour of the worker (the text does not say). The clause does not say what the proportion is measured on, and no note or example of the parties does. Over 24 a contract of 24 months has the whole periods, like the one of 25 outside the clause: the reading more favourable to the worker. The other reading, over the 36 months of the seniority 'fino a 3 anni compiuti', would give a contract of six months 21 days of whole pay in place of 31, and one of 24 months 82 in place of 122. The CCNL of 5 February 2021 had the clause for contracts 'fino a 36 mesi', where both are the same number. The 61 days of a hospital stay are not of a seniority and stay whole.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-23T11:07:16Z",
+              "verification_status": "verified",
+              "effective_from": "2025-11-22",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T11:07:16Z",
+              "review_id": "2026-12-23-ai-metalmeccanico-federmeccanica-fixed-term-sickness"
+            }
+          }
         }
       },
       "provenance": {
@@ -5426,7 +5524,7 @@
           "model": "claude-opus-5-6"
         },
         "transformation": "Bands from 0, 36 and 72 completed months of recognised seniority (the exact third and sixth anniversary days fall in the higher band), read on the first day of the episode. Treatment chain: the sick days of consecutive episodes, restarted when at least 61 calendar days separate the return to work (the day after the last sick day) from the next episode. Comporto: sick days within the three years that end on the day assessed (FIOM leaflet: sickness on 10 March 2022 counts from 11 March 2019). Short absence: an episode of at most 5 calendar days, counted in the calendar year of its first day; an absence the CCNL exempts is neither reduced nor counted. 66% and 50% stored as 0.66 and 0.50. Net basis: the integration reaches the 'trattamento economico complessivo netto', so the INPS indemnity, which bears no worker contribution, is set against it grossed up by the worker's INPS rate; the 80%, 66% and 50% shares and the days of a hospital stay are measured the same way. An impiegato has no INPS indemnity: nothing changes. Probation: the treatment is of the 'lavoratore non in prova'; within it only the INPS indemnity is paid. Source: the definitive text of the contract of 22 November 2025, a signed scan; the CCNL of 5 February 2021 has the same words (PDF pp. 200-203), so the rule also holds before the renewal.",
-        "note": "The ipotesi di accordo of 22 November 2025 (FIOM scan, Sez. Quarta Titolo VI Art. 2, sha256 b0be0185c1186a4dd9b56483172fdfd3e160ad92a8c0d3a068b097dc816cdee8) keeps the paragraphs quoted ('omissis') and adds, from 1 January 2026, 30/45/60 more days of comporto for a certified disability; Sez. Quarta Titolo I Art. 4 lowers from 36 to 24 months the fixed-term contracts whose periods are scaled. Not modelled, each with a blocker: the disability days (days past the comporto reached are left out), fixed-term scaling. PDF printed pages 196-199 are file pages 200-203. Hospital stays (cumulation.hospital_stay): 'I periodi di ricovero ospedaliero di durata superiore a 10 giorni continuativi sono retribuiti con l'intera retribuzione globale in aggiunta al trattamento economico di cui sopra fino ad un massimo di 61 giorni di calendario' (Sez. Quarta Titolo VI art. 2, p. 198): the reduced days of such a stay are paid in full, at most 61 days, counted from the first day of the stay, days in full pay included (the text does not say whether the 61 days count only the reduced days; this reading pays fewer days in full)."
+        "note": "The ipotesi di accordo of 22 November 2025 (FIOM scan, Sez. Quarta Titolo VI Art. 2, sha256 b0be0185c1186a4dd9b56483172fdfd3e160ad92a8c0d3a068b097dc816cdee8) keeps the paragraphs quoted ('omissis') and adds, from 1 January 2026, 30/45/60 more days of comporto for a certified disability; Sez. Quarta Titolo I Art. 4 lowers from 36 to 24 months the fixed-term contracts whose periods are scaled (cumulation.fixed_term_proportion). Not modelled, with a blocker: the disability days (days past the comporto reached are left out). PDF printed pages 196-199 are file pages 200-203. Hospital stays (cumulation.hospital_stay): 'I periodi di ricovero ospedaliero di durata superiore a 10 giorni continuativi sono retribuiti con l'intera retribuzione globale in aggiunta al trattamento economico di cui sopra fino ad un massimo di 61 giorni di calendario' (Sez. Quarta Titolo VI art. 2, p. 198): the reduced days of such a stay are paid in full, at most 61 days, counted from the first day of the stay, days in full pay included (the text does not say whether the 61 days count only the reduced days; this reading pays fewer days in full)."
       },
       "holiday": {
         "rate": "1",
@@ -6968,33 +7066,34 @@
     "insured_absence": {
       "maternity": {
         "integration_rate": "1",
-        "integration_days": 150,
+        "integration_whole_leave": true,
         "net_basis": false,
         "provenance": {
           "status": "verified",
           "location": {
             "source_document": {
-              "document_id": "ccnl-federmeccanica-2021-fiom",
-              "title": "CCNL Federmeccanica-Assistal 5 febbraio 2021, edizione verificata conforme al testo originale dalle organizzazioni firmatarie (FIOM-CGIL)",
+              "document_id": "fim-ccnl-federmeccanica-2025-11-22",
+              "title": "CCNL 22 novembre 2025 per l’industria metalmeccanica privata e della installazione di impianti, stesura definitiva firmata il 29 luglio 2026 (FIM-CISL)",
               "kind": "associazione",
-              "url": "https://www.fiom-cgil.it/images/CCNL/INDUSTRIA/2021_02_05-CCNL-federmeccanica.pdf",
-              "sha256": "ff182dd8aeb42b15b236c48775030a12720b9affabba460d38e426ec7be5c151"
+              "url": "https://www.fim-cisl.it/wp-content/uploads/2026/09/CCNL-FedermeccanicaAssistal-2025_28.pdf",
+              "sha256": "4feefd5872effa1335bcc60799a3a99279c7194a079c1482472fb4a5dd47bf6d"
             },
-            "page": "204",
+            "page": "162",
             "section": "Sez. Quarta, Titolo VI, Art. 4 – Trattamento in caso di gravidanza e puerperio",
-            "quote": "In caso di gravidanza e puerperio si applicano le norme di legge. In tal caso, alla lavoratrice assente nei 5 mesi di congedo di maternità sarà corrisposta, ad integrazione di quanto previsto dalla legge, l’intera retribuzione globale."
+            "quote": "In caso di gravidanza e puerperio si applicano le norme di legge. In tal caso, alla lavoratrice assente nei 5 mesi di congedo di maternità sarà corrisposta, ad integrazione di quanto previsto dalla legge, l’intera retribuzione globale. In caso di estensione, a norma di legge, oltre detti termini, del periodo di assenza obbligatoria, si applicherà il trattamento più favorevole tra quello previsto dal presente Contratto e quello stabilito dalla legge ovvero in sede aziendale."
           },
-          "transformation": "Employer integrates statutory maternity benefits to full global remuneration for the five months of maternity leave; the clause does not specify gross/net or a count of calendar days. integration_days 150: the compulsory leave of art. 16 D.Lgs. 151/2001 (five months) the clause refers to; net_basis false: the clause measures the retribuzione without saying netta",
+          "transformation": "integration_whole_leave: the top-up lasts as long as the leave. A leave extended by law has \"il trattamento più favorevole\" of the contract and the law, and the whole pay is above the 80% of the law: general criterion. The reading not taken: the whole pay for five months, then the indemnity of the law. The leave of the law is two months before the expected date of birth and three after the birth, with the days in between when the birth is late and the days not taken before an early one (D.Lgs. 151/2001 art. 16 c. 1); art. 22 c. 1 counts in it the extension after the birth of arts. 7 c. 6 and 12 c. 2. net_basis false: the clause measures the retribuzione without saying netta.",
           "extraction": {
             "method": "ai",
-            "model": "gpt-6-sol",
-            "extraction_timestamp": "2026-11-08T03:00:00Z",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-23T13:43:42Z",
             "effective_from": null,
-            "verified_by": "claude-opus-5-5",
-            "verified_at": "2026-11-08T03:00:00Z",
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-23T13:43:42Z",
             "verification_status": "verified",
-            "review_id": "2026-11-08-gpt-metalmeccanico-federmeccanica-insured-absence"
-          }
+            "review_id": "2026-12-23-ai-metalmeccanico-federmeccanica-maternity-length"
+          },
+          "note": "The text of 5 February 2021 (PDF p. 204) has the same words. The event does not say why a leave is longer: days of early interdiction (D.Lgs. 151/2001 art. 17) that the event includes are topped up too, which is a reading and not in the words of the clause."
         },
         "holiday": {
           "rate": "1",
@@ -7034,6 +7133,7 @@
       "injury": {
         "carenza_rate": "1",
         "advanced": true,
+        "after_probation": "apprentices",
         "provenance": {
           "status": "verified",
           "location": {
@@ -7048,16 +7148,16 @@
             "section": "Sez. Quarta, Titolo VI, Art. 1 – Infortuni sul lavoro e malattie professionali",
             "quote": "Il lavoratore infortunato ha diritto all’intera retribuzione per la prima giornata nella quale abbandona il lavoro. Inoltre le aziende corrisponderanno al lavoratore assente per infortunio o malattia professionale una integrazione di quanto egli percepisce, in forza di disposizioni legislative e/o di altre norme, fino al raggiungimento del normale trattamento economico complessivo netto che il lavoratore avrebbe percepito se avesse lavorato, secondo quanto previsto dal solo 3° comma del paragrafo “Trattamento economico” di cui al successivo articolo 2, nei limiti di durata corrispondente a quella di cui al 1° comma del paragrafo “Conservazione del posto di lavoro”, operando a tal fine i relativi conguagli al termine del periodo di trattamento contrattuale."
           },
-          "transformation": "Injury day paid in full, and the waiting days too (integration up to the whole pay from the first day after it). The employer tops the INAIL indemnity up to the net pay: art. 1 sends to the third comma of 'Trattamento economico' of art. 2, whole pay for 122, 153 or 214 calendar days (seniority up to three years, from three to six, over six) and 80% after them, within the first comma of 'Conservazione del posto di lavoro': 183, 274 or 365 days. Past those the worker takes the INAIL indemnity alone ('percepirà il normale trattamento assicurativo'): the bands end at 0. The prolonged comporto (second comma) is not named and does not extend them. Days are counted from the day after the injury, each injury apart, whose first day is paid by its own clause. Bands from 36 and 72 completed months, as for the sickness. Net basis: the INAIL indemnity bears no worker contribution and is grossed up. Nota a verbale: no cumulation, the more favourable overall treatment; where INAIL alone is above the share of the band no top-up is due and the indemnity stays. Probation, open: the clause gives the integration 'al lavoratore assente per infortunio', and the comma it sends to speaks of the 'lavoratore non in prova'. The run pays it in the probation too, the reading more favourable to the worker (general criterion of 2026-12-06); on the other one INAIL and the waiting days alone are due. For an apprentice the text is not open: art. 10 of the apprenticeship annex (p. 227) gives arts. 1 and 2 to the 'apprendista non in prova'; the engine has no such condition on the injury and pays it all the same. The advance of the INAIL indemnity is for the injuries in the firm (p. 199). The renewal of 22 November 2025 (PDF p. 40) keeps these paragraphs ('omissis') and adds, from 1 January 2026, 30, 45 or 60 days of comporto at 80% for the certified disability of a sick worker (art. 2). Source: the definitive text of the contract of 22 November 2025, a signed scan; the CCNL of 5 February 2021 has the same words (PDF pp. 198-200, 202), so the rule also holds before the renewal.",
+          "transformation": "Injury day paid in full, and the waiting days too (integration up to the whole pay from the first day after it). The employer tops the INAIL indemnity up to the net pay: art. 1 sends to the third comma of 'Trattamento economico' of art. 2, whole pay for 122, 153 or 214 calendar days (seniority up to three years, from three to six, over six) and 80% after them, within the first comma of 'Conservazione del posto di lavoro': 183, 274 or 365 days. Past those the worker takes the INAIL indemnity alone ('percepirà il normale trattamento assicurativo'): the bands end at 0. The prolonged comporto (second comma) is not named and does not extend them. Days are counted from the day after the injury, each injury apart, whose first day is paid by its own clause. Bands from 36 and 72 completed months, as for the sickness. Net basis: the INAIL indemnity bears no worker contribution and is grossed up. Nota a verbale: no cumulation, the more favourable overall treatment; where INAIL alone is above the share of the band no top-up is due and the indemnity stays. Probation, open: the clause gives the integration 'al lavoratore assente per infortunio', and the comma it sends to speaks of the 'lavoratore non in prova'. The run pays it in the probation too, the reading more favourable to the worker (general criterion of 2026-12-06); on the other one INAIL and the waiting days alone are due. For an apprentice the text is not open: art. 10 of the annex on the professional apprenticeship (p. 227) gives arts. 1 and 2 to the 'apprendista non in prova': 'Per quanto riguarda il periodo di conservazione del posto e il trattamento economico per infortunio e malattia dell’apprendista non in prova, si applica quanto previsto dagli artt. 1 e 2, Sezione quarta, Titolo VI'. Injured in the probation he has the pay of the law: the day of the injury whole, 60% of the waiting days (DPR 1124/1965 art. 73) and the INAIL indemnity, which INAIL pays to him: the advance by the employer is a clause of art. 1 (pp. 156-157), kept from him with the rest. The injury prolongs the probation (art. 7 of the annex, p. 226), so it stays in it to its end. The advance of the INAIL indemnity is for the injuries in the firm (pp. 156-157). The renewal of 22 November 2025 (PDF p. 40) keeps these paragraphs ('omissis') and adds, from 1 January 2026, 30, 45 or 60 days of comporto at 80% for the certified disability of a sick worker (art. 2). Source: the definitive text of the contract of 22 November 2025, a signed scan; the CCNL of 5 February 2021 has the same words (PDF pp. 198-200, 202), so the rule also holds before the renewal.",
           "extraction": {
             "method": "ai",
             "model": "claude-opus-5-6",
-            "extraction_timestamp": "2026-12-23T05:41:32Z",
+            "extraction_timestamp": "2026-12-23T13:06:06Z",
             "effective_from": null,
             "verified_by": "claude-opus-5-6",
-            "verified_at": "2026-12-23T05:41:32Z",
+            "verified_at": "2026-12-23T13:06:06Z",
             "verification_status": "verified",
-            "review_id": "2026-12-23-ai-metalmeccanico-federmeccanica-injury-sickness-notice"
+            "review_id": "2026-12-23-ai-metalmeccanico-federmeccanica-apprentice-injury-probation"
           }
         },
         "holiday": {
@@ -7555,7 +7655,95 @@
     },
     "subsector_rules": {
       "general": {}
-    }
+    },
+    "supplement_tfr": {
+      "overtime": "excluded",
+      "premiums": "if_regular",
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "fim-ccnl-federmeccanica-2025-11-22",
+            "title": "CCNL 22 novembre 2025 per l’industria metalmeccanica privata e della installazione di impianti, stesura definitiva firmata il 29 luglio 2026 (FIM-CISL)",
+            "kind": "associazione",
+            "url": "https://www.fim-cisl.it/wp-content/uploads/2026/09/CCNL-FedermeccanicaAssistal-2025_28.pdf",
+            "published_on": "2026-07-29",
+            "sha256": "4feefd5872effa1335bcc60799a3a99279c7194a079c1482472fb4a5dd47bf6d",
+            "pages": [
+              "123",
+              "124",
+              "156",
+              "157",
+              "158",
+              "160",
+              "161",
+              "192",
+              "227",
+              "236"
+            ],
+            "jurisdiction": "it"
+          },
+          "page": "193",
+          "section": "Sez. IV Tit. VIII art. 5 - Trattamento di fine rapporto, dichiarazione a verbale",
+          "quote": "Le parti, in attuazione di quanto previsto dal secondo comma dell’articolo 2120 Codice civile, convengono che la retribuzione, comprensiva delle relative maggiorazioni, afferente alle prestazioni di lavoro effettuate oltre il normale orario di lavoro è esclusa dalla base di calcolo del trattamento di fine rapporto."
+        },
+        "transformation": "The declaration keeps out the work beyond the normal hours with its premiums. It says nothing of the premiums on normal hours (night, shift, Sunday and holiday work, part-time supplementary and elastic hours, multi-week hours), so art. 2120 c. 2 c.c. puts them in when they are not occasional. On a holiday the same line divides the two rows of art. 7: 'festivo' (letter c) is work within the daily hours, reported as HolidayWorkEvent; 'straordinario festivo' (letter e) is work 'eseguito dopo l'orario giornaliero' (p. 119), reported as OvertimeEvent, and stays out.",
+        "note": "Read on the page image. Of the shift premiums the text in force says (p. 121): 'A decorrere dal 1° giugno 2013 le maggiorazioni di cui ai punti b), h) ed i) per il lavoro a turni sono state definite in misura onnicomprensiva'; of the supplementary and elastic hours of a part time 'onnicomprensiva' too (pp. 50-51). Reading taken, a general criterion: the word does not keep them out of the TFR, so they are in when regular. Where the parties want a sum out they add it: 'onnicomprensiva e non incidente sul Tfr' (art. 13, p. 138), 'onnicomprensivi ed espressamente esclusi dalla base di calcolo del trattamento di fine rapporto' (art. 17, p. 142). The CCNL of 5 December 2012, which wrote the word on the shifts (sha256 2ac1b9f4ccfd2c55caf8a819d2be1ac0e050cfe2ea13410a560b18715a19b799), does the same at pp. 165 and 223, where a premium 'onnicomprensivo di ogni incidenza sugli istituti retributivi indiretti' is put out of the TFR by a sentence of its own. Cass. order 30331 of 17 November 2025, read in full in a republication: leaving a pay out needs 'una volontà della norma collettiva che neghi espressamente l’inclusione'. Other rulings on art. 2120 c. 2 c.c. were found only as massime, their text not read. Other reading, not taken: the word means that every effect on the other institutes, the TFR included, is already in the rate. Its best argument is p. 141 of 2012: from 1 June 2013 the three rates rose, 15 to 20%, 55 to 60% and 30 to 35%, together with the word. The difference for a C3 with one scatto is 19.19 of TFR for a month of regular night shifts and 10.56 for ten regular supplementary hours. Looked for and not found: a joint interpretation of the parties and a ruling on this clause.",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-23T07:09:02Z",
+          "effective_from": "2025-11-22",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-23T07:09:02Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-23-ai-metalmeccanico-federmeccanica-supplement-tfr"
+        }
+      }
+    },
+    "fine_caps": [
+      {
+        "levels": [
+          "D1",
+          "D2",
+          "C1",
+          "C2",
+          "C3",
+          "B1",
+          "B2",
+          "B3",
+          "A1"
+        ],
+        "hours": "3",
+        "of_minimum": true,
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "fim-ccnl-federmeccanica-2025-11-22",
+              "title": "CCNL 22 novembre 2025 per l’industria metalmeccanica privata e della installazione di impianti, stesura definitiva firmata il 29 luglio 2026 (FIM-CISL)",
+              "kind": "associazione",
+              "url": "https://www.fim-cisl.it/wp-content/uploads/2026/09/CCNL-FedermeccanicaAssistal-2025_28.pdf",
+              "sha256": "4feefd5872effa1335bcc60799a3a99279c7194a079c1482472fb4a5dd47bf6d"
+            },
+            "page": "188",
+            "section": "Sez. Quarta, Titolo VII, Art. 8 c)",
+            "quote": "c) multa non superiore a tre ore di retribuzione oraria calcolata sul minimo tabellare;"
+          },
+          "transformation": "Three hours of the minimo tabellare of the level over 173 (Titolo IV art. 3), without the scatti, the merit increases and the other elements; below the four hours of base pay of art. 7 c. 4 L. 300/1970.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-23T13:38:00Z",
+            "verification_status": "verified",
+            "effective_from": "2025-11-22",
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-23T13:38:00Z",
+            "review_id": "2026-12-23-ai-metalmeccanico-federmeccanica-fine-cap"
+          }
+        }
+      }
+    ]
   },
   "verification": {
     "confidence": "verified",
@@ -8391,6 +8579,178 @@
         "findings": [
           "Rows f) and m) had no band: the overtime of such a Sunday was paid as weekday or ordinary night overtime. Row d) had no Sunday kind.",
           "Overtime on a holiday of the week with the compensatory rest is the same row f), but no event says it: it is a gap of the census."
+        ]
+      },
+      {
+        "id": "2026-12-23-ai-metalmeccanico-federmeccanica-seniority-permits",
+        "date": "2026-12-23",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "The permits of who has more than 10 or 18 years of service from 2027, and the 8 hours of the rotations of 15 or more shifts: Sez. Quarta, Titolo III, arts. 5 and 10 (pp. 114 and 124 of the definitive text).",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.leave_rules.entitlement_tiers",
+          "work_rules.leave_rules.permits"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.fim-cisl.it/wp-content/uploads/2026/09/CCNL-FedermeccanicaAssistal-2025_28.pdf",
+            "sha256": "4feefd5872effa1335bcc60799a3a99279c7194a079c1482472fb4a5dd47bf6d"
+          }
+        ],
+        "findings": [
+          "The extra ferie of 1 and 5 days end on 31 December 2026; from 1 January 2027 there are 8 and 40 hours of permits instead.",
+          "The 8 hours of the rotations of 15 or more shifts also cover those with Saturday and Sunday: the scan of the ipotesi had been read as striking the words out."
+        ]
+      },
+      {
+        "id": "2026-12-23-ai-metalmeccanico-federmeccanica-supplement-tfr",
+        "date": "2026-12-23",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Overtime and premiums in the TFR base: Sez. IV Tit. VIII art. 5 - Trattamento di fine rapporto, dichiarazione a verbale (p. 193).",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.supplement_tfr"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.fim-cisl.it/wp-content/uploads/2026/09/CCNL-FedermeccanicaAssistal-2025_28.pdf",
+            "sha256": "4feefd5872effa1335bcc60799a3a99279c7194a079c1482472fb4a5dd47bf6d"
+          }
+        ],
+        "findings": [
+          "Every overtime and premium stayed out of the TFR base, with a notice that the clause was not read.",
+          "The declaration keeps out the work beyond the normal hours with its premiums. It says nothing of the premiums on normal hours (night, shift, Sunday and holiday work, part-time supplementary and elastic hours, multi-week hours), so art. 2120 c. 2 c.c. puts them in when they are not occasional."
+        ]
+      },
+      {
+        "id": "2026-12-23-ai-metalmeccanico-federmeccanica-equalising-element-weeks",
+        "date": "2026-12-23",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "The elemento perequativo of the weeks of 44 and 48 hours and of the part time: Sez. Quarta, Titolo II, art. 6 c. III (p. 75) and Titolo IV, art. 13 (p. 138) of the definitive text.",
+        "independence": "same_process",
+        "checked": [
+          "parameters.equalisation_element"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.fim-cisl.it/wp-content/uploads/2026/09/CCNL-FedermeccanicaAssistal-2025_28.pdf",
+            "sha256": "4feefd5872effa1335bcc60799a3a99279c7194a079c1482472fb4a5dd47bf6d"
+          }
+        ],
+        "findings": [
+          "The element was 485 at every week; art. 6 c. III puts it in direct proportion at 44 and 48 hours: 533.50 and 582."
+        ]
+      },
+      {
+        "id": "2026-12-23-ai-metalmeccanico-federmeccanica-apprentice-injury-probation",
+        "date": "2026-12-23",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "The injury of an apprentice in the probation: annex on the professional apprenticeship, arts. 7 and 10 (pp. 226-227 of the definitive text).",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.insured_absence.injury"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.fim-cisl.it/wp-content/uploads/2026/09/CCNL-FedermeccanicaAssistal-2025_28.pdf",
+            "sha256": "4feefd5872effa1335bcc60799a3a99279c7194a079c1482472fb4a5dd47bf6d"
+          }
+        ],
+        "findings": [
+          "The run gave the apprentice injured in the probation the top-up, the whole waiting days and the advance of the INAIL indemnity, which art. 10 keeps for who is past it."
+        ]
+      },
+      {
+        "id": "2026-12-23-ai-metalmeccanico-federmeccanica-fine-cap",
+        "date": "2026-12-23",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "The most of a disciplinary fine: Section four, Title VII, art. 8 c) (p. 188 of the definitive text).",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.fine_caps"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.fim-cisl.it/wp-content/uploads/2026/09/CCNL-FedermeccanicaAssistal-2025_28.pdf",
+            "sha256": "4feefd5872effa1335bcc60799a3a99279c7194a079c1482472fb4a5dd47bf6d"
+          }
+        ],
+        "findings": [
+          "The run withheld a fine up to the four hours of the law on the whole hourly pay, above the three hours of the minimo of the CCNL."
+        ]
+      },
+      {
+        "id": "2026-12-23-ai-metalmeccanico-federmeccanica-maternity-length",
+        "date": "2026-12-23",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "How long the maternity top-up lasts: Sez. Quarta, Titolo VI, Art. 4 – Trattamento in caso di gravidanza e puerperio, PDF p. 162 (page image).",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.insured_absence.maternity"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.fim-cisl.it/wp-content/uploads/2026/09/CCNL-FedermeccanicaAssistal-2025_28.pdf",
+            "sha256": "4feefd5872effa1335bcc60799a3a99279c7194a079c1482472fb4a5dd47bf6d"
+          }
+        ],
+        "findings": [
+          "The file counted 150 days of leave, which the clause does not say: A leave extended by law has \"il trattamento più favorevole\" of the contract and the law, and the whole pay is above the 80% of the law: general criterion. The reading not taken: the whole pay for five months, then the indemnity of the law.",
+          "The compulsory leave is longer than 150 days: the last days, and those of a late birth, had the indemnity of the INPS alone."
+        ]
+      },
+      {
+        "id": "2026-12-23-ai-metalmeccanico-federmeccanica-holiday-overtime-rest",
+        "date": "2026-12-23",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "The overtime of a holiday of the week with a compensatory rest: Section four, Title III, art. 7, rows f) and m) (pp. 120-121 of the definitive text).",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.time_supplements.overtime_bands"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.fim-cisl.it/wp-content/uploads/2026/09/CCNL-FedermeccanicaAssistal-2025_28.pdf",
+            "sha256": "4feefd5872effa1335bcc60799a3a99279c7194a079c1482472fb4a5dd47bf6d"
+          }
+        ],
+        "findings": [
+          "No kind of overtime said that a holiday of the week gives the rest, so it could be paid only at rows e) and l), 55% and 75%, in place of 35% and 55%."
+        ]
+      },
+      {
+        "id": "2026-12-23-ai-metalmeccanico-federmeccanica-fixed-term-sickness",
+        "date": "2026-12-23",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "The sickness of a fixed-term contract up to 24 months: Section four, Title I, art. 4 A) (p. 47) with Title VI, art. 2 (pp. 158-160).",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.sickness_rules.cumulation.fixed_term_proportion"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.fim-cisl.it/wp-content/uploads/2026/09/CCNL-FedermeccanicaAssistal-2025_28.pdf",
+            "sha256": "4feefd5872effa1335bcc60799a3a99279c7194a079c1482472fb4a5dd47bf6d"
+          }
+        ],
+        "findings": [
+          "The run gave every fixed-term contract the 122 days of whole pay and the 183 of comporto of a permanent one, with a blocker, in place of the days in proportion to its length."
         ]
       }
     ],

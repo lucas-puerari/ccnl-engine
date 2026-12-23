@@ -22,6 +22,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from ccnl_engine.absence.named.rules import leave_seniority_issue
 from ccnl_engine.agreement.cohort.rules import cohort_issue
 from ccnl_engine.apprenticeship.completion import benefit_hire_issue
 from ccnl_engine.compensation.entry.step.rules import chain_entry, hired_within_wait
@@ -36,6 +37,7 @@ from ccnl_engine.compensation.seasonal.validators import (
 )
 from ccnl_engine.compensation.sunday_holiday.issues import sunday_holiday_issues
 from ccnl_engine.compensation.una_tantum.validators import una_tantum_hire_issue
+from ccnl_engine.compensation.welfare.rules import welfare_issue
 from ccnl_engine.decision.models import (
     CalculationIssue,
     CalculationStatus,
@@ -45,7 +47,12 @@ from ccnl_engine.employment.fact.premium import premium_issue
 from ccnl_engine.employment.fact.province import province_issues
 from ccnl_engine.employment.fact.reflection.services import reflected_issues
 from ccnl_engine.employment.fact.roles import ROLES_FACT, roles_issue
-from ccnl_engine.employment.fact.subsector import SUBSECTOR_FACT, subsector_issues
+from ccnl_engine.employment.fact.subsector import (
+    SUBSECTOR_FACT,
+    sector_issue,
+    subsector_issues,
+)
+from ccnl_engine.employment.fixed_term.probation.rules import probation_length_issue
 from ccnl_engine.employment.inputs import Apprentice
 from ccnl_engine.employment.lodging.rules import lodging_issues
 from ccnl_engine.event.facade import AbsenceEvent
@@ -73,7 +80,6 @@ __all__ = [
 FULL_TIME_FACT = "full_time_weekly_hours"
 NO_PAY_FACT = "no_pay_due"
 PROVINCIAL_FACT = "provincial_pay_element"
-SECTOR_FACT = "inps_sector"
 LEVEL_START_FACT = "level_started_on"
 
 
@@ -235,37 +241,6 @@ def provincial_issue(ctx: RunContext) -> CalculationIssue | None:
     )
 
 
-def sector_issue(ctx: RunContext) -> CalculationIssue | None:
-    """Return the missing-fact issue of an INPS sector left open.
-
-    Returns:
-        An issue naming ``inps_sector`` for an unstated sector of a CCNL of
-        several: a notice under ``inps_sector_default``; else ``None``.
-    """
-    sectors = ctx.contract.sector_unknown
-    if not sectors:
-        return None
-    meta = ctx.contract.ccnl.meta
-    default = meta.inps_sector_default
-    return CalculationIssue(
-        code="inps_sector_unknown",
-        capability="inps_employer",
-        message=(
-            f"the employers of the CCNL are classified in {', '.join(sectors)} "
-            "by the activity they carry out, and the employer does not state "
-            f"its own: the amounts shown read {meta.tax_sector}"
-            + (", the core activity of the CCNL" if default else "")
-            + "; state EmployerProfile.inps_sector"
-            + (" when the employer is classified otherwise" if default else "")
-        ),
-        status=CalculationStatus.PROVISIONAL
-        if default
-        else CalculationStatus.INCOMPLETE,
-        fact=SECTOR_FACT,
-        blocks=not default,
-    )
-
-
 def fact_issues(ctx: RunContext) -> tuple[CalculationIssue | None, ...]:
     """Return the issues of the employment facts, in a fixed order.
 
@@ -297,4 +272,7 @@ def fact_issues(ctx: RunContext) -> tuple[CalculationIssue | None, ...]:
         cohort_issue(ctx),
         *section_issues(ctx),
         una_tantum_hire_issue(ctx),
+        welfare_issue(ctx),
+        probation_length_issue(ctx),
+        leave_seniority_issue(ctx),
     )

@@ -159,6 +159,17 @@
       ]
     },
     {
+      "id": "base_salary",
+      "variant": "probation",
+      "clause": "Art. 5 cc. 5-6",
+      "text": 0,
+      "page": 16,
+      "quote": "la retribuzione fino alla metà o alla fine del mese in corso",
+      "requirement_ids": [
+        "base_salary_probation"
+      ]
+    },
+    {
       "id": "bilateral_funds",
       "variant": "artisan_ebna_fsba",
       "clause": "Sezione artigiana art. 1",
@@ -1014,6 +1025,17 @@
       "quote": "Durante il periodo di infortunio o malattia professionale l’Azienda riconoscerà al lavoratore il",
       "requirement_ids": [
         "workplace_injury_section_one"
+      ]
+    },
+    {
+      "id": "severance",
+      "variant": "overtime_and_premiums_in_base",
+      "clause": "Art. 37 c. 2",
+      "text": 0,
+      "page": 54,
+      "quote": "La retribuzione annua da prendere in considerazione agli effetti del T.F.R.",
+      "requirement_ids": [
+        "severance_overtime_and_premiums_in_base"
       ]
     }
   ],

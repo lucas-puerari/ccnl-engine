@@ -49,6 +49,17 @@
       ]
     },
     {
+      "id": "leave",
+      "variant": "seniority_permits",
+      "clause": "Sez. IV Tit. III arts. 5 and 10, pp. 114 and 124",
+      "text": 1,
+      "page": 114,
+      "quote": "cinque permessi annui retribuiti di 8 ore, pari a 40 ore complessive",
+      "requirement_ids": [
+        "leave_seniority_permits"
+      ]
+    },
+    {
       "id": "minimum_pay",
       "variant": "longer_week",
       "clause": "Sez. IV Tit. II art. 6, p. 75",
@@ -190,6 +201,17 @@
     },
     {
       "id": "welfare",
+      "variant": "equalising_element_discontinuous_weeks",
+      "clause": "Sez. IV Tit. II art. 6 c. III, p. 75; Tit. IV art. 13, p. 138",
+      "text": 1,
+      "page": 75,
+      "quote": "ai fini di tutti gli istituti contrattuali si applica il principio della proporzionalità diretta",
+      "requirement_ids": [
+        "welfare_equalising_element_discontinuous_weeks"
+      ]
+    },
+    {
+      "id": "welfare",
       "variant": "equalising_element_part_time",
       "clause": "Sez. IV Tit. IV art. 13, p. 138",
       "text": 1,
@@ -241,6 +263,17 @@
       "quote": "intera retribuzione per la prima giornata nella quale abbandona il lavoro",
       "requirement_ids": [
         "workplace_injury_waiting_days"
+      ]
+    },
+    {
+      "id": "severance",
+      "variant": "overtime_and_premiums_in_base",
+      "clause": "Sez. IV Tit. VIII art. 5, p. 193",
+      "text": 1,
+      "page": 193,
+      "quote": "effettuate oltre il normale orario di lavoro",
+      "requirement_ids": [
+        "severance_overtime_and_premiums_in_base"
       ]
     }
   ],

@@ -36,9 +36,12 @@ class CCNLVerification(BaseModel):
             key values but still ``readiness=exploratory`` if it lacks an
             owner, reference cases, or an update-policy entry. Defaults to
             ``exploratory`` for all unclassified rulesets.
-        verified_cases: Number of ``verified`` reference cases of the CCNL,
-            checked against an output the engine did not produce; the
+        verified_cases: Number of ``verified`` reference cases of the CCNL
+            checked against a payslip or an official worked example; the
             schema gate keeps it equal to the cases.
+        generated_cases: Number of those checked against a payslip another
+            payroll program generated on fictitious data, for a CCNL with
+            no real one; kept equal to the cases too.
         reviews: Review log, oldest first. An entry is appended for each
             review and never rewritten.
         owner: Identifier of the person accountable for keeping the
@@ -53,6 +56,7 @@ class CCNLVerification(BaseModel):
     confidence: VerificationStatus = VerificationStatus.UNVERIFIED
     readiness: RulesetReadiness = RulesetReadiness.EXPLORATORY
     verified_cases: int = 0
+    generated_cases: int = 0
     reviews: tuple[CCNLReview, ...] = ()
     owner: str | None = None
     review_due: dt.date | None = None

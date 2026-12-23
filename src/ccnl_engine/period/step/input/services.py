@@ -20,9 +20,7 @@ from ccnl_engine.compensation.hourly.supplementary.rules import supplementary_tf
 from ccnl_engine.compensation.meal.services import meal_benefit
 from ccnl_engine.compensation.meal.site.rules import site_meal_exempt
 from ccnl_engine.compensation.polling_duty.rules import polling_duty_terms
-from ccnl_engine.contribution.additional_ivs.services import (
-    additional_ivs_position,
-)
+from ccnl_engine.contribution.additional_ivs.services import additional_ivs_position
 from ccnl_engine.contribution.domestic.services import _domestic_hourly_rate
 from ccnl_engine.contribution.enam.services import enam_stipendio
 from ccnl_engine.contribution.fpls.services import fpls_days
@@ -44,6 +42,8 @@ from ccnl_engine.pension_fund.decision.services import pension_terms
 from ccnl_engine.period.step.input.projection import upcoming_adjustments
 from ccnl_engine.period.step.input.terms import (
     availability_terms,
+    event_hourly_terms,
+    presence_terms,
     standby_terms,
     travel_terms,
 )
@@ -53,7 +53,6 @@ from ccnl_engine.severance.provision.services import tfr_treasury_fund
 from ccnl_engine.sickness.services import sickness_terms
 from ccnl_engine.termination.notice.services import notice_terms
 from ccnl_engine.variable_pay.benefit.handlers import fringe_threshold_of
-from ccnl_engine.working_time.hourly.services import hourly_terms
 from ccnl_engine.working_time.overtime.policies import CCNLOvertimeBands
 
 if TYPE_CHECKING:
@@ -106,12 +105,13 @@ def variable_events(
             request, ctx.withholding_agent, ctx.contract.year_rules.irpef_brackets
         ),
         overtime_bands=CCNLOvertimeBands.of_run(ctx),
-        hourly=hourly_terms(ctx),
+        hourly=event_hourly_terms(ctx),
         sickness=sickness_terms(ctx),
         insured=insured_terms(ctx),
         travel_allowance=var_pay.travel_allowance,
         standby=standby_terms(ctx),
         availability=availability_terms(ctx),
+        presence=presence_terms(ctx),
         ccnl_travel=travel_terms(ctx),
         leave=leave_terms(ctx),
         notice=notice_terms(ctx),

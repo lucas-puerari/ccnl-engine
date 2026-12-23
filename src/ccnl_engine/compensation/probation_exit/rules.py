@@ -6,37 +6,106 @@ import calendar
 from typing import TYPE_CHECKING
 
 from ccnl_engine.decision.models import CalculationIssue, CalculationStatus
+from ccnl_engine.employment.period.inputs import TerminationCause
 from ccnl_engine.sickness.window.rules import months_after
 
 if TYPE_CHECKING:
     from datetime import date
 
     from ccnl_engine.compensation.probation_exit.models import ProbationExitPay
+    from ccnl_engine.employment.category.models import WorkerCategory
     from ccnl_engine.employment.period.inputs import EmploymentPeriod
 
-__all__ = ["paid_until", "probation_unknown"]
+__all__ = ["owed_clause", "paid_until", "probation_unknown"]
 
 _HALF = 15
+#: The input that states each fact the clause may miss.
+_INPUTS = {
+    "probation_until": (
+        "EmploymentPeriod.probation_until if the worker was on probation"
+    ),
+    "category": "Employment.category",
+    "ended_by": "EmploymentPeriod.ended_by",
+}
+
+
+def owed_clause(
+    clause: ProbationExitPay | None,
+    period: EmploymentPeriod | None,
+    last: date,
+    level_code: str,
+    category: WorkerCategory | None,
+) -> ProbationExitPay | None:
+    """Return the clause when the exit is one it may pay.
+
+    Logistica art. 5 cc. 5-6: a resignation, an exit in the first month (two
+    for the quadri and level 1) and one of an operaio pay the days employed.
+
+    Args:
+        clause: The clause of the CCNL, if it has one.
+        period: The employment, with its end and its cause.
+        last: Last employed day of the month.
+        level_code: Level of the worker.
+        category: Category of the worker, ``None`` when unknown.
+
+    Returns:
+        ``clause`` for an employment that ends on ``last``, unless its cause,
+        its length or the category leave it out; a fact not stated does not.
+    """
+    if clause is None or period is None or period.ended_on != last:
+        return None
+    if clause.categories and category not in {None, *clause.categories}:
+        return None
+    causes = {None, TerminationCause.DISMISSAL}
+    if clause.dismissal_only and period.ended_by not in causes:
+        return None
+    first = clause.first_months_by_level.get(level_code, clause.first_months)
+    return clause if last >= months_after(period.started_on, first) else None
+
+
+def _missing(
+    clause: ProbationExitPay,
+    period: EmploymentPeriod,
+    category: WorkerCategory | None,
+) -> str | None:
+    """Return the first fact the clause needs that is not stated.
+
+    Returns:
+        A key of the inputs, ``None`` when every one is stated.
+    """
+    if period.probation_until is None:
+        return "probation_until"
+    if clause.categories and category is None:
+        return "category"
+    if clause.dismissal_only and period.ended_by is None:
+        return "ended_by"
+    return None
 
 
 def paid_until(
-    clause: ProbationExitPay | None, period: EmploymentPeriod | None, last: date
+    clause: ProbationExitPay | None,
+    period: EmploymentPeriod | None,
+    last: date,
+    category: WorkerCategory | None = None,
 ) -> date | None:
     """Return the day the pay of the month runs to, past the last day.
 
     Args:
-        clause: The clause of the CCNL, if it has one.
+        clause: The clause of the CCNL (:func:`owed_clause`), if it has one.
         period: The employment, with its end and its probation.
         last: Last employed day of the month.
+        category: Category of the worker, ``None`` when unknown.
 
     Returns:
         The 15th for an end by the 15th, the last day of the month after it;
-        ``None`` for an end outside the probation or a CCNL without the
-        clause.
+        ``None`` for an end outside the probation, a CCNL without the clause
+        or a fact it needs that is not stated.
     """
     if clause is None or period is None or period.ended_on != last:
         return None
     if period.probation_until is None or last > period.probation_until:
+        return None
+    if _missing(clause, period, category) is not None:
         return None
     if last.day <= _HALF:
         return last.replace(day=_HALF)
@@ -44,19 +113,27 @@ def paid_until(
 
 
 def probation_unknown(
-    clause: ProbationExitPay | None, period: EmploymentPeriod | None, last: date
+    clause: ProbationExitPay | None,
+    period: EmploymentPeriod | None,
+    last: date,
+    category: WorkerCategory | None = None,
 ) -> CalculationIssue | None:
-    """Return the notice of an early exit whose probation is not stated.
+    """Return the notice of an early exit with a fact of the clause not stated.
 
     Returns:
-        A notice for an employment that ends on ``last``, within the longest
-        probation of the CCNL, without ``probation_until``; else ``None``.
+        A notice for an employment that ends on ``last`` within its
+        probation, or within the longest one of the CCNL when it is not
+        stated, and that misses a fact; else ``None``.
     """
     if clause is None or period is None or period.ended_on != last:
         return None
-    if period.probation_until is not None:
+    until = period.probation_until
+    if until is None and last >= months_after(period.started_on, clause.longest_months):
         return None
-    if last >= months_after(period.started_on, clause.longest_months):
+    if until is not None and last > until:
+        return None
+    fact = _missing(clause, period, category)
+    if fact is None:
         return None
     return CalculationIssue(
         code="probation_exit_unknown",
@@ -64,9 +141,9 @@ def probation_unknown(
         message=(
             "the CCNL pays an employment ended during the probation to the half "
             "or to the end of the month: the run pays the days employed; state "
-            "EmploymentPeriod.probation_until if the worker was on probation"
+            f"{_INPUTS[fact]}"
         ),
         status=CalculationStatus.PROVISIONAL,
-        fact="probation_until",
+        fact=fact,
         blocks=False,
     )

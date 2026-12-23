@@ -137,6 +137,9 @@ class Allowance(BaseModel):
     ``absence_relevant=False`` leaves the allowance out of the daily quota of
     an absence or a sickness (Logistica EDR 2021: 'non avrà incidenza su alcun
     istituto contrattuale'): it is neither deducted nor topped up.
+    ``owed_without_pay=True`` keeps such an allowance due in a month wholly
+    without pay too, where every other element is lost (Assaeroporti EDR:
+    "non legati alla presenza, per 12 mensilità annue").
     ``in_kind=True``: a benefit in kind (board and lodging, domestico art. 36),
     unpaid on a regular run but in the TFR base, paid in cash in extra months.
     ``lodging`` marks an element of a service lodging
@@ -151,6 +154,8 @@ class Allowance(BaseModel):
     time supplements, the daily quota of a holiday on a Sunday, the notice
     indemnity and the ferie left at the end of the employment.
     ``tfr_relevant_from`` dates the TFR relevance (Federalimentare art. 73).
+    ``extra_months_in_tfr``: with ``tfr_relevant`` false, its part of the extra
+    months is in the TFR (Terme art. 43 II lists them whole).
     ``below_weekly_hours`` pays the allowance only to a worker whose stated
     ``Employment.weekly_hours`` is below it (Portieri art. 122 c. 2: B5 under
     8 weekly hours); a worker without stated hours works full time.
@@ -176,9 +181,11 @@ class Allowance(BaseModel):
     )
     tfr_relevant: bool = True
     tfr_relevant_from: date | None = None
+    extra_months_in_tfr: bool = False
     contribution_relevant: bool = True
     apprenticeship_pct_relevant: bool = True
     absence_relevant: bool = True
+    owed_without_pay: bool = False
     indemnity_relevant: bool = True
     part_time_proportionable: bool = True
     in_kind: bool = False
@@ -246,11 +253,27 @@ class Allowance(BaseModel):
         return self
 
     @model_validator(mode="after")
+    def _check_owed_without_pay(self) -> Self:
+        if self.owed_without_pay and self.absence_relevant:
+            msg = f"allowance {self.code}: owed_without_pay needs no absence_relevant"
+            raise ValueError(msg)
+        return self
+
+    @model_validator(mode="after")
     def _check_option(self) -> Self:
         if (self.option is None) != (not self.option_choices):
             msg = f"allowance {self.code}: option and option_choices go together"
             raise ValueError(msg)
         return self
+
+    def in_extra_month(self) -> Self:
+        """Return the allowance as an extra month pays it.
+
+        Returns:
+            Paid in cash, and in the TFR base with ``extra_months_in_tfr``.
+        """
+        tfr = self.tfr_relevant or self.extra_months_in_tfr
+        return self.model_copy(update={"in_kind": False, "tfr_relevant": tfr})
 
     @property
     def role_gated(self) -> bool:

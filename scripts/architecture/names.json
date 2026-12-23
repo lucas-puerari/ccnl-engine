@@ -88,7 +88,6 @@
   "src/ccnl_engine/fund/health/default.py",
   "src/ccnl_engine/fund/health/run.py",
   "src/ccnl_engine/fund/solidarity/coverage.py",
-  "src/ccnl_engine/leave/accrual/banked.py",
   "src/ccnl_engine/leave/accrual/patron.py",
   "src/ccnl_engine/leave/accrual/ramp.py",
   "src/ccnl_engine/leave/permit/absorption.py",
