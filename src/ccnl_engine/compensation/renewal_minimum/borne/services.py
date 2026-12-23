@@ -7,20 +7,25 @@ from typing import TYPE_CHECKING
 
 from ccnl_engine.compensation.renewal_minimum.borne.rules import (
     borne_increment,
-    with_taxed,
+    top_up,
+    topped_up_increment,
 )
-from ccnl_engine.compensation.renewal_minimum.services import renewal_settlement
+from ccnl_engine.compensation.renewal_minimum.services import (
+    assess_run,
+    regular_increment,
+    renewal_minimum,
+)
 from ccnl_engine.run.models import RunKind
 
 if TYPE_CHECKING:
+    from ccnl_engine.compensation.element.types import MonthlyPayChain
     from ccnl_engine.compensation.renewal_minimum.rules import (
         RenewalMinimumAssessment,
     )
-    from ccnl_engine.extra_month.settlement.services import ExtraMonthSettlement
     from ccnl_engine.pay_item.facade import PayItem
     from ccnl_engine.period.context.services import RunContext
 
-__all__ = ["settled_renewal"]
+__all__ = ["assessed", "borne_by_employer"]
 
 _ZERO = Decimal(0)
 _EXTRA = frozenset({RunKind.THIRTEENTH, RunKind.FOURTEENTH})
@@ -46,34 +51,49 @@ def _reduces(ctx: RunContext, item: PayItem) -> bool:
     return True
 
 
-def settled_renewal(
+def _pay(chain: MonthlyPayChain) -> Decimal:
+    return chain.base + chain.seniority + chain.absence_total
+
+
+def assessed(
+    ctx: RunContext, items: tuple[PayItem, ...]
+) -> RenewalMinimumAssessment | None:
+    """Return the renewal regime on the minimo and the top-ups of the run.
+
+    Returns:
+        The assessment of the context; one of its own for a worker paid by
+        the hour who has a top-up and no hour worked, and so no minimo.
+    """
+    held = renewal_minimum(ctx)
+    if held is not None or ctx.proration.hourly is None or not top_up(items):
+        return held
+    return assess_run(ctx, topped_up=True)
+
+
+def borne_by_employer(
     ctx: RunContext,
     assessment: RenewalMinimumAssessment,
     items: tuple[PayItem, ...],
-    taxable: Decimal,
-) -> ExtraMonthSettlement:
-    """Take the renewal increment the employer bears out of the ordinary base.
+) -> Decimal:
+    """Return the renewal increment inside the pay the employer bears.
 
     The assessment of the context stays on the whole month: the slots still
     to come are projected on it, absences or not.
 
     Args:
         ctx: The run.
-        assessment: The assessment of its minimo, with an increment to tax.
+        assessment: The assessment of its minimo.
         items: The pay items of the run.
-        taxable: Its ordinary taxable with the increment still inside.
 
     Returns:
-        The settlement of the increment inside the employer pay, never above
-        ``taxable``.
+        The increment to tax, zero when the regime taxes none.
     """
-    chain = ctx.chain
-    taxed = borne_increment(
-        assessment.taxed_increment or _ZERO,
-        chain.base + chain.seniority + chain.absence_total,
-        tuple(item for item in items if _reduces(ctx, item)),
-    )
-    taxed = min(taxed, max(taxable, _ZERO))
-    return renewal_settlement(
-        ctx, with_taxed(assessment, taxed, ctx.var_pay_rules.rinnovo)
-    )
+    whole = assessment.taxed_increment
+    if whole is None:
+        return _ZERO
+    counted = tuple(item for item in items if _reduces(ctx, item))
+    pay = _pay(ctx.chain)
+    if ctx.proration.hourly is None:
+        return borne_increment(whole, pay, counted)
+    month = _pay(ctx.regular_chain)
+    return topped_up_increment(whole, counted, pay, regular_increment(ctx), month)

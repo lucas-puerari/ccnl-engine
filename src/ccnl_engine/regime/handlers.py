@@ -139,12 +139,16 @@ def apply_preferential_regime(
     cap_available = None
     if account is not None and regime.annual_cap is not None:
         cap_available = account.available(regime.annual_cap)
+    room, taxable_left = ctx.substitute_room, None
+    if room is not None:
+        taxable_left = room.renewal if account is None else room.work_time
     assessment = assess_regime(
         regime,
         regime_facts(coverage.event, ctx),
         gross,
         ctx.context.year,
         cap_available,
+        taxable_left,
     )
     tax = money(assessment.eligible_amount * regime.flat_tax_rate)
     intents: tuple[PostingIntent, ...] = ()

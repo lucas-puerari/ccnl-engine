@@ -35,7 +35,7 @@ from ccnl_engine.regime.requirement.rules import worker_facts_of
 if TYPE_CHECKING:
     from ccnl_engine.period.context.services import RunContext
 
-__all__ = ["assess_run", "renewal_minimum", "renewal_settlement"]
+__all__ = ["assess_run", "regular_increment", "renewal_minimum", "renewal_settlement"]
 
 #: Pay item kind the substitute tax on the minimo is posted against.
 _KIND = "base_salary"
@@ -50,8 +50,15 @@ def renewal_minimum(ctx: RunContext) -> RenewalMinimumAssessment | None:
     return ctx.renewal
 
 
-def assess_run(ctx: RunContext) -> RenewalMinimumAssessment | None:
+def assess_run(
+    ctx: RunContext, *, topped_up: bool = False
+) -> RenewalMinimumAssessment | None:
     """Assess the renewal regime on the minimo the run pays.
+
+    Args:
+        ctx: The run.
+        topped_up: Whether the employer tops up an absence of a worker paid
+            by the hour, who has an increment even without an hour worked.
 
     Returns:
         The assessment, or ``None`` when the employer is not a withholding
@@ -65,7 +72,9 @@ def assess_run(ctx: RunContext) -> RenewalMinimumAssessment | None:
     regime = ctx.var_pay_rules.rinnovo
     year = ctx.fiscal_year
     minimum = ctx.chain.base
-    if not ctx.withholding_agent or not regime.in_force(year) or minimum <= 0:
+    if not ctx.withholding_agent or not regime.in_force(year):
+        return None
+    if minimum <= 0 and not topped_up:
         return None
     contract = ctx.contract
     competence = contract.tctx.competence
@@ -88,6 +97,27 @@ def assess_run(ctx: RunContext) -> RenewalMinimumAssessment | None:
             pre_renewal=pre,
         ),
     )
+
+
+def regular_increment(ctx: RunContext) -> Decimal:
+    """Return the renewal increment inside the minimo of a whole regular month.
+
+    Returns:
+        The increment at the hours of the worker, whatever the run pays;
+        zero when it cannot be measured.
+    """
+    contract = ctx.contract
+    competence = contract.tctx.competence
+    series = contract.level.base_salary
+    pre = pre_renewal_minimum(
+        series,
+        contract.ccnl.parameters.renewals,
+        ctx.var_pay_rules.rinnovo,
+        competence,
+        contract.level.code,
+    )
+    full = series.value_at(competence)
+    return _increment(ctx.regular_chain.base, full, pre) or Decimal(0)
 
 
 def _increment(paid: Decimal, full: Decimal, pre: Decimal | None) -> Decimal | None:
