@@ -12,7 +12,10 @@ Overtime of a holiday: art. 219 c. 4 keeps from adding up the two premiums for
 the night only, so the 20% of art. 220 goes on top of the 30% or the 60%
 (general criterion).  Level 4, ten hours on 15 August 2026, 1,695.69 / 172 =
 9.858663: x 1.50 x 10 = 147.88 by day, x 1.80 x 10 = 177.46 by night.  On
-4 November art. 128 c. 2 owes no 20%: 9.858663 x 1.30 x 10 = 128.16.
+4 November art. 128 c. 2 owes no 20%: 9.858663 x 1.30 x 10 = 128.16.  The
+same on an ordinary Sunday or on the rest day, x 1.60 at night = 157.74: art.
+220 names the holidays of art. 127 alone.  Smaller hotels, 1,688.98 / 172:
+127.66 on the rest day.
 Art. 127(4), p. 123: a holiday falling on the rest day takes one daily
 share, i.e. monthly pay / 26 (scan, OCR corrected).
 Art. 187, p. 158: notice bands for A/B are 4, 5, 6 months; level 1 is
@@ -83,6 +86,10 @@ def test_day_and_night_overtime_carry_30_and_60_percent() -> None:
         (MAIN, date(2026, 11, 4), OvertimeKind.WEEKDAY, "128.16"),
         (SMALL, date(2026, 8, 15), OvertimeKind.HOLIDAY, "147.29"),
         (SMALL, date(2026, 8, 15), OvertimeKind.NIGHT_HOLIDAY, "176.75"),
+        (MAIN, date(2026, 8, 9), OvertimeKind.SUNDAY, "128.16"),
+        (MAIN, date(2026, 8, 9), OvertimeKind.NIGHT_SUNDAY, "157.74"),
+        (MAIN, date(2026, 8, 10), OvertimeKind.REST_DAY, "128.16"),
+        (SMALL, date(2026, 8, 10), OvertimeKind.REST_DAY, "127.66"),
     ],
     ids=[
         "turismo-federalberghi-day",
@@ -90,6 +97,10 @@ def test_day_and_night_overtime_carry_30_and_60_percent() -> None:
         "turismo-federalberghi-fourth-november",
         "turismo-federalberghi-alberghi-minori-day",
         "turismo-federalberghi-alberghi-minori-night",
+        "turismo-federalberghi-sunday",
+        "turismo-federalberghi-night-sunday",
+        "turismo-federalberghi-rest-day",
+        "turismo-federalberghi-alberghi-minori-rest-day",
     ],
 )
 def test_overtime_on_a_holiday_adds_its_20_percent(
