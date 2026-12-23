@@ -140,9 +140,7 @@ def load_contract(
         ),
         request.rota,
     )
-    check_options(
-        ccnl.meta.ccnl_id, ccnl.parameters.employer_options, request.employer.options
-    )
+    check_options(ccnl.meta.ccnl_id, ccnl.parameters.employer_options, request.employer)
     ccnl, sector_unknown = with_employer_sector(ccnl, request.employer.inps_sector)
     ccnl = with_window_counting(
         sickness_variant.with_sickness_in_force(
