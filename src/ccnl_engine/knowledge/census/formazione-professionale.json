@@ -833,9 +833,11 @@
       "discriminant": "daytime",
       "rule": "src/ccnl_engine/knowledge/agreement/formazione-professionale.json#work_rules.time_supplements.overtime_bands",
       "calculation": "src/ccnl_engine: overtime",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Compare branch of src/ccnl_engine/knowledge/agreement/formazione-professionale.json#work_rules.time_supplements.overtime_bands with the text and collect an exact variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_formazione_overtime_text.py::test_overtime_by_kind_of_day[weekday]"
+      ],
+      "remediation": "Recheck at the next renewal."
     },
     {
       "id": "overtime_extra_training",
@@ -863,9 +865,13 @@
       "discriminant": "holiday",
       "rule": "src/ccnl_engine/knowledge/agreement/formazione-professionale.json#work_rules.time_supplements.overtime_bands",
       "calculation": "src/ccnl_engine: overtime",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Compare branch of src/ccnl_engine/knowledge/agreement/formazione-professionale.json#work_rules.time_supplements.overtime_bands with the text and collect an exact variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_formazione_overtime_text.py::test_overtime_by_kind_of_day[holiday]",
+        "tests/knowledge/ccnl_engine/working_time/test_formazione_overtime_text.py::test_overtime_by_kind_of_day[rest-day]",
+        "tests/knowledge/ccnl_engine/working_time/test_formazione_overtime_text.py::test_overtime_by_kind_of_day[sunday]"
+      ],
+      "remediation": "Recheck at the next renewal."
     },
     {
       "id": "overtime_night",
@@ -878,9 +884,11 @@
       "discriminant": "night",
       "rule": "src/ccnl_engine/knowledge/agreement/formazione-professionale.json#work_rules.time_supplements.overtime_bands",
       "calculation": "src/ccnl_engine: overtime",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Compare branch of src/ccnl_engine/knowledge/agreement/formazione-professionale.json#work_rules.time_supplements.overtime_bands with the text and collect an exact variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_formazione_overtime_text.py::test_overtime_by_kind_of_day[night]"
+      ],
+      "remediation": "Recheck at the next renewal."
     },
     {
       "id": "overtime_night_holiday",
@@ -891,11 +899,13 @@
         "section": "Art. 38 c.6"
       },
       "discriminant": "night_holiday",
-      "rule": "ccnl/formazione-professionale:overtime",
+      "rule": "src/ccnl_engine/knowledge/agreement/formazione-professionale.json#work_rules.time_supplements.overtime_bands",
       "calculation": "overtime",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Art. 38 c.6 p.49: implement +50% combined night+holiday overtime band; src/ccnl_engine/knowledge/agreement/formazione-professionale.json#work_rules.time_supplements.overtime_bands contains only daytime +15%, night +30%, holiday +30%."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_formazione_overtime_text.py::test_overtime_by_kind_of_day[night-holiday]"
+      ],
+      "remediation": "Recheck at the next renewal."
     },
     {
       "id": "paid_leave_bereavement",
