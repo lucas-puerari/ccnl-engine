@@ -1839,6 +1839,7 @@
       "calculation": "src/ccnl_engine: sickness",
       "state": "implemented",
       "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_fipe_holiday_subsector_text.py::test_the_fourth_of_november_in_a_sickness[denied-alberghi_diurni]",
         "tests/knowledge/ccnl_engine/sickness/test_fipe_sickness_text.py::test_the_sections_of_arts_250_and_266[alberghi_diurni]",
         "tests/mutation/ccnl_engine/sickness/test_fipe_balneari_recognition.py::test_the_share_needs_the_recognition[alberghi_diurni]"
       ],
@@ -1857,6 +1858,7 @@
       "calculation": "src/ccnl_engine: sickness",
       "state": "implemented",
       "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_fipe_holiday_subsector_text.py::test_the_fourth_of_november_in_a_sickness[denied-stabilimenti_balneari]",
         "tests/knowledge/ccnl_engine/sickness/test_fipe_sickness_text.py::test_the_sections_of_arts_250_and_266[stabilimenti_balneari]",
         "tests/mutation/ccnl_engine/sickness/test_fipe_balneari_recognition.py::test_the_share_makes_up_no_inps_shortfall",
         "tests/mutation/ccnl_engine/sickness/test_fipe_balneari_recognition.py::test_the_share_needs_the_recognition[stabilimenti_balneari]"
