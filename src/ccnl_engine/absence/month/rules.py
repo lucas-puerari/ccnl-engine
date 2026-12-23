@@ -25,9 +25,10 @@ Commercio art. 239 deducts "tante quote giornaliere [...] quante sono le
 giornate di assenza" for the unjustified ones.  An absence of up to half of
 the month is not touched: each day deducts its quota.
 
-Beside a sickness or another suspension with its own pay in the same run
-none of the three applies: each absence deducts its quota, and a total above
-the pay is rejected.
+Beside a sickness or another suspension with its own pay the three hold for
+the leaves without employer pay together, parental and extraordinary leaves
+included (:mod:`ccnl_engine.absence.month.room.services`); the allowances no
+daily quota counts then stay.
 
 Limits:
 

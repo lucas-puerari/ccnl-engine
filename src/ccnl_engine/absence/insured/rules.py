@@ -74,6 +74,10 @@ class MonthPay:
             pay share of an agreed diaria, which no day of the absence is paid
             (Commercio, operatori di vendita art. 11).  Neither the deduction
             nor the insurer's base holds it.
+        room: The most a leave the employer does not pay deducts, the other
+            absences of the month considered; ``None`` without a limit.
+        takes_rest: Whether that leave deducts all of ``room``: no day of the
+            month is paid.
     """
 
     chain: MonthlyPayChain
@@ -81,6 +85,8 @@ class MonthPay:
     extra_months: int
     employee_rate: Decimal
     agreed_share: Decimal = _ZERO
+    room: Decimal | None = None
+    takes_rest: bool = False
 
     @property
     def monthly(self) -> Decimal:
@@ -120,6 +126,17 @@ class MonthPay:
         units = divisor if whole else min(days * per_day, divisor)
         part = self.chain.prorated(units, divisor)
         return units, part.base + part.seniority + part.absence_total
+
+    def taken(self, first: date, last: date) -> tuple[Decimal, Decimal]:
+        """Return the units of ``first``-``last`` and what a leave deducts.
+
+        Returns:
+            The units and pay :meth:`deducted`, the pay within :attr:`room`.
+        """
+        units, pay = self.deducted(first, last)
+        if self.room is None:
+            return units, pay
+        return units, self.room if self.takes_rest else min(pay, self.room)
 
     def owed(self, first: date, last: date) -> Decimal:
         """Return the pay the CCNL treatment of ``first``-``last`` is of.

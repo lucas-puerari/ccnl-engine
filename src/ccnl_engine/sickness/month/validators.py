@@ -17,11 +17,15 @@ issue instead of a silent amount:
 A run that pays the worker by the hour worked posts no monthly pay for the
 sick days to deduct from, so it has no such mismatch.
 
+A month with days in another suspension, or in an unpaid absence deducted at
+the CCNL quota, has no pay left for days nobody worked: those take the rest
+(:mod:`ccnl_engine.absence.month.room.services`).
+
 An unpaid :class:`~ccnl_engine.event.facade.AbsenceEvent` on a sick
 day counts the day twice and is rejected.  On other days of the month it is
-deducted at the caller's hourly rate, the sick days at the CCNL daily
-quota: the two do not add up to the month on any rule, so the run raises a
-provisional issue.
+deducted at the rate of the caller, or at a quota the sickness of the CCNL
+divides otherwise (Lavoro domestico): the two do not add up to the month on
+any rule, so the run raises a provisional issue.
 """
 
 from __future__ import annotations
@@ -109,6 +113,7 @@ def _quota_issue(
     quota: DailyQuota,
     sick: frozenset[date],
     deducted: Decimal,
+    absent: frozenset[date],
 ) -> CalculationIssue | None:
     """Return the issue of a deduction that does not match the days worked.
 
@@ -116,11 +121,11 @@ def _quota_issue(
         The issue, ``None`` when the deduction matches.
     """
     worked = any(
-        day not in sick and payable_days(quota.method, day, day)
+        day not in sick | absent and payable_days(quota.method, day, day)
         for day in _days(*employed)
     )
     posted = _posted_units(employed, quota)
-    if worked == (deducted < posted):
+    if worked == (deducted < posted) or (absent and not worked):
         return None
     what = (
         "a day is worked, yet the sick days deduct the whole pay"
@@ -145,6 +150,9 @@ def month_issues(
     terms: SicknessTerms,
     sick: frozenset[date],
     deducted: Decimal,
+    *,
+    absent: frozenset[date] = frozenset(),
+    one_quota: bool = True,
 ) -> tuple[CalculationIssue, ...]:
     """Return the issues of the sick days of the run as a whole.
 
@@ -153,6 +161,10 @@ def month_issues(
         terms: What the run pays sickness with.
         sick: The sick days within the comporto the run paid.
         deducted: Units of the monthly pay they deducted.
+        absent: Days of the other suspensions and of the unpaid absences
+            deducted at the CCNL quota.
+        one_quota: Whether the CCNL divides the month of a sickness and of an
+            absence alike.
 
     Returns:
         The quota mismatch and the unpaid absence issues that hold.
@@ -164,19 +176,23 @@ def month_issues(
     mismatch = (
         None
         if terms.paid_by_the_hour
-        else _quota_issue(employed, quota, sick, deducted)
+        else _quota_issue(employed, quota, sick, deducted, absent)
     )
     if mismatch is not None:
         issues.append(mismatch)
-    if any(isinstance(e, AbsenceEvent) for e in events):
+    if any(
+        isinstance(e, AbsenceEvent) and (e.hourly_rate is not None or not one_quota)
+        for e in events
+    ):
         issues.append(
             CalculationIssue(
                 code=WITH_UNPAID_ABSENCE,
                 capability="sickness",
                 message=(
                     "the run deducts sick days at the CCNL daily quota and an "
-                    "unpaid absence at the hourly rate given: together they "
-                    "do not count the days of the month on one rule"
+                    "unpaid absence at the hourly rate given or at another "
+                    "quota: together they do not count the days of the month "
+                    "on one rule"
                 ),
                 status=CalculationStatus.PROVISIONAL,
                 cause=IssueCause.CONDITION,

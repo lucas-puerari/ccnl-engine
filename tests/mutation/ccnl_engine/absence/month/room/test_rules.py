@@ -1,0 +1,102 @@
+"""The days each suspension holds and the order they deduct in (July 2026)."""
+
+from __future__ import annotations
+
+from dataclasses import replace
+from datetime import date
+from decimal import Decimal
+
+import pytest
+
+from ccnl_engine.absence.models import DailyDivisorMethod
+from ccnl_engine.absence.month.room.rules import (
+    absence_method,
+    absent_days,
+    deduction_order,
+    suspended_days,
+)
+from ccnl_engine.catalog.loaders import load_ccnl
+from ccnl_engine.event.allocation.rules import processing_order
+from ccnl_engine.events import (
+    AbsenceEvent,
+    BonusEvent,
+    ParentalLeaveEvent,
+    ParentalLeaveTaken,
+    PaternityLeaveEvent,
+    SicknessEpisode,
+    WorkInjuryEvent,
+)
+from ccnl_engine.working_time.hourly.policies import HourlyTerms
+
+_JULY = date(2026, 7, 1), date(2026, 7, 31)
+
+
+def _d(*days: int) -> frozenset[date]:
+    return frozenset(date(2026, 7, day) for day in days)
+
+
+def _parental(first: int, last: int) -> ParentalLeaveEvent:
+    return ParentalLeaveEvent(
+        date(2026, 7, first),
+        date(2026, 7, last),
+        date(2020, 1, 1),
+        ParentalLeaveTaken(0, 0, 0),
+    )
+
+
+def _sick(first: int, last: int) -> SicknessEpisode:
+    return SicknessEpisode(f"s{first}", date(2026, 7, first), date(2026, 7, last))
+
+
+_OFF = AbsenceEvent(date(2026, 7, 6), Decimal(16), end_date=date(2026, 7, 7))
+_RATED = AbsenceEvent(date(2026, 7, 9), Decimal(8), Decimal(10))
+_PATERNITY = PaternityLeaveEvent((
+    date(2026, 6, 30),
+    date(2026, 7, 2),
+    date(2026, 7, 6),
+))
+_INJURY = WorkInjuryEvent(date(2026, 7, 1), date(2026, 7, 3))
+_BONUS = BonusEvent(date(2026, 7, 1), Decimal(100), "bonus")
+
+
+@pytest.mark.parametrize(
+    ("event", "order", "days"),
+    [
+        (_sick(1, 3), 0, _d(1, 2, 3)),
+        (_INJURY, 1, _d(2, 3)),
+        (_PATERNITY, 1, _d(2, 6)),
+        (_parental(30, 31), 2, _d(30, 31)),
+        (_OFF, 3, _d()),
+        (_BONUS, None, _d()),
+        (WorkInjuryEvent(date(2026, 6, 1), date(2026, 6, 3)), 1, _d()),
+    ],
+)
+def test_order_and_days(
+    event: object, order: int | None, days: frozenset[date]
+) -> None:
+    """The day of an injury is paid; the listed days of a paternity alone."""
+    assert deduction_order(event) == order
+    assert suspended_days(event, _JULY) == days
+
+
+def test_the_days_beside_a_sickness() -> None:
+    """The leave and the absence at the quota; not the sick days nor a rate."""
+    events = (_sick(1, 3), _RATED, _OFF, _parental(30, 31))
+    assert absent_days(events, _JULY) == _d(6, 7, 30, 31)
+    assert absent_days(events, None) == frozenset()
+
+
+def test_the_absences_swap_places_and_the_others_keep_theirs() -> None:
+    """Two parental leaves by their first day, the absences last, as given."""
+    events = (_RATED, _parental(20, 21), _BONUS, _OFF, _parental(10, 11), _sick(1, 3))
+    order = [index for index, _ in processing_order(events)]
+    assert order == [5, 4, 2, 1, 0, 3]
+
+
+def test_the_method_is_the_one_of_the_unpaid_absences() -> None:
+    """Lavoro domestico divides an absence by 26; without a month, nothing."""
+    ccnl = load_ccnl("lavoro-domestico-convivente")
+    terms = HourlyTerms(ccnl=ccnl, employed=_JULY)
+    assert absence_method(terms) is DailyDivisorMethod.BY_26
+    assert absence_method(replace(terms, employed=None)) is None
+    assert absence_method(HourlyTerms(employed=_JULY)) is None

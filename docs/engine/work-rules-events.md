@@ -413,18 +413,36 @@ Limits:
   beside the 10.00 of the EDR of 2021. In which absences that holiday is due is
   a rule of its own (L. 260/1949, L. 90/1954 and the lists of the CCNLs) that
   the engine does not apply here;
-- beside a sickness or another suspension with its own pay in the same run,
-  none of these rules applies.
+- the allowances no daily quota counts (the Logistica EDR of 2021, 10.00) stay
+  in a month shared with a sickness or another suspension, as in a month wholly
+  in one parental leave: only absences without pay on every day lose them;
+- a sickness and the suspensions the employer pays (maternity, paternity,
+  injury, recall) keep their own quotas, because their top-up is of the same
+  quota: when those alone deduct more than the pay, the run is refused.
+
+The same rules hold beside a sickness or another suspension. Its days deduct
+first, at their quota; the leaves the employer does not pay (parental and
+extraordinary) come next, the unpaid absences last, whatever the order of the
+events. Together they never deduct more than the pay less one quota for each
+day paid, and when the leaves cover every payable day, those without employer
+pay take the rest: the pay of the month ends at 0, the INPS and employer
+amounts of the suspension apart. Commercio, July 2026, 1,843.66 a month: a
+parental leave from 1 to 15 deducts 13/26, 921.83, and an absence from 16 to 31
+the other 921.83, not 14/26. With the 31st worked it deducts 850.92 and one
+quota of 70.91 is left. In February 2026, 24 working days, two such leaves
+deduct 850.93 and 992.73. The decision of the absence that takes the rest is
+`rest_of_month_without_pay`.
 
 ### Absences are bounded by the pay of the run
 
 Unpaid absences that deduct more than the monthly pay of the run raise
 `InvalidInputError` before any amount is computed: check the hours and the
-hourly rate. The amounts the engine derives are already
+hourly rate. The amounts the engine derives for unpaid absences are already
 [within the pay](#unpaid-absences-and-the-pay-of-the-month). The sick days of `SicknessEpisode` are capped at the monthly
 pay by construction ([Sickness](work-rules.md#sickness)). An `AbsenceEvent` on a day of
-an episode raises `InvalidInputError`; on another day of the month it is
-deducted at the caller's rate beside the sick days at the CCNL quota, with
+an episode raises `InvalidInputError`; on another day of the month one with
+the caller's rate, or in a CCNL that divides the month of a sickness by a quota
+of its own, does not count the days as the sickness does, with
 the `provisional` issue `sickness_with_unpaid_absence`, and when the two
 exceed the pay the run raises `OutOfScopeError` with reason
 `sickness_with_unpaid_absence`. Absences below the pay can still leave less than the IRPEF and

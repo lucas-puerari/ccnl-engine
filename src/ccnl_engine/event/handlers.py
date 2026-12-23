@@ -7,7 +7,7 @@ from decimal import Decimal
 from typing import TYPE_CHECKING
 
 from ccnl_engine.balance.cash.account.models import RegimeCapAccount
-from ccnl_engine.ledger.models import PostingIntent
+from ccnl_engine.ledger.models import AccountKind, PostingIntent
 from ccnl_engine.pay_item.facade import CompetencePeriod, PayItem
 from ccnl_engine.pay_item.services import _ZERO
 from ccnl_engine.regime.eligibility.rules import RegimeFacts
@@ -186,6 +186,12 @@ class EventEffect:
     paid_sick_gap: Decimal = _ZERO
     limitations: tuple[str, ...] = ()
     work_tfr: TfrShare = field(default_factory=TfrShare)
+
+    @property
+    def deducted(self) -> Decimal:
+        """What the event takes off the pay of the run."""
+        account = AccountKind.EMPLOYEE_DEDUCTIONS
+        return sum((i.amount for i in self.intents if i.account is account), _ZERO)
 
 
 def _treatment_deltas(

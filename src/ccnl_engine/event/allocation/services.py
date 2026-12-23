@@ -7,25 +7,25 @@ from decimal import Decimal
 from typing import TYPE_CHECKING
 
 from ccnl_engine.absence.insured.parental.hourly.cumulation import check_cumulation
+from ccnl_engine.absence.month.room.rules import (
+    HOURLY_SUSPENSIONS,
+    PAID_SUSPENSIONS,
+    UNPAID_LEAVES,
+    absence_method,
+    absent_days,
+    deduction_order,
+)
+from ccnl_engine.absence.month.room.services import month_room, rest_deductions
 from ccnl_engine.absence.month.services import month_deductions
 from ccnl_engine.balance.cash.account.models import RegimeCapAccount
 from ccnl_engine.employment.context.models import EffectiveDateContext
 from ccnl_engine.errors import InvalidInputError
+from ccnl_engine.event.allocation.rules import processing_order
 from ccnl_engine.event.facade import (
     AbsenceEvent,
     ArrearsEvent,
-    DisabilityPermitEvent,
-    ExtraordinaryLeaveEvent,
-    GenderViolenceLeaveEvent,
-    HourlyParentalLeaveEvent,
-    MaternityLeaveEvent,
-    MilitaryRecallEvent,
     NoticeIndemnityEvent,
-    NursingRestEvent,
-    ParentalLeaveEvent,
-    PaternityLeaveEvent,
     WorkEvent,
-    WorkInjuryEvent,
 )
 from ccnl_engine.event.registry.handlers import (
     _HANDLER_REGISTRY,
@@ -54,6 +54,7 @@ if TYPE_CHECKING:
     from datetime import date
 
     from ccnl_engine.absence.insured.services import InsuredTerms
+    from ccnl_engine.absence.month.room.models import MonthRoom
     from ccnl_engine.compensation.polling_duty.rules import PollingDutyTerms
     from ccnl_engine.event.handlers import FringeThreshold
     from ccnl_engine.leave.handlers import LeaveTerms
@@ -72,21 +73,6 @@ _NO_FACTS = RegimeFacts()
 _MAX_MONTHLY_HOURS = Decimal(240)
 
 
-#: Suspensions with their own deduction and pay, in the days of the month.
-_PAID_SUSPENSIONS = (
-    MaternityLeaveEvent,
-    PaternityLeaveEvent,
-    GenderViolenceLeaveEvent,
-    MilitaryRecallEvent,
-    ParentalLeaveEvent,
-    DisabilityPermitEvent,
-    NursingRestEvent,
-    HourlyParentalLeaveEvent,
-    ExtraordinaryLeaveEvent,
-    WorkInjuryEvent,
-)
-
-
 def _check_event_date(
     event: WorkEvent, date_ctx: EffectiveDateContext, idx: int
 ) -> None:
@@ -97,7 +83,7 @@ def _check_event_date(
     """
     if isinstance(event, ArrearsEvent | NoticeIndemnityEvent):
         return
-    if isinstance(event, _PAID_SUSPENSIONS):
+    if isinstance(event, PAID_SUSPENSIONS):
         if event.within(date_ctx.period_start, date_ctx.period_end) is None:
             msg = (
                 f"event {idx} ({type(event).__name__}) does not touch period "
@@ -147,28 +133,21 @@ def _handler_of(event: WorkEvent) -> _EventHandlerFn:
     return handler
 
 
-def _processing_order(
-    events: tuple[WorkEvent, ...],
-) -> list[tuple[int, WorkEvent]]:
-    """Return the events with their index, sickness episodes by first day.
-
-    The sickness episodes fill the places the episodes hold in ``events``,
-    in the order of their first day, so the sick days a month counts past
-    its pay are always its last ones, whatever order the caller gave; every
-    other event keeps its place.
+def _in_room(
+    ctx: _EventHandlerCtx, room: MonthRoom | None, index: int
+) -> _EventHandlerCtx:
+    """Return ``ctx`` with what a leave without employer pay may deduct.
 
     Returns:
-        ``(index in events, event)`` pairs in the order they are processed.
+        ``ctx`` with the room left in its insured pay, and whether the leave
+        takes all of it; ``ctx`` itself without a room or an insured pay.
     """
-    order: list[tuple[int, WorkEvent]] = list(enumerate(events))
-    places = [k for k, event in order if isinstance(event, SicknessEpisode)]
-    episodes = sorted(
-        ((k, e) for k, e in order if isinstance(e, SicknessEpisode)),
-        key=lambda pair: pair[1].started_on,
-    )
-    for place, episode in zip(places, episodes, strict=True):
-        order[place] = episode
-    return order
+    insured = ctx.insured
+    if room is None or insured is None or insured.pay is None:
+        return ctx
+    rest = room.covered and index == room.last_leave
+    pay = replace(insured.pay, room=room.left, takes_rest=rest)
+    return replace(ctx, insured=replace(insured, pay=pay))
 
 
 def _run_handlers(
@@ -181,19 +160,25 @@ def _run_handlers(
 
     Each handler sees the fringe totals, the work-time cap and the sickness
     episodes and units the earlier events recorded.  An unpaid absence on a
-    sick day is rejected before any handler runs.
+    sick day is rejected before any handler runs.  Beside a sickness or
+    another suspension the leaves the employer does not pay and the unpaid
+    absences deduct what is left of the month
+    (:mod:`~ccnl_engine.absence.month.room.services`).
     """
     tag, date_ctx = run
     terms = base_ctx.sickness
-    for i, event in _processing_order(events):
+    order = processing_order(events)
+    for i, event in order:
         _check_event_date(event, date_ctx, i)
     check_absences_off_sick_days(events)
     hourly = base_ctx.hourly
-    # Beside a suspension paid by its own rules, each absence keeps its quota.
-    mixed = any(isinstance(e, (*_PAID_SUSPENSIONS, SicknessEpisode)) for e in events)
+    mixed = any(isinstance(e, (*PAID_SUSPENSIONS, SicknessEpisode)) for e in events)
+    room = month_room(events, hourly, base_ctx.insured) if mixed else None
     deductions = {} if mixed else month_deductions(events, hourly)
-    for i, event in _processing_order(events):
-        handler = _handler_of(event)
+    for i, event in order:
+        absence = isinstance(event, AbsenceEvent)
+        if absence and room is not None:
+            deductions = rest_deductions(events, hourly, room)
         ctx = replace(
             base_ctx,
             evt_id=f"{tag}_evt{i}",
@@ -203,9 +188,23 @@ def _run_handlers(
             work_time_cap=acc.work_time_cap,
             sickness=replace(terms, history=acc.sickness, counted=acc.sick_units),
         )
-        acc.add(event, handler(event, ctx))
+        if isinstance(event, UNPAID_LEAVES):
+            ctx = _in_room(ctx, room, i)
+        effect = _handler_of(event)(event, ctx)
+        if room is not None and not absence and deduction_order(event) is not None:
+            hours = isinstance(event, HOURLY_SUSPENSIONS)
+            room = room.after(effect.deducted, hours=hours)
+        acc.add(event, effect)
+    quota = None if terms.quota is None else terms.quota.method
     acc.issues.extend(
-        month_issues(events, terms, frozenset(acc.sick_days), acc.sick_units)
+        month_issues(
+            events,
+            terms,
+            frozenset(acc.sick_days),
+            acc.sick_units,
+            absent=absent_days(events, terms.employed),
+            one_quota=quota is absence_method(hourly),
+        )
     )
 
 

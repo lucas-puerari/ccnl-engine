@@ -29,7 +29,7 @@ from ccnl_engine.absence.models import DailyDivisorMethod
 from ccnl_engine.absence.month.services import month_deductions
 from ccnl_engine.catalog.loaders import load_ccnl
 from ccnl_engine.compensation.element.types import MonthlyPayChain
-from ccnl_engine.errors import InvalidInputError, MissingRuleError, OutOfScopeError
+from ccnl_engine.errors import InvalidInputError, MissingRuleError
 from ccnl_engine.events import AbsenceEvent, SicknessEpisode
 from ccnl_engine.inputs import (
     EmploymentPeriod,
@@ -285,14 +285,20 @@ def test_a_day_stated_twice_exceeds_the_month() -> None:
         _run(_COMMERCIO, _off(1, 31, 23, unpaid=True), _off(6, 6, 1))
 
 
-def test_beside_a_sickness_the_quotas_stay_as_they_are() -> None:
-    """Sick 1 to 10 July, absent from the 11th: 9 + 18 quotas of 26, refused.
+def test_beside_a_sickness_the_absence_takes_the_rest() -> None:
+    """Sick 1 to 10 July, on strike from the 11th: 9 quotas and what is left.
 
-    With the limit of the month the absence would deduct 17 and the run pass.
+    9/26 are 638.18 and 18/26 would be 1,276.38, over the month: the absence
+    deducts 1,843.66 - 638.18.
     """
     sick = SicknessEpisode("s", date(2026, 7, 1), date(2026, 7, 10))
-    with pytest.raises(OutOfScopeError, match="sick days and unpaid absences"):
-        _run(_COMMERCIO, sick, _off(11, 31, 18))
+    result = _run(_COMMERCIO, sick, _off(11, 31, 18))
+    assert _deducted(result) == _D("1843.66")
+    (absence,) = [d for d in result.decisions if d.capability == "absence"]
+    assert absence.amount == _D("-1205.48")
+    assert absence.reason_code == "ccnl_absence_quota_applied"
+    assert absence.inputs["month_pay"] == _D("1843.66")
+    assert absence.inputs["days_left"] == _D(0)
     assert _deducted(_run(_COMMERCIO, _off(11, 31, 18))) == _D("1205.47")
 
 

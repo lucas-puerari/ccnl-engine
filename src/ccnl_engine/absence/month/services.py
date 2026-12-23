@@ -54,13 +54,17 @@ if TYPE_CHECKING:
     from ccnl_engine.working_time.hourly.policies import HourlyTerms
 
 __all__ = [
+    "REST_OF_MONTH_ABSENCE",
     "WHOLE_MONTH_ABSENCE",
     "month_deductions",
+    "nothing_left",
     "priced_absence",
 ]
 
 #: Reason of the decision of a month wholly covered by absences without pay.
 WHOLE_MONTH_ABSENCE = "whole_month_without_pay"
+#: The same beside a sickness or another suspension: the absences take the rest.
+REST_OF_MONTH_ABSENCE = "rest_of_month_without_pay"
 _ZERO = Decimal(0)
 type _Derived = dict[int, AbsenceEvent]
 
@@ -230,25 +234,43 @@ def month_without_pay(events: tuple[object, ...], terms: HourlyTerms) -> bool:
     return bool(_whole_month(absences, terms, month))
 
 
-def _whole_month_decision(
-    found: MonthDeduction, terms: HourlyTerms, gross: Decimal
+def _month_decision(
+    event: AbsenceEvent, terms: HourlyTerms, found: MonthDeduction, gross: Decimal
 ) -> CalculationDecision:
-    """Return the decision of an absence of a month without work or pay.
-
-    It cites no clause: the month is not divided, so no quota applies.
+    """Return the decision of an absence the month of the run settles.
 
     Returns:
-        An ``absence`` decision.
+        An ``absence`` decision; it cites no clause for a month without work
+        or pay, which is not divided, so no quota applies.
     """
-    return CalculationDecision(
-        capability="absence",
-        status=CalculationStatus.FINAL,
-        reason_code=WHOLE_MONTH_ABSENCE,
-        rule=terms.rule_of(RULE_PATH),
-        rule_version=terms.version,
-        inputs={"no_pay_due": "true", "month_pay": found.month_pay},
-        amount=gross,
-    )
+    if found.whole_month:
+        return CalculationDecision(
+            capability="absence",
+            status=CalculationStatus.FINAL,
+            reason_code=REST_OF_MONTH_ABSENCE if found.rest else WHOLE_MONTH_ABSENCE,
+            rule=terms.rule_of(RULE_PATH),
+            rule_version=terms.version,
+            inputs={"no_pay_due": "true", "month_pay": found.month_pay},
+            amount=gross,
+        )
+    decision = absence_decision(resolve_absence(event, terms), terms, gross)
+    limit = {"month_pay": found.month_pay, "days_left": Decimal(found.days_left)}
+    return replace(decision, inputs={**decision.inputs, **limit})
+
+
+def nothing_left(event: AbsenceEvent, terms: HourlyTerms) -> CalculationDecision | None:
+    """Return the decision of an absence that has no pay left to deduct.
+
+    The other suspensions of the month already deduct all of it (sick on 26
+    of the 27 working days of a month at 1/26, absent on the last).
+
+    Returns:
+        The decision at zero, ``None`` for an absence that deducts.
+    """
+    found = terms.deduction
+    if event.hourly_rate is not None or found is None or found.amount != _ZERO:
+        return None
+    return _month_decision(event, terms, found, _ZERO)
 
 
 def priced_absence(
@@ -267,25 +289,12 @@ def priced_absence(
     if event.hourly_rate is not None:
         return unpaid_part(event, terms, event.hourly_rate), (), ()
     found = terms.deduction
-    amount = None if found is None else found.amount
-    settled = (
-        None if amount is None else replace(event, hourly_rate=amount / event.hours)
-    )
-    if found is not None and found.whole_month and settled is not None:
-        gross = -money(event.hours * (settled.hourly_rate or _ZERO))
-        return settled, (_whole_month_decision(found, terms, gross),), ()
+    notices = () if found is None or found.notice is None else (found.notice,)
+    if found is not None and found.amount is not None:
+        settled = replace(event, hourly_rate=found.amount / event.hours)
+        gross = -money(event.hours * present(settled.hourly_rate))
+        return settled, (_month_decision(event, terms, found, gross),), notices
     quota = resolve_absence(event, terms)
-    paid = settled or unpaid_part(event, terms, quota.hourly_rate)
-    gross = -money(paid.hours * (paid.hourly_rate or _ZERO))
-    decision = absence_decision(quota, terms, gross)
-    if settled is not None and found is not None:
-        decision = replace(
-            decision,
-            inputs={
-                **decision.inputs,
-                "month_pay": found.month_pay,
-                "days_left": Decimal(found.days_left),
-            },
-        )
-    notice = None if found is None else found.notice
-    return paid, (decision,), () if notice is None else (notice,)
+    paid = unpaid_part(event, terms, quota.hourly_rate)
+    gross = -money(paid.hours * present(paid.hourly_rate))
+    return paid, (absence_decision(quota, terms, gross),), notices
