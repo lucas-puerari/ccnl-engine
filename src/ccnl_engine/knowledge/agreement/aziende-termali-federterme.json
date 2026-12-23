@@ -120,6 +120,10 @@
       {
         "kind": "info",
         "text": "CATEGORIES (art. 15, nota a verbale, PDF pp. 31-32): the first paragraph of the declaratoria of levels 3, 4 and 5 is of impiegati, the third of level 3 and the second of levels 4 and 5 of operai, so Employment.category states the worker's, as the letter of hire does (point II). 4S and 6 are operai only. The second paragraph of levels 2 and 3 is of intermedi: Employment.roles 'intermedio' gives them the premiums of the operai (art. 24, column 'Operai e Int.'), whatever their category, and work of those kinds at levels 2 and 3 is refused while Employment.roles is not stated (an empty set for none). The CCNL does not say which INPS rules apply to an intermedio: level 2 is kept as impiegato, so the engine uses the INPS rate and sickness rules of the impiegati for him; at level 3 the caller states the category."
+      },
+      {
+        "kind": "source",
+        "text": "SENIORITY OF THE STAFF OF 1979 (art. 36, norme transitorie A to C, PDF p. 46): the workers in service on 31 December 1979 \"manterranno in cifra gli importi degli scatti già maturati\" and go on to a total of 13 increments (impiegati), 10 (intermedi) or 6 (operai, within the maximum amount of the level). The frozen amounts are on the payslip only. Thirteen biennia from 1980 end in 2006, so every such worker has all of his increments: SeniorityFact.earned states them and is paid whole; without it the run is incomplete (frozen_increments_unknown), as the five increments of the table are not his."
       }
     ]
   },
@@ -444,7 +448,14 @@
           "effective_from": "2024-10-01"
         }
       },
-      "apprentice_level_amount": true
+      "apprentice_level_amount": true,
+      "frozen_cohort": {
+        "in_service_on": "1979-12-31",
+        "categories": [
+          "operaio",
+          "impiegato"
+        ]
+      }
     },
     "accrual_rule": {
       "min_days": 15,
@@ -2921,7 +2932,7 @@
     "effective_from": "2024-10-01",
     "source": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/AziendeTermali_CCNL_2024_2027_08102024.pdf",
     "verification_status": "unverified",
-    "source_hash": "6cefb181e40bb85683eb5c9d041d90b955f42a95030824a3a2cce12a9bb8d272",
+    "source_hash": "013694791e05009e04db8475404bf80569f4f50e791986253ee9fdfc84c66379",
     "published_at": "2026-09-12",
     "source_type": "commercial_secondary"
   },
@@ -2981,6 +2992,109 @@
           "verified_by": "claude-opus-5-5",
           "verification_status": "verified",
           "review_id": "2026-12-11-federterme-sickness"
+        }
+      }
+    },
+    "sickness_rules_by_category": {
+      "operaio": {
+        "carenza_integration_rate": "1",
+        "full_pay_integration_rate": "1",
+        "net_basis": true,
+        "max_duration_days": 300,
+        "comporto_windows": [
+          {
+            "seniority_months_from": 0,
+            "window_months": 24,
+            "comporto_days": 300
+          }
+        ],
+        "tiers": [
+          {
+            "month_from": 7,
+            "month_until": null,
+            "integration_rate": "0"
+          }
+        ],
+        "carenza_by_event": {
+          "from_event": 3,
+          "rates": [
+            "0.66",
+            "0.50"
+          ],
+          "day_rates": [
+            "0",
+            "0",
+            "0.50"
+          ],
+          "exemptions": true
+        },
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "termali.pdf",
+              "title": "CCNL aziende termali 8 ottobre 2024",
+              "kind": "associazione",
+              "url": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/AziendeTermali_CCNL_2024_2027_08102024.pdf",
+              "sha256": "5032131e3e3742dabdea2ad11a074fb602c965cb9e0b34c77d73d04e9623c0a5"
+            },
+            "page": "53-54",
+            "section": "Art. 44, points 3 II-V and 4 I-II",
+            "quote": "Cesseranno per l’Azienda gli obblighi della conservazione del posto qualora il dipendente raggiunga, in complesso, nell’arco di un biennio, anche in caso di diverse malattie, il limite massimo di 10 mesi. [...] l’azienda integrerà l’indennità corrisposta dall'INPS fino al 100% della retribuzione netta dal quarto giorno di malattia fino a sei mesi. [...] a) al 100% limitatamente ai primi due eventi di malattia; b) al 66% per il terzo evento di malattia; c) al 50% per il quarto evento di malattia [...] d) dal quinto evento di malattia in poi: 1. per il primo e secondo giorno, l’azienda non corrisponderà alcuna retribuzione e/o integrazione; 2. peril terzo giorno l'azienda corrisponderà il 50% della retribuzione netta. [...] IV. L'integrazione di cui al precedente comma I è sempre corrisposta nella misura del 100% anche per i primi tre giorni di malattia a tutte la lavoratrici e tutti i lavoratori che svolgono le c.d. ‘terapie salvavita’, nel caso di ricovero ospedaliero e per gli eventi morbosi delle lavoratrici verificatisi durante il periodo di gravidanza."
+          },
+          "transformation": "Sum illness days in a rolling 24-month window. Convert the contractual 10-month comporto to 300 days and the six-month employer integration limit to 180 days using the engine's 30-day month convention. The episode limit is also set to 300 days. Apply net-basis INPS top-up to 100% from day four, and zero employer top-up from month seven. Count calendar-year events for carenza at 100%, 100%, 66%, 50%, then 0% on waiting days one and two and 50% on waiting day three. The requested diagnosis-qualified 120-day extension is unpaid and is not represented as a payable period. Point IV (life-saving therapy, hospital stay, pregnancy) is SicknessEpisode.short_absence_exempt: such an episode is paid in full and, on the worker-favourable reading, does not raise the event count. Point III (fixed term of four months or less: letter d from the third event) is not modelled: those contracts get the ordinary event rates.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-5",
+            "extraction_timestamp": "2026-12-11T20:26:27Z",
+            "verified_at": "2026-12-11T20:26:27Z",
+            "verified_by": "claude-opus-5-5",
+            "verification_status": "verified",
+            "review_id": "2026-12-11-federterme-sickness"
+          }
+        },
+        "holiday": {
+          "rate": "1",
+          "excluded_days": [
+            "01-01",
+            "01-06",
+            "easter_monday",
+            "04-25",
+            "05-01",
+            "06-02",
+            "08-15",
+            "10-04",
+            "11-01",
+            "12-08",
+            "12-25",
+            "12-26"
+          ],
+          "includes_patron_saint": true,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "federterme-ccnl-2024-2027",
+                "title": "CCNL Aziende termali 2024-2027",
+                "kind": "associazione",
+                "url": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/AziendeTermali_CCNL_2024_2027_08102024.pdf",
+                "sha256": "5032131e3e3742dabdea2ad11a074fb602c965cb9e0b34c77d73d04e9623c0a5"
+              },
+              "page": "42",
+              "section": "Art. 30 III",
+              "quote": "Nei casi di assenza dal lavoro, dovuta a malattia od infortunio, gravidanza o puerperio, nel giorno festivo del S. Patrono l'Azienda integrerà il trattamento corrisposto dagli istituti assistenziali fino a raggiungere la retribuzione normale che l’operaio avrebbe percepito se non fosse stato assente."
+            },
+            "transformation": "The day is raised to the full pay of the operaio, on a waiting day and past the sixth month too, within the comporto: the national holidays are left to the law (art. 30 I). Past the 180 days INPS pays the clause can be read two ways. (a) The employer integrates what the insurer pays: with no indemnity there is nothing to integrate, 0.00. (b) The measure is the pay the operaio \"avrebbe percepito se non fosse stato assente\": the whole day, 69.68 at level 5 with four increments in March 2026. The text does not say; (b) is taken by the general criterion of 2026-12-06 (worker-favourable reading), not by a decision on this clause.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-23T03:35:51Z",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T03:35:51Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-23-ai-aziende-termali-federterme-legacy-and-patron-saint"
+            }
+          }
         }
       }
     },
@@ -4432,6 +4546,79 @@
             "review_id": "2026-12-11-ai-terme-injury"
           }
         }
+      },
+      "maternity": {
+        "holiday": {
+          "rate": "1",
+          "excluded_days": [
+            "01-01",
+            "01-06",
+            "easter_monday",
+            "04-25",
+            "05-01",
+            "06-02",
+            "08-15",
+            "10-04",
+            "11-01",
+            "12-08",
+            "12-25",
+            "12-26"
+          ],
+          "includes_patron_saint": true,
+          "categories": [
+            "operaio"
+          ],
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "federterme-ccnl-2024-2027",
+                "title": "CCNL Aziende termali 2024-2027",
+                "kind": "associazione",
+                "url": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/AziendeTermali_CCNL_2024_2027_08102024.pdf",
+                "sha256": "5032131e3e3742dabdea2ad11a074fb602c965cb9e0b34c77d73d04e9623c0a5"
+              },
+              "page": "42",
+              "section": "Art. 30 III",
+              "quote": "Nei casi di assenza dal lavoro, dovuta a malattia od infortunio, gravidanza o puerperio, nel giorno festivo del S. Patrono l'Azienda integrerà il trattamento corrisposto dagli istituti assistenziali fino a raggiungere la retribuzione normale che l’operaio avrebbe percepito se non fosse stato assente."
+            },
+            "transformation": "The clause names the pay \"l'operaio\" would have had: the operaie alone. The day is topped up from the INPS indemnity to the daily pay. The national holidays are left to the law (art. 30 I: \"valgono le norme di legge e/o interconfederali\").",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-23T03:35:51Z",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T03:35:51Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-23-ai-aziende-termali-federterme-legacy-and-patron-saint"
+            }
+          }
+        },
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "federterme-ccnl-2024-2027",
+              "title": "CCNL Aziende termali 2024-2027",
+              "kind": "associazione",
+              "url": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/AziendeTermali_CCNL_2024_2027_08102024.pdf",
+              "sha256": "5032131e3e3742dabdea2ad11a074fb602c965cb9e0b34c77d73d04e9623c0a5"
+            },
+            "page": "18",
+            "section": "Art. 10 I",
+            "quote": "La maternità, la paternità e i congedi parentali sono regolati dalle norme di legge"
+          },
+          "transformation": "No integration of the INPS indemnity: the CCNL refers to the law. The only addition is the holiday of the patron saint (art. 30 III).",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-23T03:35:51Z",
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-23T03:35:51Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-23-ai-aziende-termali-federterme-legacy-and-patron-saint"
+          }
+        }
       }
     }
   },
@@ -4992,6 +5179,31 @@
           "Art. 15, nota a verbale: levels 3, 4 and 5 hold impiegati and operai; the file reserved them to operai, so an impiegato was refused and could not have the premiums of the impiegati of art. 24.",
           "Art. 24, column 'Operai e Int.': an intermedio of level 2 was paid the premiums of the impiegati (65% instead of 50% on Sunday).",
           "Open: the CCNL does not say which INPS category an intermedio has. Art. 36 (scatti of the staff of 1979) and art. 43 (TFR until 1987) have terms of their own for the intermedi, transitional and not modelled."
+        ]
+      },
+      {
+        "id": "2026-12-23-ai-aziende-termali-federterme-legacy-and-patron-saint",
+        "date": "2026-12-23",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Art. 36 norme transitorie (PDF p. 46), art. 30 III (p. 42), art. 10 I (p. 18), art. 43 norma transitoria (p. 51), read on the OCR of the pages: the staff in service in 1979, the patron saint's day in an absence, the TFR of 1983 to 1987.",
+        "independence": "same_process",
+        "checked": [
+          "parameters.seniority_increments.frozen_cohort",
+          "work_rules.sickness_rules_by_category",
+          "work_rules.insured_absence.maternity"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/AziendeTermali_CCNL_2024_2027_08102024.pdf",
+            "sha256": "5032131e3e3742dabdea2ad11a074fb602c965cb9e0b34c77d73d04e9623c0a5"
+          }
+        ],
+        "findings": [
+          "A worker hired up to 1979 without his stated increments had the five of the table, with a final decision.",
+          "The patron saint's day in a sickness or a maternity leave was paid as any other day of it.",
+          "The TFR fractions of the operai and intermedi until 1987 are inside the fund the caller states (Employment.tfr_fund): no run accrues those years."
         ]
       }
     ]

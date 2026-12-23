@@ -21,6 +21,7 @@ if TYPE_CHECKING:
     from ccnl_engine.employment.rest_day.inputs import Weekday
     from ccnl_engine.event.types import WorkEvent
     from ccnl_engine.period.context.services import RunContext
+    from ccnl_engine.period.requests import PeriodCalculationRequest
     from ccnl_engine.provenance.source.rule.models import RuleProvenance
     from ccnl_engine.working_time.models import OvertimeBand
     from ccnl_engine.working_time.overtime.limit.models import AnnualLimits
@@ -142,7 +143,9 @@ class CCNLOvertimeBands:
             ctx.request.level_code,
             ctx.request.employer.headcount.value,
             ctx.request.roles,
-        ).placing(ctx.request.events, ctx.request.weekly_rest_day)
+        ).placing(
+            ctx.request.events, ctx.request.weekly_rest_day, _week_left(ctx.request)
+        )
         rules = ctx.contract.ccnl.work_rules
         supplements = None if rules is None else rules.time_supplements
         if supplements is None:
@@ -161,7 +164,10 @@ class CCNLOvertimeBands:
         return bands
 
     def placing(
-        self, events: tuple[WorkEvent, ...], rest_day: Weekday
+        self,
+        events: tuple[WorkEvent, ...],
+        rest_day: Weekday,
+        supplementary_week: Decimal | None = None,
     ) -> CCNLOvertimeBands:
         """Return the bands with the work of a run and its weekly rest day.
 
@@ -173,6 +179,7 @@ class CCNLOvertimeBands:
             tuple(e for e in events if isinstance(e, HolidayWorkEvent)),
             rest_day,
             tuple(e for e in events if isinstance(e, ShiftWorkEvent)),
+            supplementary_week,
         )
         return replace(self, day=day)
 
@@ -202,6 +209,18 @@ class CCNLOvertimeBands:
             ``<ruleset>:work_rules.time_supplements.overtime_bands[<code>]``.
         """
         return f"{self.ruleset}:work_rules.time_supplements.overtime_bands[{band.code}]"
+
+
+def _week_left(request: PeriodCalculationRequest) -> Decimal | None:
+    """Return the weekly hours a part time leaves up to the full time.
+
+    Returns:
+        ``None`` when either is not known or the worker is not part time.
+    """
+    weekly, full = request.weekly_hours, request.full_time_weekly_hours
+    if weekly is None or full is None or weekly.value >= full.value:
+        return None
+    return full.value - weekly.value
 
 
 def _key(band: OvertimeBand) -> tuple[object, ...]:

@@ -85,6 +85,12 @@ the weighted multiplier (`hour_tiers` in the decision):
 
 - a weekly threshold (commercio: 15% up to 48 weekly hours, 20% beyond) from
   `weekly_hours_before`;
+- a weekly threshold on part-time supplementary hours (autoscuole: 18% from the
+  second hour of the week) from the supplementary events of the same week,
+  Monday to Sunday, by `event_date`. State each week as its own event. A week
+  that starts in the month before may hold hours an earlier run paid: state
+  them in `weekly_supplementary_hours_before`, or the run carries the notice
+  `overtime_supplementary_week_unknown`, which does not block it;
 - a daily threshold (metalmeccanico: 25% for the first two hours, 30% beyond)
   from the overtime events of the same `event_date`, counted in the order of
   the request. Every hour of overtime counts, by day or at night, on Saturday,
@@ -104,7 +110,8 @@ the weighted multiplier (`hour_tiers` in the decision):
 A tier that cannot be placed leaves its hours at the lower one and the run is
 `provisional` with issue `overtime_tier_not_applied`: a weekly tier without
 `weekly_hours_before`; a daily tier on a date holding more than 24 overtime
-hours, a total and not a day; a daily tier on the hours worked, for overtime of
+hours, a total and not a day; supplementary hours beyond those a week leaves up
+to the full time, a total of several weeks; a daily tier on the hours worked, for overtime of
 any other day or kind, without `daily_hours_before`. Pass an explicit multiplier
 for the hours beyond the threshold (a multiplier equal to a higher tier raises
 no difference issue). A tier paid although its clause leaves out a case no

@@ -19,6 +19,7 @@ from ccnl_engine.errors import InvalidInputError
 if TYPE_CHECKING:
     from collections.abc import Mapping
 
+    from ccnl_engine.employer.inputs import EmployerProfile
     from ccnl_engine.employer.option.models import EmployerOption
 
 __all__ = [
@@ -37,15 +38,23 @@ _FIELD = "EmployerProfile.options"
 def check_options(
     ccnl_id: str,
     declared: Mapping[str, EmployerOption],
-    stated: Mapping[str, str],
+    employer: EmployerProfile,
 ) -> None:
-    """Check each stated choice is one the CCNL offers.
+    """Check each stated choice is one the CCNL offers to the employer.
+
+    Args:
+        ccnl_id: The CCNL of the run.
+        declared: The options of the CCNL.
+        employer: The employer, with its choices (``options``) and its
+            section (``legacy_section_applicable``).
 
     Raises:
         InvalidInputError: When a stated code is not an option of the CCNL,
-            or its choice is not one of the option's choices.
+            its choice is not one of the option's choices, or a firm of the
+            legacy section states an alternative of the section in force.
     """
-    for code, choice in stated.items():
+    legacy = employer.legacy_section_applicable
+    for code, choice in employer.options.items():
         option = declared.get(code)
         if option is None:
             offered = ", ".join(sorted(declared)) or "none"
@@ -60,6 +69,15 @@ def check_options(
             msg = (
                 f"{_FIELD}[{code!r}] is {choice!r}, but {ccnl_id} offers "
                 f"{', '.join(option.choices)}"
+            )
+            raise InvalidInputError(
+                msg, field=_FIELD, feature="employer_facts", ruleset=ccnl_id
+            )
+        if legacy and option.in_force_section_only and choice != option.default:
+            msg = (
+                f"{_FIELD}[{code!r}] is {choice!r}, an alternative {ccnl_id} gives "
+                "to the section in force alone, and the employer is of the legacy "
+                f"section: {option.default} applies to it"
             )
             raise InvalidInputError(
                 msg, field=_FIELD, feature="employer_facts", ruleset=ccnl_id

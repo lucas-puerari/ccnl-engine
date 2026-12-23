@@ -26,8 +26,12 @@ from ccnl_engine.decision.models import (
     CalculationIssue,
     CalculationStatus,
 )
-from ccnl_engine.employment.fact.category.rules import CATEGORY_FACT
 from ccnl_engine.employment.inputs import Apprentice
+from ccnl_engine.seniority.category.rules import increments_category_issue
+from ccnl_engine.seniority.cohort.rules import (
+    frozen_increments_issue,
+    frozen_unstated,
+)
 from ccnl_engine.seniority.credit import credited_increment_months
 from ccnl_engine.seniority.rules import (
     NOT_APPLICABLE_BY_CONTRACT,
@@ -38,6 +42,7 @@ from ccnl_engine.seniority.rules import (
 if TYPE_CHECKING:
     from decimal import Decimal
 
+    from ccnl_engine.employment.category.models import WorkerCategory
     from ccnl_engine.period.context.services import RunContext
     from ccnl_engine.provenance.source.models import SourceLocation
     from ccnl_engine.seniority.inputs import (
@@ -51,7 +56,6 @@ __all__ = [
     "NOT_APPLICABLE_BY_CONTRACT",
     "REASONS",
     "REQUIRED_FACT_MISSING",
-    "SENIORITY_CATEGORY_UNKNOWN",
     "ZERO_CONFIRMED",
     "RunSeniority",
     "run_seniority",
@@ -64,8 +68,6 @@ FACT = "seniority"
 ZERO_CONFIRMED = "zero_confirmed"
 INCREMENTS_APPLIED = "increments_applied"
 REQUIRED_FACT_MISSING = "required_fact_missing"
-#: Issue of increments the CCNL sets by a category the run does not know.
-SENIORITY_CATEGORY_UNKNOWN = "seniority_category_unknown"
 #: Every reason a seniority decision can carry.
 REASONS = frozenset({
     NOT_APPLICABLE_BY_CONTRACT,
@@ -115,6 +117,9 @@ class RunSeniority:
             an unknown duration: the increments count the service alone.
         category_missing: Whether the increments differ by a category the
             run does not know: they are left out.
+        category: Category of the worker, ``None`` when unknown.
+        frozen_missing: Whether the worker keeps increments of an old
+            renewal the run does not know: the amount is the later staff's.
     """
 
     fact: SeniorityFact | None
@@ -125,6 +130,8 @@ class RunSeniority:
     source: SourceLocation | None
     apprenticeship_missing: bool = False
     category_missing: bool = False
+    category: WorkerCategory | None = None
+    frozen_missing: bool = False
 
     @property
     def required(self) -> bool:
@@ -139,7 +146,7 @@ class RunSeniority:
     @property
     def reason(self) -> str:
         """Reason code of the seniority decision."""
-        if self.missing or self.category_missing:
+        if self.missing or self.category_missing or self.frozen_missing:
             return REQUIRED_FACT_MISSING
         if not self.increments:
             return NOT_APPLICABLE_BY_CONTRACT
@@ -151,23 +158,14 @@ class RunSeniority:
         Returns:
             An incomplete issue naming ``seniority``, or
             ``category`` when the increments differ by it, or
+            ``earned`` when the frozen increments are not stated, or
             ``apprenticeship_months`` when only the credited apprenticeship
             is unknown, or ``None``.
         """
         if self.category_missing:
-            return CalculationIssue(
-                code=SENIORITY_CATEGORY_UNKNOWN,
-                capability=CAPABILITY,
-                message=(
-                    "the CCNL sets the seniority increments of the level by the "
-                    "category of the worker, which neither the level nor the "
-                    "request gives: the amounts shown leave them out; state "
-                    "Employment.category"
-                ),
-                status=CalculationStatus.INCOMPLETE,
-                source=self.source,
-                fact=CATEGORY_FACT,
-            )
+            return increments_category_issue(CAPABILITY, self.source)
+        if self.frozen_missing:
+            return frozen_increments_issue(CAPABILITY, self.source, self.category)
         if self.apprenticeship_missing and not self.missing:
             return CalculationIssue(
                 code="apprenticeship_duration_unknown",
@@ -214,18 +212,16 @@ def run_seniority(ctx: RunContext) -> RunSeniority:
         request.seniority, ctx.contract.tctx.competence, rules.mid_month_days
     )
     credited = credited_increment_months(months, rules, request)
+    increments = not term_excluded(rules, request.contract_type) and increments_apply(
+        rules,
+        level.code,
+        ctx.worker_category,
+        apprentice=isinstance(request.contract_type, Apprentice),
+    )
     return RunSeniority(
         fact=request.seniority,
         months=credited,
-        increments=(
-            not term_excluded(rules, request.contract_type)
-            and increments_apply(
-                rules,
-                level.code,
-                ctx.worker_category,
-                apprentice=isinstance(request.contract_type, Apprentice),
-            )
-        ),
+        increments=increments,
         gated=tuple(
             a.code
             for a in service_gated_allowances(level, request.roles or frozenset())
@@ -233,6 +229,9 @@ def run_seniority(ctx: RunContext) -> RunSeniority:
         amount=ctx.chain.seniority,
         source=None if rules.provenance is None else rules.provenance.location,
         category_missing=ctx.regular_chain.seniority_by_category,
+        category=ctx.worker_category,
+        frozen_missing=increments
+        and frozen_unstated(rules, request, ctx.worker_category),
         apprenticeship_missing=(
             months is not None
             and rules.apprenticeship_credit_share is not None
@@ -283,7 +282,7 @@ def seniority_decision(ctx: RunContext, run: RunSeniority) -> CalculationDecisio
         capability=CAPABILITY,
         status=(
             CalculationStatus.PROVISIONAL
-            if run.missing or run.apprenticeship_missing or run.category_missing
+            if run.reason == REQUIRED_FACT_MISSING or run.apprenticeship_missing
             else CalculationStatus.FINAL
         ),
         reason_code=run.reason,

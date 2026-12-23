@@ -86,6 +86,7 @@ PUBLIC_FACTS: Mapping[str, str] = MappingProxyType({
     "service_lodging": "Employment.service_lodging",
     "seniority": "Employment.seniority",
     "apprenticeship_months": "SeniorityFact.apprenticeship_months",
+    "earned": "SeniorityFact.earned",
     "short_absence_exempt": "SicknessEpisode.short_absence_exempt",
     "prior_worked_days": "SicknessEpisode.prior_worked_days",
     "agricultural_days": "SicknessEpisode.agricultural_days",
@@ -117,6 +118,9 @@ PUBLIC_FACTS: Mapping[str, str] = MappingProxyType({
     "in_periodic_shift": "OvertimeEvent.in_periodic_shift",
     "supplementary_hours_before": "OvertimeEvent.supplementary_hours_before",
     "agreed_annual_hours": "OvertimeEvent.agreed_annual_hours",
+    "weekly_supplementary_hours_before": (
+        "OvertimeEvent.weekly_supplementary_hours_before"
+    ),
     "multiweek_hours_before": "OvertimeEvent.multiweek_hours_before",
     "young_member": "PensionFundEnrolment.young_member",
     "enrolled_on": "PensionFundEnrolment.enrolled_on",
