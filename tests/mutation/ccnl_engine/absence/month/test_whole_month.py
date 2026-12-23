@@ -116,7 +116,7 @@ def test_a_month_without_pay_loses_the_element_no_quota_counts() -> None:
     """Logistica 3S: 2,124.32 and the 10.00 of the EDR of 2021, 2,134.32."""
     result = _run(_LOGISTICA, "3S")
     assert result.unpaid_absence_deduction == _D("2134.32")
-    assert (_left(result), _tfr_base(result), result.period_net) == (0, 0, 0)
+    assert (_left(result), _tfr_base(result), result.period_net) == (_D(0),) * 3
 
 
 def test_one_day_worked_keeps_the_element() -> None:
@@ -138,7 +138,7 @@ def test_the_tfr_base_does_not_lose_what_it_never_had() -> None:
     """
     result = _run(_LOGISTICA, "3S", roles=frozenset({"maneggio_denaro"}))
     assert result.unpaid_absence_deduction == _D("2219.29")
-    assert (_left(result), _tfr_base(result)) == (0, 0)
+    assert (_left(result), _tfr_base(result)) == (_D(0), _D(0))
 
 
 @pytest.mark.parametrize(
