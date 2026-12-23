@@ -112,6 +112,42 @@ def test_a_regime_paid_directly_has_inps_pay_every_day() -> None:
     ]
 
 
+def test_a_new_year_does_not_start_the_fixed_term_days_again() -> None:
+    """Circ. 160/1983: 40 days of work, 40 days of the illness in all."""
+    episode = SicknessEpisode(
+        "a", date(2026, 12, 1), date(2027, 1, 31), prior_worked_days=40
+    )
+    assert _kinds(episode, _rules(hired_on=date(2025, 1, 1)))[-1] == (
+        date(2027, 1, 10),
+        date(2027, 1, 31),
+        SickDayKind.FIXED_TERM_LIMIT,
+        False,
+    )
+
+
+def test_the_thirty_days_are_paid_once_across_two_years() -> None:
+    """From 11 December to 9 January; a relapse of March has 30 of its own."""
+    rules = _rules(hired_on=date(2025, 1, 1))
+    episode = SicknessEpisode(
+        "a", date(2026, 12, 11), date(2027, 1, 20), prior_worked_days=20
+    )
+    assert [(k[1], k[2]) for k in _kinds(episode, rules)] == [
+        (date(2026, 12, 13), SickDayKind.CARENZA),
+        (date(2027, 1, 9), SickDayKind.INDEMNIFIED),
+        (date(2027, 1, 20), SickDayKind.FIXED_TERM_LIMIT),
+    ]
+    relapse = SicknessEpisode(
+        "b", date(2027, 3, 1), date(2027, 3, 5), "a", prior_worked_days=20
+    )
+    segments = classify_days(
+        relapse,
+        (relapse.started_on, relapse.ended_on),
+        SicknessHistory((episode,)),
+        rules,
+    )
+    assert {s.kind for s in segments} == {SickDayKind.INDEMNIFIED}
+
+
 def test_thirty_days_a_year_paid_by_inps_when_work_was_short() -> None:
     """20 days of work: 30 days of 2026 paid, every INPS day directly."""
     episode = SicknessEpisode(

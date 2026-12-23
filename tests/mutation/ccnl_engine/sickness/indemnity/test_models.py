@@ -122,6 +122,7 @@ class TestSickPayRegimes:
         regime = rates.for_regime("pubblici_esercizi")
         assert regime.band_rate(4) == Decimal("0.80")
         assert regime.band_rate(180) == Decimal("0.80")
+        assert (regime.band_rate(3), regime.band_rate(400)) == (0, Decimal("0.80"))
         assert (regime.carenza_days, regime.annual_max_days) == (3, 180)
 
     def test_no_regime_keeps_the_general_bands(self) -> None:
