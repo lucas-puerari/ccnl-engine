@@ -58,9 +58,7 @@ if TYPE_CHECKING:
     from ccnl_engine.event.handlers import FringeThreshold
     from ccnl_engine.leave.handlers import LeaveTerms
     from ccnl_engine.pay_item.policies import PolicyContext, PolicyResolver
-    from ccnl_engine.regime.models import (
-        PreferentialTaxRegime,
-    )
+    from ccnl_engine.regime.models import PreferentialTaxRegime
     from ccnl_engine.termination.notice.services import NoticeTerms
     from ccnl_engine.variable_pay.models import TravelAllowanceRules
     from ccnl_engine.variable_pay.travel.terms import TravelTerms
