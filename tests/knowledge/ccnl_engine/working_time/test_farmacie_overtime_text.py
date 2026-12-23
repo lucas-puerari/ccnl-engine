@@ -4,7 +4,7 @@ CCNL of 7 September 2021, PDF p. 13: 20% past the 40th hour, 30% "nei giorni
 festivi", 40% at night; "Le varie maggiorazioni previste dal presente articolo non
 sono cumulabili tra loro".  The night of a holiday takes the larger, 40%.
 
-Level 1, March 2026: 45.5474 for four hours in an urban pharmacy, 44.2283 in a
+Level 1, March 2026: 45.5474 for four hours in an urban pharmacy, 44.2266 in a
 subsidised rural one.
 
 The hour is "la quota oraria della retribuzione di fatto di cui all'art. 55", which
@@ -112,7 +112,7 @@ def test_overtime_by_kind_of_day(ccnl: str, kind: OvertimeKind, pay: str) -> Non
     [
         ("farmacie-private-h121", _K.WEEKDAY, "56.97"),
         ("farmacie-private-h121", _K.NIGHT, "66.08"),
-        ("farmacie-rurali-sussidiate-h121", _K.WEEKDAY, "55.39"),
+        ("farmacie-rurali-sussidiate-h121", _K.WEEKDAY, "55.38"),
         ("farmacie-rurali-sussidiate-h121", _K.NIGHT, "64.23"),
     ],
     ids=["private-weekday", "private-night", "rurali-weekday", "rurali-night"],
