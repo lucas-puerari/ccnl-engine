@@ -200,13 +200,23 @@ def gold_cases() -> Json:
     """Return the verified reference cases and the validation packets.
 
     Returns:
-        Each verified case by CCNL, and each packet with its artifact kind
-        and provider.
+        Each verified case by CCNL, those on a generated payslip apart, and
+        each packet with its artifact kind and provider.
     """
-    verified = {
-        ccnl: [c.file for c in cases if c.verification == "verified"]
-        for ccnl, cases in index().items()
-    }
+    verified, generated = (
+        {
+            ccnl: files
+            for ccnl, cases in index().items()
+            if (
+                files := [
+                    c.file
+                    for c in cases
+                    if c.verification == "verified" and c.generated is made
+                ]
+            )
+        }
+        for made in (False, True)
+    )
     packets = []
     for path in sorted(PACKETS_DIR.glob("*.json")):
         packet = json.loads(path.read_text(encoding="utf-8"))
@@ -216,7 +226,8 @@ def gold_cases() -> Json:
             "provider": packet["versions"].get("provider"),
         })
     return {
-        "verified_reference_cases": {c: n for c, n in verified.items() if n},
+        "verified_reference_cases": verified,
+        "generated_payslip_cases": generated,
         "validation_packets": packets,
     }
 
@@ -264,6 +275,7 @@ def render(dossier: Json) -> str:
     cases, packets = dossier["gold_cases"], dossier["gold_cases"]["validation_packets"]
     unproven = sum(len(v) for v in ev["readiness_baseline"]["provider output"].values())
     verified = sum(len(v) for v in cases["verified_reference_cases"].values())
+    generated = sum(len(v) for v in cases["generated_payslip_cases"].values())
     provided = sum(p["kind"] != "engine_provisional" for p in packets)
     signed = len(dossier["sign_off"]["human_signed_off"])
     coverage = [
@@ -313,6 +325,7 @@ def render(dossier: Json) -> str:
         "## Gold cases and sign-off",
         "",
         f"- Verified reference cases: {verified}.",
+        f"- Cases on a payslip generated on fictitious data: {generated}.",
         f"- Validation packets: {len(packets)}, with a provider output: {provided}.",
         (
             f"- CCNLs signed off by a person: {signed}; AI reviews: "

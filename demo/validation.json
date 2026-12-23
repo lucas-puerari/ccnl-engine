@@ -10,6 +10,42 @@
     "employer_cost"
   ],
   "ccnl": {
+    "autoscuole-unasca": {
+      "scenarios": [
+        {
+          "scenario": "ordinary_month",
+          "level": "4",
+          "period": "2026-03",
+          "provider": "PagheOpen 02.80.34, tables of 2026-10-15",
+          "matched": [
+            "tax",
+            "tfr"
+          ],
+          "explained": [
+            "net"
+          ],
+          "not_compared": [
+            "base_salary",
+            "gross",
+            "employee_contributions",
+            "employer_contributions",
+            "employer_cost"
+          ]
+        }
+      ],
+      "covered": [
+        "tax",
+        "net",
+        "tfr"
+      ],
+      "uncovered": [
+        "base_salary",
+        "gross",
+        "employee_contributions",
+        "employer_contributions",
+        "employer_cost"
+      ]
+    },
     "commercio-confcommercio": {
       "scenarios": [
         {

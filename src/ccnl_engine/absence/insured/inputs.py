@@ -95,22 +95,32 @@ class MaternityLeaveEvent:
             payments, over 30); ``None`` when not stated.
         variable_pay: Normally earned monthly amounts by kind, used only in
             the CCNL integration target, never in the INPS base.
+        first_day_of_leave: First day of the leave of the same maternity when
+            an earlier event holds it, moved on by the days of any break
+            between the two; ``None`` for a leave that starts here.
 
     Raises:
-        InvalidInputError: When a day is not a date, the leave ends before
-            it starts or ``maternity_base_pay`` is not an :class:`InpsSicknessBase`.
+        InvalidInputError: When a day is not a date, the days are out of order
+            or ``maternity_base_pay`` is not an :class:`InpsSicknessBase`.
     """
 
     started_on: date
     ended_on: date
     maternity_base_pay: InpsSicknessBase | None = None
     variable_pay: tuple[MaternityVariablePay, ...] = ()
+    first_day_of_leave: date | None = None
 
     def __post_init__(self) -> None:  # noqa: D105
         for name in ("started_on", "ended_on"):
             require_date(
                 getattr(self, name), f"MaternityLeaveEvent.{name}", feature=_MATERNITY
             )
+        field = "MaternityLeaveEvent.first_day_of_leave"
+        first = self.first_day_of_leave
+        require_date(first, field, feature=_MATERNITY, optional=True)
+        if first is not None and first > self.started_on:
+            msg = f"{field} must not follow started_on"
+            raise InvalidInputError(msg, field=field, feature=_MATERNITY)
         require_instance(
             self.maternity_base_pay,
             InpsSicknessBase,

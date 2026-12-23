@@ -9,19 +9,22 @@ from __future__ import annotations
 
 from datetime import date
 from decimal import Decimal
-from typing import TYPE_CHECKING
+from types import SimpleNamespace
+from typing import TYPE_CHECKING, cast
 
 import pytest
 
 from ccnl_engine.catalog.loaders import load_ccnl
 from ccnl_engine.errors import InvalidInputError
 from ccnl_engine.events import DisciplinaryFineEvent
-from ccnl_engine.personal_withholding.fine.rules import ccnl_cap
+from ccnl_engine.personal_withholding.fine.rules import CcnlFineCap, ccnl_cap, lower_cap
 from ccnl_engine.working_time.hourly.policies import HourlyTerms
 from tests.knowledge.ccnl_engine.turismo_cases import MAIN, run
 
 if TYPE_CHECKING:
     from ccnl_engine.decision.models import CalculationDecision, CalculationIssue
+    from ccnl_engine.personal_withholding.fine.models import FineCap
+    from ccnl_engine.working_time.hourly.policies import HourlyBase
 
 pytestmark = pytest.mark.census("turismo-federalberghi")
 
@@ -37,28 +40,80 @@ def _fined(
     return decision, [i for i in result.issues if i.capability == "disciplinary_fine"]
 
 
-def test_six_days_have_the_cap_of_the_law_and_a_notice() -> None:
-    """A fine of 20.00 is whole: the notice alone, the four hours as the cap."""
-    decision, issues = _fined("20", True, 6)
+def test_five_days_stop_at_the_three_hours() -> None:
+    """Half a day of pay is 31.94: the ceiling, 28.97, comes first."""
+    decision, issues = _fined("30", True, 5)
 
-    assert decision.amount == Decimal(20)
-    assert decision.source is None
+    assert decision.amount == Decimal("28.97")
+    assert decision.source is not None
+    assert decision.source.page == "130"
     assert decision.inputs == {
-        "fine": Decimal(20),
-        "withheld": Decimal(20),
+        "fine": Decimal(30),
+        "withheld": Decimal("28.97"),
         "cap_hours": Decimal(4),
         "cap": Decimal("38.62"),
+        "ccnl_cap_hours": Decimal(3),
+        "ccnl_cap": Decimal("28.97"),
     }
     (issue,) = issues
-    assert (issue.code, issue.fact, issue.blocks) == (
-        "disciplinary_fine_absence_uncapped",
-        None,
-        False,
-    )
     assert issue.message == (
-        "the CCNL caps no fine for an unjustified absence of 6 days: the fine is "
-        "checked against four hours of base pay only (art. 7 c. 4 L. 300/1970)"
+        "the fine of 30 exceeds 3 hours of pay, 28.97 (CCNL): 28.97 is withheld "
+        "and 1.03 is not"
     )
+
+
+def _clause(rule: str, ceiling: str | None) -> CcnlFineCap:
+    work = load_ccnl(MAIN).work_rules
+    assert work is not None
+    (hours,) = work.fine_caps
+    ceilings = None if ceiling is None else _share(hours, ceiling)
+    return CcnlFineCap(_share(hours, rule), ceiling=ceilings)
+
+
+def _share(cap: FineCap, share: str) -> FineCap:
+    return cap.model_copy(update={"hours": None, "daily_share": Decimal(share)})
+
+
+@pytest.mark.parametrize(
+    ("rule", "ceiling", "used", "amount"),
+    [
+        ("0.5", None, "0.5", "50.00"),
+        ("0.5", "0.4", "0.4", "40.00"),
+        ("0.5", "0.6", "0.5", "50.00"),
+    ],
+)
+def test_the_lower_of_the_two_caps(
+    rule: str, ceiling: str | None, used: str, amount: str
+) -> None:
+    """A day of 100: the ceiling counts only when it is below the rule."""
+    terms = HourlyTerms(ccnl=load_ccnl(MAIN), level_code="4")
+    base = cast("HourlyBase", SimpleNamespace(monthly=Decimal(2600)))
+    event = DisciplinaryFineEvent(_DAY, Decimal(60), True, 5)
+
+    cap, found = lower_cap(_clause(rule, ceiling), event, terms, base)
+
+    assert cap.daily_share == Decimal(used)
+    assert found == Decimal(amount)
+
+
+def test_a_cap_without_a_day_of_pay_is_left_open() -> None:
+    """The rule and no amount, whatever the ceiling."""
+    base = cast("HourlyBase", SimpleNamespace(monthly=Decimal(2600)))
+    event = DisciplinaryFineEvent(_DAY, Decimal(60), True, 5)
+
+    cap, found = lower_cap(_clause("0.5", "0.4"), event, HourlyTerms(), base)
+
+    assert (cap.daily_share, found) == (Decimal("0.5"), None)
+
+
+def test_past_the_bands_the_ceiling_is_the_only_cap() -> None:
+    """Six days: the three hours are the rule, and nothing is left to ask."""
+    terms = HourlyTerms(ccnl=load_ccnl(MAIN), level_code="4")
+    cap = ccnl_cap(DisciplinaryFineEvent(_DAY, Decimal(5), True, 6), terms)
+
+    assert cap is not None
+    assert cap.rule.hours == Decimal(3)
+    assert (cap.absence_rule, cap.ceiling) == (None, None)
 
 
 @pytest.mark.parametrize(
@@ -105,14 +160,16 @@ def test_the_three_hours_hold_until_the_days_are_stated(
     assert share == (None if one_day is None else Decimal(one_day))
 
 
-def test_the_stated_days_take_the_place_of_the_three_hours() -> None:
-    """Two days, a tenth of a day of pay, and no second cap."""
+def test_the_stated_days_have_the_three_hours_as_the_ceiling() -> None:
+    """Two days, a tenth of a day of pay, and nothing to ask."""
     terms = HourlyTerms(ccnl=load_ccnl(MAIN), level_code="4")
     cap = ccnl_cap(DisciplinaryFineEvent(_DAY, Decimal(5), True, 2), terms)
 
     assert cap is not None
     assert (cap.rule.hours, cap.rule.daily_share) == (None, Decimal("0.10"))
     assert cap.absence_rule is None
+    assert cap.ceiling is not None
+    assert cap.ceiling.hours == Decimal(3)
 
 
 @pytest.mark.parametrize("absence", [None, False])

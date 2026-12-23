@@ -509,7 +509,9 @@
       "state": "implemented",
       "scenarios": [
         "tests/knowledge/ccnl_engine/personal_withholding/test_fipe_fine_text.py::test_a_fine_stops_at_the_cap_of_its_reason[five-days-pubblici-esercizi-fipe-angem]",
-        "tests/knowledge/ccnl_engine/personal_withholding/test_fipe_fine_text.py::test_a_fine_stops_at_the_cap_of_its_reason[one-day-pubblici-esercizi-fipe-angem]"
+        "tests/knowledge/ccnl_engine/personal_withholding/test_fipe_fine_text.py::test_a_fine_stops_at_the_cap_of_its_reason[four-days-pubblici-esercizi-fipe-angem]",
+        "tests/knowledge/ccnl_engine/personal_withholding/test_fipe_fine_text.py::test_a_fine_stops_at_the_cap_of_its_reason[one-day-pubblici-esercizi-fipe-angem]",
+        "tests/knowledge/ccnl_engine/personal_withholding/test_fipe_fine_text.py::test_a_fine_stops_at_the_cap_of_its_reason[six-days-pubblici-esercizi-fipe-angem]"
       ],
       "remediation": "Recheck the linked tests against art. 145 c. 2 (2018 text, p. 112) when the text changes"
     },
@@ -570,7 +572,9 @@
         "tests/knowledge/ccnl_engine/compensation/test_fipe_guarantee_element_text.py::test_the_amounts_of_comma_10[Qa-186.00]",
         "tests/knowledge/ccnl_engine/compensation/test_fipe_guarantee_element_text.py::test_the_proportions_of_commi_5_and_6[hired-in-july]",
         "tests/knowledge/ccnl_engine/compensation/test_fipe_guarantee_element_text.py::test_the_proportions_of_commi_5_and_6[part-time]",
-        "tests/knowledge/ccnl_engine/compensation/test_fipe_guarantee_element_text.py::test_the_proportions_of_commi_5_and_6[unpaid-days]"
+        "tests/knowledge/ccnl_engine/compensation/test_fipe_guarantee_element_text.py::test_the_proportions_of_commi_5_and_6[unpaid-days]",
+        "tests/knowledge/ccnl_engine/compensation/test_guarantee_element_seasonal_text.py::test_a_seasonal_business_does_not_owe_it[pubblici-esercizi-fipe-angem-beach]",
+        "tests/knowledge/ccnl_engine/compensation/test_guarantee_element_seasonal_text.py::test_a_seasonal_business_does_not_owe_it[pubblici-esercizi-fipe-angem-seasonal]"
       ],
       "remediation": "Recheck the linked tests against art. 13 cc. 5-11 of the 2024 renewal when the text changes"
     },
@@ -1825,6 +1829,30 @@
         "tests/knowledge/ccnl_engine/compensation/test_fipe_station_cafe_service_text.py::test_the_service_with_the_former_concessionaire_counts"
       ],
       "remediation": "Art. 238 (PDF p. 161): 'il riconoscimento, a tutti gli effetti, al personale dipendente, dell'anzianità di servizio prestato in via continuativa nello stesso caffè ristoratore' of the FS stations, or with the same concessionaire in another. The caller states the first day of that service in SeniorityFact.since, apart from the hire; recheck at the next renewal"
+    },
+    {
+      "id": "severance_overtime_and_premiums_in_base",
+      "institute": "severance",
+      "variant": "overtime_and_premiums_in_base",
+      "source": {
+        "document_id": "fipe-ccnl-2018-02-08",
+        "section": "Articolo 217"
+      },
+      "discriminant": "OvertimeEvent.non_occasional; .regular of NightShiftEvent, HolidayWorkEvent and ShiftWorkEvent",
+      "rule": "ccnl/pubblici-esercizi-fipe-angem:work_rules.supplement_tfr",
+      "calculation": "severance",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_supplement_tfr_texts.py::test_nights_not_stated_as_regular_stay_out[fipe]",
+        "tests/knowledge/ccnl_engine/working_time/test_supplement_tfr_texts.py::test_the_clause_sets_the_base[fipe-elastic-increase]",
+        "tests/knowledge/ccnl_engine/working_time/test_supplement_tfr_texts.py::test_the_clause_sets_the_base[fipe-elastic-placement]",
+        "tests/knowledge/ccnl_engine/working_time/test_supplement_tfr_texts.py::test_the_clause_sets_the_base[fipe-holiday]",
+        "tests/knowledge/ccnl_engine/working_time/test_supplement_tfr_texts.py::test_the_clause_sets_the_base[fipe-month]",
+        "tests/knowledge/ccnl_engine/working_time/test_supplement_tfr_texts.py::test_the_clause_sets_the_base[fipe-nights]",
+        "tests/knowledge/ccnl_engine/working_time/test_supplement_tfr_texts.py::test_the_clause_sets_the_base[fipe-overtime]",
+        "tests/knowledge/ccnl_engine/working_time/test_supplement_tfr_texts.py::test_the_clause_sets_the_base[fipe-supplementary]"
+      ],
+      "remediation": "Recheck that art. 217 names neither overtime nor premiums among the pay left out, so what is regular is in, and that the part-time hours of arts. 79 and 82 stay out."
     },
     {
       "id": "sickness_alberghi_diurni",

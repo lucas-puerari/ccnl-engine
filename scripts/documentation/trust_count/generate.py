@@ -40,6 +40,7 @@ from ccnl_engine.provenance.ruleset.models import (
 )
 from scripts.provenance import rules as payable_rules
 from scripts.provenance.reference_case import check as reference_cases
+from scripts.provenance.reference_case.generated import is_generated
 
 if TYPE_CHECKING:
     from collections.abc import Mapping
@@ -147,13 +148,14 @@ def _reference_case_counts() -> dict[str, str]:
         Snippets keyed by marker name.
     """
     paths = sorted(reference_cases.CASES_DIR.glob("*.json"))
-    counts = reference_cases.count_by_status([
-        reference_cases.load_case(path) for path in paths
-    ])
+    cases = [reference_cases.load_case(path) for path in paths]
+    counts = reference_cases.count_by_status(cases)
+    generated = sum(map(is_generated, cases))
     return {
         "reference-cases": str(sum(counts.values())),
         "reference-cases-source-linked": str(counts["source_linked"]),
-        "reference-cases-verified": str(counts["verified"]),
+        "reference-cases-verified": str(counts["verified"] - generated),
+        "reference-cases-generated": str(generated),
     }
 
 

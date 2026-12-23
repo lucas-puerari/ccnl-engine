@@ -1,9 +1,7 @@
 """Steps of one run: events, amounts and decisions.
 
-Each step reads the run context and the outputs of the steps before it;
-the credits and the postings follow in :mod:`.period._posting`. The steps
-only orchestrate: the inputs they gather come from :mod:`._pipeline_inputs`
-and the formulas live in the collaborators they call.
+Each step reads the run context and the outputs of the steps before it; the
+steps only orchestrate, the formulas live in the collaborators they call.
 """
 
 from __future__ import annotations
@@ -26,6 +24,7 @@ from ccnl_engine.compensation.renewal_minimum.services import (
     renewal_minimum,
     renewal_settlement,
 )
+from ccnl_engine.compensation.season_end.services import season_end_bonus
 from ccnl_engine.compensation.second_level.rules import second_level_decisions
 from ccnl_engine.compensation.sunday_holiday.services import sunday_holiday
 from ccnl_engine.compensation.una_tantum.decisions import una_tantum_decisions
@@ -154,6 +153,7 @@ def run_events(ctx: RunContext) -> RunEvents:
         sunday_holiday(ctx),
         loyalty_award(ctx),
         holiday_bonus(ctx),
+        season_end_bonus(ctx),
     ) + paid
     totals = events.totals
     for part in parts:

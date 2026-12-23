@@ -395,7 +395,9 @@
       "state": "implemented",
       "scenarios": [
         "tests/knowledge/ccnl_engine/personal_withholding/test_fipe_fine_text.py::test_a_fine_stops_at_the_cap_of_its_reason[five-days-pubblici-esercizi-fipe-angem-ristorazione-collettiva]",
-        "tests/knowledge/ccnl_engine/personal_withholding/test_fipe_fine_text.py::test_a_fine_stops_at_the_cap_of_its_reason[one-day-pubblici-esercizi-fipe-angem-ristorazione-collettiva]"
+        "tests/knowledge/ccnl_engine/personal_withholding/test_fipe_fine_text.py::test_a_fine_stops_at_the_cap_of_its_reason[four-days-pubblici-esercizi-fipe-angem-ristorazione-collettiva]",
+        "tests/knowledge/ccnl_engine/personal_withholding/test_fipe_fine_text.py::test_a_fine_stops_at_the_cap_of_its_reason[one-day-pubblici-esercizi-fipe-angem-ristorazione-collettiva]",
+        "tests/knowledge/ccnl_engine/personal_withholding/test_fipe_fine_text.py::test_a_fine_stops_at_the_cap_of_its_reason[six-days-pubblici-esercizi-fipe-angem-ristorazione-collettiva]"
       ],
       "remediation": "Recheck the linked tests against art. 145 c. 2 (2018 text, p. 112) when the text changes"
     },
@@ -1139,6 +1141,26 @@
       "state": "unverified",
       "scenarios": [],
       "remediation": "Review a contract-specific test of seniority:six_quadrennial and confirm each value in src/ccnl_engine/knowledge/agreement/pubblici-esercizi-fipe-angem-ristorazione-collettiva.json#parameters.seniority_increments."
+    },
+    {
+      "id": "severance_overtime_and_premiums_in_base",
+      "institute": "severance",
+      "variant": "overtime_and_premiums_in_base",
+      "source": {
+        "document_id": "confcommerciomilano-it-export-sites-unione-doc-contratti_lavoro-contrattazione_c",
+        "section": "Articolo 217"
+      },
+      "discriminant": "OvertimeEvent.non_occasional; .regular of NightShiftEvent, HolidayWorkEvent and ShiftWorkEvent",
+      "rule": "ccnl/pubblici-esercizi-fipe-angem-ristorazione-collettiva:work_rules.supplement_tfr",
+      "calculation": "severance",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_supplement_tfr_texts.py::test_nights_not_stated_as_regular_stay_out[catering]",
+        "tests/knowledge/ccnl_engine/working_time/test_supplement_tfr_texts.py::test_the_clause_sets_the_base[catering-nights]",
+        "tests/knowledge/ccnl_engine/working_time/test_supplement_tfr_texts.py::test_the_clause_sets_the_base[catering-overtime]",
+        "tests/knowledge/ccnl_engine/working_time/test_supplement_tfr_texts.py::test_the_clause_sets_the_base[catering-supplementary]"
+      ],
+      "remediation": "Recheck that art. 217 names neither overtime nor premiums among the pay left out, so overtime and premiums are in when regular."
     },
     {
       "id": "sickness_inps_eighty_percent",
