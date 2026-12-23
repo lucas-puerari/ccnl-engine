@@ -13,6 +13,10 @@ Level 4 in March 2026, 1,660.69 a month (small hotels 1,653.98): an hour is a
 - one day 5% of 63.8727 = 3.19 (3.18), three days 9.58 (9.54);
 - four days 10% of 255.49 = 25.55 (25.45), five days 31.94 (31.81);
 - six days: no cap of the CCNL, the 38.62 of the law.
+
+Art. 139 is the special clause and takes the place of the three hours.  The
+reading not taken: art. 138 c. 7 a) names the unjustified absences among the
+cases of the fine, and five days would stop at 28.97 (28.85).
 """
 
 from __future__ import annotations
