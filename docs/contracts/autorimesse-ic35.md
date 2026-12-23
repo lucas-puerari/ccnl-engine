@@ -41,7 +41,7 @@ Derived from the capability registry. The scenario features and the ones outside
 |---|---|---|
 | **Extraction method** | 🤖 AI-assisted | How the values were read from the sources |
 | **Extraction review** | 🔴 Unverified | Whether a person checked the extracted file against its sources |
-| **Rule provenance** | 66 verified / 41 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md#provenance-status)) |
+| **Rule provenance** | 70 verified / 37 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md#provenance-status)) |
 | **Ruleset confidence** | 🔴 Unverified | The confidence the ruleset declares as a whole |
 | **Readiness** | 🧪 Exploratory | Whether runs of this contract can be paid in `operational` mode ([tiers](../trust/what-is-verified.md#the-three-tiers)) |
 
@@ -50,7 +50,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Last renewal** | 2025-12-09 |
-| **Last review** | 2026-12-13 |
+| **Last review** | 2026-12-23 |
 | **Latest salary tranche** | 2027-11-01 |
 
 ## Review history
@@ -78,6 +78,7 @@ concerne la retribuzione, la stessa è determinata come segue:
 | 2026-11-28 | claude-opus-5-5 (ai) | Trasferta of art. 22 and the parental top-up of art. 68 and 79: quotes located in the cited file by sha256 with pdftotext, values read against the quotes. | corrected | Corrected: the research proposal put the abroad amounts 8.50 and 11.00 on the Italian bands of 12-18 and 18-24 hours; the text has 6.50 and 8.50 in Italy, 8.50 and 11.00 abroad.<br>Applied: work_rules.travel_allowance for the personale viaggiante (meal and overnight quotas in Italy and abroad, no trasferta up to 6 hours, bands of hours away with board and lodging in kind); the altro personale is refunded its costs; no TFR rule.<br>Applied: the parental top-up re-sourced to art. 68 of the 2025-2027 text; adoption and foster care counted from the entry into the family; the administrative hours of art. 79 are shares of the daily hours, deducted at the daily pay by 26 over the daily hours (work_rules.parental_hourly.daily_quota_hours); limitation parental_top_up_scope resolved. |
 | 2026-12-11 | ai (ai) | CCNL 2025-2027, PDF p. 25, Indennità di funzione, checked with pdftotext against the full signed text. | corrected | Q1 receives EUR 67 and Q2 EUR 51 gross monthly from qualification; included in TFR and the 13th and 14th only, not the hourly overtime base or other contractual institutes; ordinary INPS/IRPEF applies. |
 | 2026-12-13 | claude-opus-5-5 (ai) | The notice, proposed by a separate model from the signed text in force in 2026 and checked on its pages. | corrected | Notice article read on PDF p. 99: every band of the table and the resignation rule checked against the proposal; 8 bands encoded. |
+| 2026-12-23 | claude-opus-5-6 (ai) | The overtime bands and the hourly base: art. 21 (PDF p. 47, page image) and art. 40 (PDF p. 87) of the text of 2025-2027. | corrected | The hourly base left out contingenza, E.D.R. and E.A.R.: the retribuzione individuale of art. 40 holds them.<br>The overtime of a Sunday was paid as that of a working day, 25% and 50% at night: art. 21 makes it festivo, 65% and 75%.<br>The four bands cited a secondary site: art. 21 confirms 25%, 50%, 65% and 75%. |
 
 ## Salary table
 

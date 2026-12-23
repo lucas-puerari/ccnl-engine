@@ -453,9 +453,12 @@
       "discriminant": "holiday_day_65",
       "rule": "src/ccnl_engine/knowledge/agreement/agenzie-marittime-i481.json#work_rules.time_supplements.overtime_bands[OT_FESTIVO]",
       "calculation": "overtime",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Collect specific test for overtime/holiday_day_65 and verify bundle values."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_agenzie_marittime_overtime_text.py::test_the_overtime_of_each_kind_of_day[holiday]",
+        "tests/knowledge/ccnl_engine/working_time/test_agenzie_marittime_overtime_text.py::test_the_overtime_of_each_kind_of_day[sunday]"
+      ],
+      "remediation": "Recheck art. 19 when the text changes."
     },
     {
       "id": "overtime_holiday_night_75",
@@ -468,9 +471,12 @@
       "discriminant": "holiday_night_75",
       "rule": "src/ccnl_engine/knowledge/agreement/agenzie-marittime-i481.json#work_rules.time_supplements.overtime_bands[OT_NOTTURNO_FESTIVO]",
       "calculation": "overtime",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Collect specific test for overtime/holiday_night_75 and verify bundle values."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_agenzie_marittime_overtime_text.py::test_the_overtime_of_each_kind_of_day[holiday-at-night]",
+        "tests/knowledge/ccnl_engine/working_time/test_agenzie_marittime_overtime_text.py::test_the_overtime_of_each_kind_of_day[sunday-at-night]"
+      ],
+      "remediation": "Recheck art. 19 when the text changes."
     },
     {
       "id": "overtime_weekday_day_25",
@@ -483,9 +489,11 @@
       "discriminant": "weekday_day_25",
       "rule": "src/ccnl_engine/knowledge/agreement/agenzie-marittime-i481.json#work_rules.time_supplements.overtime_bands[OT_DIURNO]",
       "calculation": "overtime",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Collect specific test for overtime/weekday_day_25 and verify bundle values."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_agenzie_marittime_overtime_text.py::test_the_overtime_of_each_kind_of_day[day]"
+      ],
+      "remediation": "Recheck art. 19 when the text changes."
     },
     {
       "id": "overtime_weekday_night_50",
@@ -498,9 +506,11 @@
       "discriminant": "weekday_night_50",
       "rule": "src/ccnl_engine/knowledge/agreement/agenzie-marittime-i481.json#work_rules.time_supplements.overtime_bands[OT_NOTTURNO]",
       "calculation": "overtime",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Collect specific test for overtime/weekday_night_50 and verify bundle values."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_agenzie_marittime_overtime_text.py::test_the_overtime_of_each_kind_of_day[night]"
+      ],
+      "remediation": "Recheck art. 19 when the text changes."
     },
     {
       "id": "paid_leave_bereavement",
