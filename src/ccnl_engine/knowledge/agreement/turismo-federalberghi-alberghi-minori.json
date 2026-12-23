@@ -4946,7 +4946,7 @@
     "effective_until": null,
     "source": "https://intranet.federalberghi.it/pubblicazioni/CCNL%20Turismo/CCNL%20Turismo%205%20luglio%202024/ccnl%20turismo%20-%20ipotesi%20di%20accordo%205%20luglio%202024.pdf",
     "verification_status": "unverified",
-    "source_hash": "eda62d5153143af1e813bb840500a2f93ccae0ba7699928d29c4bc8e219720c6",
+    "source_hash": "41084802c862a4f8e3a7f5195563aa4e7329bb4daf12711814f149a4f2ee2621",
     "published_at": "2026-11-01",
     "source_type": "contracting_party"
   },
@@ -5225,6 +5225,7 @@
           "applies_to_kinds": [
             "supplementare"
           ],
+          "tfr": "excluded",
           "provenance": {
             "status": "verified",
             "location": {
@@ -5240,7 +5241,7 @@
               "section": "Articolo 70 - Caratteristiche del rapporto",
               "quote": "il conguaglio relativo alla gratifica natalizia, alla gratifica di ferie, alla retribuzione del periodo di ferie ed al trattamento di fine rapporto avverrà, in via forfetaria, applicando al compenso per il lavoro supplementare la maggiorazione percentuale del trenta per cento"
             },
-            "transformation": "Part-time supplementary hours paid at the hourly pay plus the flat 30% of art. 70 c. 5 (OCR of the scan).",
+            "transformation": "Part-time supplementary hours paid at the hourly pay plus the flat 30% of art. 70 c. 5 (OCR of the scan). Out of the TFR base: the 30% already settles the 'conguaglio relativo [...] al trattamento di fine rapporto' (art. 70 c. 5, p. 97), so the hours in the base would pay it twice.",
             "extraction": {
               "method": "manual",
               "extraction_timestamp": "2026-12-18T00:00:00Z",
@@ -5269,6 +5270,7 @@
           "applies_to_kinds": [
             "elastica_collocazione"
           ],
+          "tfr": "excluded",
           "provenance": {
             "status": "verified",
             "location": {
@@ -5284,7 +5286,7 @@
               "section": "Articolo 74 - Disciplina delle clausole flessibili",
               "quote": "Le ore di lavoro ordinarie, richieste a seguito dell'applicazione di clausole flessibili verranno retribuite, per le sole ore in cui la variazione stessa viene effettuata, in misura non inferiore alla sola maggiorazione dell'1,5% da calcolare sulla quota oraria della retribuzione"
             },
-            "transformation": "Hours moved under the clause are already in the pay (OvertimeKind.ELASTIC_PLACEMENT, premium only): 1.5% of the hourly quota; the scan's OCR reads '1,52%', art. 76 c. 2 names 'le maggiorazioni dell'1,5% previste dai precedenti articoli 74 e 75'.",
+            "transformation": "Hours moved under the clause are already in the pay (OvertimeKind.ELASTIC_PLACEMENT, premium only): 1.5% of the hourly quota; the scan's OCR reads '1,52%', art. 76 c. 2 names 'le maggiorazioni dell'1,5% previste dai precedenti articoli 74 e 75'. Out of the TFR base by art. 76 c. 1 (p. 99): 'Le maggiorazioni previste dai precedenti articoli 74 e 75 non rientrano nella retribuzione ed escludono il computo del compenso per la prestazione del lavoro a seguito dell'applicazione di clausole flessibili od elastiche su ogni altro istituto'.",
             "extraction": {
               "method": "manual",
               "extraction_timestamp": "2026-12-18T00:00:00Z",
@@ -5313,6 +5315,7 @@
           "applies_to_kinds": [
             "elastica_aumento"
           ],
+          "tfr": "excluded",
           "provenance": {
             "status": "verified",
             "location": {
@@ -5328,7 +5331,7 @@
               "section": "Articolo 75 - Disciplina delle clausole elastiche",
               "quote": "verranno retribuite con la quota oraria della retribuzione e la maggiorazione forfetariamente e convenzionalmente determinata almeno nella misura del 31,5% (30% + 1,5%) da calcolare sulla quota oraria della retribuzione"
             },
-            "transformation": "Added hours paid at the hourly quota plus 31.5% (OvertimeKind.ELASTIC_INCREASE). Art. 76 c. 1 keeps the premiums of arts. 74-75 out of every other institute.",
+            "transformation": "Added hours paid at the hourly quota plus 31.5% (OvertimeKind.ELASTIC_INCREASE). Art. 76 c. 1 keeps the premiums of arts. 74-75 out of every other institute. Out of the TFR base by art. 76 c. 1 (p. 99): 'Le maggiorazioni previste dai precedenti articoli 74 e 75 non rientrano nella retribuzione ed escludono il computo del compenso per la prestazione del lavoro a seguito dell'applicazione di clausole flessibili od elastiche su ogni altro istituto'.",
             "extraction": {
               "method": "manual",
               "extraction_timestamp": "2026-12-18T00:00:00Z",
@@ -5401,6 +5404,7 @@
           },
           "hours_paid_apart": false,
           "role": "qualifica_notturna",
+          "tfr": "included",
           "provenance": {
             "status": "verified",
             "location": {
@@ -5416,7 +5420,7 @@
               "section": "Art. 216 c.2 - Lavoro notturno",
               "quote": "A decorrere dal 1° giugno 1990, al personale con qualifica notturna la maggiorazione di cui sopra compete nella misura del 12 per cento"
             },
-            "transformation": "Reserved to the role qualifica_notturna of Employment.roles.",
+            "transformation": "Reserved to the role qualifica_notturna of Employment.roles. In the TFR base: the CCNL is silent (art. 196) and the night work of staff of a night qualifica is not occasional (art. 2120 c. 2 c.c.).",
             "note": "Quote read on the OCR of the scanned page, recognition glitches corrected.",
             "extraction": {
               "method": "ai",
@@ -5656,6 +5660,38 @@
           "verified_at": "2026-12-23T04:26:42Z",
           "verification_status": "verified",
           "review_id": "2026-12-23-ai-turismo-federalberghi-alberghi-minori-perimeter-and-gaps"
+        }
+      }
+    },
+    "supplement_tfr": {
+      "overtime": "if_regular",
+      "premiums": "if_regular",
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "ccnl-turismo-2010",
+            "title": "CCNL Turismo 20 febbraio 2010, testo firmato (UILTuCS)",
+            "kind": "associazione",
+            "url": "http://www.uiltucs.it/pdf/turismo/CCNL_Turismo_Confcommercio_2010.pdf",
+            "published_on": "2010-02-20",
+            "sha256": "47f71f5f3f9eb7975837a888f08f8694ca5b1d9e403c85226446c080b7e0f9e4"
+          },
+          "page": "162-163",
+          "section": "Articolo 196 - Trattamento di fine rapporto",
+          "quote": "Per i periodi di servizio prestati a partire dal 1° giugno 1982 il trattamento di cui al comma precedente verrà calcolato in base a quanto stabilito dalla legge 29 maggio 1982 n. 297"
+        },
+        "transformation": "Art. 196 names no pay left out and c. 5 sends the rest to L. 297/1982, so art. 2120 c. 2 c.c. decides: every sum paid 'a titolo non occasionale' is in, regular overtime too. The bands of arts. 70, 74 and 75 have their own rule.",
+        "note": "Read on the page images. The renewals of 18 January 2014 and 5 July 2024 do not replace art. 196. Arts. 222 and 273 (pp. 182 and 202) only lower the paga base of the small hotels and campsites: art. 196 holds for them as it stands.",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-23T05:57:31Z",
+          "effective_from": "2010-02-20",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-23T05:57:31Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-23-ai-turismo-federalberghi-alberghi-minori-supplement-tfr"
         }
       }
     },
@@ -7634,6 +7670,30 @@
           "The file lacked clauses of the same texts that the main file had: the entry pay, the day of the fourteenth and the board, the union dues, the paid training, the end of a fixed term, the end of an apprenticeship, the flexible hours, the bank of hours and the Sunday allowance. Now the two files differ only in the pay table of art. 152 c. 2.",
           "The census rows of the open requirements give their amounts on the pay table of turismo-federalberghi and say so.",
           "Art. 127 cc. 1 and 4: the patron saint's day is in the list and its fall on the weekly rest day was not paid, with a note that it is not in the national calendar. 4 October is not in the list, which is closed."
+        ]
+      },
+      {
+        "id": "2026-12-23-ai-turismo-federalberghi-alberghi-minori-supplement-tfr",
+        "date": "2026-12-23",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Overtime and premiums in the TFR base: arts. 70, 74, 75, 76, 196 and 197 of the 2010 text, read on the page images (pp. 97-99, 162-163), against the renewals of 2014 and 2024.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.supplement_tfr",
+          "work_rules.time_supplements.overtime_bands",
+          "work_rules.time_supplements.supplement_bands"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "http://www.uiltucs.it/pdf/turismo/CCNL_Turismo_Confcommercio_2010.pdf",
+            "sha256": "47f71f5f3f9eb7975837a888f08f8694ca5b1d9e403c85226446c080b7e0f9e4"
+          }
+        ],
+        "findings": [
+          "Every overtime and premium stayed out of the TFR base, while art. 196 leaves the matter to art. 2120 c. 2 c.c., which puts in the pay that is not occasional.",
+          "The supplementary hours (art. 70 c. 5) and the hours of the flexible and elastic clauses (art. 76 c. 1) stay out by the CCNL itself."
         ]
       }
     ]
