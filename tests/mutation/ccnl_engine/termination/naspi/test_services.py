@@ -8,6 +8,7 @@ from typing import TYPE_CHECKING
 
 import pytest
 
+from ccnl_engine.decision.models import CalculationStatus, IssueCause
 from ccnl_engine.employment.period.inputs import (
     CollectiveDismissal,
     EmploymentPeriod,
@@ -16,6 +17,7 @@ from ccnl_engine.employment.period.inputs import (
 )
 from ccnl_engine.termination.naspi.loaders import load_naspi_dismissal_rules
 from ccnl_engine.termination.naspi.rules import naspi_rules
+from ccnl_engine.termination.naspi.services import _case_issue
 
 if TYPE_CHECKING:
     from ccnl_engine.provenance.source.rule.models import RuleProvenance
@@ -66,3 +68,12 @@ def test_the_rules_of_the_case_are_reported(
 def test_a_year_without_rules_reports_none() -> None:
     """2027 has no NASpI maximum yet."""
     assert _rules(None, 2027) == {}
+
+
+def test_a_case_not_stated_is_a_missing_fact_of_the_contribution() -> None:
+    """The issue names the capability, the fact and why it is raised."""
+    issue = _case_issue()
+
+    assert (issue.capability, issue.fact) == ("naspi_dismissal", "naspi_case")
+    assert issue.cause is IssueCause.FACT
+    assert issue.status is CalculationStatus.PROVISIONAL

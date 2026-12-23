@@ -2,13 +2,15 @@
 
 from __future__ import annotations
 
-from decimal import Decimal
 from typing import TYPE_CHECKING
 
 from ccnl_engine.compensation.proration.hourly_rules import hourly_ratio
 from ccnl_engine.variable_pay.commission.guarantee import with_commission_guarantee
-from ccnl_engine.variable_pay.commission.rules import with_commission_average
-from ccnl_engine.variable_pay.inputs import BonusEvent
+from ccnl_engine.variable_pay.commission.rules import paid_absence_commission
+from ccnl_engine.variable_pay.commission.window.rules import (
+    check_commission,
+    month_commissions,
+)
 
 if TYPE_CHECKING:
     from datetime import date
@@ -22,35 +24,21 @@ __all__ = ["with_commission_pay"]
 def with_commission_pay(
     ccnl: CCNL, request: PeriodCalculationRequest, as_of: date
 ) -> CCNL:
-    """Return the CCNL with the commission average, fixed part and minimum.
+    """Return the CCNL with the fixed part and the minimum of the month.
 
     Returns:
-        The CCNL whose level pays the commission average of an extra month,
-        the fixed part agreed with a commission worker and the top-up to the
-        CCNL minimum of a regular month.
+        The CCNL whose level pays the fixed part agreed with a commission
+        worker and the top-up to the CCNL minimum of a regular month.
     """
-    run_kind = "regular" if request.run is None else str(request.run.run_kind)
-    ccnl = with_commission_average(
-        ccnl,
-        request.level_code,
-        run_kind,
-        request.commission_average,
-        request.roles or frozenset(),
-    )
-    commissions = sum(
-        (
-            event.amount
-            for event in request.events
-            if isinstance(event, BonusEvent) and event.kind == "commission"
-        ),
-        Decimal(0),
-    )
+    check_commission(ccnl, request)
+    facts = request.commission
     return with_commission_guarantee(
         ccnl,
         request.level_code,
         as_of,
-        request.commission_fixed_part,
-        commissions,
+        None if facts is None else facts.fixed_part,
+        month_commissions(request),
         hourly_ratio(request.weekly_hours, request.full_time_weekly_hours),
-        regular=run_kind == "regular",
+        regular=request.run is None or request.run.run_kind == "regular",
+        paid_absences=paid_absence_commission(ccnl, request, as_of),
     )

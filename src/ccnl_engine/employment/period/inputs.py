@@ -69,6 +69,9 @@ class EmploymentPeriod:
         dismissal_ground: The ground of a dismissal, read by a CCNL whose
             notice depends on it (ABI allegato 6, Federcasse art. 84);
             ``None`` when not stated.
+        recover_excess_ferie: Whether the employer withholds the ferie taken
+            beyond the accrual at the end, where the CCNL allows it
+            (Autoscuole art. 22 c. 7); ``None`` when not stated.
         training_hours: Hours of the training a CCNL lengthens a resignation
             notice for, in the 36 months before the resignation (CED art.
             194: given by the employer at no cost to the worker; Chimica PMI
@@ -96,21 +99,13 @@ class EmploymentPeriod:
     permanent_incapacity: bool | None = None
     dismissal_ground: DismissalGround | None = None
     training_hours: Decimal | None = None
+    recover_excess_ferie: bool | None = None
 
     def __post_init__(self) -> None:  # noqa: D105
         require_date(self.started_on, "EmploymentPeriod.started_on", feature=FEATURE)
-        require_date(
-            self.uninterrupted_service_started_on,
-            "EmploymentPeriod.uninterrupted_service_started_on",
-            feature=FEATURE,
-            optional=True,
-        )
-        require_date(
-            self.probation_until,
-            "EmploymentPeriod.probation_until",
-            feature=FEATURE,
-            optional=True,
-        )
+        for name in ("uninterrupted_service_started_on", "probation_until", "ended_on"):
+            path = f"EmploymentPeriod.{name}"
+            require_date(getattr(self, name), path, feature=FEATURE, optional=True)
         if self.probation_until is not None and self.probation_until < self.started_on:
             msg = (
                 f"probation_until ({self.probation_until}) must not precede "
@@ -121,9 +116,6 @@ class EmploymentPeriod:
                 field="EmploymentPeriod.probation_until",
                 feature=FEATURE,
             )
-        require_date(
-            self.ended_on, "EmploymentPeriod.ended_on", feature=FEATURE, optional=True
-        )
         if self.ended_on is not None and self.ended_on < self.started_on:
             msg = (
                 f"ended_on ({self.ended_on}) must not precede "
@@ -154,9 +146,7 @@ class EmploymentPeriod:
                 raise InvalidInputError(msg, field=path, feature=FEATURE)
         if self.naspi_case is not None:
             object.__setattr__(self, "naspi_case", self._naspi_case())
-        if self.permanent_incapacity is not None:
-            path = "EmploymentPeriod.permanent_incapacity"
-            require_bool(self.permanent_incapacity, path, feature=FEATURE)
+        self._check_flags()
         object.__setattr__(self, "dismissal_ground", self._ground())
         require_decimal(
             self.training_hours,
@@ -165,6 +155,12 @@ class EmploymentPeriod:
             minimum=Decimal(0),
             optional=True,
         )
+
+    def _check_flags(self) -> None:
+        for name in ("permanent_incapacity", "recover_excess_ferie"):
+            if getattr(self, name) is not None:
+                path = f"EmploymentPeriod.{name}"
+                require_bool(getattr(self, name), path, feature=FEATURE)
 
     def _naspi_case(self) -> NaspiCase | CollectiveDismissal:
         path = "EmploymentPeriod.naspi_case"

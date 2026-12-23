@@ -246,7 +246,8 @@
     "policy_id": "it/tfr/settlement",
     "policy_version": "2026.1",
     "kinds": [
-      "tfr_settlement_item"
+      "tfr_settlement_item",
+      "tfr_advance_item"
     ],
     "effective_from": "2000-01-01",
     "effective_until": null,

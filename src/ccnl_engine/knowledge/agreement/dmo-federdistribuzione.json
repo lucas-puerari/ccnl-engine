@@ -86,7 +86,7 @@
       },
       {
         "kind": "simplification",
-        "text": "Art. 201: the fixed part of the commission-paid staff is stated as PeriodFacts.commission_fixed_part, and a regular run tops it and the commissions of the month up to 105% of the paga base (work_rules.commission_guarantee), as for Commercio art. 217. The una tantum of Art. 197 (July 2024 and 2025) is historic and outside the TFR base (c. 6).",
+        "text": "Art. 201: the fixed part of the commission-paid staff is stated as CommissionFacts.fixed_part, and a regular run tops it and the commissions of the month up to 105% of the paga base (work_rules.commission_guarantee), as for Commercio art. 217. The una tantum of Art. 197 (July 2024 and 2025) is historic and outside the TFR base (c. 6).",
         "capability": "base_salary",
         "monetary_impact": "yes",
         "limitation": {
@@ -94,7 +94,7 @@
           "applies_when": {
             "trigger": "outside_input"
           },
-          "remediation": "Resolved: work_rules.commission_guarantee with PeriodFacts.commission_fixed_part (review of 2026-11-28).",
+          "remediation": "Resolved: work_rules.commission_guarantee with CommissionFacts.fixed_part (review of 2026-11-28).",
           "status": "resolved"
         }
       },
@@ -4132,7 +4132,7 @@
           "section": "Allegato 11, table 'Paga base dal 01/04/2023', row I categoria (operatori di vendita)",
           "quote": "I categoria € 1059,56 - € 530,04 € 1589,60"
         },
-        "transformation": "The operatori di vendita of I and II categoria (protocollo aggiuntivo art. 1: the impiegato di concetto who travels to deal with customers, the impiegato d'ordine who places the goods) are paid by their own rows of the tables, on a career ladder of their own (ladder operatori_vendita), not on the ordinary levels. base_salary is the paga base column; the 'Contingenza + EDR' column is the CONTINGENZA allowance; 'Altri elementi' is '-'. Their commissions are BonusEvent of kind 'commission', topped up to the art. 201 minimum (work_rules.commission_guarantee, PeriodFacts.commission_fixed_part); the travel reimbursements of the protocol are not modelled.",
+        "transformation": "The operatori di vendita of I and II categoria (protocollo aggiuntivo art. 1: the impiegato di concetto who travels to deal with customers, the impiegato d'ordine who places the goods) are paid by their own rows of the tables, on a career ladder of their own (ladder operatori_vendita), not on the ordinary levels. base_salary is the paga base column; the 'Contingenza + EDR' column is the CONTINGENZA allowance; 'Altri elementi' is '-'. Their commissions are BonusEvent of kind 'commission', topped up to the art. 201 minimum (work_rules.commission_guarantee, CommissionFacts.fixed_part); the travel reimbursements of the protocol are not modelled.",
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-5",
@@ -4438,7 +4438,7 @@
           "section": "Allegato 11, table 'Paga base dal 01/04/2023', row II categoria (operatori di vendita)",
           "quote": "II categoria € 887,96 - € 526,11 € 1414,07"
         },
-        "transformation": "The operatori di vendita of I and II categoria (protocollo aggiuntivo art. 1: the impiegato di concetto who travels to deal with customers, the impiegato d'ordine who places the goods) are paid by their own rows of the tables, on a career ladder of their own (ladder operatori_vendita), not on the ordinary levels. base_salary is the paga base column; the 'Contingenza + EDR' column is the CONTINGENZA allowance; 'Altri elementi' is '-'. Their commissions are BonusEvent of kind 'commission', topped up to the art. 201 minimum (work_rules.commission_guarantee, PeriodFacts.commission_fixed_part); the travel reimbursements of the protocol are not modelled.",
+        "transformation": "The operatori di vendita of I and II categoria (protocollo aggiuntivo art. 1: the impiegato di concetto who travels to deal with customers, the impiegato d'ordine who places the goods) are paid by their own rows of the tables, on a career ladder of their own (ladder operatori_vendita), not on the ordinary levels. base_salary is the paga base column; the 'Contingenza + EDR' column is the CONTINGENZA allowance; 'Altri elementi' is '-'. Their commissions are BonusEvent of kind 'commission', topped up to the art. 201 minimum (work_rules.commission_guarantee, CommissionFacts.fixed_part); the travel reimbursements of the protocol are not modelled.",
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-5",
@@ -4604,7 +4604,7 @@
     "effective_until": null,
     "source": "https://www.federdistribuzione.it/app/uploads/2026/04/Testo-Unico-CCNL-DMO.pdf",
     "verification_status": "unverified",
-    "source_hash": "4153564a64582ebf9ec48e5e3fe12bcbca0f530e49f32285d2e39817785c6f16",
+    "source_hash": "a69f81b6b81ef934027e1a1740439784e8ebe59b3c4f71acbc1185e49098e174",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -6165,7 +6165,7 @@
           "section": "Art. 201 c. 2",
           "quote": "Con tale sistema dovrà essere assicurata al personale una media mensile riferita al periodo non eccedente l’anno, che sia superiore almeno del 5% (cinque per cento) alla paga base nazionale conglobata di cui all’art. 195 del presente contratto."
         },
-        "transformation": "As Commercio art. 217: the minimum is 105% of the paga base of art. 195 of the level; c. 3 pays it monthly 'tutte le volte che tale minimo, tra stipendio e provvigione, non sia raggiunto, fermo restando il conguaglio alla fine del periodo'. The engine compares the fixed part (PeriodFacts.commission_fixed_part) and the commissions of the month with it and pays the shortfall; the contingenza and the other elements stay apart. The year-end conguaglio is not modelled.",
+        "transformation": "As Commercio art. 217: the minimum is 105% of the paga base of art. 195 of the level; c. 3 pays it monthly 'tutte le volte che tale minimo, tra stipendio e provvigione, non sia raggiunto, fermo restando il conguaglio alla fine del periodo'. The engine compares the fixed part (CommissionFacts.fixed_part) and the commissions of the month with it and pays the shortfall; the contingenza and the other elements stay apart. The year-end conguaglio is not modelled.",
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-5",

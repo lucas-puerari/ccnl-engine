@@ -8,6 +8,11 @@ from typing import Annotated, Literal
 from pydantic import Field
 
 from ccnl_engine.pay_item.base.models import PayItemBase
+from ccnl_engine.pay_item.severance.models import (
+    TfrAccrualItem,
+    TfrAdvanceItem,
+    TfrSettlementItem,
+)
 
 __all__ = [
     "AbsenceDeduction",
@@ -39,6 +44,7 @@ __all__ = [
     "TaxCreditItem",
     "TaxRefundItem",
     "TfrAccrualItem",
+    "TfrAdvanceItem",
     "TfrSettlementItem",
     "WelfareItem",
     "WorkInjuryItem",
@@ -253,18 +259,6 @@ class FixedTermIndemnityItem(PayItemBase):
     kind: Literal["fixed_term_indemnity_item"] = "fixed_term_indemnity_item"
 
 
-class TfrAccrualItem(PayItemBase):
-    """TFR accrual for the period (quota TFR maturata)."""
-
-    kind: Literal["tfr_accrual_item"] = "tfr_accrual_item"
-
-
-class TfrSettlementItem(PayItemBase):
-    """TFR settlement on contract end (liquidazione TFR)."""
-
-    kind: Literal["tfr_settlement_item"] = "tfr_settlement_item"
-
-
 class TaxCreditItem(PayItemBase):
     """Tax credit applied to IRPEF (detrazione lavoro, familiare, ecc.)."""
 
@@ -309,6 +303,7 @@ PayItem = Annotated[
     | FixedTermIndemnityItem
     | TfrAccrualItem
     | TfrSettlementItem
+    | TfrAdvanceItem
     | TaxCreditItem
     | TaxRefundItem,
     Field(discriminator="kind"),

@@ -49,6 +49,17 @@
       ]
     },
     {
+      "id": "leave",
+      "variant": "seniority_permits",
+      "clause": "Sez. IV Tit. III arts. 5 and 10, pp. 114 and 124",
+      "text": 1,
+      "page": 114,
+      "quote": "cinque permessi annui retribuiti di 8 ore, pari a 40 ore complessive",
+      "requirement_ids": [
+        "leave_seniority_permits"
+      ]
+    },
+    {
       "id": "minimum_pay",
       "variant": "longer_week",
       "clause": "Sez. IV Tit. II art. 6, p. 75",

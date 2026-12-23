@@ -1,79 +1,172 @@
-"""Pay the average of the commissions in an extra month of a commission level."""
+"""Pay the average commissions of a worker in the institutes that hold them."""
 
 from __future__ import annotations
 
-from datetime import date
+from dataclasses import replace
+from datetime import date, timedelta
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
 from ccnl_engine.agreement.validity.rules import TimeSeries, ValidityPeriod
 from ccnl_engine.compensation.models import Allowance
-from ccnl_engine.errors import MissingRequiredFactError
+from ccnl_engine.event.facade import (
+    GenderViolenceLeaveEvent,
+    LeaveTakenEvent,
+    MaternityLeaveEvent,
+    SicknessEpisode,
+    WorkInjuryEvent,
+)
+from ccnl_engine.leave.types import LeaveBucket
+from ccnl_engine.pay_item.rounding.policies import money
+from ccnl_engine.variable_pay.commission.window.rules import (
+    Window,
+    commission_worker,
+    reads_average_only,
+    window_amount,
+)
+from ccnl_engine.variable_pay.day_off.rules import day_off_pay
 
 if TYPE_CHECKING:
+    from collections.abc import Iterator
+
     from ccnl_engine.agreement.facade import CCNL
+    from ccnl_engine.compensation.element.types import MonthlyPayChain
+    from ccnl_engine.period.requests import PeriodCalculationRequest
 
-__all__ = ["COMMISSION_AVERAGE", "with_commission_average"]
+__all__ = [
+    "COMMISSION_AVERAGE",
+    "extra_month_commission",
+    "leave_commission",
+    "monthly_commission",
+    "paid_absence_commission",
+    "with_commission",
+]
 
-#: Code of the allowance that carries the commission average.
+#: Code of the allowance that carries the average commissions.
 COMMISSION_AVERAGE = "commission_average"
+_ZERO = Decimal(0)
+_ONE = Decimal(1)
+_MONTH_DAYS = 26
+_SUNDAY = 6
+_WINDOWS = {"thirteenth": Window.THIRTEENTH, "fourteenth": Window.FOURTEENTH}
 
 
-def with_commission_average(
-    ccnl: CCNL,
-    level_code: str,
-    run_kind: str,
-    average: Decimal | None,
-    roles: frozenset[str] = frozenset(),
-) -> CCNL:
-    """Return the CCNL with the commission average in an extra month of the level.
-
-    The extra month pays the twelfths of a monthly pay: the average joins
-    the monthly pay of the level, so the same twelfths apply to it.
+def with_commission(chain: MonthlyPayChain, amount: Decimal) -> MonthlyPayChain:
+    """Return ``chain`` paying ``amount`` of commissions as an allowance.
 
     Returns:
-        ``ccnl`` unchanged on a regular run or an extra month the CCNL does
-        not name, for a level not paid by commission or a worker without
-        its role, or with an average of zero (a fixed-only operatore);
-        else a copy whose level pays the average as a fixed allowance.
-
-    Raises:
-        MissingRequiredFactError: When an extra month of a commission level
-            states no average.
+        ``chain`` itself for a zero amount.
     """
-    rules = ccnl.work_rules
-    commission = None if rules is None else rules.commission_levels
-    if (
-        commission is None
-        or run_kind not in commission.runs
-        or level_code not in commission.levels
-        or (commission.role is not None and commission.role not in roles)
-    ):
-        return ccnl
-    if average is None:
-        msg = (
-            f"level {level_code} of {ccnl.meta.ccnl_id} is paid by commission: its "
-            "extra months hold the monthly average of the commissions; state "
-            "PeriodFacts.commission_average (0 for a fixed-only worker)"
-        )
-        raise MissingRequiredFactError(msg, feature="sales_commission")
-    if not average:
-        return ccnl
+    if not amount:
+        return chain
     added = Allowance(
         code=COMMISSION_AVERAGE,
-        description="monthly average of the commissions of the year",
+        description="average commissions (istituti riflessi)",
         monthly=TimeSeries(
             periods=(
-                ValidityPeriod(valid_from=date.min, valid_until=None, value=average),
+                ValidityPeriod(valid_from=date.min, valid_until=None, value=amount),
             )
         ),
         part_time_proportionable=False,
         apprenticeship_pct_relevant=False,
     )
-    levels = tuple(
-        level.model_copy(update={"fixed_allowances": (*level.fixed_allowances, added)})
-        if level.code == level_code
-        else level
-        for level in ccnl.levels
-    )
-    return ccnl.model_copy(update={"levels": levels})
+    return replace(chain, allowances=(*chain.allowances, (added, amount)))
+
+
+def monthly_commission(
+    ccnl: CCNL, request: PeriodCalculationRequest, window: Window
+) -> Decimal:
+    """Return the monthly commissions an institute pays.
+
+    Returns:
+        The stated average of the window, zero when it is not stated or the
+        institute holds none.
+    """
+    return window_amount(ccnl, request, window) or _ZERO
+
+
+def extra_month_commission(
+    ccnl: CCNL, request: PeriodCalculationRequest, kind: str
+) -> Decimal:
+    """Return the average commissions of a whole extra month.
+
+    Returns:
+        The average of the window of ``kind``, of which the run pays the
+        twelfths of the other elements; zero for another run.
+    """
+    window = _WINDOWS.get(kind)
+    return _ZERO if window is None else monthly_commission(ccnl, request, window)
+
+
+def _ferie(event: object) -> bool:
+    return isinstance(event, LeaveTakenEvent) and event.bucket is LeaveBucket.FERIE
+
+
+def leave_commission(
+    ccnl: CCNL, request: PeriodCalculationRequest, competence: date
+) -> Decimal:
+    """Return the commissions of the ferie and the paid permits of a month.
+
+    Returns:
+        The average for each day or hour off; the ferie of a level that does
+        not read the average only are the amount stated for them.  Rounded.
+    """
+    if not commission_worker(ccnl, request):
+        return _ZERO
+    average = monthly_commission(ccnl, request, Window.OTHER)
+    if reads_average_only(ccnl, request.level_code):
+        return money(day_off_pay(ccnl, request, competence, average, request.events))
+    events = tuple(e for e in request.events if not _ferie(e))
+    ferie = _ZERO
+    if len(events) < len(request.events):
+        ferie = monthly_commission(ccnl, request, Window.LEAVE)
+    return money(ferie + day_off_pay(ccnl, request, competence, average, events))
+
+
+def _paid_days(request: PeriodCalculationRequest, competence: date) -> set[date]:
+    """Return the days of the month paid as sickness, injury or leave.
+
+    Returns:
+        The Mondays to Saturdays of the week of 26 days, each once, of the
+        sickness, the injury, the maternity and the gender-violence leave.
+    """
+    days: set[date] = set()
+    for event in request.events:
+        if isinstance(event, GenderViolenceLeaveEvent):
+            days.update(event.days)
+        elif isinstance(event, (SicknessEpisode, MaternityLeaveEvent)):
+            days.update(_span(event.started_on, event.ended_on))
+        elif isinstance(event, WorkInjuryEvent):
+            days.update(_span(event.injury_on, event.ended_on))
+    month = (competence.year, competence.month)
+    return {d for d in days if (d.year, d.month) == month and d.weekday() < _SUNDAY}
+
+
+def _span(first: date, last: date) -> Iterator[date]:
+    """Yield every date from ``first`` to ``last``.
+
+    Yields:
+        Both ends included.
+    """
+    for offset in range((last - first).days + 1):
+        yield first + timedelta(days=offset)
+
+
+def paid_absence_commission(
+    ccnl: CCNL, request: PeriodCalculationRequest, competence: date
+) -> Decimal:
+    """Return the commissions the month pays for the days not worked.
+
+    They count towards the minimum of the month beside those of its sales:
+    the days of sickness, injury and leave are already paid on the average,
+    so the minimum does not pay them again.
+
+    Returns:
+        The commissions of the ferie and permits, and the average for each
+        day of the other paid absences over 26, at most the month.
+    """
+    if not commission_worker(ccnl, request):
+        return _ZERO
+    share = min(Decimal(len(_paid_days(request, competence))) / _MONTH_DAYS, _ONE)
+    average = monthly_commission(ccnl, request, Window.OTHER)
+    return leave_commission(ccnl, request, competence) + average * share

@@ -28,11 +28,15 @@
         "section": "Art. 22 c. 7"
       },
       "discriminant": "excess_recovery",
-      "rule": "not represented by autoscuole-unasca bundle",
-      "calculation": "not computed",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "At the end of the employment withhold the ferie taken beyond the accrual, at a day of the monthly pay (art. 22 c. 7, 'avrà diritto di trattenere'). leave/settlement/services.py answers leave_taken_beyond_accrual and pays nothing: it needs a rule on LeaveTermination and a negative settlement item."
+      "rule": "src/ccnl_engine/knowledge/agreement/autoscuole-unasca.json#work_rules.leave_rules.termination.excess_recovery",
+      "calculation": "src/ccnl_engine/leave/settlement/services.py",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/leave/test_autoscuole_excess_text.py::test_the_ferie_taken_in_excess_at_the_end[recovered]",
+        "tests/knowledge/ccnl_engine/leave/test_autoscuole_excess_text.py::test_the_ferie_taken_in_excess_at_the_end[waived]",
+        "tests/knowledge/ccnl_engine/leave/test_autoscuole_excess_text.py::test_an_unstated_recovery_settles_nothing"
+      ],
+      "remediation": "Recheck art. 22 c. 7 (p. 22) on a renewal. The employer states EmploymentPeriod.recover_excess_ferie. The permits of art. 12 taken in excess are not named: they stay unsettled."
     },
     {
       "id": "annual_leave_five_six_day",
@@ -629,11 +633,14 @@
         "section": "Art. 42 c. 23"
       },
       "discriminant": "part_time_elastic_yearly_limit",
-      "rule": "not represented by autoscuole-unasca bundle",
-      "calculation": "not computed",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Art. 42 c. 23 (p. 47): in a vertical or mixed part time the elastic hours are at most 20% of the agreed ones of the year. AnnualLimits.elastic_share gives the notice, but to a horizontal part time too, which the clause leaves out."
+      "rule": "src/ccnl_engine/knowledge/agreement/autoscuole-unasca.json#work_rules.time_supplements.annual_limits",
+      "calculation": "src/ccnl_engine/working_time/overtime/limit/rules.py",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_autoscuole_limits_text.py::test_the_yearly_limits_of_a_part_time[elastic-within]",
+        "tests/knowledge/ccnl_engine/compensation/test_autoscuole_limits_text.py::test_the_yearly_limits_of_a_part_time[elastic-past]"
+      ],
+      "remediation": "Recheck Art. 42 c. 23 (p. 47) on a renewal. A notice only, when the caller states agreed_annual_hours and yearly_overtime_hours_before and Employment.work_pattern."
     },
     {
       "id": "overtime_part_time_supplemental",
@@ -668,11 +675,14 @@
         "section": "Art. 42 c. 17"
       },
       "discriminant": "part_time_supplemental_yearly_limit",
-      "rule": "not represented by autoscuole-unasca bundle",
-      "calculation": "not computed",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Art. 42 c. 17 (p. 46): at most 30% of the agreed hours of the year. The text gives no rate past it, and the run pays the 18% without a notice: AnnualLimits needs a share of the supplementary hours."
+      "rule": "src/ccnl_engine/knowledge/agreement/autoscuole-unasca.json#work_rules.time_supplements.annual_limits",
+      "calculation": "src/ccnl_engine/working_time/overtime/limit/rules.py",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_autoscuole_limits_text.py::test_the_yearly_limits_of_a_part_time[supplementary-within]",
+        "tests/knowledge/ccnl_engine/compensation/test_autoscuole_limits_text.py::test_the_yearly_limits_of_a_part_time[supplementary-past]"
+      ],
+      "remediation": "Recheck Art. 42 c. 17 (p. 46) on a renewal. A notice only, when the caller states agreed_annual_hours and yearly_overtime_hours_before."
     },
     {
       "id": "overtime_saturday_five_day",
@@ -835,11 +845,14 @@
         "section": "Art. 41 c. 15"
       },
       "discriminant": "fixed_term_length",
-      "rule": "not represented by autoscuole-unasca bundle",
-      "calculation": "not computed",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Art. 41 c. 15 (p. 44): the probation of a fixed-term worker is a third of the planned length. The caller states EmploymentPeriod.probation_until, which sets the pay of an early exit, the sick pay and the Ente bilaterale; no notice compares it with a third of FixedTerm.planned_months."
+      "rule": "src/ccnl_engine/knowledge/agreement/autoscuole-unasca.json#work_rules.fixed_term_probation",
+      "calculation": "src/ccnl_engine/employment/fixed_term/probation/rules.py",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_autoscuole_limits_text.py::test_a_probation_past_a_third_of_the_term[within]",
+        "tests/knowledge/ccnl_engine/compensation/test_autoscuole_limits_text.py::test_a_probation_past_a_third_of_the_term[past]"
+      ],
+      "remediation": "Recheck art. 41 c. 15 (p. 44) on a renewal. A notice only, on the dates stated. The shorter limit of D.Lgs. 104/2022 art. 7 c. 2 is not checked."
     },
     {
       "id": "probation_termination_pay",
@@ -1285,11 +1298,13 @@
         "section": "Art. 51"
       },
       "discriminant": "annual",
-      "rule": "not represented by autoscuole-unasca bundle",
-      "calculation": "not computed",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Art. 51 (p. 60): 200 euro of welfare a year, from 1 January 2022, to the worker in service on 1 January after the probation, permanent or with a fixed term and three months of service in the year; to use by 31 December. The engine takes a WelfareEvent with the amount and exempts it, but does not say who is owed the 200 euro: it needs a yearly entitlement in the parameters and a notice on the January run. Other CCNLs have the same clause, so one shared mechanism."
+      "rule": "src/ccnl_engine/knowledge/agreement/autoscuole-unasca.json#parameters.welfare_credit",
+      "calculation": "src/ccnl_engine/compensation/welfare/rules.py",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_autoscuole_welfare_text.py::test_the_january_run_names_the_welfare_of_the_year"
+      ],
+      "remediation": "Recheck art. 51 (p. 60) on a renewal. The 200 euro are made available in kind: the January run gives a notice and posts nothing; the caller states the benefits given as a WelfareEvent. The run does not follow their use by 31 December."
     },
     {
       "id": "worker_category_apprentice_levels",
