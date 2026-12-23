@@ -41,7 +41,7 @@ Derived from the capability registry. The scenario features and the ones outside
 |---|---|---|
 | **Extraction method** | 🤖 AI-assisted | How the values were read from the sources |
 | **Extraction review** | 🔴 Unverified | Whether a person checked the extracted file against its sources |
-| **Rule provenance** | 22 verified / 36 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md#provenance-status)) |
+| **Rule provenance** | 22 verified / 37 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md#provenance-status)) |
 | **Ruleset confidence** | 🔴 Unverified | The confidence the ruleset declares as a whole |
 | **Readiness** | 🧪 Exploratory | Whether runs of this contract can be paid in `operational` mode ([tiers](../trust/what-is-verified.md#the-three-tiers)) |
 
@@ -70,6 +70,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-11-16 | claude-opus-5-5 (ai) | Art. 43 Trasferte (PDF p. 84) read in the cited file by sha256; the renewal of 11 November 2025 checked for changes. | corrected | Applied: travel delegated to the company level. |
 | 2026-12-22 | claude-opus-5-6 (ai) | Art. 50 of the coordinated text of 29 October 2026 (PDF p. 116), with art. 20 c. 8 (p. 32), the 5S scale (pp. 46-47), the quadri (p. 53) and the table of confluence (p. 203). | corrected | Art. 50 now prints two tables, by levels until 30 June 2026 and by areas from 1 July 2026; the table of confluence of the same text settles the mapping the earlier reading could not.<br>Only the old level 5 changes (1 1/2, 2, 2 1/2 months before, 2, 3, 4 after); every other column keeps its terms. |
 | 2026-12-23 | claude-opus-5-6 (ai) | The holidays paid on a Sunday: Art. 28 - Giorni festivi, PDF p. 78-79. | corrected | Art. 28 of the coordinated text lists San Francesco (4 ottobre) under letter B) and the Santo Patrono under C); point 4 pays 'una delle suddette festività' on a Sunday a 26th. |
+| 2026-12-23 | claude-opus-5-6 (ai) | Overtime of the levels 6 and 7, now C3, C4 and D1: art. 26, nota a verbale, PDF p. 74 (page image), and art. 30, p. 81 to 83. | corrected | Levels C3, C4 and D1 were paid every overtime hour with its premium: the note to art. 26 gives them no pay past the normal hours.<br>Not corrected here: the overtime rates of art. 30 c. 11 (p. 82) differ from the bands of the other levels: holiday 55% and not 50%, night on a holiday 75% (65% in shifts) and not 70%, daytime 30% after the first two hours, night 40% and 45% in shifts. |
 
 ## Salary table
 
