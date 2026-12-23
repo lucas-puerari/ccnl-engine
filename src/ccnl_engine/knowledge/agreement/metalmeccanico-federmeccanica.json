@@ -3452,7 +3452,7 @@
     "effective_until": null,
     "source": "https://www.uilmnazionale.it/wp-content/uploads/2025/11/20251122-CCNL-Federmeccanica-Assistal-Fim-Fiom-Uilm_Ipotesi-di-accordo-siglata.pdf",
     "verification_status": "unverified",
-    "source_hash": "ce1dc5aacf9cf32f060424150372334b06a5a3cd266cc5a81e9d96cbc5eee203",
+    "source_hash": "991f37c27cec2f7c8eafdb3157f21e285e3d390e642603ed0e7ec7ec3d8e3e11",
     "published_at": "2026-09-08",
     "source_type": "contracting_party"
   },
@@ -7620,7 +7620,50 @@
     },
     "subsector_rules": {
       "general": {}
-    }
+    },
+    "fine_caps": [
+      {
+        "levels": [
+          "D1",
+          "D2",
+          "C1",
+          "C2",
+          "C3",
+          "B1",
+          "B2",
+          "B3",
+          "A1"
+        ],
+        "hours": "3",
+        "of_minimum": true,
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "fim-ccnl-federmeccanica-2025-11-22",
+              "title": "CCNL 22 novembre 2025 per l’industria metalmeccanica privata e della installazione di impianti, stesura definitiva firmata il 29 luglio 2026 (FIM-CISL)",
+              "kind": "associazione",
+              "url": "https://www.fim-cisl.it/wp-content/uploads/2026/09/CCNL-FedermeccanicaAssistal-2025_28.pdf",
+              "sha256": "4feefd5872effa1335bcc60799a3a99279c7194a079c1482472fb4a5dd47bf6d"
+            },
+            "page": "188",
+            "section": "Sez. Quarta, Titolo VII, Art. 8 c)",
+            "quote": "c) multa non superiore a tre ore di retribuzione oraria calcolata sul minimo tabellare;"
+          },
+          "transformation": "Three hours of the minimo tabellare of the level over 173 (Titolo IV art. 3), without the scatti, the merit increases and the other elements; below the four hours of base pay of art. 7 c. 4 L. 300/1970.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-23T11:10:56Z",
+            "verification_status": "verified",
+            "effective_from": "2025-11-22",
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-23T11:10:56Z",
+            "review_id": "2026-12-23-ai-metalmeccanico-federmeccanica-fine-cap"
+          }
+        }
+      }
+    ]
   },
   "verification": {
     "confidence": "verified",
@@ -8479,6 +8522,27 @@
         "findings": [
           "The extra ferie of 1 and 5 days end on 31 December 2026; from 1 January 2027 there are 8 and 40 hours of permits instead.",
           "The 8 hours of the rotations of 15 or more shifts also cover those with Saturday and Sunday: the scan of the ipotesi had been read as striking the words out."
+        ]
+      },
+      {
+        "id": "2026-12-23-ai-metalmeccanico-federmeccanica-fine-cap",
+        "date": "2026-12-23",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "The most of a disciplinary fine: Section four, Title VII, art. 8 c) (p. 188 of the definitive text).",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.fine_caps"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.fim-cisl.it/wp-content/uploads/2026/09/CCNL-FedermeccanicaAssistal-2025_28.pdf",
+            "sha256": "4feefd5872effa1335bcc60799a3a99279c7194a079c1482472fb4a5dd47bf6d"
+          }
+        ],
+        "findings": [
+          "The run withheld a fine up to the four hours of the law on the whole hourly pay, above the three hours of the minimo of the CCNL."
         ]
       }
     ],
