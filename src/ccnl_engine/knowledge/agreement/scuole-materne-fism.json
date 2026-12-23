@@ -62,7 +62,7 @@
     "notes": [
       {
         "kind": "info",
-        "text": "CCNL FISM signed 28/05/2025 (sede ASI). Validity 01/01/2024-31/12/2027, normative part included (art. 2, PDF p. 2). Economic accord for 2026-2027 signed 07/07/2026."
+        "text": "CCNL FISM signed 28/05/2025 (sede ASI). Validity 01/01/2024-31/12/2027, normative part included (art. 2, PDF p. 2). The file starts there: the contract before is not read. Economic accord for 2026-2027 signed 07/07/2026."
       },
       {
         "kind": "info",
@@ -447,10 +447,12 @@
         "date": "2026-12-23",
         "reviewer": "claude-opus-5-6",
         "reviewer_kind": "ai",
-        "scope": "Arts. 2, 34 and 56 (PDF pp. 2, 28-29 and 39): the start of the contract and the levels whose staff has a week shorter than 37 hours.",
+        "scope": "Arts. 2, 34, 42, 44 and 56 (PDF pp. 2, 28-29, 33-34 and 39): the start of the contract, what rests on it, and the levels whose staff has a week shorter than 37 hours.",
         "independence": "same_process",
         "checked": [
-          "work_rules.time_supplements"
+          "work_rules",
+          "parameters",
+          "levels"
         ],
         "outcome": "corrected",
         "sources": [
@@ -460,7 +462,8 @@
           }
         ],
         "findings": [
-          "The contract runs from 1 January 2024 (art. 2), normative part included, not from 1 September 2023 as the coverage note said.",
+          "The contract runs from 1 January 2024 (art. 2), normative part included: the file starts there, no longer on 1 September 2023, and the night and holiday work no longer in 2000. The rules of the contract before are not read.",
+          "The first column of the pay table is of the contract before, in force from 1 September 2023: art. 42 prints it as the base until 31 May 2025 (p. 33), and it is kept from 1 January 2024 with its own date in the provenance.",
           "Added: the levels of each week, for the notice of a week not stated."
         ]
       }
@@ -470,7 +473,7 @@
     "hourly_divisor": {
       "periods": [
         {
-          "valid_from": "2023-09-01",
+          "valid_from": "2024-01-01",
           "valid_until": null,
           "value": "160"
         }
@@ -479,7 +482,7 @@
     "additional_months": {
       "periods": [
         {
-          "valid_from": "2023-09-01",
+          "valid_from": "2024-01-01",
           "valid_until": null,
           "value": "13",
           "provenance": {
@@ -509,7 +512,7 @@
         "I": {
           "periods": [
             {
-              "valid_from": "2023-09-01",
+              "valid_from": "2024-01-01",
               "valid_until": null,
               "value": "0.00"
             }
@@ -518,7 +521,7 @@
         "II": {
           "periods": [
             {
-              "valid_from": "2023-09-01",
+              "valid_from": "2024-01-01",
               "valid_until": null,
               "value": "0.00"
             }
@@ -527,7 +530,7 @@
         "III": {
           "periods": [
             {
-              "valid_from": "2023-09-01",
+              "valid_from": "2024-01-01",
               "valid_until": null,
               "value": "0.00"
             }
@@ -536,7 +539,7 @@
         "IV": {
           "periods": [
             {
-              "valid_from": "2023-09-01",
+              "valid_from": "2024-01-01",
               "valid_until": null,
               "value": "0.00"
             }
@@ -545,7 +548,7 @@
         "V": {
           "periods": [
             {
-              "valid_from": "2023-09-01",
+              "valid_from": "2024-01-01",
               "valid_until": null,
               "value": "0.00"
             }
@@ -554,7 +557,7 @@
         "VI": {
           "periods": [
             {
-              "valid_from": "2023-09-01",
+              "valid_from": "2024-01-01",
               "valid_until": null,
               "value": "0.00"
             }
@@ -563,7 +566,7 @@
         "VII": {
           "periods": [
             {
-              "valid_from": "2023-09-01",
+              "valid_from": "2024-01-01",
               "valid_until": null,
               "value": "0.00"
             }
@@ -572,7 +575,7 @@
         "VIII": {
           "periods": [
             {
-              "valid_from": "2023-09-01",
+              "valid_from": "2024-01-01",
               "valid_until": null,
               "value": "0.00"
             }
@@ -600,7 +603,7 @@
       "apprentice_amount": {
         "periods": [
           {
-            "valid_from": "2023-09-01",
+            "valid_from": "2024-01-01",
             "valid_until": null,
             "value": "0.00",
             "provenance": {
@@ -653,7 +656,7 @@
           "method": "ai",
           "model": "claude-opus-5-5",
           "extraction_timestamp": "2026-10-18T11:00:00Z",
-          "effective_from": "2023-09-01",
+          "effective_from": "2024-01-01",
           "verified_by": "claude-opus-5-5",
           "verified_at": "2026-10-18T11:00:00Z",
           "verification_status": "verified",
@@ -671,7 +674,7 @@
       "base_salary": {
         "periods": [
           {
-            "valid_from": "2023-09-01",
+            "valid_from": "2024-01-01",
             "valid_until": "2025-06-01",
             "value": "1381.82",
             "provenance": {
@@ -829,7 +832,7 @@
           "monthly": {
             "periods": [
               {
-                "valid_from": "2023-09-01",
+                "valid_from": "2024-01-01",
                 "valid_until": "2025-09-01",
                 "gap_kind": "not_applicable"
               },
@@ -906,7 +909,7 @@
           "monthly": {
             "periods": [
               {
-                "valid_from": "2023-09-01",
+                "valid_from": "2024-01-01",
                 "valid_until": "2025-09-01",
                 "gap_kind": "not_applicable"
               },
@@ -1004,7 +1007,7 @@
       "base_salary": {
         "periods": [
           {
-            "valid_from": "2023-09-01",
+            "valid_from": "2024-01-01",
             "valid_until": "2025-06-01",
             "value": "1435.96",
             "provenance": {
@@ -1162,7 +1165,7 @@
           "monthly": {
             "periods": [
               {
-                "valid_from": "2023-09-01",
+                "valid_from": "2024-01-01",
                 "valid_until": "2025-09-01",
                 "gap_kind": "not_applicable"
               },
@@ -1239,7 +1242,7 @@
           "monthly": {
             "periods": [
               {
-                "valid_from": "2023-09-01",
+                "valid_from": "2024-01-01",
                 "valid_until": "2025-09-01",
                 "gap_kind": "not_applicable"
               },
@@ -1337,7 +1340,7 @@
       "base_salary": {
         "periods": [
           {
-            "valid_from": "2023-09-01",
+            "valid_from": "2024-01-01",
             "valid_until": "2025-06-01",
             "value": "1438.04",
             "provenance": {
@@ -1495,7 +1498,7 @@
           "monthly": {
             "periods": [
               {
-                "valid_from": "2023-09-01",
+                "valid_from": "2024-01-01",
                 "valid_until": "2025-09-01",
                 "gap_kind": "not_applicable"
               },
@@ -1572,7 +1575,7 @@
           "monthly": {
             "periods": [
               {
-                "valid_from": "2023-09-01",
+                "valid_from": "2024-01-01",
                 "valid_until": "2025-09-01",
                 "gap_kind": "not_applicable"
               },
@@ -1670,7 +1673,7 @@
       "base_salary": {
         "periods": [
           {
-            "valid_from": "2023-09-01",
+            "valid_from": "2024-01-01",
             "valid_until": "2025-06-01",
             "value": "1484.05",
             "provenance": {
@@ -1828,7 +1831,7 @@
           "monthly": {
             "periods": [
               {
-                "valid_from": "2023-09-01",
+                "valid_from": "2024-01-01",
                 "valid_until": "2025-09-01",
                 "gap_kind": "not_applicable"
               },
@@ -1905,7 +1908,7 @@
           "monthly": {
             "periods": [
               {
-                "valid_from": "2023-09-01",
+                "valid_from": "2024-01-01",
                 "valid_until": "2025-09-01",
                 "gap_kind": "not_applicable"
               },
@@ -2003,7 +2006,7 @@
       "base_salary": {
         "periods": [
           {
-            "valid_from": "2023-09-01",
+            "valid_from": "2024-01-01",
             "valid_until": "2025-06-01",
             "value": "1564.87",
             "provenance": {
@@ -2161,7 +2164,7 @@
           "monthly": {
             "periods": [
               {
-                "valid_from": "2023-09-01",
+                "valid_from": "2024-01-01",
                 "valid_until": "2025-09-01",
                 "gap_kind": "not_applicable"
               },
@@ -2238,7 +2241,7 @@
           "monthly": {
             "periods": [
               {
-                "valid_from": "2023-09-01",
+                "valid_from": "2024-01-01",
                 "valid_until": "2025-09-01",
                 "gap_kind": "not_applicable"
               },
@@ -2336,7 +2339,7 @@
       "base_salary": {
         "periods": [
           {
-            "valid_from": "2023-09-01",
+            "valid_from": "2024-01-01",
             "valid_until": "2025-06-01",
             "value": "1584.55",
             "provenance": {
@@ -2494,7 +2497,7 @@
           "monthly": {
             "periods": [
               {
-                "valid_from": "2023-09-01",
+                "valid_from": "2024-01-01",
                 "valid_until": "2025-09-01",
                 "gap_kind": "not_applicable"
               },
@@ -2571,7 +2574,7 @@
           "monthly": {
             "periods": [
               {
-                "valid_from": "2023-09-01",
+                "valid_from": "2024-01-01",
                 "valid_until": "2025-09-01",
                 "gap_kind": "not_applicable"
               },
@@ -2669,7 +2672,7 @@
       "base_salary": {
         "periods": [
           {
-            "valid_from": "2023-09-01",
+            "valid_from": "2024-01-01",
             "valid_until": "2025-06-01",
             "value": "1740.88",
             "provenance": {
@@ -2827,7 +2830,7 @@
           "monthly": {
             "periods": [
               {
-                "valid_from": "2023-09-01",
+                "valid_from": "2024-01-01",
                 "valid_until": "2025-09-01",
                 "gap_kind": "not_applicable"
               },
@@ -2904,7 +2907,7 @@
           "monthly": {
             "periods": [
               {
-                "valid_from": "2023-09-01",
+                "valid_from": "2024-01-01",
                 "valid_until": "2025-09-01",
                 "gap_kind": "not_applicable"
               },
@@ -3002,7 +3005,7 @@
       "base_salary": {
         "periods": [
           {
-            "valid_from": "2023-09-01",
+            "valid_from": "2024-01-01",
             "valid_until": "2025-06-01",
             "value": "1780.26",
             "provenance": {
@@ -3160,7 +3163,7 @@
           "monthly": {
             "periods": [
               {
-                "valid_from": "2023-09-01",
+                "valid_from": "2024-01-01",
                 "valid_until": "2025-09-01",
                 "gap_kind": "not_applicable"
               },
@@ -3237,7 +3240,7 @@
           "monthly": {
             "periods": [
               {
-                "valid_from": "2023-09-01",
+                "valid_from": "2024-01-01",
                 "valid_until": "2025-09-01",
                 "gap_kind": "not_applicable"
               },
@@ -3383,11 +3386,11 @@
   "ruleset": {
     "id": "ccnl/scuole-materne-fism",
     "version": "2026.2",
-    "effective_from": "2023-09-01",
+    "effective_from": "2024-01-01",
     "effective_until": null,
     "source": "https://fism.net/wp-content/uploads/2026/06/28-05-25-ccnl-24-27-definitivo-con-firme.pdf",
     "verification_status": "verified",
-    "source_hash": "805eae09d51ac7b67a50b002d43f9bfa1377dd20ab8b86381be220776d99e8cc",
+    "source_hash": "576d6cef7548fd37739d5693c76ac068e7047dbe3f4e799a89345dc02f415e43",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -3432,7 +3435,7 @@
               "method": "ai",
               "model": "claude-opus-5-6",
               "extraction_timestamp": "2026-12-23T21:00:00Z",
-              "effective_from": "2023-09-01",
+              "effective_from": "2024-01-01",
               "verified_by": "claude-opus-5-6",
               "verified_at": "2026-12-23T21:00:00Z",
               "verification_status": "verified",
@@ -3476,7 +3479,7 @@
               "method": "ai",
               "model": "claude-opus-5-6",
               "extraction_timestamp": "2026-12-23T21:00:00Z",
-              "effective_from": "2023-09-01",
+              "effective_from": "2024-01-01",
               "verified_by": "claude-opus-5-6",
               "verified_at": "2026-12-23T21:00:00Z",
               "verification_status": "verified",
@@ -3520,7 +3523,7 @@
               "method": "ai",
               "model": "claude-opus-5-6",
               "extraction_timestamp": "2026-12-23T21:00:00Z",
-              "effective_from": "2023-09-01",
+              "effective_from": "2024-01-01",
               "verified_by": "claude-opus-5-6",
               "verified_at": "2026-12-23T21:00:00Z",
               "verification_status": "verified",
@@ -3564,7 +3567,7 @@
               "method": "ai",
               "model": "claude-opus-5-6",
               "extraction_timestamp": "2026-12-23T21:00:00Z",
-              "effective_from": "2023-09-01",
+              "effective_from": "2024-01-01",
               "verified_by": "claude-opus-5-6",
               "verified_at": "2026-12-23T21:00:00Z",
               "verification_status": "verified",
@@ -3622,7 +3625,7 @@
               "method": "ai",
               "model": "claude-opus-5-6",
               "extraction_timestamp": "2026-12-23T21:00:00Z",
-              "effective_from": "2023-09-01",
+              "effective_from": "2024-01-01",
               "verified_by": "claude-opus-5-6",
               "verified_at": "2026-12-23T21:00:00Z",
               "verification_status": "verified",
@@ -3656,7 +3659,7 @@
               "method": "ai",
               "model": "claude-opus-5-6",
               "extraction_timestamp": "2026-12-23T21:00:00Z",
-              "effective_from": "2023-09-01",
+              "effective_from": "2024-01-01",
               "verified_by": "claude-opus-5-6",
               "verified_at": "2026-12-23T21:00:00Z",
               "verification_status": "verified",
@@ -3676,7 +3679,7 @@
           "rate": {
             "periods": [
               {
-                "valid_from": "2000-01-01",
+                "valid_from": "2024-01-01",
                 "valid_until": null,
                 "value": "0.25"
               }
@@ -3717,7 +3720,7 @@
           "rate": {
             "periods": [
               {
-                "valid_from": "2000-01-01",
+                "valid_from": "2024-01-01",
                 "valid_until": null,
                 "value": "0.25"
               }
@@ -3758,7 +3761,7 @@
           "rate": {
             "periods": [
               {
-                "valid_from": "2000-01-01",
+                "valid_from": "2024-01-01",
                 "valid_until": null,
                 "value": "0.25"
               }
@@ -3978,7 +3981,7 @@
           "italy": {
             "periods": [
               {
-                "valid_from": "2023-09-01",
+                "valid_from": "2024-01-01",
                 "valid_until": null,
                 "value": "10.00"
               }
@@ -3987,7 +3990,7 @@
           "abroad": {
             "periods": [
               {
-                "valid_from": "2023-09-01",
+                "valid_from": "2024-01-01",
                 "valid_until": null,
                 "value": "10.00"
               }
@@ -4000,7 +4003,7 @@
           "italy": {
             "periods": [
               {
-                "valid_from": "2023-09-01",
+                "valid_from": "2024-01-01",
                 "valid_until": null,
                 "value": "20.00"
               }
@@ -4009,7 +4012,7 @@
           "abroad": {
             "periods": [
               {
-                "valid_from": "2023-09-01",
+                "valid_from": "2024-01-01",
                 "valid_until": null,
                 "value": "20.00"
               }
@@ -4043,7 +4046,7 @@
           "verified_at": "2026-11-28T00:00:00Z",
           "verification_status": "verified",
           "review_id": "2026-11-28-ai-fism-travel",
-          "effective_from": "2023-09-01"
+          "effective_from": "2024-01-01"
         }
       }
     },

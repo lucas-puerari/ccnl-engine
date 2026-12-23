@@ -78,7 +78,7 @@ Durata 24 mesi: QQ
 | 2026-12-05 | claude-opus-5-5 (ai) | Residuals the signed texts leave open, settled by the maintainer decisions of 2026-12-05: sickness_net_basis. | corrected | The net pay the sickness integration refers to is read as the gross daily quota with the INPS indemnity grossed up by the worker's INPS rate, IRPEF left out (maintainer decision of 2026-12-05). |
 | 2026-12-11 | claude-opus-5-5 (ai) | Art. 88 notice, CCNL FISM 2024-2027, PDF p. 54 (OCR). | confirmed | One, two or three months by level group for both causes; four months on a total closure of the school or of one of its orders. |
 | 2026-12-23 | claude-opus-5-6 (ai) | Arts. 51, 56 and 61 (PDF pp. 38, 39 and 42), on the page images: the hourly quota of each week and the overtime. | corrected | The weeks shorter than the one of the general divisor took that divisor with no warning: the hours of overtime, night and holiday work of those workers were underpaid.<br>The overtime was at 35%, 40%, 50% and 60% from an unverified source. Art. 61 d) sets 25% on a weekday, 40% at night, 75% on a holiday and 100% on a holiday at night: weekdays were overpaid, holidays underpaid. |
-| 2026-12-23 | claude-opus-5-6 (ai) | Arts. 2, 34 and 56 (PDF pp. 2, 28-29 and 39): the start of the contract and the levels whose staff has a week shorter than 37 hours. | corrected | The contract runs from 1 January 2024 (art. 2), normative part included, not from 1 September 2023 as the coverage note said.<br>Added: the levels of each week, for the notice of a week not stated. |
+| 2026-12-23 | claude-opus-5-6 (ai) | Arts. 2, 34, 42, 44 and 56 (PDF pp. 2, 28-29, 33-34 and 39): the start of the contract, what rests on it, and the levels whose staff has a week shorter than 37 hours. | corrected | The contract runs from 1 January 2024 (art. 2), normative part included: the file starts there, no longer on 1 September 2023, and the night and holiday work no longer in 2000. The rules of the contract before are not read.<br>The first column of the pay table is of the contract before, in force from 1 September 2023: art. 42 prints it as the base until 31 May 2025 (p. 33), and it is kept from 1 January 2024 with its own date in the provenance.<br>Added: the levels of each week, for the notice of a week not stated. |
 
 ## Salary table
 
@@ -302,7 +302,7 @@ Each simplification below is a model limitation of the registry. An open limitat
 | CCNL FISM 2024-2027, testo definitivo sottoscritto il 28 maggio 2025 | associazione | 2025-05-28 | [↗](https://fism.net/wp-content/uploads/2026/06/28-05-25-ccnl-24-27-definitivo-con-firme.pdf) |
 
 ??? note "Coverage notes"
-    CCNL FISM signed 28/05/2025 (sede ASI). Validity 01/01/2024-31/12/2027, normative part included (art. 2, PDF p. 2). Economic accord for 2026-2027 signed 07/07/2026.
+    CCNL FISM signed 28/05/2025 (sede ASI). Validity 01/01/2024-31/12/2027, normative part included (art. 2, PDF p. 2). The file starts there: the contract before is not read. Economic accord for 2026-2027 signed 07/07/2026.
     
     CONGLOBATED (Art. 43): indennita di contingenza maturata al 30/11/1991 inglobata nella retribuzione tabellare (Art. 42 lett. B). No separate contingenza column.
     

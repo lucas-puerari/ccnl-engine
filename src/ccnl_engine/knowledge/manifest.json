@@ -1917,11 +1917,11 @@
       "scope": "scuole-materne-fism",
       "model": "CCNL",
       "schema_version": "0.6",
-      "valid_from": "2023-09-01",
+      "valid_from": "2024-01-01",
       "valid_to": null,
       "ruleset_id": "ccnl/scuole-materne-fism",
       "ruleset_version": "2026.2",
-      "source_hash": "805eae09d51ac7b67a50b002d43f9bfa1377dd20ab8b86381be220776d99e8cc",
+      "source_hash": "576d6cef7548fd37739d5693c76ac068e7047dbe3f4e799a89345dc02f415e43",
       "source_type": "contracting_party",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/scuole-materne-fism.json.gz"

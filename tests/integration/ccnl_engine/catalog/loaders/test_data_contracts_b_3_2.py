@@ -256,11 +256,11 @@ class TestLoadScuoleMaternieFism:
         codes = {lv.code for lv in ccnl.levels}
         assert codes == {"I", "II", "III", "IV", "V", "VI", "VII", "VIII"}
 
-    def test_fism_level5_salary_2023(self) -> None:
-        """Level V base salary at first tranche (2023-09-01) = 1564.87 EUR."""
+    def test_fism_level5_salary_2024(self) -> None:
+        """Level V base salary at base of the table (1 January 2024) = 1564.87 EUR."""
         ccnl = load_ccnl("scuole-materne-fism")
         lv = next(x for x in ccnl.levels if x.code == "V")
-        assert lv.base_salary.value_at(date(2023, 9, 1)) == Decimal("1564.87")
+        assert lv.base_salary.value_at(date(2024, 1, 1)) == Decimal("1564.87")
 
     def test_fism_level5_salary_2026(self) -> None:
         """Level V base salary from 2026-09-01 (accord tranche) = 1679.76 EUR."""
