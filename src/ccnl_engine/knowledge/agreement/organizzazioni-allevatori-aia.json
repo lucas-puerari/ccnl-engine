@@ -444,10 +444,11 @@
         "date": "2026-12-23",
         "reviewer": "claude-opus-5-6",
         "reviewer_kind": "ai",
-        "scope": "Arts. 14 and 15, PDF p. 20 to 22 (page images): overtime of the quadri and on Sundays.",
+        "scope": "Arts. 6 (PDF p. 7), 14, 15 (p. 20 to 22) and 19 (p. 25), page images: overtime and function allowance of the quadri, overtime on Sundays.",
         "independence": "same_process",
         "checked": [
-          "work_rules.time_supplements.overtime_bands"
+          "work_rules.time_supplements.overtime_bands",
+          "levels[*].fixed_allowances"
         ],
         "outcome": "corrected",
         "sources": [
@@ -459,7 +460,8 @@
         "findings": [
           "Art. 15 gives the quadri no pay past the normal hours: the levels 1/2 and 1/3 took the 30% and 50% with the hour. On Sundays and holidays the last paragraph leaves them the premium alone and the rest day.",
           "Overtime on a Sunday took the weekday 30%: lett. c) counts Sundays as festive, 50%, and 70% at night.",
-          "The last paragraph does not take the hour out of festive overtime with no rest: art. 14 pays the hours worked on a holiday with the premium. The premium alone is paid where the event states the rest."
+          "The last paragraph does not take the hour out of festive overtime with no rest: art. 14 pays the hours worked on a holiday with the premium. The premium alone is paid where the event states the rest.",
+          "The 13% of art. 19 waited for the caller to state the role quadro, and could be stated at 1/4 and 1/5: art. 6 has quadri at 1/2 and 1/3 only, so those levels take it always and the others never."
         ]
       }
     ]
@@ -839,7 +841,6 @@
               }
             ]
           },
-          "role": "quadro",
           "percentage_rate": "0.13",
           "percentage_include_seniority": true,
           "provenance": {
@@ -856,16 +857,16 @@
               "section": "Article 19 - Special allowances",
               "quote": "Ai Quadri è riconosciuta una indennità di funzione a partire da un minimo nazionale del 13% della retribuzione mensile per 14 mensilità, che si intende compensativa dell’eventuale maggiore gravosità di orario connessa alla funzione espletata."
             },
-            "transformation": "Minimum 13% of monthly remuneration for each area 1 Quadro, including accrued seniority under Article 16 (p. 22); paid for 14 months under Articles 17 and 19 (pp. 24-25), and included in TFR remuneration under Article 39 (p. 41). Individual amounts above the national minimum are supplied as individual elements. The zero monthly value is a calculation placeholder, not a contractual amount.",
+            "transformation": "Art. 6 (p. 7) gives the qualification of Quadro to the Capi Servizio Centrali (level 2) and the Capi Servizio (level 3) of area 1, and to nobody at the levels 4 and 5 (Collaboratori Esperti, Funzionari): the level says who takes the allowance. Minimum 13% of monthly remuneration for each area 1 Quadro, including accrued seniority under Article 16 (p. 22); paid for 14 months under Articles 17 and 19 (pp. 24-25), and included in TFR remuneration under Article 39 (p. 41). Individual amounts above the national minimum are supplied as individual elements. The zero monthly value is a calculation placeholder, not a contractual amount.",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
               "extraction_timestamp": "2026-11-09T23:05:12Z",
               "effective_from": "2025-01-01",
-              "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-11-09T23:05:12Z",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T12:28:35Z",
               "verification_status": "verified",
-              "review_id": "2026-11-10-ai-quadri-function-allowance"
+              "review_id": "2026-12-23-ai-quadri-overtime"
             }
           }
         }
@@ -1003,7 +1004,6 @@
               }
             ]
           },
-          "role": "quadro",
           "percentage_rate": "0.13",
           "percentage_include_seniority": true,
           "provenance": {
@@ -1020,16 +1020,16 @@
               "section": "Article 19 - Special allowances",
               "quote": "Ai Quadri è riconosciuta una indennità di funzione a partire da un minimo nazionale del 13% della retribuzione mensile per 14 mensilità, che si intende compensativa dell’eventuale maggiore gravosità di orario connessa alla funzione espletata."
             },
-            "transformation": "Minimum 13% of monthly remuneration for each area 1 Quadro, including accrued seniority under Article 16 (p. 22); paid for 14 months under Articles 17 and 19 (pp. 24-25), and included in TFR remuneration under Article 39 (p. 41). Individual amounts above the national minimum are supplied as individual elements. The zero monthly value is a calculation placeholder, not a contractual amount.",
+            "transformation": "Art. 6 (p. 7) gives the qualification of Quadro to the Capi Servizio Centrali (level 2) and the Capi Servizio (level 3) of area 1, and to nobody at the levels 4 and 5 (Collaboratori Esperti, Funzionari): the level says who takes the allowance. Minimum 13% of monthly remuneration for each area 1 Quadro, including accrued seniority under Article 16 (p. 22); paid for 14 months under Articles 17 and 19 (pp. 24-25), and included in TFR remuneration under Article 39 (p. 41). Individual amounts above the national minimum are supplied as individual elements. The zero monthly value is a calculation placeholder, not a contractual amount.",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
               "extraction_timestamp": "2026-11-09T23:05:12Z",
               "effective_from": "2025-01-01",
-              "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-11-09T23:05:12Z",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T12:28:35Z",
               "verification_status": "verified",
-              "review_id": "2026-11-10-ai-quadri-function-allowance"
+              "review_id": "2026-12-23-ai-quadri-overtime"
             }
           }
         }
@@ -1154,50 +1154,7 @@
           }
         ]
       },
-      "fixed_allowances": [
-        {
-          "code": "QUADRI_FUNCTION",
-          "description": "National minimum function allowance for area 1 Quadri",
-          "monthly": {
-            "periods": [
-              {
-                "valid_from": "2025-01-01",
-                "valid_until": null,
-                "value": "0"
-              }
-            ]
-          },
-          "role": "quadro",
-          "percentage_rate": "0.13",
-          "percentage_include_seniority": true,
-          "provenance": {
-            "status": "verified",
-            "location": {
-              "source_document": {
-                "document_id": "aia-ccnl-2023-accordo-2024",
-                "title": "Collective agreement for livestock breeders’ organisations, 2023-2026",
-                "kind": "associazione",
-                "url": "https://www.aia.it/download/ccnl/?wpdmdl=1787",
-                "sha256": "0d98962630c8e46ecb1c07a8e7f727c2d145e653d9430c1e78960cf914fdc528"
-              },
-              "page": "25",
-              "section": "Article 19 - Special allowances",
-              "quote": "Ai Quadri è riconosciuta una indennità di funzione a partire da un minimo nazionale del 13% della retribuzione mensile per 14 mensilità, che si intende compensativa dell’eventuale maggiore gravosità di orario connessa alla funzione espletata."
-            },
-            "transformation": "Minimum 13% of monthly remuneration for each area 1 Quadro, including accrued seniority under Article 16 (p. 22); paid for 14 months under Articles 17 and 19 (pp. 24-25), and included in TFR remuneration under Article 39 (p. 41). Individual amounts above the national minimum are supplied as individual elements. The zero monthly value is a calculation placeholder, not a contractual amount.",
-            "extraction": {
-              "method": "ai",
-              "model": "claude-opus-5-5",
-              "extraction_timestamp": "2026-11-09T23:05:12Z",
-              "effective_from": "2025-01-01",
-              "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-11-09T23:05:12Z",
-              "verification_status": "verified",
-              "review_id": "2026-11-10-ai-quadri-function-allowance"
-            }
-          }
-        }
-      ],
+      "fixed_allowances": [],
       "provenance": {
         "status": "derived",
         "location": {
@@ -1318,50 +1275,7 @@
           }
         ]
       },
-      "fixed_allowances": [
-        {
-          "code": "QUADRI_FUNCTION",
-          "description": "National minimum function allowance for area 1 Quadri",
-          "monthly": {
-            "periods": [
-              {
-                "valid_from": "2025-01-01",
-                "valid_until": null,
-                "value": "0"
-              }
-            ]
-          },
-          "role": "quadro",
-          "percentage_rate": "0.13",
-          "percentage_include_seniority": true,
-          "provenance": {
-            "status": "verified",
-            "location": {
-              "source_document": {
-                "document_id": "aia-ccnl-2023-accordo-2024",
-                "title": "Collective agreement for livestock breeders’ organisations, 2023-2026",
-                "kind": "associazione",
-                "url": "https://www.aia.it/download/ccnl/?wpdmdl=1787",
-                "sha256": "0d98962630c8e46ecb1c07a8e7f727c2d145e653d9430c1e78960cf914fdc528"
-              },
-              "page": "25",
-              "section": "Article 19 - Special allowances",
-              "quote": "Ai Quadri è riconosciuta una indennità di funzione a partire da un minimo nazionale del 13% della retribuzione mensile per 14 mensilità, che si intende compensativa dell’eventuale maggiore gravosità di orario connessa alla funzione espletata."
-            },
-            "transformation": "Minimum 13% of monthly remuneration for each area 1 Quadro, including accrued seniority under Article 16 (p. 22); paid for 14 months under Articles 17 and 19 (pp. 24-25), and included in TFR remuneration under Article 39 (p. 41). Individual amounts above the national minimum are supplied as individual elements. The zero monthly value is a calculation placeholder, not a contractual amount.",
-            "extraction": {
-              "method": "ai",
-              "model": "claude-opus-5-5",
-              "extraction_timestamp": "2026-11-09T23:05:12Z",
-              "effective_from": "2025-01-01",
-              "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-11-09T23:05:12Z",
-              "verification_status": "verified",
-              "review_id": "2026-11-10-ai-quadri-function-allowance"
-            }
-          }
-        }
-      ],
+      "fixed_allowances": [],
       "provenance": {
         "status": "derived",
         "location": {
@@ -2478,7 +2392,7 @@
     "effective_until": null,
     "source": "https://www.wolterskluwer.it/",
     "verification_status": "unverified",
-    "source_hash": "551e0affd21901cce4eb252ae4b1d8993d1f35028d50847f7724dde450f1eb8e",
+    "source_hash": "ca2401abcd28c82db69b493e552df177ea5740a9782494e20bb2a4a3d4bc9317",
     "published_at": "2026-09-07",
     "source_type": "commercial_secondary"
   },

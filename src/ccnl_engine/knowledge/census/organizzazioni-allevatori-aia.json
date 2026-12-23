@@ -395,9 +395,13 @@
       "calculation": "function_allowance",
       "state": "implemented",
       "scenarios": [
-        "tests/integration/ccnl_engine/catalog/loaders/test_data_contracts_b_1_2.py::TestLoadOrganizzazioniAllevatoriAia::test_organizzazioni_allevatori_aia_quadro_month"
+        "tests/integration/ccnl_engine/catalog/loaders/test_data_contracts_b_1_2.py::TestLoadOrganizzazioniAllevatoriAia::test_organizzazioni_allevatori_aia_quadro_month",
+        "tests/knowledge/ccnl_engine/working_time/test_aia_quadri_overtime_text.py::test_the_level_gives_the_function_allowance[1/2]",
+        "tests/knowledge/ccnl_engine/working_time/test_aia_quadri_overtime_text.py::test_the_level_gives_the_function_allowance[1/3]",
+        "tests/knowledge/ccnl_engine/working_time/test_aia_quadri_overtime_text.py::test_the_level_gives_the_function_allowance[1/4]",
+        "tests/knowledge/ccnl_engine/working_time/test_aia_quadri_overtime_text.py::test_the_level_gives_the_function_allowance[1/5]"
       ],
-      "remediation": "Recheck the linked test and bundle against Art. 19 at renewal."
+      "remediation": "Art. 6: the levels 1/2 and 1/3 are always quadri, 1/4 and 1/5 never. Recheck at renewal."
     },
     {
       "id": "health_fund_fida_formula_2023",
