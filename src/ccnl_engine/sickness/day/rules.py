@@ -15,7 +15,7 @@ index decides, for that day:
   in the second case, beyond the days with this employer in the first
   (c. 5), and always under a regime that says so (operai agricoli).
 
-The worker receives the higher of the CCNL target and the INPS rate, the
+The worker receives the higher of the CCNL target and the INPS indemnity, the
 employer what INPS does not; days of the same treatment form a
 :class:`SickDaySegment`, payable by the CCNL divisor (:func:`segment_units`).
 """
@@ -39,7 +39,7 @@ from ccnl_engine.sickness.day.fixed_term.rules import (
 )
 from ccnl_engine.sickness.day.previous import used_before
 from ccnl_engine.sickness.day.recognition import denied_day, recognised_share
-from ccnl_engine.sickness.day.worker import worker_rate
+from ccnl_engine.sickness.day.worker import rate_below_inps, worker_rate
 from ccnl_engine.sickness.history import unbroken_since
 from ccnl_engine.sickness.holiday.rules import gross_holiday_boundary
 from ccnl_engine.sickness.hospital.rules import paid_share
@@ -95,13 +95,13 @@ class SickDaySegment:
         kind: Treatment of the days.
         inps_rate: Share of the daily pay INPS pays.
         worker_rate: Share of the daily pay the worker receives.
-        inps_direct: Whether INPS pays its share to the worker directly,
-            so the employer does not advance it.
+        inps_direct: Whether INPS pays the worker, the employer advancing nothing.
         daily_share: Additional employer fraction of the reference-date wage.
         lost: Share of the daily pay INPS does not pay in a hospital stay and
             the CCNL does not make up; the integration is measured before it.
         restart: What the job bore on 1 January, when INPS had run out of
             days before it and its share of these days depends on that.
+        ccnl_rate: CCNL rate below the INPS one, which the integration tops up.
     """
 
     first: date
@@ -113,6 +113,7 @@ class SickDaySegment:
     inps_direct: bool = False
     daily_share: Decimal = _ZERO
     lost: Decimal = _ZERO
+    ccnl_rate: Decimal | None = None
     restart: JobState | None = None
 
     @property
@@ -131,6 +132,7 @@ class _Day:
     inps_direct: bool = False
     daily_share: Decimal = _ZERO
     lost: Decimal = _ZERO
+    ccnl_rate: Decimal | None = None
     restart: JobState | None = None
 
 
@@ -170,12 +172,14 @@ def _classify(
     direct = paid and paid_by_inps(index, rules, limit)
     if ccnl.beyond_comporto:
         return _Day(SickDayKind.BEYOND_COMPORTO, rate, rate, direct)
+    kind = SickDayKind.INDEMNIFIED
     if on_probation:
-        return _Day(SickDayKind.INDEMNIFIED, rate, rate, direct, daily_share)
+        return _Day(kind, rate, rate, direct, daily_share, ccnl_rate=_ZERO)
     follows = rules.ccnl.integration_follows_indemnity and day not in rules.holidays
     lost = band - rate if paid and follows else _ZERO
-    worker = worker_rate(ccnl, rules.ccnl, rate + lost, paid, stay) - lost
-    return _Day(SickDayKind.INDEMNIFIED, rate, worker, direct, daily_share, lost)
+    worker = worker_rate(ccnl, rules.ccnl, rate + lost, paid, stay)
+    own = rate_below_inps(ccnl, worker, rate + lost)
+    return _Day(kind, rate, worker - lost, direct, daily_share, lost, own)
 
 
 def _job_state(day: _Day, rules: SickPayRules, index: int, length: int) -> JobState:

@@ -306,3 +306,9 @@ def test_a_ccnl_without_the_clause_keeps_the_employer_part() -> None:
     day = _Day(SickDayKind.INDEMNIFIED, _HALF, _ONE)
     assert denied_day(day, 1, _WEDNESDAY, rules) == unrecognised(day)
     assert SicknessRules.model_fields["integration_follows_indemnity"].default is False
+
+
+def test_a_denial_leaves_no_rate_below_the_indemnity() -> None:
+    """INPS pays nothing: the employer part of a half pay below it is nothing."""
+    day = _Day(SickDayKind.INDEMNIFIED, _TWO_THIRDS, _TWO_THIRDS, True, ccnl_rate=_HALF)
+    assert unrecognised(day) == _Day(SickDayKind.INDEMNIFIED, _ZERO, _ZERO)

@@ -182,9 +182,9 @@
       "calculation": "base_salary",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_domestic_shared_job_text.py::test_each_worker_of_a_shared_job_is_paid_by_the_hours[lavoro-domestico-convivente-orario-ridotto-15-368.70-34.71-468.60]",
-        "tests/knowledge/ccnl_engine/compensation/test_domestic_shared_job_text.py::test_each_worker_of_a_shared_job_is_paid_by_the_hours[lavoro-domestico-convivente-orario-ridotto-10-245.80-23.14-312.40]",
-        "tests/knowledge/ccnl_engine/compensation/test_domestic_shared_job_text.py::test_each_worker_of_a_shared_job_is_paid_by_the_hours[lavoro-domestico-convivente-orario-ridotto-20-491.59-46.28-624.79]"
+        "tests/knowledge/ccnl_engine/compensation/test_domestic_shared_job_text.py::test_each_worker_of_a_shared_job_is_paid_by_the_hours[lavoro-domestico-convivente-orario-ridotto-15-368.70-36.05-468.60]",
+        "tests/knowledge/ccnl_engine/compensation/test_domestic_shared_job_text.py::test_each_worker_of_a_shared_job_is_paid_by_the_hours[lavoro-domestico-convivente-orario-ridotto-10-245.80-24.48-312.40]",
+        "tests/knowledge/ccnl_engine/compensation/test_domestic_shared_job_text.py::test_each_worker_of_a_shared_job_is_paid_by_the_hours[lavoro-domestico-convivente-orario-ridotto-20-491.59-47.62-624.79]"
       ],
       "remediation": "Recheck the linked tests against art. 8 c. 4 when the text changes"
     },
@@ -994,6 +994,24 @@
       "scenarios": [
         "tests/knowledge/ccnl_engine/termination/test_domestic_termination_text.py::test_the_tfr_of_a_month_and_of_the_tredicesima[lavoro-domestico-convivente-orario-ridotto-69.42]",
         "tests/knowledge/ccnl_engine/termination/test_domestic_tfr_tax_text.py::test_the_household_pays_the_tfr_whole[lavoro-domestico-convivente-orario-ridotto-80.99]"
+      ],
+      "remediation": "Recheck the linked tests against art. 41 c. 1 when the text changes"
+    },
+    {
+      "id": "termination_tfr_overtime_and_premiums_in_base",
+      "institute": "termination_tfr",
+      "variant": "overtime_and_premiums_in_base",
+      "source": {
+        "document_id": "ccnl-lavoro-domestico-2025-10-28",
+        "section": "Art. 41 c. 1"
+      },
+      "discriminant": "overtime_and_premiums_in_base",
+      "rule": "src/ccnl_engine/knowledge/agreement/lavoro-domestico-convivente-orario-ridotto.json#work_rules.supplement_tfr",
+      "calculation": "termination_tfr",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_domestic_supplement_tfr_text.py::test_overtime_and_premiums_are_in_the_tfr[lavoro-domestico-convivente-orario-ridotto-overtime]",
+        "tests/knowledge/ccnl_engine/working_time/test_domestic_supplement_tfr_text.py::test_overtime_and_premiums_are_in_the_tfr[lavoro-domestico-convivente-orario-ridotto-nights]"
       ],
       "remediation": "Recheck the linked tests against art. 41 c. 1 when the text changes"
     },

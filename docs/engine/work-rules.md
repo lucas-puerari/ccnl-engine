@@ -278,7 +278,7 @@ it continues for a relapse. The index sets:
 | Days | INPS (INPS page on the sickness indemnity) | Worker receives |
 |---|---|---|
 | 1-3 (carenza) | nothing | CCNL `carenza_integration_rate`, only past `carenza_min_days` of sickness when the CCNL sets it |
-| 4-20 | 50% | the higher of the CCNL tier rate and the INPS rate |
+| 4-20 | 50% | the CCNL tier rate of the pay, or the INPS indemnity when it is higher: a tier below INPS, such as a half pay, then has no top-up |
 | 21-180 | 66.66% | the same |
 | past the comporto | its band, within its 180 days of sickness a year | the INPS share alone, deducted like the other sick days, no CCNL top-up, `provisional` issue: the comporto ends the CCNL treatment and the protection of the job, not the INPS indemnity (art. 2110 c.c.) |
 

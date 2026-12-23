@@ -157,7 +157,7 @@ CASES: dict[str, tuple[WorkEvent, int, dict[str, str], str]] = {
     "sickness-denied-half-pay": (
         _LONG_DENIED,
         3000,
-        {"abs": "1717.04", "intg": "816.04"},
+        {"abs": "1717.04", "intg": "750.00"},
         "750.00",
     ),
     "recall": (_RECALL, 1000, {"abs": "330.20"}, "0"),

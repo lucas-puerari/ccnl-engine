@@ -8,6 +8,10 @@ versamenti [...] facendosi carico del relativo onere".  The share of the
 worker is suspended too (FAQ of the fund, "va sospeso sia il contributo
 ordinario che quello a carico dipendente").  A month of a vertical part time
 not worked is no such leave: the same fund is owed for it.
+
+Fondo Fontur, Regolamento art. 4 c. 4, has the same words for the firm.  Its
+worker's share is withheld "mensilmente dalla retribuzione" (art. 3 c. 3.1), so
+a month without pay withholds none.
 """
 
 from __future__ import annotations
@@ -52,8 +56,18 @@ def suspend(
 
 
 def _monthly(fund: ContractualFund, day: date) -> Decimal:
-    shares = (s.monthly for s in (fund.employer, fund.employee) if s is not None)
-    return sum((s.value_at(day) for s in shares if s is not None), Decimal(0))
+    """Add up the two fixed shares.
+
+    Returns:
+        The amount of a month on ``day``, a twelfth of a yearly share.
+    """
+    total = Decimal(0)
+    for share in (s for s in (fund.employer, fund.employee) if s is not None):
+        if share.monthly is not None:
+            total += share.monthly.value_at(day)
+        if share.annual is not None:
+            total += share.annual.value_at(day) / 12
+    return total
 
 
 def suspension_notice(

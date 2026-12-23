@@ -171,7 +171,9 @@ def _segment_pay(
     # The integration is measured before a reduction it does not make up.
     segment = before_reduction(segment)
     share = inps_share(segment, base, inps_base, rules[1])
-    worker = money(max(base * segment.worker_rate, treatment))
+    own = segment.ccnl_rate
+    rate = segment.worker_rate if own is None else own
+    worker = money(max(base * rate, treatment))
     if segment.kind is SickDayKind.CARENZA:
         return advanced, _ZERO, worker
     holiday = rules[0].ccnl.holiday
