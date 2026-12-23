@@ -541,7 +541,7 @@
         "date": "2026-12-23",
         "reviewer": "claude-opus-5-6",
         "reviewer_kind": "ai",
-        "scope": "Overtime: art. 74, PDF p. 145 and 146, art. 31, p. 86, and art. 21 c. VII, p. 54.",
+        "scope": "Overtime: art. 74, PDF p. 145 and 146, art. 31, p. 86, and art. 21 c. VII, p. 54; hour of parental leave: art. 43, p. 119, and art. 65, p. 141 (page images).",
         "independence": "same_process",
         "checked": [
           "work_rules.time_supplements.overtime_bands",
@@ -2659,7 +2659,7 @@
     "effective_from": "2024-07-23",
     "source": "https://www.uilposte.it/wp-content/uploads/2025/01/CCNL-Posteitaliane-Uilposte2024.pdf",
     "verification_status": "unverified",
-    "source_hash": "1843efe396769aaffe3e2bd243b5a74c177acc2166e43cb0071db9c837c0e2c8",
+    "source_hash": "1af11a35efe0d529f7caecccf1b35a62112413a8d35b318764bfa06f3f7fb6ba",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -2862,7 +2862,7 @@
           "section": "Art. 74, Lavoro straordinario, c. I",
           "quote": "I. La misura oraria della maggiorazione per lavoro straordinario è determinata maggiorando la misura oraria di lavoro ordinario calcolata convenzionalmente dividendo per 156 i seguenti elementi retributivi: a) minimo tabellare; b) indennità di contingenza in godimento; c) ulteriori posizioni economiche oltre i minimi tabellari di ciascun livello, conseguenti al mantenimento, ai sensi del CCNL 26/11/1994, del differente regime retributivo delle ex categorie contrattuali; d) rateo di tredicesima e quattordicesima mensilità relativo alle voci di cui alle precedenti lettere a), b) e c)."
         },
-        "transformation": "Minimo tabellare and contingenza over 156; the overtime hour adds the rateo of the 13th and 14th (hourly_base_yearly_payments 14), its premium too. The indennità di funzione of the quadri is not in the closed lists of art. 74, neither for the overtime nor for the festivo and notturno: hourly_base_excluded.",
+        "transformation": "Minimo tabellare and contingenza over 156; the overtime hour adds the rateo of the 13th and 14th (hourly_base_yearly_payments 14), its premium too. The indennità di funzione of the quadri is not in the closed lists of art. 74, neither for the overtime nor for the festivo and notturno: hourly_base_excluded. The hour of a leave taken by the hour is deducted at the same base: art. 43 (p. 119) does not name the elements of the hour, and art. 65 (p. 141) makes the retribuzione base oraria of minimo, individual seniority, contingenza and elemento distintivo over 156, without that allowance. The other reading deducts it too, as part of the fixed pay of art. 63: 7.2 hours at A1, 132.05 and not 116.67.",
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-6",

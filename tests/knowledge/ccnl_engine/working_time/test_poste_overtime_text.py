@@ -20,6 +20,7 @@ from ccnl_engine.balance.models import PeriodState
 from ccnl_engine.compensation.individual.inputs import IndividualElement
 from ccnl_engine.employer.inputs import EmployerProfile, Headcount
 from ccnl_engine.employment.category.models import WorkerCategory
+from ccnl_engine.events import HourlyParentalLeaveEvent, LeaveHours, ParentalLeaveTaken
 from ccnl_engine.inputs import EmploymentPeriod
 from ccnl_engine.period.requests import PeriodCalculationRequest
 from ccnl_engine.period.results import PeriodResult
@@ -38,7 +39,7 @@ _DAY = date(2026, 3, 12)
 
 def _paid(
     level: str,
-    event: NightShiftEvent | OvertimeEvent,
+    event: HourlyParentalLeaveEvent | NightShiftEvent | OvertimeEvent,
     elements: tuple[IndividualElement, ...] = (),
 ) -> Decimal:
     result = calculate_period(
@@ -103,3 +104,19 @@ def test_a_quadro_without_the_function_allowance() -> None:
 def test_ordinary_night_hours_have_no_rateo() -> None:
     """A1, eight hours: 2,527.85 / 156 x 8 x 34.59% = 44.84."""
     assert _paid("A1", NightShiftEvent(_DAY, hours=Decimal(8))) == Decimal("44.84")
+
+
+def test_an_hour_of_parental_leave_of_a_quadro() -> None:
+    """Art. 65: 2,527.85 / 156 x 7.2 = 116.67 deducted; the indemnity is 89.01.
+
+    Deducting the indennità di funzione too gives 132.05.
+    """
+    half_days = tuple(LeaveHours(date(2026, 3, d), Decimal("3.6")) for d in (10, 11))
+    leave = HourlyParentalLeaveEvent(
+        half_days,
+        date(2025, 6, 1),
+        ParentalLeaveTaken(0, 0, 0),
+        Decimal("7.2"),
+        protection_ended_on=date(2025, 9, 1),
+    )
+    assert _paid("A1", leave) == Decimal("116.67") + Decimal("89.01")
