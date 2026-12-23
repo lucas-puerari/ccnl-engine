@@ -42,6 +42,7 @@ from ccnl_engine.working_time.overtime.policies import (
     resolve_overtime_rate,
 )
 from ccnl_engine.working_time.overtime.quota import EXEMPT_QUOTA_UNKNOWN, quota_premium
+from ccnl_engine.working_time.overtime.rest_day.rules import rest_day_notices
 from ccnl_engine.working_time.overtime.supplementary import (
     SUPPLEMENTARY_UNKNOWN,
     excess_rate,
@@ -106,6 +107,7 @@ def _overtime(
     issues = overtime_issues(event, rate) + missing
     notices = exception_notices(event, rate, bands)
     notices += limit_notices(event, bands.annual_limits, patterned=bands.patterned)
+    notices += rest_day_notices(event, rate, bands)
     own = None if rate.band is None else rate.band.tfr
     return WorkResolution(
         paid,
