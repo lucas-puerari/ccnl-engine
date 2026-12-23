@@ -353,8 +353,8 @@ unpaid absences of the run together, those without `hourly_rate`:
   (`absence_relevant` false, the Logistica EDR of 2021), which one day worked
   keeps whole; so does a holiday of the month paid by itself, on a Sunday or
   a day off. An element a clause owes all the same (`owed_without_pay`, the
-  Assaeroporti EDR) stays, and so does a territorial element that has lost its
-  days by its own divisor. An absence the employer
+  Assaeroporti EDR) stays. A territorial element that has lost its days by
+  its own divisor loses only the rest. An absence the employer
   pays in part (`paid_reasons`) never counts. The decision is
   `whole_month_without_pay`. The payable days are those the divisor counts:
   an absence from Monday 2 to 28 February 2026 leaves out a Sunday, on which

@@ -214,12 +214,16 @@ def test_the_heating_of_the_lodging_stays(lodging: ServiceLodging, left: str) ->
 
 
 def test_a_territorial_element_is_not_deducted_twice() -> None:
-    """Verona A2, February: 24 Mondays to Saturdays, 16.42 x 2 / 26 = 1.26.
+    """Verona A2, February: the ERT is 16.42 x 2 / 26 = 1.26 after 24 days.
 
-    The ERT has lost its days by its own divisor and the month leaves the
-    rest; the 0.44 of the E.R.R., which has no divisor, goes with the month.
+    Its days are taken off by its own divisor: the month deducts the rest,
+    1.26 and not 16.42, and leaves nothing.  The clause pays it "per le ore
+    effettivamente lavorate"; the 26 is of the engine.
     """
-    assert _left(_run(_VENETO, "A2", month=2, province="IT-VR")) == _D("1.26")
+    result = _run(_VENETO, "A2", month=2, province="IT-VR")
+    (ert,) = [i for i in result.pay_items if i.item_id.startswith("allowance_ert")]
+    assert ert.amount == _D("1.26")
+    assert _left(result) == _D(0)
 
 
 def _element(code: str, **flags: bool) -> Allowance:
