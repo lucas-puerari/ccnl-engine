@@ -16,8 +16,8 @@ from pydantic import ValidationError
 
 from ccnl_engine.catalog.loaders import load_ccnl
 from ccnl_engine.event.facade import OvertimeEvent
-from ccnl_engine.leave.accrual.banked import accrue_banked
 from ccnl_engine.leave.balance.models import LeaveAccount
+from ccnl_engine.leave.bank.services import accrue_banked
 from ccnl_engine.leave.models import LeaveRules
 from ccnl_engine.leave.types import LeaveBucket
 
@@ -61,6 +61,6 @@ def test_no_bucket_keeps_the_account() -> None:
 def test_the_bucket_must_have_permits() -> None:
     """Banked hours on a bucket the CCNL grants no permits of are rejected."""
     data = _rules().model_dump()
-    data["banked_overtime"] = "ex_festivita"
+    data["banked_overtime"] = {"bucket": "ex_festivita"}
     with pytest.raises(ValidationError, match="banked_overtime has no permits"):
         LeaveRules.model_validate(data)
