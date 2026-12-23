@@ -661,11 +661,13 @@
         "section": "Articolo 255"
       },
       "discriminant": "alberghi_diurni_early_closure",
-      "rule": "ccnl/pubblici-esercizi-fipe-angem:fixed_term",
+      "rule": "work_rules.notice.fixed_term_end",
       "calculation": "fixed_term",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Art. 255 c. 1 (PDF p. 173) owes half of the pay left without naming a seasonal business: paid by work_rules.notice.fixed_term_end.closure_subsectors. Only the INPS base of the indemnity is open (art. 12 c. 4 lett. b) L. 153/1969 against INPS circ. 263/1997 letter C; contributions are charged now): it waits for the maintainer decision, then link tests/knowledge/ccnl_engine/termination/test_fipe_special_parts_end_text.py::test_an_early_closure_owes_half_of_the_pay_left"
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/termination/test_fipe_special_parts_end_text.py::test_an_early_closure_owes_half_of_the_pay_left[alberghi-diurni]"
+      ],
+      "remediation": "Recheck the linked tests against art. 255 c. 1 (2018 text, p. 173) when the text changes. The indemnity is in the INPS base (maintainer decision, 2026-12-23)"
     },
     {
       "id": "fixed_term_alberghi_diurni_early_termination",
@@ -676,11 +678,13 @@
         "section": "Articolo 256"
       },
       "discriminant": "alberghi_diurni_early_termination",
-      "rule": "ccnl/pubblici-esercizi-fipe-angem:fixed_term",
+      "rule": "work_rules.notice.fixed_term_end",
       "calculation": "fixed_term",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Art. 256 c. 1 (PDF p. 173) owes the whole pay left on any fixed term, its heading naming no seasonal business: paid by work_rules.notice.fixed_term_end. Only the INPS base of the indemnity is open (art. 12 c. 4 lett. b) L. 153/1969 against INPS circ. 263/1997 letter C; contributions are charged now): it waits for the maintainer decision, then link tests/knowledge/ccnl_engine/termination/test_fipe_special_parts_end_text.py::test_an_unjustified_early_end_owes_the_pay_left"
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/termination/test_fipe_special_parts_end_text.py::test_an_unjustified_early_end_owes_the_pay_left[alberghi-diurni]"
+      ],
+      "remediation": "Recheck the linked tests against art. 256 c. 1 (2018 text, p. 173) when the text changes. The indemnity is in the INPS base (maintainer decision, 2026-12-23)"
     },
     {
       "id": "fixed_term_balneari_caution_withholding",
@@ -706,11 +710,14 @@
         "section": "Articolo 241"
       },
       "discriminant": "balneari_early_closure",
-      "rule": "ccnl/pubblici-esercizi-fipe-angem:fixed_term",
+      "rule": "work_rules.notice.fixed_term_end",
       "calculation": "fixed_term",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Art. 241 c. 1 (PDF p. 165-166) owes half of the pay left without naming a seasonal business: paid by work_rules.notice.fixed_term_end.closure_subsectors. Only the INPS base of the indemnity is open (art. 12 c. 4 lett. b) L. 153/1969 against INPS circ. 263/1997 letter C; contributions are charged now): it waits for the maintainer decision, then link tests/knowledge/ccnl_engine/termination/test_fipe_special_parts_end_text.py::test_an_early_closure_owes_half_of_the_pay_left"
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/termination/test_fipe_special_parts_end_text.py::test_an_early_closure_owes_half_of_the_pay_left[balneari]",
+        "tests/knowledge/ccnl_engine/termination/test_fipe_special_parts_end_text.py::test_an_early_closure_owes_half_of_the_pay_left[balneari-low-category]"
+      ],
+      "remediation": "Recheck the linked tests against art. 241 c. 1 (2018 text, pp. 165-166) when the text changes. The indemnity is in the INPS base (maintainer decision, 2026-12-23)"
     },
     {
       "id": "fixed_term_balneari_early_termination",
@@ -721,11 +728,13 @@
         "section": "Articolo 242"
       },
       "discriminant": "balneari_early_termination",
-      "rule": "ccnl/pubblici-esercizi-fipe-angem:fixed_term",
+      "rule": "work_rules.notice.fixed_term_end",
       "calculation": "fixed_term",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Art. 242 c. 1 (PDF p. 166) owes the whole pay left on any fixed term, its heading naming no seasonal business: paid by work_rules.notice.fixed_term_end. Only the INPS base of the indemnity is open (art. 12 c. 4 lett. b) L. 153/1969 against INPS circ. 263/1997 letter C; contributions are charged now): it waits for the maintainer decision, then link tests/knowledge/ccnl_engine/termination/test_fipe_special_parts_end_text.py::test_an_unjustified_early_end_owes_the_pay_left"
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/termination/test_fipe_special_parts_end_text.py::test_an_unjustified_early_end_owes_the_pay_left[balneari]"
+      ],
+      "remediation": "Recheck the linked tests against art. 242 c. 1 (2018 text, p. 166) when the text changes. The indemnity is in the INPS base (maintainer decision, 2026-12-23)"
     },
     {
       "id": "fixed_term_seasonal",

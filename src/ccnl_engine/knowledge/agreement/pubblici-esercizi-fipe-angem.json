@@ -7391,7 +7391,7 @@
     "effective_until": null,
     "source": "https://www.fipe.it/wp-content/uploads/2025/02/Tabelle-retributive-2024.pdf",
     "verification_status": "unverified",
-    "source_hash": "eba312ee64050a40b8491aff6503fb76e3d3fda667f3d434d532bab4ebdd1409",
+    "source_hash": "560a13ed18fb4928930834505250ee353926af11b4b2ce8c05fb1a31753390c3",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -8640,13 +8640,14 @@
           "extraction": {
             "method": "ai",
             "model": "claude-opus-5-6",
-            "extraction_timestamp": "2026-12-23T02:11:35Z",
+            "extraction_timestamp": "2026-12-23T08:52:19Z",
             "effective_from": "2018-02-08",
             "verified_by": "claude-opus-5-6",
-            "verified_at": "2026-12-23T02:11:35Z",
+            "verified_at": "2026-12-23T08:52:19Z",
             "verification_status": "verified",
-            "review_id": "2026-12-23-ai-pubblici-esercizi-fipe-angem-last-rows"
-          }
+            "review_id": "2026-12-23-ai-pubblici-esercizi-fipe-angem-absences-fines-notice"
+          },
+          "note": "INPS contributions are due on this indemnity (arts. 96-97, 241-242 and 255-256): maintainer decision, 2026-12-23. It stands for the pay the worker does not earn to the term, the ground INPS circ. 263/1997 letter C keeps in the base. The reading not taken: not due, art. 12 c. 4 lett. b) L. 153/1969 leaving out the sums that arise from the end of the employment. On an indemnity of 2,962.21 EUR (level 4, one month and a half left in August 2026) the worker would not pay the 9.19% for the pension, 272.23 EUR, nor the employer its own share."
         }
       },
       "provenance": {
@@ -10505,7 +10506,7 @@
         "date": "2026-12-23",
         "reviewer": "claude-opus-5-6",
         "reviewer_kind": "ai",
-        "scope": "Arts. 114 c. 12, 131 cc. 1, 4 and 6, 133 cc. 4-5, 144 c. 1 c), 145 c. 2, 190 c. 3, 209 c. 4 and 210 c. 3, 83 c. 2, 250 and 266 of the CCNL of 8 February 2018, the leave for gender violence and art. 199 c. 10 of the renewal of 5 June 2024, on the page images.",
+        "scope": "Arts. 114 c. 12, 131 cc. 1, 4 and 6, 133 cc. 4-5, 144 c. 1 c), 145 c. 2, 190 c. 3, 209 c. 4 and 210 c. 3, 83 c. 2, 250 and 266 of the CCNL of 8 February 2018, the leave for gender violence and art. 199 c. 10 of the renewal of 5 June 2024, on the page images. Arts. 96-97, 241-242 and 255-256 for the INPS base of their indemnity.",
         "independence": "same_process",
         "checked": [
           "work_rules.fine_caps",
@@ -10520,7 +10521,8 @@
           "work_rules.time_supplements.elastic_allowance",
           "work_rules.subsector_rules.stabilimenti_balneari.sickness_rules",
           "work_rules.subsector_rules.alberghi_diurni.sickness_rules",
-          "work_rules.subsector_rules.stabilimenti_balneari_terza_quarta_categoria.sickness_rules"
+          "work_rules.subsector_rules.stabilimenti_balneari_terza_quarta_categoria.sickness_rules",
+          "work_rules.notice.fixed_term_end"
         ],
         "outcome": "corrected",
         "sources": [
@@ -10538,7 +10540,8 @@
           "A weekday holiday in a sickness stayed at the sickness treatment and in a work injury at the injury one: art. 131 c. 4 owes a whole day, and art. 133 c. 5 the same for 4 November.",
           "The renewal of 2024 adds 90 paid days to the leave for gender violence, on the page image of p. 3; its art. 199 c. 10 (p. 21) has INPS pay the maternity of a seasonal worker directly.",
           "The reading not taken on the fine of an absence of four or five days (the three hours of art. 144) is in the note of absence_fine_cap.",
-          "The allowance of art. 83 c. 2 was left to the caller as an individual element: the run now pays its monthly quota."
+          "The allowance of art. 83 c. 2 was left to the caller as an individual element: the run now pays its monthly quota.",
+          "The INPS base of the indemnity of arts. 96-97, 241-242 and 255-256 is decided (contributions due, maintainer decision of 2026-12-23) and the reading not taken is in the provenance; no amount changes."
         ]
       }
     ],
