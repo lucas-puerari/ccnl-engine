@@ -26,10 +26,14 @@ class StudyPermitKind(StrEnum):
         EXAM_PREPARATION: To prepare an exam, on top of the days of the
             exams themselves (art. 10 L. 300/1970).
         RIGHT_TO_STUDY: To attend a course of study.
+        COMPULSORY_SCHOOLING: To attend the courses that make up for the
+            compulsory schooling, where the CCNL grants more hours for them
+            (Terme art. 48 VI: "sono elevate fino ad un massimo di 150 ore").
     """
 
     EXAM_PREPARATION = "exam_preparation"
     RIGHT_TO_STUDY = "right_to_study"
+    COMPULSORY_SCHOOLING = "compulsory_schooling"
 
 
 class StudyPermitAllowance(BaseModel):
@@ -69,6 +73,7 @@ class StudyPermits(BaseModel):
 
     exam_preparation: StudyPermitAllowance | None = None
     right_to_study: StudyPermitAllowance | None = None
+    compulsory_schooling: StudyPermitAllowance | None = None
 
     def of(self, kind: StudyPermitKind) -> StudyPermitAllowance | None:
         """Return the allowance of ``kind``.
@@ -76,6 +81,9 @@ class StudyPermits(BaseModel):
         Returns:
             The allowance, ``None`` when the CCNL grants none.
         """
-        if kind is StudyPermitKind.EXAM_PREPARATION:
-            return self.exam_preparation
-        return self.right_to_study
+        allowances = {
+            StudyPermitKind.EXAM_PREPARATION: self.exam_preparation,
+            StudyPermitKind.RIGHT_TO_STUDY: self.right_to_study,
+            StudyPermitKind.COMPULSORY_SCHOOLING: self.compulsory_schooling,
+        }
+        return allowances[kind]

@@ -227,3 +227,12 @@ def test_the_named_allowances_join_the_base_as_paid() -> None:
     assert union_dues_due(_ctx(month), items) == Decimal("21.00")
     assert union_dues_due(_ctx(january), items) == Decimal("20.00")
     assert union_dues_due(_ctx(_dues()), items) == Decimal("16.00")
+
+
+def test_the_dues_on_the_whole_pay_read_the_gross_of_the_run() -> None:
+    """1% of 2,345.67 is 23.46, whatever the lines of the base salary are."""
+    dues = UnionDues(rate=_series(("2020-01-01", "0.01")), whole_pay=True)
+    ctx = _ctx(dues)
+    ctx.monthly_gross = Decimal("2345.67")  # type: ignore[misc]
+
+    assert union_dues_due(ctx, ()) == Decimal("23.46")
