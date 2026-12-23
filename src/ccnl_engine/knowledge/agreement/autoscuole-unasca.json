@@ -1711,7 +1711,7 @@
               "section": "Art. 12, Soppressione del 4 novembre dai giorni festivi",
               "quote": "Ai lavoratori in servizio alla data di sottoscrizione del presente rinnovo è riconosciuto un elemento distinto della retribuzione non riassorbibile pari a € 3 mensili al IV livello da riparametrare come da tabella seguente. Tale importo, da erogarsi a decorrere dal mese di agosto 2013, incide su tutti gli istituti legali e contrattuali."
             },
-            "transformation": "The 'presente rinnovo' is the one of 3 July 2013, whose text the 2023 edition carries on: the element runs from August 2013 and the Confetra circular of that renewal (n. 161/2013, sha256 ce7f07e9...) gives the same table and the date of the signature. A worker hired after 3 July 2013 has none. Read on the date of the 2023 text it would go to everyone in service on 28 February 2023, which the August 2013 start rules out. 14 months, in the TFR and in every quota ('incide su tutti gli istituti').",
+            "transformation": "The 'presente rinnovo' is the one of 3 July 2013, whose text the 2023 edition carries on: the element runs from August 2013 and the Confetra circular of that renewal (n. 161/2013, sha256 ce7f07e9...) gives the same table and the date of the signature. A worker hired after 3 July 2013 has none. Read on the date of the 2023 text it would go to everyone in service on 28 February 2023, which the August 2013 start rules out. 14 months, in the TFR and in every quota ('incide su tutti gli istituti'). Under that other reading a worker hired from 4 July 2013 to 28 February 2023 would have 4.44 euro more a month, for 14 months.",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
@@ -1771,7 +1771,7 @@
               "section": "Art. 14 - Indennità di cassa",
               "quote": "Ai lavoratori che hanno normalmente maneggio di denaro verrà corrisposta un'indennità di cassa nella misura del 5 % del minimo tabellare mensile. [...] Tale indennità non concorre al computo del T.F.R., nonché della tredicesima e quattordicesima mensilità e degli altri istituti contrattuali."
             },
-            "transformation": "5% of the minimo of the level in force in each period, the contingenza left out, rounded to the cent. Paid to the role cassiere of Employment.roles on the twelve monthly payslips. Not to a worker the employer exempted in writing from the shortfalls (c. 2): the caller does not state the role. Out of the TFR, of the extra months and of the other institutes by c. 3.",
+            "transformation": "5% of the minimo of the level in force in each period, the contingenza left out, rounded to the cent. Paid to the role cassiere of Employment.roles on the twelve monthly payslips. Not to a worker the employer exempted in writing from the shortfalls (c. 2): the caller does not state the role. Out of the TFR, of the extra months and of the other institutes by c. 3. The contingenza is out because the articles name it apart from the minimo: art. 13 c. 1 lists the two, and the union dues are 1% 'del minimo tabellare più la ex indennità di contingenza' (p. 39). The tables also head 'minimo tabellare' the total with the contingenza and the EDR: on it the allowance from 1 November 2026 would be 112.39 in place of 89.23.",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
@@ -2059,7 +2059,7 @@
               "section": "Art. 12, Soppressione del 4 novembre dai giorni festivi",
               "quote": "Ai lavoratori in servizio alla data di sottoscrizione del presente rinnovo è riconosciuto un elemento distinto della retribuzione non riassorbibile pari a € 3 mensili al IV livello da riparametrare come da tabella seguente. Tale importo, da erogarsi a decorrere dal mese di agosto 2013, incide su tutti gli istituti legali e contrattuali."
             },
-            "transformation": "The 'presente rinnovo' is the one of 3 July 2013, whose text the 2023 edition carries on: the element runs from August 2013 and the Confetra circular of that renewal (n. 161/2013, sha256 ce7f07e9...) gives the same table and the date of the signature. A worker hired after 3 July 2013 has none. Read on the date of the 2023 text it would go to everyone in service on 28 February 2023, which the August 2013 start rules out. 14 months, in the TFR and in every quota ('incide su tutti gli istituti').",
+            "transformation": "The 'presente rinnovo' is the one of 3 July 2013, whose text the 2023 edition carries on: the element runs from August 2013 and the Confetra circular of that renewal (n. 161/2013, sha256 ce7f07e9...) gives the same table and the date of the signature. A worker hired after 3 July 2013 has none. Read on the date of the 2023 text it would go to everyone in service on 28 February 2023, which the August 2013 start rules out. 14 months, in the TFR and in every quota ('incide su tutti gli istituti'). Under that other reading a worker hired from 4 July 2013 to 28 February 2023 would have 3.47 euro more a month, for 14 months.",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
@@ -2119,7 +2119,7 @@
               "section": "Art. 14 - Indennità di cassa",
               "quote": "Ai lavoratori che hanno normalmente maneggio di denaro verrà corrisposta un'indennità di cassa nella misura del 5 % del minimo tabellare mensile. [...] Tale indennità non concorre al computo del T.F.R., nonché della tredicesima e quattordicesima mensilità e degli altri istituti contrattuali."
             },
-            "transformation": "5% of the minimo of the level in force in each period, the contingenza left out, rounded to the cent. Paid to the role cassiere of Employment.roles on the twelve monthly payslips. Not to a worker the employer exempted in writing from the shortfalls (c. 2): the caller does not state the role. Out of the TFR, of the extra months and of the other institutes by c. 3.",
+            "transformation": "5% of the minimo of the level in force in each period, the contingenza left out, rounded to the cent. Paid to the role cassiere of Employment.roles on the twelve monthly payslips. Not to a worker the employer exempted in writing from the shortfalls (c. 2): the caller does not state the role. Out of the TFR, of the extra months and of the other institutes by c. 3. The contingenza is out because the articles name it apart from the minimo: art. 13 c. 1 lists the two, and the union dues are 1% 'del minimo tabellare più la ex indennità di contingenza' (p. 39). The tables also head 'minimo tabellare' the total with the contingenza and the EDR: on it the allowance from 1 November 2026 would be 92.29 in place of 69.48.",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
@@ -2407,7 +2407,7 @@
               "section": "Art. 12, Soppressione del 4 novembre dai giorni festivi",
               "quote": "Ai lavoratori in servizio alla data di sottoscrizione del presente rinnovo è riconosciuto un elemento distinto della retribuzione non riassorbibile pari a € 3 mensili al IV livello da riparametrare come da tabella seguente. Tale importo, da erogarsi a decorrere dal mese di agosto 2013, incide su tutti gli istituti legali e contrattuali."
             },
-            "transformation": "The 'presente rinnovo' is the one of 3 July 2013, whose text the 2023 edition carries on: the element runs from August 2013 and the Confetra circular of that renewal (n. 161/2013, sha256 ce7f07e9...) gives the same table and the date of the signature. A worker hired after 3 July 2013 has none. Read on the date of the 2023 text it would go to everyone in service on 28 February 2023, which the August 2013 start rules out. 14 months, in the TFR and in every quota ('incide su tutti gli istituti').",
+            "transformation": "The 'presente rinnovo' is the one of 3 July 2013, whose text the 2023 edition carries on: the element runs from August 2013 and the Confetra circular of that renewal (n. 161/2013, sha256 ce7f07e9...) gives the same table and the date of the signature. A worker hired after 3 July 2013 has none. Read on the date of the 2023 text it would go to everyone in service on 28 February 2023, which the August 2013 start rules out. 14 months, in the TFR and in every quota ('incide su tutti gli istituti'). Under that other reading a worker hired from 4 July 2013 to 28 February 2023 would have 3.00 euro more a month, for 14 months.",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
@@ -2467,7 +2467,7 @@
               "section": "Art. 14 - Indennità di cassa",
               "quote": "Ai lavoratori che hanno normalmente maneggio di denaro verrà corrisposta un'indennità di cassa nella misura del 5 % del minimo tabellare mensile. [...] Tale indennità non concorre al computo del T.F.R., nonché della tredicesima e quattordicesima mensilità e degli altri istituti contrattuali."
             },
-            "transformation": "5% of the minimo of the level in force in each period, the contingenza left out, rounded to the cent. Paid to the role cassiere of Employment.roles on the twelve monthly payslips. Not to a worker the employer exempted in writing from the shortfalls (c. 2): the caller does not state the role. Out of the TFR, of the extra months and of the other institutes by c. 3.",
+            "transformation": "5% of the minimo of the level in force in each period, the contingenza left out, rounded to the cent. Paid to the role cassiere of Employment.roles on the twelve monthly payslips. Not to a worker the employer exempted in writing from the shortfalls (c. 2): the caller does not state the role. Out of the TFR, of the extra months and of the other institutes by c. 3. The contingenza is out because the articles name it apart from the minimo: art. 13 c. 1 lists the two, and the union dues are 1% 'del minimo tabellare più la ex indennità di contingenza' (p. 39). The tables also head 'minimo tabellare' the total with the contingenza and the EDR: on it the allowance from 1 November 2026 would be 82.49 in place of 59.85.",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
@@ -2755,7 +2755,7 @@
               "section": "Art. 12, Soppressione del 4 novembre dai giorni festivi",
               "quote": "Ai lavoratori in servizio alla data di sottoscrizione del presente rinnovo è riconosciuto un elemento distinto della retribuzione non riassorbibile pari a € 3 mensili al IV livello da riparametrare come da tabella seguente. Tale importo, da erogarsi a decorrere dal mese di agosto 2013, incide su tutti gli istituti legali e contrattuali."
             },
-            "transformation": "The 'presente rinnovo' is the one of 3 July 2013, whose text the 2023 edition carries on: the element runs from August 2013 and the Confetra circular of that renewal (n. 161/2013, sha256 ce7f07e9...) gives the same table and the date of the signature. A worker hired after 3 July 2013 has none. Read on the date of the 2023 text it would go to everyone in service on 28 February 2023, which the August 2013 start rules out. 14 months, in the TFR and in every quota ('incide su tutti gli istituti').",
+            "transformation": "The 'presente rinnovo' is the one of 3 July 2013, whose text the 2023 edition carries on: the element runs from August 2013 and the Confetra circular of that renewal (n. 161/2013, sha256 ce7f07e9...) gives the same table and the date of the signature. A worker hired after 3 July 2013 has none. Read on the date of the 2023 text it would go to everyone in service on 28 February 2023, which the August 2013 start rules out. 14 months, in the TFR and in every quota ('incide su tutti gli istituti'). Under that other reading a worker hired from 4 July 2013 to 28 February 2023 would have 2.78 euro more a month, for 14 months.",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
@@ -2815,7 +2815,7 @@
               "section": "Art. 14 - Indennità di cassa",
               "quote": "Ai lavoratori che hanno normalmente maneggio di denaro verrà corrisposta un'indennità di cassa nella misura del 5 % del minimo tabellare mensile. [...] Tale indennità non concorre al computo del T.F.R., nonché della tredicesima e quattordicesima mensilità e degli altri istituti contrattuali."
             },
-            "transformation": "5% of the minimo of the level in force in each period, the contingenza left out, rounded to the cent. Paid to the role cassiere of Employment.roles on the twelve monthly payslips. Not to a worker the employer exempted in writing from the shortfalls (c. 2): the caller does not state the role. Out of the TFR, of the extra months and of the other institutes by c. 3.",
+            "transformation": "5% of the minimo of the level in force in each period, the contingenza left out, rounded to the cent. Paid to the role cassiere of Employment.roles on the twelve monthly payslips. Not to a worker the employer exempted in writing from the shortfalls (c. 2): the caller does not state the role. Out of the TFR, of the extra months and of the other institutes by c. 3. The contingenza is out because the articles name it apart from the minimo: art. 13 c. 1 lists the two, and the union dues are 1% 'del minimo tabellare più la ex indennità di contingenza' (p. 39). The tables also head 'minimo tabellare' the total with the contingenza and the EDR: on it the allowance from 1 November 2026 would be 78.34 in place of 55.83.",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
@@ -3103,7 +3103,7 @@
               "section": "Art. 12, Soppressione del 4 novembre dai giorni festivi",
               "quote": "Ai lavoratori in servizio alla data di sottoscrizione del presente rinnovo è riconosciuto un elemento distinto della retribuzione non riassorbibile pari a € 3 mensili al IV livello da riparametrare come da tabella seguente. Tale importo, da erogarsi a decorrere dal mese di agosto 2013, incide su tutti gli istituti legali e contrattuali."
             },
-            "transformation": "The 'presente rinnovo' is the one of 3 July 2013, whose text the 2023 edition carries on: the element runs from August 2013 and the Confetra circular of that renewal (n. 161/2013, sha256 ce7f07e9...) gives the same table and the date of the signature. A worker hired after 3 July 2013 has none. Read on the date of the 2023 text it would go to everyone in service on 28 February 2023, which the August 2013 start rules out. 14 months, in the TFR and in every quota ('incide su tutti gli istituti').",
+            "transformation": "The 'presente rinnovo' is the one of 3 July 2013, whose text the 2023 edition carries on: the element runs from August 2013 and the Confetra circular of that renewal (n. 161/2013, sha256 ce7f07e9...) gives the same table and the date of the signature. A worker hired after 3 July 2013 has none. Read on the date of the 2023 text it would go to everyone in service on 28 February 2023, which the August 2013 start rules out. 14 months, in the TFR and in every quota ('incide su tutti gli istituti'). Under that other reading a worker hired from 4 July 2013 to 28 February 2023 would have 2.64 euro more a month, for 14 months.",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
@@ -3163,7 +3163,7 @@
               "section": "Art. 14 - Indennità di cassa",
               "quote": "Ai lavoratori che hanno normalmente maneggio di denaro verrà corrisposta un'indennità di cassa nella misura del 5 % del minimo tabellare mensile. [...] Tale indennità non concorre al computo del T.F.R., nonché della tredicesima e quattordicesima mensilità e degli altri istituti contrattuali."
             },
-            "transformation": "5% of the minimo of the level in force in each period, the contingenza left out, rounded to the cent. Paid to the role cassiere of Employment.roles on the twelve monthly payslips. Not to a worker the employer exempted in writing from the shortfalls (c. 2): the caller does not state the role. Out of the TFR, of the extra months and of the other institutes by c. 3.",
+            "transformation": "5% of the minimo of the level in force in each period, the contingenza left out, rounded to the cent. Paid to the role cassiere of Employment.roles on the twelve monthly payslips. Not to a worker the employer exempted in writing from the shortfalls (c. 2): the caller does not state the role. Out of the TFR, of the extra months and of the other institutes by c. 3. The contingenza is out because the articles name it apart from the minimo: art. 13 c. 1 lists the two, and the union dues are 1% 'del minimo tabellare più la ex indennità di contingenza' (p. 39). The tables also head 'minimo tabellare' the total with the contingenza and the EDR: on it the allowance from 1 November 2026 would be 75.60 in place of 53.09.",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
@@ -3451,7 +3451,7 @@
               "section": "Art. 12, Soppressione del 4 novembre dai giorni festivi",
               "quote": "Ai lavoratori in servizio alla data di sottoscrizione del presente rinnovo è riconosciuto un elemento distinto della retribuzione non riassorbibile pari a € 3 mensili al IV livello da riparametrare come da tabella seguente. Tale importo, da erogarsi a decorrere dal mese di agosto 2013, incide su tutti gli istituti legali e contrattuali."
             },
-            "transformation": "The 'presente rinnovo' is the one of 3 July 2013, whose text the 2023 edition carries on: the element runs from August 2013 and the Confetra circular of that renewal (n. 161/2013, sha256 ce7f07e9...) gives the same table and the date of the signature. A worker hired after 3 July 2013 has none. Read on the date of the 2023 text it would go to everyone in service on 28 February 2023, which the August 2013 start rules out. 14 months, in the TFR and in every quota ('incide su tutti gli istituti').",
+            "transformation": "The 'presente rinnovo' is the one of 3 July 2013, whose text the 2023 edition carries on: the element runs from August 2013 and the Confetra circular of that renewal (n. 161/2013, sha256 ce7f07e9...) gives the same table and the date of the signature. A worker hired after 3 July 2013 has none. Read on the date of the 2023 text it would go to everyone in service on 28 February 2023, which the August 2013 start rules out. 14 months, in the TFR and in every quota ('incide su tutti gli istituti'). Under that other reading a worker hired from 4 July 2013 to 28 February 2023 would have 2.22 euro more a month, for 14 months.",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
@@ -3511,7 +3511,7 @@
               "section": "Art. 14 - Indennità di cassa",
               "quote": "Ai lavoratori che hanno normalmente maneggio di denaro verrà corrisposta un'indennità di cassa nella misura del 5 % del minimo tabellare mensile. [...] Tale indennità non concorre al computo del T.F.R., nonché della tredicesima e quattordicesima mensilità e degli altri istituti contrattuali."
             },
-            "transformation": "5% of the minimo of the level in force in each period, the contingenza left out, rounded to the cent. Paid to the role cassiere of Employment.roles on the twelve monthly payslips. Not to a worker the employer exempted in writing from the shortfalls (c. 2): the caller does not state the role. Out of the TFR, of the extra months and of the other institutes by c. 3.",
+            "transformation": "5% of the minimo of the level in force in each period, the contingenza left out, rounded to the cent. Paid to the role cassiere of Employment.roles on the twelve monthly payslips. Not to a worker the employer exempted in writing from the shortfalls (c. 2): the caller does not state the role. Out of the TFR, of the extra months and of the other institutes by c. 3. The contingenza is out because the articles name it apart from the minimo: art. 13 c. 1 lists the two, and the union dues are 1% 'del minimo tabellare più la ex indennità di contingenza' (p. 39). The tables also head 'minimo tabellare' the total with the contingenza and the EDR: on it the allowance from 1 November 2026 would be 67.01 in place of 44.62.",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
@@ -3669,7 +3669,7 @@
     "effective_until": null,
     "source": "https://www.unasca.it/PDF/ccnl/Verbale_di_Accordo_Rettifica_tabelle14-03-2023.pdf",
     "verification_status": "unverified",
-    "source_hash": "ff216cbdec7b77f94711f0f2c06d0eb03c3d1d41546ba3f793773d364ead6a95",
+    "source_hash": "ed1ba5c37481263555c9a4c9192d76175ccb274a0f695473a8f3beb09fca5e73",
     "published_at": "2026-09-12",
     "source_type": "contracting_party"
   },
@@ -4604,7 +4604,7 @@
               },
               "page": "47",
               "section": "Art. 42 c. 25",
-              "quote": "Per le sole ore prestate a seguito dell'esercizio della variazione o della modifica disposte dall'azienda [...] compete al lavoratore la corresponsione della quota oraria della retribuzione globale mensile maggiorata del 15%, comprensivo dell'incidenza degli istituti contrattuali e legali."
+              "quote": "Per le sole ore prestate a seguito dell'esercizio della variazione o della modifica disposte dall'azienda, ai sensi del comma precedente, al di fuori degli orari o degli schemi concordati nell'atto di instaurazione del rapporto a tempo parziale [...] compete al lavoratore la corresponsione della quota oraria della retribuzione globale mensile maggiorata del 15%, comprensivo dell'incidenza degli istituti contrattuali e legali."
             },
             "transformation": "15% on the hours added to the agreed ones.",
             "extraction": {
@@ -4648,7 +4648,7 @@
               },
               "page": "47",
               "section": "Art. 42 c. 25",
-              "quote": "Per le sole ore prestate a seguito dell'esercizio della variazione o della modifica disposte dall'azienda [...] compete al lavoratore la corresponsione della quota oraria della retribuzione globale mensile maggiorata del 15%, comprensivo dell'incidenza degli istituti contrattuali e legali."
+              "quote": "Per le sole ore prestate a seguito dell'esercizio della variazione o della modifica disposte dall'azienda, ai sensi del comma precedente, al di fuori degli orari o degli schemi concordati nell'atto di instaurazione del rapporto a tempo parziale [...] compete al lavoratore la corresponsione della quota oraria della retribuzione globale mensile maggiorata del 15%, comprensivo dell'incidenza degli istituti contrattuali e legali."
             },
             "transformation": "15% on the hours moved out of the agreed schedule.",
             "extraction": {
@@ -4727,7 +4727,7 @@
           "section": "Art. 16 cc. 8 e 11-15",
           "quote": "14. Le ore non godute come permessi compensativi dovranno essere retribuite alla fine di ogni anno. 15. Le maggiorazioni per le prestazioni di lavoro straordinario verranno comunque pagate con la retribuzione del mese di effettuazione della prestazione lavorativa."
         },
-        "transformation": "The worker who banks the hours is paid the whole premium with the month of the work. The hours become permits, kept with those of the abolished holidays (leave_rules.banked_overtime): the ones left at the end of the year are paid at the hourly quota in January. The limits (20 hours a month to recover in six months, c. 8; from 231 to 300 hours a year, c. 11) are of the agreement on the hours, stated by the caller with OvertimeEvent.banked.",
+        "transformation": "The worker who banks the hours is paid the whole premium with the month of the work. The hours become permits, kept with those of the abolished holidays (leave_rules.banked_overtime): the ones left at the end of the year are paid at the hourly quota in January. The limits (20 hours a month to recover in six months, c. 8; from 231 to 300 hours a year, c. 11) are of the agreement on the hours, stated by the caller with OvertimeEvent.banked. C. 14 pays them 'alla fine di ogni anno': the hours left are known when the year is over, so the January pay settles them, with the permits. The other reading pays them with December: the same amount (17.76 for two hours at level 4 in 2026), one payslip and one tax year before.",
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-6",
@@ -5343,9 +5343,9 @@
             },
             "page": "28, 30",
             "section": "Art. 24 c. 6; art. 26 c. 1",
-            "quote": "Tale indennità verrà integrata dal datore di lavoro in modo da raggiungere il 40% della retribuzione mensile cui la lavoratrice avrebbe avuto diritto in caso di normale svolgimento del rapporto, per i primi 30 giorni di congedo parentale, salvo che l'indennita economica dell'INPS non raggiunga un importo superiore."
+            "quote": "il congedo parentale da diritto ad un indennità, a carico dell'INPS, pari al del 30% della retribuzione, nei limiti e nei termini previsti dalla normative fino al compimento del 6° anno del bambino. Tale indennità verrà integrata dal datore di lavoro in modo da raggiungere il 40% della retribuzione mensile cui la lavoratrice avrebbe avuto diritto in caso di normale svolgimento del rapporto, per i primi 30 giorni di congedo parentale, salvo che l'indennita economica dell'INPS non raggiunga un importo superiore."
           },
-          "transformation": "40% of a thirtieth of the gross monthly pay for the first 30 days, less the INPS indemnity of the day, whose base holds the ratei of the extra months. The days INPS pays at 80% are above it. Art. 26 c. 1 repeats the rule for the parent of a disabled child.",
+          "transformation": "40% of a thirtieth of the gross monthly pay for the first 30 days, less the INPS indemnity of the day, whose base holds the ratei of the extra months. The days INPS pays at 80% are above it. Art. 26 c. 1 repeats the rule for the parent of a disabled child. Paid at any age of the child at which INPS pays the leave. C. 6 names the sixth year, the limit of the law when it was written, but cites art. 34 D.Lgs. 151/2001 'e s.m.i.', and art. 26 c. 1 repeats the rule with no age: general criterion, the reading more favourable to the worker. The other one stops at the sixth birthday: 75.49 less for the 30 days of June 2026 at level 4.",
           "extraction": {
             "method": "ai",
             "model": "claude-opus-5-6",
