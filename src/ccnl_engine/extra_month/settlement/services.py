@@ -53,6 +53,8 @@ class ExtraMonthSettlement:
         tfr_base: Amount entering the TFR base.
         irpef_base: Amount entering the ordinary IRPEF base.
         issues: Facts missing to settle an amount.
+        renewal_taxed: Renewal increment taken out of the ordinary base and
+            taxed at 5%.
     """
 
     items: tuple[PayItem, ...] = ()
@@ -61,6 +63,7 @@ class ExtraMonthSettlement:
     tfr_base: Decimal = _ZERO
     irpef_base: Decimal = _ZERO
     issues: tuple[CalculationIssue, ...] = ()
+    renewal_taxed: Decimal = _ZERO
 
     def added_to(self, totals: _EventTotals) -> _EventTotals:
         """Return ``totals`` with the settled amounts added to its bases.
@@ -75,6 +78,7 @@ class ExtraMonthSettlement:
             tfr_base=totals.tfr_base + self.tfr_base,
             irpef_base=totals.irpef_base + self.irpef_base,
             issues=totals.issues + self.issues,
+            renewal_taxed=totals.renewal_taxed + self.renewal_taxed,
         )
 
 

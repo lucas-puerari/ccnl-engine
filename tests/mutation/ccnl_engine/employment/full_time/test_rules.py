@@ -24,7 +24,12 @@ from ccnl_engine import (
     PeriodInput,
 )
 from ccnl_engine.employment.full_time.rules import part_time_ratio
-from ccnl_engine.inputs import ContributableHours, Permanent, WeeklyHours
+from ccnl_engine.inputs import (
+    ContributableHours,
+    Permanent,
+    SharedWeeklyHours,
+    WeeklyHours,
+)
 from tests.knowledge.ccnl_engine.seniority.builders import new_hire
 
 if TYPE_CHECKING:
@@ -34,7 +39,9 @@ if TYPE_CHECKING:
 _ENGINE = PayrollEngine.bundled()
 
 
-def _march(ccnl: str, weekly: int, full_time: int | None) -> PeriodResult:
+def _march(
+    ccnl: str, weekly: int, full_time: int | None, job: int | None = None
+) -> PeriodResult:
     return _ENGINE.calculate_period(
         PeriodInput(
             run=PayrollRun.regular(year=2026, month=3),
@@ -43,7 +50,11 @@ def _march(ccnl: str, weekly: int, full_time: int | None) -> PeriodResult:
                 ccnl_id=ccnl,
                 level_code="B",
                 seniority=new_hire(),
-                weekly_hours=WeeklyHours(Decimal(weekly)),
+                weekly_hours=(
+                    WeeklyHours(Decimal(weekly))
+                    if job is None
+                    else SharedWeeklyHours(Decimal(weekly), Decimal(job))
+                ),
                 full_time_weekly_hours=(
                     None if full_time is None else WeeklyHours(Decimal(full_time))
                 ),
@@ -77,6 +88,30 @@ def test_a_stated_full_time_is_kept() -> None:
     result = _march("lavoro-domestico-non-convivente", 20, 30)
 
     assert result.period_gross == Decimal("810.05")
+
+
+@pytest.mark.parametrize(
+    ("ccnl", "weekly", "job", "full", "gross"),
+    [
+        ("lavoro-domestico-convivente", 30, 54, None, "546.20"),
+        ("lavoro-domestico-convivente", 20, 40, None, "491.58"),
+        ("lavoro-domestico-convivente", 20, 40, 50, "393.26"),
+        ("lavoro-domestico-non-convivente", 20, 30, None, "607.54"),
+        ("lavoro-domestico-convivente-orario-ridotto", 15, 30, None, "351.13"),
+    ],
+)
+def test_a_shared_job_is_the_full_time_of_a_monthly_pay(
+    ccnl: str, weekly: int, job: int, full: int | None, gross: str
+) -> None:
+    """Art. 8 c. 4: 983.16 x 30 / 54 = 546.20, 983.16 x 20 / 40 = 491.58.
+
+    A stated full time is kept, 983.16 x 20 / 50 = 393.26; the hourly table
+    pays 20 of its 40 hours and the reduced week shares its pay on its own.
+    """
+    result = _march(ccnl, weekly, full, job)
+
+    assert result.period_gross == Decimal(gross)
+    assert "full_time_weekly_hours" not in _missing(result)
 
 
 @pytest.mark.parametrize(

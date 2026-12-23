@@ -41,7 +41,7 @@ Derived from the capability registry. The scenario features and the ones outside
 |---|---|---|
 | **Extraction method** | 🤖 AI-assisted | How the values were read from the sources |
 | **Extraction review** | 🔴 Unverified | Whether a person checked the extracted file against its sources |
-| **Rule provenance** | 65 verified / 5 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md#provenance-status)) |
+| **Rule provenance** | 66 verified / 4 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md#provenance-status)) |
 | **Ruleset confidence** | 🔴 Unverified | The confidence the ruleset declares as a whole |
 | **Readiness** | 🧪 Exploratory | Whether runs of this contract can be paid in `operational` mode ([tiers](../trust/what-is-verified.md#the-three-tiers)) |
 
@@ -84,6 +84,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-12-19 | claude-opus-5-5 (ai) | Art. 17 of the accordo on the apprenticeship (PDF pp. 191-192), the sickness of the apprentices. | corrected | The bundle gave the apprentices the ordinary 100% for 180 days; art. 17 integrates at most 12 days a year without a hospital stay, and treats a hospital stay as the ordinary sickness. |
 | 2026-12-22 | claude-opus-5-6 (ai) | Artt. 266 and 268 (PDF p. 151, text layer): the fixed terms EASI covers. | corrected | 'Superiore a 12 mesi' was written as at least 13 months, which left out a term of 12 months and some days: it is more than 12. |
 | 2026-12-23 | claude-opus-5-6 (ai) | The month served in part of the ferie and of the permits: Art. 161, PDF p. 104, and the clause of the permits, PDF p. 86 (page images). | corrected | Art. 161 counts as a whole month a fraction of 15 days or more 'a tutti gli effetti contrattuali': the file left it open or asked for a month served whole. |
+| 2026-12-23 | claude-opus-5-6 (ai) | Sickness pay: arts. 144 and 145, p. 96, and art. 149, p. 97, on the page images; art. 33, p. 43; the agreement of 28 July 2025 read in full. | corrected | The file paid 100% of the gross pay from the first day for 180 days, from a web page. Art. 145 gives 100% on the three waiting days, 75% on days 4 to 20 and 100% from day 21, of the net pay.<br>The waiting days are paid at 50% in the fourth and fifth sickness of the year and not from the sixth: the file paid them whole every time.<br>The holiday of art. 149 is measured on the gross pay: without the flag the net measures of art. 145 would lower it.<br>An apprentice in hospital has the ordinary treatment, so 75% of the net pay on days 4 to 20: the engine still pays 100% there. |
 
 ## Salary table
 
@@ -334,6 +335,13 @@ Each simplification below is a model limitation of the registry. An open limitat
     **Applies when:** `pension_fund_contribution` applies; the run takes the engine code path.
 
     **Remediation:** Resolved: the extra deduction is an input of the enrolment.
+
+!!! note "inps_minimum_extra_month · inps_employee · impact unknown · resolved"
+    A thirteenth or a fourteenth paid by a run of its own is contributed on its pay, and the ordinary run of the same month is still raised to the minimum daily pay of D.L. 463/1983 art. 7 c. 1 when it is below it. No source found says for every employee whether the extra month counts toward the minimum of the month it is paid in. Reading not taken: it counts, as INPS circ. 196/1995 says for the Fondo Volo, so all or part of the raise of the ordinary run is not due and the contributions shown are too high. The base of the run of the extra month is the same in both readings. Largest difference measured in 2026 (full time, no apprentices): sistemazioni-idraulico-forestali-impiegati level I1, June and December, 438 euros of base each, 38.72 for the worker and 112.26 for the employer.
+
+    **Applies when:** `inps_employee` applies; the run takes the engine code path.
+
+    **Remediation:** Closed as a declared reading, not by a source: general criterion for a silent text. The run of the extra month and the raised ordinary run carry the notice inps_minimum_base_extra_month, which does not block. An INPS text for every employee that counts the extra month in its month would lower the raise of the ordinary run. An adjustment and the ratei settled at termination stay blocked, since there the reading can move the base of the run.
 
 ## Sources
 

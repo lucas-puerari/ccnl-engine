@@ -200,9 +200,6 @@
     }
   },
   "open_limitations": {
-    "agreement/autoscuole-unasca.json": [
-      "autoscuole-unasca/sickness_ratei_withheld_early"
-    ],
     "agreement/chimica-affini-pmi-unionchimica.json": [
       "chimica-affini-pmi-unionchimica/apprentice_notice_during_training"
     ],

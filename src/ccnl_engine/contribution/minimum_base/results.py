@@ -29,9 +29,11 @@ class MinimumBaseReason(StrEnum):
             minimum and the worker's is not known.
         PARTIAL_MONTH: The run pays part of its month.
         ABSENCE_IN_MONTH: An absence or a sick leave reduced the pay.
+        EXTRA_MONTH: The run pays an extra month apart from the pay of its
+            month: its own pay is contributed, without a minimum.
         PAY_ADDED_TO_MONTH: The run adds pay to a month posted by another
-            run (an extra month, an adjustment, a termination), or settles
-            the extra-month ratei with the pay of its month.
+            run (an adjustment, a termination), or settles the extra-month
+            ratei with the pay of its month.
         MONTHLY_DAYS_UNSOURCED: The sector has no sourced monthly day count.
         PRESENCE_DAYS_UNKNOWN: A worker of a category paid by the day,
             paid by the hour, states no days of presence.
@@ -52,6 +54,7 @@ class MinimumBaseReason(StrEnum):
     CATEGORY_UNKNOWN = "category_unknown"
     PARTIAL_MONTH = "partial_month"
     ABSENCE_IN_MONTH = "absence_in_month"
+    EXTRA_MONTH = "extra_month"
     PAY_ADDED_TO_MONTH = "pay_added_to_month"
     MONTHLY_DAYS_UNSOURCED = "monthly_days_unsourced"
     HOURLY_MINIMUM_UNSOURCED = "hourly_minimum_unsourced"

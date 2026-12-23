@@ -78,7 +78,10 @@ class AbsenceRules(BaseModel):
     seniority;
     ``hours_at_hourly_quota`` whether a daily rule deducts an absence of
     hours (a late arrival) at the hourly quota of the hourly base
-    (Commercio arts. 215 and 240: "le spettanze corrispondenti al ritardo").
+    (Commercio arts. 215 and 240: "le spettanze corrispondenti al ritardo");
+    ``quota_per_absent_day`` whether a clause withholds one daily quota for
+    each day of absence in any month (Turismo art. 150 c. 2): a month with
+    a day to pay keeps one quota (:mod:`ccnl_engine.absence.month.rules`).
     """
 
     model_config = ConfigDict(extra="forbid", frozen=True)
@@ -90,3 +93,4 @@ class AbsenceRules(BaseModel):
     half_month_categories: tuple[WorkerCategory, ...] = ()
     reasons: tuple[AbsenceReason, ...] = ()
     hours_at_hourly_quota: bool = False
+    quota_per_absent_day: bool = False

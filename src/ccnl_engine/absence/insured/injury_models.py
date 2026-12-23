@@ -11,7 +11,7 @@ from pydantic import BaseModel, ConfigDict, Field, model_validator
 from ccnl_engine.absence.insured.injury_hourly import HourlyInjuryIntegration
 from ccnl_engine.provenance.source.rule.models import RuleProvenance
 from ccnl_engine.sickness.holiday.models import SicknessHoliday
-from ccnl_engine.sickness.window.rules import months_after
+from ccnl_engine.sickness.window.rules import day_after_months
 
 
 class InjuryIntegrationBand(BaseModel):
@@ -44,7 +44,7 @@ class InjuryIntegrationBand(BaseModel):
             months after the day that follows it.
         """
         if self.month_from is not None:
-            return months_after(injury_on + timedelta(days=1), self.month_from)
+            return day_after_months(injury_on + timedelta(days=1), self.month_from)
         return injury_on + timedelta(days=self.day_from or 0)
 
 
@@ -133,6 +133,9 @@ class InjuryRules(BaseModel):
             contrattuali" after the 180th day).
         extra_month_bands: Those days by the seniority on the injury day,
             counted over the injuries of 365 days, in place of one limit.
+        extra_months_withheld: Whether the part of the INAIL indemnity for
+            the ratei of the extra months is withheld when they are paid, and
+            that for the ferie as they are taken (Autoscuole art. 23 D c. 5).
         provenance: Source of the clause.
     """
 
@@ -142,6 +145,7 @@ class InjuryRules(BaseModel):
     extra_months_until: int | None = Field(default=None, ge=1)
     extra_month_bands: tuple[InjuryExtraMonthBand, ...] = ()
     inail_indemnity: bool = True
+    extra_months_withheld: bool = False
     carenza_rate: Decimal | None = Field(default=None, gt=Decimal(0), le=Decimal(1))
     integration_rate: Decimal | None = Field(default=None, gt=Decimal(0), le=Decimal(1))
     integration_bands: tuple[InjuryIntegrationBand, ...] = ()

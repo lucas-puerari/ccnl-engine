@@ -108,10 +108,10 @@ class NoticeRules(BaseModel):
         fixed_term_resignation: The notice a fixed-term worker owes who
             resigns before the term; ``None`` when the CCNL sets none, and
             the notice of art. 2118 c.c. ends an open-ended contract only.
-        protected_resignation_indemnity: Whether a resignation in the
-            protected period of a parent has the indemnity of a dismissal
-            (D.Lgs. 151/2001 art. 55 c. 1); ``False`` for the domestic
-            workers, whom art. 62 does not give that article.
+        protected_resignation_is_reading: Whether the indemnity of a
+            resignation in the protected period of a parent (D.Lgs. 151/2001
+            art. 55 c. 1) is a reading the text leaves open, which the run
+            names (Lavoro domestico: art. 62 does not list art. 55).
         doubled_after_maternity_days: Days after the maternity leave within
             which a dismissal has twice the notice (Lavoro domestico art. 40
             c. 2: "prima del trentunesimo giorno", 30); ``None`` for none.
@@ -150,7 +150,7 @@ class NoticeRules(BaseModel):
     apprentice_end_by_level: bool = False
     fixed_term_end: FixedTermEnd | None = None
     fixed_term_resignation: FixedTermResignation | None = None
-    protected_resignation_indemnity: bool = True
+    protected_resignation_is_reading: bool = False
     doubled_after_maternity_days: int | None = Field(default=None, ge=1)
     housed_bands: tuple[NoticeBand, ...] = ()
     probation_notice: ProbationNotice | None = None
