@@ -98,9 +98,11 @@
       "discriminant": "annual_adjustment",
       "rule": "src/ccnl_engine/knowledge/agreement/lavoro-domestico-convivente-orario-ridotto.json#levels[*].base_salary",
       "calculation": "base_salary",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Load official 2027 commission tables before verifying the new yearly minima."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_domestic_pay_text.py::test_the_minimum_of_the_2026_table[lavoro-domestico-convivente-orario-ridotto-BS-737.39]"
+      ],
+      "remediation": "The clause is applied by the table the Commissione signs each year: the bundle holds the one of 11 February 2026. The table of 2027 is awaited under the limitation annual_minimi_not_updated"
     },
     {
       "id": "base_salary_babysitter_under_six",
@@ -193,15 +195,17 @@
       "institute": "base_salary",
       "variant": "level_b_dispute",
       "source": {
-        "document_id": "ccnl-lavoro-domestico-2025-10-28",
-        "section": "Tabella B 2026"
+        "document_id": "ministero-tabella-lavoro-domestico-2026",
+        "section": "Tabella B, livello B"
       },
       "discriminant": "level_b_dispute",
       "rule": "src/ccnl_engine/knowledge/agreement/lavoro-domestico-convivente-orario-ridotto.json#levels[*].base_salary",
       "calculation": "base_salary",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Signed Assindatcolf PDF prints 702,35; Cas.Sa.Colf, DOMINA and reproduced Commission table print 702,25, as does bundle; obtain authenticated signed commission verbale to adjudicate."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_domestic_pay_text.py::test_the_minimum_of_the_2026_table[lavoro-domestico-convivente-orario-ridotto-B-702.25]"
+      ],
+      "remediation": "Settled by the table annexed to the minutes of 11 February 2026: 702.25. Recheck when the table changes"
     },
     {
       "id": "base_salary_level_minima_2026",
@@ -598,6 +602,24 @@
       "remediation": "Recheck the linked tests against art. 15 c. 3 when the text changes"
     },
     {
+      "id": "overtime_night_holiday",
+      "institute": "overtime",
+      "variant": "night_holiday",
+      "source": {
+        "document_id": "ccnl-lavoro-domestico-2025-10-28",
+        "section": "Art. 15 c. 3"
+      },
+      "discriminant": "night_holiday",
+      "rule": "src/ccnl_engine/knowledge/agreement/lavoro-domestico-convivente-orario-ridotto.json#work_rules.time_supplements.overtime_bands",
+      "calculation": "overtime",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_domestic_pay_text.py::test_two_hours_beyond_the_week[lavoro-domestico-convivente-orario-ridotto-night_holiday-23.07]",
+        "tests/knowledge/ccnl_engine/compensation/test_domestic_pay_text.py::test_two_hours_beyond_the_week[lavoro-domestico-convivente-orario-ridotto-night_sunday-23.07]"
+      ],
+      "remediation": "A reading: the clause does not say whether 50% or 60% is due, and the 60% is taken. Recheck when the text changes"
+    },
+    {
       "id": "overtime_reduced_within_arrangement",
       "institute": "overtime",
       "variant": "reduced_within_arrangement",
@@ -613,6 +635,23 @@
         "tests/knowledge/ccnl_engine/compensation/test_domestic_pay_text.py::test_two_hours_beyond_the_week[lavoro-domestico-convivente-orario-ridotto-supplementare-14.42]"
       ],
       "remediation": "Recheck the linked tests against art. 14 c. 2 when the text changes"
+    },
+    {
+      "id": "overtime_sunday",
+      "institute": "overtime",
+      "variant": "sunday",
+      "source": {
+        "document_id": "ccnl-lavoro-domestico-2025-10-28",
+        "section": "Art. 15 c. 3"
+      },
+      "discriminant": "sunday",
+      "rule": "src/ccnl_engine/knowledge/agreement/lavoro-domestico-convivente-orario-ridotto.json#work_rules.time_supplements.overtime_bands",
+      "calculation": "overtime",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_domestic_pay_text.py::test_two_hours_beyond_the_week[lavoro-domestico-convivente-orario-ridotto-sunday-23.07]"
+      ],
+      "remediation": "Recheck the linked tests against art. 15 c. 3 when the text changes"
     },
     {
       "id": "paid_suspension_employer",
@@ -674,11 +713,13 @@
         "section": "Art. 52"
       },
       "discriminant": "proposed",
-      "rule": "missing: src/ccnl_engine/knowledge/agreement/lavoro-domestico-convivente-orario-ridotto.json",
-      "calculation": "pension_fund (not computed)",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Art. 52 leaves the fund to a later agreement, but a Pensplan sheet (domestic work, Confedilizia) lists Laborfonds with domestic workers since 1 August 2009 at 1% of the employer and 0.55% of the worker on the TFR base. Find the act that admits the workers of this CCNL to a fund, then post the contribution of a worker who joins"
+      "rule": "src/ccnl_engine/knowledge/agreement/lavoro-domestico-convivente-orario-ridotto.json#parameters.employer_funds",
+      "calculation": "pension_fund",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/pension_fund/test_domestic_laborfonds_text.py::test_a_member_of_laborfonds[lavoro-domestico-convivente-orario-ridotto]"
+      ],
+      "remediation": "Recheck the rates of art. 52 c. 2 and the Laborfonds sheet when either changes"
     },
     {
       "id": "seniority_increments_biennial",

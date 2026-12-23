@@ -68,6 +68,7 @@ def _items(result: PeriodResult, kind: str) -> list[Decimal]:
         (_LIVE_IN, "CS", "1193.84"),
         (_LIVE_IN, "D", "1404.51"),
         (_LIVE_IN, "DS", "1474.73"),
+        (_REDUCED, "B", "702.25"),
         (_REDUCED, "BS", "737.39"),
         (_REDUCED, "C", "814.60"),
         (_HOURLY, "A", "1128.40"),
@@ -84,7 +85,9 @@ def test_the_minimum_of_the_2026_table(ccnl_id: str, level: str, minimum: str) -
     """Tables A and B a month; Table C an hour x 40 x 52 / 12 (7.45: 1291.33).
 
     Table C: 6.51, 6.76, 7.01, 7.45, 7.86, 8.30, 9.57 and 9.97 an hour.
-    Level B of Table B is left out: its two printed values differ.
+    The table is the one signed with the minutes of 11 February 2026 (art. 38
+    c. 2) and published by the Ministero del Lavoro; the printed CCNL has
+    702.35 for level B of Table B, against its 702.25.
     """
     result = domestic_month(ccnl_id, level, 3)
 
@@ -133,15 +136,24 @@ def test_the_allowances_of_art_34(
         (_LIVE_IN, OvertimeKind.WEEKDAY, "13.39"),
         (_LIVE_IN, OvertimeKind.NIGHT, "16.07"),
         (_LIVE_IN, OvertimeKind.HOLIDAY, "17.14"),
+        (_LIVE_IN, OvertimeKind.SUNDAY, "17.14"),
+        (_LIVE_IN, OvertimeKind.NIGHT_SUNDAY, "17.14"),
+        (_LIVE_IN, OvertimeKind.NIGHT_HOLIDAY, "17.14"),
         (_LIVE_IN, OvertimeKind.REST_DAY, "15.00"),
         (_REDUCED, OvertimeKind.SUPPLEMENTARY, "14.42"),
         (_REDUCED, OvertimeKind.WEEKDAY, "18.02"),
         (_REDUCED, OvertimeKind.NIGHT, "21.63"),
         (_REDUCED, OvertimeKind.HOLIDAY, "23.07"),
+        (_REDUCED, OvertimeKind.SUNDAY, "23.07"),
+        (_REDUCED, OvertimeKind.NIGHT_SUNDAY, "23.07"),
+        (_REDUCED, OvertimeKind.NIGHT_HOLIDAY, "23.07"),
         (_REDUCED, OvertimeKind.REST_DAY, "20.19"),
         (_HOURLY, OvertimeKind.WEEKDAY, "18.63"),
         (_HOURLY, OvertimeKind.NIGHT, "22.35"),
         (_HOURLY, OvertimeKind.HOLIDAY, "23.84"),
+        (_HOURLY, OvertimeKind.SUNDAY, "23.84"),
+        (_HOURLY, OvertimeKind.NIGHT_SUNDAY, "23.84"),
+        (_HOURLY, OvertimeKind.NIGHT_HOLIDAY, "23.84"),
     ],
 )
 def test_two_hours_beyond_the_week(
@@ -151,7 +163,9 @@ def test_two_hours_beyond_the_week(
 
     Inside the written arrangement of art. 14 c. 2 the hours are plain; in
     the 12 hours of rest that are not Sunday x 1.40 (art. 13 c. 2):
-    2 x 5.35551 x 1.40 = 15.00.
+    2 x 5.35551 x 1.40 = 15.00.  By night on a holiday or a Sunday the clause
+    does not choose between 50% and 60%: 60% is the reading taken (at 50% the
+    three amounts would be 16.07, 21.63 and 22.35).
     """
     event = OvertimeEvent(_DAY, Decimal(2), kind=kind)
 
