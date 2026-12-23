@@ -114,16 +114,15 @@ class ContractualFund(EmployerSubsectors):
             reads besides the base salary: the contingenza of a CCNL whose
             table lists it apart from the paga base (Commercio Art. 23,
             "paga base e contingenza").
-        rate_base: ``minimum`` reads the rate on the base salary and the
-            ``rate_allowances``, ``monthly_pay`` on the whole pay of the run.
+        rate_base: ``minimum`` for the base salary and the
+            ``rate_allowances``, ``monthly_pay`` for the pay of the run.
         employer: Employer share a month.
         reduced_employer: Employer share of a part-timer working at most
             ``reduced_up_to_weekly_hours`` a week, when the fund sets one.
         reduced_up_to_weekly_hours: Weekly hours of the reduced shares.
         employee: Worker share a month, withheld from the pay.
-        reduced_employee: Worker share of a part-timer working at most
-            ``reduced_up_to_weekly_hours`` a week, when the fund sets one
-            (Multiservizi art. 66: ONBSI 0.25 EUR each below 20 hours).
+        reduced_employee: Worker share at most at those hours (Multiservizi
+            art. 66: ONBSI 0.25 EUR each below 20 hours).
         extra_months: Whether the shares are due on the extra months too.
         employee_deductible: Whether the worker share leaves the IRPEF base.
         inps_base_share: Share of the shares that enters the INPS base of
@@ -158,6 +157,8 @@ class ContractualFund(EmployerSubsectors):
         alternative_scaled: Whether the element follows the minimo of the
             run (part time, partial month) like the pay it belongs to;
             false when the CCNL owes it in full ("non riproporzionato").
+        alternative_in_pay: Whether the element is of the retribuzione di fatto
+            (Commercio art. 106): an allowance (``alternative.pay``).
         charged_in_month: Month (1-12, by year) the yearly amounts are charged
             whole; ``None`` charges them a twelfth a month.
         charged_in_months: Months the yearly amounts are charged in equal
@@ -173,12 +174,10 @@ class ContractualFund(EmployerSubsectors):
             available to the worker (goods and services, outside the pay)
             rather than a contribution to a fund.
         opt_in_from: Day from which the fund covers only the worker who
-            chose to pay its worker share (``Employment.fund_opt_ins``); one
-            who does not leaves it, the employer share with it (Alimentari
-            art. 74 quater, FASA from 1 June 2029).  It also states a fund
-            every worker joins unless waiving it in writing (FIA,
-            impiegati agricoli art. 42, "salvo rinuncia scritta"): the
-            worker who has not waived it is named.
+            chose to pay its worker share (``Employment.fund_opt_ins``), the
+            employer share with it (Alimentari art. 74 quater, FASA from 1
+            June 2029); also a fund joined unless waived in writing (FIA,
+            impiegati agricoli art. 42): who has not waived it is named.
         provenance: Source of the clause.
     """
 
@@ -219,6 +218,7 @@ class ContractualFund(EmployerSubsectors):
     alternative_extra_payments: int = Field(default=0, ge=0, le=2)
     alternative_tfr: bool = False
     alternative_scaled: bool = True
+    alternative_in_pay: bool = False
     charged_in_month: TimeSeries | None = None
     charged_in_months: frozenset[int] = frozenset()
     enrolment_twelfths: bool = False
