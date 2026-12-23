@@ -54,7 +54,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Last renewal** | 2021-06-08 |
-| **Last review** | 2026-12-22 |
+| **Last review** | 2026-12-23 |
 | **Latest salary tranche** | 2025-07-01 |
 
 ## Review history
@@ -85,6 +85,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-12-13 | claude-opus-5-5 (ai) | The termination notice of art. 57, from a proposal by gpt-6-sol on the signed texts of the CNEL archive. | corrected | The quote of art. 57 matches the signed text (sha256 recorded); the 2021 renewal refers to art. 57 without replacing it, and the 2025 renewal and the August integrative text are not signed by ANIP. |
 | 2026-12-22 | claude-opus-5-6 (ai) | Previambiente enrolment fee: Allegato 18 of the 2021 text (PDF p. 183) and the fund's scheda 'I costi'. | corrected | The enrolment fee of Previambiente, 5.16 EUR of the employer and 5.16 of the worker, was not modelled. |
 | 2026-12-22 | claude-opus-5-6 (ai) | Art. 10 of the CCNL of 8 June 2021 (PDF pp. 22-34), the categories named under each level. | corrected | Art. 10 names impiegati and operai at each level from II to VI; the file reserved 2, 3 and 4 to operai and 5 and 6 to impiegati, so the other category was refused.<br>The scatti of the impiegati of levels 2 to 6 moved from the default to the impiegato amounts: a run without the category would have been paid them without a word. |
+| 2026-12-23 | claude-opus-5-6 (ai) | Art. 51, PDF pp. 23-24 of the 2021 text and pp. 9-10 of the renewal of 13 June 2025, on the page images: the pay of a work injury. | corrected | Art. 51 pays the operai 100% of the pay to the recovery and the impiegati the whole pay for five months and half for seven: the file held the waiting days alone, for everybody, and never topped up the INAIL indemnity. |
 
 ## Salary table
 

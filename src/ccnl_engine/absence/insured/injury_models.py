@@ -124,6 +124,9 @@ class InjuryRules(BaseModel):
             payslip (and claims it back from INAIL).
         advanced_permanent_only: Whether it advances it to permanent
             workers only.
+        not_fixed_term: Whether a fixed-term worker has the pay of the law
+            alone (Telecomunicazioni art. 37 c. 3: "assunto con contratto a
+            tempo indeterminato").
         holiday: Target of a covered holiday during the injury, if any.
         hourly_integration: The daily treatment of an operaio paid by the
             hour, by coefficients of the hourly base, beside the top-up.
@@ -160,6 +163,7 @@ class InjuryRules(BaseModel):
     net_basis: bool = False
     advanced: bool = False
     advanced_permanent_only: bool = False
+    not_fixed_term: bool = False
     provenance: RuleProvenance
 
     @model_validator(mode="after")

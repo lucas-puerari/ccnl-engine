@@ -6,7 +6,11 @@ from datetime import date, timedelta
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine.absence.insured.probation.rules import probation_rules
+from ccnl_engine.absence.insured.probation.rules import (
+    fixed_term_left_out,
+    law_alone,
+    probation_rules,
+)
 from ccnl_engine.calendar.holiday.loaders import load_national_holidays
 from ccnl_engine.decision.models import CalculationIssue, CalculationStatus, IssueCause
 from ccnl_engine.pay_item.rounding.policies import money
@@ -35,11 +39,13 @@ def worker_rules(
     Returns:
         :meth:`InjuryRules.for_worker` of the apprenticeship and of the
         seniority on the injury day, ``None`` when not known, less what the
-        CCNL keeps from a worker in the probation.
+        CCNL keeps from a fixed-term worker or one in the probation.
     """
     seniority = terms.seniority
     months = None if seniority is None else seniority.months_at(injury_on)
     rules = clause.for_worker(apprentice=terms.apprentice, seniority_months=months)
+    if fixed_term_left_out(rules, terms):
+        return law_alone(rules)
     return probation_rules(rules, terms, injury_on)
 
 
