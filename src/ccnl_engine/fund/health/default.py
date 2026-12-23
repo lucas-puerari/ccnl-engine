@@ -145,19 +145,20 @@ def fund_notices(
         :func:`~ccnl_engine.fund.health.enrolment.rules.first_enrolment_notice`
         and :func:`~ccnl_engine.fund.health.fixed_term.rules.idle_year_notice`,
         the funds of the CCNL ``on_statement`` that cover the work province
-        and the level included.
+        and the level and are charged in the month included.
     """
     listed, province = (
         ctx.contract.ccnl.parameters.health_funds,
         ctx.request.work_province,
     )
-    level = ctx.contract.level.code
+    level, day = ctx.contract.level.code, ctx.contract.tctx.competence
     paid = tuple(f for f in funds if f.code in (stated or ()))
     here = tuple(
         f
         for f in listed
         if (f.provinces is None or province in f.provinces)
         and (f.levels is None or level in f.levels)
+        and f.charged_on(day) is not False
     )
     return (
         *default_notice(funds, stated),

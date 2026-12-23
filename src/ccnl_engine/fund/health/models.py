@@ -90,19 +90,16 @@ class ContractualFund(EmployerSubsectors):
         levels: Level codes it covers, ``None`` for all.
         permanent_only: Whether only permanent workers are covered.
         apprentices_permanent: Whether an apprentice counts as permanent for
-            ``permanent_only``, when the CCNL calls apprenticeship a contract
-            "a tempo indeterminato" (Cooperative sociali art. 28).
+            ``permanent_only`` (Cooperative sociali art. 28).
         fixed_term_opt_in: Fixed terms a ``permanent_only`` fund enrols on
             request (``Employment.fund_opt_ins``); ``None`` for none.
-        fixed_term_only: Whether only fixed-term workers are covered, at a
-            rate of their own (Operai agricoli art. 7: EBAN 0.60%).
+        fixed_term_only: Whether only fixed terms are covered (EBAN 0.60%).
         minimum_fixed_term_months: Months a stated fixed term must reach to
             be covered (FASDA: "almeno pari a 12 mesi").
         fixed_term_over_months: Whether to exceed them (EASI: "superiore a 12").
         fixed_term_months_in_year: Whether those months count only within the
             calendar year of the run (FASA: nine months "nell'anno solare").
-        minimum_weekly_hours: Weekly hours below which a part-timer is not
-            covered (FASDA: 50% of the 38-hour week).
+        minimum_weekly_hours: Weekly hours a covered part-timer has at least.
         excludes_probation: Whether a month that starts within the periodo
             di prova (``EmploymentPeriod.probation_until``) is not covered.
         provinces: ISO 3166-2:IT work provinces the fund covers alone
@@ -129,7 +126,7 @@ class ContractualFund(EmployerSubsectors):
         inps_base_share: Share of the shares that enters the INPS base of
             the worker (a Cassa Edile fund, L. 153/1969 art. 12 c. 6: 15%),
             the worker share leaving the base in full
-            (:func:`~ccnl_engine.fund.health.rules.cassa_edile_inps_delta`).
+            (:func:`.rules.cassa_edile_inps_delta`).
         solidarity_rate: INPS solidarity contribution the employer owes on
             its share (10% for a health fund, L. 166/1991 art. 9-bis).
         default_paid: Whether the fund is paid when the employer states no
@@ -148,8 +145,7 @@ class ContractualFund(EmployerSubsectors):
             also stands for this one, when the CCNL owes a single element for
             several funds (Studi professionali Art. 13: 43 EUR for CADIPROF
             and EBIPRO); owed once when either is not paid.
-        alternative_extra_months: Whether the element is paid on the extra
-            months too (e.g. "per 14 mensilità").
+        alternative_extra_months: Whether the extra months pay the element.
         alternative_extra_payments: Payments a year the element is owed on
             beyond the monthly payments of the CCNL, each regular run paying
             a twelfth of them (Vigilanza FEDERDAT servizi fiduciari arts. 21
@@ -158,20 +154,20 @@ class ContractualFund(EmployerSubsectors):
         alternative_scaled: Whether the element follows the minimo of the
             run (part time, partial month) like the pay it belongs to;
             false when the CCNL owes it in full ("non riproporzionato").
-        charged_in_month: Month (1-12, by year) the yearly amounts are charged
-            whole; ``None`` charges them a twelfth a month.
+        charged_in_month: Month the yearly amounts are charged whole (0: none);
+            ``None`` charges them a twelfth a month.
         charged_in_months: Months the yearly amounts are charged in equal
             instalments (FIA, impiegati agricoli art. 42: January and June);
             empty charges them as ``charged_in_month`` says.
+        prior_year_staff: Whether a worker hired in the year is left out.
         enrolment_twelfths: For a fund with ``charged_in_months``: a worker
             hired after 10 January owes, in the month of hiring, as many
             twelfths as the months left after it and no instalment of that
             year, and one dismissed owes in the month of leaving the
             instalments not yet charged (FIA regulation 2025 arts. 6, 11, 15).
         enrolment_fee: Quota una tantum at the enrolment (``enrolment.rules``).
-        welfare: Whether the employer amount is a welfare benefit made
-            available to the worker (goods and services, outside the pay)
-            rather than a contribution to a fund.
+        welfare: Whether the employer amount is a welfare benefit (goods and
+            services, outside the pay), not a contribution to a fund.
         opt_in_from: Day from which the fund covers only the worker who
             chose to pay its worker share (``Employment.fund_opt_ins``); one
             who does not leaves it, the employer share with it (Alimentari
@@ -221,6 +217,7 @@ class ContractualFund(EmployerSubsectors):
     alternative_scaled: bool = True
     charged_in_month: TimeSeries | None = None
     charged_in_months: frozenset[int] = frozenset()
+    prior_year_staff: bool = False
     enrolment_twelfths: bool = False
     enrolment_fee: EnrolmentFee | None = None
     welfare: bool = False
@@ -235,6 +232,9 @@ class ContractualFund(EmployerSubsectors):
             raise ValueError(msg)
         if self.charged_in_months and self.charged_in_month is not None:
             msg = f"{self.code}: state charged_in_month or charged_in_months"
+            raise ValueError(msg)
+        if self.prior_year_staff and not self.charged_yearly:
+            msg = f"{self.code}: prior_year_staff needs a fund charged yearly"
             raise ValueError(msg)
         if self.enrolment_twelfths and not self.charged_in_months:
             msg = f"{self.code}: enrolment_twelfths needs charged_in_months"

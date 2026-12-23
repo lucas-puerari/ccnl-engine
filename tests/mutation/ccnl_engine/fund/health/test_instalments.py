@@ -15,7 +15,7 @@ import pytest
 from ccnl_engine.catalog.loaders import load_ccnl
 from ccnl_engine.employment.period.inputs import EmploymentPeriod
 from ccnl_engine.fund.health.models import ContractualFund
-from ccnl_engine.fund.health.rules import partial_year_paths
+from ccnl_engine.fund.health.yearly.rules import partial_year_paths
 
 
 def _fia() -> ContractualFund:

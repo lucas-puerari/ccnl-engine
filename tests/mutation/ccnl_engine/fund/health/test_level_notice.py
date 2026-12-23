@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from datetime import date
 from decimal import Decimal
 from types import SimpleNamespace
 
@@ -19,6 +20,7 @@ def _fund(levels: tuple[str, ...] | None, provinces: tuple[str, ...] | None) -> 
         "default_paid": False,
         "levels": levels,
         "provinces": provinces,
+        "charged_on": lambda _day: None,
     })
 
 
@@ -43,6 +45,7 @@ def test_a_fund_is_told_to_its_levels_and_provinces(
         contract=SimpleNamespace(
             ccnl=SimpleNamespace(parameters=SimpleNamespace(health_funds=(fund,))),
             level=SimpleNamespace(code="Q"),
+            tctx=SimpleNamespace(competence=date(2026, 3, 1)),
         ),
         request=SimpleNamespace(work_province="IT-MI", funds_joined_before=None),
         proration=SimpleNamespace(idle=Decimal(0)),

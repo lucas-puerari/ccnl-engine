@@ -46,8 +46,8 @@ from ccnl_engine.fund.health.rules import (
     excluded,
     fund_rate_base,
     with_opt_ins,
-    yearly_share,
 )
+from ccnl_engine.fund.health.yearly.rules import yearly_share
 from ccnl_engine.ledger.models import AccountKind
 from ccnl_engine.pay_item.models import (
     EmployeeWithholdingItem,

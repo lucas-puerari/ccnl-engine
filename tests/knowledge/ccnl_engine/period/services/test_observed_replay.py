@@ -389,6 +389,7 @@ _EVERY_INPUT: dict[str, Any] = {
         "advances": "0.00",
     },
     "opening": "zero_balances_at_january",
+    "leave_carried": "none",
     "events": [
         {
             "type": "OvertimeEvent",
