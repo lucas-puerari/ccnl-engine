@@ -7391,7 +7391,7 @@
     "effective_until": null,
     "source": "https://www.fipe.it/wp-content/uploads/2025/02/Tabelle-retributive-2024.pdf",
     "verification_status": "unverified",
-    "source_hash": "560a13ed18fb4928930834505250ee353926af11b4b2ce8c05fb1a31753390c3",
+    "source_hash": "221bb880115ee97e99852c16c68096f221496e6165a124185fefb37168c5924b",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -8647,7 +8647,7 @@
             "verification_status": "verified",
             "review_id": "2026-12-23-ai-pubblici-esercizi-fipe-angem-absences-fines-notice"
           },
-          "note": "INPS contributions are due on this indemnity (arts. 96-97, 241-242 and 255-256): maintainer decision, 2026-12-23. It stands for the pay the worker does not earn to the term, the ground INPS circ. 263/1997 letter C keeps in the base. The reading not taken: not due, art. 12 c. 4 lett. b) L. 153/1969 leaving out the sums that arise from the end of the employment. On an indemnity of 2,962.21 EUR (level 4, one month and a half left in August 2026) the worker would not pay the 9.19% for the pension, 272.23 EUR, nor the employer its own share."
+          "note": "INPS contributions are due on this indemnity (arts. 96-97, 241-242 and 255-256): maintainer decision, 2026-12-23. It stands for the pay the worker does not earn to the term, the ground INPS circ. 263/1997 letter C keeps in the base. The reading not taken: not due, art. 12 c. 4 lett. b) L. 153/1969 leaving out the sums that arise from the end of the employment, among which letter B of the same circular lists those paid 'per cessazione del rapporto di lavoro a termine prima della scadenza', as sums that ease the leaving. On an indemnity of 2,962.21 EUR (level 4, one month and a half left in August 2026) the worker would not pay the 9.19% for the pension, 272.23 EUR, nor the employer its own share."
         }
       },
       "provenance": {
