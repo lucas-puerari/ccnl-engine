@@ -22,6 +22,7 @@ from ccnl_engine.decision.models import (
     IssueCause,
 )
 from ccnl_engine.fund.health.enrolment.rules import first_enrolment_notice
+from ccnl_engine.fund.health.fixed_term.rules import idle_year_notice
 
 if TYPE_CHECKING:
     from ccnl_engine.fund.health.models import ContractualFund
@@ -140,8 +141,9 @@ def fund_notices(
 
     Returns:
         Those of :func:`default_notice`, :func:`statement_notice`,
-        :func:`idle_notice`, :func:`province_notice` and
-        :func:`~ccnl_engine.fund.health.enrolment.rules.first_enrolment_notice`,
+        :func:`idle_notice`, :func:`province_notice`,
+        :func:`~ccnl_engine.fund.health.enrolment.rules.first_enrolment_notice`
+        and :func:`~ccnl_engine.fund.health.fixed_term.rules.idle_year_notice`,
         the funds of the CCNL ``on_statement`` that cover the work province
         and the level included.
     """
@@ -150,6 +152,7 @@ def fund_notices(
         ctx.request.work_province,
     )
     level = ctx.contract.level.code
+    paid = tuple(f for f in funds if f.code in (stated or ()))
     here = tuple(
         f
         for f in listed
@@ -161,6 +164,7 @@ def fund_notices(
         *statement_notice(here, stated),
         *idle_notice(funds, ctx.proration.idle),
         *first_enrolment_notice(funds, ctx),
+        *idle_year_notice(paid, ctx),
         *province_notice(listed, province),
     )
 

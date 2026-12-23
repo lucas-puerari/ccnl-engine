@@ -1,10 +1,15 @@
 """The trattamento integrativo speciale on a Turismo Federalberghi payslip.
 
-Level 4, March 2026, a tourism employer, 2025 income 30,000, requested:
+Level 4, January 2026, a tourism employer, 2025 income 30,000, requested:
 6 night hours on 1660.69 / 172 = 9.6552 an hour, premium 14.48: base 72.41,
-15% = 10.86; 2 h of holiday overtime 25.10, 15% = 3.77.  The supplement is
-not income: the net pay grows by 14.63, posted on the credits account with
-codice tributo 1702.
+15% = 10.86.  Two overtime hours on 6 January, a holiday of
+art. 127, take the 30% of the overtime (CCNL 2010 art. 219 c. 1) and the 20%
+of the holiday work (art. 220 c. 1):
+2 x 9.6552 x 1.50 = 28.97, 15% = 4.35.  The law takes 15% of the gross pay
+"in relazione al lavoro notturno e alle prestazioni di lavoro straordinario
+[...] effettuate nei giorni festivi" (L. 199/2025 art. 1 c. 18), so of the
+whole 28.97.  The supplement is not income: the net pay grows by 15.21, posted
+on the credits account with codice tributo 1702.
 """
 
 from __future__ import annotations
@@ -30,15 +35,15 @@ from ccnl_engine.regime.models import EmployerActivity
 from ccnl_engine.run.types import PeriodId
 
 _EVENTS = (
-    NightShiftEvent(date(2026, 3, 10), hours=Decimal(6)),
-    OvertimeEvent(date(2026, 3, 8), Decimal(2), kind=OvertimeKind.HOLIDAY),
+    NightShiftEvent(date(2026, 1, 8), hours=Decimal(6)),
+    OvertimeEvent(date(2026, 1, 6), Decimal(2), kind=OvertimeKind.HOLIDAY),
 )
 _REQUEST = PeriodCalculationRequest(
     employer=EmployerProfile(
         headcount=Headcount(20), activity=EmployerActivity.TOURISM
     ),
-    period_id=PeriodId(2026, 3),
-    payment_date=date(2026, 3, 27),
+    period_id=PeriodId(2026, 1),
+    payment_date=date(2026, 1, 27),
     ccnl_id="turismo-federalberghi",
     level_code="4",
     opening_state=PeriodState.zero(),
@@ -59,7 +64,7 @@ def _run(request: PeriodCalculationRequest = _REQUEST) -> PeriodResult:
 
 
 def test_the_supplement_is_a_credit_out_of_income() -> None:
-    """10.86 and 3.77 on the credits account, code 1702, net + 14.63."""
+    """10.86 and 4.35 on the credits account, code 1702, net + 15.21."""
     paid = _run()
     none = _run(replace(_REQUEST, prior_year=PriorYearTaxFacts(Decimal(30_000))))
     credited = [
@@ -68,11 +73,11 @@ def test_the_supplement_is_a_credit_out_of_income() -> None:
         if e.account is AccountKind.CREDITS
     ]
 
-    assert credited == [(Decimal("10.86"), "1702"), (Decimal("3.77"), "1702")]
-    assert paid.period_net - none.period_net == Decimal("14.63")
+    assert credited == [(Decimal("10.86"), "1702"), (Decimal("4.35"), "1702")]
+    assert paid.period_net - none.period_net == Decimal("15.21")
     assert [
         d.amount for d in paid.decisions if d.capability == "special_supplement"
-    ] == [Decimal("10.86"), Decimal("3.77")]
+    ] == [Decimal("10.86"), Decimal("4.35")]
     assert reconcile(paid, PeriodState.zero()).ok
 
 

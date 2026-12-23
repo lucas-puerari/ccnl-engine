@@ -33,7 +33,7 @@ class AbsenceFineCap(BaseModel):
     Turismo art. 139 c. 2: "nel caso di assenza fino a tre giorni, una multa non
     eccedente l'importo del cinque per cento della retribuzione non corrisposta e
     nel caso di assenza fino a cinque giorni una multa non eccedente l'importo
-    del dieci per cento".  A longer absence has no cap of the CCNL.
+    del dieci per cento".  A longer absence has the cap of every fine alone.
 
     Attributes:
         bands: The shares by the days of the absence, shortest first.

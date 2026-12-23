@@ -266,11 +266,11 @@ def paid_share_of(event: AbsenceEvent, terms: HourlyTerms) -> Decimal:
     """Return the share of the pay of ``event`` the CCNL makes the employer pay.
 
     Returns:
-        The share of its reason (``AbsenceRules.paid_reasons``), zero for an
+        The share of its reason (``AbsenceRules.reasons``), zero for an
         absence the CCNL does not pay.
     """
     rules = _rules(terms)
-    paid = () if rules is None else rules.paid_reasons
+    paid = () if rules is None else rules.reasons
     return paid_share(paid, event.reason, event.event_date)
 
 
@@ -279,7 +279,7 @@ def unpaid_part(event: AbsenceEvent, terms: HourlyTerms, rate: Decimal) -> Absen
 
     Returns:
         The event with its hourly deduction at ``rate`` times one less the
-        share of its reason (``AbsenceRules.paid_reasons``), ``rate`` itself
+        share of its reason (``AbsenceRules.reasons``), ``rate`` itself
         for an absence the CCNL does not pay.
     """
     return replace(event, hourly_rate=rate * (1 - paid_share_of(event, terms)))
