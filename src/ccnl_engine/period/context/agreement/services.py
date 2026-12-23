@@ -15,7 +15,7 @@ from ccnl_engine.compensation.fixed_term.rules import (
     with_fixed_term_pay,
     with_fixed_term_tfr,
 )
-from ccnl_engine.compensation.hourly.inclusive import with_all_inclusive_rate
+from ccnl_engine.compensation.service_percentage.rules import with_role_pay
 from ccnl_engine.contribution.cigo.activity import with_activity_cigo
 from ccnl_engine.contribution.fpls.rules import with_fpls_discontinuity
 from ccnl_engine.contribution.rate.rules import with_employer_facts
@@ -161,7 +161,7 @@ def load_contract(
     )
     ccnl = with_category_months(ccnl, _category(ccnl, request))
     ccnl = with_cohorts(ccnl, request, period_id)
-    ccnl = with_all_inclusive_rate(
+    ccnl = with_role_pay(
         with_fixed_term_pay(ccnl, _category(ccnl, request), request.contract_type),
         request.roles,
         request.level_code,

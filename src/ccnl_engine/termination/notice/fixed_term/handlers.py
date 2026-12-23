@@ -53,7 +53,6 @@ __all__ = ["KIND", "handle_fixed_term_end"]
 KIND = "fixed_term_indemnity_item"
 _FEATURE = "termination_notice"
 _ZERO = Decimal(0)
-_MONTHS = Decimal(12)
 type _Inputs = dict[str, Decimal | str]
 
 
@@ -183,7 +182,7 @@ def handle_fixed_term_end(
     if share is None:
         reason = "fixed_term_end_not_owed"
         return EventEffect(decisions=[_decision(terms, rule, reason, _ZERO, inputs)])
-    monthly = terms.monthly * terms.yearly_payments / _MONTHS
+    monthly = terms.monthly_with_ratei
     inputs |= {"months_left": left, "monthly_pay": monthly, "share": share}
     amount = money(monthly * left * share)
     return _post(amount, terms, rule, inputs, ctx)

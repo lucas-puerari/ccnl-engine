@@ -18,6 +18,9 @@ from ccnl_engine.compensation.entry.absences import entry_absences
 from ccnl_engine.compensation.meal.services import meal_benefit_issue
 from ccnl_engine.compensation.proration.holiday import paid_holiday_issue
 from ccnl_engine.compensation.renewal_minimum.services import renewal_minimum
+from ccnl_engine.compensation.service_percentage.validators import (
+    service_percentage_issues,
+)
 from ccnl_engine.contribution.additional_ivs.rules import (
     MONTHLY_COMPONENT,
     SETTLEMENT_COMPONENT,
@@ -31,6 +34,10 @@ from ccnl_engine.contribution.naspi.services import naspi_issue
 from ccnl_engine.contribution.rate.rules import category_rate_issue
 from ccnl_engine.decision.models import CalculationIssue
 from ccnl_engine.decision.rules import with_open_facts
+from ccnl_engine.employment.fact.category.rules import (
+    once_per_category,
+    pay_category_issue,
+)
 from ccnl_engine.employment.fact.services import fact_issues
 from ccnl_engine.extra_month.balance.services import run_windows
 from ccnl_engine.extra_month.decision.services import accrual_issue, run_accruals
@@ -153,6 +160,7 @@ def _input_issues(
     ivs = amounts.ivs_ceiling
     base = amounts.inps_base(ctx.monthly_gross + events.totals.inps_base)
     issues = (
+        pay_category_issue(ctx.contract.ccnl, ctx.worker_category),
         category_rate_issue(
             ctx.contract.year_rules, ctx.request.contract_type, ctx.worker_category
         ),
@@ -162,6 +170,7 @@ def _input_issues(
         accrual_issue(ctx),
         ctx.proration.issue(),
         paid_holiday_issue(ctx),
+        *service_percentage_issues(ctx),
         meal_benefit_issue(ctx),
         minimum_base_issue(amounts.minimum_base),
         naspi_issue(ctx),
@@ -213,7 +222,7 @@ def _result(
         ctx.fiscal_year,
         weakest_by_capability(sources),
     )
-    issues = (
+    issues = once_per_category(
         events.totals.issues
         + posted.amounts.surtax.issues
         + posted.amounts.issues

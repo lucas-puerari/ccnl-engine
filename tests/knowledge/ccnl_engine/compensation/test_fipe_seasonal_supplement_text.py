@@ -15,7 +15,10 @@ A level 4 hired on 1 July 2026, paga base EUR 1,692.69 from June 2026
 - term 15 August, one month and 15 days, within two months: x 15% =
   253.9035, EUR 253.90;
 - term 30 September, three months: x 8% = 135.4152, EUR 135.42;
-- an ordinary business (the default) pays none.
+- an ordinary business (the default) pays none;
+- "Ferme restando le condizioni di miglior favore in atto per effetto degli
+  Accordi Integrativi provinciali": a provincial rate of 25% on the one-month
+  engagement, 1,692.69 x 25% = 423.1725, EUR 423.17.
 """
 
 from __future__ import annotations
@@ -49,7 +52,9 @@ from ccnl_engine.inputs import (
 _HIRED = date(2026, 7, 1)
 
 
-def _supplement(term: date | None, options: dict[str, str]) -> Decimal | None:
+def _supplement(
+    term: date | None, options: dict[str, str], rate: Decimal | None = None
+) -> Decimal | None:
     result = PayrollEngine.bundled().calculate_period(
         PeriodInput(
             run=PayrollRun.regular(2026, 7),
@@ -68,7 +73,9 @@ def _supplement(term: date | None, options: dict[str, str]) -> Decimal | None:
                 pension_fund=NoPensionFund(),
                 tfr_treasury_fund=False,
             ),
-            employer=EmployerProfile(headcount=Headcount(20), options=options),
+            employer=EmployerProfile(
+                headcount=Headcount(20), options=options, seasonal_rate=rate
+            ),
             facts=PeriodFacts(),
         )
     )
@@ -105,3 +112,13 @@ def test_an_unstated_term_of_a_seasonal_worker_is_a_missing_fact() -> None:
     """The band follows the agreed term, which the caller states."""
     with pytest.raises(MissingRequiredFactError, match="term_ends_on"):
         _supplement(None, {"seasonal_business": "seasonal"})
+
+
+@pytest.mark.census("pubblici-esercizi-fipe-angem")
+def test_a_better_provincial_rate_takes_the_place_of_the_band() -> None:
+    """25% stated by the employer over the 20% of one month."""
+    paid = _supplement(
+        date(2026, 7, 31), {"seasonal_business": "seasonal"}, Decimal("0.25")
+    )
+
+    assert paid == Decimal("423.17")

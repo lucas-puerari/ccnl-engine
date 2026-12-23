@@ -31,6 +31,10 @@ _SICKNESS = _WORK.sickness_rules
 _BETTING, _TRIESTE, _TRIESTE_GORIZIA = _WORK.hire_cohorts
 
 
+#: Role of a worker who already had thirty days of ferie (protocol 2 art. 5).
+_THIRTY_DAYS = frozenset({"ferie_trenta_giorni"})
+
+
 def _request(
     hired: date | None,
     subsector: str | None = None,
@@ -38,6 +42,7 @@ def _request(
     level_code: str = "5",
     *,
     seniority: SeniorityFact | None = None,
+    roles: frozenset[str] | None = frozenset(),
     category: WorkerCategory | None = None,
 ) -> PeriodCalculationRequest:
     return cast(
@@ -48,6 +53,7 @@ def _request(
             employer=SimpleNamespace(subsector=subsector),
             work_province=province,
             level_code=level_code,
+            roles=roles,
             category=category,
         ),
     )
@@ -84,7 +90,8 @@ def test_the_first_cohort_the_worker_is_in() -> None:
 
 def test_the_betting_cohort_replaces_three_rules() -> None:
     """Sickness, thirty days of ferie and the increments of level 5."""
-    ccnl = with_cohorts(_CCNL, _request(date(1999, 1, 1), "agenzie_scommesse"), _PERIOD)
+    request = _request(date(1999, 1, 1), "agenzie_scommesse", roles=_THIRTY_DAYS)
+    ccnl = with_cohorts(_CCNL, request, _PERIOD)
     work = ccnl.work_rules
     assert work is not None
     assert work.leave_rules is not None
@@ -93,6 +100,50 @@ def test_the_betting_cohort_replaces_three_rules() -> None:
     assert work.leave_rules.default_annual_days == Decimal(30)
     assert [t.annual_days for t in work.leave_rules.entitlement_tiers] == [Decimal(30)]
     assert ccnl.parameters.seniority_increments is _BETTING.seniority_increments
+
+
+@pytest.mark.parametrize("roles", [None, frozenset(), frozenset({"cassiere"})])
+def test_the_thirty_days_only_with_the_role(roles: frozenset[str] | None) -> None:
+    """A worker of the cohort not stated to have had them keeps the CCNL's 26."""
+    request = _request(date(1999, 1, 1), "agenzie_scommesse", roles=roles)
+    work = with_cohorts(_CCNL, request, _PERIOD).work_rules
+
+    assert work is not None
+    assert work.leave_rules == _LEAVE
+    assert work.sickness_rules is _BETTING.sickness_rules
+
+
+def test_a_cohort_without_a_role_keeps_the_days_for_all() -> None:
+    """No role to state: the whole cohort has the days, with no issue."""
+    cohort = _BETTING.model_copy(update={"annual_leave_role": None})
+    ccnl = _with_cohorts(_CCNL, cohort)
+    request = _request(date(1999, 1, 1), "agenzie_scommesse", roles=None)
+    work = with_cohorts(ccnl, request, _PERIOD).work_rules
+
+    assert work is not None
+    assert work.leave_rules is not None
+    assert work.leave_rules.default_annual_days == Decimal(30)
+    assert cohort_issue(_ctx(ccnl, request)) is None
+
+
+def test_the_role_a_cohort_needs_for_its_ferie() -> None:
+    """Unknown roles: 26 days credited, an incomplete issue naming the role."""
+    request = _request(date(1999, 12, 31), "agenzie_scommesse", roles=None)
+    issue = cohort_issue(_ctx(_CCNL, request))
+
+    assert issue is not None
+    assert (issue.code, issue.capability, issue.status, issue.fact) == (
+        "hire_cohort_leave_unknown",
+        "leave",
+        CalculationStatus.INCOMPLETE,
+        "roles",
+    )
+    assert issue.message == (
+        "the CCNL keeps 30 days of ferie for the workers hired by 1999-12-31 who "
+        "already had them, and the roles are not stated: the run credits the days "
+        "of the CCNL; state Employment.roles (ferie_trenta_giorni for a worker who "
+        "had them, an empty set for none)"
+    )
 
 
 def test_a_level_the_cohort_does_not_price_keeps_the_increments() -> None:
@@ -142,7 +193,8 @@ def test_days_of_ferie_without_leave_rules_change_nothing() -> None:
     bare = _CCNL.model_copy(
         update={"work_rules": _CCNL.work_rules.model_copy(update={"leave_rules": None})}
     )
-    ccnl = with_cohorts(bare, _request(date(1999, 1, 1), "agenzie_scommesse"), _PERIOD)
+    request = _request(date(1999, 1, 1), "agenzie_scommesse", roles=_THIRTY_DAYS)
+    ccnl = with_cohorts(bare, request, _PERIOD)
 
     assert ccnl.work_rules is not None
     assert ccnl.work_rules.leave_rules is None
@@ -209,7 +261,7 @@ def test_a_cohort_without_sickness_rules_keeps_the_ccnl_ones() -> None:
     ferie_only = _BETTING.model_copy(
         update={"sickness_rules": None, "seniority_increments": None}
     )
-    request = _request(date(1999, 1, 1), "agenzie_scommesse")
+    request = _request(date(1999, 1, 1), "agenzie_scommesse", roles=_THIRTY_DAYS)
     ccnl = with_cohorts(_with_cohorts(_CCNL, ferie_only), request, _PERIOD)
     work = ccnl.work_rules
     assert work is not None

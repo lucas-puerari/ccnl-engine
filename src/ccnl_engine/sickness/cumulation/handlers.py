@@ -29,18 +29,15 @@ from ccnl_engine.decision.models import (
 from ccnl_engine.sickness.cumulation.hospital_issues import (
     HOSPITAL_STAY,
     HOSPITAL_STAY_UNKNOWN,
+    hospital_issue,
 )
-from ccnl_engine.sickness.cumulation.hospital_issues import (
-    hospital_issue as _hospital_issue,
-)
+from ccnl_engine.sickness.cumulation.year.count import unsummed
 
 if TYPE_CHECKING:
     from ccnl_engine.sickness.cumulation.results import CumulationReport
     from ccnl_engine.sickness.cumulation.year.rules import YearTreatment
     from ccnl_engine.sickness.models import SicknessEpisode
-    from ccnl_engine.sickness.term.rules import (
-        SicknessTerms,
-    )
+    from ccnl_engine.sickness.term.rules import SicknessTerms
 
 __all__ = [
     "BAND_CHANGES",
@@ -53,6 +50,7 @@ __all__ = [
     "HOSPITAL_STAY_UNKNOWN",
     "SENIORITY_UNKNOWN",
     "SERIOUS_ILLNESS_UNKNOWN",
+    "UNSUMMED",
     "cumulation_inputs",
     "cumulation_issues",
     "year_issues",
@@ -71,6 +69,8 @@ SERIOUS_ILLNESS_UNKNOWN = "sickness_serious_illness_unknown"
 #: A day past the comporto a certified disability would extend.
 DISABILITY_UNKNOWN = "sickness_disability_unknown"
 DISABILITY_ACCRUAL = "sickness_disability_accrual_not_stopped"
+#: Several illnesses under a comporto the CCNL states for one alone.
+UNSUMMED = "sickness_illnesses_not_summed"
 #: The full-pay and comporto days of a fixed-term contract are not scaled.
 FIXED_TERM = "sickness_fixed_term_proportion"
 
@@ -202,7 +202,7 @@ def cumulation_issues(
     serious = _serious_issue(episode, report, terms)
     if serious is not None:
         issues.append(serious)
-    hospital = _hospital_issue(episode, report, terms)
+    hospital = hospital_issue(episode, report, terms)
     if hospital is not None:
         issues.append(hospital)
     cumulation = None if terms.rules is None else terms.rules.ccnl.cumulation
@@ -281,6 +281,15 @@ def year_issues(
                 "the higher carenza is paid"
             ),
             "short_absence_exempt",
+        ),
+        (
+            unsummed(year),
+            UNSUMMED,
+            (
+                f"{name}: the CCNL does not state how several illnesses add up; "
+                "the run does not add those of the last twelve months"
+            ),
+            None,
         ),
     )
     return tuple(

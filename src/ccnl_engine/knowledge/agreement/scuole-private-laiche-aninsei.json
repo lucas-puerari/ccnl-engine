@@ -5457,7 +5457,7 @@
     "effective_until": null,
     "source": "https://foe.it/files/2024/07/CCNL-ANINSEI_2024-2027cd.pdf",
     "verification_status": "unverified",
-    "source_hash": "12715038abedc45ef31b497ec03cbb0640fb52bcff6118bb993f3f9aa0692cf1",
+    "source_hash": "3bc206c3f89b1ec9524288755cfccf4f31d79a85dd917a1b90df5476d7bbedaa",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -5936,7 +5936,7 @@
           "section": "Art. 57 - Preavviso di licenziamento e dimissioni",
           "quote": "I termini di preavviso per il caso di licenziamento o dimissioni, una volta superato il periodo di prova, sono stabiliti come segue:  - I livello e II livello: mesi 1 fino a 10 anni di servizio; mesi 2 oltre 10 anni di servizio;  - III, IV, V, VI e VII livello: mesi 3  - VIII A e VIII B livello: mesi 4."
         },
-        "transformation": "Bands proposed by a delegated search and checked band by band against the PDF by a separate session. The resignation bands are left out where halving gives a fraction of a month (the engine computes only the indemnity the employer owes on a dismissal); a start day the text does not set is read as the day after the notice; the ratei of the extra months and the TFR treatment are set only where the text states them.",
+        "transformation": "Bands proposed by a delegated search and checked band by band against the PDF by a separate session. The resignation bands are left out where halving gives a fraction of a month (the engine computes only the indemnity the employer owes on a dismissal); a start day the text does not set is read as the day after the notice. The article pays the 'retribuzione globale lorda in godimento che sarebbe spettata', 'calcolata ai sensi dell'Art. 2121 CC', which computes 'ogni altro compenso di carattere continuativo': the rateo of the 13th. The article does not say whether the indemnity enters the TFR base: tfr_base unset, out of it.",
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-5",
@@ -6226,6 +6226,27 @@
         "independence": "separate_model",
         "checked": [
           "coverage.notes.apprentice_seniority"
+        ]
+      },
+      {
+        "id": "2026-12-22-ai-scuole-private-laiche-aninsei-notice-ratei",
+        "date": "2026-12-22",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Art. 57 (PDF p. 78) and art. 66 (p. 82): the pay of the indemnity in lieu of notice and its place in the TFR, against arts. 2118 and 2121 c.c. (Normattiva).",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.notice"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://foe.it/files/2024/07/CCNL-ANINSEI_2024-2027cd.pdf",
+            "sha256": "7ded0d5d6b5a3dc5763084517f7fb520e293b4f0a7d9b85be96648d537c35b65"
+          }
+        ],
+        "findings": [
+          "The provenance said that the ratei of the extra months are set only where the text states them, while the run always pays them. The clause takes the computation of art. 2121 c.c., which holds the rateo. The amount does not change."
         ]
       }
     ]

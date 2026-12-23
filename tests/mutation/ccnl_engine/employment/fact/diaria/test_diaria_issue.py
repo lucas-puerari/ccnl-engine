@@ -12,7 +12,11 @@ import pytest
 from ccnl_engine.catalog.loaders import load_ccnl
 from ccnl_engine.decision.models import CalculationStatus
 from ccnl_engine.employer.inputs import EmployerProfile, Headcount
-from ccnl_engine.employment.fact.diaria.rules import DIARIA_FACT, diaria_issue
+from ccnl_engine.employment.fact.diaria.rules import (
+    DIARIA_DAYS_FACT,
+    DIARIA_FACT,
+    diaria_issue,
+)
 from ccnl_engine.events import (
     GenderViolenceLeaveEvent,
     LeaveTakenEvent,
@@ -72,6 +76,7 @@ def _ctx(
     *,
     level: str = "OV1",
     average: Decimal | None = None,
+    days: Decimal | None = None,
     closes: bool = False,
     events: tuple[object, ...] = (),
     month: int = 3,
@@ -87,6 +92,7 @@ def _ctx(
             request=SimpleNamespace(
                 level_code=level,
                 agreed_diaria_average=average,
+                agreed_diaria_days=days,
                 events=events,
                 period_id=PeriodId(2026, month),
                 employer=EmployerProfile(
@@ -147,6 +153,24 @@ def test_a_run_that_pays_the_share_asks_the_average(ctx: RunContext) -> None:
     )
 
 
+def test_a_month_with_an_average_asks_the_days_without_the_diaria() -> None:
+    """The weekday holidays and union permits have no event: a notice."""
+    issue = diaria_issue(_ctx(average=Decimal(1000), events=(_FERIE,)))
+
+    assert issue is not None
+    assert issue.code == "agreed_diaria_days_unknown"
+    assert issue.capability == "base_salary"
+    assert issue.fact == DIARIA_DAYS_FACT == "agreed_diaria_days"
+    assert issue.blocks is False
+    assert issue.status is CalculationStatus.PROVISIONAL
+    assert issue.message == (
+        "the part of the diaria fissa that is pay is due also for the paid days "
+        "without the diaria that no event states (the weekday holidays not spent "
+        "travelling, the union permits), which are not stated: the run pays none; "
+        "state PeriodFacts.agreed_diaria_days, zero for none"
+    )
+
+
 @pytest.mark.parametrize(
     "ctx",
     [
@@ -154,6 +178,10 @@ def test_a_run_that_pays_the_share_asks_the_average(ctx: RunContext) -> None:
         _ctx(events=(object(),)),
         _ctx(RunKind.THIRTEENTH, level="4"),
         _ctx(RunKind.THIRTEENTH, average=Decimal(0)),
+        _ctx(average=Decimal(0)),
+        _ctx(average=Decimal(1000), days=Decimal(0)),
+        _ctx(RunKind.THIRTEENTH, average=Decimal(1000)),
+        _ctx(level="4", average=Decimal(1000)),
         _ctx(events=(_RECALL,)),
         _ctx(month=12),
         _ctx(month=6, carryover=False),
@@ -166,6 +194,10 @@ def test_a_run_that_pays_the_share_asks_the_average(ctx: RunContext) -> None:
         "other-event",
         "other-level",
         "stated",
+        "no-diaria",
+        "days-stated",
+        "extra-month",
+        "other-level-average",
         "recall",
         "carryover-unknown",
         "june-not-carried",

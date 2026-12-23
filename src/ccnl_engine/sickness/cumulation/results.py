@@ -25,6 +25,7 @@ from datetime import date
 from typing import TYPE_CHECKING
 
 from ccnl_engine.sickness.cumulation import limits as lim
+from ccnl_engine.sickness.cumulation import term
 from ccnl_engine.sickness.cumulation.extended import (
     disability_unknown,
     disability_unpaid,
@@ -146,7 +147,7 @@ def cumulation_report(
     last = span[1]
     band = treatment.band
     chain, window = treatment.chain_days(last), treatment.window_days(last)
-    first_band = treatment.cumulation.bands[0]
+    first_band = term.calendar_band(treatment, treatment.cumulation.bands[0])
     first_full = first_band.full_pay_days
     if first_band.serious_full_pay_days is not None and treatment.special_eligible():
         first_full = first_band.serious_full_pay_days
@@ -163,7 +164,8 @@ def cumulation_report(
         reduced=_reduced_paid(treatment, span),
         seniority_reach=treatment.worker.seniority is None
         and (chain > first_full or window > first_comporto),
-        band_changes=treatment.band_on(last) != band,
+        band_changes=treatment.band_on(last).seniority_months_from
+        != band.seniority_months_from,
         history_reach=_history_reach(treatment, last),
         exemption_reach=treatment.short.unknown,
         disability_reach=disability_unknown(treatment, last),

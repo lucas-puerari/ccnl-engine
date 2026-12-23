@@ -84,6 +84,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-12-07 | claude-opus-5-5 (ai) | Art. 24 hardship allowance and art. 19 daily divisor, CNEL 105782 pp. 40, 43. | corrected | Hardship allowance modelled as a daily presence allowance at 15% of the daily tabellare, per the maintainer decision on its base. |
 | 2026-12-13 | claude-opus-5-5 (ai) | The termination notice of art. 57, from a proposal by gpt-6-sol on the signed texts of the CNEL archive. | corrected | The quote of art. 57 matches the signed text (sha256 recorded); the 2021 renewal refers to art. 57 without replacing it, and the 2025 renewal and the August integrative text are not signed by ANIP. |
 | 2026-12-22 | claude-opus-5-6 (ai) | Previambiente enrolment fee: Allegato 18 of the 2021 text (PDF p. 183) and the fund's scheda 'I costi'. | corrected | The enrolment fee of Previambiente, 5.16 EUR of the employer and 5.16 of the worker, was not modelled. |
+| 2026-12-22 | claude-opus-5-6 (ai) | Art. 10 of the CCNL of 8 June 2021 (PDF pp. 22-34), the categories named under each level. | corrected | Art. 10 names impiegati and operai at each level from II to VI; the file reserved 2, 3 and 4 to operai and 5 and 6 to impiegati, so the other category was refused.<br>The scatti of the impiegati of levels 2 to 6 moved from the default to the impiegato amounts: a run without the category would have been paid them without a word. |
 
 ## Salary table
 
@@ -109,11 +110,6 @@ Latest effective values per level (monthly gross, EUR).
 
 | Level | Increment (monthly) |
 |---|---:|
-| `2` | € 66.18 |
-| `3` | € 70.20 |
-| `4` | € 74.66 |
-| `5` | € 80.03 |
-| `6` | € 95.22 |
 | `7` | € 107.28 |
 | `Q` | € 115.77 |
 
@@ -361,6 +357,8 @@ Each simplification below is a model limitation of the registry. An open limitat
     HARDSHIP ALLOWANCE (CNEL 105782 art. 24, p. 43): 15% of the daily tabellare for each day of cleaning with bilancino, ponte, scala aerea or romana (HARDSHIP, parameters.daily_presence_allowances). Maintainer decision of 2026-12-07: the day is the tabellare over the art. 19 divisor, 22 on five days a week and 26 on six. The worker states the role lavoro_disagiato and PeriodFacts.presence_days counts the qualifying days of the month (zero if none).
     
     TERMINATION NOTICE (art. 57 of the CCNL of 31 May 2011, CNEL 105782, kept by the ANIP renewal of 8 June 2021): operai 15 days on dismissal, 7 on resignation; impiegati and quadri by level and service (up to 5, up to 10, over 10 years), resignation half of the dismissal term, a half day rounded down (maintainer criterion of 2026-12-06); from the middle or the end of the month. The recipient's right to end the notice early, its counting in the seniority and the job-search leave are not modelled.
+    
+    CATEGORIES (art. 10, PDF pp. 22-33): levels II to VI name 'Impiegati' and 'Operai', so Employment.category states the worker's: notice, sickness and seniority go by it. Level I, 2par115 and 4par125 are operai only, VII impiegati. A run with a seniority and no category is refused: the scatti differ by category.
     
 
 ## Raw data

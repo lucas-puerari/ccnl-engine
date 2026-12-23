@@ -36,9 +36,9 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Core payroll path** | ✅ |
-| **Limits of this contract** | termination_notice |
+| **Limits of this contract** | — |
 
-2 documented simplification(s) and 1 missing feature(s): see [Known simplifications](#known-simplifications).
+2 documented simplification(s) and 0 missing feature(s): see [Known simplifications](#known-simplifications).
 
 ## Assurance
 
@@ -55,7 +55,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Last renewal** | 2023-05-30 |
-| **Last review** | 2026-12-10 |
+| **Last review** | 2026-12-22 |
 | **Latest salary tranche** | 2026-12-01 |
 
 ## Review history
@@ -75,6 +75,8 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-12-10 | claude-opus-5-5 (ai) | Leave, absences, sickness and apprenticeship of the GPG section against the CCNL of 8 April 2013 (ADAPT searchable copy, quotes checked with pdftotext), the renewal of 30 May 2023 and the agreement of 16 February 2024. | corrected | Leave: art. 85, 25/23/22 days by rota (5+1, 6+1+1, 5+2); the file had 26 days cited to a page of another CCNL.<br>Absences: art. 115, the daily quota over 26 (unchanged value, re-sourced).<br>Sickness: art. 124, 100% of the net pay from day 1 for 180 days; the file had 75% cited to a page of another CCNL.<br>Apprenticeship: the art. 86 quoted was of another CCNL; the HV17 annex was not found; the 100% is kept as a declared residual (assumed).<br>The official UNIV text that includes the agreement of 28 February 2014 (OCR of PDF pp. 60, 80) has the same wording of the ferie by rota and of arts. 124-125. |
 | 2026-12-10 | claude-opus-5-5 (ai) | Sources of the GPG salary tables, levels and seniority, the CNEL code note and the accrual of ferie, against the signed texts of the CCNL (8 April 2013), the renewal of 30 May 2023 and the agreement of 16 February 2024, and the CNEL list of CCNL in force. | corrected | meta.sources, the level provenance and the seniority provenance cited olympus.uniurb.it pages of other CCNL and a UNIV page; they now cite the signed tables and agreements and the CCNL text.<br>The 42 monthly paga conglobata values (levels Q and 1-6, 1/6/2023 to 1/12/2026) were read again on a 150 dpi render of the signed table of 16/2/2024, PDF p. 1: all equal the file, including level 5 at 1/4/2026 (1393,87, which OCR misreads as 1393,37). The transformation now states the direct monthly read.<br>Seniority: art. 111 (PDF p. 77) prints the seven amounts of the file; the agreements of 30/5/2023 and 16/2/2024 do not change them.<br>CNEL code: the CNEL list of CCNL in force gives HV17 to this CCNL (ANIVP, ASSIV, UNIV and the cooperative associations with FILCAMS, FISASCAT, UILTUCS and UGL); the note naming HV40 is corrected.<br>Leave: the file had no accrual and no termination basis, so no ferie accrued; art. 87 (PDF p. 61) accrues a twelfth a month with fractions over 15 days as a month, and art. 115 (p. 79) gives the daily quota over 26.<br>The ruleset now names the signed table of 16/2/2024 (contracting_party) instead of the Ministry cost-of-labour decree. |
 | 2026-12-10 | api (ai) | GPG art. 73 daily rest-day premiums and HV17 signatory scope against ADAPT 2013 text, ASSIV scan, CNEL list and signed renewals of May 2023 and February 2024. | corrected | GPG art. 73 (ADAPT PDF p. 55, pdftotext checked): 30% of normal daily pay with rest recovered within seven days; 40% instead after seven consecutive days of effective work. Added two per-day service-selected bands.<br>The CNEL list names UGL SICUREZZA CIVILE for HV17, but the signed 30 May 2023 renewal (PDF p. 3) and 16 February 2024 agreement (PDF p. 4) name/sign FILCAMS, FISASCAT, UILTUCS, not UGL. CNEL archive also lists a separate 2013 UGL agreement (id 6164). No evidence that UGL signed or adopted the February 2024 tables: leave meta.signatories limited to parties of the modelled renewal. |
+| 2026-12-22 | claude-opus-5-6 (ai) | Art. 139 of the CCNL of 8 April 2013 (PDF p. 96, page image) against the bands of the bundle. | corrected | The bands are those of the article; the note that called the notice not modelled was older than them and is replaced. |
+| 2026-12-22 | claude-opus-5-6 (ai) | The notice article read a second time by an independent reader, and the clauses outside it that touch the notice (page images). | confirmed | The terms agree with the second reading.<br>The coverage did not name the ferie during a dismissal notice nor the dismissal past the comporto without notice, nor the end after 180 days without the decree or the licence. |
 
 ## Salary table
 
@@ -318,6 +320,10 @@ Each simplification below is a model limitation of the registry. An open limitat
     COMPORTO AND PAID DAYS (Artt. 124-125, CCNL 2013 (unchanged by the renewal of 30 May 2023), PDF p. 83-84, https://www.bollettinoadapt.it/wp-content/uploads/2019/10/ccnl2013.pdf, sha256 c6b3a6176dee20e6a727e4da153bd3511850275e991e0e344f92e1d1b4c0df79): 'ha diritto alla normale retribuzione netta mensile [...] per un periodo massimo di 180 giorni'; 'ha diritto alla conservazione del posto di lavoro per i seguenti periodi: - fino a 240 (duecentoquaranta) giorni di malattia riferibile a più episodi morbosi, nell'arco di un anno solare'. Modelled as sickness_rules.comporto_calendar_year with max_duration_days 240; a tier at 0 from the seventh month of 30 days ends the pay on day 180 of the relapse chain.
     
     REST-DAY WORK (GPG art. 73, ADAPT PDF p. 55, https://www.bollettinoadapt.it/wp-content/uploads/2019/10/ccnl2013.pdf sha256 c6b3a6176dee20e6a727e4da153bd3511850275e991e0e344f92e1d1b4c0df79): 30% of normal daily pay when rest is recovered within seven days, or 40% in its place after seven consecutive days of work. Bands GPG_RIPOSO_SETTIMANALE and GPG_RIPOSO_SETTIMANALE_OLTRE_7 select by event service, once per day; monthly minimum and scatti /26 (arts. 105, 115). Third pay elements are not inferred.
+    
+    TERMINATION NOTICE (art. 139 of the CCNL of 8 April 2013): Quadro and level 1 2, 3, 4 months up to 5, up to 10, over 10 years; level 2 1 month; the others 15 days. Over ten years the article names the Quadro and the first level alone: the others keep the term before it. From the next 1st or 16th, the same for resignation.
+    
+    TERMINATION NOTICE, special cases not read: 'le ferie non possono essere concesse durante il periodo di preavviso di licenziamento' (p. 61), which the caller keeps to; past the comporto the employer may dismiss 'senza obbligo di preavviso' (p. 84): the run pays the notice there too, since art. 2110 c. 2 c.c. lets the employer withdraw 'a norma dell'art. 2118', the article of the notice (worker-favourable reading); 180 days without the decree of guard or the licence end the employment 'senza preavviso o indennità sostitutiva' (p. 82): the employer then requests no NoticeIndemnityEvent.
     
     SENIORITY triennale (36 months), max 6 scatti; per-level amounts from Art. 111 base CCNL 2013 (Q=31.30, 1°=26.12, 2°=23.83, 3°=22.46, 4°=21.13, 5°=20.52, 6°=19.66), effective 01/02/2013 and assumed current: the 2023 accord (30/05/2023) covers salary tranches and una tantum only, the 2024 integrative accord salary tables only. The 2023 clause on 'permanenza nei Livelli VI e V ... da 24 a 18 mesi' concerns classificatory progression, not seniority.
     

@@ -219,5 +219,51 @@ def test_bands_out_of_day_order_are_rejected() -> None:
         {"day_from": 20, "rate": Decimal(1)},
         {"day_from": 4, "rate": Decimal("0.9")},
     ]
-    with pytest.raises(ValidationError, match="day order"):
+    with pytest.raises(ValidationError, match=r"must be in order; got \[\(0, 20\)"):
         InjuryRules.model_validate(dumped)
+    dumped["integration_bands"] = [
+        {"month_from": 5, "rate": Decimal(1)},
+        {"day_from": 4, "rate": Decimal("0.9")},
+    ]
+    with pytest.raises(ValidationError, match=r"must be in order; got \[\(5, 0\)"):
+        InjuryRules.model_validate(dumped)
+
+
+@pytest.mark.parametrize(
+    ("injury_on", "months", "starts_on"),
+    [
+        (date(2026, 1, 9), 5, date(2026, 6, 10)),
+        (date(2025, 8, 31), 6, date(2026, 3, 1)),
+        (date(2026, 1, 30), 1, date(2026, 2, 28)),
+    ],
+    ids=["mid-month", "month-end", "shorter-month"],
+)
+def test_a_band_by_the_month_follows_the_calendar(
+    injury_on: date, months: int, starts_on: date
+) -> None:
+    """Whole months from the day after the injury; a day band from the injury."""
+    band = InjuryIntegrationBand(month_from=months, rate=Decimal("0.5"))
+
+    assert band.starts_on(injury_on) == starts_on
+    assert InjuryIntegrationBand(day_from=4, rate=Decimal(1)).starts_on(
+        date(2026, 1, 9)
+    ) == date(2026, 1, 13)
+
+
+def test_a_month_band_at_zero_ends_the_top_up() -> None:
+    """100% from day 4 for a month from 3 March: to 2 April, then nothing."""
+    ended = InjuryIntegrationBand(month_from=1, rate=Decimal(0))
+    rules = _banded((4, "1"))
+    rules = rules.model_copy(
+        update={"integration_bands": (*rules.integration_bands, ended)}
+    )
+
+    assert tops_up(rules, date(2026, 3, 2), date(2026, 4, 2)) is True
+    assert tops_up(rules, date(2026, 3, 2), date(2026, 4, 3)) is False
+
+
+@pytest.mark.parametrize("start", [{}, {"day_from": 4, "month_from": 5}])
+def test_a_band_starts_from_a_day_or_a_month(start: dict[str, int]) -> None:
+    """One of the two, not both and not neither."""
+    with pytest.raises(ValidationError, match="from a day or from a month"):
+        InjuryIntegrationBand.model_validate({**start, "rate": Decimal(1)})

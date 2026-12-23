@@ -1,4 +1,10 @@
-"""Confetra sixth-month leave: (2400 + 2 * 2400 / 12) / 30 = 93.333333 daily."""
+"""Confetra sixth-month leave: (2400 + 2 * 2400 / 12) / 30 = 93.333333 daily.
+
+Art. 64 c. 1 b): 50% of the retribuzione globale mensile, minimum 1916.84 and
+EPA 30: 1946.84 / 30 / 2 = 32.447333 a day.  Art. 63 A c. 14 sets against it
+the INPS share of the minimum alone, 1916.84 / 30 * 30% = 19.1684, over 1 -
+9.49%: 21.178213.  The employer pays 11.269120 a day.
+"""
 
 from datetime import date
 from decimal import Decimal
@@ -37,9 +43,9 @@ def _confetra(leave: ParentalLeaveEvent) -> PeriodResult:
 
 
 def test_first_day_at_standard_inps_rate() -> None:
-    """Jan 1-30: 30 * (50%-30%) * 93.333333 = 560.00; Jan 31 adds zero."""
+    """Jan 1-30: 30 * 11.269120 = 338.07; Jan 31 adds zero."""
     result = _confetra(_leave(1, ParentalLeaveTaken(0, 90, 0)))
-    assert _amounts(result)["absence_integration_item"] == ("intg", Decimal("560.00"))
+    assert _amounts(result)["absence_integration_item"] == ("intg", Decimal("338.07"))
     assert _amounts(result)["maternity_item"] == ("inps", Decimal("868.00"))
     assert "insured_absence_ccnl_not_modelled" not in {i.code for i in result.issues}
 
@@ -52,10 +58,10 @@ def test_first_day_at_enhanced_inps_rate() -> None:
 
 
 def test_later_start_and_unknown_end() -> None:
-    """Jan 11-30: 20 * 20% * 93.333333 = 373.33; unknown end pays zero."""
+    """Jan 11-30: 20 * 11.269120 = 225.38; unknown end pays zero."""
     leave = _leave(11, ParentalLeaveTaken(0, 90, 0))
     result = _confetra(leave)
-    assert _amounts(result)["absence_integration_item"] == ("intg", Decimal("373.33"))
+    assert _amounts(result)["absence_integration_item"] == ("intg", Decimal("225.38"))
     unknown = _confetra(_leave(11, ParentalLeaveTaken(0, 90, 0), end=None))
     assert "absence_integration_item" not in _amounts(unknown)
     assert ("parental_sixth_month_end_unknown", "protection_ended_on") in {

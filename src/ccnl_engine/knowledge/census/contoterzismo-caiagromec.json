@@ -465,7 +465,7 @@
       "calculation": "seniority",
       "state": "unverified",
       "scenarios": [],
-      "remediation": "Annual EUR 50/150/180 with 60/120/180-month thresholds are fixed allowances (not parameters.seniority_increments, whose maximum_count=0). Loader test checks thresholds only; add exact-CCNL payment tests for thresholds, September/monthly choice and territorial offset (not encoded)."
+      "remediation": "Paid a twelfth a month (PDF p. 22: 'mese per mese'), tested in tests/knowledge/ccnl_engine/compensation/test_contoterzismo_continuity_premium_text.py. Still to model: the single sum of September, and the difference alone where a territorial agreement has its own premium."
     },
     {
       "id": "sickness_impiegati",

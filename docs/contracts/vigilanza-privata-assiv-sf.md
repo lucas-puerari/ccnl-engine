@@ -36,9 +36,9 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Core payroll path** | ✅ |
-| **Limits of this contract** | termination_notice |
+| **Limits of this contract** | — |
 
-1 documented simplification(s) and 1 missing feature(s): see [Known simplifications](#known-simplifications).
+1 documented simplification(s) and 0 missing feature(s): see [Known simplifications](#known-simplifications).
 
 ## Assurance
 
@@ -55,7 +55,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Last renewal** | 2023-05-30 |
-| **Last review** | 2026-12-10 |
+| **Last review** | 2026-12-22 |
 | **Latest salary tranche** | 2026-12-01 |
 
 ## Review history
@@ -73,6 +73,8 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-12-05 | claude-opus-5-5 (ai) | A reading the signed texts leave open, settled by the maintainer decision of 2026-12-05: apprenticeship_rule_unsourced. | corrected | Art. 33 of the servizi fiduciari section applies the general part of the CCNL to this staff; the apprenticeship of the general part pays 100% of the destination level, as for the vigilanza (maintainer decision of 2026-12-05). |
 | 2026-12-10 | claude-opus-5-5 (ai) | Leave, absences, sickness, apprenticeship and the premiums of the servizi fiduciari section against the CCNL of 8 April 2013 (ADAPT searchable copy, quotes checked with pdftotext; ASSIV scan, OCR of pages 104-120), the renewal of 30 May 2023 and the agreement of 16 February 2024. | corrected | Leave: art. 19, 22 days on five days and 26 on six; the file had 25 days from a FEDERDAT document.<br>Absences: art. 10, daily quota over 22 or 26 by the week; by_22 added for a five-day week.<br>Sickness: art. 30 applies art. 125, which keeps art. 124: 100% of the net pay from day 1 for 180 days; the file had 75% from a FEDERDAT document.<br>Art. 11: the sixth-day 10% added as SF_SESTO_GIORNO; Titolo III: supplementary hours of part-time at 38% added as OT_SUPPLEMENTARE_PT.<br>Art. 14: the rest-day 10%/15% of the daily quota is not modelled (per day, on a base the bands cannot express): coverage note.<br>Apprenticeship: the HV17 annex of arts. 35-51 was not found; the note now says the 100% rests on the maintainer decision alone.<br>The official UNIV text that includes the agreement of 28 February 2014 (OCR of PDF pp. 80, 101-110) has the same wording of arts. 124-125, SF arts. 10, 11, 19 and the 38% of Titolo III. |
 | 2026-12-10 | claude-opus-5-5 (ai) | Rest-day work and the accrual of ferie of the servizi fiduciari section against the CCNL of 8 April 2013 (ADAPT searchable copy checked with pdftotext, ASSIV scan by OCR) and the agreements of 30 May 2023 and 16 February 2024. | corrected | Rest-day work, art. 14 (PDF p. 113): 10% of the daily quota of the normale retribuzione, 15% when the rest is recovered after seven consecutive days of work; now two bands paid per day on the daily quota of art. 10 (26, or 22 on a five-day week), chosen by the service of the event.<br>Ferie: the section had no accrual and no termination basis, so no ferie accrued; art. 33 (p. 120) applies the general part, whose art. 87 (p. 61) accrues a twelfth a month with fractions over 15 days as a month; the indemnity takes the daily quota of art. 10.<br>The agreements of 30/5/2023 and 16/2/2024 change neither art. 14 nor art. 87; the 2024 agreement changes only the Sunday rows of art. 11 and introduces the 14th. |
+| 2026-12-22 | claude-opus-5-6 (ai) | Art. 29 of the section Servizi Fiduciari of the CCNL of 8 April 2013 (PDF p. 119, page image of the signed scan and searchable copy). | corrected | The earlier note quoted art. 139, the table of the guards; the fiduciary services have a notice of their own, by level alone. |
+| 2026-12-22 | claude-opus-5-6 (ai) | The notice article read a second time by an independent reader, and the clauses outside it that touch the notice (page images). | confirmed | The terms agree with the second reading.<br>The coverage did not name the ferie during a dismissal notice nor the dismissal past the comporto without notice. |
 
 ## Salary table
 
@@ -289,6 +291,10 @@ Each simplification below is a model limitation of the registry. An open limitat
     ADDITIONAL MONTHS: 13 for Jun 2023-Dec 2023 (pre-quattordicesima); 14 from 01/01/2024 onward (quattordicesima introduced by rinnovo July 2023 renewal, per fiscoetasse.com). Level E: entry-level for first 9 months of tenure per contract text — correct by design.
     
     COMPORTO AND PAID DAYS (Artt. 124-125, CCNL 2013 (unchanged by the renewal of 30 May 2023), PDF p. 83-84, https://www.bollettinoadapt.it/wp-content/uploads/2019/10/ccnl2013.pdf, sha256 c6b3a6176dee20e6a727e4da153bd3511850275e991e0e344f92e1d1b4c0df79): 'ha diritto alla normale retribuzione netta mensile [...] per un periodo massimo di 180 giorni'; 'ha diritto alla conservazione del posto di lavoro per i seguenti periodi: - fino a 240 (duecentoquaranta) giorni di malattia riferibile a più episodi morbosi, nell'arco di un anno solare'. Modelled as sickness_rules.comporto_calendar_year with max_duration_days 240; a tier at 0 from the seventh month of 30 days ends the pay on day 180 of the relapse chain.
+    
+    TERMINATION NOTICE (section Servizi Fiduciari, art. 29 of the CCNL of 8 April 2013): 15 calendar days for levels C, D and E, 30 for B, 40 for A, at any service, the same for resignation; from the next 1st or 16th.
+    
+    TERMINATION NOTICE, special cases not read: 'le ferie non possono essere concesse durante il periodo di preavviso di licenziamento' (p. 61), which the caller keeps to; past the comporto the employer may dismiss 'senza obbligo di preavviso' (p. 84): the run pays the notice there too, since art. 2110 c. 2 c.c. lets the employer withdraw 'a norma dell'art. 2118', the article of the notice (worker-favourable reading). The two clauses are of the general part, which art. 33 applies to the fiduciary services 'in quanto applicabili'.
     
     APPRENTICESHIP: modelled as 100% of the destination level. The art. 86 quoted before is of the FEDERDAT CCNL (CNEL HV51), not of this one. The CCNL of 8 April 2013 (PDF p. 46, Capo 1 - Apprendistato) leaves arts. 35-51 to an annex 'Riordino della disciplina del rapporto di apprendistato' that no text read holds (CNEL archive, ASSIV, ANIVP, UNIV, UILTUCS copies, the agreements of 2023 and 2024): the 100% rests only on the maintainer decision of 2026-12-05 (art. 33 of the servizi fiduciari section applies the general part, as for the vigilanza). 100% is the ceiling D.Lgs. 81/2015 art. 42 c. 5 b allows, so no apprentice is paid less than a signed clause could set.
     

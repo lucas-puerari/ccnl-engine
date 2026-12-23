@@ -270,6 +270,25 @@ def _par_expiry(elements: Decimal | None) -> PeriodInput:
     )
 
 
+def _service_percentage(received: Decimal | None) -> PeriodInput:
+    """Build the January run of a waiter paid by the service percentage.
+
+    Returns:
+        The run with every other fact explicit.
+    """
+    employment = replace(
+        CONCIA_D2,
+        ccnl_id="pubblici-esercizi-fipe-angem",
+        level_code="4",
+        category=WorkerCategory.OPERAIO,
+        roles=frozenset({"percentualista"}),
+    )
+    facts = replace(
+        FACTS, service_percentage_pay=received, paid_holiday_days=PaidHolidayDays(2)
+    )
+    return replace(_january(employment), facts=facts)
+
+
 def _studi_fourteenth(amount: Decimal | None) -> PeriodInput:
     """Build the June fourteenth of a worker employed at contract entry.
 
@@ -898,6 +917,13 @@ DEFAULT_CASES: Mapping[str, tuple[DefaultCase, ...]] = {
         ),
         _employment_pair(
             CONCIA_D2, replace(CONCIA_D2, pension_fund=None), "pension_fund"
+        ),
+    ),
+    "PeriodFacts.service_percentage_pay": (
+        DefaultCase(
+            _service_percentage(Decimal(2000)),
+            _service_percentage(None),
+            "service_percentage_pay",
         ),
     ),
     "PeriodFacts.hourly_pay_elements": (

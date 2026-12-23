@@ -34,6 +34,7 @@ from datetime import date
 
 import pytest
 
+from ccnl_engine.inputs import WorkerCategory
 from tests.knowledge.ccnl_engine.pension_fund.builders import (
     member_run,
     posted,
@@ -53,6 +54,7 @@ _AUTO = ("autoferrotranvieri-internavigatori", "158", ("PRIAMO", "0.02"))
 _LOGISTICA = ("logistica-trasporto-confetra", "3S", ("PRIAMO", "0.01"))
 _VIAGGIANTE = ("logistica-trasporto-confetra-viaggiante", "G1", ("PRIAMO", "0.01"))
 _MULTISERVIZI = "multiservizi-anip"
+_OPERAIO = WorkerCategory.OPERAIO
 _PREVIAMBIENTE = ("PREVIAMBIENTE", "0.01")
 
 
@@ -148,8 +150,10 @@ def test_priamo_on_the_travelling_staff() -> None:
 @pytest.mark.census("multiservizi-anip")
 def test_previambiente_enrolment_fee() -> None:
     """Joined in March, level 2: 5.16 each in April, 8.93 alone in May."""
-    april = member_run(_MULTISERVIZI, "2", _PREVIAMBIENTE, 4, _JOINED)
-    may = member_run(_MULTISERVIZI, "2", _PREVIAMBIENTE, 5, _JOINED)
+    april = member_run(
+        _MULTISERVIZI, "2", _PREVIAMBIENTE, 4, _JOINED, category=_OPERAIO
+    )
+    may = member_run(_MULTISERVIZI, "2", _PREVIAMBIENTE, 5, _JOINED, category=_OPERAIO)
     assert posted(april) == shares("14.09", "14.09", "1.41")
     assert posted(may) == shares("8.93", "8.93", "0.89")
 
@@ -175,5 +179,8 @@ def test_previambiente_on_the_bases_of_2001(
     level: str, share: str, solidarity: str
 ) -> None:
     """1% of the printed base; Q and 7 print 12.28 for 1% of 1222.75."""
-    may = member_run(_MULTISERVIZI, level, _PREVIAMBIENTE, 5, _JOINED)
+    category = _OPERAIO if level in {"2", "3", "4", "5", "6"} else None
+    may = member_run(
+        _MULTISERVIZI, level, _PREVIAMBIENTE, 5, _JOINED, category=category
+    )
     assert posted(may) == shares(share, share, solidarity)

@@ -5,8 +5,9 @@ dell'articolo 2118 del codice civile, con un preavviso di trenta giorni
 decorrente dal medesimo termine" (FIPE art. 60 c. 4; Turismo, accordo
 apprendistato 2012 art. 1 c. 4); without a withdrawal the employment goes on
 as an ordinary one (D.Lgs. 81/2015 art. 42 c. 4).  The CCNL sets the days
-(:attr:`.NoticeRules.apprentice_end_days`); they run from the day after the
-last day of training, whatever the act or the band of the level.
+(:attr:`.NoticeRules.apprentice_end_days`) or sends to the notice of the
+level (:attr:`.NoticeRules.apprentice_end_by_level`); either runs from the day
+after the last day of training, whatever the act.
 """
 
 from __future__ import annotations
@@ -14,6 +15,7 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from ccnl_engine.termination.notice.band.models import NoticeBand
+from ccnl_engine.termination.notice.service.rules import service_band
 from ccnl_engine.termination.notice.types import NoticeStart
 from ccnl_engine.termination.notice.workdays import period_of
 
@@ -41,18 +43,43 @@ def apprentice_end_period(
     it (or the end is not stated).
 
     Returns:
-        The days of the CCNL from the day after the last day of training;
-        ``None`` when the CCNL sets none, the training end is not known, or
-        the act or the end fall outside it.
+        The notice from the day after the last day of training; ``None``
+        when the CCNL sets none, the training end is not known, the act or
+        the end fall outside it, or the band of the level is not known.
     """
-    rules, end = terms.rules, terms.training_ended_on
-    if rules is None or rules.apprentice_end_days is None or end is None:
+    end = terms.training_ended_on
+    if end is None or event.received_on > end or (ended is not None and ended < end):
         return None
-    if event.received_on > end or (ended is not None and ended < end):
+    band = _end_band(event, terms, cause)
+    if band is None:
         return None
-    band = NoticeBand(
-        levels=(terms.level,), causes=(cause,), days=rules.apprentice_end_days
-    )
     return period_of(
-        band, end, NoticeStart.DAY_AFTER, None, terms.holidays, terms.absences
+        band,
+        end,
+        NoticeStart.DAY_AFTER,
+        terms.week_days,
+        terms.holidays,
+        terms.absences,
     )
+
+
+def _end_band(
+    event: NoticeIndemnityEvent, terms: NoticeTerms, cause: TerminationCause
+) -> NoticeBand | None:
+    """Return the band of a withdrawal at the end of the training.
+
+    Returns:
+        The days of the CCNL, or the band of the level for the service on
+        the day of the act when the CCNL sends to it; ``None`` when it sets
+        neither or the service is not stated.
+    """
+    rules = terms.rules
+    if rules is None:
+        return None
+    if rules.apprentice_end_days is not None:
+        return NoticeBand(
+            levels=(terms.level,), causes=(cause,), days=rules.apprentice_end_days
+        )
+    if not rules.apprentice_end_by_level or terms.seniority is None:
+        return None
+    return service_band(terms, cause, event.received_on, terms.ground)[0]

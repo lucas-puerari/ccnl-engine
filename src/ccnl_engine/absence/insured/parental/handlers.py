@@ -35,11 +35,11 @@ from ccnl_engine.absence.insured.parental.rules import allocate, indemnity
 from ccnl_engine.absence.insured.parental.top_up import (
     sixth_month_days,
     sixth_month_integration,
+    top_up_integration,
 )
 from ccnl_engine.absence.insured.posting.services import post_lines
 from ccnl_engine.absence.insured.rules import InsuredPay
 from ccnl_engine.decision.models import CalculationIssue, CalculationStatus, IssueCause
-from ccnl_engine.pay_item.rounding.policies import money
 
 if TYPE_CHECKING:
     from ccnl_engine.absence.insured.models import ParentalTopUp
@@ -161,20 +161,16 @@ def _handle_parental_leave(
     sixth_days, missing_sixth_end = sixth_month_days(event, in_span, sixth)
     missing_counter = rules is not None and event.topped_up_days_before is None
     eligible = _top_up_days(event, days, span, rules, rates.indemnity_rate)
-    integration = (
-        money(
-            sum(
-                (
-                    max(Decimal(0), rules.rate * daily - (days.rates[day] or 0) * daily)
-                    for day in eligible
-                ),
-                Decimal(0),
-            )
-        )
-        if rules is not None
-        else Decimal(0)
+    integration = top_up_integration(eligible, days.rates, daily, rules)
+    integration += sixth_month_integration(
+        sixth_days,
+        days.rates,
+        daily,
+        sixth,
+        terms.pay,
+        event.parental_base_pay,
+        base.rmgg,
     )
-    integration += sixth_month_integration(sixth_days, days.rates, daily, sixth)
     holiday = parental_target(maternity)
     has_rule = _stated(terms, rules, sixth, holiday)
     holiday_days = covered_parental_holidays(

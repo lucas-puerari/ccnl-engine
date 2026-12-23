@@ -900,11 +900,18 @@
         "section": "Testo unificato, art. 2"
       },
       "discriminant": "fonici",
-      "rule": "ccnl/cinema-audiovisivi-industria:termination_notice",
-      "calculation": "",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Select 6th-level notice for fonici irrespective of pay level."
+      "rule": "src/ccnl_engine/knowledge/agreement/cinema-audiovisivi-industria.json#work_rules.notice",
+      "calculation": "termination_notice",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/termination/test_cinema_notice_text.py::test_the_fonici_take_the_sixth_level[5]",
+        "tests/knowledge/ccnl_engine/termination/test_cinema_notice_text.py::test_the_fonici_take_the_sixth_level[5S]",
+        "tests/knowledge/ccnl_engine/termination/test_cinema_notice_text.py::test_the_fonici_take_the_sixth_level[6]",
+        "tests/knowledge/ccnl_engine/termination/test_cinema_notice_text.py::test_the_indemnity_of_a_dismissal[fonico]",
+        "tests/knowledge/ccnl_engine/termination/test_cinema_notice_text.py::test_the_worker_who_resigns[fonico]",
+        "tests/knowledge/ccnl_engine/termination/test_cinema_notice_text.py::test_the_day_of_the_fifth_year[fonico]"
+      ],
+      "remediation": "Testo unificato, art. 2; recheck at the next renewal."
     },
     {
       "id": "termination_notice_impiegati_levels_1_4s",
@@ -915,11 +922,15 @@
         "section": "Testo unificato, art. 2"
       },
       "discriminant": "impiegati_levels_1_4s",
-      "rule": "ccnl/cinema-audiovisivi-industria:termination_notice",
-      "calculation": "",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement 1/2/3 months by service band; resignations half; begins mid or end month."
+      "rule": "src/ccnl_engine/knowledge/agreement/cinema-audiovisivi-industria.json#work_rules.notice",
+      "calculation": "termination_notice",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/termination/test_cinema_notice_text.py::test_the_months_of_the_impiegati[first-to-fourth-super]",
+        "tests/knowledge/ccnl_engine/termination/test_cinema_notice_text.py::test_the_indemnity_of_a_dismissal[third]",
+        "tests/knowledge/ccnl_engine/termination/test_cinema_notice_text.py::test_the_day_of_the_fifth_year[third]"
+      ],
+      "remediation": "Testo unificato, art. 2; recheck at the next renewal."
     },
     {
       "id": "termination_notice_impiegati_levels_5_5s",
@@ -930,11 +941,15 @@
         "section": "Testo unificato, art. 2"
       },
       "discriminant": "impiegati_levels_5_5s",
-      "rule": "ccnl/cinema-audiovisivi-industria:termination_notice",
-      "calculation": "",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement 1.5/2.5/4 months by service and resignation halves."
+      "rule": "src/ccnl_engine/knowledge/agreement/cinema-audiovisivi-industria.json#work_rules.notice",
+      "calculation": "termination_notice",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/termination/test_cinema_notice_text.py::test_the_months_of_the_impiegati[fifth]",
+        "tests/knowledge/ccnl_engine/termination/test_cinema_notice_text.py::test_the_indemnity_of_a_dismissal[fifth]",
+        "tests/knowledge/ccnl_engine/termination/test_cinema_notice_text.py::test_the_worker_who_resigns[impiegato]"
+      ],
+      "remediation": "Testo unificato, art. 2; recheck at the next renewal."
     },
     {
       "id": "termination_notice_impiegati_levels_6_7s",
@@ -945,11 +960,16 @@
         "section": "Testo unificato, art. 2"
       },
       "discriminant": "impiegati_levels_6_7s",
-      "rule": "ccnl/cinema-audiovisivi-industria:termination_notice",
-      "calculation": "",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement 2/4/5 months and fonici exception."
+      "rule": "src/ccnl_engine/knowledge/agreement/cinema-audiovisivi-industria.json#work_rules.notice",
+      "calculation": "termination_notice",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/termination/test_cinema_notice_text.py::test_the_months_of_the_impiegati[sixth-to-seventh-super]",
+        "tests/knowledge/ccnl_engine/termination/test_cinema_notice_text.py::test_the_indemnity_of_a_dismissal[sixth]",
+        "tests/knowledge/ccnl_engine/termination/test_cinema_notice_text.py::test_the_fonici_take_the_sixth_level[6]",
+        "tests/knowledge/ccnl_engine/termination/test_cinema_notice_text.py::test_the_day_of_the_fifth_year[sixth]"
+      ],
+      "remediation": "Testo unificato, art. 2; recheck at the next renewal."
     },
     {
       "id": "termination_notice_operai_over_five",
@@ -960,11 +980,15 @@
         "section": "Testo unificato, art. 2"
       },
       "discriminant": "operai_over_five",
-      "rule": "ccnl/cinema-audiovisivi-industria:termination_notice",
-      "calculation": "",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement operai 30 working days for >5 years."
+      "rule": "src/ccnl_engine/knowledge/agreement/cinema-audiovisivi-industria.json#work_rules.notice",
+      "calculation": "termination_notice",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/termination/test_cinema_notice_text.py::test_the_working_days_of_the_operai[dismissal]",
+        "tests/knowledge/ccnl_engine/termination/test_cinema_notice_text.py::test_the_working_days_of_the_operai[resignation]",
+        "tests/knowledge/ccnl_engine/termination/test_cinema_notice_text.py::test_thirty_working_days_past_five_years"
+      ],
+      "remediation": "Testo unificato, art. 2; recheck at the next renewal."
     },
     {
       "id": "termination_notice_operai_under_five",
@@ -975,11 +999,15 @@
         "section": "Testo unificato, art. 2"
       },
       "discriminant": "operai_under_five",
-      "rule": "ccnl/cinema-audiovisivi-industria:termination_notice",
-      "calculation": "",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement operai 15 working days, including Saturday on five-day week."
+      "rule": "src/ccnl_engine/knowledge/agreement/cinema-audiovisivi-industria.json#work_rules.notice",
+      "calculation": "termination_notice",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/termination/test_cinema_notice_text.py::test_the_working_days_of_the_operai[dismissal]",
+        "tests/knowledge/ccnl_engine/termination/test_cinema_notice_text.py::test_the_working_days_of_the_operai[resignation]",
+        "tests/knowledge/ccnl_engine/termination/test_cinema_notice_text.py::test_the_indemnity_of_a_dismissal[operaio]"
+      ],
+      "remediation": "Testo unificato, art. 2; recheck at the next renewal."
     },
     {
       "id": "termination_tfr_post_1982",
