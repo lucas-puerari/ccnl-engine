@@ -41,7 +41,7 @@ Derived from the capability registry. The scenario features and the ones outside
 |---|---|---|
 | **Extraction method** | 🤖 AI-assisted | How the values were read from the sources |
 | **Extraction review** | 🔴 Unverified | Whether a person checked the extracted file against its sources |
-| **Rule provenance** | 19 verified / 66 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md#provenance-status)) |
+| **Rule provenance** | 24 verified / 66 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md#provenance-status)) |
 | **Ruleset confidence** | 🔴 Unverified | The confidence the ruleset declares as a whole |
 | **Readiness** | 🧪 Exploratory | Whether runs of this contract can be paid in `operational` mode ([tiers](../trust/what-is-verified.md#the-three-tiers)) |
 
@@ -50,7 +50,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Last renewal** | 2024-10-08 |
-| **Last review** | 2026-12-22 |
+| **Last review** | 2026-12-23 |
 | **Latest salary tranche** | 2026-12-01 |
 
 ## Review history
@@ -81,6 +81,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-12-22 | claude-opus-5-6 (ai) | The daily hour threshold of the overtime bands: which hours of the day it counts. | corrected | Art. 24 table (p. 40, read on the page), rows 2 and 3: 'Lavoro festivo' 50% / 65% and 'Lavoro straordinario festivo oltre le 8 ore' 65% / 90%. The count is of the hours worked on the rest day, not of the overtime ones: the bands say it (daily_count) and stay unresolved. |
 | 2026-12-22 | claude-opus-5-6 (ai) | The hours worked in the day that place the daily overtime tier. | corrected | Art. 24 table (p. 40, read again on the page), rows 2 and 3: past 8 hours of lavoro festivo the overtime takes 65% / 90%. On the weekly rest day every hour worked is holiday work or overtime, so the count follows from the events of the date. C. X: the Sunday of a worker who rests on another day is not lavoro festivo. |
 | 2026-12-22 | claude-opus-5-6 (ai) | Art. 24, c. VIII and rows 6 and 9 of the table of maggiorazioni (PDF p. 40), read on the page image. | corrected | Row 9 (50%) is the overtime of the turnisti 'in aggiunta al lavoro notturno di 8 ore iniziato alle 22'; it applied to every night overtime of a turnista. The others are row 6: 55% operai, 65% impiegati. |
+| 2026-12-23 | claude-opus-5-6 (ai) | Art. 15, declaratorie of the levels and nota a verbale (PDF pp. 26-32), art. 24, table of maggiorazioni (p. 40), read on the page images; every other mention of the intermedi in the text (arts. 36 and 43, pp. 46 and 51). | corrected | Art. 15, nota a verbale: levels 3, 4 and 5 hold impiegati and operai; the file reserved them to operai, so an impiegato was refused and could not have the premiums of the impiegati of art. 24.<br>Art. 24, column 'Operai e Int.': an intermedio of level 2 was paid the premiums of the impiegati (65% instead of 50% on Sunday).<br>Open: the CCNL does not say which INPS category an intermedio has. Art. 36 (scatti of the staff of 1979) and art. 43 (TFR until 1987) have terms of their own for the intermedi, transitional and not modelled. |
 
 ## Salary table
 
@@ -328,6 +329,8 @@ Each simplification below is a model limitation of the registry. An open limitat
     Apprenticeship: apprendistato professionalizzante (Art. 13), under-classification model. Three tracks: L5 (18 months, first half at L6, second half at midpoint L6-L5); L4+L4S (24 months, first half 2 below, second half 1 below); L3 (36 months, first half 2 below, second half 1 below). Higher levels (1SA, 1SB, 1, 2) have no duration specified in Art. 13 and are not modelled. Art. 13 lett. g (CCNL 2024-2027 PDF, p. 22): for the second half the pay of level 6 is 'maggiorato di un importo pari al 50% del differenziale previsto tra il 5° e il 6° livello': the engine pays the mean of the whole monthly pay (minimo, contingenza, EDR) of the two levels.
     
     TRATTAMENTO INTEGRATIVO SPECIALE (L. 199/2025 art. 1 cc. 18-21): for the work of 1 January - 30 September 2026 of a worker who asked for it (PriorYearTaxFacts.special_supplement_requested) with 2025 employment income up to 40,000 EUR, in an employer of food service, tourism or thermal establishments (EmployerProfile.activity), the engine pays 15% of the gross pay of the night hours and of the holiday overtime (AdE circ. 26/E/2023 par. 2: 'calcolata sulla retribuzione lorda'), outside income, as a credit the employer recovers in F24 (capability special_supplement).
+    
+    CATEGORIES (art. 15, nota a verbale, PDF pp. 31-32): the first paragraph of the declaratoria of levels 3, 4 and 5 is of impiegati, the third of level 3 and the second of levels 4 and 5 of operai, so Employment.category states the worker's, as the letter of hire does (point II). 4S and 6 are operai only. The second paragraph of levels 2 and 3 is of intermedi: Employment.roles 'intermedio' gives them the premiums of the operai (art. 24, column 'Operai e Int.'), whatever their category, and work of those kinds at levels 2 and 3 is refused while Employment.roles is not stated (an empty set for none). The CCNL does not say which INPS rules apply to an intermedio: level 2 is kept as impiegato, so the engine uses the INPS rate and sickness rules of the impiegati for him; at level 3 the caller states the category.
     
     INPS SECTOR OF THE EMPLOYER: INPS classifies an employer by the activity it carries out (art. 49 L. 88/1989), not by the CCNL it applies. The Manuale di classificazione dei datori di lavoro of 2021 (annex 1 to INPS message 2185/2021, PDF p. 283) gives the stabilimenti termali (ATECO 2007 96.04.20) both CSC 11807 (industria, 'Societa' sportive, idrotermali', p. 36) and CSC 70708 (terziario); INPS circ. 67/2022 annex 1 (p. 3) lists the same two codes, and an albergo termale whose main activity is lodging is 55.10.00, CSC 70501 (terziario, p. 207). meta.inps_sectors lists terziario and industria and EmployerProfile.inps_sector chooses; without it the run reads the terziario and has a missing_fact inps_sector blocker.
     

@@ -61,7 +61,15 @@ def test_a_category_not_stated_is_asked_for(level: str) -> None:
     result = dismissed(_CCNL, level, None)
 
     assert notice_paid(result) == []
-    assert "employer_rate_category_assumed" in {i.code for i in result.issues}
+    asked = {i.code: i.fact for i in result.issues if i.code.startswith("notice")}
+    assert asked == {"notice_category_unknown": "category"}
+
+
+def test_the_qualifica_speciale_is_not_asked_the_category() -> None:
+    """The role alone selects the band of the gruppo of E: one month."""
+    result = dismissed(_CCNL, "E", None, _QS)
+
+    assert notice_paid(result) == [Decimal("2029.93")]
 
 
 @pytest.mark.parametrize(

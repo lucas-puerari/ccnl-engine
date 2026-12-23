@@ -251,7 +251,8 @@ reported (`notice_worker_debt_residual`); its resignation band needs the
 same facts as a dismissal (a CCNL notice, the service, the role when a band
 of the level is for roles), else the issue of the missing fact and no debt
 stated. A level whose every band is for some categories (Tabacco art. 39:
-level 3B holds impiegati and operai) needs the worker's category
+level 3B holds impiegati and operai), those of a role the worker does not
+hold left out (Vetro art. 73: the qualifica speciale), needs the category
 (`Employment.category`); without it the run raises
 `notice_category_unknown`. A band in working days on an unstated week
 (`Employment.full_time_week_days`) counts six days and adds

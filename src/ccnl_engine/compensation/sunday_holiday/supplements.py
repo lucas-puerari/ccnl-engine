@@ -14,9 +14,9 @@ from decimal import Decimal
 from typing import TYPE_CHECKING
 
 from ccnl_engine.event.facade import NightShiftEvent, ShiftWorkEvent
+from ccnl_engine.working_time.category.services import resolve_worked_event
 from ccnl_engine.working_time.hourly.services import hourly_terms
 from ccnl_engine.working_time.overtime.policies import CCNLOvertimeBands
-from ccnl_engine.working_time.services import resolve_work_event
 
 if TYPE_CHECKING:
     from ccnl_engine.period.context.services import RunContext
@@ -44,7 +44,7 @@ def month_supplements(ctx: RunContext) -> Decimal:
         contract.ccnl, contract.tctx.competence.year, ctx.request.level_code
     )
     hourly = hourly_terms(ctx)
-    paid = (resolve_work_event(e, bands, hourly).event for e in events)
+    paid = (resolve_worked_event(e, bands, hourly).event for e in events)
     return sum(
         (getattr(e, "supplement_amount", None) or Decimal(0) for e in paid),
         Decimal(0),

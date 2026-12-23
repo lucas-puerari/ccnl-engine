@@ -55,9 +55,9 @@ from ccnl_engine.period.decision.override.bundle.services import (
     _comparable,
     bundle_value,
 )
+from ccnl_engine.working_time.category.services import resolve_worked_event
 from ccnl_engine.working_time.hourly.policies import HourlyTerms
 from ccnl_engine.working_time.overtime.policies import CCNLOvertimeBands
-from ccnl_engine.working_time.services import resolve_work_event
 from ccnl_engine.working_time.supplement.models import SupplementWork
 
 if TYPE_CHECKING:
@@ -206,7 +206,7 @@ def _decision(
     if isinstance(event, _WORK_EVENTS):
         bands = CCNLOvertimeBands.of(ccnl, event.event_date.year, level_code)
         bands = bands.placing(events, rest_day)
-        paid = resolve_work_event(event, bands, hourly).event
+        paid = resolve_worked_event(event, bands, hourly).event
     return CalculationDecision(
         capability=rule.capability,
         status=CalculationStatus.FINAL,
