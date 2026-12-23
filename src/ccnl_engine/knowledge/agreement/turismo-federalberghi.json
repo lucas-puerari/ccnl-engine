@@ -5269,7 +5269,7 @@
     "effective_until": null,
     "source": "https://intranet.federalberghi.it/pubblicazioni/CCNL%20Turismo/CCNL%20Turismo%205%20luglio%202024/ccnl%20turismo%20-%20ipotesi%20di%20accordo%205%20luglio%202024.pdf",
     "verification_status": "unverified",
-    "source_hash": "3e0d3beaa4abdfdec16c77c99c0bc7477cbf21432f7b05fce044a9fa61306e70",
+    "source_hash": "99ac0cd1317edd8847ded2429598fc9dd547feaa5cbd7fc0ae8276370b06e685",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -5429,18 +5429,18 @@
               },
               "page": "181",
               "section": "Art. 219 c.1 - Maggiorazione per lavoro straordinario (alberghi); art. 270 (campeggi)",
-              "quote": "(l) Il lavoro ~tmordinario dhU110 è compensato ..::on la retribuzione [...] ad ore maggiorata deJ trenta per cento."
+              "quote": "(1) Il lavoro straordinario diurno è compensato con la retribuzione ragguagliata ad ore maggiorata del trenta per cento."
             },
-            "note": "Base: the retribuzione ragguagliata ad ore, the retribuzione of art. 148 (scatti included) divided by 172 (art. 151).",
+            "note": "Base: the retribuzione ragguagliata ad ore, the retribuzione of art. 148 (scatti included) divided by 172 (art. 151). The overtime a fixed-term or seasonal worker asks to rest is paid like any other: art. 114 bis (renewal of 18 January 2014, pp. 15-17), whose c. 5 let the individual contract move the term by the rest in place of this pay, has expired since 1 July 2024 (maintainer decision, 2026-12-23). C. 2 adopted it 'in via sperimentale nell'arco della vigenza del presente contratto', and the renewal of 5 July 2024 opens a new contract from 1 July 2024 (p. 57) without taking it up. The reading not taken, the clause still in force: p. 57 has the single text include the CCNL of 2014, and names no repeal. Ten overtime hours of a level 4 in July 2026 (pay 1,695.69) would then pay 0 in place of 128.16, and a term moved by three days would pay them as ordinary days, 195.66, counted for the ratei of ferie, 13th and 14th and not for the permits nor the TFR.",
             "extraction": {
               "method": "ai",
-              "model": "claude-opus-5-5",
-              "extraction_timestamp": "2026-10-13T07:33:05Z",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-23T07:43:31Z",
               "effective_from": "2010-01-01",
-              "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-10-13T07:33:05Z",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T07:43:31Z",
               "verification_status": "verified",
-              "review_id": "2026-10-13-ai-production"
+              "review_id": "2026-12-23-ai-turismo-federalberghi-average-hours-expired"
             }
           }
         },
@@ -5668,34 +5668,6 @@
           }
         }
       ],
-      "overtime_bank_share": "0",
-      "overtime_bank_provenance": {
-        "status": "verified",
-        "location": {
-          "source_document": {
-            "document_id": "ccnl-turismo-2014-01-18",
-            "title": "Ipotesi di accordo 18 gennaio 2014 per il rinnovo del CCNL Turismo, versione guida (Federalberghi)",
-            "kind": "associazione",
-            "url": "https://intranet.federalberghi.it/pubblicazioni/CCNL%20Turismo/CCNL%20Turismo%2018%20gennaio%202014/ccnl%20turismo%2018%2001%2014%20versione%20guida.pdf",
-            "published_on": "2014-01-18",
-            "sha256": "c81ff0334a9dbed9ec45136ced81d7e1db51a3d0f082badf511969a1fd049356"
-          },
-          "page": "15-16",
-          "section": "Titolo V, Capo III, Art. 114 bis - Orario medio in regime di flessibilità, comma 5",
-          "quote": "(5) Al fine di perseguire l'obiettivo di prolungare la durata dei rapporti di lavoro fino ed oltre le 13 settimane, per i lavoratori stagionali nonché per i lavoratori assunti con contratto a tempo determinato (con esclusione dei contratti stipulati per ragioni sostitutive e dei contratti a termine di durata superiore a 12 mesi), le compensazioni di cui ai commi precedenti potranno avvenire lungo tutto l'arco del rapporto di lavoro. Il contratto individuale potrà consentire che la data esatta di scadenza sia determinata tenendo conto di eventuali riposi compensativi di cui al comma 4 del presente articolo e di eventuali permessi di cui all'articolo 111 non goduti. In tal caso, in luogo del trattamento di cui all'articolo 122 e al comma 4 del presente articolo, si terrà conto della maggiore durata del rapporto ai soli fini del calcolo dei ratei di ferie, tredicesima e quattordicesima mensilità, con esclusione del trattamento di fine rapporto e di ogni altro istituto di legge e contrattuale."
-        },
-        "transformation": "The overtime a seasonal or fixed-term worker rests at the term (OvertimeEvent.banked) pays nothing in the month: under the individual contract's clause the rest replaces the treatment of art. 122 and of c. 4, hour and premium (overtime_bank_share 0); the bank is for fixed-term workers only (overtime_bank_fixed_term_only). The clause is opt-in by the individual contract ('Il contratto individuale potrà consentire'): an overtime hour not banked is paid by art. 122, the engine's default; a banked hour and a last day past FixedTerm.term_ends_on are the caller stating the clause. Unused art. 111 permits absorbed by the extension are recorded by the caller as taken (LeaveTakenEvent), so they are not paid twice. The CCNL excludes substitution contracts and terms over 12 months, and c. 9 limits the article to hotels, open-air complexes, ports and mountain huts: the caller states the clause only where it applies.",
-        "extraction": {
-          "method": "manual",
-          "extraction_timestamp": "2026-12-19T00:00:00Z",
-          "effective_from": "2014-01-18",
-          "verified_by": "claude-opus-5-5",
-          "verified_at": "2026-12-19T00:00:00Z",
-          "verification_status": "verified",
-          "review_id": "2026-12-19-ai-turismo-federalberghi-rest-extension-114-bis"
-        }
-      },
-      "overtime_bank_fixed_term_only": true,
       "supplement_bands": [
         {
           "code": "TUR_NOTTURNO",
@@ -5960,32 +5932,6 @@
             "review_id": "2026-12-19-ai-turismo-federalberghi-elastic-allowance"
           }
         }
-      },
-      "rest_extension_ratei_only": {
-        "status": "verified",
-        "location": {
-          "source_document": {
-            "document_id": "ccnl-turismo-2014-01-18",
-            "title": "Ipotesi di accordo 18 gennaio 2014 per il rinnovo del CCNL Turismo, versione guida (Federalberghi)",
-            "kind": "associazione",
-            "url": "https://intranet.federalberghi.it/pubblicazioni/CCNL%20Turismo/CCNL%20Turismo%2018%20gennaio%202014/ccnl%20turismo%2018%2001%2014%20versione%20guida.pdf",
-            "published_on": "2014-01-18",
-            "sha256": "c81ff0334a9dbed9ec45136ced81d7e1db51a3d0f082badf511969a1fd049356"
-          },
-          "page": "15-16",
-          "section": "Titolo V, Capo III, Art. 114 bis - Orario medio in regime di flessibilità, comma 5",
-          "quote": "(5) Al fine di perseguire l'obiettivo di prolungare la durata dei rapporti di lavoro fino ed oltre le 13 settimane, per i lavoratori stagionali nonché per i lavoratori assunti con contratto a tempo determinato (con esclusione dei contratti stipulati per ragioni sostitutive e dei contratti a termine di durata superiore a 12 mesi), le compensazioni di cui ai commi precedenti potranno avvenire lungo tutto l'arco del rapporto di lavoro. Il contratto individuale potrà consentire che la data esatta di scadenza sia determinata tenendo conto di eventuali riposi compensativi di cui al comma 4 del presente articolo e di eventuali permessi di cui all'articolo 111 non goduti. In tal caso, in luogo del trattamento di cui all'articolo 122 e al comma 4 del presente articolo, si terrà conto della maggiore durata del rapporto ai soli fini del calcolo dei ratei di ferie, tredicesima e quattordicesima mensilità, con esclusione del trattamento di fine rapporto e di ogni altro istituto di legge e contrattuale."
-        },
-        "transformation": "A fixed term ended past its agreed term is extended by the rest: the days of the extension are paid as ordinary pay (INPS and IRPEF bases unchanged, the CCNL sets only the TFR base, art. 2120 c. 2 c.c.) and accrue the ferie, the 13th and the 14th by 26ths, but neither the permits of art. 111 (suspended on the extension days) nor the TFR: the TFR base of the run leaves out the ordinary pay of the extension days and the share of the 13th, 14th and ferie settled on them.",
-        "extraction": {
-          "method": "manual",
-          "extraction_timestamp": "2026-12-19T00:00:00Z",
-          "effective_from": "2014-01-18",
-          "verified_by": "claude-opus-5-5",
-          "verified_at": "2026-12-19T00:00:00Z",
-          "verification_status": "verified",
-          "review_id": "2026-12-19-ai-turismo-federalberghi-rest-extension-114-bis"
-        }
       }
     },
     "absence_rules": {
@@ -6119,16 +6065,16 @@
                   "quote": "Qualora, invece, i sistemi di distribuzione dell'orario prevedano l'estensione dei periodi di cui ai precedenti commi 3 e 4, rispettivamente, a dodici e ventiquattro settimane, per i lavoratori cui si applichi tale sistema il monte ore annuo di permessi di cui all'articolo 111 è elevato a 116 ore."
                 },
                 "transformation": "The yearly pool is raised to 116 hours, whatever it was (104, or 108 of the stabilimenti balneari), for a worker whose Employment.roles hold 'flessibilita_estesa'. The programme needs a joint examination and a notice to the workers (c. 6): a worker whose roles are not stated is not on it.",
-                "note": "In force: art. 114 bis c. 12 of the renewal of 18 January 2014 (p. 16) repeals only c. 8 of art. 114, and the renewal of 2024 does not touch the article.",
+                "note": "In force: c. 12 of art. 114 bis (renewal of 18 January 2014, p. 17) repealed only c. 8 of art. 114, with arts. 115 and 123, and the renewal of 2024 does not touch the article. Art. 114 bis itself has expired since 1 July 2024 (maintainer decision, 2026-12-23). That its repeals outlive it is not part of that decision: the text does not say, and the general criterion (the reading more favourable to the worker) keeps them, since the rest of art. 123 takes the place of the overtime pay. The other reading, by which the three clauses of 2010 come back: under art. 123 a seasonal worker who did not refuse in writing at the hire rests the overtime at the term (ten hours of a level 4 in July 2026 pay 0 in place of 128.16, and three days more 195.66), while a fixed-term worker who is not seasonal is paid 128.16 either way; art. 115 needs a company agreement; art. 114 c. 8 would add an hour of permits for each two-week period applied, once a quarter, the one point where this reading is better for the worker.",
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-6",
-                  "extraction_timestamp": "2026-12-22T19:55:00Z",
+                  "extraction_timestamp": "2026-12-23T07:43:31Z",
                   "effective_from": "2010-02-20",
                   "verified_by": "claude-opus-5-6",
-                  "verified_at": "2026-12-22T19:55:00Z",
+                  "verified_at": "2026-12-23T07:43:31Z",
                   "verification_status": "verified",
-                  "review_id": "2026-12-22-ai-turismo-federalberghi-commission-fee-permits"
+                  "review_id": "2026-12-23-ai-turismo-federalberghi-average-hours-expired"
                 }
               }
             }
@@ -8312,6 +8258,42 @@
           "Arts. 47, 126 and 148: the renewal of 2014 takes the contingenza out of them, and the file said that it does not amend art. 47; no amount moves.",
           "Art. 179: the file quoted the text of 2010 and said that the renewal of 2024 does not amend it, while it replaces it, with the same integration.",
           "Art. 228 c. 4: the indemnity INPS reduces in hospital for a worker without dependants was not modelled; the employer does not make up the reduction."
+        ]
+      },
+      {
+        "id": "2026-12-23-ai-turismo-federalberghi-average-hours-expired",
+        "date": "2026-12-23",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Art. 114 bis of the renewal of 18 January 2014 (pp. 15-17), arts. 114, 122, 123 and 219 of the 2010 text and the entry into force of the renewal of 5 July 2024 (p. 57).",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.time_supplements.overtime_bands",
+          "work_rules.leave_rules.permits"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "http://www.uiltucs.it/pdf/turismo/CCNL_Turismo_Confcommercio_2010.pdf",
+            "sha256": "47f71f5f3f9eb7975837a888f08f8694ca5b1d9e403c85226446c080b7e0f9e4"
+          },
+          {
+            "url": "https://intranet.federalberghi.it/pubblicazioni/CCNL%20Turismo/CCNL%20Turismo%2018%20gennaio%202014/ccnl%20turismo%2018%2001%2014%20versione%20guida.pdf",
+            "sha256": "c81ff0334a9dbed9ec45136ced81d7e1db51a3d0f082badf511969a1fd049356"
+          },
+          {
+            "url": "https://www.federalberghi.it/ccnl/ccnl-turismo-20-febbraio-2010.aspx",
+            "sha256": "efa7c43d517ca4be8d13c5ec48cd48cb4106a88262231dbabdd92cc54adfb0a5"
+          },
+          {
+            "url": "https://intranet.federalberghi.it/pubblicazioni/CCNL%20Turismo/CCNL%20Turismo%205%20luglio%202024/ccnl%20turismo%20-%20ipotesi%20di%20accordo%205%20luglio%202024.pdf",
+            "sha256": "a84052fc9e3063cf5379ae1e6374eaa0cbfdcd6de5abaf57513b0395805dea0b"
+          }
+        ],
+        "findings": [
+          "Art. 114 bis has expired since 1 July 2024 (maintainer decision, 2026-12-23): c. 2 (p. 15) adopts it 'in via sperimentale nell'arco della vigenza del presente contratto' and the renewal of 5 July 2024 (p. 57: 'decorre dal 1° luglio 2024') does not take it up. The rest in place of the overtime pay and the extension counted for the ratei alone are removed: this entry takes the place of 2026-12-19-ai-turismo-federalberghi-seasonal-compensatory-rest and 2026-12-19-ai-turismo-federalberghi-rest-extension-114-bis.",
+          "Ten overtime hours of a level 4 in July 2026 are paid 128.16 (1,695.69 / 172 x 1.30 x 10) where they were paid 0 when stated as rested; the run now refuses them and says they are to be paid. A month from July 2024 with hours stated as rested is to be computed again.",
+          "Art. 219 c. 1 (page image, p. 181): the quote of the daytime overtime held misread letters and is written again."
         ]
       }
     ],

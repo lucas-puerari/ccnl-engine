@@ -24,7 +24,6 @@ from ccnl_engine.absence.insured.accrual.rules import unaccrued_days
 from ccnl_engine.apprenticeship.progress.rules import request_half
 from ccnl_engine.compensation.element.indemnity import indemnity_allowances
 from ccnl_engine.compensation.presence.rules import ferie_day_rate
-from ccnl_engine.compensation.rest_extension.ratei.rules import permit_service
 from ccnl_engine.compensation.service_percentage.policies import service_percentage
 from ccnl_engine.decision.models import (
     CalculationDecision,
@@ -108,14 +107,10 @@ def _accrual_facts(ctx: RunContext) -> AccrualFacts:
     month, period = request.period_id, request.employment_period
     week = request.full_time_weekly_hours
     known = all(e.suspends_accrual is not None for e in absences)
-    competence, ccnl = ctx.contract.tctx.competence, ctx.contract.ccnl
     return AccrualFacts(
         year=month.year,
         month=month.month,
         service=month_service(month.year, month.month, period, suspended, known=known),
-        permit_service=permit_service(
-            ccnl, request.contract_type, period, competence, suspended, known=known
-        ),
         headcount=request.employer.headcount.value,
         hired_on=None if period is None else period.started_on,
         seniority_months=seniority_months_at(

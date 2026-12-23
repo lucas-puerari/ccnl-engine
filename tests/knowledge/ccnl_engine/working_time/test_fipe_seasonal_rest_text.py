@@ -179,7 +179,7 @@ def test_the_rested_overtime_of_a_seasonal_worker_is_not_paid(
 @pytest.mark.census("pubblici-esercizi-fipe-angem")
 def test_a_permanent_worker_has_no_seasonal_rest() -> None:
     """Art. 127 is for the seasonal workers only."""
-    with pytest.raises(MissingRuleError, match="bank rule"):
+    with pytest.raises(MissingRuleError, match="the hours are to be paid"):
         _overtime_pay(Permanent(), banked=True)
 
 
@@ -200,7 +200,7 @@ def test_the_rest_is_for_a_seasonal_worker_of_a_seasonal_business(
     contract = FixedTerm(
         renewals=0, naspi_exclusion=exclusion, term_ends_on=date(2026, 9, 30)
     )
-    with pytest.raises(MissingRuleError, match="bank rule"):
+    with pytest.raises(MissingRuleError, match="the hours are to be paid"):
         _overtime_pay(contract, banked=True, business=business)
 
 

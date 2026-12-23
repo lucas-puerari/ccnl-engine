@@ -314,6 +314,10 @@ scope on the CCNLs once production:
 - `sickness_cumulation_window`: covers five of the six CCNLs that were production before 24 October 2026
   and closes with the comporto window of each CCNL sourced in its file.
 
+For every CCNL, a day hospital of a worker without dependants is paid at the whole
+INPS indemnity, not at the two fifths of a day of a stay (INPS circ. 132/2021
+point 2.3): a stay of a single day is read as its own discharge.
+
 The INPS share is computed on the INPS daily base the episode states
 (`SicknessEpisode.inps_base`, see
 [Work rules](../engine/work-rules.md#inps-daily-base)); a sick month is

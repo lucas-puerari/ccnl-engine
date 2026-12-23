@@ -102,9 +102,6 @@ class AccrualFacts:
         apprenticeship_over: Whether the worker is an apprentice whose
             training has ended (the run continues it as a permanent
             contract).
-        permit_service: Days served toward the permits when they differ
-            from :attr:`service` (a rest extension, Turismo art. 114 bis
-            c. 5), ``None`` otherwise.
     """
 
     year: int
@@ -124,7 +121,6 @@ class AccrualFacts:
     patron: PatronDay | None = None
     apprentice_half: bool | None = None
     apprenticeship_over: bool = False
-    permit_service: MonthService | None = None
 
     @property
     def last_day(self) -> date:
@@ -217,8 +213,7 @@ def _permit(
     """
     if permit.patron_day:
         return (*_patron(permit, facts), before)
-    service = facts.permit_service or facts.service
-    credited, exact, summed = month_credit(permit.month_credit, service, before)
+    credited, exact, summed = month_credit(permit.month_credit, facts.service, before)
     hours = permit.hours_for(
         facts.headcount,
         facts.full_time_week,
