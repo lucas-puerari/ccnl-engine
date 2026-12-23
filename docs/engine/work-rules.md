@@ -80,7 +80,9 @@ from the public holidays (Logistica travelling staff, art. 13 c. 6: 30% on
 Saturday and Sunday, 65% on the festività); a CCNL without a `rest_day` band
 pays it with its `HOLIDAY` band. `HOLIDAY_COMPENSATORY_REST` and
 `NIGHT_HOLIDAY_COMPENSATORY_REST` are the overtime of a holiday for which the
-worker takes a compensatory rest (metalmeccanico: 35% in place of 55%); a CCNL
+worker takes a compensatory rest (metalmeccanico: 35% in place of 55%). The rest
+must really be given: without it the overtime is `HOLIDAY` or `NIGHT_HOLIDAY`, at
+the full rate. A CCNL
 without such a band pays it as `HOLIDAY` or `NIGHT_HOLIDAY`. The band used is the
 first tier: the percentage band with code `OT_*` that has no hour threshold
 and no context condition. When the CCNL also has bands that start beyond an
