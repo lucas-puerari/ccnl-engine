@@ -43,7 +43,7 @@ Derived from the capability registry. The scenario features and the ones outside
 |---|---|---|
 | **Extraction method** | 🤖 AI-assisted | How the values were read from the sources |
 | **Extraction review** | 🔴 Unverified | Whether a person checked the extracted file against its sources |
-| **Rule provenance** | 52 verified / 2 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md#provenance-status)) |
+| **Rule provenance** | 52 verified / 4 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md#provenance-status)) |
 | **Ruleset confidence** | 🔴 Unverified | The confidence the ruleset declares as a whole |
 | **Readiness** | 🧪 Exploratory | Whether runs of this contract can be paid in `operational` mode ([tiers](../trust/what-is-verified.md#the-three-tiers)) |
 
@@ -52,7 +52,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Last renewal** | 2023-11-23 |
-| **Last review** | 2026-12-22 |
+| **Last review** | 2026-12-23 |
 | **Latest salary tranche** | 2026-03-01 |
 
 ## Review history
@@ -86,6 +86,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-12-10 | claude-opus-5-5 (ai) | Coverage notes and provenance texts that named a resolved or removed limitation, or called unmodelled what the file now models: wording only, no value changed. | corrected | The sickness note called the 48-month counting of art. 66 c. 2 unmodelled (limitation sickness_cumulation_window, resolved); it is sickness_rules.window_alternative, chosen by EmployerProfile.sickness_window_counting. |
 | 2026-12-11 | claude-opus-5-5 (ai) | Art. 86-87 and allegato 6, CCNL 23 November 2023, PDF pp. 121, 171-172. | confirmed | Allegato 6 point 3 gives the notice of a dismissal for justified reason by area and four service bands; points 1-2 depend on the supplementary pension treatment and are left out. |
 | 2026-12-22 | claude-opus-5-6 (ai) | Art. 66 cc. 1 and 2 of the coordinated text (PDF p. 101): the seniority of the two tables of months. | corrected | Corrected: 'da oltre 5 anni e fino a 10 anni' to 'oltre i 25 anni', in both tables: 61, 121, 181, 241 and 301 to 60, 120, 180, 240 and 300 months. The minimum of the last period already changed at 120.<br>The higher band was granted up to a month late: completed months are counted, so the seniority exceeds N years from 12 x N. |
+| 2026-12-23 | claude-opus-5-6 (ai) | Overtime of the quadri direttivi: Artt. 44 c. 2, 96 c. 2 e 114 and Art. 96 c. 5, PDF pages 70, 132, 151 and 132 (page images read). | corrected | The four levels of the quadri direttivi took the overtime of the aree professionali, hour and premium.<br>Past the normal hours of a working day nothing is due; the hours of a holiday, a rest day or a Saturday are stated only when they are not given back with time off, and are paid without a premium. |
 
 ## Salary table
 
