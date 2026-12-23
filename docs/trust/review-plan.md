@@ -9,7 +9,7 @@ Groups are ordered by the workers they cover, then by their weak (`assumed` or `
 | Group | CCNLs | Workers | Weak | Derived | Verified | Aggregator | Anchor |
 |---|---:|---:|---:|---:|---:|---:|---|
 | pubblica-amministrazione | 14 | 7 548 000 | 0 | 316 | 358 | 0 | `funzioni-centrali-aran` |
-| terziario | 45 | 5 131 055 | 0 | 785 | 2670 | 4 | `commercio-confcommercio`, `sanita-privata-aiop-aris` |
+| terziario | 45 | 5 131 055 | 0 | 787 | 2671 | 4 | `commercio-confcommercio`, `sanita-privata-aiop-aris` |
 | industria | 47 | 5 087 600 | 0 | 1331 | 4054 | 13 | `logistica-trasporto-confetra`, `metalmeccanico-federmeccanica` |
 | lavoro-domestico | 3 | 1 800 000 | 0 | 23 | 119 | 0 | `lavoro-domestico-non-convivente` |
 | artigianato | 8 | 1 244 505 | 0 | 164 | 460 | 2 | `metalmeccanico-artigianato` |
@@ -44,7 +44,7 @@ Groups are ordered by the workers they cover, then by their weak (`assumed` or `
 |---|---:|---|---:|---:|---:|---|---|---|
 | [`commercio-confcommercio`](../contracts/commercio-confcommercio.md) (anchor) | 800 000 | reviewed | 0 | 10 | 105 | party or official | maintainer | 2027-03-31 |
 | [`multiservizi-anip`](../contracts/multiservizi-anip.md) | 580 000 | exploratory | 0 | 16 | 142 | party or official | none | none |
-| [`dmo-federdistribuzione`](../contracts/dmo-federdistribuzione.md) | 460 000 | reviewed | 0 | 3 | 109 | party or official | maintainer | 2027-04-01 |
+| [`dmo-federdistribuzione`](../contracts/dmo-federdistribuzione.md) | 460 000 | reviewed | 0 | 5 | 110 | party or official | maintainer | 2027-04-01 |
 | [`cooperative-sociali`](../contracts/cooperative-sociali.md) | 380 000 | reviewed | 0 | 60 | 73 | party or official | maintainer | 2027-01-31 |
 | [`pubblici-esercizi-fipe-angem`](../contracts/pubblici-esercizi-fipe-angem.md) | 350 000 | reviewed | 0 | 0 | 80 | party or official | maintainer | 2027-06-01 |
 | [`pubblici-esercizi-fipe-angem-ristorazione-collettiva`](../contracts/pubblici-esercizi-fipe-angem-ristorazione-collettiva.md) | 350 000 | reviewed | 0 | 5 | 69 | party or official | maintainer | 2027-06-01 |
@@ -82,7 +82,7 @@ Groups are ordered by the workers they cover, then by their weak (`assumed` or `
 | [`recapito-corrispondenza-fise`](../contracts/recapito-corrispondenza-fise.md) | 1 000 | exploratory | 0 | 16 | 40 | party or official | none | none |
 | [`servizi-postali-appalto-fise`](../contracts/servizi-postali-appalto-fise.md) | 1 000 | exploratory | 0 | 28 | 30 | party or official | none | none |
 | [`agenti-immobiliari-fiaip`](../contracts/agenti-immobiliari-fiaip.md) | none | exploratory | 0 | 2 | 45 | party or official | none | none |
-| [`autoscuole-unasca`](../contracts/autoscuole-unasca.md) | none | reviewed | 0 | 9 | 69 | party or official | maintainer | 2027-01-31 |
+| [`autoscuole-unasca`](../contracts/autoscuole-unasca.md) | none | production | 0 | 9 | 69 | party or official | maintainer | 2027-01-31 |
 | [`aziende-termali-federterme`](../contracts/aziende-termali-federterme.md) | none | exploratory | 0 | 66 | 40 | party or official | none | none |
 | [`multiservizi-cooperative-confapi`](../contracts/multiservizi-cooperative-confapi.md) | none | exploratory | 0 | 24 | 172 | party or official | none | none |
 | [`turismo-confesercenti`](../contracts/turismo-confesercenti.md) | none | exploratory | 0 | 4 | 62 | aggregator | none | none |

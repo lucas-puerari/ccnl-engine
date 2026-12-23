@@ -201,11 +201,14 @@
         "section": "Art. 8 c. 4"
       },
       "discriminant": "job_sharing",
-      "rule": "ccnl/lavoro-domestico-convivente:base_salary",
+      "rule": "src/ccnl_engine/knowledge/agreement/lavoro-domestico-convivente.json#levels[*].base_salary",
       "calculation": "base_salary",
-      "state": "not_applicable",
-      "scenarios": [],
-      "remediation": "Art. 8 c. 4 (PDF p. 16): the pay of each of the two workers follows the work each did. It is the pay of the hours each run states, with no rate or amount of its own"
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_domestic_shared_job_text.py::test_a_shared_live_in_job_is_paid_by_the_share_of_its_hours[24-436.96-47.17-636.76]",
+        "tests/knowledge/ccnl_engine/compensation/test_domestic_shared_job_text.py::test_a_shared_live_in_job_is_paid_by_the_share_of_its_hours[30-546.20-55.26-746.00]"
+      ],
+      "remediation": "Recheck the linked tests against art. 8 c. 4 when the text changes"
     },
     {
       "id": "base_salary_level_minima_2026",
@@ -766,11 +769,17 @@
       "calculation": "sickness",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/sickness/test_domestic.py::test_an_oncological_illness_keeps_the_job_half_as_long_again[3-10-15-lavoro-domestico-convivente]",
         "tests/knowledge/ccnl_engine/sickness/test_domestic.py::test_an_oncological_illness_keeps_the_job_half_as_long_again[12-45-68-lavoro-domestico-convivente]",
-        "tests/knowledge/ccnl_engine/sickness/test_domestic.py::test_an_oncological_illness_keeps_the_job_half_as_long_again[36-180-270-lavoro-domestico-convivente]"
+        "tests/knowledge/ccnl_engine/sickness/test_domestic.py::test_an_oncological_illness_keeps_the_job_half_as_long_again[3-10-15-lavoro-domestico-convivente]",
+        "tests/knowledge/ccnl_engine/sickness/test_domestic.py::test_an_oncological_illness_keeps_the_job_half_as_long_again[36-180-270-lavoro-domestico-convivente]",
+        "tests/knowledge/ccnl_engine/sickness/test_domestic_thirteenth_text.py::test_the_tredicesima_of_a_sickness_stops_with_the_post[lavoro-domestico-convivente-23-2026-01-02-2]",
+        "tests/knowledge/ccnl_engine/sickness/test_domestic_thirteenth_text.py::test_the_tredicesima_of_a_sickness_stops_with_the_post[lavoro-domestico-convivente-24-2026-01-01-3]",
+        "tests/knowledge/ccnl_engine/sickness/test_domestic_thirteenth_text.py::test_the_tredicesima_of_a_sickness_stops_with_the_post[lavoro-domestico-convivente-5-2026-03-05-2]",
+        "tests/knowledge/ccnl_engine/sickness/test_domestic_thirteenth_text.py::test_the_tredicesima_of_a_sickness_stops_with_the_post[lavoro-domestico-convivente-5-2026-03-06-3]",
+        "tests/knowledge/ccnl_engine/sickness/test_domestic_thirteenth_text.py::test_the_tredicesima_of_a_sickness_stops_with_the_post[lavoro-domestico-convivente-6-2026-01-01-1]",
+        "tests/knowledge/ccnl_engine/sickness/test_domestic_thirteenth_text.py::test_the_tredicesima_of_a_sickness_stops_with_the_post[lavoro-domestico-convivente-6-2026-03-01-3]"
       ],
-      "remediation": "Recheck the linked tests against art. 27 c. 4 when the text changes"
+      "remediation": "Recheck the linked tests against arts. 27 c. 4 and 39 c. 3 when the text changes"
     },
     {
       "id": "sickness_oncology_comporto",
@@ -995,9 +1004,10 @@
       "calculation": "termination_notice",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/termination/test_domestic_protected_notice_text.py::test_a_protected_resignation_owes_no_notice[lavoro-domestico-convivente]"
+        "tests/knowledge/ccnl_engine/termination/test_domestic_protected_notice_text.py::test_a_protected_resignation_has_the_indemnity_of_a_dismissal[lavoro-domestico-convivente-BS-678.81]",
+        "tests/knowledge/ccnl_engine/termination/test_domestic_protected_notice_text.py::test_a_protected_resignation_has_the_indemnity_of_a_dismissal[lavoro-domestico-convivente-CS-754.89]"
       ],
-      "remediation": "Recheck the linked tests against art. 25 c. 5 and D.Lgs. 151/2001 art. 62 when the text changes"
+      "remediation": "Recheck the linked tests against art. 25 cc. 1 and 5 and D.Lgs. 151/2001 arts. 55 and 62 when the texts change"
     },
     {
       "id": "termination_notice_transfer_refusal",
@@ -1084,7 +1094,7 @@
       "calculation": "thirteenth_month",
       "state": "unverified",
       "scenarios": [],
-      "remediation": "Art. 39 c. 3: in a maternity leave or an injury the household pays the tredicesima only for the part INPS or INAIL does not pay. The run accrues the ratei whole, an upper bound, since it does not know that part: find an official source of its amount, then take it off. The rest of the clause is tested"
+      "remediation": "Art. 39 c. 3: in a maternity leave or an injury the household pays the tredicesima only for the part INPS or INAIL does not pay. The run accrues the ratei whole, an upper bound, since it does not know that part: find an official source of its amount, then take it off. The end of the ratei with the job protection, in a sickness and in an injury, is tested in the comporto rows"
     },
     {
       "id": "travel_reimbursement_convivente_trasferta",

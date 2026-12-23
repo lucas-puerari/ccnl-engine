@@ -52,6 +52,8 @@ _PILOTS = (
     "logistica-trasporto-confetra",
     "autoscuole-unasca",
 )
+#: A second run of a scenario: PagheOpen on its own pay table and INPS row.
+_EXTRA = {"autoscuole-unasca_ordinary_month_own_table"}
 _PACKETS: dict[str, dict[str, Any]] = {
     path.stem: json.loads(path.read_text(encoding="utf-8"))
     for path in sorted(FOLDER.glob("*.json"))
@@ -59,13 +61,22 @@ _PACKETS: dict[str, dict[str, Any]] = {
 
 
 def test_every_production_ccnl_has_a_packet_for_every_scenario() -> None:
-    """6 production CCNLs by 7 scenarios, one file each, named after both."""
-    assert set(_PACKETS) == {f"{c}_{s}" for c in _PILOTS for s in SCENARIOS}
+    """One file for each CCNL and scenario, named after both, and `_EXTRA`."""
+    minimum = {f"{c}_{s}" for c in _PILOTS for s in SCENARIOS}
+    assert set(_PACKETS) == minimum | _EXTRA
     assert all(p["inputs"]["scenario"] in k for k, p in _PACKETS.items())
 
 
 _PROVIDED = {
     "autoscuole-unasca_ordinary_month": ("net", "tax", "tfr"),
+    "autoscuole-unasca_ordinary_month_own_table": (
+        "base_salary",
+        "employee_contributions",
+        "employer_contributions",
+        "employer_cost",
+        "gross",
+        "tfr",
+    ),
     "commercio-confcommercio_ordinary_month": ("gross", "net", "tax", "tfr"),
     "cooperative-sociali_ordinary_month": ("gross", "net", "tax", "tfr"),
     "logistica-trasporto-confetra_ordinary_month": (
