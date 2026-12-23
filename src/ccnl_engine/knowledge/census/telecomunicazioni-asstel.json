@@ -1155,11 +1155,28 @@
         "section": "Art. 26 nota a verbale"
       },
       "discriminant": "exempt_c3_c4_d1",
-      "rule": "ccnl/telecomunicazioni-asstel:overtime",
+      "rule": "src/ccnl_engine/knowledge/agreement/telecomunicazioni-asstel.json#work_rules.time_supplements.overtime_bands",
       "calculation": "overtime",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Exclude C3/C4/D1 managerial excess hours, respecting grandfathered improvements. Collect a variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_telecomunicazioni_exempt_levels_text.py::test_no_pay_past_the_normal_hours[C3-weekday]",
+        "tests/knowledge/ccnl_engine/working_time/test_telecomunicazioni_exempt_levels_text.py::test_no_pay_past_the_normal_hours[C3-sunday]",
+        "tests/knowledge/ccnl_engine/working_time/test_telecomunicazioni_exempt_levels_text.py::test_no_pay_past_the_normal_hours[C3-holiday]",
+        "tests/knowledge/ccnl_engine/working_time/test_telecomunicazioni_exempt_levels_text.py::test_no_pay_past_the_normal_hours[C3-night]",
+        "tests/knowledge/ccnl_engine/working_time/test_telecomunicazioni_exempt_levels_text.py::test_no_pay_past_the_normal_hours[C3-night_holiday]",
+        "tests/knowledge/ccnl_engine/working_time/test_telecomunicazioni_exempt_levels_text.py::test_no_pay_past_the_normal_hours[C4-weekday]",
+        "tests/knowledge/ccnl_engine/working_time/test_telecomunicazioni_exempt_levels_text.py::test_no_pay_past_the_normal_hours[C4-sunday]",
+        "tests/knowledge/ccnl_engine/working_time/test_telecomunicazioni_exempt_levels_text.py::test_no_pay_past_the_normal_hours[C4-holiday]",
+        "tests/knowledge/ccnl_engine/working_time/test_telecomunicazioni_exempt_levels_text.py::test_no_pay_past_the_normal_hours[C4-night]",
+        "tests/knowledge/ccnl_engine/working_time/test_telecomunicazioni_exempt_levels_text.py::test_no_pay_past_the_normal_hours[C4-night_holiday]",
+        "tests/knowledge/ccnl_engine/working_time/test_telecomunicazioni_exempt_levels_text.py::test_no_pay_past_the_normal_hours[D1-weekday]",
+        "tests/knowledge/ccnl_engine/working_time/test_telecomunicazioni_exempt_levels_text.py::test_no_pay_past_the_normal_hours[D1-sunday]",
+        "tests/knowledge/ccnl_engine/working_time/test_telecomunicazioni_exempt_levels_text.py::test_no_pay_past_the_normal_hours[D1-holiday]",
+        "tests/knowledge/ccnl_engine/working_time/test_telecomunicazioni_exempt_levels_text.py::test_no_pay_past_the_normal_hours[D1-night]",
+        "tests/knowledge/ccnl_engine/working_time/test_telecomunicazioni_exempt_levels_text.py::test_no_pay_past_the_normal_hours[D1-night_holiday]",
+        "tests/knowledge/ccnl_engine/working_time/test_telecomunicazioni_exempt_levels_text.py::test_level_c2_keeps_its_overtime"
+      ],
+      "remediation": "The note names the levels. A better treatment in place is the multiplier of the event."
     },
     {
       "id": "overtime_flex_over_45",

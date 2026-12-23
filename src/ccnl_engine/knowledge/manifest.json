@@ -2057,7 +2057,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/telecomunicazioni-asstel",
       "ruleset_version": "2026.2",
-      "source_hash": "0102e495b4c0fde99b60022409e7bb81046fe2bc851e682feedd15a740f0bfc1",
+      "source_hash": "c0de10a9b5146316aa41f79f806231e0fef4ba6544be0765a02c7b38c86c41c8",
       "source_type": "contracting_party",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/telecomunicazioni-asstel.json.gz"
@@ -4801,7 +4801,7 @@
       "valid_to": null,
       "ruleset_id": null,
       "ruleset_version": null,
-      "source_hash": "bd422583b12d470fe8f0c06c35bcd76e5a278ed6daadfb48cbcb9c9d532ce31e",
+      "source_hash": "c15edd2a0cc920d1c1d758b931192d954f739c2be18526427cdc5588744544d5",
       "source_type": null,
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "census/telecomunicazioni-asstel.json.gz",

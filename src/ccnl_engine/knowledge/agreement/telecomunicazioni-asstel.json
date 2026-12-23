@@ -400,6 +400,28 @@
         "findings": [
           "Art. 28 of the coordinated text lists San Francesco (4 ottobre) under letter B) and the Santo Patrono under C); point 4 pays 'una delle suddette festività' on a Sunday a 26th."
         ]
+      },
+      {
+        "id": "2026-12-23-ai-quadri-overtime",
+        "date": "2026-12-23",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Overtime of the levels 6 and 7, now C3, C4 and D1: art. 26, nota a verbale, PDF p. 74 (page image), and art. 30, p. 81 to 83.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.time_supplements.overtime_bands"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.fistelcisl.it/wp-content/uploads/2026/10/CCNL-TLC-TESTO-coordinato-stesura-finale-291026-3.pdf",
+            "sha256": "526cb1337fc738cb3997c8812223f50c0ab7343170876e48c233c448135b431f"
+          }
+        ],
+        "findings": [
+          "Levels C3, C4 and D1 were paid every overtime hour with its premium: the note to art. 26 gives them no pay past the normal hours.",
+          "Not corrected here: the overtime rates of art. 30 c. 11 (p. 82) differ from the bands of the other levels: holiday 55% and not 50%, night on a holiday 75% (65% in shifts) and not 70%, daytime 30% after the first two hours, night 40% and 45% in shifts."
+        ]
       }
     ]
   },
@@ -2211,7 +2233,7 @@
     "effective_until": null,
     "source": "https://www.asstel.it/lavoro-e-relazioni-industriali/ccnl-tlc/",
     "verification_status": "unverified",
-    "source_hash": "0102e495b4c0fde99b60022409e7bb81046fe2bc851e682feedd15a740f0bfc1",
+    "source_hash": "c0de10a9b5146316aa41f79f806231e0fef4ba6544be0765a02c7b38c86c41c8",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -2253,7 +2275,15 @@
               "verification_status": "unverified",
               "effective_from": "2020-01-01"
             }
-          }
+          },
+          "levels": [
+            "A1",
+            "A2",
+            "B1",
+            "B2",
+            "C1",
+            "C2"
+          ]
         },
         {
           "code": "OT_NOTTURNO",
@@ -2289,7 +2319,15 @@
               "verification_status": "unverified",
               "effective_from": "2020-01-01"
             }
-          }
+          },
+          "levels": [
+            "A1",
+            "A2",
+            "B1",
+            "B2",
+            "C1",
+            "C2"
+          ]
         },
         {
           "code": "OT_FESTIVO",
@@ -2325,7 +2363,15 @@
               "verification_status": "unverified",
               "effective_from": "2020-01-01"
             }
-          }
+          },
+          "levels": [
+            "A1",
+            "A2",
+            "B1",
+            "B2",
+            "C1",
+            "C2"
+          ]
         },
         {
           "code": "OT_NOTTURNO_FESTIVO",
@@ -2361,7 +2407,67 @@
               "verification_status": "unverified",
               "effective_from": "2020-01-01"
             }
-          }
+          },
+          "levels": [
+            "A1",
+            "A2",
+            "B1",
+            "B2",
+            "C1",
+            "C2"
+          ]
+        },
+        {
+          "code": "OT_FUNZIONI_DIRETTIVE",
+          "description": "Levels C3, C4 and D1: no pay for overtime (art. 26, nota a verbale)",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2020-01-01",
+                "valid_until": null,
+                "value": "0"
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "weekday",
+            "night",
+            "holiday",
+            "night_holiday"
+          ],
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-tlc-2025-11-11",
+                "title": "CCNL Telecomunicazioni 11 novembre 2025, testo coordinato (Fistel-CISL)",
+                "kind": "associazione",
+                "url": "https://www.fistelcisl.it/wp-content/uploads/2026/10/CCNL-TLC-TESTO-coordinato-stesura-finale-291026-3.pdf",
+                "sha256": "526cb1337fc738cb3997c8812223f50c0ab7343170876e48c233c448135b431f"
+              },
+              "page": "74",
+              "section": "Art. 26 - Orario di lavoro, nota a verbale",
+              "quote": "ai lavoratori inquadrati nei livelli 6° e 7°, dal 1° luglio 2026 appartenenti all’Area Professionale C, fasce retributive 3 e 4 in quanto personale con funzioni direttive e al personale Quadro inquadrato all’Area Professionale D, fascia retributiva 1, non spetta il compenso per le prestazioni eccedenti l'orario normale contrattuale. Restano salvi i trattamenti di miglior favore in essere."
+            },
+            "transformation": "The note names the levels themselves, so no duty has to be stated: C3 (6° until 30 June 2026), C4 and D1 (7°) take no pay for any overtime (rate 0, hour not paid). The premiums of art. 30 c. 12 for ordinary night and holiday work stay. A better treatment in place is stated as the multiplier of the event.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-23T12:28:35Z",
+              "effective_from": "2020-11-12",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T12:28:35Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-23-ai-quadri-overtime"
+            }
+          },
+          "levels": [
+            "C3",
+            "C4",
+            "D1"
+          ],
+          "hour_paid": false
         }
       ],
       "hourly_base_provenance": {
