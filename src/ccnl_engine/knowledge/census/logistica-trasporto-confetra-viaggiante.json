@@ -386,9 +386,9 @@
       "discriminant": "rider_minimum_hours (contract worker facts)",
       "rule": "",
       "calculation": "",
-      "state": "not_applicable",
+      "state": "absent",
       "scenarios": [],
-      "remediation": "Art. 11 sexies c. 4 (p. 37): 'non potrà essere inferiore alle 2 ore complessive'. A limit on the hours the employer assigns in a day, with no amount: the hours assigned are the caller's Employment.weekly_hours"
+      "remediation": "Art. 11 sexies c. 4 (p. 37): 'L’orario giornaliero, e la conseguente retribuzione, quale risultante di una o più riprese, non potrà essere inferiore alle 2 ore complessive'. Open: the pay of two hours to a rider assigned less in a day, because no input states the hours assigned in a day"
     },
     {
       "id": "base_salary_sanarti_nonregistration",
@@ -1238,11 +1238,14 @@
         "section": "Cooperative Art. 50"
       },
       "discriminant": "cooperative_drivers (contract worker facts)",
-      "rule": "",
-      "calculation": "",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement rule, eligibility and amount for pension_fund_cooperative_drivers in the viaggiante bundle and calculation pipeline; collect an exact variant-specific pytest node."
+      "rule": "src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra-viaggiante.json#parameters.employer_funds",
+      "calculation": "src/ccnl_engine: pension_fund",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/pension_fund/test_logistica_cooperative_drivers_text.py::test_the_firm_pays_more_for_a_driver[one-and-a-half]",
+        "tests/knowledge/ccnl_engine/pension_fund/test_logistica_cooperative_drivers_text.py::test_the_firm_pays_more_for_a_driver[joined-before-35]"
+      ],
+      "remediation": "Recheck art. 50 of the cooperative section at the next renewal"
     },
     {
       "id": "pension_fund_priamo",
