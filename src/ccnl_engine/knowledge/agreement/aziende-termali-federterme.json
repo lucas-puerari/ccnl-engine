@@ -111,7 +111,7 @@
       },
       {
         "kind": "source",
-        "text": "APPRENTICE SENIORITY: the CCNL text read for this ruleset does not state whether apprentices accrue the level seniority increments or an amount of their own, and no apprentice amount is modelled. The engine pays no increment during the apprenticeship (provisional); the run is affected when the apprentice has matured increments the level pays. The apprentices accrue the seniority increments of their level like the qualified workers: the apprentice is an employee without a term (D.Lgs. 81/2015 art. 41 c. 1) and the texts read rule no amount of their own (maintainer decision of 2026-12-05, parameters.seniority_increments.apprentice_level_amount)."
+        "text": "APPRENTICE SENIORITY: the CCNL text read for this ruleset does not state whether apprentices accrue the level seniority increments or an amount of their own. They accrue those of their level like the qualified workers: the apprentice is an employee without a term (D.Lgs. 81/2015 art. 41 c. 1) and the texts read rule no amount of their own (maintainer decision of 2026-12-05, parameters.seniority_increments.apprentice_level_amount)."
       },
       {
         "kind": "info",
@@ -119,11 +119,19 @@
       },
       {
         "kind": "info",
-        "text": "CATEGORIES (art. 15, nota a verbale, PDF pp. 31-32): the first paragraph of the declaratoria of levels 3, 4 and 5 is of impiegati, the third of level 3 and the second of levels 4 and 5 of operai, so Employment.category states the worker's, as the letter of hire does (point II). 4S and 6 are operai only. The second paragraph of levels 2 and 3 is of intermedi: Employment.roles 'intermedio' gives them the premiums of the operai (art. 24, column 'Operai e Int.'), whatever their category, and work of those kinds at levels 2 and 3 is refused while Employment.roles is not stated (an empty set for none). The CCNL does not say which INPS rules apply to an intermedio: level 2 is kept as impiegato, so the engine uses the INPS rate and sickness rules of the impiegati for him; at level 3 the caller states the category."
+        "text": "CATEGORIES (art. 15, nota a verbale, PDF pp. 31-32): the first paragraph of the declaratoria of levels 3, 4 and 5 is of impiegati, the third of level 3 and the second of levels 4 and 5 of operai, so Employment.category states the worker's, as the letter of hire does (point II). 4S and 6 are operai only. 1SA and 1SB are of the quadri only (point I a), who have the rules of the impiegati (art. 15, Quadri, II). The second paragraph of levels 2 and 3 is of intermedi: Employment.roles 'intermedio' gives them the premiums of the operai (art. 24, column 'Operai e Int.'), whatever their category, and work of those kinds at levels 2 and 3 is refused while Employment.roles is not stated (an empty set for none). The CCNL does not say which INPS rules apply to an intermedio: level 2 is kept as impiegato, so the engine uses the INPS rate and sickness rules of the impiegati for him; at level 3 the caller states the category."
       },
       {
         "kind": "source",
-        "text": "SENIORITY OF THE STAFF OF 1979 (art. 36, norme transitorie A to C, PDF p. 46): the workers in service on 31 December 1979 \"manterranno in cifra gli importi degli scatti già maturati\" and go on to a total of 13 increments (impiegati), 10 (intermedi) or 6 (operai, within the maximum amount of the level). The frozen amounts are on the payslip only. Thirteen biennia from 1980 end in 2006, so every such worker has all of his increments: SeniorityFact.earned states them and is paid whole; without it the run is incomplete (frozen_increments_unknown), as the five increments of the table are not his."
+        "text": "SENIORITY OF THE STAFF OF 1979 (art. 36, norme transitorie A to C, PDF p. 46): the workers in service on 31 December 1979 \"manterranno in cifra gli importi degli scatti già maturati\" and go on to a total of 13 increments (impiegati), 10 (intermedi) or 6 (operai, within the maximum amount of the level). The frozen amounts are on the payslip only. Thirteen biennia from 1980 end in 2006, so every such worker has all of his increments: SeniorityFact.earned states them and is paid whole; without it the run is incomplete (frozen_increments_unknown), as the five increments of the table are not his. A quadro of today was an impiegato, an intermedio or an operaio on that day (the qualification comes from L. 190/1985), so the clause holds for him."
+      },
+      {
+        "kind": "source",
+        "text": "NIGHT OVERTIME AFTER 06:00 (art. 24 VIII, PDF p. 40): \"Nel caso in cui l’operaio che effettua il lavoro notturno (dalle 22 alle 6) prosegua la prestazione in orario straordinario, le ore di lavoro successivo alle 6 antimeridiane saranno retribuite come straordinario notturno.\" The clause names the operaio: the caller states those hours as night overtime (OvertimeKind.NIGHT) for him, as weekday overtime for an impiegato or a quadro."
+      },
+      {
+        "kind": "source",
+        "text": "DISCIPLINARY SUSPENSION (art. 62 II c, PDF p. 61): up to three days without pay. The caller states them as an unpaid absence (AbsenceEvent), which does not say its reason: the engine does not check the three days."
       }
     ]
   },
@@ -453,7 +461,8 @@
         "in_service_on": "1979-12-31",
         "categories": [
           "operaio",
-          "impiegato"
+          "impiegato",
+          "quadro"
         ]
       }
     },
@@ -2564,7 +2573,7 @@
           "months_per_year": 13
         }
       ],
-      "category": "impiegato",
+      "category": "quadro",
       "provenance": {
         "status": "derived",
         "location": {
@@ -2822,7 +2831,7 @@
           "months_per_year": 13
         }
       ],
-      "category": "impiegato",
+      "category": "quadro",
       "provenance": {
         "status": "derived",
         "location": {
@@ -2932,7 +2941,7 @@
     "effective_from": "2024-10-01",
     "source": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/AziendeTermali_CCNL_2024_2027_08102024.pdf",
     "verification_status": "unverified",
-    "source_hash": "013694791e05009e04db8475404bf80569f4f50e791986253ee9fdfc84c66379",
+    "source_hash": "732f5115b86826ee3b224258bb66f44ee067f57b1571967e16936f6aa4e71ba8",
     "published_at": "2026-09-12",
     "source_type": "commercial_secondary"
   },
@@ -2967,6 +2976,7 @@
           "0",
           "0.50"
         ],
+        "short_term_months": 4,
         "exemptions": true
       },
       "provenance": {
@@ -2981,9 +2991,9 @@
           },
           "page": "53-54",
           "section": "Art. 44, points 3 II-V and 4 I-II",
-          "quote": "Cesseranno per l’Azienda gli obblighi della conservazione del posto qualora il dipendente raggiunga, in complesso, nell’arco di un biennio, anche in caso di diverse malattie, il limite massimo di 10 mesi. [...] l’azienda integrerà l’indennità corrisposta dall'INPS fino al 100% della retribuzione netta dal quarto giorno di malattia fino a sei mesi. [...] a) al 100% limitatamente ai primi due eventi di malattia; b) al 66% per il terzo evento di malattia; c) al 50% per il quarto evento di malattia [...] d) dal quinto evento di malattia in poi: 1. per il primo e secondo giorno, l’azienda non corrisponderà alcuna retribuzione e/o integrazione; 2. peril terzo giorno l'azienda corrisponderà il 50% della retribuzione netta. [...] IV. L'integrazione di cui al precedente comma I è sempre corrisposta nella misura del 100% anche per i primi tre giorni di malattia a tutte la lavoratrici e tutti i lavoratori che svolgono le c.d. ‘terapie salvavita’, nel caso di ricovero ospedaliero e per gli eventi morbosi delle lavoratrici verificatisi durante il periodo di gravidanza."
+          "quote": "Cesseranno per l’Azienda gli obblighi della conservazione del posto qualora il dipendente raggiunga, in complesso, nell’arco di un biennio, anche in caso di diverse malattie, il limite massimo di 10 mesi. [...] l’azienda integrerà l’indennità corrisposta dall'INPS fino al 100% della retribuzione netta dal quarto giorno di malattia fino a sei mesi. [...] a) al 100% limitatamente ai primi due eventi di malattia; b) al 66% per il terzo evento di malattia; c) al 50% per il quarto evento di malattia [...] d) dal quinto evento di malattia in poi: 1. per il primo e secondo giorno, l’azienda non corrisponderà alcuna retribuzione e/o integrazione; 2. peril terzo giorno l'azienda corrisponderà il 50% della retribuzione netta. [...] IV. L'integrazione di cui al precedente comma I è sempre corrisposta nella misura del 100% anche per i primi tre giorni di malattia a tutte la lavoratrici e tutti i lavoratori che svolgono le c.d. ‘terapie salvavita’, nel caso di ricovero ospedaliero e per gli eventi morbosi delle lavoratrici verificatisi durante il periodo di gravidanza. [...] III. Alle lavoratrici/ai lavoratori assunti con contratto di lavoro a tempo determinato con durata pari o inferiore a quattro mesi, l’integrazione di cui al precedente comma II è corrisposta nelle misura del 100% limitatamente ai primi due eventi di malattia, mentre dal terzo evento di malattia in poi si applica unicamente quanto previsto dalla lettera d) dello stesso comma."
         },
-        "transformation": "Sum illness days in a rolling 24-month window. Convert the contractual 10-month comporto to 300 days and the six-month employer integration limit to 180 days using the engine's 30-day month convention. The episode limit is also set to 300 days. Apply net-basis INPS top-up to 100% from day four, and zero employer top-up from month seven. Count calendar-year events for carenza at 100%, 100%, 66%, 50%, then 0% on waiting days one and two and 50% on waiting day three. The requested diagnosis-qualified 120-day extension is unpaid and is not represented as a payable period. Point IV (life-saving therapy, hospital stay, pregnancy) is SicknessEpisode.short_absence_exempt: such an episode is paid in full and, on the worker-favourable reading, does not raise the event count. Point III (fixed term of four months or less: letter d from the third event) is not modelled: those contracts get the ordinary event rates.",
+        "transformation": "Sum illness days in a rolling 24-month window. Convert the contractual 10-month comporto to 300 days and the six-month employer integration limit to 180 days using the engine's 30-day month convention. The episode limit is also set to 300 days. Apply net-basis INPS top-up to 100% from day four, and zero employer top-up from month seven. Count calendar-year events for carenza at 100%, 100%, 66%, 50%, then 0% on waiting days one and two and 50% on waiting day three. The requested diagnosis-qualified 120-day extension is unpaid and is not represented as a payable period. Point IV (life-saving therapy, hospital stay, pregnancy) is SicknessEpisode.short_absence_exempt: such an episode is paid in full and, on the worker-favourable reading, does not raise the event count. Point III (fixed term of four months or less: letter d from the third event) is not modelled: those contracts get the ordinary event rates. Art. 44 point 4 c. III: a contract of up to four months has nothing for the first two days and 50% for the third from its third event (carenza_by_event.short_term_months).",
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-5",
@@ -3026,6 +3036,7 @@
             "0",
             "0.50"
           ],
+          "short_term_months": 4,
           "exemptions": true
         },
         "provenance": {
@@ -3040,9 +3051,9 @@
             },
             "page": "53-54",
             "section": "Art. 44, points 3 II-V and 4 I-II",
-            "quote": "Cesseranno per l’Azienda gli obblighi della conservazione del posto qualora il dipendente raggiunga, in complesso, nell’arco di un biennio, anche in caso di diverse malattie, il limite massimo di 10 mesi. [...] l’azienda integrerà l’indennità corrisposta dall'INPS fino al 100% della retribuzione netta dal quarto giorno di malattia fino a sei mesi. [...] a) al 100% limitatamente ai primi due eventi di malattia; b) al 66% per il terzo evento di malattia; c) al 50% per il quarto evento di malattia [...] d) dal quinto evento di malattia in poi: 1. per il primo e secondo giorno, l’azienda non corrisponderà alcuna retribuzione e/o integrazione; 2. peril terzo giorno l'azienda corrisponderà il 50% della retribuzione netta. [...] IV. L'integrazione di cui al precedente comma I è sempre corrisposta nella misura del 100% anche per i primi tre giorni di malattia a tutte la lavoratrici e tutti i lavoratori che svolgono le c.d. ‘terapie salvavita’, nel caso di ricovero ospedaliero e per gli eventi morbosi delle lavoratrici verificatisi durante il periodo di gravidanza."
+            "quote": "Cesseranno per l’Azienda gli obblighi della conservazione del posto qualora il dipendente raggiunga, in complesso, nell’arco di un biennio, anche in caso di diverse malattie, il limite massimo di 10 mesi. [...] l’azienda integrerà l’indennità corrisposta dall'INPS fino al 100% della retribuzione netta dal quarto giorno di malattia fino a sei mesi. [...] a) al 100% limitatamente ai primi due eventi di malattia; b) al 66% per il terzo evento di malattia; c) al 50% per il quarto evento di malattia [...] d) dal quinto evento di malattia in poi: 1. per il primo e secondo giorno, l’azienda non corrisponderà alcuna retribuzione e/o integrazione; 2. peril terzo giorno l'azienda corrisponderà il 50% della retribuzione netta. [...] IV. L'integrazione di cui al precedente comma I è sempre corrisposta nella misura del 100% anche per i primi tre giorni di malattia a tutte la lavoratrici e tutti i lavoratori che svolgono le c.d. ‘terapie salvavita’, nel caso di ricovero ospedaliero e per gli eventi morbosi delle lavoratrici verificatisi durante il periodo di gravidanza. [...] III. Alle lavoratrici/ai lavoratori assunti con contratto di lavoro a tempo determinato con durata pari o inferiore a quattro mesi, l’integrazione di cui al precedente comma II è corrisposta nelle misura del 100% limitatamente ai primi due eventi di malattia, mentre dal terzo evento di malattia in poi si applica unicamente quanto previsto dalla lettera d) dello stesso comma."
           },
-          "transformation": "Sum illness days in a rolling 24-month window. Convert the contractual 10-month comporto to 300 days and the six-month employer integration limit to 180 days using the engine's 30-day month convention. The episode limit is also set to 300 days. Apply net-basis INPS top-up to 100% from day four, and zero employer top-up from month seven. Count calendar-year events for carenza at 100%, 100%, 66%, 50%, then 0% on waiting days one and two and 50% on waiting day three. The requested diagnosis-qualified 120-day extension is unpaid and is not represented as a payable period. Point IV (life-saving therapy, hospital stay, pregnancy) is SicknessEpisode.short_absence_exempt: such an episode is paid in full and, on the worker-favourable reading, does not raise the event count. Point III (fixed term of four months or less: letter d from the third event) is not modelled: those contracts get the ordinary event rates.",
+          "transformation": "Sum illness days in a rolling 24-month window. Convert the contractual 10-month comporto to 300 days and the six-month employer integration limit to 180 days using the engine's 30-day month convention. The episode limit is also set to 300 days. Apply net-basis INPS top-up to 100% from day four, and zero employer top-up from month seven. Count calendar-year events for carenza at 100%, 100%, 66%, 50%, then 0% on waiting days one and two and 50% on waiting day three. The requested diagnosis-qualified 120-day extension is unpaid and is not represented as a payable period. Point IV (life-saving therapy, hospital stay, pregnancy) is SicknessEpisode.short_absence_exempt: such an episode is paid in full and, on the worker-favourable reading, does not raise the event count. Point III (fixed term of four months or less: letter d from the third event) is not modelled: those contracts get the ordinary event rates. Art. 44 point 4 c. III: a contract of up to four months has nothing for the first two days and 50% for the third from its third event (carenza_by_event.short_term_months).",
           "extraction": {
             "method": "ai",
             "model": "claude-opus-5-5",
@@ -3133,6 +3144,7 @@
               }
             ]
           },
+          "base": "minimo_anzianita_e_contingenza",
           "hours_paid_apart": false,
           "provenance": {
             "status": "verified",
@@ -3177,6 +3189,7 @@
               }
             ]
           },
+          "base": "minimo_anzianita_e_contingenza",
           "hours_paid_apart": false,
           "provenance": {
             "status": "verified",
@@ -3205,7 +3218,8 @@
             }
           },
           "categories": [
-            "impiegato"
+            "impiegato",
+            "quadro"
           ]
         },
         {
@@ -3221,6 +3235,7 @@
               }
             ]
           },
+          "base": "minimo_anzianita_e_contingenza",
           "hours_paid_apart": null,
           "provenance": {
             "status": "verified",
@@ -3265,6 +3280,7 @@
               }
             ]
           },
+          "base": "minimo_anzianita_e_contingenza",
           "hours_paid_apart": null,
           "provenance": {
             "status": "verified",
@@ -3293,7 +3309,8 @@
             }
           },
           "categories": [
-            "impiegato"
+            "impiegato",
+            "quadro"
           ]
         },
         {
@@ -3309,6 +3326,7 @@
               }
             ]
           },
+          "base": "minimo_e_contingenza",
           "hours_paid_apart": false,
           "provenance": {
             "status": "verified",
@@ -3350,6 +3368,7 @@
               }
             ]
           },
+          "base": "minimo_anzianita_e_contingenza",
           "hours_paid_apart": false,
           "provenance": {
             "status": "verified",
@@ -3432,6 +3451,7 @@
               }
             ]
           },
+          "base": "minimo_anzianita_e_contingenza",
           "hours_paid_apart": false,
           "levels": [
             "2",
@@ -3478,6 +3498,7 @@
               }
             ]
           },
+          "base": "minimo_anzianita_e_contingenza",
           "hours_paid_apart": null,
           "levels": [
             "2",
@@ -3527,16 +3548,45 @@
           "section": "Art. 24, XII; orario settimanale: art. 18, punto 1 (p. 32)",
           "quote": "Le suddette percentuali di maggiorazione saranno applicate sulla quota oraria della retribuzione mensile, ottenuta dividendo per 173,33 detta retribuzione mensile (e cioè minimo tabellare, eventuale superminimo, eventuali scatti di anzianità ed eventuale terzo elemento) più la contingenza."
         },
-        "transformation": "The supplements are measured on gross_incl_allowances over the hourly divisor of the CCNL.",
+        "transformation": "The plain hour is the monthly pay, the EDR of art. 83 included, over 173.33: c. XII sets the base of the percentages only. They are measured on its closed list, minimo, scatti and contingenza (premium_base of each overtime band, base of each supplement band), which does not name the EDR. The 6.5% of art. 25 is on the whole retribuzione.",
         "extraction": {
           "method": "ai",
-          "model": "gpt-6-sol",
-          "extraction_timestamp": "2026-12-04T00:00:00Z",
-          "effective_from": "2026-01-01",
-          "verified_by": "claude-opus-5-5",
-          "verified_at": "2026-12-04T00:00:00Z",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-23T04:20:00Z",
+          "effective_from": "2024-10-01",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-23T04:20:00Z",
           "verification_status": "verified",
-          "review_id": "2026-12-04-ai-aziende-termali-federterme-time-supplements"
+          "review_id": "2026-12-23-ai-aziende-termali-federterme-premium-bases"
+        }
+      },
+      "individual_elements": {
+        "in_hourly_base": "included",
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "lavoro-contratti-cms-magazine-uploads-aziendetermali-ccnl-2024-2027-08102024-pdf",
+              "title": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/AziendeTermali_CCNL_2024_2027_08102024.pdf",
+              "kind": "associazione",
+              "url": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/AziendeTermali_CCNL_2024_2027_08102024.pdf",
+              "sha256": "5032131e3e3742dabdea2ad11a074fb602c965cb9e0b34c77d73d04e9623c0a5"
+            },
+            "page": "41",
+            "section": "Art. 24, XII",
+            "quote": "Le suddette percentuali di maggiorazione saranno applicate sulla quota oraria della retribuzione mensile, ottenuta dividendo per 173,33 detta retribuzione mensile (e cioè minimo tabellare, eventuale superminimo, eventuali scatti di anzianità ed eventuale terzo elemento) più la contingenza."
+          },
+          "transformation": "The clause lists the superminimo among the elements of the hourly quota.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-23T04:20:00Z",
+            "effective_from": "2024-10-01",
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-23T04:20:00Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-23-ai-aziende-termali-federterme-premium-bases"
+          }
         }
       },
       "overtime_bands": [
@@ -3556,6 +3606,7 @@
           "applies_to_kinds": [
             "weekday"
           ],
+          "premium_base": "minimo_anzianita_e_contingenza",
           "provenance": {
             "status": "verified",
             "location": {
@@ -3599,6 +3650,7 @@
           "applies_to_kinds": [
             "night"
           ],
+          "premium_base": "minimo_anzianita_e_contingenza",
           "provenance": {
             "status": "verified",
             "location": {
@@ -3644,6 +3696,7 @@
           "applies_to_kinds": [
             "night"
           ],
+          "premium_base": "minimo_anzianita_e_contingenza",
           "categories": [
             "operaio"
           ],
@@ -3690,6 +3743,7 @@
           "applies_to_kinds": [
             "night"
           ],
+          "premium_base": "minimo_anzianita_e_contingenza",
           "categories": [
             "impiegato",
             "quadro"
@@ -3737,6 +3791,7 @@
           "applies_to_kinds": [
             "holiday"
           ],
+          "premium_base": "minimo_anzianita_e_contingenza",
           "categories": [
             "operaio"
           ],
@@ -3783,6 +3838,7 @@
           "applies_to_kinds": [
             "holiday"
           ],
+          "premium_base": "minimo_anzianita_e_contingenza",
           "categories": [
             "impiegato",
             "quadro"
@@ -3831,6 +3887,7 @@
             "sunday",
             "rest_day"
           ],
+          "premium_base": "minimo_anzianita_e_contingenza",
           "categories": [
             "operaio"
           ],
@@ -3878,6 +3935,7 @@
             "sunday",
             "rest_day"
           ],
+          "premium_base": "minimo_anzianita_e_contingenza",
           "categories": [
             "impiegato",
             "quadro"
@@ -3926,6 +3984,7 @@
             "sunday",
             "rest_day"
           ],
+          "premium_base": "minimo_anzianita_e_contingenza",
           "hour_threshold_per_day": 8,
           "daily_count": "worked",
           "categories": [
@@ -3975,6 +4034,7 @@
             "sunday",
             "rest_day"
           ],
+          "premium_base": "minimo_anzianita_e_contingenza",
           "hour_threshold_per_day": 8,
           "daily_count": "worked",
           "categories": [
@@ -4025,6 +4085,7 @@
             "night_holiday",
             "night_sunday"
           ],
+          "premium_base": "minimo_anzianita_e_contingenza",
           "provenance": {
             "status": "verified",
             "location": {
@@ -4068,6 +4129,7 @@
           "applies_to_kinds": [
             "night"
           ],
+          "premium_base": "minimo_anzianita_e_contingenza",
           "levels": [
             "2",
             "3"
@@ -4116,6 +4178,7 @@
           "applies_to_kinds": [
             "holiday"
           ],
+          "premium_base": "minimo_anzianita_e_contingenza",
           "levels": [
             "2",
             "3"
@@ -4165,6 +4228,7 @@
             "sunday",
             "rest_day"
           ],
+          "premium_base": "minimo_anzianita_e_contingenza",
           "levels": [
             "2",
             "3"
@@ -4214,6 +4278,7 @@
             "sunday",
             "rest_day"
           ],
+          "premium_base": "minimo_anzianita_e_contingenza",
           "hour_threshold_per_day": 8,
           "daily_count": "worked",
           "levels": [
@@ -4620,7 +4685,49 @@
           }
         }
       }
-    }
+    },
+    "fine_caps": [
+      {
+        "levels": [
+          "6",
+          "5",
+          "4",
+          "4S",
+          "3",
+          "2",
+          "1",
+          "1SB",
+          "1SA"
+        ],
+        "hours": "3",
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "lavoro-contratti-cms-magazine-uploads-aziendetermali-ccnl-2024-2027-08102024-pdf",
+              "title": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/AziendeTermali_CCNL_2024_2027_08102024.pdf",
+              "kind": "associazione",
+              "url": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/AziendeTermali_CCNL_2024_2027_08102024.pdf",
+              "sha256": "5032131e3e3742dabdea2ad11a074fb602c965cb9e0b34c77d73d04e9623c0a5"
+            },
+            "page": "61",
+            "section": "Art. 62, II b)",
+            "quote": "b) multa fino a tre ore di normale retribuzione;"
+          },
+          "transformation": "Three hours of the hourly base of the CCNL, every fixed element of the pay over 173.33.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-23T04:20:00Z",
+            "effective_from": "2024-10-01",
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-23T04:20:00Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-23-ai-aziende-termali-federterme-premium-bases"
+          }
+        }
+      }
+    ]
   },
   "verification": {
     "reviews": [
@@ -5204,6 +5311,40 @@
           "A worker hired up to 1979 without his stated increments had the five of the table, with a final decision.",
           "The patron saint's day in a sickness or a maternity leave was paid as any other day of it.",
           "The TFR fractions of the operai and intermedi until 1987 are inside the fund the caller states (Employment.tfr_fund): no run accrues those years."
+        ]
+      },
+      {
+        "id": "2026-12-23-ai-aziende-termali-federterme-premium-bases",
+        "date": "2026-12-23",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Art. 15 (PDF pp. 31-32), art. 24 X and XII (pp. 40-41), art. 44 point 4 c. III (p. 54), art. 62 II (p. 61), read on the OCR of the pages: the quadri, the bases of the premiums, the sick pay of the contracts of up to four months, the cap of the fines.",
+        "independence": "same_process",
+        "checked": [
+          "levels.1SA.category",
+          "levels.1SB.category",
+          "parameters.seniority_increments.frozen_cohort",
+          "work_rules.time_supplements.overtime_bands",
+          "work_rules.time_supplements.supplement_bands",
+          "work_rules.time_supplements.hourly_base_provenance",
+          "work_rules.time_supplements.individual_elements",
+          "work_rules.sickness_rules.carenza_by_event",
+          "work_rules.sickness_rules_by_category",
+          "work_rules.fine_caps"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/AziendeTermali_CCNL_2024_2027_08102024.pdf",
+            "sha256": "5032131e3e3742dabdea2ad11a074fb602c965cb9e0b34c77d73d04e9623c0a5"
+          }
+        ],
+        "findings": [
+          "Levels 1SA and 1SB were reserved to the impiegati and refused a quadro: the nota a verbale of art. 15 gives the declaratoria of the 1° Super to the qualification of quadro.",
+          "The premiums of art. 24 were measured on the whole monthly pay, the EDR of 10.32 included; the list of c. XII is closed and leaves it out. The hour of overtime itself keeps it.",
+          "The 10% of an ordinary Sunday was measured on the whole pay; c. X names paga base and contingenza alone.",
+          "A contract of up to four months had the 66% and 50% of the third and fourth event; c. III goes straight to letter d).",
+          "A fine was capped at the four hours of the law; art. 62 allows three."
         ]
       }
     ]
