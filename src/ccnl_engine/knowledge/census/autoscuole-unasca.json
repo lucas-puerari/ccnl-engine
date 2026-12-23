@@ -155,6 +155,28 @@
       "remediation": "Add exact collected text-value regression test for base_salary_quadri_function."
     },
     {
+      "id": "base_salary_renewal_2026",
+      "institute": "base_salary",
+      "variant": "renewal_2026",
+      "source": {
+        "document_id": "autoscuole-rinnovo-2026-11-18",
+        "section": "Art. 52"
+      },
+      "discriminant": "renewal_2026",
+      "rule": "src/ccnl_engine/knowledge/agreement/autoscuole-unasca.json#levels[*].base_salary",
+      "calculation": "src/ccnl_engine: base_salary",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_autoscuole_renewal_text.py::test_the_totals_of_art_52[Q-2066.16-2273.57]",
+        "tests/knowledge/ccnl_engine/compensation/test_autoscuole_renewal_text.py::test_the_totals_of_art_52[5-1684.04-1845.82]",
+        "tests/knowledge/ccnl_engine/compensation/test_autoscuole_renewal_text.py::test_the_totals_of_art_52[4-1509.81-1649.81]",
+        "tests/knowledge/ccnl_engine/compensation/test_autoscuole_renewal_text.py::test_the_totals_of_art_52[3-1437.20-1566.83]",
+        "tests/knowledge/ccnl_engine/compensation/test_autoscuole_renewal_text.py::test_the_totals_of_art_52[2-1388.57-1511.98]",
+        "tests/knowledge/ccnl_engine/compensation/test_autoscuole_renewal_text.py::test_the_totals_of_art_52[1-1236.50-1340.20]"
+      ],
+      "remediation": "Recheck the linked test against art. 52 at the next renewal (expiry 31 December 2026)."
+    },
+    {
       "id": "base_salary_withdrawn_license_reassignment",
       "institute": "base_salary",
       "variant": "withdrawn_license_reassignment",
@@ -793,6 +815,24 @@
       "state": "unverified",
       "scenarios": [],
       "remediation": "Add exact collected text-value regression test for thirteenth_month_all."
+    },
+    {
+      "id": "una_tantum_renewal_2026",
+      "institute": "una_tantum",
+      "variant": "renewal_2026",
+      "source": {
+        "document_id": "autoscuole-rinnovo-2026-11-18",
+        "section": "Art. 50 una tantum (pp. 8-9)"
+      },
+      "discriminant": "renewal_2026",
+      "rule": "src/ccnl_engine/knowledge/agreement/autoscuole-unasca.json#parameters.una_tantum",
+      "calculation": "src/ccnl_engine/compensation/una_tantum/rules.py",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_autoscuole_renewal_text.py::test_the_two_installments_make_the_table[4-900.00]",
+        "tests/knowledge/ccnl_engine/compensation/test_autoscuole_renewal_text.py::test_a_hire_within_the_vacancy_takes_its_months"
+      ],
+      "remediation": "Recheck the linked tests if the parties publish who is owed the una tantum: the clause is silent on the hires of the vacancy."
     },
     {
       "id": "union_dues_voluntary",

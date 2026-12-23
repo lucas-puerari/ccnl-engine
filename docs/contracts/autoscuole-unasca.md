@@ -6,9 +6,9 @@
 | **Sector** | autoscuole e consulenza automobilistica |
 | **Family** | `servizi-automobilistici` |
 | **Tax sector** | `terziario` |
-| **Last renewal** | 2023-02-28 |
+| **Last renewal** | 2026-11-18 |
 | **Workers (est.)** | — |
-| **Ruleset version** | `2026.1` |
+| **Ruleset version** | `2026.2` |
 | **Readiness** | 🧪 Exploratory |
 
 [← Contracts index](index.md)
@@ -42,7 +42,7 @@ Derived from the capability registry. The scenario features and the ones outside
 |---|---|---|
 | **Extraction method** | 🤖 AI-assisted | How the values were read from the sources |
 | **Extraction review** | 🔴 Unverified | Whether a person checked the extracted file against its sources |
-| **Rule provenance** | 6 verified / 41 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md#provenance-status)) |
+| **Rule provenance** | 12 verified / 41 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md#provenance-status)) |
 | **Ruleset confidence** | 🔴 Unverified | The confidence the ruleset declares as a whole |
 | **Readiness** | 🧪 Exploratory | Whether runs of this contract can be paid in `operational` mode ([tiers](../trust/what-is-verified.md#the-three-tiers)) |
 
@@ -50,9 +50,9 @@ Derived from the capability registry. The scenario features and the ones outside
 
 | | |
 |---|---|
-| **Last renewal** | 2023-02-28 |
-| **Last review** | 2026-12-22 |
-| **Latest salary tranche** | 2022-02-01 |
+| **Last renewal** | 2026-11-18 |
+| **Last review** | 2026-12-23 |
+| **Latest salary tranche** | 2026-11-01 |
 
 ## Review history
 
@@ -66,6 +66,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-12-11 | claude-opus-5-5 (ai) | Ordinary sickness under art. 23, PDF pp. 23 and 25. | confirmed | Checked the source scan through its searchable OCR PDF with pdftotext: seniority bands, 24/30-month rolling windows and full/half-pay blocks; month-to-day conversion uses the engine's 30-day convention. T.B.C. exclusion and requested unpaid leave remain outside the ordinary rule. |
 | 2026-12-16 | claude-opus-5-5 (ai) | The notice of art. 32 of the signed CCNL 2023 and the classification of the renewal of 18 November 2026 for level 1. | corrected | Art. 32 (p. 34): quadri 4 months, every other worker 2, halved on the resignation of an impiegato, from the 1st or the 16th; the renewal does not replace it.<br>Corrected: level 1 named only impiegato; its profiles are fattorino, addetto alle pulizie and usciere, and the apprenticeship clause names operai of levels 5 to 1, so level 1 names no category. |
 | 2026-12-22 | claude-opus-5-6 (ai) | Art. 23 A) c. 7 and D) c. 1 of the CCNL of 28 February 2023, page images 23 and 25: the seniority of the long comporto and pay. | corrected | Corrected: 'non superiore a 5 anni' and 'superiore a 5 anni': 61 to 60 months.<br>The higher band was granted up to a month late: completed months are counted, so the seniority exceeds N years from 12 x N. |
+| 2026-12-23 | claude-opus-5-6 (ai) | The renewal of 18 November 2026 (9 pages, text and page images 8 and 9) against the file: every article it rewrites, the minimi of art. 52 and the una tantum. | corrected | The renewal was not in the file: the minimi stayed at the tables of 1 February 2022 after 1 November 2026 (level 4 1,509.81 in place of 1,649.81 a month).<br>Added the table of 1 November 2026: each level reconciles to the printed total with the contingenza and the EDR.<br>Added the una tantum of January and March 2027 and the renewal for the 5% regime of its increments.<br>Open: the clause of the una tantum names neither its period nor the share of a hire within it; the reading is in its provenance. |
 
 ## Salary table
 
@@ -73,12 +74,12 @@ Latest effective values per level (monthly gross, EUR).
 
 | Level | Description | Base salary (monthly) | Effective from |
 |---|---|---:|:---:|
-| `Q` | Quadri — dirigenti intermedi con ampia discrezionalità e autonomia decisionale (legge 190/85) | € 1,577.20 | 2022-02-01 |
-| `5` | 5° livello — impiegati tecnici e amministrativi con autonomia gestionale e responsabilità del proprio settore | € 1,227.87 | 2022-02-01 |
-| `4` | 4° livello — impiegati con funzioni tecnicoamministrative e autonomia di iniziativa entro direttive prestabilite | € 1,057.07 | 2022-02-01 |
-| `3` | 3° livello — impiegati con mansioni esecutive richiedenti conoscenze teorico-pratiche (es. insegnante di autoscuola) | € 987.04 | 2022-02-01 |
-| `2` | 2° livello — impiegati con mansioni esecutive (es. responsabile di segreteria, istruttore di guida) | € 938.41 | 2022-02-01 |
-| `1` | 1° livello — lavoratori con mansioni che richiedono semplici capacità pratiche (fattorino, addetto pulizie, usciere) | € 788.61 | 2022-02-01 |
+| `Q` | Quadri — dirigenti intermedi con ampia discrezionalità e autonomia decisionale (legge 190/85) | € 1,784.61 | 2026-11-01 |
+| `5` | 5° livello — impiegati tecnici e amministrativi con autonomia gestionale e responsabilità del proprio settore | € 1,389.65 | 2026-11-01 |
+| `4` | 4° livello — impiegati con funzioni tecnicoamministrative e autonomia di iniziativa entro direttive prestabilite | € 1,197.07 | 2026-11-01 |
+| `3` | 3° livello — impiegati con mansioni esecutive richiedenti conoscenze teorico-pratiche (insegnante di autoscuola; dal 1° novembre 2026 anche istruttore di guida su veicoli sotto 3,5 t) | € 1,116.67 | 2026-11-01 |
+| `2` | 2° livello — impiegati con mansioni esecutive (addetto segreteria, operazioni non complesse di studio; istruttore di guida fino al 31 ottobre 2026) | € 1,061.82 | 2026-11-01 |
+| `1` | 1° livello — lavoratori con mansioni che richiedono semplici capacità pratiche (fattorino, addetto pulizie, usciere) | € 892.31 | 2026-11-01 |
 
 ## Seniority increments
 
@@ -275,11 +276,12 @@ Each simplification below is a model limitation of the registry. An open limitat
 |---|---|---|---|
 | https://www.unasca.it/PDF/ccnl/CCNL_AUTOSCUOLE_-_SCUOLE_NAUTICHE_-_STUDI_DI_CONSULENZA_AUTOMOBILISTICA_FIRMATO_IL_28-02-2023.pdf | altro | 2023-02-28 | [↗](https://www.unasca.it/PDF/ccnl/CCNL_AUTOSCUOLE_-_SCUOLE_NAUTICHE_-_STUDI_DI_CONSULENZA_AUTOMOBILISTICA_FIRMATO_IL_28-02-2023.pdf) |
 | https://www.unasca.it/PDF/ccnl/Verbale_di_Accordo_Rettifica_tabelle14-03-2023.pdf | tabella_retributiva | 2023-03-14 | [↗](https://www.unasca.it/PDF/ccnl/Verbale_di_Accordo_Rettifica_tabelle14-03-2023.pdf) |
+| Ipotesi di accordo di rinnovo del CCNL Autoscuole 2024/2026, 18 novembre 2026, ratificata il 25 novembre 2026 (UNASCA) | associazione | 2026-11-18 | [↗](https://www.unasca.it/PDF/ccnl/CCNL%20AUT-STU%20IPOTESI%20DI%20ACCORDO%2018-11-2026.pdf) |
 
 ??? note "Coverage notes"
     Ordinary sickness uses 30-day approximations for contractual months. The exclusion of T.B.C. episodes from rolling counts and requested unpaid post-limit leave are not modelled.
     
-    Salary model: SPLIT. Paga base (minimo tabellare) is a time series with 3 tranches (2021-01-01, 2021-09-01, 2022-02-01). Contingenza (frozen) and EDR (10.33) are fixed_allowances per level. Q level additionally carries indennità di funzione 25.82 EUR (Art. 6). Source: verbale di rettifica 14/03/2023 (authoritative; annuls salary table in main CCNL).
+    Salary model: SPLIT. Paga base (minimo tabellare) is a time series with 4 tranches (2021-01-01, 2021-09-01, 2022-02-01, 2026-11-01). Contingenza (frozen) and EDR (10.33) are fixed_allowances per level. Q level additionally carries indennità di funzione 25.82 EUR (Art. 6). Source of the first three: verbale di rettifica 14/03/2023 (authoritative; annuls salary table in main CCNL); of the fourth: art. 52 of the renewal of 18 November 2026.
     
     Verbale di rettifica 14/03/2023: level 5 increment per tranche = 34.67 EUR (not 32.67 as printed in first table of both main CCNL and verbale). The second table of the verbale prints derived totals: 1158.53+34.67+34.67+445.84+10.33=1684.04 confirming 34.67. lavoro-economia.it propagated the typo and shows 1680.04 for a-regime; the correct value is 1684.04.
     
@@ -299,7 +301,7 @@ Each simplification below is a model limitation of the registry. An open limitat
     
     tax_sector: terziario. Following IC35 (autorimesse) precedent for transport/services CCNL with UNASCA/CONFARCA. Sector uses standard terziario INPS rates.
     
-    Contract in ultra-vigenza since 01/01/2024 (expired 31/12/2023 per Art. 50). Negotiations broke down July 2026. Salary amounts remain operative per Art. 2074 c.c.
+    RENEWAL 2024-2026 (ipotesi of 18 November 2026, sha256 d71199d2...): the parties lifted the reserve on 25 November 2026, as the CCNL page of UNASCA states ('sottoscritto il 18 novembre 2026 e ratificato il 25.11.2026', read on 2026-12-23). New minimi from 1 November 2026 (art. 52) and an una tantum in January and March 2027. Two dates: art. 50 (p. 8) runs the renewal from 1 November to 31 December 2026, art. 51 (p. 9) from 1 January 2024 to 31 December 2026; the minimi change on 1 November in both. It rewrites arts. 1-6, 9, 15 and 21; every other article of 2023 stays. Changes with an effect on pay: art. 5 (probation of level 1, one month in place of ten working days), art. 6 (new profiles: the driving instructor under 3.5 t moves from level 2 to 3, the 18 months at level 4 of the post-2017 instructor-teacher are gone; better classifications in force are kept), art. 9 c. 1 (a week with a part-time Saturday counts as five days). Arts. 15 and 21 keep their rates and hours.
     
     APPRENTICE SENIORITY (Apprendistato professionalizzante, punto 5 lett. h, p. 50 of the signed CCNL of 28 February 2023, read on the page image): 'L'intero periodo di apprendistato professionalizzante è utile ai fini della maturazione dell'anzianità aziendale, anche ai fini degli aumenti periodici di anzianità; tali aumenti saranno corrisposti nelle misure previste dal livello di appartenenza': the apprentice accrues the scatti of art. 17 at the amount of the level he is classified at (seniority_increments.apprentice_level_amount).
     

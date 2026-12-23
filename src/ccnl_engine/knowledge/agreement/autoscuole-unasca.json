@@ -11,7 +11,7 @@
       "related": []
     },
     "tax_sector": "terziario",
-    "agreement_date": "2023-02-28",
+    "agreement_date": "2026-11-18",
     "signatories": [
       "UNASCA — Unione Nazionale Autoscuole Studi Consulenza Automobilistica",
       "CONFARCA — Confederazione Autoscuole Riunite e Consulenti Automobilistici",
@@ -35,6 +35,15 @@
         "url": "https://www.unasca.it/PDF/ccnl/Verbale_di_Accordo_Rettifica_tabelle14-03-2023.pdf",
         "pages": [],
         "published_on": "2023-03-14"
+      },
+      {
+        "document_id": "autoscuole-rinnovo-2026-11-18",
+        "title": "Ipotesi di accordo di rinnovo del CCNL Autoscuole 2024/2026, 18 novembre 2026, ratificata il 25 novembre 2026 (UNASCA)",
+        "kind": "associazione",
+        "url": "https://www.unasca.it/PDF/ccnl/CCNL%20AUT-STU%20IPOTESI%20DI%20ACCORDO%2018-11-2026.pdf",
+        "pages": [],
+        "published_on": "2026-11-18",
+        "sha256": "d71199d26a8c1fb4f847a6a4ee980ce9fa59b110ab5a60efd7319366b3dc16de"
       }
     ],
     "extraction": {
@@ -54,7 +63,7 @@
       },
       {
         "kind": "info",
-        "text": "Salary model: SPLIT. Paga base (minimo tabellare) is a time series with 3 tranches (2021-01-01, 2021-09-01, 2022-02-01). Contingenza (frozen) and EDR (10.33) are fixed_allowances per level. Q level additionally carries indennità di funzione 25.82 EUR (Art. 6). Source: verbale di rettifica 14/03/2023 (authoritative; annuls salary table in main CCNL)."
+        "text": "Salary model: SPLIT. Paga base (minimo tabellare) is a time series with 4 tranches (2021-01-01, 2021-09-01, 2022-02-01, 2026-11-01). Contingenza (frozen) and EDR (10.33) are fixed_allowances per level. Q level additionally carries indennità di funzione 25.82 EUR (Art. 6). Source of the first three: verbale di rettifica 14/03/2023 (authoritative; annuls salary table in main CCNL); of the fourth: art. 52 of the renewal of 18 November 2026."
       },
       {
         "kind": "info",
@@ -94,7 +103,7 @@
       },
       {
         "kind": "info",
-        "text": "Contract in ultra-vigenza since 01/01/2024 (expired 31/12/2023 per Art. 50). Negotiations broke down July 2026. Salary amounts remain operative per Art. 2074 c.c."
+        "text": "RENEWAL 2024-2026 (ipotesi of 18 November 2026, sha256 d71199d2...): the parties lifted the reserve on 25 November 2026, as the CCNL page of UNASCA states ('sottoscritto il 18 novembre 2026 e ratificato il 25.11.2026', read on 2026-12-23). New minimi from 1 November 2026 (art. 52) and an una tantum in January and March 2027. Two dates: art. 50 (p. 8) runs the renewal from 1 November to 31 December 2026, art. 51 (p. 9) from 1 January 2024 to 31 December 2026; the minimi change on 1 November in both. It rewrites arts. 1-6, 9, 15 and 21; every other article of 2023 stays. Changes with an effect on pay: art. 5 (probation of level 1, one month in place of ten working days), art. 6 (new profiles: the driving instructor under 3.5 t moves from level 2 to 3, the 18 months at level 4 of the post-2017 instructor-teacher are gone; better classifications in force are kept), art. 9 c. 1 (a week with a part-time Saturday counts as five days). Arts. 15 and 21 keep their rates and hours."
       },
       {
         "kind": "info",
@@ -280,6 +289,36 @@
         "findings": [
           "Corrected: 'non superiore a 5 anni' and 'superiore a 5 anni': 61 to 60 months.",
           "The higher band was granted up to a month late: completed months are counted, so the seniority exceeds N years from 12 x N."
+        ]
+      },
+      {
+        "id": "2026-12-23-ai-autoscuole-renewal-2026",
+        "date": "2026-12-23",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "The renewal of 18 November 2026 (9 pages, text and page images 8 and 9) against the file: every article it rewrites, the minimi of art. 52 and the una tantum.",
+        "independence": "same_process",
+        "checked": [
+          "levels[*].base_salary",
+          "parameters.renewals",
+          "parameters.una_tantum"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.unasca.it/PDF/ccnl/CCNL%20AUT-STU%20IPOTESI%20DI%20ACCORDO%2018-11-2026.pdf",
+            "sha256": "d71199d26a8c1fb4f847a6a4ee980ce9fa59b110ab5a60efd7319366b3dc16de"
+          },
+          {
+            "url": "https://www.unasca.it/PDF/ccnl/CCNL_AUTOSCUOLE_-_SCUOLE_NAUTICHE_-_STUDI_DI_CONSULENZA_AUTOMOBILISTICA_FIRMATO_IL_28-02-2023.pdf",
+            "sha256": "e8bf8811c5a57113fb301082daf1b1cdf034da400c31c9292779e6e7042ddae4"
+          }
+        ],
+        "findings": [
+          "The renewal was not in the file: the minimi stayed at the tables of 1 February 2022 after 1 November 2026 (level 4 1,509.81 in place of 1,649.81 a month).",
+          "Added the table of 1 November 2026: each level reconciles to the printed total with the contingenza and the EDR.",
+          "Added the una tantum of January and March 2027 and the renewal for the 5% regime of its increments.",
+          "Open: the clause of the una tantum names neither its period nor the share of a hire within it; the reading is in its provenance."
         ]
       }
     ]
@@ -550,6 +589,168 @@
           }
         }
       }
+    ],
+    "renewals": [
+      {
+        "signed_on": "2026-11-18",
+        "tables_from": "2026-11-01",
+        "source": {
+          "source_document": {
+            "document_id": "autoscuole-rinnovo-2026-11-18",
+            "title": "Ipotesi di accordo di rinnovo del CCNL Autoscuole 2024/2026, 18 novembre 2026, ratificata il 25 novembre 2026 (UNASCA)",
+            "kind": "associazione",
+            "url": "https://www.unasca.it/PDF/ccnl/CCNL%20AUT-STU%20IPOTESI%20DI%20ACCORDO%2018-11-2026.pdf",
+            "published_on": "2026-11-18",
+            "sha256": "d71199d26a8c1fb4f847a6a4ee980ce9fa59b110ab5a60efd7319366b3dc16de"
+          },
+          "page": "8",
+          "section": "Art. 52 - Minimi tabellari, livello 4°",
+          "quote": "135 4° 140.00 1.649,81"
+        }
+      }
+    ],
+    "una_tantum": [
+      {
+        "code": "UT_2027",
+        "covers_from": "2024-01-01",
+        "covers_until": "2026-10-31",
+        "month_min_days": 16,
+        "apprentice_pay_level": true,
+        "installments": [
+          {
+            "paid_in": "2027-01-01",
+            "amounts": {
+              "Q": "740.74",
+              "5": "577.78",
+              "4": "500.00",
+              "3": "462.96",
+              "2": "440.74",
+              "1": "370.37"
+            }
+          },
+          {
+            "paid_in": "2027-03-01",
+            "amounts": {
+              "Q": "592.59",
+              "5": "462.22",
+              "4": "400.00",
+              "3": "370.37",
+              "2": "352.59",
+              "1": "296.29"
+            }
+          }
+        ],
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "autoscuole-rinnovo-2026-11-18",
+              "title": "Ipotesi di accordo di rinnovo del CCNL Autoscuole 2024/2026, 18 novembre 2026, ratificata il 25 novembre 2026 (UNASCA)",
+              "kind": "associazione",
+              "url": "https://www.unasca.it/PDF/ccnl/CCNL%20AUT-STU%20IPOTESI%20DI%20ACCORDO%2018-11-2026.pdf",
+              "published_on": "2026-11-18",
+              "sha256": "d71199d26a8c1fb4f847a6a4ee980ce9fa59b110ab5a60efd7319366b3dc16de"
+            },
+            "page": "8-9",
+            "section": "Art. 50 una tantum and its table by level",
+            "quote": "Il presente accordo prevede l’erogazione di una tantum di 900,00 euro al quarto livello da erogare con le mensilità di gennaio 2027 con importo di euro 500,00 e i restanti 400,00 euro con la mensilità di marzo 2027"
+          },
+          "transformation": "The table (p. 9) gives the total by level: Quadri 1.333,33, 5° 1.040,00, 4° 900,00, 3° 833,33, 2° 793,33, 1° 666,66. The two dates are stated for the 4° only, 500 in January and 400 in March 2027: every level is split in the same shares, 5/9 to the cent and the rest. The clause does not say who is owed it: it is paid to the worker in service in the month of the payment, for the vacancy of the readings.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-23T01:22:35Z",
+            "verification_status": "verified",
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-23T01:22:35Z",
+            "review_id": "2026-12-23-ai-autoscuole-renewal-2026",
+            "effective_from": "2026-11-18"
+          }
+        },
+        "readings": {
+          "months": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "autoscuole-rinnovo-2026-11-18",
+                "title": "Ipotesi di accordo di rinnovo del CCNL Autoscuole 2024/2026, 18 novembre 2026, ratificata il 25 novembre 2026 (UNASCA)",
+                "kind": "associazione",
+                "url": "https://www.unasca.it/PDF/ccnl/CCNL%20AUT-STU%20IPOTESI%20DI%20ACCORDO%2018-11-2026.pdf",
+                "published_on": "2026-11-18",
+                "sha256": "d71199d26a8c1fb4f847a6a4ee980ce9fa59b110ab5a60efd7319366b3dc16de"
+              },
+              "page": "8-9",
+              "section": "Art. 50 una tantum; art. 51 decorrenza e durata; art. 52",
+              "quote": "Il presente rinnovo contrattuale ha decorrenza dal 1 gennaio 2024 al 31 dicembre 2026"
+            },
+            "transformation": "The clause names no period and no share for a hire within it. The renewal runs from 1 January 2024 and its first new minimo is of 1 November 2026: the una tantum pays the 34 months from January 2024 to October 2026 without an increase. A worker hired within them is owed the months of service over 34, a fraction of more than 15 days as a month (art. 18 of the CCNL): the reading of ANAS, whose clause is as silent, and the rule the same parties wrote for the una tantum of 3 July 2013 (reduced for the hires of the period). The other reading, the whole amount to every worker in service at the payment, is more favourable to a recent hire and has no words in the text: open until the parties or the fund publish a rule. Absences do not reduce it.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-23T01:22:35Z",
+              "verification_status": "verified",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T01:22:35Z",
+              "review_id": "2026-12-23-ai-autoscuole-renewal-2026",
+              "effective_from": "2026-11-18"
+            }
+          },
+          "part_time": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-autoscuole-2023",
+                "title": "CCNL Autoscuole, scuole nautiche e studi di consulenza automobilistica, firmato il 28 febbraio 2023 (UNASCA, scansione firmata)",
+                "kind": "associazione",
+                "url": "https://www.unasca.it/PDF/ccnl/CCNL_AUTOSCUOLE_-_SCUOLE_NAUTICHE_-_STUDI_DI_CONSULENZA_AUTOMOBILISTICA_FIRMATO_IL_28-02-2023.pdf",
+                "published_on": "2023-02-28",
+                "sha256": "e8bf8811c5a57113fb301082daf1b1cdf034da400c31c9292779e6e7042ddae4"
+              },
+              "page": "46",
+              "section": "Art. 42 cc. 13-14",
+              "quote": "Il personale a tempo parziale è compensato in base alla retribuzione stabilita per il personale a tempo pieno, riproporzionata in funzione della ridotta durata della prestazione lavorativa."
+            },
+            "transformation": "The clause of the una tantum sets no part-time rule: art. 42 cc. 13-14 re-proportions every pay and clause of the CCNL to the hours, read on the run of the installment. An apprentice takes the amount of the level paid: art. 43 c. 5 i 'si applicano tutti gli istituti retributivi del livello a loro attribuito'.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-23T01:22:35Z",
+              "verification_status": "verified",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T01:22:35Z",
+              "review_id": "2026-12-23-ai-autoscuole-renewal-2026",
+              "effective_from": "2026-11-18"
+            }
+          },
+          "taxation": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "autoscuole-rinnovo-2026-11-18",
+                "title": "Ipotesi di accordo di rinnovo del CCNL Autoscuole 2024/2026, 18 novembre 2026, ratificata il 25 novembre 2026 (UNASCA)",
+                "kind": "associazione",
+                "url": "https://www.unasca.it/PDF/ccnl/CCNL%20AUT-STU%20IPOTESI%20DI%20ACCORDO%2018-11-2026.pdf",
+                "published_on": "2026-11-18",
+                "sha256": "d71199d26a8c1fb4f847a6a4ee980ce9fa59b110ab5a60efd7319366b3dc16de"
+              },
+              "page": "9",
+              "section": "Art. 51 decorrenza e durata",
+              "quote": "Il presente rinnovo contrattuale ha decorrenza dal 1 gennaio 2024 al 31 dicembre 2026"
+            },
+            "transformation": "It settles the months from January 2024 to October 2026, all of years before the payments of January and March 2027: arrears of earlier years taxed apart (art. 17 c. 1 lett. b TUIR). It is not among the elements art. 33 c. 8 of the CCNL lists 'tassativamente' for the TFR.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-23T01:22:35Z",
+              "verification_status": "verified",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T01:22:35Z",
+              "review_id": "2026-12-23-ai-autoscuole-renewal-2026",
+              "effective_from": "2026-11-18"
+            }
+          }
+        }
+      }
     ]
   },
   "levels": [
@@ -607,7 +808,7 @@
           },
           {
             "valid_from": "2022-02-01",
-            "valid_until": null,
+            "valid_until": "2026-11-01",
             "value": "1577.20",
             "provenance": {
               "status": "derived",
@@ -625,6 +826,38 @@
                 "extraction_timestamp": "2026-09-12T00:00:00",
                 "verification_status": "verified",
                 "effective_from": "2021-01-01"
+              }
+            }
+          },
+          {
+            "valid_from": "2026-11-01",
+            "valid_until": null,
+            "value": "1784.61",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "autoscuole-rinnovo-2026-11-18",
+                  "title": "Ipotesi di accordo di rinnovo del CCNL Autoscuole 2024/2026, 18 novembre 2026, ratificata il 25 novembre 2026 (UNASCA)",
+                  "kind": "associazione",
+                  "url": "https://www.unasca.it/PDF/ccnl/CCNL%20AUT-STU%20IPOTESI%20DI%20ACCORDO%2018-11-2026.pdf",
+                  "published_on": "2026-11-18",
+                  "sha256": "d71199d26a8c1fb4f847a6a4ee980ce9fa59b110ab5a60efd7319366b3dc16de"
+                },
+                "page": "8",
+                "section": "Art. 52 - Minimi tabellari, livello Quadri",
+                "quote": "200 Quadri 207.41 2.247,75"
+              },
+              "transformation": "Minimo tabellare of 1 February 2022 1577.20 + increment 207.41 = 1784.61. The column 'Nuovo minimo tabellare' prints the total with the ex contingenza 452.81 and the EDR 10.33, as the tables of the verbale of 14 March 2023 do: 1784.61 + 452.81 + 10.33 = 2247.75. The three parts stay apart, as arts. 7 and 39 name the minimo and the contingenza separately.",
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2026-12-23T01:22:35Z",
+                "verification_status": "verified",
+                "verified_by": "claude-opus-5-6",
+                "verified_at": "2026-12-23T01:22:35Z",
+                "review_id": "2026-12-23-ai-autoscuole-renewal-2026",
+                "effective_from": "2026-11-01"
               }
             }
           }
@@ -799,7 +1032,7 @@
           },
           {
             "valid_from": "2022-02-01",
-            "valid_until": null,
+            "valid_until": "2026-11-01",
             "value": "1227.87",
             "provenance": {
               "status": "derived",
@@ -817,6 +1050,38 @@
                 "extraction_timestamp": "2026-09-12T00:00:00",
                 "verification_status": "verified",
                 "effective_from": "2021-01-01"
+              }
+            }
+          },
+          {
+            "valid_from": "2026-11-01",
+            "valid_until": null,
+            "value": "1389.65",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "autoscuole-rinnovo-2026-11-18",
+                  "title": "Ipotesi di accordo di rinnovo del CCNL Autoscuole 2024/2026, 18 novembre 2026, ratificata il 25 novembre 2026 (UNASCA)",
+                  "kind": "associazione",
+                  "url": "https://www.unasca.it/PDF/ccnl/CCNL%20AUT-STU%20IPOTESI%20DI%20ACCORDO%2018-11-2026.pdf",
+                  "published_on": "2026-11-18",
+                  "sha256": "d71199d26a8c1fb4f847a6a4ee980ce9fa59b110ab5a60efd7319366b3dc16de"
+                },
+                "page": "8",
+                "section": "Art. 52 - Minimi tabellari, livello 5°",
+                "quote": "156 5° 161.78 1.845,82"
+              },
+              "transformation": "Minimo tabellare of 1 February 2022 1227.87 + increment 161.78 = 1389.65. The column 'Nuovo minimo tabellare' prints the total with the ex contingenza 445.84 and the EDR 10.33, as the tables of the verbale of 14 March 2023 do: 1389.65 + 445.84 + 10.33 = 1845.82. The three parts stay apart, as arts. 7 and 39 name the minimo and the contingenza separately.",
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2026-12-23T01:22:35Z",
+                "verification_status": "verified",
+                "verified_by": "claude-opus-5-6",
+                "verified_at": "2026-12-23T01:22:35Z",
+                "review_id": "2026-12-23-ai-autoscuole-renewal-2026",
+                "effective_from": "2026-11-01"
               }
             }
           }
@@ -960,7 +1225,7 @@
           },
           {
             "valid_from": "2022-02-01",
-            "valid_until": null,
+            "valid_until": "2026-11-01",
             "value": "1057.07",
             "provenance": {
               "status": "derived",
@@ -978,6 +1243,38 @@
                 "extraction_timestamp": "2026-09-12T00:00:00",
                 "verification_status": "verified",
                 "effective_from": "2021-01-01"
+              }
+            }
+          },
+          {
+            "valid_from": "2026-11-01",
+            "valid_until": null,
+            "value": "1197.07",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "autoscuole-rinnovo-2026-11-18",
+                  "title": "Ipotesi di accordo di rinnovo del CCNL Autoscuole 2024/2026, 18 novembre 2026, ratificata il 25 novembre 2026 (UNASCA)",
+                  "kind": "associazione",
+                  "url": "https://www.unasca.it/PDF/ccnl/CCNL%20AUT-STU%20IPOTESI%20DI%20ACCORDO%2018-11-2026.pdf",
+                  "published_on": "2026-11-18",
+                  "sha256": "d71199d26a8c1fb4f847a6a4ee980ce9fa59b110ab5a60efd7319366b3dc16de"
+                },
+                "page": "8",
+                "section": "Art. 52 - Minimi tabellari, livello 4°",
+                "quote": "135 4° 140.00 1.649,81"
+              },
+              "transformation": "Minimo tabellare of 1 February 2022 1057.07 + increment 140.00 = 1197.07. The column 'Nuovo minimo tabellare' prints the total with the ex contingenza 442.41 and the EDR 10.33, as the tables of the verbale of 14 March 2023 do: 1197.07 + 442.41 + 10.33 = 1649.81. The three parts stay apart, as arts. 7 and 39 name the minimo and the contingenza separately.",
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2026-12-23T01:22:35Z",
+                "verification_status": "verified",
+                "verified_by": "claude-opus-5-6",
+                "verified_at": "2026-12-23T01:22:35Z",
+                "review_id": "2026-12-23-ai-autoscuole-renewal-2026",
+                "effective_from": "2026-11-01"
               }
             }
           }
@@ -1070,7 +1367,7 @@
     {
       "code": "3",
       "order": 3,
-      "description": "3° livello — impiegati con mansioni esecutive richiedenti conoscenze teorico-pratiche (es. insegnante di autoscuola)",
+      "description": "3° livello — impiegati con mansioni esecutive richiedenti conoscenze teorico-pratiche (insegnante di autoscuola; dal 1° novembre 2026 anche istruttore di guida su veicoli sotto 3,5 t)",
       "base_salary": {
         "periods": [
           {
@@ -1121,7 +1418,7 @@
           },
           {
             "valid_from": "2022-02-01",
-            "valid_until": null,
+            "valid_until": "2026-11-01",
             "value": "987.04",
             "provenance": {
               "status": "derived",
@@ -1139,6 +1436,38 @@
                 "extraction_timestamp": "2026-09-12T00:00:00",
                 "verification_status": "verified",
                 "effective_from": "2021-01-01"
+              }
+            }
+          },
+          {
+            "valid_from": "2026-11-01",
+            "valid_until": null,
+            "value": "1116.67",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "autoscuole-rinnovo-2026-11-18",
+                  "title": "Ipotesi di accordo di rinnovo del CCNL Autoscuole 2024/2026, 18 novembre 2026, ratificata il 25 novembre 2026 (UNASCA)",
+                  "kind": "associazione",
+                  "url": "https://www.unasca.it/PDF/ccnl/CCNL%20AUT-STU%20IPOTESI%20DI%20ACCORDO%2018-11-2026.pdf",
+                  "published_on": "2026-11-18",
+                  "sha256": "d71199d26a8c1fb4f847a6a4ee980ce9fa59b110ab5a60efd7319366b3dc16de"
+                },
+                "page": "8",
+                "section": "Art. 52 - Minimi tabellari, livello 3°",
+                "quote": "125 3° 129.63 1.566,83"
+              },
+              "transformation": "Minimo tabellare of 1 February 2022 987.04 + increment 129.63 = 1116.67. The column 'Nuovo minimo tabellare' prints the total with the ex contingenza 439.83 and the EDR 10.33, as the tables of the verbale of 14 March 2023 do: 1116.67 + 439.83 + 10.33 = 1566.83. The three parts stay apart, as arts. 7 and 39 name the minimo and the contingenza separately.",
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2026-12-23T01:22:35Z",
+                "verification_status": "verified",
+                "verified_by": "claude-opus-5-6",
+                "verified_at": "2026-12-23T01:22:35Z",
+                "review_id": "2026-12-23-ai-autoscuole-renewal-2026",
+                "effective_from": "2026-11-01"
               }
             }
           }
@@ -1231,7 +1560,7 @@
     {
       "code": "2",
       "order": 2,
-      "description": "2° livello — impiegati con mansioni esecutive (es. responsabile di segreteria, istruttore di guida)",
+      "description": "2° livello — impiegati con mansioni esecutive (addetto segreteria, operazioni non complesse di studio; istruttore di guida fino al 31 ottobre 2026)",
       "base_salary": {
         "periods": [
           {
@@ -1282,7 +1611,7 @@
           },
           {
             "valid_from": "2022-02-01",
-            "valid_until": null,
+            "valid_until": "2026-11-01",
             "value": "938.41",
             "provenance": {
               "status": "derived",
@@ -1300,6 +1629,38 @@
                 "extraction_timestamp": "2026-09-12T00:00:00",
                 "verification_status": "verified",
                 "effective_from": "2021-01-01"
+              }
+            }
+          },
+          {
+            "valid_from": "2026-11-01",
+            "valid_until": null,
+            "value": "1061.82",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "autoscuole-rinnovo-2026-11-18",
+                  "title": "Ipotesi di accordo di rinnovo del CCNL Autoscuole 2024/2026, 18 novembre 2026, ratificata il 25 novembre 2026 (UNASCA)",
+                  "kind": "associazione",
+                  "url": "https://www.unasca.it/PDF/ccnl/CCNL%20AUT-STU%20IPOTESI%20DI%20ACCORDO%2018-11-2026.pdf",
+                  "published_on": "2026-11-18",
+                  "sha256": "d71199d26a8c1fb4f847a6a4ee980ce9fa59b110ab5a60efd7319366b3dc16de"
+                },
+                "page": "8",
+                "section": "Art. 52 - Minimi tabellari, livello 2°",
+                "quote": "119 2° 123.41 1.511,98"
+              },
+              "transformation": "Minimo tabellare of 1 February 2022 938.41 + increment 123.41 = 1061.82. The column 'Nuovo minimo tabellare' prints the total with the ex contingenza 439.83 and the EDR 10.33, as the tables of the verbale of 14 March 2023 do: 1061.82 + 439.83 + 10.33 = 1511.98. The three parts stay apart, as arts. 7 and 39 name the minimo and the contingenza separately.",
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2026-12-23T01:22:35Z",
+                "verification_status": "verified",
+                "verified_by": "claude-opus-5-6",
+                "verified_at": "2026-12-23T01:22:35Z",
+                "review_id": "2026-12-23-ai-autoscuole-renewal-2026",
+                "effective_from": "2026-11-01"
               }
             }
           }
@@ -1443,7 +1804,7 @@
           },
           {
             "valid_from": "2022-02-01",
-            "valid_until": null,
+            "valid_until": "2026-11-01",
             "value": "788.61",
             "provenance": {
               "status": "derived",
@@ -1461,6 +1822,38 @@
                 "extraction_timestamp": "2026-09-12T00:00:00",
                 "verification_status": "verified",
                 "effective_from": "2021-01-01"
+              }
+            }
+          },
+          {
+            "valid_from": "2026-11-01",
+            "valid_until": null,
+            "value": "892.31",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "autoscuole-rinnovo-2026-11-18",
+                  "title": "Ipotesi di accordo di rinnovo del CCNL Autoscuole 2024/2026, 18 novembre 2026, ratificata il 25 novembre 2026 (UNASCA)",
+                  "kind": "associazione",
+                  "url": "https://www.unasca.it/PDF/ccnl/CCNL%20AUT-STU%20IPOTESI%20DI%20ACCORDO%2018-11-2026.pdf",
+                  "published_on": "2026-11-18",
+                  "sha256": "d71199d26a8c1fb4f847a6a4ee980ce9fa59b110ab5a60efd7319366b3dc16de"
+                },
+                "page": "8",
+                "section": "Art. 52 - Minimi tabellari, livello 1°",
+                "quote": "100 1° 103.70 1.340,20"
+              },
+              "transformation": "Minimo tabellare of 1 February 2022 788.61 + increment 103.70 = 892.31. The column 'Nuovo minimo tabellare' prints the total with the ex contingenza 437.56 and the EDR 10.33, as the tables of the verbale of 14 March 2023 do: 892.31 + 437.56 + 10.33 = 1340.20. The three parts stay apart, as arts. 7 and 39 name the minimo and the contingenza separately.",
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2026-12-23T01:22:35Z",
+                "verification_status": "verified",
+                "verified_by": "claude-opus-5-6",
+                "verified_at": "2026-12-23T01:22:35Z",
+                "review_id": "2026-12-23-ai-autoscuole-renewal-2026",
+                "effective_from": "2026-11-01"
               }
             }
           }
@@ -1660,12 +2053,12 @@
   ],
   "ruleset": {
     "id": "ccnl/autoscuole-unasca",
-    "version": "2026.1",
+    "version": "2026.2",
     "effective_from": "2022-02-01",
     "effective_until": null,
     "source": "https://www.unasca.it/PDF/ccnl/Verbale_di_Accordo_Rettifica_tabelle14-03-2023.pdf",
     "verification_status": "unverified",
-    "source_hash": "66fe0d150f66b3e078189e901a4b89d2c21b1150b979c7d14523ed08d23cb442",
+    "source_hash": "2ae18f4b3d0d9aec0da619e951ff1a3d9ac3ffea8f1e067a9c39a32637e5b5a6",
     "published_at": "2026-09-12",
     "source_type": "contracting_party"
   },
