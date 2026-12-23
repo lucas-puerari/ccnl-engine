@@ -86,11 +86,13 @@
         "section": "Art. 19 V"
       },
       "discriminant": "45 hours at normal hourly pay for discontinuous occupations",
-      "rule": "",
+      "rule": "src/ccnl_engine/knowledge/agreement/aziende-termali-federterme.json#work_rules.time_supplements.week_divisors",
       "calculation": "base_salary",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement or verify 45 hours at normal hourly pay for discontinuous occupations with a collected test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_termali_pay_items_text.py::test_the_discontinuous_worker_is_paid_forty_five_hours"
+      ],
+      "remediation": "Recheck art. 19 V (PDF p. 34) at the next renewal: 45 hours at the normal hourly pay"
     },
     {
       "id": "base_salary_edr",
@@ -118,11 +120,16 @@
         "section": "Art. 23-bis V"
       },
       "discriminant": "extra workers 4/4S €14.10; 5 €13.55; 6 €12.45",
-      "rule": "",
+      "rule": "src/ccnl_engine/knowledge/agreement/aziende-termali-federterme.json#parameters.hourly_pay",
       "calculation": "base_salary",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Compute extra workers 4/4S €14.10; 5 €13.55; 6 €12.45; collect exact test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_termali_pay_items_text.py::test_an_extra_service_is_paid_four_hours_at_least[4S-126.90]",
+        "tests/knowledge/ccnl_engine/compensation/test_termali_pay_items_text.py::test_an_extra_service_is_paid_four_hours_at_least[4-126.90]",
+        "tests/knowledge/ccnl_engine/compensation/test_termali_pay_items_text.py::test_an_extra_service_is_paid_four_hours_at_least[5-121.95]",
+        "tests/knowledge/ccnl_engine/compensation/test_termali_pay_items_text.py::test_an_extra_service_is_paid_four_hours_at_least[6-112.05]"
+      ],
+      "remediation": "Recheck art. 23-bis (PDF p. 39) at the next renewal: the hourly rates and the four hours"
     },
     {
       "id": "base_salary_nine_levels",
@@ -210,11 +217,15 @@
         "section": "Art. 49 I"
       },
       "discriminant": "cash handling 7% base plus contingency",
-      "rule": "",
+      "rule": "src/ccnl_engine/knowledge/agreement/aziende-termali-federterme.json#levels",
       "calculation": "cash_handling",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Compute cash handling 7% base plus contingency; collect exact test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_termali_pay_items_text.py::test_the_cash_handling_is_seven_per_cent",
+        "tests/knowledge/ccnl_engine/compensation/test_termali_pay_items_text.py::test_the_cash_handling_is_in_the_extra_months[fourteenth]",
+        "tests/knowledge/ccnl_engine/compensation/test_termali_pay_items_text.py::test_the_cash_handling_is_in_the_extra_months[thirteenth]"
+      ],
+      "remediation": "Recheck art. 49 (PDF p. 58) at the next renewal: 7% of the minimo and the contingenza"
     },
     {
       "id": "child_school_transport_remote_school",
@@ -361,11 +372,13 @@
         "section": "Art. 16 II"
       },
       "discriminant": "higher duty minimum differential",
-      "rule": "",
+      "rule": "src/ccnl_engine/knowledge/agreement/aziende-termali-federterme.json#levels",
       "calculation": "higher_duties",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Compute higher duty minimum differential; collect exact test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_termali_higher_duties_text.py::test_the_days_of_the_higher_level_are_paid_at_it"
+      ],
+      "remediation": "Recheck art. 16 II (PDF p. 32) at the next renewal: not less than the difference of the minimi"
     },
     {
       "id": "hourly_base_monthly_divisor",
@@ -443,11 +456,13 @@
         "section": "Art. 19 V"
       },
       "discriminant": "discontinuous 45-hour threshold",
-      "rule": "",
+      "rule": "src/ccnl_engine/knowledge/agreement/aziende-termali-federterme.json#work_rules.time_supplements.week_divisors",
       "calculation": "overtime",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Compute discontinuous 45-hour threshold; collect exact test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_termali_pay_items_text.py::test_the_discontinuous_worker_is_paid_forty_five_hours"
+      ],
+      "remediation": "Recheck art. 19 V (PDF p. 34) at the next renewal: the premiums of art. 24 past the 45 hours"
     },
     {
       "id": "overtime_impiegati",
@@ -656,11 +671,13 @@
         "section": "Art. 48 VI"
       },
       "discriminant": "basic education 150 hours per triennium",
-      "rule": "",
+      "rule": "src/ccnl_engine/knowledge/agreement/aziende-termali-federterme.json#work_rules.study_permits.compulsory_schooling",
       "calculation": "paid_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Compute basic education 150 hours per triennium; collect exact test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_termali_pay_items_text.py::test_the_study_permits_keep_the_month_whole[compulsory_schooling-150]"
+      ],
+      "remediation": "Recheck art. 48 VI (PDF p. 57) at the next renewal: 150 hours in three years"
     },
     {
       "id": "paid_leave_study_90",
@@ -671,11 +688,13 @@
         "section": "Art. 48 V"
       },
       "discriminant": "study 90 hours per 3 years",
-      "rule": "",
+      "rule": "src/ccnl_engine/knowledge/agreement/aziende-termali-federterme.json#work_rules.study_permits.right_to_study",
       "calculation": "paid_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Compute study 90 hours per 3 years; collect exact test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_termali_pay_items_text.py::test_the_study_permits_keep_the_month_whole[right_to_study-90]"
+      ],
+      "remediation": "Recheck art. 48 V (PDF p. 57) at the next renewal: 90 hours in three years"
     },
     {
       "id": "paid_leave_union_directors",
@@ -816,11 +835,14 @@
         "section": "Art. 38 II"
       },
       "discriminant": "seasonal fixed term 8.52/month",
-      "rule": "",
+      "rule": "src/ccnl_engine/knowledge/agreement/aziende-termali-federterme.json#parameters.season_end_bonus",
       "calculation": "seasonal_bonus",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Compute seasonal fixed term 8.52/month; collect exact test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_termali_pay_items_text.py::test_the_end_of_a_season_pays_its_bonus[3-impiegato-amounts0]",
+        "tests/knowledge/ccnl_engine/compensation/test_termali_pay_items_text.py::test_the_bonus_waits_for_the_end"
+      ],
+      "remediation": "Recheck art. 38 (PDF pp. 47-48) at the next renewal: 8.52 a month"
     },
     {
       "id": "seasonal_bonus_levels_4_6",
@@ -831,11 +853,14 @@
         "section": "Art. 38 II"
       },
       "discriminant": "seasonal fixed term 5.68/month",
-      "rule": "",
+      "rule": "src/ccnl_engine/knowledge/agreement/aziende-termali-federterme.json#parameters.season_end_bonus",
       "calculation": "seasonal_bonus",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Compute seasonal fixed term 5.68/month; collect exact test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_termali_pay_items_text.py::test_the_end_of_a_season_pays_its_bonus[5-operaio-amounts1]",
+        "tests/knowledge/ccnl_engine/compensation/test_termali_pay_items_text.py::test_the_bonus_waits_for_the_end"
+      ],
+      "remediation": "Recheck art. 38 (PDF pp. 47-48) at the next renewal: 5.68 a month"
     },
     {
       "id": "seniority_general",
@@ -1239,11 +1264,15 @@
         "section": "Art. 41 III"
       },
       "discriminant": "transfer with dependents one monthly wage, halved with lodging",
-      "rule": "",
+      "rule": "src/ccnl_engine/knowledge/agreement/aziende-termali-federterme.json#work_rules.travel_allowance.relocation_months",
       "calculation": "transfer_allowance",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Compute transfer with dependents one monthly wage, halved with lodging; collect exact test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_termali_pay_items_text.py::test_a_transfer_pays_a_month_or_half[spouse]",
+        "tests/knowledge/ccnl_engine/compensation/test_termali_pay_items_text.py::test_a_transfer_pays_a_month_or_half[child]",
+        "tests/knowledge/ccnl_engine/compensation/test_termali_pay_items_text.py::test_a_transfer_pays_a_month_or_half[family-lodged]"
+      ],
+      "remediation": "Recheck art. 41 III and IV (PDF p. 49) at the next renewal: a month of pay, half with a lodging"
     },
     {
       "id": "transfer_allowance_single",
@@ -1254,11 +1283,14 @@
         "section": "Art. 41 III"
       },
       "discriminant": "transfer without dependents half monthly wage, halved with lodging",
-      "rule": "",
+      "rule": "src/ccnl_engine/knowledge/agreement/aziende-termali-federterme.json#work_rules.travel_allowance.relocation_months",
       "calculation": "transfer_allowance",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Compute transfer without dependents half monthly wage, halved with lodging; collect exact test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_termali_pay_items_text.py::test_a_transfer_pays_a_month_or_half[alone]",
+        "tests/knowledge/ccnl_engine/compensation/test_termali_pay_items_text.py::test_a_transfer_pays_a_month_or_half[alone-lodged]"
+      ],
+      "remediation": "Recheck art. 41 III and IV (PDF p. 49) at the next renewal: half a month of pay, half of it with a lodging"
     },
     {
       "id": "transport_allowance_own_vehicle",
@@ -1284,11 +1316,16 @@
         "section": "Art. 40 II"
       },
       "discriminant": "travel hours past eight 50% ordinary",
-      "rule": "",
+      "rule": "src/ccnl_engine/knowledge/agreement/aziende-termali-federterme.json#work_rules.travel_allowance.travel_hours_tiers",
       "calculation": "travel_time",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Compute travel hours past eight 50% ordinary; collect exact test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_termali_pay_items_text.py::test_the_hours_of_travel_are_paid_in_two_spans[two-past-eight]",
+        "tests/knowledge/ccnl_engine/compensation/test_termali_pay_items_text.py::test_the_hours_of_travel_are_paid_in_two_spans[six-at-work]",
+        "tests/knowledge/ccnl_engine/compensation/test_termali_pay_items_text.py::test_the_hours_of_travel_are_paid_in_two_spans[eight-at-work]",
+        "tests/knowledge/ccnl_engine/compensation/test_termali_pay_items_text.py::test_the_hours_of_travel_are_paid_in_two_spans[nine-at-work]"
+      ],
+      "remediation": "Recheck art. 40 II (PDF p. 49) at the next renewal: half pay past the 8 hours"
     },
     {
       "id": "travel_time_first_8",
@@ -1299,11 +1336,16 @@
         "section": "Art. 40 II"
       },
       "discriminant": "travel first eight hours ordinary wage",
-      "rule": "",
+      "rule": "src/ccnl_engine/knowledge/agreement/aziende-termali-federterme.json#work_rules.travel_allowance.travel_hours_tiers",
       "calculation": "travel_time",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Compute travel first eight hours ordinary wage; collect exact test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_termali_pay_items_text.py::test_the_hours_of_travel_are_paid_in_two_spans[five]",
+        "tests/knowledge/ccnl_engine/compensation/test_termali_pay_items_text.py::test_the_hours_of_travel_are_paid_in_two_spans[eight]",
+        "tests/knowledge/ccnl_engine/compensation/test_termali_pay_items_text.py::test_the_hours_of_travel_are_paid_in_two_spans[six-at-work]",
+        "tests/knowledge/ccnl_engine/compensation/test_termali_pay_items_text.py::test_the_travel_within_the_comune_is_not_a_trasferta"
+      ],
+      "remediation": "Recheck art. 40 II (PDF p. 49) at the next renewal: the first 8 hours whole"
     },
     {
       "id": "unpaid_leave_short",

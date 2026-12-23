@@ -129,6 +129,12 @@ def test_an_unknown_choice_names_the_fact() -> None:
     december = _run(None, PeriodId(2026, 12), _NOVEMBER)
 
     assert "permit_carryover" in {b.detail for b in december.blockers}
+    (decision,) = [d for d in december.decisions if d.capability == "leave"]
+    assert decision.reason_code == "permit_carryover_unknown"
+    assert decision.rule.endswith("work_rules.leave_rules.permit_deadline")
+    assert decision.rule_version is not None
+    assert decision.source is not None
+    assert decision.source.page == "156"
     assert "permit_carryover" not in {
         b.detail for b in _run(None, PeriodId(2026, 11)).blockers
     }

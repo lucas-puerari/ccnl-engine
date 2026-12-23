@@ -13,8 +13,10 @@ from ccnl_engine.provenance.source.rule.models import RuleProvenance
 from ccnl_engine.working_time.supplement.models import HourlyBaseMethod
 from ccnl_engine.working_time.travel.agreed.models import AgreedDiaria
 from ccnl_engine.working_time.travel.band.models import TravelAllowanceBand
+from ccnl_engine.working_time.travel.hours.models import TravelHoursTiers
 from ccnl_engine.working_time.travel.relocation.models import (
     RelocationDays,
+    RelocationMonths,
     RelocationShare,
 )
 from ccnl_engine.working_time.travel.share.models import TravelDailyShare
@@ -183,23 +185,19 @@ class CcnlTravelAllowance(BaseModel):
             whose roles are unknown or hold none of them takes this one.
         outside_municipality_only: Whether only a trasferta outside the
             comune of the place of work is paid the allowance (Quadri e
-            impiegati agricoli art. 38: "in caso di trasferta al di fuori
-            dal territorio comunale sede di lavoro"); one within it is
-            refunded its costs and paid none.
+            impiegati agricoli art. 38); one within it is refunded its costs.
         mission_days_from: Calendar days the whole mission must span for the
-            allowance (AGIDAE Scuola art. 36 c. 2: the staff "impegnato per
-            più giorni", 2); a shorter one is paid none.  ``None`` for every
-            mission.
+            allowance (AGIDAE Scuola art. 36 c. 2, 2); a shorter one is paid
+            none.  ``None`` for every mission.
         subsectors: The sub-sectors (``EmployerProfile.subsector``) the
             allowance is for; the employers of the others refund the costs
             and pay none (Industria turistica art. 196: the imprese di viaggi
             only).  Empty for every employer.
         others_agreed: Whether the sub-sectors outside :attr:`subsectors`,
             and an employer stating none, set their diaria by company or
-            territorial agreement (Tessile moda artigianato art. 85: "da
-            determinarsi direttamente o, in difetto, dalle Organizzazioni
-            territoriali"): an event of theirs without ``daily_amount`` is
-            paid none, with a notice that does not block the payment.
+            territorial agreement (Tessile moda artigianato art. 85):
+            an event of theirs without ``daily_amount`` is paid none, with a
+            notice that does not block the payment.
         agreed_diaria: The levels whose diaria is the individual agreement's
             and its shares (:class:`AgreedDiaria`); ``None`` for no such level.
         relocation_child_share: Share of the diaria of a transfer paid for
@@ -209,6 +207,7 @@ class CcnlTravelAllowance(BaseModel):
         relocation_days: Days of diaria a transfer pays to some levels,
             whatever the event's ``days``; ``None`` for no such clause.
         relocation_share: The diaria of a transfer as a share of the pay.
+        relocation_months: Months of pay of a transfer, in place of a diaria.
         provenance: Source and status of the amounts.
     """
 
@@ -237,6 +236,7 @@ class CcnlTravelAllowance(BaseModel):
     day_expense_share: Decimal | None = Field(default=None, gt=0, le=Decimal(1))
     travel_hours_share: Decimal | None = Field(default=None, gt=0, le=Decimal(2))
     travel_hours_base: HourlyBaseMethod | None = None
+    travel_hours_tiers: TravelHoursTiers | None = None
     travel_hours_absorbed: bool = False
     meal_day: TravelMealDay | None = None
     quotas: TravelQuotas | None = None
@@ -256,6 +256,7 @@ class CcnlTravelAllowance(BaseModel):
     relocation_child_share: Decimal | None = Field(default=None, gt=0, le=Decimal(1))
     relocation_days: RelocationDays | None = None
     relocation_share: RelocationShare | None = None
+    relocation_months: RelocationMonths | None = None
     provenance: RuleProvenance | None = None
 
     @model_validator(mode="after")

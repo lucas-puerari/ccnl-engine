@@ -62,7 +62,7 @@ def test_a_ccnl_without_independent_evidence_is_left_out() -> None:
     view = comparisons(matrix())
 
     assert view["totals"] == list(AXES)
-    assert "autoscuole-unasca" not in view["ccnl"]
+    assert "concia-unic" not in view["ccnl"]
     ance = view["ccnl"]["edilizia-ance"]
     assert ance["scenarios"] == []
     assert ance["covered"]

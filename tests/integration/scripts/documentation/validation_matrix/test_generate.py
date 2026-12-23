@@ -17,7 +17,7 @@ from scripts.documentation.validation_matrix.generate import (
     matrix,
     summary,
 )
-from scripts.provenance.reference_case.check import AXES, AXIS_OF
+from scripts.provenance.reference_case.check import AXES, AXIS_OF, CaseEvidence
 from scripts.provenance.replay.check import credited_records
 
 if TYPE_CHECKING:
@@ -45,12 +45,12 @@ def test_every_production_ccnl_is_listed_with_evidence() -> None:
 def test_the_independence_of_each_kind_of_evidence_is_kept_apart() -> None:
     """Metalmeccanico has all three kinds; a source-linked case is no output."""
     metal = matrix()["metalmeccanico-federmeccanica"]
-    autoscuole = matrix()["autoscuole-unasca"]
+    concia = matrix()["concia-unic"]
 
     assert metal.independence == {"hand oracle", "provider output", "source-linked"}
     assert {"termination", "extra month"} <= metal.cycles
     assert {"tfr", "employer_cost", "net"} <= metal.outputs.keys()
-    assert autoscuole.independence == {"source-linked"}
+    assert concia.independence == {"source-linked"}
 
 
 def test_an_output_keeps_the_independence_of_its_own_evidence() -> None:
@@ -81,6 +81,22 @@ def test_the_page_shows_the_strongest_independence_of_each_output() -> None:
 
 def _row() -> Row:
     return Row(readiness="production", last_review="—", review_due="—")
+
+
+def test_a_generated_payslip_is_named_and_credits_nothing_by_itself(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """The source names it; the totals come from its validation packet."""
+    case = CaseEvidence("a", "verified", ("net",), (), "provider_output")
+    monkeypatch.setattr(generate, "_agreements", lambda: {"a": _row()})
+    monkeypatch.setattr(generate, "index", lambda: {"a": (case,)})
+    for other in ("_add_payslips", "_add_oracles", "_add_packets"):
+        monkeypatch.setattr(generate, other, lambda _: None)
+
+    row = matrix()["a"]
+
+    assert row.sources == {"payslip generated on fictitious data"}
+    assert not row.outputs
 
 
 def test_fixed_allowances_do_not_cover_the_gross() -> None:

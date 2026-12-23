@@ -7,9 +7,10 @@ treatment for the "lavoratori non in prova" whatever their contract.  In both
 the clause of the advance of the INAIL indemnity is part of that treatment
 (Federmeccanica art. 1, pp. 156-157).  In the probation the law alone is due:
 the day of the injury whole, 60% of the pay of the waiting days and the INAIL
-indemnity, which INAIL pays to the worker itself.  The injury prolongs the probation by its length (art. 7 of
-the annex, D.Lgs. 104/2022 art. 7 c. 3), so one that starts in it stays in it
-to its end.  The top-up of a holiday has its own clause and stays.
+indemnity, which INAIL pays to the worker itself.  The injury prolongs the
+probation by its length (art. 7 of the annex, D.Lgs. 104/2022 art. 7 c. 3), so
+one that starts in it stays in it to its end.  The top-up of a
+holiday has its own clause and stays.
 """
 
 from __future__ import annotations
