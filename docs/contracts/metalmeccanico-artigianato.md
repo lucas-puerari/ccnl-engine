@@ -44,7 +44,7 @@ Derived from the capability registry. The scenario features and the ones outside
 |---|---|---|
 | **Extraction method** | 🤖 AI-assisted | How the values were read from the sources |
 | **Extraction review** | 🔴 Unverified | Whether a person checked the extracted file against its sources |
-| **Rule provenance** | 76 verified / 14 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md#provenance-status)) |
+| **Rule provenance** | 76 verified / 21 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md#provenance-status)) |
 | **Ruleset confidence** | 🔴 Unverified | The confidence the ruleset declares as a whole |
 | **Readiness** | 🧪 Exploratory | Whether runs of this contract can be paid in `operational` mode ([tiers](../trust/what-is-verified.md#the-three-tiers)) |
 
@@ -53,7 +53,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Last renewal** | 2024-11-19 |
-| **Last review** | 2026-12-22 |
+| **Last review** | 2026-12-23 |
 | **Latest salary tranche** | 2026-11-01 |
 
 ## Review history
@@ -91,6 +91,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-12-22 | claude-opus-5-6 (ai) | The daily hour threshold of the overtime bands: which hours of the day it counts. | confirmed | Art. 22 (p. 84, Settore Metalmeccanica and Settore Orafi; p. 85, Odontotecnica): Saturday overtime 25% 'per le prime 3 ore', 50% for 'tutte le ore successive'. The count is that of the Saturday worked; the engine now places the hours from the events of the day. |
 | 2026-12-22 | claude-opus-5-6 (ai) | Arts. 62 and 67 of the CCNL Area Meccanica (EBNA print of 2026, PDF pp. 192, 202), with the quadri (p. 120), the goldsmiths (arts. 75 and 80, pp. 212, 222) and the articles of the other sectors (pp. 223, 232, 242). | corrected | The earlier reading had only art. 66 of the renewal of 2024 (operai); the 2026 print has the impiegati table in art. 67.<br>Art. 62 gives the 2 bis the terms of the third and fourth category by a sentence of its own; an operaio of level 2 and an impiegato of 2 bis have none. |
 | 2026-12-22 | claude-opus-5-6 (ai) | The last sentence of art. 67 (impiegati) and the end of art. 62 (operai) of the CCNL Area Meccanica, EBNA print of 2026 (PDF pp. 192, 202, page images), with art. 68 on the TFR (pp. 202-203). | corrected | Art. 67 counts the notice paid in lieu in the service for the TFR and art. 62 does not: the indemnity of the impiegati and quadri enters the TFR base, that of the operai stays out.<br>Art. 68 leaves the TFR to art. 2120 c.c. and excludes the overtime alone: nothing in it keeps the indemnity out. |
+| 2026-12-23 | claude-opus-5-6 (ai) | Overtime of the workers with funzioni direttive: art. 22, PDF p. 118 to 120 (page images of p. 119 and 120), and the note to the tables, p. 149. | corrected | The level 1Q and the level 1 with funzioni direttive took the overtime with its premium: art. 22 leaves them out and gives them the monthly allowance of EUR 70 and 50 in its place.<br>Kept as they were: the premiums for ordinary night and holiday work of the same workers. The article covers them too, but only for those whose hours cannot be measured, and an hour stated for them has been measured: the reading that favours the worker. |
 
 ## Salary table
 
