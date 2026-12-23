@@ -186,14 +186,14 @@ def _handle_standard(
     ]
     substitute_delta = _ZERO
 
-    cap_used = _ZERO
+    cap_used = renewal_taxed = _ZERO
     regime = apply_preferential_regime(
         event, kind, treatment.substitute, ctx, gross, resolution.policy_id
     )
     if regime is not None:
         intents.extend(regime.intents)
         dirpef = regime.ordinary_amount
-        cap_used = regime.cap_used
+        cap_used, renewal_taxed = regime.cap_used, regime.renewal_taxed
         decisions.append(regime.decision)
         if regime.issue is not None:
             issues.append(regime.issue)
@@ -214,6 +214,7 @@ def _handle_standard(
         separate_irpef_delta=dirpef if _premium(event) else _ZERO,
         substitute_delta=substitute_delta,
         regime_cap_used=cap_used,
+        renewal_taxed=renewal_taxed,
         decisions=decisions,
         issues=issues,
         limitations=limitations,

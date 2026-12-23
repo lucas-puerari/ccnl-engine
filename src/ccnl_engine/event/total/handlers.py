@@ -132,7 +132,8 @@ class _EventTotals:
     ``paid_sick_gap`` is the deduction of the sick days the CCNL pays less
     what is paid for them; ``insurer_ratei`` the part of the insurer
     indemnities for the ratei of the extra months, ``insurer_ferie`` that
-    for the ferie.
+    for the ferie.  ``renewal_taxed`` are the renewal increments taxed at 5%
+    (L. 199/2025 art. 1 c. 7).
     """
 
     inps_base: Decimal
@@ -154,6 +155,7 @@ class _EventTotals:
     paid_sick_gap: Decimal = _ZERO
     insurer_ratei: Decimal = _ZERO
     insurer_ferie: Decimal = _ZERO
+    renewal_taxed: Decimal = _ZERO
 
 
 @dataclass
@@ -189,6 +191,7 @@ class _EventAccumulator:
     paid_sick_gap: Decimal = _ZERO
     insurer_ratei: Decimal = _ZERO
     insurer_ferie: Decimal = _ZERO
+    renewal_taxed: Decimal = _ZERO
     sick_days: set[date] = field(default_factory=set)
     limitations: set[str] = field(default_factory=set)
     work_tfr: TfrShare = field(default_factory=TfrShare)
@@ -229,6 +232,7 @@ class _EventAccumulator:
         self.paid_sick_gap += result.paid_sick_gap
         self.insurer_ratei += result.insurer_ratei
         self.insurer_ferie += result.insurer_ferie
+        self.renewal_taxed += result.renewal_taxed
         self.sick_days.update(result.sick_days)
 
     def totals(self) -> _EventTotals:
@@ -258,4 +262,5 @@ class _EventAccumulator:
             paid_sick_gap=self.paid_sick_gap,
             insurer_ratei=self.insurer_ratei,
             insurer_ferie=self.insurer_ferie,
+            renewal_taxed=self.renewal_taxed,
         )

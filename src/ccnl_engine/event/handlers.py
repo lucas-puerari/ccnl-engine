@@ -155,6 +155,7 @@ class EventEffect:
         new_cumulative_taxed: Updated cumulative taxed fringe (FringeEvent only).
         regime_cap_used: Part of the annual cap of the work-time regime
             consumed by the event.
+        renewal_taxed: Renewal increment of the event taxed at 5%.
         decisions: Decisions taken on the event, e.g. a regime eligibility.
         issues: Conditions raised by the event; each blocks payability.
         sickness_episode: Sickness episode the event processed, cut at its
@@ -185,6 +186,7 @@ class EventEffect:
     new_cumulative_fringe: Decimal | None = None
     new_cumulative_taxed: Decimal | None = None
     regime_cap_used: Decimal = _ZERO
+    renewal_taxed: Decimal = _ZERO
     decisions: list[CalculationDecision] = field(default_factory=list)
     issues: list[CalculationIssue] = field(default_factory=list)
     sickness_episode: SicknessEpisode | None = None

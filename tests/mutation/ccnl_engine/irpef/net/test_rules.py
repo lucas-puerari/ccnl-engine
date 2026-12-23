@@ -22,7 +22,7 @@ from __future__ import annotations
 from decimal import Decimal
 
 from ccnl_engine.irpef.models import WorkDeductionMinimum
-from ccnl_engine.irpef.net.rules import net_irpef
+from ccnl_engine.irpef.net.rules import CapacityTest, NetIrpef, net_irpef
 from tests.unit.ccnl_engine.builders import WORK_DEDUCTION_2026, make_year_rules
 
 #: The rules carry the 16-ter block, so the test fails if the engine uses it.
@@ -113,3 +113,69 @@ def test_the_ulteriore_removes_only_the_tax_left_after_art12_and_art13() -> None
     assert result.ulteriore is not None
     assert Decimal(0) < residual < result.ulteriore.amount
     assert result.ulteriore_effect == residual
+
+
+def test_the_capacity_test_adds_the_substitute_income_to_both_sides() -> None:
+    """14,000 ordinary and 2,000 at 5%: gross tax and deduction of 16,000.
+
+    16,000 x 23% = 3,680.00; 1,910 + 1,190 x 12,000 / 13,000 (0.9230, art. 13
+    c. 6 TUIR) = 3,008.37.  The net tax keeps those of 14,000.
+    """
+    rules = make_year_rules()
+
+    annual = net_irpef(
+        Decimal(14000),
+        rules,
+        family_deductions=Decimal(0),
+        eligible_work_days=365,
+        fixed_term=False,
+        substitute_income=Decimal(2000),
+    )
+
+    assert annual.gross == Decimal("3220.00")
+    assert annual.work_deduction == Decimal("1955.00")
+    assert annual.tested == CapacityTest(
+        Decimal(2000), Decimal("3680.00"), Decimal("3008.37")
+    )
+
+
+def test_the_capacity_test_reads_days_term_and_other_income() -> None:
+    """The deduction of the test follows the same facts as the one withheld.
+
+    92 days, minimum of 2,400 for a fixed term: 604.93 (as above), against
+    504.11 open-ended.  A year with 10,000 of other income reads 18,000:
+    1,910 + 1,190 x 0.7692 = 2,825.35.
+    """
+    rules = make_year_rules().model_copy(
+        update={
+            "work_deduction": WORK_DEDUCTION_2026.model_copy(
+                update={
+                    "minimum": WorkDeductionMinimum(
+                        open_ended=Decimal(2000), fixed_term=Decimal(2400)
+                    )
+                }
+            )
+        }
+    )
+
+    def tested(days: int, other: int, *, fixed_term: bool) -> Decimal:
+        return net_irpef(
+            Decimal(7000),
+            rules,
+            family_deductions=Decimal(0),
+            eligible_work_days=days,
+            fixed_term=fixed_term,
+            other_income=Decimal(other),
+            substitute_income=Decimal(1000),
+        ).tested.work_deduction
+
+    assert tested(92, 0, fixed_term=True) == Decimal("604.93")
+    assert tested(92, 0, fixed_term=False) == Decimal("504.11")
+    assert tested(365, 10000, fixed_term=False) == Decimal("2825.35")
+
+
+def test_without_a_test_the_ordinary_amounts_are_compared() -> None:
+    """An annual tax built by hand tests its own gross tax and deduction."""
+    annual = NetIrpef(Decimal(2000), Decimal(1955), Decimal(0), None)
+
+    assert annual.tested == CapacityTest(Decimal(0), Decimal(2000), Decimal(1955))
