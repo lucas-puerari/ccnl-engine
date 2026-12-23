@@ -28,9 +28,10 @@ It gives way to a clause of one quota for each day of absence
 twenty-sixth good "ivi compresi i casi di trattenuta per assenze non
 retribuite"; Commercio art. 214 applies it "in tutti i casi", withheld or
 paid, and art. 239 deducts "tante quote giornaliere [...] quante sono le
-giornate di assenza".  The clause prices a day of absence and does not leave
-work unpaid (art. 36 Cost., art. 2094 c.c.): a month with a day worked, or one
-the employer owes (the day of an injury), keeps one quota.
+giornate di assenza".  The clause prices a day of absence and does not speak
+of the day worked: that a month with one, or with a day the employer owes (the
+day of an injury), keeps one quota is the reading of the engine, from the law
+(art. 36 Cost., art. 2094 c.c.).
 
 Beside a sickness or another suspension with its own pay the three hold for
 the leaves without employer pay together, parental and extraordinary leaves
