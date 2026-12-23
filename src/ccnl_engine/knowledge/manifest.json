@@ -337,7 +337,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/calzaturiero-assocalzaturifici",
       "ruleset_version": "2026.2",
-      "source_hash": "c90ddc61aeb010bb395438d40f301ecee56e01edbbd1bf89e7a0b038f8d16334",
+      "source_hash": "6cc9673c9133efee44845706fa395112f5b52c3716f14a740eb8fa0fb942ea5e",
       "source_type": "commercial_secondary",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/calzaturiero-assocalzaturifici.json.gz"
@@ -1105,7 +1105,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/gomma-plastica-federazione-gomma-plastica",
       "ruleset_version": "2026.2",
-      "source_hash": "bff9482191ef655470d8a79883d3a1b0e8096f2426d6d90b5b193dd4b6461b12",
+      "source_hash": "04f892c639828b847739a2bc935270aa12d71bb0e1c1c9e6c051ac729fa94d71",
       "source_type": "contracting_party",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/gomma-plastica-federazione-gomma-plastica.json.gz"
@@ -1292,7 +1292,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/lavanderie-industriali-assosistema",
       "ruleset_version": "2026.2",
-      "source_hash": "191702d80c9ffe8c2845592955393e0e7747be541a121799607d5ed2b96e3eef",
+      "source_hash": "63049295fa6f4b3890992e3405499bf31c201952eb5174f287d01dbcc49af761",
       "source_type": "contracting_party",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/lavanderie-industriali-assosistema.json.gz"
@@ -2125,7 +2125,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/tessile-smi",
       "ruleset_version": "2026.2",
-      "source_hash": "edfc2871f308f767b0bcb5658f30a0e498b0db9d07872f7025498def91c83d84",
+      "source_hash": "5d1281d867d6a2386cd391633e0c7f8a0675b8c7b920b9a46c1d47e3a77b688c",
       "source_type": "contracting_party",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/tessile-smi.json.gz"
