@@ -1,9 +1,10 @@
 """The contractual funds of a month whose events leave no pay.
 
-The payslip is at zero.  Fondo Est suspends the contribution in an unpaid
-leave, so neither the 13.00 of Commercio nor the 12.00 of Pubblici esercizi is
-owed; FONTUR is owed by the employer (10.00) and the worker's share is not
-withheld, which a notice says.  No share in percent and no elemento distinto
+The payslip is at zero.  Fondo Est and FONTUR suspend the contribution in an
+unpaid leave, so neither the 13.00 of Commercio, nor the 12.00 of Pubblici
+esercizi, nor the 10.00 of the Terme is owed; FAST (Turismo), not read as
+suspended, is owed by the employer (10.00).  No share of the worker is withheld,
+which a notice says.  No share in percent and no elemento distinto
 is due.
 """
 
@@ -47,12 +48,13 @@ from ccnl_engine.ledger.models import AccountKind
 _D = Decimal
 _HIRED = date(2015, 1, 1)
 _COMMERCIO, _FIPE = "commercio-confcommercio", "pubblici-esercizi-fipe-angem"
-_TERMALI = "aziende-termali-federterme"
+_TERMALI, _TURISMO = "aziende-termali-federterme", "turismo-federalberghi"
 _FUNDS = frozenset({"ebt", "fondo_est"})
 _LEVELS = {
     _COMMERCIO: ("4", WorkerCategory.IMPIEGATO),
     _FIPE: ("4", WorkerCategory.OPERAIO),
     _TERMALI: ("6", WorkerCategory.OPERAIO),
+    _TURISMO: ("4", WorkerCategory.OPERAIO),
 }
 
 
@@ -106,14 +108,15 @@ def _sum(result: PeriodResult, account: AccountKind) -> Decimal:
         (_FIPE, _FUNDS | {"covelco"}, "0"),
         (_FIPE, frozenset(), "0"),
         (_TERMALI, None, "0"),
-        (_TERMALI, frozenset({"fontur_terme"}), "10.00"),
+        (_TERMALI, frozenset({"fontur_terme"}), "0"),
         (_TERMALI, frozenset(), "0"),
+        (_TURISMO, frozenset({"fast"}), "10.00"),
     ],
 )
 def test_an_unpaid_month_is_a_payslip_at_zero(
     ccnl_id: str, funds: frozenset[str] | None, employer: str
 ) -> None:
-    """The employer's share of FONTUR alone, with or without the funds."""
+    """The employer's share of FAST alone, with or without the funds."""
     result = _run(ccnl_id, funds, _off())
     assert result.period_net == 0
     assert result.period_gross == result.unpaid_absence_deduction
@@ -121,7 +124,7 @@ def test_an_unpaid_month_is_a_payslip_at_zero(
     assert _sum(result, AccountKind.BILATERAL_FUND_EMPLOYEE) == 0
     codes = {i.code for i in result.issues}
     assert IDLE_SHARE in codes
-    assert (SUSPENDED in codes) is (ccnl_id != _TERMALI)
+    assert (SUSPENDED in codes) is (ccnl_id != _TURISMO)
 
 
 def test_a_sickness_past_the_paid_days_is_a_payslip_at_zero() -> None:
