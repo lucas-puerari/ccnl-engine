@@ -18,11 +18,15 @@ class OvertimeKind(StrEnum):
             nor a holiday, where the CCNL pays it apart (Commercio art. 149:
             "le ore straordinarie di lavoro prestato nei giorni festivi o la
             domenica", 30%); without a band, as ``WEEKDAY``.  Night, rest-day
-            and holiday overtime keep their own kinds.
+            and holiday overtime keep their own kinds.  The rest falls on
+            another day: the festive overtime 'con riposo compensativo'
+            (Federmeccanica art. 7 row f, 35%).  A Sunday without that rest
+            is ``HOLIDAY`` or ``REST_DAY`` (row e, 55%).
         NIGHT_HOLIDAY: Night overtime on a public holiday (festivo notturno).
         NIGHT_SUNDAY: Night overtime on a Sunday that is not a holiday, where
             the CCNL pays it apart (Energia art. 28: "Notturno domenicale
-            1,75"); without a band, as ``NIGHT``.
+            1,75"); without a band, as ``NIGHT``.  The rest falls on another
+            day (Federmeccanica row m); without it, ``NIGHT_HOLIDAY`` (row l).
         SUPPLEMENTARY: Part-time hours beyond the agreed ones within the full
             week (D.Lgs. 81/2015 art. 6 c. 2), at the supplementare band.
         ELASTIC_PLACEMENT: Part-time hours moved to another time under an
@@ -105,7 +109,8 @@ class HolidayWorkKind(StrEnum):
             (Federmeccanica art. 7 row h, shift column); hours before 22:00
             are ``NIGHT_HOLIDAY``.
         NIGHT_HOLIDAY_SHIFT_COMPENSATORY_REST: The same shift hours with a
-            compensatory rest day (row i, shift column).
+            compensatory rest day (row i, shift column); a Sunday night with
+            the rest on another day is this one, not a night shift event.
         SATURDAY_SIXTH_DAY: Ordinary hours worked on Saturday or the sixth
             day of the week (Alimentari art. 31).
         NIGHT_SUNDAY: Ordinary hours worked on a Sunday at night, where the

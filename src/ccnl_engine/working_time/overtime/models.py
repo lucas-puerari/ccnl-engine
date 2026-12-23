@@ -7,7 +7,6 @@ from decimal import Decimal
 from typing import TYPE_CHECKING
 
 from ccnl_engine.compensation.seasonal.rules import seasonal_worker
-from ccnl_engine.employment.fixed_term.inputs import FixedTerm
 from ccnl_engine.errors import MissingRequiredFactError
 from ccnl_engine.working_time.inputs import (
     HolidayWorkEvent,
@@ -136,8 +135,8 @@ class CCNLOvertimeBands:
         Returns:
             :meth:`of` with the competence year, the level and the headcount,
             :meth:`placing` the events of the run in their day;
-            without the bank rule for a worker outside the fixed-term, or
-            the seasonal, workers the CCNL keeps the bank to.
+            without the bank rule for a worker outside the seasonal workers
+            the CCNL keeps the bank to.
         """
         bands = cls.of(
             ctx.contract.ccnl,
@@ -153,15 +152,10 @@ class CCNLOvertimeBands:
         supplements = None if rules is None else rules.time_supplements
         if supplements is None:
             return bands
-        contract = ctx.request.contract_type
-        if (
-            supplements.overtime_bank_fixed_term_only
-            and not isinstance(contract, FixedTerm)
-        ) or (
-            supplements.overtime_bank_seasonal_only
-            and not seasonal_worker(
-                ctx.contract.ccnl, contract, ctx.request.employer.options
-            )
+        if supplements.overtime_bank_seasonal_only and not seasonal_worker(
+            ctx.contract.ccnl,
+            ctx.request.contract_type,
+            ctx.request.employer.options,
         ):
             return replace(bands, bank_share=None, bank_source=None)
         return bands

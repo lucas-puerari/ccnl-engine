@@ -19,6 +19,7 @@ from ccnl_engine import (
 )
 from ccnl_engine.absence.inputs import AbsenceEvent
 from ccnl_engine.absence.insured.inputs import PaternityLeaveEvent
+from ccnl_engine.balance.termination.models import TerminationState
 from ccnl_engine.events import ArrearsEvent, OvertimeEvent, OvertimeKind, WorkEvent
 from ccnl_engine.inputs import (
     EmploymentPeriod,
@@ -26,7 +27,13 @@ from ccnl_engine.inputs import (
     PriorYearTaxFacts,
     TerminationCause,
 )
-from ccnl_engine.period.request.events.validators import WORK_DAY_EVENTS, event_errors
+from ccnl_engine.period.request.events.validators import (
+    WORK_DAY_EVENTS,
+    event_errors,
+    settled_errors,
+)
+from ccnl_engine.run.models import PayrollRunId, RunKind
+from ccnl_engine.severance.advance.inputs import TfrAdvanceEvent
 from ccnl_engine.termination.inputs import TerminationTFREvent
 from ccnl_engine.termination.notice.inputs import NoticeIndemnityEvent
 
@@ -253,3 +260,16 @@ def test_a_leave_spanning_two_months_still_repeats_across_runs() -> None:
     """#2414: the same event in the runs of its two months stays valid."""
     spanning = PaternityLeaveEvent((date(2026, 3, 31), date(2026, 4, 1)))
     _year_with(**{"3": (spanning,), "4": (spanning,)})
+
+
+def test_an_advance_on_the_tfr_belongs_to_the_employment() -> None:
+    """Refused before the hire, after the end and after the run that settled it."""
+    early = TfrAdvanceEvent(date(2026, 1, 10), Decimal(100))
+    with pytest.raises(InvalidInputError, match="TfrAdvanceEvent of 2026-01-10"):
+        _input(early)
+    late = TfrAdvanceEvent(date(2026, 1, 28), Decimal(100))
+    with pytest.raises(InvalidInputError, match="TfrAdvanceEvent of 2026-01-28"):
+        _input(late, ended=date(2026, 1, 27))
+    settled = TerminationState(tfr_settled_by=PayrollRunId(2026, 1, RunKind.REGULAR))
+    (error,) = settled_errors((early,), settled)
+    assert error.startswith("TfrAdvanceEvent in a run after run 2026-01-regular")
