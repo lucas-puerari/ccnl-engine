@@ -522,7 +522,8 @@ The hours a worker banks (`OvertimeEvent.banked`) go to the account named by
 paid with the December pay of their year (`year_end`, Autoscuole art. 16
 c. 14). A run takes the events of its own month alone: for overtime worked
 after the December pay was prepared, calculate December again from the same
-opening state.
+opening state. Hours of an earlier year left open in the opening balances are
+paid by the first run, with the notice `banked_overtime_paid_late`.
 
 A CCNL may let the employer withhold the ferie taken beyond the accrual
 (`leave_rules.termination.excess_recovery`, Autoscuole art. 22 c. 7). The

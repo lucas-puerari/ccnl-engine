@@ -14,7 +14,13 @@ from dataclasses import replace
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
+from ccnl_engine.decision.models import (
+    CalculationIssue,
+    CalculationStatus,
+    IssueCause,
+)
 from ccnl_engine.leave.balance.models import LeaveAccount
+from ccnl_engine.leave.settlement.models import PERMIT_DEADLINE
 from ccnl_engine.leave.settlement.services import settle_leave
 from ccnl_engine.working_time.inputs import OvertimeEvent
 
@@ -25,9 +31,24 @@ if TYPE_CHECKING:
     from ccnl_engine.leave.settlement.models import LeaveSettlement, SettlementTerms
     from ccnl_engine.run.types import PeriodId
 
-__all__ = ["accrue_banked", "bank_payout"]
+__all__ = ["BANKED_OVERTIME_LATE", "accrue_banked", "bank_payout"]
 
 _TWELVE = Decimal(12)
+
+#: Notice of a run that pays hours the December of their year left open.
+BANKED_OVERTIME_LATE = CalculationIssue(
+    code="banked_overtime_paid_late",
+    message=(
+        "banked overtime of an earlier year was still open: the CCNL pays it with "
+        "the December pay of its year; it is paid now, with the tax and the "
+        "contributions of this run. To pay it in its year, calculate that December "
+        "again with the hours and use its closing state"
+    ),
+    status=CalculationStatus.PROVISIONAL,
+    capability=PERMIT_DEADLINE,
+    cause=IssueCause.CONDITION,
+    blocks=False,
+)
 
 
 def accrue_banked(
@@ -61,8 +82,8 @@ def bank_payout(
 
     Returns:
         The payment, by a December run, of the hours of its year and, by any
-        run, of those of an earlier year; ``None`` without an own account or
-        without hours left.
+        run, of those of an earlier year, with a notice; ``None`` without an
+        own account or without hours left.
     """
     rules = terms.leave.rules
     bank = None if rules is None else rules.banked_overtime
@@ -82,6 +103,11 @@ def bank_payout(
     settlement = settle_leave(
         LeaveAccount(due, account.known), replace(terms, deadline=deadline)
     )
+    late = settlement.items and any(b.year < period.year for b in due)
     return replace(
-        settlement, account=account.with_balances(*settlement.account.balances)
+        settlement,
+        account=account.with_balances(*settlement.account.balances),
+        issues=(*settlement.issues, BANKED_OVERTIME_LATE)
+        if late
+        else settlement.issues,
     )

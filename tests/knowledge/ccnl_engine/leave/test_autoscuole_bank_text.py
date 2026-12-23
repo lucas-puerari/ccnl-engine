@@ -29,6 +29,7 @@ from ccnl_engine import (
     PeriodFacts,
     PeriodInput,
 )
+from ccnl_engine.errors import InvalidInputError
 from ccnl_engine.events import LeaveBucket, LeaveTakenEvent, OvertimeEvent, WorkEvent
 from ccnl_engine.inputs import (
     EmploymentPeriod,
@@ -117,6 +118,7 @@ def test_the_hours_left_are_paid_in_december() -> None:
     december = _run(12, opening=_state(_TWO_LEFT))
     assert _paid(december) == {"banca_ore": Decimal("19.41")}
     assert _banked(december).settled
+    assert "banked_overtime_paid_late" not in {i.code for i in december.issues}
     assert _tfr(december) == _tfr(_run(12))
 
 
@@ -133,6 +135,14 @@ def test_the_hours_of_an_earlier_year_are_paid_by_the_first_run() -> None:
     february = _run(2, opening=_state(left, _TWO_LEFT))
     assert _paid(february) == {"banca_ore": Decimal("17.76")}
     assert (_banked(february, 2025).settled, _banked(february).settled) == (True, False)
+    assert "banked_overtime_paid_late" in {i.code for i in february.issues}
+
+
+def test_the_next_run_refuses_the_hours_of_december() -> None:
+    """The refusal says to calculate December again."""
+    late = OvertimeEvent(date(2025, 12, 30), Decimal(1), banked=True)
+    with pytest.raises(InvalidInputError, match="run of its month again"):
+        _run(1, late)
 
 
 @pytest.mark.census("autoscuole-unasca")

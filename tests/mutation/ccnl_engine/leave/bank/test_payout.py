@@ -13,7 +13,7 @@ import pytest
 from ccnl_engine.decision.models import CalculationStatus
 from ccnl_engine.leave.balance.models import LeaveAccount, LeaveBalance
 from ccnl_engine.leave.bank.models import OvertimeBank
-from ccnl_engine.leave.bank.services import bank_payout
+from ccnl_engine.leave.bank.services import BANKED_OVERTIME_LATE, bank_payout
 from ccnl_engine.leave.handlers import LeaveTerms
 from ccnl_engine.leave.models import LeaveRules
 from ccnl_engine.leave.permit.models import PermitHours, PermitRules
@@ -95,6 +95,24 @@ def test_the_years_a_run_pays(month: int, years: list[int]) -> None:
     paid = bank_payout(account, _terms(_rules(_OWN)), PeriodId(2026, month))
     assert paid is not None
     assert [b.year for b in paid.account.balances if b.settled] == years
+    assert paid.issues == (BANKED_OVERTIME_LATE,)
+
+
+def test_the_hours_of_the_year_give_no_notice() -> None:
+    """The December of their year pays them on time."""
+    account = _account(LeaveBalance(_BANK, 2026, _TWO_HOURS, _NONE))
+    paid = bank_payout(account, _terms(_rules(_OWN)), PeriodId(2026, 12))
+    assert paid is not None
+    assert paid.issues == ()
+
+
+def test_the_late_payment_is_a_notice() -> None:
+    """It tells how to pay the hours in their year and does not stop the run."""
+    assert BANKED_OVERTIME_LATE.code == "banked_overtime_paid_late"
+    assert not BANKED_OVERTIME_LATE.blocks
+    assert BANKED_OVERTIME_LATE.status is CalculationStatus.PROVISIONAL
+    assert BANKED_OVERTIME_LATE.capability == "leave"
+    assert "calculate that December again" in BANKED_OVERTIME_LATE.message
 
 
 @pytest.mark.parametrize(
@@ -125,12 +143,13 @@ def test_a_ccnl_without_an_own_account(rules: LeaveRules | None) -> None:
 
 def test_hours_rested_beyond_the_bank_are_not_paid() -> None:
     """One hour rested more than banked: incomplete, and nothing is paid."""
-    over = LeaveBalance(_BANK, 2026, _TWO_HOURS, Decimal(36))
+    over = LeaveBalance(_BANK, 2025, _TWO_HOURS, Decimal(36))
     paid = bank_payout(_account(over), _terms(_rules(_OWN)), PeriodId(2026, 12))
     assert paid is not None
     assert paid.items == ()
     assert paid.decision.status is CalculationStatus.INCOMPLETE
     assert paid.decision.reason_code == "leave_taken_beyond_accrual"
+    assert paid.issues == ()
 
 
 def test_the_own_account_is_a_bucket_of_the_rules() -> None:
