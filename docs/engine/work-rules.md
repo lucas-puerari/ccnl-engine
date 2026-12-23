@@ -270,6 +270,12 @@ reduction, unless its integration follows the indemnity
 of a stay for INPS (same circular), but a stay of a single day is read as its own
 discharge and is paid whole, for every CCNL: a known limit.
 
+When INPS denies the sickness (`inps_recognized=False`) it pays nothing. By default
+the employer still pays the CCNL target less the INPS rate; it pays nothing after the
+waiting period where the integration follows the indemnity, and the whole day on a
+holiday the clause pays for itself (`SicknessHoliday.when_denied`, Pubblici Esercizi
+art. 131 c. 4). A caller who does not state the denial gets the sickness as accepted.
+
 INPS pays the sickness and the maternity, paternity, parental and gender-violence
 leave of a seasonal worker itself, unless the CCNL has the employer advance them
 (D.L. 663/1979 art. 1 c. 6). A contract is seasonal when `FixedTerm` states

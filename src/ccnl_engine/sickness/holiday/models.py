@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from decimal import Decimal
+from typing import Literal
 
 from pydantic import BaseModel, ConfigDict, Field
 
@@ -34,6 +35,11 @@ class SicknessHoliday(BaseModel):
             raggiungere il cento per cento della retribuzione giornaliera").
         requires_legacy_section: Apply only to employers covered by a
             carried-forward section of the CCNL.
+        when_denied: What the day pays when INPS denies the sickness.  ``whole``:
+            the whole target, as a day of pay the employer owes on its own
+            (Pubblici esercizi art. 131 c. 4: "dovrà essere corrisposta una
+            giornata di retribuzione contrattuale"); ``None``: as the other
+            days of the denied sickness.
         provenance: The clause.
     """
 
@@ -45,4 +51,5 @@ class SicknessHoliday(BaseModel):
     includes_patron_saint: bool = False
     includes_fourth_november: bool = False
     requires_legacy_section: bool = False
+    when_denied: Literal["whole"] | None = None
     provenance: RuleProvenance

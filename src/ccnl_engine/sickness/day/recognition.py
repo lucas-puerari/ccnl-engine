@@ -63,6 +63,16 @@ def unrecognised(day: _Day) -> _Day:
     )
 
 
+def _whole(rules: SickPayRules) -> bool:
+    """Whether the holiday clause pays the whole day of a denied sickness.
+
+    Returns:
+        ``True`` for a holiday target marked ``when_denied="whole"``.
+    """
+    holiday = rules.ccnl.holiday
+    return holiday is not None and holiday.when_denied == "whole"
+
+
 def denied_day(day: _Day, index: int, on: date, rules: SickPayRules) -> _Day:
     """Return the treatment of a day, after a denial of INPS.
 
@@ -72,7 +82,8 @@ def denied_day(day: _Day, index: int, on: date, rules: SickPayRules) -> _Day:
     motivo l'indennità a suo carico"; c. 5 leaves the first waiting day to the
     worker unless "la malattia sia riconosciuta" past the third day.  The pay of a
     holiday in the absence is not an integration (art. 127 c. 4: "una giornata
-    di retribuzione"): the employer owes the whole of it.
+    di retribuzione"): the employer owes the whole of it, as where the holiday
+    clause says so (:attr:`.SicknessHoliday.when_denied`).
 
     Args:
         day: The treatment as if INPS had recognised the illness.
@@ -81,17 +92,19 @@ def denied_day(day: _Day, index: int, on: date, rules: SickPayRules) -> _Day:
         rules: The INPS and CCNL rules, marked ``inps_denied`` by a denial.
 
     Returns:
-        ``day`` without a denial; else the treatment of :func:`unrecognised`;
-        for such a CCNL nothing after the waiting period and on its first day,
-        the whole target on a holiday the CCNL pays.
+        ``day`` without a denial; else the whole target on a holiday the CCNL
+        pays whole; nothing after the waiting period and on its first day for a
+        CCNL whose integration follows the indemnity; the treatment of
+        :func:`unrecognised` otherwise.
     """
     if not rules.inps_denied:
         return day
     own = unrecognised(day)
-    if not rules.ccnl.integration_follows_indemnity:
-        return own
-    if on in rules.holidays and own.worker_rate:
+    follows = rules.ccnl.integration_follows_indemnity
+    if on in rules.holidays and own.worker_rate and (follows or _whole(rules)):
         return replace(own, worker_rate=day.worker_rate)
+    if not follows:
+        return own
     first = index == 1 and rules.ccnl.carenza_first_day_min_days is not None
     if first or index > rules.inps.carenza_days:
         return replace(own, worker_rate=_ZERO)
