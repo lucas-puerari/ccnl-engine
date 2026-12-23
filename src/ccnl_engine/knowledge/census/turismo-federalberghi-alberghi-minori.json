@@ -2368,11 +2368,13 @@
         "section": "Art. 189 comma 2"
       },
       "discriminant": "employer_ends_resignation_notice",
-      "rule": "work_rules.notice",
+      "rule": "work_rules.notice.early_end_indemnity",
       "calculation": "termination_notice",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Art. 189 c. 2 (2010 text, p. 159): an employer that ends the notice of a resignation early pays its indemnity to the worker. The run reads the days not worked as a debt of the worker, with a blocker: level 4, two years of service, resigned on 1 March 2026 and ended on the 5th, the engine says the worker owes 1,033.32 and the employer owes it. Missing: a fact on NoticeIndemnityEvent. The amounts are on the pay table of turismo-federalberghi."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/termination/test_turismo_worker_early_end_text.py::test_the_employer_owes_the_notice_it_ends[turismo-federalberghi-alberghi-minori-1029.14]"
+      ],
+      "remediation": "Recheck the linked test against art. 189 c. 2 (2010 text, p. 159) when the text changes"
     },
     {
       "id": "termination_notice_job_search_hours",

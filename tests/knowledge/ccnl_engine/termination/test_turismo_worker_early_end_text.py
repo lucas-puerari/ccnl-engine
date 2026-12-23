@@ -20,6 +20,13 @@ dipendente avrà diritto ad un permesso straordinario di due ore giornaliere per
 le pratiche relative alla ricerca di altra occupazione."  Whether they are paid
 is not said; general criterion: they are.  Dismissed in March 2026 with the
 notice worked to the 31st, the month is whole: 1,660.69 (1,653.98).
+
+Art. 189 c. 2, p. 159: "Quando il datore di lavoro voglia di sua iniziativa far
+cessare il rapporto prima della scadenza del termine di preavviso, potrà farlo
+corrispondendo però al dimissionario l'indennità relativa al periodo di
+anticipata risoluzione del rapporto."  Two years of service, resigned on 1 March
+2026: twenty days, to the 21st.  Out on the 5th, sixteen are left: 1,660.69 x
+14 / 12 x 16 / 30 = 1,033.32 (1,653.98: 1,029.14).
 """
 
 from __future__ import annotations
@@ -175,3 +182,19 @@ def test_the_hours_to_look_for_work_are_paid(ccnl: str) -> None:
     (month,) = [i for i in result.pay_items if i.item_id.startswith("base_salary")]
     assert month.amount == Decimal(pay)
     assert not [i for i in result.pay_items if "_abs" in i.item_id]
+
+
+@pytest.mark.parametrize(("ccnl", "owed"), [(MAIN, "1033.32"), (SMALL, "1029.14")])
+def test_the_employer_owes_the_notice_it_ends(ccnl: str, owed: str) -> None:
+    """The days left go to the worker, who owes them when it is not stated."""
+    left = date(2026, 3, 5)
+    period = EmploymentPeriod(date(2024, 1, 1), left, _GONE, just_cause=False)
+
+    def leave(*, by_employer: bool | None) -> PeriodResult:
+        notice = NoticeIndemnityEvent(date(2026, 3, 1), ended_by_employer=by_employer)
+        return run("regular", 3, ccnl=ccnl, period=period, events=(notice,))
+
+    ended, asked = leave(by_employer=True), leave(by_employer=None)
+    assert ended.period_gross - asked.period_gross == Decimal(owed)
+    assert "notice_owed_by_worker" not in {i.code for i in ended.issues}
+    assert "notice_owed_by_worker" in {i.code for i in asked.issues}
