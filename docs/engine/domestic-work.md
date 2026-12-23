@@ -142,8 +142,10 @@ seniority and half as long again for an oncological illness (arts. 27 and 39 c.
 3): a year of service and a sickness from 1 March to 30 June leave nine twelfths.
 
 The tredicesima accrues in a maternity leave or an injury "per la parte non
-liquidata dagli enti preposti" (art. 39 c. 3). The part INPS or INAIL pays is
-not known to the run, which pays the whole rateo: an upper bound.
+liquidata dagli enti preposti" (art. 39 c. 3). The clause sets no deduction, and
+the run pays the ratei whole. The other reading takes off the part inside the
+INPS indemnity: five months of maternity of a live-in level CS on 54 hours are
+580.68 here and about 134.28 by the other. The part of INAIL is not known.
 
 ## Notice
 

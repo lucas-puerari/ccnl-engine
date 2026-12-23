@@ -2,7 +2,7 @@
 
 Each production CCNL (the three pilots, Ristorazione collettiva, Turismo,
 Pubblici esercizi, the ANCE operai, the Cooperative sociali and the
-Logistica Confetra), and the Autoscuole and the Terme, has a
+Logistica Confetra), the Autoscuole, the Terme and the three of domestic work, has a
 packet for each scenario of the minimum set of the validation review, ready
 to hand to a payroll provider.  Until a provider
 computes them they are ``engine_provisional``: valid, covering nothing,
@@ -32,6 +32,7 @@ from scripts.provenance.validation_packet.check import (
 from tests.knowledge.ccnl_engine.period.services.test_observed_replay import _request
 from tests.knowledge.ccnl_engine.period.validation_packet.runner import (
     FOLDER,
+    READER_OF,
     compute,
     compute_result,
     rewrite,
@@ -52,6 +53,9 @@ _PILOTS = (
     "logistica-trasporto-confetra",
     "autoscuole-unasca",
     "aziende-termali-federterme",
+    "lavoro-domestico-convivente",
+    "lavoro-domestico-convivente-orario-ridotto",
+    "lavoro-domestico-non-convivente",
 )
 #: CCNLs without a pension fund of the sector: Terme, art. 76 II, dissolved.
 _NO_PENSION_FUND = frozenset({"aziende-termali-federterme"})
@@ -73,7 +77,10 @@ def test_every_production_ccnl_has_a_packet_for_every_scenario() -> None:
     assert all(p["inputs"]["scenario"] in k for k, p in _PACKETS.items())
 
 
+#: PagheOpen computes every total of domestic work; the cost is its sum.
+_DOMESTIC = tuple(c for c in _PILOTS if c.startswith("lavoro-domestico"))
 _PROVIDED = {
+    **{f"{ccnl}_ordinary_month": tuple(READER_OF) for ccnl in _DOMESTIC},
     "autoscuole-unasca_ordinary_month": ("net", "tax", "tfr"),
     "autoscuole-unasca_ordinary_month_own_table": (
         "base_salary",

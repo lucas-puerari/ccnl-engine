@@ -270,6 +270,107 @@
         "employer_cost"
       ]
     },
+    "lavoro-domestico-convivente-orario-ridotto": {
+      "scenarios": [
+        {
+          "scenario": "ordinary_month",
+          "level": "BS",
+          "period": "2026-03",
+          "provider": "PagheOpen 02.80.34, tables of 2026-10-15",
+          "matched": [
+            "base_salary",
+            "gross",
+            "employee_contributions",
+            "employer_contributions",
+            "tax",
+            "net"
+          ],
+          "explained": [
+            "tfr",
+            "employer_cost"
+          ],
+          "not_compared": []
+        }
+      ],
+      "covered": [
+        "base_salary",
+        "gross",
+        "employee_contributions",
+        "employer_contributions",
+        "tax",
+        "net",
+        "tfr",
+        "employer_cost"
+      ],
+      "uncovered": []
+    },
+    "lavoro-domestico-convivente": {
+      "scenarios": [
+        {
+          "scenario": "ordinary_month",
+          "level": "CS",
+          "period": "2026-03",
+          "provider": "PagheOpen 02.80.34, tables of 2026-10-15",
+          "matched": [
+            "base_salary",
+            "gross",
+            "employee_contributions",
+            "employer_contributions",
+            "tax",
+            "net"
+          ],
+          "explained": [
+            "tfr",
+            "employer_cost"
+          ],
+          "not_compared": []
+        }
+      ],
+      "covered": [
+        "base_salary",
+        "gross",
+        "employee_contributions",
+        "employer_contributions",
+        "tax",
+        "net",
+        "tfr",
+        "employer_cost"
+      ],
+      "uncovered": []
+    },
+    "lavoro-domestico-non-convivente": {
+      "scenarios": [
+        {
+          "scenario": "ordinary_month",
+          "level": "BS",
+          "period": "2026-03",
+          "provider": "PagheOpen 02.80.34, tables of 2026-10-15",
+          "matched": [
+            "base_salary",
+            "gross",
+            "employee_contributions",
+            "employer_contributions",
+            "tax",
+            "net",
+            "tfr",
+            "employer_cost"
+          ],
+          "explained": [],
+          "not_compared": []
+        }
+      ],
+      "covered": [
+        "base_salary",
+        "gross",
+        "employee_contributions",
+        "employer_contributions",
+        "tax",
+        "net",
+        "tfr",
+        "employer_cost"
+      ],
+      "uncovered": []
+    },
     "logistica-trasporto-confetra": {
       "scenarios": [
         {
