@@ -4085,11 +4085,13 @@
         "section": "Art. 47"
       },
       "discriminant": "first_day_full",
-      "rule": "ccnl/metalmeccanico-confimi-pmi:workplace_injury",
-      "calculation": "workplace_injury",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "No matching clause-specific value and engine path in this agreement bundle; add the quoted workplace_injury/first_day_full amount/eligibility and calculation to the bundle and engine, then collect a CCNL-specific pytest node."
+      "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanico-confimi-pmi.json#work_rules.insured_absence.injury",
+      "calculation": "src/ccnl_engine: workplace_injury",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_injury_full_pay_text.py::test_confimi"
+      ],
+      "remediation": "Recheck arts. 47 and 48 at the next renewal"
     },
     {
       "id": "workplace_injury_net_wage_topup",
@@ -4100,11 +4102,13 @@
         "section": "Art. 47"
       },
       "discriminant": "net_wage_topup",
-      "rule": "ccnl/metalmeccanico-confimi-pmi:workplace_injury",
-      "calculation": "workplace_injury",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "No matching clause-specific value and engine path in this agreement bundle; add the quoted workplace_injury/net_wage_topup amount/eligibility and calculation to the bundle and engine, then collect a CCNL-specific pytest node."
+      "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanico-confimi-pmi.json#work_rules.insured_absence.injury",
+      "calculation": "src/ccnl_engine: workplace_injury",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_injury_full_pay_text.py::test_confimi"
+      ],
+      "remediation": "Recheck arts. 47 and 48 at the next renewal"
     },
     {
       "id": "workplace_injury_non_cumulative_insurance",
@@ -4115,11 +4119,13 @@
         "section": "Art. 47"
       },
       "discriminant": "non_cumulative_insurance",
-      "rule": "ccnl/metalmeccanico-confimi-pmi:workplace_injury",
-      "calculation": "workplace_injury",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "No matching clause-specific value and engine path in this agreement bundle; add the quoted workplace_injury/non_cumulative_insurance amount/eligibility and calculation to the bundle and engine, then collect a CCNL-specific pytest node."
+      "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanico-confimi-pmi.json#work_rules.insured_absence.injury",
+      "calculation": "src/ccnl_engine: workplace_injury",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_injury_full_pay_text.py::test_confimi_after_122_days"
+      ],
+      "remediation": "Recheck arts. 47 and 48 at the next renewal"
     }
   ]
 }

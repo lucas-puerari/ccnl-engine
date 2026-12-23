@@ -71,8 +71,8 @@ _NOT_EXERCISED: dict[str, str] = {
         "test_rules.py exercises the stated and the unknown fact"
     ),
     "Employment.una_tantum_reduced_months": (
-        "read only by the una tantum of the Terziario Confesercenti, paid in "
-        "July 2024 and July 2025, years the bundle has no tax tables for; "
+        "read only in the month of an una tantum whose clause reduces for the "
+        "months lost, which no registry pair reaches; "
         "tests/mutation/ccnl_engine/compensation/test_terziario_una_tantum.py "
         "exercises the stated and the missing fact"
     ),

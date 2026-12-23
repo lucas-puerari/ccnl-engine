@@ -174,6 +174,7 @@ class InsuredPay:
         carenza_units: Payable units of the waiting period.
         topped_up: Days of the insurer in the bands with a top-up (injury
             only).
+        advanced_part: Part of ``indemnity`` the CCNL has advanced, if it names one.
     """
 
     units: Decimal
@@ -184,6 +185,7 @@ class InsuredPay:
     carenza: Decimal = _ZERO
     carenza_units: Decimal = _ZERO
     topped_up: frozenset[date] = frozenset()
+    advanced_part: Decimal | None = None
 
 
 def _days(first: date, last: date) -> int:
