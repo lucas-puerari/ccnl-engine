@@ -89,6 +89,7 @@ def _indemnity(subsector: str | None, *, just_cause: bool) -> list[Decimal]:
         ("alberghi_diurni", ["1481.10"]),
         (None, []),
     ],
+    ids=["balneari", "balneari-low-category", "alberghi-diurni", "other-business"],
 )
 def test_an_early_closure_owes_half_of_the_pay_left(
     subsector: str | None, expected: list[str]
@@ -103,6 +104,7 @@ def test_an_early_closure_owes_half_of_the_pay_left(
 @pytest.mark.parametrize(
     ("subsector", "expected"),
     [("stabilimenti_balneari", "2962.21"), ("alberghi_diurni", "2962.21")],
+    ids=["balneari", "alberghi-diurni"],
 )
 def test_an_unjustified_early_end_owes_the_pay_left(
     subsector: str, expected: str

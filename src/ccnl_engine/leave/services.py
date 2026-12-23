@@ -59,7 +59,7 @@ from ccnl_engine.leave.types import LeaveBucket
 from ccnl_engine.pay_item.rounding.policies import money
 from ccnl_engine.run.models import RunKind
 from ccnl_engine.seniority.services import seniority_months_at
-from ccnl_engine.variable_pay.travel.agreed.services import run_pay_share
+from ccnl_engine.variable_pay.reflection.services import run_pay_share
 from ccnl_engine.working_time.overtime.policies import CCNLOvertimeBands
 
 if TYPE_CHECKING:
@@ -151,6 +151,7 @@ def _accrual_facts(ctx: RunContext) -> AccrualFacts:
 
 def _settlement_terms(ctx: RunContext, terms: LeaveTerms) -> SettlementTerms:
     ccnl, competence = ctx.contract.ccnl, ctx.contract.tctx.competence
+    period = ctx.request.employment_period
     divisor = ccnl.parameters.hourly_divisor.period_at(competence)
     chain = ctx.regular_chain
     monthly = chain.base + chain.seniority + indemnity_allowances(chain)
@@ -171,6 +172,7 @@ def _settlement_terms(ctx: RunContext, terms: LeaveTerms) -> SettlementTerms:
             competence,
             ctx.request.roles or frozenset(),
         ),
+        recover_excess=None if period is None else period.recover_excess_ferie,
     )
 
 

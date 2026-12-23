@@ -83,6 +83,7 @@ EXPECTED_PUBLIC: dict[str, frozenset[str]] = {
         "CalendarOverride",
         "CalendarOverrideReason",
         "CollectiveDismissal",
+        "CommissionFacts",
         "ContributableHours",
         "ContributionHistory",
         "CurrentYearTaxFacts",

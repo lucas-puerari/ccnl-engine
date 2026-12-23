@@ -20,7 +20,8 @@ from ccnl_engine.termination.notice.absences import notice_absences
 from ccnl_engine.termination.notice.deferral.rules import deferral_absences
 from ccnl_engine.termination.notice.fixed_term.rules import closure_covered
 from ccnl_engine.termination.notice.protection.rules import housed_notice
-from ccnl_engine.variable_pay.travel.agreed.services import run_pay_share
+from ccnl_engine.variable_pay.commission.window.rules import Window
+from ccnl_engine.variable_pay.reflection.services import run_pay_share
 
 if TYPE_CHECKING:
     from datetime import date
@@ -267,7 +268,7 @@ def notice_terms(ctx: RunContext) -> NoticeTerms:
         monthly=chain.base
         + chain.seniority
         + indemnity_allowances(chain)
-        + run_pay_share(ctx),
+        + run_pay_share(ctx, Window.NOTICE),
         yearly_payments=payments,
         extra_unpaid=extra_months_unpaid(chain, payments),
         rule=f"{name}:work_rules.notice",

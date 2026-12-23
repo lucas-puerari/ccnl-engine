@@ -3,7 +3,7 @@
 The premiums of a level that holds operai and impiegati can go by the
 category.  A run that does not state it loads the CCNL as that of each, so
 that every rule on the premiums (sub-sector, options, roles, cohorts) applies
-to both alike.
+to both alike (:mod:`~ccnl_engine.working_time.category.services` prices them).
 """
 
 from __future__ import annotations

@@ -1755,11 +1755,14 @@
         "section": "Art. 191"
       },
       "discriminant": "holiday",
-      "rule": "ccnl/terziario-confesercenti:sickness",
+      "rule": "ccnl/terziario-confesercenti:work_rules.sickness_rules.holiday",
       "calculation": "sickness",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Top up holiday falling in sickness or injury to full actual wage. Collect a variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/sickness/test_net_basis_holiday_text.py::test_the_holiday_reaches_the_gross_pay[confesercenti-carenza]",
+        "tests/knowledge/ccnl_engine/sickness/test_net_basis_holiday_text.py::test_the_holiday_reaches_the_gross_pay[confesercenti-paid-by-inps]"
+      ],
+      "remediation": "Recheck that the holiday is measured on the gross daily pay, less the INPS share, while the ordinary days are net."
     },
     {
       "id": "sickness_inps_topup",

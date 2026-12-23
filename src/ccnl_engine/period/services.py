@@ -25,6 +25,7 @@ from ccnl_engine.assurance.policies import EngineMode
 from ccnl_engine.compensation.board.price.services import board_due
 from ccnl_engine.pay_item.loaders import load_policy_resolver
 from ccnl_engine.period.context.request.services import build_context
+from ccnl_engine.period.payslip.services import check_excess_leave_within_pay
 from ccnl_engine.period.posting.services import post_run, run_credits
 from ccnl_engine.period.repositories import BundledKnowledgeRepository
 from ccnl_engine.period.result.services import assemble_result
@@ -82,13 +83,16 @@ def calculate_period(
     are withheld up to the pay left and the rest is carried to the next runs
     of the tax year (:func:`~ccnl_engine.withholding.cap.services.cap_withholding`);
     unpaid absences that leave less pay than the other
-    deductions raise ``OutOfScopeError``.
+    deductions raise ``OutOfScopeError``, as does ferie taken in excess
+    withheld for more than the pay.
     A closing state or a reconciliation invariant that fails raises
     ``DataIntegrityError``: it indicates an internal consistency error.
     """
     request = with_domicile_region(request, repo)
     ctx = build_context(request, repo, resolver)
     events = run_events(ctx)
+    pay = ctx.monthly_gross + events.totals.inps_base
+    check_excess_leave_within_pay(events.items, pay)
     amounts = run_amounts(ctx, events.totals)
     events = run_accruals(ctx, events, amounts)
     events = run_tfr_settlement(ctx, events, amounts)

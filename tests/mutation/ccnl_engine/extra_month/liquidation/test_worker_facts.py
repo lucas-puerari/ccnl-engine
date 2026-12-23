@@ -109,6 +109,22 @@ def test_a_paid_window_and_unknown_absences_are_two_issues() -> None:
     ]
 
 
+def test_two_extra_months_paid_early_are_named_in_a_fixed_order() -> None:
+    """Both closed in March: the kinds are no strings, and sort by their name."""
+    request = _request()
+    closed = (
+        PayrollRun.thirteenth(2026, 3).identifier,
+        PayrollRun.fourteenth(2026, 3).identifier,
+    )
+    state = PeriodState(accrual=EmploymentAccrualState(competence_runs=closed))
+    issues = settlement_issues(
+        replace(request, opening_state=state), load_ccnl(_COMMERCIO), ()
+    )
+    early = [i for i in issues if i.code == "extra_month_paid_before_termination"]
+
+    assert [issue.message.split()[1] for issue in early] == ["fourteenth", "thirteenth"]
+
+
 @pytest.mark.parametrize("category", [WorkerCategory.OPERAIO, WorkerCategory.IMPIEGATO])
 def test_the_category_picks_the_clause(category: WorkerCategory) -> None:
     """A clause by category (Lavanderie industriali arts. 111 and 120)."""

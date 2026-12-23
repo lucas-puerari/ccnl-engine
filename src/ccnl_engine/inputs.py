@@ -125,6 +125,7 @@ from ccnl_engine.surtax.obligation.models import (
     SurtaxObligation,
 )
 from ccnl_engine.tax_credit.recovery.models import RecoveryPlan
+from ccnl_engine.variable_pay.commission.inputs import CommissionFacts
 from ccnl_engine.withholding.deferral.inputs import DeferredShortfall
 from ccnl_engine.working_time.supplement.employer.inputs import (
     RateUnit,
@@ -138,6 +139,7 @@ __all__ = [
     "CalendarOverride",
     "CalendarOverrideReason",
     "CollectiveDismissal",
+    "CommissionFacts",
     "ContributableHours",
     "ContributionExemption",
     "ContributionHistory",

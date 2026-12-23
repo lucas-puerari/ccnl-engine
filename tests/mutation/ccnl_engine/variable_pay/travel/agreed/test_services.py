@@ -22,6 +22,7 @@ from ccnl_engine.leave.inputs import ferie_days_taken
 from ccnl_engine.leave.study.models import StudyPermitKind
 from ccnl_engine.leave.types import LeaveBucket
 from ccnl_engine.run.models import RunKind
+from ccnl_engine.variable_pay.day_off.rules import day_off_pay
 from ccnl_engine.variable_pay.travel.agreed.services import (
     absence_pay,
     month_pay,
@@ -168,8 +169,12 @@ def test_no_day_no_share_or_no_divisor_adds_nothing() -> None:
 
     assert _pay(_CCNL, _request()) is _CHAIN
     assert _pay(_CCNL, _request(_taken("3"), average="0")) is _CHAIN
+    bare = _CCNL.model_copy(update={"work_rules": None})
+    with pytest.raises(InvalidInputError, match="has no agreed diaria"):
+        _pay(bare, request)
+    off = day_off_pay(bare, request, date(2026, 3, 1), Decimal(9), request.events)
+    assert off == 0
     for ccnl in (
-        _CCNL.model_copy(update={"work_rules": None}),
         _leave(_CCNL, leave_rules=None),
         _leave(_CCNL, leave_rules=no_basis),
     ):

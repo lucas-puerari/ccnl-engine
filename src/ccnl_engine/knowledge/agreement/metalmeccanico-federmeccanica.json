@@ -3452,7 +3452,7 @@
     "effective_until": null,
     "source": "https://www.uilmnazionale.it/wp-content/uploads/2025/11/20251122-CCNL-Federmeccanica-Assistal-Fim-Fiom-Uilm_Ipotesi-di-accordo-siglata.pdf",
     "verification_status": "unverified",
-    "source_hash": "ea2f66913dc556fb1d1f97c3ab96a0ecde52cd501388da5440c193913754755a",
+    "source_hash": "ce1dc5aacf9cf32f060424150372334b06a5a3cd266cc5a81e9d96cbc5eee203",
     "published_at": "2026-09-08",
     "source_type": "contracting_party"
   },
@@ -5034,11 +5034,13 @@
         },
         {
           "service_months_min": 120,
-          "annual_days": "21"
+          "annual_days": "21",
+          "valid_until": "2027-01-01"
         },
         {
           "service_months_min": 216,
-          "annual_days": "25"
+          "annual_days": "25",
+          "valid_until": "2027-01-01"
         }
       ],
       "provenance": {
@@ -5063,7 +5065,7 @@
           "verification_status": "unverified",
           "effective_from": "2021-06-01"
         },
-        "note": "Weeks of five working days (20/21/25); a six-day week gives 24/25/30, not modelled. The norme transitorie (p. 167) for workers of the former Disciplina speciale, Parte prima, in force at 31 December 2007 (seniority for the extra days counted from 1 January 2008; one extra day with ten years of service and age 55) are not modelled."
+        "note": "Weeks of five working days (20/21/25); a six-day week gives 24/25/30, not modelled. The norme transitorie (p. 167) for workers of the former Disciplina speciale, Parte prima, in force at 31 December 2007 (seniority for the extra days counted from 1 January 2008; one extra day with ten years of service and age 55) are not modelled. The extra days end on 31 December 2026: CCNL of 22 November 2025 (sha256 4feefd5872ef...), art. 10, p. 124: 'Le ferie aggiuntive di cui al comma precedente che maturerebbero a partire dal 1° gennaio 2027 confluiscono nell'istituto dei Par a fruizione individuale'; what accrued before stays ferie."
       },
       "ferie_accrual": {
         "month_credit": "more_than_half",
@@ -5150,27 +5152,26 @@
                 "status": "verified",
                 "location": {
                   "source_document": {
-                    "document_id": "uilm-federmeccanica-ipotesi-2025-11-22",
-                    "title": "Ipotesi di accordo di rinnovo del CCNL Federmeccanica-Assistal, 22 novembre 2025 (scansione firmata, UILM)",
+                    "document_id": "fim-ccnl-federmeccanica-2025-11-22",
+                    "title": "CCNL 22 novembre 2025 per l’industria metalmeccanica privata e della installazione di impianti, stesura definitiva firmata il 29 luglio 2026 (FIM-CISL)",
                     "kind": "associazione",
-                    "url": "https://www.uilmnazionale.it/wp-content/uploads/2025/11/20251122-CCNL-Federmeccanica-Assistal-Fim-Fiom-Uilm_Ipotesi-di-accordo-siglata.pdf",
-                    "published_on": "2025-11-22",
-                    "sha256": "37152685c30627ee755fa5593faee689db76fa42a70b87f30661e9561f40f4ec"
+                    "url": "https://www.fim-cisl.it/wp-content/uploads/2026/09/CCNL-FedermeccanicaAssistal-2025_28.pdf",
+                    "sha256": "4feefd5872effa1335bcc60799a3a99279c7194a079c1482472fb4a5dd47bf6d"
                   },
-                  "page": "33",
-                  "section": "Sez. Quarta, Titolo III, Art. 5 - Riduzione dell'orario (scanned page read on the image)",
-                  "quote": "sistemi di turnazione di 15 o più turni settimanali comprendendo il turno notturno [...] a decorrere dal 1° gennaio 2002, un permesso annuo retribuito di 8 ore, computato in ragione di anno di servizio o frazione di esso, assorbibile fino a concorrenza dalle eventuali riduzioni definite negli accordi aziendali"
+                  "page": "114",
+                  "section": "Sez. IV Tit. III art. 5",
+                  "quote": "sistemi di turnazione di 15 o più turni settimanali comprendendo il turno notturno e/o quelli di sabato e domenica, è inoltre riconosciuto, a decorrere dal 1° gennaio 2002, un permesso annuo retribuito di 8 ore, computato in ragione di anno di servizio o frazione di esso, assorbibile fino a concorrenza dalle eventuali riduzioni definite negli accordi aziendali"
                 },
-                "transformation": "8 hours a year more for the worker on a rotation of 15 or more weekly shifts including the night shift (Employment.qualifying_shifts); the renewal of 22 November 2025 strikes out 'e/o quelli di sabato e domenica', so a weekend rotation without night shifts does not qualify from then. Not for the settore siderurgico, whose turnisti have the 8 hours paid with the 13th (not modelled). The absorption by company reductions is not modelled.",
+                "transformation": "8 hours a year more for the worker on a rotation of 15 or more weekly shifts including the night shift or those of Saturday and Sunday (Employment.qualifying_shifts). The scan of the ipotesi had been read as striking out 'e/o quelli di sabato e domenica'; the definitive text keeps the words. Not for the settore siderurgico, whose turnisti have the 8 hours paid with the 13th. The absorption by company reductions is not modelled.",
                 "extraction": {
                   "method": "ai",
-                  "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-14T02:00:00Z",
-                  "effective_from": "2002-01-01",
-                  "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-11-14T02:00:00Z",
+                  "model": "claude-opus-5-6",
+                  "extraction_timestamp": "2026-12-23T06:58:48Z",
+                  "verified_by": "claude-opus-5-6",
+                  "verified_at": "2026-12-23T06:58:48Z",
                   "verification_status": "verified",
-                  "review_id": "2026-11-13-gpt-metalmeccanico-federmeccanica-par-siderurgico"
+                  "review_id": "2026-12-23-ai-metalmeccanico-federmeccanica-seniority-permits",
+                  "effective_from": "2002-01-01"
                 }
               }
             },
@@ -5282,6 +5283,70 @@
                   "quote": "Per gli stessi lavoratori turnisti addetti al settore siderurgico, tale permesso di 8 ore è monetizzato e riconosciuto a decorrere dal 1° gennaio 2000; la monetizzazione è corrisposta insieme alla tredicesima mensilità al valore retributivo sul quale la stessa è computata."
                 },
                 "transformation": "The 8 hours of the turnisti on 15 or more weekly shifts with nights (Employment.qualifying_shifts) of the settore siderurgico (subsector steel) are paid, not taken: the run paying the thirteenth pays 8 hours over the hourly divisor of that thirteenth, which carries its fraction of the year ('computato in ragione di anno di servizio o frazione di esso', previous page). The renewal of 22 November 2025 leaves the clause unchanged (p. 33)."
+              }
+            }
+          ],
+          "seniority_hours": [
+            {
+              "service_months_min": 120,
+              "hours": "8",
+              "valid_from": "2027-01-01",
+              "provenance": {
+                "status": "derived",
+                "location": {
+                  "source_document": {
+                    "document_id": "fim-ccnl-federmeccanica-2025-11-22",
+                    "title": "CCNL 22 novembre 2025 per l’industria metalmeccanica privata e della installazione di impianti, stesura definitiva firmata il 29 luglio 2026 (FIM-CISL)",
+                    "kind": "associazione",
+                    "url": "https://www.fim-cisl.it/wp-content/uploads/2026/09/CCNL-FedermeccanicaAssistal-2025_28.pdf",
+                    "sha256": "4feefd5872effa1335bcc60799a3a99279c7194a079c1482472fb4a5dd47bf6d"
+                  },
+                  "page": "114",
+                  "section": "Sez. IV Tit. III art. 5",
+                  "quote": "a decorrere dal 1° gennaio 2027 sono riconosciuti, in ragione di anno di servizio o frazione di esso, per tutti i lavoratori che maturano un’anzianità di servizio oltre i 10 anni e fino ai 18 anni compiuti, un permesso annuo retribuito di 8 ore e per tutti i lavoratori che maturano un’anzianità di servizio oltre i 18 anni, cinque permessi annui retribuiti di 8 ore, pari a 40 ore complessive, comprensivi del giorno di permesso già riconosciuto in ragione di un’anzianità di servizio oltre i 10 anni"
+                },
+                "transformation": "8 hours a year from 10 years of service. On top of the 104 hours (124 in the settore siderurgico: 'tutti i lavoratori'), a twelfth a month from the month the service is reached ('in ragione di anno di servizio o frazione di esso'), in place of the extra ferie of art. 10.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-6",
+                  "extraction_timestamp": "2026-12-23T06:58:48Z",
+                  "verified_by": "claude-opus-5-6",
+                  "verified_at": "2026-12-23T06:58:48Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-23-ai-metalmeccanico-federmeccanica-seniority-permits",
+                  "effective_from": "2027-01-01"
+                }
+              }
+            },
+            {
+              "service_months_min": 216,
+              "hours": "40",
+              "valid_from": "2027-01-01",
+              "provenance": {
+                "status": "derived",
+                "location": {
+                  "source_document": {
+                    "document_id": "fim-ccnl-federmeccanica-2025-11-22",
+                    "title": "CCNL 22 novembre 2025 per l’industria metalmeccanica privata e della installazione di impianti, stesura definitiva firmata il 29 luglio 2026 (FIM-CISL)",
+                    "kind": "associazione",
+                    "url": "https://www.fim-cisl.it/wp-content/uploads/2026/09/CCNL-FedermeccanicaAssistal-2025_28.pdf",
+                    "sha256": "4feefd5872effa1335bcc60799a3a99279c7194a079c1482472fb4a5dd47bf6d"
+                  },
+                  "page": "114",
+                  "section": "Sez. IV Tit. III art. 5",
+                  "quote": "a decorrere dal 1° gennaio 2027 sono riconosciuti, in ragione di anno di servizio o frazione di esso, per tutti i lavoratori che maturano un’anzianità di servizio oltre i 10 anni e fino ai 18 anni compiuti, un permesso annuo retribuito di 8 ore e per tutti i lavoratori che maturano un’anzianità di servizio oltre i 18 anni, cinque permessi annui retribuiti di 8 ore, pari a 40 ore complessive, comprensivi del giorno di permesso già riconosciuto in ragione di un’anzianità di servizio oltre i 10 anni"
+                },
+                "transformation": "40 hours a year from 18 years of service, the 8 of the 10 years included. On top of the 104 hours (124 in the settore siderurgico: 'tutti i lavoratori'), a twelfth a month from the month the service is reached ('in ragione di anno di servizio o frazione di esso'), in place of the extra ferie of art. 10.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-6",
+                  "extraction_timestamp": "2026-12-23T06:58:48Z",
+                  "verified_by": "claude-opus-5-6",
+                  "verified_at": "2026-12-23T06:58:48Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-23-ai-metalmeccanico-federmeccanica-seniority-permits",
+                  "effective_from": "2027-01-01"
+                }
               }
             }
           ]
@@ -8391,6 +8456,29 @@
         "findings": [
           "Rows f) and m) had no band: the overtime of such a Sunday was paid as weekday or ordinary night overtime. Row d) had no Sunday kind.",
           "Overtime on a holiday of the week with the compensatory rest is the same row f), but no event says it: it is a gap of the census."
+        ]
+      },
+      {
+        "id": "2026-12-23-ai-metalmeccanico-federmeccanica-seniority-permits",
+        "date": "2026-12-23",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "The permits of who has more than 10 or 18 years of service from 2027, and the 8 hours of the rotations of 15 or more shifts: Sez. Quarta, Titolo III, arts. 5 and 10 (pp. 114 and 124 of the definitive text).",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.leave_rules.entitlement_tiers",
+          "work_rules.leave_rules.permits"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.fim-cisl.it/wp-content/uploads/2026/09/CCNL-FedermeccanicaAssistal-2025_28.pdf",
+            "sha256": "4feefd5872effa1335bcc60799a3a99279c7194a079c1482472fb4a5dd47bf6d"
+          }
+        ],
+        "findings": [
+          "The extra ferie of 1 and 5 days end on 31 December 2026; from 1 January 2027 there are 8 and 40 hours of permits instead.",
+          "The 8 hours of the rotations of 15 or more shifts also cover those with Saturday and Sunday: the scan of the ipotesi had been read as striking the words out."
         ]
       }
     ],
