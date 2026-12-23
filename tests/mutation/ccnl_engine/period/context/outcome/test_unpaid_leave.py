@@ -54,6 +54,7 @@ def _run(
     month: int = 7,
     ccnl_id: str = "commercio-confcommercio",
     fixed_term: bool = False,
+    funds: frozenset[str] = frozenset({"ebt", "fondo_est"}),
 ) -> PeriodResult:
     hired = date(2026, 1, 1) if fixed_term else _HIRED
     return PayrollEngine.bundled().calculate_period(
@@ -76,7 +77,7 @@ def _run(
             ),
             employer=EmployerProfile(
                 headcount=Headcount(20),
-                contractual_funds=frozenset({"ebt", "fondo_est"}),
+                contractual_funds=funds,
             ),
         )
     )
@@ -186,6 +187,20 @@ def test_the_kind_of_leave_decides(
 ) -> None:
     """The shares of Fondo Est, and the notice of the suspension."""
     assert _shares(_run(*events, month=month)) == expected
+
+
+@pytest.mark.parametrize("ebt", [frozenset({"ebt"}), frozenset[str]()])
+def test_a_month_without_pay_owes_no_share_and_no_net(ebt: frozenset[str]) -> None:
+    """July 2026 without work or pay: the 2.00 of the worker has no pay to leave.
+
+    1,843.66 are deducted whole, whether the employer pays the EBT or omits
+    it, and the run closes at zero.
+    """
+    result = _run(_absence(), funds=ebt | {"fondo_est"})
+
+    assert _shares(result) == _SUSPENDED
+    assert result.period_gross == result.unpaid_absence_deduction
+    assert result.period_net == _D(0)
 
 
 def test_a_sickness_suspends_the_fund_past_the_comporto() -> None:
