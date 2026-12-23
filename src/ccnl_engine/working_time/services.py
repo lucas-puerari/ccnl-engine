@@ -62,6 +62,7 @@ from ccnl_engine.working_time.supplement.policies import (
     supplement_decision,
     supplement_issue,
 )
+from ccnl_engine.working_time.supplement.sunday.rules import sunday_night_issue
 
 if TYPE_CHECKING:
     from ccnl_engine.decision.models import CalculationIssue
@@ -289,11 +290,11 @@ def resolve_work_event(
     if event.supplement_amount is not None:
         return WorkResolution(event)
     pay = resolve_supplement(event, hourly)
-    issue = supplement_issue(event, pay)
+    found = supplement_issue(event, pay), sunday_night_issue(event, pay.band)
     pays = (pay, *filter(None, (added_supplement(event, hourly),)))
     return WorkResolution(
         replace(event, supplement_amount=sum((p.amount for p in pays), Decimal(0))),
         tuple(supplement_decision(event, p, hourly) for p in pays),
-        () if issue is None else (issue,),
+        tuple(filter(None, found)),
         apart=pay.apart,
     )

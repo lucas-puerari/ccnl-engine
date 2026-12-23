@@ -3452,7 +3452,7 @@
     "effective_until": null,
     "source": "https://www.uilmnazionale.it/wp-content/uploads/2025/11/20251122-CCNL-Federmeccanica-Assistal-Fim-Fiom-Uilm_Ipotesi-di-accordo-siglata.pdf",
     "verification_status": "unverified",
-    "source_hash": "001b11646d24116c34f8e0b13d281de33af74035c9d235163d68a58482546e50",
+    "source_hash": "0af6f971277cbc5544767fdddd40d3d69733120916d1367bdf048f6737f436e7",
     "published_at": "2026-09-08",
     "source_type": "contracting_party"
   },
@@ -3970,6 +3970,146 @@
           "shift_workers": true
         },
         {
+          "code": "OT_FESTIVO_RIPOSO",
+          "description": "Straordinario festivo di domenica con riposo compensativo",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2021-01-01",
+                "value": "0.35",
+                "provenance": null,
+                "valid_until": null
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "sunday"
+          ],
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-metalmeccanici-federmeccanica-2021-fiom",
+                "title": "CCNL 5 febbraio 2021 per l'industria metalmeccanica privata e della installazione di impianti (testo FIOM-CGIL)",
+                "kind": "associazione",
+                "url": "https://www.fiom-cgil.it/images/CCNL/INDUSTRIA/2021_02_05-CCNL-federmeccanica.pdf",
+                "published_on": "2021-02-05",
+                "sha256": "ff182dd8aeb42b15b236c48775030a12720b9affabba460d38e426ec7be5c151"
+              },
+              "page": "161",
+              "section": "Art. 7 rate table, f)",
+              "quote": "f) straordinario festivo con riposo compensativo ... 35% 35%"
+            },
+            "transformation": "Same percentage in both columns.",
+            "note": "Same row and rates in the definitive text of the CCNL of 22 November 2025 (pp. 120-121, page images). Sundays are festive days for art. 9 (p. 123); a Sunday worked with the weekly rest on another day is the festive work 'con riposo compensativo'.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-23T06:38:18Z",
+              "verification_status": "verified",
+              "effective_from": "2021-06-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T06:38:18Z",
+              "review_id": "2026-12-23-ai-metalmeccanico-federmeccanica-sunday-rest"
+            }
+          }
+        },
+        {
+          "code": "OT_NOTTURNO_FESTIVO_RIPOSO",
+          "description": "Straordinario notturno festivo di domenica con riposo compensativo",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2021-01-01",
+                "value": "0.55",
+                "provenance": null,
+                "valid_until": null
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "night_sunday"
+          ],
+          "shift_workers": false,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-metalmeccanici-federmeccanica-2021-fiom",
+                "title": "CCNL 5 febbraio 2021 per l'industria metalmeccanica privata e della installazione di impianti (testo FIOM-CGIL)",
+                "kind": "associazione",
+                "url": "https://www.fiom-cgil.it/images/CCNL/INDUSTRIA/2021_02_05-CCNL-federmeccanica.pdf",
+                "published_on": "2021-02-05",
+                "sha256": "ff182dd8aeb42b15b236c48775030a12720b9affabba460d38e426ec7be5c151"
+              },
+              "page": "161",
+              "section": "Art. 7 rate table, m)",
+              "quote": "m) straordinario notturno festivo con riposo compensativo ... 55% 50%"
+            },
+            "transformation": "Column of the work not in shifts.",
+            "note": "Same row and rates in the definitive text of the CCNL of 22 November 2025 (pp. 120-121, page images). Sundays are festive days for art. 9 (p. 123); a Sunday worked with the weekly rest on another day is the festive work 'con riposo compensativo'.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-23T06:38:18Z",
+              "verification_status": "verified",
+              "effective_from": "2021-06-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T06:38:18Z",
+              "review_id": "2026-12-23-ai-metalmeccanico-federmeccanica-sunday-rest"
+            }
+          }
+        },
+        {
+          "code": "OT_NOTTURNO_FESTIVO_RIPOSO_TURNI",
+          "description": "Straordinario notturno festivo di domenica con riposo compensativo dei turnisti",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2021-01-01",
+                "value": "0.50",
+                "provenance": null,
+                "valid_until": null
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "night_sunday"
+          ],
+          "shift_workers": true,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-metalmeccanici-federmeccanica-2021-fiom",
+                "title": "CCNL 5 febbraio 2021 per l'industria metalmeccanica privata e della installazione di impianti (testo FIOM-CGIL)",
+                "kind": "associazione",
+                "url": "https://www.fiom-cgil.it/images/CCNL/INDUSTRIA/2021_02_05-CCNL-federmeccanica.pdf",
+                "published_on": "2021-02-05",
+                "sha256": "ff182dd8aeb42b15b236c48775030a12720b9affabba460d38e426ec7be5c151"
+              },
+              "page": "161",
+              "section": "Art. 7 rate table, m)",
+              "quote": "m) straordinario notturno festivo con riposo compensativo ... 55% 50%"
+            },
+            "transformation": "Column of the shift work.",
+            "note": "Same row and rates in the definitive text of the CCNL of 22 November 2025 (pp. 120-121, page images). Sundays are festive days for art. 9 (p. 123); a Sunday worked with the weekly rest on another day is the festive work 'con riposo compensativo'.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-23T06:38:18Z",
+              "verification_status": "verified",
+              "effective_from": "2021-06-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T06:38:18Z",
+              "review_id": "2026-12-23-ai-metalmeccanico-federmeccanica-sunday-rest"
+            }
+          }
+        },
+        {
           "code": "OT_SUPPLEMENTARE",
           "description": "Lavoro supplementare del part-time fino a 40 ore settimanali, maggiorazione onnicomprensiva (20% oltre il limite annuo del 50%, non modellato)",
           "kind": "percentage",
@@ -4308,6 +4448,50 @@
           }
         },
         {
+          "code": "FED_DOMENICA_RIPOSO",
+          "description": "Lavoro di domenica con riposo compensativo (art. 7 riga d)",
+          "work": "sunday",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2021-06-01",
+                "valid_until": null,
+                "value": "0.10",
+                "provenance": null
+              }
+            ]
+          },
+          "hours_paid_apart": null,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-metalmeccanici-federmeccanica-2021-fiom",
+                "title": "CCNL 5 febbraio 2021 per l'industria metalmeccanica privata e della installazione di impianti (testo FIOM-CGIL)",
+                "kind": "associazione",
+                "url": "https://www.fiom-cgil.it/images/CCNL/INDUSTRIA/2021_02_05-CCNL-federmeccanica.pdf",
+                "published_on": "2021-02-05",
+                "sha256": "ff182dd8aeb42b15b236c48775030a12720b9affabba460d38e426ec7be5c151"
+              },
+              "page": "161",
+              "section": "Art. 7 rate table, d)",
+              "quote": "d) festivo con riposo compensativo . . . 10% 10%"
+            },
+            "transformation": "Same percentage in both columns.",
+            "note": "Same row and rates in the definitive text of the CCNL of 22 November 2025 (pp. 120-121, page images). Sundays are festive days for art. 9 (p. 123); a Sunday worked with the weekly rest on another day is the festive work 'con riposo compensativo'.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-23T06:38:18Z",
+              "verification_status": "verified",
+              "effective_from": "2021-06-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T06:38:18Z",
+              "review_id": "2026-12-23-ai-metalmeccanico-federmeccanica-sunday-rest"
+            }
+          }
+        },
+        {
           "code": "FED_NOTTURNO_FINO_22",
           "description": "Lavoro notturno fino alle ore 22 (art. 7 riga b)",
           "work": "night_early",
@@ -4322,6 +4506,7 @@
             ]
           },
           "hours_paid_apart": false,
+          "sunday_apart": true,
           "provenance": {
             "status": "derived",
             "location": {
@@ -4354,6 +4539,7 @@
             ]
           },
           "hours_paid_apart": false,
+          "sunday_apart": true,
           "provenance": {
             "status": "derived",
             "location": {
@@ -4386,6 +4572,7 @@
             ]
           },
           "hours_paid_apart": false,
+          "sunday_apart": true,
           "provenance": {
             "status": "derived",
             "location": {
@@ -4419,6 +4606,7 @@
           },
           "hours_paid_apart": false,
           "role": "impianti_24h",
+          "sunday_apart": true,
           "provenance": {
             "status": "derived",
             "location": {
@@ -4978,9 +5166,9 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-6",
-                  "extraction_timestamp": "2026-12-23T06:11:06Z",
+                  "extraction_timestamp": "2026-12-23T06:43:10Z",
                   "verified_by": "claude-opus-5-6",
-                  "verified_at": "2026-12-23T06:11:06Z",
+                  "verified_at": "2026-12-23T06:43:10Z",
                   "verification_status": "verified",
                   "review_id": "2026-12-23-ai-metalmeccanico-federmeccanica-seniority-permits",
                   "effective_from": "2002-01-01"
@@ -5121,9 +5309,9 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-6",
-                  "extraction_timestamp": "2026-12-23T06:11:06Z",
+                  "extraction_timestamp": "2026-12-23T06:43:10Z",
                   "verified_by": "claude-opus-5-6",
-                  "verified_at": "2026-12-23T06:11:06Z",
+                  "verified_at": "2026-12-23T06:43:10Z",
                   "verification_status": "verified",
                   "review_id": "2026-12-23-ai-metalmeccanico-federmeccanica-seniority-permits",
                   "effective_from": "2027-01-01"
@@ -5152,9 +5340,9 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-6",
-                  "extraction_timestamp": "2026-12-23T06:11:06Z",
+                  "extraction_timestamp": "2026-12-23T06:43:10Z",
                   "verified_by": "claude-opus-5-6",
-                  "verified_at": "2026-12-23T06:11:06Z",
+                  "verified_at": "2026-12-23T06:43:10Z",
                   "verification_status": "verified",
                   "review_id": "2026-12-23-ai-metalmeccanico-federmeccanica-seniority-permits",
                   "effective_from": "2027-01-01"
@@ -6805,6 +6993,7 @@
         "01-06",
         "easter_monday",
         "08-15",
+        "10-04",
         "11-01",
         "12-08",
         "12-25",
@@ -6813,28 +7002,30 @@
       ],
       "divisor": "26",
       "provenance": {
-        "status": "derived",
+        "status": "verified",
         "location": {
           "source_document": {
-            "document_id": "ccnl-metalmeccanici-federmeccanica-2021-fiom",
-            "title": "CCNL 5 febbraio 2021 per l'industria metalmeccanica privata e della installazione di impianti (testo FIOM-CGIL)",
+            "document_id": "fim-ccnl-federmeccanica-2025-11-22",
+            "title": "CCNL 22 novembre 2025 per l’industria metalmeccanica privata e della installazione di impianti, stesura definitiva firmata il 29 luglio 2026 (FIM-CISL)",
             "kind": "associazione",
-            "url": "https://www.fiom-cgil.it/images/CCNL/INDUSTRIA/2021_02_05-CCNL-federmeccanica.pdf",
-            "published_on": "2021-02-05",
-            "sha256": "ff182dd8aeb42b15b236c48775030a12720b9affabba460d38e426ec7be5c151"
+            "url": "https://www.fim-cisl.it/wp-content/uploads/2026/09/CCNL-FedermeccanicaAssistal-2025_28.pdf",
+            "sha256": "4feefd5872effa1335bcc60799a3a99279c7194a079c1482472fb4a5dd47bf6d"
           },
-          "page": "164-165",
-          "section": "Sez. Quarta, Titolo III, Art. 9 - Festività",
-          "quote": "Qualora, invece, una delle festività cada di domenica, ai lavoratori è dovuto, in aggiunta alla normale retribuzione mensile, l'importo di una quota giornaliera della retribuzione di fatto, pari a 1/26 della retribuzione mensile fissa. [...] Per quanto riguarda la festività (4 novembre) la cui celebrazione ha luogo nella prima domenica di novembre, il lavoratore beneficerà del trattamento previsto per le festività che coincidono con la domenica."
+          "page": "123-124",
+          "section": "Sez. IV Tit. III art. 9 - Festività",
+          "quote": "6) S. Francesco (4 ottobre); [...] c) il giorno del S. Patrono del luogo ove è ubicata la sede di lavoro o un’altra festività da concordarsi all’inizio di ogni anno tra le Organizzazioni locali competenti in sostituzione di quella del S. Patrono [...] Qualora, invece, una delle festività cada di domenica, ai lavoratori è dovuto, in aggiunta alla normale retribuzione mensile, l'importo di una quota giornaliera della retribuzione di fatto, pari a 1/26 della retribuzione mensile fissa."
         },
         "transformation": "The festività of letters a) and b) of art. 9 (but SS. Pietro e Paolo, the Rome Patrono) on a Sunday, and 4 November on the first Sunday of November: the monthly pay of the chain over 26.",
-        "note": "The Patrono (letter c) and SS. Pietro e Paolo in Rome) are not in the national calendar and are not paid. 4 October, a holiday from 2026 (L. 151/2025), is not in the list, nor in the ipotesi of 22 November 2025: its Sunday stays open.",
+        "note": "Read on the page images. 4 October is in the list of letter b) and is a holiday from 1 January 2026 (L. 151/2025): in 2026 it falls on a Sunday. The text of 2021 had the other days with the same quota.",
         "extraction": {
           "method": "ai",
-          "model": "claude-opus-5-5",
-          "extraction_timestamp": "2026-11-03T16:00:00Z",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-23T06:38:18Z",
           "effective_from": "2021-02-05",
-          "verification_status": "unverified"
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-23T06:38:18Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-23-ai-metalmeccanico-federmeccanica-saint-francis-sunday"
         }
       }
     },
@@ -8172,6 +8363,77 @@
           "Notice: the injury suspends the notice of a dismissal, and a withdrawal at the end of the apprenticeship has 15 days from the end of the training, not the notice of the level.",
           "The definitive text, dated 29 July 2026 and signed by Federmeccanica, Assistal, Fim, Fiom and Uilm (p. 236), read on the page images, keeps every one of these limits; it adds the comporto of the certified disability (p. 159).",
           "Art. 9 letter b) now lists 4 October: the holiday of an absence no longer leaves it out."
+        ]
+      },
+      {
+        "id": "2026-12-23-ai-metalmeccanico-federmeccanica-discontinuous-weeks",
+        "date": "2026-12-23",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "The normal week of 44 or 48 hours of the discontinuous workers: Sez. Quarta, Titolo II, art. 6, points II and III (p. 75 of the definitive text).",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.time_supplements.week_divisors",
+          "work_rules.time_supplements.hourly_divisor_weekly_hours"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.fim-cisl.it/wp-content/uploads/2026/09/CCNL-FedermeccanicaAssistal-2025_28.pdf",
+            "sha256": "4feefd5872effa1335bcc60799a3a99279c7194a079c1482472fb4a5dd47bf6d"
+          }
+        ],
+        "findings": [
+          "The bundle paid a week of 44 or 48 hours as one of 40: a C3 with one scatto lost 224.11 or 448.21 a month from June 2026.",
+          "Two readings of point III, both in the provenance: it reaches every worker of those weeks, or only those already hired at 10 and 9 hours a day. Taken the first."
+        ]
+      },
+      {
+        "id": "2026-12-23-ai-metalmeccanico-federmeccanica-saint-francis-sunday",
+        "date": "2026-12-23",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "The holidays that fall on a Sunday: Sez. Quarta, Titolo III, art. 9 (pp. 123-124 of the definitive text).",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.sunday_holidays"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.fim-cisl.it/wp-content/uploads/2026/09/CCNL-FedermeccanicaAssistal-2025_28.pdf",
+            "sha256": "4feefd5872effa1335bcc60799a3a99279c7194a079c1482472fb4a5dd47bf6d"
+          }
+        ],
+        "findings": [
+          "4 October is in the list of letter b) and falls on a Sunday in 2026: 1/26 of the monthly pay was missing."
+        ]
+      },
+      {
+        "id": "2026-12-23-ai-metalmeccanico-federmeccanica-sunday-rest",
+        "date": "2026-12-23",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "The work of a Sunday with the weekly rest on another day: Sez. Quarta, Titolo III, art. 7, rows d), f), i) and m) (pp. 120-121 of the definitive text, p. 161 of the 2021 text).",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.time_supplements.overtime_bands",
+          "work_rules.time_supplements.supplement_bands"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.fim-cisl.it/wp-content/uploads/2026/09/CCNL-FedermeccanicaAssistal-2025_28.pdf",
+            "sha256": "4feefd5872effa1335bcc60799a3a99279c7194a079c1482472fb4a5dd47bf6d"
+          },
+          {
+            "url": "https://www.fiom-cgil.it/images/CCNL/INDUSTRIA/2021_02_05-CCNL-federmeccanica.pdf",
+            "sha256": "ff182dd8aeb42b15b236c48775030a12720b9affabba460d38e426ec7be5c151"
+          }
+        ],
+        "findings": [
+          "Rows f) and m) had no band: the overtime of such a Sunday was paid as weekday or ordinary night overtime. Row d) had no Sunday kind.",
+          "Overtime on a holiday of the week with the compensatory rest is the same row f), but no event says it: it is a gap of the census."
         ]
       }
     ],

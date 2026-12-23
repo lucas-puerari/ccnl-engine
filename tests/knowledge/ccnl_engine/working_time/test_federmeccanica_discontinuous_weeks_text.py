@@ -68,7 +68,14 @@ def test_the_month_follows_the_week(
     assert _sum(result, "seniority") == Decimal(scatto)
 
 
-@pytest.mark.parametrize("week", [_40, _44, _48], ids=["40", "44", "48"])
+@pytest.mark.parametrize(
+    "week",
+    [
+        pytest.param(_40, id="40"),
+        pytest.param(_44, id="44"),
+        pytest.param(_48, id="48"),
+    ],
+)
 def test_the_overtime_hour_is_the_same(week: tuple[int, int]) -> None:
     """An hour past the normal week, 12.954 x 1.25 = 16.19 at every week."""
     hour = OvertimeEvent(date(2026, 10, 6), Decimal(1), kind=OvertimeKind.WEEKDAY)
