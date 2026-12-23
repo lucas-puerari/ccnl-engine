@@ -461,6 +461,27 @@
           "Night overtime on a holiday was 75%, which the article does not have: 40%, the larger of the two premiums that are not added up.",
           "20%, 40% and 30% match the text."
         ]
+      },
+      {
+        "id": "2026-12-23-ai-individual-elements",
+        "date": "2026-12-23",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Whether the individual elements of the worker enter the hourly base: artt. 18, 54 and 55, PDF pp. 12, 13 and 25 (page images); art. 19, p. 13 and 14 (text layer).",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.time_supplements.individual_elements"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.mnlf.it/documenti/ContrattoCollettivoNazionalediLavorodeidipendentidafarmaciaprivata2021.pdf",
+            "sha256": "b6798989a01293d9629dc61f8cb56faeb07f4f5eb4d447526b911c761ac40214"
+          }
+        ],
+        "findings": [
+          "Art. 18 pays the hour at the retribuzione di fatto and the premium on the normale retribuzione: in_hourly_base hour_only. A worker with a superminimo was refused on overtime and night service."
+        ]
       }
     ]
   },
@@ -2574,7 +2595,36 @@
           },
           "service": "doors_closed_beyond_8"
         }
-      ]
+      ],
+      "individual_elements": {
+        "in_hourly_base": "hour_only",
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "menti-contrattocollettivonazionaledilavorodeidipendentidafarmaciaprivata2021-pdf",
+              "title": "https://www.mnlf.it/documenti/ContrattoCollettivoNazionalediLavorodeidipendentidafarmaciaprivata2021.pdf",
+              "kind": "associazione",
+              "url": "https://www.mnlf.it/documenti/ContrattoCollettivoNazionalediLavorodeidipendentidafarmaciaprivata2021.pdf",
+              "sha256": "b6798989a01293d9629dc61f8cb56faeb07f4f5eb4d447526b911c761ac40214"
+            },
+            "page": "12-13",
+            "section": "Art. 18; artt. 54 and 55 (p. 25)",
+            "quote": "verranno retribuite con la quota oraria della retribuzione di fatto di cui all’art. 55 e con le seguenti maggiorazioni da calcolare sulla quota oraria della normale retribuzione di cui all’art. 54"
+          },
+          "transformation": "The retribuzione di fatto of art. 55 holds 'tutti gli altri elementi retributivi aventi carattere continuativo', a superminimo included; art. 54 lists retribuzione base, contingenza, scatti, indennità speciale quadri and EDR. The hour counts a superminimo, its premium does not.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-23T14:15:52Z",
+            "effective_from": "2021-01-01",
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-23T14:15:52Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-23-ai-individual-elements"
+          }
+        }
+      }
     },
     "absence_rules": {
       "daily_divisor_method": "by_26",

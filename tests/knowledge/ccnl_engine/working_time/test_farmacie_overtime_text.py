@@ -6,6 +6,11 @@ sono cumulabili tra loro".  The night of a holiday takes the larger, 40%.
 
 Level 1, March 2026: 45.5474 for four hours in an urban pharmacy, 44.2283 in a
 subsidised rural one.
+
+The hour is "la quota oraria della retribuzione di fatto di cui all'art. 55", which
+holds a superminimo, and the premium is on "la normale retribuzione di cui all'art.
+54", which does not: 100 EUR a month add 100 / 173 x 4 = 2.31 to four hours, at any
+premium.
 """
 
 from __future__ import annotations
@@ -16,6 +21,7 @@ from decimal import Decimal
 import pytest
 
 from ccnl_engine.balance.models import PeriodState
+from ccnl_engine.compensation.individual.inputs import IndividualElement
 from ccnl_engine.employer.inputs import EmployerProfile, Headcount
 from ccnl_engine.employment.category.models import WorkerCategory
 from ccnl_engine.inputs import EmploymentPeriod
@@ -37,7 +43,12 @@ _K = OvertimeKind
 _DAY = date(2026, 3, 12)
 
 
-def _paid(ccnl: str, kind: OvertimeKind) -> Decimal:
+def _paid(ccnl: str, kind: OvertimeKind, superminimo: int = 0) -> Decimal:
+    elements = (
+        (IndividualElement(code="superminimo", monthly=Decimal(superminimo)),)
+        if superminimo
+        else ()
+    )
     result = calculate_period(
         PeriodCalculationRequest(
             employer=EmployerProfile(headcount=Headcount(20)),
@@ -48,6 +59,7 @@ def _paid(ccnl: str, kind: OvertimeKind) -> Decimal:
             category=WorkerCategory.IMPIEGATO,
             opening_state=PeriodState.zero(),
             employment_period=EmploymentPeriod(date(2025, 1, 1), None),
+            individual_elements=elements,
             events=(OvertimeEvent(_DAY, Decimal(4), kind=kind),),
         ),
         repo=bundled_repository(),
@@ -93,3 +105,20 @@ def _paid(ccnl: str, kind: OvertimeKind) -> Decimal:
 def test_overtime_by_kind_of_day(ccnl: str, kind: OvertimeKind, pay: str) -> None:
     """Four hours: 20%, 40% at night, a holiday night too, and 30%."""
     assert _paid(ccnl, kind) == Decimal(pay)
+
+
+@pytest.mark.parametrize(
+    ("ccnl", "kind", "pay"),
+    [
+        ("farmacie-private-h121", _K.WEEKDAY, "56.97"),
+        ("farmacie-private-h121", _K.NIGHT, "66.08"),
+        ("farmacie-rurali-sussidiate-h121", _K.WEEKDAY, "55.39"),
+        ("farmacie-rurali-sussidiate-h121", _K.NIGHT, "64.23"),
+    ],
+    ids=["private-weekday", "private-night", "rurali-weekday", "rurali-night"],
+)
+def test_a_superminimo_enters_the_hour_and_not_its_premium(
+    ccnl: str, kind: OvertimeKind, pay: str
+) -> None:
+    """2.31 more than the same hours without the 100 EUR."""
+    assert _paid(ccnl, kind, 100) == Decimal(pay)

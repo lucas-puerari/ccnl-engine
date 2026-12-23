@@ -434,6 +434,7 @@
       "calculation": "overtime",
       "state": "implemented",
       "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_farmacie_overtime_text.py::test_a_superminimo_enters_the_hour_and_not_its_premium[private-night]",
         "tests/knowledge/ccnl_engine/working_time/test_farmacie_overtime_text.py::test_overtime_by_kind_of_day[private-night]"
       ],
       "remediation": "Recheck at the next renewal."
@@ -451,6 +452,7 @@
       "calculation": "overtime",
       "state": "implemented",
       "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_farmacie_overtime_text.py::test_a_superminimo_enters_the_hour_and_not_its_premium[private-weekday]",
         "tests/knowledge/ccnl_engine/working_time/test_farmacie_overtime_text.py::test_overtime_by_kind_of_day[private-weekday]"
       ],
       "remediation": "Recheck at the next renewal."
