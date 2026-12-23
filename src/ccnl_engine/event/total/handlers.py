@@ -5,6 +5,7 @@ from __future__ import annotations
 from dataclasses import dataclass, field
 from typing import TYPE_CHECKING
 
+from ccnl_engine.absence.month.room.rules import deduction_order
 from ccnl_engine.balance.cash.account.models import RegimeCapAccount
 from ccnl_engine.event.facade import (
     AbsenceEvent,
@@ -186,6 +187,8 @@ class _EventAccumulator:
     sickness: SicknessHistory = field(default_factory=SicknessHistory)
     sickness_changed: bool = False
     sick_units: Decimal = _ZERO
+    counted_units: Decimal = _ZERO
+    absences: Decimal = _ZERO
     paid_sick_gap: Decimal = _ZERO
     insurer_ratei: Decimal = _ZERO
     insurer_ferie: Decimal = _ZERO
@@ -226,6 +229,9 @@ class _EventAccumulator:
             )
             self.sickness_changed = True
         self.sick_units += result.sick_units
+        self.counted_units += result.counted_units
+        if deduction_order(event) is not None:
+            self.absences += result.deducted
         self.paid_sick_gap += result.paid_sick_gap
         self.insurer_ratei += result.insurer_ratei
         self.insurer_ferie += result.insurer_ferie

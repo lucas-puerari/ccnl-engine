@@ -201,7 +201,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/attivita-minerarie-assorisorse",
       "ruleset_version": "2026.1",
-      "source_hash": "fa45e5b486b3d1159c9e48d403c6a61b2c2c8ed2238093130a6f72f262a4c2a6",
+      "source_hash": "abbb13251c3b28c7a200845914a85d2d97acbdf529071c8acbbd9e23f9530a44",
       "source_type": "contracting_party",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/attivita-minerarie-assorisorse.json.gz"
@@ -490,7 +490,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/commercio-confcommercio",
       "ruleset_version": "2026.2",
-      "source_hash": "30d788a678d501ac662452160a30b806f8350f1f3da1bb52d8df0f3d75f98c8c",
+      "source_hash": "30dfd0d5a9eab7ab3dd20e61ecc5a3370d0c427ac442f7f4ca68d8cb8fa9ba16",
       "source_type": "contracting_party",
       "owner": "maintainer",
       "wheel_resource": "agreement/commercio-confcommercio.json.gz"
@@ -1530,7 +1530,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/metalmeccanico-federmeccanica",
       "ruleset_version": "2026.3",
-      "source_hash": "182f87d008d10e54c93354253fa83f97a562673d25d9e79df06b3b62d50f09c1",
+      "source_hash": "edae731f2f58248552ed3e42757b9c90d22678a6e2bf4468a9e9576181419107",
       "source_type": "contracting_party",
       "owner": "maintainer",
       "wheel_resource": "agreement/metalmeccanico-federmeccanica.json.gz"
@@ -1785,7 +1785,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/pubblici-esercizi-fipe-angem-ristorazione-collettiva",
       "ruleset_version": "2026.2",
-      "source_hash": "8fe0128c680a0ce771a19436e4b6e3c0bcae7af77a62e78fbf91c51e0140ac6a",
+      "source_hash": "8d92e1fa75d67e6adbf6469916bb22a28d9c7b210c3fac1ba509848d7d25538f",
       "source_type": "contracting_party",
       "owner": "maintainer",
       "wheel_resource": "agreement/pubblici-esercizi-fipe-angem-ristorazione-collettiva.json.gz"
@@ -1802,7 +1802,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/pubblici-esercizi-fipe-angem",
       "ruleset_version": "2026.2",
-      "source_hash": "f12bb50b9fceccf36e470da612baf8f168e6add85d4f6f82787e651cf7b3e993",
+      "source_hash": "950f66ca2cc7f5e029ce56292d0f8c4cc5680ac168e4dcca377866d15c0807c9",
       "source_type": "contracting_party",
       "owner": "maintainer",
       "wheel_resource": "agreement/pubblici-esercizi-fipe-angem.json.gz"
@@ -2091,7 +2091,7 @@
       "valid_to": "2027-03-31",
       "ruleset_id": "ccnl/terziario-confesercenti",
       "ruleset_version": "2026.2",
-      "source_hash": "1c51d70529a4d64e4c5e54aa0463a067541ae0d2dd8a02d191236627be1fafef",
+      "source_hash": "9287a5615c81e8a4520a16f2e969153ff3052d4e8f76ea7e877af50c3063d335",
       "source_type": "contracting_party",
       "owner": "maintainer",
       "wheel_resource": "agreement/terziario-confesercenti.json.gz"
@@ -2193,7 +2193,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/turismo-confesercenti",
       "ruleset_version": "2026.2",
-      "source_hash": "3e2216b369f54473c5820987881ececd374ae3a27acace19373c8dc6f99ef084",
+      "source_hash": "387bb0d403b20221bd296b95a8c7c0a73ac7056518d33c6811e256e909d9b169",
       "source_type": "commercial_secondary",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/turismo-confesercenti.json.gz"
@@ -2210,7 +2210,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/turismo-federalberghi-alberghi-minori",
       "ruleset_version": "2026.2",
-      "source_hash": "83ad8bf723cb5ca87168c44f4dc18d992bc16e961d78bd27ad568b8fd112fcc4",
+      "source_hash": "416393540cf6d98d2605b56fe369bc58d182d9f4fec3984ccd92eff6dda24948",
       "source_type": "contracting_party",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/turismo-federalberghi-alberghi-minori.json.gz"
@@ -2227,7 +2227,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/turismo-federalberghi",
       "ruleset_version": "2026.2",
-      "source_hash": "550ff10a313372c239fe2713cb2aba3af44cad78da89751a11313861fc9d298a",
+      "source_hash": "4e39d9a13dd7ac3b25c2ce6993f90c886d510eb486910326a5b897b5c8b50aae",
       "source_type": "contracting_party",
       "owner": "maintainer",
       "wheel_resource": "agreement/turismo-federalberghi.json.gz"
@@ -2638,7 +2638,7 @@
       "valid_to": null,
       "ruleset_id": null,
       "ruleset_version": null,
-      "source_hash": "6e40649728d93ae572c7021b54da7f05b30647099cb239b571b71b6601cf8fbb",
+      "source_hash": "7b6cb56e8199f81b3db01ce719acb2d7d681fa536d3841387d1105096d247e84",
       "source_type": null,
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "census/attivita-minerarie-assorisorse.json.gz",
@@ -4198,7 +4198,7 @@
       "valid_to": null,
       "ruleset_id": null,
       "ruleset_version": null,
-      "source_hash": "1796b69707875013d74984c98718470eb352c4865fbafe2be4bcbefb1218a398",
+      "source_hash": "404cbe533feafc1c802ed99cd4866c8da90f549e86e9472c721772634242af44",
       "source_type": null,
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "census/metalmeccanico-federmeccanica.json.gz",
