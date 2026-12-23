@@ -251,8 +251,8 @@
       "valid_from": "2022-02-01",
       "valid_to": null,
       "ruleset_id": "ccnl/autoscuole-unasca",
-      "ruleset_version": "2026.6",
-      "source_hash": "ee7481e04fe819151f4dd2394d2d8cc8113746b3eee511bb5e780a07934a8def",
+      "ruleset_version": "2026.7",
+      "source_hash": "69c6f23797f04dab5423a3bc31ef0b41e657647f359d65287ae28c2ff9336c53",
       "source_type": "contracting_party",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/autoscuole-unasca.json.gz"
@@ -1394,7 +1394,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/logistica-trasporto-confetra-viaggiante",
       "ruleset_version": "2026.2",
-      "source_hash": "3cf8173a75322a9fe727396f7312f62be58c647626787fbdd469b73a1ac13760",
+      "source_hash": "beb6a2073a5099f4bfff739639b83b11893f6835f11b2c15ed80a4c726aeb4c4",
       "source_type": "contracting_party",
       "owner": "maintainer",
       "wheel_resource": "agreement/logistica-trasporto-confetra-viaggiante.json.gz"
@@ -1411,7 +1411,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/logistica-trasporto-confetra",
       "ruleset_version": "2026.2",
-      "source_hash": "2a97eb8a4c3cf665047b0acb0625adc961d8f80014aea17882c5a94842c96a1d",
+      "source_hash": "670c5220e138d12db075156b323cb300b25fd2a1761835e62d9f5ffc06c621b4",
       "source_type": "contracting_party",
       "owner": "maintainer",
       "wheel_resource": "agreement/logistica-trasporto-confetra.json.gz"
@@ -2681,7 +2681,7 @@
       "valid_to": null,
       "ruleset_id": null,
       "ruleset_version": null,
-      "source_hash": "86ba9b007a8d4c6d3c4c6738fbba45442cdfe5c4d06862f0260ed2e50a32583b",
+      "source_hash": "9d7a7fb7f50662f4973bf97adb2ffed76e1ef957c59b73cc29914ad6b25029b8",
       "source_type": null,
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "census/autoscuole-unasca.json.gz",

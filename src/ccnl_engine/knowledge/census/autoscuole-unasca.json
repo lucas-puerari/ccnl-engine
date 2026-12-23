@@ -754,7 +754,9 @@
       "calculation": "src/ccnl_engine: sickness",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/sickness/test_autoscuole_ordinary.py::test_level_one_first_episode_and_earlier_illness_in_window"
+        "tests/knowledge/ccnl_engine/sickness/test_autoscuole_ordinary.py::test_level_one_first_episode_and_earlier_illness_in_window",
+        "tests/knowledge/ccnl_engine/sickness/test_autoscuole_ordinary.py::test_a_month_of_sickness",
+        "tests/knowledge/ccnl_engine/sickness/test_autoscuole_ordinary.py::test_the_overtime_of_the_month_before_stays_with_the_worker"
       ],
       "remediation": "Recheck the cited collected test against the signed clause on renewal."
     },
@@ -767,11 +769,13 @@
         "section": "Art. 23 A c. 8"
       },
       "discriminant": "tbc_exclusion",
-      "rule": "not represented by autoscuole-unasca bundle",
-      "calculation": "not computed",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Exclude tuberculosis episodes from rolling 24/30-month sickness total; test carried-forward episodes. Implement calculation and collect a focused pytest node."
+      "rule": "src/ccnl_engine/knowledge/agreement/autoscuole-unasca.json#work_rules.sickness_rules.cumulation.excluded_from_counts",
+      "calculation": "src/ccnl_engine/sickness/cumulation/exclusions.py",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/sickness/test_autoscuole_ordinary.py::test_the_days_of_tuberculosis_stay_out_of_the_counts"
+      ],
+      "remediation": "Recheck art. 23 A c. 8 on a renewal. The caller states the days in SicknessEpisode.excluded_comporto_days."
     },
     {
       "id": "sunday_holiday_compensatory_sunday",

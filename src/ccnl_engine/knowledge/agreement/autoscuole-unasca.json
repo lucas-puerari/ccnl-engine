@@ -59,7 +59,7 @@
       {
         "kind": "info",
         "capability": "sickness",
-        "text": "Ordinary sickness uses 30-day approximations for contractual months. The exclusion of T.B.C. episodes from rolling counts and requested unpaid post-limit leave are not modelled."
+        "text": "SICKNESS, art. 23: a contractual month is 30 days. The part of the INPS indemnity for the ratei of the 13th and 14th is withheld in the month of the sickness, not when those months are paid (D c. 5): the yearly pay is the same. The indemnity INPS pays for tuberculosis is not computed."
       },
       {
         "kind": "info",
@@ -440,6 +440,28 @@
           "The 1% every employer owes Priamo for every worker was missing, with the 1.50% more of a member.",
           "The cash allowance, the union dues and the part-time supplements (18% and 15%) were missing: a part-time worker's extra hours stopped the run.",
           "The divisor of the days without pay (22, 26 on a six-day week) was right but not verified, so an unpaid absence stopped the run: read again on the page image."
+        ]
+      },
+      {
+        "id": "2026-12-23-ai-autoscuole-sickness",
+        "date": "2026-12-23",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Art. 23 A and D of the CCNL of 28 February 2023 on the page images (pp. 23-25).",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.sickness_rules"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.unasca.it/PDF/ccnl/CCNL_AUTOSCUOLE_-_SCUOLE_NAUTICHE_-_STUDI_DI_CONSULENZA_AUTOMOBILISTICA_FIRMATO_IL_28-02-2023.pdf",
+            "sha256": "e8bf8811c5a57113fb301082daf1b1cdf034da400c31c9292779e6e7042ddae4"
+          }
+        ],
+        "findings": [
+          "The top-up counted the INPS indemnity at its own amount. Art. 23 D c. 3 raises the part of the monthly pay by the worker's contributions, and c. 5 withholds the part of the 13th and 14th at its amount: a month of sickness at level 4 paid 413.45 of top-up and owes 333.73.",
+          "The days of tuberculosis, which c. 8 leaves out of the counts, were counted."
         ]
       }
     ]
@@ -2901,12 +2923,12 @@
   ],
   "ruleset": {
     "id": "ccnl/autoscuole-unasca",
-    "version": "2026.6",
+    "version": "2026.7",
     "effective_from": "2022-02-01",
     "effective_until": null,
     "source": "https://www.unasca.it/PDF/ccnl/Verbale_di_Accordo_Rettifica_tabelle14-03-2023.pdf",
     "verification_status": "unverified",
-    "source_hash": "ee7481e04fe819151f4dd2394d2d8cc8113746b3eee511bb5e780a07934a8def",
+    "source_hash": "69c6f23797f04dab5423a3bc31ef0b41e657647f359d65287ae28c2ff9336c53",
     "published_at": "2026-09-12",
     "source_type": "contracting_party"
   },
@@ -2930,34 +2952,68 @@
             "comporto_days": 360,
             "window_months": 30
           }
-        ]
+        ],
+        "excluded_from_counts": {
+          "therapy_days": true,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-autoscuole-2023",
+                "title": "CCNL Autoscuole, scuole nautiche e studi di consulenza automobilistica, firmato il 28 febbraio 2023 (UNASCA, scansione firmata)",
+                "kind": "associazione",
+                "url": "https://www.unasca.it/PDF/ccnl/CCNL_AUTOSCUOLE_-_SCUOLE_NAUTICHE_-_STUDI_DI_CONSULENZA_AUTOMOBILISTICA_FIRMATO_IL_28-02-2023.pdf",
+                "published_on": "2023-02-28",
+                "sha256": "e8bf8811c5a57113fb301082daf1b1cdf034da400c31c9292779e6e7042ddae4"
+              },
+              "page": "23",
+              "section": "Art. 23 A c. 8",
+              "quote": "Ai fini del computo dei diritti di cui sopra si sommano tutti i periodi di assenza per malattia, ad esclusione di quelli per T.B.C."
+            },
+            "transformation": "The days of tuberculosis, stated in SicknessEpisode.excluded_comporto_days, stay out of the job protection and of the sick pay, which D c. 1 counts over the same period.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-23T02:00:02Z",
+              "verification_status": "verified",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T02:00:02Z",
+              "review_id": "2026-12-23-ai-autoscuole-sickness",
+              "effective_from": "2023-02-28"
+            }
+          }
+        }
       },
       "provenance": {
         "status": "verified",
         "location": {
           "source_document": {
-            "document_id": "unasca-ccnl-autoscuole-2023",
-            "title": "CCNL autoscuole, scuole nautiche e studi di consulenza automobilistica, signed 28 February 2023",
+            "document_id": "ccnl-autoscuole-2023",
+            "title": "CCNL Autoscuole, scuole nautiche e studi di consulenza automobilistica, firmato il 28 febbraio 2023 (UNASCA, scansione firmata)",
             "kind": "associazione",
             "url": "https://www.unasca.it/PDF/ccnl/CCNL_AUTOSCUOLE_-_SCUOLE_NAUTICHE_-_STUDI_DI_CONSULENZA_AUTOMOBILISTICA_FIRMATO_IL_28-02-2023.pdf",
+            "published_on": "2023-02-28",
             "sha256": "e8bf8811c5a57113fb301082daf1b1cdf034da400c31c9292779e6e7042ddae4"
           },
           "page": "23, 25",
-          "section": "Art. 23, clauses 7-8 and D.1-2",
-          "quote": "per 8 mesi se aventi anzianità di servizio non superiore a 5 anni; 2) per 12 mesi se aventi anzianità di servizio superiore ai 5 anni. [...] si sommano tutti i periodi di assenza per malattia, ad esclusione di quelli per T.B.C., occorsi al lavoratore durante un arco temporale di 24 mesi per i lavoratori di cui al punto 1) del precedente comma e di 30 mesi per i lavoratori di cui al punto 2). [...] corresponsione dell'intera retribuzione globale mensile per 3 mesi e della metà di essa per altri 5 mesi [...] corresponsione dell'intera retribuzione globale mensile per 5 mesi e della metà di essa per altri 7 [...] Il trattamento sopra stabilito non si cumula con le indennità dovute dall'INPS e dall'INAIL ma le integra per differenza"
+          "section": "Art. 23 A cc. 7-8 and D, Disposizioni economiche comuni, cc. 1-6",
+          "quote": "1) corresponsione dell'intera retribuzione globale mensile per 3 mesi e della metà di essa per altri 5 mesi, se aventi anzianità di servizio non superiore a 5 anni; 2) corresponsione dell'intera retribuzione globale mensile per 5 mesi e della metà di essa per altri 7, se aventi anzianità di servizio superiore a 5 anni. 2. Il trattamento sopra stabilito non si cumula con le indennità dovute dall'INPS e dall'INAIL ma le integra per differenza [...] 3 [...] si prende in considerazione unicamente la parte di indennità afferente la normale retribuzione globale mensile aumentata figurativamente dall'incidenza contributiva a carico del dipendente. [...] 5. La parte di indennità afferente i ratei di 13a e 14a mensilità [...] sarà trattenuta dall'azienda all'atto del loro pagamento e/o fruizione."
         },
-        "transformation": "Ordinary sickness is paid at full monthly remuneration for three months and half for five up to five years of seniority; above five years, full pay for five months and half for seven. The rolling windows are 24 and 30 months respectively. The engine converts each contractual month to 30 days: 90/240 or 150/360 days; the over-five-year band starts at 60 completed months. INPS is part of the target, not additional. T.B.C. exclusion from the cumulative count and requested unpaid post-limit leave are not represented by this ordinary rule. 'Oltre N anni' starts at 12 x N completed months: with a recognised start date, the anniversary is the first day after N whole years (corrected on 2026-12-22 from 12 x N + 1, a month late).",
+        "transformation": "Full pay for three months and half for five up to five years of seniority, five and seven above, over 24 and 30 months. A month is 30 days: 90/240 and 150/360 days; the second band starts at 60 completed months. The employer tops the INPS indemnity up: the part of the monthly pay counts for its amount over one less the worker's INPS rate (c. 3), the part of overtime stays with the worker (c. 4), the part of the ratei of the 13th and 14th is withheld (c. 5). The CCNL withholds it when it pays those months; here it is withheld in the month of the sickness, with the same yearly pay. The unpaid leave after the job protection (A c. 9) is an AbsenceEvent the caller states.",
         "extraction": {
           "method": "ai",
-          "model": "claude-opus-5-5",
-          "extraction_timestamp": "2026-12-11T19:32:56Z",
-          "verified_by": "claude-opus-5-6",
-          "verified_at": "2026-12-22T20:00:12Z",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-23T02:00:02Z",
           "verification_status": "verified",
-          "review_id": "2026-12-22-ai-autoscuole-unasca-seniority-threshold"
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-23T02:00:02Z",
+          "review_id": "2026-12-23-ai-autoscuole-sickness",
+          "effective_from": "2023-02-28"
         }
       },
-      "after_probation": true
+      "after_probation": true,
+      "net_basis": true,
+      "counted_indemnity": "monthly_pay_and_ratei"
     },
     "parental_hourly": {
       "provenance": {
