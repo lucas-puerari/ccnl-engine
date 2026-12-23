@@ -149,7 +149,8 @@ class TestMultiPeriodEpisode:
         # quota and the run lacks the fact, as it lacks the end of the
         # probation, after which the CCNL pay is due.
         assert decision.reason_code == "sickness_probation_unknown"
-        assert decision.amount == Decimal("913.11")
+        # INPS 484.22 and the employer 378.12.
+        assert decision.amount == Decimal("862.34")
         assert ("missing_fact", "inps_base") in {
             (b.code, b.detail) for b in march.blockers
         }
