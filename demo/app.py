@@ -11,10 +11,11 @@ from __future__ import annotations
 
 import json
 import operator
-from decimal import Decimal
 from collections import defaultdict
 from datetime import UTC, date, datetime
+from decimal import Decimal
 from typing import TYPE_CHECKING, Any
+from urllib.parse import unquote, urlsplit
 
 from ccnl_engine import (
     CompetenceYearPlan,
@@ -59,6 +60,8 @@ _IVS_COHORT_START = date(1996, 1, 1)
 #: Weeks in a month, for the contributable hours of a domestic worker.
 _WEEKS_PER_MONTH = Decimal(52) / Decimal(12)
 _CENT = Decimal("0.01")
+#: Full-time week the form proposes.
+_FULL_TIME_HOURS = 40
 #: Ledger accounts the breakdown sums over the year.
 _ACCOUNTS = (
     "employee_contributions",
@@ -73,6 +76,7 @@ _ACCOUNTS = (
     "non_cash_benefits",
     "tfr_accrual",
 )
+_HTTP = ("http://", "https://")
 _EARNINGS = {
     "base_salary_earning": "base_salary",
     "seniority_earning": "seniority",
@@ -165,6 +169,22 @@ def load_ccnl_territory(ccnl_id: str) -> str:
         "family": family,
         "every_province": meta.territorial_coverage == "every_province",
         "provinces": sorted({p for t in tables for p in t.provinces}),
+    })
+
+
+def load_ccnl_form(ccnl_id: str) -> str:
+    """Return what the form of a CCNL asks and proposes.
+
+    Returns:
+        JSON ``{household, full_time_hours}``: ``household`` true when the
+        employer is a family, which has no size and withholds no tax;
+        ``full_time_hours`` the week to propose, 40 or the hours up to which
+        the CCNL pays its minimum when fewer.
+    """
+    ceiling = load_ccnl(ccnl_id).parameters.flat_pay_max_weekly_hours
+    return json.dumps({
+        "household": not get_ccnl(ccnl_id).withholding_agent,
+        "full_time_hours": min(ceiling or _FULL_TIME_HOURS, _FULL_TIME_HOURS),
     })
 
 
@@ -349,7 +369,7 @@ def _hours(params: dict[str, Any]) -> tuple[WeeklyHours | None, WeeklyHours | No
         ``(weekly_hours, full_time_weekly_hours)``, both ``None`` for a
         full-time employment of a non-domestic CCNL.
     """
-    full_time = int(params.get("full_time_hours") or 40)
+    full_time = int(params.get("full_time_hours") or _FULL_TIME_HOURS)
     pct = Decimal(str(params.get("part_time_pct") or 100))
     if pct >= 100 and not params.get("domestic"):
         return None, None
@@ -428,6 +448,30 @@ def _irpef(year: CompetenceYearResult) -> dict[str, float]:
     return {}
 
 
+def _surtax_due(year: CompetenceYearResult) -> dict[str, float | None]:
+    """Return the surtaxes on the income of the year, withheld in the next one.
+
+    The acconto of the next year is not counted: it is a payment towards the
+    surtax of that year.
+
+    Returns:
+        ``{regional, municipal}``: zero when the worker is exempt, ``None``
+        when the residence is not stated or no tax is withheld.
+    """
+    final = year.period_results[-1]
+    decided = {d.capability for d in final.decisions if d.inputs.get("table")}
+    due: dict[str, Decimal] = defaultdict(Decimal)
+    for obligation in final.closing_state.cash.obligations.surtax:
+        due[obligation.component.value] += obligation.plan.original_amount
+    return {
+        name: float(due[component]) if capability in decided else None
+        for name, component, capability in (
+            ("regional", "regional_balance", "addizionale_regionale"),
+            ("municipal", "municipal_balance", "addizionale_comunale"),
+        )
+    }
+
+
 def _reference_month(year: CompetenceYearResult) -> PeriodResult:
     """Return the last regular run of the year: the monthly pay shown.
 
@@ -446,7 +490,9 @@ def _trace(month: PeriodResult) -> list[dict[str, Any]]:
     """Return the earnings of the reference month, in pay item order.
 
     Returns:
-        One ``{category, code, amount}`` per earning, then the gross.
+        One ``{category, code, amount}`` per earning, one ``other`` for what
+        the month settles beside them (unused leave, for example), then the
+        gross: the steps always add up to it.
     """
     steps: list[dict[str, Any]] = [
         {
@@ -457,6 +503,11 @@ def _trace(month: PeriodResult) -> list[dict[str, Any]]:
         for item in month.pay_items
         if item.kind in _EARNINGS and item.amount
     ]
+    other = month.period_gross - sum(
+        (item.amount for item in month.pay_items if item.kind in _EARNINGS), Decimal(0)
+    )
+    if other:
+        steps.append({"category": "other", "code": "", "amount": float(other)})
     steps.append({"category": "gross", "code": "", "amount": float(month.period_gross)})
     return steps
 
@@ -479,24 +530,40 @@ def _ruleset(year: CompetenceYearResult) -> dict[str, Any]:
 
 
 def _sources(ccnl_id: str) -> list[dict[str, Any]]:
-    """Return the documents the CCNL file cites.
+    """Return the documents the CCNL file cites, each address once.
+
+    Of two entries with the same address the one with a title of its own is
+    kept; an entry titled by its address is named by file and site.
 
     Returns:
         One ``{title, url, kind, date}`` per source; ``url`` is ``None``
         unless it is a public HTTP address.
     """
-    summary = get_ccnl(ccnl_id)
-    return [
-        {
-            "title": source.title,
-            "url": source.url
-            if source.url.startswith(("http://", "https://"))
-            else None,
+    found: dict[str, dict[str, Any]] = {}
+    for source in get_ccnl(ccnl_id).sources:
+        named = not source.title.startswith(_HTTP)
+        key = source.url or source.title
+        if key in found and not named:
+            continue
+        found[key] = {
+            "title": source.title if named else _file_name(source.title),
+            "url": source.url if source.url.startswith(_HTTP) else None,
             "kind": str(source.kind),
             "date": source.published_on.isoformat() if source.published_on else None,
         }
-        for source in summary.sources
-    ]
+    return list(found.values())
+
+
+def _file_name(url: str) -> str:
+    """Return the file a URL ends with and its site, or the site alone.
+
+    Returns:
+        ``file (site)``, readable where the address is not.
+    """
+    parts = urlsplit(url)
+    site = parts.netloc.removeprefix("www.")
+    name = unquote(parts.path.rstrip("/").rpartition("/")[2])
+    return f"{name} ({site})" if name else site
 
 
 def _facts(params: dict[str, Any], employment: Employment) -> PeriodFacts:
@@ -620,6 +687,7 @@ def _payload(
         "annual_employer_cost": float(year.annual_employer_cost),
         "accounts": _accounts(year),
         "irpef": _irpef(year),
+        "surtax_due": _surtax_due(year),
         "withholding_agent": not params["domestic"],
         "ruleset": _ruleset(year),
         "rulesets": [

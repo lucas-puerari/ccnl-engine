@@ -4,6 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title data-i18n="simulator.page_title">Simulatore · ccnl-engine</title>
+  <meta name="description" content="Scegli contratto e livello: il motore calcola ogni mensilità dell&#x27;anno e spiega come ci arriva." />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%234F46E5'/%3E%3Cpath d='M9 10h14M9 16h14M9 22h8' stroke='white' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
@@ -68,7 +70,7 @@
         <div class="combobox-wrap" id="combo-ccnl-wrap">
           <select id="sel-ccnl" hidden disabled><option value=""></option></select>
         </div>
-        <div class="hint" data-i18n="form.ccnl.tiers">🏁 in produzione · 🔍 revisionato · 🧪 esplorativo</div>
+        <div class="hint" id="ccnl-tier"></div>
       </div>
 
       <div class="full">
@@ -99,7 +101,7 @@
         </select>
       </div>
 
-      <div>
+      <div id="div-category">
         <div class="label-row">
           <label for="sel-category" data-i18n="form.category.label">Categoria</label>
           <span class="tip" tabindex="0" data-i18n-tip="form.category.tip">?</span>
@@ -119,8 +121,8 @@
         </div>
         <div class="range-row">
           <input type="range" id="inp-parttime" class="range range-primary range-sm" min="1" max="100" value="100" step="1" />
-          <input type="number" id="inp-parttime-pct" class="input input-bordered input-sm" min="1" max="100" value="100" step="0.1" style="width:70px; text-align:right" />
-          <span style="color:var(--c-muted); font-size:13px">%</span>
+          <input type="number" id="inp-parttime-pct" class="input input-bordered input-sm" min="1" max="100" value="100" step="0.1" data-i18n-aria="form.parttime.label" aria-label="Part-time" />
+          <span>%</span>
         </div>
       </div>
 
@@ -147,7 +149,7 @@
       <div class="full">
         <details class="app-details" id="personalise">
           <summary data-i18n="form.personalise">Personalizza la stima</summary>
-          <div class="form-grid" style="margin-top:12px">
+          <div class="form-grid">
             <div>
               <div class="label-row">
                 <label for="inp-seniority" data-i18n="form.seniority.label">Mesi di servizio al 1° gennaio</label>
@@ -155,14 +157,14 @@
               </div>
               <input type="number" id="inp-seniority" class="input input-bordered input-sm" min="0" max="600" data-i18n-placeholder="form.seniority.placeholder" />
             </div>
-            <div>
+            <div id="div-employees">
               <div class="label-row">
                 <label for="inp-employees" data-i18n="form.employees.label">Dipendenti del datore</label>
                 <span class="tip" tabindex="0" data-i18n-tip="form.employees.tip">?</span>
               </div>
               <input type="number" id="inp-employees" class="input input-bordered input-sm" value="50" min="1" max="100000" />
             </div>
-            <div>
+            <div id="div-regione">
               <div class="label-row">
                 <label for="sel-regione" data-i18n="form.regione.label">Regione di residenza</label>
                 <span class="tip" tabindex="0" data-i18n-tip="form.regione.tip">?</span>
@@ -171,7 +173,7 @@
                 <select id="sel-regione" hidden><option value=""></option></select>
               </div>
             </div>
-            <div>
+            <div id="div-comune">
               <div class="label-row">
                 <label for="sel-comune" data-i18n="form.comune.label">Comune di residenza</label>
                 <span class="tip" tabindex="0" data-i18n-tip="form.comune.tip">?</span>
@@ -188,7 +190,7 @@
               <select id="sel-work-province" class="select select-bordered select-sm"><option value=""></option></select>
               <div class="hint" id="work-province-hint"></div>
             </div>
-            <div>
+            <div id="div-fulltime" hidden>
               <div class="label-row">
                 <label for="inp-fulltime" data-i18n="form.fulltime.label">Orario pieno settimanale (ore)</label>
                 <span class="tip" tabindex="0" data-i18n-tip="form.fulltime.tip">?</span>
@@ -227,44 +229,45 @@
       <div class="results-card-body">
         <div class="kpi-row">
           <div class="kpi-tile">
-            <div class="kpi-label" data-i18n="kpi.gross">Lordo mensile</div>
+            <div class="kpi-label" data-i18n="kpi.gross">Lordo annuo</div>
             <div class="kpi-value" id="kpi-gross"></div>
             <div class="kpi-sub" id="kpi-gross-sub"></div>
           </div>
           <div class="kpi-tile kpi-net">
-            <div class="kpi-label" data-i18n="kpi.net">Netto medio stimato</div>
+            <div class="kpi-label" data-i18n="kpi.net">Netto annuo stimato</div>
             <div class="kpi-value" id="kpi-net"></div>
             <div class="kpi-sub" id="kpi-net-sub"></div>
           </div>
           <div class="kpi-tile">
-            <div class="kpi-label" data-i18n="kpi.cost">Costo azienda annuo</div>
-            <div class="kpi-value is-cost" id="kpi-cost"></div>
-            <div class="kpi-sub" data-i18n="kpi.cost_sub">contributi del datore e TFR inclusi</div>
+            <div class="kpi-label" data-i18n="kpi.cost">Costo annuo per il datore</div>
+            <div class="kpi-value" id="kpi-cost"></div>
+            <div class="kpi-sub" id="kpi-cost-sub"></div>
           </div>
         </div>
         <p class="kpi-explain" id="kpi-explain"></p>
 
         <section class="trust" id="trust" aria-labelledby="trust-title">
-          <h3 id="trust-title" data-i18n="trust.title">Posso usare questa stima?</h3>
+          <h3 id="trust-title" data-i18n="trust.title">Cosa manca a questa stima</h3>
           <p id="trust-payability"></p>
-          <details id="trust-blockers" hidden>
-            <summary data-i18n="trust.blockers">Mostra i blocker (codice e dettaglio)</summary>
-            <ul id="trust-blocker-list"></ul>
-          </details>
+          <ul id="trust-gaps" class="trust-gaps"></ul>
           <p id="trust-readiness"></p>
           <p id="trust-comparisons"></p>
+          <details id="trust-blockers" hidden>
+            <summary data-i18n="trust.blockers">Dettaglio tecnico: i codici del motore</summary>
+            <ul id="trust-blocker-list"></ul>
+          </details>
           <a href="https://lucas-puerari.github.io/ccnl-engine/docs/trust/" target="_blank" rel="noopener" data-i18n="trust.details">Come si valuta l’affidabilità</a>
         </section>
       </div>
 
       <div class="result-sections">
-        <details class="collapsible-section" id="breakdown-section">
+        <details class="collapsible-section" id="breakdown-section" open>
           <summary><span class="card-title" data-i18n="breakdown.title">Prospetto annuo</span></summary>
           <table class="breakdown-table">
             <colgroup><col style="width:70%"/><col style="width:30%"/></colgroup>
             <thead><tr>
               <th data-i18n="breakdown.col.item">Voce</th>
-              <th style="text-align:right" data-i18n="breakdown.col.annual">Anno</th>
+              <th data-i18n="breakdown.col.annual">Anno</th>
             </tr></thead>
             <tbody id="breakdown-body"></tbody>
           </table>
@@ -273,20 +276,20 @@
 
         <details class="collapsible-section" id="months-section">
           <summary><span class="card-title" data-i18n="months.title">Mese per mese</span></summary>
-          <p class="section-note" data-i18n="months.note">Ogni busta paga dell'anno, nell'ordine in cui è pagata.</p>
-          <table class="table table-sm">
+          <p class="section-note" data-i18n="months.note">Ogni busta paga dell'anno, nell'ordine in cui è pagata. Un mese può essere più alto degli altri per un aumento del CCNL, una festività di domenica o permessi non goduti liquidati.</p>
+          <table class="months-table">
             <thead><tr>
               <th data-i18n="months.run">Busta paga</th>
               <th data-i18n="months.gross">Lordo</th>
               <th data-i18n="months.net">Netto</th>
-              <th data-i18n="months.cost">Costo azienda</th>
+              <th data-i18n="months.cost">Costo datore</th>
             </tr></thead>
             <tbody id="months-body"></tbody>
           </table>
         </details>
 
         <details class="collapsible-section" id="trace-section">
-          <summary><span class="card-title" data-i18n="trace.title">Calcolo</span></summary>
+          <summary><span class="card-title" data-i18n="trace.title">Come si forma il lordo di un mese</span></summary>
           <p class="section-note" id="trace-note"></p>
           <div class="trace-body" id="trace-body"></div>
         </details>
@@ -309,6 +312,7 @@
             <button class="btn btn-xs snippet-copy" id="btn-copy" data-i18n="integrate.copy">Copia</button>
             <pre class="snippet"><code id="snippet-code"></code></pre>
           </div>
+          <p class="section-note" id="engine-versions"></p>
           <div class="integrate-actions">
             <a class="btn btn-primary btn-sm" href="../docs/getting-started/" target="_blank" rel="noopener" data-i18n="integrate.cta">Guida all'integrazione</a>
             <button class="btn btn-ghost btn-sm" id="btn-download" data-i18n="integrate.download">Scarica JSON</button>
