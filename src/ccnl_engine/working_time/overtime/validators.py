@@ -40,8 +40,8 @@ def check_banked(
         return
     if bank_share is None:
         msg = (
-            "The CCNL has no overtime bank for these hours, or no longer has "
-            "one: the hours are to be paid"
+            "The CCNL has no overtime bank in force for these hours: "
+            "the hours are to be paid"
         )
         remedy = (
             "State the hours with banked=False; where the CCNL keeps its bank "

@@ -47,7 +47,7 @@ def test_without_a_bank_the_hours_are_to_be_paid(amount: Decimal | None) -> None
     error = raised.value
     assert (error.as_of, error.feature) == (_DAY, "overtime")
     assert error.detail == (
-        "The CCNL has no overtime bank for these hours, or no longer has one: "
+        "The CCNL has no overtime bank in force for these hours: "
         "the hours are to be paid"
     )
     assert error.remediation == (
