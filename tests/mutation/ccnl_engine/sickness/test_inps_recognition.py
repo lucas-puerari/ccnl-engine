@@ -4,7 +4,8 @@ Metalmeccanico C3 operaio, 20-28 February 2026 of an episode from Friday
 20 February (as ``test_handlers``): carenza 166.02, INPS 50% 249.03, the
 employer's integration to the net pay 498.06 - 249.03 / 0.9051 = 222.92.
 Without the recognition the employer advances no INPS share and pays the
-carenza and its half, 249.03: no indemnity free of contributions to gross up.  Pubblici esercizi generalità, level 5, 9-20 March 2026: the
+carenza and its half, 249.03: no indemnity free of contributions to gross up.
+Pubblici esercizi generalità, level 5, 9-20 March 2026: the
 CCNL target equals the INPS 80%, so without the recognition only the
 carenza is paid.
 """
