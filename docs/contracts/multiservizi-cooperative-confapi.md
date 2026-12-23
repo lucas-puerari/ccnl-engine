@@ -60,7 +60,7 @@ Derived from the capability registry. The scenario features and the ones outside
 
 | Date | Reviewer | Scope | Outcome | Findings |
 |---|---|---|---|---|
-| 2026-12-23 | claude-opus-5-6 (ai) | The renewal of 13 June 2025 (14 pages) and the agreement of 6 August 2025 (5 pages), read whole on the page images; for the rules they do not touch, the clauses of the texts of 2011, 2012 and 2021, whose signatories were checked first. | confirmed | The four associations signed the texts of 2011, 2012, 2021 and 2025; ANIP signed neither text of 2025.<br>Every printed tabellare is the one before plus the printed increase, and every scatto is 6.25% of the tabellare plus 279.60.<br>Art. 52-bis: the further 90 days are paid at 100%, 70% before.<br>The level descriptions of art. 10 were not read again: they stay unverified. |
+| 2026-12-23 | claude-opus-5-6 (ai) | The renewal of 13 June 2025 (14 pages) and the agreement of 6 August 2025 (5 pages), read whole on the page images; for the rules they do not touch, the clauses of the texts of 2011, 2012 and 2021, whose signatories were checked first. | confirmed | The four associations signed the texts of 2011, 2012, 2021 and 2025; ANIP signed neither text of 2025.<br>Every printed tabellare is the one before plus the printed increase, and every scatto is 6.25% of the tabellare plus 279.60.<br>Art. 52-bis: the further 90 days are paid at 100%, 70% before.<br>Art. 51: the injury rule paid only the days before INAIL; the top-up of the INAIL indemnity to 100% until recovery is added.<br>The level descriptions of art. 10 were not read again: they stay unverified. |
 
 ## Salary table
 
