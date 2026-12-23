@@ -69,7 +69,11 @@ def _off(first: int = 1, month: int = 7) -> AbsenceEvent:
 
 
 def _run(
-    ccnl_id: str, funds: frozenset[str] | None, *events: WorkEvent, month: int = 7
+    ccnl_id: str,
+    funds: frozenset[str] | None,
+    *events: WorkEvent,
+    month: int = 7,
+    week: int | None = None,
 ) -> PeriodResult:
     level, category = _LEVELS[ccnl_id]
     return PayrollEngine.bundled().calculate_period(
@@ -87,6 +91,7 @@ def _run(
                 pension_fund=NoPensionFund(),
                 tfr_treasury_fund=False,
                 roles=frozenset(),
+                full_time_week_days=week,
             ),
             employer=EmployerProfile(headcount=Headcount(20), contractual_funds=funds),
         )
@@ -166,14 +171,30 @@ def test_a_holiday_paid_in_the_leave_has_its_ebt() -> None:
 
 
 @pytest.mark.parametrize(
-    ("events", "month"),
-    [((), 7), ((_off(2),), 7)],
+    ("ccnl_id", "events"),
+    [(_COMMERCIO, ()), (_FIPE, (_off(2),))],
     ids=["no absence", "one day worked"],
 )
 def test_a_month_with_pay_withholds_the_share(
-    events: tuple[WorkEvent, ...], month: int
+    ccnl_id: str, events: tuple[WorkEvent, ...]
 ) -> None:
-    """Commercio: 2.00 of Fondo Est, and the EBT on the minimo."""
-    result = _run(_COMMERCIO, _FUNDS, *events, month=month)
+    """2.00 of Fondo Est, and the EBT on the minimo."""
+    result = _run(ccnl_id, _FUNDS, *events)
     assert _sum(result, AccountKind.BILATERAL_FUND_EMPLOYEE) > _D("2.00")
     assert not {IDLE_SHARE, SUSPENDED} & {i.code for i in result.issues}
+
+
+@pytest.mark.parametrize("week", [None, 5, 6])
+def test_a_day_worked_without_pay_keeps_fondo_est_due(week: int | None) -> None:
+    """Commercio, 1 July worked and 26 days off: 26/26, nothing is left to pay.
+
+    The month is not wholly in the leave: the employer owes its 13.00, and the
+    2.00 of the worker are not withheld from a payslip at zero.
+    """
+    result = _run(_COMMERCIO, _FUNDS, _off(2), week=week)
+    assert result.period_net == 0
+    assert _sum(result, AccountKind.BILATERAL_FUND_EMPLOYER) == _D("13.00")
+    assert _sum(result, AccountKind.BILATERAL_FUND_EMPLOYEE) == 0
+    codes = {i.code for i in result.issues}
+    assert IDLE_SHARE in codes
+    assert SUSPENDED not in codes

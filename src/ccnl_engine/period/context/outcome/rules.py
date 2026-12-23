@@ -18,6 +18,7 @@ from typing import TYPE_CHECKING
 
 from ccnl_engine.absence.inputs import DISCIPLINARY_SUSPENSION, AbsenceEvent
 from ccnl_engine.absence.insured.parental.inputs import ParentalLeaveEvent
+from ccnl_engine.absence.month.rules import month_method, payable
 from ccnl_engine.sickness.day.rules import SickDayKind
 from ccnl_engine.sickness.models import SicknessEpisode, SicknessHistory
 from ccnl_engine.sickness.pay.handlers import episode_pay
@@ -91,8 +92,9 @@ def in_unpaid_leave(ctx: RunContext, *, without_pay: bool) -> bool:
 
     Returns:
         True when the leaves hold every employed day of the month, or every
-        day its events cover in a month ``without_pay`` (one whose first or
-        last days are not working days of the worker).
+        day its events cover in a month ``without_pay`` whose other days are
+        not working days.  A day worked keeps the contribution due, also when
+        a clause of one quota for each day of absence leaves it no pay.
     """
     terms = sickness_terms(ctx)
     if terms.employed is None:
@@ -104,6 +106,11 @@ def in_unpaid_leave(ctx: RunContext, *, without_pay: bool) -> bool:
         & month
         for e in found
     ]
-    if month <= frozenset().union(*held):
+    left = month - frozenset().union(*held)
+    if not left:
         return True
-    return without_pay and all(held)
+    if not (without_pay and all(held)):
+        return False
+    method = None if terms.quota is None else terms.quota.method
+    week = ctx.request.full_time_week_days
+    return not payable(left, month_method(method, week), None)
