@@ -1,0 +1,73 @@
+"""A holiday on a Sunday in a work injury, by the weekly rest of the worker.
+
+Turismo Federalberghi level 4, 1,695.69 a month, hurt on 26 October 2026 to 10
+November.  Art. 127 c. 4 pays a holiday in the injury whole: the INAIL gives
+39.43 a day, so the employer adds 65.22 - 39.43 = 25.79.  For a rest on Sunday
+that is the 4th alone; for a rest on Monday, 1 November is a day of work too and
+the employer adds 51.57.
+"""
+
+from __future__ import annotations
+
+from datetime import date
+from decimal import Decimal
+
+import pytest
+
+from ccnl_engine import (
+    EmployerProfile,
+    Employment,
+    Headcount,
+    PayrollEngine,
+    PayrollRun,
+    PeriodFacts,
+    PeriodInput,
+)
+from ccnl_engine.employment.rest_day.inputs import Weekday
+from ccnl_engine.events import WorkInjuryEvent
+from ccnl_engine.inputs import (
+    EmploymentPeriod,
+    NoPensionFund,
+    Permanent,
+    SeniorityFact,
+    SenioritySource,
+)
+
+_HIRED = date(2025, 1, 1)
+
+
+@pytest.mark.parametrize(
+    ("ccnl_id", "level", "rest", "top_up"),
+    [
+        ("turismo-federalberghi", "4", Weekday.SUNDAY, ["25.79"]),
+        ("turismo-federalberghi", "4", Weekday.MONDAY, ["51.57"]),
+        ("laterizi-industria-f021", "C", Weekday.MONDAY, []),
+    ],
+    ids=["rest-on-sunday", "rest-on-monday", "no-injury-clause"],
+)
+def test_a_holiday_on_a_worked_sunday_is_paid_in_the_injury(
+    ccnl_id: str, level: str, rest: Weekday, top_up: list[str]
+) -> None:
+    """The top-up of November; none in a CCNL without an injury clause."""
+    result = PayrollEngine.bundled().calculate_period(
+        PeriodInput(
+            run=PayrollRun.regular(2026, 11),
+            payment_date=date(2026, 11, 27),
+            employment=Employment(
+                ccnl_id=ccnl_id,
+                level_code=level,
+                contract_type=Permanent(),
+                employment_period=EmploymentPeriod(_HIRED, None),
+                seniority=SeniorityFact.since(_HIRED, SenioritySource.EMPLOYER_RECORDS),
+                pension_fund=NoPensionFund(),
+                tfr_treasury_fund=False,
+                weekly_rest_day=rest,
+            ),
+            employer=EmployerProfile(headcount=Headcount(20)),
+            facts=PeriodFacts(
+                events=(WorkInjuryEvent(date(2026, 10, 26), date(2026, 11, 10)),)
+            ),
+        )
+    )
+    paid = [i.amount for i in result.pay_items if i.item_id.endswith("_evt0_intg")]
+    assert paid == [Decimal(amount) for amount in top_up]
