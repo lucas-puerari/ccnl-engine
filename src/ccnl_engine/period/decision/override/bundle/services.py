@@ -30,6 +30,12 @@ __all__ = ["NOT_IN_BUNDLE", "bundle_value"]
 _SHIFT_WORKS = frozenset({SupplementWork.DAY_SHIFT, SupplementWork.NIGHT_SHIFT})
 #: Bundle value of a rule the bundle does not hold.
 NOT_IN_BUNDLE = "not_in_bundle"
+#: Holiday kinds and the one whose bands pay them without their own.
+_HOLIDAY_BANDS = {
+    WorkKind.REST_DAY: WorkKind.HOLIDAY,
+    WorkKind.HOLIDAY_COMPENSATORY_REST: WorkKind.HOLIDAY,
+    WorkKind.NIGHT_HOLIDAY_COMPENSATORY_REST: WorkKind.NIGHT_HOLIDAY,
+}
 
 
 def bundle_value(series: TimeSeries, day: date) -> Decimal | str:
@@ -63,9 +69,9 @@ def _band_inputs(
         for band in bands
         if kind in band.applies_to_kinds
     }
-    if not inputs and kind is WorkKind.REST_DAY:
-        # Rest-day overtime falls back on the holiday bands, as it is paid.
-        return _band_inputs(ccnl, event, WorkKind.HOLIDAY)
+    if not inputs and kind in _HOLIDAY_BANDS:
+        # Without bands of its own the overtime is paid with the holiday ones.
+        return _band_inputs(ccnl, event, _HOLIDAY_BANDS[kind])
     return inputs or {"bundle_band": NOT_IN_BUNDLE}
 
 
