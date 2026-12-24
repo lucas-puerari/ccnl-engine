@@ -61,6 +61,13 @@ def test_the_notice_not_given(level: str, hired: int, days: str, pay: str) -> No
     assert (due.amount, due.inputs["unworked_days"]) == (Decimal(pay), days)
 
 
+def test_the_notice_to_the_heirs() -> None:
+    """Art. 34 (p. 36): owed at the death, art. 2122 c.c.: ten days, 833.67."""
+    worker = Leaver("edilizia-ance", "2", date(2020, 1, 5), WorkerCategory.OPERAIO)
+    result = terminate(worker, date(2026, 3, 13), TerminationCause.DEATH)
+    assert decision(result, "notice_indemnity_due").amount == Decimal("833.67")
+
+
 def test_the_notice_has_the_provincial_pay() -> None:
     """Art. 24 n. 5: the pay by the hour of the province is in the indemnity."""
     worker = Leaver(

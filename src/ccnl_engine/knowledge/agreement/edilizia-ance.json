@@ -115,7 +115,7 @@
       {
         "kind": "info",
         "capability": "base_salary",
-        "text": "CAPISQUADRA (classification, p. 103; Art. 24 point 4): the 10% maggiorazione of the operaio put in charge of at least five operai is the allowance CAPOSQUADRA (role 'caposquadra', stated for the months of the assignment), in the base of the riposi annui and Cassa Edile percentages; the provincial ITS joins the base from the edilizia-industria table. The utile di cottimo of a pieceworker is an individual element the caller states (include_individual: it enters the percentage base), by the general criterion of 2026-12-06."
+        "text": "CAPISQUADRA (classification, p. 103; Art. 24 point 4): the 10% maggiorazione of the operaio put in charge of at least five operai is the allowance CAPOSQUADRA (role 'caposquadra', stated for the months of the assignment), in the base of the riposi annui and Cassa Edile percentages; the provincial ITS joins the base from the edilizia-industria table. PIECEWORK (Art. 13, coordinated text of 2025, PDF pp. 15-16): the profit is an individual element the caller states as a full-time monthly amount, never under 8% of the minimo of the level (5% for a concottimista), because the tariff is agreed in the firm; it is paid by the hour and enters the base of the 4.95%, of the 18.5% (Art. 18, p. 19) and of the premiums, by the general criterion of 2026-12-06. The run does not check the floor."
       },
       {
         "kind": "info",
@@ -211,6 +211,21 @@
       {
         "kind": "info",
         "text": "OPERAI DISCONTINUI (art. 6, 11, 17; 2010 text pp. 28, 31, 37): the rows b) and c) of table A are the levels D1 and D2, on a ladder of their own, with the hourly divisor 208, the ex contingenza at 1/208 and 9.6 hours a holiday; the night guard keeps the 8% of art. 19 n. 7 (role guardiano). A discontinuous worker paid on the row a) of a level (art. 11: contingenza at 1/173) is that level. The APE of the rows b) and c), 90% and 80% of the hourly amount of the operaio comune (2010 text p. 156), is paid by the Cassa Edile, not by the employer. The provincial ITS and EVR of D1 and D2 are missing where the bundle does not yet read the rows of the Cassa Edile table (Milan has them)."
+      },
+      {
+        "kind": "info",
+        "capability": "base_salary",
+        "text": "OCCASIONAL SUMS OF THE CALLER (coordinated text of 2025). Overnight stay on the site at the firm's request (Art. 6, PDF p. 12): 0.52 euro a day, a BonusEvent, out of the TFR (Art. 33 does not list it). Transfer with a change of residence (Art. 22, pp. 28-29): the daily sum of the journey and the 'una tantum' are agreed case by case, a TravelAllowanceEvent with relocation and the agreed daily_amount, taxed as art. 51 c. 7 TUIR; the refund of the journey and of the removal is no pay. Work in the high mountains and in a malarial zone (Art. 23, p. 29): the local rate of the HardshipWorkEvent."
+      },
+      {
+        "kind": "info",
+        "capability": "base_salary",
+        "text": "PAID LEAVES OF THE OPERAI (coordinated text of 2025): the hours of assembly in the working time (Art. 104, pp. 94-95: 10 hours a year in the firm, 8 for the territorial ones), of the union offices (Art. 105, p. 95: up to 8 a month), of the safety representative (Art. 87, p. 74: 8, 20 or 32 a year), of study (Art. 90 B, p. 77: 150 in three years) and the days of exam (Art. 90 A, p. 77) are paid hours: the caller counts them in PeriodFacts.ordinary_hours_worked, and they earn the elements of point 3 of Art. 24, the 4.95% and the 18.5%. Art. 104 C, Art. 105 c) and Art. 18 (p. 19) say so for the assemblies and the union offices; for the others the text says 'permessi retribuiti' alone and the same pay is the reading in favour of the worker. The limits of the hours are of the caller."
+      },
+      {
+        "kind": "info",
+        "capability": "base_salary",
+        "text": "NOT COMPUTED FOR THE OPERAI (coordinated text of 2025). Stop for the weather (Art. 8, p. 13): over two hours in the day the firm pays the difference between the wage integration and the pay for the hours the operaio is kept on the site; it needs the hours and the integration INPS owes for them, which the engine does not model (nor the advance of Art. 9, up to 150 hours). The A.P.E. contribution is owed on at least 160 hours a month from 1 October 2024 (Allegato 34, p. 296): the run reads it on the hours paid, so the cost of a shorter month is too low by the missing hours. The deductions the firm takes from the sums due to the Cassa for the sick and injury pay it advanced (Allegato E, p. 115) are settled with the Cassa and are not in the cost of the run."
       }
     ]
   },
@@ -3353,7 +3368,7 @@
     "effective_until": null,
     "source": "https://ance.it/wp-content/uploads/allegati/Tabella_nuovi_minimi_orari-_CCNL_2025.pdf",
     "verification_status": "unverified",
-    "source_hash": "ae32fce7bf977b540c31444ac17ea70ec16c704808103cc42701e3d082e774c8",
+    "source_hash": "a67f5df5ce475ffdd0e73b01b88844f4d1b43336fe8355281626225a90454ef4",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -4685,6 +4700,36 @@
           "verified_at": "2026-12-24T17:20:36Z",
           "verification_status": "verified",
           "review_id": "2026-12-24-ai-edilizia-ance-tfr-list"
+        }
+      }
+    },
+    "paid_training": {
+      "apprentices_only": false,
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "ccnl-edilizia-industria-2025-coordinato",
+            "title": "CCNL 21 febbraio 2025 per i dipendenti delle imprese edili e affini, testo coordinato (ANCE)",
+            "kind": "associazione",
+            "url": "https://ance.it/wp-content/uploads/allegati/TESTO_COORDINATO_CCNL_2025.pdf",
+            "published_on": "2026-04-01",
+            "sha256": "22363708bbe4eec342bc220466f25fdb58a62564d52349e5f8addc05ffd55f08"
+          },
+          "page": "292",
+          "section": "Allegato 32, Protocollo formazione e sicurezza",
+          "quote": "I corsi di formazione professionalizzante non obbligatori per legge, svolti presso il sistema bilaterale edile, potranno essere effettuati anche nella giornata del sabato e le imprese saranno esonerate dal relativo versamento in Cassa Edile, nonché dal pagamento dello straordinario, fermo restando il riconoscimento della normale retribuzione."
+        },
+        "transformation": "The hours of a course on a Saturday are paid at the hourly quota (TrainingHoursEvent), with no overtime rate and none of the percentages of the Cassa Edile, to every operaio.",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-24T18:10:17Z",
+          "effective_from": "2025-02-01",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-24T18:10:17Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-24-ai-edilizia-ance-operai-inputs"
         }
       }
     }
@@ -6903,6 +6948,29 @@
         ],
         "findings": [
           "The integration up to the pay of the province of the works was not computed, and no input named that province."
+        ]
+      },
+      {
+        "id": "2026-12-24-ai-edilizia-ance-operai-inputs",
+        "date": "2026-12-24",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Occasional sums, paid leaves and Saturday courses of the operai, read on the coordinated text of 2025 (PDF pp. 10, 12, 13, 15-16, 19, 28-29, 74, 77, 94-95, 115, 292, 296).",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.paid_training",
+          "coverage.notes"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://ance.it/wp-content/uploads/allegati/TESTO_COORDINATO_CCNL_2025.pdf",
+            "sha256": "22363708bbe4eec342bc220466f25fdb58a62564d52349e5f8addc05ffd55f08"
+          }
+        ],
+        "findings": [
+          "The inputs that pay each clause are named; the Saturday course was refused for the operai and is paid at the normal hour.",
+          "The clauses the run does not compute are listed with what is missing."
         ]
       }
     ],

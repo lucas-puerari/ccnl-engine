@@ -32,6 +32,7 @@ from tests.knowledge.ccnl_engine.balance.builders import fresh_tax_year
 
 if TYPE_CHECKING:
     from ccnl_engine import PeriodResult
+    from ccnl_engine.compensation.individual.inputs import IndividualElement
     from ccnl_engine.compensation.second_level.inputs import SecondLevelElement
     from ccnl_engine.events import WorkEvent
 
@@ -51,12 +52,14 @@ def building_payslip(
     province: str | None = None,
     holidays: int | None = None,
     weekly: int | None = None,
+    individual: tuple[IndividualElement, ...] = (),
 ) -> PeriodResult:
     """Return the payslip of ``worker``: CCNL, level, category, then any role.
 
     Hired on 1 May 2025, 25,000 of employment income in 2025; ``hours`` are the
     ones worked by an operaio and ``holidays`` the ones paid to him, ``province``
-    that of the work; ``weekly`` the hours of a part time, on a week of 40.
+    that of the work; ``weekly`` the hours of a part time, on a week of 40;
+    ``individual`` the elements of the worker alone.
 
     Returns:
         The result of the run.
@@ -68,6 +71,7 @@ def building_payslip(
             payment_date=date(2026, month, 27),
             employment=Employment(
                 ccnl_id=ccnl_id,
+                individual_elements=individual,
                 level_code=level,
                 category=WorkerCategory(category),
                 contract_type=Permanent(),

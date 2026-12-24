@@ -31,11 +31,11 @@
         "section": "Allegato C regolamento APE"
       },
       "discriminant": "worker category, role, date and territorial facts as applicable",
-      "rule": "",
-      "calculation": "",
-      "state": "absent",
+      "rule": "ccnl/edilizia-ance:seniority_bonus",
+      "calculation": "No amount passes through the payslip",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Add a payroll rule and a clause-specific scenario for Allegato C regolamento APE; no payable rule in edilizia-ance.",
+      "remediation": "Allegato C (PDF pp. 112-114) rules the A.P.E. the Cassa Edile pays to the operaio: no amount of the firm to the worker. The contribution of the firm is the row of the region (fnape_regional_rates).",
       "origin": "text",
       "links": {
         "limitations": [],
@@ -131,11 +131,11 @@
         "section": "Art. 29 anzianità professionale edile"
       },
       "discriminant": "worker category, role, date and territorial facts as applicable",
-      "rule": "",
-      "calculation": "",
-      "state": "absent",
+      "rule": "ccnl/edilizia-ance:seniority_bonus",
+      "calculation": "No amount passes through the payslip",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Add a payroll rule and a clause-specific scenario for Art. 29 anzianità professionale edile; no payable rule in edilizia-ance.",
+      "remediation": "Art. 29 (PDF pp. 33-34): the A.P.E. is paid by the Casse Edili ('verrà erogata dalle Casse Edili') out of 'un contributo, a carico dei datori di lavoro': no amount of the firm to the worker. The contribution is the row of the region (fnape_regional_rates).",
       "origin": "text",
       "links": {
         "limitations": [],
@@ -252,10 +252,12 @@
       },
       "discriminant": "worker category, role, date and territorial facts as applicable",
       "rule": "src/ccnl_engine/knowledge/agreement/edilizia-ance.json#dual_apprenticeship[alta_formazione_ricerca]",
-      "calculation": "apprenticeship",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Add a payroll rule and a clause-specific scenario for Art. 92 alta formazione e ricerca; verify scope and amount against the signed text and a worked payslip.",
+      "calculation": "src/ccnl_engine: employment.apprentice",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/apprenticeship/test_ance_dual_provincial.py::test_the_higher_apprentice_of_the_first_semester"
+      ],
+      "remediation": "Recheck the linked tests against Art. 92 when the text changes.",
       "origin": "text",
       "links": {
         "limitations": [],
@@ -1029,11 +1031,11 @@
         "section": "Art. 108 §3 qualifying employer Cassa rebate"
       },
       "discriminant": "Art. 108 §3 qualifying employer Cassa rebate",
-      "rule": "",
-      "calculation": "",
-      "state": "absent",
+      "rule": "ccnl/edilizia-ance:cassa_contribution_reduction",
+      "calculation": "No amount passes through the payslip",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Check bundle and engine, implement if missing; collect an exact pytest node ID.",
+      "remediation": "A rebate the Cassa Edile grants the firm afterwards on its requisites and on the money at hand (Art. 108 paragraph 3, PDF p. 98: 'con il sistema del rimborso successivo da parte della Cassa Edile'). It is no part of one payslip.",
       "origin": "text",
       "links": {
         "limitations": [],
@@ -1049,11 +1051,11 @@
         "section": "Art. 36 Cassa Edile quota a carico operaio"
       },
       "discriminant": "Worker situation and applicable territorial rule; historical 2010 edition; verify 2025 continuity",
-      "rule": "",
-      "calculation": "",
-      "state": "absent",
+      "rule": "ccnl/edilizia-ance:cassa_contribution",
+      "calculation": "No amount passes through the payslip",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "The clause of an older text is now Art.36 of the coordinated text 2025: model it there (CCNL industria 19 aprile 2010, PDF p. 58: 'Il contributo complessivo di cui sopra è ripartito per 5/6 a carico dei datori di la-'). Verify applicability in coordinated 2025 text, determine territorial amount and implement with exact collected scenario.",
+      "remediation": "Superseded: the clause in force is the row cassa_institutional_contribution_operai_split_2025 (coordinated text of 2025, PDF p. 36: 'per 1/6 a carico dei lavoratori')",
       "origin": "text",
       "links": {
         "limitations": [],
@@ -1069,11 +1071,11 @@
         "section": "Annex 3 of 16 November 2010 bilateral protocol: conventional hourly national Cassa contribution bases €9.02, 8.61, 7.96, 7.29, 6.37, 5.94 by grade"
       },
       "discriminant": "Historical 2010 Cassa assessment bases by worker grade; not direct hourly wage; verify current edition",
-      "rule": "",
-      "calculation": "",
-      "state": "absent",
+      "rule": "ccnl/edilizia-ance:cassa_conventional_base",
+      "calculation": "No amount passes through the payslip",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "The clause of an older text is now Art.108 of the coordinated text 2025: model it there (CCNL industria 19 aprile 2010, PDF p. 311: 'A decorrere dal 1° novembre 2010 gli elementi retributivi nazionali su cui commi-'). Check 2025 edition and bundle/engine; model if still applicable and collect exact pytest node.",
+      "remediation": "Superseded: the conventional hours of 2010 (PDF p. 231) were replaced 'a decorrere dal 1° gennaio 2015' by the table of Allegato 17 (PDF p. 236).",
       "origin": "text",
       "links": {
         "limitations": [],
@@ -1093,7 +1095,7 @@
       "calculation": "",
       "state": "absent",
       "scenarios": [],
-      "remediation": "The clause of an older text is now Art.108 of the coordinated text 2025: model it there (CCNL industria 19 aprile 2010, PDF p. 320: 'Le retribuzioni convenzionali di cui al presente accordo'). Check 2025 edition and bundle/engine; model if still applicable and collect exact pytest node.",
+      "remediation": "Open. The conventional pay on which the Cassa Edile takes its contributions was set again by Allegato 17 (PDF p. 236: 9.67, 9.19, 8.52 and 7.74 an hour from 1 January 2015, 'fino alla determinazione di nuovi valori convenzionali'). Missing: the values in force in 2026, not found. The run uses the pay of the hours, as the payslip the Cassa Edile of Vicenza published for March 2026.",
       "origin": "text",
       "links": {
         "limitations": [],
@@ -1133,11 +1135,17 @@
         "section": "Art. 108 casse edili"
       },
       "discriminant": "worker category, role, date and territorial facts as applicable",
-      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-ance.json#parameters.employer_funds",
-      "calculation": "bilateral_funds",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Add a payroll rule and a clause-specific scenario for Art. 108 casse edili; verify scope and amount against the signed text and a worked payslip.",
+      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-ance.json#parameters.health_funds",
+      "calculation": "src/ccnl_engine: fund.health",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/fund/test_ance_operai_cassa_edile_text.py::test_the_contribution_of_art_36[firm_1.875]",
+        "tests/knowledge/ccnl_engine/fund/test_ance_operai_cassa_edile_text.py::test_the_national_funds[fondo_prepensionamenti-0.002]",
+        "tests/knowledge/ccnl_engine/fund/test_ance_operai_cassa_edile_text.py::test_the_national_funds[fondo_qualificazione_settore-0.002]",
+        "tests/knowledge/ccnl_engine/fund/test_ance_operai_cassa_edile_text.py::test_the_national_funds[formazione_sicurezza-0.01]",
+        "tests/knowledge/ccnl_engine/fund/test_ance_operai_cassa_edile_text.py::test_the_occupation_fund_is_suspended"
+      ],
+      "remediation": "Recheck the linked tests against Arts. 36, 108 and 109 (PDF pp. 36, 97-100) when the text changes. The rates are in the provincial tables: where a table has none the caller states a BilateralFundEvent.",
       "origin": "text",
       "links": {
         "limitations": [],
@@ -1173,11 +1181,14 @@
         "section": "Art. 36 Cassa 2.25% on Art. 24(3) wage, five-sixths employer and one-sixth worker, withheld by employer"
       },
       "discriminant": "Current Cassa 2.25% employer/worker sharing 5:1 on Art.24(3) base",
-      "rule": "",
-      "calculation": "",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Check bundle and engine against current text and collect exact pytest node.",
+      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-ance.json#parameters.health_funds",
+      "calculation": "src/ccnl_engine: fund.health",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/fund/test_ance_operai_cassa_edile_text.py::test_the_contribution_of_art_36[firm_1.875]",
+        "tests/knowledge/ccnl_engine/fund/test_ance_operai_cassa_edile_text.py::test_the_contribution_of_art_36[worker_0.375]"
+      ],
+      "remediation": "Recheck the linked tests against Art. 36 (PDF p. 36) when the text changes. The rates are in the provincial tables: where a table has none the caller states a BilateralFundEvent.",
       "origin": "text",
       "links": {
         "limitations": [],
@@ -1277,11 +1288,11 @@
         "section": "Art. 38 indennità guida mezzi aziendali"
       },
       "discriminant": "Worker situation and applicable territorial rule; historical 2010 edition; verify 2025 continuity",
-      "rule": "",
-      "calculation": "",
-      "state": "absent",
+      "rule": "ccnl/edilizia-ance:company_driver_allowance",
+      "calculation": "No amount passes through the payslip",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "The clause of an older text is now Art.38 of the coordinated text 2025: model it there (CCNL industria 19 aprile 2010, PDF p. 60: 'd) alla determinazione dell’indennità per i lavoratori che sono comandati alla'). Verify applicability in coordinated 2025 text, determine territorial amount and implement with exact collected scenario.",
+      "remediation": "Art. 38 d) (PDF p. 38) leaves the amount to the local agreements: 'alla determinazione dell’indennità per i lavoratori che sono comandati alla guida di mezzi aziendali'. The national text sets none and no table of a province read has one: the caller states it as a second-level element of the employer.",
       "origin": "text",
       "links": {
         "limitations": [],
@@ -1297,11 +1308,11 @@
         "section": "Art. 91 contributo Scuole Edili"
       },
       "discriminant": "Historical 2010 clause; current coordinated 2025 status and bundle not checked",
-      "rule": "",
-      "calculation": "",
-      "state": "absent",
+      "rule": "ccnl/edilizia-ance:construction_school_contribution",
+      "calculation": "No amount passes through the payslip",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "The clause of an older text is now Art.91 of the coordinated text 2025: model it there (CCNL industria 19 aprile 2010, PDF p. 119: 'delle imprese, da fissarsi localmente in misura compresa fra lo 0,20% e l’1% sugli'). Check current applicability and bundle; implement if missing and add exact collected pytest node.",
+      "remediation": "Superseded: the clause in force is the row training_safety_entity_contribution_coordinated_2025 (coordinated text of 2025, PDF p. 100: 'sarà pari all’1%, di cui lo 0,50% destinato alla formazione e lo 0,50% destinato alla sicurezza sul lavoro')",
       "origin": "text",
       "links": {
         "limitations": [],
@@ -1317,11 +1328,15 @@
         "section": "Art. 36 quota nazionale adesione contrattuale"
       },
       "discriminant": "Worker situation and applicable territorial rule; historical 2010 edition; verify 2025 continuity",
-      "rule": "",
-      "calculation": "",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "The clause of an older text is now Art.36 of the coordinated text 2025: model it there (CCNL industria 19 aprile 2010, PDF p. 59: 'Dal 1° ottobre 2000 a carico dei datori di lavoro e dei lavoratori è posta una quota'). Verify applicability in coordinated 2025 text, determine territorial amount and implement with exact collected scenario.",
+      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-ance.json#parameters.health_funds",
+      "calculation": "src/ccnl_engine: fund.health",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/fund/test_ance_operai_adhesion_quota_text.py::test_the_firm_and_the_worker_pay_the_same_quota[3 operaio-None-4.46]",
+        "tests/knowledge/ccnl_engine/fund/test_ance_operai_adhesion_quota_text.py::test_the_firm_and_the_worker_pay_the_same_quota[3 operaio-IT-NA-5.02]",
+        "tests/knowledge/ccnl_engine/fund/test_ance_operai_adhesion_quota_text.py::test_a_month_without_pay_withholds_nothing"
+      ],
+      "remediation": "Recheck the linked tests against Art. 36 (PDF p. 37) when the text changes. The quota of the territory, in addition, has an amount of the local organisations: the caller states a BilateralFundEvent.",
       "origin": "text",
       "links": {
         "limitations": [],
@@ -1337,11 +1352,11 @@
         "section": "Annex Y CPT contribution"
       },
       "discriminant": "Historical 2010 territorial CPT rate on Art. 24(3) wage base, combined maximum 1% with construction school; 2025 effect not checked",
-      "rule": "",
-      "calculation": "",
-      "state": "absent",
+      "rule": "ccnl/edilizia-ance:cpt_contribution",
+      "calculation": "No amount passes through the payslip",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "The clause of an older text is now Art.110 of the coordinated text 2025: model it there (CCNL industria 19 aprile 2010, PDF p. 255: 'al finanziamento dei Comitati si provvede mediante un contributo percen-'). Check current coordinated text, territorial rate, bundle and engine; implement if applicable and collect exact pytest node.",
+      "remediation": "Superseded: the clause in force is the row training_safety_entity_contribution_coordinated_2025 (coordinated text of 2025, PDF p. 100: 'sarà pari all’1%, di cui lo 0,50% destinato alla formazione e lo 0,50% destinato alla sicurezza sul lavoro')",
       "origin": "text",
       "links": {
         "limitations": [],
@@ -1377,11 +1392,11 @@
         "section": "Art. 34 indennità in caso di morte"
       },
       "discriminant": "Worker situation and applicable territorial rule; historical 2010 edition; verify 2025 continuity",
-      "rule": "",
-      "calculation": "",
-      "state": "absent",
+      "rule": "ccnl/edilizia-ance:death_indemnity",
+      "calculation": "No amount passes through the payslip",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "The clause of an older text is now Art.34 of the coordinated text 2025: model it there (CCNL industria 19 aprile 2010, PDF p. 57: 'In caso di morte dell’operaio, il trattamento economico di cui all’art. 33 e l’in-'). Verify applicability in coordinated 2025 text, determine territorial amount and implement with exact collected scenario.",
+      "remediation": "Superseded: the clause in force is the row death_indemnity_operai_2025 (coordinated text of 2025, PDF p. 36: 'devono essere corrisposte, a norma dell’art. 2122 del Codice civile')",
       "origin": "text",
       "links": {
         "limitations": [],
@@ -1397,11 +1412,13 @@
         "section": "Art. 34 death of worker: TFR and notice indemnity paid under Civil Code Art. 2122"
       },
       "discriminant": "Current 2025 worker death payment of severance and notice indemnity",
-      "rule": "",
-      "calculation": "",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Check bundle and engine against current text and collect exact pytest node.",
+      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-ance.json#work_rules.notice",
+      "calculation": "src/ccnl_engine: termination",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/termination/test_ance_operai_notice_text.py::test_the_notice_to_the_heirs"
+      ],
+      "remediation": "Recheck the linked tests against Art. 34 (PDF p. 36) when the text changes. The shares of the heirs (art. 2122 c.c.) are not split.",
       "origin": "text",
       "links": {
         "limitations": [],
@@ -1439,11 +1456,11 @@
         "section": "Allegato 47"
       },
       "discriminant": "Date, employee class, work duration and local eligibility as applicable",
-      "rule": "",
-      "calculation": "",
-      "state": "absent",
+      "rule": "ccnl/edilizia-ance:employer_cassa_rebate",
+      "calculation": "No amount passes through the payslip",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Check bundle and engine; implement applicable benefit and collect exact pytest node.",
+      "remediation": "A rebate the Cassa Edile grants the firm afterwards on its requisites and on the money at hand (Allegato 47, PDF p. 327: 'compensazione a valere sulle denunce delle Casse Edili'). It is no part of one payslip.",
       "origin": "text",
       "links": {
         "limitations": [],
@@ -1459,11 +1476,11 @@
         "section": "Allegato 49 accordo 8 ottobre 2025"
       },
       "discriminant": "Regional rate, 2025–2029 eligibility and Cassa benefit rules",
-      "rule": "",
-      "calculation": "",
-      "state": "absent",
+      "rule": "ccnl/edilizia-ance:employer_cassa_rebate",
+      "calculation": "No amount passes through the payslip",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Check bundle and engine; implement applicable benefit and collect exact pytest node.",
+      "remediation": "A rebate the Cassa Edile grants the firm afterwards on its requisites and on the money at hand (Allegato 49, PDF p. 332: 'la riduzione pari al 20% del contributo dovuto all’Ente unificato territoriale'). It is no part of one payslip.",
       "origin": "text",
       "links": {
         "limitations": [],
@@ -1479,11 +1496,11 @@
         "section": "2025 Annex 9 employer contribution rebate up to 40% of 0.75% Cassa management component or declaration offset"
       },
       "discriminant": "2025 employer Cassa management contribution rebate subject to local agreement/eligibility",
-      "rule": "",
-      "calculation": "",
-      "state": "absent",
+      "rule": "ccnl/edilizia-ance:employer_contribution_rebate",
+      "calculation": "No amount passes through the payslip",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Check coordinated 2025 text, implementing territorial rules, bundle and engine; collect exact pytest node.",
+      "remediation": "A rebate the Cassa Edile grants the firm afterwards on its requisites and on the money at hand (Allegato 47, PDF p. 327: 'riduzione contributiva, rispetto all’aliquota dello 0,75% [...] nella misura massima del 40%'). It is no part of one payslip.",
       "origin": "text",
       "links": {
         "limitations": [],
@@ -1499,11 +1516,11 @@
         "section": "2025 Annex 9 qualifying employer achieving two of safety/ESG/visits conditions receives 20% rebate on territorial training/safety-entity contribution"
       },
       "discriminant": "2025 safety-entity employer rebate conditional on two eligibility parameters",
-      "rule": "",
-      "calculation": "",
-      "state": "absent",
+      "rule": "ccnl/edilizia-ance:employer_contribution_rebate",
+      "calculation": "No amount passes through the payslip",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Check coordinated 2025 text, implementing territorial rules, bundle and engine; collect exact pytest node.",
+      "remediation": "A rebate the Cassa Edile grants the firm afterwards on its requisites and on the money at hand (Allegato 47, PDF p. 327: 'una riduzione pari al 20% del contributo dovuto all’Ente unificato territoriale'). It is no part of one payslip.",
       "origin": "text",
       "links": {
         "limitations": [],
@@ -1519,11 +1536,13 @@
         "section": "Art. 39-bis premio ingresso 100 euro"
       },
       "discriminant": "worker category, role, date and territorial facts as applicable",
-      "rule": "",
-      "calculation": "",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Add a payroll rule and a clause-specific scenario for Art. 39-bis premio ingresso 100 euro; no payable rule in edilizia-ance.",
+      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-ance.json#coverage.notes",
+      "calculation": "src/ccnl_engine: variable_pay",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_ance_operai_occasional_pay_text.py::test_a_sum_of_the_ccnl_has_no_incidence[entry_prize]"
+      ],
+      "remediation": "Recheck the linked tests against Art. 39-bis (PDF pp. 40-41) when the text changes. The first entry into the sector, the age and the twelve months are facts of the caller, who states 100 euro as a BonusEvent.",
       "origin": "text",
       "links": {
         "limitations": [],
@@ -1579,11 +1598,11 @@
         "section": "Allegato 26 fondo incentivo occupazione"
       },
       "discriminant": "worker category, role, date and territorial facts as applicable",
-      "rule": "",
-      "calculation": "",
-      "state": "absent",
+      "rule": "ccnl/edilizia-ance:employer_incentive",
+      "calculation": "No amount passes through the payslip",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Add a payroll rule and a clause-specific scenario for Allegato 26 fondo incentivo occupazione; no payable rule in edilizia-ance.",
+      "remediation": "A benefit of the firm from the Cassa Edile (Allegato 26, PDF p. 268: '600 euro riconosciuto sotto forma di compensazione sui contributi dovuti alla Cassa Edile/Edilcassa competente'). It is set off by the firm against the sums due to the Cassa Edile, outside the payslip of the worker and the cost of one run.",
       "origin": "text",
       "links": {
         "limitations": [],
@@ -1665,7 +1684,7 @@
       "calculation": "",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Check 2025 text, implementing regulations, bundle and engine; collect exact pytest node.",
+      "remediation": "Open. Allegato 34 (PDF p. 296): the A.P.E. contribution is paid 'su un minimo di 140 ore', 150 from 1 October 2023 and 160 from 1 October 2024. The provincial elements have no minimum of hours (ContractualFund.minimum_hours exists for Sanedil), and the rule for a part-time worker and for a month begun or ended inside was not found.",
       "origin": "text",
       "links": {
         "limitations": [],
@@ -1721,11 +1740,11 @@
         "section": "Allegato 49 accordo 8 ottobre 2025"
       },
       "discriminant": "Regional rate, 2025–2029 eligibility and Cassa benefit rules",
-      "rule": "",
-      "calculation": "",
-      "state": "absent",
+      "rule": "ccnl/edilizia-ance:fnape_regional_contribution",
+      "calculation": "No amount passes through the payslip",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Check bundle and engine; implement applicable benefit and collect exact pytest node.",
+      "remediation": "Allegato 49 (PDF p. 332): the rates of the regions 'sono ridotte del 15%, come da tabella allegata': the reduced rates are those of the rows fnape_regional_rates, nothing is computed apart.",
       "origin": "text",
       "links": {
         "limitations": [],
@@ -1821,11 +1840,13 @@
         "section": "Allegato 49, FNAPE aliquote regionali ottobre 2025"
       },
       "discriminant": "Employee grade, effective date and territory as applicable",
-      "rule": "",
-      "calculation": "",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Check bundle and engine against this edition; implement applicable rule and collect exact pytest node.",
+      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-ance.json#parameters.health_funds",
+      "calculation": "src/ccnl_engine: fund.health",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/fund/test_ance_operai_cassa_edile_text.py::test_the_ape_rate_of_the_region[campania]"
+      ],
+      "remediation": "Recheck the linked tests against Allegato 49 (PDF pp. 333-336) when the text changes. The rate is in the tables of the provinces of the region that state the funds; for another province the caller states a BilateralFundEvent.",
       "origin": "text",
       "links": {
         "limitations": [],
@@ -1881,11 +1902,13 @@
         "section": "Allegato 49, FNAPE aliquote regionali ottobre 2025"
       },
       "discriminant": "Employee grade, effective date and territory as applicable",
-      "rule": "",
-      "calculation": "",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Check bundle and engine against this edition; implement applicable rule and collect exact pytest node.",
+      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-ance.json#parameters.health_funds",
+      "calculation": "src/ccnl_engine: fund.health",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/fund/test_ance_operai_cassa_edile_text.py::test_the_ape_rate_of_the_region[lazio]"
+      ],
+      "remediation": "Recheck the linked tests against Allegato 49 (PDF pp. 333-336) when the text changes. The rate is in the tables of the provinces of the region that state the funds; for another province the caller states a BilateralFundEvent.",
       "origin": "text",
       "links": {
         "limitations": [],
@@ -1901,11 +1924,13 @@
         "section": "Allegato 49, FNAPE aliquote regionali ottobre 2025"
       },
       "discriminant": "Employee grade, effective date and territory as applicable",
-      "rule": "",
-      "calculation": "",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Check bundle and engine against this edition; implement applicable rule and collect exact pytest node.",
+      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-ance.json#parameters.health_funds",
+      "calculation": "src/ccnl_engine: fund.health",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/fund/test_ance_operai_cassa_edile_text.py::test_the_ape_rate_of_the_region[liguria]"
+      ],
+      "remediation": "Recheck the linked tests against Allegato 49 (PDF pp. 333-336) when the text changes. The rate is in the tables of the provinces of the region that state the funds; for another province the caller states a BilateralFundEvent.",
       "origin": "text",
       "links": {
         "limitations": [],
@@ -1921,11 +1946,13 @@
         "section": "Allegato 49, FNAPE aliquote regionali ottobre 2025"
       },
       "discriminant": "Employee grade, effective date and territory as applicable",
-      "rule": "",
-      "calculation": "",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Check bundle and engine against this edition; implement applicable rule and collect exact pytest node.",
+      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-ance.json#parameters.health_funds",
+      "calculation": "src/ccnl_engine: fund.health",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/fund/test_ance_operai_cassa_edile_text.py::test_the_ape_rate_of_the_region[lombardia]"
+      ],
+      "remediation": "Recheck the linked tests against Allegato 49 (PDF pp. 333-336) when the text changes. The rate is in the tables of the provinces of the region that state the funds; for another province the caller states a BilateralFundEvent.",
       "origin": "text",
       "links": {
         "limitations": [],
@@ -1981,11 +2008,13 @@
         "section": "Allegato 49, FNAPE aliquote regionali ottobre 2025"
       },
       "discriminant": "Employee grade, effective date and territory as applicable",
-      "rule": "",
-      "calculation": "",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Check bundle and engine against this edition; implement applicable rule and collect exact pytest node.",
+      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-ance.json#parameters.health_funds",
+      "calculation": "src/ccnl_engine: fund.health",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/fund/test_ance_operai_cassa_edile_text.py::test_the_ape_rate_of_the_region[piemonte]"
+      ],
+      "remediation": "Recheck the linked tests against Allegato 49 (PDF pp. 333-336) when the text changes. The rate is in the tables of the provinces of the region that state the funds; for another province the caller states a BilateralFundEvent.",
       "origin": "text",
       "links": {
         "limitations": [],
@@ -2001,11 +2030,13 @@
         "section": "Allegato 49, FNAPE aliquote regionali ottobre 2025"
       },
       "discriminant": "Employee grade, effective date and territory as applicable",
-      "rule": "",
-      "calculation": "",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Check bundle and engine against this edition; implement applicable rule and collect exact pytest node.",
+      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-ance.json#parameters.health_funds",
+      "calculation": "src/ccnl_engine: fund.health",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/fund/test_ance_operai_cassa_edile_text.py::test_the_ape_rate_of_the_region[puglia]"
+      ],
+      "remediation": "Recheck the linked tests against Allegato 49 (PDF pp. 333-336) when the text changes. The rate is in the tables of the provinces of the region that state the funds; for another province the caller states a BilateralFundEvent.",
       "origin": "text",
       "links": {
         "limitations": [],
@@ -2041,11 +2072,13 @@
         "section": "Allegato 49, FNAPE aliquote regionali ottobre 2025"
       },
       "discriminant": "Employee grade, effective date and territory as applicable",
-      "rule": "",
-      "calculation": "",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Check bundle and engine against this edition; implement applicable rule and collect exact pytest node.",
+      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-ance.json#parameters.health_funds",
+      "calculation": "src/ccnl_engine: fund.health",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/fund/test_ance_operai_cassa_edile_text.py::test_the_ape_rate_of_sicilia"
+      ],
+      "remediation": "Recheck the linked tests against Allegato 49 (PDF pp. 333-336) when the text changes. The rate is in the table of Palermo; for another province the caller states a BilateralFundEvent.",
       "origin": "text",
       "links": {
         "limitations": [],
@@ -2121,11 +2154,13 @@
         "section": "Allegato 49, FNAPE aliquote regionali ottobre 2025"
       },
       "discriminant": "Employee grade, effective date and territory as applicable",
-      "rule": "",
-      "calculation": "",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Check bundle and engine against this edition; implement applicable rule and collect exact pytest node.",
+      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-ance.json#parameters.health_funds",
+      "calculation": "src/ccnl_engine: fund.health",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/fund/test_ance_operai_cassa_edile_text.py::test_the_ape_rate_of_the_region[veneto]"
+      ],
+      "remediation": "Recheck the linked tests against Allegato 49 (PDF pp. 333-336) when the text changes. The rate is in the tables of the provinces of the region that state the funds; for another province the caller states a BilateralFundEvent.",
       "origin": "text",
       "links": {
         "limitations": [],
@@ -2435,11 +2470,13 @@
         "section": "Art. 23 alta montagna"
       },
       "discriminant": "worker category, role, date and territorial facts as applicable",
-      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-ance.json#parameters.territorial_conditions",
-      "calculation": "hardship_allowance",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Add a payroll rule and a clause-specific scenario for Art. 23 alta montagna; verify scope and amount against the signed text and a worked payslip.",
+      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-ance.json#parameters.hourly_pay.hardship",
+      "calculation": "src/ccnl_engine: compensation.hardship",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_ance_operai_occasional_pay_text.py::test_the_local_rate_of_a_place[alta_montagna-0.15-13.68]"
+      ],
+      "remediation": "Recheck the linked tests against Art. 23 (PDF p. 29) when the text changes. The rate is of the territorial organisations: the caller states it as a local rate of the HardshipWorkEvent.",
       "origin": "text",
       "links": {
         "limitations": [],
@@ -2475,11 +2512,11 @@
         "section": "Art. 4 mixed duties higher classification"
       },
       "discriminant": "operai: applicable schedule, work, role and date",
-      "rule": "",
-      "calculation": "",
-      "state": "unverified",
+      "rule": "ccnl/edilizia-ance:higher_duties",
+      "calculation": "No amount passes through the payslip",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "The clause of an older text is now Art.4 of the coordinated text 2025: model it there (CCNL industria 19 aprile 2010, PDF p. 26: 'la retribuzione quando le mansioni inerenti alla qualifica superiore abbiano rilievo'). Determine whether the clause has a payable bundle/engine rule, compare values and collect an exact clause-specific scenario.",
+      "remediation": "Art. 4 (PDF p. 10): who does the work of more qualifications 'sarà classificato nella qualifica della categoria superiore e ne percepirà la retribuzione'. The clause sets no amount of its own: the level stated by the caller sets the pay.",
       "origin": "text",
       "links": {
         "limitations": [],
@@ -2499,7 +2536,7 @@
       "calculation": "",
       "state": "unverified",
       "scenarios": [],
-      "remediation": "The clause of an older text is now Art.3 of the coordinated text 2025: model it there (CCNL industria 19 aprile 2010, PDF p. 25: 'All’op­eraio che viene temporaneamente adibito a mansioni per le quali è stabi-'). Determine whether the clause has a payable bundle/engine rule, compare values and collect an exact clause-specific scenario.",
+      "remediation": "Open. Art. 3 (PDF p. 10): the pay of the higher work for the time it lasts. A whole month is paid at the level stated; the days of a part of a month are refused, for a worker paid by the hour has one total of hours. Missing: the hours worked at each level.",
       "origin": "text",
       "links": {
         "limitations": [],
@@ -2619,11 +2656,16 @@
         "section": "Art. 27 infortunio e malattia professionale"
       },
       "discriminant": "worker category, role, date and territorial facts as applicable",
-      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-ance.json#work_rules.insured_absence",
-      "calculation": "injury",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "The 0.2538 and 0.0574 of art. 27 (PDF pp. 32-33) are computed and tested (tests/knowledge/ccnl_engine/absence/test_ance_operai_sick_pay_text.py). Missing: the cut of 1/173, or 1/208, for each hour of unjustified absence in the month before, as the sickness has: WorkInjuryEvent needs the hours.",
+      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-ance.json#work_rules.insured_absence.injury",
+      "calculation": "src/ccnl_engine: absence.insured",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_ance_operai_sick_pay_text.py::test_the_injury[level_3]",
+        "tests/knowledge/ccnl_engine/absence/test_ance_operai_sick_pay_text.py::test_the_injury[row_b]",
+        "tests/knowledge/ccnl_engine/absence/test_ance_operai_sick_pay_text.py::test_the_injury_after_eight_hours_of_unjustified_absence[level_3]",
+        "tests/knowledge/ccnl_engine/absence/test_ance_operai_sick_pay_text.py::test_the_injury_after_eight_hours_of_unjustified_absence[row_b]"
+      ],
+      "remediation": "Recheck the linked tests against Art. 27 (PDF pp. 32-33) when the text changes. The caller states the hours of unjustified absence of the month before.",
       "origin": "text",
       "links": {
         "limitations": [],
@@ -2739,11 +2781,13 @@
         "section": "Art. 23 zona malarica"
       },
       "discriminant": "worker category, role, date and territorial facts as applicable",
-      "rule": "",
-      "calculation": "",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Add a payroll rule and a clause-specific scenario for Art. 23 zona malarica; no payable rule in edilizia-ance.",
+      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-ance.json#parameters.hourly_pay.hardship",
+      "calculation": "src/ccnl_engine: compensation.hardship",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_ance_operai_occasional_pay_text.py::test_the_local_rate_of_a_place[zona_malarica-0.10-9.12]"
+      ],
+      "remediation": "Recheck the linked tests against Art. 23 (PDF p. 29) when the text changes. The rate is of the territorial organisations: the caller states it as a local rate of the HardshipWorkEvent.",
       "origin": "text",
       "links": {
         "limitations": [],
@@ -2799,11 +2843,16 @@
         "section": "Art. 28 congedo matrimoniale"
       },
       "discriminant": "worker category, role, date and territorial facts as applicable",
-      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-ance.json#work_rules.leave_rules",
-      "calculation": "marriage_leave",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Add a payroll rule and a clause-specific scenario for Art. 28 congedo matrimoniale; verify scope and amount against the signed text and a worked payslip.",
+      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-ance.json#work_rules.insured_absence.marriage_leave",
+      "calculation": "src/ccnl_engine: absence.insured.permit",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_ance_operai_marriage_leave_text.py::test_the_hours_of_the_leave[level_3]",
+        "tests/knowledge/ccnl_engine/absence/test_ance_operai_marriage_leave_text.py::test_the_hours_of_the_leave[napoli]",
+        "tests/knowledge/ccnl_engine/absence/test_ance_operai_marriage_leave_text.py::test_the_hours_of_the_leave[half_time]",
+        "tests/knowledge/ccnl_engine/absence/test_ance_operai_marriage_leave_text.py::test_the_leave_is_in_the_tfr_base"
+      ],
+      "remediation": "Recheck the linked tests against Art. 28 (PDF p. 33) when the text changes. A worker on probation is owed none: the caller leaves the event out.",
       "origin": "text",
       "links": {
         "limitations": [],
@@ -3405,11 +3454,11 @@
         "section": "Art. 38 indennità di reperibilità"
       },
       "discriminant": "Worker situation and applicable territorial rule; historical 2010 edition; verify 2025 continuity",
-      "rule": "",
-      "calculation": "",
-      "state": "absent",
+      "rule": "ccnl/edilizia-ance:on_call_allowance",
+      "calculation": "No amount passes through the payslip",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "The clause of an older text is now Art.38 of the coordinated text 2025: model it there (CCNL industria 19 aprile 2010, PDF p. 60: 'e) alla determinazione dell’indennità di reperibilità per i lavoratori, per i quali il'). Verify applicability in coordinated 2025 text, determine territorial amount and implement with exact collected scenario.",
+      "remediation": "Superseded: the clause in force is the row on_call_allowance_territory_2022 (coordinated text of 2025, PDF p. 38: 'alla determinazione dell’indennità di reperibilità')",
       "origin": "text",
       "links": {
         "limitations": [],
@@ -3425,11 +3474,11 @@
         "section": "2022 Art. 38(e) on-call availability allowance to be determined locally for written standby request"
       },
       "discriminant": "2022 local standby allowance delegated; territorial rate unknown",
-      "rule": "",
-      "calculation": "",
-      "state": "absent",
+      "rule": "ccnl/edilizia-ance:on_call_allowance",
+      "calculation": "No amount passes through the payslip",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "The clause of an older text is now Art.38 of the coordinated text 2025: model it there (Rinnovo firmato 3 marzo 2022, PDF p. 17: 'alla determinazione dell'indennità di reperibilità'). Check 2025 text and bundle/engine; model if still applicable and collect exact pytest node.",
+      "remediation": "Art. 38 e) (PDF p. 38) leaves the amount to the local agreements: 'alla determinazione dell’indennità di reperibilità'. The national text sets none; the agreement of 4 March 2026 for Padova, Treviso and Vicenza rules it, and its amount is not in the tables of those provinces: the caller states it as a second-level element of the employer.",
       "origin": "text",
       "links": {
         "limitations": [],
@@ -3465,11 +3514,13 @@
         "section": "Art. 6 requested overnight stay on site, EUR 0.52"
       },
       "discriminant": "operai: applicable schedule, work, role and date",
-      "rule": "",
-      "calculation": "",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "The clause of an older text is now Art.6 of the coordinated text 2025: model it there (CCNL industria 19 aprile 2010, PDF p. 28: 'All’operaio di produzione che durante il giorno dà la sua prestazione in un cantie-'). Determine whether the clause has a payable bundle/engine rule, compare values and collect an exact clause-specific scenario.",
+      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-ance.json#coverage.notes",
+      "calculation": "src/ccnl_engine: variable_pay",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_ance_operai_occasional_pay_text.py::test_a_sum_of_the_ccnl_has_no_incidence[nights_on_the_site]"
+      ],
+      "remediation": "Recheck the linked tests against Art. 6 (PDF p. 12) when the text changes. The caller states 0.52 euro for each night asked by the firm as a BonusEvent.",
       "origin": "text",
       "links": {
         "limitations": [],
@@ -3582,11 +3633,13 @@
         "section": "Art. 78 lavoro a tempo parziale"
       },
       "discriminant": "worker category, role, date and territorial facts as applicable",
-      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-ance.json#work_rules.leave_rules",
-      "calculation": "paid_leave",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Add a payroll rule and a clause-specific scenario for Art. 78 lavoro a tempo parziale; verify scope and amount against the signed text and a worked payslip.",
+      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-ance.json#work_rules.insured_absence.marriage_leave",
+      "calculation": "src/ccnl_engine: absence.insured.permit",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_ance_operai_marriage_leave_text.py::test_the_hours_of_the_leave[half_time]"
+      ],
+      "remediation": "Recheck the linked tests against Art. 78 (PDF p. 69) when the text changes. The leaves paid with the 4.95% and the 18.5% follow the hours by themselves.",
       "origin": "text",
       "links": {
         "limitations": [],
@@ -3791,11 +3844,14 @@
         "section": "Art. 13 cottimo"
       },
       "discriminant": "worker category, role, date and territorial facts as applicable",
-      "rule": "",
-      "calculation": "",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Add a payroll rule and a clause-specific scenario for Art. 13 cottimo; no payable rule in edilizia-ance.",
+      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-ance.json#coverage.notes",
+      "calculation": "src/ccnl_engine: compensation.individual",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_ance_operai_occasional_pay_text.py::test_the_profit_of_the_piecework[piece_worker_8]",
+        "tests/knowledge/ccnl_engine/compensation/test_ance_operai_occasional_pay_text.py::test_the_profit_of_the_piecework[helper_5]"
+      ],
+      "remediation": "Recheck the linked tests against Art. 13 (PDF pp. 15-16) and Art. 18 (p. 19) when the text changes. The caller states the profit as an individual element; the run does not check that it reaches 8% of the minimo, or 5% for a concottimista.",
       "origin": "text",
       "links": {
         "limitations": [],
@@ -3831,11 +3887,13 @@
         "section": "Art. 108 §6 Fondo prepensionamenti"
       },
       "discriminant": "Art. 108 §6 Fondo prepensionamenti",
-      "rule": "",
-      "calculation": "",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Check bundle and engine, implement if missing; collect an exact pytest node ID.",
+      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-ance.json#parameters.health_funds",
+      "calculation": "src/ccnl_engine: fund.health",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/fund/test_ance_operai_cassa_edile_text.py::test_the_national_funds[fondo_prepensionamenti-0.002]"
+      ],
+      "remediation": "Recheck the linked tests against Art. 108 paragraph 6 (PDF pp. 98-99) when the text changes. The rate is in the provincial tables.",
       "origin": "text",
       "links": {
         "limitations": [],
@@ -3871,11 +3929,11 @@
         "section": "Allegato 27 fondo prepensionamenti"
       },
       "discriminant": "worker category, role, date and territorial facts as applicable",
-      "rule": "",
-      "calculation": "",
-      "state": "absent",
+      "rule": "ccnl/edilizia-ance:pre_retirement",
+      "calculation": "No amount passes through the payslip",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Add a payroll rule and a clause-specific scenario for Allegato 27 fondo prepensionamenti; no payable rule in edilizia-ance.",
+      "remediation": "Allegato 27 (PDF p. 276): the fund is 'presso la CNCE' and its benefits are paid 'ai lavoratori per il tramite delle Casse Edili/Edilcasse', not on the payslip. The 0.20% of the firm is the row pre_retirement_fund_contribution_2025.",
       "origin": "text",
       "links": {
         "limitations": [],
@@ -4035,11 +4093,11 @@
         "section": "Prevedi amended statute Art. 22: pension contribution begins first day of month after notification of adhesion"
       },
       "discriminant": "2004 Prevedi enrollment contribution start after notice; employer arrears penalties imposed by fund; verify current validity",
-      "rule": "",
-      "calculation": "",
-      "state": "absent",
+      "rule": "ccnl/edilizia-ance:prevedi_contribution_start",
+      "calculation": "No amount passes through the payslip",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Check 2025 edition and bundle/engine; model if still applicable and collect exact pytest node.",
+      "remediation": "The month from which a worker who joins contributes is a fact of the caller, who states the pension fund from that month on; no amount of its own. The contributions are the row pension_contribution_prevedi.",
       "origin": "text",
       "links": {
         "limitations": [],
@@ -4055,11 +4113,11 @@
         "section": "Prevedi amended statute Art. 7(5): one-time joining fee withheld from worker pay, annual amount set by fund board"
       },
       "discriminant": "2004 pension-fund joining fee withheld from worker pay; board sets annual amount; verify 2025 validity",
-      "rule": "",
-      "calculation": "",
-      "state": "absent",
+      "rule": "ccnl/edilizia-ance:prevedi_enrollment_fee",
+      "calculation": "No amount passes through the payslip",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Check 2025 edition and bundle/engine; model if still applicable and collect exact pytest node.",
+      "remediation": "The fee a worker pays once on joining the fund is decided by its board (PDF p. 160: 'quota una tantum di iscrizione per l’anno di riferimento'): the text sets no amount. The caller states it as a deduction when the fund asks the firm to withhold it.",
       "origin": "text",
       "links": {
         "limitations": [],
@@ -4347,11 +4405,11 @@
         "section": "Allegato 39"
       },
       "discriminant": "Eligibility, year, workforce, training and territory as applicable",
-      "rule": "",
-      "calculation": "",
-      "state": "absent",
+      "rule": "ccnl/edilizia-ance:qualification_fund_employer_bonus",
+      "calculation": "No amount passes through the payslip",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Check current entitlement against Cassa/bundle/engine; add calculation and exact collected pytest node.",
+      "remediation": "A benefit of the firm from the Cassa Edile (Allegato 39, PDF p. 303, art. 2 b): '€ 40 per ogni operaio di 2° livello in organico', once a year). It is set off by the firm against the sums due to the Cassa Edile, outside the payslip of the worker and the cost of one run.",
       "origin": "text",
       "links": {
         "limitations": [],
@@ -4492,11 +4550,14 @@
         "section": "Art. 77 railway team leader for multiple groups 14%"
       },
       "discriminant": "Art. 77 railway team leader for multiple groups 14%",
-      "rule": "",
-      "calculation": "",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Compare coordinated clause against bundle and engine; implement if missing and collect exact clause-specific pytest node ID.",
+      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-ance.json#levels.fixed_allowances",
+      "calculation": "src/ccnl_engine: compensation.element",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_ance_rail_team_leader_text.py::test_the_team_leader[several_groups]",
+        "tests/knowledge/ccnl_engine/compensation/test_ance_rail_team_leader_text.py::test_the_team_leader[several_groups_napoli]"
+      ],
+      "remediation": "Recheck the linked tests against the classification of level 3 (PDF pp. 61-62) when the text changes. The caller states the role caposquadra_armamento_piu_gruppi in place of caposquadra.",
       "origin": "text",
       "links": {
         "limitations": [],
@@ -4512,11 +4573,14 @@
         "section": "Art. 77 railway team leader 10%"
       },
       "discriminant": "Art. 77 railway team leader 10%",
-      "rule": "",
-      "calculation": "",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Compare coordinated clause against bundle and engine; implement if missing and collect exact clause-specific pytest node ID.",
+      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-ance.json#levels.fixed_allowances",
+      "calculation": "src/ccnl_engine: compensation.element",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_ance_rail_team_leader_text.py::test_the_team_leader[one_group]",
+        "tests/knowledge/ccnl_engine/compensation/test_ance_rail_team_leader_text.py::test_the_team_leader[one_group_napoli]"
+      ],
+      "remediation": "Recheck the linked tests against the classification of level 3 (PDF pp. 61-62) when the text changes. The caller states the role caposquadra.",
       "origin": "text",
       "links": {
         "limitations": [],
@@ -4532,11 +4596,11 @@
         "section": "Art. 77 caposquadra ferroviario 10% o 14%"
       },
       "discriminant": "One versus multiple rail-work groups; coordinated 2025 applicability unchecked",
-      "rule": "",
-      "calculation": "",
-      "state": "absent",
+      "rule": "ccnl/edilizia-ance:rail_team_leader",
+      "calculation": "No amount passes through the payslip",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "The clause of an older text is now Art.77 of the coordinated text 2025: model it there (CCNL industria 19 aprile 2010, PDF p. 94: 'riconosciuta nella misura del 14%.'). Check 2025 continuity, implement both 10% and 14% rates and collect exact pytest scenario.",
+      "remediation": "Superseded: the clause in force is the row rail_team_leader_one_group_2025 and, for more groups, rail_team_leader_multiple_groups_2025 (coordinated text of 2025, PDF p. 62: 'la maggiorazione è riconosciuta nella misura del 14%')",
       "origin": "text",
       "links": {
         "limitations": [],
@@ -4572,11 +4636,11 @@
         "section": "Art. 88 alloggiamenti"
       },
       "discriminant": "Historical 2010 clause; current coordinated 2025 status and bundle not checked",
-      "rule": "",
-      "calculation": "",
-      "state": "absent",
+      "rule": "ccnl/edilizia-ance:remote_site_lodging",
+      "calculation": "No amount passes through the payslip",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "The clause of an older text is now Art.88 of the coordinated text 2025: model it there (CCNL industria 19 aprile 2010, PDF p. 115: 'l’impresa deve provvedere ad alloggiare, gratuitamente, in'). Check current applicability and bundle; implement if missing and add exact collected pytest node.",
+      "remediation": "Superseded: the clause in force is the row remote_site_lodging_2025 (coordinated text of 2025, PDF p. 76: 'l’impresa deve provvedere ad alloggiare, gratuitamente')",
       "origin": "text",
       "links": {
         "limitations": [],
@@ -4592,11 +4656,11 @@
         "section": "Art. 88 free lodging at remote construction sites"
       },
       "discriminant": "Art. 88 free lodging at remote construction sites",
-      "rule": "",
-      "calculation": "",
-      "state": "absent",
+      "rule": "ccnl/edilizia-ance:remote_site_lodging",
+      "calculation": "No amount passes through the payslip",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Check clause against bundle and engine; implement if missing and collect exact clause-specific pytest node ID.",
+      "remediation": "Art. 88 (PDF p. 76): 'l’impresa deve provvedere ad alloggiare, gratuitamente, in baraccamenti o in altri locali': a lodging given in kind on the site, nothing charged and nothing paid.",
       "origin": "text",
       "links": {
         "limitations": [],
@@ -4612,11 +4676,11 @@
         "section": "Art. 87 RLS permessi retribuiti"
       },
       "discriminant": "Historical 2010 clause; current coordinated 2025 status and bundle not checked",
-      "rule": "",
-      "calculation": "",
-      "state": "absent",
+      "rule": "ccnl/edilizia-ance:rls_paid_leave",
+      "calculation": "No amount passes through the payslip",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "The clause of an older text is now Art.87 of the coordinated text 2025: model it there (CCNL industria 19 aprile 2010, PDF p. 112: 'Il rappresentante per la sicurezza ha diritto a permessi retribuiti pari a:'). Check current applicability and bundle; implement if missing and add exact collected pytest node.",
+      "remediation": "Superseded: the clause in force is the row rls_paid_leave_2025 (coordinated text of 2025, PDF p. 74: 'ha diritto a permessi retribuiti pari a')",
       "origin": "text",
       "links": {
         "limitations": [],
@@ -4632,11 +4696,13 @@
         "section": "Art. 87 RLS annual paid leave 8/20/32 hours"
       },
       "discriminant": "Art. 87 RLS annual paid leave 8/20/32 hours",
-      "rule": "",
-      "calculation": "",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Check clause against bundle and engine; implement if missing and collect exact clause-specific pytest node ID.",
+      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-ance.json#coverage.notes",
+      "calculation": "src/ccnl_engine: compensation.hourly",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_ance_operai_occasional_pay_text.py::test_eight_paid_hours_of_leave"
+      ],
+      "remediation": "Recheck the linked tests against Art. 87 (PDF p. 74) when the text changes. The caller counts the hours in the ordinary hours of the month. The 8, 20 or 32 hours a year are a limit of the caller. The text says 'permessi retribuiti' alone: the 4.95% and the 18.5% on them are the reading in favour of the worker.",
       "origin": "text",
       "links": {
         "limitations": [],
@@ -4695,11 +4761,13 @@
         "section": "2022 Annex 2 optional Saturday professional training paid ordinary wage, without overtime premium or Cassa assessment"
       },
       "discriminant": "2022 nonmandatory Saturday training ordinary wage, overtime and Cassa exemptions",
-      "rule": "",
-      "calculation": "",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Check 2025 text, implementing regulations, bundle and engine; collect exact pytest node.",
+      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-ance.json#work_rules.paid_training",
+      "calculation": "src/ccnl_engine: working_time.training",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_ance_operai_occasional_pay_text.py::test_a_course_on_a_saturday"
+      ],
+      "remediation": "Recheck the linked tests against Allegato 32 (PDF p. 292) when the text changes.",
       "origin": "text",
       "links": {
         "limitations": [],
@@ -4839,11 +4907,14 @@
         "section": "Art. 98 absence at sick visit"
       },
       "discriminant": "Art. 98 absence at sick visit",
-      "rule": "",
-      "calculation": "",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Art. 98 (PDF p. 92): a worker absent at the medical check loses the pay of the firm and of the Cassa Edile for the first ten days and half after. The engine cuts the pay of the firm; the 18.5% of the Cassa is not cut.",
+      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-ance.json#work_rules.sickness_rules.owed",
+      "calculation": "src/ccnl_engine: sickness.owed",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_ance_operai_sick_pay_text.py::test_a_missed_medical_check[never_checked]",
+        "tests/knowledge/ccnl_engine/absence/test_ance_operai_sick_pay_text.py::test_a_missed_medical_check[checked_on_day_2]"
+      ],
+      "remediation": "Recheck the linked tests against Art. 98 (PDF p. 92) when the text changes. The caller states the day of the missed check, that of an earlier one and the stays in hospital.",
       "origin": "text",
       "links": {
         "limitations": [],
@@ -4929,9 +5000,9 @@
       "discriminant": "worker category, role, date and territorial facts as applicable",
       "rule": "src/ccnl_engine/knowledge/agreement/edilizia-ance.json#work_rules.sickness_rules",
       "calculation": "sickness",
-      "state": "unverified",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Add a payroll rule and a clause-specific scenario for Allegato E trattamento malattia e infortunio; verify scope and amount against the signed text and a worked payslip.",
+      "remediation": "Allegato E (PDF p. 115): the firm takes part of the sick and injury pay off what it owes to the Cassa Edile ('è portato in deduzione di quanto dovuto dall’impresa medesima alla Cassa Edile'), on coefficients apart from those of the pay (0.500, 1.000, 0.330, 0.107; injury 0.234, 0.045) and on the 450 hours of the quarter. The pay of the worker does not change; the coverage notes say that the cost of the run does not count it.",
       "origin": "text",
       "links": {
         "limitations": [],
@@ -5187,7 +5258,7 @@
       "calculation": "",
       "state": "unverified",
       "scenarios": [],
-      "remediation": "The clause of an older text is now Art.8 of the coordinated text 2025: model it there (CCNL industria 19 aprile 2010, PDF p. 30: 'Qualora la sosta o le soste nel loro complesso superino le due ore nella giornata,'). Determine whether the clause has a payable bundle/engine rule, compare values and collect an exact clause-specific scenario.",
+      "remediation": "Open. Art. 8 (PDF p. 13): over two hours of stop in the day the firm pays the difference between the wage integration and the pay for the hours on the site, the first two included. Missing: a fact with the hours the operaio was kept on the site and the wage integration of INPS for them (D.Lgs. 148/2015), which the engine does not model.",
       "origin": "text",
       "links": {
         "limitations": [],
@@ -5203,11 +5274,11 @@
         "section": "Art. 90(A) permessi esame"
       },
       "discriminant": "Historical 2010 clause; current coordinated 2025 status and bundle not checked",
-      "rule": "",
-      "calculation": "",
-      "state": "absent",
+      "rule": "ccnl/edilizia-ance:student_exam_leave",
+      "calculation": "No amount passes through the payslip",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "The clause of an older text is now Art.90 of the coordinated text 2025: model it there (CCNL industria 19 aprile 2010, PDF p. 116: 'hanno diritto a fruire di permessi giornalieri retribuiti.'). Check current applicability and bundle; implement if missing and add exact collected pytest node.",
+      "remediation": "Superseded: the clause in force is the row student_exam_leave_2025 (coordinated text of 2025, PDF p. 77: 'hanno diritto a fruire di permessi giornalieri retribuiti')",
       "origin": "text",
       "links": {
         "limitations": [],
@@ -5223,11 +5294,13 @@
         "section": "Art. 90 paid examination leave"
       },
       "discriminant": "Art. 90 paid examination leave",
-      "rule": "",
-      "calculation": "",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Check clause against bundle and engine; implement if missing and collect exact clause-specific pytest node ID.",
+      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-ance.json#coverage.notes",
+      "calculation": "src/ccnl_engine: compensation.hourly",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_ance_operai_occasional_pay_text.py::test_eight_paid_hours_of_leave"
+      ],
+      "remediation": "Recheck the linked tests against Art. 90 A (PDF p. 77) when the text changes. The caller counts the hours in the ordinary hours of the month. The text says 'permessi retribuiti' alone: the 4.95% and the 18.5% on them are the reading in favour of the worker.",
       "origin": "text",
       "links": {
         "limitations": [],
@@ -5243,11 +5316,11 @@
         "section": "Art. 90(B) diritto allo studio"
       },
       "discriminant": "Historical 2010 clause; current coordinated 2025 status and bundle not checked",
-      "rule": "",
-      "calculation": "",
-      "state": "absent",
+      "rule": "ccnl/edilizia-ance:study_leave",
+      "calculation": "No amount passes through the payslip",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "The clause of an older text is now Art.90 of the coordinated text 2025: model it there (CCNL industria 19 aprile 2010, PDF p. 117: 'Il lavoratore potrà richiedere permessi per un massimo di 150 ore in un triennio,'). Check current applicability and bundle; implement if missing and add exact collected pytest node.",
+      "remediation": "Superseded: the clause in force is the row study_leave_2025 (coordinated text of 2025, PDF p. 77: 'permessi per un massimo di 150 ore in un triennio')",
       "origin": "text",
       "links": {
         "limitations": [],
@@ -5263,11 +5336,13 @@
         "section": "Art. 90 150 hours paid educational leave per three years"
       },
       "discriminant": "Art. 90 150 hours paid educational leave per three years",
-      "rule": "",
-      "calculation": "",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Check clause against bundle and engine; implement if missing and collect exact clause-specific pytest node ID.",
+      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-ance.json#coverage.notes",
+      "calculation": "src/ccnl_engine: compensation.hourly",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_ance_operai_occasional_pay_text.py::test_eight_paid_hours_of_leave"
+      ],
+      "remediation": "Recheck the linked tests against Art. 90 B (PDF p. 77) when the text changes. The caller counts the hours in the ordinary hours of the month. The 150 hours in three years are a limit of the caller. The text says 'permessi retribuiti' alone: the 4.95% and the 18.5% on them are the reading in favour of the worker.",
       "origin": "text",
       "links": {
         "limitations": [],
@@ -5562,11 +5637,11 @@
         "section": "Art. 91 advancement after professional training"
       },
       "discriminant": "Art. 91 advancement after professional training",
-      "rule": "",
-      "calculation": "",
-      "state": "absent",
+      "rule": "ccnl/edilizia-ance:trained_worker_progression",
+      "calculation": "No amount passes through the payslip",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Check clause against bundle and engine; implement if missing and collect exact clause-specific pytest node ID.",
+      "remediation": "A promotion on the seniority certified by the Casse Edili and on a course (Art. 91, PDF p. 80, 'l'inquadramento di operaio qualificato' after 36 months, 'l'inquadramento di operaio specializzato' after 48). The clause sets no amount of its own: the level stated by the caller sets the pay.",
       "origin": "text",
       "links": {
         "limitations": [],
@@ -5582,11 +5657,11 @@
         "section": "Allegato 39 art. 2(a) employer course credit €150/350/500 by hours"
       },
       "discriminant": "Allegato 39 art. 2(a) employer course credit €150/350/500 by hours",
-      "rule": "",
-      "calculation": "",
-      "state": "absent",
+      "rule": "ccnl/edilizia-ance:training_fund",
+      "calculation": "No amount passes through the payslip",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Check bundle and engine for this distinct employer credit and conditions; collect exact test node IDs.",
+      "remediation": "A benefit of the firm from the Cassa Edile (Allegato 39, PDF p. 303, art. 2 a): 'sotto forma di compensazione sui contributi dovuti alla Cassa Edile'). It is set off by the firm against the sums due to the Cassa Edile, outside the payslip of the worker and the cost of one run.",
       "origin": "text",
       "links": {
         "limitations": [],
@@ -5602,11 +5677,11 @@
         "section": "Allegato 39 art. 2(b) employer reward €40/45/50 by graded worker"
       },
       "discriminant": "Allegato 39 art. 2(b) employer reward €40/45/50 by graded worker",
-      "rule": "",
-      "calculation": "",
-      "state": "absent",
+      "rule": "ccnl/edilizia-ance:training_fund",
+      "calculation": "No amount passes through the payslip",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Check bundle and engine for this distinct employer credit and conditions; collect exact test node IDs.",
+      "remediation": "A benefit of the firm from the Cassa Edile (Allegato 39, PDF p. 303, art. 2 b): '€ 40 per ogni operaio di 2° livello in organico', once a year). It is set off by the firm against the sums due to the Cassa Edile, outside the payslip of the worker and the cost of one run.",
       "origin": "text",
       "links": {
         "limitations": [],
@@ -5622,11 +5697,11 @@
         "section": "Allegato 39 art. 2(c) employer €100 training voucher"
       },
       "discriminant": "Allegato 39 art. 2(c) employer €100 training voucher",
-      "rule": "",
-      "calculation": "",
-      "state": "absent",
+      "rule": "ccnl/edilizia-ance:training_fund",
+      "calculation": "No amount passes through the payslip",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Check bundle and engine for this distinct employer credit and conditions; collect exact test node IDs.",
+      "remediation": "A benefit of the firm from the Cassa Edile (Allegato 39, PDF p. 304, art. 2 c): 'un “buono formazione” pari ad euro 100', used for a course). It is set off by the firm against the sums due to the Cassa Edile, outside the payslip of the worker and the cost of one run.",
       "origin": "text",
       "links": {
         "limitations": [],
@@ -5642,11 +5717,11 @@
         "section": "Allegato 39 fondo qualificazione"
       },
       "discriminant": "worker category, role, date and territorial facts as applicable",
-      "rule": "",
-      "calculation": "",
-      "state": "absent",
+      "rule": "ccnl/edilizia-ance:training_fund",
+      "calculation": "No amount passes through the payslip",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Add a payroll rule and a clause-specific scenario for Allegato 39 fondo qualificazione; no payable rule in edilizia-ance.",
+      "remediation": "Allegato 39 (PDF p. 303): the fund pays benefits 'a favore dei datori di lavoro' through the Cassa Edile, nothing on the payslip of the worker. Its 0.20% is computed with the row cassa_edile_contributions.",
       "origin": "text",
       "links": {
         "limitations": [],
@@ -5662,11 +5737,11 @@
         "section": "2022 Annex 2 certified-training grade promotion after 36/48 months in Cassa and 12 months with employer"
       },
       "discriminant": "2022 qualification progression affects pay grade, conditional on successful training and tenure",
-      "rule": "",
-      "calculation": "",
-      "state": "absent",
+      "rule": "ccnl/edilizia-ance:training_grade_promotion",
+      "calculation": "No amount passes through the payslip",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "The clause of an older text is now Art.77 of the coordinated text 2025: model it there (Rinnovo firmato 3 marzo 2022, PDF p. 6: 'inquadramento di operaio qualificato;'). Check 2025 text, implementing regulations, bundle and engine; collect exact pytest node.",
+      "remediation": "A promotion (PDF p. 293): 'con almeno una anzianità certificata di 36 mesi presso il sistema delle Casse edili, di cui almeno 12 mesi con il medesimo datore di lavoro, l'inquadramento di operaio qualificato', 48 months for the operaio specializzato. The clause sets no amount of its own: the level stated by the caller sets the pay.",
       "origin": "text",
       "links": {
         "limitations": [],
@@ -5682,11 +5757,11 @@
         "section": "Allegato 39"
       },
       "discriminant": "Eligibility, year, workforce, training and territory as applicable",
-      "rule": "",
-      "calculation": "",
-      "state": "absent",
+      "rule": "ccnl/edilizia-ance:training_incentive",
+      "calculation": "No amount passes through the payslip",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Check current entitlement against Cassa/bundle/engine; add calculation and exact collected pytest node.",
+      "remediation": "A benefit of the firm from the Cassa Edile (Allegato 39, PDF p. 303: 'corso di durata fino a 8 ore: euro 150'). It is set off by the firm against the sums due to the Cassa Edile, outside the payslip of the worker and the cost of one run.",
       "origin": "text",
       "links": {
         "limitations": [],
@@ -5702,11 +5777,11 @@
         "section": "Allegato 39"
       },
       "discriminant": "Eligibility, year, workforce, training and territory as applicable",
-      "rule": "",
-      "calculation": "",
-      "state": "absent",
+      "rule": "ccnl/edilizia-ance:training_incentive",
+      "calculation": "No amount passes through the payslip",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Check current entitlement against Cassa/bundle/engine; add calculation and exact collected pytest node.",
+      "remediation": "A benefit of the firm from the Cassa Edile (Allegato 39, PDF p. 303: 'corso di durata compresa tra 9 ore e 40 ore: euro 350'). It is set off by the firm against the sums due to the Cassa Edile, outside the payslip of the worker and the cost of one run.",
       "origin": "text",
       "links": {
         "limitations": [],
@@ -5722,11 +5797,11 @@
         "section": "Allegato 39"
       },
       "discriminant": "Eligibility, year, workforce, training and territory as applicable",
-      "rule": "",
-      "calculation": "",
-      "state": "absent",
+      "rule": "ccnl/edilizia-ance:training_incentive",
+      "calculation": "No amount passes through the payslip",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Check current entitlement against Cassa/bundle/engine; add calculation and exact collected pytest node.",
+      "remediation": "A benefit of the firm from the Cassa Edile (Allegato 39, PDF p. 303: 'corso di durata superiore a 40 ore: euro 500'). It is set off by the firm against the sums due to the Cassa Edile, outside the payslip of the worker and the cost of one run.",
       "origin": "text",
       "links": {
         "limitations": [],
@@ -5742,11 +5817,11 @@
         "section": "2022 Annex 2 territorial training and safety entity contribution 1% (0.50% training + 0.50% safety) from 1 October 2022"
       },
       "discriminant": "2022 territorial training/safety 1% assessment; verify rate/base in 2025",
-      "rule": "",
-      "calculation": "",
-      "state": "absent",
+      "rule": "ccnl/edilizia-ance:training_safety_entity_contribution",
+      "calculation": "No amount passes through the payslip",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "The clause of an older text is now Art.91 of the coordinated text 2025: model it there (Rinnovo firmato 3 marzo 2022, PDF p. 5: 'pari all’1%, di cui lo 0,50% destinato alla formazione'). Check 2025 text, implementing regulations, bundle and engine; collect exact pytest node.",
+      "remediation": "Superseded: the clause in force is the row training_safety_entity_contribution_coordinated_2025 (coordinated text of 2025, PDF p. 100: 'sarà pari all’1%, di cui lo 0,50% destinato alla formazione e lo 0,50% destinato alla sicurezza sul lavoro')",
       "origin": "text",
       "links": {
         "limitations": [],
@@ -5762,11 +5837,15 @@
         "section": "Art. 109 training/safety territorial entity"
       },
       "discriminant": "Art. 109 training/safety territorial entity",
-      "rule": "",
-      "calculation": "",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Check bundle and engine, implement if missing; collect an exact pytest node ID.",
+      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-ance.json#parameters.health_funds",
+      "calculation": "src/ccnl_engine: fund.health",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/fund/test_ance_operai_cassa_edile_text.py::test_the_national_funds[formazione_sicurezza-0.01]",
+        "tests/knowledge/ccnl_engine/fund/test_ance_operai_cassa_edile_text.py::test_the_training_and_safety_body_in_two_halves[cpt]",
+        "tests/knowledge/ccnl_engine/fund/test_ance_operai_cassa_edile_text.py::test_the_training_and_safety_body_in_two_halves[scuola_edile]"
+      ],
+      "remediation": "Recheck the linked tests against Art. 109 (PDF p. 100) when the text changes. The rate is in the provincial tables.",
       "origin": "text",
       "links": {
         "limitations": [],
@@ -5782,11 +5861,11 @@
         "section": "Allegato 39"
       },
       "discriminant": "Eligibility, year, workforce, training and territory as applicable",
-      "rule": "",
-      "calculation": "",
-      "state": "absent",
+      "rule": "ccnl/edilizia-ance:training_voucher",
+      "calculation": "No amount passes through the payslip",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Check current entitlement against Cassa/bundle/engine; add calculation and exact collected pytest node.",
+      "remediation": "A benefit of the firm from the Cassa Edile (Allegato 39, PDF p. 304, art. 2 c): 'un “buono formazione” pari ad euro 100', used for a course). It is set off by the firm against the sums due to the Cassa Edile, outside the payslip of the worker and the cost of one run.",
       "origin": "text",
       "links": {
         "limitations": [],
@@ -5822,11 +5901,14 @@
         "section": "Art. 22 trasferimento"
       },
       "discriminant": "worker category, role, date and territorial facts as applicable",
-      "rule": "",
-      "calculation": "",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Add a payroll rule and a clause-specific scenario for Art. 22 trasferimento; no payable rule in edilizia-ance.",
+      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-ance.json#coverage.notes",
+      "calculation": "src/ccnl_engine: variable_pay.travel.relocation",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_ance_operai_occasional_pay_text.py::test_a_transfer_is_half_taxed[days_of_the_journey]",
+        "tests/knowledge/ccnl_engine/compensation/test_ance_operai_occasional_pay_text.py::test_a_transfer_is_half_taxed[una_tantum]"
+      ],
+      "remediation": "Recheck the linked tests against Art. 22 (PDF pp. 28-29) when the text changes. The text sets no amount: the caller states what was agreed as a TravelAllowanceEvent with relocation. The refunds of costs are no pay.",
       "origin": "text",
       "links": {
         "limitations": [],
@@ -5863,10 +5945,17 @@
       },
       "discriminant": "worker category, role, date and territorial facts as applicable",
       "rule": "src/ccnl_engine/knowledge/agreement/edilizia-ance.json#work_rules.travel_allowance",
-      "calculation": "travel_allowance",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "The 10% of art. 21 A (PDF p. 24), on the hours worked away, is computed and tested (tests/knowledge/ccnl_engine/working_time/test_ance_operai_premiums_text.py). Missing: the indennità territoriale temporanea when the province of the work pays more than the one of origin (p. 25), and the 10% of the concrete plants past 10 km (p. 24).",
+      "calculation": "src/ccnl_engine: variable_pay.travel",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_ance_operai_premiums_text.py::test_the_diaria[level_3]",
+        "tests/knowledge/ccnl_engine/working_time/test_ance_operai_premiums_text.py::test_the_diaria[napoli]",
+        "tests/knowledge/ccnl_engine/working_time/test_ance_operai_premiums_text.py::test_a_day_away_with_the_night_has_no_diaria",
+        "tests/knowledge/ccnl_engine/working_time/test_ance_operai_temporary_allowance_text.py::test_the_days_with_the_night[higher]",
+        "tests/knowledge/ccnl_engine/working_time/test_ance_operai_temporary_allowance_text.py::test_the_days_with_the_night[row_b]",
+        "tests/knowledge/ccnl_engine/working_time/test_ance_operai_temporary_allowance_text.py::test_the_diaria_covers_the_gap"
+      ],
+      "remediation": "Recheck the linked tests against Art. 21 A (PDF pp. 24-25) when the text changes. The caller states the hours worked away, the overnight stay and the province of the works; a greater local percentage is a daily_amount.",
       "origin": "text",
       "links": {
         "limitations": [],
@@ -5902,11 +5991,11 @@
         "section": "Art. 104(A) paid workplace assembly"
       },
       "discriminant": "Historical 2010 clause; current applicability and bundle not checked",
-      "rule": "",
-      "calculation": "",
-      "state": "absent",
+      "rule": "ccnl/edilizia-ance:union_assembly_leave",
+      "calculation": "No amount passes through the payslip",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "The clause of an older text is now Art.104 of the coordinated text 2025: model it there (CCNL industria 19 aprile 2010, PDF p. 136: 'nei limiti di dieci ore annue retribuite'). Check current applicability and bundle; implement if missing and collect exact clause-specific pytest node.",
+      "remediation": "Superseded: the clause in force is the row union_assembly_leave_internal_2025 (coordinated text of 2025, PDF p. 94: 'nei limiti di dieci ore annue retribuite')",
       "origin": "text",
       "links": {
         "limitations": [],
@@ -5922,11 +6011,13 @@
         "section": "Art. 104 paid internal assembly"
       },
       "discriminant": "Art. 104 paid internal assembly",
-      "rule": "",
-      "calculation": "",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Check bundle and engine, implement if missing; collect an exact pytest node ID.",
+      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-ance.json#coverage.notes",
+      "calculation": "src/ccnl_engine: compensation.hourly",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_ance_operai_occasional_pay_text.py::test_eight_paid_hours_of_leave"
+      ],
+      "remediation": "Recheck the linked tests against Art. 104 A and C (PDF pp. 94-95) when the text changes. The caller counts the hours in the ordinary hours of the month. The ten hours a year are a limit of the caller.",
       "origin": "text",
       "links": {
         "limitations": [],
@@ -5942,11 +6033,11 @@
         "section": "Art. 104(B) paid territorial assembly"
       },
       "discriminant": "Historical 2010 clause; current applicability and bundle not checked",
-      "rule": "",
-      "calculation": "",
-      "state": "absent",
+      "rule": "ccnl/edilizia-ance:union_assembly_leave",
+      "calculation": "No amount passes through the payslip",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "The clause of an older text is now Art.104 of the coordinated text 2025: model it there (CCNL industria 19 aprile 2010, PDF p. 137: 'nel limite complessivo di otto ore annue'). Check current applicability and bundle; implement if missing and collect exact clause-specific pytest node.",
+      "remediation": "Superseded: the clause in force is the row union_assembly_leave_territorial_2025 (coordinated text of 2025, PDF p. 95: 'nel limite complessivo di otto ore annue')",
       "origin": "text",
       "links": {
         "limitations": [],
@@ -5962,11 +6053,13 @@
         "section": "Art. 104 paid territorial assembly"
       },
       "discriminant": "Art. 104 paid territorial assembly",
-      "rule": "",
-      "calculation": "",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Check bundle and engine, implement if missing; collect an exact pytest node ID.",
+      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-ance.json#coverage.notes",
+      "calculation": "src/ccnl_engine: compensation.hourly",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_ance_operai_occasional_pay_text.py::test_eight_paid_hours_of_leave"
+      ],
+      "remediation": "Recheck the linked tests against Art. 104 B and C (PDF p. 95) when the text changes. The caller counts the hours in the ordinary hours of the month. The eight hours a year are a limit of the caller.",
       "origin": "text",
       "links": {
         "limitations": [],
@@ -6022,11 +6115,11 @@
         "section": "Art. 105 union office paid leave"
       },
       "discriminant": "Historical 2010 clause; current applicability and bundle not checked",
-      "rule": "",
-      "calculation": "",
-      "state": "absent",
+      "rule": "ccnl/edilizia-ance:union_office_leave",
+      "calculation": "No amount passes through the payslip",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "The clause of an older text is now Art.105 of the coordinated text 2025: model it there (CCNL industria 19 aprile 2010, PDF p. 137: 'fino a otto ore lavorative al'). Check current applicability and bundle; implement if missing and collect exact clause-specific pytest node.",
+      "remediation": "Superseded: the clause in force is the row union_office_leave_2025 (coordinated text of 2025, PDF p. 95: 'fino a otto ore lavorative al mese')",
       "origin": "text",
       "links": {
         "limitations": [],
@@ -6042,11 +6135,13 @@
         "section": "Art. 105 union office paid leave"
       },
       "discriminant": "Art. 105 union office paid leave",
-      "rule": "",
-      "calculation": "",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Check bundle and engine, implement if missing; collect an exact pytest node ID.",
+      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-ance.json#coverage.notes",
+      "calculation": "src/ccnl_engine: compensation.hourly",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_ance_operai_occasional_pay_text.py::test_eight_paid_hours_of_leave"
+      ],
+      "remediation": "Recheck the linked tests against Art. 105 b) and c) (PDF p. 95) when the text changes. The caller counts the hours in the ordinary hours of the month. The eight hours a month are a limit of the caller.",
       "origin": "text",
       "links": {
         "limitations": [],
@@ -6108,7 +6203,7 @@
       "calculation": "",
       "state": "unverified",
       "scenarios": [],
-      "remediation": "The clause of an older text is now Art.9 of the coordinated text 2025: model it there (CCNL industria 19 aprile 2010, PDF p. 30: 'Nel caso di sospensioni o riduzioni di orario determinate da cause meteorologi-'). Determine whether the clause has a payable bundle/engine rule, compare values and collect an exact clause-specific scenario.",
+      "remediation": "Open. Art. 9 (PDF p. 13): the firm advances the integration of INPS with the month's pay, up to 150 hours not yet authorised for each operaio. Missing: the wage integration, which the engine does not model.",
       "origin": "text",
       "links": {
         "limitations": [],
