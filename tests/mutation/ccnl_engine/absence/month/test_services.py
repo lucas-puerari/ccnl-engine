@@ -40,6 +40,7 @@ from ccnl_engine.inputs import (
     WeeklyHours,
     WorkerCategory,
 )
+from ccnl_engine.types import present
 from ccnl_engine.working_time.hourly.policies import HourlyTerms
 
 if TYPE_CHECKING:
@@ -517,26 +518,25 @@ def test_a_part_time_worker_of_an_hourly_ccnl_has_only_the_pay_as_limit() -> Non
     assert month_deductions((event,), terms)[0].amount == _D("1680.00")
 
 
-@pytest.mark.parametrize(
-    ("vertical", "expected"), [(False, "807.69"), (True, "840.00")]
-)
+@pytest.mark.parametrize(("days", "expected"), [(1, "807.69"), (None, "840.00")])
 def test_the_day_a_part_timer_worked_beside_hours_of_absence(
-    vertical: bool, expected: str
+    days: int | None, expected: str
 ) -> None:
     """88 hours at 1,680 / 168 are 880, more than the 840 of half the hours.
 
-    The 31st is worked: 840 - 840 / 26 = 807.69.  On a vertical pattern the day
-    is another, and the pay is the only limit.
+    With the 1st off as a day the 31st is worked: 840 - 840 / 26 = 807.69.  With
+    absences in hours alone the pay is the only limit.
     """
     half = MonthlyPayChain(base=_D("840.00"), seniority=_D(0), allowances=())
     terms = replace(
         _terms(DailyDivisorMethod.BY_26, part_time=True),
         pay_chain=half,
         month_chain=half,
-        vertical=vertical,
     )
-    event = AbsenceEvent(date(2026, 7, 1), _D(88), end_date=date(2026, 7, 30))
-    assert month_deductions((event,), terms)[0].amount == _D(expected)
+    first = AbsenceEvent(date(2026, 7, 1), _D(4), working_days=days)
+    event = AbsenceEvent(date(2026, 7, 2), _D(84), end_date=date(2026, 7, 30))
+    found = month_deductions((first, event), terms)
+    assert sum(present(d.amount) for d in found.values()) == _D(expected)
 
 
 def _allowance(code: str, *, in_kind: bool = False) -> Allowance:

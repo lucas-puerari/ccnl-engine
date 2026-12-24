@@ -27,6 +27,7 @@ from ccnl_engine.absence.month.rules import (
     span_days,
     whole_month_pay,
 )
+from ccnl_engine.absence.part_time.rules import absence_notices
 from ccnl_engine.absence.policies import (
     RULE_PATH,
     absence_decision,
@@ -157,7 +158,13 @@ def _by_quota(
         hours = _ZERO
     most = MonthLimit(
         pay=divided,
-        quota=day_quota(day_base(first, terms, rules), rules, terms, first),
+        quota=day_quota(
+            day_base(first, terms, rules),
+            rules,
+            terms,
+            first,
+            in_days=any(e.working_days is not None for e in derived.values()),
+        ),
         month=payable(month, method, week),
         left=left,
         worked=worked,
@@ -276,12 +283,12 @@ def priced_absence(
         terms: The terms of the run, with the ``deduction`` of the event.
 
     Returns:
-        The event, its decision (none for the caller's rate) and its notice.
+        The event, its decision (none for the caller's rate) and its notices.
     """
     if event.hourly_rate is not None:
         return unpaid_part(event, terms, event.hourly_rate), (), ()
     found = terms.deduction
-    notices = () if found is None or found.notice is None else (found.notice,)
+    notices = absence_notices(event, terms)
     if found is not None and found.amount is not None:
         settled = replace(event, hourly_rate=found.amount / event.hours)
         gross = -money(event.hours * present(settled.hourly_rate))

@@ -140,7 +140,8 @@ REQUEST_DEFAULTS: Mapping[str, FieldDefault] = {
         FactEnforcement.REPORTED,
         "a horizontal part time or a full time: every month is worked and "
         "weekly_hours alone sets the part-time ratio; a holiday of an hourly "
-        "domestic worker counts as a day worked, with a non-blocking "
+        "domestic worker counts as a day worked, and a day of absence of a "
+        "part-timer as one of the full-time week, each with a non-blocking "
         "work_pattern notice",
     ),
     "Employment.weekly_rest_day": absence_is_fact(

@@ -3,7 +3,9 @@
 D.Lgs. 81/2015 art. 7 c. 2: "il suo trattamento economico e normativo è
 riproporzionato in ragione della ridotta entità della prestazione lavorativa".
 The worker is there on the days of the full-time week, so a day is the same
-share of the month, of the pay at his hours.
+share of the month, of the pay at his hours.  Only Commercio prints it for the
+part-timer: for the others it is our reading.  A run without a pattern takes the
+worker as horizontal and says so in a notice.
 
 - Commercio (text of 2019, PDF p. 94), art. 88: "la quota giornaliera di essa
   si ottiene, in tutti i casi, dividendo l'importo mensile [...] per il divisore
@@ -115,13 +117,27 @@ def test_a_day_off_is_a_quota_of_the_pay_at_the_hours_worked(
 
     assert result.period_gross == Decimal(gross)
     assert result.unpaid_absence_deduction == Decimal(expected)
+    (notice,) = [i for i in result.issues if i.fact == "work_pattern"]
+    assert (notice.code, notice.blocks) == ("part_time_day_taken_as_horizontal", False)
 
 
 def test_hours_off_stay_at_the_hourly_quota() -> None:
     """Cooperative sociali, 1,545.21 / 165 x 4 = 37.46."""
     event = AbsenceEvent(date(2026, 4, 8), Decimal(4))
 
-    assert _run(_COOP, "C1", event).unpaid_absence_deduction == Decimal("37.46")
+    result = _run(_COOP, "C1", event)
+    assert result.unpaid_absence_deduction == Decimal("37.46")
+    assert not [i for i in result.issues if i.fact == "work_pattern"]
+
+
+def test_a_day_deducted_by_the_hour_needs_no_pattern() -> None:
+    """Aziende termali (PDF p. 45), art. 35: "dividendo per 173,33".
+
+    1,681.94 / 173.33 x 4 = 38.81, whatever the days of the week.
+    """
+    result = _run("aziende-termali-federterme", "3", _day_off(8))
+    assert result.unpaid_absence_deduction == Decimal("38.81")
+    assert not [i for i in result.issues if i.fact == "work_pattern"]
 
 
 def test_the_day_worked_is_paid() -> None:

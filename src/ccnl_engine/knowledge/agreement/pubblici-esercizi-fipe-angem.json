@@ -8108,14 +8108,15 @@
         },
         "extraction": {
           "method": "manual",
-          "extraction_timestamp": "2026-09-08T00:00:00",
+          "extraction_timestamp": "2026-12-24T19:57:32Z",
           "verification_status": "verified",
           "effective_from": "2024-06-01",
-          "verified_by": "claude-opus-5-5",
-          "verified_at": "2026-10-11T19:46:50Z",
-          "review_id": "2026-10-11-ai"
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-24T19:57:32Z",
+          "review_id": "2026-12-24-ai-pubblici-esercizi-fipe-angem-part-time-day",
+          "model": "claude-opus-5-6"
         },
-        "transformation": "Art. 159 c. 2 (p. 116): 'Tale indice è valido a tutti i fini contrattuali ivi compresi i casi di trattenuta per assenze non retribuite': each day of absence deducts 1/26 in a month of 27 working days too. The clause prices a day of absence and does not speak of the day worked: that it is paid is our reading, from the law (art. 36 Cost., art. 2094 c.c.), and not the clause's. Absent on 26 working days of the 27 of July 2026 the 4th level keeps one quota for the day worked, 67.65 in the pubblici esercizi and 66.11 in the ristorazione collettiva. The clause taken alone deducts 26/26 and pays nothing for it."
+        "transformation": "Art. 159 c. 2 (p. 116): 'Tale indice è valido a tutti i fini contrattuali ivi compresi i casi di trattenuta per assenze non retribuite': each day of absence deducts 1/26 in a month of 27 working days too. The clause prices a day of absence and does not speak of the day worked: that it is paid is our reading, from the law (art. 36 Cost., art. 2094 c.c.), and not the clause's. Absent on 26 working days of the 27 of July 2026 the 4th level keeps one quota for the day worked, 67.65 in the pubblici esercizi and 66.11 in the ristorazione collettiva. The clause taken alone deducts 26/26 and pays nothing for it. A part-timer: no clause names his day. Art. 78 c. 1 (p. 79) and D.Lgs. 81/2015 art. 7 c. 2 proportions the pay to the reduced work, so the day of a horizontal one is 1/26 of the pay at his hours: our reading, the one more favourable to the worker. At level 4, 20 hours of 40, April 2026: 31.78. The other reading, his 4 hours at the 172 of art. 160, deducts 38.43. A day of a vertical one is not derived."
       },
       "quota_per_absent_day": true
     },
@@ -11203,6 +11204,53 @@
           "AMBIGUOUS, declared in the file: whether the superminimo of one worker is in the hourly pay (arts. 157, 159 and 160); whether the hour of the extra staff holds the waiting days and the top-up of a sickness (arts. 164 and 190); whether art. 190 or art. 266 rules the day hotels; the enrolment fee of Fondo Est for a full-time fixed term, charged as for a permanent worker.",
           "Not settled by the text and not in the file: what accrues in the extension of the leave for gender violence. The passage from level 6 to 6S of a later hire is silent: it concerns the staff of the canteens, which the other CCNL of the collective catering covers (census).",
           "Not read: art. 2120 c.c., to which art. 217 sends the TFR base through L. 297/1982; art. 104 (PDF p. 90), the three days of a hiring of the extra staff, cited after the reading."
+        ]
+      },
+      {
+        "id": "2026-12-24-ai-pubblici-esercizi-fipe-angem-part-time-day",
+        "date": "2026-12-24",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "The unpaid absence of a part-timer, arts. 77-79 and 159-160 (PDF pp. 78-81 and 116), on the page images.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.absence_rules"
+        ],
+        "outcome": "confirmed",
+        "sources": [
+          {
+            "url": "https://www.confcommerciomilano.it/export/sites/unione/doc/contratti_lavoro/contrattazione_collettiva/ccnl_ristorazione_2018.pdf",
+            "sha256": "32a2831b6ff1965adf82da1714f46ac6dc46102971012d6f646368837f72cf85"
+          }
+        ],
+        "findings": [
+          "The quotes of art. 159 (p. 116) and art. 78 c. 1 (p. 79) are those of the page images. No amount of a full-timer changes. The day of a part-timer was refused; it is now 1/26 of the pay at his hours, declared as our reading with the amount of the other one."
+        ]
+      },
+      {
+        "id": "2026-12-24-gpt-pubblici-esercizi-fipe-angem-part-time-day-recheck",
+        "date": "2026-12-24",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "scope": "The unpaid absence of a full-timer and of a part-timer, arts. 77-79 and 159-160 (PDF pp. 78-81 and 116), on the page images with open questions, without this file nor its answers.",
+        "independence": "separate_model",
+        "checked": [
+          "work_rules.absence_rules"
+        ],
+        "rechecks": [
+          "2026-12-24-ai-pubblici-esercizi-fipe-angem-part-time-day"
+        ],
+        "outcome": "flagged",
+        "sources": [
+          {
+            "url": "https://www.confcommerciomilano.it/export/sites/unione/doc/contratti_lavoro/contrattazione_collettiva/ccnl_ristorazione_2018.pdf",
+            "sha256": "32a2831b6ff1965adf82da1714f46ac6dc46102971012d6f646368837f72cf85"
+          }
+        ],
+        "findings": [
+          "Confirmed: art. 159 divides the monthly pay by 26, \"ivi compresi i casi di trattenuta per assenze non retribuite\"; art. 160 by 172 for each hour of a week of 40.",
+          "Confirmed: art. 78 c. 1 proportions the treatment of a part-timer and art. 79 c. 1 applies the clauses compatible with his employment; no clause names his day or his hour. A first reading had been given the wrong pages for this point and was done again on pp. 78-81.",
+          "OPEN: no clause gives the deduction of one day of a part-timer; the text does not settle it for a worker present on fewer days of the week. The reader gives two readings for a day of half the hours: the pay at his hours over 26, or his hours at the hourly quota. The file takes the first and declares the second."
         ]
       }
     ],

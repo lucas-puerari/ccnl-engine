@@ -26,10 +26,8 @@ either: an absence of hours under another daily rule, unless the rule deducts
 it at the hourly quota (``hours_at_hourly_quota``), and the days of a vertical
 part time, fewer than those the divisor counts.  Every refusal names its reason.
 
-A horizontal part-timer works the days of the full-time week, so his day is the
-same share of the month, of the pay at his hours: art. 7 c. 2 of D.Lgs. 81/2015
-proportions the pay, and Commercio art. 88 says it of the day ("in tutti i casi,
-dividendo l'importo mensile [...] per il divisore convenzionale 26").
+The day of a horizontal part-timer is the same share of the month, of the pay at
+his hours (:mod:`~ccnl_engine.absence.part_time.rules`).
 
 A benefit in kind of the global pay is not cash the run paid: the deduction
 leaves it out, and the days without pay take its value off the TFR base

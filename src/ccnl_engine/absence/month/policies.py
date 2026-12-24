@@ -33,7 +33,12 @@ FIVE_DAY_WEEK = "absence_week_of_five_twenty_sixths"
 
 
 def day_quota(
-    base: HourlyBase, rules: AbsenceRules, terms: HourlyTerms, day: date
+    base: HourlyBase,
+    rules: AbsenceRules,
+    terms: HourlyTerms,
+    day: date,
+    *,
+    in_days: bool,
 ) -> Decimal:
     """Return the pay of one payable day the limit leaves to a day worked.
 
@@ -43,15 +48,16 @@ def day_quota(
         rules: The verified absence rule of the CCNL.
         terms: The hourly terms of the run.
         day: A day of the month.
+        in_days: Whether an absence of the month is stated in working days.
 
     Returns:
         The daily quota, ``daily_hours`` at the hourly one for a CCNL that
         deducts by the hour; zero, so that the pay alone limits the absences,
-        for a part-timer there or on a vertical pattern, whose day is another.
+        for a part-timer there, or whose absences are all stated in hours.
     """
     method = rules.daily_divisor_method
     by_hour = method is DailyDivisorMethod.BY_HOURLY
-    if terms.part_time and (by_hour or terms.vertical):
+    if terms.part_time and (by_hour or not in_days):
         return Decimal(0)
     if by_hour:
         return base.monthly / base.divisor * present(rules.daily_hours)
