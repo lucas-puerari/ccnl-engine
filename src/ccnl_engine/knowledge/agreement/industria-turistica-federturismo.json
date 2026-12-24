@@ -13838,7 +13838,7 @@
     "effective_until": null,
     "source": "https://www.federturismo.it/it/documenti/documenti/12210-circolare-tabelle-retributive-ccnl-news-16-gennaio-2025/file.html",
     "verification_status": "unverified",
-    "source_hash": "f28e377de27318cb54c4b51795bbbb7721a917df44dfedac980c7fce4abb7181",
+    "source_hash": "00340ba65b7a04885203c190f28736a89d769034da11d36082198ebbef61225c",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -19162,6 +19162,7 @@
           }
         }
       },
+      "seasonal_advanced": false,
       "gender_violence": {
         "employer_days": 90,
         "employer_rate": "1",

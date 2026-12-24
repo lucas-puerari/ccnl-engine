@@ -19,6 +19,14 @@ the extra months 1,706.59 x 14 / 12 = 1,991.02.
 - Art. 226, p. 199: a beach worker who leaves a fixed term owes fifteen days,
   995.51.
 - Art. 40, p. 72: thirty days at the end of the training of an apprentice.
+- Art. 142, p. 138: a resignation "per giusta causa" has the "indennità sostitutiva
+  del preavviso": on 5 March 2026, 1,671.59 x 14 / 12 x 20 / 30 = 1,300.13.
+- Civil code art. 2110: the notice of a dismissal waits for the end of an injury
+  or of the ferie: received on 5 March with an injury to the 15th, it runs from
+  the 16th to 4 April, ten days left on the 25th, 650.06; twelve days of ferie to
+  the 14th leave nine, 585.06.
+- Art. 68, p. 96: no notice "durante il periodo di prova o alla fine di esso".
+- Art. 138, p. 137: "due ore giornaliere" to look for work, paid.
 - Art. 140, p. 137: the employer that ends the notice of a resignation early
   pays the days left.
 """
@@ -34,13 +42,18 @@ import pytest
 
 from ccnl_engine.employment.period.inputs import DismissalGround
 from ccnl_engine.errors import InvalidInputError
-from ccnl_engine.events import NoticeIndemnityEvent
+from ccnl_engine.events import (
+    LeaveTakenEvent,
+    NoticeIndemnityEvent,
+    WorkInjuryEvent,
+)
 from ccnl_engine.inputs import (
     Apprentice,
     EmploymentPeriod,
     FixedTerm,
     TerminationCause,
 )
+from ccnl_engine.leave.types import LeaveBucket
 from tests.knowledge.ccnl_engine.federturismo_cases import CCNL, run
 from tests.knowledge.ccnl_engine.termination.builders import (
     Leaver,
@@ -51,6 +64,7 @@ from tests.knowledge.ccnl_engine.termination.builders import (
 
 if TYPE_CHECKING:
     from ccnl_engine import PeriodResult
+    from ccnl_engine.events import WorkEvent
 
 pytestmark = pytest.mark.census(CCNL)
 
@@ -228,3 +242,58 @@ def test_a_beach_worker_owes_fifteen_days_on_a_fixed_term(subsector: str) -> Non
     result = terminate(worker, date(2026, 8, 14), _GONE)
     owed = decision(result, "notice_withheld_from_worker")
     assert owed.amount == Decimal("995.51" if subsector == _BEACH else "993.55")
+
+
+_RECEIVED = date(2026, 3, 5)
+
+
+def _indemnity(result: PeriodResult) -> list[Decimal]:
+    kind = "notice_indemnity_item"
+    return [i.amount for i in result.pay_items if i.kind == kind]
+
+
+def test_a_resignation_for_just_cause_has_the_notice_paid() -> None:
+    """The twenty days of a C2."""
+    leaving = EmploymentPeriod(date(2025, 1, 1), _RECEIVED, _GONE, just_cause=True)
+    result = run(3, period=leaving, events=(NoticeIndemnityEvent(_RECEIVED),))
+    assert _indemnity(result) == [Decimal("1300.13")]
+
+
+@pytest.mark.parametrize(
+    ("absence", "due"),
+    [
+        (WorkInjuryEvent(date(2026, 3, 2), date(2026, 3, 15)), "650.06"),
+        (LeaveTakenEvent(date(2026, 3, 2), LeaveBucket.FERIE, Decimal(12)), "585.06"),
+    ],
+    ids=["injury", "ferie"],
+)
+def test_a_dismissal_notice_waits_for_the_end_of_the_absence(
+    absence: WorkEvent, due: str
+) -> None:
+    """The days of the twenty left after 25 March."""
+    result = run(
+        3,
+        ended=date(2026, 3, 25),
+        events=(NoticeIndemnityEvent(_RECEIVED), absence),
+    )
+    assert _indemnity(result) == [Decimal(due)]
+
+
+def test_no_notice_is_owed_in_the_probation() -> None:
+    """Dismissed on 10 March, in a probation to the 30th."""
+    hired, ended = date(2026, 3, 1), date(2026, 3, 10)
+    trial = EmploymentPeriod(
+        hired, ended, _SENT, just_cause=False, probation_until=date(2026, 3, 30)
+    )
+    result = run(3, hired=hired, period=trial, events=(NoticeIndemnityEvent(ended),))
+    assert _indemnity(result) == []
+    assert "notice_not_owed_in_probation" in {d.reason_code for d in result.decisions}
+
+
+def test_the_hours_to_look_for_work_are_paid() -> None:
+    """The month of the notice of a dismissal has no deduction."""
+    notice = NoticeIndemnityEvent(date(2026, 3, 1))
+    result = run(3, ended=date(2026, 3, 31), events=(notice,))
+    (month,) = [i for i in result.pay_items if i.item_id.startswith("base_salary")]
+    assert month.amount == Decimal("1671.59")
+    assert not [i for i in result.pay_items if "_abs" in i.item_id]
