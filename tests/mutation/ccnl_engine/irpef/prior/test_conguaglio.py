@@ -58,10 +58,11 @@ _PRIOR = PriorEmployerIncome(
 
 
 def _facts(prior: tuple[PriorEmployerIncome, ...]) -> CurrentYearTaxFacts:
+    elsewhere = sum((p.taxable for p in prior), Decimal(0)) or _PRIOR.taxable
     return CurrentYearTaxFacts(
         tax_year=2026,
-        other_employment_income=Decimal(3000),
-        other_employment_inps_base=Decimal(3000),
+        other_employment_income=elsewhere,
+        other_employment_inps_base=elsewhere,
         other_income=Decimal(0),
         main_dwelling_income=Decimal(0),
         exempt_regime_income=Decimal(0),
@@ -192,22 +193,24 @@ def _balance(result: PeriodResult, component: str) -> Decimal | None:
 
 
 def test_the_surtax_of_the_total_less_what_the_other_payer_withheld() -> None:
-    """Milano: 23080.00 of income; 30.00 and 10.00 withheld before (CU 546, 548).
+    """Milano: 23393.32 of income; 30.00 and 10.00 withheld before (CU 546, 548).
 
-    The regional 312.16 and municipal 184.64 of the total are left at
-    282.16 and 174.64 for the installments.
+    3500.00 earned elsewhere, for a total above the 23000.00 Milano exempts:
+    19893.32 + 3500.00.  Regional 15000.00 x 1.23% + 8393.32 x 1.58% =
+    317.11, municipal 0.80%, 187.15: 287.11 and 177.15 for the installments.
     """
+    earlier = replace(_PRIOR, taxable=Decimal(3500))
     withheld = replace(
-        _PRIOR,
+        earlier,
         regional_surtax_withheld=Decimal(30),
         municipal_surtax_withheld=Decimal(10),
     )
-    taken, plain = _conguaglio((withheld,)), _conguaglio((_PRIOR,))
+    taken, plain = _conguaglio((withheld,)), _conguaglio((earlier,))
 
-    assert _balance(plain, "regional_balance") == Decimal("312.16")
-    assert _balance(taken, "regional_balance") == Decimal("282.16")
-    assert _balance(plain, "municipal_balance") == Decimal("184.64")
-    assert _balance(taken, "municipal_balance") == Decimal("174.64")
+    assert _balance(plain, "regional_balance") == Decimal("317.11")
+    assert _balance(taken, "regional_balance") == Decimal("287.11")
+    assert _balance(plain, "municipal_balance") == Decimal("187.15")
+    assert _balance(taken, "municipal_balance") == Decimal("177.15")
 
 
 def test_the_somma_esente_the_other_payer_paid_is_recovered() -> None:

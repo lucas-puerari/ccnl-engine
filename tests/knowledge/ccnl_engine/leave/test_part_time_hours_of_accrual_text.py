@@ -139,13 +139,14 @@ def test_the_clause_of_the_six_agreements(ccnl_id: str, article: str) -> None:
 
 
 @pytest.mark.parametrize(
-    "ccnl_id", ["commercio-confcommercio", "terziario-confesercenti"]
+    "ccnl_id",
+    ["commercio-confcommercio", "dmo-federdistribuzione", "terziario-confesercenti"],
 )
 @pytest.mark.parametrize("level", ["OV1", "OV2"])
 def test_the_sales_operators_follow_the_same_clause(ccnl_id: str, level: str) -> None:
     """Art. 8 of their protocol: "La disciplina sul part-time si applica".
 
-    Commercio 2026, PDF p. 495; Confesercenti 2019, p. 354.
+    Commercio 2026, PDF p. 495; Confesercenti 2019, p. 354; DMO 2025, p. 73.
     """
     work = load_ccnl(ccnl_id).work_rules
     assert work is not None
@@ -164,3 +165,19 @@ def test_ten_days_of_a_sales_operator() -> None:
     added = _november("commercio-confcommercio", "OV2", 40, 20, 2025)
 
     assert added == Decimal("298.25")
+
+
+@pytest.mark.census("dmo-federdistribuzione")
+@pytest.mark.parametrize(
+    ("level", "paid"), [pytest.param("IV", "349.76"), pytest.param("OV2", "298.25")]
+)
+def test_ten_days_of_a_seller_and_an_operator_of_dmo(level: str, paid: str) -> None:
+    """Art. 83 c. 1 (p. 30), and art. 8 of the protocol (p. 73) for OV2.
+
+    Matured at 40 hours and taken at 20.  Level IV: 1,292.46 + 524.22 + 2.07 =
+    1,818.75, / 26 x 10 x 0.5 = 349.76.  OV2: 1,022.70 + 526.11 + 2.07 =
+    1,550.88, / 26 x 10 x 0.5 = 298.25.
+    """
+    added = _november("dmo-federdistribuzione", level, 40, 20, 2025)
+
+    assert added == Decimal(paid)
