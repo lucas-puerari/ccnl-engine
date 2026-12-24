@@ -725,3 +725,20 @@ def test_an_absence_takes_the_rest_beside_a_sickness(
     result = _run(terms, sick, _off(16, 30), ccnl_id=ccnl_id)
 
     assert _of(result, "0_abs", "1") == _amounts(*expected)
+
+
+def test_the_days_worked_beside_an_absence_keep_their_quota() -> None:
+    """Calzaturiero, level 4 to 8: sick 2 to 12, absent 16 to 27, four days left.
+
+    2,288.74 less two days at 77.150385 and two at 97.917308 is 1,938.60, less
+    the 771.50 of ten sick days.  The 80 hours of the absence are worth more at
+    level 8, 1,212.31, and less at the mean of the month.
+    """
+    result = _run(
+        (("4", _FULL), ("8", _FULL)),
+        SicknessEpisode("s", _day(2), _day(12)),
+        _off(16, 27),
+        ccnl_id="calzaturiero-assocalzaturifici",
+    )
+
+    assert _of(result, "0_abs", "1") == _amounts("771.50", "1167.10")

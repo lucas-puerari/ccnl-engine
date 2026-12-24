@@ -17,7 +17,6 @@ from ccnl_engine.absence.month.room.rules import (
 )
 from ccnl_engine.absence.month.room.services import (
     insured_in_room,
-    rest_deductions,
 )
 from ccnl_engine.absence.month.room.validators import check_days_held_once
 from ccnl_engine.absence.month.services import month_deductions
@@ -27,6 +26,7 @@ from ccnl_engine.errors import InvalidInputError
 from ccnl_engine.event.allocation.rules import processing_order
 from ccnl_engine.event.allocation.stretch.services import (
     by_stretch,
+    changed_rest,
     changed_room,
     on_its_days,
     stretch_issues,
@@ -172,7 +172,7 @@ def _run_handlers(
     for i, event, part in by_stretch(order, base_ctx, room):
         absence = isinstance(event, AbsenceEvent)
         if absence and room is not None:
-            deductions = rest_deductions(events, hourly, room)
+            deductions = changed_rest(events, base_ctx, room)
         ctx = replace(
             base_ctx,
             evt_id=f"{tag}_evt{i}",

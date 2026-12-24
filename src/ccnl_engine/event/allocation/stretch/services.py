@@ -18,7 +18,7 @@ from ccnl_engine.absence.insured.inputs import WorkInjuryEvent
 from ccnl_engine.absence.month.room.models import StretchQuota
 from ccnl_engine.absence.month.room.quota.rules import day_quota
 from ccnl_engine.absence.month.room.rules import PAID_SUSPENSIONS
-from ccnl_engine.absence.month.room.services import month_room
+from ccnl_engine.absence.month.room.services import month_room, rest_deductions
 from ccnl_engine.compensation.polling_duty.inputs import PollingDutyEvent
 from ccnl_engine.decision.models import (
     CalculationIssue,
@@ -35,6 +35,7 @@ if TYPE_CHECKING:
     from datetime import date
 
     from ccnl_engine.absence.insured.services import InsuredTerms
+    from ccnl_engine.absence.month.models import MonthDeduction
     from ccnl_engine.absence.month.room.models import MonthRoom
     from ccnl_engine.compensation.change.stretch.models import MonthChains
     from ccnl_engine.compensation.element.types import MonthlyPayChain
@@ -53,6 +54,7 @@ __all__ = [
     "DayTerms",
     "StretchTerms",
     "by_stretch",
+    "changed_rest",
     "changed_room",
     "on_its_days",
     "stretch_issues",
@@ -228,6 +230,22 @@ def on_its_days(
         ),
         insured=replace(of_days.insured, employed=span),
     )
+
+
+def changed_rest(
+    events: tuple[WorkEvent, ...], ctx: _EventHandlerCtx, room: MonthRoom
+) -> dict[int, MonthDeduction]:
+    """Return what the unpaid absences deduct after the other suspensions.
+
+    Returns:
+        :func:`~ccnl_engine.absence.month.room.services.rest_deductions` of the
+        run, each absence priced at the terms of its days.
+    """
+
+    def own(event: AbsenceEvent) -> HourlyTerms:
+        return on_its_days(ctx, event, None).hourly
+
+    return rest_deductions(events, ctx.hourly, room, own)
 
 
 def stretch_issues(

@@ -37,6 +37,7 @@ from ccnl_engine.absence.policies import paid_share_of, resolve_absence
 from ccnl_engine.pay_item.rounding.policies import money
 
 if TYPE_CHECKING:
+    from collections.abc import Callable
     from datetime import date
 
     from ccnl_engine.absence.insured.services import InsuredTerms
@@ -143,13 +144,22 @@ def insured_in_room(
 
 
 def rest_deductions(
-    events: tuple[object, ...], terms: HourlyTerms, room: MonthRoom
+    events: tuple[object, ...],
+    terms: HourlyTerms,
+    room: MonthRoom,
+    on_its_days: Callable[[AbsenceEvent], HourlyTerms],
 ) -> dict[int, MonthDeduction]:
     """Return what the unpaid absences deduct after the other suspensions.
 
     A covered month needs no quota: the absences share the rest by their days.
     Otherwise each deducts its quota, all of them no more than the room.  The
     allowances no quota counts stay, as in a month wholly in one suspension.
+
+    Args:
+        events: The events of the run.
+        terms: The hourly terms of the run.
+        room: What the other suspensions left.
+        on_its_days: The terms of the days of an absence, whose quota it is.
 
     Returns:
         The deductions by position in ``events``; empty when the quotas hold.
@@ -161,8 +171,8 @@ def rest_deductions(
         weights = tuple(Decimal(len(event.days)) for event in derived.values())
     else:
         weights = tuple(
-            money(resolve_absence(e, terms).amount * (1 - paid_share_of(e, terms)))
-            for e in derived.values()
+            money(resolve_absence(e, own).amount * (1 - paid_share_of(e, own)))
+            for e, own in ((e, on_its_days(e)) for e in derived.values())
         )
         if sum(weights, _ZERO) <= room.left:
             return {}
