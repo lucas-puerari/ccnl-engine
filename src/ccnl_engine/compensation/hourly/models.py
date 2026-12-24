@@ -200,7 +200,9 @@ class HourlyPay(BaseModel):
         holiday_hours_by_level: Hours of a holiday for the levels that differ
             (Edilizia ANCE art. 17: "Per gli addetti ai lavori discontinui o di
             semplice attesa o custodia [...] è pari a 9,6 ore").
-        holiday_provenance: Source of the holiday treatment.
+        weekly_hours_by_level: Normal week of the levels that differ, where the
+            worker states none (the same art. 6: 48 hours; 9.6 a day of five).
+        holiday_provenance: Source of the holiday treatment and those weeks.
         minimum_service_hours: Hours a service paid by a selected rate is
             paid at least, each service apart (Turismo art. 155 c. 3: "rapportato
             ad un servizio minimo di quattro ore"); ``None`` without a minimum.
@@ -229,6 +231,7 @@ class HourlyPay(BaseModel):
     percentages: tuple[HourlyPercentage, ...] = ()
     holiday_hours: Decimal | None = Field(default=None, gt=0)
     holiday_hours_by_level: dict[str, Decimal] = Field(default_factory=dict)
+    weekly_hours_by_level: dict[str, Decimal] = Field(default_factory=dict)
     holiday_provenance: RuleProvenance | None = None
     minimum_service_hours: Decimal | None = Field(default=None, gt=0)
     minimum_service_provenance: RuleProvenance | None = None

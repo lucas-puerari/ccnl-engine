@@ -33,8 +33,9 @@ from ccnl_engine.inputs import (
     SenioritySource,
 )
 from ccnl_engine.termination.notice.band.models import NoticeBand
+from ccnl_engine.termination.notice.period.rules import period_terms
 from ccnl_engine.termination.notice.service.rules import service_band
-from ccnl_engine.termination.notice.services import NoticeTerms, _period_terms
+from ccnl_engine.termination.notice.services import NoticeTerms
 from ccnl_engine.termination.notice.training.models import TrainingExtension
 from ccnl_engine.termination.notice.training.rules import extended, extension
 
@@ -175,7 +176,7 @@ def test_negative_hours_are_refused() -> None:
 
 def test_without_a_period_the_terms_state_nothing() -> None:
     """No employment period: no end, cause, ground or training, no parent."""
-    terms = _period_terms(None)
+    terms = period_terms(None)
 
     assert terms.pop("protected_parent") is False
     assert set(terms.values()) == {None}

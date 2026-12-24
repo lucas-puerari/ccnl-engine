@@ -10,7 +10,7 @@ from pydantic import BaseModel, ConfigDict, Field, field_validator, model_valida
 from ccnl_engine.agreement.validity.rules import TimeSeries
 from ccnl_engine.employment.category.models import WorkerCategory
 from ccnl_engine.provenance.source.rule.models import RuleProvenance
-from ccnl_engine.working_time.hourly.models import HourlyVariants
+from ccnl_engine.working_time.hourly.models import HourlyBaseElements, HourlyVariants
 from ccnl_engine.working_time.overlap import rules as overlap
 from ccnl_engine.working_time.overtime.day.rules import DailyCount
 from ccnl_engine.working_time.overtime.elastic.models import ElasticAllowance
@@ -161,19 +161,17 @@ class TimeSupplements(BaseModel):
     every week but those, ``normal_week`` being the contractual one.
     ``individual_elements`` says whether the worker's individual elements
     enter the base (:class:`IndividualElementsRule`).
-    ``hourly_minimum_by_level`` holds direct hourly floors selected from a
-    sub-sector's own table, rather than a monthly minimum divided by 169.
+    ``hourly_minimum_by_level`` holds hourly floors of a sub-sector's own table.
     ``hourly_base_excluded`` names the allowances a ``gross_incl_allowances``
     base leaves out (Logistica art. 74: EDR 2021 "nessuna incidenza su alcun
-    istituto contrattuale"; ``seniority``: Edilizia artigianato art. 57).
-    ``hourly_base_yearly_payments`` adds to the base of the overtime hour
-    the rateo of the further monthly payments, the monthly elements times
-    the payments over 12 (Sanità art. 47 c. 7), and to a supplement band that
-    says so; ``hourly_variants`` are the hours of shifts and part-time staff.
+    istituto contrattuale"; ``seniority``: Edilizia artigianato art. 57);
+    ``hourly_base_elements`` rules others (:class:`HourlyBaseElements`).
+    ``hourly_base_yearly_payments`` adds to the overtime hour the rateo of the
+    further payments (Sanità art. 47 c. 7: the month times the payments over 12),
+    and to a band that says so; ``hourly_variants``: shifts, part-time staff.
     ``overtime_bank_share`` is the fraction of the ordinary overtime premium
-    paid immediately when the worker elects rest instead of payment; it does
-    not value the deferred base hours or track a rest balance. Its provenance
-    identifies the bank clause, apart from the band; a share of 0 pays nothing.
+    paid at once when the worker elects rest, not the value of the deferred
+    hours; its provenance is the bank clause; a share of 0 pays nothing.
     With ``overtime_bank_seasonal_only`` only a seasonal worker of a seasonal
     business banks, whose term extended by the rest counts ratei and ferie in
     26ths (``rest_extension_26ths``, FIPE art. 127).
@@ -200,6 +198,7 @@ class TimeSupplements(BaseModel):
     normal_week: NormalWeek | None = None
     individual_elements: IndividualElementsRule | None = None
     hourly_base_excluded: tuple[str, ...] = Field(default=())
+    hourly_base_elements: HourlyBaseElements = HourlyBaseElements()
     hourly_base_yearly_payments: int | None = Field(default=None, ge=13, le=16)
     hourly_variants: HourlyVariants | None = None
     overtime_bands: tuple[OvertimeBand, ...] = Field(default=())
