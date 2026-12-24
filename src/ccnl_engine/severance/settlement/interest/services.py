@@ -97,11 +97,7 @@ def late_interest(
     rate = event.official_rate + rule.points
     amount = money(paid * rate * days / _YEAR)
     separate = event.separate_tax_rate if tax_rate is None else tax_rate
-    tax = (
-        None
-        if separate is None or not ctx.withholding_agent
-        else money(amount * separate)
-    )
+    tax = None if separate is None else money(amount * separate)
     inputs: dict[str, Decimal | str] = {
         "tfr_paid": paid,
         "term": term.isoformat(),

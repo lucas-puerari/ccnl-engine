@@ -129,12 +129,13 @@ def _run(month: int = 1, **kwargs: Any) -> PeriodResult:  # noqa: ANN401
         "run", PayrollRun(run_kind=RunKind.TERMINATION, month=month, year=2026)
     )
     year = kwargs.pop("year", 2026)
+    payment_date = kwargs.pop("payment_date", date(year, month, 27))
     kwargs.setdefault("ccnl_id", "metalmeccanico-federmeccanica")
     kwargs.setdefault("level_code", "C3")
     return calculate_period(
         PeriodCalculationRequest(
             period_id=PeriodId(year=year, month=month),
-            payment_date=date(year, month, 27),
+            payment_date=payment_date,
             employer=EmployerProfile(headcount=Headcount(50)),
             seniority=new_hire(2020),
             **kwargs,

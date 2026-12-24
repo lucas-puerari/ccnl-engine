@@ -2,20 +2,24 @@
 
 from __future__ import annotations
 
+from dataclasses import replace
 from datetime import date
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
 import pytest
 
+from ccnl_engine.balance.models import PeriodState
 from ccnl_engine.decision.models import CalculationStatus
 from ccnl_engine.errors import InvalidInputError
 from ccnl_engine.events import TerminationTFREvent
+from ccnl_engine.inputs import TfrAdvancePaid, TfrQuotaYtd
 from ccnl_engine.ledger.models import AccountKind
 from tests.knowledge.ccnl_engine.termination.test_commercio_end_of_employment_text import (  # noqa: E501
     interest,
     settled,
 )
+from tests.mutation.ccnl_engine.severance.settlement.test_services_wiring import _run
 
 if TYPE_CHECKING:
     from ccnl_engine import PeriodResult
@@ -75,6 +79,38 @@ def test_the_first_day_of_the_interest(paid_on: date, paid: str) -> None:
     result = settled(paid_on, "0.02")
     assert interest(result, AccountKind.TFR_SETTLEMENT) == Decimal(paid)
     assert ("late_interest" in _reasons(result)) is (paid != "0")
+
+
+def test_a_tfr_without_a_computed_tax_leaves_the_interest_untaxed() -> None:
+    """An advance of 700 paid in the year: no rate of the TFR, no tax.
+
+    Out on 31 January, paid on 16 April: 30 days after the 45.
+    """
+    zero = PeriodState.zero()
+    advance = TfrAdvancePaid(date(2026, 1, 10), Decimal(700))
+    quotas = (TfrQuotaYtd(2026, Decimal(0), (advance,)),)
+    result = _run(
+        ccnl_id="commercio-confcommercio",
+        level_code="4",
+        events=(TerminationTFREvent(date(2026, 1, 31), official_rate=Decimal("0.02")),),
+        payment_date=date(2026, 4, 16),
+        opening_state=replace(zero, accrual=replace(zero.accrual, tfr_quotas=quotas)),
+    )
+    (decision,) = (d for d in result.decisions if d.reason_code == "late_interest")
+    paid = Decimal(str(decision.inputs["tfr_paid"]))
+
+    assert paid > 19000
+    assert decision.inputs["days_late"] == "30"
+    assert decision.amount == (paid * Decimal("0.04") * 30 / 365).quantize(
+        Decimal("0.01")
+    )
+    assert decision.inputs["separate_tax"] == "not_computed"
+    entries = [
+        e for e in result.ledger_entries if e.entry_id.startswith("tfr_interest")
+    ]
+    assert [(e.account, e.amount) for e in entries] == [
+        (AccountKind.TFR_SETTLEMENT, decision.amount)
+    ]
 
 
 def test_the_notice_of_the_rate_not_stated() -> None:
