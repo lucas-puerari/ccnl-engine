@@ -1895,7 +1895,7 @@
         "tests/knowledge/ccnl_engine/leave/test_federturismo_leave_text.py::test_no_permit_matures_without_a_right_to_the_pay[whole-month]",
         "tests/knowledge/ccnl_engine/leave/test_federturismo_leave_text.py::test_no_permit_matures_without_a_right_to_the_pay[parental]"
       ],
-      "remediation": "The renewal (p. 24) keeps the maternity, the paternity and the parental leave in. Recheck the linked tests against art. 71 (2016 text, PDF p. 98) when the text changes"
+      "remediation": "The renewal (p. 24) keeps the maternity, the paternity and the parental leave in. A whole month without pay matures nothing, as the clause says. KNOWN LIMIT for part of a month: the absence is measured on the working days of the month, while the article measures a month worked in part in twenty-sixths: 8.254 hours instead of 8.333 for one day in April 2026; to be corrected. Recheck the linked tests against art. 71 (2016 text, PDF p. 98) when the text changes"
     },
     {
       "id": "paid_permits_yearly_schedule_128",
