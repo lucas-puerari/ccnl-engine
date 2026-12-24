@@ -61,7 +61,7 @@ def test_only_changed_modules_of_the_perimeter_are_selected() -> None:
 
 def test_a_module_that_enters_the_perimeter_is_selected() -> None:
     """Its file did not change, but no campaign has measured it."""
-    entering = "src/ccnl_engine/ledger/models.py"
+    entering = "src/ccnl_engine/entering/rules.py"
 
     assert changed_modules("HEAD", (*source_paths(), entering)) == (entering,)
 
@@ -240,6 +240,9 @@ def test_the_command_versions_only_a_run_of_the_whole_perimeter(
     )
     monkeypatch.setattr(
         "scripts.quality.mutation.check.evaluate", lambda *_a, **_k: ({}, [])
+    )
+    monkeypatch.setattr(
+        "scripts.quality.mutation.check.survivors", lambda *_a, **_k: []
     )
     monkeypatch.setattr(sys, "argv", ["check.py", *argv])
 
