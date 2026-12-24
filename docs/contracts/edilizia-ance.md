@@ -53,7 +53,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Last renewal** | 2025-02-21 |
-| **Last review** | 2026-12-23 |
+| **Last review** | 2026-12-24 |
 | **Latest salary tranche** | 2027-03-01 |
 
 ## Review history
@@ -120,6 +120,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-12-23 | claude-opus-5-6 (ai) | The holidays paid on a Sunday: Art. 17 Festività (operai), PDF p. 18-19. | corrected | Art. 17 point 3) lists '4 ottobre – S. Francesco (dall’anno 2026)', owed as 8 hours on a Saturday or Sunday too: the hours stay a fact of the caller, no amount of the engine changes. |
 | 2026-12-23 | claude-opus-5-6 (ai) | How long the maternity top-up lasts: Art. 81 — Occupazione femminile e tutela della maternità, PDF p. 70 (page image). | corrected | The file counted 150 days of leave, which the clause does not say: The clause names the leave of art. 22 c. 1, with no length of its own.<br>The compulsory leave is longer than 150 days: the last days, and those of a late birth, had the indemnity of the INPS alone. |
 | 2026-12-23 | claude-opus-5-6 (ai) | The paternity leave in the maternity clause: Art. 81, PDF p. 70. | corrected | The note said the paternity leave was not modelled. The father in place of the mother is stated with the maternity event and is already topped up; the ten days of art. 27-bis are at 100% by the law. |
+| 2026-12-24 | claude-opus-5-6 (ai) | The accord of 4 July 2025 on the Prevedi contribution, tables A and B on the page images, and the addendum of 15 July 2025. | corrected | The accord starts from the hires of 1 October 2025; a fixed term of up to three months of a worker hired before owed the contribution and paid none.<br>A permanent hire paid the contribution from the first month instead of the fourth, and the sum at the end of an employment of up to three months was not paid. |
 
 ## Salary table
 

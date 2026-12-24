@@ -8,8 +8,8 @@ e 14° mensilità)"; CCNL Edili-industria, impiegati: level 5 15,00, level 2
 abbiano lavorato per almeno 15 giorni di calendario", "riproporzionato in
 relazione al ridotto orario di lavoro", "in relazione ai ratei maturati per
 l'erogazione della 13° e della 14°"; the operai pay per hour of ordinary
-work.  Accordo of 4 July 2025: owed only when the employment lasts more than
-three months, unless the worker pays voluntary contributions.
+work.  The start of a new hire from the fourth month (accord of 4 July 2025):
+tests/knowledge/ccnl_engine/fund/test_prevedi_new_hires_text.py.
 """
 
 from __future__ import annotations
@@ -28,8 +28,6 @@ from ccnl_engine.inputs import (
     Apprentice,
     ContributableHours,
     EmploymentPeriod,
-    FixedTerm,
-    NaspiExclusion,
     NoPensionFund,
     Permanent,
     WeeklyHours,
@@ -52,7 +50,6 @@ pytestmark = pytest.mark.legal_scenario
 
 _IMPIEGATI = "edilizia-ance-impiegati"
 _OPERAI = "edilizia-ance"
-_FIXED = FixedTerm(renewals=0, naspi_exclusion=NaspiExclusion.NONE)
 
 
 def _employment(
@@ -112,22 +109,8 @@ def test_part_time_is_proportioned() -> None:
 )
 def test_fifteen_days_of_the_month(started_on: date, expected: Decimal) -> None:
     """Hired on the 10th, 22 days: owed; on the 20th, 12 days: not owed."""
-    employment = _employment(employment_period=EmploymentPeriod(started_on))
-    assert _contractual(_january(employment)) == expected
-
-
-@pytest.mark.parametrize(
-    ("ended_on", "expected"),
-    [(date(2026, 3, 31), Decimal(0)), (date(2026, 4, 1), Decimal("15.00"))],
-    ids=["three_months", "longer"],
-)
-def test_fixed_term_of_three_months_owes_none(
-    ended_on: date, expected: Decimal
-) -> None:
-    """1 January to 31 March is three months, to 1 April more than three."""
     employment = _employment(
-        contract_type=_FIXED,
-        employment_period=EmploymentPeriod(date(2026, 1, 1), ended_on),
+        employment_period=EmploymentPeriod(started_on), paid_into_fund_before=True
     )
     assert _contractual(_january(employment)) == expected
 
@@ -237,7 +220,8 @@ def test_a_termination_owes_the_ratei_it_settles() -> None:
         CompetenceYearPlan(
             year=2026,
             employment=_employment(
-                employment_period=EmploymentPeriod(date(2026, 1, 1), date(2026, 6, 30))
+                employment_period=EmploymentPeriod(date(2026, 1, 1), date(2026, 6, 30)),
+                paid_into_fund_before=True,
             ),
             employer=EMPLOYER,
             current_year=employment_only(),

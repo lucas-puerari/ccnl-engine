@@ -406,7 +406,6 @@
       "minimum_days_in_month": 15,
       "extra_months": false,
       "part_time_proportional": true,
-      "minimum_fixed_term_months": 3,
       "provenance": {
         "status": "derived",
         "location": {
@@ -422,7 +421,7 @@
           "quote": "Il contributo contrattuale è un versamento mensile al Fondo Prevedi a carico del datore di lavoro, che varia da 10 a 20 euro per ogni mese intero di lavoro a seconda della qualifica e del livello di inquadramento del lavoratore edile (applicato anche per 13° e 14° mensilità). Contributo contrattuale in vigore dal 1 ottobre 2019: 7 20,00; 6 18,00; 5 15,00; 4 14,00; 3 13,00; 2 11,70; 1 10,00; Apprendisti 10,00; Operai - contributo contrattuale orario: a) Operai di produzione Operaio di quarto livello 0,0959; Operaio specializzato 0,0890; Operaio qualificato 0,0801; Operaio comune 0,0685; c) Apprendisti 0,0700. * Il contributo complessivo di ciascun operaio è dato dal contributo orario moltiplicato per il numero di ore lavorate nel mese e viene arrotondato all'euro.",
           "page": "2"
         },
-        "transformation": "The operai pay the hourly amount of their level times the ordinary hours actually worked in the month (PeriodFacts.ordinary_hours_worked; the CNCE vademecum leaves out sickness, cassa integrazione and the other hours not worked), rounded to the euro, and nothing on extra months; apprentices 0.0700 per hour. Accordo of 4 July 2025: from October 2025 owed only when the employment lasts more than three months. The discontinuous rows D1 and D2 take the 0.0570 of the row 'b) Custodi, guardiani, portinai, fattorini, uscieri e inservienti' (p. 2): the table has no row of its own for the custodi with lodging (art. 6 table c), who are custodi.",
+        "transformation": "The operai pay the hourly amount of their level times the ordinary hours actually worked in the month (PeriodFacts.ordinary_hours_worked; the CNCE vademecum leaves out sickness, cassa integrazione and the other hours not worked), rounded to the euro, and nothing on extra months; apprentices 0.0700 per hour. The start of a new hire: see deferral. The discontinuous rows D1 and D2 take the 0.0570 of the row 'b) Custodi, guardiani, portinai, fattorini, uscieri e inservienti' (p. 2): the table has no row of its own for the custodi with lodging (art. 6 table c), who are custodi.",
         "note": "Derived: the hourly amounts and the apprentice amounts are printed only in the Prevedi Scheda (a fund document, not a signatory text). The monthly amounts are the 8 EUR a month at parameter 100 of the verbale of 1 July 2014 (CNEL F012 deposit 92945, scan, p. 20) plus the 2 EUR at parameter 100 from 1 October 2019 of the verbale of 18 July 2018 (CNEL deposit 92946, scan, p. 25), times the Art. 77 parameters (100/117/130/140/150/180/200): every monthly amount matches. The CNCE vademecum of 2015 (Comunicazione 559, sha256 712a4a9c469f7e9790d96a59373f90366e87bd2082f84ce2eee7015603257a02) predates the 2019 increase (apprentice operai 0,05 per hour then). Accordo of 4 July 2025 (sha256 1032c48b677856db1393189f84c855e0cda4bf5514e3af5b3a6792fed55fd257): owed only for employments longer than three months from October 2025.",
         "extraction": {
           "method": "ai",
@@ -499,6 +498,47 @@
             "value": "0.0700"
           }
         ]
+      },
+      "deferral": {
+        "hired_from": "2025-10-01",
+        "months": 3,
+        "month_minimum_days": 15,
+        "end_sum_hourly": {
+          "1": "0.052060",
+          "2": "0.060876",
+          "3": "0.067640",
+          "4": "0.072884",
+          "D1": "0.04332",
+          "D2": "0.04332"
+        },
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "accordo-prevedi-2025-07-04",
+              "title": "Accordo nazionale 4 luglio 2025 sul contributo contrattuale al Fondo Prevedi, con le tabelle A e B (ANCE)",
+              "kind": "associazione",
+              "url": "https://ance.it/wp-content/uploads/allegati/20250704_Accordo_Prevedi.pdf",
+              "published_on": "2025-07-04",
+              "sha256": "4326671b3a3c713fd7b7663b4652b6aa0b31fabd492c5070ca459f32d52a057c"
+            },
+            "page": "1-4",
+            "section": "Punti 1, 2, 3 e 4; tabelle A e B",
+            "quote": "Il contributo contrattuale al Fondo Prevedi [...] è dovuto solo per i rapporti di lavoro che abbiano una durata superiore a tre mesi, fatto salvo quanto previsto al successivo punto 4. Per il calcolo della predetta durata, nel caso di inizio e/o cessazione del rapporto nel corso del mese, la frazione di mese inferiore a 15 giorni non va considerata, mentre si considera come mese intero la frazione uguale o superiore a 15 giorni. [...] a decorrere dal quarto mese successivo all’assunzione (da intendersi quale mese di competenza), fermo restando che l’importo versato per il suddetto quarto mese ricomprenderà anche quello relativo ai primi tre mesi [...] Per gli impiegati il cui rapporto di lavoro abbia durata inferiore a tre mesi, al momento della cessazione del rapporto stesso sarà riconosciuto dall’azienda, con le competenze di fine rapporto, un importo lordo calcolato secondo i criteri indicati nella tabella A [...] Per gli operai [...] secondo i criteri indicati nella tabella B [...] Tale importo sarà versato dall’azienda, al netto delle ritenute di legge, alla competente Cassa Edile/Edilcassa, in un apposito Fondo. [...] l’importo qui previsto non ha incidenza su alcun istituto retributivo, ivi compreso il trattamento di fine rapporto."
+          },
+          "transformation": "The months counted from the hire: none owed up to the third, the fourth pays four; from the first when the worker already paid the TFR or a percentage into Prevedi in an earlier employment (point 4). At the end of an employment of up to three months, table A times the months (impiegati) or table B times the ordinary hours, to the euro (operai); pay with contributions and IRPEF, out of the TFR.",
+          "note": "Addendum of 15 July 2025 (testo coordinato ANCE of 24 March 2026, allegato 48, PDF p. 329, sha256 22363708bbe4eec342bc220466f25fdb58a62564d52349e5f8addc05ffd55f08): 'la nuova disciplina del contributo contrattuale prevista nel suddetto accordo troverà applicazione per i lavoratori assunti a partire dal 1° ottobre 2025'; point 3 'si applica anche nel caso di durata del rapporto di lavoro pari a 3 mesi'. Signed by ANCE, ANAEPA Confartigianato, CNA Costruzioni, FIAE Casartigiani and CLAAI Edilizia with FENEAL, FILCA and FILLEA: neither the cooperatives (Previdenza Cooperativa) nor Confapi Aniem (Fondapi) are parties. DECLARED READINGS: the fourth month pays the ratei of a tredicesima or premio annuo paid in the first three as well, the contribution being due on fourteen months; the sum of table A is not reduced for part time, on which the accord is silent; an earlier month with sickness counts whole, the run seeing only its own days; the accord prints no value for an apprentice, whose sum is left out with an issue.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-24T20:00:00Z",
+            "effective_from": "2025-10-01",
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-24T20:00:00Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-24-ai-edilizia-ance-prevedi"
+          }
+        }
       }
     },
     "health_funds": [
@@ -3109,7 +3149,7 @@
     "effective_until": null,
     "source": "https://ance.it/wp-content/uploads/allegati/Tabella_nuovi_minimi_orari-_CCNL_2025.pdf",
     "verification_status": "unverified",
-    "source_hash": "a5997d79b0c6e85464cb2bb454129a6730e33853292c0513ecee6a01c783f5ff",
+    "source_hash": "f54c9e70e01b3d6b2e80bbd6a1d91bd9fd6accb7f942e541b228166bac174c89",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -6114,6 +6154,28 @@
         ],
         "findings": [
           "The note said the paternity leave was not modelled. The father in place of the mother is stated with the maternity event and is already topped up; the ten days of art. 27-bis are at 100% by the law."
+        ]
+      },
+      {
+        "id": "2026-12-24-ai-edilizia-ance-prevedi",
+        "date": "2026-12-24",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "The accord of 4 July 2025 on the Prevedi contribution, tables A and B on the page images, and the addendum of 15 July 2025.",
+        "independence": "same_process",
+        "checked": [
+          "parameters.contractual_fund_contribution"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://ance.it/wp-content/uploads/allegati/20250704_Accordo_Prevedi.pdf",
+            "sha256": "4326671b3a3c713fd7b7663b4652b6aa0b31fabd492c5070ca459f32d52a057c"
+          }
+        ],
+        "findings": [
+          "The accord starts from the hires of 1 October 2025; a fixed term of up to three months of a worker hired before owed the contribution and paid none.",
+          "A permanent hire paid the contribution from the first month instead of the fourth, and the sum at the end of an employment of up to three months was not paid."
         ]
       }
     ],
