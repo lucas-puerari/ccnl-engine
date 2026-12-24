@@ -182,7 +182,7 @@
       {
         "kind": "info",
         "capability": "bilateral_funds",
-        "text": "CASSA EDILE CONTRIBUTIONS BEYOND THE TABLES (maintainer decision of 2026-12-07). Modelled: Sanedil, the national health fund (verbale 18 luglio 2018, Allegato 1, PDF p. 10; rate confirmed by the verbale of 21 February 2025, p. 23), 0.60% of the minimo, ex contingenza, EDR and indennità territoriale on at least 120 hours, all employer, with the INPS solidarity contribution of 10% on it (L. 166/1991 art. 9-bis; Assimpredil ANCE, minimali INPS 2026, p. 2, names Sanedil), paid by default with a non-blocking notice (parameters.health_funds). Stated by the caller through a BilateralFundEvent of the month, because no signed document read states their base, or their condition is a fact of the firm, or the run does not compute them yet: the quote di adesione contrattuale, national (art. 36, coordinated text of 2025, PDF p. 37: 0.18% of the elements of art. 24 n. 3 'maggiorati del 18,5% e del 4,95%', from the firm and withheld from the worker alike; the bundle has no rate for it) and territorial (on the whole gross in Alessandria); the RLST contributions owed only by a firm without an internal RLS (Roma, Napoli, Modena; Genova 0.23% for up to 15 employees), since a share of the employer cannot zero a fund rate; the Milano APE by requisiti A or B and the fondo sicurezza capped at 1,500 EUR a year; the reduced Torino oneri mutualizzati of a compliant firm; every contribution of Modena, Verona, Venezia, Bergamo, Catania, Cagliari, Perugia, Varese, Reggio Emilia, Parma and Udine (no base for the Cassa Edile funds), of Ancona (a 'massa salariale' not defined) and of Bologna (more than one Cassa Edile); the Salerno funds but the Gestione; the Lecce fondo prepensionamenti and FTS; the reductions of the quota for association members of Vicenza and Padova (the table posts the full quota, the member states the difference). Missing gaps the run names unpriced: the Lecce APE of October to December 2025 and the Palermo rates of April to August 2026. Read through the closest input (general criterion of 2026-12-06 on rare cases): the contribution on the superminimo of the 'paga base di fatto' (left out of the table bases, stated with a BilateralFundEvent), the APE minimum of 160 hours (Torino and Brescia 45, Bari 36, Catania 30 EUR a month: the employer states the difference with a BilateralFundEvent in a short month), the rounding of the base to the euro of Alessandria, and the fondo incentivo all'occupazione of Genova, Brescia and Como to December 2025 on the hours worked only (the table reads the base of the run; the employer states the difference of the festività hours with a BilateralFundEvent). The Rovigo Assistedil contributions use the base of the C.E.I.V. table and the Como funds the base the Cassa states for the accantonamento and 'gli altri contributi' (paga base, contingenza, ITS, EDR)."
+        "text": "CASSA EDILE CONTRIBUTIONS BEYOND THE TABLES (maintainer decision of 2026-12-07). Modelled: Sanedil, the national health fund (verbale 18 luglio 2018, Allegato 1, PDF p. 10; rate confirmed by the verbale of 21 February 2025, p. 23), 0.60% of the minimo, ex contingenza, EDR and indennità territoriale on at least 120 hours, all employer, with the INPS solidarity contribution of 10% on it (L. 166/1991 art. 9-bis; Assimpredil ANCE, minimali INPS 2026, p. 2, names Sanedil), paid by default with a non-blocking notice (parameters.health_funds). The quota nazionale di adesione contrattuale (art. 36 lett. c, coordinated text of 2025, PDF p. 37) is a fund of the same list, 0.22221% from the firm and withheld from the worker alike, by default too: an employer not registered with a Cassa Edile leaves it out of EmployerProfile.contractual_funds. Stated by the caller through a BilateralFundEvent of the month, because no signed document read states their base, or their condition is a fact of the firm, or the run does not compute them yet: the territorial quota di adesione contrattuale (art. 36 lett. c: agreed in each territory; on the whole gross in Alessandria); the RLST contributions owed only by a firm without an internal RLS (Roma, Napoli, Modena; Genova 0.23% for up to 15 employees), since a share of the employer cannot zero a fund rate; the Milano APE by requisiti A or B and the fondo sicurezza capped at 1,500 EUR a year; the reduced Torino oneri mutualizzati of a compliant firm; every contribution of Modena, Verona, Venezia, Bergamo, Catania, Cagliari, Perugia, Varese, Reggio Emilia, Parma and Udine (no base for the Cassa Edile funds), of Ancona (a 'massa salariale' not defined) and of Bologna (more than one Cassa Edile); the Salerno funds but the Gestione; the Lecce fondo prepensionamenti and FTS; the reductions of the quota for association members of Vicenza and Padova (the table posts the full quota, the member states the difference). Missing gaps the run names unpriced: the Lecce APE of October to December 2025 and the Palermo rates of April to August 2026. Read through the closest input (general criterion of 2026-12-06 on rare cases): the contribution on the superminimo of the 'paga base di fatto' (left out of the table bases, stated with a BilateralFundEvent), the APE minimum of 160 hours (Torino and Brescia 45, Bari 36, Catania 30 EUR a month: the employer states the difference with a BilateralFundEvent in a short month), the rounding of the base to the euro of Alessandria, and the fondo incentivo all'occupazione of Genova, Brescia and Como to December 2025 on the hours worked only (the table reads the base of the run; the employer states the difference of the festività hours with a BilateralFundEvent). The Rovigo Assistedil contributions use the base of the C.E.I.V. table and the Como funds the base the Cassa states for the accantonamento and 'gli altri contributi' (paga base, contingenza, ITS, EDR)."
       },
       {
         "kind": "info",
@@ -590,6 +590,65 @@
             "verified_at": "2026-12-07T23:30:00Z",
             "verification_status": "verified",
             "review_id": "2026-12-07-ai-edilizia-ance-sanedil"
+          }
+        }
+      },
+      {
+        "code": "quota_nazionale",
+        "description": "Quota nazionale di adesione contrattuale (art. 36 lett. c), versata alla Cassa Edile",
+        "rate_allowances": [
+          "CONTINGENZA",
+          "its"
+        ],
+        "employer": {
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2025-02-01",
+                "valid_until": null,
+                "value": "0.00222210"
+              }
+            ]
+          }
+        },
+        "employee": {
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2025-02-01",
+                "valid_until": null,
+                "value": "0.00222210"
+              }
+            ]
+          }
+        },
+        "default_paid": true,
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "ccnl-edilizia-industria-2025-coordinato",
+              "title": "CCNL 21 febbraio 2025 per i dipendenti delle imprese edili e affini, testo coordinato (ANCE)",
+              "kind": "associazione",
+              "url": "https://ance.it/wp-content/uploads/allegati/TESTO_COORDINATO_CCNL_2025.pdf",
+              "published_on": "2026-04-01",
+              "sha256": "22363708bbe4eec342bc220466f25fdb58a62564d52349e5f8addc05ffd55f08"
+            },
+            "page": "37",
+            "section": "Art. 36 (versamenti in Cassa Edile), lett. c)",
+            "quote": "c) Con l’iscrizione alla Cassa Edile i lavoratori e le imprese sono vincolati al versamento delle quote di adesione contrattuale di cui ai commi seguenti. A carico dei datori di lavoro e dei lavoratori è posta una quota nazionale di adesione contrattuale in misura pari allo 0,18% degli elementi della retribuzione di cui al punto 3) dell’art. 24, maggiorati del 18,5% e del 4,95%, per i datori di lavoro ed in egual misura a carico degli operai. L’importo della quota nazionale a carico degli operai è trattenuto dal datore di lavoro sulla retribuzione di ogni singolo periodo di paga"
+          },
+          "transformation": "0.18% x (1 + 0.185 + 0.0495) = 0.22221% of the minimo, the ex contingenza and the provincial indennità territoriale di settore of the hours paid, from the firm and from the operaio alike; the two increases are added, not multiplied ('maggiorati del 18,5% e del 4,95%'; one on the other would give 0.22386%). The EDR is not of art. 24 n. 3 and stays out. The clause ties the quota to the registration with the Cassa Edile, not to a mandate of the worker (that is the quota sindacale of art. 37, by delega) nor to the membership of the firm in ANCE. The registration is what the contract asks of every firm that applies it (art. 36 lett. b) and what the provincial contributions of the run rest on too: so the quota is paid by default with a non-blocking notice, and an employer that is not registered states EmployerProfile.contractual_funds without it. The worker share is withheld from the net pay: it is neither out of the taxable income nor out of the INPS base, and neither share is of the 15% of L. 153/1969 art. 12 c. 6 (the Cassa Edile di Brescia leaves the quote di adesione out of it, and the example payslip of the Cassa Edile di Vicenza too).",
+          "note": "Not computed: the quota on a superminimo (paga base di fatto), as for the other funds of the Cassa, and the territorial quota, which each territory agrees: the caller states both with a BilateralFundEvent. Example payslip of the Cassa Edile di Vicenza for March 2026 (level 2, 176 hours): 'Quota nazionale adesione contrattuale a carico del dipendente (0,22% sui primi 4 elementi)' 4.63, on the EDR too and at the rate cut to two decimals; the text gives 4.65 on the same hours (11.90 x 176 x 0.22221%).",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-24T17:59:01Z",
+            "effective_from": "2025-02-01",
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-24T17:59:01Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-24-ai-edilizia-ance-adhesion-quota"
           }
         }
       }
@@ -3215,7 +3274,7 @@
     "effective_until": null,
     "source": "https://ance.it/wp-content/uploads/allegati/Tabella_nuovi_minimi_orari-_CCNL_2025.pdf",
     "verification_status": "unverified",
-    "source_hash": "622ca3a35f6f97b5937b3d2a0b472ab1a9c3fc4cfd6076b85e1c0ba74c2bc68f",
+    "source_hash": "5593c529e39579bff731316ff8cc853e3b9c58747b854c241f859419370797d2",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -6457,6 +6516,28 @@
         ],
         "findings": [
           "The indemnity left out the provincial elements paid by the hour (indennità territoriale di settore, mensa, trasporto), which art. 24 nn. 3 and 5 (coordinated text of 2025, PDF p. 30) name for art. 32. Now their hourly rate times the monthly hours is in the pay: level 2 in Napoli, seven days, 583.57 before and 716.23 now (1.29, 0.81 and 0.31 an hour). Left out: a mensa or trasporto paid by the day of presence."
+        ]
+      },
+      {
+        "id": "2026-12-24-ai-edilizia-ance-adhesion-quota",
+        "date": "2026-12-24",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Quota nazionale di adesione contrattuale of the operai (art. 36 lett. c), read on the coordinated text of 2025, PDF p. 37.",
+        "independence": "same_process",
+        "checked": [
+          "parameters.health_funds"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://ance.it/wp-content/uploads/allegati/TESTO_COORDINATO_CCNL_2025.pdf",
+            "sha256": "22363708bbe4eec342bc220466f25fdb58a62564d52349e5f8addc05ffd55f08"
+          }
+        ],
+        "findings": [
+          "The rate was not in the bundle: a caller had to state it. Now 0.22221% of the elements of art. 24 n. 3 is withheld from the worker and paid by the firm.",
+          "Owed on the registration with the Cassa Edile; no mandate of the worker and no membership of the firm is asked by the text."
         ]
       }
     ],
