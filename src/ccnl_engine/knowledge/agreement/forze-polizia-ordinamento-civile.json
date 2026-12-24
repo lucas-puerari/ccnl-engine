@@ -7035,7 +7035,7 @@
     "effective_until": null,
     "source": "https://www.normattiva.it/atto/caricaDettaglioAtto?atto.dataPubblicazioneGazzetta=2025-04-18&atto.codiceRedazionale=25G00046&atto.articolo.numero=0&atto.articolo.sottoArticolo=1&atto.articolo.sottoArticolo1=0&qId=1ede7c71-4666-4c74-b496-2391fce88e7f",
     "verification_status": "unverified",
-    "source_hash": "61e8c3456b41b5dae77243f9cbe03582271513f4cfec77e6bc893513be20e7e4",
+    "source_hash": "e97c99588034b338f305b798652e1967eb60ac35d80771782a0a67c595395436",
     "published_at": "2026-09-07",
     "source_type": "official_primary"
   },
@@ -16489,6 +16489,67 @@
             },
             "transformation": "The three days, or their hours, are paid as they are (L. 104/1992 art. 33 c. 3, \"permesso mensile retribuito\"), with every contribution. The law speaks of the employee \"pubblico o privato\"."
           }
+        },
+        {
+          "leave": "marriage_leave",
+          "share": "1",
+          "max_days": 15,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "dpr-3-1957-art40",
+                "title": "D.P.R. 10 gennaio 1957 n. 3, art. 40 (Normattiva, testo vigente al 24/12/2026)",
+                "kind": "dpr",
+                "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.del.presidente.della.repubblica:1957-01-10;3~art40",
+                "sha256": "648037e330609878e5056d9f63e2b6200b52e6c77de0c1505e5c196a50a7a17e"
+              },
+              "page": "art. 40",
+              "section": "Art. 40 c. 1 D.P.R. 3/1957",
+              "quote": "spettano al pubblico dipendente tutti gli assegni escluse le indennità per servizi e funzioni di carattere speciale e per prestazioni di lavoro straordinario."
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-24T22:12:09Z",
+              "verification_status": "verified",
+              "effective_from": "1996-01-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-24T22:12:09Z",
+              "review_id": "2026-12-24-ai-forze-polizia-ordinamento-civile-marriage-and-medical-hours"
+            },
+            "transformation": "Fifteen consecutive calendar days, so the month stays as it is, with every contribution. The leave is the congedo straordinario of art. 37 c. 2 (\"Nel caso di matrimonio l'impiegato ha diritto a 15 giorni di congedo straordinario\"), which art. 15 D.P.R. 395/1995 keeps for the police. The first day of a congedo straordinario loses a third (c. 1), but not in the cases of art. 37 c. 2: art. 3 c. 40 L. 537/1993, in the text of art. 22 c. 23 L. 724/1994. Limit: the forty-five days a year of the congedo straordinario are not counted, and the allowances for special services left out by the text stay in the month when the caller states them."
+          }
+        },
+        {
+          "leave": "medical_permit",
+          "share": "1",
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "l-106-2025-art2",
+                "title": "L. 18 luglio 2025 n. 106, art. 2 (Normattiva)",
+                "kind": "legge",
+                "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:legge:2025-07-18;106~art2!vig=2026-12-23",
+                "sha256": "59c1d8cfa895444c31fd9e4ecfb3c25eeb3894b49f2ff6cb7cd88cb6fad96096"
+              },
+              "page": "art. 2",
+              "section": "Art. 2 cc. 1-2 L. 106/2025",
+              "quote": "Per le ore di permesso aggiuntive di cui al comma 1 si applica la disciplina prevista per i casi di gravi patologie richiedenti terapie salvavita e ai lavoratori compete un'indennità economica determinata nelle misure e secondo le regole previste dalla normativa vigente in materia di malattia."
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-24T22:12:09Z",
+              "verification_status": "verified",
+              "effective_from": "2026-01-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-24T22:12:09Z",
+              "review_id": "2026-12-24-ai-forze-polizia-ordinamento-civile-marriage-and-medical-hours"
+            },
+            "transformation": "Our reading: the hours are paid whole. C. 1 gives them to every employee of a public employer and c. 2 gives them the rules of the life-saving therapies. No clause of the police on those was found; art. 71 c. 1 D.L. 112/2008 only takes them out of the cut of the pay in sickness. INPS circ. 152 of 19 December 2025 (copy https://www.fiscoetasse.com/files/21057/circolare-numero-152-del-19-12-2025.pdf) says that the administration pays the hours (par. 3) and declares them as ordinary service, \"da coprire con contribuzione obbligatoria\" (par. 6). The other reading is the 66.66% that circular sets for the workers INPS pays, from the \"indennità economica\" of the same comma: a third less, 78.39 in place of 117.60 for ten hours of an assistente of the Funzioni Centrali (1,834.56 / 156 = 11.76 an hour). The texts leave the doubt; the reading in favour of the worker holds."
+          }
         }
       ]
     }
@@ -16708,6 +16769,31 @@
         ],
         "findings": [
           "The divisor was 26 with no clause behind it; both rules of the State count thirtieths. No text names a day of absence: the record stays derived."
+        ]
+      },
+      {
+        "id": "2026-12-24-ai-forze-polizia-ordinamento-civile-marriage-and-medical-hours",
+        "date": "2026-12-24",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Marriage leave and the ten hours a year of L. 106/2025 art. 2 the administration pays itself: D.P.R. 10 gennaio 1957 n. 3, art. 40 (Normattiva, testo vigente al 24/12/2026), Art. 40 c. 1 D.P.R. 3/1957; L. 18 luglio 2025 n. 106, art. 2 (Normattiva), Art. 2 cc. 1-2 L. 106/2025.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.insured_absence"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.del.presidente.della.repubblica:1957-01-10;3~art40",
+            "sha256": "648037e330609878e5056d9f63e2b6200b52e6c77de0c1505e5c196a50a7a17e"
+          },
+          {
+            "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:legge:2025-07-18;106~art2!vig=2026-12-23",
+            "sha256": "59c1d8cfa895444c31fd9e4ecfb3c25eeb3894b49f2ff6cb7cd88cb6fad96096"
+          }
+        ],
+        "findings": [
+          "Both had no clause, so a run with one of them was blocked. The marriage leave is paid whole by the text; the ten hours are whole by our reading."
         ]
       }
     ]

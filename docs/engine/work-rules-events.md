@@ -113,8 +113,8 @@ whose month it touches. The run deducts the days at the CCNL daily quota
   and 6 (and art. 42 c. 1 D.Lgs. 151/2001), to which art. 33 c. 4 applies
   the same artt. 43 and 44, are passed as `DisabilityPermitEvent.hours`;
 - the ten hours a year of L. 106/2025 art. 2 (`InsuredPermitKind.MEDICAL`), one event for each person
-  ill: INPS pays 66.66% of the average hour of the month before, `permit_base_pay` (circ. 152/2025);
-  the CCNL rule `medical_permit` tops it up. The illness and the ten hours over the year are not checked;
+  ill, one hour a day at least: INPS pays, for whole hours only, 66.66% of the average hour of the month
+  before, `permit_base_pay` (circ. 152/2025); the CCNL rule `medical_permit` tops it up. Not checked: illness, hours of the year;
 - marriage leave (`InsuredPermitKind.MARRIAGE`, every day in `days`, passed to each run it touches):
   with the CCNL rule `marriage_leave` INPS owes an operaio seven days (msg. 2951/2023), offset in the
   run of the first day, and the employer the rest; an impiegato is paid whole by the employer. With
@@ -206,10 +206,10 @@ monthly pay of the run: its variable pay is not known.
 
 A public administration pays these leaves itself, with ordinary pay (D.Lgs.
 151/2001 art. 2 c. 2): no INPS indemnity. The days are deducted and the share
-the agreement or the law gives is paid back.
-`work_rules.insured_absence.employer_paid` holds one clause for each leave:
-maternity, paternity, parental, sickness of a child, violence, L. 104/1992. The
-daily rests of the first year are hours of work for the pay (art. 39 c. 2).
+the agreement or the law gives is paid back. `work_rules.insured_absence.employer_paid`
+holds one clause for each leave: maternity, paternity, parental, sickness of a child, violence, L. 104/1992,
+marriage (fifteen consecutive days), the hours of L. 106/2025 (whole: our reading). The daily rests of the
+first year are hours of work for the pay (art. 39 c. 2).
 
 | Leave | Paid | Pension | TFS or TFR | Credit fund and life insurance |
 |---|---|---|---|---|
@@ -231,8 +231,8 @@ pension contributions of the administration
 the clause (120 in Istruzione e Ricerca). The days at 80% or 30% are paid on the
 fixed pay: where `parental_base_pay` states more, the notice
 `public_leave_statutory_floor` names what the law could add. A leave without a
-clause posts nothing and is `incomplete` (`public_leave_clause_unread`): the
-permits of L. 106/2025 and the marriage leave, two leaves of the police.
+clause posts nothing and is `incomplete` (`public_leave_clause_unread`): parental
+leave and sickness of a child in the police.
 
 ### Notice of termination
 

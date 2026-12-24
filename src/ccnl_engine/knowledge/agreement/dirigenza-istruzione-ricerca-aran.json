@@ -652,7 +652,7 @@
     "effective_until": "2024-12-31",
     "source": "https://quifinanza.it/lavoro/ccnl-istruzione-ricerca-2022-2024-tabelle-retributive/1011686/",
     "verification_status": "unverified",
-    "source_hash": "53f42930229764f3cd73e0cd4d9c9a6f2f7de1d6ef4602f90e9b9e4064256922",
+    "source_hash": "e986ed18df5c834e77608334918c2b16a840be3c14333b71b76ee4133d57fc8a",
     "published_at": "2026-09-07",
     "source_type": "commercial_secondary"
   },
@@ -1131,6 +1131,68 @@
             },
             "transformation": "The three days, or their hours, are paid as they are (L. 104/1992 art. 33 c. 3, \"permesso mensile retribuito\"), with every contribution. CCNL 6 August 2026 (PDF p. 9, c. 5) makes the days count for the holidays and the 13th."
           }
+        },
+        {
+          "leave": "marriage_leave",
+          "share": "1",
+          "max_days": 15,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-area-ir-2022-2024-flc",
+                "title": "CCNL Area Istruzione e Ricerca 2022-2024, 6 agosto 2026 (copia di un sindacato)",
+                "kind": "amministrazione",
+                "url": "https://www.flcgil.it/files/pdf/20260806/ccnl-personale-area-istruzione-e-ricerca-2022-2024-del-6-agosto-2026.pdf",
+                "published_on": "2026-08-06",
+                "sha256": "7b4790e43cd1772761934d088a53a884ebada768cad56ac1d489ec24d8538286"
+              },
+              "page": "9",
+              "section": "Art. 4 cc. 2 and 4 (assenze retribuite)",
+              "quote": "2. Il dirigente ha altresì diritto ad assentarsi per 15 giorni consecutivi in occasione del matrimonio [...] Durante i predetti periodi di assenza al dirigente spetta l'intera retribuzione."
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-24T22:12:09Z",
+              "verification_status": "verified",
+              "effective_from": "2026-08-07",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-24T22:12:09Z",
+              "review_id": "2026-12-24-ai-dirigenza-istruzione-ricerca-aran-marriage-and-medical-hours"
+            },
+            "transformation": "Fifteen consecutive calendar days, so the month stays as it is, with every contribution. The pay for overtime and that tied to the presence are left out by the text; they are of the events of the month. The CCNL of 8 July 2019 had the same clause (art. 15, which this article replaces)."
+          }
+        },
+        {
+          "leave": "medical_permit",
+          "share": "1",
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "l-106-2025-art2",
+                "title": "L. 18 luglio 2025 n. 106, art. 2 (Normattiva)",
+                "kind": "legge",
+                "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:legge:2025-07-18;106~art2!vig=2026-12-23",
+                "sha256": "59c1d8cfa895444c31fd9e4ecfb3c25eeb3894b49f2ff6cb7cd88cb6fad96096"
+              },
+              "page": "art. 2",
+              "section": "Art. 2 cc. 1-2 L. 106/2025",
+              "quote": "Per le ore di permesso aggiuntive di cui al comma 1 si applica la disciplina prevista per i casi di gravi patologie richiedenti terapie salvavita e ai lavoratori compete un'indennità economica determinata nelle misure e secondo le regole previste dalla normativa vigente in materia di malattia."
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-24T22:12:09Z",
+              "verification_status": "verified",
+              "effective_from": "2026-01-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-24T22:12:09Z",
+              "review_id": "2026-12-24-ai-dirigenza-istruzione-ricerca-aran-marriage-and-medical-hours"
+            },
+            "transformation": "Our reading: the hours are paid whole. C. 2 gives them the rules of the life-saving therapies, and art. 13 c. 1 of the CCNL of 7 August 2024 (PDF p. 19: \"all’intero trattamento economico\") pays whole the days of those. INPS circ. 152 of 19 December 2025 (copy https://www.fiscoetasse.com/files/21057/circolare-numero-152-del-19-12-2025.pdf) says that the administration pays the hours (par. 3) and declares them as ordinary service, \"da coprire con contribuzione obbligatoria\" (par. 6). The other reading is the 66.66% that circular sets for the workers INPS pays, from the \"indennità economica\" of the same comma: a third less, 78.39 in place of 117.60 for ten hours of an assistente of the Funzioni Centrali (1,834.56 / 156 = 11.76 an hour). The texts leave the doubt; the reading in favour of the worker holds."
+          }
         }
       ]
     }
@@ -1254,6 +1316,31 @@
         ],
         "findings": [
           "The leaves had the INPS indemnity of the private sector, free of contributions, in place of the pay of the administration; the sickness of a child was deducted."
+        ]
+      },
+      {
+        "id": "2026-12-24-ai-dirigenza-istruzione-ricerca-aran-marriage-and-medical-hours",
+        "date": "2026-12-24",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Marriage leave and the ten hours a year of L. 106/2025 art. 2 the administration pays itself: CCNL Area Istruzione e Ricerca 2022-2024, 6 agosto 2026 (copia di un sindacato), Art. 4 cc. 2 and 4 (assenze retribuite); L. 18 luglio 2025 n. 106, art. 2 (Normattiva), Art. 2 cc. 1-2 L. 106/2025.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.insured_absence"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.flcgil.it/files/pdf/20260806/ccnl-personale-area-istruzione-e-ricerca-2022-2024-del-6-agosto-2026.pdf",
+            "sha256": "7b4790e43cd1772761934d088a53a884ebada768cad56ac1d489ec24d8538286"
+          },
+          {
+            "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:legge:2025-07-18;106~art2!vig=2026-12-23",
+            "sha256": "59c1d8cfa895444c31fd9e4ecfb3c25eeb3894b49f2ff6cb7cd88cb6fad96096"
+          }
+        ],
+        "findings": [
+          "Both had no clause, so a run with one of them was blocked. The marriage leave is paid whole by the text; the ten hours are whole by our reading."
         ]
       }
     ]

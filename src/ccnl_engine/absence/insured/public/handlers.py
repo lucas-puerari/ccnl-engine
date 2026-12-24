@@ -66,6 +66,12 @@ type _PublicHandler = Callable[
 
 _ZERO = Decimal(0)
 _HALF = Decimal("0.5")
+#: The clause that pays each permit.
+_PERMIT_CLAUSE = {
+    InsuredPermitKind.DISABILITY: PublicLeave.DISABILITY_PERMITS,
+    InsuredPermitKind.MEDICAL: PublicLeave.MEDICAL,
+    InsuredPermitKind.MARRIAGE: PublicLeave.MARRIAGE,
+}
 
 
 def by_payer(private: _Handler, public: _PublicHandler) -> _Handler:
@@ -157,13 +163,20 @@ def handle_public_permit(
     """Pay the days and hours of permit in the month.
 
     Returns:
-        The effect of the permits; that of an unread clause for the hours of
-        L. 106/2025 and a marriage leave INPS would pay.
+        The effect of the permits.
+
+    Raises:
+        InvalidInputError: When a marriage leave spans more calendar days than
+            its clause gives.
     """
-    clause = payer.clause(PublicLeave.DISABILITY_PERMITS)
+    clause = payer.clause(_PERMIT_CLAUSE[event.kind])
     span = _span(event, terms, PERMITS)
-    if clause is None or event.kind is not InsuredPermitKind.DISABILITY:
+    if clause is None:
         return clause_unread(PERMITS)
+    if clause.max_days and (event.days[-1] - event.days[0]).days >= clause.max_days:
+        name = "DisabilityPermitEvent.days"
+        msg = f"{name}: a marriage leave is of {clause.max_days} consecutive days"
+        raise InvalidInputError(msg, field=name, feature=PERMITS)
     if terms.pay is None:
         return no_quota(PERMITS)
     days = event.days_within(*span)

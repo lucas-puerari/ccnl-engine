@@ -4,9 +4,6 @@ CCNL 27.10.2025 art. 41 cc. 1 and 3 (PDF pp. 61-62): the days of life-saving
 therapies are out of the comporto with "l'intero trattamento economico".  The
 engine counts them, so past the ninth month it pays the reduced sick pay in
 their place: that run has a blocker of its own and is not payable.
-
-The permits of L. 106/2025 and the marriage leave are no leave of the
-agreement INPS would pay a public employee: those runs have no clause.
 """
 
 from __future__ import annotations
@@ -19,9 +16,6 @@ import pytest
 
 from ccnl_engine.events import (
     AbsenceEvent,
-    DisabilityPermitEvent,
-    InsuredPermitKind,
-    LeaveHours,
     SicknessEpisode,
 )
 from tests.knowledge.ccnl_engine.sanita_cases import run
@@ -78,27 +72,6 @@ def test_a_therapy_paid_short_blocks_the_run(event: WorkEvent) -> None:
     result = run(3, event)
 
     assert _blockers(result) == {"life_saving_therapy_counted"}
-    assert result.assurance.payability.value == "not_payable"
-
-
-@pytest.mark.parametrize(
-    "event",
-    [
-        DisabilityPermitEvent(
-            (),
-            hours=(LeaveHours(_WEEK[0], Decimal(3)),),
-            kind=InsuredPermitKind.MEDICAL,
-        ),
-        DisabilityPermitEvent(_WEEK, kind=InsuredPermitKind.MARRIAGE),
-    ],
-    ids=["medical-permits", "marriage-leave"],
-)
-def test_a_leave_without_a_clause_is_never_an_inps_indemnity(event: WorkEvent) -> None:
-    """Nothing is posted, and the run says the clause is not read."""
-    result, worked = run(3, event), run(3)
-
-    assert [i.amount for i in result.pay_items] == [i.amount for i in worked.pay_items]
-    assert "public_leave_clause_unread" in {i.code for i in result.issues}
     assert result.assurance.payability.value == "not_payable"
 
 
