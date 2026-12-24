@@ -1598,6 +1598,72 @@
       "requirement_ids": [
         "workplace_injury_sales_operator_insurance"
       ]
+    },
+    {
+      "id": "sunday_holiday",
+      "variant": "worked",
+      "clause": "Artt. 138-139",
+      "text": 0,
+      "page": 44,
+      "quote": "le ore di lavoro prestate nei giorni di riposo settimanale dovranno essere retribuite con la sola maggiorazione del 30%",
+      "requirement_ids": [
+        "sunday_holiday_worked"
+      ]
+    },
+    {
+      "id": "polling_duty",
+      "variant": "rest_day",
+      "clause": "Art. 150",
+      "text": 0,
+      "page": 46,
+      "quote": "I giorni di assenza dal lavoro compresi nel periodo di cui al precedente comma sono considerati, a tutti gli effetti, giorni di attività lavorativa",
+      "requirement_ids": [
+        "polling_duty_rest_day"
+      ]
+    },
+    {
+      "id": "military_recall",
+      "variant": "inps",
+      "clause": "Art. 161",
+      "text": 0,
+      "page": 50,
+      "quote": "Durante il periodo di richiamo alle armi il personale avrà diritto al trattamento previsto dalla Legge 10 giugno 1940, n. 653",
+      "requirement_ids": [
+        "military_recall_inps"
+      ]
+    },
+    {
+      "id": "unpaid_leave",
+      "variant": "training_and_other",
+      "clause": "Artt. 155, 158, 175, 177",
+      "text": 0,
+      "page": 48,
+      "quote": "non ha diritto alla retribuzione",
+      "requirement_ids": [
+        "unpaid_leave_training_and_other"
+      ]
+    },
+    {
+      "id": "una_tantum",
+      "variant": "renewal_2024",
+      "clause": "Art. 197",
+      "text": 0,
+      "page": 58,
+      "quote": "Riproporzionati su base mensile in quindici quote frazionali",
+      "requirement_ids": [
+        "una_tantum_renewal_2024"
+      ]
+    },
+    {
+      "id": "unpaid_leave",
+      "variant": "criminal_proceedings",
+      "clause": "Art. 212",
+      "text": 0,
+      "page": 61,
+      "quote": "lo sospenderà dal servizio e dallo stipendio o salario e ogni altro emolumento e compenso",
+      "requirement_ids": [
+        "unpaid_leave_criminal_proceedings"
+      ]
     }
   ],
   "exclusions": [
@@ -1656,14 +1722,6 @@
       "page": 97,
       "quote": "200,00 euro",
       "reason": "January/March 2023 lump sums historic, not owed in 2026-27."
-    },
-    {
-      "institute": "one_off_payment",
-      "clause": "Art. 197",
-      "text": 0,
-      "page": 58,
-      "quote": "luglio 2024, la seconda rata di 175 euro con la retribuzione di luglio 2025.",
-      "reason": "One-off July 2024 and July 2025, no current 2026-27 liability."
     },
     {
       "institute": "recruitment_and_training",
@@ -1728,8 +1786,16 @@
       "page": 84,
       "quote": "Organismi Paritetici",
       "reason": "Safety governance and training procedure, not a payroll calculation."
+    },
+    {
+      "institute": "equalisation_element",
+      "clause": "Allegato 3 Art. 29",
+      "text": 0,
+      "page": 77,
+      "quote": "Elemento Economico di Garanzia Operatori di Vendita",
+      "reason": "The amounts of the operatori di vendita of the element of art. 13, paid with November 2019 alone and tied to that agreement; the note of 28 November 2025 says it does not apply in 2024-2027."
     }
   ],
   "perimeter_verified": true,
-  "perimeter_reason": "All 105 physical pages were read; every logged economic pair is mapped to a requirement or a documented exclusion in report.md."
+  "perimeter_reason": "All the 99 pages of the PDF were read; every economic clause is mapped to a requirement or to an exclusion with its reason."
 }
