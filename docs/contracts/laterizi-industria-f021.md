@@ -78,6 +78,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-12-19 | claude-opus-5-5 (ai) | Art. 68 of the CCNL of 12 February 2020 (PDF p. 71), the 5% of the discontinuous workers tied to the production cycle. | corrected | The bundle paid the discontinuous long week without the 5% of minimo and contingenza on the hours from 41 to 50 that art. 68 adds for the 'mansioni collegate col ciclo produttivo': now an allowance to the role ciclo_produttivo. |
 | 2026-12-22 | claude-opus-5-6 (ai) | Arco enrolment fee: the fund's scheda 'I costi' in force from 2 November 2026 (p. 1) and its manual for the employers 02/2026 (pp. 4, 11, 21), against art. 55 of the CCNL (pp. 66-67). | corrected | The enrolment fee of Arco, 10.33 EUR withheld from the worker who pays the ordinary contribution, was not modelled; the employer owes no share. |
 | 2026-12-22 | claude-opus-5-6 (ai) | Arts. 83 and 96 of the CCNL of 12 February 2020 (PDF pp. 76, 81-82) with arts. 6, 7, 9 and 54 (pp. 16-17, 25, 64-65); art. 83 as printed again by the renewal of 31 May 2022 (PDF p. 11, page image); the renewal of 2025, which does not touch either article. | corrected | The bundle levels B, C, D and E hold impiegati (first declaratoria) and operai (second): the bands of those levels name the category.<br>The renewal of 2022 strikes out the halving of the resignation notice of the operai; the text of 2020 alone would give 3, 4 and 5 days. |
+| 2026-12-23 | claude-opus-5-6 (ai) | Arts. 5 (PDF p. 16), 7 (p. 17) and 9 (pp. 24-25) of the CCNL of 12 February 2020, read on the images of the pages. | corrected | The apprentice for quadro counted ASQ as a level above AS: the second period paid the whole minimum of the destination. |
 | 2026-12-23 | claude-opus-5-6 (ai) | How long the maternity top-up lasts: Art. 35 ter - Maternità Obbligatoria, PDF p. 10 (page image). | corrected | The file counted 150 days of leave, which the clause does not say: The clause sets no length: its title, "Maternità Obbligatoria", is the only words that say which leave it is for, and the part above the sentence is an "Omissis". The whole compulsory leave is our reading. The text of 12 February 2020 (PDF pp. 54-55) has no top-up.<br>The compulsory leave is longer than 150 days: the last days, and those of a late birth, had the indemnity of the INPS alone. |
 | 2026-12-23 | claude-opus-5-6 (ai) | Signing date and first tranche of the renewal that set the minimo tabellare in force, read in the agreement. | corrected | The renewal is inside the signing window of L. 199/2025 art. 1 c. 7: the increment of the minimo is measured, and the 5% substitute tax applies to an eligible worker.<br>The table of February 2025 precedes this agreement and is part of the minimo before the renewal. |
 
@@ -116,8 +117,11 @@ Latest effective values per level (monthly gross, EUR).
 
 ## Apprenticeship
 
+**professionalizzante_36_quadri** (type: `under_classification`)  
+Destination levels: `ASQ`
+
 **professionalizzante_36** (type: `under_classification`)  
-Destination levels: `ASQ`, `AS`, `A`, `B`
+Destination levels: `AS`, `A`, `B`
 
 **professionalizzante_30** (type: `under_classification`)  
 Destination levels: `CS`, `C`
@@ -310,7 +314,7 @@ Each simplification below is a model limitation of the registry. An open limitat
     
     HOURLY DIVISOR: 174. Source: thaler.it parametri contrattuali ('Divisori Giornaliero: 174'). Consistent with 40h/week standard (40 x 52 / 12 = 173.33 rounded to 174) and confirmed by filleacgil.it lapidei CCNL text referencing the same divisor.
     
-    APPRENTICESHIP: under_classification, Art. 9 Apprendistato professionalizzante from 12/02/2020 CCNL organic text (lawinsider.com/it/contracts/euRWxUzbye9). Checked 2022 renewal (modified articles: 13, 14, 21, 31, 33, 35bis, 35ter, 52 — Art. 9 absent) and 2025 renewal (modified articles: 3, 4, 9bis, 13, 21, 32, 33, 35bis, 35ter, 53, 55, 66 — Art. 9 absent). Art. 9 unchanged in both renewals; 2020 text governs.
+    APPRENTICESHIP: under_classification, Art. 9 Apprendistato professionalizzante from 12/02/2020 CCNL organic text (lawinsider.com/it/contracts/euRWxUzbye9). Checked 2022 renewal (modified articles: 13, 14, 21, 31, 33, 35bis, 35ter, 52 — Art. 9 absent) and 2025 renewal (modified articles: 3, 4, 9bis, 13, 21, 32, 33, 35bis, 35ter, 53, 55, 66 — Art. 9 absent). Art. 9 unchanged in both renewals; 2020 text governs. The levels below are counted on the 8 levels of art. 5 (PDF p. 16): CS is one of them, ASQ is AS with the allowance of the quadri and is not.
     
     ASQ SENIORITY: the art. 22 table (CCNL 12/02/2020, PDF pp. 38-39, https://www.filleacgil.net/images/MORELLO/CCNL12.2.2020laterizi-manufatti-industria.pdf, sha256 d26fb2b0ebd79c0562f7e786d77cc25d97b894369b0a34841163a46acd6e1e0b) lists AS, A, B, CS, C, D, E, F and no quadro row; art. 7 (PDF p. 17) gives the quadro 'le caratteristiche della declaratoria di cui alla categoria AS' and 'Salvo quanto di seguito specificatamente previsto, ai quadri si applicano le norme contrattuali e di leggi relative agli impiegati con funzioni direttive': the ASQ takes the AS scatto, 14.72 EUR a biennio, up to five. Read on 2026-11-29.
     
