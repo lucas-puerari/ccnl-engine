@@ -97,6 +97,14 @@ an element or a group:
 | the fund is named | employer share to `bilateral_fund_employer`, INPS solidarity on it (10% for a health fund) to `employer_contributions`, worker share withheld to `bilateral_fund_employee` and, for a health fund, taken out of the IRPEF base (TUIR art. 51 c. 2 lett. a); on the extra months only when the CCNL says so |
 | the fund is not named | the elemento distinto as an earning in the INPS and IRPEF bases (and the TFR base when the CCNL says so), on the extra months when it is due "per 14 mensilità" |
 
+A CCNL may owe a contribution and leave its measure to agreements it does not
+print (Commercio art. 259, the contributo di assistenza contrattuale,
+`ascom_covelco`). The employer that pays it names the fund and states the
+rate: `EmployerProfile.fund_rates={"ascom_covelco": FundRate(employer, worker,
+FundRateBase.MINIMUM)}`, `MONTHLY_PAY` for a share of the gross pay. Named
+without a rate, nothing is posted, with the non-blocking notice
+`contractual_fund_rate_unknown`; not named, nothing is posted.
+
 The shares are per capita: a fixed share is due in full whatever the part
 time, a share in percent follows the minimo of the run. A health fund is
 owed for every month of the employment, the months of a vertical part time
@@ -120,7 +128,7 @@ in one. The kind of leave decides, not the pay:
 | a parental leave, with the INPS indemnity or without | suspended (circular 2/2010, FAQ "maternità facoltativa") |
 | a sickness past the comporto | suspended (circular 2/2010, "aspettativa non retribuita per malattia"); that the days past the comporto are such a leave is our reading |
 | a sickness within the comporto, paid or not | due |
-| a disciplinary suspension or a strike | due: neither is a leave; our reading |
+| a disciplinary suspension, an unjustified absence or a strike | due: none is a leave; our reading |
 | a maternity leave, compulsory or anticipated | due (FAQ) |
 | another leave INPS or INAIL indemnifies | due: the fund does not list it; our reading |
 

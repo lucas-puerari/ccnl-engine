@@ -237,7 +237,7 @@
       },
       {
         "kind": "source",
-        "text": "NOT CONFIRMED BY A PRIMARY SOURCE: the rates of the contributo di assistenza contrattuale (art. 259), the worker's 0.10% (Covelco) first of all, which only documents of the associations of Milano, Lazio and Bolzano print; it is withheld only when the employer names the fund."
+        "text": "CONTRIBUTO DI ASSISTENZA CONTRATTUALE (art. 259, PDF p. 250): the CCNL leaves the measure to 'appositi accordi e regolamenti', which were not found signed. The employer that pays it names the fund ascom_covelco in EmployerProfile.contractual_funds and states its rate, of the employer and of the worker, and the base in EmployerProfile.fund_rates; named without a rate it is not posted, with a notice."
       },
       {
         "kind": "source",
@@ -252,6 +252,21 @@
         "kind": "info",
         "capability": "base_salary",
         "text": "BETTING AGENCIES, TWO AMOUNTS THE CALLER MUST STATE (protocol 2): (1) nota a verbale of art. 7 (PDF p. 515): the 'responsabile di agenzia' of level II hired before 1 January 2000 is owed an 'ad personam' superminimo of EUR 41.32, part of the retribuzione di fatto and not absorbable; (2) art. 4 (PDF p. 513): the assegno ad personam for the former 120 hours of permits, for the workers hired before the same day. The engine has no input for the job of responsabile di agenzia, so it cannot tell when they are due and gives no notice: state each one as an IndividualElement. Left out, the first is 41.32 a month too little, for 14 months."
+      },
+      {
+        "kind": "info",
+        "capability": "termination_notice",
+        "text": "CONVENTIONAL SENIORITY (Allegato 6, art. 108 of the CCNL of 1994, PDF pp. 294-295): 'agli effetti del preavviso o della relativa indennità sostitutiva', one year for the war disabled, six months for each decoration or wound of war, six months for each year of campaign (three for a part of more than six months), together up to thirty-six months. The caller states the sum as NoticeIndemnityEvent.conventional_seniority_months: the titles, their proof within six months and their use once in a career are facts of the worker. They lengthen the notice the employer owes; whether they also lengthen the notice of a resignation is not said, and the reading more favourable to the worker leaves it as it is (general criterion)."
+      },
+      {
+        "kind": "info",
+        "capability": "termination_tfr",
+        "text": "TFR PAID LATE (art. 255, PDF pp. 247-248): past 45 days from the end of the employment a run that pays the TFR has a notice that does not block, tfr_late_interest_rate_unstated, and posts the interest when the caller states TerminationTFREvent.official_rate; the caller leaves it out for a delay of the worker. The points the text leaves open: the rate that stands for the tasso ufficiale di sconto today, the year of the count (365 days are taken) and the tax of the interest, taken at the rate of the TFR (art. 6 c. 2 and art. 19 c. 2 TUIR). The interest on the return of an advance of the TFR (Allegato 5, point 8) is not modelled."
+      },
+      {
+        "kind": "info",
+        "capability": "leave",
+        "text": "PERMITS OF THE FLEXIBILITY (arts. 140-142, PDF pp. 174-176): the caller states each week of the programme (FlexibilityWeekEvent) with the hours and the weeks a year of the programme. The arts. 141 and 142 need an agreement of the second level. The permits left at the end of the year are carried to 30 June, also for an employer who pays those of art. 161 in December (EmployerProfile.permit_carryover); the amount is the same quota on the pay of the later month. The normal week is read as 40 hours: a fuel station on the motorway (45 hours) or a firm with an average week of its own (art. 137) is not told apart."
       }
     ]
   },
@@ -1119,156 +1134,29 @@
       },
       {
         "code": "ascom_covelco",
-        "description": "Contributo di assistenza contrattuale (Ascom W020, Covelco W030), Art. 259, outside Lazio and Bolzano",
-        "rate_base": "monthly_pay",
-        "employer": {
-          "rate": {
-            "periods": [
-              {
-                "valid_from": "2012-01-01",
-                "valid_until": null,
-                "value": "0.012"
-              }
-            ]
-          }
-        },
-        "employee": {
-          "rate": {
-            "periods": [
-              {
-                "valid_from": "2012-01-01",
-                "valid_until": null,
-                "value": "0.001"
-              }
-            ]
-          }
-        },
-        "extra_months": true,
-        "on_statement": true,
-        "provenance": {
-          "status": "derived",
-          "location": {
-            "source_document": {
-              "document_id": "federlingue-quote-2026",
-              "title": "Federlingue (Confcommercio Milano), quote e contributo di adesione contrattuale, giugno 2026",
-              "kind": "associazione",
-              "url": "https://www.federlingue.it/export/sites/unione/federlingue/chi_siamo/come-associarsi/quote.pdf",
-              "published_on": "2026-06-18",
-              "sha256": "8139266a925d1260ef5ab4a3d96f2b45bad24c27252f560e52b85ce8ccbcffab"
-            },
-            "page": "1",
-            "section": "Contributo di adesione contrattuale (ASCOM 1,20)",
-            "quote": "La misura del Contributo di adesione contrattuale è pari all’1,20% della retribuzione lorda mensile dei lavoratori. Il versamento avviene tramite INPS (UNIEMENS) con codice di versamento: W020."
-          },
-          "transformation": "Art. 259 of the 2026 text (PDF p. 250) binds every employer applying the CCNL and its workers and leaves the measure to 'appositi accordi e regolamenti' with the institute that collects it: the rates differ by province, so the fund is posted only when the employer names it. Employer 1.20% of the gross monthly pay. Worker 0.10%, the Covelco: the contribution tables of Confcommercio Milano (Informatore, January 2012, pp. 28-33) list 'Contributo ASCOM 1,20' and 'Contributo COVELCO 0,10' for apprentices, operai, impiegati and quadri; Lazio has its own base (ascom_covelco_lazio). Charged on the extra months too, which are pay of the worker.",
-          "note": "NOT CONFIRMED BY A PRIMARY SOURCE: no national agreement prints the worker's 0.10%, which rests on documents of the associations of Milano and Lazio. The worker's share rests on older and local documents, and one of them (Ires Veneto 2002-2004) splits a Covelco of 0.20% in halves between employer and worker. INPS lists W020 'ASCOM-capoluoghi provinciali' and W030 'COVELCO-capoluoghi prov.ali' (UniEmens technical annex, 29 June 2023) without rates. The worker's share is not left out of the IRPEF base: no rule of art. 51 TUIR was found for it."
-        }
-      },
-      {
-        "code": "ascom_covelco_lazio",
-        "description": "Contributo di assistenza contrattuale (Ascom W020, Covelco W030), Art. 259, Lazio",
-        "provinces": [
-          "IT-FR",
-          "IT-LT",
-          "IT-RI",
-          "IT-RM",
-          "IT-VT"
-        ],
+        "description": "Contributo di assistenza contrattuale (Ascom W020, Covelco W030), Art. 259",
         "rate_allowances": [
           "CONTINGENZA_EDR",
           "TERZO_ELEMENTO_NAZIONALE"
         ],
-        "employer": {
-          "rate": {
-            "periods": [
-              {
-                "valid_from": "2020-09-01",
-                "valid_until": null,
-                "value": "0.012"
-              }
-            ]
-          }
-        },
-        "employee": {
-          "rate": {
-            "periods": [
-              {
-                "valid_from": "2020-09-01",
-                "valid_until": null,
-                "value": "0.001"
-              }
-            ]
-          }
-        },
         "extra_months": true,
         "on_statement": true,
         "provenance": {
           "status": "derived",
           "location": {
             "source_document": {
-              "document_id": "ebit-lazio-come-aderire",
-              "title": "EBiT Lazio, Ente Bilaterale del Terziario del Lazio, Come aderire",
+              "document_id": "confcommercio-tds-2026",
+              "title": "CCNL Terziario Distribuzione e Servizi, testo 2026 (Confcommercio)",
               "kind": "associazione",
-              "url": "https://ebitlazio.it/come-aderire.html",
-              "sha256": "e7ab10066d324aeabe5ef4e6c166c2b3098d85891ecbbe3f0db6689b15255398"
+              "url": "https://www.confcommercio.it/documents/20126/64376/CCNL_dipendenti-terziario-distribuzione-servizi_2026.pdf/f0e7f8ce-b355-e3bf-fe51-6200636391a8?version=1.0&t=1",
+              "sha256": "5701a97dd70639aa718f949c7899aff33d313cb04e18b073649399a46dc6eb51"
             },
-            "page": "1",
-            "section": "Assistenza Contrattuale",
-            "quote": "composta di due aliquote, da calcolare su paga base, indennità di contingenza e terzo elemento della retribuzione di ogni dipendente, per 14 mensilità: Aliquota Azienda 1,20%; Aliquota Dipendente 0,10%."
+            "page": "250",
+            "section": "Art. 259 - Contributi di assistenza contrattuale (adesione contrattuale)",
+            "quote": "sono tenuti alla corresponsione dei contributi di cui al precedente capoverso tutti i datori di lavoro, che applicano ai sensi del primo comma del presente articolo il presente CCNL, i rispettivi dipendenti. Le misure contributive annuali e le relative norme di esazione formeranno oggetto di appositi accordi e regolamenti"
           },
-          "transformation": "Art. 259 of the 2026 text (PDF p. 250) leaves the measure to 'appositi accordi e regolamenti': the fund is posted only when the employer names it. Lazio: 1.20% and 0.10% of paga base, contingenza and terzo elemento for 14 months, not of the gross pay as in Milano; the presentation of EBiT Lazio of September 2020 (p. 4) prints the same base and 'Covelco (0,10%)', whence valid_from.",
-          "note": "Web page without a date, read on 22 December 2026: a secondary document, no agreement of the parties prints the rates. A provincial third element, paid as an individual element, is not in the base."
-        }
-      },
-      {
-        "code": "ascom_covelco_bolzano",
-        "description": "Contributo di assistenza contrattuale (Ascom W020, Covelco W030), Art. 259, provincia di Bolzano",
-        "provinces": [
-          "IT-BZ"
-        ],
-        "rate_allowances": [
-          "CONTINGENZA_EDR"
-        ],
-        "employer": {
-          "rate": {
-            "periods": [
-              {
-                "valid_from": "2008-07-18",
-                "valid_until": null,
-                "value": "0.004"
-              }
-            ]
-          }
-        },
-        "employee": {
-          "rate": {
-            "periods": [
-              {
-                "valid_from": "2008-07-18",
-                "valid_until": null,
-                "value": "0.004"
-              }
-            ]
-          }
-        },
-        "extra_months": true,
-        "on_statement": true,
-        "provenance": {
-          "status": "derived",
-          "location": {
-            "source_document": {
-              "document_id": "ebk-bolzano-come-aderire",
-              "title": "EBK, Ente Bilaterale del Terziario di Bolzano, Come aderire",
-              "kind": "associazione",
-              "url": "https://ebk.bz.it/it/come-aderire",
-              "sha256": "5fe557fcc3e39613d034ddf6e6b559a323ab8e6a95ebe8e38b8c1d02f525cce5"
-            },
-            "page": "1",
-            "section": "Il contributo Ascom/Co.ve.l.co.",
-            "quote": "Il contributo mensile Ascom/Co.ve.l.co. è pari allo 0,80 percento paga base e contingenza, di cui 0,40 percento è a carico dell'azienda, e l'altro 0,40 percento è a carico del dipendente."
-          },
-          "transformation": "Art. 259 of the 2026 text (PDF p. 250) binds every employer applying the CCNL and its workers and leaves the measure to 'appositi accordi e regolamenti' with the institute that collects it: the rates differ by province, so the fund is posted only when the employer names it. Bolzano: 0.40% each of paga base and contingenza, 'Deve essere versato per 14 mensilità'. From the CCNL of 18 July 2008 the page names.",
-          "note": "Web page without a date, read on 22 December 2026."
+          "transformation": "The CCNL binds the employers and the workers and prints no measure: the fund has no amount here, is posted only when the employer names it, and at the rate and on the base the employer states (EmployerProfile.fund_rates). The base 'minimum' is paga base, contingenza and EDR and terzo elemento nazionale, 'monthly_pay' the gross pay of the run. Charged on the extra months too, as the pages of the associations that name the number of payments say 14.",
+          "note": "No signed agreement or INPS document with the rate was found (searched on 22, 23 and 24 December 2026). Pages of the associations print 1.20% and 0.10% of the gross pay (Milano), the same rates of paga base, contingenza and terzo elemento (Lazio) and 0.40% each of paga base and contingenza (Bolzano); they are secondary and are not encoded. The worker's share is not left out of the IRPEF base: no rule of art. 51 TUIR was found for it."
         }
       }
     ],
@@ -5204,7 +5092,7 @@
     "effective_until": null,
     "source": "https://uiltucs.it/wp-content/uploads/2022/02/testo-unico-CCNL-TDS-Confcommercio-2019.pdf",
     "verification_status": "unverified",
-    "source_hash": "a5ec8d19c58aa011435fc1b5680e4e27ebd2f350d72e32e32aa5734da8e804a6",
+    "source_hash": "c959e539332a9c63fdf7f20de964afae8635e5ba65e9dfea7db18b27e7b83bdd",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -6939,6 +6827,60 @@
             "effective_from": "2019-01-01"
           }
         }
+      },
+      "flexibility": {
+        "normal_weekly_hours": "40",
+        "bands": [
+          {
+            "up_to_hours": "44",
+            "minutes": "0",
+            "programme_weeks": 16
+          },
+          {
+            "up_to_hours": "44",
+            "minutes": "45",
+            "programme_weeks": 24
+          },
+          {
+            "up_to_hours": "48",
+            "minutes": "45",
+            "programme_weeks": 16
+          },
+          {
+            "up_to_hours": "48",
+            "minutes": "70",
+            "programme_weeks": 24
+          }
+        ],
+        "by_programme": true,
+        "calendar_year": true,
+        "payout_months_after": 6,
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "confcommercio-tds-2026",
+              "title": "CCNL Terziario Distribuzione e Servizi, testo 2026 (Confcommercio)",
+              "kind": "associazione",
+              "url": "https://www.confcommercio.it/documents/20126/64376/CCNL_dipendenti-terziario-distribuzione-servizi_2026.pdf/f0e7f8ce-b355-e3bf-fe51-6200636391a8?version=1.0&t=1",
+              "sha256": "5701a97dd70639aa718f949c7899aff33d313cb04e18b073649399a46dc6eb51"
+            },
+            "page": "174-176",
+            "section": "Artt. 140, 141 e 142 - Flessibilità dell’orario",
+            "quote": "Ai lavoratori a cui si applica il precedente criterio di flessibilità sub 2. verrà riconosciuto un incremento del monte ore annuo dei permessi retribuiti di cui all’art. 161, pari a 70 minuti per ciascuna settimana di superamento dell’orario normale settimanale."
+          },
+          "transformation": "The hours and the weeks a year of the programme tell which clause it is of: up to 44 hours for 16 weeks (art. 140), no permit; up to 48 hours for 16 weeks (art. 141) and up to 44 for 24 (art. 142 point 1), 45 minutes for each week over the normal hours; up to 48 for 24 (art. 142 point 2), 70 minutes. A week whose programme is not stated earns the least of those it can be of, with a notice. The permits add to those of art. 161 and follow its year and its term: what is left is paid with the pay of June of the next year, without a premium, at the quota of the leave. The normal hours are the 40 of art. 133. The hours over the normal ones are given back as rest and are not an amount of the month (arts. 140 and 143); those not given back are paid as overtime when the caller states them.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-23T11:39:00Z",
+            "effective_from": "2024-04-01",
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-23T11:39:00Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-23-ai-commercio-flexibility"
+          }
+        }
       }
     },
     "leave_rules_by_level": {
@@ -7812,7 +7754,8 @@
           "review_id": "2026-10-31-ai"
         }
       },
-      "early_end_indemnity": true
+      "early_end_indemnity": true,
+      "conventional_seniority_max_months": 36
     },
     "sunday_holidays": {
       "holidays": [
@@ -7848,6 +7791,11 @@
         "10-04",
         "patron"
       ],
+      "unpaid_reasons": [
+        "disciplinary_suspension",
+        "unjustified_absence",
+        "imputable_to_worker"
+      ],
       "provenance": {
         "status": "derived",
         "location": {
@@ -7862,7 +7810,7 @@
           "section": "Art. 157 - Festività; art. 214 - Quota giornaliera",
           "quote": "4) 4 ottobre - Festa di San Francesco d’Assisi, patrono d’Italia [...] 9) la solennità del Patrono del luogo ove si svolge il lavoro. [...] In caso di coincidenza di una delle festività sopra elencate con una domenica, in aggiunta alla retribuzione mensile sarà corrisposto ai lavoratori un ulteriore importo pari alla quota giornaliera della retribuzione di fatto di cui all’art. 212."
         },
-        "transformation": "Every holiday of the art. 157 list on a Sunday, and 4 November on the first Sunday of November ('il lavoratore beneficerà del trattamento previsto per le festività che coincidono con la domenica'): the retribuzione di fatto of art. 212 (every continuing element of the chain) over 26. 4 October is a national holiday from 2026 (L. 151/2025). The patron saint day is the one the employer states (EmployerProfile.patron_saint_day). The clause pays the quota for each listed holiday, so a patron on 4 October (Bologna) that is a Sunday is two holidays of the list and two quotas; one quota for the one day is the other reading (general criterion of 2026-12-06). unpaid_in_suspension, the same article (PDF p. 185): 'Nulla è dovuto ad alcun titolo al prestatore d'opera [...] nel caso che la festività ricorra in un periodo di sospensione dalla retribuzione e dal servizio in conseguenza di provvedimenti disciplinari'. The comma is of the whole article, which holds the 4 November too. The same comma names the unjustified absence and any other cause imputable to the worker: AbsenceEvent.reason has a value for the disciplinary suspension only, and the holiday of the other absences is paid.",
+        "transformation": "Every holiday of the art. 157 list on a Sunday, and 4 November on the first Sunday of November ('il lavoratore beneficerà del trattamento previsto per le festività che coincidono con la domenica'): the retribuzione di fatto of art. 212 (every continuing element of the chain) over 26. 4 October is a national holiday from 2026 (L. 151/2025). The patron saint day is the one the employer states (EmployerProfile.patron_saint_day). The clause pays the quota for each listed holiday, so a patron on 4 October (Bologna) that is a Sunday is two holidays of the list and two quotas; one quota for the one day is the other reading (general criterion of 2026-12-06). unpaid_in_suspension, the same article (PDF p. 185): 'Nulla è dovuto ad alcun titolo al prestatore d'opera [...] nel caso che la festività ricorra in un periodo di sospensione dalla retribuzione e dal servizio in conseguenza di provvedimenti disciplinari'. The comma is of the whole article, which holds the 4 November too. The same comma goes on: 'o di assenza ingiustificata e comunque derivante da ogni altra causa imputabile al lavoratore stesso' (unpaid_reasons: AbsenceEvent.reason disciplinary_suspension, unjustified_absence, imputable_to_worker). An absence with another reason, or with none stated, keeps its holiday, and the run says so in a notice.",
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-6",
@@ -7870,9 +7818,10 @@
           "effective_from": "2019-07-30",
           "verification_status": "verified",
           "verified_by": "claude-opus-5-6",
-          "verified_at": "2026-12-24T09:00:00Z",
-          "review_id": "2026-12-24-ai-commercio-denied-sickness-suspension"
-        }
+          "verified_at": "2026-12-24T10:00:00Z",
+          "review_id": "2026-12-24-ai-commercio-unjustified-absence"
+        },
+        "note": "DECLARED READING. The comma speaks of 'la festività' and stands before the sentences on the holiday that falls on a Sunday and on the 4 November: taken, it reaches both, because it denies any title ('ad alcun titolo') and the 4 November has 'il trattamento previsto per le festività'. The other reading, which a separate model found better supported by the place of the comma, keeps the quota of the 4 November, 71.46 at level 4 in November 2026."
       }
     },
     "insured_absence": {
@@ -8432,7 +8381,8 @@
               "full_pay_months": 8,
               "comporto_months": 12
             }
-          ]
+          ],
+          "extra_months_within_comporto": true
         },
         "holiday": {
           "rate": "1",
@@ -8528,7 +8478,8 @@
               "full_pay_months": 8,
               "comporto_months": 12
             }
-          ]
+          ],
+          "extra_months_within_comporto": true
         },
         "holiday": {
           "rate": "1",
@@ -9732,11 +9683,41 @@
           "review_id": "2026-12-23-ai-commercio-commission-averages"
         }
       }
+    },
+    "late_tfr_interest": {
+      "within_days": 45,
+      "points": "0.02",
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "confcommercio-tds-2026",
+            "title": "CCNL Terziario Distribuzione e Servizi, testo 2026 (Confcommercio)",
+            "kind": "associazione",
+            "url": "https://www.confcommercio.it/documents/20126/64376/CCNL_dipendenti-terziario-distribuzione-servizi_2026.pdf/f0e7f8ce-b355-e3bf-fe51-6200636391a8?version=1.0&t=1",
+            "sha256": "5701a97dd70639aa718f949c7899aff33d313cb04e18b073649399a46dc6eb51"
+          },
+          "page": "247-248",
+          "section": "Art. 255",
+          "quote": "In caso di ritardo dovuto a cause non imputabili al lavoratore, sarà corrisposto dalla scadenza di cui al precedente comma un interesse del 2% superiore al tasso ufficiale di sconto."
+        },
+        "transformation": "The TFR is due 'non oltre 45 giorni dalla data di cessazione del rapporto di lavoro'. The interest runs on the TFR paid from the day after the 45th to the payment, on a year of 365 days, at the official rate the caller states plus two points. D.Lgs. 213/1998 art. 2 c. 1 replaced the 'tasso ufficiale di sconto' from 1 January 1999, 'per un periodo massimo di cinque anni', with a rate of the Banca d'Italia; the act that names the rate after 2003 was not read, so no rate is stored. The clause has the interest include the monetary revaluation. The interest is income of the category of the TFR (art. 6 c. 2 TUIR, in force to 31 December 2026).",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-23T11:38:00Z",
+          "effective_from": "2024-04-01",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-23T11:38:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-23-ai-commercio-end-of-employment"
+        }
+      }
     }
   },
   "verification": {
     "confidence": "verified",
-    "readiness": "reviewed",
+    "readiness": "production",
     "verified_cases": 1,
     "reviews": [
       {
@@ -11919,6 +11900,55 @@
         ]
       },
       {
+        "id": "2026-12-23-ai-commercio-end-of-employment",
+        "date": "2026-12-23",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "The extra months of the operatori di vendita past the comporto, the conventional seniority of the notice and the interest of a TFR paid late.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.sickness_rules_by_level",
+          "work_rules.notice",
+          "work_rules.late_tfr_interest"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.confcommercio.it/documents/20126/64376/CCNL_dipendenti-terziario-distribuzione-servizi_2026.pdf/f0e7f8ce-b355-e3bf-fe51-6200636391a8?version=1.0&t=1",
+            "sha256": "5701a97dd70639aa718f949c7899aff33d313cb04e18b073649399a46dc6eb51"
+          }
+        ],
+        "findings": [
+          "Corrected: the 13th and the 14th of an operatore di vendita went on past the 8 or 12 months the post is kept for; protocol art. 17 (PDF p. 504) stops them there. Work injuries are left as they were: art. 12 (p. 499) keeps the post until the INAIL indemnity ends.",
+          "Added: the conventional seniority of Allegato 6 (PDF p. 294), at most 36 months, in the notice of a dismissal.",
+          "Added: the interest of art. 255 on a TFR paid after 45 days, at the official rate the caller states plus two points.",
+          "OPEN: the text names the 'tasso ufficiale di sconto', abolished; D.Lgs. 213/1998 art. 2 covers five years from 1999 and the act after it was not read."
+        ]
+      },
+      {
+        "id": "2026-12-23-ai-commercio-flexibility",
+        "date": "2026-12-23",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "The paid permits of a week over the normal hours in a programme of flexibility.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.leave_rules.flexibility"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.confcommercio.it/documents/20126/64376/CCNL_dipendenti-terziario-distribuzione-servizi_2026.pdf/f0e7f8ce-b355-e3bf-fe51-6200636391a8?version=1.0&t=1",
+            "sha256": "5701a97dd70639aa718f949c7899aff33d313cb04e18b073649399a46dc6eb51"
+          }
+        ],
+        "findings": [
+          "Added: the permits of arts. 141 and 142 (45 or 70 minutes a week); before, a week of flexibility was incomplete for every employer but the FIMAA agencies.",
+          "Art. 145 keeps these permits from being absorbed by other treatments of the firm; nothing is absorbed.",
+          "OPEN: the hours of rest in the banca delle ore (half of those to give back) are not tracked; those not taken by 31 December of the next year are overtime the caller states."
+        ]
+      },
+      {
         "id": "2026-12-24-ai-commercio-denied-sickness-suspension",
         "date": "2026-12-24",
         "reviewer": "claude-opus-5-6",
@@ -11946,7 +11976,7 @@
           "Wrong: an illness INPS denies kept the top-up from the fourth day, 140.23 at level 4 from 2 to 13 March 2026, and in a hospital stay without dependants the employer made up the part INPS does not pay, 567.15 from 2 to 31 March 2026. Art. 191 owes neither.",
           "Wrong: a holiday on a Sunday in a disciplinary suspension was paid, 142.92 at level 4 for the two of 1 November 2026.",
           "Declared with amounts: the first three days and the holiday of an illness INPS denies, the 'anno solare' of the comporto, the vertical part time, the sickness and the injury of the operatori di vendita.",
-          "OPEN: the holiday in an unjustified absence, or in another absence imputable to the worker, is paid; AbsenceEvent.reason has no value for them.",
+          "Closed by the entry on the unjustified absence of the same date: the holiday in it was paid.",
           "Art. 193, last comma: an injury INAIL denies is stated as an illness or as an unpaid absence; tested, no value changes.",
           "Closed by the entry on the 365 days of the same date: Cass. 5288/2023, point 29, does not begin the 'anno solare' of the same words on 1 January."
         ]
@@ -11979,6 +12009,72 @@
         ]
       },
       {
+        "id": "2026-12-24-ai-commercio-assistance-contribution-rate",
+        "date": "2026-12-24",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Art. 259 (PDF p. 250), the measure of the contributo di assistenza contrattuale.",
+        "independence": "same_process",
+        "checked": [
+          "parameters.health_funds"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.confcommercio.it/documents/20126/64376/CCNL_dipendenti-terziario-distribuzione-servizi_2026.pdf/f0e7f8ce-b355-e3bf-fe51-6200636391a8?version=1.0&t=1",
+            "sha256": "5701a97dd70639aa718f949c7899aff33d313cb04e18b073649399a46dc6eb51"
+          }
+        ],
+        "findings": [
+          "The rates of 22 December 2026 (1.20% and 0.10%, Bolzano 0.40% each) rested on pages of the associations alone: no signed agreement or INPS document prints them. They are taken out with the funds of Lazio and Bolzano; the employer states the rate of the agreement it applies.",
+          "At level 4, 1,781.68 a month, a run that named the fund posted 21.38 of the employer and 1.78 of the worker (7.13 each in Bolzano): it posts them now only with the rate stated, and gives a notice without it."
+        ]
+      },
+      {
+        "id": "2026-12-24-ai-commercio-live-in-board-notice",
+        "date": "2026-12-24",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Art. 252 (PDF p. 246) and art. 2121 c. 3 c.c. (Normattiva), the free board and lodging of art. 233 (PDF p. 237) in the notice indemnity.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.live_in_board"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.confcommercio.it/documents/20126/64376/CCNL_dipendenti-terziario-distribuzione-servizi_2026.pdf/f0e7f8ce-b355-e3bf-fe51-6200636391a8?version=1.0&t=1",
+            "sha256": "5701a97dd70639aa718f949c7899aff33d313cb04e18b073649399a46dc6eb51"
+          }
+        ],
+        "findings": [
+          "Wrong: the notice indemnity left out the free board and lodging. Art. 2121 c. 3 c.c.: 'Fa parte della retribuzione anche l'equivalente del vitto e dell'alloggio dovuto al prestatore di lavoro'. At level 4, 1,823.00 a month, a month of notice with free board and lodging is 3,038.33 and not 2,126.83.",
+          "The value enters by the month: the 13th and the 14th are pay of art. 212, which the board is not part of. A board the worker pays stays out."
+        ]
+      },
+      {
+        "id": "2026-12-24-ai-commercio-unjustified-absence",
+        "date": "2026-12-24",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Art. 157 of the 2026 text (PDF p. 185), the comma on the holiday nothing is owed for.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.sunday_holidays"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.confcommercio.it/documents/20126/64376/CCNL_dipendenti-terziario-distribuzione-servizi_2026.pdf/f0e7f8ce-b355-e3bf-fe51-6200636391a8?version=1.0&t=1",
+            "sha256": "5701a97dd70639aa718f949c7899aff33d313cb04e18b073649399a46dc6eb51"
+          }
+        ],
+        "findings": [
+          "Wrong: a holiday on a Sunday was paid in an unjustified absence, or in another absence imputable to the worker: 142.92 at level 4 from 1 to 3 November 2026. Two reasons of the absence state it; an absence stated as before does not change.",
+          "Declared: whether the comma reaches the 4 November, 71.46."
+        ]
+      },
+      {
         "id": "2026-12-24-ai-commercio-rolling-year",
         "date": "2026-12-24",
         "reviewer": "claude-opus-5-6",
@@ -12007,6 +12103,106 @@
           "Applied to the qualified, the apprentices, Trieste and Gorizia, and to the vertical part time of art. 89, which has the same words. Not to the betting agencies, whose ten months are of each illness, except in a vertical part time.",
           "Unchanged: the first three days by calendar year (art. 191), the 180 days of INPS, and the injury, a count of its own (point 23).",
           "Declared with amounts: a new year only after the end of the one before (962.92), and the calendar year for the vertical part time, which the ruling does not name (1,208.57)."
+        ]
+      },
+      {
+        "id": "2026-12-24-gpt-commercio-confcommercio-recheck",
+        "date": "2026-12-24",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "scope": "Recheck by a separate model in eight parts, with 85 open questions on 110 page images, on the text of art. 2121 c.c. and on points 23 to 31 of Cass. 5288/2023. It had neither the file nor our answers; signatures were masked. Part 1: arts. 24 to 154 (24 pages). Part 2: arts. 88 to 225. Part 3: arts. 4 and 233 to 259, Allegati 4 and 6, the protocols of the operatori di vendita and of the betting agencies. Part 4: the apprenticeship protocols of the operatori di vendita, of the revisione legale and of the consulenza, the regulation of Fondo Est and the tables of the operatori di vendita of 28 March 2024. Part 5: the pages the first four left cut (arts. 24, 97, 108, 132, 151, 210, 225, 242). Part 6: the board and lodging and the commissions in the notice (arts. 212, 233, 252 and 253 with art. 2121 c.c.). Part 7: the parking protocol, the hours, the Sundays and the overtime of the estate agents (PDF pp. 522 and 526 to 530), and the joining fee of Fon.Te. (PDF pp. 318 and 319 and the instructions of the fund). Part 8: the words 'anno solare' of arts. 89 and 190 with the ruling. Each answer was compared with the file, and read again on the page where it differed, by the process that keeps this file.",
+        "independence": "separate_model",
+        "checked": [
+          "apprenticeship",
+          "coverage.notes",
+          "parameters.employer_funds",
+          "parameters.fourteenth_prior_extra_offset",
+          "parameters.health_funds",
+          "parameters.health_funds fondo_est",
+          "renewals",
+          "work_rules.absence_rules",
+          "work_rules.apprentice_sickness_rules",
+          "work_rules.commission_guarantee",
+          "work_rules.commission_pay",
+          "work_rules.fine_caps",
+          "work_rules.hire_cohorts",
+          "work_rules.injury_rules_by_level",
+          "work_rules.insured_absence",
+          "work_rules.insured_absence.injury",
+          "work_rules.insured_absence.maternity",
+          "work_rules.late_tfr_interest",
+          "work_rules.leave_rules",
+          "work_rules.leave_rules.flexibility",
+          "work_rules.leave_rules_by_level",
+          "work_rules.live_in_board",
+          "work_rules.notice",
+          "work_rules.sickness_rules",
+          "work_rules.sickness_rules_by_level",
+          "work_rules.sunday_holidays",
+          "work_rules.supplement_tfr",
+          "work_rules.time_supplements",
+          "work_rules.time_supplements.overtime_bands",
+          "work_rules.time_supplements.supplement_bands",
+          "work_rules.travel_allowance.agreed_diaria"
+        ],
+        "rechecks": [
+          "2026-12-22-ai-commercio-assistance-contribution",
+          "2026-12-22-ai-commercio-sales-operators-fine-diaria",
+          "2026-12-23-ai-commercio-early-end",
+          "2026-12-23-ai-commercio-whole-text",
+          "2026-12-23-ai-commercio-commission-averages",
+          "2026-12-23-ai-commercio-confcommercio-supplement-tfr",
+          "2026-12-23-ai-commercio-confcommercio-fondo-est-unpaid-leave",
+          "2026-12-23-ai-commercio-audit-consulting-apprentices",
+          "2026-12-23-ai-commercio-omitted-fund",
+          "2026-12-23-ai-commercio-declared-readings",
+          "2026-12-23-ai-commercio-confcommercio-quota-per-absent-day",
+          "2026-12-23-ai-commercio-operators-renewal",
+          "2026-12-23-ai-commercio-fondo-est-joining-fee",
+          "2026-12-23-ai-commercio-reduced-week",
+          "2026-12-23-ai-commercio-end-of-employment",
+          "2026-12-23-ai-commercio-flexibility",
+          "2026-12-24-ai-commercio-denied-sickness-suspension",
+          "2026-12-24-ai-commercio-assistance-contribution-rate",
+          "2026-12-24-ai-commercio-live-in-board-notice",
+          "2026-12-24-ai-commercio-rolling-year",
+          "2026-12-24-ai-commercio-unjustified-absence"
+        ],
+        "outcome": "confirmed",
+        "sources": [
+          {
+            "url": "https://www.confcommercio.it/documents/20126/64376/CCNL_dipendenti-terziario-distribuzione-servizi_2026.pdf/f0e7f8ce-b355-e3bf-fe51-6200636391a8?version=1.0&t=1",
+            "sha256": "5701a97dd70639aa718f949c7899aff33d313cb04e18b073649399a46dc6eb51"
+          },
+          {
+            "url": "https://www.fondoest.it/public/uploads/2026-11-26/Regolamento-delle-attivit%C3%A0-2027.pdf",
+            "sha256": "813e3b864457858332fa60489b58e3e67d85f7fd5937eca2ce322d7871033e6a"
+          },
+          {
+            "url": "https://uiltucs.it/wp-content/uploads/2024/07/Ccnl_Tds_Confcommercio_2023-2027_e_accordo_integrativo.pdf",
+            "sha256": "980356a766c5fad7450dd234052a9f311a2b66d732cb72b6632b354ffaf18001"
+          },
+          {
+            "url": "https://fondofonte.it/wp-content/uploads/2025/11/11_2025_ISTRUZIONI-OPERATIVE-PER-LE-AZIENDE_28.11.25.pdf",
+            "sha256": "96d5275f584b7f52ffdcd4dcb883370e51cb1886657789cb584564ac6c54916a"
+          },
+          {
+            "url": "https://www.bollettinoadapt.it/wp-content/uploads/2023/03/Cass.-sent.-n.-5288-2023.pdf",
+            "sha256": "e1a4f38f2eb107378d0e849f3fb7a9efd4716f6a0227be50eeee0be0d822155d"
+          }
+        ],
+        "findings": [
+          "No value differs: the notice, the sickness and injury bands, the maternity, the permits and their ramp, the ferie, the premiums, the TFR exclusions, the three funds with their elements and fees, the apprenticeship tracks, the caps of the fines, the diaria, the commissions, the late TFR, the board and lodging, the conventional seniority and the two older cohorts.",
+          "Reads the other way, with the text not settling it: when INPS denies the whole illness, art. 191 better supports no pay for the first three days as well. The file keeps them, the reading more favourable to the worker, 210.35 at level 4 from 2 to 13 March 2026, declared in the note.",
+          "Leans the other way for the pay of the operatori di vendita: protocol art. 12 gives the work injury its own rule for the post, not a pay limit of its own. The file counts sickness and injury apart, declared with its amount.",
+          "Finds ambiguous, as the file declares: a holiday among the agreed days of a vertical part time; the holiday in an illness INPS denies (art. 195, where it favours the independent entitlement); the second half of the training to level VI (art. 54); the premium of the hours from 38 or 39 to 40 (art. 138).",
+          "Confirms that arts. 239 and 213 count the quotas by the days of absence with no cap, that art. 233 gives no use on the payslip, and that art. 259 prints no measure of the contribution.",
+          "Confirms the equivalent of the free board and lodging in the notice indemnity, and not the one the worker pays for; does not find it in the twelfths of the 13th and the 14th, which the file leaves out.",
+          "Confirms that in a reduced payment of INPS the employer owes its usual difference and not the part INPS leaves out.",
+          "Part 7: no value differs. The parking protocol prints the two amounts of a day of availability and no weekly one: the weekly amounts of the file are their sums. The estate agents have 15%, 30%, 30% and 50% on the hour with the superminimi, no step past 48 hours and no premium of their own for ordinary night work. Fon.Te. asks 15.50 once, 11.88 of the firm and 3.62 of the worker.",
+          "Part 7 finds ambiguous whether every Sunday is a 'giorno festivo' for the overtime of the estate agents: 30%, or 15% if not. The file takes 30%, because L. 260/1949 art. 2 counts the Sundays among the giorni festivi.",
+          "Part 8: 'in un anno solare' of art. 190 is 365 days and not the year from 1 January; an illness from 1 September 2025 reaches the 180th day on 27 February 2026, and after 180 days from 16 June 2025 a sick day on 15 June 2026 is the 181st. It leaves open how a later year opens, and whether the ruling reaches art. 89: both declared in the note.",
+          "The holiday in a suspension: confirms nothing is owed in an unjustified absence or in another absence imputable to the worker; leans against the exclusion of the 4 November, declared in the note with 71.46."
         ]
       }
     ],

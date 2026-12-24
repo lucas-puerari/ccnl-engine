@@ -41,7 +41,7 @@ Derived from the capability registry. The scenario features and the ones outside
 |---|---|---|
 | **Extraction method** | 🤖 AI-assisted | How the values were read from the sources |
 | **Extraction review** | 🔴 Unverified | Whether a person checked the extracted file against its sources |
-| **Rule provenance** | 9 verified / 36 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md#provenance-status)) |
+| **Rule provenance** | 13 verified / 32 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md#provenance-status)) |
 | **Ruleset confidence** | 🔴 Unverified | The confidence the ruleset declares as a whole |
 | **Readiness** | 🧪 Exploratory | Whether runs of this contract can be paid in `operational` mode ([tiers](../trust/what-is-verified.md#the-three-tiers)) |
 
@@ -50,7 +50,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Last renewal** | 2024-09-13 |
-| **Last review** | 2026-12-19 |
+| **Last review** | 2026-12-23 |
 | **Latest salary tranche** | 2026-09-01 |
 
 ## Review history
@@ -70,6 +70,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-12-11 | claude-opus-5-5 (ai) | Art. 40-41 notice, CCNL Agenzie marittime 2021-2023, PDF pp. 39-40. | confirmed | Impiegati by level and service with a pre-April-2004 row over ten years; non-clerical staff six working days from Monday; resignation half of the notice; indemnity out of the TFR. |
 | 2026-12-19 | claude-opus-5-5 (ai) | Holidays on a Sunday, Saturday or another holiday, art. 17. | corrected | The rule was derived from another copy; checked on the signed text: 1/22 on a Sunday, a Saturday or another holiday, nothing on the compensatory rest day. 4 October, a national holiday from 2026, was missing although art. 17 takes in every variation set by the authority. |
 | 2026-12-19 | claude-opus-5-5 (ai) | Art. 42 bis of the CCNL of 30 July 2021 (p. 42) and the renewal of 13 September 2024 (p. 11), the Cassa Mutua contribution. | corrected | The bundle had no Cassa Mutua: 21 euro a month from 2014 and 26 from October 2024, with the 10% solidarity contribution. The 2024 welfare (60 a year, 150 in January 2025 and 2026) is paid on a welfare platform or as ticket compliments: not a pay item. |
+| 2026-12-23 | claude-opus-5-6 (ai) | The overtime bands: art. 19 (p. 24, page image) of the CCNL 2021-2023, and the renewal of 13 September 2024 (read by OCR). | confirmed | The four bands cited a secondary site: art. 19 confirms 25%, 50%, 65% and 75%. The renewal of 2024 does not name the article. |
 
 ## Salary table
 

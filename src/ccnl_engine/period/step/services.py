@@ -218,8 +218,7 @@ def run_tfr_settlement(
     """Add the TFR settlements the engine computes to the events of the run.
 
     A settlement without a caller payout needs the TFR the run accrues, so
-    it follows the amounts; it changes none of them (the TFR is taxed
-    apart from the ordinary IRPEF of the run).
+    it follows the amounts; it changes none of them (it is taxed apart).
 
     Returns:
         ``events`` with the items, entries, decisions and issues of the
@@ -229,7 +228,8 @@ def run_tfr_settlement(
     whole = tfr.to_pension_fund and not tfr.kept_amount
     quota = _NO_QUOTA if whole else tfr.kept_amount
     effect = pay_tfr(ctx, quota, run_to_pension_fund=whole)
-    end = termination_charges(ctx, events.items, run.amounts.apart_inps, effect.rate)
+    items = events.items + effect.items
+    end = termination_charges(ctx, items, run.amounts.apart_inps, effect.rate)
     if not effect.decisions and not end.decisions and not end.issues:
         return events
     totals = events.totals
@@ -239,7 +239,7 @@ def run_tfr_settlement(
             decisions=totals.decisions + effect.decisions + end.decisions,
             issues=totals.issues + effect.issues + end.issues,
         ),
-        events.items + effect.items + end.items,
+        items + end.items,
         events.entries + effect.entries + end.entries,
     )
 
