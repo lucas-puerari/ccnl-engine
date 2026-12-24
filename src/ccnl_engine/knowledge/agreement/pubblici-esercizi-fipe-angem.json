@@ -69,7 +69,7 @@
       },
       {
         "kind": "source",
-        "text": "SMALLER COMPANIES (Art. 162; accordo integrativo of 26 June 2024, PDF p. 4, sha256 0e6cb39be926cbf8f461e01a2a841e7141c2d0350b5714feb96176821aedc922): the aziende minori dei pubblici esercizi and the stabilimenti balneari of the third and fourth category pay a reduced paga base, from 2.58 EUR less at level 7 to 5.68 EUR less at Qa, modelled as the base_salary_by_subsector aziende_minori (EmployerProfile.subsector). The lower contingenza of art. 163 c. 2 of the 2018 text (PDF p. 120, up to 0.51 EUR) is not applied: the 2024 table of the aziende minori prints the general contingenza ('Livello Contingenza Paga Base Paga base ridotta [...] Qa 542,70 € 1.788,71 € 1.783,03 €') and reduces only the paga base. The 2024 table of the aziende minori keeps the general contingenza (review of 2026-12-04). The stabilimenti balneari of the third and fourth category take the same table with the rules of the balneari through the sub-sector stabilimenti_balneari_terza_quarta_categoria (art. 249, PDF p. 167: 'Resta confermata l'applicazione della riduzione [...] ai dipendenti dagli stabilimenti balneari addetti ai servizi di bar, ristoranti e similari')."
+        "text": "SMALLER COMPANIES (Art. 162; accordo integrativo of 26 June 2024, PDF p. 4, sha256 0e6cb39be926cbf8f461e01a2a841e7141c2d0350b5714feb96176821aedc922): the aziende minori dei pubblici esercizi and the stabilimenti balneari of the third and fourth category pay a reduced paga base, from 2.58 EUR less at level 7 to 5.68 EUR less at Qa, modelled as the base_salary_by_subsector aziende_minori (EmployerProfile.subsector). The lower contingenza of art. 163 c. 2 of the 2018 text (PDF p. 120, up to 0.51 EUR) is not applied: the 2024 table of the aziende minori prints the general contingenza ('Livello Contingenza Paga Base Paga base ridotta [...] Qa 542,70 € 1.788,71 € 1.783,03 €') and reduces only the paga base. The 2024 table of the aziende minori keeps the general contingenza (review of 2026-12-04). The stabilimenti balneari of the third and fourth category take the same table with the rules of the balneari through the sub-sector stabilimenti_balneari_terza_quarta_categoria (art. 249, PDF p. 167: 'Resta confermata l'applicazione della riduzione [...] ai dipendenti dagli stabilimenti balneari addetti ai servizi di bar, ristoranti e similari'). That sub-sector is for the staff of the bar, restaurant and similar services alone: art. 162 names 'il personale' of these establishments, art. 249 confirms the reduction for that staff only, and the general criterion takes the narrower reduction. For the others (lifeguards, attendants) state stabilimenti_balneari: from 2.58 to 5.68 EUR a month more."
       },
       {
         "kind": "simplification",
@@ -2028,7 +2028,7 @@
           "section": "Retribuzione dei lavoratori extra e di surroga, art. 164 c. 3",
           "quote": "La retribuzione dei lavoratori extra e di surroga di cui all’art. 164 e, in particolare, il compenso orario omnicomprensivo lordo rapportato ad un servizio minimo di quattro ore di cui al comma 3 dello stesso art., è fissato nella seguente misura."
         },
-        "note": "The caller selects the role extra and the level. All-inclusive (art. 164 c. 3 of the 2018 text, PDF p. 120): 'comprensivo degli effetti derivanti da tutti gli istituti economici diretti ed indiretti, determinati per contratto nazionale e/o aziendale e/o territoriale, ivi compresi i ratei di tredicesima e quattordicesima mensilità, nonché di trattamento di fine rapporto'.",
+        "note": "The caller selects the role extra and the level. All-inclusive (art. 164 c. 3 of the 2018 text, PDF p. 120): 'comprensivo degli effetti derivanti da tutti gli istituti economici diretti ed indiretti, determinati per contratto nazionale e/o aziendale e/o territoriale, ivi compresi i ratei di tredicesima e quattordicesima mensilità, nonché di trattamento di fine rapporto'. Sickness, injury and maternity: art. 164 c. 3 has the hour include 'tutti gli istituti economici [...] determinati per contratto nazionale', art. 190 gives the waiting days and the top-up to 'il lavoratore' and neither names the other. General criterion, the reading more favourable to the worker: this staff has the waiting days and the top-ups on top of the hour. The reading not taken: the hour pays them, and an extra of level 4 sick from 8 to 14 June 2026 has 195.31 of waiting days less, and no top-up of the INPS indemnity.",
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-6",
@@ -7405,7 +7405,7 @@
     "effective_until": null,
     "source": "https://www.fipe.it/wp-content/uploads/2025/02/Tabelle-retributive-2024.pdf",
     "verification_status": "unverified",
-    "source_hash": "262b6cd852f1031a3694d4b82657821fdf8d2dbf3f387a0a784f5a8ba23b7219",
+    "source_hash": "f31eb660eff7b77ee295ac45fbb350b80b757ab51eda1ea205b73c56b4156d44",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -11003,6 +11003,48 @@
         "findings": [
           "The element was paid each month, in the thirteenth, the fourteenth and the TFR, and left out of the hourly and daily pay. Both clauses say that it 'rientra nella retribuzione' of art. 157. Level 4 in August 2026, ten hours of overtime: 127.94 before; 128.70 without the bilateral body, 129.15 without Fondo Est, 129.91 without both. The deduction of an unpaid day rises too: 65.10 before, 66.11 without both.",
           "The 50% by day and 80% at night on a holiday are a decision of the maintainer of 2026-12-23: the note now says so and gives the other reading with its amount. No amount changes."
+        ]
+      },
+      {
+        "id": "2026-12-24-ai-pubblici-esercizi-fipe-angem-low-category-staff",
+        "date": "2026-12-24",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Which staff of a bathing establishment of the third or fourth category has the reduced pay: arts. 161 c. 3 and 162 (PDF p. 118) and 249 (p. 167) of the CCNL of 8 February 2018, on the page images.",
+        "independence": "same_process",
+        "checked": [
+          "coverage.notes"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.confcommerciomilano.it/export/sites/unione/doc/contratti_lavoro/contrattazione_collettiva/ccnl_ristorazione_2018.pdf",
+            "sha256": "32a2831b6ff1965adf82da1714f46ac6dc46102971012d6f646368837f72cf85"
+          }
+        ],
+        "findings": [
+          "Art. 249: 'Resta confermata l'applicazione della riduzione [...] ai dipendenti dagli stabilimenti balneari addetti ai servizi di bar, ristoranti e similari'. The note let every employee take the reduced table; it now says the others state stabilimenti_balneari. No amount of the file changes."
+        ]
+      },
+      {
+        "id": "2026-12-24-ai-pubblici-esercizi-fipe-angem-extra-absences",
+        "date": "2026-12-24",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Whether the extra and surroga staff has the waiting days and the top-ups of the CCNL in a sickness: arts. 164 c. 3 (PDF pp. 119-120) and 190 c. 3 (p. 134) of the CCNL of 8 February 2018, on the page images.",
+        "independence": "same_process",
+        "checked": [
+          "parameters.hourly_pay"
+        ],
+        "outcome": "confirmed",
+        "sources": [
+          {
+            "url": "https://www.confcommerciomilano.it/export/sites/unione/doc/contratti_lavoro/contrattazione_collettiva/ccnl_ristorazione_2018.pdf",
+            "sha256": "32a2831b6ff1965adf82da1714f46ac6dc46102971012d6f646368837f72cf85"
+          }
+        ],
+        "findings": [
+          "The text is ambiguous: the all-inclusive hour of art. 164 c. 3 does not name the sickness, art. 190 does not name this staff. The file keeps paying the waiting days and the top-ups (general criterion) and the note of parameters.hourly_pay declares the other reading: 195.31 less for an extra of level 4 sick from 8 to 14 June 2026."
         ]
       }
     ],
