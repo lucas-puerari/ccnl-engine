@@ -651,7 +651,7 @@
       "institute": "fourteenth_month",
       "variant": "half_month_june_and_tfr",
       "source": {
-        "document_id": "ccnl-cooperative-sociali-2023-2025-legacoop",
+        "document_id": "cnel-t151-179967",
         "section": "Art. 79bis"
       },
       "discriminant": "half_month_june_and_tfr",
@@ -659,9 +659,10 @@
       "calculation": "src/ccnl_engine: fourteenth_month",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/extra_month/test_services.py::TestStandaloneExtraRun::test_half_quattordicesima_takes_the_ccnl_fraction"
+        "tests/mutation/ccnl_engine/extra_month/test_services.py::TestStandaloneExtraRun::test_half_quattordicesima_takes_the_ccnl_fraction",
+        "tests/knowledge/ccnl_engine/absence/test_cooperative_sociali_leaves_text.py::test_a_month_of_leave_accrues_nothing"
       ],
-      "remediation": "Recheck the linked test and bundle values when the text changes"
+      "remediation": "Recheck art. 79 bis on the signed agreement (deposit CNEL T151 179967, PDF p. 22): the edition of 2025 leaves out its paragraph on the periods without pay."
     },
     {
       "id": "function_allowance_additional_months_tfr",
