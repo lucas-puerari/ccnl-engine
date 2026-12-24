@@ -114,7 +114,8 @@ whose month it touches. The run deducts the days at the CCNL daily quota
   the same artt. 43 and 44, are passed as `DisabilityPermitEvent.hours`;
 - the ten hours a year of L. 106/2025 art. 2 (`InsuredPermitKind.MEDICAL`), one event for each person
   ill, one hour a day at least: INPS pays, for whole hours only, 66.66% of the average hour of the month
-  before, `permit_base_pay` (circ. 152/2025); the CCNL rule `medical_permit` tops it up. Not checked: illness, hours of the year;
+  before, `permit_base_pay` (circ. 152/2025); the CCNL rule `medical_permit` tops it up. The illness and
+  the ten hours over the year are not checked;
 - marriage leave (`InsuredPermitKind.MARRIAGE`, every day in `days`, passed to each run it touches):
   with the CCNL rule `marriage_leave` INPS owes an operaio seven days (msg. 2951/2023), offset in the
   run of the first day, and the employer the rest; an impiegato is paid whole by the employer. With
@@ -202,37 +203,8 @@ CCNL daily quota it posts nothing and is `incomplete`
 (`insured_absence_without_daily_quota`). The pay of the month before is the
 monthly pay of the run: its variable pay is not known.
 
-#### Leaves of a public employee
-
-A public administration pays these leaves itself, with ordinary pay (D.Lgs.
-151/2001 art. 2 c. 2): no INPS indemnity. The days are deducted and the share
-the agreement or the law gives is paid back. `work_rules.insured_absence.employer_paid`
-holds one clause for each leave: maternity, paternity, parental, sickness of a child, violence, L. 104/1992,
-marriage (fifteen consecutive days), the hours of L. 106/2025 (whole: our reading). The daily rests of the
-first year are hours of work for the pay (art. 39 c. 2).
-
-| Leave | Paid | Pension | TFS or TFR | Credit fund and life insurance |
-|---|---|---|---|---|
-| Paid whole | the share of the clause, 100% | on what is paid | whole | whole |
-| Parental, after the first days | 80% or 30% (art. 34) | on what is paid | on the whole pay | on the whole pay |
-| Parental or sickness of a child, no pay | nothing | none | none | on the whole pay |
-| Extraordinary (art. 42 c. 5) | the last fixed pay, within the ceiling | on what is paid | none | on what is paid |
-
-A day without any pay leaves the TFS and TFR base: INPS messaggio 2968/2020
-keeps in it only the days at a reduced pay; the rest is our reading. Where no
-clause says what a day without pay takes off, days that lose pay have the notice
-`public_leave_day_unsettled`. The first days of parental leave use up the months
-at 80%. The extraordinary leave is set by the law and needs no clause; its last
-pay holds the rateo of the 13th, and the ceiling is the yearly total less the
-pension contributions of the administration
-(`extraordinary_leave.yearly_totals`). An `AbsenceEvent` of reason
-`child_sickness` needs `child_born_on` and `child_paid_days_before`
-(`missing_fact`). The violence leave lasts 90 working days, or the `max_days` of
-the clause (120 in Istruzione e Ricerca). The days at 80% or 30% are paid on the
-fixed pay: where `parental_base_pay` states more, the notice
-`public_leave_statutory_floor` names what the law could add. A leave without a
-clause posts nothing and is `incomplete` (`public_leave_clause_unread`): parental
-leave and sickness of a child in the police.
+A public administration pays these leaves itself:
+[leaves of a public employee](work-rules-public-leaves.md).
 
 ### Notice of termination
 
@@ -502,9 +474,18 @@ unpaid absences of the run together, those without `hourly_rate`:
 - **The day of a part-timer is a quota of the pay at his hours.** D.Lgs. 81/2015
   art. 7 c. 2 proportions the pay; Commercio art. 88 prints the 26th of it, most
   texts do not name the day of a part-timer and there it is the reading of the
-  engine. It holds for a horizontal part time. Without `Employment.work_pattern`
-  the run computes and adds the notice `part_time_day_taken_as_horizontal`; with
-  a pattern the day is refused, as fewer days are each worth more.
+  engine. It holds for a horizontal part time: `Employment.work_pattern` with
+  hours on every day of the full-time week. Without a pattern the run computes
+  and adds the notice `part_time_day_taken_as_horizontal`; with months, or hours
+  on fewer days, the day is refused, as each is worth more. On uneven hours a
+  long day and a short one deduct the same quota, as for a full-timer: with 6,
+  6, 4, 2 and 2 hours, Pubblici esercizi 4th level, 31.78 each; by the hours of
+  the day they would be 57.65 and 19.22.
+- **A CCNL that deducts by the hour leaves a day worked its hours**, those of
+  `WorkPattern.weekday_hours`. Termali, 20 hours of 40, April 2026: 84 hours
+  absent of 88 leave the four worked at the hourly quota. When a part-timer does
+  not state them, each day has the same hours and absences above half of the pay
+  add the notice `part_time_day_hours_taken_as_even`.
 - **The divisor can depend on the section of the employer.** In the CCNL
   Logistica a day is 1/22 of the month (art. 61 c. 3) and 1/26 for the firms of
   Sezione seconda (art. 73 c. 5). When the run needs it and
@@ -528,9 +509,8 @@ Limits:
 - in a month with fewer payable days than the divisor the days worked are
   paid more than their quota. February 2026 has 24 Mondays to Saturdays: 23
   days of absence leave 3/26 for the one day worked, 24 leave nothing;
-- a part-time worker deducted by the hour, or on a vertical pattern
-  (`Employment.work_pattern`), has only the pay as a limit: a day worked can
-  stay unpaid in a month with more hours than the divisor;
+- beside a sickness or a leave, a CCNL that deducts by the day counts the days
+  of a vertical part time as those of the full-time week;
 - with a week of six days at 1/22 (Logistica, travelling staff), in a month of
   24 payable days or more and between half and about two thirds of it, the
   days worked are paid a little less than one quota each: in July 2026 14 days

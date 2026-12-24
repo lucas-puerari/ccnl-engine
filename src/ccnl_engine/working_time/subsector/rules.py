@@ -50,6 +50,7 @@ def subsectors_of(ccnl: CCNL) -> frozenset[str]:
     named = set() if rules is None else _work_subsectors(rules)
     named.update(getattr(ccnl.parameters.loyalty_premium, "subsectors", ()))
     for una in ccnl.parameters.una_tantum:
+        named.update(una.subsectors, una.excluded_subsectors)
         for installment in una.installments:
             named.update(installment.subsector_amounts)
     for fund in ccnl.parameters.health_funds:
@@ -68,9 +69,8 @@ def _work_subsectors(rules: CCNLWorkRules) -> set[str]:
     """Return the sub-sectors the work rules name.
 
     Returns:
-        The codes of the time bands, of the permits, of the sub-sector
-        rules and of the travel allowance, its own and those it is
-        replaced for.
+        The codes of the time bands, the permits, the sub-sector rules and
+        the travel allowance, its own and those it is replaced for.
     """
     supplements = rules.time_supplements
     bands: tuple[OvertimeBand | SupplementBand, ...] = (
@@ -111,12 +111,11 @@ def with_subsector(
 
     Returns:
         The CCNL, unchanged when no band names a sub-sector or a category,
-        and whether the sub-sector is not stated, the run then priced with
-        the first one the bands name; a CCNL with bands of no sub-sector
-        has a main sector, which a run stating none belongs to.
+        and whether the sub-sector is not stated, the run then priced with the
+        first one the bands name; a CCNL with bands of no sub-sector has a main
+        sector, which a run stating none belongs to.
 
-    A sub-sector the CCNL does not hold is refused (``validators.py``), and so
-    is a level of other sub-sectors.
+    A sub-sector the CCNL does not hold and a level of others are refused.
     """
     known = subsectors_of(ccnl)
     check_subsector(ccnl.meta, subsector, known)
@@ -266,9 +265,8 @@ def _own_work_rules(
     """Return the work rules with those the sub-sector sets in their place.
 
     Returns:
-        ``work`` with the sickness, injury, Sunday-holiday, trasferta,
-        time-supplement, notice, standby, crew and monthly-ratei rules that
-        are set, the absence rules of ``category`` and the leave rules.
+        ``work`` with the rules that are set, the absence rules of ``category``
+        and the leave rules.
     """
     absence = rules.absence_rules_by_category.get(category) if category else None
     leave = work.leave_rules
@@ -287,6 +285,8 @@ def _own_work_rules(
         "standby_rules": rules.standby_rules,
         "crew_cover": rules.crew_cover,
         "monthly_extra_months": rules.monthly_extra_months,
+        "commission_pay": rules.commission_pay,
+        "commission_guarantee": rules.commission_guarantee,
         "absence_rules": absence,
         "leave_rules": leave,
     }

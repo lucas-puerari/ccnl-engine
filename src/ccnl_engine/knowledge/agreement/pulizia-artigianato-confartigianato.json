@@ -1194,7 +1194,7 @@
             "section": "Validità",
             "quote": "L'Accordo Interconfederale del 17.12.2021 sottoscritto da Confartigianato Imprese, Cna, Casartigiani, Claai insieme a Cgil, Cisl e Uil si intende integralmente recepito all'interno del C.C.N.L. e pertanto ne costituisce parte integrante con decorrenza dall’1.11.2022."
           },
-          "transformation": "EUR 11.65 a month on 12 months from the employer, in full for part-time workers and apprentices; an employer outside the bilateralità owes the worker EUR 30 a month on 13 months, outside the TFR ('escluso il TFR'), in proportion to the hours of a part-timer. The FSBA (0.45% + 0.15% of the INPS base) is not modelled.",
+          "transformation": "EUR 11.65 a month on 12 months from the employer, in full for part-time workers and apprentices; an employer outside the bilateralità owes the worker EUR 30 a month on 13 months, outside the TFR ('escluso il TFR'), in proportion to the hours of a part-timer. The FSBA (0.45% + 0.15% of the INPS base) is not modelled. solidarity_rate: INPS 10% (L. 166/1991 art. 9-bis) on the EUR 43.84 a year of the EUR 139.80 that pay for services and the EBR, 10% x 43.84 / 139.80 = 3.1359% of the quota, EUR 0.37 a month, as EBNA states for the artisan firms (\"Contributo di solidarietà\", http://www.ebna.it/wp-content/uploads/2024/11/CONTRIBUTO_DI_SOLIDARIETA-1.pdf, sha256 77c72ce5232dd5ac9da2d3cec642642ee98682f8d9679b312c3575536a14c2eb); the employer's cost only.",
           "note": "The amounts are those of the interconfederal agreement of 17 December 2021 the renewal takes in from 1 November 2022: EUR 11.65 a month (EBNA resolution of 28 July 2022) and EUR 30 on 13 months to the worker of an employer outside the bilateralità, as the artisan Area Meccanica text states them (art. 11, p. 31).",
           "extraction": {
             "method": "ai",
@@ -1206,7 +1206,8 @@
             "verification_status": "verified",
             "review_id": "2026-11-05-ai-contractual-funds"
           }
-        }
+        },
+        "solidarity_rate": "0.031359"
       },
       {
         "code": "sanarti",
@@ -5785,7 +5786,7 @@
     "source": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/Pulizia_Artigianato_Accordo_Rinnovo_27.10.22.pdf",
     "verification_status": "unverified",
     "published_at": "2026-09-12",
-    "source_hash": "358cd974b092c278e41ded89666b7f47b19f4fe2352e51bf91712bdca93bf112",
+    "source_hash": "98b2f853924488d853466bac470e9b954209465ae2e7101ec2fd5c4f24ef66a4",
     "source_type": "commercial_secondary"
   },
   "work_rules": {

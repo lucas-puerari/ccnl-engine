@@ -205,11 +205,12 @@ def _handle_notice_indemnity(
     """Pay the indemnity of the notice not given, when the employer owes it.
 
     Returns:
-        The item, entry, base deltas, decision, issues and limitations.
+        The effect; a fixed-term resignation with a notice is no early end.
     """
     terms = present(ctx.notice)  # built by the run
     if (
         terms.fixed_term is not None
+        and not terms.permanent
         and terms.rules is not None
         and terms.rules.fixed_term_end is not None
     ):

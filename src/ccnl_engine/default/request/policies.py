@@ -141,7 +141,7 @@ REQUEST_DEFAULTS: Mapping[str, FieldDefault] = {
         "a horizontal part time or a full time: every month is worked and "
         "weekly_hours alone sets the part-time ratio; a holiday of an hourly "
         "domestic worker counts as worked and a day of absence of a part-timer as "
-        "one of the full-time week, each with a non-blocking work_pattern notice",
+        "one of the full-time week, all alike, with a non-blocking notice on it",
     ),
     "Employment.weekly_rest_day": absence_is_fact(
         "the rest on Sunday, the day of L. 370/1934 art. 3"

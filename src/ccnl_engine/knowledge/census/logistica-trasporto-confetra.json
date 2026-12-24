@@ -1155,6 +1155,29 @@
       "remediation": "Recheck art. 36 c. 6 and art. 61 c. 3 at the next renewal. The hours of a dismissal leave the pay of the month whole; those of a resignation are deducted at 1/168"
     },
     {
+      "id": "paid_leave_permits_month_in_part",
+      "institute": "paid_leave",
+      "variant": "permits_month_in_part",
+      "source": {
+        "document_id": "confetra-com-wp-content-uploads-nuovo-testo-unico-del-ccnl-logistica-trasporto-e",
+        "section": "Art. 9 c. 14; Art. 14 c. 1"
+      },
+      "discriminant": "permits_month_in_part",
+      "rule": "work_rules.leave_rules.permits",
+      "calculation": "paid_leave",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/leave/test_month_fraction_permits_text.py::test_a_suspended_day_leaves_the_month[one-day-logistica-trasporto-confetra]",
+        "tests/knowledge/ccnl_engine/leave/test_month_fraction_permits_text.py::test_a_suspended_day_leaves_the_month[to-the-10th-logistica-trasporto-confetra]",
+        "tests/knowledge/ccnl_engine/leave/test_month_fraction_permits_text.py::test_a_suspended_day_leaves_the_month[to-the-19th-logistica-trasporto-confetra]",
+        "tests/knowledge/ccnl_engine/leave/test_month_fraction_permits_text.py::test_the_forty_hours_of_the_staff",
+        "tests/knowledge/ccnl_engine/leave/test_month_fraction_permits_text.py::test_the_month_of_the_hire[10-hours0-logistica-trasporto-confetra]",
+        "tests/knowledge/ccnl_engine/leave/test_month_fraction_permits_text.py::test_the_month_of_the_hire[15-hours1-logistica-trasporto-confetra]",
+        "tests/knowledge/ccnl_engine/leave/test_month_fraction_permits_text.py::test_the_month_of_the_hire[16-hours2-logistica-trasporto-confetra]"
+      ],
+      "remediation": "Our reading: the clause has no rule for a month in part, the 13th, the 14th and the ferie have the more than 15 days. Recheck at the next renewal"
+    },
+    {
       "id": "paid_leave_rol_annual",
       "institute": "paid_leave",
       "variant": "rol_annual",
@@ -1239,6 +1262,29 @@
       "state": "not_applicable",
       "scenarios": [],
       "remediation": "Art. 41 part I cc. 1 and 3-6 (pp. 57-58): up to 24 days a year and an hour and a half per employee of 'permessi retribuiti': union time paid as normal hours, which the run pays as worked hours: no amount or rate of its own (as FIPE arts. 45-49). The aspettativa of c. 5 is unpaid, an AbsenceEvent"
+    },
+    {
+      "id": "paid_leave_unpaid_absence",
+      "institute": "paid_leave",
+      "variant": "unpaid_absence",
+      "source": {
+        "document_id": "confetra-com-wp-content-uploads-nuovo-testo-unico-del-ccnl-logistica-trasporto-e",
+        "section": "Art. 9 c. 14"
+      },
+      "discriminant": "unpaid_absence",
+      "rule": "work_rules.leave_rules.permits",
+      "calculation": "paid_leave",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/leave/test_logistica_unpaid_permits_text.py::test_the_forty_hours_follow_the_unpaid_absences[half]",
+        "tests/knowledge/ccnl_engine/leave/test_logistica_unpaid_permits_text.py::test_the_forty_hours_follow_the_unpaid_absences[hour]",
+        "tests/knowledge/ccnl_engine/leave/test_logistica_unpaid_permits_text.py::test_the_forty_hours_follow_the_unpaid_absences[month]",
+        "tests/knowledge/ccnl_engine/leave/test_logistica_unpaid_permits_text.py::test_the_forty_hours_follow_the_unpaid_absences[parental]",
+        "tests/knowledge/ccnl_engine/leave/test_logistica_unpaid_permits_text.py::test_the_forty_hours_follow_the_unpaid_absences[strike]",
+        "tests/knowledge/ccnl_engine/leave/test_logistica_unpaid_permits_text.py::test_the_forty_hours_follow_the_unpaid_absences[week]",
+        "tests/knowledge/ccnl_engine/leave/test_logistica_unpaid_permits_text.py::test_the_hours_left_are_paid_without_the_strike"
+      ],
+      "remediation": "The parental leave is one of the absences the clause names. The hours of a parental leave taken by the hour are not taken off. Recheck art. 9 c. 14 (p. 28) at the next renewal"
     },
     {
       "id": "part_time_elastic",
