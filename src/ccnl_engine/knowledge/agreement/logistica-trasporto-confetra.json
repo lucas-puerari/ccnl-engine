@@ -1012,7 +1012,7 @@
             "section": "Art. 66",
             "quote": "I contributi al Fasc sono determinati nella misura del 2,5% a carico dei lavoratori e del 3,1% a carico delle imprese, di cui lo 0,6% a titolo di adesione contrattuale"
           },
-          "transformation": "Compulsory for the impiegati and the quadri of the firms INPS classifies in terziario (c. 1): EmployerProfile.inps_sector. The article is of the section one, and the fund states that the firms of the section two do not owe it (fasc.it, 'Obblighi Contributivi: CCNL e Inquadramento INPS'). Base, c. 2: 'retribuzione globale mensile di fatto soggetta ai contributi previdenziali [...] nonché sulla 13a e sulla 14a mensilità', that is minimo, EPA, scatti, superminimi and the other monthly elements. Out: the EDR of 2021, which enters no institute (p. 83), and the allowances of art. 15, which art. 61 (p. 86) keeps out of the retribuzione. Overtime and the pay lost to an absence do not change the base: the article speaks of a monthly pay. C. 6: nothing during the probation, then from the date of the hire: the first run after it charges the earlier months at its own pay, with a notice. Treatment, from the pages of the fund for the employers (fasc.it, 'Trattamento Fiscale', read on 24 December 2026): the worker share is 'assoggettata alla contribuzione INPS' and leaves the taxable income as a compulsory contribution (D.Lgs. 509/1994), without the cap of the supplementary funds; the employer share is 'esente dalla contribuzione INPS' and is no income. No solidarity contribution of 10%: the Ministry of Labour excluded it by letters of 19 September 2000 and 1 August 2002, against a message of INPS of July 2002 which the fund reports. In that other reading the firm pays 6.04 more a month at level 3 in June 2026. Each run that charges the fund says so in a notice with its amount (disputed_solidarity). Apprentices are out (fasc.it, 'Soggetti Esclusi dall'Obbligo'), and so are the fixed terms up to three months ('Periodo di Prova e Contratto a Termine'); c. 3 leaves out the impiegati under 18, which the run does not check. Art. 50 c. 2 (p. 63) gives the 1% of the firm to Priamo only for the staff 'non tenuto al versamento al FASC' (in_place_of). The nota a verbale of the FAI (p. 91) takes 0.6% off the share of its member firms: the engine charges the whole 3.1%, 11.68 more a month at level 3 for such a firm, its cost only.",
+          "transformation": "Compulsory for the impiegati and the quadri of the firms INPS classifies in terziario (c. 1): EmployerProfile.inps_sector. The article is of the section one, and the fund states that the firms of the section two do not owe it (fasc.it, 'Obblighi Contributivi: CCNL e Inquadramento INPS'). Base, c. 2: 'retribuzione globale mensile di fatto soggetta ai contributi previdenziali [...] nonché sulla 13a e sulla 14a mensilità', that is minimo, EPA, scatti, superminimi and the other monthly elements. Out: the EDR of 2021, which enters no institute (p. 83), and the allowances of art. 15, which art. 61 (p. 86) keeps out of the retribuzione. Overtime and the pay lost to an absence do not change the base: the article speaks of a monthly pay. C. 6: nothing during the probation, then from the date of the hire: the first run after it charges the earlier months at its own pay, with a notice. Treatment, from the pages of the fund for the employers (fasc.it, 'Trattamento Fiscale', read on 24 December 2026): the worker share is 'assoggettata alla contribuzione INPS' and leaves the taxable income as a compulsory contribution (D.Lgs. 509/1994), without the cap of the supplementary funds; the employer share is 'esente dalla contribuzione INPS' and is no income. No solidarity contribution of 10%: the Ministry of Labour excluded it by letters of 19 September 2000 and 1 August 2002, against a message of INPS of July 2002 (fasc.it, 'Contributo di Solidarietà'). In that other reading the firm pays 6.04 more a month at level 3 in June 2026. Each run that charges the fund says so in a notice with its amount (disputed_solidarity). Apprentices are out (fasc.it, 'Soggetti Esclusi dall'Obbligo'), and so are the fixed terms up to three months ('Periodo di Prova e Contratto a Termine'); c. 3 leaves out the impiegati under 18, which the run does not check. Art. 50 c. 2 (p. 63) gives the 1% of the firm to Priamo only for the staff 'non tenuto al versamento al FASC' (in_place_of). The nota a verbale of the FAI (p. 91) takes 0.6% off the share of its member firms: the engine charges the whole 3.1%, 11.68 more a month at level 3 for such a firm, its cost only.",
           "extraction": {
             "method": "ai",
             "model": "claude-opus-5-6",
@@ -15832,6 +15832,14 @@
           {
             "url": "https://www.fasc.it/index.php/aziende/obblighi-contributivi/47-periodo-di-prova-e-contratto-a-termine",
             "sha256": "27aacc20e97a4727e92e809244a139cd2ed2c4a22c3c214ef342eba3d9d736e8"
+          },
+          {
+            "url": "https://www.fasc.it/index.php/aziende/obblighi-contributivi/43-obblighi-contributivi-ccnl-e-inquadramento-inps",
+            "sha256": "ba2f8290f9a94b537e39b540af3df55a4c6ba76152dcb9ea3b8ff2f1a2213387"
+          },
+          {
+            "url": "https://www.fasc.it/index.php/aziende/trattamento-fiscale/55-contributo-di-solidarieta",
+            "sha256": "a5aec8a22cea279de605800f20d254b6635b74ffeb0b99867db8b5d503f5d12b"
           }
         ],
         "findings": [
@@ -16105,12 +16113,121 @@
         "outcome": "corrected",
         "sources": [
           {
-            "url": "https://www.fasc.it/index.php/aziende/trattamento-fiscale/57-contribuzione-previdenziale",
-            "sha256": "cb9238d40e632849a65f74c2af5e66d6db69c258f85daa07a2b72a181ad45e35"
+            "url": "https://www.fasc.it/index.php/aziende/trattamento-fiscale/55-contributo-di-solidarieta",
+            "sha256": "a5aec8a22cea279de605800f20d254b6635b74ffeb0b99867db8b5d503f5d12b"
           }
         ],
         "findings": [
-          "The contribution INPS asks for was named in the note of the file alone: the payslip now has a notice with the amount."
+          "The contribution INPS asks for was named in the note of the file alone: the payslip now has a notice with the amount.",
+          "The pages of the fund carry a session token, so their bytes, and the hash, change at each download: the text is what to compare."
+        ]
+      },
+      {
+        "id": "2026-12-24-gpt-logistica-trasporto-confetra-blind-reading-2",
+        "date": "2026-12-24",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "scope": "The testo unico (PDF pages 15-117, those of the clauses encoded) and the FSBA regulation, on the page images alone, and the pages of the FASC fund, in three further parts.",
+        "independence": "separate_model",
+        "checked": [
+          "levels[*].fixed_allowances EDR_2021",
+          "levels[*].fixed_allowances[EDR_2011]",
+          "levels[*].fixed_allowances[EDR_2011_SEZIONE_SECONDA]",
+          "levels[*].fixed_allowances[ELEMENTO_PEREQUATIVO]",
+          "levels[*].fixed_allowances[INDENNITA_TRASPORTI_SPECIALI]",
+          "meta.inps_sectors",
+          "parameters.employer_funds",
+          "parameters.employer_options.equalisation_element",
+          "parameters.health_funds",
+          "parameters.health_funds[fasc].disputed_solidarity",
+          "parameters.seniority_increments.counted_after",
+          "parameters.seniority_increments.frozen_cohort",
+          "parameters.seniority_increments.in_service_cohort",
+          "parameters.solidarity_funds",
+          "work_rules.hire_cohorts",
+          "work_rules.insured_absence",
+          "work_rules.insured_absence.injury",
+          "work_rules.insured_absence.injury.holiday.provenance",
+          "work_rules.insured_absence.legacy_section_injury.holiday.provenance",
+          "work_rules.insured_absence.marriage_leave",
+          "work_rules.leave_rules.period_hours",
+          "work_rules.leave_rules.permits",
+          "work_rules.leave_rules.termination",
+          "work_rules.leave_rules.termination.provenance",
+          "work_rules.legacy_section_absence_rules",
+          "work_rules.legacy_section_sickness_rules.holiday.provenance",
+          "work_rules.probation_exit",
+          "work_rules.sickness_rules.cumulation.fixed_term_whole",
+          "work_rules.sickness_rules.holiday.provenance",
+          "work_rules.study_permits",
+          "work_rules.subsector_rules.artigianato.notice",
+          "work_rules.subsector_rules.cooperazione_soci.injury_rules",
+          "work_rules.subsector_rules.cooperazione_soci.sickness_rules",
+          "work_rules.sunday_holidays.legacy_section",
+          "work_rules.time_supplements",
+          "work_rules.time_supplements.supplement_bands"
+        ],
+        "rechecks": [
+          "2026-12-22-ai-logistica-flexibility-study-artisan",
+          "2026-12-23-ai-logistica-section-elements",
+          "2026-12-23-ai-logistica-section-holidays",
+          "2026-12-23-ai-logistica-section-leave-options",
+          "2026-12-23-ai-logistica-fsba",
+          "2026-12-23-ai-logistica-section-day",
+          "2026-12-23-ai-logistica-holiday-law",
+          "2026-12-23-ai-logistica-probation-exit",
+          "2026-12-23-ai-logistica-special-transport",
+          "2026-12-23-ai-logistica-trasporto-confetra-month-without-pay",
+          "2026-12-24-ai-logistica-trasporto-confetra-craft-notice-marriage",
+          "2026-12-24-ai-logistica-trasporto-confetra-cooperative-members",
+          "2026-12-24-ai-logistica-trasporto-confetra-plan-hires-and-calls",
+          "2026-12-24-ai-logistica-trasporto-confetra-fasc",
+          "2026-12-24-ai-logistica-trasporto-confetra-hours-of-the-period",
+          "2026-12-24-ai-logistica-trasporto-confetra-fasc-solidarity"
+        ],
+        "outcome": "confirmed",
+        "sources": [
+          {
+            "url": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
+            "sha256": "99d743d0924958c9cea8e80ec97377763090ad2b3b84d1a4bb8aa5900f0d6e24"
+          },
+          {
+            "url": "https://www.fondofsba.it/wp-content/uploads/2024/11/Regolamento_FSBA_11_09_2024.pdf",
+            "sha256": "c345db470ee7a3427e302419a59ed5ce0733502b6a597c9f46fd5df37944b3db"
+          },
+          {
+            "url": "https://www.fasc.it/index.php/aziende/obblighi-contributivi/43-obblighi-contributivi-ccnl-e-inquadramento-inps",
+            "sha256": "ba2f8290f9a94b537e39b540af3df55a4c6ba76152dcb9ea3b8ff2f1a2213387"
+          },
+          {
+            "url": "https://www.fasc.it/index.php/aziende/obblighi-contributivi/46-soggetti-esclusi-dall-obbligo",
+            "sha256": "01b42818612fdf115da8f2c40edaf86bc1169f5dafbed23003def115a3137184"
+          },
+          {
+            "url": "https://www.fasc.it/index.php/aziende/obblighi-contributivi/47-periodo-di-prova-e-contratto-a-termine",
+            "sha256": "cf14aaddbf8da3438b0eed9c9ff063cef1d64a503e0eb203714f8a9bfb7f0908"
+          },
+          {
+            "url": "https://www.fasc.it/index.php/aziende/trattamento-fiscale/55-contributo-di-solidarieta",
+            "sha256": "a5aec8a22cea279de605800f20d254b6635b74ffeb0b99867db8b5d503f5d12b"
+          },
+          {
+            "url": "https://www.fasc.it/index.php/aziende/trattamento-fiscale/56-assoggettamento-fiscale-dei-contributi-al-fondo",
+            "sha256": "ca57d028aeba13f7b8c03a32976050da166cda1728a5c28e7decb5d0cbf5c2ee"
+          },
+          {
+            "url": "https://www.fasc.it/index.php/aziende/trattamento-fiscale/57-contribuzione-previdenziale",
+            "sha256": "49286afc1b3991561018305cf3069a48616f9fcb57b97172dde3e8187892642d"
+          }
+        ],
+        "findings": [
+          "The model answered a second set of questions on the page images alone, without the data or our reasoning; the answers of the first reading on the same pages were used too. Compared field by field, every number of the entries cleared here is on a page and is the one in the data, the EDR of 2011 of both sections and the EDR of 2021 at every level.",
+          "Now seen, and in agreement: art. 55 c. 11 (20% to the tenth day, 40% to the twentieth, no rate after it), art. 32 B c. 1 (a fine of at most three hours to INPS, suspensions of 1 to 5 and of 6 to 10 days), art. 48 cc. 1-4 (no sum and no paid time), art. 56 c. 22 (22 days of a year half at 40 and half at 20 hours are worth 16.5 whole days at both ends).",
+          "Two wrong answers, settled on the page image: a holiday of art. 60 c. 2 is worth 1/22 and not 1/26, and art. 71 names the Sunday alone, as two other answers of the model on the same pages say; art. 5 of the craft section is for the workers over 29, 'più di 29 anni', as its last answer says, where two earlier ones had them under it.",
+          "Open on the pages, with our reading declared in the data: the base and the period of the 1.5% of art. 38; the payments a year and the TFR of the 9.80% of art. 45; the EDR of 2021 in a month without pay; the days of ferie of an earlier year; the days before the first paid one in the second, third and fourth sickness of a cooperative member; the scale of art. 55 c. 15; the split of the further 0.40% of the FSBA above 15 employees.",
+          "Art. 20 c. 8 pays the fifteen days of the marriage leave and does not say what INPS owes: that is national data with a source of its own. The two months of the leave for gender violence on the employer are the five of art. 48 c. 5 less the three of the law.",
+          "The FASC is confirmed on art. 66 and on six public pages of the fund: who is in and out, the rates, the tax, the INPS treatment, and the solidarity contribution INPS asks for against the Ministry of Labour.",
+          "Art. 5 names the impiegato alone for the pay to the half or the end of the month: the quadri are our reading, declared."
         ]
       }
     ],
