@@ -765,7 +765,7 @@
           }
         ],
         "findings": [
-          "The worker's yearly 56.00 is due whole in the year of the enrolment, not a twelfth a month: a quadro hired on 10 March 2026 bore 46.67 and bears 56.00, all in the payslip of March.",
+          "The worker's yearly 56.00 is due whole in the year of the enrolment, not a twelfth a month: a quadro hired on 10 March 2026 bore 46.70 and bears 56.00, all in the payslip of March.",
           "The employer's share follows the table of the regulation, by months left with the 15th as the last day: hired on 10 March 2026, 10 months, 325.00, charged in March; hired on 20 March, 9 months, 292.50, where the file charged 10.",
           "A quadro enrolled in an earlier year is charged as before, a twelfth a month."
         ]
@@ -3189,7 +3189,7 @@
     "source": "https://www.flai.it/wp-content/uploads/2018/11/CCNL-Ortofrutticolo-Agrumario-2025-FLAI.pdf",
     "verification_status": "unverified",
     "published_at": "2026-09-11",
-    "source_hash": "b49861e0c308669a4e1ef163b3ce4048bf65e1c9ebca50962396e871250da16c",
+    "source_hash": "db3d438c08e637c14f4ec460013ed14994057d5b82bb3661f20ba0ec3558abcc",
     "source_type": "contracting_party"
   },
   "work_rules": {

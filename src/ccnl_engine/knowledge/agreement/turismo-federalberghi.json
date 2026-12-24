@@ -5300,7 +5300,7 @@
     "effective_until": null,
     "source": "https://intranet.federalberghi.it/pubblicazioni/CCNL%20Turismo/CCNL%20Turismo%205%20luglio%202024/ccnl%20turismo%20-%20ipotesi%20di%20accordo%205%20luglio%202024.pdf",
     "verification_status": "unverified",
-    "source_hash": "84f05d1a1d14b3ff5d3aeaf18cc55f5933afdf8a66826bd5d511ace5d8587553",
+    "source_hash": "d1d525c1f70022f83450df4342a0f5bd027bad8bda6437d17d94f85c5101e9c7",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -6036,14 +6036,15 @@
         "note": "Valid for every contractual purpose, deductions for unpaid absences included (c. 2: 'Tale indice è valido a tutti i fini contrattuali ivi compresi i casi di trattenuta per assenze non retribuite'): each day of absence deducts 1/26 in a month of 27 working days too. The clause prices a day of absence and does not speak of the day worked: that it is paid is our reading, from the law (art. 36 Cost., art. 2094 c.c.), and not the clause's. Absent on 26 working days of the 27 of July 2026 the 4th level keeps one quota, 69.03, for the day worked. The clause taken alone deducts 26/26 and pays nothing for it.",
         "extraction": {
           "method": "ai",
-          "model": "claude-opus-5-5",
-          "extraction_timestamp": "2026-10-13T07:33:05Z",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-24T20:30:13Z",
           "effective_from": "2010-01-01",
-          "verified_by": "claude-opus-5-5",
-          "verified_at": "2026-10-13T07:33:05Z",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-24T20:30:13Z",
           "verification_status": "verified",
-          "review_id": "2026-10-13-ai-production"
-        }
+          "review_id": "2026-12-24-ai-turismo-federalberghi-part-time-day"
+        },
+        "transformation": "A part-timer: no clause names his day. Art. 69 c. 1 (p. 96) and D.Lgs. 81/2015 art. 7 c. 2 proportions the pay to the reduced work, and art. 70 c. 1 d) (p. 97) applies the clauses compatible with his employment, so the day of a horizontal one is 1/26 of the pay at his hours: our reading, the one more favourable to the worker. At level 4, 20 hours of 40, April 2026: 31.94. The other reading, his 4 hours at the 172 of art. 151, deducts 38.62. A day of a vertical one is not derived."
       },
       "quota_per_absent_day": true
     },
@@ -8768,6 +8769,53 @@
         ]
       },
       {
+        "id": "2026-12-24-ai-turismo-federalberghi-part-time-day",
+        "date": "2026-12-24",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "The unpaid absence of a part-timer, arts. 68-70 and 150-151 (PDF pp. 95-99 and 134-135), on the page images.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.absence_rules"
+        ],
+        "outcome": "confirmed",
+        "sources": [
+          {
+            "url": "http://www.uiltucs.it/pdf/turismo/CCNL_Turismo_Confcommercio_2010.pdf",
+            "sha256": "47f71f5f3f9eb7975837a888f08f8694ca5b1d9e403c85226446c080b7e0f9e4"
+          }
+        ],
+        "findings": [
+          "The quotes of art. 69 c. 1 (p. 96), art. 70 c. 1 (p. 97) and arts. 150-151 (pp. 134-135) are those of the page images. No amount of a full-timer changes. The day of a part-timer was refused; it is now 1/26 of the pay at his hours, declared as our reading with the amount of the other one."
+        ]
+      },
+      {
+        "id": "2026-12-24-gpt-turismo-federalberghi-part-time-day-recheck",
+        "date": "2026-12-24",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "scope": "The unpaid absence of a full-timer and of a part-timer, arts. 68-70 and 150-151 (PDF pp. 95-99 and 134-135), on the page images with open questions, without this file nor its answers.",
+        "independence": "separate_model",
+        "checked": [
+          "work_rules.absence_rules"
+        ],
+        "rechecks": [
+          "2026-12-24-ai-turismo-federalberghi-part-time-day"
+        ],
+        "outcome": "flagged",
+        "sources": [
+          {
+            "url": "http://www.uiltucs.it/pdf/turismo/CCNL_Turismo_Confcommercio_2010.pdf",
+            "sha256": "47f71f5f3f9eb7975837a888f08f8694ca5b1d9e403c85226446c080b7e0f9e4"
+          }
+        ],
+        "findings": [
+          "Confirmed: art. 150 divides the monthly pay by 26, \"ivi compresi i casi di trattenuta per assenze non retribuite\"; art. 151 by 172 for each hour of a week of 40.",
+          "Confirmed: art. 69 c. 1 proportions the treatment of a part-timer and art. 70 c. 1 d) applies the clauses compatible with his employment; no clause names his day or his hour. For half the hours on the same days the reader deducts the pay at his hours over 26.",
+          "OPEN: the text does not settle the day of a worker present on fewer days of the week. The file does not derive it."
+        ]
+      },
+      {
         "id": "2026-12-24-ai-turismo-federalberghi-quas-first-year",
         "date": "2026-12-24",
         "reviewer": "claude-opus-5-6",
@@ -8793,7 +8841,7 @@
           }
         ],
         "findings": [
-          "The worker's yearly 50.00 is due whole in the year of the enrolment, not a twelfth a month: a quadro hired on 10 March 2026 bore 41.67 and bears 50.00, all in the payslip of March.",
+          "The worker's yearly 50.00 is due whole in the year of the enrolment, not a twelfth a month: a quadro hired on 10 March 2026 bore 41.70 and bears 50.00, all in the payslip of March.",
           "The employer's share follows the table of the regulation, by months left with the 15th as the last day: hired on 10 March 2026, 10 months, 316.67, charged in March; hired on 20 March, 9 months, 285.00, where the file charged 10.",
           "A quadro enrolled in an earlier year is charged as before, a twelfth a month."
         ]
@@ -8829,7 +8877,7 @@
         "findings": [
           "MATCH: the worker's share of the first year is whole, 50.00, and the firm's is divided by the table: 10 months, 317.00, for 10 March, 9 for 20 March, 11 for 16 January, none from 16 December. It read the same rule in the regulation of 2025.",
           "MATCH: nothing more and nothing back for who leaves in the year; part-timers, fixed terms and the trial period owe the same; a passage to quadro counts from its own day; the first employer of the year pays the year and a second one owes and withholds nothing.",
-          "MATCH: art. 144 as replaced in 2024: silent on the first year, no mention of the regulation.",
+          "MATCH: art. 144 of the renewal of 2024, on the image of p. 48: silent on the first year and on the payslip, no mention of the regulation. It read 389 for the firm from 2026: a stroke of a signature crosses the last figure, which is 380 on the page enlarged.",
           "NOT SETTLED for it: the payslip of the withholding. No text names it; it is sure only that the whole 50.00 is of the worker and that the firm pays it at once. The payslip of the enrolment stays a declared reading.",
           "DIFFERENT, only on the cost of the firm: for a quadro enrolled in an earlier year whom a new firm hires on 15 June 2026 it prefers the whole 380.00 to the 222.00 of the table, on the words 'primo anno di iscrizione a QuAS', and calls the texts ambiguous. Kept on the table, as the guide counts every enrolment begun during the year (p. 19).",
           "OPEN: a quadro of an earlier year who leaves in March still owes the fund the whole 50.00; no text says who bears the part not yet withheld. The run withholds a twelfth a month, as before."
