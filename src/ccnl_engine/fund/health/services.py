@@ -48,6 +48,7 @@ from ccnl_engine.fund.health.rules import (
     fund_rate_base,
     with_opt_ins,
 )
+from ccnl_engine.fund.health.stated.rules import with_stated_rates
 from ccnl_engine.fund.health.suspension.rules import suspend
 from ccnl_engine.fund.health.yearly.rules import yearly_share
 from ccnl_engine.ledger.models import AccountKind
@@ -93,8 +94,7 @@ def contractual_funds(ctx: RunContext, *, unpaid_leave: bool = False) -> FundOut
     """Return the shares or the elements of the funds of the run.
 
     Returns:
-        The outcome; empty when no fund of the CCNL covers the worker, and
-        without the funds an ``unpaid_leave`` of the whole month suspends.
+        The outcome, without the funds an ``unpaid_leave`` month suspends.
     """
     listed = ctx.contract.ccnl.parameters.health_funds
     covered = tuple(f for f in listed if _covers(ctx, f))
@@ -103,6 +103,7 @@ def contractual_funds(ctx: RunContext, *, unpaid_leave: bool = False) -> FundOut
         return FundOutcome(issues=suspension)
     stated = ctx.request.employer.contractual_funds
     funds = by_default(one_per_group(covered, stated), stated)
+    funds, unrated = with_stated_rates(funds, ctx.request.employer.fund_rates)
     chosen = tuple(f for f in funds if a_choice(f))
     if stated is None and chosen:
         owed = tuple(f for f in funds if not a_choice(f))
@@ -120,7 +121,7 @@ def contractual_funds(ctx: RunContext, *, unpaid_leave: bool = False) -> FundOut
         )
         outcome = with_opt_ins(ctx, funds, paid, _post)
     notice = fund_notices(ctx, funds, stated)
-    return replace(outcome, issues=(*outcome.issues, *notice, *suspension))
+    return replace(outcome, issues=(*outcome.issues, *unrated, *notice, *suspension))
 
 
 def _post(

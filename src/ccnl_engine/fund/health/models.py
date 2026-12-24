@@ -94,8 +94,7 @@ class ContractualFund(EmployerSubsectors):
         fixed_term_opt_in: Fixed terms a ``permanent_only`` fund enrols on
             request (``Employment.fund_opt_ins``); ``None`` for none.
         fixed_term_only: Whether only fixed terms are covered (EBAN 0.60%).
-        minimum_fixed_term_months: Months a stated fixed term must reach to
-            be covered (FASDA: "almeno pari a 12 mesi").
+        minimum_fixed_term_months: Months a fixed term must reach (FASDA: 12).
         fixed_term_over_months: Whether to exceed them (EASI: "superiore a 12").
         fixed_term_months_in_year: Whether those months count only within the
             calendar year of the run (FASA: nine months "nell'anno solare").
@@ -109,7 +108,7 @@ class ContractualFund(EmployerSubsectors):
             base salary (Commercio Art. 23, "paga base e contingenza").
         rate_base: ``minimum`` for the base salary and the
             ``rate_allowances``, ``monthly_pay`` for the pay of the run.
-        employer: Employer share a month.
+        employer: Employer share a month; ``None`` when the CCNL prints none.
         reduced_employer: Share at most at ``reduced_up_to_weekly_hours``.
         reduced_up_to_weekly_hours: Weekly hours of the reduced shares.
         employee: Worker share a month, withheld from the pay.
@@ -127,7 +126,7 @@ class ContractualFund(EmployerSubsectors):
             funds, with a notice, and only when named once it states them
             (Sanedil: unless the employer's Cassa Edile collects it).
         on_statement: Whether the fund is posted only when the employer names
-            it, with a notice when it states none (Commercio art. 259).
+            it (Commercio art. 259).
         minimum_hours: Hours a month a rate is read on at least, for a
             worker paid by the hour: the full-time hourly base of the named
             elements times the paid hours or this floor (Sanedil: "da
@@ -190,7 +189,7 @@ class ContractualFund(EmployerSubsectors):
     group: str | None = None
     rate_allowances: frozenset[str] = frozenset()
     rate_base: Literal["minimum", "monthly_pay"] = "minimum"
-    employer: FundAmount
+    employer: FundAmount | None = None
     reduced_employer: FundAmount | None = None
     reduced_up_to_weekly_hours: Decimal | None = Field(default=None, gt=0)
     employee: FundAmount | None = None
@@ -224,6 +223,9 @@ class ContractualFund(EmployerSubsectors):
         choice = self.alternative or self.alternative_in or self.group
         if (self.default_paid or self.on_statement) and choice:
             msg = f"{self.code}: a fund paid by default has no alternative or group"
+            raise ValueError(msg)
+        if self.employer is None and not self.on_statement:
+            msg = f"{self.code}: a fund without a measure is posted on_statement"
             raise ValueError(msg)
         if self.charged_in_months and self.charged_in_month is not None:
             msg = f"{self.code}: state charged_in_month or charged_in_months"

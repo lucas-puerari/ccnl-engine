@@ -59,20 +59,20 @@
         "document_id": "confcommercio-tds-2026",
         "section": "Art. 259 (PDF p. 250)"
       },
-      "discriminant": "EmployerProfile.contractual_funds",
+      "discriminant": "EmployerProfile.contractual_funds, EmployerProfile.fund_rates",
       "rule": "ccnl/commercio-confcommercio:assistance_contribution",
       "calculation": "assistance_contribution",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/fund/health/test_on_statement.py::test_the_base_of_lazio[gross-pay]",
-        "tests/mutation/ccnl_engine/fund/health/test_on_statement.py::test_the_base_of_lazio[lazio]",
+        "tests/mutation/ccnl_engine/fund/health/test_on_statement.py::test_named_without_a_rate_it_is_a_notice",
         "tests/mutation/ccnl_engine/fund/health/test_on_statement.py::test_the_contribution_on_the_thirteenth",
-        "tests/mutation/ccnl_engine/fund/health/test_on_statement.py::test_the_named_contribution_takes_both_shares",
-        "tests/mutation/ccnl_engine/fund/health/test_on_statement.py::test_the_shares_of_bolzano",
-        "tests/mutation/ccnl_engine/fund/health/test_on_statement.py::test_unnamed_it_is_a_notice[milano]",
-        "tests/mutation/ccnl_engine/fund/health/test_on_statement.py::test_unnamed_it_is_a_notice[roma]"
+        "tests/mutation/ccnl_engine/fund/health/test_on_statement.py::test_the_stated_rate[employer-alone]",
+        "tests/mutation/ccnl_engine/fund/health/test_on_statement.py::test_the_stated_rate[gross-pay]",
+        "tests/mutation/ccnl_engine/fund/health/test_on_statement.py::test_the_stated_rate[minimum]",
+        "tests/mutation/ccnl_engine/fund/health/test_on_statement.py::test_the_worker_share_is_off_the_net_pay",
+        "tests/mutation/ccnl_engine/fund/health/test_on_statement.py::test_unnamed_it_is_a_notice"
       ],
-      "remediation": "Art. 259 leaves the measure to separate agreements. The funds ascom_covelco (employer 1.20% and worker 0.10% of the gross pay, documents of the Confcommercio associations of 2012 and June 2026), ascom_covelco_lazio (the same rates on paga base, contingenza and terzo elemento) and ascom_covelco_bolzano (0.40% each of paga base and contingenza) are posted only when the employer names them in EmployerProfile.contractual_funds, with a notice otherwise (maintainer decision of 22 December 2026). No primary source prints the worker's 0.10%, only documents of the associations of Milano and Lazio: recheck it when a document of the unions or of INPS gives it."
+      "remediation": "Art. 259 leaves the measure to separate agreements, not found signed. The fund ascom_covelco is posted only when the employer names it in EmployerProfile.contractual_funds (maintainer decision of 22 December 2026), at the rate and on the base it states in EmployerProfile.fund_rates, with a notice when either is missing. Encode a rate when a signed agreement or an INPS document prints it."
     },
     {
       "id": "assistance_contribution_apprentice",

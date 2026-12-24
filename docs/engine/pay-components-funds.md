@@ -97,6 +97,14 @@ an element or a group:
 | the fund is named | employer share to `bilateral_fund_employer`, INPS solidarity on it (10% for a health fund) to `employer_contributions`, worker share withheld to `bilateral_fund_employee` and, for a health fund, taken out of the IRPEF base (TUIR art. 51 c. 2 lett. a); on the extra months only when the CCNL says so |
 | the fund is not named | the elemento distinto as an earning in the INPS and IRPEF bases (and the TFR base when the CCNL says so), on the extra months when it is due "per 14 mensilità" |
 
+A CCNL may owe a contribution and leave its measure to agreements it does not
+print (Commercio art. 259, the contributo di assistenza contrattuale,
+`ascom_covelco`). The employer that pays it names the fund and states the
+rate: `EmployerProfile.fund_rates={"ascom_covelco": FundRate(employer, worker,
+FundRateBase.MINIMUM)}`, `MONTHLY_PAY` for a share of the gross pay. Named
+without a rate, nothing is posted, with the non-blocking notice
+`contractual_fund_rate_unknown`; not named, nothing is posted.
+
 The shares are per capita: a fixed share is due in full whatever the part
 time, a share in percent follows the minimo of the run. A health fund is
 owed for every month of the employment, the months of a vertical part time

@@ -200,6 +200,11 @@ _NOT_EXERCISED: dict[str, str] = {
         "Autoscuole), which the cases do not run; tests/knowledge/ccnl_engine/"
         "fund/test_first_enrolment_fees_text.py compares stated and unknown days"
     ),
+    "EmployerProfile.fund_rates": (
+        "read only for a fund the employer names and the CCNL prints no rate of "
+        "(Commercio art. 259), which the cases do not run; tests/mutation/"
+        "ccnl_engine/fund/health/test_on_statement.py compares both"
+    ),
     "EmployerProfile.territorial_shares": (
         "read only on a run of an edilizia-industria province whose CCNL "
         "declares territorial_conditions, which the cases do not run; "

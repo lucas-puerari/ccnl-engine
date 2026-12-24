@@ -237,7 +237,7 @@
       },
       {
         "kind": "source",
-        "text": "NOT CONFIRMED BY A PRIMARY SOURCE: the rates of the contributo di assistenza contrattuale (art. 259), the worker's 0.10% (Covelco) first of all, which only documents of the associations of Milano, Lazio and Bolzano print; it is withheld only when the employer names the fund."
+        "text": "CONTRIBUTO DI ASSISTENZA CONTRATTUALE (art. 259, PDF p. 250): the CCNL leaves the measure to 'appositi accordi e regolamenti', which were not found signed. The employer that pays it names the fund ascom_covelco in EmployerProfile.contractual_funds and states its rate, of the employer and of the worker, and the base in EmployerProfile.fund_rates; named without a rate it is not posted, with a notice."
       },
       {
         "kind": "source",
@@ -1134,156 +1134,29 @@
       },
       {
         "code": "ascom_covelco",
-        "description": "Contributo di assistenza contrattuale (Ascom W020, Covelco W030), Art. 259, outside Lazio and Bolzano",
-        "rate_base": "monthly_pay",
-        "employer": {
-          "rate": {
-            "periods": [
-              {
-                "valid_from": "2012-01-01",
-                "valid_until": null,
-                "value": "0.012"
-              }
-            ]
-          }
-        },
-        "employee": {
-          "rate": {
-            "periods": [
-              {
-                "valid_from": "2012-01-01",
-                "valid_until": null,
-                "value": "0.001"
-              }
-            ]
-          }
-        },
-        "extra_months": true,
-        "on_statement": true,
-        "provenance": {
-          "status": "derived",
-          "location": {
-            "source_document": {
-              "document_id": "federlingue-quote-2026",
-              "title": "Federlingue (Confcommercio Milano), quote e contributo di adesione contrattuale, giugno 2026",
-              "kind": "associazione",
-              "url": "https://www.federlingue.it/export/sites/unione/federlingue/chi_siamo/come-associarsi/quote.pdf",
-              "published_on": "2026-06-18",
-              "sha256": "8139266a925d1260ef5ab4a3d96f2b45bad24c27252f560e52b85ce8ccbcffab"
-            },
-            "page": "1",
-            "section": "Contributo di adesione contrattuale (ASCOM 1,20)",
-            "quote": "La misura del Contributo di adesione contrattuale è pari all’1,20% della retribuzione lorda mensile dei lavoratori. Il versamento avviene tramite INPS (UNIEMENS) con codice di versamento: W020."
-          },
-          "transformation": "Art. 259 of the 2026 text (PDF p. 250) binds every employer applying the CCNL and its workers and leaves the measure to 'appositi accordi e regolamenti' with the institute that collects it: the rates differ by province, so the fund is posted only when the employer names it. Employer 1.20% of the gross monthly pay. Worker 0.10%, the Covelco: the contribution tables of Confcommercio Milano (Informatore, January 2012, pp. 28-33) list 'Contributo ASCOM 1,20' and 'Contributo COVELCO 0,10' for apprentices, operai, impiegati and quadri; Lazio has its own base (ascom_covelco_lazio). Charged on the extra months too, which are pay of the worker.",
-          "note": "NOT CONFIRMED BY A PRIMARY SOURCE: no national agreement prints the worker's 0.10%, which rests on documents of the associations of Milano and Lazio. The worker's share rests on older and local documents, and one of them (Ires Veneto 2002-2004) splits a Covelco of 0.20% in halves between employer and worker. INPS lists W020 'ASCOM-capoluoghi provinciali' and W030 'COVELCO-capoluoghi prov.ali' (UniEmens technical annex, 29 June 2023) without rates. The worker's share is not left out of the IRPEF base: no rule of art. 51 TUIR was found for it."
-        }
-      },
-      {
-        "code": "ascom_covelco_lazio",
-        "description": "Contributo di assistenza contrattuale (Ascom W020, Covelco W030), Art. 259, Lazio",
-        "provinces": [
-          "IT-FR",
-          "IT-LT",
-          "IT-RI",
-          "IT-RM",
-          "IT-VT"
-        ],
+        "description": "Contributo di assistenza contrattuale (Ascom W020, Covelco W030), Art. 259",
         "rate_allowances": [
           "CONTINGENZA_EDR",
           "TERZO_ELEMENTO_NAZIONALE"
         ],
-        "employer": {
-          "rate": {
-            "periods": [
-              {
-                "valid_from": "2020-09-01",
-                "valid_until": null,
-                "value": "0.012"
-              }
-            ]
-          }
-        },
-        "employee": {
-          "rate": {
-            "periods": [
-              {
-                "valid_from": "2020-09-01",
-                "valid_until": null,
-                "value": "0.001"
-              }
-            ]
-          }
-        },
         "extra_months": true,
         "on_statement": true,
         "provenance": {
           "status": "derived",
           "location": {
             "source_document": {
-              "document_id": "ebit-lazio-come-aderire",
-              "title": "EBiT Lazio, Ente Bilaterale del Terziario del Lazio, Come aderire",
+              "document_id": "confcommercio-tds-2026",
+              "title": "CCNL Terziario Distribuzione e Servizi, testo 2026 (Confcommercio)",
               "kind": "associazione",
-              "url": "https://ebitlazio.it/come-aderire.html",
-              "sha256": "e7ab10066d324aeabe5ef4e6c166c2b3098d85891ecbbe3f0db6689b15255398"
+              "url": "https://www.confcommercio.it/documents/20126/64376/CCNL_dipendenti-terziario-distribuzione-servizi_2026.pdf/f0e7f8ce-b355-e3bf-fe51-6200636391a8?version=1.0&t=1",
+              "sha256": "5701a97dd70639aa718f949c7899aff33d313cb04e18b073649399a46dc6eb51"
             },
-            "page": "1",
-            "section": "Assistenza Contrattuale",
-            "quote": "composta di due aliquote, da calcolare su paga base, indennità di contingenza e terzo elemento della retribuzione di ogni dipendente, per 14 mensilità: Aliquota Azienda 1,20%; Aliquota Dipendente 0,10%."
+            "page": "250",
+            "section": "Art. 259 - Contributi di assistenza contrattuale (adesione contrattuale)",
+            "quote": "sono tenuti alla corresponsione dei contributi di cui al precedente capoverso tutti i datori di lavoro, che applicano ai sensi del primo comma del presente articolo il presente CCNL, i rispettivi dipendenti. Le misure contributive annuali e le relative norme di esazione formeranno oggetto di appositi accordi e regolamenti"
           },
-          "transformation": "Art. 259 of the 2026 text (PDF p. 250) leaves the measure to 'appositi accordi e regolamenti': the fund is posted only when the employer names it. Lazio: 1.20% and 0.10% of paga base, contingenza and terzo elemento for 14 months, not of the gross pay as in Milano; the presentation of EBiT Lazio of September 2020 (p. 4) prints the same base and 'Covelco (0,10%)', whence valid_from.",
-          "note": "Web page without a date, read on 22 December 2026: a secondary document, no agreement of the parties prints the rates. A provincial third element, paid as an individual element, is not in the base."
-        }
-      },
-      {
-        "code": "ascom_covelco_bolzano",
-        "description": "Contributo di assistenza contrattuale (Ascom W020, Covelco W030), Art. 259, provincia di Bolzano",
-        "provinces": [
-          "IT-BZ"
-        ],
-        "rate_allowances": [
-          "CONTINGENZA_EDR"
-        ],
-        "employer": {
-          "rate": {
-            "periods": [
-              {
-                "valid_from": "2008-07-18",
-                "valid_until": null,
-                "value": "0.004"
-              }
-            ]
-          }
-        },
-        "employee": {
-          "rate": {
-            "periods": [
-              {
-                "valid_from": "2008-07-18",
-                "valid_until": null,
-                "value": "0.004"
-              }
-            ]
-          }
-        },
-        "extra_months": true,
-        "on_statement": true,
-        "provenance": {
-          "status": "derived",
-          "location": {
-            "source_document": {
-              "document_id": "ebk-bolzano-come-aderire",
-              "title": "EBK, Ente Bilaterale del Terziario di Bolzano, Come aderire",
-              "kind": "associazione",
-              "url": "https://ebk.bz.it/it/come-aderire",
-              "sha256": "5fe557fcc3e39613d034ddf6e6b559a323ab8e6a95ebe8e38b8c1d02f525cce5"
-            },
-            "page": "1",
-            "section": "Il contributo Ascom/Co.ve.l.co.",
-            "quote": "Il contributo mensile Ascom/Co.ve.l.co. è pari allo 0,80 percento paga base e contingenza, di cui 0,40 percento è a carico dell'azienda, e l'altro 0,40 percento è a carico del dipendente."
-          },
-          "transformation": "Art. 259 of the 2026 text (PDF p. 250) binds every employer applying the CCNL and its workers and leaves the measure to 'appositi accordi e regolamenti' with the institute that collects it: the rates differ by province, so the fund is posted only when the employer names it. Bolzano: 0.40% each of paga base and contingenza, 'Deve essere versato per 14 mensilità'. From the CCNL of 18 July 2008 the page names.",
-          "note": "Web page without a date, read on 22 December 2026."
+          "transformation": "The CCNL binds the employers and the workers and prints no measure: the fund has no amount here, is posted only when the employer names it, and at the rate and on the base the employer states (EmployerProfile.fund_rates). The base 'minimum' is paga base, contingenza and EDR and terzo elemento nazionale, 'monthly_pay' the gross pay of the run. Charged on the extra months too, as the pages of the associations that name the number of payments say 14.",
+          "note": "No signed agreement or INPS document with the rate was found (searched on 22, 23 and 24 December 2026). Pages of the associations print 1.20% and 0.10% of the gross pay (Milano), the same rates of paga base, contingenza and terzo elemento (Lazio) and 0.40% each of paga base and contingenza (Bolzano); they are secondary and are not encoded. The worker's share is not left out of the IRPEF base: no rule of art. 51 TUIR was found for it."
         }
       }
     ],
@@ -5219,7 +5092,7 @@
     "effective_until": null,
     "source": "https://uiltucs.it/wp-content/uploads/2022/02/testo-unico-CCNL-TDS-Confcommercio-2019.pdf",
     "verification_status": "unverified",
-    "source_hash": "70b8cbc00e57d071e7c768eacc09d1310ba0d878daeb36f24395682abd83d78b",
+    "source_hash": "593653035980122537df8c0c1a192f5e02f81d1121570e21e0cdf9656bda3560",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -12088,6 +11961,28 @@
           "Betting agencies, all as printed: hired before 1 January 2000; six biennial increments of 30.99, 33.57, 35.12, 38.73 and 43.90 matured 'dopo il 1° ottobre 1998', not recomputed on a promotion; thirty days of ferie for those who already had them; ten months at full pay, the indemnity topped up to 100% of the 'retribuzione giornaliera netta'.",
           "Trieste and Gorizia, all as printed: in service on 1 October 1976, topped up to 100% 'della retribuzione', with no word of net; in Trieste, over ten years of service on that day (hired by 30 September 1966), 50% from day 181 to day 270.",
           "Not covered by this entry, being the work of the same model: the choice between the two readings of each silent point, declared in the notes on 23 December 2026 (the ten months of each illness, the days back at work, gross or net, the count of days 181-270). The text leaves them open."
+        ]
+      },
+      {
+        "id": "2026-12-24-ai-commercio-assistance-contribution-rate",
+        "date": "2026-12-24",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Art. 259 (PDF p. 250), the measure of the contributo di assistenza contrattuale.",
+        "independence": "same_process",
+        "checked": [
+          "parameters.health_funds"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.confcommercio.it/documents/20126/64376/CCNL_dipendenti-terziario-distribuzione-servizi_2026.pdf/f0e7f8ce-b355-e3bf-fe51-6200636391a8?version=1.0&t=1",
+            "sha256": "5701a97dd70639aa718f949c7899aff33d313cb04e18b073649399a46dc6eb51"
+          }
+        ],
+        "findings": [
+          "The rates of 22 December 2026 (1.20% and 0.10%, Bolzano 0.40% each) rested on pages of the associations alone: no signed agreement or INPS document prints them. They are taken out with the funds of Lazio and Bolzano; the employer states the rate of the agreement it applies.",
+          "At level 4, 1,781.68 a month, a run that named the fund posted 21.38 of the employer and 1.78 of the worker (7.13 each in Bolzano): it posts them now only with the rate stated, and gives a notice without it."
         ]
       }
     ],

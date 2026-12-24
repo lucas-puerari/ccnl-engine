@@ -5,7 +5,8 @@ employer states (``EmployerProfile.contractual_funds``): left unstated, it
 is a missing fact.  A fund ``default_paid`` is posted when the employer
 states no funds, with a notice that does not block the run, and only when
 named once the employer states them.  A fund ``on_statement``, whose
-measure the CCNL leaves to other agreements (Commercio art. 259) or whose
+measure the CCNL leaves to other agreements (Commercio art. 259, with the rate
+in ``EmployerProfile.fund_rates``) or whose
 payment a worker may refuse (Turismo art. 249), is posted only when named,
 with a notice when no funds are stated.  A fund of named provinces is posted
 only when the work province is one of them; an unstated province
@@ -85,6 +86,8 @@ def statement_notice(
     named = [f.code for f in funds if f.on_statement]
     if stated is not None or not named:
         return ()
+    unrated = any(f.on_statement and f.employer is None for f in funds)
+    rate = ", with its rate in EmployerProfile.fund_rates" if unrated else ""
     return (
         CalculationIssue(
             code=ON_STATEMENT,
@@ -93,7 +96,7 @@ def statement_notice(
                 "the payment depends on facts the run does not hold (a "
                 "provincial agreement, the refusal of the worker): nothing "
                 "is posted; name it in "
-                "EmployerProfile.contractual_funds if the employer pays it"
+                f"EmployerProfile.contractual_funds if the employer pays it{rate}"
             ),
             status=CalculationStatus.PROVISIONAL,
             cause=IssueCause.RULE,

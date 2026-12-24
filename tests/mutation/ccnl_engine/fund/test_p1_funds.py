@@ -68,7 +68,5 @@ def test_commercio_models_its_funds() -> None:
         "quadrifor",
         "sanimpresa",
         "ascom_covelco",
-        "ascom_covelco_bolzano",
-        "ascom_covelco_lazio",
     }
     assert "health_and_bilateral_funds" not in variants
