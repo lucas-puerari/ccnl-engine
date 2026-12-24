@@ -181,19 +181,28 @@ class TestLoadMetalmeccanicoConfapi:
         value = ccnl.parameters.additional_months.value_at(date(2026, 1, 1))
         assert value == Decimal(13)
 
-    def test_confapi_fixed_allowances_are_the_edr_and_the_quadri_allowance(
+    def test_confapi_fixed_allowances_of_each_level(
         self,
     ) -> None:
-        """The EDR on every level (Protocollo 1992); quadri of 8 and 9 (Art. 98)."""
+        """The EDR (Protocollo 1992) and the cash handling (art. 46) on every level.
+
+        The quadri allowance of 8 and 9 is of art. 98.
+        """
+        cash = "MANEGGIO_DENARO"
         ccnl = load_ccnl("metalmeccanico-confapi")
         codes = {
             level.code: tuple(a.code for a in level.fixed_allowances)
             for level in ccnl.levels
         }
         assert codes == {
-            **{str(n): ("EDR",) for n in range(1, 8)},
-            "8": ("EDR", "IND_FUNZIONE_QUADRO", "IND_FUNZIONE_QUADRO_OREFICERIA"),
-            "9": ("EDR", "IND_FUNZIONE_QUADRO"),
+            **{str(n): ("EDR", cash) for n in range(1, 8)},
+            "8": (
+                "EDR",
+                "IND_FUNZIONE_QUADRO",
+                "IND_FUNZIONE_QUADRO_OREFICERIA",
+                cash,
+            ),
+            "9": ("EDR", "IND_FUNZIONE_QUADRO", cash),
         }
 
 

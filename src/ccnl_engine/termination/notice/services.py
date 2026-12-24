@@ -17,7 +17,7 @@ from ccnl_engine.employment.apprentice.inputs import Apprentice
 from ccnl_engine.employment.fixed_term.inputs import FixedTerm
 from ccnl_engine.employment.inputs import Permanent
 from ccnl_engine.employment.period.causes import NaspiCase, TerminationCause
-from ccnl_engine.termination.notice.absences import notice_absences
+from ccnl_engine.termination.notice.absences import notice_absences, open_absences
 from ccnl_engine.termination.notice.deferral.rules import deferral_absences
 from ccnl_engine.termination.notice.fixed_term.rules import closure_covered
 from ccnl_engine.termination.notice.protection.rules import housed_notice
@@ -61,6 +61,7 @@ class NoticeTerms:
             working days.
         absences: The documented sickness and work injuries that suspend the
             notice, by a CCNL that says so (:mod:`.absences`).
+        open_absences: Those a clause may suspend a resignation's notice for.
         deferral: The sickness, work injuries and ferie a dismissal notice
             may not start in, by a CCNL that says so (:mod:`.deferral.rules`).
         ground: The ground of a dismissal, ``None`` when not stated.
@@ -111,6 +112,7 @@ class NoticeTerms:
     week_days: int | None = None
     holidays: NationalHolidays | None = None
     absences: tuple[tuple[date, date], ...] = ()
+    open_absences: tuple[tuple[date, date], ...] = ()
     deferral: tuple[tuple[date, date], ...] = ()
     ground: DismissalGround | None = None
     disciplinary: bool | None = None
@@ -280,9 +282,8 @@ def notice_terms(ctx: RunContext) -> NoticeTerms:
         category=ctx.worker_category,
         week_days=request.full_time_week_days,
         holidays=ctx.repo.load_national_holidays(),
-        absences=notice_absences(
-            ctx, rules, None if period is None else period.ended_by
-        ),
+        absences=notice_absences(ctx, rules),
+        open_absences=open_absences(ctx, rules),
         deferral=deferral_absences(ctx, rules),
         roles=request.roles,
         training_ended_on=_training_end(ctx),

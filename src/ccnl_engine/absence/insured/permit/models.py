@@ -13,6 +13,7 @@ contributions.
 
 from __future__ import annotations
 
+from datetime import date
 from decimal import Decimal
 from typing import Annotated
 
@@ -56,12 +57,15 @@ class MedicalPermitRules(BaseModel):
             tops the indemnity up to (Metalmeccanica Federmeccanica Titolo VII
             art. 12: "fino al raggiungimento della normale retribuzione");
             zero for a CCNL that adds nothing.
+        from_day: The first day of the clause, ``None`` when it is in force as
+            long as the law (Confapi: the renewal of 4 June 2026).
         provenance: The clause.
     """
 
     model_config = ConfigDict(extra="forbid", frozen=True)
 
     integration_rate: _Share
+    from_day: date | None = None
     provenance: RuleProvenance
 
 

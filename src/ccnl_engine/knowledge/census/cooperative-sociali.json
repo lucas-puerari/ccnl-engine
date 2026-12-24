@@ -1008,11 +1008,14 @@
         "section": "Art. 9(C)(2)"
       },
       "discriminant": "november_fourth_company_option",
-      "rule": "ccnl/cooperative-sociali:paid_leave",
+      "rule": "src/ccnl_engine/knowledge/agreement/cooperative-sociali.json#work_rules.sunday_holidays",
       "calculation": "paid_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Art. 60 (PDF p. 97): 'Su richiesta anticipata del lavoratore [...] la direzione aziendale potrà concedere in sostituzione della retribuzione aggiuntiva di cui al presente comma il corrispondente permesso retribuito', and art. 9 C (p. 28) for an agreement at the firm. The run always pays the day more (60.15 at C1) and has no input for a worker who chose the permit: an optional fact of the run is needed."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_holiday_as_permit_text.py::test_the_permit_takes_the_place_of_the_day[cooperative-sociali-C1-permits0-paid0]",
+        "tests/knowledge/ccnl_engine/compensation/test_holiday_as_permit_text.py::test_the_permit_takes_the_place_of_the_day[cooperative-sociali-C1-permits1-paid1]"
+      ],
+      "remediation": "Recheck art. 60 (PDF p. 97) and art. 9 C (p. 28) when the text changes. The caller names the day taken as a permit (PeriodFacts.holidays_as_permit); without it the day more is paid."
     },
     {
       "id": "paid_leave_professional_training_100h",
@@ -1376,7 +1379,7 @@
       "scenarios": [
         "tests/knowledge/ccnl_engine/working_time/test_cooperative_sociali_hours_text.py::test_a_holiday_adds_nothing_in_an_absence_of_the_worker[None-1684.09]"
       ],
-      "remediation": "Recheck art. 60; the paid permit in its place is the row paid_leave_november_fourth_company_option, still open."
+      "remediation": "Recheck art. 60 (PDF p. 97) when the text changes. The paid permit in the place of the day is the row paid_leave_november_fourth_company_option."
     },
     {
       "id": "sunday_holiday_public_holidays_and_restday_1_26",
