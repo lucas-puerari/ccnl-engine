@@ -187,6 +187,14 @@ def test_the_first_employer_of_the_year_pays_it(
     assert (_NOTICE in {i.code for i in result.issues}) is noticed
 
 
+@pytest.mark.parametrize("ccnl_id", list(_AGREEMENTS))
+def test_a_second_employer_of_the_year_owes_nothing(ccnl_id: str) -> None:
+    """No share and no fee of the enrolment, in any agreement."""
+    result = _run(ccnl_id, date(2026, 6, 15), 6, frozenset({"quas"}))
+
+    assert _shares(result) == _NOTHING
+
+
 @pytest.mark.parametrize("month", [3, 4])
 def test_a_firm_that_does_not_pay_owes_the_element(month: int) -> None:
     """37.00 a month in the first year too, and nothing of the fund."""
@@ -241,16 +249,25 @@ def _year(
             employment_changes=changes,
         )
     )
-    charged = {
-        (r.run.month, r.run.run_kind): _shares(r) for r in year.period_results if r.run
-    }
-    return {month: s for (month, _), s in charged.items() if any(s)}
+    charged = [(r.run.month, _shares(r)) for r in year.period_results if r.run]
+    months = [month for month, shares in charged if any(shares)]
+    assert len(months) == len(set(months)), "a month charged by two runs"
+    return {month: shares for month, shares in charged if any(shares)}
 
 
 def test_who_leaves_in_the_first_year_owes_no_more() -> None:
     """10 March to 30 June: 325.00 + 285.90 and 56.00 in March, then nothing."""
     period = EmploymentPeriod(
         date(2026, 3, 10), date(2026, 6, 30), TerminationCause.RESIGNATION
+    )
+
+    assert _year("Q", period) == {3: (Decimal("610.90"), Decimal("56.00"))}
+
+
+def test_who_is_hired_and_leaves_in_the_same_month() -> None:
+    """10 to 25 March: charged once over all the runs of the month."""
+    period = EmploymentPeriod(
+        date(2026, 3, 10), date(2026, 3, 25), TerminationCause.RESIGNATION
     )
 
     assert _year("Q", period) == {3: (Decimal("610.90"), Decimal("56.00"))}

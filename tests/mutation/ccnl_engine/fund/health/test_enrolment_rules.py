@@ -145,6 +145,8 @@ def test_the_year_paid_by_an_earlier_employer_is_an_enrolment() -> None:
     assert enrolment_fee(_fund(_FIRST), _ctx(joined=other, paid=paid)) == 0
     assert enrolment_fee(_fund(_FIRST), _ctx(joined=paid, paid=other)) == 0
     assert enrolment_fee(_fund(_FIRST), _ctx(paid=other)) == 340
+    assert enrolment_fee(_fund(_FEE), _ctx(paid=paid)) == 0
+    assert enrolment_fee(_fund(_FEE), _ctx(paid=other)) == 15
 
 
 def test_the_unstated_enrolment_has_a_notice() -> None:
