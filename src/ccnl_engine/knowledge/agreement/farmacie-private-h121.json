@@ -439,6 +439,49 @@
         "findings": [
           "Art. 51 counts as a whole month a fraction of more than 15 days 'a tutti gli effetti contrattuali': the file left it open or asked for a month served whole."
         ]
+      },
+      {
+        "id": "2026-12-23-ai-overtime-rates",
+        "date": "2026-12-23",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Overtime: art. 18, PDF p. 13 (page image), with artt. 23 and 25, p. 14 to 16 (text layer).",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.time_supplements.overtime_bands"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.mnlf.it/documenti/ContrattoCollettivoNazionalediLavorodeidipendentidafarmaciaprivata2021.pdf",
+            "sha256": "b6798989a01293d9629dc61f8cb56faeb07f4f5eb4d447526b911c761ac40214"
+          }
+        ],
+        "findings": [
+          "Night overtime on a holiday was 75%, which the article does not have: 40%, the larger of the two premiums that are not added up.",
+          "20%, 40% and 30% match the text."
+        ]
+      },
+      {
+        "id": "2026-12-23-ai-individual-elements",
+        "date": "2026-12-23",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Whether the individual elements of the worker enter the hourly base: artt. 18, 54 and 55, PDF pp. 12, 13 and 25 (page images); art. 19, p. 13 and 14 (text layer).",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.time_supplements.individual_elements"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.mnlf.it/documenti/ContrattoCollettivoNazionalediLavorodeidipendentidafarmaciaprivata2021.pdf",
+            "sha256": "b6798989a01293d9629dc61f8cb56faeb07f4f5eb4d447526b911c761ac40214"
+          }
+        ],
+        "findings": [
+          "Art. 18 pays the hour at the retribuzione di fatto and the premium on the normale retribuzione: in_hourly_base hour_only. A worker with a superminimo was refused on overtime and night service."
+        ]
       }
     ]
   },
@@ -2008,7 +2051,7 @@
     "effective_until": null,
     "source": "https://www.mnlf.it/documenti/ContrattoCollettivoNazionalediLavorodeidipendentidafarmaciaprivata2021.pdf",
     "verification_status": "unverified",
-    "source_hash": "fd2f4fadad9242d7007d8fa1864a4d480b4ac6651f1a63c202a163255b01d4a4",
+    "source_hash": "3739b186aa239d74a88edc66101d08caa43b60c66a793bdeed56a08a9689aedf",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -2018,7 +2061,7 @@
       "overtime_bands": [
         {
           "code": "OT_DIURNO",
-          "description": "Straordinario feriale diurno",
+          "description": "Straordinario oltre la 40a ora settimanale",
           "kind": "percentage",
           "rate": {
             "periods": [
@@ -2034,27 +2077,35 @@
             "weekday"
           ],
           "provenance": {
-            "status": "derived",
+            "status": "verified",
             "location": {
               "source_document": {
-                "document_id": "ccnl-farmacie-private-2021",
-                "title": "CCNL Farmacie Private (MNLF / Federfarma) 2021",
-                "kind": "tabella_retributiva",
-                "url": "https://www.mnlf.it/documenti/ContrattoCollettivoNazionalediLavorodeidipendentidafarmaciaprivata2021.pdf"
+                "document_id": "menti-contrattocollettivonazionaledilavorodeidipendentidafarmaciaprivata2021-pdf",
+                "title": "https://www.mnlf.it/documenti/ContrattoCollettivoNazionalediLavorodeidipendentidafarmaciaprivata2021.pdf",
+                "kind": "associazione",
+                "url": "https://www.mnlf.it/documenti/ContrattoCollettivoNazionalediLavorodeidipendentidafarmaciaprivata2021.pdf",
+                "sha256": "b6798989a01293d9629dc61f8cb56faeb07f4f5eb4d447526b911c761ac40214"
               },
-              "section": "Art. straordinario — maggiorazione 20%"
+              "page": "13",
+              "section": "Art. 18",
+              "quote": "20% per le prestazioni di lavoro eccedenti la 40° ora settimanale"
             },
+            "transformation": "Overtime past the 40th hour: 20%. A Sunday is not among the giorni festivi of art. 23 (p. 14), so overtime on a Sunday with the rest on another day keeps it; the other reading, the Sunday as festivo, is 30%.",
             "extraction": {
-              "method": "manual",
-              "extraction_timestamp": "2026-09-08T00:00:00",
-              "verification_status": "unverified",
-              "effective_from": "2021-01-01"
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-23T14:01:43Z",
+              "effective_from": "2021-01-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T14:01:43Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-23-ai-overtime-rates"
             }
           }
         },
         {
           "code": "OT_NOTTURNO",
-          "description": "Straordinario feriale notturno",
+          "description": "Straordinario notturno, dalle 22 alle 6",
           "kind": "percentage",
           "rate": {
             "periods": [
@@ -2070,21 +2121,29 @@
             "night"
           ],
           "provenance": {
-            "status": "derived",
+            "status": "verified",
             "location": {
               "source_document": {
-                "document_id": "ccnl-farmacie-private-2021",
-                "title": "CCNL Farmacie Private (MNLF / Federfarma) 2021",
-                "kind": "tabella_retributiva",
-                "url": "https://www.mnlf.it/documenti/ContrattoCollettivoNazionalediLavorodeidipendentidafarmaciaprivata2021.pdf"
+                "document_id": "menti-contrattocollettivonazionaledilavorodeidipendentidafarmaciaprivata2021-pdf",
+                "title": "https://www.mnlf.it/documenti/ContrattoCollettivoNazionalediLavorodeidipendentidafarmaciaprivata2021.pdf",
+                "kind": "associazione",
+                "url": "https://www.mnlf.it/documenti/ContrattoCollettivoNazionalediLavorodeidipendentidafarmaciaprivata2021.pdf",
+                "sha256": "b6798989a01293d9629dc61f8cb56faeb07f4f5eb4d447526b911c761ac40214"
               },
-              "section": "Art. straordinario — maggiorazione 40%"
+              "page": "13",
+              "section": "Art. 18",
+              "quote": "40% per le ore di lavoro straordinario prestate per la notte, intendendosi per tali quelle effettuate dalle ore 22 alle 6 del mattino, sempre che non si tratti di regolari turni di servizio"
             },
+            "transformation": "Overtime at night: 40%.",
             "extraction": {
-              "method": "manual",
-              "extraction_timestamp": "2026-09-08T00:00:00",
-              "verification_status": "unverified",
-              "effective_from": "2021-01-01"
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-23T14:01:43Z",
+              "effective_from": "2021-01-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T14:01:43Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-23-ai-overtime-rates"
             }
           }
         },
@@ -2106,33 +2165,41 @@
             "holiday"
           ],
           "provenance": {
-            "status": "derived",
+            "status": "verified",
             "location": {
               "source_document": {
-                "document_id": "ccnl-farmacie-private-2021",
-                "title": "CCNL Farmacie Private (MNLF / Federfarma) 2021",
-                "kind": "tabella_retributiva",
-                "url": "https://www.mnlf.it/documenti/ContrattoCollettivoNazionalediLavorodeidipendentidafarmaciaprivata2021.pdf"
+                "document_id": "menti-contrattocollettivonazionaledilavorodeidipendentidafarmaciaprivata2021-pdf",
+                "title": "https://www.mnlf.it/documenti/ContrattoCollettivoNazionalediLavorodeidipendentidafarmaciaprivata2021.pdf",
+                "kind": "associazione",
+                "url": "https://www.mnlf.it/documenti/ContrattoCollettivoNazionalediLavorodeidipendentidafarmaciaprivata2021.pdf",
+                "sha256": "b6798989a01293d9629dc61f8cb56faeb07f4f5eb4d447526b911c761ac40214"
               },
-              "section": "Art. straordinario — maggiorazione 30%"
+              "page": "13",
+              "section": "Art. 18",
+              "quote": "30% per le ore di lavoro straordinario prestate nei giorni festivi, salvo quanto disposto dal successivo art. 25"
             },
+            "transformation": "Overtime on a holiday: 30%.",
             "extraction": {
-              "method": "manual",
-              "extraction_timestamp": "2026-09-08T00:00:00",
-              "verification_status": "unverified",
-              "effective_from": "2021-01-01"
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-23T14:01:43Z",
+              "effective_from": "2021-01-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T14:01:43Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-23-ai-overtime-rates"
             }
           }
         },
         {
           "code": "OT_NOTTURNO_FESTIVO",
-          "description": "Straordinario notturno festivo",
+          "description": "Straordinario notturno in un giorno festivo",
           "kind": "percentage",
           "rate": {
             "periods": [
               {
                 "valid_from": "2021-01-01",
-                "value": 0.75,
+                "value": "0.40",
                 "provenance": null,
                 "valid_until": null
               }
@@ -2145,18 +2212,26 @@
             "status": "derived",
             "location": {
               "source_document": {
-                "document_id": "ccnl-farmacie-private-2021",
-                "title": "CCNL Farmacie Private (MNLF / Federfarma) 2021",
-                "kind": "tabella_retributiva",
-                "url": "https://www.mnlf.it/documenti/ContrattoCollettivoNazionalediLavorodeidipendentidafarmaciaprivata2021.pdf"
+                "document_id": "menti-contrattocollettivonazionaledilavorodeidipendentidafarmaciaprivata2021-pdf",
+                "title": "https://www.mnlf.it/documenti/ContrattoCollettivoNazionalediLavorodeidipendentidafarmaciaprivata2021.pdf",
+                "kind": "associazione",
+                "url": "https://www.mnlf.it/documenti/ContrattoCollettivoNazionalediLavorodeidipendentidafarmaciaprivata2021.pdf",
+                "sha256": "b6798989a01293d9629dc61f8cb56faeb07f4f5eb4d447526b911c761ac40214"
               },
-              "section": "Art. straordinario — maggiorazione 75%"
+              "page": "13",
+              "section": "Art. 18",
+              "quote": "Le varie maggiorazioni previste dal presente articolo non sono cumulabili tra loro."
             },
+            "transformation": "The article has no rate for the night of a holiday and does not add its premiums up: the larger one, the 40% of the night. The 75% held before is not in the text.",
             "extraction": {
-              "method": "manual",
-              "extraction_timestamp": "2026-09-08T00:00:00",
-              "verification_status": "unverified",
-              "effective_from": "2021-01-01"
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-23T14:01:43Z",
+              "effective_from": "2021-01-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T14:01:43Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-23-ai-overtime-rates"
             }
           }
         }
@@ -2520,7 +2595,36 @@
           },
           "service": "doors_closed_beyond_8"
         }
-      ]
+      ],
+      "individual_elements": {
+        "in_hourly_base": "hour_only",
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "menti-contrattocollettivonazionaledilavorodeidipendentidafarmaciaprivata2021-pdf",
+              "title": "https://www.mnlf.it/documenti/ContrattoCollettivoNazionalediLavorodeidipendentidafarmaciaprivata2021.pdf",
+              "kind": "associazione",
+              "url": "https://www.mnlf.it/documenti/ContrattoCollettivoNazionalediLavorodeidipendentidafarmaciaprivata2021.pdf",
+              "sha256": "b6798989a01293d9629dc61f8cb56faeb07f4f5eb4d447526b911c761ac40214"
+            },
+            "page": "12-13",
+            "section": "Art. 18; artt. 54 and 55 (p. 25)",
+            "quote": "verranno retribuite con la quota oraria della retribuzione di fatto di cui all’art. 55 e con le seguenti maggiorazioni da calcolare sulla quota oraria della normale retribuzione di cui all’art. 54"
+          },
+          "transformation": "The retribuzione di fatto of art. 55 holds 'tutti gli altri elementi retributivi aventi carattere continuativo', a superminimo included; art. 54 lists retribuzione base, contingenza, scatti, indennità speciale quadri and EDR. The hour counts a superminimo, its premium does not.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-23T14:15:52Z",
+            "effective_from": "2021-01-01",
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-23T14:15:52Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-23-ai-individual-elements"
+          }
+        }
+      }
     },
     "absence_rules": {
       "daily_divisor_method": "by_26",
