@@ -4321,7 +4321,7 @@
     "effective_until": null,
     "source": "https://www.fipe.it/wp-content/uploads/2025/02/Tabelle-retributive-2024.pdf",
     "verification_status": "unverified",
-    "source_hash": "ecc9c4a24ede3e23513f535d25692d48ee3ccac9180481bed130736cec78f806",
+    "source_hash": "528e72895d2a8d826ac075532e967b6acd17fdecb34bb1ad3109e882bb665244",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -5536,6 +5536,7 @@
         }
       ],
       "starts": "day_after",
+      "service_from_hire": true,
       "provenance": {
         "status": "verified",
         "location": {
@@ -5551,15 +5552,15 @@
           "section": "Artt. 208 (preavviso), 209 (indennità sostitutiva); Art. 210 c. 3 - Dimissioni",
           "quote": "Tanto per il caso di licenziamento quanto per quello di dimissioni i termini di preavviso sono i seguenti: a) fino a 5 anni di servizio compiuti: livelli preavviso A e B quattro mesi 1 due mesi 2 e 3 un mese 4 e 5 20 giorni 6S, 6 e 7 15 giorni [...] Il datore di lavoro, in luogo del preavviso, potrà dare al personale licenziato, per l'intero periodo di preavviso stesso, la normale retribuzione [Art. 209] (4) Nei casi di licenziamento il preavviso non può avere inizio né durante la malattia né durante le ferie. [Art. 210] (3) Il datore di lavoro può rinunciare al preavviso se richiesto dal dimissionario facendo cessare subito il rapporto di lavoro. Quando il datore di lavoro voglia di sua iniziativa far cessare il rapporto prima della scadenza del termine di preavviso, potrà farlo corrispondendo però al dimissionario l'indennità relativa al periodo di anticipata risoluzione del rapporto."
         },
-        "transformation": "One table for dismissal and resignation by level and service (up to 5 years, 5 to 10, over 10), in months or days; levels A and B are the quadri Qa and Qb. Art. 209 pays the normale retribuzione of the period and does not name the extra months. The run adds their ratei: art. 2121 c.c. computes the indemnity of art. 2118 with 'ogni altro compenso di carattere continuativo', and the 13th and 14th are such pay. The law is read as the least the clause can give; no start day is set (day after the notice); the TFR treatment of the indemnity is not stated. Checked on the scanned page image. The notice of a dismissal starts after the sickness or the ferie in course (art. 209 c. 4). An employer who ends the employment before the notice of a resignation runs out owes the indemnity of the days left, unless the worker asked for it (art. 210 c. 3). A notice of months is that many monthly pays (indemnity_months); a notice of days is the pay of those days. Art. 60 c. 4 (PDF p. 70): at the end of the apprenticeship either party may withdraw 'con un preavviso di trenta giorni decorrente dal medesimo termine' (apprentice_end_days 30), the band of the level aside.",
+        "transformation": "One table for dismissal and resignation by level and service (up to 5 years, 5 to 10, over 10), in months or days; levels A and B are the quadri Qa and Qb. Art. 209 pays the normale retribuzione of the period and does not name the extra months. The run adds their ratei: art. 2121 c.c. computes the indemnity of art. 2118 with 'ogni altro compenso di carattere continuativo', and the 13th and 14th are such pay. The law is read as the least the clause can give; no start day is set (day after the notice); the TFR treatment of the indemnity is not stated. Checked on the scanned page image. The notice of a dismissal starts after the sickness or the ferie in course (art. 209 c. 4). An employer who ends the employment before the notice of a resignation runs out owes the indemnity of the days left, unless the worker asked for it (art. 210 c. 3). A notice of months is that many monthly pays (indemnity_months); a notice of days is the pay of those days. Art. 60 c. 4 (PDF p. 70): at the end of the apprenticeship either party may withdraw 'con un preavviso di trenta giorni decorrente dal medesimo termine' (apprentice_end_days 30), the band of the level aside. Arts. 229 c. 1 and 230 c. 2 (PDF pp. 155-156): the employment with a new contractor starts 'ex novo' and the service with the outgoing one counts 'ai soli fini del computo di cui all'articolo 182', the increments: the band counts the service from the hire alone (service_from_hire). The recognised seniority of the worker (Employment.seniority) states the whole service, for the increments and for art. 114 c. 6.",
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-6",
-          "extraction_timestamp": "2026-12-24T11:11:00Z",
+          "extraction_timestamp": "2026-12-24T11:57:00Z",
           "verified_by": "claude-opus-5-6",
-          "verified_at": "2026-12-24T11:11:00Z",
+          "verified_at": "2026-12-24T11:57:00Z",
           "verification_status": "verified",
-          "review_id": "2026-12-24-ai-pubblici-esercizi-fipe-angem-ristorazione-collettiva-shared-pay-rules",
+          "review_id": "2026-12-24-ai-pubblici-esercizi-fipe-angem-ristorazione-collettiva-change-of-contractor",
           "effective_from": "2018-02-08"
         }
       },
@@ -7048,6 +7049,27 @@
           "Fondo Est from 2027 in the school canteens: the vertical and mixed part time keep 12 euro until the end of 2028 (regulation of the fund, par. 4.1.2). The file had 15 for all; now the employer states the sub-sector ristorazione_scolastica.",
           "Missing, now as in the Pubblici esercizi file: apprentices of arts. 74 and 75, the paid training of art. 65, the thirty days of notice of art. 60 c. 4, the allowance of art. 83 c. 2, the multi-period schedule of art. 117, the seasonal rest of art. 127, the union dues of art. 53, the welfare and the exemptions of the guarantee element (art. 13 cc. 11-13), the days worked in its proportion (c. 5) and the scatto after a promotion (art. 182 c. 5).",
           "Missing: art. 95 c. 1, 20%, 15% or 8% on the fixed terms of a seasonal business. Level 4 from September 2026: nothing before, now 338.54 up to one month, 253.90 up to two, 135.42 beyond. The clause names 'il personale dei Pubblici Esercizi': the declared reading and the one not taken are in the note of the block."
+        ]
+      },
+      {
+        "id": "2026-12-24-ai-pubblici-esercizi-fipe-angem-ristorazione-collettiva-change-of-contractor",
+        "date": "2026-12-24",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Title X of the CCNL of 8 February 2018 (arts. 226-233, PDF pp. 155-157) on the page images: what the service with the outgoing contractor counts for, and the pay it guarantees.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.notice"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.confcommerciomilano.it/export/sites/unione/doc/contratti_lavoro/contrattazione_collettiva/ccnl_ristorazione_2018.pdf",
+            "sha256": "32a2831b6ff1965adf82da1714f46ac6dc46102971012d6f646368837f72cf85"
+          }
+        ],
+        "findings": [
+          "The notice of a worker taken over by a new contractor counted the service with the outgoing one. Level 4 hired on 1 September 2025, in service from 1 September 2012, dismissed on 31 August 2026: 3,053.33 before, 45 days, and 1,357.03 now, 20 days."
         ]
       }
     ],
