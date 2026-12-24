@@ -4321,7 +4321,7 @@
     "effective_until": null,
     "source": "https://www.fipe.it/wp-content/uploads/2025/02/Tabelle-retributive-2024.pdf",
     "verification_status": "unverified",
-    "source_hash": "528e72895d2a8d826ac075532e967b6acd17fdecb34bb1ad3109e882bb665244",
+    "source_hash": "2a5f3ae6880aae369e48eb112b4926635e5940865f77796ac1b2d7ef83c1fa63",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -5562,7 +5562,8 @@
           "verification_status": "verified",
           "review_id": "2026-12-24-ai-pubblici-esercizi-fipe-angem-ristorazione-collettiva-change-of-contractor",
           "effective_from": "2018-02-08"
-        }
+        },
+        "note": "CHANGE OF CONTRACTOR, declared reading: art. 208 counts 'anni di servizio compiuti' and no clause of title X names the notice. Art. 229 c. 1 makes the employment new and art. 230 c. 2 keeps the old service for the increments alone ('ai soli fini'), so the years of the band are those with the new contractor. The reading not taken counts the whole service: level 4 hired on 1 September 2025, in service from 1 September 2012, dismissed on 31 August 2026, 3,053.33 EUR (45 days) in place of 1,357.03 (20 days)."
       },
       "early_end_indemnity": true,
       "start_deferred_on_dismissal": true,
