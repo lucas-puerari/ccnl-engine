@@ -4321,7 +4321,7 @@
     "effective_until": null,
     "source": "https://www.fipe.it/wp-content/uploads/2025/02/Tabelle-retributive-2024.pdf",
     "verification_status": "unverified",
-    "source_hash": "a2f876125b3b02c96eee69674dafdb92fa7fbf3c08214896a0d3627d47cbd45a",
+    "source_hash": "4ccf9466b20c20285c81484d829d44feb1bfd020e81e7d1c491c513344f12cc1",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -7197,7 +7197,7 @@
       }
     ],
     "confidence": "verified",
-    "readiness": "reviewed",
+    "readiness": "production",
     "owner": "maintainer",
     "review_due": "2027-06-01",
     "verified_cases": 1
