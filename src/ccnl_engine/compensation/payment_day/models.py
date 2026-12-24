@@ -15,12 +15,16 @@ class AccrualYear(BaseModel):
     Attributes:
         first_month: Month they start with, 1-12: 7 for "riferita al periodo
             dal 1° luglio al 30 giugno" (Logistica art. 19).
+        pay_month: Month whose pay the extra month is, when it is paid from
+            then on and the clause names no other: the pay in force on the day
+            of the payment.  ``None`` for that of the last of the twelve.
         provenance: Source of the clause.
     """
 
     model_config = ConfigDict(extra="forbid", frozen=True)
 
     first_month: int = Field(ge=1, le=12)
+    pay_month: int | None = Field(default=None, ge=1, le=12)
     provenance: RuleProvenance
 
     @property

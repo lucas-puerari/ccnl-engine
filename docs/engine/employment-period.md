@@ -230,5 +230,13 @@ july = CompetenceYearPlan(
 )
 ```
 
+It is computed on the pay of June, that of the clause ("in atto al 30 giugno").
+Eight clauses name no day of that pay (Multiservizi, Autorimesse, Noleggio
+autobus, Recapito, Vigilanza): paid from 1 July, their quattordicesima is
+computed on the pay in force in July, so on a rise of that day.
+
+The refusal reads the run and the calendar alone: a caller who states
+`extra_month_accrual` decides the months of the extra month.
+
 Where the CCNL names no accrual period, a `CalendarOverride` with the reason
 `PAYMENT_MONTH` can move the run itself, and the twelve months with it.

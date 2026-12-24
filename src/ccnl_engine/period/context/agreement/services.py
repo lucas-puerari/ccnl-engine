@@ -13,6 +13,7 @@ from ccnl_engine.compensation.entry.absences import known_absences
 from ccnl_engine.compensation.entry.step.rules import category_step
 from ccnl_engine.compensation.entry.transition import require_effective_salary
 from ccnl_engine.compensation.fixed_term.rules import with_fixed_term_tfr
+from ccnl_engine.compensation.payment_day.rules import with_pay_day
 from ccnl_engine.contribution.cigo.activity import with_activity_cigo
 from ccnl_engine.contribution.fpls.rules import with_fpls_discontinuity
 from ccnl_engine.contribution.rate.rules import with_employer_facts
@@ -163,12 +164,16 @@ def load_contract(
         selected_level = ccnl.level_by_code(request.level_code)
     except ValueError:
         raise UnknownLevelError(request.level_code, ccnl.meta.ccnl_id) from None
-    tctx = from_the_hire_day(
-        TemporalContext.from_period(
-            period_id.year, period_id.month, request.payment_date
+    tctx = with_pay_day(
+        from_the_hire_day(
+            TemporalContext.from_period(
+                period_id.year, period_id.month, request.payment_date
+            ),
+            selected_level,
+            request.employment_period,
         ),
-        selected_level,
-        request.employment_period,
+        ccnl,
+        request.run,
     )
     if not level_in_force(selected_level, tctx.competence):
         msg = (
@@ -182,7 +187,7 @@ def load_contract(
     elements = with_pay_elements(
         ccnl,
         request,
-        tctx.competence,
+        tctx.pay,
         () if family is None else repo.load_territorial_tables(family),
         _category(ccnl, request),
     )

@@ -793,6 +793,7 @@
     },
     "fourteenth_accrual": {
       "first_month": 7,
+      "pay_month": 7,
       "provenance": {
         "status": "verified",
         "location": {
@@ -806,9 +807,9 @@
           },
           "page": "41",
           "section": "Art. 21 - Quattordicesima mensilità",
-          "quote": "Il periodo di riferimento è fissato dal 1° luglio al 30 giugno."
+          "quote": "L’impresa corrisponderà entro il 15 luglio una 14° mensilità pari a una retribuzione globale mensile. [...] Il periodo di riferimento è fissato dal 1° luglio al 30 giugno."
         },
-        "transformation": "The period the clause names.",
+        "transformation": "The period the clause names. It names no day of the pay the quattordicesima equals: read as that in force on the day of the payment, July when it is paid in July (declared reading, the one more favourable to the worker after a rise on 1 July).",
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-6",
@@ -7897,7 +7898,7 @@
     "effective_until": null,
     "source": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/139292",
     "verification_status": "unverified",
-    "source_hash": "8e86e7c603d365b155a4914545dc4fc4ee7eaa21411e5a803835954ab55024db",
+    "source_hash": "deae0adb8f9cdf19f661a5f310d602a88c80bb90a23e09e79919da27a8f8eac2",
     "published_at": "2026-09-07",
     "source_type": "official_primary"
   },
@@ -10265,7 +10266,7 @@
         "date": "2026-12-24",
         "reviewer": "claude-opus-5-6",
         "reviewer_kind": "ai",
-        "scope": "The months the quattordicesima accrues over, Art. 21 - Quattordicesima mensilità, p. 41 (page image).",
+        "scope": "The months the quattordicesima accrues over, its pay, Art. 21 - Quattordicesima mensilità, p. 41 (page image).",
         "independence": "same_process",
         "checked": [
           "parameters.fourteenth_accrual"
@@ -10278,7 +10279,8 @@
           }
         ],
         "findings": [
-          "Added the twelve months of the quattordicesima, July to June. The run of June computed them already; a run of July, which counted August to July and read the pay of July, is now refused."
+          "Added the twelve months of the quattordicesima, July to June. The run of June computed them already; a run of July, which counted August to July and read the pay of July, is now refused.",
+          "The clause names no day of the pay the quattordicesima equals ('in atto al 30 giugno' and the like are not in it): the pay of July, when it is paid from 1 July, is a declared reading. The engine took that of June."
         ]
       },
       {
@@ -10304,7 +10306,7 @@
         "findings": [
           "MATCH: the clause names the twelve months, 1 July to 30 June.",
           "MATCH: a worker hired on 17 March 2026 does not count July 2026, and a payment in the July payslip does not change the months.",
-          "Not settled by the clause: it gives no day for the pay it is computed on; the engine takes that of June, as before."
+          "Not settled by the clause: it gives no day of the pay the quattordicesima equals. Its own reading is the pay at the payment, with low confidence; the file declares the same."
         ]
       }
     ]

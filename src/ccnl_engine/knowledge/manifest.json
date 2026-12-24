@@ -235,7 +235,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/autorimesse-ic35",
       "ruleset_version": "2026.2",
-      "source_hash": "477212ed2b8f065b10fdd7a8bfca9eadf221bcd76a477f63fddccd8447eba33d",
+      "source_hash": "2fbbf9f6a7a25d0f8ef9d31c5ea8653bdd6cee2a22b7dcb1d046790d41afe606",
       "source_type": "contracting_party",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/autorimesse-ic35.json.gz"
@@ -1547,7 +1547,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/multiservizi-anip",
       "ruleset_version": "2026.2",
-      "source_hash": "8e86e7c603d365b155a4914545dc4fc4ee7eaa21411e5a803835954ab55024db",
+      "source_hash": "deae0adb8f9cdf19f661a5f310d602a88c80bb90a23e09e79919da27a8f8eac2",
       "source_type": "official_primary",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/multiservizi-anip.json.gz"
@@ -1564,7 +1564,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/multiservizi-cooperative-confapi",
       "ruleset_version": "2026.1",
-      "source_hash": "a5b66f2d193febd74faaa41940497fa71bf80987b99b578947dc1ce74067ec3f",
+      "source_hash": "a5d292c9fbf4b4de3fcb216302967e43d476354d9d3bd99c7547d38dc3028d2a",
       "source_type": "official_primary",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/multiservizi-cooperative-confapi.json.gz"
@@ -1581,7 +1581,7 @@
       "valid_to": "2026-12-31",
       "ruleset_id": "ccnl/noleggio-autobus-conducente-anav",
       "ruleset_version": "1.0.0",
-      "source_hash": "a7b35b8d97a89dbc39e5931e4ba5ab3416de3011ad904f69a02b2b9a3e581b83",
+      "source_hash": "0eac051a16c5db85ee243f6f336a14a11d3e219ae80c10ef99f82b0b3fcffb07",
       "source_type": "contracting_party",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/noleggio-autobus-conducente-anav.json.gz"
@@ -1870,7 +1870,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/recapito-corrispondenza-fise",
       "ruleset_version": "2026.2",
-      "source_hash": "46dee6853e2406140312792fcc322f6fd74ffad25998064609890c41447ded2e",
+      "source_hash": "975b18affa956e5206cc8fb3447b8120ac88bfe977e0271cab42ba55004e0206",
       "source_type": "commercial_secondary",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/recapito-corrispondenza-fise.json.gz"
@@ -2312,7 +2312,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/vigilanza-privata-assiv-sf",
       "ruleset_version": "2026.2",
-      "source_hash": "6894d63ca996c8d6d83be6272928da3bff2eb5b53e10f47330f7e9144debd3eb",
+      "source_hash": "3e72d0c18c63fd34e2b3e119957d385fcdd12eae52002e82b94757eac044b11e",
       "source_type": "contracting_party",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/vigilanza-privata-assiv-sf.json.gz"
@@ -2329,7 +2329,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/vigilanza-privata-assiv",
       "ruleset_version": "2026.2",
-      "source_hash": "50ec0d9fe28659e55aac7c27a2cd6e89d5c19dc347244a4c5b8017275e30d446",
+      "source_hash": "ecebab66d587ee3fc843579ffff4e25ab0cad4d20046b0ca9c99d2d183180a6c",
       "source_type": "contracting_party",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/vigilanza-privata-assiv.json.gz"
@@ -2346,7 +2346,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/vigilanza-privata-federdat-gpg",
       "ruleset_version": "2026.2",
-      "source_hash": "7db6b3771c1c1007486748b4a68096306937fa30ab75ff16945741238f21795b",
+      "source_hash": "f63b3ddf5c191c259bb8902b7e7d9dfad089cad7054767350cddd1322e596c63",
       "source_type": "contracting_party",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/vigilanza-privata-federdat-gpg.json.gz"

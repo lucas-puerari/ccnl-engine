@@ -37,7 +37,23 @@ from decimal import Decimal
 
 import pytest
 
+from ccnl_engine import (
+    EmployerProfile,
+    Employment,
+    Headcount,
+    PayrollEngine,
+    PayrollRun,
+    PeriodInput,
+)
+from ccnl_engine.balance.models import PeriodState
 from ccnl_engine.errors import InvalidInputError
+from ccnl_engine.inputs import (
+    EmploymentPeriod,
+    NoPensionFund,
+    Permanent,
+    SeniorityFact,
+    SenioritySource,
+)
 from tests.knowledge.ccnl_engine.turismo_cases import run
 
 _HIRED = date(2026, 3, 17)
@@ -85,3 +101,36 @@ def test_a_run_of_july_is_refused(ccnl: str) -> None:
 
     with pytest.raises(InvalidInputError, match=r"PayrollRun\.fourteenth\(2026, 6\)"):
         run("fourteenth", 7, ccnl=ccnl, hired=_HIRED, employment=worker)
+
+
+@pytest.mark.parametrize(
+    ("level", "amount"), [("IV", "1468.88"), ("I", "1992.60")], ids=["fourth", "first"]
+)
+def test_a_clause_without_a_day_pays_the_pay_of_july(level: str, amount: str) -> None:
+    """Vigilanza Federdat art. 129, p. 65: "entro il 15 Luglio", no day of the pay.
+
+    The table rises on 1 July 2026, from 1,338.85 and 1,788.31: the employer who
+    pays in July pays the new amount, declared as our reading.
+    """
+    result = PayrollEngine.bundled().calculate_period(
+        PeriodInput(
+            run=PayrollRun.fourteenth(2026, 6),
+            payment_date=date(2026, 7, 15),
+            employment=Employment(
+                ccnl_id="vigilanza-privata-federdat-gpg",
+                level_code=level,
+                roles=frozenset(),
+                contract_type=Permanent(),
+                employment_period=EmploymentPeriod(date(2024, 1, 1)),
+                seniority=SeniorityFact.since(
+                    date(2024, 1, 1), SenioritySource.EMPLOYER_RECORDS
+                ),
+                pension_fund=NoPensionFund(),
+                tfr_treasury_fund=False,
+            ),
+            employer=EmployerProfile(headcount=Headcount(20)),
+            opening_state=PeriodState.zero(),
+        )
+    )
+
+    assert result.period_gross == Decimal(amount)

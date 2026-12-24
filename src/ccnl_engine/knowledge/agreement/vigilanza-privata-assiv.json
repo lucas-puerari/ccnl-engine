@@ -627,10 +627,11 @@
         "date": "2026-12-24",
         "reviewer": "claude-opus-5-6",
         "reviewer_kind": "ai",
-        "scope": "The months the quattordicesima accrues over, Art. 117 - Mensilità supplementari (13ma e 14ma), p. 81 (text layer).",
+        "scope": "The months the quattordicesima accrues over, its pay and its day of payment, Art. 117 - Mensilità supplementari (13ma e 14ma), p. 81 (text layer).",
         "independence": "same_process",
         "checked": [
-          "parameters.fourteenth_accrual"
+          "parameters.fourteenth_accrual",
+          "parameters.fourteenth_payment_day"
         ],
         "outcome": "corrected",
         "sources": [
@@ -640,7 +641,9 @@
           }
         ],
         "findings": [
-          "Added the twelve months of the quattordicesima, July to June. The run of June computed them already; a run of July, which counted August to July and read the pay of July, is now refused."
+          "Added the twelve months of the quattordicesima, July to June. The run of June computed them already; a run of July, which counted August to July and read the pay of July, is now refused.",
+          "The clause names no day of the pay the quattordicesima equals ('in atto al 30 giugno' and the like are not in it): the pay of July, when it is paid from 1 July, is a declared reading. The engine took that of June.",
+          "Added the day of payment of the same clause, by 15 July: a year plan paid it in June."
         ]
       },
       {
@@ -666,7 +669,8 @@
         "findings": [
           "MATCH: the clause names the twelve months, 1 July to 30 June.",
           "MATCH: a worker hired on 17 March 2026 does not count July 2026, and a payment in the July payslip does not change the months.",
-          "Not settled by the clause: it gives no day for the pay it is computed on; the engine takes that of June, as before."
+          "Not settled by the clause: it gives no day of the pay the quattordicesima equals. Its own reading is the pay at the payment, with low confidence; the file declares the same.",
+          "MATCH: paid by 15 July."
         ]
       }
     ]
@@ -832,8 +836,9 @@
         }
       }
     },
-    "fourteenth_accrual": {
-      "first_month": 7,
+    "fourteenth_payment_day": {
+      "month": 7,
+      "day": 15,
       "provenance": {
         "status": "verified",
         "location": {
@@ -846,9 +851,39 @@
           },
           "page": "81",
           "section": "Art. 117 - Mensilità supplementari (13ma e 14ma)",
-          "quote": "la 14ma al periodo annuale 1° luglio - 30 giugno."
+          "quote": "Ogni anno, entro il 15 Luglio, deve essere corrisposto al lavoratore un importo pari ad una mensilità della normale retribuzione di cui all’art. 105."
         },
-        "transformation": "The period the clause names.",
+        "transformation": "Paid by 15 July, the last day the clause allows; the run keeps June as its competence.",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-24T22:55:00Z",
+          "effective_from": "2023-06-01",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-24T22:55:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-24-ai-vigilanza-privata-assiv-fourteenth-accrual"
+        }
+      }
+    },
+    "fourteenth_accrual": {
+      "first_month": 7,
+      "pay_month": 7,
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "ccnl-2013.pdf",
+            "title": "Art. 117",
+            "kind": "associazione",
+            "url": "https://www.bollettinoadapt.it/wp-content/uploads/2019/10/ccnl2013.pdf",
+            "sha256": "c6b3a6176dee20e6a727e4da153bd3511850275e991e0e344f92e1d1b4c0df79"
+          },
+          "page": "81",
+          "section": "Art. 117 - Mensilità supplementari (13ma e 14ma)",
+          "quote": "Ogni anno, entro il 15 Luglio, deve essere corrisposto al lavoratore un importo pari ad una mensilità della normale retribuzione di cui all’art. 105. [...] la 14ma al periodo annuale 1° luglio - 30 giugno."
+        },
+        "transformation": "The period the clause names. It names no day of the pay the quattordicesima equals: read as that in force on the day of the payment, July when it is paid in July (declared reading, the one more favourable to the worker after a rise on 1 July).",
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-6",
@@ -2473,7 +2508,7 @@
     "effective_until": null,
     "source": "https://www.univigilanza.it/download.aspx?file=/public/ccnl/Tabelle_Retributive_Accordo_Integrativo_Filcams_Fisascat_UILTuCS_16_Febbraio_2024.pdf",
     "verification_status": "unverified",
-    "source_hash": "50ec0d9fe28659e55aac7c27a2cd6e89d5c19dc347244a4c5b8017275e30d446",
+    "source_hash": "ecebab66d587ee3fc843579ffff4e25ab0cad4d20046b0ca9c99d2d183180a6c",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
