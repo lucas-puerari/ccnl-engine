@@ -252,7 +252,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/autoscuole-unasca",
       "ruleset_version": "2026.13",
-      "source_hash": "51d9dc07d229668349b087b8ec91ecf5d7721dbb6ddc59d750016db1ce6a8967",
+      "source_hash": "c08c747ec3fa0e95e60598b6032fda4ab9dfaa83d2900eb8f08e3f512902b8aa",
       "source_type": "contracting_party",
       "owner": "maintainer",
       "wheel_resource": "agreement/autoscuole-unasca.json.gz"
@@ -286,7 +286,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/aziende-termali-federterme",
       "ruleset_version": "2024.1",
-      "source_hash": "cab47e3028bfd749cfd92a9acbfb15ec1caf8037c93e20f04001fbf3a0b7c352",
+      "source_hash": "d955f644edaac5e35c7eb815580d5bd4f6d545ef7db7b2099b54b70613eb69c3",
       "source_type": "commercial_secondary",
       "owner": "maintainer",
       "wheel_resource": "agreement/aziende-termali-federterme.json.gz"
@@ -609,7 +609,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/cooperative-sociali",
       "ruleset_version": "2026.2",
-      "source_hash": "b3f6523227e96cd6d16a1140ffb42cbe7b869121e8c425d5fb89b4dc4b5477e7",
+      "source_hash": "30ad7c8a9cdda68b5fb84e6e8ed433811374ff23c4df14713c75924882e902ac",
       "source_type": "contracting_party",
       "owner": "maintainer",
       "wheel_resource": "agreement/cooperative-sociali.json.gz"
@@ -1785,7 +1785,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/pubblici-esercizi-fipe-angem-ristorazione-collettiva",
       "ruleset_version": "2026.2",
-      "source_hash": "4ccf9466b20c20285c81484d829d44feb1bfd020e81e7d1c491c513344f12cc1",
+      "source_hash": "5f5e611da468f396bcd23b5013eb9b05a08fa9bd08d8d59a68e580d58c668b48",
       "source_type": "contracting_party",
       "owner": "maintainer",
       "wheel_resource": "agreement/pubblici-esercizi-fipe-angem-ristorazione-collettiva.json.gz"
@@ -1802,7 +1802,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/pubblici-esercizi-fipe-angem",
       "ruleset_version": "2026.2",
-      "source_hash": "1be0194c67f10fd98304ca29f6eeab646ec00432bcba31182e7f3a833ced47fd",
+      "source_hash": "d0bca2631f360e7667cb6bb7c79afd2c2598712bfb7788dc80e9caab8b05560c",
       "source_type": "contracting_party",
       "owner": "maintainer",
       "wheel_resource": "agreement/pubblici-esercizi-fipe-angem.json.gz"
