@@ -208,14 +208,28 @@ def test_the_payer_notice_names_the_contract_when_the_clause_is_known() -> None:
     [
         ("calzaturiero-assocalzaturifici", "3", None, 39),
         ("calzaturiero-assocalzaturifici", "3", Decimal(36), 36),
+        ("elettrico-elettricita-futura", "BS", None, 38),
+        ("elettrico-elettricita-futura", "BS", Decimal(40), 40),
+        ("sanita-privata-aiop-aris", "B", None, 36),
+        ("sanita-privata-aiop-aris", "E", None, 38),
+        ("rsa-aiop", "C", None, 40),
         ("energia-petrolio-confindustria", "4-1", None, 40),
     ],
-    ids=["ccnl", "stated", "ccnl-without-a-week"],
+    ids=[
+        "ccnl",
+        "stated",
+        "normal-week",
+        "normal-week-stated",
+        "level-without-a-week",
+        "level-week",
+        "before-the-week",
+        "ccnl-without-a-week",
+    ],
 )
 def test_the_week_is_the_stated_one_else_the_ccnl_s(
     ccnl: str, level: str, full: Decimal | None, week: int
 ) -> None:
-    """The divisor of the CCNL goes with its own week; 40 hours without one."""
+    """The week of the divisor, else the normal week; 40 hours without one."""
     assert _terms(ccnl, level, full=full).weekly_hours == week
 
 

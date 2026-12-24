@@ -427,6 +427,28 @@
         "findings": [
           "Art. 65 c. 3 brings the pay of a work injury to 100% and art. 66 has the employer advance the INAIL indemnity: neither was in the file, and a work injury was paid the measures of the law alone. The CCNL of 2023-2025 has the same words."
         ]
+      },
+      {
+        "id": "2026-12-24-ai-istituzioni-servizi-socio-assistenziali-anaste-contract-week",
+        "date": "2026-12-24",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "The working week and the hourly divisor, PDF pages 44 and 63, on the page images.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.time_supplements.normal_week",
+          "parameters.hourly_divisor"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.anaste.com/download/?wpdmdl=11171",
+            "sha256": "e02bac8a5fd3587d63518dda5547adf4ac1e01ea835c3cc23703506c47bfb381"
+          }
+        ],
+        "findings": [
+          "The INAIL daily base of a run that states no week took 40 hours over the divisor of a shorter week: 38 hours."
+        ]
       }
     ]
   },
@@ -3025,7 +3047,7 @@
     "effective_until": null,
     "source": "https://snalv.it/docs/anaste25/pdf6.pdf",
     "verification_status": "verified",
-    "source_hash": "f89ae08b05beaf6a368cc07dfc2e059c1ea6d932604044aec08ad9c6bf3c7163",
+    "source_hash": "0014cd75214a139abc71c222e145ed03dcaeb50fbbe0a06d5290262b4030a039",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -3451,7 +3473,43 @@
             }
           }
         }
-      ]
+      ],
+      "normal_week": {
+        "hours": {
+          "periods": [
+            {
+              "valid_from": "2023-01-01",
+              "valid_until": null,
+              "value": "38"
+            }
+          ]
+        },
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "https-www-anaste-com-download-wpdmdl-11171",
+              "title": "?wpdmdl=11171",
+              "kind": "associazione",
+              "url": "https://www.anaste.com/download/?wpdmdl=11171",
+              "sha256": "e02bac8a5fd3587d63518dda5547adf4ac1e01ea835c3cc23703506c47bfb381"
+            },
+            "page": "44",
+            "section": "Art. 38 c. 1",
+            "quote": "L'orario normale di lavoro è pari a 38 ore settimanali distribuite su cinque o sei giornate lavorative."
+          },
+          "transformation": "The contractual week, for the INAIL daily base of a run that states none. Art. 68 c. 3 (p. 63) divides the month by 164, 38 x 52 / 12 = 164.67. The CCNL prints one divisor for everybody: a run that states another full-time week keeps it, for the overtime hour as before, and takes that week for the INAIL base.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-24T00:03:22Z",
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-24T00:03:22Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-24-ai-istituzioni-servizi-socio-assistenziali-anaste-contract-week"
+          }
+        }
+      }
     },
     "absence_rules": {
       "daily_divisor_method": "by_26",
