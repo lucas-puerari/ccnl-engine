@@ -118,7 +118,7 @@
       },
       {
         "kind": "info",
-        "text": "APPRENTICESHIP: under_classification professionalizzante only. Two tracks per previdenza-professionisti.it (Assosistema D0L1, 2023 rules assumed unchanged in 2026 renewal): 36-month track (destinations A3..C2, periods: 0-12 at 2 levels below, 12-24 at 1 level below, 24+ at destination); 24-month track (destinations A2, C3, D2, periods: 0-12 at 1 level below, 12+ at destination). A1 excluded (no destination below it). Alta formazione and qualifica/diploma apprenticeship not modelled."
+        "text": "APPRENTICESHIP (art. 45 of the text of 28 March 2023, PDF pp. 63-64; renewal of 19 May 2026, PDF pp. 6-7): to A3, B1, B2, B3, C1 and C2 12 months two levels below, 12 one below, 12 at the destination; to C3 and D2 12 months one below, 12 at the destination. To A2 the renewal of 2026 sets, from 1 January 2026, 20 months at A1 and 4 at A2, and the passage at 12 months for who is found fit: stated in Apprentice.valuation_passed; unstated, the 20 months are paid and a notice gives the two amounts from the 13th month. The 20 months are of 'effettivo lavoro': the caller leaves the months of absence out of months_elapsed. Who was hired before 2026 keeps the periods of 2023, which put A2 at its own level from the hire (work_rules.hire_cohorts); without the hire date the run applies the 20 months and says so. Alta formazione and qualifica/diploma apprenticeship not modelled."
       },
       {
         "kind": "info",
@@ -513,13 +513,37 @@
           "months_until": null,
           "levels_below": 0
         }
-      ]
+      ],
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "cnel-245795-lavanderie-2023",
+            "title": "CCNL Lavanderie industriali 2023, testo definitivo (CNEL 245795)",
+            "kind": "cnel",
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/245795",
+            "sha256": "cdfa2207cd7010a97b45d65123fccd7822632475cc14e7b4eef5b5e6cf705aa7"
+          },
+          "page": "63",
+          "section": "Art. 45, Apprendistato professionalizzante",
+          "quote": "nel primo periodo di apprendistato professionalizzante: due livelli sotto quello di destinazione finale; nel secondo periodo: un livello sotto quello di destinazione finale; nel terzo e ultimo periodo: inquadramento al livello di destinazione finale. [p. 64, tabella] 36 mesi, 12 12 12"
+        },
+        "transformation": "A modulo is a level: art. 54 (p. 79) has ten, and calls A1 and A2 levels ('il passaggio dal livello A1 al livello A2'). Reading not taken: the column 'LIVELLI' of the conversion table (p. 88), where A3 and B1 are both 3° and C3 and D2 both 7°. It pays, March 2026: to B1 251.97 then 95.42 less a month (levels A1 and A2); to B2 95.42 less in the first period (level A2); with A3 as the 3° level, to B2 36.14 less in the second and to B3 36.14 less in the first. To A3, C1 and C2 nothing changes.",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-23T14:55:13Z",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-23T14:55:13Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-23-ai-lavanderie-apprentice-levels"
+        }
+      }
     },
     {
       "type": "under_classification",
       "name": "professionalizzante_24",
       "destination_levels": [
-        "A2",
         "C3",
         "D2"
       ],
@@ -534,7 +558,78 @@
           "months_until": null,
           "levels_below": 0
         }
-      ]
+      ],
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "cnel-245795-lavanderie-2023",
+            "title": "CCNL Lavanderie industriali 2023, testo definitivo (CNEL 245795)",
+            "kind": "cnel",
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/245795",
+            "sha256": "cdfa2207cd7010a97b45d65123fccd7822632475cc14e7b4eef5b5e6cf705aa7"
+          },
+          "page": "63",
+          "section": "Art. 45, Apprendistato professionalizzante",
+          "quote": "nel primo periodo di apprendistato professionalizzante: due livelli sotto quello di destinazione finale; nel secondo periodo: un livello sotto quello di destinazione finale; nel terzo e ultimo periodo: inquadramento al livello di destinazione finale. [p. 64, tabella] 24 mesi, - 12 12"
+        },
+        "transformation": "No first period: one level below for 12 months. A modulo is a level: art. 54 (p. 79) has ten, and calls A1 and A2 levels ('il passaggio dal livello A1 al livello A2'). Reading not taken: the column 'LIVELLI' of the conversion table (p. 88), where A3 and B1 are both 3° and C3 and D2 both 7°. It pays 427.91 less a month to D2 in these months, level C2 and not C3 (March 2026). To C3 nothing changes.",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-23T14:55:13Z",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-23T14:55:13Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-23-ai-lavanderie-apprentice-levels"
+        }
+      }
+    },
+    {
+      "type": "under_classification",
+      "name": "professionalizzante_A2",
+      "destination_levels": [
+        "A2"
+      ],
+      "periods": [
+        {
+          "months_from": 0,
+          "months_until": 20,
+          "levels_below": 1
+        },
+        {
+          "months_from": 20,
+          "months_until": null,
+          "levels_below": 0
+        }
+      ],
+      "valuation_months": 12,
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "filctem-accordo-2026-05-19",
+            "title": "Accordo di rinnovo del CCNL Lavanderie industriali 2026-2028, 19 maggio 2026",
+            "kind": "associazione",
+            "url": "https://www.filctemcgil.it/images/download/CONTRATTI/lavanderie_industriali/260519_LAVANDERIE_ACCORDO%20DI_%20RINNOVO_2026_2028.pdf",
+            "published_on": "2026-05-19",
+            "sha256": "83bb3fb4692e220dc0369233c55ba851fc882169625730bd17c4dc1e6c99664e"
+          },
+          "page": "6",
+          "section": "Art. 45, Apprendistato professionalizzante",
+          "quote": "Per gli apprendisti con destinazione finale al modulo Centrato dell’Area operativa il periodo di apprendistato è suddiviso in due periodi, di cui il primo di 20 mesi ed il secondo di 4 mesi. [p. 7] al 9° mese del primo modulo dell’area operativa è prevista una valutazione tecnico pratica [...] al fine di monitorare [...] l’idoneità a passare al modulo superiore al termine di 12 mesi, decorsi comunque 20 mesi dall’assunzione e di effettivo lavoro si effettuerà il passaggio dal livello A1 al livello A2"
+        },
+        "transformation": "20 months at A1, the only level below; 12 for who is found fit (Apprentice.valuation_passed). From 1 January 2026, for who is hired from that day: the earlier hires keep the periods of 2023 (work_rules.hire_cohorts).",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-23T14:55:13Z",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-23T14:55:13Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-23-ai-lavanderie-apprentice-levels"
+        }
+      }
     }
   ],
   "levels": [
@@ -4916,7 +5011,7 @@
     "effective_until": null,
     "source": "https://www.assosistema.it/11527-2/",
     "verification_status": "unverified",
-    "source_hash": "f4766579dd91b16050078417e5b6c516fb55ab064bea4141c6a0a8e5da693b04",
+    "source_hash": "7e2e8a9f4d545a433156ec6f5cadc7ac475e8ff749303b0229e8ed3f5adff3db",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -6071,6 +6166,83 @@
         }
       }
     },
+    "hire_cohorts": [
+      {
+        "hired_until": "2025-12-31",
+        "apprenticeship": [
+          {
+            "type": "under_classification",
+            "name": "professionalizzante_A2",
+            "destination_levels": [
+              "A2"
+            ],
+            "periods": [
+              {
+                "months_from": 0,
+                "months_until": 12,
+                "levels_below": 0
+              },
+              {
+                "months_from": 12,
+                "months_until": null,
+                "levels_below": 0
+              }
+            ],
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "cnel-245795-lavanderie-2023",
+                  "title": "CCNL Lavanderie industriali 2023, testo definitivo (CNEL 245795)",
+                  "kind": "cnel",
+                  "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/245795",
+                  "sha256": "cdfa2207cd7010a97b45d65123fccd7822632475cc14e7b4eef5b5e6cf705aa7"
+                },
+                "page": "63",
+                "section": "Art. 45, Apprendistato professionalizzante",
+                "quote": "Gli apprendisti con destinazione finale al modulo Centrato dell’Area operativa saranno inquadrati al Modulo/Area professionale di destinazione finale con decorrenza dall’inizio del secondo periodo di apprendistato. [p. 64, tabella] Operativa, Centrato: 24 mesi, primo periodo -, secondo 12, terzo 12"
+              },
+              "transformation": "The table gives no first period, so the second starts on the day of the hire: A2 from the hire. Reading not taken: 'secondo periodo' as the second 12 months, A2 from the 13th month, 251.97 less a month in the first 12 (March 2026).",
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2026-12-23T14:55:13Z",
+                "verified_by": "claude-opus-5-6",
+                "verified_at": "2026-12-23T14:55:13Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-23-ai-lavanderie-apprentice-levels"
+              }
+            }
+          }
+        ],
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "filctem-accordo-2026-05-19",
+              "title": "Accordo di rinnovo del CCNL Lavanderie industriali 2026-2028, 19 maggio 2026",
+              "kind": "associazione",
+              "url": "https://www.filctemcgil.it/images/download/CONTRATTI/lavanderie_industriali/260519_LAVANDERIE_ACCORDO%20DI_%20RINNOVO_2026_2028.pdf",
+              "published_on": "2026-05-19",
+              "sha256": "83bb3fb4692e220dc0369233c55ba851fc882169625730bd17c4dc1e6c99664e"
+            },
+            "page": "3",
+            "section": "Art. 7, Decorrenza e durata",
+            "quote": "Il presente contratto collettivo nazionale è valido dal 1° gennaio 2026 al 31° dicembre 2028, sia per la parte normativa che per la parte economica. [p. 1] I singoli istituti modificati o introdotti dal presente accordo decorrono dal 1/1/2026 ove non sia specificamente indicata una diversa decorrenza"
+          },
+          "transformation": "The renewal sets new periods for A2 from 1 January 2026 and does not say that they change a contract in progress: who was hired before keeps the periods of 2023, the reading more favourable to the worker. Readings not taken (March 2026): the 20 months at A1 for them too, 251.97 less a month up to the 20th month; the periods of 2023 also for who was hired from 1 January 2026 to the day before the signing, 18 May 2026, 251.97 more a month up to the 20th month.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-23T14:55:13Z",
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-23T14:55:13Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-23-ai-lavanderie-apprentice-levels"
+          }
+        }
+      }
+    ],
     "insured_absence": {
       "injury": {
         "carenza_rate": "1",
@@ -6427,6 +6599,32 @@
         ],
         "findings": [
           "The top-up of the INAIL indemnity to the whole net pay was not in the file: a work injury was paid the measures of the law alone."
+        ]
+      },
+      {
+        "id": "2026-12-23-ai-lavanderie-apprentice-levels",
+        "date": "2026-12-23",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Art. 45 of the text of 28 March 2023 (PDF pp. 63-64) with the conversion table (p. 88), and of the renewal of 19 May 2026 (pp. 1, 3, 6-7), read on the images of the pages; art. 54 (p. 79) read on the text layer.",
+        "independence": "same_process",
+        "checked": [
+          "apprenticeship",
+          "work_rules.hire_cohorts"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/245795",
+            "sha256": "cdfa2207cd7010a97b45d65123fccd7822632475cc14e7b4eef5b5e6cf705aa7"
+          },
+          {
+            "url": "https://www.filctemcgil.it/images/download/CONTRATTI/lavanderie_industriali/260519_LAVANDERIE_ACCORDO%20DI_%20RINNOVO_2026_2028.pdf",
+            "sha256": "83bb3fb4692e220dc0369233c55ba851fc882169625730bd17c4dc1e6c99664e"
+          }
+        ],
+        "findings": [
+          "The apprentice for A2 passed to A2 after 12 months. The renewal of 2026 sets 20, and 12 only for who is found fit, for who is hired from 1 January 2026; the text of 2023 has no first period for A2, so who was hired before is at A2 from the hire; the note said that the renewal left the rules of 2023 unchanged."
         ]
       }
     ]
