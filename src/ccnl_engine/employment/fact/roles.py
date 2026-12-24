@@ -7,6 +7,7 @@ from typing import TYPE_CHECKING
 from ccnl_engine.compensation.element.supplement.rules import role_supplements
 from ccnl_engine.compensation.holiday_bonus.services import bonus_needs_roles
 from ccnl_engine.decision.models import CalculationIssue, CalculationStatus, IssueCause
+from ccnl_engine.employment.category.models import QUADRO_ROLE
 from ccnl_engine.event.facade import (
     HolidayWorkEvent,
     NightShiftEvent,
@@ -16,6 +17,8 @@ from ccnl_engine.event.facade import (
 )
 
 if TYPE_CHECKING:
+    from ccnl_engine.compensation.allowance.models import Allowance
+    from ccnl_engine.employment.category.models import WorkerCategory
     from ccnl_engine.event.types import WorkEvent
     from ccnl_engine.period.context.services import RunContext
 
@@ -24,6 +27,18 @@ ROLES_FACT = "roles"
 UNCOMMON_ROLE_UNSTATED = "uncommon_role_unstated"
 #: Notice of premiums that may miss the minimum profit of a pieceworker.
 PIECEWORKER_ROLE_UNSTATED = "pieceworker_role_unstated"
+
+
+def _asks_unstated_roles(allowance: Allowance, category: WorkerCategory | None) -> bool:
+    """Return whether an allowance turns on a role the category does not state.
+
+    Returns:
+        ``False`` without a role, and when the only one is the role of the
+        quadri and the employment states the category.
+    """
+    asked = {allowance.role, *allowance.also_roles, *allowance.excluded_roles}
+    settled = {None} if category is None else {None, QUADRO_ROLE}
+    return not asked <= settled
 
 
 def roles_issue(ctx: RunContext) -> CalculationIssue | None:
@@ -36,6 +51,7 @@ def roles_issue(ctx: RunContext) -> CalculationIssue | None:
         service on a day (``in_service_on``) does not need the roles of a
         worker hired after it: the run leaves it out whatever the roles.
         One of an ``uncommon_role`` has :func:`uncommon_role_issue` instead.
+        One of the quadri alone does not when the category is stated.
     """
     if ctx.request.roles is not None:
         return None
@@ -46,7 +62,7 @@ def roles_issue(ctx: RunContext) -> CalculationIssue | None:
         [
             a.code
             for a in ctx.contract.level.fixed_allowances
-            if a.role_gated
+            if _asks_unstated_roles(a, ctx.request.category)
             and not a.uncommon_role
             and a.monthly.applies_on(competence)
             and (
@@ -81,7 +97,8 @@ def roles_issue(ctx: RunContext) -> CalculationIssue | None:
         message=(
             f"the level pays elements restricted to a role ({', '.join(gated)}) "
             "and the roles of the worker are not stated: the amounts shown "
-            "leave them out; state Employment.roles (an empty set for none)"
+            "are those of a worker without that role; state Employment.roles "
+            "(an empty set for none)"
         ),
         status=CalculationStatus.INCOMPLETE,
         fact=ROLES_FACT,

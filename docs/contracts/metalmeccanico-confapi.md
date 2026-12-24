@@ -50,7 +50,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Last renewal** | 2017-07-03 |
-| **Last review** | 2026-12-23 |
+| **Last review** | 2026-12-24 |
 | **Latest salary tranche** | 2028-06-01 |
 
 ## Review history
@@ -95,6 +95,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-12-23 | claude-opus-5-6 (ai) | How long the maternity top-up lasts: Art. 57 - Trattamento in caso di gravidanza e puerperio, PDF p. 140 (page image). | corrected | The file counted 150 days of leave, which the clause does not say: The clause counts the months around the birth, so the leave of a late birth is inside them. A leave extended by law has "il trattamento complessivamente più favorevole" of the contract and the law, and the whole pay is above the 80% of the law: general criterion. The reading not taken: the whole pay for the two and three months of the clause, then the indemnity of the law.<br>The compulsory leave is longer than 150 days: the last days, and those of a late birth, had the indemnity of the INPS alone. |
 | 2026-12-23 | claude-opus-5-6 (ai) | The holiday falling in a sickness: Art. 32 (pp. 104-105) of the 2017 text; the 2026 renewal was not read again in full. | corrected | The holiday was measured on the net pay as the ordinary days of art. 55; art. 32 says 'retribuzione globale', without 'netta'. |
 | 2026-12-23 | claude-opus-5-6 (ai) | The Sunday of a worker who rests on another day: Art. 29, rows d), f) and m), PDF pp. 101, and art. 32, PDF p. 104 (page images). | corrected | The overtime on a Sunday of who rests on another day was paid as the overtime of a weekday. The Sundays are festive days, and the table has rows of its own for the festive overtime with a compensatory rest: 35% by day, 55% at night, 50% at night in shifts.<br>The ordinary hours of that Sunday had no rate and stopped the run: row d) pays them 10%. |
+| 2026-12-24 | claude-opus-5-6 (ai) | The function allowance of the quadri, art. 98, read on the image of p. 182 of the CCNL of 3 July 2017. | corrected | Art. 98: 69.72 for livello A, 49.06 for livello B, and 'Ai Quadri livello B inquadrati nel punto d) parte IV delle Premesse (settore oreficeria) verrà riconosciuta la somma di euro 32,75'. The amounts are those of the file.<br>The stated category quadro now holds the role 'quadro': without the exclusion a quadro B of the oreficeria would be paid both, 81.81 and not 32.75. |
 
 ## Salary table
 

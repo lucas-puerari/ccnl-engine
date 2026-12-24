@@ -44,7 +44,7 @@ def _ctx(
     period: EmploymentPeriod | None = None,
 ) -> RunContext:
     request = SimpleNamespace(
-        roles=roles,
+        held_roles=roles or frozenset(),
         hourly_pay_elements=Decimal("1.50"),
         weekly_hours=None,
         full_time_weekly_hours=None,

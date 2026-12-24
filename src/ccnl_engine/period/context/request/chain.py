@@ -143,7 +143,7 @@ def _category_chain(
         contract.tctx.competence,
         seniority_months=months,
         increment_months=increment_months,
-        roles=request.roles or frozenset(),
+        roles=request.held_roles,
         worker_category=worker_category,
         weekly_hours=_hours_value(request.weekly_hours) if part_time else None,
         full_time_weekly_hours=_hours_value(request.full_time_weekly_hours),

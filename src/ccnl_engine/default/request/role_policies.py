@@ -133,7 +133,8 @@ ROLE_DEFAULTS: Mapping[str, FieldDefault] = {
         "employment.roles",
         FactEnforcement.REPORTED,
         "unknown roles: a run whose level has an allowance restricted to a role "
-        "in force leaves it out and has a missing_fact roles blocker; a "
+        "in force leaves it out and has a missing_fact roles blocker, unless "
+        "the role is the one of the quadri and the category is stated; a "
         "supplement the CCNL pays apart for a role is not derived; a "
         "trasferta the CCNL pays to one role only is rejected; an empty "
         "set states that the worker holds no role",

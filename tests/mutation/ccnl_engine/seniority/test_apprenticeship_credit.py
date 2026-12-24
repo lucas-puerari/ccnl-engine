@@ -47,7 +47,12 @@ def _request(duration: int | None) -> PeriodCalculationRequest:
     )
     return cast(
         "PeriodCalculationRequest",
-        SimpleNamespace(seniority=fact, contract_type=Permanent(), roles=frozenset()),
+        SimpleNamespace(
+            seniority=fact,
+            contract_type=Permanent(),
+            roles=frozenset(),
+            held_roles=frozenset(),
+        ),
     )
 
 
@@ -107,7 +112,10 @@ def test_unknown_duration_is_noticed_and_apprentices_do_not_get_credit() -> None
     apprentice = cast(
         "PeriodCalculationRequest",
         SimpleNamespace(
-            seniority=request.seniority, contract_type=Apprentice(1), roles=frozenset()
+            seniority=request.seniority,
+            contract_type=Apprentice(1),
+            roles=frozenset(),
+            held_roles=frozenset(),
         ),
     )
     assert credited_increment_months(1, _RULES, apprentice) == 1
