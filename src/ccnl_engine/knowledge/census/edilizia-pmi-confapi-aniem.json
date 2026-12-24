@@ -735,11 +735,14 @@
         "section": "Art. 81 c"
       },
       "discriminant": "full_pay",
-      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-pmi-confapi-aniem.json",
+      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-pmi-confapi-aniem.json#work_rules.insured_absence.maternity",
       "calculation": "maternity",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Verify 100% salary integration and maternity benefit offset; collect test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_building_maternity_text.py::test_a_month_of_leave_is_topped_up_to_the_whole_pay[edilizia-pmi-confapi-aniem-impiegato]",
+        "tests/knowledge/ccnl_engine/absence/test_building_maternity_text.py::test_a_month_of_leave_is_topped_up_to_the_whole_pay[edilizia-pmi-confapi-aniem-operaio]"
+      ],
+      "remediation": "100% for the whole leave. A father in place of the mother is stated with the same event."
     },
     {
       "id": "night_work_night_guard",

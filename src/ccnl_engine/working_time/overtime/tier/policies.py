@@ -33,6 +33,7 @@ if TYPE_CHECKING:
     from ccnl_engine.working_time.models import OvertimeBand
     from ccnl_engine.working_time.overtime.models import CCNLOvertimeBands
     from ccnl_engine.working_time.overtime.policies import OvertimeRate
+    from ccnl_engine.working_time.overtime.tier.rules import Slice
 
 TIER_EXCEPTION = "overtime_tier_exception_not_checked"
 NIGHT_SHIFT_UNKNOWN = "overtime_night_shift_unknown"
@@ -46,8 +47,9 @@ def exception_notices(
 
     Returns:
         One final, non-blocking issue for each slice of ``rate`` at a band
-        with an ``exception``, :func:`_night_shift_notice` and
-        :func:`_week_notice`; none for a caller multiplier.
+        with an ``exception``, or for its one band when it has no tiers,
+        :func:`_night_shift_notice` and :func:`_week_notice`; none for a
+        caller multiplier.
     """
     notices = _night_shift_notice(event, rate, bands) + _week_notice(event, rate, bands)
     return notices + tuple(
@@ -62,9 +64,22 @@ def exception_notices(
             cause=IssueCause.CONDITION,
             blocks=False,
         )
-        for band, supplement, hours in rate.slices
+        for band, supplement, hours in rate.slices or _whole(event, rate)
         if band.exception is not None
     )
+
+
+def _whole(event: OvertimeEvent, rate: OvertimeRate) -> tuple[Slice, ...]:
+    """Return every hour at the one CCNL band of a rate without tiers.
+
+    Returns:
+        Its band, supplement and hours; none for a caller multiplier or a
+        band paid in EUR per hour.
+    """
+    band = rate.derived_band
+    if band is None or rate.supplement is None:
+        return ()
+    return ((band, rate.supplement, event.hours),)
 
 
 def _rate_on(band: OvertimeBand, event: OvertimeEvent) -> Decimal | None:

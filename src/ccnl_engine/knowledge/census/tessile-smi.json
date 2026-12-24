@@ -23,14 +23,18 @@
       "variant": "variable_monthly_divisor",
       "source": {
         "document_id": "tessile-smi-testo-coordinato-2022",
-        "section": "Art. 45"
+        "section": "Art. 45; Art. 81"
       },
       "discriminant": "variable_monthly_divisor",
       "rule": "src/ccnl_engine/knowledge/agreement/tessile-smi.json#work_rules.absence_rules",
       "calculation": "absence",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle uses daily divisor 26, whereas Art.45 deductions use monthly pay / scheduled hours; correct and test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_month_hours_text.py::test_tessile_smi[a day of July]",
+        "tests/knowledge/ccnl_engine/absence/test_month_hours_text.py::test_tessile_smi[all July but a day]",
+        "tests/knowledge/ccnl_engine/absence/test_month_hours_text.py::test_tessile_smi[a week of February]"
+      ],
+      "remediation": "Recheck the clause at the next renewal."
     },
     {
       "id": "annual_leave_abolished_holidays_32_30",
@@ -890,6 +894,23 @@
       "state": "absent",
       "scenarios": [],
       "remediation": "Implement supplemental not overtime 37-40h and collect a variant-specific test."
+    },
+    {
+      "id": "overtime_sunday_rest_on_another_day",
+      "institute": "overtime",
+      "variant": "sunday_rest_on_another_day",
+      "source": {
+        "document_id": "tessile-smi-testo-coordinato-2022",
+        "section": "Arts. 36 and 39, PDF pp. 56 and 58"
+      },
+      "discriminant": "OvertimeEvent.kind",
+      "rule": "work_rules.time_supplements.overtime_bands",
+      "calculation": "overtime",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_sunday_rest_elsewhere_text.py::test_the_overtime_of_a_sunday[tessile-smi]"
+      ],
+      "remediation": "Recheck 61% and 66%, the rates of the festive overtime. The half hour of the workers in teams (67%, 72%) and the 38% of the workers of discontinuous work are not modelled."
     },
     {
       "id": "overtime_teleworker_unmeasured_zero",

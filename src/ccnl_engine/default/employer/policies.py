@@ -87,8 +87,8 @@ EMPLOYER_DEFAULTS: Mapping[str, FieldDefault] = {
         "employer.subsector",
         _REPORTED,
         "the overtime of a CCNL that sets it by sub-sector (Alimentari art. "
-        "31) is priced with its first table, with a missing_fact subsector "
-        "blocker",
+        "31) is priced with its first table and an una tantum with a table for "
+        "each (Autostrade) is not paid, with a missing_fact subsector blocker",
     ),
     "EmployerProfile.inps_sector": requires_fact(
         "inps_employer",

@@ -74,7 +74,7 @@ def test_fractional_credit_moves_first_increment_to_february() -> None:
     assert _amount(date(2027, 1, 1), 0) == Decimal("21.59")
 
 
-def test_unknown_duration_blocks_and_apprentices_do_not_get_credit() -> None:
+def test_unknown_duration_is_noticed_and_apprentices_do_not_get_credit() -> None:
     """An absent duration counts the service alone and names the fact.
 
     Current apprentices have no credited step.
@@ -101,10 +101,13 @@ def test_unknown_duration_blocks_and_apprentices_do_not_get_credit() -> None:
     issue = run.issue()
     assert issue is not None
     assert issue.fact == "apprenticeship_months"
-    assert issue.status is CalculationStatus.INCOMPLETE
+    assert issue.status is CalculationStatus.PROVISIONAL
+    assert not issue.blocks
     assert run.months == 1
     apprentice = cast(
         "PeriodCalculationRequest",
-        SimpleNamespace(seniority=request.seniority, contract_type=Apprentice(1)),
+        SimpleNamespace(
+            seniority=request.seniority, contract_type=Apprentice(1), roles=frozenset()
+        ),
     )
     assert credited_increment_months(1, _RULES, apprentice) == 1

@@ -2789,11 +2789,13 @@
         "section": "Art. 81 100% maternity and paternity pay"
       },
       "discriminant": "Art. 81 100% maternity and paternity pay",
-      "rule": "",
-      "calculation": "",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Compare coordinated clause against bundle and engine; implement if missing and collect exact clause-specific pytest node ID.",
+      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-ance.json#work_rules.insured_absence.maternity",
+      "calculation": "maternity",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_whole_leave_maternity_text.py::test_the_building_worker_paid_by_the_hour"
+      ],
+      "remediation": "100% for the whole compulsory leave, a late birth included. A father in place of the mother is stated with the same event.",
       "origin": "text",
       "links": {
         "limitations": [],

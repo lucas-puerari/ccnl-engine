@@ -222,7 +222,7 @@ def sunday_holiday_issues(ctx: RunContext) -> tuple[CalculationIssue | None, ...
     """Return the missing facts of the holiday quota of the run.
 
     Returns:
-        The patron option and day, the section, the weekdays worked and the
+        The patron option and day, the section, the weekdays worked, the
         reason of an absence, each ``None`` where absent.
     """
     suspension = (

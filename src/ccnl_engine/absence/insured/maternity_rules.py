@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from datetime import date, timedelta
 from decimal import Decimal
 from typing import Annotated, Self
 
@@ -9,7 +10,9 @@ from pydantic import BaseModel, ConfigDict, Field, model_validator
 
 from ccnl_engine.absence.insured.inputs import MaternityVariableKind
 from ccnl_engine.absence.insured.maternity_holiday import MaternityHoliday
+from ccnl_engine.employment.category.models import WorkerCategory
 from ccnl_engine.provenance.source.rule.models import RuleProvenance
+from ccnl_engine.sickness.window.rules import months_after
 
 type Share = Annotated[Decimal, Field(gt=Decimal(0), le=Decimal(1))]
 
@@ -22,6 +25,17 @@ class MaternityRules(BaseModel):
             up to; ``None`` for a CCNL that tops up the holidays only.
         integration_days: Days of the leave, from its first day, the
             top-up is due for (five months: 150).
+        integration_months: The same length in calendar months, in place of
+            the days (Turismo art. 179 c. 1: "per un periodo di cinque
+            mesi", the 151 to 153 days from the first of the leave).
+        integration_whole_leave: Whether the top-up is due for the whole
+            leave, with no length of its own (Edilizia art. 81: "per il
+            periodo di congedo di maternità").  The leave is longer than five
+            months when the birth is late or early (D.Lgs. 151/2001 art. 16
+            c. 1 b and d).
+        integration_categories: Categories the top-up of the leave is for, every
+            one when empty (Multiservizi art. 52: "Per le lavoratrici con
+            mansioni impiegatizie").
         next_integration_rate: Target share after the first integration period.
         next_integration_days: Length of that following period in calendar days.
         parental_sixth_month: Whether the following period also covers parental
@@ -51,6 +65,9 @@ class MaternityRules(BaseModel):
 
     integration_rate: Share | None = None
     integration_days: int | None = Field(default=None, ge=1)
+    integration_months: int | None = Field(default=None, ge=1)
+    integration_whole_leave: bool = False
+    integration_categories: tuple[WorkerCategory, ...] = ()
     next_integration_rate: Share | None = None
     next_integration_days: int | None = Field(default=None, ge=1)
     parental_sixth_month: bool = False
@@ -63,13 +80,39 @@ class MaternityRules(BaseModel):
     included_variable_kinds: frozenset[MaternityVariableKind] = frozenset()
     provenance: RuleProvenance
 
+    def integration_end(self, started_on: date) -> date | None:
+        """Return the last day the top-up of a leave is due for.
+
+        Returns:
+            The day before the one ``integration_months`` later, or the last
+            of ``integration_days``; ``date.max``, after any leave, for
+            ``integration_whole_leave``; ``None`` without a top-up of the leave.
+        """
+        if self.integration_whole_leave:
+            return date.max
+        if self.integration_months is not None:
+            after = months_after(started_on, self.integration_months)
+            shorter = after.day < started_on.day  # a month without that day: whole
+            return after if shorter else after - timedelta(days=1)
+        if self.integration_days is None:
+            return None
+        return started_on + timedelta(days=self.integration_days - 1)
+
     @model_validator(mode="after")
     def _check_next_period(self) -> Self:
+        lengths = (self.integration_days, self.integration_months)
+        stated = sum(length is not None for length in lengths)
+        if stated + self.integration_whole_leave > 1:
+            msg = "the maternity top-up lasts days, months or the whole leave"
+            raise ValueError(msg)
+        if self.integration_categories and self.integration_rate is None:
+            msg = "the categories of a maternity top-up require its rate"
+            raise ValueError(msg)
         if (self.next_integration_rate is None) != (self.next_integration_days is None):
             msg = "the following maternity period requires a rate and days"
             raise ValueError(msg)
         if self.next_integration_rate is not None and (
-            self.integration_rate is None or self.integration_days is None
+            self.integration_rate is None or not stated
         ):
             msg = "the following maternity period requires a first period"
             raise ValueError(msg)

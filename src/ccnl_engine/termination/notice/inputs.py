@@ -21,7 +21,7 @@ from typing import TYPE_CHECKING
 
 from ccnl_engine.employment.period.inputs import TerminationCause
 from ccnl_engine.errors import InvalidInputError
-from ccnl_engine.validators import require_bool, require_date
+from ccnl_engine.validators import require_bool, require_date, require_int
 
 if TYPE_CHECKING:
     from datetime import date
@@ -52,6 +52,10 @@ class NoticeIndemnityEvent:
         maternity_leave_ended_on: Last day of the compulsory maternity leave
             of a worker dismissed after it, for a CCNL that lengthens the
             notice then (Lavoro domestico art. 40 c. 2); ``None`` for none.
+        conventional_seniority_months: Months a CCNL adds to the service for
+            the notice of a dismissal, for merits of war (Commercio, Allegato
+            6, art. 108 of 1994): the sum of the titles the worker documented
+            and did not use before; ``None`` for none.
         ended_by_employer: On a resignation, whether the employer ended the
             employment before the notice was over by its own choice, not at
             the worker's request: the days left are then the employer's debt
@@ -61,12 +65,14 @@ class NoticeIndemnityEvent:
     Raises:
         InvalidInputError: When a day is not a date,
             ``withheld_from_worker`` or ``ended_by_employer`` is neither a
-            bool nor ``None``, or both are ``True``.
+            bool nor ``None``, both are ``True`` or the months are not a
+            whole number from 0.
     """
 
     received_on: date
     withheld_from_worker: bool | None = None
     maternity_leave_ended_on: date | None = None
+    conventional_seniority_months: int | None = None
     ended_by_employer: bool | None = None
 
     def __post_init__(self) -> None:  # noqa: D105
@@ -99,6 +105,13 @@ class NoticeIndemnityEvent:
                 self.maternity_leave_ended_on,
                 "NoticeIndemnityEvent.maternity_leave_ended_on",
                 feature=_NOTICE,
+            )
+        if self.conventional_seniority_months is not None:
+            require_int(
+                self.conventional_seniority_months,
+                "NoticeIndemnityEvent.conventional_seniority_months",
+                feature=_NOTICE,
+                minimum=0,
             )
 
     @property

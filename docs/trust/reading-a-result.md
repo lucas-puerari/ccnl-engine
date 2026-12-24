@@ -162,7 +162,7 @@ does not report its gap as well.
 
 A `derived` rule (taken from a cited document location, with no recorded
 human check) lowers the evidence axis but does not block on its own. Only
-<!-- trust:rules-verified -->8723<!-- /trust:rules-verified --> payable rules of
+<!-- trust:rules-verified -->9322<!-- /trust:rules-verified --> payable rules of
 the bundle are `verified`, so requiring `verified` would block almost every
 result; the evidence axis keeps the difference visible instead.
 
@@ -173,7 +173,8 @@ on `code`, `feature` and `detail`, not on the sentence.
 
 A result is payable when every fact it reads is stated and every rule it
 executes is at least `derived`. Two CCNLs reach it in CI: Metalmeccanico
-Federmeccanica, the `production` ruleset, in `operational` mode, and Concia
+Federmeccanica, a `reviewed` ruleset the tests read as `production`, in
+`operational` mode, and Concia
 UNIC, a `reviewed` one, in `simulation`
 (`tests/integration/ccnl_engine/api/test_engine_modes.py`, whose employer
 owes no INAIL premium). The ordinary month of the Federmeccanica validation
@@ -192,7 +193,7 @@ residence and empty family are stated, is not payable:
   sets one;
 - a rule the run executes is `assumed`: the municipal surtax of a comune with
   no delibera for the year and, for most CCNLs, the base salary, since
-  <!-- trust:extra-months-assumed -->0 of 136<!-- /trust:extra-months-assumed -->
+  <!-- trust:extra-months-assumed -->0 of 137<!-- /trust:extra-months-assumed -->
   CCNLs cite no clause for their number of monthly payments;
 - for some CCNLs, an `open_limitation` that concerns every ordinary month (an
   INPS rate reused from another sector, a salary table read from a proxy
@@ -290,9 +291,9 @@ blocks the runs after it and the conguaglio of its year
 ## Model limitations
 
 A known simplification of the model is data, not a comment. The registry has
-<!-- trust:limitations-total -->208<!-- /trust:limitations-total --> `ModelLimitation`
+<!-- trust:limitations-total -->211<!-- /trust:limitations-total --> `ModelLimitation`
 entries: one per `simplification` note of a CCNL file that can move an
-amount, and <!-- trust:limitations-engine -->35<!-- /trust:limitations-engine -->
+amount, and <!-- trust:limitations-engine -->36<!-- /trust:limitations-engine -->
 engine limitations of code paths several CCNLs share
 (`knowledge/limitation/engine.json`: the apprenticeship midpoint and
 the apprentice seniority increment, both resolved; a percentage
@@ -307,10 +308,10 @@ limits, the `rulesets` and dates it affects, a `monetary_impact` (`yes`,
 `no`, `unknown`), a `status` (`open`, `resolved`), its `source` and a
 `remediation`.
 
-The <!-- trust:simplification-notes -->222<!-- /trust:simplification-notes -->
+The <!-- trust:simplification-notes -->224<!-- /trust:simplification-notes -->
 simplification notes of the bundle each state their impact on what the engine
 computes from the bundle:
-<!-- trust:simplification-yes -->114<!-- /trust:simplification-yes --> `yes`,
+<!-- trust:simplification-yes -->116<!-- /trust:simplification-yes --> `yes`,
 <!-- trust:simplification-unknown -->59<!-- /trust:simplification-unknown --> `unknown`
 and <!-- trust:simplification-no -->49<!-- /trust:simplification-no --> `no` (the
 engine refuses the case, or takes the value from the caller). A file whose
@@ -320,7 +321,7 @@ bundle build fails on an unmapped note.
 A limitation applies to a run only when its predicate holds. Its trigger
 classifies it by obligation:
 
-- <!-- trust:limitations-owed -->5<!-- /trust:limitations-owed -->
+- <!-- trust:limitations-owed -->6<!-- /trust:limitations-owed -->
   limitations are `owed`: an amount the CCNL owes for every worker it scopes
   that the engine does not compute (a health or bilateral fund, a provincial
   element owed in every province). They apply to every run of the CCNL
@@ -478,7 +479,7 @@ Both modes compute the same amounts.
 
 An operational engine returns the result with its blockers instead of
 refusing before the calculation, so the amounts and every other blocker stay
-inspectable. With <!-- trust:readiness-production -->0<!-- /trust:readiness-production -->
+inspectable. With <!-- trust:readiness-production -->9<!-- /trust:readiness-production -->
 `production` rulesets, only those CCNLs are payable in operational mode: the
 gate opens one CCNL at a time, as each is promoted.
 

@@ -200,8 +200,8 @@
     }
   },
   "open_limitations": {
-    "agreement/autoscuole-unasca.json": [
-      "autoscuole-unasca/sickness_ratei_withheld_early"
+    "agreement/autostrade-trafori.json": [
+      "autostrade-trafori/sections_two_to_five_paid_as_section_one"
     ],
     "agreement/chimica-affini-pmi-unionchimica.json": [
       "chimica-affini-pmi-unionchimica/apprentice_notice_during_training"

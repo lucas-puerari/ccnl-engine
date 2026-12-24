@@ -31,6 +31,14 @@ with its provenance:
   that deducts unworked hours in proportion to the working hours of the
   month. Sick days use the same divisor.
 
+These weeks end with a Sunday of rest. When `Employment.weekly_rest_day` is
+another day the week ends with that day: with the rest on Monday, Monday to
+Saturday becomes Tuesday to Sunday, and Monday to Friday becomes Tuesday to
+Saturday. No CCNL text names the second free day of such a week; the engine
+takes the day before the rest. The same days count in a hire, a termination, a
+promotion inside the month, a sickness, an injury and the leaves an insurer
+pays.
+
 Each pay component is prorated and rounded on its own, after the part-time
 ratio, and never above one monthly pay (2 March 2026, a Monday after a
 Sunday 1st, pays the whole of March). The `base_salary` decision has reason
@@ -74,7 +82,8 @@ employment dates and never from the runs already closed:
   giorni", Terziario Confcommercio, art. 204). Some CCNLs accrue days
   instead, with no threshold (`min_days` left out): `working_days_26`, a
   month not worked in full accrues its days from Monday to Saturday in
-  twenty-sixths of a rateo (Turismo 2024, art. 160 c. 2); `days_365` and
+  twenty-sixths of a rateo (Turismo 2024, art. 160 c. 2; for the fixed
+  terms alone, `parameters.accrual_rule_fixed_term`, Terme art. 37 III); `days_365` and
   `days_360`, a twelfth per whole month and a 365th or 360th of the year
   per day of a month served in part (Sanità 2022-2024 art. 60 c. 4; Area I
   dirigenza 2006 art. 63 c. 4); `service_days_365`, a 365th of the year for
@@ -125,6 +134,9 @@ employment dates and never from the runs already closed:
   - with no history (the zero state, or a state without windows) the run
     counts from the employment dates only: the absences and hours of the
     earlier months are not known;
+- the days of a sickness past the months the post is kept for accrue no extra
+  month where the CCNL says so (`SicknessCumulation.extra_months_within_comporto`;
+  Commercio, operatori di vendita, protocol art. 17);
 - when the employment ends before an extra month's payment month, the ratei
   accrued up to the termination are paid on the last regular run as
   `extra_month_earning` items (ordinary IRPEF, INPS and TFR base). A

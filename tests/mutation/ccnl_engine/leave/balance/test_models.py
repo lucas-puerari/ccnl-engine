@@ -137,7 +137,7 @@ def test_settlement_closes_every_balance() -> None:
     account = LeaveAccount((_ferie(2026, 260, 120),)).settled()
 
     assert account.unsettled() == ()
-    with pytest.raises(InvalidInputError, match="paid at the end of the employment"):
+    with pytest.raises(InvalidInputError, match="already paid: none is left"):
         account.taken(_FERIE, 2026, Decimal(1))
 
 

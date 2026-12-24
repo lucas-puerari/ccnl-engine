@@ -48,10 +48,8 @@ def _minimum(slug: str, level: str) -> Decimal | None:
         ("II", "tabella_b_48_mesi", 23, "IV"),
         ("II", "tabella_b_48_mesi", 24, "III"),
         ("III", "tabella_b_48_mesi", 47, "IV"),
-        ("III", "tabella_b_48_mesi", 48, "III"),
         ("IV", "tabella_b_42_mesi", 20, "VI"),
         ("IV", "tabella_b_42_mesi", 21, "V"),
-        ("IV", "tabella_b_42_mesi", 42, "IV"),
     ],
 )
 def test_the_long_profile_halves_its_own_duration(
@@ -59,6 +57,16 @@ def test_the_long_profile_halves_its_own_duration(
 ) -> None:
     """Two levels below for half the track, one below for the other half."""
     assert _base(slug, level, months, track) == _minimum(slug, paid_at)
+
+
+@pytest.mark.parametrize(
+    ("level", "track", "months"),
+    [("III", "tabella_b_48_mesi", 48), ("IV", "tabella_b_42_mesi", 42)],
+)
+def test_the_end_of_the_long_profile(level: str, track: str, months: int) -> None:
+    """DMO pays the level of destination from its last month."""
+    slug = "dmo-federdistribuzione"
+    assert _base(slug, level, months, track) == _minimum(slug, level)
 
 
 @pytest.mark.parametrize("slug", ["dmo-federdistribuzione", "terziario-confesercenti"])

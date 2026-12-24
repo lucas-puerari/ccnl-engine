@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from pydantic import BaseModel, ConfigDict, Field
 
+from ccnl_engine.employment.category.models import WorkerCategory
 from ccnl_engine.provenance.source.rule.models import RuleProvenance
 
 __all__ = ["ProbationExitPay"]
@@ -14,15 +15,25 @@ class ProbationExitPay(BaseModel):
 
     Autoscuole art. 5 c. 5: "la retribuzione fino alla metà o alla fine del
     mese in corso, a seconda che la risoluzione avvenga entro la prima o la
-    seconda quindicina del mese stesso", whichever party ends it.
+    seconda quindicina del mese stesso", whichever party ends it.  Logistica
+    art. 5 cc. 5-6 owes it "all'impiegato" alone, for a dismissal past the
+    first month, the second for the quadri and level 1.
 
     Attributes:
         longest_months: Months of the longest probation of the CCNL: an exit
             within them, without a stated probation, may owe the pay.
+        dismissal_only: Whether only a dismissal owes it.
+        categories: The worker categories it is for; empty for every one.
+        first_months: Months from the hire whose exits pay the days employed.
+        first_months_by_level: Those months of a level with its own term.
         provenance: The clause.
     """
 
     model_config = ConfigDict(extra="forbid", frozen=True)
 
     longest_months: int = Field(ge=1)
+    dismissal_only: bool = False
+    categories: tuple[WorkerCategory, ...] = ()
+    first_months: int = Field(default=0, ge=0)
+    first_months_by_level: dict[str, int] = Field(default_factory=dict)
     provenance: RuleProvenance

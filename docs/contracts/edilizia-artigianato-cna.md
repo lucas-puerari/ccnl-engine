@@ -98,6 +98,7 @@ territoriale di settore, E.v.r. e percentuale per i riposi annui spettante al la
 | 2026-12-22 | claude-opus-5-6 (ai) | Art. 66 of the CCNL of 2025 (PDF pp. 93-94): the seniority of the three points. | corrected | Corrected: 'fino a due anni compiuti', 'fino a sei anni compiuti' and 'superiore a sei anni compiuti': 25 and 73 to 24 and 72 months.<br>The higher band was granted up to a month late: completed months are counted, so the seniority exceeds N years from 12 x N. |
 | 2026-12-22 | claude-opus-5-6 (ai) | Art. 77 of the testo integrale of 20 May 2025 (PDF pp. 102-109), the table of the levels and their declaratorie. | corrected | Art. 77 lists impiegati and operai at each level from 1 to 5; the file reserved them to operai, so an impiegato was refused although the note on the notice told him to state the category.<br>Art. 77 says the levels are common 'esclusivamente per i minimi di retribuzione contrattuale': the rest goes by category. |
 | 2026-12-23 | claude-opus-5-6 (ai) | 4 October in the list of the holidays, print of December 2025, PDF p. 41. | confirmed | 4 October searched on 23 December 2026: the print of December 2025 (PDF p. 41, sha256 df6317b0...) has a closed list of holidays without it. Art. 20 pays the operaio the holidays 'a norma di legge': the caller counts 4 October among PeriodFacts.paid_holiday_days. |
+| 2026-12-23 | claude-opus-5-6 (ai) | The maternity top-up: Art. 81 - Diritti, Tutela della maternità e paternità, PDF p. 122 (page image). | corrected | The file had no maternity rule: the leave had the indemnity of the INPS alone, and the clause gives 100% of the pay. |
 
 ## Salary table
 
@@ -164,7 +165,7 @@ Each simplification below is a model limitation of the registry. An open limitat
     **Remediation:** Resolved: the remaining CCNLs are tracked by their own apprentice_seniority limitation.
 
 !!! note "sickness_inps_daily_base · sickness · impact unknown · resolved"
-    The INPS share of a sick day is computed on the INPS daily base of the episode, on the days INPS pays (the weekdays of an operaio, every day but the national holidays on a Sunday of an impiegato, point 7.3 of INPS circ. 134368/1981): the retribuzione media globale giornaliera of the month before the illness (INPS circ. 134368/1981 point 11; circ. 55/2024 Allegato 1), whole or partial month, impiegato or operaio, or for the lavoratori dello spettacolo the average pay of the last 40 daily contributions, capped for a fixed-term worker (INPS circ. 132/2021 par. 2.4). The base is a fact of the payroll history the episode states (SicknessEpisode.inps_base).
+    The INPS share of a sick day is computed on the INPS daily base of the episode, on the days INPS pays (the weekdays of an operaio, every day but the national holidays on a Sunday of an impiegato, points 7.2.1 and 7.2.2 of INPS circ. 134368/1981): the retribuzione media globale giornaliera of the month before the illness (INPS circ. 134368/1981 point 11; circ. 55/2024 Allegato 1), whole or partial month, impiegato or operaio, or for the lavoratori dello spettacolo the average pay of the last 40 daily contributions, capped for a fixed-term worker (INPS circ. 132/2021 par. 2.4). The base is a fact of the payroll history the episode states (SicknessEpisode.inps_base).
 
     **Applies when:** `sickness` applies; the run takes the engine code path.
 

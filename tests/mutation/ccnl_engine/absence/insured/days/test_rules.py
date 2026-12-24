@@ -234,7 +234,7 @@ def test_bands_out_of_day_order_are_rejected() -> None:
     [
         (date(2026, 1, 9), 5, date(2026, 6, 10)),
         (date(2025, 8, 31), 6, date(2026, 3, 1)),
-        (date(2026, 1, 30), 1, date(2026, 2, 28)),
+        (date(2026, 1, 30), 1, date(2026, 3, 1)),
     ],
     ids=["mid-month", "month-end", "shorter-month"],
 )

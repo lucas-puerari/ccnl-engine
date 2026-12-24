@@ -2103,7 +2103,7 @@
     "effective_until": null,
     "source": "https://www.sistemamodaitalia.com/",
     "verification_status": "unverified",
-    "source_hash": "aa41788bef619f9103f4f104876e6fe8d103f4ea31d8f4eb9e17dd50ea1fae8c",
+    "source_hash": "ad3773a032c07a9733474d6faf98fc607cb6e3722d015fb7afa46af2dbec2a63",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -2255,7 +2255,8 @@
             ]
           },
           "applies_to_kinds": [
-            "holiday"
+            "holiday",
+            "sunday"
           ],
           "provenance": {
             "status": "verified",
@@ -2275,13 +2276,14 @@
             "extraction": {
               "method": "ai",
               "model": "gpt-6-sol",
-              "extraction_timestamp": "2026-11-28T00:00:00Z",
+              "extraction_timestamp": "2026-12-23T17:41:57Z",
               "effective_from": "2022-01-31",
-              "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-11-28T00:00:00Z",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T17:41:57Z",
               "verification_status": "verified",
-              "review_id": "2026-11-28-ai-tessile-smi"
-            }
+              "review_id": "2026-12-23-ai-tessile-smi-sunday-rest"
+            },
+            "note": "The Sunday of who rests on another day is festive work: art. 39 (PDF p. 58) 'È considerato lavoro festivo quello prestato nelle giornate domenicali e festive', with no exception. Not modelled: the 67% and 72% of the half hour of the workers in teams, and the 38% of the workers of discontinuous work (PDF p. 91)."
           }
         },
         {
@@ -2298,7 +2300,8 @@
             ]
           },
           "applies_to_kinds": [
-            "night_holiday"
+            "night_holiday",
+            "night_sunday"
           ],
           "provenance": {
             "status": "verified",
@@ -2318,13 +2321,14 @@
             "extraction": {
               "method": "ai",
               "model": "gpt-6-sol",
-              "extraction_timestamp": "2026-11-28T00:00:00Z",
+              "extraction_timestamp": "2026-12-23T17:41:57Z",
               "effective_from": "2022-01-31",
-              "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-11-28T00:00:00Z",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T17:41:57Z",
               "verification_status": "verified",
-              "review_id": "2026-11-28-ai-tessile-smi"
-            }
+              "review_id": "2026-12-23-ai-tessile-smi-sunday-rest"
+            },
+            "note": "The Sunday of who rests on another day is festive work: art. 39 (PDF p. 58) 'È considerato lavoro festivo quello prestato nelle giornate domenicali e festive', with no exception. Not modelled: the 67% and 72% of the half hour of the workers in teams, and the 38% of the workers of discontinuous work (PDF p. 91)."
           }
         }
       ],
@@ -2675,25 +2679,33 @@
       ]
     },
     "absence_rules": {
-      "daily_divisor_method": "by_26",
+      "daily_divisor_method": "by_month_hours",
       "daily_hours": null,
       "provenance": {
-        "status": "derived",
+        "status": "verified",
         "location": {
           "source_document": {
-            "document_id": "ccnl-tessile-smi-industria",
-            "title": "CCNL Tessile-Abbigliamento-Moda Industria (SMI)",
-            "kind": "tabella_retributiva",
-            "url": "https://www.sistemamodaitalia.com/"
+            "document_id": "ccnl-2022-decoded.pdf",
+            "title": "CCNL Tessile-Abbigliamento-Moda industria (SMI), testo coordinato 2022 (CNEL 187819)",
+            "kind": "associazione",
+            "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+            "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
           },
-          "section": "Art. orario di lavoro"
+          "page": "67",
+          "section": "Art. 45 - Determinazione della retribuzione oraria",
+          "quote": "Per procedere alle detrazioni si opererà secondo la seguente formula: retribuzione mensile / ore lavorative del mese. Per ore lavorative del mese si intendono quelle che si sarebbero prestate secondo l’intero orario contrattuale come se non ci fossero assenze di alcun genere (malattia, ferie, festività, ecc.)."
         },
         "extraction": {
-          "method": "manual",
-          "extraction_timestamp": "2026-09-08T00:00:00",
-          "verification_status": "unverified",
-          "effective_from": "2022-01-01"
-        }
+          "method": "ai",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-23T14:16:32Z",
+          "effective_from": "2022-01-01",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-23T14:16:32Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-23-ai-tessile-smi-month-hours"
+        },
+        "transformation": "An unworked hour is the monthly pay over the working hours of the month: by_month_hours. The clause counts the hours of the whole schedule 'come se non ci fossero assenze di alcun genere (malattia, ferie, festività, ecc.)', weekday holidays included. A day is one of the Mondays to Fridays of the month: July 2026 has 23, February 20. Art. 81 lett. b) repeats it for the operai (PDF p. 90), for a period shorter than a month too; the renewal of 11 November 2024 (p. 27) writes that clause for every worker. It replaces a daily divisor of 26 no clause stated."
       }
     },
     "leave_rules": {
@@ -2726,6 +2738,7 @@
     "sickness_rules": {
       "carenza_integration_rate": "1",
       "full_pay_integration_rate": "1",
+      "daily_divisor_method": "by_26",
       "full_from_first_day_over": 5,
       "full_from_first_day_until": 3,
       "carenza_by_event": {
@@ -2769,7 +2782,7 @@
           "section": "Art. 62 B and D (malattia), operai",
           "quote": "dal 1° al 3° giorno di malattia: 100% della retribuzione normale per tutti gli eventi di malattia con prognosi superiore a 5 giorni. Per gli eventi con prognosi breve (inferiore o uguale a 5 giorni): - 100% della retribuzione normale per il primo evento nell'anno (1° gennaio - 31 dicembre); - 66% della retribuzione normale per il secondo ed il terzo evento nell'anno; - 50% della retribuzione normale dal quarto evento nell'anno. Non saranno considerate tra gli eventi di malattia breve (e quindi saranno retribuite al 100%) le seguenti patologie: - malattie oncologiche e/o degenerative che richiedono terapie salvavita debitamente certificate; - sindromi invalidanti attinenti al ciclo mestruale [...] Dal 4° giorno di malattia: - operai: 100% della retribuzione netta normale fino al 180° giorno di malattia. In aggiunta, al lavoratore ammalato l'azienda riconoscerà una indennità pari al 50% della retribuzione normale per i periodi di malattia eccedenti il 6° mese compiuto e fino al termine del periodo di conservazione del posto. [...] Il periodo di conservazione del posto di 13 mesi è pari a 394 giorni di calendario. Il periodo di conservazione del posto di 15 mesi è pari a 456 giorni di calendario."
         },
-        "transformation": "Carenza: 100% for an illness of more than 5 days (full_from_first_day_over 5, up to day 3), else by the rank of the event in the calendar year, 100%, 66%, 66%, then 50% (carenza_by_event). Operai: the net pay to day 180 (net_basis), 50% from day 181 to the comporto (day_bands). Comporto 394 days in 909 (comporto_windows), 456 for a worker with a disability certified under L. 68/1999 (disabled_comporto_days).",
+        "transformation": "Carenza: 100% for an illness of more than 5 days (full_from_first_day_over 5, up to day 3), else by the rank of the event in the calendar year, 100%, 66%, 66%, then 50% (carenza_by_event). Operai: the net pay to day 180 (net_basis), 50% from day 181 to the comporto (day_bands). Comporto 394 days in 909 (comporto_windows), 456 for a worker with a disability certified under L. 68/1999 (disabled_comporto_days). No clause states the daily quota of a sick or injured day, and the hours of the month of absence_rules are for the hours not worked: the day stays 1/26 of the monthly pay, Mondays to Saturdays (daily_divisor_method, our reading). By the hours of the month level 3, sick 2-6 February 2026, would have 1,851.16 instead of 1,853.41. In a month partly employed the day is one of its working days, as its pay is.",
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-5",
@@ -2991,6 +3004,7 @@
       "impiegato": {
         "carenza_integration_rate": "1",
         "full_pay_integration_rate": "1",
+        "daily_divisor_method": "by_26",
         "full_from_first_day_over": 5,
         "full_from_first_day_until": 3,
         "carenza_by_event": {
@@ -3033,7 +3047,7 @@
             "section": "Art. 62 B and D (malattia), intermedi e impiegati",
             "quote": "dal 1° al 3° giorno di malattia: 100% della retribuzione normale per tutti gli eventi di malattia con prognosi superiore a 5 giorni. Per gli eventi con prognosi breve (inferiore o uguale a 5 giorni): - 100% della retribuzione normale per il primo evento nell'anno (1° gennaio - 31 dicembre); - 66% della retribuzione normale per il secondo ed il terzo evento nell'anno; - 50% della retribuzione normale dal quarto evento nell'anno. Non saranno considerate tra gli eventi di malattia breve (e quindi saranno retribuite al 100%) le seguenti patologie: - malattie oncologiche e/o degenerative che richiedono terapie salvavita debitamente certificate; - sindromi invalidanti attinenti al ciclo mestruale [...] Dal 4° giorno di malattia: [...] - Intermedi e impiegati: corresponsione dell'intera retribuzione per i primi 4 mesi di ogni malattia e corresponsione di metà retribuzione per i successivi mesi fino al termine del periodo di conservazione del posto."
           },
-          "transformation": "Impiegati and quadri (the text names 'operaio, intermedio o impiegato'; a quadro takes the impiegati rules, the closest category): the whole pay for 122 days of each illness (four months at 365/12, rounded half up), half from day 123 to the comporto; carenza and comporto as the operai.",
+          "transformation": "Impiegati and quadri (the text names 'operaio, intermedio o impiegato'; a quadro takes the impiegati rules, the closest category): the whole pay for 122 days of each illness (four months at 365/12, rounded half up), half from day 123 to the comporto; carenza and comporto as the operai. No clause states the daily quota of a sick or injured day, and the hours of the month of absence_rules are for the hours not worked: the day stays 1/26 of the monthly pay, Mondays to Saturdays (daily_divisor_method, our reading). By the hours of the month level 3, sick 2-6 February 2026, would have 1,851.16 instead of 1,853.41. In a month partly employed the day is one of its working days, as its pay is.",
           "extraction": {
             "method": "ai",
             "model": "claude-opus-5-5",
@@ -3050,6 +3064,7 @@
       "quadro": {
         "carenza_integration_rate": "1",
         "full_pay_integration_rate": "1",
+        "daily_divisor_method": "by_26",
         "full_from_first_day_over": 5,
         "full_from_first_day_until": 3,
         "carenza_by_event": {
@@ -3092,7 +3107,7 @@
             "section": "Art. 62 B and D (malattia), intermedi e impiegati",
             "quote": "dal 1° al 3° giorno di malattia: 100% della retribuzione normale per tutti gli eventi di malattia con prognosi superiore a 5 giorni. Per gli eventi con prognosi breve (inferiore o uguale a 5 giorni): - 100% della retribuzione normale per il primo evento nell'anno (1° gennaio - 31 dicembre); - 66% della retribuzione normale per il secondo ed il terzo evento nell'anno; - 50% della retribuzione normale dal quarto evento nell'anno. Non saranno considerate tra gli eventi di malattia breve (e quindi saranno retribuite al 100%) le seguenti patologie: - malattie oncologiche e/o degenerative che richiedono terapie salvavita debitamente certificate; - sindromi invalidanti attinenti al ciclo mestruale [...] Dal 4° giorno di malattia: [...] - Intermedi e impiegati: corresponsione dell'intera retribuzione per i primi 4 mesi di ogni malattia e corresponsione di metà retribuzione per i successivi mesi fino al termine del periodo di conservazione del posto."
           },
-          "transformation": "Impiegati and quadri (the text names 'operaio, intermedio o impiegato'; a quadro takes the impiegati rules, the closest category): the whole pay for 122 days of each illness (four months at 365/12, rounded half up), half from day 123 to the comporto; carenza and comporto as the operai.",
+          "transformation": "Impiegati and quadri (the text names 'operaio, intermedio o impiegato'; a quadro takes the impiegati rules, the closest category): the whole pay for 122 days of each illness (four months at 365/12, rounded half up), half from day 123 to the comporto; carenza and comporto as the operai. No clause states the daily quota of a sick or injured day, and the hours of the month of absence_rules are for the hours not worked: the day stays 1/26 of the monthly pay, Mondays to Saturdays (daily_divisor_method, our reading). By the hours of the month level 3, sick 2-6 February 2026, would have 1,851.16 instead of 1,853.41. In a month partly employed the day is one of its working days, as its pay is.",
           "extraction": {
             "method": "ai",
             "model": "claude-opus-5-5",
@@ -3948,6 +3963,58 @@
         ],
         "findings": [
           "The fund was not modelled: employer 2.24% and 2.54% from July 2026, insurance included, worker 1.50% of the ERN, and the one-off fee of 5 EUR each."
+        ]
+      },
+      {
+        "id": "2026-12-23-ai-tessile-smi-month-hours",
+        "date": "2026-12-23",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Arts. 45 and 81 of the CCNL of 2022 (PDF pp. 67 and 90, page image of p. 67) and p. 27 of the renewal of 11 November 2024 (page image), on the deduction of an unpaid absence; Arts. 61 and 101 (PDF pp. 77 and 102, page images) and art. 94 (PDF p. 98, text of the deposited PDF), on the daily quota of a sick or injured day.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.absence_rules",
+          "work_rules.sickness_rules",
+          "work_rules.sickness_rules_by_category.impiegato",
+          "work_rules.sickness_rules_by_category.quadro"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+            "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+          },
+          {
+            "url": "https://www.filctemcgil.it/images/download/CONTRATTI/tessile_abbigliamento/241111-TESSILE_RINNOVO%20CCNL2024-2027.pdf",
+            "sha256": "58c099d2ebc5e86dfc136be93593d792a104c94458a96b5b2c66c93b9d78e8e3"
+          }
+        ],
+        "findings": [
+          "The file held 1/26 without a source and no clause of the CCNL states it: an unpaid absence was refused.",
+          "Art. 45 divides the monthly pay by the working hours of the month, weekday holidays included.",
+          "The sickness and injury clauses state no daily quota: the sick day keeps 1/26, declared, so the amounts of sickness and injury stay as they were.",
+          "Art. 61 tops the INAIL indemnity up to the whole net pay from the first day, whatever the quota."
+        ]
+      },
+      {
+        "id": "2026-12-23-ai-tessile-smi-sunday-rest",
+        "date": "2026-12-23",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "The Sunday of a worker who rests on another day: arts. 36 (PDF p. 56) and 39 (PDF pp. 58-59), page images.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.time_supplements.overtime_bands"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+            "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+          }
+        ],
+        "findings": [
+          "The overtime on a Sunday of who rests on another day was paid as the overtime of a weekday. The Sundays are festive days of the CCNL with no exception for a rest on another day: 61% by day, 66% at night."
         ]
       }
     ]

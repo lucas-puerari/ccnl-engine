@@ -236,7 +236,7 @@ def test_the_law_caps_a_fine_under_a_higher_share_of_the_absence() -> None:
         bands=(AbsenceFineBand(days_to=5, share=Decimal("0.2")),),
         provenance=work.fine_caps[0].provenance,
     )
-    changed = work.model_copy(update={"absence_fine_cap": clause})
+    changed = work.model_copy(update={"absence_fine_cap": clause, "fine_caps": ()})
     effect = _handled(
         _CCNL.model_copy(update={"work_rules": changed}),
         DisciplinaryFineEvent(_DAY, Decimal(50), True, 5),
@@ -279,11 +279,13 @@ def test_the_clause_needs_the_level_and_its_rule() -> None:
 
 
 def test_the_day_of_pay_needs_the_absence_rule() -> None:
-    """A 26th of the month; none without the rule."""
+    """A 26th of the month and of the average commissions; none without the rule."""
     terms = HourlyTerms(ccnl=_CCNL, level_code="OV1")
 
     assert daily_pay(_fine("1"), terms, _BASE) == Decimal("1719.11") / 26
     assert daily_pay(_fine("1"), HourlyTerms(), _BASE) is None
+    paid = replace(terms, commission=Decimal(1000))
+    assert daily_pay(_fine("1"), paid, _BASE) == Decimal("2719.11") / 26
 
 
 def test_the_reason_is_a_boolean() -> None:

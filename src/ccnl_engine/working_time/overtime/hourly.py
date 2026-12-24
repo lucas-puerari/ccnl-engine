@@ -7,6 +7,7 @@ from typing import TYPE_CHECKING
 
 from ccnl_engine.decision.models import CalculationDecision, CalculationStatus
 from ccnl_engine.event.standard.handlers import _standard_event_gross
+from ccnl_engine.variable_pay.piecework.rules import piecework_in_premiums
 from ccnl_engine.working_time.hourly.components import premium_divisor
 from ccnl_engine.working_time.hourly.policies import BASE_PATH
 
@@ -49,12 +50,13 @@ def _premium_apart(
 
     Returns:
         ``True`` with a divisor of the maggiorazioni for the level, or with
-        individual elements the CCNL counts in the hour only; ``False`` when
+        individual elements the CCNL counts in the hour only, or for a
+        pieceworker, whose minimum profit is in the maggiorazione; ``False`` when
         ``band`` puts the maggiorazione on the pay of the hour.
     """
     if band is not None and band.premium_on_actual_pay:
         return False
-    if premium_divisor(hourly.level, day) is not None:
+    if premium_divisor(hourly.level, day) or piecework_in_premiums(hourly, day):
         return True
     return base.individual == "included" and hourly.hour_only
 

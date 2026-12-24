@@ -336,6 +336,31 @@
         "findings": [
           "4 October searched on 23 December 2026: the ipotesi of 10 February 2026 (CNEL G022, 246200, PDF p. 4, sha256 6568c6df...) adds '4 ottobre' to the list of art. 43, 'per il ciclo continuo può essere sostituito con la giornata di Pasqua a livello aziendale'. It applies 'all'atto della firma definitiva', which was not found: the day stays out until then."
         ]
+      },
+      {
+        "id": "2026-12-23-ai-overtime-rates",
+        "date": "2026-12-23",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Overtime: art. 21, PDF p. 35 and 36, and art. 41 of the renewal of 2026, p. 3 (page images); art. 49, p. 151 (text layer).",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.time_supplements"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.pisacaneboxes.com/wp-content/uploads/2022/02/ccnl-carta-industria2022.pdf",
+            "sha256": "fb3e0cce00ffb6d13a42dd60ead6658f609ff475cb60ed43e8edc76695239a77"
+          }
+        ],
+        "findings": [
+          "Overtime on a holiday was 80%, the rate of the Sunday with the rest on another day: 55%.",
+          "Overtime on that Sunday was 30%: 80%.",
+          "Overtime on a holiday at night had no rate and was refused: 55%.",
+          "30% by day and 55% at night match.",
+          "Not modelled: the minimum of three and four hours of the overtime apart from the normal time."
+        ]
       }
     ]
   },
@@ -3027,7 +3052,7 @@
     "effective_until": null,
     "source": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/138131",
     "verification_status": "unverified",
-    "source_hash": "9fb183462f0c7e01099ecc84c86781a690d556c938428cdeea8c9173598523e3",
+    "source_hash": "4cc84feb8783ce69fa27cb42ef4b0809900dc2d2b42425567a6930c69ccfcb53",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -3037,7 +3062,7 @@
       "overtime_bands": [
         {
           "code": "OT_DIURNO",
-          "description": "Straordinario diurno feriale",
+          "description": "Straordinario diurno collegato con l'orario normale",
           "kind": "percentage",
           "rate": {
             "periods": [
@@ -3053,27 +3078,35 @@
             "weekday"
           ],
           "provenance": {
-            "status": "derived",
+            "status": "verified",
             "location": {
               "source_document": {
-                "document_id": "carta-cartone-assocarta",
-                "title": "CCNL per i lavoratori dell'industria della carta e cartone (Assocarta)",
-                "kind": "tabella_retributiva",
-                "url": "https://ilccnl.it/contratto/ccnl/carta---industria"
+                "document_id": "ccnl-carta-industria2022.pdf",
+                "title": "Art. 86",
+                "kind": "associazione",
+                "url": "https://www.pisacaneboxes.com/wp-content/uploads/2022/02/ccnl-carta-industria2022.pdf",
+                "sha256": "fb3e0cce00ffb6d13a42dd60ead6658f609ff475cb60ed43e8edc76695239a77"
               },
-              "section": "Straordinario — 30% diurno feriale"
+              "page": "35",
+              "section": "Art. 21",
+              "quote": "lavoro straordinario diurno collegato con l'orario normale: 30%;"
             },
+            "transformation": "Overtime by day: 30%. The renewal of 10 February 2026 rewrites the article (art. 41, p. 3) and changes the yearly limit alone, 72 hours for 70.",
             "extraction": {
-              "method": "manual",
-              "extraction_timestamp": "2026-09-08T00:00:00",
-              "verification_status": "unverified",
-              "effective_from": "2021-07-28"
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-23T15:27:11Z",
+              "effective_from": "2021-07-28",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T15:27:11Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-23-ai-overtime-rates"
             }
           }
         },
         {
           "code": "OT_NOTTURNO",
-          "description": "Straordinario notturno",
+          "description": "Straordinario notturno, dalle 22 alle 5",
           "kind": "percentage",
           "rate": {
             "periods": [
@@ -3089,33 +3122,41 @@
             "night"
           ],
           "provenance": {
-            "status": "derived",
+            "status": "verified",
             "location": {
               "source_document": {
-                "document_id": "carta-cartone-assocarta",
-                "title": "CCNL per i lavoratori dell'industria della carta e cartone (Assocarta)",
-                "kind": "tabella_retributiva",
-                "url": "https://ilccnl.it/contratto/ccnl/carta---industria"
+                "document_id": "ccnl-carta-industria2022.pdf",
+                "title": "Art. 86",
+                "kind": "associazione",
+                "url": "https://www.pisacaneboxes.com/wp-content/uploads/2022/02/ccnl-carta-industria2022.pdf",
+                "sha256": "fb3e0cce00ffb6d13a42dd60ead6658f609ff475cb60ed43e8edc76695239a77"
               },
-              "section": "Straordinario notturno — 55%"
+              "page": "36",
+              "section": "Art. 21",
+              "quote": "lavoro notturno per i lavoratori non turnisti: 55%; - lavoro straordinario notturno per i lavoratori turnisti [...]: 55%;"
             },
+            "transformation": "Overtime at night: 55%, on shifts or not. The renewal of 10 February 2026 rewrites the article (art. 41, p. 3) and changes the yearly limit alone, 72 hours for 70.",
             "extraction": {
-              "method": "manual",
-              "extraction_timestamp": "2026-09-08T00:00:00",
-              "verification_status": "unverified",
-              "effective_from": "2021-07-28"
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-23T15:27:11Z",
+              "effective_from": "2021-07-28",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T15:27:11Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-23-ai-overtime-rates"
             }
           }
         },
         {
           "code": "OT_FESTIVO",
-          "description": "Lavoro domenicale con riposo compensativo",
+          "description": "Straordinario festivo o nel giorno di riposo compensativo",
           "kind": "percentage",
           "rate": {
             "periods": [
               {
                 "valid_from": "2021-07-28",
-                "value": "0.80",
+                "value": "0.55",
                 "provenance": null,
                 "valid_until": null
               }
@@ -3125,23 +3166,120 @@
             "holiday"
           ],
           "provenance": {
-            "status": "derived",
+            "status": "verified",
             "location": {
               "source_document": {
-                "document_id": "carta-cartone-assocarta",
-                "title": "CCNL per i lavoratori dell'industria della carta e cartone (Assocarta)",
-                "kind": "tabella_retributiva",
-                "url": "https://ilccnl.it/contratto/ccnl/carta---industria"
+                "document_id": "ccnl-carta-industria2022.pdf",
+                "title": "Art. 86",
+                "kind": "associazione",
+                "url": "https://www.pisacaneboxes.com/wp-content/uploads/2022/02/ccnl-carta-industria2022.pdf",
+                "sha256": "fb3e0cce00ffb6d13a42dd60ead6658f609ff475cb60ed43e8edc76695239a77"
               },
-              "section": "Domenicale con riposo compensativo — 80%"
+              "page": "36",
+              "section": "Art. 21",
+              "quote": "lavoro festivo: 55%; [...] Le suddette percentuali non sono cumulabili, intendendosi che la maggiore assorbe la minore."
             },
+            "transformation": "Overtime on a holiday: 55%, which absorbs the 30%. By 21c (p. 35) the festivo is the Sunday, or the day of the riposo compensativo. The 80% held before is that of the Sunday with the rest on another day. The renewal of 10 February 2026 rewrites the article (art. 41, p. 3) and changes the yearly limit alone, 72 hours for 70.",
             "extraction": {
-              "method": "manual",
-              "extraction_timestamp": "2026-09-08T00:00:00",
-              "verification_status": "unverified",
-              "effective_from": "2021-07-28"
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-23T15:27:11Z",
+              "effective_from": "2021-07-28",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T15:27:11Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-23-ai-overtime-rates"
             }
           }
+        },
+        {
+          "code": "OT_NOTTURNO_FESTIVO",
+          "description": "Straordinario festivo notturno",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2021-07-28",
+                "valid_until": null,
+                "value": "0.55"
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "night_holiday"
+          ],
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-carta-industria2022.pdf",
+                "title": "Art. 86",
+                "kind": "associazione",
+                "url": "https://www.pisacaneboxes.com/wp-content/uploads/2022/02/ccnl-carta-industria2022.pdf",
+                "sha256": "fb3e0cce00ffb6d13a42dd60ead6658f609ff475cb60ed43e8edc76695239a77"
+              },
+              "page": "36",
+              "section": "Art. 21",
+              "quote": "lavoro festivo: 55%; [...] Le suddette percentuali non sono cumulabili, intendendosi che la maggiore assorbe la minore."
+            },
+            "transformation": "Holiday and night take 55% each and do not add up: 55%. It had no rate and was refused.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-23T15:27:11Z",
+              "effective_from": "2021-07-28",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T15:27:11Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-23-ai-overtime-rates"
+            }
+          },
+          "hour_paid": true
+        },
+        {
+          "code": "OT_DOMENICALE",
+          "description": "Straordinario di domenica con il riposo compensativo in altro giorno",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2021-07-28",
+                "valid_until": null,
+                "value": "0.80"
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "sunday",
+            "night_sunday"
+          ],
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-carta-industria2022.pdf",
+                "title": "Art. 86",
+                "kind": "associazione",
+                "url": "https://www.pisacaneboxes.com/wp-content/uploads/2022/02/ccnl-carta-industria2022.pdf",
+                "sha256": "fb3e0cce00ffb6d13a42dd60ead6658f609ff475cb60ed43e8edc76695239a77"
+              },
+              "page": "36",
+              "section": "Art. 21",
+              "quote": "lavoro domenicale con riposo compensativo: a) per le ore normali di lavoro: 80%; b) per le ore straordinarie: 80%."
+            },
+            "transformation": "Overtime on a Sunday with the rest on another day: 80%, which absorbs the 55% of the night.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-23T15:27:11Z",
+              "effective_from": "2021-07-28",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T15:27:11Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-23-ai-overtime-rates"
+            }
+          },
+          "hour_paid": true
         }
       ],
       "supplement_bands": [
@@ -3416,6 +3554,35 @@
           "verified_at": "2026-11-16T00:00:00Z",
           "verification_status": "verified",
           "review_id": "2026-11-16-ai-carta-cartone-assocarta-time-supplements"
+        }
+      },
+      "individual_elements": {
+        "in_hourly_base": "included",
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "ccnl-carta-industria2022.pdf",
+              "title": "Art. 86",
+              "kind": "associazione",
+              "url": "https://www.pisacaneboxes.com/wp-content/uploads/2022/02/ccnl-carta-industria2022.pdf",
+              "sha256": "fb3e0cce00ffb6d13a42dd60ead6658f609ff475cb60ed43e8edc76695239a77"
+            },
+            "page": "151",
+            "section": "Art. 49",
+            "quote": "per normale retribuzione, la somma di quanto compete al lavoratore, quale corrispettivo, in via ordinaria, mensilmente o a periodi più brevi"
+          },
+          "transformation": "The premiums are on the normale retribuzione, which is all the ordinary monthly pay.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-23T15:27:11Z",
+            "effective_from": "2021-07-28",
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-23T15:27:11Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-23-ai-overtime-rates"
+          }
         }
       }
     },

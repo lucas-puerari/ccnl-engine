@@ -10,12 +10,10 @@ increment as every tranche of a qualifying renewal paid in 2026, started
 before or not, measured on the table in force before the renewal, on the
 direct pay (twelve months, 13th, 14th) and never on the seniority
 increments.  A CCNL that lists its renewals (``parameters.renewals``) ties
-its tables to them: the increment of a run is the minimo it pays less the
-minimo in force the day before the first tranche of the earliest renewal
-signed within the window, scaled like the minimo of the run.  The substitute
-tax is posted on it, at the gross like a renewal increment paid as an event.
-Without the renewal, or without the table before it, the increment is not
-quantified.
+its tables to them: the increment of a run is the minimo it pays less the one
+in force before the earliest renewal signed within the window, scaled like
+the minimo of the run.  The substitute tax is posted on it, at the gross.
+Without the renewal, or the table before it, the increment is not quantified.
 
 :func:`assess_renewal_minimum` therefore never posts the substitute tax on
 the minimo.  It decides what the worker facts alone decide: a known fact
@@ -150,6 +148,7 @@ def pre_renewal_minimum(
     regime: PreferentialTaxRegime,
     competence: date,
     level_code: str,
+    subsector: str | None = None,
 ) -> Decimal | None:
     """Return the full-time minimo before the renewals the regime covers.
 
@@ -159,6 +158,7 @@ def pre_renewal_minimum(
         regime: The renewal regime.
         competence: Competence date of the run.
         level_code: Level of the run, read in ``minimum_before``.
+        subsector: Employer sub-sector, for ``minimum_before_by_subsector``.
 
     Returns:
         The ``minimum_before`` of the level that the earliest renewal signed
@@ -172,8 +172,8 @@ def pre_renewal_minimum(
         return None
     first = min(starts)
     earliest = next(r for r in renewals if r.tables_from == first)
-    if earliest.minimum_before:
-        return earliest.minimum_before.get(level_code)
+    if earliest.states_minimum_before:
+        return earliest.stated_minimum_before(level_code, subsector)
     period = series.period_at(first - timedelta(days=1))
     return None if period is None else period.value
 

@@ -93,6 +93,7 @@ def test_quas_rates_of_art_139() -> None:
     }
     quas = funds["quas"]
     assert quas.levels == frozenset({"QA", "QB"})
+    assert quas.employer is not None
     assert quas.employer.annual is not None
     assert quas.employer.annual.value_at(date(2024, 6, 1)) == Decimal(340)
     assert quas.employer.annual.value_at(date(2025, 6, 1)) == Decimal(360)
