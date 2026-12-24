@@ -602,6 +602,42 @@
       ],
       "uncovered": []
     },
+    "terziario-confesercenti": {
+      "scenarios": [
+        {
+          "scenario": "ordinary_month",
+          "level": "IV",
+          "period": "2026-03",
+          "provider": "PagheOpen 02.80.34, tables of 2026-10-15",
+          "matched": [
+            "tfr"
+          ],
+          "explained": [
+            "employee_contributions",
+            "employer_contributions",
+            "tax",
+            "net"
+          ],
+          "not_compared": [
+            "base_salary",
+            "gross",
+            "employer_cost"
+          ]
+        }
+      ],
+      "covered": [
+        "employee_contributions",
+        "employer_contributions",
+        "tax",
+        "net",
+        "tfr"
+      ],
+      "uncovered": [
+        "base_salary",
+        "gross",
+        "employer_cost"
+      ]
+    },
     "turismo-federalberghi": {
       "scenarios": [
         {

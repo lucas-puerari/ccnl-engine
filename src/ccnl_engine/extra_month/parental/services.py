@@ -13,14 +13,13 @@ if TYPE_CHECKING:
     from collections.abc import Iterable, Mapping
     from datetime import date
 
-    from ccnl_engine.agreement.facade import CCNL
     from ccnl_engine.event.facade import WorkEvent
+    from ccnl_engine.extra_month.balance.models import ExtraMonthWindow
     from ccnl_engine.extra_month.parental.models import ParentalLeaveAccrual
     from ccnl_engine.extra_month.schedule.models import ExtraMonthSchedule
     from ccnl_engine.period.context.services import RunContext
-    from ccnl_engine.period.requests import PeriodCalculationRequest
 
-__all__ = ["KindDays", "kind_non_accruing", "own_days", "settled_kind_days"]
+__all__ = ["KindDays", "kind_non_accruing", "own_days", "with_recorded"]
 
 #: Days that accrue no rateo of one extra month only, by extra month.
 type KindDays = Mapping[ExtraMonthKind, frozenset[date]]
@@ -52,6 +51,20 @@ def kind_non_accruing(
     return dict.fromkeys(clause.kinds, days)
 
 
+def with_recorded(days: KindDays, windows: Iterable[ExtraMonthWindow]) -> KindDays:
+    """Return ``days`` with those the windows of the months before record.
+
+    Returns:
+        The days of each extra month, of the run and of the earlier ones: a
+        rule that sums the fractions of month needs them together.
+    """
+    merged = dict(days)
+    for window in windows:
+        before = merged.get(window.kind, frozenset())
+        merged[window.kind] = before | frozenset(window.kind_non_accruing_days)
+    return merged
+
+
 def own_days(ctx: RunContext, extra: ExtraMonthSchedule) -> frozenset[date]:
     """Return the days of the run that accrue no rateo of ``extra`` alone.
 
@@ -64,28 +77,3 @@ def own_days(ctx: RunContext, extra: ExtraMonthSchedule) -> frozenset[date]:
     events = ctx.request.events
     own = kind_non_accruing(clause, events).get(extra.kind, frozenset())
     return own | monthly_days(events)
-
-
-def settled_kind_days(request: PeriodCalculationRequest, ccnl: CCNL) -> KindDays:
-    """Return the days that accrue no rateo of one extra month at the end.
-
-    The month the employment ends in pays all its ratei there: a consent to
-    the monthly payment takes out only the months before it, which the opening
-    state keeps.
-
-    Returns:
-        :func:`kind_non_accruing` of the run's events, with the days the state
-        keeps for a CCNL that lets the months pay their ratei.
-    """
-    parental = ccnl.parameters.parental_leave_accrual
-    own = kind_non_accruing(parental, request.events)
-    work = ccnl.work_rules
-    if work is None or work.monthly_extra_months is None:
-        return own
-    windows = request.opening_state.accrual.extra_month_windows
-    return {
-        kind: own.get(kind, frozenset()).union(
-            *(w.kind_non_accruing_days for w in windows if w.kind is kind)
-        )
-        for kind in ExtraMonthKind
-    }

@@ -35,7 +35,7 @@ from ccnl_engine.extra_month.liquidation.weight.rules import (
     weighted_settlements,
 )
 from ccnl_engine.extra_month.monthly.services import run_ratei
-from ccnl_engine.extra_month.parental.services import settled_kind_days
+from ccnl_engine.extra_month.parental.services import kind_non_accruing, with_recorded
 from ccnl_engine.extra_month.qualification.services import (
     run_non_accruing_days,
     termination_settlements,
@@ -97,9 +97,12 @@ def run_settlements(
     if ended_on is None or ended_on.year != run_id.year:
         return monthly
     calendar = effective_calendar(ccnl, run_id.year, None)
-    stated, unstated = window_days(request.opening_state.accrual.extra_month_windows)
+    state = request.opening_state
+    windows = state.accrual.extra_month_windows
+    stated, unstated = window_days(windows)
     non_accruing = run_non_accruing_days(request, ccnl) | stated
-    own = settled_kind_days(request, ccnl)
+    clause = ccnl.parameters.parental_leave_accrual
+    own = with_recorded(kind_non_accruing(clause, request.events), windows)
     settled = termination_settlements(
         calendar,
         period,
@@ -122,8 +125,6 @@ def run_settlements(
     if run_id.month != ended_on.month or not _pays_month(request, run_id, regular):
         return monthly
     paid = _paid_early(request, ended_on.month, accruals)
-    state = request.opening_state
-    windows = state.accrual.extra_month_windows
     return tuple(
         with_weighted_balance(accrual, windows, state, run_ratio(request))
         for accrual in accruals
