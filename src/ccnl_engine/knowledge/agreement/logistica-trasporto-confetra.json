@@ -864,7 +864,7 @@
             "section": "Sezione quarta - Artigiana, art. 1 e accordo interconfederale 17 dicembre 2021",
             "quote": "la quota di contribuzione mensile alla Bilateralità viene stabilita in cifra fissa pari ad euro 11,65 mensili per dodici mensilità (dovuta per intero anche per i lavoratori con contratto part-time e con contratto di apprendistato) [...] le imprese non aderenti alla Bilateralità e che non versano il relativo contributo, dovranno erogare a ciascun lavoratore un importo forfetario pari a € 30 lordi mensili per 13 mensilità"
           },
-          "transformation": "EUR 11.65 a month on 12 months from an employer of the artisan section (EmployerProfile.subsector artigianato), in full for part-time workers and apprentices, in place of the Ebilog. An employer outside the bilateralità owes EUR 30 on 13 payments: EUR 390 a year, a twelfth (32.50) with each monthly pay, since the CCNL pays 14 months. The EUR 30 on 13 replace the EUR 25 on 14 of art. 1 point 4 (p. 103), which the 2021 agreement, 'parte integrante' from 1 January 2022, updates. Out of the TFR and in proportion to the hours of a part-timer and to the percentage of an apprentice (art. 1 point 4). The FSBA (0.45% + 0.15% of the INPS base) is not modelled.",
+          "transformation": "EUR 11.65 a month on 12 months from an employer of the artisan section (EmployerProfile.subsector artigianato), in full for part-time workers and apprentices, in place of the Ebilog. An employer outside the bilateralità owes EUR 30 on 13 payments: EUR 390 a year, a twelfth (32.50) with each monthly pay, since the CCNL pays 14 months. The EUR 30 on 13 replace the EUR 25 on 14 of art. 1 point 4 (p. 103), which the 2021 agreement, 'parte integrante' from 1 January 2022, updates. Out of the TFR and in proportion to the hours of a part-timer and to the percentage of an apprentice (art. 1 point 4). The FSBA is charged apart, by the solidarity fund FSBA.",
           "extraction": {
             "method": "ai",
             "model": "claude-opus-5-6",
@@ -8908,7 +8908,7 @@
     "effective_until": null,
     "source": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
     "verification_status": "unverified",
-    "source_hash": "0e0e62d2bb6ef4d84abf4748dba91da0f4ecd2c565d947aff80cd2f021e1f519",
+    "source_hash": "3e7ef63b808353a64f00179d270ba02232ed103410a4897d104521f3d7e17e85",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -9455,7 +9455,7 @@
               "section": "Art. 69 c. 4 - Orario di lavoro normale in regime di flessibilità",
               "quote": "Per le ore prestate oltre l'orario settimanale contrattuale verrà corrisposta la maggiorazione del 25% da liquidare nei periodi di superamento medesimo."
             },
-            "transformation": "The premium alone (OvertimeKind.MULTIWEEK) in the weeks above the contractual hours of a firm of the section two, balanced by rest in the others, stated by the role flessibilita_sezione_seconda. The monthly shift programme of art. 70 (17%, absorbed by the overtime premium of the two-month balance) is not modelled.",
+            "transformation": "The premium alone (OvertimeKind.MULTIWEEK) in the weeks above the contractual hours of a firm of the section two, balanced by rest in the others, stated by the role flessibilita_sezione_seconda. The monthly shift programme of art. 70 is the band OT_TURNI_SEZIONE_SECONDA.",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
@@ -9465,6 +9465,50 @@
               "verified_at": "2026-12-22T20:48:00Z",
               "verification_status": "verified",
               "review_id": "2026-12-22-ai-logistica-flexibility-study-artisan"
+            }
+          }
+        },
+        {
+          "code": "OT_TURNI_SEZIONE_SECONDA",
+          "description": "Ore oltre la quarantesima settimanale nella programmazione mensile dei turni della sezione seconda (art. 70 c. 3), maggiorazione del 17%",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2025-01-01",
+                "valid_until": null,
+                "value": "0.17"
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "plurisettimanale"
+          ],
+          "role": "turni_mensili_sezione_seconda",
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-logistica-testo-unico-2025",
+                "title": "CCNL Logistica, Trasporto Merci e Spedizione 6 dicembre 2024, testo unico (Verbale di accordo 25 settembre 2025)",
+                "kind": "associazione",
+                "url": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
+                "published_on": "2025-09-25",
+                "sha256": "99d743d0924958c9cea8e80ec97377763090ad2b3b84d1a4bb8aa5900f0d6e24"
+              },
+              "page": "92-93",
+              "section": "Art. 70 cc. 1-4 - Orario di lavoro normale in regime di flessibilità",
+              "quote": "Il conteggio delle ore straordinarie viene fatto al termine di ogni bimestre; le ore lavorate nella settimana oltre la 40a saranno retribuite con la maggiorazione del 17%. Le ore di lavoro eccedenti la media bimestrale delle 40 ore settimanali sono retribuite con le maggiorazioni per lavoro supplementare e straordinario e con l'assorbimento della maggiorazione del 17% di cui al comma precedente."
+            },
+            "transformation": "The premium alone (OvertimeKind.MULTIWEEK) of the hours over the 40th of a week that the two months balance, for a firm of the section two that plans the shifts by the month, stated by the role turni_mensili_sezione_seconda: c. 5 pays the contractual week in every period. The hours over the average of the two months are overtime, stated as such at the end of the two months in place of these hours: the overtime premium absorbs the 17%.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-24T02:16:34Z",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-24T02:16:34Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-24-ai-logistica-trasporto-confetra-blind-comparison"
             }
           }
         },
@@ -13620,6 +13664,29 @@
         "findings": [
           "The reduced pay of a hire over 29 by a craft firm, 85% to 95% of the minimo in the first five years, had no rule.",
           "The clause was suspended for the contracts of 1 August 2023 to 31 March 2024: such a hire is refused the reduced pay."
+        ]
+      },
+      {
+        "id": "2026-12-24-ai-logistica-trasporto-confetra-blind-comparison",
+        "date": "2026-12-24",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Art. 70 and craft section, art. 1, PDF pages 92, 93 and 103-107.",
+        "independence": "same_process",
+        "checked": [
+          "parameters.health_funds.ebna",
+          "work_rules.time_supplements.overtime_bands"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
+            "sha256": "99d743d0924958c9cea8e80ec97377763090ad2b3b84d1a4bb8aa5900f0d6e24"
+          }
+        ],
+        "findings": [
+          "The note of the EBNA said that the FSBA is not modelled: it is, as a solidarity fund.",
+          "Art. 70 c. 3: the 17% of the hours over the 40th of a week in the monthly shift programme of the section two had no rule and no census row."
         ]
       }
     ],

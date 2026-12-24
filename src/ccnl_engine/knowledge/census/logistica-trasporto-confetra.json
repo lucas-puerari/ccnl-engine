@@ -812,6 +812,23 @@
       "remediation": "Recheck art. 69 c. 4 at the next renewal"
     },
     {
+      "id": "overtime_legacy_warehouse_shifts",
+      "institute": "overtime",
+      "variant": "legacy_warehouse_shifts",
+      "source": {
+        "document_id": "confetra-com-wp-content-uploads-nuovo-testo-unico-del-ccnl-logistica-trasporto-e",
+        "section": "Art. 70"
+      },
+      "discriminant": "legacy_warehouse_shifts",
+      "rule": "src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra.json#work_rules.time_supplements.overtime_bands",
+      "calculation": "src/ccnl_engine: overtime",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_logistica_flexibility_text.py::test_the_monthly_shifts_of_section_two_pay_seventeen_percent"
+      ],
+      "remediation": "Recheck art. 70 cc. 3 and 4 at the next renewal"
+    },
+    {
       "id": "overtime_normal_bands",
       "institute": "overtime",
       "variant": "normal_bands",

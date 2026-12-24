@@ -1,12 +1,13 @@
-"""Logistica arts. 9, 10, 12, 59 and 69: flexible hours, Saturday, Sunday, rest.
+"""Logistica arts. 9, 10, 12, 59, 69 and 70: flexible hours, Saturday, Sunday, rest.
 
 Testo unico of 25 September 2025 (PDF 99d743d09249):
 
 - art. 9 c. 16 (pp. 28-29), the hours of the four-month calendars: "una
   maggiorazione pari al 20% della paga oraria globale"; art. 59 c. 4 (p. 84),
   the yearly flexibility of the section one: "una quota pari al 17%"; art. 69
-  c. 4 (p. 92), the section two: "la maggiorazione del 25%".  The hours are
-  balanced by the calendar: the premium alone;
+  c. 4 (p. 92), the section two: "la maggiorazione del 25%"; art. 70 c. 3
+  (p. 93), its monthly shifts: "oltre la 40a [...] la maggiorazione del 17%".
+  The hours are balanced by the calendar: the premium alone;
 - art. 9 c. 2 (p. 27), a week over six days: the Saturday "con la
   maggiorazione del 20%", the Sunday "con la maggiorazione del 35%";
 - art. 10 c. 3 (p. 30), a rest moved without the notice: "una maggiorazione
@@ -102,8 +103,14 @@ def test_the_flexibility_of_section_two_pays_twenty_five_percent() -> None:
 
 
 @pytest.mark.census("logistica-trasporto-confetra")
+def test_the_monthly_shifts_of_section_two_pay_seventeen_percent() -> None:
+    """Art. 70 c. 3: 10 hours over the 40th of a week at 17%, 19.70."""
+    assert _paid(_FLEXIBLE, "turni_mensili_sezione_seconda") == Decimal("19.70")
+
+
+@pytest.mark.census("logistica-trasporto-confetra")
 def test_the_flexible_hours_ask_for_the_roles() -> None:
-    """The three regimes pay differently: unstated roles block the event."""
+    """The four regimes pay differently: unstated roles block the event."""
     worker = replace(_WORKER, roles=None)
 
     with pytest.raises(MissingRequiredFactError, match=r"Employment\.roles"):

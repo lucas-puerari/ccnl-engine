@@ -512,6 +512,17 @@
     },
     {
       "id": "overtime",
+      "variant": "legacy_warehouse_shifts",
+      "clause": "Art. 70",
+      "text": 0,
+      "page": 93,
+      "quote": "oltre la 40a saranno retribuite con la maggiorazione del 17%",
+      "requirement_ids": [
+        "overtime_legacy_warehouse_shifts"
+      ]
+    },
+    {
+      "id": "overtime",
       "variant": "normal_bands",
       "clause": "Art. 13",
       "text": 0,
