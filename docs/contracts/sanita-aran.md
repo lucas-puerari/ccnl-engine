@@ -46,7 +46,7 @@ Derived from the capability registry. The scenario features and the ones outside
 |---|---|---|
 | **Extraction method** | 🤖 AI-assisted | How the values were read from the sources |
 | **Extraction review** | 🔴 Unverified | Whether a person checked the extracted file against its sources |
-| **Rule provenance** | 22 verified / 16 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md#provenance-status)) |
+| **Rule provenance** | 69 verified / 26 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md#provenance-status)) |
 | **Ruleset confidence** | 🟢 Verified | The confidence the ruleset declares as a whole |
 | **Readiness** | 🔍 Reviewed | Whether runs of this contract can be paid in `operational` mode ([tiers](../trust/what-is-verified.md#the-three-tiers)) |
 
@@ -55,7 +55,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Last renewal** | 2025-10-27 |
-| **Last review** | 2026-12-22 |
+| **Last review** | 2026-12-24 |
 | **Latest salary tranche** | 2024-01-01 |
 
 ## Review history
@@ -68,6 +68,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-11-01 | claude-opus-5-5 (ai) | The notice clause (Art. 53, commi 1–4 e 9, p. 80–81). | corrected | Notice bands by level, category and service checked against the PDF by a separate session (delegated search and independent verification): work_rules.notice. |
 | 2026-11-15 | claude-opus-5-5 (ai) | Hourly base, night, holiday and shift supplements, travel allowance: quotes located in the cited files by sha256, values read against the quotes. | corrected | Applied: hourly_base, bands[0:night], bands[1:holiday], bands[2:holiday_compensatory_rest], bands[3:day_shift], bands[4:night_shift], travel.<br>Left out: none.sunday: skipped; none.rest_day: skipped. |
 | 2026-12-22 | claude-opus-5-6 (ai) | Art. 53 cc. 4 and 9 (PDF pp. 80-81): the pay of the indemnity in lieu of notice, against arts. 2118 and 2121 c.c. and art. 2 c. 2 D.Lgs. 165/2001 (Normattiva). | corrected | The provenance did not say why the run pays the rateo of the 13th, which c. 9 does not name. The amount stays and the reason is written; the reading is worker-favourable and open to the opposite one, that 'retribuzione fissa' is the monthly pay alone. |
+| 2026-12-24 | claude-opus-5-6 (ai) | Fixed monthly pay the file left out: CCNL 2.11.2022 arts. 24, 26-27, 31-33, 38, 92-93, 99, 106, 108-109, 111 and Tabelle H-K; CCNL 27.10.2025 arts. 2 c. 6, 22-23, 59-61; the RGS table of the advance of 2025; L. 207/2024 art. 1 c. 128 on Normattiva. | corrected | The professionisti had no base assignment allowance (1,000 a year), assistenti, operatori and supporto no qualification allowance (71.53 and 9.55 a month), no profile its specific allowance (Tabella J), the elevata qualificazione no position allowance (10,000 a year) and nobody the statutory advance (1% from July 2025).<br>The shift allowance of 2.07 started on 27 October 2025 instead of 1 January 2023.<br>The role infermiere of OPERATORI and ASSISTENTI held the puericultrice too, whose specific allowance is another. |
 
 ## Salary table
 
@@ -256,7 +257,7 @@ Each simplification below is a model limitation of the registry. An open limitat
     
     Seniority via DEP (Differenziali Economici di Professionalità) per Art. 60 Fondo incarichi: selective procedure, not automatic — maximum_count=0.
     
-    NURSING ALLOWANCE (Art. 104 CCNL 2.11.2022, Tabella H p. 170; Art. 65 CCNL 27.10.2025, Tabella 3 p. 108): the indennità di specificità infermieristica of the nursing profiles of each area, 12 months a year and out of the tredicesima (Art. 60 c. 2), allowance IND_SPECIFICITA_INFERMIERISTICA for the role infermiere. TUTELA DEL MALATO (Art. 105 CCNL 2.11.2022, Tabella I p. 170; Art. 66 CCNL 27.10.2025, Tabella 4 p. 108): IND_TUTELA_MALATO for the applicable profiles in PROFESSIONISTI (ostetrica includes ostetrica senior; fisioterapista includes senior; professionista_tutela_malato represents ONLY the other footnote (1) technical, rehabilitation, prevention and social-worker profiles, including senior), ASSISTENTI (oss_senior, massaggiatore_senior, assistente_infermiere from 2024 only) and OPERATORI (oss, massaggiatore); 12 monthly payments, excluded from the tredicesima (Art. 60 c. 2). The caller must attest the actual profile with exactly one qualifying role; the engine does not verify professional qualifications or prevent contradictory profile roles being supplied together. No tutela allowance for nursing roles.
+    PROFILE ALLOWANCES. The caller states the profile with the roles; the engine does not verify the qualification. State exactly one profile role. SUPPORTO: coadiutore_amministrativo, operatore_tecnico, operatore_tecnico_addetto_assistenza, ausiliario_specializzato. OPERATORI: infermiere (generico or psichiatrico), puericultrice, oss, massaggiatore (with the massofisioterapista). ASSISTENTI: infermiere, puericultrice, oss_senior, massaggiatore_senior, assistente_infermiere (from 2024), operatore_tecnico_coordinatore. PROFESSIONISTI and ELEVATA_QUALIFICAZIONE: infermiere, ostetrica, fisioterapista, tecnico_radiologia, assistente_sanitario, and professionista_tutela_malato for the other profiles of note (1) of Tabella 4. A role covers the senior profile too. Specificità infermieristica (Art. 65, Tabella 3 p. 108), tutela del malato (Art. 66, Tabella 4 p. 108) and professionale specifica (Art. 108 CCNL 2.11.2022, Tabella J p. 171) are of 12 payments, out of the tredicesima (Art. 60 c. 2). ASSIGNMENTS: incarico_base, incarico_medio, incarico_elevato in ASSISTENTI and OPERATORI; in PROFESSIONISTI the base one is paid to who holds neither incarico_medio nor incarico_elevato; in ELEVATA_QUALIFICAZIONE the fixed part of the position is paid unless senza_incarico_di_posizione. The variable part is local: an individual element.
     
     CNEL code S205 confirmed via multiple secondary sources: lavoro-economia.it lists 'CCNL Comparto Sanità [Cnel: S205]', kitech.it and ilccnl.it concur. Not stated in the official ipotesi PDF text; CNEL archive not separately verified.
     
