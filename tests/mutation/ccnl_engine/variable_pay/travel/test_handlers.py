@@ -460,6 +460,7 @@ def _studi_terms() -> TravelTerms:
     )
 
 
+@pytest.mark.census("studi-professionali-confprofessioni")
 @pytest.mark.parametrize(
     ("hours", "days", "habitual", "over_month", "amount"),
     [

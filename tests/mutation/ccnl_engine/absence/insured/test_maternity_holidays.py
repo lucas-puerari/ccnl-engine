@@ -98,6 +98,7 @@ def test_existing_integration_is_credited_before_holiday_top_up() -> None:
     assert result.integration == Decimal("523.23")
 
 
+@pytest.mark.census("studi-professionali-confprofessioni")
 def test_studi_paternity_holiday_offsets_the_full_inps_share() -> None:
     """1 May: 3000/26 = 115.38, minus INPS 3000/30 = 100: 15.38."""
     rules = load_ccnl("studi-professionali-confprofessioni").work_rules

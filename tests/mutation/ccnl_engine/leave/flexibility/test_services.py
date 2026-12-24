@@ -108,6 +108,7 @@ def test_the_weeks_credit_their_programme_year() -> None:
     assert _flex(_run(PeriodId(2026, 3), _WEEKS)) == [_OWED]
 
 
+@pytest.mark.census("studi-professionali-confprofessioni")
 def test_the_hours_left_are_paid_in_the_sixth_month_after() -> None:
     """Nothing in May 2027; 16.38 with the June 2027 pay, then settled."""
     assert _paid(_run(PeriodId(2027, 5), (), _OWED)) == {}
@@ -123,6 +124,7 @@ def test_without_the_programme_month_nothing_is_paid() -> None:
     assert _paid(_run(PeriodId(2027, 6), (), _OWED, month=None)) == {}
 
 
+@pytest.mark.census("studi-professionali-confprofessioni")
 def test_the_end_of_the_employment_pays_them_with_the_premium() -> None:
     """Closing in March 2026: 1.5 x 1,595.42 x 1.15 / 170 = 16.188 -> 16.19."""
     closing = _run(PeriodId(2026, 3), _WEEKS, end=date(2026, 3, 31))
