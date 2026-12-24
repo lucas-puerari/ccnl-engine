@@ -19,6 +19,7 @@ from ccnl_engine.sickness.cumulation.results import (
     cumulation_report,
 )
 from ccnl_engine.sickness.day.episode_extension import short_band_gross
+from ccnl_engine.sickness.day.recognition import recognised_share
 from ccnl_engine.sickness.day.rules import (
     SickDayKind,
     SickDaySegment,
@@ -32,6 +33,7 @@ from ccnl_engine.sickness.pay.hourly import hourly_segment_pay
 from ccnl_engine.sickness.pay.insurer.rules import inps_share, ratei_of
 from ccnl_engine.sickness.pay.month.rules import month_quota, within_month
 from ccnl_engine.sickness.pay.reduced import reduced_integration
+from ccnl_engine.sickness.pay.share.rules import share_integration
 
 if TYPE_CHECKING:
     from datetime import date
@@ -190,10 +192,9 @@ def _segment_pay(
         )
         for band in rules[0].ccnl.day_bands
     )
-    if rules[0].ccnl.employer_share is not None:
-        # A share of the pay of its own (Pubblici esercizi art. 250 c. 3):
-        # it makes up no INPS shortfall.
-        return advanced, money(base * segment.employer_rate), _ZERO
+    own = share_integration(segment, rules[0], base, share)
+    if own is not None:
+        return advanced, own, _ZERO
     insurer = share if gross else _grossed(share, *rules, counted)
     reduced = reduced_integration(segment, rules[0].ccnl, base, insurer)
     integration = max(_ZERO, worker - insurer) if reduced is None else reduced
@@ -218,9 +219,10 @@ def episode_pay(
     rules, quota, chain = terms.rules, terms.quota, terms.chain
     if rules is None or quota is None or chain is None:
         return None
+    recognised = recognised_share(rules, episode)
     segments = classify_days(episode, span, terms.history, rules)
     units = within_month(
-        segment_units(segments, quota.method, quota.divisor, quota.daily_hours),
+        segment_units(segments, quota),
         terms.counted,
         quota.divisor,
     )
@@ -246,7 +248,7 @@ def episode_pay(
             paid = _segment_pay(
                 segment,
                 base,
-                (rules, terms),
+                (recognised, terms),
                 excluded=excluded,
                 inps_base=inps_base,
                 treatment=treatment_pay(

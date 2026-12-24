@@ -7403,7 +7403,7 @@
     "effective_until": null,
     "source": "https://www.fipe.it/wp-content/uploads/2025/02/Tabelle-retributive-2024.pdf",
     "verification_status": "unverified",
-    "source_hash": "244f6890035a25411cfb621153854ae59dd41fc35f33c30e4cfb781492a84bd9",
+    "source_hash": "700e9d4d2175c45706190c48f1aba59aa99580bb5a1f079d3d2cf119f78a01a5",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -8414,6 +8414,7 @@
         ],
         "includes_patron_saint": true,
         "includes_fourth_november": true,
+        "when_denied": "whole",
         "provenance": {
           "status": "verified",
           "location": {
@@ -8429,16 +8430,16 @@
             "section": "Art. 131 cc. 1 and 4 - Festività; Art. 133 c. 5 - IV novembre",
             "quote": "[Art. 131] (1) Le festività per le quali viene stabilito il trattamento economico di cui al presente articolo sono le seguenti: [...] Patrono della Città [...] (4) A tutto il personale assente nelle giornate di festività, per riposo settimanale, per malattia, infortunio, dovrà essere corrisposta una giornata di retribuzione contrattuale senza alcuna maggiorazione. [Art. 133, IV novembre] (5) Al lavoratore assente nella suddetta giornata per malattia, infortunio, gravidanza o puerperio [...] dovrà essere corrisposta [...] la integrazione delle indennità corrisposte dagli Istituti medesimi fino a raggiungere il cento per cento della retribuzione giornaliera."
           },
-          "transformation": "On a weekday holiday of the list of art. 131 c. 1 falling in a sickness, the day reaches a whole day of contractual pay, gross ('una giornata di retribuzione contrattuale'), the insurer's share of the day netted.",
-          "note": "The list of c. 1 is closed ('sono le seguenti'): it names the 'Patrono della Città' (includes_patron_saint) and not 4 October, a holiday from 2026 by L. 151/2025 (excluded_days). Whether the day adds to the indemnity of the insurer or takes it in is not said: read as reaching a whole day, not two, since c. 4 owes 'una giornata'. 4 November has left the national calendar (L. 54/1977) and art. 133 c. 5 keeps the hundred per cent for it (includes_fourth_november). The renewal of 2024 leaves arts. 131-133 as they are. The staff paid by the percentuale di servizio (art. 132 c. 2) is not modelled. L. 90/1954 arts. 2 and 3 keep the pay of every holiday of L. 260/1949 art. 2, 4 October now among them, in a sickness or an injury of the private workers paid by the hours they work: the staff under this rule is paid by the month (arts. 159-160 draw the day and the hour from the monthly pay), and the extra and surroga staff, the only one paid by the hour, is hired for at most three days (art. 104 c. 1) at a rate that takes in every institute (art. 164 c. 3).",
+          "transformation": "On a weekday holiday of the list of art. 131 c. 1 falling in a sickness, the day reaches a whole day of contractual pay, gross ('una giornata di retribuzione contrattuale'), the insurer's share of the day netted. The whole day too when INPS denies the sickness.",
+          "note": "The list of c. 1 is closed ('sono le seguenti'): it names the 'Patrono della Città' (includes_patron_saint) and not 4 October, a holiday from 2026 by L. 151/2025 (excluded_days). Whether the day adds to the indemnity of the insurer or takes it in is not said: read as reaching a whole day, not two, since c. 4 owes 'una giornata'. 4 November has left the national calendar (L. 54/1977) and art. 133 c. 5 keeps the hundred per cent for it (includes_fourth_november). The renewal of 2024 leaves arts. 131-133 as they are. The staff paid by the percentuale di servizio (art. 132 c. 2) is not modelled. L. 90/1954 arts. 2 and 3 keep the pay of every holiday of L. 260/1949 art. 2, 4 October now among them, in a sickness or an injury of the private workers paid by the hours they work: the staff under this rule is paid by the month (arts. 159-160 draw the day and the hour from the monthly pay), and the extra and surroga staff, the only one paid by the hour, is hired for at most three days (art. 104 c. 1) at a rate that takes in every institute (art. 164 c. 3). In a sickness INPS denies, which counts only when the caller states inps_recognized=False, the employer owes the whole day (when_denied): c. 4 owes 'una giornata di retribuzione contrattuale' for the holiday itself, not a top-up of the indemnity. For 4 November art. 133 c. 5 names 'la integrazione delle indennità corrisposte dagli Istituti medesimi': the whole day is the reading more favourable to the worker (general criterion). The reading not taken owes nothing on 4 November of a denied sickness, 65.10 EUR less for a level 4 in 2026.",
           "extraction": {
             "method": "ai",
             "model": "claude-opus-5-6",
-            "extraction_timestamp": "2026-12-23T07:50:22Z",
+            "extraction_timestamp": "2026-12-23T09:19:49Z",
             "effective_from": "2018-02-08",
             "verified_by": "claude-opus-5-6",
-            "verified_at": "2026-12-23T07:50:22Z",
-            "review_id": "2026-12-23-ai-pubblici-esercizi-fipe-angem-absences-fines-notice"
+            "verified_at": "2026-12-23T09:19:49Z",
+            "review_id": "2026-12-23-ai-pubblici-esercizi-fipe-angem-holiday-denied-sickness"
           }
         }
       },
@@ -8929,6 +8930,43 @@
           "max_duration_days": 180,
           "comporto_calendar_year": true,
           "inps_regime": "pubblici_esercizi",
+          "holiday": {
+            "rate": "1",
+            "gross_basis": true,
+            "excluded_days": [
+              "10-04"
+            ],
+            "includes_patron_saint": true,
+            "includes_fourth_november": true,
+            "when_denied": "whole",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "fipe-ccnl-2018-02-08",
+                  "title": "CCNL per i dipendenti da aziende dei settori Pubblici Esercizi, Ristorazione Collettiva e Commerciale e Turismo, 8 febbraio 2018 (scansione firmata)",
+                  "kind": "associazione",
+                  "url": "https://www.confcommerciomilano.it/export/sites/unione/doc/contratti_lavoro/contrattazione_collettiva/ccnl_ristorazione_2018.pdf",
+                  "published_on": "2018-02-08",
+                  "sha256": "32a2831b6ff1965adf82da1714f46ac6dc46102971012d6f646368837f72cf85"
+                },
+                "page": "100-102 (PDF 102-104)",
+                "section": "Art. 131 cc. 1 and 4 - Festività; Art. 133 c. 5 - IV novembre",
+                "quote": "[Art. 131] (1) Le festività per le quali viene stabilito il trattamento economico di cui al presente articolo sono le seguenti: [...] Patrono della Città [...] (4) A tutto il personale assente nelle giornate di festività, per riposo settimanale, per malattia, infortunio, dovrà essere corrisposta una giornata di retribuzione contrattuale senza alcuna maggiorazione. [Art. 133, IV novembre] (5) Al lavoratore assente nella suddetta giornata per malattia, infortunio, gravidanza o puerperio [...] dovrà essere corrisposta [...] la integrazione delle indennità corrisposte dagli Istituti medesimi fino a raggiungere il cento per cento della retribuzione giornaliera."
+              },
+              "transformation": "Arts. 131 and 133 are in the general part and the special part does not set them aside: art. 247 refers to 'le festività di cui all'articolo 131'. On a weekday holiday of the list falling in a sickness the day reaches a whole day of contractual pay, gross; the employer pays the higher of the 28% of art. 250 c. 1 b) and what the day exceeds the INPS indemnity by. The whole day too when INPS denies the sickness.",
+              "note": "The list and the days left out are those of the general rule (work_rules.sickness_rules.holiday). Art. 250 c. 3 takes away the integration 'sub b)' of an illness INPS does not recognize, or pays at a reduced rate: the pay of the holiday is not that integration but 'una giornata di retribuzione contrattuale' (art. 131 c. 4), so it is owed whole. For 4 November art. 133 c. 5 names 'la integrazione delle indennità': the whole day of a denied sickness is the reading more favourable to the worker (general criterion); the one not taken owes nothing on it, 65.10 EUR less for a level 4 in November 2026. When the caller does not state whether INPS recognized the illness, the 28% is left out as on the other days and the day stops at the whole pay, 65.10 EUR, below what a recognized one can reach.",
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2026-12-23T09:30:56Z",
+                "effective_from": "2018-02-08",
+                "verified_by": "claude-opus-5-6",
+                "verified_at": "2026-12-23T09:30:56Z",
+                "review_id": "2026-12-23-ai-pubblici-esercizi-fipe-angem-holiday-subsectors"
+              }
+            }
+          },
           "provenance": {
             "status": "verified",
             "location": {
@@ -8954,8 +8992,7 @@
               "verified_at": "2026-12-23T07:50:22Z",
               "verification_status": "verified",
               "review_id": "2026-12-23-ai-pubblici-esercizi-fipe-angem-absences-fines-notice"
-            },
-            "note": "A weekday holiday in the sickness (art. 131 c. 4) has no rule of its own here: the 80% of INPS and the 28% already pass a whole day. Left to the caller: a day whose indemnity INPS denies, or measures on a lower pay."
+            }
           },
           "seasonal_advanced": false
         },
@@ -9005,6 +9042,43 @@
           "max_duration_days": 180,
           "comporto_calendar_year": true,
           "inps_regime": "pubblici_esercizi",
+          "holiday": {
+            "rate": "1",
+            "gross_basis": true,
+            "excluded_days": [
+              "10-04"
+            ],
+            "includes_patron_saint": true,
+            "includes_fourth_november": true,
+            "when_denied": "whole",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "fipe-ccnl-2018-02-08",
+                  "title": "CCNL per i dipendenti da aziende dei settori Pubblici Esercizi, Ristorazione Collettiva e Commerciale e Turismo, 8 febbraio 2018 (scansione firmata)",
+                  "kind": "associazione",
+                  "url": "https://www.confcommerciomilano.it/export/sites/unione/doc/contratti_lavoro/contrattazione_collettiva/ccnl_ristorazione_2018.pdf",
+                  "published_on": "2018-02-08",
+                  "sha256": "32a2831b6ff1965adf82da1714f46ac6dc46102971012d6f646368837f72cf85"
+                },
+                "page": "100-102 (PDF 102-104)",
+                "section": "Art. 131 cc. 1 and 4 - Festività; Art. 133 c. 5 - IV novembre",
+                "quote": "[Art. 131] (1) Le festività per le quali viene stabilito il trattamento economico di cui al presente articolo sono le seguenti: [...] Patrono della Città [...] (4) A tutto il personale assente nelle giornate di festività, per riposo settimanale, per malattia, infortunio, dovrà essere corrisposta una giornata di retribuzione contrattuale senza alcuna maggiorazione. [Art. 133, IV novembre] (5) Al lavoratore assente nella suddetta giornata per malattia, infortunio, gravidanza o puerperio [...] dovrà essere corrisposta [...] la integrazione delle indennità corrisposte dagli Istituti medesimi fino a raggiungere il cento per cento della retribuzione giornaliera."
+              },
+              "transformation": "Arts. 131 and 133 are in the general part and the special part does not set them aside: art. 264 refers to 'le festività di cui all'articolo 131'. On a weekday holiday of the list falling in a sickness the day reaches a whole day of contractual pay, gross; the employer pays the higher of the 28% of art. 266 c. 1 b) and what the day exceeds the INPS indemnity by. The whole day too when INPS denies the sickness.",
+              "note": "The list and the days left out are those of the general rule (work_rules.sickness_rules.holiday). Art. 266 c. 3 takes away the integration 'sub b)' of an illness INPS does not recognize, or pays at a reduced rate: the pay of the holiday is not that integration but 'una giornata di retribuzione contrattuale' (art. 131 c. 4), so it is owed whole. For 4 November art. 133 c. 5 names 'la integrazione delle indennità': the whole day of a denied sickness is the reading more favourable to the worker (general criterion); the one not taken owes nothing on it, 65.10 EUR less for a level 4 in November 2026. When the caller does not state whether INPS recognized the illness, the 28% is left out as on the other days and the day stops at the whole pay, 65.10 EUR, below what a recognized one can reach.",
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2026-12-23T09:30:56Z",
+                "effective_from": "2018-02-08",
+                "verified_by": "claude-opus-5-6",
+                "verified_at": "2026-12-23T09:30:56Z",
+                "review_id": "2026-12-23-ai-pubblici-esercizi-fipe-angem-holiday-subsectors"
+              }
+            }
+          },
           "provenance": {
             "status": "verified",
             "location": {
@@ -9030,8 +9104,7 @@
               "verified_at": "2026-12-23T07:50:22Z",
               "verification_status": "verified",
               "review_id": "2026-12-23-ai-pubblici-esercizi-fipe-angem-absences-fines-notice"
-            },
-            "note": "A weekday holiday in the sickness (art. 131 c. 4) has no rule of its own here: the 80% of INPS and the 28% already pass a whole day. Left to the caller: a day whose indemnity INPS denies, or measures on a lower pay."
+            }
           },
           "seasonal_advanced": false
         }
@@ -9044,6 +9117,43 @@
           "max_duration_days": 180,
           "comporto_calendar_year": true,
           "inps_regime": "pubblici_esercizi",
+          "holiday": {
+            "rate": "1",
+            "gross_basis": true,
+            "excluded_days": [
+              "10-04"
+            ],
+            "includes_patron_saint": true,
+            "includes_fourth_november": true,
+            "when_denied": "whole",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "fipe-ccnl-2018-02-08",
+                  "title": "CCNL per i dipendenti da aziende dei settori Pubblici Esercizi, Ristorazione Collettiva e Commerciale e Turismo, 8 febbraio 2018 (scansione firmata)",
+                  "kind": "associazione",
+                  "url": "https://www.confcommerciomilano.it/export/sites/unione/doc/contratti_lavoro/contrattazione_collettiva/ccnl_ristorazione_2018.pdf",
+                  "published_on": "2018-02-08",
+                  "sha256": "32a2831b6ff1965adf82da1714f46ac6dc46102971012d6f646368837f72cf85"
+                },
+                "page": "100-102 (PDF 102-104)",
+                "section": "Art. 131 cc. 1 and 4 - Festività; Art. 133 c. 5 - IV novembre",
+                "quote": "[Art. 131] (1) Le festività per le quali viene stabilito il trattamento economico di cui al presente articolo sono le seguenti: [...] Patrono della Città [...] (4) A tutto il personale assente nelle giornate di festività, per riposo settimanale, per malattia, infortunio, dovrà essere corrisposta una giornata di retribuzione contrattuale senza alcuna maggiorazione. [Art. 133, IV novembre] (5) Al lavoratore assente nella suddetta giornata per malattia, infortunio, gravidanza o puerperio [...] dovrà essere corrisposta [...] la integrazione delle indennità corrisposte dagli Istituti medesimi fino a raggiungere il cento per cento della retribuzione giornaliera."
+              },
+              "transformation": "Arts. 131 and 133 are in the general part and the special part does not set them aside: art. 247 refers to 'le festività di cui all'articolo 131'. On a weekday holiday of the list falling in a sickness the day reaches a whole day of contractual pay, gross; the employer pays the higher of the 28% of art. 250 c. 1 b) and what the day exceeds the INPS indemnity by. The whole day too when INPS denies the sickness.",
+              "note": "The list and the days left out are those of the general rule (work_rules.sickness_rules.holiday). Art. 250 c. 3 takes away the integration 'sub b)' of an illness INPS does not recognize, or pays at a reduced rate: the pay of the holiday is not that integration but 'una giornata di retribuzione contrattuale' (art. 131 c. 4), so it is owed whole. For 4 November art. 133 c. 5 names 'la integrazione delle indennità': the whole day of a denied sickness is the reading more favourable to the worker (general criterion); the one not taken owes nothing on it, 65.10 EUR less for a level 4 in November 2026. When the caller does not state whether INPS recognized the illness, the 28% is left out as on the other days and the day stops at the whole pay, 65.10 EUR, below what a recognized one can reach.",
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2026-12-23T09:30:56Z",
+                "effective_from": "2018-02-08",
+                "verified_by": "claude-opus-5-6",
+                "verified_at": "2026-12-23T09:30:56Z",
+                "review_id": "2026-12-23-ai-pubblici-esercizi-fipe-angem-holiday-subsectors"
+              }
+            }
+          },
           "provenance": {
             "status": "verified",
             "location": {
@@ -9069,8 +9179,7 @@
               "verified_at": "2026-12-23T07:50:22Z",
               "verification_status": "verified",
               "review_id": "2026-12-23-ai-pubblici-esercizi-fipe-angem-absences-fines-notice"
-            },
-            "note": "A weekday holiday in the sickness (art. 131 c. 4) has no rule of its own here: the 80% of INPS and the 28% already pass a whole day. Left to the caller: a day whose indemnity INPS denies, or measures on a lower pay."
+            }
           },
           "seasonal_advanced": false
         },
@@ -10753,6 +10862,52 @@
           "An unpaid absence of 1 to 20 July 2026 (17 working days) deducted 1,082.33 EUR at the 4th level, one quota less than the days: the clause deducts 17/26, 1,149.98 EUR.",
           "The renewal does not replace art. 159.",
           "The note took the pay of the day worked from the clause: it is our reading, from art. 36 Cost. and art. 2094 c.c., and the note now says so. The clause taken alone deducts 26/26 for 26 days of absence. No amount changes."
+        ]
+      },
+      {
+        "id": "2026-12-23-ai-pubblici-esercizi-fipe-angem-holiday-denied-sickness",
+        "date": "2026-12-23",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Arts. 131 cc. 1-6 and 133 c. 5 of the CCNL of 8 February 2018 on the page images (PDF pp. 102 and 104), for a holiday in a sickness INPS denies.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.sickness_rules.holiday"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.confcommerciomilano.it/export/sites/unione/doc/contratti_lavoro/contrattazione_collettiva/ccnl_ristorazione_2018.pdf",
+            "sha256": "32a2831b6ff1965adf82da1714f46ac6dc46102971012d6f646368837f72cf85"
+          }
+        ],
+        "findings": [
+          "In a sickness INPS denies, a holiday paid only the day less the INPS rate that INPS had not paid: 13.02 in place of 65.10 EUR for a level 4 from June 2026, a figure of no reading of art. 131 c. 4.",
+          "The reading not taken for 4 November (art. 133 c. 5, an integration of the indemnity) is in the note with its amount."
+        ]
+      },
+      {
+        "id": "2026-12-23-ai-pubblici-esercizi-fipe-angem-holiday-subsectors",
+        "date": "2026-12-23",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Arts. 131 cc. 1-6, 133 c. 5, 247, 250, 264 and 266 of the CCNL of 8 February 2018 on the page images (PDF pp. 102, 104, 167, 168, 175 and 176), for a holiday in a sickness of the beach establishments and the day hotels.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.subsector_rules.stabilimenti_balneari.sickness_rules.holiday",
+          "work_rules.subsector_rules.alberghi_diurni.sickness_rules.holiday",
+          "work_rules.subsector_rules.stabilimenti_balneari_terza_quarta_categoria.sickness_rules.holiday"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.confcommerciomilano.it/export/sites/unione/doc/contratti_lavoro/contrattazione_collettiva/ccnl_ristorazione_2018.pdf",
+            "sha256": "32a2831b6ff1965adf82da1714f46ac6dc46102971012d6f646368837f72cf85"
+          }
+        ],
+        "findings": [
+          "In a sickness INPS denies, a holiday after the third day paid nothing in the three sections: art. 131 c. 4 owes a day of contractual pay, 65.10 EUR for a level 4 in November 2026.",
+          "The holiday had no rule in these sections, on the ground that the INPS indemnity and the 28% pass a whole day: true only where INPS recognizes the sickness and pays it in full."
         ]
       }
     ],

@@ -296,6 +296,16 @@ reduction, unless its integration follows the indemnity
 of a stay for INPS (same circular), but a stay of a single day is read as its own
 discharge and is paid whole, for every CCNL: a known limit.
 
+When INPS denies the sickness (`inps_recognized=False`) it pays nothing. By default
+the employer still pays the CCNL target less the INPS rate; it pays nothing after the
+waiting period where the integration follows the indemnity, and the whole day on a
+holiday the clause pays for itself (`SicknessHoliday.when_denied`, Pubblici Esercizi
+art. 131 c. 4). A caller who does not state the denial gets the sickness as accepted.
+Where the employer adds a fixed share to INPS (`employer_share`, the beach
+establishments and the day hotels of Pubblici Esercizi) such a holiday pays the higher
+of the share and what the day exceeds the INPS indemnity by; with `inps_recognized` not
+stated the share is left out, so the holiday stops at the whole day and may be short.
+
 INPS pays the sickness and the maternity, paternity, parental and gender-violence
 leave of a seasonal worker itself, unless the CCNL has the employer advance them
 (D.L. 663/1979 art. 1 c. 6). A contract is seasonal when `FixedTerm` states
@@ -373,10 +383,10 @@ The payable days of each class are counted with the CCNL daily quota of an
 unpaid absence (`work_rules.absence_rules.daily_divisor_method`), the same
 count as a hire or termination month, unless the sickness rules set their
 own (`work_rules.sickness_rules.daily_divisor_method`: the CCNL lavoro
-domestico pays sickness in thirtieths and absences in twenty-sixths), and
-never exceed one monthly pay,
-however many episodes the month holds: the episodes of a run are taken by
-first day, whatever their order in the facts, and the days past the pay
+domestico pays sickness in thirtieths and absences in twenty-sixths);
+[the weekly rest](work-rules-sickness.md#days-and-weekly-rest) says which days
+of the week count. The days never exceed one monthly pay, however many episodes
+the month holds: the episodes of a run are taken by first day, whatever their order in the facts, and the days past the pay
 left by the earlier ones are dropped. Their pay is rounded once on the days
 counted so far, not band by band, so the sick days of a month never deduct
 more than the monthly pay. The run deducts the daily pay of the sick days (`absence_deduction`) and pays
