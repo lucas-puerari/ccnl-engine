@@ -207,8 +207,8 @@ REQUEST_DEFAULTS: Mapping[str, FieldDefault] = {
         _REPORTED,
         "unknown past apprenticeship duration: a CCNL that credits a share "
         "towards increments shows the service alone, a lower bound, with a "
-        "missing_fact apprenticeship_months blocker; zero confirms no "
-        "preceding apprenticeship",
+        "notice naming apprenticeship_months that does not block; zero "
+        "confirms no preceding apprenticeship",
     ),
     "Employment.level_started_on": requires_fact(
         "base_salary",
