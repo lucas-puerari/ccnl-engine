@@ -81,6 +81,25 @@
         "kind": "info",
         "capability": "sickness",
         "text": "SICKNESS PAY BANDS (art. 21 c. 5): 100% for 183 days and 75% for 182 more (213 and 213 above 10 years of seniority), counted with the comporto over the 547 days before each last illness (sickness_rules.cumulation, bands with window_days 547)."
+      },
+      {
+        "kind": "simplification",
+        "text": "SECTIONS 2 TO 5: only the una tantum of July 2026 follows the sezione speciale of the employer. The minimi, the seniority increments, the overtime, holiday and night percentages, the ferie, the extra months and the ASTRI fund of this file are those of sezione 1. At level C sezione 2 the minimo and the contingenza are 1,448.92 (renewal of 26 June 2026, p. 23), while the engine pays 2,593.63 of gross in July 2026 before the una tantum. Tables: renewal pp. 23-24 and 47-48; clauses: stesura of 5 July 2024 pp. 178-197.",
+        "capability": "base_salary",
+        "monetary_impact": "yes",
+        "limitation": {
+          "variant": "sections_two_to_five_paid_as_section_one",
+          "applies_when": {
+            "trigger": "owed",
+            "subsectors": [
+              "sezione_2",
+              "sezione_3",
+              "sezione_4",
+              "sezione_5"
+            ]
+          },
+          "remediation": "Model the minimi and the clauses of sections 2 to 5, by EmployerProfile.subsector."
+        }
       }
     ]
   },
@@ -5644,7 +5663,7 @@
     "effective_until": null,
     "source": "https://www.aiscat.it/contratto-collettivo-autostrade-trafori",
     "verification_status": "unverified",
-    "source_hash": "a63fea5727fc8af6b3eff929cd3a1d4122860a8bd2cc4820c08d5ba8b351a62f",
+    "source_hash": "8d54f740a6f79c82beb8347f4de0b954308c252e815bff56b4934ef73b009b77",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -6752,7 +6771,7 @@
         ],
         "findings": [
           "Every worker was paid the table of sezione 1: at level C 700.00 against 339.58 in sezione 2, 433.24 in sezione 3, 477.68 in sezione 4 and none in sezione 5.",
-          "Sections 2 to 5 have their own minimi and clauses too (pp. 23-24 and 47-48 of the renewal, pp. 178-197 of the stesura): not read into this file."
+          "Sections 2 to 5 have their own minimi and clauses too (pp. 23-24 and 47-48 of the renewal, pp. 178-197 of the stesura): not read into this file, so a run of those sections is not payable."
         ]
       }
     ]

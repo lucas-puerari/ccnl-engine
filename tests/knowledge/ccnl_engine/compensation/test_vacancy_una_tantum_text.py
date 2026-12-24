@@ -437,6 +437,45 @@ def test_autostrade_asks_for_the_section_in_july_2026_alone() -> None:
         assert "subsector" not in _asked(other)
 
 
+def _limited(result: PeriodResult) -> list[str]:
+    return [b.detail for b in result.blockers if b.code == "open_limitation"]
+
+
+@pytest.mark.parametrize(
+    "section", ["sezione_2", "sezione_3", "sezione_4", "sezione_5"]
+)
+@pytest.mark.parametrize("month", [7, 8])
+@pytest.mark.parametrize("lost", [None, _NONE_LOST])
+def test_autostrade_sections_two_to_five_are_not_payable(
+    section: str, month: int, lost: Decimal | None
+) -> None:
+    """Paid at the minimi of sezione 1: a limitation blocks every month.
+
+    Level C of sezione 2 has 926.90 + 522.02 = 1,448.92 a month (renewal of
+    26 June 2026, p. 23) against 2,593.63 paid.  The fact asked for in July
+    does not hide it.
+    """
+    result = _run(_AUTOSTRADE, "C", month, lost, section)
+
+    assert _limited(result) == [
+        "autostrade-trafori/sections_two_to_five_paid_as_section_one"
+    ]
+    assert not result.is_payable
+    asks = month == 7 and lost is None and section != "sezione_5"
+    assert ("una_tantum_reduced_months" in _asked(result)) is asks
+
+
+@pytest.mark.parametrize("section", ["sezione_1", None])
+def test_autostrade_section_one_and_not_stated_have_no_limitation(
+    section: str | None,
+) -> None:
+    """The minimi are those of sezione 1; not stated, July asks for it."""
+    july = _run(_AUTOSTRADE, "C", 7, _NONE_LOST, section)
+
+    assert _limited(july) == []
+    assert ("subsector" in _asked(july)) is (section is None)
+
+
 @pytest.mark.census("autostrade-trafori")
 def test_autostrade_asks_nothing_when_nothing_can_be_owed() -> None:
     """A fixed term in any section; a level C of sezione 5, a dash."""
