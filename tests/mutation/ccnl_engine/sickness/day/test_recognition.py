@@ -268,6 +268,22 @@ def test_the_first_day_is_paid_where_the_ccnl_sets_no_length_for_it() -> None:
     ]
 
 
+def test_the_waiting_days_can_need_the_recognition_too() -> None:
+    """Turismo Confesercenti art. 412 c. 2: a denial leaves the employer nothing."""
+    rules = _CONDITIONAL.model_copy(
+        update={
+            "carenza_first_day_min_days": None,
+            "waiting_days_follow_indemnity": True,
+        }
+    )
+    assert _rates(False, rules) == [
+        (SickDayKind.CARENZA, _ZERO, _ZERO),
+        (SickDayKind.INDEMNIFIED, _ZERO, _ZERO),
+    ]
+    assert _rates(True, rules)[0] == (SickDayKind.CARENZA, _ZERO, _ONE)
+    assert SicknessRules.model_fields["waiting_days_follow_indemnity"].default is False
+
+
 @pytest.mark.parametrize(
     ("index", "holiday", "treated", "worker"),
     [
