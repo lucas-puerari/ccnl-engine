@@ -4,14 +4,27 @@ The daily pay the INPS share is computed on, how a tier counts its months
 and how a CCNL counts several episodes together. The events, the bands and
 the top-up are in [Work rules](work-rules.md#sickness).
 
+## Days and weekly rest
+
+The payable days of a sickness, and of every absence the daily quota deducts,
+are those of a week that ends with the weekly rest of the worker
+(`Employment.weekly_rest_day`, Sunday unless stated). For a worker who rests on
+another day that day is left out and the Sunday counts: a holiday on it takes
+the holiday clause of the sickness or of the injury, unless the holiday quota
+already pays it on its own.
+
 ## INPS daily base
 
 INPS pays its share on the retribuzione media globale giornaliera (RMGG) of
 the month immediately before the illness (INPS circ. 134368 A.G.O. 14 of 28
 January 1981, point 11; circ. 55 of 4 April 2024, Allegato 1), on the days
-it pays (point 7.3): an operaio the weekdays, the Saturday of a short week
-included, not the Sundays and the national holidays; an impiegato, and a
-lavoratore dello spettacolo, every day but the holidays falling on a Sunday.
+it pays (points 7.2.1 and 7.2.2, read on the reproduction of proia.it: INPS
+publishes the circular without the annex that holds them): an operaio the
+weekdays, the Saturday of a short week included, not the Sundays and the
+national holidays; an impiegato, and a lavoratore dello spettacolo, every day
+but the holidays falling on a Sunday. The points name the Sunday and no other
+rest, so these days are the same for a worker who rests on another day; without
+a stated base the INPS share follows the payable days of the CCNL instead.
 The national holidays are those of L. 260/1949 as amended
 (`knowledge/calendar/holiday/national.json`: 4 October from 2026). `SicknessEpisode.inps_base`
 (`InpsSicknessBase`) states the pay of that month as the payroll history

@@ -183,6 +183,25 @@ def test_an_unpaid_absence_on_another_day_is_accepted() -> None:
     check_absences_off_sick_days((_EPISODE, absence))
 
 
+def test_the_rest_of_the_worker_is_no_day_worked() -> None:
+    """Rest on Monday: sick on every other day, nobody worked."""
+    monday = DailyQuota(DailyDivisorMethod.BY_26, Decimal(26), rest_day=0)
+    sick = frozenset(day for day in _days(*_FEBRUARY) if day.weekday() != 0)
+
+    def issues(quota: DailyQuota) -> list[str]:
+        found = month_issues((_EPISODE,), _terms(_FEBRUARY, quota), sick, Decimal(24))
+        return [i.code for i in found]
+
+    assert issues(_BY_26) == []
+    assert issues(monday) == [QUOTA_MISMATCH]
+
+
+def test_the_days_posted_leave_out_the_rest_of_the_worker() -> None:
+    """Hired on Monday 16 March, sick to the end: 13 days posted and deducted."""
+    monday = DailyQuota(DailyDivisorMethod.BY_26, Decimal(26), rest_day=0)
+    assert _codes(_HIRED_16_MARCH, monday, _HIRED_16_MARCH, Decimal(13)) == []
+
+
 def test_the_days_of_an_absence_at_the_quota_are_not_worked() -> None:
     """Sick 1 to 14 February by 26, absent the rest: no pay of days unworked.
 

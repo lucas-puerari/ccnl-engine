@@ -8,6 +8,7 @@ from typing import TYPE_CHECKING
 
 from ccnl_engine.absence.insured.rules import MonthPay
 from ccnl_engine.compensation.hourly.absence.rules import absence_terms
+from ccnl_engine.compensation.sunday_holiday.absence.rules import worked_sundays
 from ccnl_engine.employment.full_time.rules import part_time_ratio
 from ccnl_engine.employment.inputs import Apprentice, Permanent
 from ccnl_engine.sickness.seasonal.rules import paid_by_inps, payer_notice
@@ -81,6 +82,8 @@ class InsuredTerms:
         contract_hours: Contracted weekly hours the worker states.
         seasonal_direct: Whether INPS pays a seasonal worker directly, the
             top-up of the CCNL staying with the employer; ``None`` unknown.
+        sunday_holidays: Holidays on a Sunday the injury clause pays to a
+            worker who rests on another day (:func:`worked_sundays`).
         injury_by_category: Whether the CCNL pays an injury by category.
     """
 
@@ -109,6 +112,7 @@ class InsuredTerms:
     hourly_chain: MonthlyPayChain | None = None
     contract_hours: Decimal | None = None
     seasonal_direct: bool | None = False
+    sunday_holidays: frozenset[date] = frozenset()
     injury_by_category: bool = False
 
     @property
@@ -159,6 +163,19 @@ def _of_section(
     ):
         return rules
     return rules.model_copy(update={"injury": rules.legacy_section_injury})
+
+
+def _injury_sundays(
+    ctx: RunContext, rules: InsuredAbsenceRules | None
+) -> frozenset[date]:
+    """Return the holidays on a Sunday the injury clause of ``rules`` pays.
+
+    Returns:
+        Those of :func:`worked_sundays`, none without an injury clause.
+    """
+    if rules is None or rules.injury is None:
+        return frozenset()
+    return worked_sundays(ctx, rules.injury.holiday)
 
 
 def _injury_by_category(work: CCNLWorkRules | None) -> bool:
@@ -255,4 +272,5 @@ def insured_terms(ctx: RunContext) -> InsuredTerms:
         contract_hours=(
             None if ctx.request.weekly_hours is None else ctx.request.weekly_hours.value
         ),
+        sunday_holidays=_injury_sundays(ctx, rules),
     )

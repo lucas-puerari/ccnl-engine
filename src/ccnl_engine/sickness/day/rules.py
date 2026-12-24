@@ -47,10 +47,10 @@ from ccnl_engine.sickness.hospital.rules import paid_share
 if TYPE_CHECKING:
     from collections.abc import Iterator
 
-    from ccnl_engine.absence.models import DailyDivisorMethod
     from ccnl_engine.sickness.cumulation.rules import CcnlDay
     from ccnl_engine.sickness.day.models import DayTreatment, SickPayRules
     from ccnl_engine.sickness.models import SicknessEpisode, SicknessHistory
+    from ccnl_engine.sickness.term.rules import DailyQuota
 
 __all__ = [
     "SickDayKind",
@@ -303,17 +303,14 @@ def classify_days(
 
 
 def segment_units(
-    segments: tuple[SickDaySegment, ...],
-    method: DailyDivisorMethod,
-    divisor: Decimal,
-    daily_hours: Decimal | None = None,
+    segments: tuple[SickDaySegment, ...], quota: DailyQuota
 ) -> tuple[Decimal, ...]:
     """Return the payable units of each segment under the CCNL divisor.
 
     Days are counted as the CCNL counts a partial month
     (:func:`~ccnl_engine.compensation.proration.rules.payable_days`), from the
     first sick day; hours for ``by_hourly``.  The running total never
-    exceeds ``divisor``: a month of sickness is worth one monthly pay.
+    exceeds the divisor: a month of sickness is worth one monthly pay.
 
     Returns:
         One unit count per segment, in segment order.
@@ -321,12 +318,13 @@ def segment_units(
     if not segments:
         return ()
     start = segments[0].first
-    per_day = daily_hours or Decimal(1)
+    per_day = quota.daily_hours or Decimal(1)
 
     def cumulative(last: date) -> Decimal:
         if last < start:
             return _ZERO
-        return min(Decimal(payable_days(method, start, last)) * per_day, divisor)
+        days = payable_days(quota.method, start, last, quota.rest_day)
+        return min(Decimal(days) * per_day, quota.divisor)
 
     return tuple(
         cumulative(s.last) - cumulative(s.first - timedelta(days=1)) for s in segments

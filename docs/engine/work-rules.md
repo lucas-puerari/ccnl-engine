@@ -373,10 +373,10 @@ The payable days of each class are counted with the CCNL daily quota of an
 unpaid absence (`work_rules.absence_rules.daily_divisor_method`), the same
 count as a hire or termination month, unless the sickness rules set their
 own (`work_rules.sickness_rules.daily_divisor_method`: the CCNL lavoro
-domestico pays sickness in thirtieths and absences in twenty-sixths), and
-never exceed one monthly pay,
-however many episodes the month holds: the episodes of a run are taken by
-first day, whatever their order in the facts, and the days past the pay
+domestico pays sickness in thirtieths and absences in twenty-sixths);
+[the weekly rest](work-rules-sickness.md#days-and-weekly-rest) says which days
+of the week count. The days never exceed one monthly pay, however many episodes
+the month holds: the episodes of a run are taken by first day, whatever their order in the facts, and the days past the pay
 left by the earlier ones are dropped. Their pay is rounded once on the days
 counted so far, not band by band, so the sick days of a month never deduct
 more than the monthly pay. The run deducts the daily pay of the sick days (`absence_deduction`) and pays

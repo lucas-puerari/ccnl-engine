@@ -9,6 +9,7 @@ from typing import TYPE_CHECKING
 from pydantic import BaseModel, ConfigDict, Field
 
 from ccnl_engine.calendar.holiday.loaders import load_national_holidays
+from ccnl_engine.compensation.proration.rules import SUNDAY
 from ccnl_engine.employment.category.models import WorkerCategory
 from ccnl_engine.pay_item.rounding.policies import money
 from ccnl_engine.provenance.source.rule.models import RuleProvenance
@@ -102,12 +103,23 @@ def holiday_top_up(
     covered_pay = integration / Decimal(covered) if covered else Decimal(0)
     extra = Decimal(0)
     for day in holidays:
-        sunday = day.weekday() == 6
-        if first <= day <= last and (sundays or not sunday):
+        if first <= day <= last and (sundays or day.weekday() != SUNDAY):
             paid = covered_pay if day <= covered_end else Decimal(0)
-            daily_pay = day_quota(pay) if sunday else pay.deducted(day, day)[1]
+            daily_pay = holiday_quota(pay, day)
             extra += money(max(rate * daily_pay - inps_daily - paid, Decimal(0)))
     return extra
+
+
+def holiday_quota(pay: MonthPay, day: date) -> Decimal:
+    """Return the pay of the holiday ``day`` of a leave.
+
+    Returns:
+        What the day deducts; one daily quota on a Sunday and on the weekly
+        rest, which have no payable day of their own.
+    """
+    if day.weekday() in {SUNDAY, pay.quota.rest_day}:
+        return day_quota(pay)
+    return pay.deducted(day, day)[1]
 
 
 def day_quota(pay: MonthPay) -> Decimal:

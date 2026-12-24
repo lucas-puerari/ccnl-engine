@@ -107,9 +107,13 @@
       "discriminant": "hourly_divisors",
       "rule": "src/ccnl_engine/knowledge/agreement/scuole-materne-fism.json#parameters.hourly_divisor",
       "calculation": "src/ccnl_engine: base_salary",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Only the 160 divisor is encoded and tested; encode 152 (35 hours) and 139 (32 hours), choose by worker schedule, and test all three for this CCNL."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_fism_hourly_divisor_text.py::test_the_divisor_of_the_week[37-hours]",
+        "tests/knowledge/ccnl_engine/working_time/test_fism_hourly_divisor_text.py::test_the_divisor_of_the_week[35-hours]",
+        "tests/knowledge/ccnl_engine/working_time/test_fism_hourly_divisor_text.py::test_the_divisor_of_the_week[32-hours]"
+      ],
+      "remediation": "Recheck the linked tests against the article when the text changes."
     },
     {
       "id": "base_salary_levels_1_8_2026",
@@ -632,9 +636,11 @@
       "discriminant": "ordinary",
       "rule": "src/ccnl_engine/knowledge/agreement/scuole-materne-fism.json#work_rules.time_supplements.supplement_bands",
       "calculation": "src/ccnl_engine: night_work",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Add a collected FISM-specific engine-result test asserting the quoted clause and bundle value; verify eligibility, date and calculation."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_fism_hourly_divisor_text.py::test_the_ordinary_night_hours_of_art_61"
+      ],
+      "remediation": "Recheck the linked tests against the article when the text changes."
     },
     {
       "id": "notice_indemnity_unserved_period",
@@ -662,9 +668,11 @@
       "discriminant": "holiday",
       "rule": "src/ccnl_engine/knowledge/agreement/scuole-materne-fism.json#work_rules.time_supplements.overtime_bands[2]",
       "calculation": "src/ccnl_engine: overtime",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle gives 50%, signed Art. 61(d) gives 75%; correct the bundle and add a FISM calculation test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_fism_hourly_divisor_text.py::test_the_overtime_of_art_61[holiday]"
+      ],
+      "remediation": "Recheck the linked tests against the article when the text changes."
     },
     {
       "id": "overtime_night",
@@ -677,9 +685,11 @@
       "discriminant": "night",
       "rule": "src/ccnl_engine/knowledge/agreement/scuole-materne-fism.json#work_rules.time_supplements.overtime_bands[1]",
       "calculation": "src/ccnl_engine: overtime",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Add a collected FISM-specific engine-result test asserting the quoted clause and bundle value; verify eligibility, date and calculation."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_fism_hourly_divisor_text.py::test_the_overtime_of_art_61[night]"
+      ],
+      "remediation": "Recheck the linked tests against the article when the text changes."
     },
     {
       "id": "overtime_night_holiday",
@@ -692,9 +702,11 @@
       "discriminant": "night_holiday",
       "rule": "src/ccnl_engine/knowledge/agreement/scuole-materne-fism.json#work_rules.time_supplements.overtime_bands[3]",
       "calculation": "src/ccnl_engine: overtime",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle gives 60%, signed Art. 61(d) gives 100%; correct the bundle and add a FISM calculation test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_fism_hourly_divisor_text.py::test_the_overtime_of_art_61[night-holiday]"
+      ],
+      "remediation": "Recheck the linked tests against the article when the text changes."
     },
     {
       "id": "overtime_supplemental_part_time",
@@ -722,9 +734,11 @@
       "discriminant": "weekday",
       "rule": "src/ccnl_engine/knowledge/agreement/scuole-materne-fism.json#work_rules.time_supplements.overtime_bands[0]",
       "calculation": "src/ccnl_engine: overtime",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle gives 35%, signed Art. 61(d) gives 25%; correct the bundle and add a FISM calculation test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_fism_hourly_divisor_text.py::test_the_overtime_of_art_61[weekday]"
+      ],
+      "remediation": "Recheck the linked tests against the article when the text changes."
     },
     {
       "id": "paid_leave_blood_donation",
@@ -1486,11 +1500,13 @@
         "section": "Art. 56"
       },
       "discriminant": "educators_35",
-      "rule": "ccnl/scuole-materne-fism:work_hours",
+      "rule": "src/ccnl_engine/knowledge/agreement/scuole-materne-fism.json#work_rules.time_supplements.week_divisors",
       "calculation": "src/ccnl_engine: work_hours",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Encode the quoted clause value/conditions in the FISM bundle, add a consuming engine path and worker/event inputs, then collect a FISM-specific calculation test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_fism_hourly_divisor_text.py::test_the_divisor_of_the_week[35-hours]"
+      ],
+      "remediation": "Recheck the linked tests against the article when the text changes. The caller states the week (Employment.full_time_weekly_hours)."
     },
     {
       "id": "work_hours_teachers_32",
@@ -1501,11 +1517,13 @@
         "section": "Art. 56"
       },
       "discriminant": "teachers_32",
-      "rule": "ccnl/scuole-materne-fism:work_hours",
+      "rule": "src/ccnl_engine/knowledge/agreement/scuole-materne-fism.json#work_rules.time_supplements.week_divisors",
       "calculation": "src/ccnl_engine: work_hours",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Encode the quoted clause value/conditions in the FISM bundle, add a consuming engine path and worker/event inputs, then collect a FISM-specific calculation test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_fism_hourly_divisor_text.py::test_the_pay_follows_the_week_of_the_teacher[whole]"
+      ],
+      "remediation": "Recheck the linked tests against the article when the text changes. The caller states the week (Employment.full_time_weekly_hours)."
     },
     {
       "id": "worker_category_spring_section_vi",
