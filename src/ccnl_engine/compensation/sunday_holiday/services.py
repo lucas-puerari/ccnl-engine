@@ -40,7 +40,6 @@ from ccnl_engine.compensation.sunday_holiday.rules import (
     monthly_pay,
     sundays,
     unsourced,
-    whole_year,
 )
 from ccnl_engine.compensation.sunday_holiday.suspension.rules import owed_days
 from ccnl_engine.pay_item.rounding.policies import money
@@ -67,6 +66,21 @@ _MONTHS = 12
 
 #: Runs that pay an extra month: the holiday quota is not part of them.
 _EXTRA_MONTHS = frozenset({RunKind.THIRTEENTH, RunKind.FOURTEENTH})
+
+
+def _whole_year(ctx: RunContext) -> bool:
+    """Return whether the employment covers the whole year of the run.
+
+    Returns:
+        True without an employment period, or with one from 1 January to
+        31 December or beyond.
+    """
+    period = ctx.request.employment_period
+    year = ctx.request.period_id.year
+    return period is None or (
+        period.started_on <= dt.date(year, 1, 1)
+        and (period.ended_on is None or period.ended_on >= dt.date(year, 12, 31))
+    )
 
 
 def _section(clause: SundayHolidayPay | None, law: str) -> str:
@@ -156,7 +170,7 @@ def _ex_november_fourth(
         "ex_november_fourth",
         {"monthly": monthly, "hours": ex.hours, "hourly_divisor": ex.hourly_divisor},
     )
-    if whole_year(ctx):
+    if _whole_year(ctx):
         return found
     return replace(found, limitations=frozenset({CLAUSE_LIMITATION}))
 

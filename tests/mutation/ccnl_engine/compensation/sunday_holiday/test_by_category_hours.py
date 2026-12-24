@@ -125,7 +125,11 @@ def _ctx(
     contract = SimpleNamespace(
         ccnl=ccnl, level=level, tctx=SimpleNamespace(competence=day)
     )
-    return SimpleNamespace(contract=contract, worker_category=category)
+    return SimpleNamespace(
+        contract=contract,
+        worker_category=category,
+        request=SimpleNamespace(roles=None),
+    )
 
 
 def test_the_week_hours_follow_the_stated_week_and_the_level_divisor() -> None:

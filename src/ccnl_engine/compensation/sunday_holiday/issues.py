@@ -28,6 +28,7 @@ from ccnl_engine.compensation.sunday_holiday.coincidence import (
     patron_day,
     unworked_weekdays,
 )
+from ccnl_engine.compensation.sunday_holiday.models import STATUTORY
 from ccnl_engine.compensation.sunday_holiday.rules import (
     clause_of,
     employed,
@@ -218,12 +219,57 @@ def _weekdays_issue(ctx: RunContext) -> CalculationIssue | None:
     )
 
 
+def _shift_issue(ctx: RunContext) -> CalculationIssue | None:
+    """Return the notice of a contractual holiday owed to the day workers alone.
+
+    Returns:
+        A notice in a month whose Sunday holds a holiday the clause pays but
+        to the holders of ``statutory_only_roles``: naming ``roles`` when they
+        are not stated, else on the rest day a holder takes in its place;
+        ``None`` for any other worker and on an extra-month run.
+    """
+    work, roles = ctx.contract.ccnl.work_rules, ctx.request.roles
+    whole = None if work is None else work.sunday_holidays
+    if whole is None or not whole.statutory_only_roles or no_quota(ctx):
+        return None
+    shifts = whole.statutory_only_roles
+    if roles is not None and roles.isdisjoint(shifts):
+        return None
+    days = [
+        day.isoformat()
+        for code, day in sundays(ctx)
+        if code in whole.holidays_on(day) and code not in STATUTORY
+    ]
+    if not days:
+        return None
+    named = f"the CCNL pays {', '.join(days)}, a holiday on a Sunday, "
+    named += f"but to the shift workers ({', '.join(shifts)}): "
+    unstated = roles is None
+    message = (
+        "the roles of the worker are not stated and the run pays the day; "
+        "state Employment.roles (an empty set for none)"
+        if unstated
+        else "the run pays no day, and does not credit the rest day the CCNL "
+        "gives in its place to the turni of 3x5 and 3x6 with night work: "
+        "count it in the leave of the worker where it is owed"
+    )
+    return CalculationIssue(
+        code="sunday_holiday_shift_unknown" if unstated else "sunday_holiday_rest_day",
+        capability=CAPABILITY,
+        message=named + message,
+        status=CalculationStatus.PROVISIONAL,
+        fact="roles" if unstated else None,
+        cause=IssueCause.FACT if unstated else IssueCause.CONDITION,
+        blocks=False,
+    )
+
+
 def sunday_holiday_issues(ctx: RunContext) -> tuple[CalculationIssue | None, ...]:
     """Return the missing facts of the holiday quota of the run.
 
     Returns:
         The patron option and day, the section, the weekdays worked, the
-        reason of an absence, each ``None`` where absent.
+        shifts, the reason of an absence, each ``None`` where absent.
     """
     suspension = (
         None
@@ -237,5 +283,6 @@ def sunday_holiday_issues(ctx: RunContext) -> tuple[CalculationIssue | None, ...
         _patron_day_issue(ctx),
         _section_issue(ctx),
         _weekdays_issue(ctx),
+        _shift_issue(ctx),
         suspension,
     )
