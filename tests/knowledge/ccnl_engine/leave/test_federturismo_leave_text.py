@@ -24,9 +24,9 @@ Hired on 1 January 2026, six months: ferie 13 days, permits 52, 54, 58, 64 and
 1,706.59 / 172, 859.91; 21.6667 days at 1,706.59 / 26, 1,422.16.  Ten hours of
 2025 left in June 2026 by who carries them, 99.22.  April 2026:
 104 / 12 = 8.6667 hours.  Each day without pay takes a twenty-sixth, the measure
-of the article for a month worked in part ("i giorni lavorati – determinati in
-26mi"): one day leaves 8.6667 x 25 / 26 = 8.3333, five days
-8.6667 x 21 / 26 = 7.0000, the whole month none.
+of p. 98 for a month worked in part, "un ugual numero di 26mi di un rateo di
+permessi": one day leaves 8.6667 x 25 / 26 = 8.3333, five days 8.6667 x 21 / 26 =
+7.0000, the whole month none.
 """
 
 from __future__ import annotations
