@@ -19514,7 +19514,7 @@
     "effective_until": null,
     "source": "https://www.first-cisl.it/",
     "verification_status": "unverified",
-    "source_hash": "e83c45958e12587d84e32100b1ef76ef799a0bc6db0b1d4e7ed11f94b9555292",
+    "source_hash": "d335ea1b91091045047c9da7f3cfc94736d29dcc115c5595237fac8efac0775c",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -20214,7 +20214,7 @@
           "section": "par. 2.1",
           "quote": "in assenza di una contrattazione collettiva che disciplini compiutamente il congedo parentale su base oraria, i genitori lavoratori dipendenti possono fruire del congedo parentale ad ore in misura pari alla metà dell’orario medio giornaliero"
         },
-        "transformation": "The CCNL text read sets no rule on the parental leave by the hour, nor the hours of a day of leave: the general criterion of art. 32 c. 1-ter D.Lgs. 151/2001 applies (documents read: https://w, sha256 727940302d11c5ae4f54817580f0b0d12971b5d176d030bdfba7cbac3c5320bb)."
+        "transformation": "The CCNL text read sets no rule on the parental leave by the hour, nor the hours of a day of leave: the general criterion of art. 32 c. 1-ter D.Lgs. 151/2001 applies (documents read: https://www.fisac-cgil.it/wp-content/uploads/CCNL-ANIA_compressed.pdf, sha256 b93a0549d28901da9a9c4d5d50b5a76e659cdead9e8d89313fa240b194f202ae; https://www.fisac-cgil.it/wp-content/uploads/CCNL_ANIA_20221116-0_Ipotesi_di_intesa.pdf, sha256 3f601994154be25d912eed73cf644cf885a0647cce7d17d0daded71ff815badd; https://www.fisac-cgil.it/wp-content/uploads/2017/12/testo-coordinato-firmato-15.12.-2017.pdf, sha256 8ece938521408684e42e603a94c334b9e9d2c62e0517cc7eef18e5fc6e9cf5be; https://www.fnaitalia.org/files/Tabelle-ANIA-e-ASSISTENZA-definitive.pdf, sha256 727940302d11c5ae4f54817580f0b0d12971b5d176d030bdfba7cbac3c5320bb)."
       }
     },
     "capability_basis": {
