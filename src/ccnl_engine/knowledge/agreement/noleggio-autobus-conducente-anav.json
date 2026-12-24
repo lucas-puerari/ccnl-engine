@@ -560,6 +560,28 @@
         "findings": [
           "The four level groups, the halving and the start match the page image of p. 54; the 2025 renewal keeps art. 40."
         ]
+      },
+      {
+        "id": "2026-12-24-ai-noleggio-autobus-conducente-anav-absence-base",
+        "date": "2026-12-24",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "The pay an unpaid absence divides, apart from the base of the overtime premiums.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.absence_rules"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://anav.it/wp-content/uploads/2023/01/contratto.noleggio.anav-FILT-CGIL_06.10.2022.pdf",
+            "sha256": "d42285732f2b7918d8672b53ac57a50f46887c14c586b44d0f7fbcb97ba2bfa9"
+          }
+        ],
+        "findings": [
+          "Art. 46 c. 3 (p. 62, page image) divides \"gli elementi mensili della retribuzione\" by 26; the quota of an absence took the base of the overtime premiums (art. 28, the retribuzione individuale). The EDR of 1992 and the EDR 2025 are now in; the allowance of the quadri stays out for its own clause (p. 60).",
+          "C2 with increments, one day in March 2026: 69.51 before, 71.45 now."
+        ]
       }
     ]
   },
@@ -4525,7 +4547,7 @@
     "effective_until": "2026-12-31",
     "source": "https://anav.it/wp-content/uploads/2025/05/accordo-nazionale-di-rinnovo-del-ccnl-noleggio-autobus-con-conducente-e-le-relativie-attivita-correlate-23-maggio-2025.pdf",
     "verification_status": "unverified",
-    "source_hash": "ae9a7e5af0511f3aaa3e254cd4419b9c3fb8426a91b53e5b913f20f22357e950",
+    "source_hash": "c5904a2a8f11cb390d02dc9850271a0b20cc444c7f83ae0fc885eda8150bb53d",
     "published_at": "2026-09-18",
     "source_type": "contracting_party"
   },
@@ -5125,21 +5147,24 @@
             "sha256": "d42285732f2b7918d8672b53ac57a50f46887c14c586b44d0f7fbcb97ba2bfa9"
           },
           "page": "62",
-          "section": "Art. 46, Retribuzione",
-          "quote": "La retribuzione giornaliera si ottiene dividendo per 26 gli elementi mensili della retribuzione."
+          "section": "Art. 46, Retribuzione, cc. 1 and 3",
+          "quote": "1. La retribuzione - nei suoi vari elementi - si articola come appresso indicata: [...] Retribuzione globale: è costituita dalla retribuzione individuale, dagli eventuali altri aumenti comunque denominati, dall’indennità di mensa nelle località ove esiste e da ogni altra indennità corrisposta a carattere fisso e continuativo [...] 3. La retribuzione giornaliera si ottiene dividendo per 26 gli elementi mensili della retribuzione."
         },
-        "transformation": "The daily pay of an unpaid absence is the monthly pay over 26.",
+        "transformation": "The daily pay of an unpaid absence is the monthly elements over 26. Art. 46 divides every monthly element, while art. 28 prices the overtime on the retribuzione individuale: the EDR of 1992 and the EDR 2025, which \"rientra nella retribuzione base\" (renewal of 23 May 2025, p. 2, n. 2), are in. The EDR 2025 is also \"comprensivo dell’incidenza su tutti gli istituti\": we read it of what is computed on the pay, not of the pay of a day not worked; the other reading leaves 1/26 of it to the worker for each day, 1.54 at C2. The allowance of the quadri is \"utile ai soli fini\" of the TFR, the 13th and the 14th (p. 60), so it is left out (base_excluded).",
         "extraction": {
           "method": "ai",
-          "model": "gpt-6-sol",
-          "extraction_timestamp": "2026-12-04T00:00:00Z",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-24T19:32:06Z",
           "effective_from": "2026-01-01",
-          "verified_by": "claude-opus-5-5",
-          "verified_at": "2026-12-04T00:00:00Z",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-24T19:32:06Z",
           "verification_status": "verified",
-          "review_id": "2026-12-04-ai-noleggio-autobus-conducente-anav-time-supplements"
+          "review_id": "2026-12-24-ai-noleggio-autobus-conducente-anav-absence-base"
         }
-      }
+      },
+      "base_excluded": [
+        "INDENNITA_FUNZIONE"
+      ]
     },
     "travel_allowance": {
       "roles": [

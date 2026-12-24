@@ -87,7 +87,11 @@ class AbsenceRules(BaseModel):
     (Commercio arts. 215 and 240: "le spettanze corrispondenti al ritardo");
     ``quota_per_absent_day`` whether a clause withholds one daily quota for
     each day of absence in any month (Turismo art. 150 c. 2): a month with
-    a day to pay keeps one quota (:mod:`ccnl_engine.absence.month.rules`).
+    a day to pay keeps one quota (:mod:`ccnl_engine.absence.month.rules`);
+    ``base_excluded`` the pay an absence divides, when its clause names other
+    elements than the overtime hour (Alimentari art. 51: "la retribuzione
+    mensile"): every monthly element but the allowances listed, ``None`` for
+    the hourly base of the CCNL.
     """
 
     model_config = ConfigDict(extra="forbid", frozen=True)
@@ -100,6 +104,7 @@ class AbsenceRules(BaseModel):
     reasons: tuple[AbsenceReason, ...] = ()
     hours_at_hourly_quota: bool = False
     quota_per_absent_day: bool = False
+    base_excluded: tuple[str, ...] | None = None
 
     def hours_of_day(
         self, week: Decimal | None, week_days: int | None
