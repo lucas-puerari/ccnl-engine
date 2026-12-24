@@ -54,6 +54,7 @@ from ccnl_engine.sickness.issue.handlers import (
     episode_issues,
     episode_limitations,
 )
+from ccnl_engine.sickness.owed.rules import kept_share
 from ccnl_engine.sickness.pay.handlers import (
     EpisodePay,
     episode_pay,
@@ -206,6 +207,21 @@ def _span(episode: SicknessEpisode, terms: SicknessTerms) -> tuple[date, date]:
     return span
 
 
+def _post_percentages(
+    effect: EventEffect,
+    event: SicknessEpisode,
+    terms: SicknessTerms,
+    days: tuple[tuple[date, int], ...],
+    ctx: _EventHandlerCtx,
+) -> None:
+    """Add the percentages of the sick ``days``, less a missed medical check."""
+    owed = None if terms.rules is None else terms.rules.ccnl.owed
+    kept = {day: kept_share(event, owed, index, day) for day, index in days}
+    length = terms.history.offset(event) + event.days
+    absence = None if ctx.insured is None else ctx.insured.absence
+    post_absence(effect, absence, "sickness", days, length, ctx, kept)
+
+
 def _handle_sickness_episode(
     event: SicknessEpisode, ctx: _EventHandlerCtx
 ) -> EventEffect:
@@ -277,7 +293,5 @@ def _handle_sickness_episode(
     effect.paid_sick_gap = pay.paid_gap
     effect.insurer_ratei = pay.insurer_ratei
     effect.inps_delta, effect.tfr_delta, effect.irpef_delta = deltas
-    length = terms.history.offset(event) + event.days
-    absence = None if ctx.insured is None else ctx.insured.absence
-    post_absence(effect, absence, "sickness", _absence_days(pay), length, ctx)
+    _post_percentages(effect, event, terms, _absence_days(pay), ctx)
     return effect

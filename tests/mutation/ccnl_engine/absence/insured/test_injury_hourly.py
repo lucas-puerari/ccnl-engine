@@ -15,6 +15,7 @@ a monthly paid impiegato does.
 
 from __future__ import annotations
 
+from dataclasses import replace
 from datetime import date
 from decimal import Decimal
 from types import SimpleNamespace
@@ -140,6 +141,27 @@ def test_bands_out_of_order_or_empty_are_rejected() -> None:
     assert HourlyInjuryBand(day_from=4, day_until=5, coefficient=Decimal("0.1"))
 
 
+@pytest.mark.parametrize(
+    ("reduces", "hours", "expected"),
+    [
+        (False, Decimal(173), "14.50"),
+        (True, None, "14.50"),
+        (True, Decimal(0), "14.50"),
+        (True, Decimal("86.5"), "7.25"),
+        (True, Decimal(173), "0.00"),
+        (True, Decimal(500), "0.00"),
+    ],
+)
+def test_the_cut_for_unjustified_absence(
+    *, reduces: bool, hours: Decimal | None, expected: str
+) -> None:
+    """14.50 a day less one 173rd an hour when the clause cuts it, never below zero."""
+    spec = _SPEC.model_copy(update={"absence_reduction": reduces})
+    day = date(2026, 1, 2)
+    paid = spec.pay(_CHAIN, Decimal(173), None, _INJURY, day, day, hours)
+    assert paid == Decimal(expected)
+
+
 def _terms(*, hourly: bool, chain: MonthlyPayChain | None) -> InsuredTerms:
     return cast(
         "InsuredTerms",
@@ -165,17 +187,28 @@ def _clause() -> InjuryRules:
 
 
 _RULES = InjuryRules(hourly_integration=_SPEC, provenance=_clause().provenance)
+_EVENT = WorkInjuryEvent(injury_on=_INJURY, ended_on=date(2026, 1, 31))
 _SPAN = (date(2026, 1, 1), date(2026, 1, 2))
 
 
 def test_a_worker_paid_by_the_hour_adds_the_treatment() -> None:
     """Day 1 of the span after the injury day: 14.50 beside the 1 there."""
     pay, rules = with_hourly_injury(
-        _PAY, _RULES, _terms(hourly=True, chain=_CHAIN), _INJURY, _SPAN
+        _PAY, _RULES, _terms(hourly=True, chain=_CHAIN), _EVENT, _SPAN
     )
 
     assert pay.integration == Decimal("15.50")
     assert rules is _RULES
+
+
+def test_the_stated_absence_cuts_the_treatment() -> None:
+    """14.50 less 86.5 hours of 173, half of it, beside the 1 there."""
+    event = replace(_EVENT, unjustified_absence_hours_before=Decimal("86.5"))
+    spec = _SPEC.model_copy(update={"absence_reduction": True})
+    rules = _RULES.model_copy(update={"hourly_integration": spec})
+    terms = _terms(hourly=True, chain=_CHAIN)
+    pay, _ = with_hourly_injury(_PAY, rules, terms, event, _SPAN)
+    assert pay.integration == Decimal("8.25")
 
 
 @pytest.mark.parametrize(
@@ -186,7 +219,7 @@ def test_another_worker_has_no_ccnl_treatment(
 ) -> None:
     """The clause is the operai's: the run stays on the statutory amounts."""
     assert with_hourly_injury(
-        _PAY, _RULES, _terms(hourly=hourly, chain=chain), _INJURY, _SPAN
+        _PAY, _RULES, _terms(hourly=hourly, chain=chain), _EVENT, _SPAN
     ) == (_PAY, None)
 
 
@@ -195,8 +228,8 @@ def test_rules_without_the_treatment_are_kept() -> None:
     terms = _terms(hourly=True, chain=_CHAIN)
     plain = _RULES.model_copy(update={"hourly_integration": None})
 
-    assert with_hourly_injury(_PAY, None, terms, _INJURY, _SPAN) == (_PAY, None)
-    assert with_hourly_injury(_PAY, plain, terms, _INJURY, _SPAN) == (_PAY, plain)
+    assert with_hourly_injury(_PAY, None, terms, _EVENT, _SPAN) == (_PAY, None)
+    assert with_hourly_injury(_PAY, plain, terms, _EVENT, _SPAN) == (_PAY, plain)
 
 
 def _injury(

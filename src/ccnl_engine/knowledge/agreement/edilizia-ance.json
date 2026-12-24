@@ -3274,7 +3274,7 @@
     "effective_until": null,
     "source": "https://ance.it/wp-content/uploads/allegati/Tabella_nuovi_minimi_orari-_CCNL_2025.pdf",
     "verification_status": "unverified",
-    "source_hash": "5593c529e39579bff731316ff8cc853e3b9c58747b854c241f859419370797d2",
+    "source_hash": "246e1df32df3c71f9c1e2fb9c39c09df26db1424b926ad921f836d73dee44ca0",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -4229,7 +4229,7 @@
           "section": "Art. 26 Trattamento in caso di malattia (operai)",
           "quote": "In caso di malattia, l’operaio non in prova ha diritto alla conservazione del posto per un periodo di nove mesi consecutivi (pari a 270 giorni di calendario), senza interruzione dell’anzianità. L’operaio con un’anzianità superiore a tre anni e mezzo ha diritto alla conservazione del posto per un periodo di dodici mesi consecutivi (pari a 365 giorni di calendario), senza interruzione dell’anzianità. Nel caso di più malattie o ricadute nella stessa malattia, l’operaio ha diritto alla conservazione del posto per un periodo massimo complessivo di nove mesi nell’arco di 20 mesi consecutivi. L’operaio con un’anzianità superiore a tre anni e mezzo ha diritto alla conservazione del posto per un periodo massimo complessivo di 12 mesi nell’arco di 24 mesi consecutivi. [...] Durante l’assenza dal lavoro per malattia l’impresa, entro i limiti della conservazione del posto di cui al presente articolo, è tenuta ad erogare mensilmente all’operaio e all’apprendista non in prova un trattamento economico giornaliero pari all’importo che risulta moltiplicando le quote orarie sottoindicate della retribuzione costituita dal minimo di paga base, dall’elemento economico territoriale (in vigore fino al 31 dicembre 2010), dalla indennità territoriale di settore e dall’ex indennità di contingenza, per il numero di ore corrispondente alla divisione per sei dell’orario contrattuale settimanale in vigore nella circoscrizione durante l’assenza per malattia. [...] a) per il 1°, 2° e 3° giorno nel caso la malattia superi 6 giorni: 0,5495; b) per il 1°, 2° e 3° giorno nel caso la malattia superi 12 giorni: 1,0495; c) dal 4° al 20° giorno, per le giornate indennizzate dall’INPS: 0,3795; d) dal 21° al 180° giorno, per le giornate indennizzate dall’INPS: 0,1565; e) dal 181° giorno al compimento del 365° giorno, per le sole giornate non indennizzate dall’INPS: 0,5495. [...] Il trattamento economico giornaliero come sopra determinato è corrisposto dall’impresa all’operaio per sei giorni la settimana escluse le festività. [...] Durante l’assenza dal lavoro per malattia l’impresa, entro i limiti della conservazione del posto di cui al presente articolo, è tenuta ad erogare mensilmente all’operaio e all’apprendista non in prova un trattamento economico giornaliero pari all’importo che risulta moltiplicando le quote orarie sottoindicate della retribuzione costituita dal minimo di paga base, dall’elemento economico territoriale (in vigore fino al 31 dicembre 2010), dalla indennità territoriale di settore e dall’ex indennità di contingenza"
         },
-        "transformation": "Direct employer coefficients on the hourly minimum, ex contingenza and the indennità territoriale di settore of the provincial table (its, paid by the hour), excluding EDR, times one sixth of contracted weekly hours. Art. 5 (PDF p. 26) sets the standard 40-hour week. Waiting days 1-3: 0 up to 6 days, 0.5495 above 6, 1.0495 above 12; INPS-covered days 4-20: 0.3795, days 21-180: 0.1565; days 181-365 without INPS: 0.5495. Six payable days weekly excluding holidays; direct employer payment independent of the INPS indemnity; zero target rates retain day segmentation without treating the employer coefficients as combined INPS targets. Comporto: the sick days of every illness within the 20 months that end on the day, at most 270 (nine months, the CCNL's own 270 calendar days), and within 24 months at most 365 past three and a half years of seniority; the band from 42 completed months reads 'superiore a tre anni e mezzo' as three and a half completed years. The comporto of one illness (270 and 365 days) is held by the same windows. Read on 2026-10-31. The treatment is reduced by 1/173 for each hour of unjustified absence, subject to the disciplinary measures of Art. 99, in the calendar month before the illness (Art. 26, PDF p. 51; coordinated text of 2025, pp. 31-32: 'ridotto di 1/173 per ogni ora di assenza ingiustificata'): SicknessEpisode.unjustified_absence_hours_before. The 1/208 of the discontinuous operai of the rows b) and c) is the hourly divisor of the levels D1 and D2. The higher comporto applies from 42 completed months of seniority: 'superiore a tre anni e mezzo' is one day past 42 months, a day the completed months of the request cannot tell apart (maintainer decision of 2026-12-13, general criterion: worker-favourable reading).",
+        "transformation": "Direct employer coefficients on the hourly minimum, ex contingenza and the indennità territoriale di settore of the provincial table (its, paid by the hour), excluding EDR, times one sixth of contracted weekly hours. Art. 5 (PDF p. 26) sets the standard 40-hour week. Waiting days 1-3: 0 up to 6 days, 0.5495 above 6, 1.0495 above 12; INPS-covered days 4-20: 0.3795, days 21-180: 0.1565; days 181-365 without INPS: 0.5495. Six payable days weekly excluding holidays; direct employer payment independent of the INPS indemnity; zero target rates retain day segmentation without treating the employer coefficients as combined INPS targets. Comporto: the sick days of every illness within the 20 months that end on the day, at most 270 (nine months, the CCNL's own 270 calendar days), and within 24 months at most 365 past three and a half years of seniority; the band from 42 completed months reads 'superiore a tre anni e mezzo' as three and a half completed years. The comporto of one illness (270 and 365 days) is held by the same windows. Read on 2026-10-31. The treatment is reduced by 1/173 for each hour of unjustified absence, subject to the disciplinary measures of Art. 99, in the calendar month before the illness (Art. 26, PDF p. 51; coordinated text of 2025, pp. 31-32: 'ridotto di 1/173 per ogni ora di assenza ingiustificata'): SicknessEpisode.unjustified_absence_hours_before. The 1/208 of the discontinuous operai of the rows b) and c) is the hourly divisor of the levels D1 and D2. The higher comporto applies from 42 completed months of seniority: 'superiore a tre anni e mezzo' is one day past 42 months, a day the completed months of the request cannot tell apart (maintainer decision of 2026-12-13, general criterion: worker-favourable reading). MISSED MEDICAL CHECK (Art. 98, coordinated text of 2025, PDF p. 92: 'Qualora il lavoratore risulti assente alla visita di controllo senza giustificato motivo decade dal diritto al trattamento economico dovuto dall’impresa e dalla Cassa Edile per l’intero per i primi 10 giorni e nella misura della metà per l’ulteriore periodo, esclusi quelli di ricovero ospedaliero o già accertati da precedente visita di controllo'): the first ten days are those of the illness, as INPS counts them; the pay by the coefficients, the 4.95% of the waiting days and the 18.5% of Art. 18 are the treatment the firm owes and follow the same cut, day by day; the INPS indemnity does not (SicknessEpisode.missed_check_on, checked_until and hospital_stays).",
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-5",
@@ -4240,6 +4240,10 @@
           "verification_status": "verified",
           "review_id": "2026-12-13-gpt-edilizia-ance-sickness-recheck"
         }
+      },
+      "owed": {
+        "missed_check_days": 10,
+        "missed_check_share": "0.5"
       }
     },
     "notice": {
@@ -4360,7 +4364,8 @@
               "day_from": 91,
               "coefficient": "0.0574"
             }
-          ]
+          ],
+          "absence_reduction": true
         },
         "provenance": {
           "status": "verified",
@@ -4377,7 +4382,7 @@
             "section": "Art. 27 Trattamento in caso di infortunio sul lavoro o malattia professionale",
             "quote": "Durante l’assenza dal lavoro per infortunio o per malattia professionale, l’impresa, entro i limiti della conservazione del posto di cui al presente articolo, è tenuta ad erogare mensilmente all’operaio non in prova un trattamento economico giornaliero pari all’importo che risulta moltiplicando le quote orarie sottoindicate della retribuzione costituita dal minimo di paga base, dall’elemento economico territoriale (in vigore fino al 31 dicembre 2010), dalla indennità territoriale di settore e dall’ex indennità di contingenza, per il numero di ore corrispondente alla divisione per sette dell’orario contrattuale settimanale, in vigore nella circoscrizione durante l’assenza per infortunio o per malattia professionale. [...] a) dal 1° giorno successivo al giorno dell’infortunio o alla data di inizio della malattia professionale e fino al 90° giorno di assenza: 0,2538; b) dal 91° giorno in poi: 0,0574. [...] Il trattamento economico giornaliero come sopra determinato è corrisposto dall’impresa all’operaio per tutte le giornate indennizzate dall’INAIL comprese le domeniche."
           },
-          "transformation": "Each calendar day of the inability, Sundays and holidays included, from day 1 after the injury (the injury day is 0) to day 90 at 0.2538 and from day 91 at 0.0574 of the hourly base (minimo, the provincial indennità territoriale di settore (code its) and contingenza over the hourly divisor) times the weekly hours over seven: the contracted weekly hours of a part-time worker, else 40. Paid to the operai paid by the hour, beside the statutory waiting period and the INAIL indemnity, which INAIL pays to the worker.",
+          "transformation": "Each calendar day of the inability, Sundays and holidays included, from day 1 after the injury (the injury day is 0) to day 90 at 0.2538 and from day 91 at 0.0574 of the hourly base (minimo, the provincial indennità territoriale di settore (code its) and contingenza over the hourly divisor) times the weekly hours over seven: the contracted weekly hours of a part-time worker, else 40. Paid to the operai paid by the hour, beside the statutory waiting period and the INAIL indemnity, which INAIL pays to the worker. The treatment is cut by 1/173, by 1/208 for the levels D1 and D2, for each hour of unjustified absence in the calendar month before the injury (coordinated text of 2025, PDF p. 33: 'nel mese di calendario precedente l’inizio dell’infortunio o della malattia professionale, il trattamento dovuto dall’impresa all’operaio a norma della presente regolamentazione è ridotto di 1/173 per ogni ora di assenza ingiustificata. Per gli operai di cui all’ottavo comma il trattamento dovuto dall’impresa è ridotto di 1/208'): WorkInjuryEvent.unjustified_absence_hours_before, a run that does not state them cuts nothing. As in the sickness, the cut is on the daily treatment, not on the 18.5% of Art. 18.",
           "extraction": {
             "method": "ai",
             "model": "claude-opus-5-5",
@@ -6538,6 +6543,49 @@
         "findings": [
           "The rate was not in the bundle: a caller had to state it. Now 0.22221% of the elements of art. 24 n. 3 is withheld from the worker and paid by the firm.",
           "Owed on the registration with the Cassa Edile; no mandate of the worker and no membership of the firm is asked by the text."
+        ]
+      },
+      {
+        "id": "2026-12-24-ai-edilizia-ance-missed-check",
+        "date": "2026-12-24",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Loss of the sick pay of the operai after a missed medical check (Art. 98), read on the coordinated text of 2025, PDF p. 92.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.sickness_rules.owed"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://ance.it/wp-content/uploads/allegati/TESTO_COORDINATO_CCNL_2025.pdf",
+            "sha256": "22363708bbe4eec342bc220466f25fdb58a62564d52349e5f8addc05ffd55f08"
+          }
+        ],
+        "findings": [
+          "The clause was recorded for the impiegati alone: a run of an operaio with a missed check was refused.",
+          "Now ten days are lost whole and the rest by half, on the coefficients and on the 4.95% and 18.5% of the sick days."
+        ]
+      },
+      {
+        "id": "2026-12-24-ai-edilizia-ance-injury-cut",
+        "date": "2026-12-24",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Cut of the injury pay of the operai for unjustified absence in the month before (Art. 27), read on the coordinated text of 2025, PDF p. 33.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.insured_absence.injury.hourly_integration"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://ance.it/wp-content/uploads/allegati/TESTO_COORDINATO_CCNL_2025.pdf",
+            "sha256": "22363708bbe4eec342bc220466f25fdb58a62564d52349e5f8addc05ffd55f08"
+          }
+        ],
+        "findings": [
+          "The cut of the sickness was recorded and that of the injury was not: 1/173 an hour, 1/208 for the rows b) and c)."
         ]
       }
     ],

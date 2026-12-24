@@ -1,8 +1,7 @@
 """Absences an insurer pays: a maternity leave and a work injury.
 
-Each is one absence over its days, like a sickness episode: pass the same
-event to every regular run whose month it touches, and each run pays the
-days of its month within the employment.
+Pass the same event to every regular run whose month it touches: each run
+pays the days of its month within the employment.
 """
 
 from __future__ import annotations
@@ -33,7 +32,6 @@ _MATERNITY = "maternity_leave"
 _INJURY = "workplace_injury"
 _PATERNITY = "paternity_leave"
 _ZERO = Decimal(0)
-#: Most working days of a paternity leave: those of a multiple birth.
 #: Twenty statutory days of a multiple birth and the days a CCNL adds.
 _MAX_PATERNITY_DAYS = 25
 
@@ -69,15 +67,14 @@ class MaternityVariablePay:
 
     def __post_init__(self) -> None:  # noqa: D105
         if self.kind not in _VARIABLE_KINDS:
+            field = "MaternityVariablePay.kind"
             msg = "unknown maternity variable pay kind"
-            raise InvalidInputError(
-                msg, field="MaternityVariablePay.kind", feature=_MATERNITY
-            )
+            raise InvalidInputError(msg, field=field, feature=_MATERNITY)
         require_decimal(
             self.monthly_amount,
             "MaternityVariablePay.monthly_amount",
             feature=_MATERNITY,
-            minimum=Decimal(0),
+            minimum=_ZERO,
         )
 
 
@@ -111,9 +108,8 @@ class MaternityLeaveEvent:
 
     def __post_init__(self) -> None:  # noqa: D105
         for name in ("started_on", "ended_on"):
-            require_date(
-                getattr(self, name), f"MaternityLeaveEvent.{name}", feature=_MATERNITY
-            )
+            path = f"MaternityLeaveEvent.{name}"
+            require_date(getattr(self, name), path, feature=_MATERNITY)
         field = "MaternityLeaveEvent.first_day_of_leave"
         first = self.first_day_of_leave
         require_date(first, field, feature=_MATERNITY, optional=True)
@@ -137,10 +133,9 @@ class MaternityLeaveEvent:
             msg = "variable_pay kinds must be unique"
             raise InvalidInputError(msg, field=field, feature=_MATERNITY)
         if self.ended_on < self.started_on:
-            msg = "MaternityLeaveEvent.ended_on must not precede started_on"
-            raise InvalidInputError(
-                msg, field="MaternityLeaveEvent.ended_on", feature=_MATERNITY
-            )
+            field = "MaternityLeaveEvent.ended_on"
+            msg = f"{field} must not precede started_on"
+            raise InvalidInputError(msg, field=field, feature=_MATERNITY)
 
     @property
     def event_date(self) -> date:
@@ -172,7 +167,7 @@ class PaternityLeaveEvent:
             INPS indemnity is computed on (art. 23, which art. 29 applies);
             ``None`` when not stated.
         multiple_birth: Whether the leave is for a multiple birth: INPS pays
-            twenty days instead of ten, and the days a CCNL adds follow them.
+            twenty days, not ten, and the days a CCNL adds follow them.
         days_taken_before: Days of the same leave, for the same birth,
             taken in earlier events: ``days`` follow them in the count of
             the days INPS and the CCNL pay.  One event should hold every day
@@ -260,6 +255,8 @@ class WorkInjuryEvent:
         inail_extra_months_pay: Daily pay of the 13th and the further extra
             months in the INAIL base; ``None`` for a twelfth of it each.
         inail_ferie_pay: Daily pay of the ferie in it (a notice if withheld).
+        unjustified_absence_hours_before: Hours of unjustified absence in the
+            calendar month before, for a CCNL that cuts its pay for them.
 
     Raises:
         InvalidInputError: When a field is not of its type or the inability
@@ -270,20 +267,23 @@ class WorkInjuryEvent:
     ended_on: date
     inail_extra_months_pay: Decimal | None = None
     inail_ferie_pay: Decimal | None = None
+    unjustified_absence_hours_before: Decimal | None = None
 
     def __post_init__(self) -> None:  # noqa: D105
-        for name in ("inail_extra_months_pay", "inail_ferie_pay"):
+        for name in (
+            "inail_extra_months_pay",
+            "inail_ferie_pay",
+            "unjustified_absence_hours_before",
+        ):
             path, value = f"WorkInjuryEvent.{name}", getattr(self, name)
             require_decimal(value, path, feature=_INJURY, minimum=_ZERO, optional=True)
         for name in ("injury_on", "ended_on"):
-            require_date(
-                getattr(self, name), f"WorkInjuryEvent.{name}", feature=_INJURY
-            )
+            path = f"WorkInjuryEvent.{name}"
+            require_date(getattr(self, name), path, feature=_INJURY)
         if self.ended_on < self.injury_on:
-            msg = "WorkInjuryEvent.ended_on must not precede injury_on"
-            raise InvalidInputError(
-                msg, field="WorkInjuryEvent.ended_on", feature=_INJURY
-            )
+            field = "WorkInjuryEvent.ended_on"
+            msg = f"{field} must not precede injury_on"
+            raise InvalidInputError(msg, field=field, feature=_INJURY)
 
     @property
     def event_date(self) -> date:

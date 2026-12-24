@@ -13,6 +13,8 @@ from ccnl_engine.pay_item.rounding.policies import money
 from ccnl_engine.sickness.day.rules import SickDayKind
 
 if TYPE_CHECKING:
+    from collections.abc import Callable
+
     from ccnl_engine.compensation.element.types import MonthlyPayChain
     from ccnl_engine.sickness.day.rules import SickDaySegment
 
@@ -132,11 +134,13 @@ def hourly_employer_pay(
     holidays: frozenset[date],
     episode_length: int,
     absence_hours: Decimal | None = None,
+    kept: Callable[[int, date], Decimal] | None = None,
 ) -> Decimal:
     """Pay qualifying days of a segment using the independent hourly base.
 
     ``absence_hours`` are the hours of unjustified absence of the month
-    before the illness (:meth:`HourlyEmployerIntegration.reduction`).
+    before the illness (:meth:`HourlyEmployerIntegration.reduction`); ``kept``
+    gives the share of each day a missed medical check leaves, all when ``None``.
 
     Returns:
         The employer's direct cash payment, rounded once for this segment.
@@ -165,6 +169,7 @@ def hourly_employer_pay(
                 hourly
                 * daily_hours
                 * spec.coefficient(index, length, segment.inps_rate)
+                * (1 if kept is None else kept(index, day))
             )
         day += timedelta(days=1)
     return money(total * spec.reduction(absence_hours, divisor))

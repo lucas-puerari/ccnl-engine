@@ -231,6 +231,34 @@ def test_unpaid_days_have_no_employer_hourly_payment(kind: SickDayKind) -> None:
     ) == Decimal(0)
 
 
+def test_a_missed_check_takes_the_share_of_each_day() -> None:
+    """INPS days 4 to 6 at 0.3795 x 10 x 40/6 = 25.30: none, half and whole."""
+    segment = SickDaySegment(
+        first=date(2026, 3, 3),
+        last=date(2026, 3, 5),
+        first_index=4,
+        kind=SickDayKind.INDEMNIFIED,
+        inps_rate=Decimal("0.5"),
+        worker_rate=Decimal("0.5"),
+    )
+    shares = {
+        (4, date(2026, 3, 3)): Decimal(0),
+        (5, date(2026, 3, 4)): Decimal("0.5"),
+        (6, date(2026, 3, 5)): Decimal(1),
+    }
+    paid = hourly_employer_pay(
+        _hourly_rule(),
+        segment,
+        MonthlyPayChain(Decimal(1730), Decimal(0), ()),
+        Decimal(173),
+        Decimal(40),
+        frozenset(),
+        30,
+        kept=lambda index, day: shares[index, day],
+    )
+    assert paid == Decimal("37.95")
+
+
 def test_hourly_exclusion_leaves_inps_advance_unchanged() -> None:
     """EUR 5.00 advanced by INPS stays EUR 5.00; excluded employer pays zero."""
     day = date(2026, 3, 2)
