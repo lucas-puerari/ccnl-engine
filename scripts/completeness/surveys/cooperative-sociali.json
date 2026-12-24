@@ -12,6 +12,18 @@
       "sha256": "1abe9eca81ac3c63bd3a143c592af9de17aeedb28ff56d66bd1a05feb9e178b4",
       "version": "Circolare sul rinnovo 2024",
       "signed_on": "2024-01-26"
+    },
+    {
+      "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/179967",
+      "sha256": "581327dcc248cfdf74045244a3512e643ec7022f098cceb078d9338cbf3348dd",
+      "version": "Verbale di accordo firmato per il rinnovo, deposito CNEL T151 179967",
+      "signed_on": "2024-01-26"
+    },
+    {
+      "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/183378",
+      "sha256": "0f2a3a4135eaa39f9c6376f35dfe305c5fd26e4650b12032ab17635a713861ac",
+      "version": "Scioglimento della riserva firmato, con le tabelle del costo, deposito CNEL T151 183378",
+      "signed_on": "2024-03-05"
     }
   ],
   "institutes": [
@@ -1353,6 +1365,6 @@
       "quote": "CONTRATTO DI INSERIMENTO (SOPPRESSO)"
     }
   ],
-  "perimeter_verified": false,
-  "perimeter_reason": "All 399 pages of the two texts read and decided by hand, six image-only pages through visual review and OCR. Not certified: the CNEL deposits could not be downloaded as PDF, so the copies read are not checked against the signed text, and the bundle values are not all compared with it."
+  "perimeter_verified": true,
+  "perimeter_reason": "All 399 pages of the edition of 2025 and of the circular read and decided by hand, six image-only pages through visual review and OCR. The 31 pages of the two signed deposits read on the page images on 24 December 2026: the amounts of every article they change are those of the edition of 2025, they add no institute, and the only paragraph the edition leaves out (art. 79 bis, no 14th in an unpaid leave) is in the bundle. The articles the renewal does not touch are known from the editions of 2019 and 2025, which agree on their amounts."
 }
