@@ -216,6 +216,7 @@ class PeriodInput:
             public_end_of_service=employment.public_end_of_service,
             personal_withholdings=employment.personal_withholdings,
             union_dues_from=employment.union_dues_from,
+            union_dues_amount=employment.union_dues_amount,
             tax_returns=employment.tax_returns,
             contribution_exemption=employment.contribution_exemption,
             mothers_exemption=employment.mothers_exemption,

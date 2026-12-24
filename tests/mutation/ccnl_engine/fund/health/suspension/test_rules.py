@@ -86,6 +86,14 @@ def test_fontur_is_suspended() -> None:
     assert "contribution to fontur_terme (12.00 EUR a month): no" in notice.message
 
 
+def test_aster_is_suspended() -> None:
+    """Confesercenti: 13.00 and 2.00 (FAQ of the fund on its Regolamento)."""
+    fund = _funds("terziario-confesercenti")["aster"]
+    assert fund.suspended_in_unpaid_leave
+    (notice,) = suspension_notice((fund,), _DAY)
+    assert "contribution to aster (15.00 EUR a month): no" in notice.message
+
+
 def test_the_other_funds_are_owed() -> None:
     """A fund whose rules do not free the firm is not flagged."""
     assert not _funds("commercio-confcommercio")["ebt"].suspended_in_unpaid_leave

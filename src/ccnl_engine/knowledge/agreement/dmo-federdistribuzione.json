@@ -132,6 +132,11 @@
         "kind": "info",
         "text": "LEAVE, DEADLINE (Art. 141 c. 6, TU 2025 p. 85): the permits not taken within the year are paid with the retribuzione di fatto of art. 191 at the deadline, or taken by 30 June of the next year, as the employer states (EmployerProfile.permit_carryover).",
         "capability": "leave"
+      },
+      {
+        "kind": "info",
+        "capability": "termination_tfr",
+        "text": "TFR PAID LATE (art. 235, p. 126): past 45 days from the end of the employment a run that pays the TFR has a notice that does not block, tfr_late_interest_rate_unstated, and posts the interest when the caller states TerminationTFREvent.official_rate; the caller leaves it out for a delay of the worker. The text leaves open the rate that stands for the tasso ufficiale di sconto today and the year of the count (365 days are taken)."
       }
     ]
   },
@@ -4624,7 +4629,7 @@
     "effective_until": null,
     "source": "https://www.federdistribuzione.it/app/uploads/2026/04/Testo-Unico-CCNL-DMO.pdf",
     "verification_status": "unverified",
-    "source_hash": "3416a4ce4a035a451a4057482b68a9121de185dea8e9fbd1af683782d8d79c7f",
+    "source_hash": "68d60b03b6844fa820b55f1816d0bf044934c537a529616a122bfcb36f4c53d9",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -5081,7 +5086,7 @@
               "section": "Art. 110 - Orario; Art. 129 - Disposizioni speciali",
               "quote": "ai Quadri si applicano le disposizioni di cui all’art. 129 del presente CCNL [...] non è dovuto alcun compenso speciale salvo per i servizi di notte o nei giorni festivi [...] La sola maggiorazione del 30% sulla quota oraria della normale retribuzione di cui all’art. 189, per le ore prestate di domenica"
             },
-            "transformation": "Art. 110 applies art. 129 to every quadro, whatever the duties: no special pay for the hours past the normal ones, the 30% alone on the hourly normale retribuzione for the Sunday hours, the holiday (hour and 30%) and night (hour and 50%) overtime as the other levels. OT_DIURNO_QUADRI pays nothing (rate 0, hour not paid); OT_DOMENICA_QUADRI the 30% without the hour. The heads of a department below level Q, whom art. 129 names by their duties, keep the overtime of art. 132: the engine does not know their duties.",
+            "transformation": "Art. 110 applies art. 129 to every quadro, whatever the duties: no special pay for the hours past the normal ones, the 30% alone on the hourly normale retribuzione for the Sunday hours, the holiday (hour and 30%) and night (hour and 50%) overtime as the other levels. OT_DIURNO_QUADRI pays nothing (rate 0, hour not paid); OT_DOMENICA_QUADRI the 30% without the hour.",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
@@ -5129,7 +5134,7 @@
               "section": "Art. 110 - Orario; Art. 129 - Disposizioni speciali",
               "quote": "ai Quadri si applicano le disposizioni di cui all’art. 129 del presente CCNL [...] non è dovuto alcun compenso speciale salvo per i servizi di notte o nei giorni festivi [...] La sola maggiorazione del 30% sulla quota oraria della normale retribuzione di cui all’art. 189, per le ore prestate di domenica"
             },
-            "transformation": "Art. 110 applies art. 129 to every quadro, whatever the duties: no special pay for the hours past the normal ones, the 30% alone on the hourly normale retribuzione for the Sunday hours, the holiday (hour and 30%) and night (hour and 50%) overtime as the other levels. OT_DIURNO_QUADRI pays nothing (rate 0, hour not paid); OT_DOMENICA_QUADRI the 30% without the hour. The heads of a department below level Q, whom art. 129 names by their duties, keep the overtime of art. 132: the engine does not know their duties.",
+            "transformation": "Art. 110 applies art. 129 to every quadro, whatever the duties: no special pay for the hours past the normal ones, the 30% alone on the hourly normale retribuzione for the Sunday hours, the holiday (hour and 30%) and night (hour and 50%) overtime as the other levels. OT_DIURNO_QUADRI pays nothing (rate 0, hour not paid); OT_DOMENICA_QUADRI the 30% without the hour.",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
@@ -5145,6 +5150,157 @@
             "Q"
           ],
           "hour_paid": false
+        },
+        {
+          "code": "OT_DOMENICA_PREPOSTI",
+          "description": "Managers below quadro: the 30% alone on the Sunday hours (art. 129)",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2023-04-01",
+                "valid_until": null,
+                "value": "0.30"
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "sunday"
+          ],
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-dmo-testo-unico-2025-09-29",
+                "title": "CCNL Distribuzione Moderna Organizzata, Testo Unico 29 settembre 2025 (Federdistribuzione)",
+                "kind": "associazione",
+                "url": "https://www.federdistribuzione.it/app/uploads/2026/04/Testo-Unico-CCNL-DMO.pdf",
+                "published_on": "2025-09-29",
+                "sha256": "9bb56adb31c2f6aa2c65c48dbe60774701367658177dd544391ccf2da70fbbaf"
+              },
+              "page": "33-34, 42",
+              "section": "Art. 99 - Classificazione; Art. 129 - Disposizioni speciali",
+              "quote": "Responsabile di servizio e di ufficio tecnico, amministrativo, marketing, commerciale (vendita o acquisti), legale, information technology; Gestore o gerente di negozio, di filiale [...] Capo di reparto, servizio, o settore anche se non addetto ad operazioni di vendita [...] Al personale preposto alla direzione tecnica o amministrativa dell’azienda o di un reparto di essa con la diretta responsabilità dell’andamento dei servizi — e cioè i gerenti, i direttori tecnici o amministrativi, i capi ufficio ed i capi reparto [...] non è dovuto alcun compenso speciale salvo per i servizi di notte o nei giorni festivi [...] La sola maggiorazione del 30% [...] per le ore prestate di domenica"
+            },
+            "transformation": "The managers art. 129 names, at the levels where art. 99 places them: the capo ufficio and the gerente at level I, the capo reparto at level II. The caller states the duties with the role preposto_direzione (Employment.roles); without the roles the overtime is that of any worker, with a notice. OT_DIURNO_PREPOSTI and OT_DIURNO_EXTRA_PREPOSTI pay nothing for the weekday hours, before and past the 48th; OT_DOMENICA_PREPOSTI the 30% without the hour; the holiday (hour and 30%) and night (hour and 50%) overtime are those of the other levels. DECLARED READING: the clause names duties and no level; a manager placed at a lower level has no band here and keeps the ordinary overtime (general criterion of 2026-12-06, worker-favourable).",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-23T21:30:00Z",
+              "effective_from": "2026-01-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T21:30:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-23-ai-dmo-federdistribuzione-managers-overtime"
+            }
+          },
+          "levels": [
+            "I",
+            "II"
+          ],
+          "hour_paid": false,
+          "role": "preposto_direzione"
+        },
+        {
+          "code": "OT_DIURNO_PREPOSTI",
+          "description": "Managers below quadro: no special pay for weekday overtime (art. 129)",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2023-04-01",
+                "valid_until": null,
+                "value": "0"
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "weekday"
+          ],
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-dmo-testo-unico-2025-09-29",
+                "title": "CCNL Distribuzione Moderna Organizzata, Testo Unico 29 settembre 2025 (Federdistribuzione)",
+                "kind": "associazione",
+                "url": "https://www.federdistribuzione.it/app/uploads/2026/04/Testo-Unico-CCNL-DMO.pdf",
+                "published_on": "2025-09-29",
+                "sha256": "9bb56adb31c2f6aa2c65c48dbe60774701367658177dd544391ccf2da70fbbaf"
+              },
+              "page": "33-34, 42",
+              "section": "Art. 99 - Classificazione; Art. 129 - Disposizioni speciali",
+              "quote": "Responsabile di servizio e di ufficio tecnico, amministrativo, marketing, commerciale (vendita o acquisti), legale, information technology; Gestore o gerente di negozio, di filiale [...] Capo di reparto, servizio, o settore anche se non addetto ad operazioni di vendita [...] Al personale preposto alla direzione tecnica o amministrativa dell’azienda o di un reparto di essa con la diretta responsabilità dell’andamento dei servizi — e cioè i gerenti, i direttori tecnici o amministrativi, i capi ufficio ed i capi reparto [...] non è dovuto alcun compenso speciale salvo per i servizi di notte o nei giorni festivi [...] La sola maggiorazione del 30% [...] per le ore prestate di domenica"
+            },
+            "transformation": "The managers art. 129 names, at the levels where art. 99 places them: the capo ufficio and the gerente at level I, the capo reparto at level II. The caller states the duties with the role preposto_direzione (Employment.roles); without the roles the overtime is that of any worker, with a notice. OT_DIURNO_PREPOSTI and OT_DIURNO_EXTRA_PREPOSTI pay nothing for the weekday hours, before and past the 48th; OT_DOMENICA_PREPOSTI the 30% without the hour; the holiday (hour and 30%) and night (hour and 50%) overtime are those of the other levels. DECLARED READING: the clause names duties and no level; a manager placed at a lower level has no band here and keeps the ordinary overtime (general criterion of 2026-12-06, worker-favourable).",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-23T21:30:00Z",
+              "effective_from": "2026-01-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T21:30:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-23-ai-dmo-federdistribuzione-managers-overtime"
+            }
+          },
+          "levels": [
+            "I",
+            "II"
+          ],
+          "hour_paid": false,
+          "role": "preposto_direzione"
+        },
+        {
+          "code": "OT_DIURNO_EXTRA_PREPOSTI",
+          "description": "Managers below quadro: no special pay past the 48th hour (art. 129)",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2023-04-01",
+                "valid_until": null,
+                "value": "0"
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "weekday"
+          ],
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-dmo-testo-unico-2025-09-29",
+                "title": "CCNL Distribuzione Moderna Organizzata, Testo Unico 29 settembre 2025 (Federdistribuzione)",
+                "kind": "associazione",
+                "url": "https://www.federdistribuzione.it/app/uploads/2026/04/Testo-Unico-CCNL-DMO.pdf",
+                "published_on": "2025-09-29",
+                "sha256": "9bb56adb31c2f6aa2c65c48dbe60774701367658177dd544391ccf2da70fbbaf"
+              },
+              "page": "33-34, 42",
+              "section": "Art. 99 - Classificazione; Art. 129 - Disposizioni speciali",
+              "quote": "Responsabile di servizio e di ufficio tecnico, amministrativo, marketing, commerciale (vendita o acquisti), legale, information technology; Gestore o gerente di negozio, di filiale [...] Capo di reparto, servizio, o settore anche se non addetto ad operazioni di vendita [...] Al personale preposto alla direzione tecnica o amministrativa dell’azienda o di un reparto di essa con la diretta responsabilità dell’andamento dei servizi — e cioè i gerenti, i direttori tecnici o amministrativi, i capi ufficio ed i capi reparto [...] non è dovuto alcun compenso speciale salvo per i servizi di notte o nei giorni festivi [...] La sola maggiorazione del 30% [...] per le ore prestate di domenica"
+            },
+            "transformation": "The managers art. 129 names, at the levels where art. 99 places them: the capo ufficio and the gerente at level I, the capo reparto at level II. The caller states the duties with the role preposto_direzione (Employment.roles); without the roles the overtime is that of any worker, with a notice. OT_DIURNO_PREPOSTI and OT_DIURNO_EXTRA_PREPOSTI pay nothing for the weekday hours, before and past the 48th; OT_DOMENICA_PREPOSTI the 30% without the hour; the holiday (hour and 30%) and night (hour and 50%) overtime are those of the other levels. DECLARED READING: the clause names duties and no level; a manager placed at a lower level has no band here and keeps the ordinary overtime (general criterion of 2026-12-06, worker-favourable).",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-23T21:30:00Z",
+              "effective_from": "2026-01-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T21:30:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-23-ai-dmo-federdistribuzione-managers-overtime"
+            }
+          },
+          "levels": [
+            "I",
+            "II"
+          ],
+          "hour_paid": false,
+          "role": "preposto_direzione",
+          "hour_threshold_per_week": 48
         }
       ],
       "supplement_bands": [
@@ -6370,6 +6526,65 @@
           "review_id": "2026-11-28-ai-dmo-federdistribuzione-commission-guarantee"
         }
       }
+    },
+    "late_tfr_interest": {
+      "within_days": 45,
+      "points": "0.02",
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "ccnl-dmo-testo-unico-2025-09-29",
+            "title": "CCNL Distribuzione Moderna Organizzata, Testo Unico 29 settembre 2025 (Federdistribuzione)",
+            "kind": "associazione",
+            "url": "https://www.federdistribuzione.it/app/uploads/2026/04/Testo-Unico-CCNL-DMO.pdf",
+            "published_on": "2025-09-29",
+            "sha256": "9bb56adb31c2f6aa2c65c48dbe60774701367658177dd544391ccf2da70fbbaf"
+          },
+          "page": "126",
+          "section": "Art. 235 - Corresponsione del trattamento di fine rapporto",
+          "quote": "In caso di ritardo dovuto a cause non imputabili al lavoratore, sarà corrisposto dalla scadenza di cui al precedente comma un interesse del 2% superiore al tasso ufficiale di sconto."
+        },
+        "transformation": "The TFR is due 'non oltre 45 giorni dalla data di cessazione del rapporto di lavoro'. The interest runs on the TFR paid from the day after the 45th to the payment, on a year of 365 days, at the official rate the caller states plus two points. D.Lgs. 213/1998 art. 2 c. 1 replaced the 'tasso ufficiale di sconto' from 1 January 1999, 'per un periodo massimo di cinque anni', with a rate of the Banca d'Italia; the act that names the rate after 2003 was not read, so no rate is stored. The clause has the interest include the monetary revaluation. The interest is income of the category of the TFR (art. 6 c. 2 TUIR, in force to 31 December 2026).",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-23T23:00:00Z",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-23T23:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-23-ai-dmo-federdistribuzione-end-of-employment"
+        }
+      }
+    },
+    "union_dues": {
+      "payments": 12,
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "ccnl-dmo-testo-unico-2025-09-29",
+            "title": "CCNL Distribuzione Moderna Organizzata, Testo Unico 29 settembre 2025 (Federdistribuzione)",
+            "kind": "associazione",
+            "url": "https://www.federdistribuzione.it/app/uploads/2026/04/Testo-Unico-CCNL-DMO.pdf",
+            "published_on": "2025-09-29",
+            "sha256": "9bb56adb31c2f6aa2c65c48dbe60774701367658177dd544391ccf2da70fbbaf"
+          },
+          "page": "19",
+          "section": "Art. 31 - Trattenuta contributo sindacale",
+          "quote": "La lettera di delega conterrà l’indicazione dell’ammontare del contributo da trattenere e l’Organizzazione Sindacale a cui l’azienda dovrà versarlo."
+        },
+        "transformation": "The CCNL sets no share: the delegation states the amount, which the caller gives (Employment.union_dues_amount), from its first month (union_dues_from); without the amount the run asks for it. DECLARED READING: the clause does not say on how many payments; the amount is withheld on the twelve monthly payslips. The other reading withholds it on the tredicesima and the quattordicesima too, twice more a year.",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-23T22:30:00Z",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-23T22:30:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-23-ai-dmo-federdistribuzione-union-dues"
+        }
+      }
     }
   },
   "verification": {
@@ -7192,6 +7407,70 @@
         "findings": [
           "The quadri took the overtime of art. 132, the hour with 15%, 20% or 30%: art. 110 applies art. 129 to them, no pay on weekdays and the 30% alone on Sundays. Holidays and nights were right.",
           "Art. 129 also names the heads of a department by their duties, at any level: not modelled below level Q."
+        ]
+      },
+      {
+        "id": "2026-12-23-ai-dmo-federdistribuzione-managers-overtime",
+        "date": "2026-12-23",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "The overtime of the managers below quadro: arts. 99 and 129 (p. 33-34, 42).",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.time_supplements"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.federdistribuzione.it/app/uploads/2026/04/Testo-Unico-CCNL-DMO.pdf",
+            "sha256": "9bb56adb31c2f6aa2c65c48dbe60774701367658177dd544391ccf2da70fbbaf"
+          }
+        ],
+        "findings": [
+          "The gerenti, capi ufficio and capi reparto of levels I and II had the weekday overtime and the Sunday hour the clause does not owe them."
+        ]
+      },
+      {
+        "id": "2026-12-23-ai-dmo-federdistribuzione-union-dues",
+        "date": "2026-12-23",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "The union dues: Art. 31 - Trattenuta contributo sindacale (p. 19).",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.union_dues"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.federdistribuzione.it/app/uploads/2026/04/Testo-Unico-CCNL-DMO.pdf",
+            "sha256": "9bb56adb31c2f6aa2c65c48dbe60774701367658177dd544391ccf2da70fbbaf"
+          }
+        ],
+        "findings": [
+          "A signed delegation withheld nothing and the run did not say so."
+        ]
+      },
+      {
+        "id": "2026-12-23-ai-dmo-federdistribuzione-end-of-employment",
+        "date": "2026-12-23",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "The interest of a TFR paid late.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.late_tfr_interest"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.federdistribuzione.it/app/uploads/2026/04/Testo-Unico-CCNL-DMO.pdf",
+            "sha256": "9bb56adb31c2f6aa2c65c48dbe60774701367658177dd544391ccf2da70fbbaf"
+          }
+        ],
+        "findings": [
+          "Added: the interest of art. 235 on a TFR paid after 45 days, at the official rate the caller states plus two points.",
+          "OPEN: the text names the 'tasso ufficiale di sconto', abolished; D.Lgs. 213/1998 art. 2 covers five years from 1999 and the act after it was not read."
         ]
       }
     ],

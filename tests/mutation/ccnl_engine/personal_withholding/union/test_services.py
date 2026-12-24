@@ -10,6 +10,7 @@ from typing import TYPE_CHECKING, cast
 import pytest
 
 from ccnl_engine.agreement.validity.rules import TimeSeries
+from ccnl_engine.decision.models import CalculationStatus, IssueCause
 from ccnl_engine.pay_item.models import BaseSalaryEarning, FixedAllowanceEarning
 from ccnl_engine.pay_item.selection.policies import CompetencePeriod
 from ccnl_engine.personal_withholding.union.models import (
@@ -61,6 +62,7 @@ def _ctx(
     dues: UnionDues | None,
     *,
     start: date | None = date(2026, 1, 1),
+    amount: Decimal | None = None,
     kind: RunKind = RunKind.REGULAR,
     table: TimeSeries = _TABLE,
     work_rules: bool = True,
@@ -77,7 +79,9 @@ def _ctx(
                 level=SimpleNamespace(base_salary=table),
             ),
             request=SimpleNamespace(
-                union_dues_from=start, payment_date=date(2026, 7, 27)
+                union_dues_from=start,
+                union_dues_amount=amount,
+                payment_date=date(2026, 7, 27),
             ),
             run_kind=kind,
             run_id="r1",
@@ -256,3 +260,54 @@ def test_the_dues_on_the_whole_pay_read_the_gross_of_the_run() -> None:
     ctx.monthly_gross = Decimal("2345.67")  # type: ignore[misc]
 
     assert union_dues_due(ctx, ()) == Decimal("23.46")
+
+
+_DELEGATED = UnionDues()
+
+
+@pytest.mark.parametrize(
+    ("start", "amount", "due"),
+    [
+        (date(2026, 7, 1), "15.505", "15.51"),
+        (None, "15.50", "15.50"),
+        (date(2026, 8, 1), "15.50", "0"),
+        (None, None, "0"),
+        (date(2026, 7, 1), None, None),
+    ],
+    ids=["from-july", "no-start", "from-august", "no-delegation", "not-stated"],
+)
+def test_the_amount_of_the_delegation(
+    start: date | None, amount: str | None, due: str | None
+) -> None:
+    """A CCNL that sets no share: the amount is withheld as stated."""
+    stated = None if amount is None else Decimal(amount)
+    ctx = _ctx(_DELEGATED, start=start, amount=stated)
+
+    assert union_dues_due(ctx, (_base("1600.00"),)) == (
+        None if due is None else Decimal(due)
+    )
+
+
+def test_the_amount_comes_before_the_rate() -> None:
+    """20.00 where the 1% of the CCNL, its least, gives 16.00."""
+    ctx = _ctx(_dues(), amount=Decimal(20))
+    assert union_dues_due(ctx, (_base("1600.00"),)) == Decimal(20)
+
+
+def test_an_unstated_amount_blocks_the_net() -> None:
+    """No line and no decision: an incomplete issue asks for the amount."""
+    items, entries, issues, decisions = post_union_dues(
+        _ctx(_DELEGATED), (_base("1600.00"),), ()
+    )
+    (issue,) = issues
+    assert (items, entries, decisions) == ((), (), ())
+    assert issue.code == "union_dues_amount_unknown"
+    assert issue.capability == "union_dues"
+    assert issue.status is CalculationStatus.INCOMPLETE
+    assert issue.cause is IssueCause.FACT
+    assert issue.fact == "union_dues_amount"
+    assert issue.blocks
+    assert issue.message == (
+        "a union delegation is in force and the CCNL leaves the amount to the "
+        "delegation: nothing is withheld; state Employment.union_dues_amount"
+    )

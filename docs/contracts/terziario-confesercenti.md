@@ -41,7 +41,7 @@ Derived from the capability registry. The scenario features and the ones outside
 |---|---|---|
 | **Extraction method** | 🤖 AI-assisted | How the values were read from the sources |
 | **Extraction review** | 🔴 Unverified | Whether a person checked the extracted file against its sources |
-| **Rule provenance** | 109 verified / 2 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md#provenance-status)) |
+| **Rule provenance** | 129 verified / 6 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md#provenance-status)) |
 | **Ruleset confidence** | 🟢 Verified | The confidence the ruleset declares as a whole |
 | **Readiness** | 🔍 Reviewed | Whether runs of this contract can be paid in `operational` mode ([tiers](../trust/what-is-verified.md#the-three-tiers)) |
 
@@ -95,7 +95,20 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-12-23 | claude-opus-5-6 (ai) | The definitive text of 27 February 2026 read whole on the page images (423 pages, no text layer), and every rule of the file read again in it: arts. 1-261 (pp. 1-172), the tables (pp. 333-336), protocols 1 to 4 (pp. 337-360) and the agreement of 31 October 2024 on the parafarmacie (p. 255). Pages 173-328 and 353-423, the annexes and the training profiles, were read at a low resolution (45 dpi), but for p. 255. | corrected | The articles are renumbered: every citation of the text of 12 December 2019 now names the article and the page of the text of 2026. No amount already in the file changes.<br>Missing: the 90 days more of the leave for the victims of gender violence (art. 17, in force from the renewal of 22 March 2024 as art. 16 bis).<br>Missing: the 35% of the supplementary hours (art. 96), the 1.5% and 36.5% of the elastic clauses and their yearly allowance (art. 97).<br>Missing: the apprentice farmacista di parafarmacia, paid at the second level for the 36 months (agreement of 31 October 2024, p. 255).<br>Missing: the holidays in the maternity and parental leave at 100% of the daily quota (art. 204) and the top-up of art. 201.<br>OPEN: pages 173-328 and 353-423 were read at a low resolution: an independent recheck should take them first.<br>OPEN: the parental leave counts for the ferie and the 13th from 13 August 2022 by law (art. 34 c. 5 D.Lgs. 151/2001), 'salvo quanto diversamente previsto dalla contrattazione collettiva', while art. 198 of the text of 12 December 2019 still left them out: the file reads the months whole (general criterion); on the other reading a month of parental leave before 27 February 2026 would lose its share of ferie, 13th and 14th. Art. 202 of this text counts them, and the permessi from 1 March 2026. The first year the engine computes is 2026, so only January and February 2026 are open to the other reading. |
 | 2026-12-23 | claude-opus-5-6 (ai) | Arts. 210 with its Chiarimento a verbale and 235 of the 2019 text, arts. 214 and 239 of the text of 27 February 2026 (OCR of the scan), on the deduction of an unpaid absence past half of the month. | corrected | An unpaid absence of 1 to 20 July 2026 (17 working days) deducted 1,134.56 EUR at the 4th level, one quota less than the days: the clause deducts 17/26, 1,205.47 EUR.<br>The text of 2026 repeats the two clauses with other numbers. That art. 235 holds for the justified absences too rests on art. 210 and is declared.<br>The note took the pay of the day worked from the clause: it is our reading, from art. 36 Cost. and art. 2094 c.c., and the note now says so. The clause taken alone deducts 26/26 for 26 days of absence. No amount changes. |
 | 2026-12-23 | claude-opus-5-6 (ai) | Arts. 113 and 115 (pp. 73-82) of the definitive text of 27 February 2026, read on the page images: the category each level admits. | corrected | Levels III to VII were reserved to the impiegati: an operaio was refused, and one whose category was not stated was taken for an impiegato, with the INPS sickness base and the recall to arms of an impiegato. |
+| 2026-12-23 | claude-opus-5-6 (ai) | Protocol 1 for the operatori di vendita (arts. 1-22, pp. 337-346), arts. 24, 46, 50, 53, 57, 106-108, 129, 149, 161-162 and 253 of the definitive text of 27 February 2026, read on the page images. | corrected | Wrong: the indemnity of the ferie not taken entered the TFR base, against art. 253.<br>Wrong: a quadro was paid the weekday overtime and the hour of the Sunday overtime, against arts. 129 and 149.<br>Missing: the sickness, injury, notice, permits and fines of the operatori di vendita, who had the general rules or none.<br>Wrong: an apprentice to level VI was paid at VII for all the 24 months, not for the first half (art. 54).<br>Missing: the ROL of an apprentice followed the ramp of a new hire, not the halves of art. 53, and a suspension over 30 days did not move the end of the training (art. 50).<br>Missing: the apprentices and the operatori di vendita in the ASTER fund, and the element of an omitted fund in the retribuzione di fatto.<br>OPEN: the rate of the employer for the CO.RE.SI. (art. 46) is blank in the text. |
+| 2026-12-23 | claude-opus-5-6 (ai) | The pay table of every level split into the paga base conglobata, the contingenza, the indennità di funzione of the quadri and the altri elementi of level VII; arts. 210, 211 and 216 of the text of 2026 and the signed tables of 28 March 2024. | corrected | The base salary held the contingenza and the other elements of the row, which art. 210 lists apart: the totals do not change.<br>Wrong: the EBT rates of a quadro and of level VII counted the indennità di funzione and the 5.16, which are neither paga base nor contingenza (art. 24).<br>The paga base of each level and month from 1 April 2023 is the one of Commercio Confcommercio, whose tables print the same amounts. |
+| 2026-12-23 | claude-opus-5-6 (ai) | Protocols 2 (agenzie di scommessa, pp. 349-352), 3 (sosta e parcheggi, pp. 353-355) and 4 (agenti immobiliari ANAMA, pp. 355-360) and art. 133 (p. 109) of the definitive text of 27 February 2026, read clearly on the page images. | corrected | Missing: the sub-sectors agenzie_scommesse, sosta_parcheggi, agenti_immobiliari and distribuzione_carburanti_autostradale; an employer naming one was refused.<br>Missing: the scatti, the sickness and the thirty days of ferie of the betting workers hired before 2000.<br>Out of the engine: the two ad personam amounts of protocol 2 (arts. 4 and 7), which the caller states as an individual element. |
+| 2026-12-23 | claude-opus-5-6 (ai) | Arts. 152 (p. 117), 154 (pp. 117-118), 164 (p. 123), 221 (p. 152), 224 and 225 (p. 153) and protocol 1, nota a verbale and arts. 15 and 16 (pp. 337, 344-345) of the definitive text of 27 February 2026, read clearly on the page images. | corrected | Missing: the monthly minimum of 105% of the staff paid by commission; a stated fixed part was refused.<br>The night 15% of art. 154 left out the individual elements: the clause is on the retribuzione di fatto of art. 212.<br>Missing: the average commissions in the tredicesima, the quattordicesima, the ferie, the permits, the overtime, the notice and the paid absences. |
+| 2026-12-23 | claude-opus-5-6 (ai) | Arts. 130 (p. 107), 146 (p. 114), 183 to 187 (pp. 132-134) and protocol 1 arts. 10 and 11 (pp. 340-341) of the definitive text of 27 February 2026, read clearly on the page images. | corrected | The staff of the goods and furniture transport was paid the diaria of art. 183 in place of the flat share of arts. 184 and 185.<br>The operatori di vendita were paid the diaria of art. 183, which leaves them out, when the event states no amount.<br>Missing: half of the diaria fissa in the pay, two fifths of it for a day not travelled, the days of a transfer and the family of art. 186. |
+| 2026-12-23 | claude-opus-5-6 (ai) | Arts. 50, 81, 88, 89, 95, 169, 174, 182, 190 to 198, 214, 215, 225, 233, 239, 240, 253, 256 and 261 of the definitive text of 27 February 2026, read clearly on the page images. | corrected | The top-up of an injury and the ratei of the extra months went on past day 180, against art. 193.<br>Missing: the sixty paid days of a serious illness, the comporto of a vertical part time, the hours of absence at the hourly quota, the hours of study, the recall to arms, the board of a live-in worker, the notice of an apprentice and the early end of a notice, Fon.Te. of the support contract, the offset of the 14th. |
+| 2026-12-23 | claude-opus-5-6 (ai) | Arts. 55, 90 to 94, 99, 100, 106 to 108, 111, 133, 136 to 138, 160, 161, 162, 171, 173, 193, 202, 203, 215 and 242 of the definitive text of 27 February 2026, read clearly on the page images (pp. 52, 65, 67-71, 73, 109-111, 120-122, 124-126, 138, 142-143, 149, 159-160). | corrected | The weeks of 38 and 39 hours had no hourly divisor: the overtime, the night work and the hours of absence of those workers were refused.<br>The 10% of a Sunday at a motorway fuel station asked for a role of the worker: an employer that stated the sub-sector paid the 30%. |
+| 2026-12-23 | claude-opus-5-6 (ai) | The overtime of the managers below quadro: arts. 115 and 149 (p. 74-75, 115). | corrected | The gerenti, capi ufficio and capi reparto of levels I and II had the weekday overtime and the Sunday hour the clause does not owe them. |
+| 2026-12-23 | claude-opus-5-6 (ai) | The union dues: Art. 35 - Trattenuta contributi sindacali (p. 39). | corrected | A signed delegation withheld nothing and the run did not say so. |
+| 2026-12-23 | claude-opus-5-6 (ai) | The interest of a TFR paid late and the conventional seniority of the notice. | corrected | Added: the interest of art. 255 on a TFR paid after 45 days, at the official rate the caller states plus two points.<br>Added: the conventional seniority of Allegato 6 (p. 206), at most 36 months, in the notice of a dismissal.<br>OPEN: the text names the 'tasso ufficiale di sconto', abolished; D.Lgs. 213/1998 art. 2 covers five years from 1999 and the act after it was not read. |
+| 2026-12-23 | claude-opus-5-6 (ai) | Allegato 4 (p. 203), sickness in the provinces of Trieste and Gorizia for the workers in service on 1 October 1976, read on the page image at 110 dpi. | corrected | The two cohorts were not in the file: these workers had the general rule of arts. 190 and 191, 75% of the net pay on days 4 to 20 and nothing past the 180th day. |
+| 2026-12-23 | claude-opus-5-6 (ai) | Annexed apprenticeship protocols of the text of 2026: operatori di vendita (pp. 310-311), revisione legale (pp. 313-316), consulenza specialistica (pp. 321-322, 330) and art. 70 (pp. 57-58), read on the page images at 80 dpi. | corrected | The apprentice of the operatori di vendita had no track, so the run was refused: added for the two categories.<br>The two-year apprentice of consulenza specialistica, at the third level throughout, had only the 36 and 48-month tracks: added.<br>Art. 5 of the protocol on the revisione legale gives its apprentices the sickness pay of the qualified workers: the two tracks were missing and are added with it. |
 | 2026-12-24 | claude-opus-5-6 (ai) | Arts. 89, 157, 190 to 192, 196, 197 and 201 of the text of 27 February 2026 (pp. 64, 119-120, 136-141), read on the page images, each compared with the words of the same article of the CCNL of Confcommercio, whose rules they now share; Cass. 20 February 2023 n. 5288, point 29. | corrected | The clauses are word for word those of Confcommercio; the ruling is on that CCNL and is applied here because the words of art. 190 are the same.<br>Wrong: the 180 days started again on 1 January. Level IV, ill without a break from 1 September 2025: the top-up is paid to 27 February 2026 and no longer to 29 June, 1,925.86 less.<br>Wrong: an illness INPS denies kept the top-up from the fourth day, 140.23 at level IV from 2 to 13 March 2026. Art. 191 does not owe it.<br>Wrong: a holiday on a Sunday was paid in a disciplinary suspension, in an unjustified absence or in another absence imputable to the worker, 142.92 at level IV for 1 November 2026. Art. 157 owes nothing.<br>Missing: the sixty paid days of a serious illness (art. 197) and the comporto of a vertical part time (art. 89).<br>Wrong: the top-up of the maternity stopped at 150 days, and the clause covers five calendar months: 0.26 more in June 2026 for a leave from 10 January.<br>Missing: the runs from October 2027 did not say that the indennità di vacanza contrattuale of art. 4 may be due. |
+| 2026-12-24 | claude-opus-5-6 (ai) | Arts. 106 (p. 70) and 140 to 143 (pp. 111-113), and arts. 15 and 17 of the protocol of the operatori di vendita (pp. 344-345), on the page images against the same articles of the Commercio text; the comporto of the workers of Trieste and Gorizia. | corrected | The words are those of the Commercio text: the readings are the same.<br>Missing: the permits of the weeks of flexibility, 45 or 70 minutes a week, outside the property agencies.<br>Missing: the 30 euro of a firm that first joins ASTER.<br>Wrong: the 13th and the 14th of an operatore ran on past the comporto; art. 17 of the protocol stops them.<br>Wrong: the fine caps of an operatore left the commissions out. OV1 with 1,000.00 of average commissions: a tenth of a day is 10.45 and not 6.60.<br>Wrong: the 180 and 270 days of Trieste and Gorizia started again on 1 January; they are those of the last 365, as in art. 190 (Cass. 5288/2023, applied because the clause is word for word that of Commercio).<br>Wrong: a month of 2026 wholly in an unpaid leave charged the firm 13.00 for ASTER and 1.30 of solidarity. The FAQ of the fund says its Regolamento suspends the contribution: nothing is due. |
 
 ## Salary table
 
@@ -103,16 +116,16 @@ Latest effective values per level (monthly gross, EUR).
 
 | Level | Description | Base salary (monthly) | Effective from |
 |---|---|---:|:---:|
-| `OV1` | Operatore di vendita di I categoria | € 1,787.84 | 2027-02-01 |
-| `OV2` | Operatore di vendita di II categoria | € 1,580.51 | 2027-02-01 |
-| `Q` | Senior Manager (Quadro) | € 3,114.42 | 2027-02-01 |
-| `I` | First Level | € 2,621.36 | 2027-02-01 |
-| `II` | Second Level | € 2,335.04 | 2027-02-01 |
-| `III` | Third Level | € 2,068.56 | 2027-02-01 |
-| `IV` | Fourth Level | € 1,856.68 | 2027-02-01 |
-| `V` | Fifth Level | € 1,725.77 | 2027-02-01 |
-| `VI` | Sixth Level | € 1,600.53 | 2027-02-01 |
-| `VII` | Seventh Level | € 1,447.98 | 2027-02-01 |
+| `OV1` | Operatore di vendita di I categoria | € 1,257.80 | 2027-02-01 |
+| `OV2` | Operatore di vendita di II categoria | € 1,054.40 | 2027-02-01 |
+| `Q` | Senior Manager (Quadro) | € 2,313.29 | 2027-02-01 |
+| `I` | First Level | € 2,083.84 | 2027-02-01 |
+| `II` | Second Level | € 1,802.50 | 2027-02-01 |
+| `III` | Third Level | € 1,540.66 | 2027-02-01 |
+| `IV` | Fourth Level | € 1,332.46 | 2027-02-01 |
+| `V` | Fifth Level | € 1,203.83 | 2027-02-01 |
+| `VI` | Sixth Level | € 1,080.77 | 2027-02-01 |
+| `VII` | Seventh Level | € 925.31 | 2027-02-01 |
 
 ## Seniority increments
 
@@ -135,19 +148,40 @@ Latest effective values per level (monthly gross, EUR).
 ## Apprenticeship
 
 **standard** (type: `under_classification`)  
-Destination levels: `II`, `III`, `IV`, `V`
+Destination levels: `II`, `III`, `IV`, `V`  
+under-level: `1`
 
 **sesto-livello** (type: `under_classification`)  
 Destination levels: `VI`
 
 **tabella_b_48_mesi** (type: `under_classification`)  
-Destination levels: `II`, `III`
+Destination levels: `II`, `III`  
+under-level: `1`
 
 **tabella_b_42_mesi** (type: `under_classification`)  
-Destination levels: `IV`
+Destination levels: `IV`  
+under-level: `1`
 
 **farmacista_parafarmacia** (type: `under_classification`)  
 Destination levels: `II`
+
+**operatori_vendita_1** (type: `under_classification`)  
+Destination levels: `OV1`
+
+**operatori_vendita_2** (type: `under_classification`)  
+Destination levels: `OV2`
+
+**revisione_legale_24_mesi** (type: `under_classification`)  
+Destination levels: `II`  
+under-level: `1`
+
+**revisione_legale_36_mesi** (type: `under_classification`)  
+Destination levels: `II`  
+under-level: `1`
+
+**consulenza_24_mesi** (type: `under_classification`)  
+Destination levels: `II`  
+under-level: `1`
 
 ## Known simplifications
 
@@ -396,13 +430,17 @@ Each simplification below is a model limitation of the registry. An open limitat
     
     The una tantum of the Protocollo 12/12/2022 (EUR 200 + 150 at level IV with the January and March 2023 pay) is historic.
     
-    HOURLY RATE AND SUPPLEMENTS (text of 2026, pp. 115-120 and 148-149, artt. 152-160, 210-215): without a caller value the engine derives the hourly base (the normale retribuzione of art. 210 over 168), the 15% on ordinary night hours from 22 to 6 (art. 154), the 30% on festività hours paid as straordinario festivo (art. 158 with art. 152), the 30% on ordinary Sunday hours (art. 156; 10% at the motorway fuel stations of art. 160, role impianto_carburante_autostradale: Employment.roles must be stated) and the 30% on the hours of the weekly rest day (art. 159). Art. 158 also pays the festività hours themselves: the engine posts the 30% only and the run is provisional. Second-level agreements may replace the Sunday and night rules (art. 156). The divisors 182 and 195 of the 42- and 45-hour weeks are read from Employment.weekly_hours (week_divisors). Not derived: shift work, left to second-level bargaining.
-    
     LEAVE, WEEKLY SCHEDULE: a 39-hour full-time week absorbs 36 hours of ROL and a 38-hour week 16 hours of ex festività and 56 of ROL, read from Employment.full_time_weekly_hours. The grandi magazzini, magazzini a prezzo unico, supermercati alimentari, cash&carry and ipermercati (Art. 137, EmployerProfile.subsector 'grande_distribuzione') on a 38-hour average absorb instead the 56 hours of Art. 161 c. 3 and the 16 of c. 4 and keep the ex festività.
     
     FIRST- AND THIRD-LEVEL APPRENTICES (Art. 70): modelled in dual_apprenticeship (first level 50/50/65/70% of the qualified worker's pay by year of the contract, third level two then one level below the destination by half of the programme; training at the employer 10%, school hours unpaid). The INPS contributions of these apprentices are those of D.Lgs. 81/2015 artt. 43 and 45: a third-level apprentice pays those of the professionalising one, a first-level one the employer rate of INPS circ. 108/2018 par. 3.4 (5%, or the 1.5% and 3% of a firm with up to nine employees in the first two years), without NASpI, the 0.30% and the dismissal contribution.
     
     OPERATORI DI VENDITA (protocollo aggiuntivo art. 14, p. 342): ten three-year increments of 15,50 (I categoria) and 14,46 (II categoria) from 1 October 1986, the cadence and count of the other levels; levels OV1 and OV2, ladder operatori_vendita.
+    
+    HOURLY RATE AND SUPPLEMENTS (text of 2026, pp. 115-120 and 148-149, artt. 152-160, 210-215): without a caller value the engine derives the hourly base (the normale retribuzione of art. 210 over 168), the 15% on ordinary night hours from 22 to 6 (art. 154), the 30% on festività hours paid as straordinario festivo (art. 158 with art. 152), the 30% on ordinary Sunday hours (art. 156; 10% at the motorway fuel stations of art. 160, sub-sector distribuzione_carburanti_autostradale: EmployerProfile.subsector must be stated, without it the run pays the 30% with no notice) and the 30% on the hours of the weekly rest day (art. 159). Art. 158 also pays the festività hours themselves: the engine posts the hour and the 30%. Second-level agreements may replace the Sunday and night rules (art. 156). The divisor follows Employment.full_time_weekly_hours (week_divisors): 182 and 195 for 42 and 45 hours, 168 for 38 and 39 (arts. 136 to 138). Not derived: shift work, left to second-level bargaining.
+    
+    CONVENTIONAL SENIORITY (Allegato 6, art. 108 of the CCNL of 1994, p. 206): 'agli effetti del preavviso o della relativa indennità sostitutiva', one year for the war disabled, six months for each decoration or wound of war, six months for each year of campaign (three for a part of more than six months), together up to thirty-six months. The caller states the sum as NoticeIndemnityEvent.conventional_seniority_months: the titles, declared at the hire on pain of loss, and their use once in a career are facts of the worker. DECLARED READING: they lengthen the notice the employer owes; the text does not say whether they lengthen that of a resignation too, which stays as it is (the reading more favourable to the worker).
+    
+    TFR PAID LATE (art. 255, p. 164): past 45 days from the end of the employment a run that pays the TFR has a notice that does not block, tfr_late_interest_rate_unstated, and posts the interest when the caller states TerminationTFREvent.official_rate; the caller leaves it out for a delay of the worker. The text leaves open the rate that stands for the tasso ufficiale di sconto today and the year of the count (365 days are taken).
     
     Base salary table effective from 01.01.2020 (Table I, CCNL 12.12.2019, confesercenti.it PDF).
     

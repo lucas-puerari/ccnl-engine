@@ -13,6 +13,10 @@ Fondo Fontur, Regolamento art. 4 c. 4, has the same words for the firm.  Its
 worker's share is withheld "mensilmente dalla retribuzione" (art. 3 c. 3.1), so
 a month without pay withholds none.
 
+ASTER (Confesercenti), FAQ of the fund: "il Regolamento dell'Ente prevede che
+in tali periodi (salvo diverso accordo fra datore di lavoro e lavoratore) il
+pagamento del contributo viene sospeso".
+
 The quota una tantum of the enrolment is no such contribution: a month of
 hiring wholly in an unpaid leave still charges it.
 """

@@ -43,7 +43,7 @@ Derived from the capability registry. The scenario features and the ones outside
 |---|---|---|
 | **Extraction method** | 🤖 AI-assisted | How the values were read from the sources |
 | **Extraction review** | 🔴 Unverified | Whether a person checked the extracted file against its sources |
-| **Rule provenance** | 39 verified / 14 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md#provenance-status)) |
+| **Rule provenance** | 39 verified / 16 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md#provenance-status)) |
 | **Ruleset confidence** | 🔴 Unverified | The confidence the ruleset declares as a whole |
 | **Readiness** | 🧪 Exploratory | Whether runs of this contract can be paid in `operational` mode ([tiers](../trust/what-is-verified.md#the-three-tiers)) |
 
@@ -74,6 +74,7 @@ E.D.R., eventuali elementi derivanti dalla contrattazione di secondo livello: |
 | 2026-12-22 | claude-opus-5-6 (ai) | The notice of art. 54 (PDF p. 66) against the job examples of art. 23 (PDF pp. 38-39). | corrected | The 30 days were kept to levels I and II: an impiegato of IIIA to VI had no notice band. The clause goes by category at every level: 30 calendar days for the impiegati, 15 for the others.<br>The levels IIIB, IV and V were operaio only and the engine refused an impiegato there: art. 23 lists clerical and manual jobs at each, so their category is left to the caller. IIIA (capo squadra) and VI (manovalanza) stay operaio, I and II impiegato.<br>No clause sets the day the notice starts from: day_after stays, as a general rule on terms. |
 | 2026-12-23 | claude-opus-5-6 (ai) | Signing date and first tranche of the renewal that set the minimo tabellare in force, read in the agreement. | corrected | The renewal is inside the signing window of L. 199/2025 art. 1 c. 7: the increment of the minimo is measured, and the 5% substitute tax applies to an eligible worker.<br>The tranche of February 2024 was agreed on 31 January 2024 as 'tranche di aumento sul futuro rinnovo' and taken into the renewal of 18 July 2024: both dates are inside the window. |
 | 2026-12-23 | claude-opus-5-6 (ai) | Arts. 44 and 45 (PDF p. 57, page image), on the pay of a work injury. | confirmed | Art. 45 sends the economic treatment of a work injury to the law: no top-up of the CCNL.<br>The advance of the INAIL indemnity depends on an agreement with INAIL, a fact the request does not hold. |
+| 2026-12-23 | claude-opus-5-6 (ai) | Overtime: arts. 33 to 36, PDF p. 53, 54 and 55 (page images). | corrected | Overtime at night was 50%: with the 30% of the overtime it reaches the cap of 55%.<br>Overtime on a holiday was 55%: 30% and 20% make 50%.<br>Overtime on a Sunday was 30%, and on the rest day 55%: 75% for bread, 55% for the other products.<br>Overtime on a holiday at night had no rate and was refused: 55%. |
 
 ## Salary table
 
