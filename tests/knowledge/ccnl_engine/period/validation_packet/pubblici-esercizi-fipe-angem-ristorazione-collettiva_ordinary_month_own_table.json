@@ -1,0 +1,183 @@
+{
+  "_description": "pubblici-esercizi-fipe-angem-ristorazione-collettiva level 4, March 2026: Ordinary month, full time, computed by an independent payroll program on the pay table of the sibling CCNL, synthetic data.",
+  "artifact": {
+    "id": "pagheopen-02.80.34/pubblici-esercizi-fipe-angem-ristorazione-collettiva/4-2026-03-own-table",
+    "kind": "provider_output",
+    "sha256": "37dc71b2385ffd56bfbc919713a7a30638a5d27e549603eefdb56ffc40d29a30"
+  },
+  "provenance": {
+    "source": "March 2026 payslip computed by PagheOpen 02.80.34 (open-source payroll software, run locally without network) on the inputs of this packet, its contract detail 106, level 4, after January and February with the same facts; exported as JSON from its CEDOLINO and CEDOLINO_ELEMENTO tables.",
+    "obtained_on": "2026-12-24",
+    "independence": "Independent calculation on the pay table of the sibling CCNL, never an observed payslip: software with its own pay table, INPS row and tax tables, not derived from ccnl-engine; no amount was typed. Its contract detail 106, 'Pubblici esercizi e stabilimenti balneari', is labelled CNEL H052 by the program, not the code of this CCNL. The amounts of the collective catering come from the signed table: the accordo integrativo of 26 June 2024 prints for it, at level 4, the same contingenza, 524.94, and the same paga base, 1127.75 (tables 'Totale giu-25' and 'Totale set-25'), as for the pubblici esercizi in this month. Its divisors, 26 and 172, and its 14 payments a year are its own. INPS on its own row 'Mense aziendali con più di 15 dipendenti' (worker 9.41%, employer 30.18%, dated 2019, with the 0.77% of the public establishments), chosen by content and not changed. A prior-year income of 40,000 keeps the 5% substitute tax on the renewal out of the comparison.",
+    "anonymisation": "Synthetic worker and employer: no personal data.",
+    "retention": "The exported payslip is kept by the maintainer outside the repository; the packet pins it by SHA-256."
+  },
+  "inputs": {
+    "scenario": "ordinary_month",
+    "ccnl_id": "pubblici-esercizi-fipe-angem-ristorazione-collettiva",
+    "level_code": "4",
+    "year": 2026,
+    "month": 3,
+    "headcount": 20,
+    "contract_type": "permanent",
+    "category": "impiegato",
+    "hired_on": "2025-01-01",
+    "weekly_hours": 40,
+    "full_time_weekly_hours": 40,
+    "regione": "IT-25",
+    "comune_belfiore": "A005",
+    "prior_year_employment_income": "40000.00",
+    "current_year_employment_only_on": "2026-01-01",
+    "tfr_treasury_fund": false,
+    "pension_fund": "none",
+    "seniority_months": 14,
+    "seniority_as_of": "2026-03-01",
+    "family_composition": "none",
+    "employment_sector": "private",
+    "contractual_funds": [
+      "ebt",
+      "fondo_est"
+    ],
+    "provincial_pay_element": false,
+    "tfr_fund": {
+      "year": 2025,
+      "amount": "2000.00",
+      "revaluations": "0.00",
+      "advances": "0.00"
+    },
+    "opening": "zero_balances_at_january"
+  },
+  "outputs": [
+    {
+      "output": "base_salary",
+      "value": "1652.69",
+      "perimeter": "Paga base (minimo tabellare) of the month, before any other element",
+      "tolerance": "0.01",
+      "rounding": "half_up_cents",
+      "result": "match",
+      "explanation": "Provider 1652.69 = 1127.75 of paga base + 524.94 of contingenza, on its own table."
+    },
+    {
+      "output": "gross",
+      "value": "1652.69",
+      "perimeter": "Gross pay of the run: every earning of the run before contributions and taxes",
+      "tolerance": "0.01",
+      "rounding": "half_up_cents",
+      "result": "match",
+      "explanation": "Provider 1652.69, one daily line 63.565 x 26. The employer pays both funds, so neither side has an element for a fund left out."
+    },
+    {
+      "output": "employee_contributions",
+      "value": "161.28",
+      "perimeter": "INPS contributions withheld from the worker in the run",
+      "tolerance": "0.01",
+      "rounding": "half_up_cents",
+      "result": "explained_difference",
+      "explanation": "Provider 155.55 = 1653 x 9.41%, engine 161.28 = 1653 x 9.75667%. The 5.73 is 0.34667%, later than the 2019 row of the program, from 1 January 2022, for an employer outside the CIGO and the bilateral funds (D.Lgs. 148/2015): FIS, art. 29 c. 8, 'allo 0,80 per cento, per i datori di lavoro che [...] abbiano occupato mediamente più di cinque dipendenti', a third to the worker (art. 33 c. 1); CIGS above fifteen employees, art. 23 c. 1-bis, 'nella misura dello 0,90 per cento [...] di cui lo 0,30 per cento è a carico del lavoratore'."
+    },
+    {
+      "output": "employer_contributions",
+      "value": "511.70",
+      "perimeter": "INPS contributions due by the employer for the run (INAIL excluded)",
+      "tolerance": "0.01",
+      "rounding": "half_up_cents",
+      "result": "explained_difference",
+      "explanation": "Provider 498.88 = 1653 x 30.18%, engine 511.70 = 1653 x 30.88333% + 1.20. Of the 12.82, 11.62 is 0.70333%, later than the 2019 row of the program, from 1 January 2022, for an employer outside the CIGO and the bilateral funds (D.Lgs. 148/2015): FIS, art. 29 c. 8, 'allo 0,80 per cento, per i datori di lavoro che [...] abbiano occupato mediamente più di cinque dipendenti', a third to the worker (art. 33 c. 1); CIGS above fifteen employees, art. 23 c. 1-bis, 'nella misura dello 0,90 per cento [...] di cui lo 0,30 per cento è a carico del lavoratore'. The other 1.20 is the solidarity contribution, 10% of the 12.00 that the employer pays to Fondo Est, which the program does not enrol. Neither side has INAIL."
+    },
+    {
+      "output": "tax",
+      "value": "40.53",
+      "perimeter": "IRPEF and surtaxes withheld in the run net of refunds, before tax credits",
+      "tolerance": "0.01",
+      "rounding": "half_up_cents",
+      "result": "explained_difference",
+      "explanation": "Provider 42.46, engine 40.53: the 5.73 of INPS more is 1.32 less gross tax (23%) and 0.62 more deduction for work (art. 13 TUIR, 5.73 x 14 x 1190 / 13000 a year, 31/365), with 0.01 of rounding. The same ulteriore detrazione on both sides, 84.93 = 1000 x 31 / 365."
+    },
+    {
+      "output": "net",
+      "value": "1447.57",
+      "perimeter": "Net pay of the run, before advances and deductions unrelated to payroll",
+      "tolerance": "0.01",
+      "rounding": "half_up_cents",
+      "result": "explained_difference",
+      "explanation": "Provider 1454.68 = 1652.69 - 155.55 - 42.46, engine 1447.57 = 1652.69 - 161.28 - 40.53 - 3.31. The 7.11 less is 5.73 of INPS, less 1.93 of tax, and 3.31 of the bilateral body, 0.20% of 1652.69 (art. 24), which the program does not withhold."
+    },
+    {
+      "output": "tfr",
+      "value": "114.15",
+      "perimeter": "TFR accrued in the run, kept by the employer or paid to a fund",
+      "tolerance": "0.01",
+      "rounding": "half_up_cents",
+      "result": "match",
+      "explanation": "Provider 114.16, within tolerance: 1652.69 / 13.5 - 0.5% x 1652.69 = 114.156 on the total; the engine takes the 0.5% on the INPS base of 1653."
+    },
+    {
+      "output": "employer_cost",
+      "value": "2293.85",
+      "perimeter": "Gross pay, employer contributions, TFR accrual and employer fund contributions of the run",
+      "tolerance": "0.01",
+      "rounding": "half_up_cents",
+      "result": "explained_difference",
+      "explanation": "Provider total by components 2265.73 = gross 1652.69 + INPS 498.88 + TFR 114.16, no funds. Engine 2293.85. The 28.12 is 12.82 of INPS, -0.01 of TFR and 15.31 of funds: 3.31 for the bilateral body and 12.00 for Fondo Est."
+    }
+  ],
+  "review": {
+    "reviewer": "claude-opus-5-6",
+    "date": "2026-12-24",
+    "owner": "maintainer",
+    "review_by": "2027-06-24"
+  },
+  "versions": {
+    "engine": "0.6.0",
+    "bundle": "bundled",
+    "provider": "PagheOpen 02.80.34, tables of 2026-10-15"
+  },
+  "provider_status": "reconciled",
+  "provider": {
+    "totals": {
+      "base_salary": "1652.69",
+      "gross": "1652.69",
+      "employee_contributions": "155.55",
+      "employer_contributions": "498.88",
+      "tax": "42.46",
+      "net": "1454.68",
+      "tfr": "114.16",
+      "employer_cost": "2265.73"
+    },
+    "pending": [],
+    "progressivi": {
+      "opening": "zero_balances_at_january",
+      "jan_feb": "January and February computed in PagheOpen with the same inputs",
+      "march": "compared run"
+    },
+    "excluded_items": [
+      "no fund contributions and no INAIL in the provider payslip",
+      "no employer cost total in the provider: the cost is the sum of its components"
+    ],
+    "perimeter": {
+      "base_salary": "Paga base (minimo tabellare) of the month, before any other element",
+      "gross": "Gross pay of the run: every earning of the run before contributions and taxes",
+      "employee_contributions": "INPS contributions withheld from the worker in the run",
+      "employer_contributions": "INPS contributions due by the employer for the run (INAIL excluded)",
+      "tax": "IRPEF and surtaxes withheld in the run net of refunds, before tax credits",
+      "net": "Net pay of the run, before advances and deductions unrelated to payroll",
+      "tfr": "TFR accrued in the run, kept by the employer or paid to a fund",
+      "employer_cost": "Gross pay, employer contributions, TFR accrual and employer fund contributions of the run"
+    },
+    "tolerances": {
+      "base_salary": "0.01",
+      "gross": "0.01",
+      "employee_contributions": "0.01",
+      "employer_contributions": "0.01",
+      "tax": "0.01",
+      "net": "0.01",
+      "tfr": "0.01",
+      "employer_cost": "0.01"
+    },
+    "date": "2026-12-24",
+    "reason": "Same synthetic inputs computed by an independent payroll program",
+    "closure_evidence": "Base salary, gross and TFR match; the rest differs, to the cent, by the FIS and CIGS rates later than the 2019 row of the program and by the two funds it does not hold",
+    "artifact_sha256": "37dc71b2385ffd56bfbc919713a7a30638a5d27e549603eefdb56ffc40d29a30",
+    "provider_version": "PagheOpen 02.80.34, tables of 2026-10-15"
+  }
+}
