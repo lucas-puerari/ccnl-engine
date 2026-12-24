@@ -601,11 +601,15 @@
         "section": "Articolo 58"
       },
       "discriminant": "intermittent_hourly",
-      "rule": "ccnl/studi-professionali-confprofessioni:base_salary",
+      "rule": "src/ccnl_engine/knowledge/agreement/studi-professionali-confprofessioni.json#parameters.intermittent_pay",
       "calculation": "base_salary",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Open: art. 58 (PDF pp. 80-81) pays an intermittent worker by the hour, the pay of title XXVIII over 170. No run pays a worker of this CCNL by the hours worked: HourlyPay knows a category or a printed rate, not a role paid by the monthly elements over the divisor."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_studi_intermittent_text.py::test_the_hours_and_the_shares_paid_with_them",
+        "tests/knowledge/ccnl_engine/compensation/test_studi_intermittent_text.py::test_the_permits_go_by_the_seniority[half-in-22-months]",
+        "tests/knowledge/ccnl_engine/compensation/test_studi_intermittent_text.py::test_the_thirteenth_is_already_paid"
+      ],
+      "remediation": "Recheck art. 58 (PDF pp. 80-81) when the text changes. DECLARED READING: the ratei, the ferie and the permits, which 'possono essere aggiunti e pagati direttamente nel mese', are paid with the hours at the shares the contract gives to a whole month; the text prints none."
     },
     {
       "id": "base_salary_medical_assistant_progression",
@@ -1093,11 +1097,13 @@
         "section": "Articolo 58"
       },
       "discriminant": "cancellation_day",
-      "rule": "ccnl/studi-professionali-confprofessioni:intermittent_availability",
+      "rule": "src/ccnl_engine/knowledge/agreement/studi-professionali-confprofessioni.json#parameters.intermittent_pay",
       "calculation": "intermittent_availability",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Open: art. 58 c) (PDF p. 81) owes at least a day of pay when the call is revoked less than two hours before. It needs the pay by the hour of the intermittent worker, a row of its own."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_studi_intermittent_text.py::test_a_call_revoked_too_late_is_paid_as_a_day"
+      ],
+      "remediation": "Recheck art. 58 c) (PDF p. 81) when the text changes. The run does not know of the revocation: the caller states the hours agreed, for a working day at least, among the hours worked, and the contract page says so."
     },
     {
       "id": "intermittent_availability_minimum_30",
@@ -1573,11 +1579,15 @@
         "section": "Articolo 114"
       },
       "discriminant": "hourly_divisor_174",
-      "rule": "ccnl/studi-professionali-confprofessioni:parental_leave",
+      "rule": "src/ccnl_engine/knowledge/agreement/studi-professionali-confprofessioni.json#work_rules.parental_hourly",
       "calculation": "parental_leave",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Open: art. 114 (PDF p. 112) makes a month of parental leave 174 hours and computes the indemnity 'per ogni ora di congedo' on them, 5.8 hours a day of leave; the engine takes the average hours of a day, 8, so 174 hours pay 21.75 days of 30. It needs an option of the hourly parental leave."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_studi_parental_hours_text.py::test_the_hours_of_a_month_pay_the_month",
+        "tests/knowledge/ccnl_engine/absence/test_studi_parental_hours_text.py::test_hours_that_make_no_whole_day[four-hours]",
+        "tests/knowledge/ccnl_engine/absence/test_studi_parental_hours_text.py::test_hours_that_make_no_whole_day[forty-hours]"
+      ],
+      "remediation": "Recheck art. 114 (PDF p. 112) when the text changes."
     },
     {
       "id": "parental_leave_single_parent_duration",

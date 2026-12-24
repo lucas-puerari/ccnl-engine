@@ -15,8 +15,9 @@ from __future__ import annotations
 
 from datetime import date
 from decimal import Decimal
+from typing import Self
 
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import BaseModel, ConfigDict, Field, model_validator
 
 from ccnl_engine.provenance.source.rule.models import RuleProvenance
 
@@ -29,6 +30,10 @@ class ParentalHourlyClause(BaseModel):
     Attributes:
         day_hours: Hours of a full-time worker that make one day of leave;
             ``None`` when the CCNL does not set them.
+        month_hours: Hours that make a month of leave, thirty days (Studi
+            art. 114: "per ogni mese di congedo parentale [...] 174 ore di
+            congedo"), in place of ``day_hours``; INPS pays each hour, so
+            the hours need not make whole days.
         regulated: The CCNL regulates the ways of the leave by the hour
             (art. 32 c. 1-bis), so the general criterion of c. 1-ter, which
             applies "In caso di mancata regolamentazione [...] delle
@@ -51,20 +56,28 @@ class ParentalHourlyClause(BaseModel):
     model_config = ConfigDict(extra="forbid", frozen=True)
 
     day_hours: Decimal | None = Field(default=None, gt=0)
+    month_hours: Decimal | None = Field(default=None, gt=0)
     part_time_scaled: bool = False
     regulated: bool = False
     daily_quota_hours: bool = False
     effective_from: date | None = None
     provenance: RuleProvenance
 
+    @model_validator(mode="after")
+    def _one_measure(self) -> Self:
+        if self.day_hours is not None and self.month_hours is not None:
+            msg = "the hours of a day of leave or of a month of it, not both"
+            raise ValueError(msg)
+        return self
+
     def sets_hours_on(self, day: date) -> bool:
         """Return whether the CCNL's own hours to a day of leave apply on ``day``.
 
         Returns:
-            ``True`` when the clause sets ``day_hours`` and is in force on
-            ``day``; ``False`` when the general criterion applies.
+            ``True`` when the clause sets ``day_hours`` or ``month_hours`` and
+            is in force on ``day``; ``False`` when the general criterion applies.
         """
-        if self.day_hours is None:
+        if self.day_hours is None and self.month_hours is None:
             return False
         return self.effective_from is None or day >= self.effective_from
 
@@ -76,4 +89,5 @@ class ParentalHourlyClause(BaseModel):
             regulates the leave by the hour nor sets its hours.
         """
         before = self.effective_from is not None and day < self.effective_from
-        return before or (self.day_hours is None and not self.regulated)
+        unset = self.day_hours is None and self.month_hours is None
+        return before or (unset and not self.regulated)

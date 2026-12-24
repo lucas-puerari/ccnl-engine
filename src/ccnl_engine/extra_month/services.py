@@ -16,6 +16,7 @@ from typing import TYPE_CHECKING
 from ccnl_engine.calendar.services import standard_calendar
 from ccnl_engine.compensation.fixed_term.rules import covers
 from ccnl_engine.compensation.hourly.inclusive import all_inclusive
+from ccnl_engine.compensation.intermittent.rules import intermittent_clause
 from ccnl_engine.errors import InvalidInputError, OutOfScopeError
 from ccnl_engine.extra_month.balance.models import (
     window_days,
@@ -113,12 +114,15 @@ def _reject_folded(
 
     Raises:
         OutOfScopeError: For a worker paid by the fixed-term pay of the
-            CCNL (operai agricoli OTD: in the terzo elemento).
+            CCNL (operai agricoli OTD: in the terzo elemento) or by its
+            intermittent pay (Studi art. 58: with the hours).
     """
     level = next((lv for lv in ccnl.levels if lv.code == request.level_code), None)
     category = request.category or (None if level is None else level.category)
-    if covers(ccnl, category, request.contract_type) or all_inclusive(
-        ccnl, request.roles, request.level_code
+    if (
+        covers(ccnl, category, request.contract_type)
+        or all_inclusive(ccnl, request.roles, request.level_code)
+        or intermittent_clause(ccnl, request.roles) is not None
     ):
         msg = f"'{ccnl.meta.ccnl_id}' pays this worker's {kind.value} in a percentage"
         raise OutOfScopeError(
