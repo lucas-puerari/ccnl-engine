@@ -46,9 +46,10 @@ def hourly_terms(ctx: RunContext) -> HourlyTerms:
     """Return what the hourly base of the run's worker is derived from.
 
     Returns:
-        The CCNL with its ruleset identity, the full-time chain and the
-        chain of the run, the level, the roles, the full-time week, whether
-        the employment is part time or an apprenticeship, the province of
+        The CCNL with its ruleset identity, the full-time chain and those of
+        the run and of its whole month, the level, the roles, the full-time
+        week, whether the employment is part time, on a stated pattern or an
+        apprenticeship, the province of
         work, the premiums by category when it is not known, the employed
         days of the month, and whether the worker is under the TFS.
     """
@@ -60,10 +61,12 @@ def hourly_terms(ctx: RunContext) -> HourlyTerms:
         ccnl=ccnl,
         chain=ctx.full_time_chain,
         pay_chain=ctx.chain,
+        month_chain=ctx.regular_chain,
         level_code=request.level_code,
         roles=request.roles,
         full_time_weekly_hours=full_time,
         part_time=weekly is not None and full_time is not None and weekly < full_time,
+        vertical=request.work_pattern is not None,
         apprentice=isinstance(request.contract_type, Apprentice),
         work_province=request.work_province,
         ruleset=f"ccnl/{ccnl.meta.ccnl_id}" if ruleset is None else ruleset.id,

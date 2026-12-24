@@ -467,6 +467,12 @@ unpaid absences of the run together, those without `hourly_rate`:
   when the Saturday was worked or paid; otherwise end the absence on the
   Saturday and state six. A payroll that withholds the hours states their rate
   (`hourly_rate`).
+- **The day of a part-timer is a quota of the pay at his hours.** D.Lgs. 81/2015
+  art. 7 c. 2 proportions the pay; Commercio art. 88 prints the 26th of it, most
+  texts do not name the day of a part-timer and there it is the reading of the
+  engine. It holds for a horizontal part time. Without `Employment.work_pattern`
+  the run computes and adds the notice `part_time_day_taken_as_horizontal`; with
+  a pattern the day is refused, as fewer days are each worth more.
 - **The divisor can depend on the section of the employer.** In the CCNL
   Logistica a day is 1/22 of the month (art. 61 c. 3) and 1/26 for the firms of
   Sezione seconda (art. 73 c. 5). When the run needs it and
@@ -490,8 +496,9 @@ Limits:
 - in a month with fewer payable days than the divisor the days worked are
   paid more than their quota. February 2026 has 24 Mondays to Saturdays: 23
   days of absence leave 3/26 for the one day worked, 24 leave nothing;
-- a part-time worker deducted by the hour has only the pay as a limit: a day
-  worked can stay unpaid in a month with more hours than the divisor;
+- a part-time worker deducted by the hour, or on a vertical pattern
+  (`Employment.work_pattern`), has only the pay as a limit: a day worked can
+  stay unpaid in a month with more hours than the divisor;
 - with a week of six days at 1/22 (Logistica, travelling staff), in a month of
   24 payable days or more and between half and about two thirds of it, the
   days worked are paid a little less than one quota each: in July 2026 14 days
