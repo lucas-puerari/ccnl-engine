@@ -536,6 +536,7 @@
         },
         "alternative_extra_months": true,
         "alternative_tfr": true,
+        "alternative_in_pay": true,
         "provenance": {
           "status": "derived",
           "location": {
@@ -549,7 +550,7 @@
             "page": "40",
             "quote": "la quota contrattuale di servizio per il relativo finanziamento è fissata nella misura globale dello 0,40 per cento di paga base e contingenza, per quattordici mensilità, di cui lo 0,20 per cento a carico del datore di lavoro e lo 0,20 per cento a carico del lavoratore. [...] (3) Conseguentemente l'azienda che ometta il versamento della quota di cui al comma 1 è tenuta a corrispondere al lavoratore un elemento distinto della retribuzione, non assorbibile, di importo pari allo 0,60% di paga base e contingenza per 14 mensilità, che rientra nella retribuzione di fatto di cui all'art. 157 e la stessa rimane comunque obbligata, verso i lavoratori aventi diritto all'erogazione delle prestazioni assicurate dall'Ente bilaterale. [...] è escluso dalla quota annua della retribuzione utile ai fini del calcolo del trattamento di fine rapporto, l'importo degli scatti di anzianità, dalla data del 1° gennaio 2018 fino al 31 ottobre 2021."
           },
-          "note": "Not in the repo coverage note. The 2024 renewal (pe2024, 23 pp., only the amended articles) does not amend Art. 24. valid_from 2018-01-01 = CCNL 2018 start; the rate predates it. Art. 24 page image checked; the TFR quote (p. 149) is OCR only."
+          "note": "alternative_in_pay: c. 3 puts the element 'nella retribuzione di fatto di cui all'art. 157', the pay arts. 159 and 160 divide: it is in the hour, the day, the overtime and the deduction of an unpaid day. Not in the repo coverage note. The 2024 renewal (pe2024, 23 pp., only the amended articles) does not amend Art. 24. valid_from 2018-01-01 = CCNL 2018 start; the rate predates it. Art. 24 page image checked; the TFR quote (p. 149) is OCR only."
         }
       },
       {
@@ -633,6 +634,7 @@
         },
         "alternative_extra_months": true,
         "alternative_tfr": true,
+        "alternative_in_pay": true,
         "suspended_in_unpaid_leave": true,
         "provenance": {
           "status": "derived",
@@ -648,7 +650,7 @@
             "quote": "(5) A decorrere dal 1° febbraio 2018, per il finanziamento del fondo è dovuto un contributo pari a 11,00 euro mensili, per dodici mensilità, a carico del datore di lavoro. A decorrere dal 1° gennaio 2019, per il finanziamento del fondo è dovuto un contributo pari a 12,00 euro mensili, per dodici mensilità, a carico del datore di lavoro. A decorrere dal 1° gennaio 2027, il contributo obbligatorio a favore del Fondo è incrementato di tre euro mensili a carico del datore di lavoro. [...] (12) L'azienda che ometta il versamento delle suddette quote è tenuta ad erogare al lavoratore un elemento distinto della retribuzione non assorbibile di importo pari ad euro 16,00 lordi, da corrispondere per 14 mensilità e che rientra nella retribuzione, di cui all'articolo 157, fermo restando il diritto del lavoratore al risarcimento del maggior danno subito."
           },
           "note": "No worker share in this CCNL (unlike TDS). Alternative valid_from = CCNL 2018 signature (exact start not stated in the clause).",
-          "transformation": "Art. 186 c. 3-4 (renewal p. 17): 'All'atto dell'iscrizione è dovuta al fondo una quota una tantum pari a quindici euro per ciascun iscritto a carico del datore di lavoro' for a full-time worker, 'una quota di iscrizione pari a otto euro' for a part-timer: enrolment_fee, charged in the month of hiring. suspended_in_unpaid_leave: Regolamento delle attività of the fund, art. 3, in the same words in the texts of 2016, of 5 June 2023 and of 26 November 2026: 'Di norma nei periodi di aspettativa non retribuita o di applicazione degli ammortizzatori sociali l'Azienda non ha l'obbligo della contribuzione al Fondo Est, salvo che l'azienda medesima, per accordo sindacale o per sua scelta, non prosegua i versamenti [...] facendosi carico del relativo onere'. A month wholly in an unpaid leave posts no share; an employer that goes on paying bears it. The circular 2/2010 of the fund lists these leaves, the parental leave and the unpaid leave for sickness among them. The enrolment fee is owed once for each worker: the regulation of the fund in force from 26 November 2026 (par. 4.1.2, p. 5, sha256 813e3b86...) asks for it 'per ogni nuovo dipendente assunto, ad esclusione di quei dipendenti già iscritti in precedenza al Fondo', where the CCNL says 'all'atto dell'iscrizione'. A worker enrolled before, by an earlier employer or by this one, owes none (first_only, Employment.funds_joined_before); not stated, the fee is charged with a notice."
+          "transformation": "alternative_in_pay: c. 12 puts the 16 euro 'nella retribuzione, di cui all'articolo 157', the pay arts. 159 and 160 divide: the element is in the hour, the day, the overtime and the deduction of an unpaid day. Art. 186 c. 3-4 (renewal p. 17): 'All'atto dell'iscrizione è dovuta al fondo una quota una tantum pari a quindici euro per ciascun iscritto a carico del datore di lavoro' for a full-time worker, 'una quota di iscrizione pari a otto euro' for a part-timer: enrolment_fee, charged in the month of hiring. suspended_in_unpaid_leave: Regolamento delle attività of the fund, art. 3, in the same words in the texts of 2016, of 5 June 2023 and of 26 November 2026: 'Di norma nei periodi di aspettativa non retribuita o di applicazione degli ammortizzatori sociali l'Azienda non ha l'obbligo della contribuzione al Fondo Est, salvo che l'azienda medesima, per accordo sindacale o per sua scelta, non prosegua i versamenti [...] facendosi carico del relativo onere'. A month wholly in an unpaid leave posts no share; an employer that goes on paying bears it. The circular 2/2010 of the fund lists these leaves, the parental leave and the unpaid leave for sickness among them. The enrolment fee is owed once for each worker: the regulation of the fund in force from 26 November 2026 (par. 4.1.2, p. 5, sha256 813e3b86...) asks for it 'per ogni nuovo dipendente assunto, ad esclusione di quei dipendenti già iscritti in precedenza al Fondo', where the CCNL says 'all'atto dell'iscrizione'. A worker enrolled before, by an earlier employer or by this one, owes none (first_only, Employment.funds_joined_before); not stated, the fee is charged with a notice."
         },
         "enrolment_fee": {
           "employer": {
@@ -7403,7 +7405,7 @@
     "effective_until": null,
     "source": "https://www.fipe.it/wp-content/uploads/2025/02/Tabelle-retributive-2024.pdf",
     "verification_status": "unverified",
-    "source_hash": "fdca6a2de33f9ad42a4f50abf678f4124730c34ed6c043350b9f9448f77cb450",
+    "source_hash": "262b6cd852f1031a3694d4b82657821fdf8d2dbf3f387a0a784f5a8ba23b7219",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -7593,15 +7595,15 @@
             },
             "extraction": {
               "method": "ai",
-              "model": "claude-opus-5-5",
-              "extraction_timestamp": "2026-12-06T16:00:00Z",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-24T00:26:09Z",
               "effective_from": "2018-02-08",
-              "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-12-06T16:00:00Z",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-24T00:26:09Z",
               "verification_status": "verified",
-              "review_id": "2026-12-06-ai-pubblici-esercizi-fipe-angem-balneari-seasonal"
+              "review_id": "2026-12-24-ai-pubblici-esercizi-fipe-angem-omitted-fund-in-pay"
             },
-            "transformation": "The 30% (60% at night) of art. 126 plus the 20% of art. 132 for overtime on a festività: 50%, by maintainer decision of 2026-12-06 (general criterion: worker-favourable reading)."
+            "transformation": "The 30% of art. 126 (p. 99) plus the 20% of art. 132 (p. 103) for the overtime of a festività of art. 131: 50%, by maintainer decision of 2026-12-23. The text does not say whether the two add up: art. 126 keeps from adding up only the two premiums for the night. The other reading, the overtime premium alone (30%): ten daytime hours of a level 4 on 15 August 2026 are 127.94 in place of 147.62. On 4 November the 20% is not due (art. 133 c. 2): the caller states that overtime as weekday or night overtime."
           }
         },
         {
@@ -7638,15 +7640,15 @@
             },
             "extraction": {
               "method": "ai",
-              "model": "claude-opus-5-5",
-              "extraction_timestamp": "2026-12-06T16:00:00Z",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-24T00:26:09Z",
               "effective_from": "2018-02-08",
-              "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-12-06T16:00:00Z",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-24T00:26:09Z",
               "verification_status": "verified",
-              "review_id": "2026-12-06-ai-pubblici-esercizi-fipe-angem-balneari-seasonal"
+              "review_id": "2026-12-24-ai-pubblici-esercizi-fipe-angem-omitted-fund-in-pay"
             },
-            "transformation": "The 30% (60% at night) of art. 126 plus the 20% of art. 132 for overtime on a festività: 80%, by maintainer decision of 2026-12-06 (general criterion: worker-favourable reading)."
+            "transformation": "The 60% of art. 126 (p. 99) plus the 20% of art. 132 (p. 103) for the overtime of a festività of art. 131: 80%, by maintainer decision of 2026-12-23. The text does not say whether the two add up: art. 126 keeps from adding up only the two premiums for the night. The other reading, the overtime premium alone (60%): ten night hours of a level 4 on 15 August 2026 are 157.46 in place of 177.14. On 4 November the 20% is not due (art. 133 c. 2): the caller states that overtime as weekday or night overtime."
           }
         },
         {
@@ -10974,6 +10976,33 @@
           "The three sections had the INPS regime of the pubblici esercizi, 80% and the additional contribution of 0.77%, against arts. 250 and 266 c. 1 a): 50% to day 20 and two thirds after. A sick day from 4 to 20 of a level 4 in November 2026 goes from 79.34 to 56.42 EUR.",
           "The employer paid 0.77% of the taxable pay on every payslip of these sections, about 13 EUR a month for a level 4: it is due where INPS pays the 80%.",
           "No INPS text was found with the sickness rate of CSC 7.05.03 (its tables of 2014 list 7.05.01 with code 9P, 7.05.02 and 7.05.04) nor of the day hotels: the rate rests on the CCNL and on the test of circ. 71/1985."
+        ]
+      },
+      {
+        "id": "2026-12-24-ai-pubblici-esercizi-fipe-angem-omitted-fund-in-pay",
+        "date": "2026-12-24",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Art. 24 c. 3 (PDF p. 40) and arts. 157, 159 and 160 (p. 116) of the CCNL of 8 February 2018, art. 186 c. 12 of the renewal of 5 June 2024 (p. 18), on the page images: whether the element of an employer that does not pay the bilateral body or Fondo Est is in the hourly and daily pay. The holiday overtime bands: the text of the note only.",
+        "independence": "same_process",
+        "checked": [
+          "parameters.health_funds",
+          "work_rules.time_supplements.overtime_bands"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.confcommerciomilano.it/export/sites/unione/doc/contratti_lavoro/contrattazione_collettiva/ccnl_ristorazione_2018.pdf",
+            "sha256": "32a2831b6ff1965adf82da1714f46ac6dc46102971012d6f646368837f72cf85"
+          },
+          {
+            "url": "https://www.fipe.it/wp-content/uploads/2024/06/Contratto-CCNL-05_06_24.pdf",
+            "sha256": "b133dcca1351c72309389e53eeea21cb9b0459c82736423749206d6f11235c43"
+          }
+        ],
+        "findings": [
+          "The element was paid each month, in the thirteenth, the fourteenth and the TFR, and left out of the hourly and daily pay. Both clauses say that it 'rientra nella retribuzione' of art. 157. Level 4 in August 2026, ten hours of overtime: 127.94 before; 128.70 without the bilateral body, 129.15 without Fondo Est, 129.91 without both. The deduction of an unpaid day rises too: 65.10 before, 66.11 without both.",
+          "The 50% by day and 80% at night on a holiday are a decision of the maintainer of 2026-12-23: the note now says so and gives the other reading with its amount. No amount changes."
         ]
       }
     ],

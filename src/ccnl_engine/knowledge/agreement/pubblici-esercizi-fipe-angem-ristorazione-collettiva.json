@@ -509,6 +509,7 @@
         },
         "alternative_extra_months": true,
         "alternative_tfr": true,
+        "alternative_in_pay": true,
         "suspended_in_unpaid_leave": true,
         "provenance": {
           "status": "derived",
@@ -524,7 +525,7 @@
             "quote": "(5) A decorrere dal 1° febbraio 2018, per il finanziamento del fondo è dovuto un contributo pari a 11,00 euro mensili, per dodici mensilità, a carico del datore di lavoro. A decorrere dal 1° gennaio 2019, per il finanziamento del fondo è dovuto un contributo pari a 12,00 euro mensili, per dodici mensilità, a carico del datore di lavoro. A decorrere dal 1° gennaio 2027, il contributo obbligatorio a favore del Fondo è incrementato di tre euro mensili a carico del datore di lavoro. [...] (12) L'azienda che ometta il versamento delle suddette quote è tenuta ad erogare al lavoratore un elemento distinto della retribuzione non assorbibile di importo pari ad euro 16,00 lordi, da corrispondere per 14 mensilità e che rientra nella retribuzione, di cui all'articolo 157, fermo restando il diritto del lavoratore al risarcimento del maggior danno subito."
           },
           "note": "No worker share in this CCNL (unlike TDS). Alternative valid_from = CCNL 2018 signature (exact start not stated in the clause). Art. 186 c. 3 enrols the workers 'dipendenti da aziende dei Settori', ristorazione collettiva included (OCR of p. 17 read on 2026-11-05).",
-          "transformation": "suspended_in_unpaid_leave: Regolamento delle attività of the fund, art. 3, in the same words in the texts of 2016, of 5 June 2023 and of 26 November 2026: 'Di norma nei periodi di aspettativa non retribuita o di applicazione degli ammortizzatori sociali l'Azienda non ha l'obbligo della contribuzione al Fondo Est, salvo che l'azienda medesima, per accordo sindacale o per sua scelta, non prosegua i versamenti [...] facendosi carico del relativo onere'. A month wholly in an unpaid leave posts no share; an employer that goes on paying bears it. The circular 2/2010 of the fund lists these leaves, the parental leave and the unpaid leave for sickness among them."
+          "transformation": "alternative_in_pay: c. 12 puts the 16 euro 'nella retribuzione, di cui all'articolo 157', the pay arts. 159 and 160 divide: the element is in the hour, the day, the overtime and the deduction of an unpaid day. suspended_in_unpaid_leave: Regolamento delle attività of the fund, art. 3, in the same words in the texts of 2016, of 5 June 2023 and of 26 November 2026: 'Di norma nei periodi di aspettativa non retribuita o di applicazione degli ammortizzatori sociali l'Azienda non ha l'obbligo della contribuzione al Fondo Est, salvo che l'azienda medesima, per accordo sindacale o per sua scelta, non prosegua i versamenti [...] facendosi carico del relativo onere'. A month wholly in an unpaid leave posts no share; an employer that goes on paying bears it. The circular 2/2010 of the fund lists these leaves, the parental leave and the unpaid leave for sickness among them."
         }
       }
     ],
@@ -2824,7 +2825,7 @@
     "effective_until": null,
     "source": "https://www.fipe.it/wp-content/uploads/2025/02/Tabelle-retributive-2024.pdf",
     "verification_status": "unverified",
-    "source_hash": "ed0ce9211b622cda4867d7bf48fc2ab04f0e9d00cdad4188f8193e2281c04628",
+    "source_hash": "c77ce7ad0c40c5a6de29bea04ca86026e41676d637224580dbc6f4cfb8b25c4b",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -4982,6 +4983,31 @@
         ],
         "findings": [
           "The file had no rule on a superminimo in the hourly pay: overtime, night and holiday work and an unpaid day of a worker with one were refused, unless the caller stated the amount. It is in, by the general criterion, with the same words as the main file: ten hours of daytime overtime of a level 4 with 100 a month are 132.47 in August 2026. The holiday overtime is not touched."
+        ]
+      },
+      {
+        "id": "2026-12-24-ai-pubblici-esercizi-fipe-angem-ristorazione-collettiva-omitted-fund-in-pay",
+        "date": "2026-12-24",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Arts. 157, 159 and 160 (PDF p. 116) of the CCNL of 8 February 2018, art. 186 c. 12 of the renewal of 5 June 2024 (p. 18), on the page images: whether the element of an employer that does not pay Fondo Est is in the hourly and daily pay.",
+        "independence": "same_process",
+        "checked": [
+          "parameters.health_funds"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.confcommerciomilano.it/export/sites/unione/doc/contratti_lavoro/contrattazione_collettiva/ccnl_ristorazione_2018.pdf",
+            "sha256": "32a2831b6ff1965adf82da1714f46ac6dc46102971012d6f646368837f72cf85"
+          },
+          {
+            "url": "https://www.fipe.it/wp-content/uploads/2024/06/Contratto-CCNL-05_06_24.pdf",
+            "sha256": "b133dcca1351c72309389e53eeea21cb9b0459c82736423749206d6f11235c43"
+          }
+        ],
+        "findings": [
+          "The element was paid each month, in the thirteenth, the fourteenth and the TFR, and left out of the hourly and daily pay. The clause says that it 'rientra nella retribuzione' of art. 157. Level 4 in August 2026, ten hours of overtime: 124.91 before, 126.12 now. The deduction of an unpaid day rises too: 63.57 before, 64.18 now."
         ]
       }
     ],
