@@ -118,6 +118,9 @@ were typed, so the base salary and the gross stay `pending` there.
 travelling staff both at C3: the EDR of 2021 and the EAR were typed in the
 first, so its gross stays `pending`, while the second has the base salary of
 the program equal and the two elements as the difference in gross.
+`pubblici-esercizi-fipe-angem-ristorazione-collettiva` has two, March and October
+2026 at level 4, computed on the pay table of the sibling CCNL with nothing typed:
+the signed table gives the collective catering the same amounts in those months.
 
 The three ordinary months of domestic work run on the pay table and the INPS
 rows of the program: no amount was typed. The INPS band was, and the hours of
