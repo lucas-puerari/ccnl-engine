@@ -120,3 +120,28 @@ def test_the_fact_must_be_a_bool() -> None:
     """``serious_illness`` is a bool or unstated."""
     with pytest.raises(InvalidInputError, match="serious_illness"):
         SicknessEpisode("e", _START, _START, serious_illness="yes")  # type: ignore[arg-type]
+
+
+@pytest.mark.parametrize(
+    ("serious", "rate"), [(True, Decimal("0.75")), (False, _HALF), (None, _HALF)]
+)
+def test_the_steps_of_a_serious_illness(serious: bool | None, rate: Decimal) -> None:
+    """Day 200: past 90 days in full at half, past 180 of a serious one at 75%."""
+    band = SicknessSeniorityBand(
+        seniority_months_from=0,
+        full_pay_days=90,
+        serious_full_pay_days=180,
+        comporto_days=365,
+        steps=(SicknessDayBand(day_from=91, day_until=None, integration_rate=_HALF),),
+        serious_steps=(
+            SicknessDayBand(
+                day_from=181, day_until=None, integration_rate=Decimal("0.75")
+            ),
+        ),
+    )
+    cumulation = SicknessCumulation(
+        window_years=2, reduced_integration_rate=Decimal(0), bands=(band,)
+    )
+    treatment = replace(_treatment(serious), cumulation=cumulation)
+
+    assert treatment.day(200, _START + timedelta(days=199)).rate == rate
