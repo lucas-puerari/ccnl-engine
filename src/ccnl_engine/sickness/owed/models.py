@@ -20,6 +20,8 @@ class OwedSickPay(BaseModel):
 
     Attributes:
         excluded: Codes of the monthly elements the treatment leaves out.
+        excluded_after_days: Days of the illness that still count them (Confapi
+            art. 7 XI a: the 30% of the line workers for ten days).
         missed_check_days: First days of the illness wholly lost after a
             missed check (``SicknessEpisode.missed_check_on``); ``None`` when
             the CCNL has no such clause.
@@ -29,5 +31,6 @@ class OwedSickPay(BaseModel):
     model_config = ConfigDict(extra="forbid", frozen=True)
 
     excluded: tuple[str, ...] = ()
+    excluded_after_days: int = Field(default=0, ge=0)
     missed_check_days: int | None = Field(default=None, ge=1)
     missed_check_share: Decimal = Field(default=Decimal("0.5"), ge=0, le=1)

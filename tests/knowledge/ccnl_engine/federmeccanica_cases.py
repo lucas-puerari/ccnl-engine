@@ -70,13 +70,16 @@ def run(
     withholdings: tuple[PersonalWithholding, ...] = (),
     income: Decimal | None = None,
     dues_from: date | None = None,
+    funds: frozenset[str] | None = None,
+    just_cause: bool = False,
     ccnl: str = "metalmeccanico-federmeccanica",
 ) -> PeriodResult:
     """Calculate a run of a firm of 60 employees, of 2026 unless ``year`` says.
 
     ``week`` is the weekly hours of the worker and of the full time,
     ``income`` the employment income of the year before, ``dues_from``
-    the first month of a union delegation and ``ccnl`` the CCNL.
+    the first month of a union delegation, ``funds`` the funds the employer
+    names, ``just_cause`` that of the end and ``ccnl`` the CCNL.
 
     Returns:
         The payroll result with the events, after the ``earlier`` sickness
@@ -103,7 +106,7 @@ def run(
                     ended_by if ended else None,
                     just_cause=None
                     if ended is None or ended_by is TerminationCause.DEATH
-                    else False,
+                    else just_cause,
                     probation_until=probation_until,
                 ),
                 seniority=seniority
@@ -120,6 +123,7 @@ def run(
                 headcount=Headcount(60),
                 second_level_premium=company_premium,
                 subsector=subsector,
+                contractual_funds=funds,
             ),
             prior_year=PriorYearTaxFacts(employment_income=income),
             facts=PeriodFacts(

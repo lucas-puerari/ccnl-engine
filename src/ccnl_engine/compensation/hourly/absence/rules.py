@@ -39,6 +39,7 @@ __all__ = [
     "AbsenceTerms",
     "absence_amounts",
     "absence_terms",
+    "contract_week",
     "span_days",
 ]
 
@@ -125,6 +126,22 @@ class AbsenceTerms:
         return day.weekday() < days and day not in self.holidays.between(day, day)
 
 
+def contract_week(ctx: RunContext) -> Decimal | None:
+    """Return the weekly hours an absence of the worker of ``ctx`` is valued on.
+
+    Returns:
+        The hours he states, else those of his level where the CCNL sets them
+        apart (:attr:`HourlyPay.weekly_hours_by_level`); ``None`` for the
+        normal week of the clause.
+    """
+    if ctx.request.weekly_hours is not None:
+        return ctx.request.weekly_hours.value
+    pay = ctx.contract.ccnl.parameters.hourly_pay
+    if pay is None:
+        return None
+    return pay.weekly_hours_by_level.get(ctx.request.level_code)
+
+
 def absence_terms(ctx: RunContext) -> AbsenceTerms | None:
     """Return the terms the absence days of the run are valued with.
 
@@ -146,13 +163,12 @@ def absence_terms(ctx: RunContext) -> AbsenceTerms | None:
     )
     if not percentages:
         return None
-    weekly = ctx.request.weekly_hours
     ruleset = ccnl.ruleset
     return AbsenceTerms(
         percentages=percentages,
         chain=ctx.full_time_chain,
         divisor=ccnl.parameters.hourly_divisor.value_at(day),
-        weekly_hours=None if weekly is None else weekly.value,
+        weekly_hours=contract_week(ctx),
         week_days=ctx.request.full_time_week_days,
         holidays=ctx.repo.load_national_holidays(),
         rule=f"ccnl/{ccnl.meta.ccnl_id}" if ruleset is None else ruleset.id,
