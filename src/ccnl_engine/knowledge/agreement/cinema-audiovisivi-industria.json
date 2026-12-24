@@ -393,6 +393,29 @@
         ]
       },
       {
+        "id": "2026-12-23-ai-cinema-audiovisivi-industria-overtime",
+        "date": "2026-12-23",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Overtime rates of the sector agreements of the signed text of 23 July 2025, PDF pp. 51-54, and art. 18, p. 13 (page images).",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.time_supplements.overtime_bands"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.anica.it/multimedia/files/allegati/CCNL%20Cineaudiovisivo%2023%20luglio%202025%20Testo%20definitivo.pdf",
+            "sha256": "2fa6b9899a19c4730026569800eb971ce2f372df5756b3396d48d0c81e13fdf6"
+          }
+        ],
+        "findings": [
+          "The file had 25%, 50%, 65% and 75% for every sector, from a secondary table. No sector agreement prints them: each has its own rates, three of them by the hour of the day.",
+          "U_NIGHT_0 now names the five sectors, with the same rate: a run that states no sector is told so, and is priced with the first one.",
+          "Declared readings: the 35% of the impiegati of the teatri di posa replaces the 30% alone; their overtime at night takes the rates of the straordinario feriale; the sixth day has one rate for all its hours."
+        ]
+      },
+      {
         "id": "2026-12-23-ai-cinema-audiovisivi-industria-injury-top-up",
         "date": "2026-12-23",
         "reviewer": "claude-opus-5-6",
@@ -2697,7 +2720,7 @@
     "effective_until": "2027-12-31",
     "source": "https://www.lavoro-economia.it/contratti-collettivi/ccnl.aspx?c=153",
     "verification_status": "unverified",
-    "source_hash": "b55b82451132175df45b1f526a5f2cdf2c104b6b55ca13ae05ebac091515a40d",
+    "source_hash": "7da26cb23dea41a7ef2bf15d4f7c926cf721a59239f020ec65f17aeb1b0ca067",
     "published_at": "2026-09-18",
     "source_type": "commercial_secondary"
   },
@@ -2706,146 +2729,1355 @@
       "hourly_base_method": "gross_incl_allowances",
       "overtime_bands": [
         {
-          "code": "OT_DIURNO",
-          "description": "Straordinario diurno feriale",
+          "code": "OT_DP_DIURNO",
+          "description": "Straordinario diurno e del sesto giorno, distribuzione e produzione",
           "kind": "percentage",
           "rate": {
             "periods": [
               {
                 "valid_from": "2025-01-01",
-                "value": "0.25",
-                "provenance": null,
-                "valid_until": null
+                "valid_until": null,
+                "value": "0.35"
               }
             ]
           },
           "applies_to_kinds": [
-            "weekday"
+            "weekday",
+            "saturday"
+          ],
+          "subsectors": [
+            "distribuzione",
+            "produzione"
           ],
           "provenance": {
-            "status": "derived",
+            "status": "verified",
             "location": {
               "source_document": {
-                "document_id": "cinema-audiovisivi-industria-g111-lavoro-economia",
-                "title": "CCNL Industrie Cineaudiovisive (G111) — tabella retributiva",
-                "kind": "tabella_retributiva",
-                "url": "https://www.lavoro-economia.it/contratti-collettivi/ccnl.aspx?c=153"
+                "document_id": "es-allegati-ccnl-20cineaudiovisivo-2023-20luglio-202025-20testo-20definitivo-pdf",
+                "title": "CCNL Industria cineaudiovisiva, 23 luglio 2025, testo definitivo (ANICA, SLC-CGIL, Fistel-CISL, UILCOM-UIL)",
+                "kind": "associazione",
+                "url": "https://www.anica.it/multimedia/files/allegati/CCNL%20Cineaudiovisivo%2023%20luglio%202025%20Testo%20definitivo.pdf",
+                "sha256": "2fa6b9899a19c4730026569800eb971ce2f372df5756b3396d48d0c81e13fdf6"
               },
-              "section": "Straordinario — 25% diurno feriale"
+              "page": "51",
+              "section": "Accordo particolare di settore Distribuzione film; Produzione cinematografica, PDF p. 52",
+              "quote": "Lavoro straordinario diurno 35% Lavoro straordinario prestato nel 6° giorno 35%"
             },
+            "transformation": "The percentage is the maggiorazione of the hour (art. 18: \"maggiorando la quota oraria\"), over the hours of overtime of the day.",
+            "note": "The two agreements print the same table; the one of Produzione cinematografica (p. 52) is for the lavoratori assunti a tempo indeterminato.",
             "extraction": {
-              "method": "manual",
-              "extraction_timestamp": "2026-09-18T12:00:00",
-              "verification_status": "unverified",
-              "effective_from": "2025-07-23"
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-23T13:34:11Z",
+              "effective_from": "2025-01-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T13:34:11Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-23-ai-cinema-audiovisivi-industria-overtime"
             }
           }
         },
         {
-          "code": "OT_NOTTURNO",
-          "description": "Straordinario notturno feriale",
+          "code": "OT_DP_NOTTURNO",
+          "description": "Straordinario notturno, distribuzione e produzione",
           "kind": "percentage",
           "rate": {
             "periods": [
               {
                 "valid_from": "2025-01-01",
-                "value": "0.50",
-                "provenance": null,
-                "valid_until": null
+                "valid_until": null,
+                "value": "0.60"
               }
             ]
           },
           "applies_to_kinds": [
             "night"
           ],
+          "subsectors": [
+            "distribuzione",
+            "produzione"
+          ],
           "provenance": {
-            "status": "derived",
+            "status": "verified",
             "location": {
               "source_document": {
-                "document_id": "cinema-audiovisivi-industria-g111-lavoro-economia",
-                "title": "CCNL Industrie Cineaudiovisive (G111) — tabella retributiva",
-                "kind": "tabella_retributiva",
-                "url": "https://www.lavoro-economia.it/contratti-collettivi/ccnl.aspx?c=153"
+                "document_id": "es-allegati-ccnl-20cineaudiovisivo-2023-20luglio-202025-20testo-20definitivo-pdf",
+                "title": "CCNL Industria cineaudiovisiva, 23 luglio 2025, testo definitivo (ANICA, SLC-CGIL, Fistel-CISL, UILCOM-UIL)",
+                "kind": "associazione",
+                "url": "https://www.anica.it/multimedia/files/allegati/CCNL%20Cineaudiovisivo%2023%20luglio%202025%20Testo%20definitivo.pdf",
+                "sha256": "2fa6b9899a19c4730026569800eb971ce2f372df5756b3396d48d0c81e13fdf6"
               },
-              "section": "Straordinario — 50% notturno feriale"
+              "page": "51",
+              "section": "Accordo particolare di settore Distribuzione film; Produzione cinematografica, PDF p. 52",
+              "quote": "Lavoro straordinario notturno 60%"
             },
+            "transformation": "The percentage is the maggiorazione of the hour (art. 18: \"maggiorando la quota oraria\"), over the hours of overtime of the day.",
+            "note": "The two agreements print the same table; the one of Produzione cinematografica (p. 52) is for the lavoratori assunti a tempo indeterminato.",
             "extraction": {
-              "method": "manual",
-              "extraction_timestamp": "2026-09-18T12:00:00",
-              "verification_status": "unverified",
-              "effective_from": "2025-07-23"
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-23T13:34:11Z",
+              "effective_from": "2025-01-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T13:34:11Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-23-ai-cinema-audiovisivi-industria-overtime"
             }
           }
         },
         {
-          "code": "OT_FESTIVO",
-          "description": "Straordinario festivo diurno",
+          "code": "OT_DP_FESTIVO",
+          "description": "Straordinario festivo, distribuzione e produzione",
           "kind": "percentage",
           "rate": {
             "periods": [
               {
                 "valid_from": "2025-01-01",
-                "value": "0.65",
-                "provenance": null,
-                "valid_until": null
+                "valid_until": null,
+                "value": "0.70"
               }
             ]
           },
           "applies_to_kinds": [
-            "holiday"
+            "holiday",
+            "sunday"
+          ],
+          "subsectors": [
+            "distribuzione",
+            "produzione"
           ],
           "provenance": {
-            "status": "derived",
+            "status": "verified",
             "location": {
               "source_document": {
-                "document_id": "cinema-audiovisivi-industria-g111-lavoro-economia",
-                "title": "CCNL Industrie Cineaudiovisive (G111) — tabella retributiva",
-                "kind": "tabella_retributiva",
-                "url": "https://www.lavoro-economia.it/contratti-collettivi/ccnl.aspx?c=153"
+                "document_id": "es-allegati-ccnl-20cineaudiovisivo-2023-20luglio-202025-20testo-20definitivo-pdf",
+                "title": "CCNL Industria cineaudiovisiva, 23 luglio 2025, testo definitivo (ANICA, SLC-CGIL, Fistel-CISL, UILCOM-UIL)",
+                "kind": "associazione",
+                "url": "https://www.anica.it/multimedia/files/allegati/CCNL%20Cineaudiovisivo%2023%20luglio%202025%20Testo%20definitivo.pdf",
+                "sha256": "2fa6b9899a19c4730026569800eb971ce2f372df5756b3396d48d0c81e13fdf6"
               },
-              "section": "Straordinario — 65% festivo diurno"
+              "page": "51",
+              "section": "Accordo particolare di settore Distribuzione film; Produzione cinematografica, PDF p. 52",
+              "quote": "Lavoro straordinario festivo 70%"
             },
+            "transformation": "The percentage is the maggiorazione of the hour (art. 18: \"maggiorando la quota oraria\"), over the hours of overtime of the day.",
+            "note": "The two agreements print the same table; the one of Produzione cinematografica (p. 52) is for the lavoratori assunti a tempo indeterminato. Art. 18 (PDF p. 13) counts as festive the overtime of a Sunday and of a holiday: \"quello compiuto di domenica o nelle altre giornate festive\".",
             "extraction": {
-              "method": "manual",
-              "extraction_timestamp": "2026-09-18T12:00:00",
-              "verification_status": "unverified",
-              "effective_from": "2025-07-23"
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-23T13:34:11Z",
+              "effective_from": "2025-01-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T13:34:11Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-23-ai-cinema-audiovisivi-industria-overtime"
             }
           }
         },
         {
-          "code": "OT_NOTTURNO_FESTIVO",
-          "description": "Straordinario notturno festivo",
+          "code": "OT_DP_NOTTURNO_FESTIVO",
+          "description": "Straordinario notturno festivo, distribuzione e produzione",
           "kind": "percentage",
           "rate": {
             "periods": [
               {
                 "valid_from": "2025-01-01",
-                "value": "0.75",
-                "provenance": null,
-                "valid_until": null
+                "valid_until": null,
+                "value": "0.80"
               }
             ]
           },
           "applies_to_kinds": [
-            "night_holiday"
+            "night_holiday",
+            "night_sunday"
+          ],
+          "subsectors": [
+            "distribuzione",
+            "produzione"
           ],
           "provenance": {
-            "status": "derived",
+            "status": "verified",
             "location": {
               "source_document": {
-                "document_id": "cinema-audiovisivi-industria-g111-lavoro-economia",
-                "title": "CCNL Industrie Cineaudiovisive (G111) — tabella retributiva",
-                "kind": "tabella_retributiva",
-                "url": "https://www.lavoro-economia.it/contratti-collettivi/ccnl.aspx?c=153"
+                "document_id": "es-allegati-ccnl-20cineaudiovisivo-2023-20luglio-202025-20testo-20definitivo-pdf",
+                "title": "CCNL Industria cineaudiovisiva, 23 luglio 2025, testo definitivo (ANICA, SLC-CGIL, Fistel-CISL, UILCOM-UIL)",
+                "kind": "associazione",
+                "url": "https://www.anica.it/multimedia/files/allegati/CCNL%20Cineaudiovisivo%2023%20luglio%202025%20Testo%20definitivo.pdf",
+                "sha256": "2fa6b9899a19c4730026569800eb971ce2f372df5756b3396d48d0c81e13fdf6"
               },
-              "section": "Straordinario — 75% notturno festivo"
+              "page": "51",
+              "section": "Accordo particolare di settore Distribuzione film; Produzione cinematografica, PDF p. 52",
+              "quote": "Lavoro straordinario notturno festivo 80%"
             },
+            "transformation": "The percentage is the maggiorazione of the hour (art. 18: \"maggiorando la quota oraria\"), over the hours of overtime of the day.",
+            "note": "The two agreements print the same table; the one of Produzione cinematografica (p. 52) is for the lavoratori assunti a tempo indeterminato. Art. 18 (PDF p. 13) counts as festive the overtime of a Sunday and of a holiday: \"quello compiuto di domenica o nelle altre giornate festive\".",
             "extraction": {
-              "method": "manual",
-              "extraction_timestamp": "2026-09-18T12:00:00",
-              "verification_status": "unverified",
-              "effective_from": "2025-07-23"
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-23T13:34:11Z",
+              "effective_from": "2025-01-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T13:34:11Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-23-ai-cinema-audiovisivi-industria-overtime"
+            }
+          }
+        },
+        {
+          "code": "OT_DO_DIURNO",
+          "description": "Straordinario diurno, prime due ore, doppiaggio",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2025-01-01",
+                "valid_until": null,
+                "value": "0.30"
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "weekday"
+          ],
+          "subsectors": [
+            "doppiaggio"
+          ],
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "es-allegati-ccnl-20cineaudiovisivo-2023-20luglio-202025-20testo-20definitivo-pdf",
+                "title": "CCNL Industria cineaudiovisiva, 23 luglio 2025, testo definitivo (ANICA, SLC-CGIL, Fistel-CISL, UILCOM-UIL)",
+                "kind": "associazione",
+                "url": "https://www.anica.it/multimedia/files/allegati/CCNL%20Cineaudiovisivo%2023%20luglio%202025%20Testo%20definitivo.pdf",
+                "sha256": "2fa6b9899a19c4730026569800eb971ce2f372df5756b3396d48d0c81e13fdf6"
+              },
+              "page": "51",
+              "section": "Accordo particolare di settore Doppiaggio film",
+              "quote": "Lavoro straordinario: prime due ore 30%; ore successive 40%"
+            },
+            "transformation": "The percentage is the maggiorazione of the hour (art. 18: \"maggiorando la quota oraria\"), over the hours of overtime of the day.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-23T13:34:11Z",
+              "effective_from": "2025-01-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T13:34:11Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-23-ai-cinema-audiovisivi-industria-overtime"
+            }
+          }
+        },
+        {
+          "code": "OT_DO_DIURNO_SUCCESSIVE",
+          "description": "Straordinario diurno, ore successive, doppiaggio",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2025-01-01",
+                "valid_until": null,
+                "value": "0.40"
+              }
+            ]
+          },
+          "hour_threshold_per_day": 2,
+          "applies_to_kinds": [
+            "weekday"
+          ],
+          "subsectors": [
+            "doppiaggio"
+          ],
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "es-allegati-ccnl-20cineaudiovisivo-2023-20luglio-202025-20testo-20definitivo-pdf",
+                "title": "CCNL Industria cineaudiovisiva, 23 luglio 2025, testo definitivo (ANICA, SLC-CGIL, Fistel-CISL, UILCOM-UIL)",
+                "kind": "associazione",
+                "url": "https://www.anica.it/multimedia/files/allegati/CCNL%20Cineaudiovisivo%2023%20luglio%202025%20Testo%20definitivo.pdf",
+                "sha256": "2fa6b9899a19c4730026569800eb971ce2f372df5756b3396d48d0c81e13fdf6"
+              },
+              "page": "51",
+              "section": "Accordo particolare di settore Doppiaggio film",
+              "quote": "Lavoro straordinario: prime due ore 30%; ore successive 40%"
+            },
+            "transformation": "The percentage is the maggiorazione of the hour (art. 18: \"maggiorando la quota oraria\"), over the hours of overtime of the day.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-23T13:34:11Z",
+              "effective_from": "2025-01-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T13:34:11Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-23-ai-cinema-audiovisivi-industria-overtime"
+            }
+          }
+        },
+        {
+          "code": "OT_DO_SESTO_GIORNO",
+          "description": "Straordinario del sesto giorno, doppiaggio",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2025-01-01",
+                "valid_until": null,
+                "value": "0.30"
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "saturday"
+          ],
+          "subsectors": [
+            "doppiaggio"
+          ],
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "es-allegati-ccnl-20cineaudiovisivo-2023-20luglio-202025-20testo-20definitivo-pdf",
+                "title": "CCNL Industria cineaudiovisiva, 23 luglio 2025, testo definitivo (ANICA, SLC-CGIL, Fistel-CISL, UILCOM-UIL)",
+                "kind": "associazione",
+                "url": "https://www.anica.it/multimedia/files/allegati/CCNL%20Cineaudiovisivo%2023%20luglio%202025%20Testo%20definitivo.pdf",
+                "sha256": "2fa6b9899a19c4730026569800eb971ce2f372df5756b3396d48d0c81e13fdf6"
+              },
+              "page": "51",
+              "section": "Accordo particolare di settore Doppiaggio film",
+              "quote": "Lavoro straordinario prestato nel 6° giorno 30%"
+            },
+            "transformation": "The percentage is the maggiorazione of the hour (art. 18: \"maggiorando la quota oraria\"), over the hours of overtime of the day.",
+            "note": "The sixth day has a row of its own, one rate for all its hours. The reading not taken: the higher rate of the following hours of a working day on the sixth day too.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-23T13:34:11Z",
+              "effective_from": "2025-01-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T13:34:11Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-23-ai-cinema-audiovisivi-industria-overtime"
+            }
+          }
+        },
+        {
+          "code": "OT_DO_NOTTURNO",
+          "description": "Straordinario notturno, prime due ore, doppiaggio",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2025-01-01",
+                "valid_until": null,
+                "value": "0.50"
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "night"
+          ],
+          "subsectors": [
+            "doppiaggio"
+          ],
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "es-allegati-ccnl-20cineaudiovisivo-2023-20luglio-202025-20testo-20definitivo-pdf",
+                "title": "CCNL Industria cineaudiovisiva, 23 luglio 2025, testo definitivo (ANICA, SLC-CGIL, Fistel-CISL, UILCOM-UIL)",
+                "kind": "associazione",
+                "url": "https://www.anica.it/multimedia/files/allegati/CCNL%20Cineaudiovisivo%2023%20luglio%202025%20Testo%20definitivo.pdf",
+                "sha256": "2fa6b9899a19c4730026569800eb971ce2f372df5756b3396d48d0c81e13fdf6"
+              },
+              "page": "51",
+              "section": "Accordo particolare di settore Doppiaggio film",
+              "quote": "Lavoro straordinario notturno: prime due ore 50%; ore successive 85%"
+            },
+            "transformation": "The percentage is the maggiorazione of the hour (art. 18: \"maggiorando la quota oraria\"), over the hours of overtime of the day.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-23T13:34:11Z",
+              "effective_from": "2025-01-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T13:34:11Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-23-ai-cinema-audiovisivi-industria-overtime"
+            }
+          }
+        },
+        {
+          "code": "OT_DO_NOTTURNO_SUCCESSIVE",
+          "description": "Straordinario notturno, ore successive, doppiaggio",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2025-01-01",
+                "valid_until": null,
+                "value": "0.85"
+              }
+            ]
+          },
+          "hour_threshold_per_day": 2,
+          "applies_to_kinds": [
+            "night"
+          ],
+          "subsectors": [
+            "doppiaggio"
+          ],
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "es-allegati-ccnl-20cineaudiovisivo-2023-20luglio-202025-20testo-20definitivo-pdf",
+                "title": "CCNL Industria cineaudiovisiva, 23 luglio 2025, testo definitivo (ANICA, SLC-CGIL, Fistel-CISL, UILCOM-UIL)",
+                "kind": "associazione",
+                "url": "https://www.anica.it/multimedia/files/allegati/CCNL%20Cineaudiovisivo%2023%20luglio%202025%20Testo%20definitivo.pdf",
+                "sha256": "2fa6b9899a19c4730026569800eb971ce2f372df5756b3396d48d0c81e13fdf6"
+              },
+              "page": "51",
+              "section": "Accordo particolare di settore Doppiaggio film",
+              "quote": "Lavoro straordinario notturno: prime due ore 50%; ore successive 85%"
+            },
+            "transformation": "The percentage is the maggiorazione of the hour (art. 18: \"maggiorando la quota oraria\"), over the hours of overtime of the day.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-23T13:34:11Z",
+              "effective_from": "2025-01-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T13:34:11Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-23-ai-cinema-audiovisivi-industria-overtime"
+            }
+          }
+        },
+        {
+          "code": "OT_DO_FESTIVO",
+          "description": "Straordinario festivo, doppiaggio",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2025-01-01",
+                "valid_until": null,
+                "value": "0.85"
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "holiday",
+            "sunday"
+          ],
+          "subsectors": [
+            "doppiaggio"
+          ],
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "es-allegati-ccnl-20cineaudiovisivo-2023-20luglio-202025-20testo-20definitivo-pdf",
+                "title": "CCNL Industria cineaudiovisiva, 23 luglio 2025, testo definitivo (ANICA, SLC-CGIL, Fistel-CISL, UILCOM-UIL)",
+                "kind": "associazione",
+                "url": "https://www.anica.it/multimedia/files/allegati/CCNL%20Cineaudiovisivo%2023%20luglio%202025%20Testo%20definitivo.pdf",
+                "sha256": "2fa6b9899a19c4730026569800eb971ce2f372df5756b3396d48d0c81e13fdf6"
+              },
+              "page": "51",
+              "section": "Accordo particolare di settore Doppiaggio film",
+              "quote": "Lavoro straordinario festivo 85%"
+            },
+            "transformation": "The percentage is the maggiorazione of the hour (art. 18: \"maggiorando la quota oraria\"), over the hours of overtime of the day.",
+            "note": "Art. 18 (PDF p. 13) counts as festive the overtime of a Sunday and of a holiday: \"quello compiuto di domenica o nelle altre giornate festive\".",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-23T13:34:11Z",
+              "effective_from": "2025-01-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T13:34:11Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-23-ai-cinema-audiovisivi-industria-overtime"
+            }
+          }
+        },
+        {
+          "code": "OT_DO_NOTTURNO_FESTIVO",
+          "description": "Straordinario notturno festivo, doppiaggio",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2025-01-01",
+                "valid_until": null,
+                "value": "1.00"
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "night_holiday",
+            "night_sunday"
+          ],
+          "subsectors": [
+            "doppiaggio"
+          ],
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "es-allegati-ccnl-20cineaudiovisivo-2023-20luglio-202025-20testo-20definitivo-pdf",
+                "title": "CCNL Industria cineaudiovisiva, 23 luglio 2025, testo definitivo (ANICA, SLC-CGIL, Fistel-CISL, UILCOM-UIL)",
+                "kind": "associazione",
+                "url": "https://www.anica.it/multimedia/files/allegati/CCNL%20Cineaudiovisivo%2023%20luglio%202025%20Testo%20definitivo.pdf",
+                "sha256": "2fa6b9899a19c4730026569800eb971ce2f372df5756b3396d48d0c81e13fdf6"
+              },
+              "page": "51",
+              "section": "Accordo particolare di settore Doppiaggio film",
+              "quote": "Lavoro straordinario notturno festivo 100%"
+            },
+            "transformation": "The percentage is the maggiorazione of the hour (art. 18: \"maggiorando la quota oraria\"), over the hours of overtime of the day.",
+            "note": "Art. 18 (PDF p. 13) counts as festive the overtime of a Sunday and of a holiday: \"quello compiuto di domenica o nelle altre giornate festive\".",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-23T13:34:11Z",
+              "effective_from": "2025-01-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T13:34:11Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-23-ai-cinema-audiovisivi-industria-overtime"
+            }
+          }
+        },
+        {
+          "code": "OT_SV_DIURNO",
+          "description": "Straordinario diurno, prima ora, sviluppo e stampa",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2025-01-01",
+                "valid_until": null,
+                "value": "0.25"
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "weekday"
+          ],
+          "subsectors": [
+            "sviluppo_stampa"
+          ],
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "es-allegati-ccnl-20cineaudiovisivo-2023-20luglio-202025-20testo-20definitivo-pdf",
+                "title": "CCNL Industria cineaudiovisiva, 23 luglio 2025, testo definitivo (ANICA, SLC-CGIL, Fistel-CISL, UILCOM-UIL)",
+                "kind": "associazione",
+                "url": "https://www.anica.it/multimedia/files/allegati/CCNL%20Cineaudiovisivo%2023%20luglio%202025%20Testo%20definitivo.pdf",
+                "sha256": "2fa6b9899a19c4730026569800eb971ce2f372df5756b3396d48d0c81e13fdf6"
+              },
+              "page": "52",
+              "section": "Accordo particolare di settore Sviluppo e stampa di pellicole cinematografiche",
+              "quote": "Lavoro straordinario: 1ª ora 25%, 2ª ora 35%; ore successive 40%"
+            },
+            "transformation": "The percentage is the maggiorazione of the hour (art. 18: \"maggiorando la quota oraria\"), over the hours of overtime of the day.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-23T13:34:11Z",
+              "effective_from": "2025-01-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T13:34:11Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-23-ai-cinema-audiovisivi-industria-overtime"
+            }
+          }
+        },
+        {
+          "code": "OT_SV_DIURNO_SECONDA",
+          "description": "Straordinario diurno, seconda ora, sviluppo e stampa",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2025-01-01",
+                "valid_until": null,
+                "value": "0.35"
+              }
+            ]
+          },
+          "hour_threshold_per_day": 1,
+          "applies_to_kinds": [
+            "weekday"
+          ],
+          "subsectors": [
+            "sviluppo_stampa"
+          ],
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "es-allegati-ccnl-20cineaudiovisivo-2023-20luglio-202025-20testo-20definitivo-pdf",
+                "title": "CCNL Industria cineaudiovisiva, 23 luglio 2025, testo definitivo (ANICA, SLC-CGIL, Fistel-CISL, UILCOM-UIL)",
+                "kind": "associazione",
+                "url": "https://www.anica.it/multimedia/files/allegati/CCNL%20Cineaudiovisivo%2023%20luglio%202025%20Testo%20definitivo.pdf",
+                "sha256": "2fa6b9899a19c4730026569800eb971ce2f372df5756b3396d48d0c81e13fdf6"
+              },
+              "page": "52",
+              "section": "Accordo particolare di settore Sviluppo e stampa di pellicole cinematografiche",
+              "quote": "Lavoro straordinario: 1ª ora 25%, 2ª ora 35%; ore successive 40%"
+            },
+            "transformation": "The percentage is the maggiorazione of the hour (art. 18: \"maggiorando la quota oraria\"), over the hours of overtime of the day.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-23T13:34:11Z",
+              "effective_from": "2025-01-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T13:34:11Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-23-ai-cinema-audiovisivi-industria-overtime"
+            }
+          }
+        },
+        {
+          "code": "OT_SV_DIURNO_SUCCESSIVE",
+          "description": "Straordinario diurno, ore successive, sviluppo e stampa",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2025-01-01",
+                "valid_until": null,
+                "value": "0.40"
+              }
+            ]
+          },
+          "hour_threshold_per_day": 2,
+          "applies_to_kinds": [
+            "weekday"
+          ],
+          "subsectors": [
+            "sviluppo_stampa"
+          ],
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "es-allegati-ccnl-20cineaudiovisivo-2023-20luglio-202025-20testo-20definitivo-pdf",
+                "title": "CCNL Industria cineaudiovisiva, 23 luglio 2025, testo definitivo (ANICA, SLC-CGIL, Fistel-CISL, UILCOM-UIL)",
+                "kind": "associazione",
+                "url": "https://www.anica.it/multimedia/files/allegati/CCNL%20Cineaudiovisivo%2023%20luglio%202025%20Testo%20definitivo.pdf",
+                "sha256": "2fa6b9899a19c4730026569800eb971ce2f372df5756b3396d48d0c81e13fdf6"
+              },
+              "page": "52",
+              "section": "Accordo particolare di settore Sviluppo e stampa di pellicole cinematografiche",
+              "quote": "Lavoro straordinario: 1ª ora 25%, 2ª ora 35%; ore successive 40%"
+            },
+            "transformation": "The percentage is the maggiorazione of the hour (art. 18: \"maggiorando la quota oraria\"), over the hours of overtime of the day.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-23T13:34:11Z",
+              "effective_from": "2025-01-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T13:34:11Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-23-ai-cinema-audiovisivi-industria-overtime"
+            }
+          }
+        },
+        {
+          "code": "OT_SV_SESTO_GIORNO",
+          "description": "Straordinario del sesto giorno, sviluppo e stampa",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2025-01-01",
+                "valid_until": null,
+                "value": "0.25"
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "saturday"
+          ],
+          "subsectors": [
+            "sviluppo_stampa"
+          ],
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "es-allegati-ccnl-20cineaudiovisivo-2023-20luglio-202025-20testo-20definitivo-pdf",
+                "title": "CCNL Industria cineaudiovisiva, 23 luglio 2025, testo definitivo (ANICA, SLC-CGIL, Fistel-CISL, UILCOM-UIL)",
+                "kind": "associazione",
+                "url": "https://www.anica.it/multimedia/files/allegati/CCNL%20Cineaudiovisivo%2023%20luglio%202025%20Testo%20definitivo.pdf",
+                "sha256": "2fa6b9899a19c4730026569800eb971ce2f372df5756b3396d48d0c81e13fdf6"
+              },
+              "page": "52",
+              "section": "Accordo particolare di settore Sviluppo e stampa di pellicole cinematografiche",
+              "quote": "Lavoro straordinario prestato nel 6° giorno 25%"
+            },
+            "transformation": "The percentage is the maggiorazione of the hour (art. 18: \"maggiorando la quota oraria\"), over the hours of overtime of the day.",
+            "note": "The sixth day has a row of its own, one rate for all its hours. The reading not taken: the higher rate of the following hours of a working day on the sixth day too.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-23T13:34:11Z",
+              "effective_from": "2025-01-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T13:34:11Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-23-ai-cinema-audiovisivi-industria-overtime"
+            }
+          }
+        },
+        {
+          "code": "OT_SV_NOTTURNO",
+          "description": "Straordinario notturno, prima ora, sviluppo e stampa",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2025-01-01",
+                "valid_until": null,
+                "value": "0.60"
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "night"
+          ],
+          "subsectors": [
+            "sviluppo_stampa"
+          ],
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "es-allegati-ccnl-20cineaudiovisivo-2023-20luglio-202025-20testo-20definitivo-pdf",
+                "title": "CCNL Industria cineaudiovisiva, 23 luglio 2025, testo definitivo (ANICA, SLC-CGIL, Fistel-CISL, UILCOM-UIL)",
+                "kind": "associazione",
+                "url": "https://www.anica.it/multimedia/files/allegati/CCNL%20Cineaudiovisivo%2023%20luglio%202025%20Testo%20definitivo.pdf",
+                "sha256": "2fa6b9899a19c4730026569800eb971ce2f372df5756b3396d48d0c81e13fdf6"
+              },
+              "page": "52",
+              "section": "Accordo particolare di settore Sviluppo e stampa di pellicole cinematografiche",
+              "quote": "Lavoro straordinario notturno: 1ª ora 60%, ore successive 80%"
+            },
+            "transformation": "The percentage is the maggiorazione of the hour (art. 18: \"maggiorando la quota oraria\"), over the hours of overtime of the day.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-23T13:34:11Z",
+              "effective_from": "2025-01-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T13:34:11Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-23-ai-cinema-audiovisivi-industria-overtime"
+            }
+          }
+        },
+        {
+          "code": "OT_SV_NOTTURNO_SUCCESSIVE",
+          "description": "Straordinario notturno, ore successive, sviluppo e stampa",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2025-01-01",
+                "valid_until": null,
+                "value": "0.80"
+              }
+            ]
+          },
+          "hour_threshold_per_day": 1,
+          "applies_to_kinds": [
+            "night"
+          ],
+          "subsectors": [
+            "sviluppo_stampa"
+          ],
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "es-allegati-ccnl-20cineaudiovisivo-2023-20luglio-202025-20testo-20definitivo-pdf",
+                "title": "CCNL Industria cineaudiovisiva, 23 luglio 2025, testo definitivo (ANICA, SLC-CGIL, Fistel-CISL, UILCOM-UIL)",
+                "kind": "associazione",
+                "url": "https://www.anica.it/multimedia/files/allegati/CCNL%20Cineaudiovisivo%2023%20luglio%202025%20Testo%20definitivo.pdf",
+                "sha256": "2fa6b9899a19c4730026569800eb971ce2f372df5756b3396d48d0c81e13fdf6"
+              },
+              "page": "52",
+              "section": "Accordo particolare di settore Sviluppo e stampa di pellicole cinematografiche",
+              "quote": "Lavoro straordinario notturno: 1ª ora 60%, ore successive 80%"
+            },
+            "transformation": "The percentage is the maggiorazione of the hour (art. 18: \"maggiorando la quota oraria\"), over the hours of overtime of the day.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-23T13:34:11Z",
+              "effective_from": "2025-01-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T13:34:11Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-23-ai-cinema-audiovisivi-industria-overtime"
+            }
+          }
+        },
+        {
+          "code": "OT_SV_FESTIVO",
+          "description": "Straordinario festivo, di giorno e di notte, sviluppo e stampa",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2025-01-01",
+                "valid_until": null,
+                "value": "0.80"
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "holiday",
+            "sunday",
+            "night_holiday",
+            "night_sunday"
+          ],
+          "subsectors": [
+            "sviluppo_stampa"
+          ],
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "es-allegati-ccnl-20cineaudiovisivo-2023-20luglio-202025-20testo-20definitivo-pdf",
+                "title": "CCNL Industria cineaudiovisiva, 23 luglio 2025, testo definitivo (ANICA, SLC-CGIL, Fistel-CISL, UILCOM-UIL)",
+                "kind": "associazione",
+                "url": "https://www.anica.it/multimedia/files/allegati/CCNL%20Cineaudiovisivo%2023%20luglio%202025%20Testo%20definitivo.pdf",
+                "sha256": "2fa6b9899a19c4730026569800eb971ce2f372df5756b3396d48d0c81e13fdf6"
+              },
+              "page": "52",
+              "section": "Accordo particolare di settore Sviluppo e stampa di pellicole cinematografiche",
+              "quote": "Lavoro festivo straordinario 80%"
+            },
+            "transformation": "The percentage is the maggiorazione of the hour (art. 18: \"maggiorando la quota oraria\"), over the hours of overtime of the day.",
+            "note": "Art. 18 (PDF p. 13) counts as festive the overtime of a Sunday and of a holiday: \"quello compiuto di domenica o nelle altre giornate festive\". No row for the festive overtime at night: the greater of the festive 80% and of the night 60% or 80% applies, since the rates do not add up and \"la maggiore assorbe la minore\" (art. 18).",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-23T13:34:11Z",
+              "effective_from": "2025-01-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T13:34:11Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-23-ai-cinema-audiovisivi-industria-overtime"
+            }
+          }
+        },
+        {
+          "code": "OT_TP_DIURNO_IMPIEGATI",
+          "description": "Straordinario diurno e del sesto giorno, prime due ore, impiegati dei teatri di posa",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2025-01-01",
+                "valid_until": null,
+                "value": "0.35"
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "weekday"
+          ],
+          "subsectors": [
+            "teatri_di_posa"
+          ],
+          "categories": [
+            "impiegato",
+            "quadro"
+          ],
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "es-allegati-ccnl-20cineaudiovisivo-2023-20luglio-202025-20testo-20definitivo-pdf",
+                "title": "CCNL Industria cineaudiovisiva, 23 luglio 2025, testo definitivo (ANICA, SLC-CGIL, Fistel-CISL, UILCOM-UIL)",
+                "kind": "associazione",
+                "url": "https://www.anica.it/multimedia/files/allegati/CCNL%20Cineaudiovisivo%2023%20luglio%202025%20Testo%20definitivo.pdf",
+                "sha256": "2fa6b9899a19c4730026569800eb971ce2f372df5756b3396d48d0c81e13fdf6"
+              },
+              "page": "54",
+              "section": "Accordo particolare di settore Teatri di posa, Lavoro straordinario, notturno e festivo",
+              "quote": "Per gli impiegati la percentuale prevista per il lavoro straordinario prestato nel 6° giorno e per lo straordinario diurno, viene mantenuta nella misura del 35%."
+            },
+            "transformation": "The percentage is the maggiorazione of the hour (art. 18: \"maggiorando la quota oraria\"), over the hours of overtime of the day.",
+            "note": "The text does not say whether the 35% also replaces the 40% of the third hour and the 60% of the following ones, which are higher. General criterion: it replaces the 30% alone. The reading not taken: 35% for every daytime hour. The quadri follow the impiegati (PDF p. 9).",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-23T13:34:11Z",
+              "effective_from": "2025-01-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T13:34:11Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-23-ai-cinema-audiovisivi-industria-overtime"
+            }
+          }
+        },
+        {
+          "code": "OT_TP_SESTO_GIORNO_IMPIEGATI",
+          "description": "Straordinario del sesto giorno, impiegati dei teatri di posa",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2025-01-01",
+                "valid_until": null,
+                "value": "0.35"
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "saturday"
+          ],
+          "subsectors": [
+            "teatri_di_posa"
+          ],
+          "categories": [
+            "impiegato",
+            "quadro"
+          ],
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "es-allegati-ccnl-20cineaudiovisivo-2023-20luglio-202025-20testo-20definitivo-pdf",
+                "title": "CCNL Industria cineaudiovisiva, 23 luglio 2025, testo definitivo (ANICA, SLC-CGIL, Fistel-CISL, UILCOM-UIL)",
+                "kind": "associazione",
+                "url": "https://www.anica.it/multimedia/files/allegati/CCNL%20Cineaudiovisivo%2023%20luglio%202025%20Testo%20definitivo.pdf",
+                "sha256": "2fa6b9899a19c4730026569800eb971ce2f372df5756b3396d48d0c81e13fdf6"
+              },
+              "page": "54",
+              "section": "Accordo particolare di settore Teatri di posa, Lavoro straordinario, notturno e festivo",
+              "quote": "Per gli impiegati la percentuale prevista per il lavoro straordinario prestato nel 6° giorno e per lo straordinario diurno, viene mantenuta nella misura del 35%."
+            },
+            "transformation": "The percentage is the maggiorazione of the hour (art. 18: \"maggiorando la quota oraria\"), over the hours of overtime of the day.",
+            "note": "The sixth day has a row of its own, one rate for all its hours. The reading not taken: the higher rate of the following hours of a working day on the sixth day too.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-23T13:34:11Z",
+              "effective_from": "2025-01-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T13:34:11Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-23-ai-cinema-audiovisivi-industria-overtime"
+            }
+          }
+        },
+        {
+          "code": "OT_TP_DIURNO",
+          "description": "Straordinario feriale, prime due ore, operai dei teatri di posa",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2025-01-01",
+                "valid_until": null,
+                "value": "0.30"
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "weekday"
+          ],
+          "subsectors": [
+            "teatri_di_posa"
+          ],
+          "categories": [
+            "operaio"
+          ],
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "es-allegati-ccnl-20cineaudiovisivo-2023-20luglio-202025-20testo-20definitivo-pdf",
+                "title": "CCNL Industria cineaudiovisiva, 23 luglio 2025, testo definitivo (ANICA, SLC-CGIL, Fistel-CISL, UILCOM-UIL)",
+                "kind": "associazione",
+                "url": "https://www.anica.it/multimedia/files/allegati/CCNL%20Cineaudiovisivo%2023%20luglio%202025%20Testo%20definitivo.pdf",
+                "sha256": "2fa6b9899a19c4730026569800eb971ce2f372df5756b3396d48d0c81e13fdf6"
+              },
+              "page": "53",
+              "section": "Accordo particolare di settore Teatri di posa, Lavoro straordinario, notturno e festivo",
+              "quote": "Lavoro straordinario feriale: prime due ore: 30% terza ora: 40% dalla 4ª ora in poi: 60%"
+            },
+            "transformation": "The percentage is the maggiorazione of the hour (art. 18: \"maggiorando la quota oraria\"), over the hours of overtime of the day.",
+            "note": "The scope clause (p. 54) names the impiegati of the teatri di posa; the note that sets the impiegati apart shows that the table is for the operai too.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-23T13:34:11Z",
+              "effective_from": "2025-01-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T13:34:11Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-23-ai-cinema-audiovisivi-industria-overtime"
+            }
+          }
+        },
+        {
+          "code": "OT_TP_SESTO_GIORNO",
+          "description": "Straordinario del sesto giorno, operai dei teatri di posa",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2025-01-01",
+                "valid_until": null,
+                "value": "0.30"
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "saturday"
+          ],
+          "subsectors": [
+            "teatri_di_posa"
+          ],
+          "categories": [
+            "operaio"
+          ],
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "es-allegati-ccnl-20cineaudiovisivo-2023-20luglio-202025-20testo-20definitivo-pdf",
+                "title": "CCNL Industria cineaudiovisiva, 23 luglio 2025, testo definitivo (ANICA, SLC-CGIL, Fistel-CISL, UILCOM-UIL)",
+                "kind": "associazione",
+                "url": "https://www.anica.it/multimedia/files/allegati/CCNL%20Cineaudiovisivo%2023%20luglio%202025%20Testo%20definitivo.pdf",
+                "sha256": "2fa6b9899a19c4730026569800eb971ce2f372df5756b3396d48d0c81e13fdf6"
+              },
+              "page": "53",
+              "section": "Accordo particolare di settore Teatri di posa, Lavoro straordinario, notturno e festivo",
+              "quote": "Lavoro straordinario prestato nel 6° giorno 30%"
+            },
+            "transformation": "The percentage is the maggiorazione of the hour (art. 18: \"maggiorando la quota oraria\"), over the hours of overtime of the day.",
+            "note": "The sixth day has a row of its own, one rate for all its hours. The reading not taken: the higher rate of the following hours of a working day on the sixth day too.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-23T13:34:11Z",
+              "effective_from": "2025-01-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T13:34:11Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-23-ai-cinema-audiovisivi-industria-overtime"
+            }
+          }
+        },
+        {
+          "code": "OT_TP_NOTTURNO",
+          "description": "Straordinario feriale di notte, prime due ore, teatri di posa",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2025-01-01",
+                "valid_until": null,
+                "value": "0.30"
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "night"
+          ],
+          "subsectors": [
+            "teatri_di_posa"
+          ],
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "es-allegati-ccnl-20cineaudiovisivo-2023-20luglio-202025-20testo-20definitivo-pdf",
+                "title": "CCNL Industria cineaudiovisiva, 23 luglio 2025, testo definitivo (ANICA, SLC-CGIL, Fistel-CISL, UILCOM-UIL)",
+                "kind": "associazione",
+                "url": "https://www.anica.it/multimedia/files/allegati/CCNL%20Cineaudiovisivo%2023%20luglio%202025%20Testo%20definitivo.pdf",
+                "sha256": "2fa6b9899a19c4730026569800eb971ce2f372df5756b3396d48d0c81e13fdf6"
+              },
+              "page": "53",
+              "section": "Accordo particolare di settore Teatri di posa, Lavoro straordinario, notturno e festivo",
+              "quote": "Lavoro straordinario feriale: prime due ore: 30% terza ora: 40% dalla 4ª ora in poi: 60%"
+            },
+            "transformation": "The percentage is the maggiorazione of the hour (art. 18: \"maggiorando la quota oraria\"), over the hours of overtime of the day.",
+            "note": "\"Feriale\" is read against \"festivo\", so it covers the night too: the agreement prints no row for overtime at night.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-23T13:34:11Z",
+              "effective_from": "2025-01-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T13:34:11Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-23-ai-cinema-audiovisivi-industria-overtime"
+            }
+          }
+        },
+        {
+          "code": "OT_TP_FERIALE_TERZA",
+          "description": "Straordinario feriale, terza ora, teatri di posa",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2025-01-01",
+                "valid_until": null,
+                "value": "0.40"
+              }
+            ]
+          },
+          "hour_threshold_per_day": 2,
+          "applies_to_kinds": [
+            "weekday",
+            "night"
+          ],
+          "subsectors": [
+            "teatri_di_posa"
+          ],
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "es-allegati-ccnl-20cineaudiovisivo-2023-20luglio-202025-20testo-20definitivo-pdf",
+                "title": "CCNL Industria cineaudiovisiva, 23 luglio 2025, testo definitivo (ANICA, SLC-CGIL, Fistel-CISL, UILCOM-UIL)",
+                "kind": "associazione",
+                "url": "https://www.anica.it/multimedia/files/allegati/CCNL%20Cineaudiovisivo%2023%20luglio%202025%20Testo%20definitivo.pdf",
+                "sha256": "2fa6b9899a19c4730026569800eb971ce2f372df5756b3396d48d0c81e13fdf6"
+              },
+              "page": "53",
+              "section": "Accordo particolare di settore Teatri di posa, Lavoro straordinario, notturno e festivo",
+              "quote": "Lavoro straordinario feriale: prime due ore: 30% terza ora: 40% dalla 4ª ora in poi: 60%"
+            },
+            "transformation": "The percentage is the maggiorazione of the hour (art. 18: \"maggiorando la quota oraria\"), over the hours of overtime of the day.",
+            "note": "\"Feriale\" is read against \"festivo\", so it covers the night too: the agreement prints no row for overtime at night.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-23T13:34:11Z",
+              "effective_from": "2025-01-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T13:34:11Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-23-ai-cinema-audiovisivi-industria-overtime"
+            }
+          }
+        },
+        {
+          "code": "OT_TP_FERIALE_QUARTA",
+          "description": "Straordinario feriale, dalla quarta ora, teatri di posa",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2025-01-01",
+                "valid_until": null,
+                "value": "0.60"
+              }
+            ]
+          },
+          "hour_threshold_per_day": 3,
+          "applies_to_kinds": [
+            "weekday",
+            "night"
+          ],
+          "subsectors": [
+            "teatri_di_posa"
+          ],
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "es-allegati-ccnl-20cineaudiovisivo-2023-20luglio-202025-20testo-20definitivo-pdf",
+                "title": "CCNL Industria cineaudiovisiva, 23 luglio 2025, testo definitivo (ANICA, SLC-CGIL, Fistel-CISL, UILCOM-UIL)",
+                "kind": "associazione",
+                "url": "https://www.anica.it/multimedia/files/allegati/CCNL%20Cineaudiovisivo%2023%20luglio%202025%20Testo%20definitivo.pdf",
+                "sha256": "2fa6b9899a19c4730026569800eb971ce2f372df5756b3396d48d0c81e13fdf6"
+              },
+              "page": "53",
+              "section": "Accordo particolare di settore Teatri di posa, Lavoro straordinario, notturno e festivo",
+              "quote": "Lavoro straordinario feriale: prime due ore: 30% terza ora: 40% dalla 4ª ora in poi: 60%"
+            },
+            "transformation": "The percentage is the maggiorazione of the hour (art. 18: \"maggiorando la quota oraria\"), over the hours of overtime of the day.",
+            "note": "\"Feriale\" is read against \"festivo\", so it covers the night too: the agreement prints no row for overtime at night.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-23T13:34:11Z",
+              "effective_from": "2025-01-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T13:34:11Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-23-ai-cinema-audiovisivi-industria-overtime"
+            }
+          }
+        },
+        {
+          "code": "OT_TP_FESTIVO",
+          "description": "Straordinario festivo, prime due ore, teatri di posa",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2025-01-01",
+                "valid_until": null,
+                "value": "0.80"
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "holiday",
+            "sunday",
+            "night_holiday",
+            "night_sunday"
+          ],
+          "subsectors": [
+            "teatri_di_posa"
+          ],
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "es-allegati-ccnl-20cineaudiovisivo-2023-20luglio-202025-20testo-20definitivo-pdf",
+                "title": "CCNL Industria cineaudiovisiva, 23 luglio 2025, testo definitivo (ANICA, SLC-CGIL, Fistel-CISL, UILCOM-UIL)",
+                "kind": "associazione",
+                "url": "https://www.anica.it/multimedia/files/allegati/CCNL%20Cineaudiovisivo%2023%20luglio%202025%20Testo%20definitivo.pdf",
+                "sha256": "2fa6b9899a19c4730026569800eb971ce2f372df5756b3396d48d0c81e13fdf6"
+              },
+              "page": "53",
+              "section": "Accordo particolare di settore Teatri di posa, Lavoro straordinario, notturno e festivo",
+              "quote": "Lavoro festivo straordinario: prime due ore: 80% terza ora: 90% sino alle ore 24: 100%"
+            },
+            "transformation": "The percentage is the maggiorazione of the hour (art. 18: \"maggiorando la quota oraria\"), over the hours of overtime of the day.",
+            "note": "Art. 18 (PDF p. 13) counts as festive the overtime of a Sunday and of a holiday: \"quello compiuto di domenica o nelle altre giornate festive\". No row for the night.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-23T13:34:11Z",
+              "effective_from": "2025-01-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T13:34:11Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-23-ai-cinema-audiovisivi-industria-overtime"
+            }
+          }
+        },
+        {
+          "code": "OT_TP_FESTIVO_TERZA",
+          "description": "Straordinario festivo, terza ora, teatri di posa",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2025-01-01",
+                "valid_until": null,
+                "value": "0.90"
+              }
+            ]
+          },
+          "hour_threshold_per_day": 2,
+          "applies_to_kinds": [
+            "holiday",
+            "sunday",
+            "night_holiday",
+            "night_sunday"
+          ],
+          "subsectors": [
+            "teatri_di_posa"
+          ],
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "es-allegati-ccnl-20cineaudiovisivo-2023-20luglio-202025-20testo-20definitivo-pdf",
+                "title": "CCNL Industria cineaudiovisiva, 23 luglio 2025, testo definitivo (ANICA, SLC-CGIL, Fistel-CISL, UILCOM-UIL)",
+                "kind": "associazione",
+                "url": "https://www.anica.it/multimedia/files/allegati/CCNL%20Cineaudiovisivo%2023%20luglio%202025%20Testo%20definitivo.pdf",
+                "sha256": "2fa6b9899a19c4730026569800eb971ce2f372df5756b3396d48d0c81e13fdf6"
+              },
+              "page": "53",
+              "section": "Accordo particolare di settore Teatri di posa, Lavoro straordinario, notturno e festivo",
+              "quote": "Lavoro festivo straordinario: prime due ore: 80% terza ora: 90% sino alle ore 24: 100%"
+            },
+            "transformation": "The percentage is the maggiorazione of the hour (art. 18: \"maggiorando la quota oraria\"), over the hours of overtime of the day.",
+            "note": "Art. 18 (PDF p. 13) counts as festive the overtime of a Sunday and of a holiday: \"quello compiuto di domenica o nelle altre giornate festive\". No row for the night.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-23T13:34:11Z",
+              "effective_from": "2025-01-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T13:34:11Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-23-ai-cinema-audiovisivi-industria-overtime"
+            }
+          }
+        },
+        {
+          "code": "OT_TP_FESTIVO_QUARTA",
+          "description": "Straordinario festivo, dalla quarta ora, teatri di posa",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2025-01-01",
+                "valid_until": null,
+                "value": "1.00"
+              }
+            ]
+          },
+          "hour_threshold_per_day": 3,
+          "applies_to_kinds": [
+            "holiday",
+            "sunday",
+            "night_holiday",
+            "night_sunday"
+          ],
+          "subsectors": [
+            "teatri_di_posa"
+          ],
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "es-allegati-ccnl-20cineaudiovisivo-2023-20luglio-202025-20testo-20definitivo-pdf",
+                "title": "CCNL Industria cineaudiovisiva, 23 luglio 2025, testo definitivo (ANICA, SLC-CGIL, Fistel-CISL, UILCOM-UIL)",
+                "kind": "associazione",
+                "url": "https://www.anica.it/multimedia/files/allegati/CCNL%20Cineaudiovisivo%2023%20luglio%202025%20Testo%20definitivo.pdf",
+                "sha256": "2fa6b9899a19c4730026569800eb971ce2f372df5756b3396d48d0c81e13fdf6"
+              },
+              "page": "53",
+              "section": "Accordo particolare di settore Teatri di posa, Lavoro straordinario, notturno e festivo",
+              "quote": "Lavoro festivo straordinario: prime due ore: 80% terza ora: 90% sino alle ore 24: 100%"
+            },
+            "transformation": "The percentage is the maggiorazione of the hour (art. 18: \"maggiorando la quota oraria\"), over the hours of overtime of the day.",
+            "note": "Art. 18 (PDF p. 13) counts as festive the overtime of a Sunday and of a holiday: \"quello compiuto di domenica o nelle altre giornate festive\". No row for the night. \"Sino alle ore 24\": the festive day ends at midnight.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-23T13:34:11Z",
+              "effective_from": "2025-01-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T13:34:11Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-23-ai-cinema-audiovisivi-industria-overtime"
             }
           }
         }
@@ -2916,7 +4148,14 @@
               "verification_status": "verified",
               "review_id": "2026-11-28-ai-cinema-audiovisivi-industria-time-supplements"
             }
-          }
+          },
+          "subsectors": [
+            "distribuzione",
+            "produzione",
+            "sviluppo_stampa",
+            "teatri_di_posa",
+            "doppiaggio"
+          ]
         },
         {
           "code": "U_NIGHT_EARLY_1",

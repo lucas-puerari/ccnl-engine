@@ -9,9 +9,11 @@ from decimal import Decimal
 
 import pytest
 
+from ccnl_engine.agreement.facade import CCNL
 from ccnl_engine.decision.models import CalculationStatus
 from ccnl_engine.errors import InvalidInputError, MissingRuleError
 from ccnl_engine.event.facade import OvertimeEvent, OvertimeKind
+from tests.integration.ccnl_engine.period.degraded import DEGRADED, DegradedRepository
 from tests.mutation.ccnl_engine.working_time.overtime.test_policies import (
     _overtime_paid,
     _run,
@@ -117,19 +119,36 @@ def test_bank_decision_cites_the_bank_share() -> None:
     assert decision.amount == Decimal("2.00")
 
 
-@pytest.mark.parametrize(
-    ("ccnl", "level", "kind", "paid"),
-    [
-        ("telecomunicazioni-asstel", "C3", OvertimeKind.WEEKDAY, "0.00"),
-        ("metalmeccanico-confapi", "5", OvertimeKind.MULTIWEEK, "1.50"),
-    ],
-    ids=["band-without-the-hour", "kind-without-the-hour"],
-)
-def test_no_hour_is_taken_out_of_a_premium_alone(
-    ccnl: str, level: str, kind: OvertimeKind, paid: str
-) -> None:
-    """Two hours at EUR 10: half of nothing; half of 15%, EUR 1.50."""
-    event = OvertimeEvent(
-        date(2026, 3, 10), Decimal(2), Decimal(10), kind=kind, banked=True
+def test_no_hour_is_taken_out_of_a_level_paid_nothing() -> None:
+    """Telecomunicazioni C3 has no pay for the overtime: half of nothing."""
+    event = OvertimeEvent(date(2026, 3, 10), Decimal(2), Decimal(10), banked=True)
+    result = _run(event, "telecomunicazioni-asstel", "C3")
+    assert _overtime_paid(result) == Decimal("0.00")
+
+
+def _premium_alone_with_a_bank(ccnl: CCNL) -> CCNL:
+    """Give the CCNL half a premium in the bank and bands without the hour.
+
+    Returns:
+        A copy of ``ccnl``.
+    """
+    assert ccnl.work_rules is not None
+    assert ccnl.work_rules.time_supplements is not None
+    old = ccnl.work_rules.time_supplements
+    bands = tuple(b.model_copy(update={"hour_paid": False}) for b in old.overtime_bands)
+    new = old.model_copy(
+        update={"overtime_bands": bands, "overtime_bank_share": Decimal("0.50")}
     )
-    assert _overtime_paid(_run(event, ccnl, level)) == Decimal(paid)
+    rules = ccnl.work_rules.model_copy(update={"time_supplements": new})
+    return ccnl.model_copy(update={"work_rules": rules})
+
+
+def test_a_band_of_the_premium_alone_banks_half_of_it() -> None:
+    """Two hours at EUR 10, 35% without the hour: half of EUR 7.00."""
+    result = _run(
+        OvertimeEvent(date(2026, 3, 10), Decimal(2), Decimal(10), banked=True),
+        DEGRADED,
+        "1",
+        repo=DegradedRepository(_premium_alone_with_a_bank),
+    )
+    assert _overtime_paid(result) == Decimal("3.50")

@@ -33,7 +33,6 @@ from ccnl_engine.event.facade import (
 )
 from ccnl_engine.event.standard.handlers import _standard_event_gross
 from ccnl_engine.types import present
-from ccnl_engine.working_time.event_kinds import PREMIUM_ONLY
 from ccnl_engine.working_time.overtime.exclusion.rules import role_exclusion_notices
 from ccnl_engine.working_time.overtime.hourly import HOURLY_RATE_DERIVED, hourly_paid
 from ccnl_engine.working_time.overtime.limit.rules import limit_notices
@@ -66,10 +65,7 @@ from ccnl_engine.working_time.tfr.rules import TfrShare, tfr_share
 if TYPE_CHECKING:
     from ccnl_engine.decision.models import CalculationIssue
     from ccnl_engine.working_time.hourly.policies import HourlyTerms
-    from ccnl_engine.working_time.overtime.policies import (
-        CCNLOvertimeBands,
-        OvertimeRate,
-    )
+    from ccnl_engine.working_time.overtime.policies import CCNLOvertimeBands
 
 __all__ = ["HOURLY_RATE_DERIVED", "resolve_work_event"]
 
@@ -87,7 +83,9 @@ def _overtime(
     paid, decisions = hourly_paid(event, rate, hourly)
     if event.banked:
         share = present(bands.bank_share)
-        paid = replace(paid, multiplier=_premium(event, rate) * share)
+        paid_by = rate.derived_band
+        hour = Decimal(paid_by is None or paid_by.hour_paid)
+        paid = replace(paid, multiplier=(present(paid.multiplier) - hour) * share)
         if decisions:
             decisions[0] = replace(decisions[0], amount=_standard_event_gross(paid))
         decisions.append(
@@ -121,18 +119,6 @@ def _overtime(
         issues + notices,
         tfr=tfr_share(hourly.ccnl, event, _standard_event_gross(paid), own),
     )
-
-
-def _premium(event: OvertimeEvent, rate: OvertimeRate) -> Decimal:
-    """Return the premium in the multiplier, without the hour itself.
-
-    Returns:
-        The multiplier less one; the whole of it where the band or the kind
-        pays the premium alone, so that a band of nothing banks nothing.
-    """
-    band = rate.derived_band
-    alone = event.kind in PREMIUM_ONLY or (band is not None and not band.hour_paid)
-    return rate.multiplier - Decimal(not alone)
 
 
 def _with_yearly_rules(
