@@ -601,3 +601,78 @@ def test_a_marriage_leave_across_the_change() -> None:
     )
 
     assert _items(result) == {"0_abs": Decimal("623.85"), "0_inps": Decimal("564.65")}
+
+
+_LEVEL_2 = (("4", _FULL), ("2", _FULL))
+_UP = (("3", _FULL), ("2", _FULL))
+_DOWN = (("2", _FULL), ("3", _FULL))
+_COMMERCIO = "commercio-confcommercio"
+_LOGISTICA = "logistica-trasporto-confetra"
+
+
+def _off(first: int, last: int) -> AbsenceEvent:
+    """Return an unpaid absence from ``first`` to ``last``.
+
+    Returns:
+        The absence, eight hours for each Monday to Friday.
+    """
+    days = len(_weekdays(first, last))
+    return AbsenceEvent(
+        _day(first),
+        Decimal(8 * days),
+        end_date=_day(last),
+        working_days=days,
+        no_pay_due=True,
+    )
+
+
+@pytest.mark.parametrize(
+    ("ccnl_id", "terms", "expected", "kept"),
+    [
+        (_COMMERCIO, _LEVEL_2, "2101.66", "0"),
+        (_LOGISTICA, _UP, "2165.88", "10.41"),
+        (_LOGISTICA, _DOWN, "2152.57", "10.35"),
+        (_COMMERCIO, _RAISED, "1412.08", "0"),
+    ],
+)
+def test_a_month_without_work_takes_off_all_its_pay(
+    ccnl_id: str, terms: tuple[_Terms, ...], expected: str, kept: str
+) -> None:
+    """Absent from the 1st to the 30th: only the holiday of Sunday the 1st is paid.
+
+    The pay is the mean by payable day, 12 before the change and 13 after in
+    Commercio, 10 and 11 in Logistica: 1,858.00 and 2,326.59; 2,019.65 and
+    2,298.80; 929.00 and 1,858.00.  The cents are of the single elements.  The
+    EDR of 2021 of Logistica, 9.70 and 11.06, stays: the month pays a holiday.
+    """
+    result = _run(terms, _off(1, 30), ccnl_id=ccnl_id)
+    earned = sum(
+        i.amount
+        for i in result.pay_items
+        if i.kind.endswith("_earning") and not i.item_id.startswith("sunday_holiday")
+    )
+
+    assert _of(result, "0") == _amounts(expected)
+    assert earned == Decimal(expected) + Decimal(kept)
+
+
+@pytest.mark.parametrize(
+    ("ccnl_id", "terms", "expected"),
+    [
+        (_COMMERCIO, _LEVEL_2, ("970.00", "1131.66")),
+        (_LOGISTICA, _UP, ("984.50", "1181.38")),
+        (_LOGISTICA, _DOWN, ("978.45", "1174.12")),
+        (_COMMERCIO, _RAISED, ("651.74", "760.34")),
+    ],
+)
+def test_an_absence_takes_the_rest_beside_a_sickness(
+    ccnl_id: str, terms: tuple[_Terms, ...], expected: tuple[str, str]
+) -> None:
+    """Sick to the 15th and absent from the 16th: together all the pay.
+
+    2,101.66, 2,165.88, 2,152.57 and 1,412.08, less what the sickness takes.
+    """
+    sick = SicknessEpisode("s", _day(1), _day(15))
+    result = _run(terms, sick, _off(16, 30), ccnl_id=ccnl_id)
+
+    assert _of(result, "0_abs", "1") == _amounts(*expected)

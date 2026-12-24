@@ -186,7 +186,10 @@ def on_its_days(
     ctx = replace(
         ctx,
         hourly=replace(
-            of_days.hourly, pay_chain=run.pay_chain, holiday_paid=run.holiday_paid
+            of_days.hourly,
+            pay_chain=run.pay_chain,
+            holiday_paid=run.holiday_paid,
+            deduction=run.deduction,
         ),
         overtime_bands=of_days.overtime_bands,
         standby=of_days.standby,
