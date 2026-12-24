@@ -188,7 +188,10 @@ def _amount(result: PeriodResult, item_id: str) -> Decimal:
 
 
 def test_como_vestiario_and_fondo_prevedi_take_no_share() -> None:
-    """12.12 more in the base; no solidarity on the Fondo Prevedi."""
+    """12.12 more in the base; no solidarity on the Fondo Prevedi.
+
+    The 18.5% of Como is on the EDR too.
+    """
     with_share = _run()
     without = _run(PayrollEngine(repository=_WithoutShare()))
     items = {i.item_id for i in with_share.pay_items}
@@ -196,8 +199,8 @@ def test_como_vestiario_and_fondo_prevedi_take_no_share() -> None:
     assert _amount(with_share, "fondo_prevedi_2026-03-regular_er") == Decimal("2.30")
     assert _amount(with_share, "vestiario_2026-03-regular_er") == Decimal("10.53")
     assert "fondo_prevedi_2026-03-regular_solidarity" not in items
-    assert _ivs_employee(without) == (Decimal("2360.00"), Decimal("216.88"))
-    assert _ivs_employee(with_share) == (Decimal("2373.00"), Decimal("218.08"))
+    assert _ivs_employee(without) == (Decimal("2362.00"), Decimal("217.07"))
+    assert _ivs_employee(with_share) == (Decimal("2374.00"), Decimal("218.17"))
 
 
 def test_the_bundled_como_element() -> None:

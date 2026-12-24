@@ -311,9 +311,9 @@ def test_ance_takes_the_provincial_its_into_the_base() -> None:
 
     12.521503 x 5.714286 x 0.2538 x 30 = 544.79: the injury base names no
     mensa.  The injury days earn the Cassa Edile on its own base, the
-    Totale 1 of the table with the mensa of 0.40, 12.921503 an hour:
-    Friday 2 January (day 1) 8 hours, 103.37 at 18.5% = 19.12; the 19
-    working days from day 4, 152 hours, 1,964.07 at 7.4% = 145.34.
+    Totale 1 of the table with the mensa of 0.40 and the EDR of 0.059711,
+    12.981214 an hour: Friday 2 January (day 1) 8 hours, 103.85 at 18.5% =
+    19.21; the 19 working days from day 4, 152 hours, 1,973.14 at 7.4% = 146.01.
     """
     result = ENGINE.calculate_period(
         PeriodInput(
@@ -347,8 +347,8 @@ def test_ance_takes_the_provincial_its_into_the_base() -> None:
     items = _items(result)
 
     assert items["intg"] == Decimal("544.79")
-    assert items["cassa_edile_injury0"] == Decimal("19.12")
-    assert items["cassa_edile_injury1"] == Decimal("145.34")
+    assert items["cassa_edile_injury0"] == Decimal("19.21")
+    assert items["cassa_edile_injury1"] == Decimal("146.01")
     (decision,) = [
         d for d in result.decisions if d.reason_code == "ccnl_treatment_applied"
     ]

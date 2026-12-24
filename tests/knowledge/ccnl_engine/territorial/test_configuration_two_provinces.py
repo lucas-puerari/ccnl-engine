@@ -13,7 +13,7 @@ elements (amounts of the Cassa Edile tables in force from 1 March 2026):
 
 The percentages of the CCNL (riposi annui 4.95%, Cassa Edile ferie and
 gratifica 18.5%) apply to minimo, contingenza and ITS, and in Alessandria
-to the mensa as well, which its table puts in that base; the EVR, the EDR
+to the mensa and the EDR as well, which its table puts in that base; the EVR
 and the Milano mensa and trasporto are in none of them.
 """
 
@@ -105,7 +105,9 @@ def _percentage_base(province: str) -> Decimal:
     own = _provincial(province)
     base = _NATIONAL["base_salary"] + _NATIONAL["allowance_CONTINGENZA"]
     base += own["allowance_its"]
-    return base + (own["allowance_mensa"] if province == "IT-AL" else _D(0))
+    if province == "IT-AL":
+        base += own["allowance_mensa"] + _NATIONAL["allowance_EDR"]
+    return base
 
 
 @pytest.mark.parametrize("province", ["IT-MI", "IT-AL"])
@@ -132,15 +134,15 @@ def test_each_province_pays_its_own_elements(province: str) -> None:
 
 
 @pytest.mark.parametrize(
-    ("province", "gross"), [("IT-MI", _D("2836.29")), ("IT-AL", _D("2615.03"))]
+    ("province", "gross"), [("IT-MI", _D("2836.29")), ("IT-AL", _D("2617.39"))]
 )
 def test_the_gross_is_the_national_part_the_province_and_its_percentages(
     province: str, gross: Decimal
 ) -> None:
     """Milano: base 1,997.83, riposi 98.89, Cassa 369.60, gross 2,836.29.
 
-    Alessandria: base 2,073.43 (the mensa joins it), riposi 102.63, Cassa
-    383.58, gross 2,615.03.
+    Alessandria: base 2,083.46 (the mensa and the EDR join it), riposi 103.13,
+    Cassa 385.44, gross 2,617.39.
     """
     result = _march(province)
     items = {i.item_id.removesuffix(f"_{_RUN}"): i.amount for i in result.pay_items}
@@ -158,7 +160,7 @@ def test_the_gross_is_the_national_part_the_province_and_its_percentages(
 
 
 def test_the_two_provinces_differ_only_by_their_tables() -> None:
-    """2,836.29 - 2,615.03 = 221.26: elements and percentages of each table."""
+    """2,836.29 - 2,617.39 = 218.90: elements and percentages of each table."""
     milano, alessandria = _march("IT-MI"), _march("IT-AL")
 
     def own(province: str) -> Decimal:

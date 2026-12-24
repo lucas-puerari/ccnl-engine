@@ -150,16 +150,16 @@ def test_milano_its_is_in_the_percentages_and_the_cassa_base_the_evr_is_not() ->
 
 
 def test_alessandria_puts_the_mensa_and_the_edr_in_the_totale_1() -> None:
-    """Mensa 0.45 x 168 = 75.60 joins minimo, contingenza and ITS: 2073.43.
+    """Mensa 0.45 x 168 = 75.60 and the EDR of 10.03 join minimo, contingenza and ITS.
 
-    4.95% = 102.63; the Totale 1 adds the EDR of 10.03: 2083.46, Cassa
+    The Totale 1 is 2083.46: 4.95% = 103.13, Cassa
     1.87% = 38.96 and 0.38% = 7.92, APE 2.80% = 58.34.
     """
     result = _run("IT-AL")
     amounts = _amounts(result)
     assert amounts["allowance_mensa"] == Decimal("75.60")
     assert amounts["allowance_EDR"] == Decimal("10.03")
-    assert amounts["riposi_annui"] == Decimal("102.63")
+    assert amounts["riposi_annui"] == Decimal("103.13")
     funds = _amounts_of_funds(result)
     assert funds["cassa_edile_contributi_er"] == Decimal("38.96")
     assert funds["cassa_edile_contributi_emp"] == Decimal("7.92")
@@ -279,7 +279,8 @@ def test_salerno_pays_hourly_allowances_and_a_gestione_without_edr() -> None:
 
     Gestione on minimo 1269.53, contingenza 501.50 and ITS 216.72 (art. 16 of
     the contratto integrativo: no EDR), 1987.75: 1.875% = 37.27 and
-    0.375% = 7.45; the other funds state no base.
+    0.375% = 7.45, and the APE of the Cassa 1.84% = 36.57; the other funds state
+    no base.
     """
     result = _run("IT-SA")
     amounts = _amounts(result)
@@ -296,7 +297,7 @@ def test_salerno_pays_hourly_allowances_and_a_gestione_without_edr() -> None:
     funds = _amounts_of_funds(result)
     assert funds["cassa_edile_contributi_er"] == Decimal("37.27")
     assert funds["cassa_edile_contributi_emp"] == Decimal("7.45")
-    assert "ape_er" not in funds
+    assert funds["ape_er"] == Decimal("36.57")
     assert _territorial_codes(result) == []
 
 
@@ -338,14 +339,17 @@ def test_lecce_pays_the_cipl_evr_and_charges_the_cipl_funds() -> None:
     assert _territorial_codes(result) == []
 
 
-def test_varese_pays_its_the_2026_evr_and_the_daily_mensa_and_no_cassa_fund() -> None:
-    """ITS 1.33 and EVR 0.23 an hour (verbale 2026), mensa 9.65 a day."""
+def test_varese_pays_its_the_2026_evr_and_the_daily_mensa_and_the_ape_alone() -> None:
+    """ITS 1.33 and EVR 0.23 an hour (verbale 2026), mensa 9.65 a day.
+
+    APE of Lombardia, 2.83% of 1269.53 + 501.50 + 223.44 = 1994.47: 56.44.
+    """
     result = _run("IT-VA")
     amounts = _amounts(result)
     assert amounts["allowance_its"] == Decimal("1.33") * _HOURS == Decimal("223.44")
     assert amounts["allowance_evr"] == Decimal("0.23") * _HOURS == Decimal("38.64")
     assert amounts["allowance_mensa"] == Decimal("9.65") * _DAYS == Decimal("202.65")
-    assert _amounts_of_funds(result) == {}
+    assert _amounts_of_funds(result) == {"ape_er": Decimal("56.44")}
     assert _territorial_codes(result) == []
 
 
