@@ -54,6 +54,8 @@ alimentari-federalimentare 3A operaio 3 1746.84 1561.62 185.22 9.26
 alimentaristi-cooperative-e016 3A operaio 3 1746.84 1561.62 185.22 9.26
 autostrade-trafori C impiegato 9 1975.70 1910.70 65.00 3.25
 chimica-farmaceutica-federchimica E1 - 3 2088.28 2002.28 86.00 4.30
+cooperative-sociali C1 impiegato 3 1545.21 1425.21 120.00 6.00
+cooperative-sociali E2Q quadro 3 1985.42 1831.71 153.71 7.69
 dmo-federdistribuzione IV impiegato 3 1257.46 1122.46 135.00 6.75
 edilizia-ance-impiegati 4 impiegato 2 1494.31 1382.31 112.00 5.60
 edilizia-ance-impiegati 4 impiegato 3 1564.31 1382.31 182.00 9.10
