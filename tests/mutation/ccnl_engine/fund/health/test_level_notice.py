@@ -50,10 +50,13 @@ def test_a_fund_is_told_to_its_levels_and_provinces(
         request=SimpleNamespace(
             work_province="IT-MI",
             funds_joined_before=None,
+            funds_paid_this_year=None,
+            employment_period=None,
             employer=SimpleNamespace(options={}),
         ),
         proration=SimpleNamespace(idle=Decimal(0)),
         run_id="run",
+        run_kind=None,
     )
 
     notices = fund_notices(ctx, (), None, ())  # type: ignore[arg-type]

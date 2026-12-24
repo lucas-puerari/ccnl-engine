@@ -2,10 +2,12 @@
 
 from __future__ import annotations
 
+from datetime import timedelta
 from typing import TYPE_CHECKING
 
 from ccnl_engine.absence.inputs import AbsenceEvent
 from ccnl_engine.absence.insured.accrual.rules import unaccrued_days
+from ccnl_engine.absence.insured.parental.inputs import ParentalLeaveEvent
 from ccnl_engine.apprenticeship.progress.rules import request_half
 from ccnl_engine.employment.apprentice.inputs import Apprentice, ApprenticeshipProgramme
 from ccnl_engine.employment.full_time.rules import part_time_ratio
@@ -40,6 +42,12 @@ def accrual_facts(ctx: RunContext, rules: LeaveRules) -> AccrualFacts:
     suspended = frozenset(
         day for event in absences if event.suspends_accrual for day in event.days
     ) | unaccrued_days(request.events, ctx.contract.ccnl)
+    parental = frozenset(
+        event.started_on + timedelta(days=n)
+        for event in request.events
+        if isinstance(event, ParentalLeaveEvent)
+        for n in range((event.ended_on - event.started_on).days + 1)
+    )
     month, period = request.period_id, request.employment_period
     week = request.full_time_weekly_hours
     known = all(e.suspends_accrual is not None for e in absences)
@@ -56,6 +64,10 @@ def accrual_facts(ctx: RunContext, rules: LeaveRules) -> AccrualFacts:
             month.year, month.month, period, frozenset(), known=True
         ),
         unpaid_share=unpaid.share,
+        parental_share=month_absences(ctx, suspended | parental).share,
+        paid=month_service(
+            month.year, month.month, period, unpaid.whole | suspended, known=True
+        ),
         festivities=festivities_served(competence, period, unpaid.whole | suspended),
         headcount=request.employer.headcount.value,
         hired_on=None if period is None else period.started_on,

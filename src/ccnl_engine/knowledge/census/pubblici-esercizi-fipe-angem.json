@@ -1295,6 +1295,30 @@
       "remediation": "Recheck the linked tests against the article when the text changes"
     },
     {
+      "id": "leave_unpaid_absence",
+      "institute": "leave",
+      "variant": "unpaid_absence",
+      "source": {
+        "document_id": "fipe-ccnl-2018-02-08",
+        "section": "Articolo 114 comma 14"
+      },
+      "discriminant": "unpaid_absence",
+      "rule": "work_rules.leave_rules.permits",
+      "calculation": "leave",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/leave/test_fipe_unpaid_permits_text.py::test_a_month_without_pay_leaves_no_hours_to_pay[pubblici-esercizi-fipe-angem]",
+        "tests/knowledge/ccnl_engine/leave/test_fipe_unpaid_permits_text.py::test_the_days_left_add_up_in_the_year[pubblici-esercizi-fipe-angem]",
+        "tests/knowledge/ccnl_engine/leave/test_fipe_unpaid_permits_text.py::test_the_days_without_pay_leave_the_month[half-pubblici-esercizi-fipe-angem]",
+        "tests/knowledge/ccnl_engine/leave/test_fipe_unpaid_permits_text.py::test_the_days_without_pay_leave_the_month[hour-pubblici-esercizi-fipe-angem]",
+        "tests/knowledge/ccnl_engine/leave/test_fipe_unpaid_permits_text.py::test_the_days_without_pay_leave_the_month[month-pubblici-esercizi-fipe-angem]",
+        "tests/knowledge/ccnl_engine/leave/test_fipe_unpaid_permits_text.py::test_the_days_without_pay_leave_the_month[parental-pubblici-esercizi-fipe-angem]",
+        "tests/knowledge/ccnl_engine/leave/test_fipe_unpaid_permits_text.py::test_the_days_without_pay_leave_the_month[strike-pubblici-esercizi-fipe-angem]",
+        "tests/knowledge/ccnl_engine/leave/test_fipe_unpaid_permits_text.py::test_the_days_without_pay_leave_the_month[week-pubblici-esercizi-fipe-angem]"
+      ],
+      "remediation": "The renewal of 5 June 2024 (p. 15) keeps the maternity, the paternity and the parental leave in. Recheck the linked tests against art. 114 cc. 13-14 (2018 text, PDF p. 95) when the text changes"
+    },
+    {
       "id": "maternity_2018_topup",
       "institute": "maternity",
       "variant": "topup_2018",

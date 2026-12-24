@@ -27,7 +27,7 @@ class MonthDeduction:
             that ``amount`` leaves unpaid: no cash, but part of the TFR base.
         days_left: Payable days of the month no absence covers, a part of a day
             when the hours are deducted.
-        notice: Notice on the days stated, on one absence of the run.
+        notice: Notice on the days or hours stated, on one absence of the run.
         outside_tfr: Part of ``amount`` the TFR base never had, set for a
             month without pay: the deduction does not take it off that base.
         rest: Whether other suspensions of the month deduct the rest of it.
