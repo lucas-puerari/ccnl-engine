@@ -24,7 +24,7 @@ if TYPE_CHECKING:
     from ccnl_engine.absence.inputs import AbsenceEvent
     from ccnl_engine.absence.models import AbsenceRules
     from ccnl_engine.absence.policies import AbsenceQuota
-    from ccnl_engine.working_time.hourly.policies import HourlyTerms
+    from ccnl_engine.working_time.hourly.policies import HourlyBase, HourlyTerms
 
 __all__ = ["FIVE_DAY_WEEK", "day_quota", "five_day_notice", "hours_left"]
 
@@ -33,29 +33,31 @@ FIVE_DAY_WEEK = "absence_week_of_five_twenty_sixths"
 
 
 def day_quota(
-    quota: AbsenceQuota, rules: AbsenceRules, terms: HourlyTerms, day: date
+    base: HourlyBase, rules: AbsenceRules, terms: HourlyTerms, day: date
 ) -> Decimal:
     """Return the pay of one payable day the limit leaves to a day worked.
 
     Args:
-        quota: The quota of an absence of the month.
+        base: The pay a day of absence divides
+            (:func:`~ccnl_engine.absence.policies.day_base`).
         rules: The verified absence rule of the CCNL.
         terms: The hourly terms of the run.
         day: A day of the month.
 
     Returns:
         The daily quota, ``daily_hours`` at the hourly one for a CCNL that
-        deducts by the hour; zero for a part-time worker, whose day is another:
-        the pay limits the absences.
+        deducts by the hour; zero, so that the pay alone limits the absences,
+        for a part-timer there or on a vertical pattern, whose day is another.
     """
     method = rules.daily_divisor_method
-    if terms.part_time:
+    by_hour = method is DailyDivisorMethod.BY_HOURLY
+    if terms.part_time and (by_hour or terms.vertical):
         return Decimal(0)
-    if method is DailyDivisorMethod.BY_HOURLY:
-        return quota.base.monthly / quota.divisor * present(rules.daily_hours)
+    if by_hour:
+        return base.monthly / base.divisor * present(rules.daily_hours)
     if method is DailyDivisorMethod.BY_MONTH_HOURS:
-        return quota.base.monthly / month_working_days(day)
-    return quota.base.monthly / DAILY_DIVISORS[method]
+        return base.monthly / month_working_days(day)
+    return base.monthly / DAILY_DIVISORS[method]
 
 
 def hours_left(days: int, absences: Iterable[AbsenceEvent], hours: Decimal) -> Decimal:

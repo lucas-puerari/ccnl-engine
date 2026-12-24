@@ -92,11 +92,14 @@ class HourlyTerms:
         ccnl: The CCNL of the run.
         chain: Full-time pay chain of the worker on the competence date.
         pay_chain: Pay chain of the run, at the worker's hours.
+        month_chain: The same of a whole month, however many days are employed.
         level_code: Level of the worker, selecting the bands of a level.
         roles: Roles of the worker; ``None`` when not stated.
         full_time_weekly_hours: Full-time week, when stated.
         tfs: Whether the worker is under the TFS, without a TFR.
         part_time, apprentice: Whether the employment is one.
+        vertical: Whether a work pattern is stated: a day of the worker is not
+            one of the days of the full-time month.
         work_province: ISO 3166-2:IT province of work, when stated.
         ruleset, version: Ruleset identifier of the CCNL, and its version.
         by_category: The premiums of each category, when it is not known.
@@ -111,10 +114,12 @@ class HourlyTerms:
     ccnl: CCNL | None = None
     chain: MonthlyPayChain | None = None
     pay_chain: MonthlyPayChain | None = None
+    month_chain: MonthlyPayChain | None = None
     level_code: str | None = None
     roles: frozenset[str] | None = None
     full_time_weekly_hours: Decimal | None = None
     part_time: bool = False
+    vertical: bool = False
     apprentice: bool = False
     work_province: str | None = None
     ruleset: str = "ccnl"

@@ -30,6 +30,7 @@ from ccnl_engine.absence.month.rules import (
 from ccnl_engine.absence.policies import (
     RULE_PATH,
     absence_decision,
+    day_base,
     paid_share_of,
     resolve_absence,
     unpaid_part,
@@ -156,7 +157,7 @@ def _by_quota(
         hours = _ZERO
     most = MonthLimit(
         pay=divided,
-        quota=day_quota(one, rules, terms, first),
+        quota=day_quota(day_base(first, terms, rules), rules, terms, first),
         month=payable(month, method, week),
         left=left,
         worked=worked,

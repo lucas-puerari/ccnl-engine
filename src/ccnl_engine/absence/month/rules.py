@@ -56,7 +56,8 @@ Limits:
   alone, the other reading, leaves what the hours lost do not take;
 - the hours a daily divisor deducts at the hourly quota (Logistica art. 61
   c. 3) come on top of the days (:mod:`~ccnl_engine.absence.month.limit.rules`);
-- a part-time worker has only the pay as limit: the day is another.
+- a part-timer deducted by the hour, or on a vertical pattern, has only the pay
+  as limit: the day is another.
 """
 
 from __future__ import annotations

@@ -54,9 +54,10 @@ def absent_units(
         return event.hours, None
     if event.working_days is None:
         return _hour_units(event, terms, rules)
-    if terms.part_time:
+    if terms.part_time and terms.vertical:
         return (
-            f"{_named(terms, method)} the day of a part-time worker is not such a quota"
+            f"{_named(terms, method)} the day of a vertical part time is not such a "
+            "quota"
         )
     if method is DailyDivisorMethod.BY_MONTH_HOURS:
         return Decimal(event.working_days), month_working_days(event.event_date)

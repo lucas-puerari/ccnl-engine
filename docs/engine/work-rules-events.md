@@ -490,8 +490,9 @@ Limits:
 - in a month with fewer payable days than the divisor the days worked are
   paid more than their quota. February 2026 has 24 Mondays to Saturdays: 23
   days of absence leave 3/26 for the one day worked, 24 leave nothing;
-- a part-time worker deducted by the hour has only the pay as a limit: a day
-  worked can stay unpaid in a month with more hours than the divisor;
+- a part-time worker deducted by the hour, or on a vertical pattern
+  (`Employment.work_pattern`), has only the pay as a limit: a day worked can
+  stay unpaid in a month with more hours than the divisor;
 - with a week of six days at 1/22 (Logistica, travelling staff), in a month of
   24 payable days or more and between half and about two thirds of it, the
   days worked are paid a little less than one quota each: in July 2026 14 days
