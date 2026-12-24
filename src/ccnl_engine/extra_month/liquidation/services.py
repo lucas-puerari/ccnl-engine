@@ -108,7 +108,7 @@ def run_settlements(
         period,
         non_accruing,
         worker_accrual_rule(ccnl, request.level_code, request.category),
-        unknown_days=unknown_accrual_days(request.events) | unstated,
+        unknown_days=unknown_accrual_days(request.events, ccnl, request) | unstated,
         pattern=request.work_pattern,
         kind_days=own,
         payment_dates=_extra_payment_dates(ccnl, calendar, request.payment_date.day),

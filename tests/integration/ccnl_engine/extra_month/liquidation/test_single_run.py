@@ -15,7 +15,13 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine import PayrollEngine, PeriodInput, PeriodResult
+from ccnl_engine import (
+    Employment,
+    PayrollEngine,
+    PeriodFacts,
+    PeriodInput,
+    PeriodResult,
+)
 from ccnl_engine.events import AbsenceEvent
 from ccnl_engine.inputs import (
     EmploymentChange,
@@ -23,11 +29,13 @@ from ccnl_engine.inputs import (
     NaspiCase,
     TerminationCause,
     WeeklyHours,
+    WorkerCategory,
 )
 from tests.knowledge.ccnl_engine.builders_configuration import (
     HIRED,
     RESIDENT_ALGHERO,
     commercio_l4,
+    federmeccanica_c3,
     year,
 )
 
@@ -42,14 +50,17 @@ _END = EmploymentPeriod(
 
 
 def _both(
-    start: int | None, after: int | None, **plan: object
+    start: int | None,
+    after: int | None,
+    employment: Employment | None = None,
+    **plan: object,
 ) -> tuple[PeriodResult, PeriodResult]:
     """Compute April in the plan and alone on the state of March.
 
     Returns:
         April of the plan and April computed alone.
     """
-    employment = commercio_l4(_END)
+    employment = employment or commercio_l4(_END)
     if start is not None:
         employment = replace(
             employment,
@@ -125,17 +136,57 @@ def test_constant_or_rising_hours_liquidate_the_same_on_both_paths(
     )
 
 
-def test_an_absence_of_unstated_suspension_is_flagged_on_both_paths() -> None:
-    """February absent, whether it suspends the ratei not stated."""
+def _february(hours: int) -> PeriodFacts:
+    """Return February absent, whether it suspends the ratei not stated.
+
+    Returns:
+        The facts of the month, of twenty days of eight hours.
+    """
     absence = AbsenceEvent(
         date(2026, 2, 1),
-        Decimal(140),
+        Decimal(hours),
         hourly_rate=Decimal(10),
         end_date=date(2026, 2, 28),
         suspends_accrual=None,
     )
-    february = replace(RESIDENT_ALGHERO, events=(absence,))
-    plan, single = _both(None, None, periods={2: february})
+    return replace(RESIDENT_ALGHERO, events=(absence,))
 
-    for result in (plan, single):
-        assert "accrual_suspension_unknown" in {i.code for i in result.issues}
+
+def _asked(result: PeriodResult) -> bool:
+    return "accrual_suspension_unknown" in {i.code for i in result.issues}
+
+
+def test_an_absence_of_unstated_suspension_is_flagged_on_both_paths() -> None:
+    """Federmeccanica has no word on the periods without pay: the caller says."""
+    worker = replace(
+        federmeccanica_c3(WorkerCategory.IMPIEGATO), employment_period=_END
+    )
+
+    for result in _both(None, None, worker, periods={2: _february(160)}):
+        assert _asked(result)
+
+
+def test_the_clause_on_the_unpaid_periods_decides_on_both_paths() -> None:
+    """Commercio art. 224 takes February off, the caller is not asked.
+
+    Level 4 in April 2026 has a minimum of 1,257.46, a contingenza of 524.22
+    and a terzo elemento of 2.07.  January, March and April are three twelfths
+    of each, to the cent: 314.37 + 131.06 + 0.52 = 445.95, for the tredicesima
+    and for the quattordicesima.
+    """
+    plan, single = _both(None, None, periods={2: _february(160)})
+
+    assert sorted(_extra(plan).values()) == [Decimal("445.95")] * 2
+    assert _extra(single) == _extra(plan)
+    assert not _asked(plan)
+    assert not _asked(single)
+
+
+def test_the_clause_asks_which_days_of_a_month_absent_in_part() -> None:
+    """Of 140 hours on twenty days it is not known which days are whole.
+
+    The four twelfths stay, 419.15 + 174.74 + 0.69 = 594.58, and are flagged.
+    """
+    for result in _both(None, None, periods={2: _february(140)}):
+        assert sorted(_extra(result).values()) == [Decimal("594.58")] * 2
+        assert _asked(result)
