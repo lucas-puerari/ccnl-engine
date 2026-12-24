@@ -32,6 +32,7 @@ from ccnl_engine.events import (
     FringeEvent,
     SicknessEpisode,
     WorkEvent,
+    WorkInjuryEvent,
 )
 from ccnl_engine.fund.health.default import IDLE_SHARE
 from ccnl_engine.fund.health.suspension.rules import SUSPENDED
@@ -49,12 +50,14 @@ _D = Decimal
 _HIRED = date(2015, 1, 1)
 _COMMERCIO, _FIPE = "commercio-confcommercio", "pubblici-esercizi-fipe-angem"
 _TERMALI, _TURISMO = "aziende-termali-federterme", "turismo-federalberghi"
+_ANIP = "multiservizi-anip"
 _FUNDS = frozenset({"ebt", "fondo_est"})
 _LEVELS = {
     _COMMERCIO: ("4", WorkerCategory.IMPIEGATO),
     _FIPE: ("4", WorkerCategory.OPERAIO),
     _TERMALI: ("6", WorkerCategory.OPERAIO),
     _TURISMO: ("4", WorkerCategory.OPERAIO),
+    _ANIP: ("2", WorkerCategory.OPERAIO),
 }
 
 
@@ -134,6 +137,29 @@ def test_a_sickness_past_the_paid_days_is_a_payslip_at_zero() -> None:
     assert result.period_net == 0
     assert _sum(result, AccountKind.BILATERAL_FUND_EMPLOYEE) == 0
     assert _sum(result, AccountKind.BILATERAL_FUND_EMPLOYER) == 0
+
+
+@pytest.mark.parametrize(
+    ("ccnl_id", "funds", "employer"),
+    [(_TERMALI, None, "0"), (_ANIP, frozenset({"onbsi", "asim"}), "6.50")],
+    ids=["terme", "multiservizi"],
+)
+def test_an_injury_inail_pays_whole_is_a_payslip_at_zero(
+    ccnl_id: str, funds: frozenset[str] | None, employer: str
+) -> None:
+    """Hurt on 9 January 2026: in July INAIL covers the net pay by itself.
+
+    Multiservizi: ASIM 6.00 and ONBSI 0.50 of the employer.  Neither text
+    suspends the fund in an injury.
+    """
+    injury = WorkInjuryEvent(date(2026, 1, 9), date(2026, 12, 31))
+    result = _run(ccnl_id, funds, injury)
+    assert result.period_net == 0
+    assert _sum(result, AccountKind.BILATERAL_FUND_EMPLOYEE) == 0
+    assert _sum(result, AccountKind.BILATERAL_FUND_EMPLOYER) == _D(employer)
+    codes = {i.code for i in result.issues}
+    assert IDLE_SHARE in codes
+    assert SUSPENDED not in codes
 
 
 def test_the_contributions_on_a_benefit_in_kind_stay_owed() -> None:

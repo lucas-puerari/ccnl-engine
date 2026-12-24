@@ -17,6 +17,7 @@ from datetime import timedelta
 from typing import TYPE_CHECKING
 
 from ccnl_engine.absence.inputs import MISCONDUCT_REASONS, AbsenceEvent
+from ccnl_engine.absence.insured.inputs import WorkInjuryEvent
 from ccnl_engine.absence.insured.parental.inputs import ParentalLeaveEvent
 from ccnl_engine.sickness.day.rules import SickDayKind
 from ccnl_engine.sickness.models import SicknessEpisode, SicknessHistory
@@ -33,7 +34,7 @@ if TYPE_CHECKING:
 __all__ = ["UNPAID_KINDS", "in_unpaid_leave"]
 
 #: Events that may leave a whole month without pay.
-UNPAID_KINDS = (AbsenceEvent, SicknessEpisode, ParentalLeaveEvent)
+UNPAID_KINDS = (AbsenceEvent, SicknessEpisode, ParentalLeaveEvent, WorkInjuryEvent)
 
 
 def _days(first: date, last: date) -> frozenset[date]:
