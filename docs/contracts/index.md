@@ -1,9 +1,9 @@
 <!-- auto-generated -- run: uv run python scripts/documentation/coverage_matrix/generate.py -->
-<!-- generated: 2026-12-23 -->
+<!-- generated: 2026-12-24 -->
 
 # CCNL Coverage
 
-**6 production, 18 reviewed, 113 exploratory.**
+**8 production, 17 reviewed, 112 exploratory.**
 Only a `production` contract is paid in `operational` mode; the others
 are for simulation (see
 [Readiness](../trust/reading-a-result.md#simulation-and-operational-modes)).
@@ -134,7 +134,7 @@ on unverified sources, or be well sourced and not cleared for production.
 | 2 | I481 | [CCNL Agenzie Marittime Raccomandatarie, Agenzie Aeree e Mediatori Marittimi](agenzie-marittime-i481.md) | Agenzie marittime e aeree | ~5k | 2024 | ✅ | — | 9 / 36 / 0 / 0 | 🧪 | ⚙️ |
 | 3 | H052 | [CCNL Agenzie di Viaggio e Turismo — Fiavet/Confcommercio](agenzie-viaggio-fiavet.md) | Turismo (agenzie di viaggio) | ~25k | 2024 | ✅ | — | 64 / 9 / 0 / 0 | 🧪 | ⚙️ |
 | 4 | E016 | [CCNL Alimentaristi Cooperative (Fedagripesca/Legacoop Agroalimentare/AGCI-Agrital)](alimentaristi-cooperative-e016.md) | industria alimentare — cooperative di produzione e lavoro | ~15k | 2024 | ✅ | — | 63 / 28 / 0 / 0 | 🧪 | ⚙️ |
-| 5 | E015 | [CCNL Area Alimentazione e Panificazione — Artigianato (Confartigianato/CNA)](panificazione-artigianato-confartigianato.md) | panificazione e alimentazione artigianato | ~90k | — | ✅ | — | 6 / 47 / 0 / 0 | 🧪 | ⚙️ |
+| 5 | E015 | [CCNL Area Alimentazione e Panificazione — Artigianato (Confartigianato/CNA)](panificazione-artigianato-confartigianato.md) | panificazione e alimentazione artigianato | ~90k | — | ✅ | — | 11 / 51 / 0 / 0 | 🧪 | ⚙️ |
 | 6 | G016 | [CCNL Area Comunicazione — Artigianato](comunicazione-artigianato-confartigianato.md) | comunicazione grafica editoria stampa artigianato | ~60k | 2024 | ✅ | — | 42 / 9 / 0 / 0 | 🧪 | ⚙️ |
 | 7 | S025 | [CCNL Area Dirigenza Funzioni Centrali 2022-2024 — ARAN](dirigenza-funzioni-centrali-aran.md) | Pubblica Amministrazione | ~30k | 2025 | ✅ | termination_notice | 3 / 16 / 0 / 0 | 🧪 | ⚙️ |
 | 8 | S125 | [CCNL Area Dirigenza Funzioni Locali 2022-2024 — ARAN](dirigenza-funzioni-locali-aran.md) | Pubblica Amministrazione | ~13k | 2026 | ✅ | termination_notice | 0 / 11 / 0 / 0 | 🧪 | ⚙️ |
@@ -148,7 +148,7 @@ on unverified sources, or be well sourced and not cleared for production.
 | 16 | I320 | [CCNL Attività Ferroviarie — AGENS](trasporto-ferroviario-agens.md) | trasporto | ~75k | 2025 | ✅ | — | 55 / 29 / 0 / 0 | 🧪 | ⚙️ |
 | 17 | I022 | [CCNL Autoferrotranvieri e Internavigatori (Mobilita/TPL)](autoferrotranvieri-internavigatori.md) | trasporti | ~120k | 2024 | ✅ | termination_notice | 115 / 138 / 0 / 0 | 🧪 | ⚙️ |
 | 18 | IC35 | [CCNL Autorimesse, Noleggio Automezzi e Parcheggi (ANIASA)](autorimesse-ic35.md) | Autorimesse e noleggio automezzi | ~41k | 2025 | ✅ | — | 66 / 41 / 0 / 0 | 🧪 | ⚙️ |
-| 19 | I192 | [CCNL Autostrade e Trafori Concessionari](autostrade-trafori.md) | autostrade e trafori — addetti alle concessionarie autostradali | ~15k | 2023 | ✅ | — | 62 / 97 / 0 / 0 | 🧪 | ⚙️ |
+| 19 | I192 | [CCNL Autostrade e Trafori Concessionari](autostrade-trafori.md) | autostrade e trafori — addetti alle concessionarie autostradali | ~15k | 2023 | ⚠️ | base_salary | 62 / 97 / 0 / 0 | 🧪 | ⚙️ |
 | 20 | H601 | [CCNL CED, ICT, Professioni Digitali e STP (Assoced-UGL)](ced-assoced.md) | Terziario | ~22k | 2025 | ✅ | — | 66 / 4 / 0 / 0 | 🧪 | ⚙️ |
 | 21 | G022 | [CCNL Carta e Cartone — Aziende Industriali (Assocarta)](carta-cartone-assocarta.md) | carta-cartone | ~35k | 2026 | ✅ | — | 21 / 62 / 0 / 0 | 🧪 | ⚙️ |
 | 22 | T011 | [CCNL Case di Cura Private - Personale Non Medico (AIOP/ARIS)](sanita-privata-aiop-aris.md) | Sanità privata | ~150k | 2020 | ✅ | — | 73 / 2 / 0 / 0 | 🧪 | ⚙️ |
@@ -198,7 +198,7 @@ on unverified sources, or be well sourced and not cleared for production.
 | 66 | HV17 | [CCNL Istituti e Imprese di Vigilanza Privata e Servizi Fiduciari — ASSIV/ANIVP/UNIV (GPG)](vigilanza-privata-assiv.md) | vigilanza-privata | ~85k | 2023 | ✅ | — | 57 / 2 / 0 / 0 | 🧪 | ⚙️ |
 | 67 | HV17 | [CCNL Istituti e Imprese di Vigilanza Privata e Servizi Fiduciari — ASSIV/ANIVP/UNIV (Servizi fiduciari)](vigilanza-privata-assiv-sf.md) | vigilanza privata — servizi fiduciari (SF) | ~40k | 2023 | ✅ | — | 66 / 0 / 0 / 0 | 🧪 | ⚙️ |
 | 68 | T241 | [CCNL Istituzioni Formative Private (Scuole Private Religiose) — AGIDAE](scuole-private-agidae.md) | istruzione privata | ~50k | — | ✅ | — | 18 / 32 / 0 / 0 | 🧪 | ⚙️ |
-| 69 | T141 | [CCNL Istituzioni Socio-Assistenziali — UNEBA](uneba-uneba.md) | servizi socio-assistenziali | ~130k | — | ✅ | — | 40 / 9 / 0 / 0 | 🧪 | ⚙️ |
+| 69 | T141 | [CCNL Istituzioni Socio-Assistenziali — UNEBA](uneba-uneba.md) | servizi socio-assistenziali | ~130k | — | ✅ | — | 41 / 8 / 0 / 0 | 🧪 | ⚙️ |
 | 70 | T131 | [CCNL Istituzioni e Servizi Socio-Assistenziali (ANASTE)](istituzioni-servizi-socio-assistenziali-anaste.md) | servizi socio-assistenziali | ~120k | — | ✅ | — | 66 / 12 / 0 / 0 | 🧪 | ⚙️ |
 | 71 | F041 | [CCNL Lapidei — Industria (Confindustria Marmomacchine/ANEPLA)](lapidei-industria.md) | industria lapidea e delle cave | ~18k | — | ✅ | termination_notice | 65 / 25 / 0 / 0 | 🧪 | ⚙️ |
 | 72 | F021 | [CCNL Laterizi e Manufatti Cementizi - Industria](laterizi-industria-f021.md) | industria | ~17k | — | ✅ | — | 62 / 62 / 0 / 0 | 🧪 | ⚙️ |
@@ -227,7 +227,7 @@ on unverified sources, or be well sourced and not cleared for production.
 | 95 | G091 | [CCNL Radiotelevisivo — Settore Radiofonico](radiotelevisive-radiofonico.md) | radiotelevisione — settore radiofonico | — | 2026 | ✅ | — | 35 / 0 / 0 / 0 | 🧪 | ⚙️ |
 | 96 | G091 | [CCNL Radiotelevisivo — Settore Televisivo Multimediale](radiotelevisive-televisivo.md) | radiotelevisione — settore televisivo multimediale | — | 2026 | ✅ | — | 52 / 1 / 0 / 0 | 🧪 | ⚙️ |
 | 97 | K711 | [CCNL Recapito Corrispondenza (FISE-ARE)](recapito-corrispondenza-fise.md) | Recapito corrispondenza e spedizioni | ~1k | 2023 | ✅ | termination_notice | 40 / 16 / 0 / 0 | 🧪 | ⚙️ |
-| 98 | T271 | [CCNL Scuole Materne — FISM](scuole-materne-fism.md) | istruzione privata cattolica per l'infanzia | ~30k | — | ✅ | — | 61 / 8 / 0 / 0 | 🧪 | ⚙️ |
+| 98 | T271 | [CCNL Scuole Materne — FISM](scuole-materne-fism.md) | istruzione privata cattolica per l'infanzia | ~30k | — | ✅ | — | 65 / 4 / 0 / 0 | 🧪 | ⚙️ |
 | 99 | T231 | [CCNL Scuole Private Laiche (ANINSEI-Assoscuola)](scuole-private-laiche-aninsei.md) | istruzione privata laica | ~25k | — | ✅ | — | 45 / 67 / 0 / 0 | 🧪 | ⚙️ |
 | 100 | K721 | [CCNL Servizi Postali in Appalto (FISE-ARE)](servizi-postali-appalto-fise.md) | Servizi postali in appalto e recapito | ~1k | 2023 | ✅ | — | 30 / 28 / 0 / 0 | 🧪 | ⚙️ |
 | 101 | K511 | [CCNL Servizi di Pulizia e Servizi Integrati/Multiservizi (ANIP-Confindustria)](multiservizi-anip.md) | multiservizi | ~580k | — | ⚠️ | base_salary | 142 / 16 / 0 / 0 | 🧪 | ⚙️ |
@@ -248,7 +248,7 @@ on unverified sources, or be well sourced and not cleared for production.
 | 116 | HV51 | [CCNL Vigilanza Privata e Servizi Fiduciari FEDERDAT — SF](vigilanza-privata-federdat-sf.md) | vigilanza privata — servizi fiduciari (SF) | — | 2026 | ✅ | — | 31 / 0 / 0 / 0 | 🧪 | ⚙️ |
 | 117 | H0B1 | [CCNL per i dipendenti da agenti immobiliari professionali e mandatari a titolo oneroso](agenti-immobiliari-fiaip.md) | agenzie immobiliari | — | 2025 | ✅ | — | 45 / 2 / 0 / 0 | 🧪 | ⚙️ |
 | 118 | IC91 | [CCNL per i dipendenti da autoscuole, scuole nautiche e studi di consulenza automobilistica](autoscuole-unasca.md) | autoscuole e consulenza automobilistica | — | 2026 | ✅ | — | 69 / 9 / 0 / 0 | 🏁 | 🤖 |
-| 119 | H05Y | [CCNL per i dipendenti da aziende dei settori Pubblici Esercizi, Ristorazione Collettiva e Commerciale e Turismo](pubblici-esercizi-fipe-angem.md) | turismo | ~350k | — | ✅ | — | 80 / 0 / 0 / 0 | 🔍 | 🤖 |
+| 119 | H05Y | [CCNL per i dipendenti da aziende dei settori Pubblici Esercizi, Ristorazione Collettiva e Commerciale e Turismo](pubblici-esercizi-fipe-angem.md) | turismo | ~350k | — | ✅ | — | 80 / 0 / 0 / 0 | 🏁 | 🤖 |
 | 120 | H05Y | [CCNL per i dipendenti da aziende dei settori Pubblici Esercizi, Ristorazione Collettiva e Commerciale e Turismo - Ristorazione collettiva (aziende dell'art. 1 c. 1 par. II)](pubblici-esercizi-fipe-angem-ristorazione-collettiva.md) | turismo | ~350k | — | ✅ | — | 69 / 5 / 0 / 0 | 🔍 | 🤖 |
 | 121 | E042 | [CCNL per i dipendenti dalle aziende di lavorazione della foglia di tabacco secco allo stato sciolto](tabacco-apti.md) | lavorazione foglia di tabacco | ~2k | 2025 | ✅ | — | 44 / 29 / 0 / 0 | 🧪 | 🟡 |
 | 122 | H442 | [CCNL per i dipendenti degli studi e delle attività professionali (Confprofessioni)](studi-professionali-confprofessioni.md) | terziario | ~350k | — | ✅ | — | 53 / 3 / 0 / 0 | 🔍 | 🤖 |
@@ -263,7 +263,7 @@ on unverified sources, or be well sourced and not cleared for production.
 | 131 | J271 | [CCNL per i lavoratori delle Banche di Credito Cooperativo, Casse Rurali ed Artigiane](bcc-credito-cooperativo.md) | credito | ~33k | — | ✅ | — | 39 / 8 / 0 / 0 | 🧪 | ⚙️ |
 | 132 | K051 | [CCNL per i lavoratori delle imprese produttrici, distributrici di energia elettrica (Elettricita Futura)](elettrico-elettricita-futura.md) | industria | ~60k | — | ✅ | — | 85 / 1 / 0 / 0 | 🧪 | ⚙️ |
 | 133 | J241 | [CCNL per i lavoratori dipendenti dalle aziende di credito (ABI)](bancari-abi.md) | credito | ~270k | 2023 | ✅ | — | 52 / 2 / 0 / 0 | 🧪 | ⚙️ |
-| 134 | K461 | [CCNL per i lavoratori dipendenti delle aziende termali](aziende-termali-federterme.md) | turismo termale | — | — | ✅ | — | 40 / 66 / 0 / 0 | 🧪 | ⚙️ |
+| 134 | K461 | [CCNL per i lavoratori dipendenti delle aziende termali](aziende-termali-federterme.md) | turismo termale | — | — | ✅ | — | 106 / 0 / 0 / 0 | 🏁 | 🤖 |
 | 135 | J121 | [CCNL per il personale dipendente non dirigente delle imprese di assicurazione (ANIA)](assicurazioni-ania.md) | assicurazioni | ~45k | 2026 | ✅ | — | 58 / 11 / 0 / 0 | 🧪 | ⚙️ |
 | 136 | N/A | [DPR 24 marzo 2025, n. 53 — Forze di Polizia ad ordinamento civile (Triennio 2022-2024)](forze-polizia-ordinamento-civile.md) | Pubblica Sicurezza — Forze di Polizia ad ordinamento civile | ~130k | 2025 | ✅ | termination_notice | 73 / 130 / 0 / 0 | 🧪 | ⚙️ |
 | 137 | H008 | [Distribuzione Moderna Organizzata — Federdistribuzione](dmo-federdistribuzione.md) | terziario | ~460k | — | ✅ | — | 110 / 5 / 0 / 0 | 🔍 | 🤖 |

@@ -6416,7 +6416,7 @@
     "effective_until": null,
     "source": "https://www.redigo.info/2025/08/06/tabelle-retributive-ccnl-energia-e-petrolio/",
     "verification_status": "unverified",
-    "source_hash": "201e70c252035a27dc0eb373fbe1070a69998d066a305ab7f723e64b9924c0dd",
+    "source_hash": "a7e7b33a7372c7d390a17137d510f986ef3e750324dfa60f9e23d0306f97c4aa",
     "published_at": "2026-09-07",
     "source_type": "commercial_secondary"
   },
@@ -7296,6 +7296,60 @@
       },
       "injury": {
         "carenza_rate": "1",
+        "seniority_bands": [
+          {
+            "seniority_months_from": 0,
+            "bands": [
+              {
+                "day_from": 1,
+                "rate": "1"
+              },
+              {
+                "month_from": 4,
+                "rate": "0.5"
+              },
+              {
+                "month_from": 7,
+                "rate": "0"
+              }
+            ]
+          },
+          {
+            "seniority_months_from": 60,
+            "bands": [
+              {
+                "day_from": 1,
+                "rate": "1"
+              },
+              {
+                "month_from": 6,
+                "rate": "0.5"
+              },
+              {
+                "month_from": 10,
+                "rate": "0"
+              }
+            ]
+          },
+          {
+            "seniority_months_from": 120,
+            "bands": [
+              {
+                "day_from": 1,
+                "rate": "1"
+              },
+              {
+                "month_from": 8,
+                "rate": "0.5"
+              },
+              {
+                "month_from": 12,
+                "rate": "0"
+              }
+            ]
+          }
+        ],
+        "after_probation": "everyone",
         "provenance": {
           "status": "verified",
           "location": {
@@ -7306,20 +7360,20 @@
               "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/239758",
               "sha256": "129ad0c91a836a05cdcdbcb8a8f1d4a7a920521459adc98f6995bab0c4af12de"
             },
-            "page": "105",
-            "section": "Art. 47 - Trattamento economico durante l’assenza per malattia o infortunio",
-            "quote": "Durante i periodi di conservazione del posto di lavoro di cui all’articolo precedente, è assicurato\n            al lavoratore non in prova, assente per malattia o infortunio, un trattamento economico pari ad\n            anzianità:\n\n                                                     Anzianità fino a              Anzianità oltre               Anzianità oltre\n                                                         5 anni                 i 5 e fino a 10 anni                10 anni\n\n                                                 Primi 4 mesi al 100% RGM    Primi 6 mesi al 100% RGM      Primi 8 mesi al 100% RGM\n             Periodo di comporto\n                                                     Successivi 3 mesi           Successivi 4 mesi             Successivi 4 mesi\n             continuativo\n                                                        al 50% RGM                  al 50% RGM                    al 50% RGM\n\n             Periodo di comporto             5,5 mensilità nell’arco di 9    8 mensilità nell’arco di 12   10 mensilità nell’arco di 18\n             non continuativo                     mesi consecutivi               mesi consecutivi              mesi consecutivi"
+            "page": "104-106",
+            "section": "Art. 45; art. 47 - Trattamento economico durante l'assenza per malattia o infortunio",
+            "quote": "[art. 45] Ad esso compete il trattamento previsto dall'art. 47. [art. 47] Durante i periodi di conservazione del posto di lavoro di cui all'articolo precedente, è assicurato al lavoratore non in prova, assente per malattia o infortunio, un trattamento economico pari ad anzianità: [fino a 5 anni] Primi 4 mesi al 100% RGM Successivi 3 mesi al 50% RGM [oltre i 5 e fino a 10 anni] Primi 6 mesi al 100% RGM Successivi 4 mesi al 50% RGM [oltre 10 anni] Primi 8 mesi al 100% RGM Successivi 4 mesi al 50% RGM [...] a) per i lavoratori per i quali in caso di malattia extra professionale sia prevista la prestazione economica da parte dell'Inps, l'azienda [...] assicura il trattamento economico precedentemente indicato mediante opportuna integrazione delle indennità normalmente corrisposte dall'Inps [...] e dall'INAIL."
           },
-          "transformation": "Il trattamento del lavoratore non in prova include l’infortunio dall’inizio del periodo: 100% RGM nei primi 4/6/8 mesi per anzianità fino a 5/oltre 5 fino a 10/oltre 10 anni, poi 50% per 3/4/4 mesi. Il testo non prevede una specifica aliquota per i giorni di carenza; 100% è conseguenza del periodo iniziale, non una clausola autonoma sulla carenza.",
+          "transformation": "The whole monthly pay for 4, 6 or 8 months by seniority, then half for 3, 4 or 4, then INAIL alone. INAIL pays more than the half, which adds nothing. The table of the continuous period is applied; the one of the interrupted period (5.5, 8 or 10 months' pay over 9, 12 or 18 months) needs the other absences, which the run does not add up. The pay for shift work of art. 25, which the clause adds to the RGM, is not in the top-up unless it is a fixed item of the month. After the probation only. An operaio is among the workers INPS pays in a sickness (letter a): the firm tops up what INAIL pays. The advances of letter a are of the \"trattamento economico di malattia\": INAIL pays the worker the injury. On the other reading of the advances, those of letter a would hold the INAIL part too. Art. 45 gives the treatment of art. 47 to whoever is hurt at work and art. 47 gives it to the \"lavoratore non in prova\": in the probation the law alone.",
           "extraction": {
             "method": "ai",
-            "model": "gpt-6-sol",
-            "extraction_timestamp": "2026-11-08T03:00:00Z",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-23T19:48:42Z",
             "effective_from": null,
-            "verified_by": "claude-opus-5-5",
-            "verified_at": "2026-11-08T03:00:00Z",
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-23T19:48:42Z",
             "verification_status": "verified",
-            "review_id": "2026-11-08-gpt-energia-petrolio-confindustria-insured-absence"
+            "review_id": "2026-12-23-ai-energia-petrolio-confindustria-work-injury-pay"
           }
         }
       }
@@ -7964,6 +8018,176 @@
           "review_id": "2026-12-16-ai-energia-petrolio-notice"
         }
       }
+    },
+    "injury_rules_by_category": {
+      "impiegato": {
+        "carenza_rate": "1",
+        "seniority_bands": [
+          {
+            "seniority_months_from": 0,
+            "bands": [
+              {
+                "day_from": 1,
+                "rate": "1"
+              },
+              {
+                "month_from": 4,
+                "rate": "0.5"
+              },
+              {
+                "month_from": 7,
+                "rate": "0"
+              }
+            ]
+          },
+          {
+            "seniority_months_from": 60,
+            "bands": [
+              {
+                "day_from": 1,
+                "rate": "1"
+              },
+              {
+                "month_from": 6,
+                "rate": "0.5"
+              },
+              {
+                "month_from": 10,
+                "rate": "0"
+              }
+            ]
+          },
+          {
+            "seniority_months_from": 120,
+            "bands": [
+              {
+                "day_from": 1,
+                "rate": "1"
+              },
+              {
+                "month_from": 8,
+                "rate": "0.5"
+              },
+              {
+                "month_from": 12,
+                "rate": "0"
+              }
+            ]
+          }
+        ],
+        "after_probation": "everyone",
+        "advanced": true,
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "cnel-b254-239758",
+              "title": "CCNL Energia e Petrolio 16 aprile 2025, testo coordinato depositato CNEL",
+              "kind": "cnel",
+              "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/239758",
+              "sha256": "129ad0c91a836a05cdcdbcb8a8f1d4a7a920521459adc98f6995bab0c4af12de"
+            },
+            "page": "104-106",
+            "section": "Art. 45; art. 47 - Trattamento economico durante l'assenza per malattia o infortunio",
+            "quote": "[art. 45] Ad esso compete il trattamento previsto dall'art. 47. [art. 47] Durante i periodi di conservazione del posto di lavoro di cui all'articolo precedente, è assicurato al lavoratore non in prova, assente per malattia o infortunio, un trattamento economico pari ad anzianità: [fino a 5 anni] Primi 4 mesi al 100% RGM Successivi 3 mesi al 50% RGM [oltre i 5 e fino a 10 anni] Primi 6 mesi al 100% RGM Successivi 4 mesi al 50% RGM [oltre 10 anni] Primi 8 mesi al 100% RGM Successivi 4 mesi al 50% RGM [...] b) per gli altri lavoratori - poiché il trattamento economico di cui al presente articolo non è cumulabile con le prestazioni erogate dagli Istituti assicuratori - gli importi delle indennità eventualmente liquidate dagli Istituti (indennità temporanea Inail per i lavoratori soggetti all'assicurazione obbligatoria contro gli infortuni [...]) devono essere immediatamente versati all'azienda a cura del lavoratore."
+          },
+          "transformation": "The whole monthly pay for 4, 6 or 8 months by seniority, then half for 3, 4 or 4, then INAIL alone. INAIL pays more than the half, which adds nothing. The table of the continuous period is applied; the one of the interrupted period (5.5, 8 or 10 months' pay over 9, 12 or 18 months) needs the other absences, which the run does not add up. The pay for shift work of art. 25, which the clause adds to the RGM, is not in the top-up unless it is a fixed item of the month. After the probation only. An impiegato or a quadro of the industry has no INPS sickness indemnity (letter b): the firm pays the whole treatment and the worker hands over what INAIL pays, so the payslip holds the INAIL part too, as an advance. After the end of the treatment the text no longer says who receives the INAIL indemnity: it is not on the payslip, INAIL pays the worker. Art. 45 gives the treatment of art. 47 to whoever is hurt at work and art. 47 gives it to the \"lavoratore non in prova\": in the probation the law alone.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-23T19:48:42Z",
+            "effective_from": null,
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-23T19:48:42Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-23-ai-energia-petrolio-confindustria-work-injury-pay"
+          }
+        }
+      },
+      "quadro": {
+        "carenza_rate": "1",
+        "seniority_bands": [
+          {
+            "seniority_months_from": 0,
+            "bands": [
+              {
+                "day_from": 1,
+                "rate": "1"
+              },
+              {
+                "month_from": 4,
+                "rate": "0.5"
+              },
+              {
+                "month_from": 7,
+                "rate": "0"
+              }
+            ]
+          },
+          {
+            "seniority_months_from": 60,
+            "bands": [
+              {
+                "day_from": 1,
+                "rate": "1"
+              },
+              {
+                "month_from": 6,
+                "rate": "0.5"
+              },
+              {
+                "month_from": 10,
+                "rate": "0"
+              }
+            ]
+          },
+          {
+            "seniority_months_from": 120,
+            "bands": [
+              {
+                "day_from": 1,
+                "rate": "1"
+              },
+              {
+                "month_from": 8,
+                "rate": "0.5"
+              },
+              {
+                "month_from": 12,
+                "rate": "0"
+              }
+            ]
+          }
+        ],
+        "after_probation": "everyone",
+        "advanced": true,
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "cnel-b254-239758",
+              "title": "CCNL Energia e Petrolio 16 aprile 2025, testo coordinato depositato CNEL",
+              "kind": "cnel",
+              "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/239758",
+              "sha256": "129ad0c91a836a05cdcdbcb8a8f1d4a7a920521459adc98f6995bab0c4af12de"
+            },
+            "page": "104-106",
+            "section": "Art. 45; art. 47 - Trattamento economico durante l'assenza per malattia o infortunio",
+            "quote": "[art. 45] Ad esso compete il trattamento previsto dall'art. 47. [art. 47] Durante i periodi di conservazione del posto di lavoro di cui all'articolo precedente, è assicurato al lavoratore non in prova, assente per malattia o infortunio, un trattamento economico pari ad anzianità: [fino a 5 anni] Primi 4 mesi al 100% RGM Successivi 3 mesi al 50% RGM [oltre i 5 e fino a 10 anni] Primi 6 mesi al 100% RGM Successivi 4 mesi al 50% RGM [oltre 10 anni] Primi 8 mesi al 100% RGM Successivi 4 mesi al 50% RGM [...] b) per gli altri lavoratori - poiché il trattamento economico di cui al presente articolo non è cumulabile con le prestazioni erogate dagli Istituti assicuratori - gli importi delle indennità eventualmente liquidate dagli Istituti (indennità temporanea Inail per i lavoratori soggetti all'assicurazione obbligatoria contro gli infortuni [...]) devono essere immediatamente versati all'azienda a cura del lavoratore."
+          },
+          "transformation": "The whole monthly pay for 4, 6 or 8 months by seniority, then half for 3, 4 or 4, then INAIL alone. INAIL pays more than the half, which adds nothing. The table of the continuous period is applied; the one of the interrupted period (5.5, 8 or 10 months' pay over 9, 12 or 18 months) needs the other absences, which the run does not add up. The pay for shift work of art. 25, which the clause adds to the RGM, is not in the top-up unless it is a fixed item of the month. After the probation only. An impiegato or a quadro of the industry has no INPS sickness indemnity (letter b): the firm pays the whole treatment and the worker hands over what INAIL pays, so the payslip holds the INAIL part too, as an advance. After the end of the treatment the text no longer says who receives the INAIL indemnity: it is not on the payslip, INAIL pays the worker. Art. 45 gives the treatment of art. 47 to whoever is hurt at work and art. 47 gives it to the \"lavoratore non in prova\": in the probation the law alone.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-23T19:48:42Z",
+            "effective_from": null,
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-23T19:48:42Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-23-ai-energia-petrolio-confindustria-work-injury-pay"
+          }
+        }
+      }
     }
   },
   "verification": {
@@ -8237,6 +8461,28 @@
         "findings": [
           "The file counted 150 days of leave, which the clause does not say: \"Per i mesi di assenza obbligatoria\": the compulsory leave, with no number of months.",
           "The compulsory leave is longer than 150 days: the last days, and those of a late birth, had the indemnity of the INPS alone."
+        ]
+      },
+      {
+        "id": "2026-12-23-ai-energia-petrolio-confindustria-work-injury-pay",
+        "date": "2026-12-23",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Arts. 45-47, PDF pp. 104-106, on the page images: the pay of a work injury.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.insured_absence.injury",
+          "work_rules.injury_rules_by_category"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/239758",
+            "sha256": "129ad0c91a836a05cdcdbcb8a8f1d4a7a920521459adc98f6995bab0c4af12de"
+          }
+        ],
+        "findings": [
+          "Art. 47 pays a work injury the whole pay for 4, 6 or 8 months and half for 3, 4 or 4: the file held the waiting days alone, in the probation too, and never topped up the INAIL indemnity."
         ]
       }
     ]

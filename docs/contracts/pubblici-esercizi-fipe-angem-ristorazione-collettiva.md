@@ -53,7 +53,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Last renewal** | 2024-06-26 |
-| **Last review** | 2026-12-23 |
+| **Last review** | 2026-12-24 |
 | **Latest salary tranche** | 2027-12-01 |
 
 ## Review history
@@ -88,6 +88,9 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-12-23 | claude-opus-5-6 (ai) | Arts. 144 and 145 of the 2018 text, on the page images (PDF pp. 110-112). | corrected | The fine for an unjustified absence stops at the three hours of every fine too, by the general criterion: art. 144 c. 7 a) names those absences among the cases of its own fine and art. 145 c. 2 does not set the cap aside. Level 4 in March 2026, five days: 31.78 before, 28.83 now; six days and more, which had the four hours of the law alone, 28.83 too. Up to four days nothing changes. |
 | 2026-12-23 | claude-opus-5-6 (ai) | Regulation of Fondo Est, arts. 3, 4.1 and 4.2, on the contribution in a month without pay. | corrected | A month of 2026 wholly in an unpaid leave charged the employer 12.0 EUR and the 10% of solidarity. Nothing is due: the regulation suspends the contribution. |
 | 2026-12-23 | claude-opus-5-6 (ai) | Art. 159 cc. 1-2 of the 2018 text (p. 116, OCR of the scan), on the deduction of an unpaid absence past half of the month in the catering companies; the renewal of 5 June 2024 (OCR of the scan) searched for a change of the article. | corrected | An unpaid absence of 1 to 20 July 2026 (17 working days) deducted 1,057.72 EUR at the 4th level, one quota less than the days: the clause deducts 17/26, 1,123.82 EUR.<br>The renewal does not replace art. 159, and neither text sets another daily quota for the catering companies.<br>The note took the pay of the day worked from the clause: it is our reading, from art. 36 Cost. and art. 2094 c.c., and the note now says so. The clause taken alone deducts 26/26 for 26 days of absence. No amount changes. |
+| 2026-12-23 | claude-opus-5-6 (ai) | Arts. 131 cc. 1-6 and 133 c. 5 of the CCNL of 8 February 2018 on the page images (PDF pp. 102 and 104), for a holiday in a sickness INPS denies. | corrected | In a sickness INPS denies, a holiday paid only the day less the INPS rate that INPS had not paid: 13.02 in place of 65.10 EUR for a level 4 from September 2026, a figure of no reading of art. 131 c. 4.<br>The reading not taken for 4 November (art. 133 c. 5, an integration of the indemnity) is in the note with its amount. |
+| 2026-12-23 | claude-opus-5-6 (ai) | The individual elements in the hourly pay: arts. 126 (PDF p. 99), 157, 159 and 160 (p. 116) of the CCNL of 8 February 2018, on the page images. | corrected | The file had no rule on a superminimo in the hourly pay: overtime, night and holiday work and an unpaid day of a worker with one were refused, unless the caller stated the amount. It is in, by the general criterion, with the same words as the main file: ten hours of daytime overtime of a level 4 with 100 a month are 132.47 in August 2026. The holiday overtime is not touched. |
+| 2026-12-24 | claude-opus-5-6 (ai) | Arts. 157, 159 and 160 (PDF p. 116) of the CCNL of 8 February 2018, art. 186 c. 12 of the renewal of 5 June 2024 (p. 18), on the page images: whether the element of an employer that does not pay Fondo Est is in the hourly and daily pay. | corrected | The element was paid each month, in the thirteenth, the fourteenth and the TFR, and left out of the hourly and daily pay. The clause says that it 'rientra nella retribuzione' of art. 157. Level 4 in August 2026, ten hours of overtime: 124.91 before, 126.12 now. The deduction of an unpaid day rises too: 63.57 before, 64.18 now. |
 
 ## Salary table
 
@@ -161,7 +164,7 @@ Each simplification below is a model limitation of the registry. An open limitat
     **Remediation:** Resolved: the remaining CCNLs are tracked by their own apprentice_seniority limitation.
 
 !!! note "sickness_inps_daily_base · sickness · impact unknown · resolved"
-    The INPS share of a sick day is computed on the INPS daily base of the episode, on the days INPS pays (the weekdays of an operaio, every day but the national holidays on a Sunday of an impiegato, point 7.3 of INPS circ. 134368/1981): the retribuzione media globale giornaliera of the month before the illness (INPS circ. 134368/1981 point 11; circ. 55/2024 Allegato 1), whole or partial month, impiegato or operaio, or for the lavoratori dello spettacolo the average pay of the last 40 daily contributions, capped for a fixed-term worker (INPS circ. 132/2021 par. 2.4). The base is a fact of the payroll history the episode states (SicknessEpisode.inps_base).
+    The INPS share of a sick day is computed on the INPS daily base of the episode, on the days INPS pays (the weekdays of an operaio, every day but the national holidays on a Sunday of an impiegato, points 7.2.1 and 7.2.2 of INPS circ. 134368/1981): the retribuzione media globale giornaliera of the month before the illness (INPS circ. 134368/1981 point 11; circ. 55/2024 Allegato 1), whole or partial month, impiegato or operaio, or for the lavoratori dello spettacolo the average pay of the last 40 daily contributions, capped for a fixed-term worker (INPS circ. 132/2021 par. 2.4). The base is a fact of the payroll history the episode states (SicknessEpisode.inps_base).
 
     **Applies when:** `sickness` applies; the run takes the engine code path.
 

@@ -807,6 +807,25 @@
           }
         }
       }
+    ],
+    "renewals": [
+      {
+        "signed_on": "2024-04-23",
+        "tables_from": "2024-04-01",
+        "source": {
+          "source_document": {
+            "document_id": "ccnl-dmo-testo-unico-2025-09-29",
+            "title": "CCNL Distribuzione Moderna Organizzata, Testo Unico 29 settembre 2025 (Federdistribuzione)",
+            "kind": "associazione",
+            "url": "https://www.federdistribuzione.it/app/uploads/2026/04/Testo-Unico-CCNL-DMO.pdf",
+            "published_on": "2025-09-29",
+            "sha256": "9bb56adb31c2f6aa2c65c48dbe60774701367658177dd544391ccf2da70fbbaf"
+          },
+          "page": "98",
+          "section": "Allegato 11, table 'Paga Base Dal 01/04/2024', row IV; 'accordo di rinnovo del 23 aprile 2024' (p. 59)",
+          "quote": "PAGA BASE DAL 01/04/2024 [...] IV € 1192,46 - € 524,22 € 1716,68"
+        }
+      }
     ]
   },
   "levels": [
@@ -4605,7 +4624,7 @@
     "effective_until": null,
     "source": "https://www.federdistribuzione.it/app/uploads/2026/04/Testo-Unico-CCNL-DMO.pdf",
     "verification_status": "unverified",
-    "source_hash": "04858ba247576375f932798eb71d159c604823d8d6d7f47ea957091c33169ccf",
+    "source_hash": "3416a4ce4a035a451a4057482b68a9121de185dea8e9fbd1af683782d8d79c7f",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -7130,6 +7149,27 @@
         ],
         "findings": [
           "A month of 2026 wholly in an unpaid leave charged the employer 13.0 EUR and the 10% of solidarity, and the worker 2.0 EUR. Nothing is due: the regulation suspends the contribution."
+        ]
+      },
+      {
+        "id": "2026-12-23-ai-dmo-federdistribuzione-renewal-increase",
+        "date": "2026-12-23",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Signing date and first tranche of the renewal that set the minimo tabellare in force, read in the agreement.",
+        "independence": "same_process",
+        "checked": [
+          "renewals"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.federdistribuzione.it/app/uploads/2026/04/Testo-Unico-CCNL-DMO.pdf",
+            "sha256": "9bb56adb31c2f6aa2c65c48dbe60774701367658177dd544391ccf2da70fbbaf"
+          }
+        ],
+        "findings": [
+          "The renewal is inside the signing window of L. 199/2025 art. 1 c. 7: the increment of the minimo is measured, and the 5% substitute tax applies to an eligible worker."
         ]
       },
       {

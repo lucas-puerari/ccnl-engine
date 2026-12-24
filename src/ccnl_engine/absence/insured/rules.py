@@ -121,7 +121,8 @@ class MonthPay:
             return _ZERO, _ZERO
         divisor = self.quota.divisor
         per_day = self.quota.daily_hours or _ONE
-        days = Decimal(payable_days(self.quota.method, first, last))
+        quota = self.quota
+        days = Decimal(payable_days(quota.method, first, last, quota.rest_day))
         month_end = calendar.monthrange(last.year, last.month)[1]
         whole = first.day == 1 and last.day == month_end and first.month == last.month
         units = divisor if whole else min(days * per_day, divisor)
@@ -174,6 +175,7 @@ class InsuredPay:
         carenza_units: Payable units of the waiting period.
         topped_up: Days of the insurer in the bands with a top-up (injury
             only).
+        advanced_part: Part of ``indemnity`` the CCNL has advanced, if it names one.
     """
 
     units: Decimal
@@ -184,6 +186,7 @@ class InsuredPay:
     carenza: Decimal = _ZERO
     carenza_units: Decimal = _ZERO
     topped_up: frozenset[date] = frozenset()
+    advanced_part: Decimal | None = None
 
 
 def _days(first: date, last: date) -> int:

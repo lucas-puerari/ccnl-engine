@@ -52,8 +52,9 @@ def injury_holidays(
     waiting_end: date,
     employer: EmployerProfile | None,
     category: WorkerCategory | None,
+    sundays: frozenset[date] = frozenset(),
 ) -> tuple[frozenset[date], tuple[CalculationIssue, ...]]:
-    """Return the weekday holidays of an injury the CCNL tops up, and its question.
+    """Return the holidays of an injury the CCNL tops up, and its question.
 
     Args:
         rules: What the CCNL adds to the pay of the injury.
@@ -61,6 +62,7 @@ def injury_holidays(
         waiting_end: Last day INAIL does not pay.
         employer: The employer, for its patron saint's day.
         category: The category of the worker, ``None`` when unknown.
+        sundays: Holidays on a Sunday of a worker who rests on another day.
 
     Returns:
         The days :func:`leave_holidays` returns, of the target of ``rules``; a
@@ -75,6 +77,7 @@ def injury_holidays(
     days = covered_target_holidays(
         target, load_national_holidays(), span[0].year, employer
     )
+    days |= sundays
     if covered:
         return days, ()
     whole = (rules.carenza_rate or 0) >= target.rate

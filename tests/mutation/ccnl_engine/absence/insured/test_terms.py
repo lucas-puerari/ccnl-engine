@@ -8,15 +8,23 @@ carries the full-time chain and the weekly hours stated.
 
 from __future__ import annotations
 
+from dataclasses import replace
 from datetime import date
 from decimal import Decimal
+from types import SimpleNamespace
+from typing import TYPE_CHECKING, cast
 
 import pytest
 
-from ccnl_engine.absence.insured.services import InsuredTerms, insured_terms
+from ccnl_engine.absence.insured.services import (
+    InsuredTerms,
+    _normal_week,
+    insured_terms,
+)
 from ccnl_engine.catalog.loaders import load_ccnl
 from ccnl_engine.employer.inputs import EmployerProfile, Headcount
 from ccnl_engine.employment.category.models import WorkerCategory
+from ccnl_engine.employment.period.inputs import EmploymentPeriod
 from ccnl_engine.inputs import ContributableHours, NoPensionFund, WeeklyHours
 from ccnl_engine.period.context.request.services import build_context
 from ccnl_engine.period.requests import PeriodCalculationRequest
@@ -24,6 +32,10 @@ from ccnl_engine.period.services import bundled_policies, bundled_repository
 from ccnl_engine.run.models import PayrollRun, RunKind
 from ccnl_engine.run.types import PeriodId
 from tests.knowledge.ccnl_engine.seniority.builders import new_hire
+
+if TYPE_CHECKING:
+    from ccnl_engine.agreement.coverage.models import CCNLWorkRules
+    from ccnl_engine.period.context.services import RunContext
 
 
 def _terms(
@@ -33,6 +45,8 @@ def _terms(
     category: WorkerCategory | None = None,
     hours: Decimal | None = None,
     weekly: Decimal | None = None,
+    full: Decimal | None = None,
+    period: EmploymentPeriod | None = None,
 ) -> InsuredTerms:
     request = PeriodCalculationRequest(
         period_id=PeriodId(year=2026, month=3),
@@ -47,6 +61,8 @@ def _terms(
         category=category,
         ordinary_hours_worked=None if hours is None else ContributableHours(hours),
         weekly_hours=None if weekly is None else WeeklyHours(weekly),
+        full_time_weekly_hours=None if full is None else WeeklyHours(full),
+        employment_period=period,
     )
     return insured_terms(
         build_context(request, bundled_repository(), bundled_policies())
@@ -65,7 +81,7 @@ def _page(terms: InsuredTerms) -> tuple[str | None, str | None]:
     [
         ("edilizia-ance", "1", ("70", "52-53")),
         ("edilizia-artigianato-cna", "3", ("57", "57")),
-        ("istituzioni-servizi-socio-assistenziali-anaste", "Q", ("43", None)),
+        ("laterizi-industria-f021", "A", ("10", None)),
         ("acconciatura-estetica-confartigianato", "3", (None, None)),
     ],
     ids=["both", "injury_only", "maternity_only", "none"],
@@ -145,3 +161,70 @@ def test_the_injury_clauses_of_the_edilizia_operai(
         (first, 91, Decimal("0.2538")),
         (91, None, Decimal("0.0574")),
     ]
+
+
+@pytest.mark.parametrize(
+    ("ccnl", "level", "by_category"),
+    [
+        ("tessile-moda-artigianato-confartigianato", "3", True),
+        ("turismo-federalberghi", "4", False),
+    ],
+)
+def test_the_injury_by_category_follows_the_rules_of_the_ccnl(
+    ccnl: str, level: str, by_category: bool
+) -> None:
+    """Only a CCNL with injury rules by category asks for the category."""
+    assert _terms(ccnl, level).injury_by_category is by_category
+
+
+def test_the_employment_and_its_part_time_reach_the_terms() -> None:
+    """A week of 20 hours over 40, hired on 1 March 2024: half time."""
+    period = EmploymentPeriod(date(2024, 3, 1))
+    terms = _terms(
+        "turismo-federalberghi",
+        "4",
+        weekly=Decimal(20),
+        full=Decimal(40),
+        period=period,
+    )
+
+    assert terms.part_time == Decimal("0.5")
+    assert terms.period == period
+
+
+def test_the_payer_notice_names_the_contract_when_the_clause_is_known() -> None:
+    """Turismo leaves the payment to INPS: only the contract is missing."""
+    terms = replace(_terms("turismo-federalberghi", "4"), seasonal_direct=None)
+
+    (notice,) = terms.payer("maternity_leave")
+    (unread,) = replace(terms, rules=None).payer("maternity_leave")
+
+    assert notice.fact == "peak_period"
+    assert unread.fact is None
+
+
+@pytest.mark.parametrize(
+    ("ccnl", "level", "full", "week"),
+    [
+        ("calzaturiero-assocalzaturifici", "3", None, 39),
+        ("calzaturiero-assocalzaturifici", "3", Decimal(36), 36),
+        ("energia-petrolio-confindustria", "4-1", None, 40),
+    ],
+    ids=["ccnl", "stated", "ccnl-without-a-week"],
+)
+def test_the_week_is_the_stated_one_else_the_ccnl_s(
+    ccnl: str, level: str, full: Decimal | None, week: int
+) -> None:
+    """The divisor of the CCNL goes with its own week; 40 hours without one."""
+    assert _terms(ccnl, level, full=full).weekly_hours == week
+
+
+def test_a_ccnl_without_work_rules_has_a_week_of_40_hours() -> None:
+    """Neither the rules nor their supplements state one."""
+    ctx = cast(
+        "RunContext",
+        SimpleNamespace(request=SimpleNamespace(full_time_weekly_hours=None)),
+    )
+    bare = cast("CCNLWorkRules", SimpleNamespace(time_supplements=None))
+
+    assert _normal_week(ctx, None) == _normal_week(ctx, bare) == Decimal(40)

@@ -91,7 +91,7 @@ verified hourly base for those CCNLs. A test keeps the packets on the
 `production` tier: a CCNL promoted to it gets its packets in the same
 change.
 
-Until a provider computes them they are `engine_provisional` (80 of the 92 today): valid, with
+Until a provider computes them they are `engine_provisional` (85 of the 101 today): valid, with
 `result` `pending`, covering nothing, and pinned to what the engine computes
 today by `tests/knowledge/ccnl_engine/period/validation_packet/test_packets.py`.
 After a change of the engine that is meant, rewrite their values with the
@@ -109,6 +109,11 @@ equal pay, which was typed into the program, so its pay and its INPS stay
 `pending`. `autoscuole-unasca_ordinary_month_own_table` runs the same worker
 on the pay table and the INPS row of the program, with nothing typed: it
 explains the base salary, the gross, the INPS totals, the TFR and the employer cost.
+`aziende-termali-federterme` has the same two packets, at level 3 and at level 1.
+Its CCNL has no pension fund (art. 76 II), so its `employer_cost` packet has none.
+`pubblici-esercizi-fipe-angem` has them at level 5 and at level 4, both on the
+INPS row of the program: at level 5 only the renewal and the two fund elements
+were typed, so the base salary and the gross stay `pending` there.
 
 The three ordinary months of domestic work run on the pay table and the INPS
 rows of the program: no amount was typed. The INPS band was, and the hours of

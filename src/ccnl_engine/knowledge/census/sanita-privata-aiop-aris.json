@@ -2815,11 +2815,13 @@
         "section": "Art. 43"
       },
       "discriminant": "first_365_days_full_pay",
-      "rule": "ccnl/sanita-privata-aiop-aris:workplace_injury",
-      "calculation": "workplace_injury",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement workplace_injury/first_365_days_full_pay from Art. 43 and collect a variant-specific pytest node."
+      "rule": "src/ccnl_engine/knowledge/agreement/sanita-privata-aiop-aris.json#work_rules.insured_absence.injury",
+      "calculation": "src/ccnl_engine: workplace_injury",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_injury_advance_share_text.py::test_aiop_aris"
+      ],
+      "remediation": "Recheck art. 43 at the next renewal"
     },
     {
       "id": "workplace_injury_inail_advance_60_percent",
@@ -2830,11 +2832,13 @@
         "section": "Art. 43"
       },
       "discriminant": "inail_advance_60_percent",
-      "rule": "ccnl/sanita-privata-aiop-aris:workplace_injury",
-      "calculation": "workplace_injury",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement workplace_injury/inail_advance_60_percent from Art. 43 and collect a variant-specific pytest node."
+      "rule": "src/ccnl_engine/knowledge/agreement/sanita-privata-aiop-aris.json#work_rules.insured_absence.injury",
+      "calculation": "src/ccnl_engine: workplace_injury",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_injury_advance_share_text.py::test_aiop_aris_past_90_days"
+      ],
+      "remediation": "Recheck art. 43 at the next renewal"
     }
   ]
 }

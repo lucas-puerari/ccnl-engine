@@ -7,8 +7,13 @@ from decimal import Decimal
 from types import SimpleNamespace
 from typing import TYPE_CHECKING, cast
 
-from ccnl_engine.absence.insured.base.rules import payments_before
+from ccnl_engine.absence.insured.base.rules import (
+    LeaveBase,
+    leave_base,
+    payments_before,
+)
 from ccnl_engine.agreement.validity.rules import TimeSeries, ValidityPeriod
+from ccnl_engine.employment.category.models import WorkerCategory
 
 if TYPE_CHECKING:
     from ccnl_engine.absence.insured.services import InsuredTerms
@@ -42,7 +47,7 @@ def test_the_payments_are_those_of_the_last_day_of_the_month_before() -> None:
     assert payments_before(_terms(series), date(2026, 3, 31)) == Decimal(14)
 
 
-def test_withoutpayments_before_the_series_none_is_known() -> None:
+def test_without_payments_before_the_series_none_is_known() -> None:
     """No series, or a leave before it starts, has no payments."""
     series = TimeSeries(
         periods=(
@@ -54,3 +59,46 @@ def test_withoutpayments_before_the_series_none_is_known() -> None:
 
     assert payments_before(_terms(None), date(2026, 3, 1)) is None
     assert payments_before(_terms(series), date(2026, 3, 1)) is None
+
+
+def _base(category: WorkerCategory | None, *, inps_direct: bool) -> LeaveBase:
+    series = TimeSeries(
+        periods=(
+            ValidityPeriod(
+                valid_from=date(2026, 1, 1), valid_until=None, value=Decimal(14)
+            ),
+        )
+    )
+    terms = SimpleNamespace(
+        monthly_payments=series, category=category, inps_direct=inps_direct
+    )
+    return leave_base(
+        None,
+        cast("InsuredTerms", terms),
+        date(2026, 3, 1),
+        capability="maternity_leave",
+        field="MaternityLeaveEvent.maternity_base_pay",
+        code="maternity_base_unknown",
+        limitation="maternity_base",
+    )
+
+
+def test_a_leave_inps_pays_directly_has_a_base_of_zero() -> None:
+    """Zero, not unknown: the run posts no indemnity and asks for nothing."""
+    assert _base(WorkerCategory.IMPIEGATO, inps_direct=True) == LeaveBase(Decimal(0))
+
+
+def test_a_base_the_leave_does_not_state_names_its_field() -> None:
+    """An impiegata: the issue names the field of the event, not its class."""
+    base = _base(WorkerCategory.IMPIEGATO, inps_direct=False)
+
+    assert base.rmgg is None
+    assert base.limitations == ()
+    assert [i.fact for i in base.issues] == ["maternity_base_pay"]
+
+
+def test_a_base_the_engine_cannot_compute_names_its_limitation() -> None:
+    """No category: the run keeps its own pay under the limitation of the leave."""
+    base = _base(None, inps_direct=False)
+
+    assert base == LeaveBase(None, limitations=("maternity_base",))

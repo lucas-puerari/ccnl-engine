@@ -99,20 +99,14 @@ whose month it touches. The run deducts the days at the CCNL daily quota
   `disability_permit_hours_underived`. The two daily hours of art. 33 cc. 2
   and 6 (and art. 42 c. 1 D.Lgs. 151/2001), to which art. 33 c. 4 applies
   the same artt. 43 and 44, are passed as `DisabilityPermitEvent.hours`;
-- the ten hours a year of L. 106/2025 art. 2 (`DisabilityPermitEvent` with
-  `kind=InsuredPermitKind.MEDICAL`), one event for each person ill: INPS pays
-  66.66% of the average daily pay over the hours of a day (circ. 152/2025),
-  on `permit_base_pay`, the pay of the month before; the CCNL rule
-  `insured_absence.medical_permit` tops the hours up. The illness, the
-  certificate and the ten hours across the events of a year are not checked;
-- marriage leave (`kind=InsuredPermitKind.MARRIAGE`, every day of it in
-  `days`, passed to each run it touches): for a CCNL with the rule
-  `insured_absence.marriage_leave` INPS owes an operaio seven days (msg.
-  2951/2023), offset in the run of the first day; the employer pays the rest.
-  Where the CCNL keeps the net pay (`net_basis`) the allowance, free of
-  contributions, stands for a higher gross pay. An impiegato is paid whole by
-  the employer. The employer without the family-allowance contribution (CUAF)
-  offsets nothing: it does not state the event;
+- the ten hours a year of L. 106/2025 art. 2 (`InsuredPermitKind.MEDICAL`), one event for each person
+  ill: INPS pays 66.66% of the average hour of the month before, `permit_base_pay` (circ. 152/2025);
+  the CCNL rule `medical_permit` tops it up. The illness and the ten hours over the year are not checked;
+- marriage leave (`InsuredPermitKind.MARRIAGE`, every day in `days`, passed to each run it touches):
+  with the CCNL rule `marriage_leave` INPS owes an operaio seven days (msg. 2951/2023), offset in the
+  run of the first day, and the employer the rest; an impiegato is paid whole by the employer. With
+  `net_basis` the allowance, free of contributions, stands for a higher gross pay. An employer without
+  the family-allowance contribution (CUAF) states no event;
 - daily rests of the first year of a child (D.Lgs. 151/2001 artt. 39-41:
   two rests of an hour a day, one under six hours of work, half an hour
   with a nursery of the employer, doubled for a multiple birth; the event
@@ -139,7 +133,15 @@ whose month it touches. The run deducts the days at the CCNL daily quota
   waiting-period rate (60% by law), from the fourth day the INAIL
   indemnity, 60% of the daily base to the ninetieth day and 75% after it
   (`work_injury_item` when the CCNL makes the employer advance it), and the
-  CCNL top-up. Where the CCNL withholds the part of the indemnity for the 13th
+  CCNL top-up. A CCNL can have a share of the indemnity advanced
+  (`advanced_shares`): the decision states what INAIL pays the worker
+  (`indemnity_paid_by_insurer`). The daily base is the monthly pay over the
+  hourly divisor, times a sixth of the full-time week: the one stated, else that
+  of the CCNL divisor (Calzaturiero: 169 for 39 hours), else 40 hours. The
+  top-up can differ by worker category, also within a
+  sub-sector (`injury_rules_by_category`), and a day from which the text
+  leaves it open is told by the run (`injury_top_up_open`). Where the CCNL
+  withholds the part of the indemnity for the 13th
   and 14th when it pays them (`extra_months_withheld`), the caller states their
   daily pay in the INAIL base (`WorkInjuryEvent.inail_extra_months_pay`) and
   that of the ferie (`inail_ferie_pay`): the run pays those parts and records
@@ -498,90 +500,6 @@ the next runs of the tax year
 ([Fiscal](fiscal.md#pay-that-does-not-cover-the-tax)). A run whose other
 deductions (INPS, substitute tax, recovery installments) exceed the pay
 left still raises `OutOfScopeError` with reason `withholding_shortfall`.
-
-### Fringe benefits
-
-For tax years 2025 to 2027 goods and services granted to the worker are
-exempt from IRPEF and INPS up to 1,000 EUR in the year, or 2,000 EUR when the
-worker has children "che si trovano nelle condizioni previste dall'articolo
-12, comma 2" TUIR and declares them to the employer with their tax codes
-(L. 207/2024 art. 1 cc. 390-391, derogating TUIR art. 51 c. 3). The engine
-derives the condition from `PeriodFacts.family_composition`: declare every
-child, a minor too, as a `Dependent` once the worker has made the
-declaration. A child counts when its dependency interval touches the tax
-year and its `own_income` is within the limit of art. 12 c. 2 (2,840.51
-EUR, 4,000 EUR for a child who turns at most 24 in the year); the age band
-and the residency condition of the art. 12 deduction do not apply. When the
-condition is unknown (no family composition, or a child's `own_income` left
-`None` and no other child within the limit) the 1,000 EUR threshold is
-applied and, if the 2,000 EUR one would tax another amount, the decision is
-`provisional` with an `incomplete` issue `fringe_threshold_undetermined`
-(`fact="own_income"` when a composition is given), so the run is not
-payable.
-
-The threshold is all or nothing (AdE circ. 4/E of 16 May 2025, par. 2.7): an
-amount equal to the threshold is still exempt, but once the year total
-exceeds it the whole amount of the year is taxable, not only the excess. The
-year total comes from `opening_state.cash.fringe`, so chain the closing state
-of each run into the next. The benefit that crosses the threshold makes the
-earlier exempt amounts of the year taxable in its run. For example, 600 EUR
-in February is exempt; another 600 EUR in March brings the year to 1,200 EUR
-and makes 1,200 EUR taxable in March; a further 300 EUR in April is taxable
-on its own.
-
-Each `FringeEvent` reports:
-
-- on its `FringeBenefitItem`: `threshold_annual`, `ytd_total` (year total
-  including the benefit) and `taxable_amount` (which can exceed `amount` on
-  the crossing benefit);
-- a `fringe_benefit` decision in `result.decisions`, with reason
-  `within_threshold`, `above_threshold` or `above_threshold_retroactive`,
-  the threshold and the children condition, the year totals, the
-  `retroactive_amount` and the taxable amount as `amount`.
-
-### Substitute-tax regimes
-
-The prior-year employment income and the written waivers that decide
-eligibility for the substitute-tax regimes are declared once, in
-`PriorYearTaxFacts` on the input, not on each event. The sector is declared on
-`Employment` and the employer activity on `EmployerProfile`. An unknown fact
-means ordinary taxation; for night, holiday and shift supplements and for
-renewal increments the result is then provisional. A renewal increment
-(`BonusEvent` with `kind="contract_renewal"`) carries the signing date of its
-renewal in `agreement_signed_on`. See
-[Substitute tax regimes](substitute-tax-regimes.md).
-
-### Renewal arrears
-
-Art. 17 c. 1 lett. b TUIR taxes separately the "emolumenti arretrati per
-prestazioni di lavoro dipendente riferibili ad anni precedenti" received
-by effect of a collective agreement; art. 21 c. 1 sets the rate on half
-the income of the two years before the year of receipt. The caller may
-state it as `separate_tax_rate`; otherwise the engine computes it from
-`PriorYearTaxFacts.net_income_biennio` (the reddito complessivo netto of the
-two years): the average rate of the brackets of the tax year on half their
-sum, half the other year when one has no income, the first bracket when
-neither has (c. 3). The tax is reduced by the deductions of art. 21 c. 4
-the worker declares not used in the years of the arrears
-(`ArrearsEvent.unused_deductions`; for the una tantum the engine pays,
-`PriorYearTaxFacts.arrears_unused_deductions`): unstated, the tax is not
-reduced and the run carries `arrears_unused_deductions_unknown`, a
-`missing_fact unused_deductions` blocker. Without
-either, the separate tax is not computed: an `arrears_separate_rate_unknown`
-issue and a `missing_fact net_income_biennio` blocker.
-`reference_period` is compared with the tax year of the run (a December
-paid by 12 January belongs to its year):
-
-| `reference_period` | Taxation | `contract_renewal_arrears` decision |
-|---|---|---|
-| An earlier tax year | Separate, `amount x rate` on `separate_tax` (code 1002) | `separate_taxation`, final |
-| The tax year of the run | Ordinary IRPEF with the run; the rate is not used | `ordinary_taxation`, final |
-| `None` | Separate, as a simulation, with an `arrears_reference_period_unknown` issue and a `missing_fact reference_period` blocker | `reference_period_unknown`, incomplete |
-| A later year | `InvalidInputError` | |
-
-The arrears enter the INPS base of the run in every case.
-
----
 
 ## Reading the result
 

@@ -22,12 +22,9 @@ from __future__ import annotations
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine.absence.insured.handlers import (
-    _INTEGRATION,
-    _decision,
-    _not_modelled,
-)
+from ccnl_engine.absence.insured.handlers import _INTEGRATION, _decision
 from ccnl_engine.absence.insured.hours.rules import hours_pay
+from ccnl_engine.absence.insured.issue.rules import not_modelled
 from ccnl_engine.absence.insured.permit.allowance.rules import (
     marriage_allowance,
     medical_base,
@@ -83,7 +80,7 @@ def handle_medical_permit(
     rules = None if terms.rules is None else terms.rules.medical_permit
     top_up = _ZERO
     if rules is None:
-        issues = (*issues, _not_modelled(FEATURE))
+        issues = (*issues, not_modelled(FEATURE))
     else:
         top_up = max(money(rules.integration_rate * owed) - indemnity, _ZERO)
     effect = post_lines(
@@ -122,7 +119,7 @@ def handle_marriage_leave(
     issues: list[CalculationIssue] = []
     units = allowance = replaced = _ZERO
     if rules is None:
-        issues.append(_not_modelled(FEATURE))
+        issues.append(not_modelled(FEATURE))
     elif terms.category is None:
         issues.append(
             CalculationIssue(

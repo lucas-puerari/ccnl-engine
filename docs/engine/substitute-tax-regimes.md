@@ -133,11 +133,9 @@ renewal = BonusEvent(
 ### Increments paid inside the minimo
 
 A renewal usually raises the minimo tabellare, so its increments are paid in
-the base salary of every month, not as a separate event. The bundle does not
-record which agreement set each table of the minimo, and how much of the
-minimo counts as a renewal increment is a reading the engine does not
-settle. It never posts the 5% on the minimo; it decides what the worker
-facts alone decide.
+the base salary of every month, not as a separate event. The 5% is posted on
+the minimo of a CCNL that lists the renewal and the table before it; for the
+others the engine decides what the worker facts alone decide.
 
 A run of tax year 2026 by a withholding agent assesses the regime on its
 minimo when the level has a table dated within the signing window, on or
@@ -157,7 +155,9 @@ seniority increments. The engine takes the increment of the full-time table
 (the minimo of the run's date less the minimo in force the day before the
 first tranche of the earliest qualifying renewal) and scales it like the
 minimo of the run (part time, proration, extra month). Like a renewal
-increment paid as an event, it is taxed at its gross.
+increment paid as an event, it is taxed at its gross. The circular does not
+name the holidays taken: the engine reads them as ordinary pay, so their share
+of the increment bears the 5% too.
 
 In a month with absences only the part inside the pay the employer bears is
 taxed at 5%. The circular counts "le assenze, per la sola parte integrata dal
@@ -201,9 +201,12 @@ worker who owes little or no IRPEF pays more with the 5% than without it: the
 law leaves the written waiver to the worker, and the engine applies the 5% until
 `waived_regimes` states it.
 
-Bundled renewals (October 2026): Turismo Federalberghi (5 July 2024),
-Terziario Confesercenti (22 March 2024), Metalmeccanico Federmeccanica (22
-November 2025), Metalmeccanico Confapi (24 July 2025 and 4 June 2026). A run
+The renewals are listed in the agreement file of the CCNL (`parameters.renewals`:
+signing date, first tranche, quote of the table). A renewal signed before the
+window, listed too, takes neither the tax nor the notice. Where the first tranche
+of a renewal is dated before it was signed, or also pays a tranche of the one
+before, the file lists the minimo before the renewal (`minimum_before`, and
+`minimum_before_by_subsector` where a sub-sector has its own table). A run
 whose minimo has no table dated within the window (e.g. Farmacie private,
 last table of 2021) takes no decision on it.
 

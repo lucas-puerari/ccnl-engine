@@ -17,13 +17,9 @@ from dataclasses import replace
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine.absence.insured.handlers import (
-    _INTEGRATION,
-    _decision,
-    _no_quota,
-    _span,
-)
+from ccnl_engine.absence.insured.handlers import _INTEGRATION, _decision, _span
 from ccnl_engine.absence.insured.hours.rules import hours_pay
+from ccnl_engine.absence.insured.issue.rules import no_quota
 from ccnl_engine.absence.insured.posting.services import post_lines
 from ccnl_engine.absence.insured.rules import InsuredPay
 from ccnl_engine.decision.models import CalculationIssue, CalculationStatus
@@ -51,7 +47,7 @@ def _handle_nursing_rest(event: NursingRestEvent, ctx: _EventHandlerCtx) -> Even
     terms = ctx.insured
     span = _span(event, terms, RESTS)
     if terms is None or terms.pay is None:
-        return _no_quota(RESTS)
+        return no_quota(RESTS)
     hours = event.hours_within(*span)
     pay = hours_pay(event.hours, span, ctx.hourly, RESTS, RESTS_UNDERIVED)
     issues = []
