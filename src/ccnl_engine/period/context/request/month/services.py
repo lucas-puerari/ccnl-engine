@@ -77,7 +77,7 @@ def training_stretch(
     )
     before, after = pairs[0]
     return MonthChains(
-        month, full_time, ((first, before), (segments[1].starts_on, after))
+        month, full_time, ((first, before), (segments[1].starts_on, after)), pairs[1]
     )
 
 
@@ -149,7 +149,7 @@ def with_segments(
             share,
         ))
     month, full_time = (blended_segments(tuple(p)) for p in (parts, full))
-    return MonthChains(month, full_time, tuple(stretches))
+    return MonthChains(month, full_time, tuple(stretches), tuple(c for c, _ in full))
 
 
 def _with_stretch(

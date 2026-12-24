@@ -194,6 +194,7 @@ def with_change(
         blended(old_chain, chain, change.share),
         blended(old_full, full_time, change.share),
         ((contract.tctx.competence, old_chain), (change.starts_on, chain)),
+        (old_full, full_time),
     )
 
 
