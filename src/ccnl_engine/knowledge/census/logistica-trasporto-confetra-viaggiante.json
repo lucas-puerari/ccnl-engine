@@ -268,6 +268,21 @@
       "remediation": "Art. 23 (p. 45), operai only. Hours lost but kept at the disposal of the firm (c. 1 n. 1), and the first day of a suspension not warned in time (n. 2), are paid whole: no event. Hours warned in time (n. 3), and those after the first day of n. 2, 'non sarà dovuta alcuna retribuzione': AbsenceEvent, at the hourly quota. The hours recovered are 'a salario normale' (c. 4): in the same month the caller states only those not recovered, in a later one OvertimeEvent with multiplier 1, which the run flags as different from the 30% of the overtime. Recheck at the next renewal"
     },
     {
+      "id": "base_salary_late_payment_interest",
+      "institute": "base_salary",
+      "variant": "late_payment_interest",
+      "source": {
+        "document_id": "confetra-com-wp-content-uploads-nuovo-testo-unico-del-ccnl-logistica-trasporto-e",
+        "section": "Art. 61 c. 5"
+      },
+      "discriminant": "late_payment_interest (contract worker facts)",
+      "rule": "",
+      "calculation": "",
+      "state": "not_applicable",
+      "scenarios": [],
+      "remediation": "Art. 61 c. 5 (p. 86): over 5 working days of delay the interest runs at the 'tasso ufficiale di sconto maggiorato di due punti'. It follows from the day the employer pays, after the run, which computes the pay due, as for the final pay (termination_tfr_late_interest)"
+    },
+    {
       "id": "base_salary_licence_suspension",
       "institute": "base_salary",
       "variant": "licence_suspension",
@@ -614,6 +629,36 @@
       "remediation": "Open in the text: 'Trascorso tale termine l'importo diventerà definitivo e non riassorbibile' names no day the engine can compute; the caller keeps the option equalisation_element no_agreement while the element is owed"
     },
     {
+      "id": "fixed_allowance_company_licence_allowance",
+      "institute": "fixed_allowance",
+      "variant": "company_licence_allowance",
+      "source": {
+        "document_id": "confetra-com-wp-content-uploads-nuovo-testo-unico-del-ccnl-logistica-trasporto-e",
+        "section": "Art. 11 c. 13"
+      },
+      "discriminant": "company_licence_allowance (contract worker facts)",
+      "rule": "",
+      "calculation": "",
+      "state": "not_applicable",
+      "scenarios": [],
+      "remediation": "Art. 11 c. 13 (p. 32): 'potrà essere concordato a livello aziendale'. The clause only lets a company agreement set it and fixes no amount; one agreed is stated by the caller as an IndividualElement"
+    },
+    {
+      "id": "fixed_allowance_local_zones",
+      "institute": "fixed_allowance",
+      "variant": "local_zones",
+      "source": {
+        "document_id": "confetra-com-wp-content-uploads-nuovo-testo-unico-del-ccnl-logistica-trasporto-e",
+        "section": "Art. 28"
+      },
+      "discriminant": "local_zones (contract worker facts)",
+      "rule": "",
+      "calculation": "",
+      "state": "not_applicable",
+      "scenarios": [],
+      "remediation": "Art. 28 (p. 47): the malarial zone, the high mountain and the distance of over 30 km from a town without public transport give an allowance 'da concordarsi fra le Associazioni sindacali territoriali competenti'. The national text fixes no amount, so it owes none by itself; an amount agreed locally is stated by the caller as an IndividualElement"
+    },
+    {
       "id": "fourteenth_month_all",
       "institute": "fourteenth_month",
       "variant": "all",
@@ -850,6 +895,23 @@
       "remediation": "Art. 11 c. 8 b) (p. 32): 'I valori di forfettizzazione saranno determinati a livello aziendale'. The national text gives a method and leaves the values to the agreements: it owes no amount by itself. Without an agreement the hours and the trasferta are paid as worked (art. 11 c. 8 a); under one, the caller states its amounts"
     },
     {
+      "id": "overtime_commission_worker_base",
+      "institute": "overtime",
+      "variant": "commission_worker_base",
+      "source": {
+        "document_id": "confetra-com-wp-content-uploads-nuovo-testo-unico-del-ccnl-logistica-trasporto-e",
+        "section": "Art. 13 c. 8"
+      },
+      "discriminant": "commission_worker_base (contract worker facts)",
+      "rule": "src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra-viaggiante.json#work_rules.time_supplements.hourly_base_method",
+      "calculation": "src/ccnl_engine: working_time.overtime",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_logistica_other_pay_text.py::test_the_hour_of_the_driver_paid_by_commission"
+      ],
+      "remediation": "The hour is of the monthly pay of the CCNL and of the fixed part agreed over it (an individual element); the commissions of the month stay out. Recheck art. 13 c. 8 at the next renewal"
+    },
+    {
       "id": "overtime_cooperative_quarter",
       "institute": "overtime",
       "variant": "cooperative_quarter",
@@ -949,6 +1011,23 @@
         "tests/knowledge/ccnl_engine/working_time/test_logistica_overtime_text.py::test_the_supplements_of_art_12[logistica-trasporto-confetra-viaggiante-VIAG_DOMENICA]"
       ],
       "remediation": "Recheck the art. 12 and 13 rates at the next renewal"
+    },
+    {
+      "id": "overtime_training_outside_hours",
+      "institute": "overtime",
+      "variant": "training_outside_hours",
+      "source": {
+        "document_id": "confetra-com-wp-content-uploads-nuovo-testo-unico-del-ccnl-logistica-trasporto-e",
+        "section": "Art. 13 c. 13"
+      },
+      "discriminant": "training_outside_hours (contract worker facts)",
+      "rule": "src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra-viaggiante.json#work_rules.time_supplements.overtime_bands[OT_FORMAZIONE]",
+      "calculation": "src/ccnl_engine: working_time.overtime",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_logistica_other_pay_text.py::test_a_training_hour_of_the_driver"
+      ],
+      "remediation": "Recheck art. 13 c. 13 at the next renewal"
     },
     {
       "id": "overtime_weekday_day",
@@ -1353,6 +1432,38 @@
         "tests/knowledge/ccnl_engine/compensation/test_logistica_canteen_text.py::test_priamo_counts_the_canteen_of_the_drivers"
       ],
       "remediation": "Recheck the listed elements of art. 50 c. 2 when the text changes. The terzo elemento is an individual element of the worker; the canteen allowance is that of art. 75 or an element with the code indennita_mensa."
+    },
+    {
+      "id": "reimbursement_garment_half_price",
+      "institute": "reimbursement",
+      "variant": "garment_half_price",
+      "source": {
+        "document_id": "confetra-com-wp-content-uploads-nuovo-testo-unico-del-ccnl-logistica-trasporto-e",
+        "section": "Art. 35 c. 2"
+      },
+      "discriminant": "garment_half_price (contract worker facts)",
+      "rule": "",
+      "calculation": "src/ccnl_engine: personal_withholding",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_logistica_other_pay_text.py::test_the_garment_kept_by_the_driver"
+      ],
+      "remediation": "Art. 35 c. 2: a relationship that ends within three months from the assignment leaves the garment to the worker for half its price, which the employer alone knows and states as a PersonalWithholding. Recheck at the next renewal"
+    },
+    {
+      "id": "reimbursement_leave_recall",
+      "institute": "reimbursement",
+      "variant": "leave_recall",
+      "source": {
+        "document_id": "confetra-com-wp-content-uploads-nuovo-testo-unico-del-ccnl-logistica-trasporto-e",
+        "section": "Art. 24 c. 9"
+      },
+      "discriminant": "leave_recall (contract worker facts)",
+      "rule": "",
+      "calculation": "",
+      "state": "not_applicable",
+      "scenarios": [],
+      "remediation": "Art. 24 c. 9 (p. 45): 'rimborso spese (comprovate documentariamente)' of a worker called back from the ferie. It is a refund of a cost the worker bore, not pay: no run posts it"
     },
     {
       "id": "reimbursement_mission",

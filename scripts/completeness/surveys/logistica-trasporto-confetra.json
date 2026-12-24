@@ -1169,6 +1169,116 @@
       "requirement_ids": [
         "paid_leave_notice_job_search"
       ]
+    },
+    {
+      "id": "overtime",
+      "variant": "training_outside_hours",
+      "clause": "Art. 13 c. 13",
+      "text": 0,
+      "page": 39,
+      "quote": "verrà riconosciuta esclusivamente la retribuzione oraria ordinaria.",
+      "requirement_ids": [
+        "overtime_training_outside_hours"
+      ]
+    },
+    {
+      "id": "overtime",
+      "variant": "commission_worker_base",
+      "clause": "Art. 13 c. 8",
+      "text": 0,
+      "page": 39,
+      "quote": "si prenderà per base la parte fissa, col minimo in ogni caso della retribuzione",
+      "requirement_ids": [
+        "overtime_commission_worker_base"
+      ]
+    },
+    {
+      "id": "reimbursement",
+      "variant": "garment_half_price",
+      "clause": "Art. 35 c. 2",
+      "text": 0,
+      "page": 53,
+      "quote": "previo rimborso del 50% del prezzo di acquisto.",
+      "requirement_ids": [
+        "reimbursement_garment_half_price"
+      ]
+    },
+    {
+      "id": "fixed_allowance",
+      "variant": "local_zones",
+      "clause": "Art. 28",
+      "text": 0,
+      "page": 47,
+      "quote": "Indennità di alta montagna",
+      "requirement_ids": [
+        "fixed_allowance_local_zones"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "late_payment_interest",
+      "clause": "Art. 61 c. 5",
+      "text": 0,
+      "page": 86,
+      "quote": "decorreranno di",
+      "requirement_ids": [
+        "base_salary_late_payment_interest"
+      ]
+    },
+    {
+      "id": "reimbursement",
+      "variant": "leave_recall",
+      "clause": "Art. 24 c. 9",
+      "text": 0,
+      "page": 45,
+      "quote": "derivatigli dall'interruzione o dallo spostamento.",
+      "requirement_ids": [
+        "reimbursement_leave_recall"
+      ]
+    },
+    {
+      "id": "reimbursement",
+      "variant": "own_vehicle",
+      "clause": "Art. 28",
+      "text": 0,
+      "page": 47,
+      "quote": "una indennità mensile o, in alternativa, il",
+      "requirement_ids": [
+        "reimbursement_own_vehicle"
+      ]
+    },
+    {
+      "id": "reimbursement",
+      "variant": "weapon_licence",
+      "clause": "Art. 80",
+      "text": 0,
+      "page": 96,
+      "quote": "le spese di rinnovo del porto",
+      "requirement_ids": [
+        "reimbursement_weapon_licence"
+      ]
+    },
+    {
+      "id": "cash_handling",
+      "variant": "five_per_cent_kept",
+      "clause": "Art. 15 dichiarazione a verbale",
+      "text": 0,
+      "page": 40,
+      "quote": "indennizzo verrà mantenuto e corrisposto",
+      "requirement_ids": [
+        "cash_handling_five_per_cent_kept"
+      ]
+    },
+    {
+      "id": "overtime",
+      "variant": "cooperative_hours_bank",
+      "clause": "Accordo cooperative 30 maggio 2019",
+      "text": 0,
+      "page": 120,
+      "quote": "Trimestralmente le imprese retribuiranno la sola maggiorazione oraria, pari al 10%",
+      "requirement_ids": [
+        "overtime_cooperative_hours_bank"
+      ]
     }
   ],
   "exclusions": [

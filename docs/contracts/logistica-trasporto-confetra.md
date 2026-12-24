@@ -49,7 +49,7 @@ Derived from the capability registry. The scenario features and the ones outside
 |---|---|---|
 | **Extraction method** | 🤖 AI-assisted | How the values were read from the sources |
 | **Extraction review** | 🔴 Unverified | Whether a person checked the extracted file against its sources |
-| **Rule provenance** | 199 verified / 3 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md#provenance-status)) |
+| **Rule provenance** | 200 verified / 3 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md#provenance-status)) |
 | **Ruleset confidence** | 🟢 Verified | The confidence the ruleset declares as a whole |
 | **Readiness** | 🔍 Reviewed | Whether runs of this contract can be paid in `operational` mode ([tiers](../trust/what-is-verified.md#the-three-tiers)) |
 
@@ -153,6 +153,7 @@ minimo contrattuale.
 | 2026-12-24 | claude-opus-5-6 (ai) | Art. 13 (Lavoro straordinario cc. 1 bis and 1 ter, Banca ore) and art. 63 E, PDF pages 38 to 40 and 89, on the page images. | corrected | The file had no rule on the banked overtime: a run with it was refused.<br>The file had no rule on the thermal cures: stated as an illness they were paid the percentages of the illness. |
 | 2026-12-24 | claude-opus-5-6 (ai) | Art. 37 c. 2 and art. 38 on the second-level bonus, PDF page 54 on the page image, 55 and 56 on the text layer. | corrected | The productivity bonus never entered the TFR base, against the sixth item of the list. |
 | 2026-12-24 | claude-opus-5-6 (ai) | Craft section art. 8, PDF page 111, and cooperative section art. 61 c. 1, PDF page 98, on the page images. | corrected | The ratei of the extra months could not be paid by the month in a craft firm.<br>A month served in part by the member of a cooperative matured by the threshold of 15 days, not by the hour. |
+| 2026-12-24 | claude-opus-5-6 (ai) | Art. 13 c. 13, PDF page 39. | corrected | The hours of training outside the working time had no band and could only be stated as overtime at 30%. |
 
 ## Salary table
 

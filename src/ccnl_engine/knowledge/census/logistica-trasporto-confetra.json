@@ -230,6 +230,21 @@
       "remediation": "Recheck the linked collected node against this clause when source changes."
     },
     {
+      "id": "base_salary_late_payment_interest",
+      "institute": "base_salary",
+      "variant": "late_payment_interest",
+      "source": {
+        "document_id": "confetra-com-wp-content-uploads-nuovo-testo-unico-del-ccnl-logistica-trasporto-e",
+        "section": "Art. 61 c. 5"
+      },
+      "discriminant": "late_payment_interest (contract worker facts)",
+      "rule": "",
+      "calculation": "",
+      "state": "not_applicable",
+      "scenarios": [],
+      "remediation": "Art. 61 c. 5 (p. 86): over 5 working days of delay the interest runs at the 'tasso ufficiale di sconto maggiorato di due punti'; art. 73 c. 4 (p. 94), warehouses of section two: over 15 days, 2% over the same rate. It follows from the day the employer pays, after the run, which computes the pay due, as for the final pay (termination_tfr_late_interest)"
+    },
+    {
       "id": "base_salary_probation",
       "institute": "base_salary",
       "variant": "probation",
@@ -365,6 +380,24 @@
         "tests/knowledge/ccnl_engine/compensation/test_logistica_cash_handling_text.py::test_only_section_two_pays_it_in_the_extra_months[13th-logistica-trasporto-confetra]"
       ],
       "remediation": "Recheck arts. 15, 61 and 74 at the next renewal; the earlier conditions of the ex magazzini generali workers in service on 29 January 2005 are not in the text"
+    },
+    {
+      "id": "cash_handling_five_per_cent_kept",
+      "institute": "cash_handling",
+      "variant": "five_per_cent_kept",
+      "source": {
+        "document_id": "confetra-com-wp-content-uploads-nuovo-testo-unico-del-ccnl-logistica-trasporto-e",
+        "section": "Art. 15 dichiarazione a verbale"
+      },
+      "discriminant": "five_per_cent_kept (contract worker facts)",
+      "rule": "src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra.json#levels.fixed_allowances[INDENNITA_CASSA]",
+      "calculation": "src/ccnl_engine: compensation.element.supplement",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_logistica_cash_handling_text.py::test_the_cashier_takes_five_per_cent[section-one]",
+        "tests/knowledge/ccnl_engine/compensation/test_logistica_cash_handling_text.py::test_the_cashier_takes_five_per_cent[section-two]"
+      ],
+      "remediation": "The impiegato who is no cashier and was granted the 5% keeps it while the duties last: the caller states the role cassiere. Recheck art. 15 at the next renewal"
     },
     {
       "id": "disciplinary_deduction_damage_caps_and_fifths",
@@ -576,6 +609,21 @@
         "tests/knowledge/ccnl_engine/compensation/test_logistica_personal_elements_text.py::test_a_personal_element_enters_every_institute[assegno-ex-fondo]"
       ],
       "remediation": "Recheck the annex on the former fund of the magazzini generali (p. 123) at the next renewal"
+    },
+    {
+      "id": "fixed_allowance_local_zones",
+      "institute": "fixed_allowance",
+      "variant": "local_zones",
+      "source": {
+        "document_id": "confetra-com-wp-content-uploads-nuovo-testo-unico-del-ccnl-logistica-trasporto-e",
+        "section": "Art. 28"
+      },
+      "discriminant": "local_zones (contract worker facts)",
+      "rule": "",
+      "calculation": "",
+      "state": "not_applicable",
+      "scenarios": [],
+      "remediation": "Art. 28 (p. 47): the malarial zone, the high mountain and the distance of over 30 km from a town without public transport give an allowance 'da concordarsi fra le Associazioni sindacali territoriali competenti'. The national text fixes no amount, so it owes none by itself; an amount agreed locally is stated by the caller as an IndividualElement"
     },
     {
       "id": "fixed_allowance_quadri_function",
@@ -790,6 +838,38 @@
       "remediation": "Recheck at the next renewal."
     },
     {
+      "id": "overtime_commission_worker_base",
+      "institute": "overtime",
+      "variant": "commission_worker_base",
+      "source": {
+        "document_id": "confetra-com-wp-content-uploads-nuovo-testo-unico-del-ccnl-logistica-trasporto-e",
+        "section": "Art. 13 c. 8"
+      },
+      "discriminant": "commission_worker_base (contract worker facts)",
+      "rule": "src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra.json#work_rules.time_supplements.hourly_base_method",
+      "calculation": "src/ccnl_engine: working_time.overtime",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_logistica_other_pay_text.py::test_the_hour_of_the_staff_paid_by_commission"
+      ],
+      "remediation": "The hour is of the monthly pay of the CCNL and of the fixed part agreed over it (an individual element); the commissions of the month stay out. Recheck art. 13 c. 8 at the next renewal"
+    },
+    {
+      "id": "overtime_cooperative_hours_bank",
+      "institute": "overtime",
+      "variant": "cooperative_hours_bank",
+      "source": {
+        "document_id": "confetra-com-wp-content-uploads-nuovo-testo-unico-del-ccnl-logistica-trasporto-e",
+        "section": "Accordo cooperative 30 maggio 2019"
+      },
+      "discriminant": "cooperative_hours_bank (contract worker facts)",
+      "rule": "",
+      "calculation": "",
+      "state": "not_applicable",
+      "scenarios": [],
+      "remediation": "Accordo cooperazione of 30 May 2019 (p. 120): the further 48 hours a year, 10% each quarter and 40% of those not used at the end of the year, 'Saranno oggetto di negoziato di secondo livello'. Without the second-level agreement nothing is owed"
+    },
+    {
       "id": "overtime_cooperative_quarter",
       "institute": "overtime",
       "variant": "cooperative_quarter",
@@ -928,6 +1008,23 @@
         "tests/knowledge/ccnl_engine/working_time/test_logistica_schedule_allowances_text.py::test_the_tenth_hours"
       ],
       "remediation": "Recheck the 35% of art. 9 c. 6 at the next renewal. The caller states the tenth hours of the month"
+    },
+    {
+      "id": "overtime_training_outside_hours",
+      "institute": "overtime",
+      "variant": "training_outside_hours",
+      "source": {
+        "document_id": "confetra-com-wp-content-uploads-nuovo-testo-unico-del-ccnl-logistica-trasporto-e",
+        "section": "Art. 13 c. 13"
+      },
+      "discriminant": "training_outside_hours (contract worker facts)",
+      "rule": "src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra.json#work_rules.time_supplements.overtime_bands[OT_FORMAZIONE]",
+      "calculation": "src/ccnl_engine: working_time.overtime",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_logistica_other_pay_text.py::test_a_training_hour_of_the_staff"
+      ],
+      "remediation": "Recheck art. 13 c. 13 at the next renewal"
     },
     {
       "id": "paid_leave_abolished_holidays",
@@ -1254,6 +1351,68 @@
         "tests/knowledge/ccnl_engine/compensation/test_logistica_canteen_text.py::test_priamo_counts_the_canteen_of_the_staff"
       ],
       "remediation": "Recheck the listed elements of art. 50 c. 2 when the text changes. The terzo elemento is an individual element of the worker; the canteen allowance is that of art. 75 or an element with the code indennita_mensa."
+    },
+    {
+      "id": "reimbursement_garment_half_price",
+      "institute": "reimbursement",
+      "variant": "garment_half_price",
+      "source": {
+        "document_id": "confetra-com-wp-content-uploads-nuovo-testo-unico-del-ccnl-logistica-trasporto-e",
+        "section": "Art. 35 c. 2"
+      },
+      "discriminant": "garment_half_price (contract worker facts)",
+      "rule": "",
+      "calculation": "src/ccnl_engine: personal_withholding",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_logistica_other_pay_text.py::test_the_garment_kept_by_the_staff"
+      ],
+      "remediation": "Art. 35 c. 2: a relationship that ends within three months from the assignment leaves the garment to the worker for half its price, which the employer alone knows and states as a PersonalWithholding. Recheck at the next renewal"
+    },
+    {
+      "id": "reimbursement_leave_recall",
+      "institute": "reimbursement",
+      "variant": "leave_recall",
+      "source": {
+        "document_id": "confetra-com-wp-content-uploads-nuovo-testo-unico-del-ccnl-logistica-trasporto-e",
+        "section": "Art. 24 c. 9"
+      },
+      "discriminant": "leave_recall (contract worker facts)",
+      "rule": "",
+      "calculation": "",
+      "state": "not_applicable",
+      "scenarios": [],
+      "remediation": "Art. 24 c. 9 (p. 45): 'rimborso spese (comprovate documentariamente)' of a worker called back from the ferie. It is a refund of a cost the worker bore, not pay: no run posts it"
+    },
+    {
+      "id": "reimbursement_own_vehicle",
+      "institute": "reimbursement",
+      "variant": "own_vehicle",
+      "source": {
+        "document_id": "confetra-com-wp-content-uploads-nuovo-testo-unico-del-ccnl-logistica-trasporto-e",
+        "section": "Art. 28"
+      },
+      "discriminant": "own_vehicle (contract worker facts)",
+      "rule": "",
+      "calculation": "",
+      "state": "not_applicable",
+      "scenarios": [],
+      "remediation": "Art. 28 (p. 47): 'una indennità mensile o, in alternativa, il rimborso chilometrico da concordarsi fra le parti'. The parties agree the amount, the national text sets none: the caller states an allowance agreed as an IndividualElement; the refund by the kilometre is not pay"
+    },
+    {
+      "id": "reimbursement_weapon_licence",
+      "institute": "reimbursement",
+      "variant": "weapon_licence",
+      "source": {
+        "document_id": "confetra-com-wp-content-uploads-nuovo-testo-unico-del-ccnl-logistica-trasporto-e",
+        "section": "Art. 80"
+      },
+      "discriminant": "weapon_licence (contract worker facts)",
+      "rule": "",
+      "calculation": "",
+      "state": "not_applicable",
+      "scenarios": [],
+      "remediation": "Art. 80 (p. 96), warehouses of section two: the renewal of the porto d'armi and of the licence of guardia giurata is refunded. It is a refund of a cost the worker bore, not pay: no run posts it"
     },
     {
       "id": "relocation_allowance_worker_family_rent",

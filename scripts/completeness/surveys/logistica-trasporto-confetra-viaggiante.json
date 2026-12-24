@@ -1554,6 +1554,83 @@
       "requirement_ids": [
         "on_call_warehouse_monthly"
       ]
+    },
+    {
+      "id": "overtime",
+      "variant": "training_outside_hours",
+      "clause": "Art. 13 c. 13",
+      "text": 0,
+      "page": 39,
+      "quote": "verrà riconosciuta esclusivamente la retribuzione oraria ordinaria.",
+      "requirement_ids": [
+        "overtime_training_outside_hours"
+      ]
+    },
+    {
+      "id": "overtime",
+      "variant": "commission_worker_base",
+      "clause": "Art. 13 c. 8",
+      "text": 0,
+      "page": 39,
+      "quote": "si prenderà per base la parte fissa, col minimo in ogni caso della retribuzione",
+      "requirement_ids": [
+        "overtime_commission_worker_base"
+      ]
+    },
+    {
+      "id": "reimbursement",
+      "variant": "garment_half_price",
+      "clause": "Art. 35 c. 2",
+      "text": 0,
+      "page": 53,
+      "quote": "previo rimborso del 50% del prezzo di acquisto.",
+      "requirement_ids": [
+        "reimbursement_garment_half_price"
+      ]
+    },
+    {
+      "id": "fixed_allowance",
+      "variant": "local_zones",
+      "clause": "Art. 28",
+      "text": 0,
+      "page": 47,
+      "quote": "Indennità di alta montagna",
+      "requirement_ids": [
+        "fixed_allowance_local_zones"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "late_payment_interest",
+      "clause": "Art. 61 c. 5",
+      "text": 0,
+      "page": 86,
+      "quote": "decorreranno di",
+      "requirement_ids": [
+        "base_salary_late_payment_interest"
+      ]
+    },
+    {
+      "id": "reimbursement",
+      "variant": "leave_recall",
+      "clause": "Art. 24 c. 9",
+      "text": 0,
+      "page": 45,
+      "quote": "derivatigli dall'interruzione o dallo spostamento.",
+      "requirement_ids": [
+        "reimbursement_leave_recall"
+      ]
+    },
+    {
+      "id": "fixed_allowance",
+      "variant": "company_licence_allowance",
+      "clause": "Art. 11 c. 13",
+      "text": 0,
+      "page": 32,
+      "quote": "una specifica indennità economica per gli autisti inquadrati alla qualifica 3",
+      "requirement_ids": [
+        "fixed_allowance_company_licence_allowance"
+      ]
     }
   ],
   "exclusions": [

@@ -9465,7 +9465,7 @@
     "effective_until": null,
     "source": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
     "verification_status": "unverified",
-    "source_hash": "40803b965aa16a4f77e9578e763f062bf09bd74c2de0c72e4076f96ba6b1eef5",
+    "source_hash": "99a9846bc34f36508cf0db8d6ef0e068424611665c822dbef645f172499e5df5",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -10110,6 +10110,49 @@
               "verified_at": "2026-12-24T01:37:24Z",
               "verification_status": "verified",
               "review_id": "2026-12-24-ai-logistica-trasporto-confetra-minor-clauses"
+            }
+          }
+        },
+        {
+          "code": "OT_FORMAZIONE",
+          "description": "Formazione fuori dal normale orario di lavoro: retribuzione oraria ordinaria, senza maggiorazione",
+          "kind": "percentage",
+          "applies_to_kinds": [
+            "formazione"
+          ],
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2025-01-01",
+                "valid_until": null,
+                "value": "0"
+              }
+            ]
+          },
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-logistica-testo-unico-2025",
+                "title": "CCNL Logistica, Trasporto Merci e Spedizione 6 dicembre 2024, testo unico (Verbale di accordo 25 settembre 2025)",
+                "kind": "associazione",
+                "url": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
+                "published_on": "2025-09-25",
+                "sha256": "99d743d0924958c9cea8e80ec97377763090ad2b3b84d1a4bb8aa5900f0d6e24"
+              },
+              "page": "39",
+              "section": "Art. 13 c. 13",
+              "quote": "Qualora sia svolta dal datore di lavoro o da enti/soggetti dallo stesso autorizzati oppure in ogni caso previa autorizzazione del datore di lavoro attività formativa fuori dal normale orario di lavoro, al lavoratore verrà riconosciuta esclusivamente la retribuzione oraria ordinaria."
+            },
+            "transformation": "A band of 0%: the hour is paid at a 168th of the monthly pay with no premium. It is out of the TFR as the paid meetings: the list of art. 37 c. 2 is closed ('tassativamente') and does not name it.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-24T04:19:03Z",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-24T04:19:03Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-24-ai-logistica-trasporto-confetra-training-hours"
             }
           }
         }
@@ -15854,6 +15897,27 @@
         "findings": [
           "The ratei of the extra months could not be paid by the month in a craft firm.",
           "A month served in part by the member of a cooperative matured by the threshold of 15 days, not by the hour."
+        ]
+      },
+      {
+        "id": "2026-12-24-ai-logistica-trasporto-confetra-training-hours",
+        "date": "2026-12-24",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Art. 13 c. 13, PDF page 39.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.time_supplements.overtime_bands"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
+            "sha256": "99d743d0924958c9cea8e80ec97377763090ad2b3b84d1a4bb8aa5900f0d6e24"
+          }
+        ],
+        "findings": [
+          "The hours of training outside the working time had no band and could only be stated as overtime at 30%."
         ]
       }
     ],

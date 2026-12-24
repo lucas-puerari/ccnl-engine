@@ -41,8 +41,7 @@ class WorkKind(StrEnum):
     ``NIGHT_HOLIDAY`` represents hours worked at night *on* a public holiday
     (lavoro straordinario festivo-notturno).  The caller must declare these
     hours separately in :attr:`OvertimeHours.night_holiday_hours`; they do not overlap
-    with ``night_hours`` or ``holiday_hours``.  ``REST_DAY`` and ``NIGHT_SUNDAY`` are
-    paid apart where the CCNL has a band for them.
+    with the other hours.  ``REST_DAY`` and ``NIGHT_SUNDAY`` need a band of their own.
     """
 
     WEEKDAY = "weekday"
@@ -68,6 +67,7 @@ class WorkKind(StrEnum):
     INSEGNAMENTO_AGGIUNTIVO = "insegnamento_aggiuntivo"
     NON_INSEGNAMENTO_AGGIUNTIVO = "non_insegnamento_aggiuntivo"
     ASSEMBLEA = "assemblea"
+    FORMAZIONE = "formazione"
 
 
 class OvertimeBand(BaseModel):
