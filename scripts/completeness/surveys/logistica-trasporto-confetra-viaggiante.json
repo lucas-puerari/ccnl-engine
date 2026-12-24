@@ -1521,6 +1521,39 @@
       "requirement_ids": [
         "severance_overtime_and_premiums_in_base"
       ]
+    },
+    {
+      "id": "meal_allowance",
+      "variant": "warehouse_six_cents",
+      "clause": "Art. 75",
+      "text": 0,
+      "page": 94,
+      "quote": "€ 0,06 giornaliere per i giorni di effettiva prestazione di lavoro.",
+      "requirement_ids": [
+        "meal_allowance_warehouse_six_cents"
+      ]
+    },
+    {
+      "id": "seniority",
+      "variant": "legacy_warehouse_pre_1980",
+      "clause": "Art. 17 norme transitorie",
+      "text": 0,
+      "page": 41,
+      "quote": "Gli importi ed il numero degli aumenti periodici di anzianità maturati al 30 dicembre 1983 anche se non corrisposti a questa data saranno definitivamente congelati.",
+      "requirement_ids": [
+        "seniority_legacy_warehouse_pre_1980"
+      ]
+    },
+    {
+      "id": "on_call",
+      "variant": "warehouse_monthly",
+      "clause": "Art. 76",
+      "text": 0,
+      "page": 95,
+      "quote": "un'indennità minima di reperibilità di € 25,82 lorde mensili, per dodici mensilità",
+      "requirement_ids": [
+        "on_call_warehouse_monthly"
+      ]
     }
   ],
   "exclusions": [

@@ -39,16 +39,16 @@ PARENTAL_DEFAULTS: Mapping[str, FieldDefault] = {
         "event.inail_extra_months_pay",
         FactEnforcement.REPORTED,
         "unknown 13th and extra months in the INAIL base: the indemnity is of "
-        "the monthly pay alone; a CCNL that withholds their part withholds "
-        "nothing, with a missing_fact inail_extra_months_pay notice",
+        "the monthly pay alone; a CCNL that withholds their part, or leaves it "
+        "to the worker, has a missing_fact inail_extra_months_pay notice",
     ),
     "WorkInjuryEvent.inail_ferie_pay": requires_fact(
         "workplace_injury",
         "event.inail_ferie_pay",
         FactEnforcement.REPORTED,
         "unknown ferie in the INAIL base: the indemnity is of the monthly pay "
-        "alone; a CCNL that withholds their part withholds nothing, with a "
-        "missing_fact inail_ferie_pay notice",
+        "alone; a CCNL that withholds their part, or leaves it to the worker, "
+        "has a missing_fact inail_ferie_pay notice",
     ),
     "MaternityLeaveEvent.variable_pay": absence_is_fact(
         "no variable pay in the CCNL top-up: the fixed monthly pay"

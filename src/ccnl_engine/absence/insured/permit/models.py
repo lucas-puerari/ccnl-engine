@@ -18,6 +18,7 @@ from typing import Annotated
 
 from pydantic import BaseModel, ConfigDict, Field
 
+from ccnl_engine.agreement.types import TaxSector
 from ccnl_engine.employment.category.models import WorkerCategory
 from ccnl_engine.provenance.source.rule.models import RuleProvenance
 
@@ -69,14 +70,21 @@ class MarriageLeaveRates(BaseModel):
 
     Attributes:
         paid_days: Days of pay INPS owes, 7.
+        month_days: Days the pay of a month is divided by for one of them, 26:
+            the eight consecutive days hold seven beside a Sunday, whatever
+            the CCNL divides an absence by (Logistica: 22).
         categories: Categories it is owed to, the operai.
+        sectors: INPS sectors of the employers whose workers it is owed to,
+            industry and craft.
         provenance: Source of the measures.
     """
 
     model_config = ConfigDict(extra="forbid", frozen=True)
 
     paid_days: int = Field(ge=1)
+    month_days: int = Field(ge=1)
     categories: tuple[WorkerCategory, ...] = Field(min_length=1)
+    sectors: tuple[TaxSector, ...] = Field(min_length=1)
     provenance: RuleProvenance
 
 

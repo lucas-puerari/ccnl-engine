@@ -14,6 +14,7 @@ from decimal import Decimal
 from typing import TYPE_CHECKING
 
 import pytest
+from pydantic import ValidationError
 
 from ccnl_engine.absence.models import DailyDivisorMethod
 from ccnl_engine.catalog.loaders import load_ccnl
@@ -207,3 +208,34 @@ def test_a_band_per_day_alone_is_valid() -> None:
     """Per day alone validates; the default is not per day."""
     assert SupplementBand.model_validate(_raw()).per_day is True
     assert SupplementBand.model_validate(_raw(per_day=False)).per_day is False
+
+
+@pytest.mark.parametrize(
+    ("hours", "amount"),
+    [("2", "9.80"), ("3", "2.41"), ("5", "0"), (None, "24.57")],
+)
+def test_the_least_a_call_pays(hours: str | None, amount: str) -> None:
+    """Half a day is 24.5742, an hour 1277.86 / 173 = 7.3865."""
+    share = Decimal("0.5")
+    band = _band().model_copy(update={"day_minimum": True})
+    event = HolidayWorkEvent(
+        _DAY,
+        hours=None if hours is None else Decimal(hours),
+        supplement_amount=Decimal(1) if hours is None else None,
+        kind=HolidayWorkKind.REST_DAY,
+        service="recovered",
+    )
+    terms = _terms()
+    paid, quota = day_pay(event, band, share, terms, _WHERE)
+    assert quota.divisor == 26
+    assert paid == Decimal(amount)
+
+
+def test_a_minimum_of_the_day_is_paid_per_day() -> None:
+    """The hours have no minimum of a day."""
+    band = _band().model_dump()
+    whole = SupplementBand.model_validate({**band, "day_minimum": True})
+    assert whole.day_minimum
+    code = whole.code
+    with pytest.raises(ValidationError, match=f"{code} has a day_minimum but no per_"):
+        SupplementBand.model_validate({**band, "day_minimum": True, "per_day": False})

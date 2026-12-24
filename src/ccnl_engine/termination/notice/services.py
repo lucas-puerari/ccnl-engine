@@ -21,6 +21,7 @@ from ccnl_engine.termination.notice.absences import notice_absences
 from ccnl_engine.termination.notice.deferral.rules import deferral_absences
 from ccnl_engine.termination.notice.fixed_term.rules import closure_covered
 from ccnl_engine.termination.notice.protection.rules import housed_notice
+from ccnl_engine.termination.notice.regime.rules import regime_unknown
 from ccnl_engine.variable_pay.commission.window.rules import Window
 from ccnl_engine.variable_pay.reflection.services import run_pay_share
 from ccnl_engine.working_time.hourly.policies import HourlyTerms
@@ -294,7 +295,5 @@ def notice_terms(ctx: RunContext) -> NoticeTerms:
             seasonal=seasonal_business(ccnl, request.employer.options),
         ),
         weekly_hours=None if hours is None else hours.value,
-        regime_unknown=request.employer.subsector is None
-        and work is not None
-        and any(r.notice is not None for r in work.subsector_rules.values()),
+        regime_unknown=regime_unknown(work, request),
     )

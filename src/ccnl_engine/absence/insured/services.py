@@ -25,6 +25,7 @@ if TYPE_CHECKING:
         ParentalHourlyClause,
     )
     from ccnl_engine.agreement.coverage.models import CCNLWorkRules
+    from ccnl_engine.agreement.types import TaxSector
     from ccnl_engine.agreement.validity.rules import TimeSeries
     from ccnl_engine.compensation.element.types import MonthlyPayChain
     from ccnl_engine.compensation.hourly.absence.rules import AbsenceTerms
@@ -86,6 +87,7 @@ class InsuredTerms:
         sunday_holidays: Holidays on a Sunday the injury clause pays to a
             worker who rests on another day (:func:`worked_sundays`).
         injury_by_category: Whether the CCNL pays an injury by category.
+        sector: INPS sector the run reads for the employer.
     """
 
     employed: tuple[date, date] | None
@@ -116,6 +118,7 @@ class InsuredTerms:
     seasonal_direct: bool | None = False
     sunday_holidays: frozenset[date] = frozenset()
     injury_by_category: bool = False
+    sector: TaxSector | None = None
 
     @property
     def inps_advanced(self) -> bool:
@@ -271,6 +274,7 @@ def insured_terms(ctx: RunContext) -> InsuredTerms:
         ),
         category=sick.category,
         injury_by_category=_injury_by_category(work),
+        sector=ccnl.meta.tax_sector,
         monthly_payments=sick.monthly_payments,
         vertical=ctx.request.work_pattern is not None,
         employer=ctx.request.employer,
