@@ -92,11 +92,11 @@ def month_limit(
     left, worked = count(set(month) - absent), count(free)
     one: Decimal | int = 1
     if terms.hours_changes:
-        longest = (
+        longest = [
             max((count((day,)) for day in days), default=0)
             for days in (free, set(month) - absent)
-        )
-        one = next(filter(None, longest), 1)
+        ]
+        one = longest[0] or longest[1] or 1
     of_hours = hours_deducted(absences, amounts)
     if method is DailyDivisorMethod.BY_HOURLY:
         others = absent - {day for event in absences for day in event.days}
