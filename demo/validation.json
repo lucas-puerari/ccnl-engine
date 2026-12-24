@@ -199,14 +199,14 @@
             "gross"
           ],
           "explained": [
+            "employee_contributions",
+            "employer_contributions",
             "tax",
             "net",
             "tfr"
           ],
           "not_compared": [
             "base_salary",
-            "employee_contributions",
-            "employer_contributions",
             "employer_cost"
           ]
         }
@@ -214,13 +214,13 @@
       "covered": [
         "base_salary",
         "gross",
+        "employee_contributions",
+        "employer_contributions",
         "tax",
         "net",
         "tfr"
       ],
       "uncovered": [
-        "employee_contributions",
-        "employer_contributions",
         "employer_cost"
       ]
     },

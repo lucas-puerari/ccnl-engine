@@ -328,6 +328,7 @@ def _request(inputs: dict[str, Any]) -> PeriodInput:
         facts=PeriodFacts(
             regione=inputs.get("regione"),
             comune_belfiore=inputs.get("comune_belfiore"),
+            work_province=inputs.get("work_province"),
             events=tuple(_event(e) for e in inputs.get("events", [])),  # type: ignore[misc]
             ordinary_hours_worked=None
             if inputs.get("ordinary_hours_worked") is None
@@ -370,6 +371,7 @@ _EVERY_INPUT: dict[str, Any] = {
     "contributable_hours": "130",
     "regione": "IT-34",
     "comune_belfiore": "L736",
+    "work_province": "IT-VE",
     "prior_year_employment_income": "28000.00",
     "tfr_treasury_fund": True,
     "public_end_of_service": "tfr_employer",
@@ -550,6 +552,7 @@ def test_every_input_of_the_checker_reaches_the_request() -> None:
         2025, Decimal("3000.00"), Decimal("0.00"), Decimal("0.00")
     )
     assert (request.facts.regione, request.facts.comune_belfiore) == ("IT-34", "L736")
+    assert request.facts.work_province == "IT-VE"
     assert request.prior_year.employment_income == Decimal("28000.00")
     assert request.current_year == CurrentYearTaxFacts.employment_only(
         2026, date(2026, 12, 1)
