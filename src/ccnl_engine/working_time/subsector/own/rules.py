@@ -1,18 +1,18 @@
-"""The work rules and the level allowances a sub-sector sets in place of the CCNL's."""
+"""The parameters, work rules and allowances a sub-sector sets in place of the CCNL."""
 
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from ccnl_engine.working_time.subsector.accrual.rules import hourly_leave
+from ccnl_engine.working_time.subsector.accrual.rules import hourly_leave, ratei_update
 
 if TYPE_CHECKING:
     from ccnl_engine.agreement.coverage.models import CCNLWorkRules
-    from ccnl_engine.compensation.models import Level
+    from ccnl_engine.compensation.models import CCNLParameters, Level
     from ccnl_engine.employment.category.models import WorkerCategory
     from ccnl_engine.working_time.subsector.models import SubsectorRules
 
-__all__ = ["own_levels", "own_work_rules"]
+__all__ = ["own_levels", "own_parameters", "own_work_rules"]
 
 
 def own_levels(levels: tuple[Level, ...], rules: SubsectorRules) -> tuple[Level, ...]:
@@ -29,6 +29,28 @@ def own_levels(levels: tuple[Level, ...], rules: SubsectorRules) -> tuple[Level,
         else level
         for level in levels
     )
+
+
+def own_parameters(
+    parameters: CCNLParameters, rules: SubsectorRules, category: WorkerCategory | None
+) -> dict[str, object]:
+    """Return the CCNL parameters the sub-sector sets in their place.
+
+    Returns:
+        The hourly divisor of ``category``, the extra months, the gratifica
+        feriale and the ratei by the hour, those that are set alone.
+    """
+    own = {
+        "hourly_divisor": rules.hourly_divisor_by_category.get(category)
+        if category
+        else None,
+        "additional_months": rules.additional_months,
+        "holiday_bonus": rules.holiday_bonus,
+    }
+    return {
+        **{k: v for k, v in own.items() if v is not None},
+        **ratei_update(parameters.accrual_rule, rules.accrual_by_hour),
+    }
 
 
 def own_work_rules(

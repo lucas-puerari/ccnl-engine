@@ -22,9 +22,12 @@ from typing import TYPE_CHECKING
 from ccnl_engine.compensation.ladder.rules import levels_for
 from ccnl_engine.errors import InvalidInputError
 from ccnl_engine.working_time.overlap import rules as overlap
-from ccnl_engine.working_time.subsector.accrual.rules import ratei_update
 from ccnl_engine.working_time.subsector.bands import band_applies, stated_subsector
-from ccnl_engine.working_time.subsector.own.rules import own_levels, own_work_rules
+from ccnl_engine.working_time.subsector.own.rules import (
+    own_levels,
+    own_parameters,
+    own_work_rules,
+)
 from ccnl_engine.working_time.subsector.validators import check_subsector
 
 if TYPE_CHECKING:
@@ -244,14 +247,8 @@ def _with_sector_rules(
     changed: dict[str, object] = {}
     if own is not None:
         changed["seniority_increments"] = own
-    if rules is not None and category in rules.hourly_divisor_by_category:
-        changed["hourly_divisor"] = rules.hourly_divisor_by_category[category]
-    if rules is not None and rules.additional_months is not None:
-        changed["additional_months"] = rules.additional_months
-    if rules is not None and rules.holiday_bonus is not None:
-        changed["holiday_bonus"] = rules.holiday_bonus
     if rules is not None:
-        changed.update(ratei_update(parameters.accrual_rule, rules.accrual_by_hour))
+        changed.update(own_parameters(parameters, rules, category))
     update: dict[str, object] = {
         "apprenticeship": tracks,
         "parameters": parameters.model_copy(update=changed),
