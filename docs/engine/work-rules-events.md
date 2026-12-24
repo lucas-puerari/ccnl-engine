@@ -499,9 +499,17 @@ Limits:
   less than the quotas alone would leave (eight);
 - the pay of a holiday on a Sunday or a free Saturday stays in a month without
   pay: Logistica, 3rd Super, August 2026, 96.56 for Saturday 15 (art. 60),
-  beside the 10.00 of the EDR of 2021. In which absences that holiday is due is
-  a rule of its own (L. 260/1949, L. 90/1954 and the lists of the CCNLs) that
-  the engine does not apply here;
+  beside the 10.00 of the EDR of 2021. It is left out only in
+  an absence whose `AbsenceEvent.reason` the CCNL names in the holiday rule
+  (`unpaid_reasons`): with no reason stated the holiday is paid, with the
+  notice `holiday_absence_reason_unstated`;
+- a former general warehouse of Logistica (Sezione seconda, art. 78 c. 2) has
+  to state `reason="personal_or_family_leave"` for the unpaid leave it grants
+  for personal or family needs. The holiday on a Sunday is then not paid, and
+  the days leave the ratei of the thirteenth and the fourteenth, the ferie and
+  the TFR; when the leave ends inside the month the notice `leave_in_seniority`
+  asks for the seniority without it. The other firms of the CCNL have no such
+  clause: there the reason changes nothing;
 - the allowances no daily quota counts (the Logistica EDR of 2021, 10.00) stay
   in a month shared with a sickness or another suspension, as in a month wholly
   in one parental leave: only absences without pay on every day lose them;
