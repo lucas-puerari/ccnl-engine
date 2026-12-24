@@ -128,6 +128,16 @@ def test_a_holiday_worked_pays_its_hours(
     assert worked.period_gross - away.period_gross == Decimal(amount)
 
 
+def test_the_superminimo_in_the_hours_of_a_holiday() -> None:
+    """The globale of art. 18 holds it: 1,403.50 x 8 / 173 = 64.90, and 29.90."""
+    more = IndividualElement("superminimo", Decimal(100), absorbable=False)
+    event = HolidayWorkEvent(date(2026, 6, 2), hours=_HOURS)
+    worked = month(ANIP, 6, "2", OPERAIO, event, individual_elements=(more,))
+    away = month(ANIP, 6, individual_elements=(more,))
+
+    assert worked.period_gross - away.period_gross == Decimal("94.80")
+
+
 @pytest.mark.parametrize(
     ("ccnl", "number", "rest", "extra"),
     [
