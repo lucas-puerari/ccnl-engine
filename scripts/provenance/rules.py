@@ -355,7 +355,10 @@ def _subsector_rules(file: str, work_rules: object) -> Iterator[PayableRule]:
         and the leave rules as for the CCNL (:func:`_leave_rules`).
     """
     rules = work_rules if isinstance(work_rules, dict) else {}
-    for code, own in (rules.get("subsector_rules") or {}).items():
+    sectors = rules.get("subsector_rules")
+    for code, own in sectors.items() if isinstance(sectors, dict) else ():
+        if not isinstance(own, dict):
+            continue
         prefix = f"work_rules.subsector_rules[{code}]"
         for level, allowances in (own.get("allowances_by_level") or {}).items():
             for allowance in allowances:
