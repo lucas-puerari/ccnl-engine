@@ -7035,7 +7035,7 @@
     "effective_until": null,
     "source": "https://www.normattiva.it/atto/caricaDettaglioAtto?atto.dataPubblicazioneGazzetta=2025-04-18&atto.codiceRedazionale=25G00046&atto.articolo.numero=0&atto.articolo.sottoArticolo=1&atto.articolo.sottoArticolo1=0&qId=1ede7c71-4666-4c74-b496-2391fce88e7f",
     "verification_status": "unverified",
-    "source_hash": "e97c99588034b338f305b798652e1967eb60ac35d80771782a0a67c595395436",
+    "source_hash": "070697c46b34d8cdda6da8230847476f36e8bd2682bb14c37d57df9c0398cccb",
     "published_at": "2026-09-07",
     "source_type": "official_primary"
   },
@@ -16511,14 +16511,14 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
-              "extraction_timestamp": "2026-12-24T22:12:09Z",
+              "extraction_timestamp": "2026-12-24T22:25:44Z",
               "verification_status": "verified",
               "effective_from": "1996-01-01",
               "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-24T22:12:09Z",
+              "verified_at": "2026-12-24T22:25:44Z",
               "review_id": "2026-12-24-ai-forze-polizia-ordinamento-civile-marriage-and-medical-hours"
             },
-            "transformation": "Fifteen consecutive calendar days, so the month stays as it is, with every contribution. The leave is the congedo straordinario of art. 37 c. 2 (\"Nel caso di matrimonio l'impiegato ha diritto a 15 giorni di congedo straordinario\"), which art. 15 D.P.R. 395/1995 keeps for the police. The first day of a congedo straordinario loses a third (c. 1), but not in the cases of art. 37 c. 2: art. 3 c. 40 L. 537/1993, in the text of art. 22 c. 23 L. 724/1994. Limit: the forty-five days a year of the congedo straordinario are not counted, and the allowances for special services left out by the text stay in the month when the caller states them."
+            "transformation": "Fifteen consecutive calendar days, so the month stays as it is, with every contribution. The leave is the congedo straordinario of art. 37 c. 2 (\"Nel caso di matrimonio l'impiegato ha diritto a 15 giorni di congedo straordinario\"), which art. 15 D.P.R. 395/1995 keeps for the police. The first day of a congedo straordinario loses a third (c. 1), but not in the cases of art. 37 c. 2: art. 3 c. 40 L. 537/1993, in the text of art. 22 c. 23 L. 724/1994. Limit: the congedo straordinario is of forty-five days a year in all, and the engine does not count them: the caller keeps the count. Limit: the allowances for special services left out by the text stay in the month when the caller states them."
           }
         },
         {
@@ -16541,14 +16541,14 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
-              "extraction_timestamp": "2026-12-24T22:12:09Z",
+              "extraction_timestamp": "2026-12-24T22:25:44Z",
               "verification_status": "verified",
               "effective_from": "2026-01-01",
               "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-24T22:12:09Z",
+              "verified_at": "2026-12-24T22:25:44Z",
               "review_id": "2026-12-24-ai-forze-polizia-ordinamento-civile-marriage-and-medical-hours"
             },
-            "transformation": "Our reading: the hours are paid whole. C. 1 gives them to every employee of a public employer and c. 2 gives them the rules of the life-saving therapies. No clause of the police on those was found; art. 71 c. 1 D.L. 112/2008 only takes them out of the cut of the pay in sickness. INPS circ. 152 of 19 December 2025 (copy https://www.fiscoetasse.com/files/21057/circolare-numero-152-del-19-12-2025.pdf) says that the administration pays the hours (par. 3) and declares them as ordinary service, \"da coprire con contribuzione obbligatoria\" (par. 6). The other reading is the 66.66% that circular sets for the workers INPS pays, from the \"indennità economica\" of the same comma: a third less, 78.39 in place of 117.60 for ten hours of an assistente of the Funzioni Centrali (1,834.56 / 156 = 11.76 an hour). The texts leave the doubt; the reading in favour of the worker holds."
+            "transformation": "Our reading: the hours are paid whole. C. 1 gives them to every employee of a public employer and c. 2 gives them the rules of the life-saving therapies. No clause of the police on those was found; art. 71 c. 1 D.L. 112/2008 only takes them out of the cut of the pay in sickness. INPS circ. 152 of 19 December 2025 (copy https://www.fiscoetasse.com/files/21057/circolare-numero-152-del-19-12-2025.pdf) says that the administration pays the hours (par. 3) and declares them as ordinary service, \"da coprire con contribuzione obbligatoria\" (par. 6). The other reading is the 66.66% that circular sets for the workers INPS pays, from the \"indennità economica\" of the same comma: a third less, 78.39 in place of 117.60 for ten hours of an assistente of the Funzioni Centrali (1,834.56 / 156 = 11.76 an hour). The texts leave the doubt; the reading in favour of the worker holds. Limit: the ten hours are counted within one event; those of other events and other months of the year are not, so the caller keeps the count."
           }
         }
       ]

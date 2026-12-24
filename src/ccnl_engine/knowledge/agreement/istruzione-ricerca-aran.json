@@ -12831,7 +12831,7 @@
     "effective_until": "2024-12-31",
     "source": "https://www.notiziedellascuola.it/legislazione-e-dottrina/indice-cronologico/2025/dicembre/CCNL_ARAN_20251223_NIR-1/ann1",
     "verification_status": "unverified",
-    "source_hash": "32a09d6d97d0a0904145d13b042fd41cdad45a2ccfd6ee680ec1ac5ea6f278f4",
+    "source_hash": "e64ddd67e9e80b2e770e578a0ccb037d75c694c7796d668a93a8056f4ece4b91",
     "published_at": "2026-09-07",
     "source_type": "commercial_secondary"
   },
@@ -13940,11 +13940,11 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
-              "extraction_timestamp": "2026-12-24T22:12:09Z",
+              "extraction_timestamp": "2026-12-24T22:25:44Z",
               "verification_status": "verified",
               "effective_from": "2007-11-30",
               "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-24T22:12:09Z",
+              "verified_at": "2026-12-24T22:25:44Z",
               "review_id": "2026-12-24-ai-istruzione-ricerca-aran-marriage-and-medical-hours"
             },
             "transformation": "Fifteen consecutive calendar days, so the month stays as it is, with every contribution. The pay for overtime and that tied to the presence are left out by the text; they are of the events of the month. A fixed-term worker has the same fifteen days within the contract (CCNL 18 January 2024 art. 35 c. 9, PDF p. 57). Limit: the text also leaves out the \"indennità di direzione\" and those of bilingualism, which are no element of this file; an amount the caller states for them stays in the month."
@@ -13970,14 +13970,14 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
-              "extraction_timestamp": "2026-12-24T22:12:09Z",
+              "extraction_timestamp": "2026-12-24T22:25:44Z",
               "verification_status": "verified",
               "effective_from": "2026-01-01",
               "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-24T22:12:09Z",
+              "verified_at": "2026-12-24T22:25:44Z",
               "review_id": "2026-12-24-ai-istruzione-ricerca-aran-marriage-and-medical-hours"
             },
-            "transformation": "Our reading: the hours are paid whole. C. 2 gives them the rules of the life-saving therapies, and art. 17 c. 9 of the CCNL of 29 November 2007 (PDF p. 28: \"spetta l'intera retribuzione\") pays whole the days of those. INPS circ. 152 of 19 December 2025 (copy https://www.fiscoetasse.com/files/21057/circolare-numero-152-del-19-12-2025.pdf) says that the administration pays the hours (par. 3) and declares them as ordinary service, \"da coprire con contribuzione obbligatoria\" (par. 6). The other reading is the 66.66% that circular sets for the workers INPS pays, from the \"indennità economica\" of the same comma: a third less, 78.39 in place of 117.60 for ten hours of an assistente of the Funzioni Centrali (1,834.56 / 156 = 11.76 an hour). The texts leave the doubt; the reading in favour of the worker holds."
+            "transformation": "Our reading: the hours are paid whole. C. 2 gives them the rules of the life-saving therapies, and art. 17 c. 9 of the CCNL of 29 November 2007 (PDF p. 28: \"spetta l'intera retribuzione\") pays whole the days of those. INPS circ. 152 of 19 December 2025 (copy https://www.fiscoetasse.com/files/21057/circolare-numero-152-del-19-12-2025.pdf) says that the administration pays the hours (par. 3) and declares them as ordinary service, \"da coprire con contribuzione obbligatoria\" (par. 6). The other reading is the 66.66% that circular sets for the workers INPS pays, from the \"indennità economica\" of the same comma: a third less, 78.39 in place of 117.60 for ten hours of an assistente of the Funzioni Centrali (1,834.56 / 156 = 11.76 an hour). The texts leave the doubt; the reading in favour of the worker holds. Limit: the ten hours are counted within one event; those of other events and other months of the year are not, so the caller keeps the count."
           }
         }
       ]

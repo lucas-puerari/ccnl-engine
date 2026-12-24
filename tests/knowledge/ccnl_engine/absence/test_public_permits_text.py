@@ -182,12 +182,22 @@ def test_the_medical_hours_are_paid_whole(ccnl: str, hours: tuple[str, ...]) -> 
     }
 
 
-def test_ten_medical_hours_of_an_assistente() -> None:
-    """1,834.56 / 156 = 11.76 an hour, 117.60 taken off and paid back."""
-    assert _lines(_run(_FC, _medical("5", "5"))) == (
-        Decimal("117.60"),
-        Decimal("117.60"),
-    )
+@pytest.mark.parametrize(
+    ("ccnl", "ten_hours"),
+    [
+        (_FC, "117.60"),
+        # CCNL 23.1.2024 art. 59 c. 4 (96): 4,009.26 / 156 x 10, 5,606.55 / 156 x 10.
+        ("dirigenza-sanitaria-area-sanita-aran", "257.00"),
+        ("dirigenza-sanitaria-medico-veterinaria-aran", "359.39"),
+    ],
+)
+def test_ten_medical_hours_are_taken_off_and_paid_back(
+    ccnl: str, ten_hours: str
+) -> None:
+    """An hour is 1/156 of the month: 1,834.56 / 156 = 11.76, ten are 117.60."""
+    amount = Decimal(ten_hours)
+
+    assert _lines(_run(ccnl, _medical("5", "5"))) == (amount, amount)
 
 
 @pytest.mark.parametrize(

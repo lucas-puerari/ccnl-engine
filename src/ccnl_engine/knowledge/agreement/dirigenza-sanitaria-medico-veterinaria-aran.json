@@ -2404,7 +2404,7 @@
     "effective_until": "2024-12-31",
     "source": "https://www.aranagenzia.it/wp-content/uploads/2026/02/2026.02.27-CCNL-Area-sanita-2022-2024-3.pdf",
     "verification_status": "unverified",
-    "source_hash": "127adde6272673bf38849c089c9729488866ef54537ecd5c4f9590a9598f46a7",
+    "source_hash": "7ed5aae3b21c62ee2833d1cdb0516651949edc8cb4de42e245422d879531aa28",
     "published_at": "2026-09-07",
     "source_type": "institutional_secondary"
   },
@@ -3506,11 +3506,11 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
-              "extraction_timestamp": "2026-12-24T22:12:09Z",
+              "extraction_timestamp": "2026-12-24T22:25:44Z",
               "verification_status": "verified",
               "effective_from": "2024-01-24",
               "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-24T22:12:09Z",
+              "verified_at": "2026-12-24T22:25:44Z",
               "review_id": "2026-12-24-ai-dirigenza-sanitaria-medico-veterinaria-aran-marriage-and-medical-hours"
             },
             "transformation": "Fifteen consecutive calendar days, so the month stays as it is, with every contribution. The pay for overtime and that tied to the presence are left out by the text; they are of the events of the month. The pay is that of art. 59 c. 2 lett. c): the fixed elements, the position and the result. Named as in force by the CCNL of 27 February 2026 (PDF p. 14, c. 8)."
@@ -3536,14 +3536,14 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
-              "extraction_timestamp": "2026-12-24T22:12:09Z",
+              "extraction_timestamp": "2026-12-24T22:25:44Z",
               "verification_status": "verified",
               "effective_from": "2026-01-01",
               "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-24T22:12:09Z",
+              "verified_at": "2026-12-24T22:25:44Z",
               "review_id": "2026-12-24-ai-dirigenza-sanitaria-medico-veterinaria-aran-marriage-and-medical-hours"
             },
-            "transformation": "Our reading: the hours are paid whole. C. 2 gives them the rules of the life-saving therapies, and art. 39 c. 1 of the CCNL of 23 January 2024 (PDF p. 68: \"all’intero trattamento economico\") pays whole the days of those. INPS circ. 152 of 19 December 2025 (copy https://www.fiscoetasse.com/files/21057/circolare-numero-152-del-19-12-2025.pdf) says that the administration pays the hours (par. 3) and declares them as ordinary service, \"da coprire con contribuzione obbligatoria\" (par. 6). The other reading is the 66.66% that circular sets for the workers INPS pays, from the \"indennità economica\" of the same comma: a third less, 78.39 in place of 117.60 for ten hours of an assistente of the Funzioni Centrali (1,834.56 / 156 = 11.76 an hour). The texts leave the doubt; the reading in favour of the worker holds."
+            "transformation": "Our reading: the hours are paid whole. C. 2 gives them the rules of the life-saving therapies, and art. 39 c. 1 of the CCNL of 23 January 2024 (PDF p. 68: \"all’intero trattamento economico\") pays whole the days of those. INPS circ. 152 of 19 December 2025 (copy https://www.fiscoetasse.com/files/21057/circolare-numero-152-del-19-12-2025.pdf) says that the administration pays the hours (par. 3) and declares them as ordinary service, \"da coprire con contribuzione obbligatoria\" (par. 6). The other reading is the 66.66% that circular sets for the workers INPS pays, from the \"indennità economica\" of the same comma: a third less, 78.39 in place of 117.60 for ten hours of an assistente of the Funzioni Centrali (1,834.56 / 156 = 11.76 an hour). The texts leave the doubt; the reading in favour of the worker holds. Limit: the ten hours are counted within one event; those of other events and other months of the year are not, so the caller keeps the count."
           }
         }
       ]

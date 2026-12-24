@@ -48,7 +48,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/afam-aran",
       "ruleset_version": "2026.2",
-      "source_hash": "88a513e08c36a1047da4260dd66f90fb63b62dafadca4c4303e00e23ac0a5395",
+      "source_hash": "876c8ebfbbd97555ad812dda99b35c602852b7d952a08b877759486039f52b03",
       "source_type": "official_primary",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/afam-aran.json.gz"
@@ -626,7 +626,7 @@
       "valid_to": "2024-12-31",
       "ruleset_id": "ccnl/dirigenza-funzioni-centrali-aran",
       "ruleset_version": "2026.2",
-      "source_hash": "c7a57e31b5bc247e7dadb4eea060d41177b41de9c45c1a555eaaff2c1176f849",
+      "source_hash": "920dbc65d411ad8555015eb702021432ee6f0b264ec1dcecdebc36f2f4f41551",
       "source_type": "official_primary",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/dirigenza-funzioni-centrali-aran.json.gz"
@@ -643,7 +643,7 @@
       "valid_to": "2024-12-31",
       "ruleset_id": "ccnl/dirigenza-funzioni-locali-aran",
       "ruleset_version": "2026.2",
-      "source_hash": "a71d178ffc8997e87888efbd8d356a606c064be47ec0d7c5368a81d03d53fc6f",
+      "source_hash": "094d5e7a1d8a20a1c04da178b93c8f3978824825aabd1c804800431b77ee4ea7",
       "source_type": "commercial_secondary",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/dirigenza-funzioni-locali-aran.json.gz"
@@ -660,7 +660,7 @@
       "valid_to": "2024-12-31",
       "ruleset_id": "ccnl/dirigenza-istruzione-ricerca-aran",
       "ruleset_version": "2026.2",
-      "source_hash": "e986ed18df5c834e77608334918c2b16a840be3c14333b71b76ee4133d57fc8a",
+      "source_hash": "b018382c337bb94cc034e2a44184ec127c315452b75cec8a1ed7df48fb5a9886",
       "source_type": "commercial_secondary",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/dirigenza-istruzione-ricerca-aran.json.gz"
@@ -677,7 +677,7 @@
       "valid_to": "2024-12-31",
       "ruleset_id": "ccnl/dirigenza-sanitaria-area-sanita-aran",
       "ruleset_version": "2026.2",
-      "source_hash": "fae18255ecf15bd8c7d7b0919163195bf53e639a506888f294e055bbc4697624",
+      "source_hash": "c3b8e920c50a9b83092a2c70aa98d43bf7ac1bed1e6d7f355e7416cb25fd27f8",
       "source_type": "institutional_secondary",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/dirigenza-sanitaria-area-sanita-aran.json.gz"
@@ -694,7 +694,7 @@
       "valid_to": "2024-12-31",
       "ruleset_id": "ccnl/dirigenza-sanitaria-medico-veterinaria-aran",
       "ruleset_version": "2026.2",
-      "source_hash": "127adde6272673bf38849c089c9729488866ef54537ecd5c4f9590a9598f46a7",
+      "source_hash": "7ed5aae3b21c62ee2833d1cdb0516651949edc8cb4de42e245422d879531aa28",
       "source_type": "institutional_secondary",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/dirigenza-sanitaria-medico-veterinaria-aran.json.gz"
@@ -864,7 +864,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/enti-ricerca-aran",
       "ruleset_version": "2026.2",
-      "source_hash": "25d9df522600ff0e2ec24429909f0b593ac0dfeea935ca88b10d1c4f0b3904d2",
+      "source_hash": "fc5baffebb408d68b3f93a1aed42f6c261eb7b3fd02dc473af2d48d3ac3dff8c",
       "source_type": "official_primary",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/enti-ricerca-aran.json.gz"
@@ -1020,7 +1020,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/forze-polizia-ordinamento-civile",
       "ruleset_version": "2026.2",
-      "source_hash": "e97c99588034b338f305b798652e1967eb60ac35d80771782a0a67c595395436",
+      "source_hash": "070697c46b34d8cdda6da8230847476f36e8bd2682bb14c37d57df9c0398cccb",
       "source_type": "official_primary",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/forze-polizia-ordinamento-civile.json.gz"
@@ -1054,7 +1054,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/funzioni-centrali-aran",
       "ruleset_version": "2026.2",
-      "source_hash": "c8593f90d98dd4d6737e9c82dca6ec97f3bae2f2829860ca86dd621dc9456420",
+      "source_hash": "7553f7381e28e67d0c78f808f511ba5bb03944f50ff746de7a06aa8359723d3f",
       "source_type": "institutional_secondary",
       "owner": "maintainer",
       "wheel_resource": "agreement/funzioni-centrali-aran.json.gz"
@@ -1071,7 +1071,7 @@
       "valid_to": "2024-12-31",
       "ruleset_id": "ccnl/funzioni-locali-aran",
       "ruleset_version": "2026.2",
-      "source_hash": "692270d391f9a91565d27905c1660616fcc89fb9cbc992f4ee193ca9c6937eb0",
+      "source_hash": "ffb9bf2811b172513128e74ce1938f5e138bdc77260be2b5d765f84a13499dd3",
       "source_type": "institutional_secondary",
       "owner": "maintainer",
       "wheel_resource": "agreement/funzioni-locali-aran.json.gz"
@@ -1241,7 +1241,7 @@
       "valid_to": "2024-12-31",
       "ruleset_id": "ccnl/istruzione-ricerca-aran",
       "ruleset_version": "2026.2",
-      "source_hash": "32a09d6d97d0a0904145d13b042fd41cdad45a2ccfd6ee680ec1ac5ea6f278f4",
+      "source_hash": "e64ddd67e9e80b2e770e578a0ccb037d75c694c7796d668a93a8056f4ece4b91",
       "source_type": "commercial_secondary",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/istruzione-ricerca-aran.json.gz"
@@ -1904,7 +1904,7 @@
       "valid_to": "2024-12-31",
       "ruleset_id": "ccnl/sanita-aran",
       "ruleset_version": "2026.2",
-      "source_hash": "9537f7b6b9ae6b910141b4d00cb258b204c8bd9268663626c87ea7baf90aba82",
+      "source_hash": "da2e3f1ff551c0a72cb5900d44421228607cc5df4e276c7602ae330e35c2f665",
       "source_type": "commercial_secondary",
       "owner": "maintainer",
       "wheel_resource": "agreement/sanita-aran.json.gz"
@@ -2261,7 +2261,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/universita-aran",
       "ruleset_version": "2026.2",
-      "source_hash": "c3e882f102b408e6a349ff42b5b344cf5d544f17d263db660d5b6dc9fc12beea",
+      "source_hash": "8ecad17ccb6904a98680f79eabbfe42100dd86cec40f22ff0732a47f86c31318",
       "source_type": "official_primary",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/universita-aran.json.gz"
@@ -2278,7 +2278,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/universita-tecnologi-aran",
       "ruleset_version": "2026.2",
-      "source_hash": "a15856d459980d7fb4ab9ae4ec1ca9d2ef7b70f7e09b71883b31fffb81064a35",
+      "source_hash": "52eabc1a7bbb938ba275a169e523f6f2468e918190f86972fb90383dd2e293b6",
       "source_type": "official_primary",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/universita-tecnologi-aran.json.gz"
