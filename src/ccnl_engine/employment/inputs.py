@@ -153,20 +153,18 @@ class Employment:
             gives a run on a public-administration CCNL a ``missing_fact`` blocker.
         individual_elements: Pay above the CCNL minimum, each with its code.
         personal_withholdings: Garnishments, assignments and advances.
-        union_dues_from: First month of the union delegation the worker signed, from
-            which the runs withhold the CCNL union dues; ``None``: no delegation.
+        union_dues_from: First month of the union delegation; ``union_dues_amount``: the
+            monthly amount agreed in place of the CCNL share, updated by the caller.
         fund_opt_ins: Funds whose optional worker share the worker pays (FASA, FIA
             unless waived, FAST of a fixed term); empty none, ``None`` unknown.
             ``funds_joined_before`` those an earlier employer enrolled it in.
         elastic_clause_allowance: Yearly allowance in place of the clause premiums.
         tax_returns: The 730-4 statements the payslips settle.
-        service_lodging: The dwelling of the employer the worker lives in, for its TFR
-            and fringe values (Portieri art. 119) and notice; ``None`` not stated.
+        service_lodging: The employer's dwelling the worker lives in; ``None`` unstated.
         impatriati: Request for the impatriati regime (D.Lgs. 209/2023 art. 5).
         contribution_exemption: The exemption of the employer contributions
-            (:mod:`~ccnl_engine.contribution.exemption.inputs`);
-            ``mothers_exemption`` that of the worker's own IVS share;
-            ``type_b_disadvantaged`` and ``type_b_detainee`` L. 381/1991 art. 4.
+            (:mod:`~ccnl_engine.contribution.exemption.inputs`); ``mothers_exemption``
+            that of the worker's own IVS share; ``type_b_*`` L. 381/1991 art. 4.
 
     Raises:
         InvalidInputError: When a field is not of its type, a role or fund code
@@ -206,6 +204,7 @@ class Employment:
     individual_elements: tuple[IndividualElement, ...] = ()
     personal_withholdings: tuple[PersonalWithholding, ...] = ()
     union_dues_from: date | None = None
+    union_dues_amount: Decimal | None = None
     tax_returns: tuple[Form730Settlement, ...] = ()
     contribution_exemption: ContributionExemption | None = None
     mothers_exemption: MothersExemption | None = None
@@ -265,6 +264,7 @@ class Employment:
             "prior_extra_month_amount",
             "erc_amount",
             "elastic_clause_allowance",
+            "union_dues_amount",
         ):
             require_decimal(
                 getattr(self, name),

@@ -28,6 +28,8 @@ _DECLARED_GAPS: dict[tuple[str, SalaryGapKind, date], int] = {
     ("chimica-farmaceutica-federchimica", _NOT_APPLICABLE, date(2027, 7, 1)): 15,
     # Apprentice scatto amount before the October 2024 table not recovered.
     ("acconciatura-estetica-confartigianato", _MISSING, date(2024, 10, 1)): 1,
+    # Art. 13: the allowance of the Responsabile Tecnico from 20 May 2024.
+    ("acconciatura-estetica-confartigianato", _NOT_APPLICABLE, date(2024, 5, 20)): 1,
     # Apprentice scatto amount before the 2025 table not recovered.
     ("panificazione-artigianato-confartigianato", _MISSING, date(2025, 1, 1)): 1,
     # EDR introduced by the verbale of 23 May 2025: not in force before.

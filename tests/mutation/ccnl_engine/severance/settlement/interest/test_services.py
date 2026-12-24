@@ -133,9 +133,9 @@ def test_the_notice_of_the_rate_not_stated() -> None:
 def test_a_ccnl_without_the_clause() -> None:
     """The rate is refused, and a late payment has no notice."""
     with pytest.raises(InvalidInputError, match="no interest on a TFR paid late") as e:
-        settled(_LATE, "0.02", "terziario-confesercenti", "IV")
+        settled(_LATE, "0.02", "autoscuole-unasca", "4")
     assert e.value.field == "TerminationTFREvent.official_rate"
-    result = settled(_LATE, None, "terziario-confesercenti", "IV")
+    result = settled(_LATE, None, "autoscuole-unasca", "4")
     assert not [i for i in result.issues if "late_interest" in i.code]
 
 

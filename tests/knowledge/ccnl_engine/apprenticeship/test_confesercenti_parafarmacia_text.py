@@ -6,7 +6,8 @@ TDS [...] il livello di inquadramento professionale e il conseguente
 trattamento economico saranno, per tutta la durata dei 36 mesi, quelli del
 secondo livello".
 
-March 2026: level II is 2,233.58 and level IV, two below it, 1,781.68.  The
+March 2026: the paga base of level II is 1,701.04 and of level IV, two below it,
+1,257.46.  The
 farmacista is paid the first from the first month, the other apprentices to
 level II the second for eighteen months.
 """
@@ -26,9 +27,9 @@ from tests.knowledge.ccnl_engine.employment.builders import amounts, commercio_r
 @pytest.mark.parametrize(
     ("track", "months", "pay"),
     [
-        ("farmacista_parafarmacia", 5, "2233.58"),
-        ("farmacista_parafarmacia", 35, "2233.58"),
-        ("standard", 5, "1781.68"),
+        ("farmacista_parafarmacia", 5, "1701.04"),
+        ("farmacista_parafarmacia", 35, "1701.04"),
+        ("standard", 5, "1257.46"),
     ],
     ids=["first-half", "second-half", "other-apprentice"],
 )
