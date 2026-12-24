@@ -2496,7 +2496,7 @@
       "calculation": "union_paid_leave",
       "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Allegato 5 point 4 bis (PDF p. 82): 30 or 40 paid hours a year for the safety representatives. Paid hours of a monthly-paid worker: the month's pay runs on unchanged and the ratei accrue, so the run needs no event and computes nothing of its own. The hours available are the employer's check."
+      "remediation": "Allegato 5 point 4 bis (PDF p. 82): 30 paid hours a year for the safety representative and '40 ore annue nelle aziende o unità produttive oltre i 30 dipendenti'. Paid hours of a monthly-paid worker: the month's pay runs on unchanged and the ratei accrue, so the run needs no event and computes nothing of its own. The hours available are the employer's check."
     },
     {
       "id": "union_paid_leave_safety_small_employers",
@@ -2511,7 +2511,7 @@
       "calculation": "union_paid_leave",
       "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Allegato 5 point 6 bis (PDF p. 83): 12, 16 or 24 paid hours a year for the safety representative of a firm of up to 15 employees. Paid hours of a monthly-paid worker: the month's pay runs on unchanged and the ratei accrue, so the run needs no event and computes nothing of its own. The hours available are the employer's check."
+      "remediation": "Allegato 5 point 6 bis (PDF p. 83): 12 or 16 paid hours a year for the safety representative of the smaller firms and '24 ore annue in aziende da 11 a 15 dipendenti'. Paid hours of a monthly-paid worker: the month's pay runs on unchanged and the ratei accrue, so the run needs no event and computes nothing of its own. The hours available are the employer's check."
     },
     {
       "id": "union_paid_leave_safety_training",
@@ -2705,7 +2705,7 @@
       "calculation": "worker_category",
       "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Art. 99, levels II and III (PDF pp. 34-35): job profiles, each with its level. The employer states the level (Employment.level_code); the profile sets no pay rule of its own."
+      "remediation": "Art. 99, levels II and III (PDF pp. 34-35), 'Appartengono a questo livello i lavoratori di concetto che svolgono compiti operativamente autonomi': job profiles, each with its level. The employer states the level (Employment.level_code); the profile sets no pay rule of its own."
     },
     {
       "id": "worker_category_level_iii_to_v",
@@ -2720,7 +2720,7 @@
       "calculation": "worker_category",
       "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Art. 99, levels IV and V (PDF pp. 35-36): job profiles, each with its level. The employer states the level (Employment.level_code); the profile sets no pay rule of its own. The profiles that pass from V to IV after 18 months are a change of level the employer states."
+      "remediation": "Art. 99, levels IV and V (PDF pp. 35-36): job profiles, each with its level. The employer states the level (Employment.level_code); the profile sets no pay rule of its own. The profiles held at V 'per i primi 18 mesi di servizio' pass then to IV: a change of level the employer states."
     },
     {
       "id": "worker_category_level_v_to_vii",
@@ -2804,7 +2804,7 @@
       "calculation": "workplace_injury",
       "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Allegato 3 art. 12 (PDF p. 74): for the work injuries the firms guarantee 27,500 euro for death and 37,500 for a permanent disability: a sum the insurer pays on the event, not pay of a month: no run posts it."
+      "remediation": "Allegato 3 art. 12 (PDF p. 74): for the work injuries the firms insure '€ 27.500,00 per morte' and 37,500 euro for a permanent disability: a sum the insurer pays on the event, not pay of a month: no run posts it."
     }
   ]
 }

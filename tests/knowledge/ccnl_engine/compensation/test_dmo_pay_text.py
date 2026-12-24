@@ -172,5 +172,8 @@ def test_the_last_two_increments_of_art_196(
         for day in (date(2026, 10, 31), date(2026, 11, 1), date(2027, 2, 1))
         if (period := table.period_at(day)) is not None
     )
+    assert october is not None
+    assert winter is not None
+    assert spring is not None
 
     assert (winter - october, spring - winter) == (Decimal(november), Decimal(february))
