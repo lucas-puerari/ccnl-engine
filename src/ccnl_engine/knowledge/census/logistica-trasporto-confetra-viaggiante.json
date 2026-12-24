@@ -251,11 +251,14 @@
         "section": "Art. 23"
       },
       "discriminant": "interruption (contract worker facts)",
-      "rule": "",
-      "calculation": "",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement rule, eligibility and amount for base_salary_interruption in the viaggiante bundle and calculation pipeline; collect an exact variant-specific pytest node."
+      "rule": "src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra-viaggiante.json#work_rules.absence_rules",
+      "calculation": "src/ccnl_engine/absence",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_logistica_interruption_text.py::test_the_hours_the_drivers_are_warned_of",
+        "tests/knowledge/ccnl_engine/absence/test_logistica_interruption_text.py::test_the_recovery_of_the_drivers"
+      ],
+      "remediation": "Art. 23 (p. 45), operai only. Hours lost but kept at the disposal of the firm (c. 1 n. 1), and the first day of a suspension not warned in time (n. 2), are paid whole: no event. Hours warned in time (n. 3), and those after the first day of n. 2, 'non sarà dovuta alcuna retribuzione': AbsenceEvent, at the hourly quota. The hours recovered are 'a salario normale' (c. 4): in the same month the caller states only those not recovered, in a later one OvertimeEvent with multiplier 1, which the run flags as different from the 30% of the overtime. Recheck at the next renewal"
     },
     {
       "id": "base_salary_licence_suspension",
@@ -391,11 +394,13 @@
         "section": "Art. 11 sexies c. 4"
       },
       "discriminant": "rider_minimum_hours (contract worker facts)",
-      "rule": "",
-      "calculation": "",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Art. 11 sexies c. 4 (p. 37): 'L’orario giornaliero, e la conseguente retribuzione, quale risultante di una o più riprese, non potrà essere inferiore alle 2 ore complessive'. Open: the pay of two hours to a rider assigned less in a day, because no input states the hours assigned in a day"
+      "rule": "src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra-viaggiante.json#work_rules.time_supplements.overtime_bands",
+      "calculation": "src/ccnl_engine/working_time/overtime",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_logistica_rider_minimum_text.py::test_a_shorter_day_pays_two_hours"
+      ],
+      "remediation": "Art. 11 sexies c. 4 (p. 37): 'L’orario giornaliero, e la conseguente retribuzione, quale risultante di una o più riprese, non potrà essere inferiore alle 2 ore complessive'. The hours of the day are the caller's: two at least for each day called. The run does not see the hours of a single day and gives no notice of fewer. Recheck at the next renewal"
     },
     {
       "id": "base_salary_sanarti_nonregistration",
@@ -678,6 +683,23 @@
       "remediation": "Recheck art. 63 A cc. 12-14, B cc. 5 bis, 8 and 9 and art. 64 c. 1 b) at the next renewal."
     },
     {
+      "id": "meal_allowance_warehouse_six_cents",
+      "institute": "meal_allowance",
+      "variant": "warehouse_six_cents",
+      "source": {
+        "document_id": "confetra-com-wp-content-uploads-nuovo-testo-unico-del-ccnl-logistica-trasporto-e",
+        "section": "Art. 75"
+      },
+      "discriminant": "warehouse_six_cents",
+      "rule": "src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra-viaggiante.json#levels[*].fixed_allowances[INDENNITA_MENSA_SEZIONE_SECONDA]",
+      "calculation": "src/ccnl_engine/compensation",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_logistica_canteen_text.py::test_the_drivers_without_a_canteen"
+      ],
+      "remediation": "Recheck the 0.06 of art. 75 and the 1/26 of art. 73 c. 5 at the next renewal. The caller states the role senza_mensa"
+    },
+    {
       "id": "meal_voucher_g_municipal",
       "institute": "meal_voucher",
       "variant": "g_municipal",
@@ -686,11 +708,13 @@
         "section": "Art. 11 quinquies c. 7"
       },
       "discriminant": "g_municipal (contract worker facts)",
-      "rule": "",
-      "calculation": "",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement rule, eligibility and amount for meal_voucher_g_municipal in the viaggiante bundle and calculation pipeline; collect an exact variant-specific pytest node."
+      "rule": "src/ccnl_engine/variable_pay/inputs.py#WelfareEvent",
+      "calculation": "src/ccnl_engine/variable_pay",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/variable_pay/test_logistica_light_vehicles_text.py::test_the_voucher_inside_the_municipality"
+      ],
+      "remediation": "Art. 11 quinquies c. 7 (p. 36): 'un buono pasto del valore minimo di 8 €' to the drivers of level G who work inside the municipality alone, set by the company agreement in place of the allowance. The caller states the exempt value (WelfareEvent), 8 a day at least. Recheck the minimum at the next renewal"
     },
     {
       "id": "night_work_platform_rider",
@@ -1269,9 +1293,10 @@
       "calculation": "src/ccnl_engine: pension_fund",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/pension_fund/test_industry_funds_text.py::test_priamo_on_the_travelling_staff"
+        "tests/knowledge/ccnl_engine/pension_fund/test_industry_funds_text.py::test_priamo_on_the_travelling_staff",
+        "tests/knowledge/ccnl_engine/compensation/test_logistica_canteen_text.py::test_priamo_counts_the_canteen_of_the_drivers"
       ],
-      "remediation": "Recheck the listed elements of art. 50 c. 2 when the text changes. Not modelled: the terzo elemento of the workers with seniority up to 30.9.1981 and the indennità di mensa, which the engine has no input for."
+      "remediation": "Recheck the listed elements of art. 50 c. 2 when the text changes. The terzo elemento is an individual element of the worker; the canteen allowance is that of art. 75 or an element with the code indennita_mensa."
     },
     {
       "id": "reimbursement_mission",
@@ -1934,11 +1959,13 @@
         "section": "Art. 11 quinquies c. 7"
       },
       "discriminant": "g_outside_municipality (contract worker facts)",
-      "rule": "",
-      "calculation": "",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement rule, eligibility and amount for travel_allowance_g_outside_municipality in the viaggiante bundle and calculation pipeline; collect an exact variant-specific pytest node."
+      "rule": "src/ccnl_engine/variable_pay/travel/inputs.py#TravelAllowanceEvent",
+      "calculation": "src/ccnl_engine/variable_pay/travel",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/variable_pay/test_logistica_light_vehicles_text.py::test_the_allowance_outside_the_municipality"
+      ],
+      "remediation": "Art. 11 quinquies c. 7 (p. 36): the company agreement sets the allowance of the drivers of level G outside the municipality, 'il cui valore non potrà essere inferiore a 13 €', under art. 51 c. 5 TUIR. The caller states its amount (TravelAllowanceEvent.daily_amount), 13 at least. Recheck the minimum at the next renewal"
     },
     {
       "id": "travel_allowance_rider_excluded",

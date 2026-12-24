@@ -509,10 +509,12 @@
             "verification_status": "verified",
             "review_id": "2026-12-22-ai-logistica-trasporto-confetra-viaggiante-priamo-fund"
           },
-          "transformation": "1% of the employer and 1% of the worker on the monthly pay of minimo conglobato, EPA, scatti, superminimi, terzo elemento, indennità di mensa and indennità di funzione, for the workers not paying the FASC. The engine sums the elements the clause lists: the base salary (the minimo), the allowance EPA, the seniority increments and the individual elements of the worker (superminimi); the EDRs of 2011 and 2021, not listed, stay out. No contribution on the tredicesima and the quattordicesima, which are not part of the 'retribuzione mensile'. The terzo elemento (workers with seniority up to 30.9.1981) and the indennità di mensa are not modelled: a worker who has them is short of their 1%."
+          "transformation": "1% of the employer and 1% of the worker on the monthly pay of minimo conglobato, EPA, scatti, superminimi, terzo elemento, indennità di mensa and indennità di funzione, for the workers not paying the FASC. The engine sums the elements the clause lists: the base salary (the minimo), the allowance EPA, the seniority increments and the individual elements of the worker (superminimi); the EDRs of 2011 and 2021, not listed, stay out. No contribution on the tredicesima and the quattordicesima, which are not part of the 'retribuzione mensile'. The terzo elemento (workers with seniority up to 30.9.1981) is an individual element of the worker (Employment.individual_elements) and is counted. The indennità di mensa is counted too, 'nelle località ove esiste': that of art. 75, and one of a company or territorial agreement stated with the code 'indennita_mensa'."
         },
         "minimum_allowances": [
-          "EPA"
+          "EPA",
+          "INDENNITA_MENSA_SEZIONE_SECONDA",
+          "indennita_mensa"
         ],
         "minimum_seniority": true,
         "minimum_individual": true,
@@ -602,7 +604,7 @@
             "section": "Parte speciale, Sezione terza (Cooperazione), Art. 50 - Previdenza complementare personale viaggiante",
             "quote": "il contributo a carico del datore di lavoro è aumentato di 0,5% rispetto a quanto previsto all’art.50 della parte generale del presente CCNL."
           },
-          "transformation": "1% of art. 50 c. 2 of the common part (pp. 63-64) plus 0.5% for the travelling staff enrolled in Previdenza Cooperativa: 1.5% of the employer, 1% of the worker, on the same base. The worker who joins after 1 January 2025 before turning 35 has 'un ulteriore 0,2%', 1.7%: PensionFundEnrolment.young_member. The article is of the travelling staff by its title, so the 0.2% is read as theirs alone. The employer enrols the worker in the fund of its section.",
+          "transformation": "1% of art. 50 c. 2 of the common part (pp. 63-64) plus 0.5% for the travelling staff enrolled in Previdenza Cooperativa: 1.5% of the employer, 1% of the worker, on the same base. The worker who joins after 1 January 2025 before turning 35 has 'un ulteriore 0,2%', 1.7%: PensionFundEnrolment.young_member. The article is of the travelling staff by its title, so the 0.2% is read as theirs alone. The employer enrols the worker in the fund of its section. The indennità di mensa is counted too, as in Priamo: that of art. 75 and one of a company agreement with the code 'indennita_mensa'.",
           "extraction": {
             "method": "ai",
             "model": "claude-opus-5-6",
@@ -615,7 +617,9 @@
           }
         },
         "minimum_allowances": [
-          "EPA"
+          "EPA",
+          "INDENNITA_MENSA_SEZIONE_SECONDA",
+          "indennita_mensa"
         ],
         "minimum_seniority": true,
         "minimum_individual": true,
@@ -1554,6 +1558,50 @@
               "review_id": "2026-12-23-ai-logistica-viaggiante-cash-handling"
             }
           }
+        },
+        {
+          "code": "INDENNITA_MENSA_SEZIONE_SECONDA",
+          "description": "Indennità sostitutiva di mensa, 0,06 al giorno (art. 75) (Sezione seconda)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2025-01-01",
+                "valid_until": null,
+                "value": "1.56"
+              }
+            ]
+          },
+          "role": "senza_mensa",
+          "tfr_relevant": true,
+          "apprenticeship_pct_relevant": false,
+          "part_time_proportionable": false,
+          "legacy_section": true,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-logistica-testo-unico-2025",
+                "title": "CCNL Logistica, Trasporto Merci e Spedizione 6 dicembre 2024, testo unico (Verbale di accordo 25 settembre 2025)",
+                "kind": "associazione",
+                "url": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
+                "published_on": "2025-09-25",
+                "sha256": "99d743d0924958c9cea8e80ec97377763090ad2b3b84d1a4bb8aa5900f0d6e24"
+              },
+              "page": "94",
+              "section": "Art. 75, Mense aziendali/Indennità di mensa (Sezione seconda)",
+              "quote": "Qualora non esista una mensa aziendale, verrà corrisposta ai lavoratori un'indennità sostitutiva di € 0,06 giornaliere per i giorni di effettiva prestazione di lavoro. [...] L'indennità sostitutiva di mensa va considerata come elemento utile per il calcolo dell'indennità sostitutiva del preavviso, del trattamento di fine rapporto, del trattamento di festività e di ferie, della tredicesima e della erogazione annuale."
+            },
+            "transformation": "Role 'senza_mensa' of Employment.roles: a worker of the Sezione seconda (EmployerProfile.legacy_section_applicable true) whose workplace has no canteen; a worker who chooses not to use an existing one is not owed it (c. 3). 0.06 a day over the 26 daily quotas of the month (art. 73 c. 5: 'quella giornaliera è fissata nella misura di 1/26') is 1.56 a month: a day of unpaid absence takes off 0.06, and the ferie, the holidays, the 13th, the 14th, the notice indemnity and the TFR count it, as c. 4 says. The other reading counts the days worked one by one: on a five-day week, 22 days are 1.32, 0.24 a month less. Whole for a part-timer, since the amount is for the day and not for the hours, and for an apprentice, whose percentage is of the minimo.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-24T01:56:12Z",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-24T01:56:12Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-24-ai-logistica-trasporto-confetra-viaggiante-counted-amounts"
+            }
+          }
         }
       ],
       "provenance": {
@@ -2152,6 +2200,50 @@
               "review_id": "2026-12-23-ai-logistica-viaggiante-cash-handling"
             }
           }
+        },
+        {
+          "code": "INDENNITA_MENSA_SEZIONE_SECONDA",
+          "description": "Indennità sostitutiva di mensa, 0,06 al giorno (art. 75) (Sezione seconda)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2025-01-01",
+                "valid_until": null,
+                "value": "1.56"
+              }
+            ]
+          },
+          "role": "senza_mensa",
+          "tfr_relevant": true,
+          "apprenticeship_pct_relevant": false,
+          "part_time_proportionable": false,
+          "legacy_section": true,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-logistica-testo-unico-2025",
+                "title": "CCNL Logistica, Trasporto Merci e Spedizione 6 dicembre 2024, testo unico (Verbale di accordo 25 settembre 2025)",
+                "kind": "associazione",
+                "url": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
+                "published_on": "2025-09-25",
+                "sha256": "99d743d0924958c9cea8e80ec97377763090ad2b3b84d1a4bb8aa5900f0d6e24"
+              },
+              "page": "94",
+              "section": "Art. 75, Mense aziendali/Indennità di mensa (Sezione seconda)",
+              "quote": "Qualora non esista una mensa aziendale, verrà corrisposta ai lavoratori un'indennità sostitutiva di € 0,06 giornaliere per i giorni di effettiva prestazione di lavoro. [...] L'indennità sostitutiva di mensa va considerata come elemento utile per il calcolo dell'indennità sostitutiva del preavviso, del trattamento di fine rapporto, del trattamento di festività e di ferie, della tredicesima e della erogazione annuale."
+            },
+            "transformation": "Role 'senza_mensa' of Employment.roles: a worker of the Sezione seconda (EmployerProfile.legacy_section_applicable true) whose workplace has no canteen; a worker who chooses not to use an existing one is not owed it (c. 3). 0.06 a day over the 26 daily quotas of the month (art. 73 c. 5: 'quella giornaliera è fissata nella misura di 1/26') is 1.56 a month: a day of unpaid absence takes off 0.06, and the ferie, the holidays, the 13th, the 14th, the notice indemnity and the TFR count it, as c. 4 says. The other reading counts the days worked one by one: on a five-day week, 22 days are 1.32, 0.24 a month less. Whole for a part-timer, since the amount is for the day and not for the hours, and for an apprentice, whose percentage is of the minimo.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-24T01:56:12Z",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-24T01:56:12Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-24-ai-logistica-trasporto-confetra-viaggiante-counted-amounts"
+            }
+          }
         }
       ],
       "provenance": {
@@ -2745,6 +2837,50 @@
               "verified_by": "claude-opus-5-6",
               "verified_at": "2026-12-23T01:36:02Z",
               "review_id": "2026-12-23-ai-logistica-viaggiante-cash-handling"
+            }
+          }
+        },
+        {
+          "code": "INDENNITA_MENSA_SEZIONE_SECONDA",
+          "description": "Indennità sostitutiva di mensa, 0,06 al giorno (art. 75) (Sezione seconda)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2025-01-01",
+                "valid_until": null,
+                "value": "1.56"
+              }
+            ]
+          },
+          "role": "senza_mensa",
+          "tfr_relevant": true,
+          "apprenticeship_pct_relevant": false,
+          "part_time_proportionable": false,
+          "legacy_section": true,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-logistica-testo-unico-2025",
+                "title": "CCNL Logistica, Trasporto Merci e Spedizione 6 dicembre 2024, testo unico (Verbale di accordo 25 settembre 2025)",
+                "kind": "associazione",
+                "url": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
+                "published_on": "2025-09-25",
+                "sha256": "99d743d0924958c9cea8e80ec97377763090ad2b3b84d1a4bb8aa5900f0d6e24"
+              },
+              "page": "94",
+              "section": "Art. 75, Mense aziendali/Indennità di mensa (Sezione seconda)",
+              "quote": "Qualora non esista una mensa aziendale, verrà corrisposta ai lavoratori un'indennità sostitutiva di € 0,06 giornaliere per i giorni di effettiva prestazione di lavoro. [...] L'indennità sostitutiva di mensa va considerata come elemento utile per il calcolo dell'indennità sostitutiva del preavviso, del trattamento di fine rapporto, del trattamento di festività e di ferie, della tredicesima e della erogazione annuale."
+            },
+            "transformation": "Role 'senza_mensa' of Employment.roles: a worker of the Sezione seconda (EmployerProfile.legacy_section_applicable true) whose workplace has no canteen; a worker who chooses not to use an existing one is not owed it (c. 3). 0.06 a day over the 26 daily quotas of the month (art. 73 c. 5: 'quella giornaliera è fissata nella misura di 1/26') is 1.56 a month: a day of unpaid absence takes off 0.06, and the ferie, the holidays, the 13th, the 14th, the notice indemnity and the TFR count it, as c. 4 says. The other reading counts the days worked one by one: on a five-day week, 22 days are 1.32, 0.24 a month less. Whole for a part-timer, since the amount is for the day and not for the hours, and for an apprentice, whose percentage is of the minimo.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-24T01:56:12Z",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-24T01:56:12Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-24-ai-logistica-trasporto-confetra-viaggiante-counted-amounts"
             }
           }
         }
@@ -3345,6 +3481,50 @@
               "review_id": "2026-12-23-ai-logistica-viaggiante-cash-handling"
             }
           }
+        },
+        {
+          "code": "INDENNITA_MENSA_SEZIONE_SECONDA",
+          "description": "Indennità sostitutiva di mensa, 0,06 al giorno (art. 75) (Sezione seconda)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2025-01-01",
+                "valid_until": null,
+                "value": "1.56"
+              }
+            ]
+          },
+          "role": "senza_mensa",
+          "tfr_relevant": true,
+          "apprenticeship_pct_relevant": false,
+          "part_time_proportionable": false,
+          "legacy_section": true,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-logistica-testo-unico-2025",
+                "title": "CCNL Logistica, Trasporto Merci e Spedizione 6 dicembre 2024, testo unico (Verbale di accordo 25 settembre 2025)",
+                "kind": "associazione",
+                "url": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
+                "published_on": "2025-09-25",
+                "sha256": "99d743d0924958c9cea8e80ec97377763090ad2b3b84d1a4bb8aa5900f0d6e24"
+              },
+              "page": "94",
+              "section": "Art. 75, Mense aziendali/Indennità di mensa (Sezione seconda)",
+              "quote": "Qualora non esista una mensa aziendale, verrà corrisposta ai lavoratori un'indennità sostitutiva di € 0,06 giornaliere per i giorni di effettiva prestazione di lavoro. [...] L'indennità sostitutiva di mensa va considerata come elemento utile per il calcolo dell'indennità sostitutiva del preavviso, del trattamento di fine rapporto, del trattamento di festività e di ferie, della tredicesima e della erogazione annuale."
+            },
+            "transformation": "Role 'senza_mensa' of Employment.roles: a worker of the Sezione seconda (EmployerProfile.legacy_section_applicable true) whose workplace has no canteen; a worker who chooses not to use an existing one is not owed it (c. 3). 0.06 a day over the 26 daily quotas of the month (art. 73 c. 5: 'quella giornaliera è fissata nella misura di 1/26') is 1.56 a month: a day of unpaid absence takes off 0.06, and the ferie, the holidays, the 13th, the 14th, the notice indemnity and the TFR count it, as c. 4 says. The other reading counts the days worked one by one: on a five-day week, 22 days are 1.32, 0.24 a month less. Whole for a part-timer, since the amount is for the day and not for the hours, and for an apprentice, whose percentage is of the minimo.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-24T01:56:12Z",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-24T01:56:12Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-24-ai-logistica-trasporto-confetra-viaggiante-counted-amounts"
+            }
+          }
         }
       ],
       "provenance": {
@@ -3938,6 +4118,50 @@
               "verified_by": "claude-opus-5-6",
               "verified_at": "2026-12-23T01:36:02Z",
               "review_id": "2026-12-23-ai-logistica-viaggiante-cash-handling"
+            }
+          }
+        },
+        {
+          "code": "INDENNITA_MENSA_SEZIONE_SECONDA",
+          "description": "Indennità sostitutiva di mensa, 0,06 al giorno (art. 75) (Sezione seconda)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2025-01-01",
+                "valid_until": null,
+                "value": "1.56"
+              }
+            ]
+          },
+          "role": "senza_mensa",
+          "tfr_relevant": true,
+          "apprenticeship_pct_relevant": false,
+          "part_time_proportionable": false,
+          "legacy_section": true,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-logistica-testo-unico-2025",
+                "title": "CCNL Logistica, Trasporto Merci e Spedizione 6 dicembre 2024, testo unico (Verbale di accordo 25 settembre 2025)",
+                "kind": "associazione",
+                "url": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
+                "published_on": "2025-09-25",
+                "sha256": "99d743d0924958c9cea8e80ec97377763090ad2b3b84d1a4bb8aa5900f0d6e24"
+              },
+              "page": "94",
+              "section": "Art. 75, Mense aziendali/Indennità di mensa (Sezione seconda)",
+              "quote": "Qualora non esista una mensa aziendale, verrà corrisposta ai lavoratori un'indennità sostitutiva di € 0,06 giornaliere per i giorni di effettiva prestazione di lavoro. [...] L'indennità sostitutiva di mensa va considerata come elemento utile per il calcolo dell'indennità sostitutiva del preavviso, del trattamento di fine rapporto, del trattamento di festività e di ferie, della tredicesima e della erogazione annuale."
+            },
+            "transformation": "Role 'senza_mensa' of Employment.roles: a worker of the Sezione seconda (EmployerProfile.legacy_section_applicable true) whose workplace has no canteen; a worker who chooses not to use an existing one is not owed it (c. 3). 0.06 a day over the 26 daily quotas of the month (art. 73 c. 5: 'quella giornaliera è fissata nella misura di 1/26') is 1.56 a month: a day of unpaid absence takes off 0.06, and the ferie, the holidays, the 13th, the 14th, the notice indemnity and the TFR count it, as c. 4 says. The other reading counts the days worked one by one: on a five-day week, 22 days are 1.32, 0.24 a month less. Whole for a part-timer, since the amount is for the day and not for the hours, and for an apprentice, whose percentage is of the minimo.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-24T01:56:12Z",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-24T01:56:12Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-24-ai-logistica-trasporto-confetra-viaggiante-counted-amounts"
             }
           }
         }
@@ -4620,6 +4844,50 @@
               "review_id": "2026-12-23-ai-logistica-viaggiante-cash-handling"
             }
           }
+        },
+        {
+          "code": "INDENNITA_MENSA_SEZIONE_SECONDA",
+          "description": "Indennità sostitutiva di mensa, 0,06 al giorno (art. 75) (Sezione seconda)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2025-01-01",
+                "valid_until": null,
+                "value": "1.56"
+              }
+            ]
+          },
+          "role": "senza_mensa",
+          "tfr_relevant": true,
+          "apprenticeship_pct_relevant": false,
+          "part_time_proportionable": false,
+          "legacy_section": true,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-logistica-testo-unico-2025",
+                "title": "CCNL Logistica, Trasporto Merci e Spedizione 6 dicembre 2024, testo unico (Verbale di accordo 25 settembre 2025)",
+                "kind": "associazione",
+                "url": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
+                "published_on": "2025-09-25",
+                "sha256": "99d743d0924958c9cea8e80ec97377763090ad2b3b84d1a4bb8aa5900f0d6e24"
+              },
+              "page": "94",
+              "section": "Art. 75, Mense aziendali/Indennità di mensa (Sezione seconda)",
+              "quote": "Qualora non esista una mensa aziendale, verrà corrisposta ai lavoratori un'indennità sostitutiva di € 0,06 giornaliere per i giorni di effettiva prestazione di lavoro. [...] L'indennità sostitutiva di mensa va considerata come elemento utile per il calcolo dell'indennità sostitutiva del preavviso, del trattamento di fine rapporto, del trattamento di festività e di ferie, della tredicesima e della erogazione annuale."
+            },
+            "transformation": "Role 'senza_mensa' of Employment.roles: a worker of the Sezione seconda (EmployerProfile.legacy_section_applicable true) whose workplace has no canteen; a worker who chooses not to use an existing one is not owed it (c. 3). 0.06 a day over the 26 daily quotas of the month (art. 73 c. 5: 'quella giornaliera è fissata nella misura di 1/26') is 1.56 a month: a day of unpaid absence takes off 0.06, and the ferie, the holidays, the 13th, the 14th, the notice indemnity and the TFR count it, as c. 4 says. The other reading counts the days worked one by one: on a five-day week, 22 days are 1.32, 0.24 a month less. Whole for a part-timer, since the amount is for the day and not for the hours, and for an apprentice, whose percentage is of the minimo.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-24T01:56:12Z",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-24T01:56:12Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-24-ai-logistica-trasporto-confetra-viaggiante-counted-amounts"
+            }
+          }
         }
       ],
       "provenance": {
@@ -5298,6 +5566,50 @@
               "verified_by": "claude-opus-5-6",
               "verified_at": "2026-12-23T01:36:02Z",
               "review_id": "2026-12-23-ai-logistica-viaggiante-cash-handling"
+            }
+          }
+        },
+        {
+          "code": "INDENNITA_MENSA_SEZIONE_SECONDA",
+          "description": "Indennità sostitutiva di mensa, 0,06 al giorno (art. 75) (Sezione seconda)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2025-01-01",
+                "valid_until": null,
+                "value": "1.56"
+              }
+            ]
+          },
+          "role": "senza_mensa",
+          "tfr_relevant": true,
+          "apprenticeship_pct_relevant": false,
+          "part_time_proportionable": false,
+          "legacy_section": true,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-logistica-testo-unico-2025",
+                "title": "CCNL Logistica, Trasporto Merci e Spedizione 6 dicembre 2024, testo unico (Verbale di accordo 25 settembre 2025)",
+                "kind": "associazione",
+                "url": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
+                "published_on": "2025-09-25",
+                "sha256": "99d743d0924958c9cea8e80ec97377763090ad2b3b84d1a4bb8aa5900f0d6e24"
+              },
+              "page": "94",
+              "section": "Art. 75, Mense aziendali/Indennità di mensa (Sezione seconda)",
+              "quote": "Qualora non esista una mensa aziendale, verrà corrisposta ai lavoratori un'indennità sostitutiva di € 0,06 giornaliere per i giorni di effettiva prestazione di lavoro. [...] L'indennità sostitutiva di mensa va considerata come elemento utile per il calcolo dell'indennità sostitutiva del preavviso, del trattamento di fine rapporto, del trattamento di festività e di ferie, della tredicesima e della erogazione annuale."
+            },
+            "transformation": "Role 'senza_mensa' of Employment.roles: a worker of the Sezione seconda (EmployerProfile.legacy_section_applicable true) whose workplace has no canteen; a worker who chooses not to use an existing one is not owed it (c. 3). 0.06 a day over the 26 daily quotas of the month (art. 73 c. 5: 'quella giornaliera è fissata nella misura di 1/26') is 1.56 a month: a day of unpaid absence takes off 0.06, and the ferie, the holidays, the 13th, the 14th, the notice indemnity and the TFR count it, as c. 4 says. The other reading counts the days worked one by one: on a five-day week, 22 days are 1.32, 0.24 a month less. Whole for a part-timer, since the amount is for the day and not for the hours, and for an apprentice, whose percentage is of the minimo.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-24T01:56:12Z",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-24T01:56:12Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-24-ai-logistica-trasporto-confetra-viaggiante-counted-amounts"
             }
           }
         }
@@ -5980,6 +6292,50 @@
               "review_id": "2026-12-23-ai-logistica-viaggiante-cash-handling"
             }
           }
+        },
+        {
+          "code": "INDENNITA_MENSA_SEZIONE_SECONDA",
+          "description": "Indennità sostitutiva di mensa, 0,06 al giorno (art. 75) (Sezione seconda)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2025-01-01",
+                "valid_until": null,
+                "value": "1.56"
+              }
+            ]
+          },
+          "role": "senza_mensa",
+          "tfr_relevant": true,
+          "apprenticeship_pct_relevant": false,
+          "part_time_proportionable": false,
+          "legacy_section": true,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-logistica-testo-unico-2025",
+                "title": "CCNL Logistica, Trasporto Merci e Spedizione 6 dicembre 2024, testo unico (Verbale di accordo 25 settembre 2025)",
+                "kind": "associazione",
+                "url": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
+                "published_on": "2025-09-25",
+                "sha256": "99d743d0924958c9cea8e80ec97377763090ad2b3b84d1a4bb8aa5900f0d6e24"
+              },
+              "page": "94",
+              "section": "Art. 75, Mense aziendali/Indennità di mensa (Sezione seconda)",
+              "quote": "Qualora non esista una mensa aziendale, verrà corrisposta ai lavoratori un'indennità sostitutiva di € 0,06 giornaliere per i giorni di effettiva prestazione di lavoro. [...] L'indennità sostitutiva di mensa va considerata come elemento utile per il calcolo dell'indennità sostitutiva del preavviso, del trattamento di fine rapporto, del trattamento di festività e di ferie, della tredicesima e della erogazione annuale."
+            },
+            "transformation": "Role 'senza_mensa' of Employment.roles: a worker of the Sezione seconda (EmployerProfile.legacy_section_applicable true) whose workplace has no canteen; a worker who chooses not to use an existing one is not owed it (c. 3). 0.06 a day over the 26 daily quotas of the month (art. 73 c. 5: 'quella giornaliera è fissata nella misura di 1/26') is 1.56 a month: a day of unpaid absence takes off 0.06, and the ferie, the holidays, the 13th, the 14th, the notice indemnity and the TFR count it, as c. 4 says. The other reading counts the days worked one by one: on a five-day week, 22 days are 1.32, 0.24 a month less. Whole for a part-timer, since the amount is for the day and not for the hours, and for an apprentice, whose percentage is of the minimo.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-24T01:56:12Z",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-24T01:56:12Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-24-ai-logistica-trasporto-confetra-viaggiante-counted-amounts"
+            }
+          }
         }
       ],
       "provenance": {
@@ -6660,6 +7016,50 @@
               "review_id": "2026-12-23-ai-logistica-viaggiante-cash-handling"
             }
           }
+        },
+        {
+          "code": "INDENNITA_MENSA_SEZIONE_SECONDA",
+          "description": "Indennità sostitutiva di mensa, 0,06 al giorno (art. 75) (Sezione seconda)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2025-01-01",
+                "valid_until": null,
+                "value": "1.56"
+              }
+            ]
+          },
+          "role": "senza_mensa",
+          "tfr_relevant": true,
+          "apprenticeship_pct_relevant": false,
+          "part_time_proportionable": false,
+          "legacy_section": true,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-logistica-testo-unico-2025",
+                "title": "CCNL Logistica, Trasporto Merci e Spedizione 6 dicembre 2024, testo unico (Verbale di accordo 25 settembre 2025)",
+                "kind": "associazione",
+                "url": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
+                "published_on": "2025-09-25",
+                "sha256": "99d743d0924958c9cea8e80ec97377763090ad2b3b84d1a4bb8aa5900f0d6e24"
+              },
+              "page": "94",
+              "section": "Art. 75, Mense aziendali/Indennità di mensa (Sezione seconda)",
+              "quote": "Qualora non esista una mensa aziendale, verrà corrisposta ai lavoratori un'indennità sostitutiva di € 0,06 giornaliere per i giorni di effettiva prestazione di lavoro. [...] L'indennità sostitutiva di mensa va considerata come elemento utile per il calcolo dell'indennità sostitutiva del preavviso, del trattamento di fine rapporto, del trattamento di festività e di ferie, della tredicesima e della erogazione annuale."
+            },
+            "transformation": "Role 'senza_mensa' of Employment.roles: a worker of the Sezione seconda (EmployerProfile.legacy_section_applicable true) whose workplace has no canteen; a worker who chooses not to use an existing one is not owed it (c. 3). 0.06 a day over the 26 daily quotas of the month (art. 73 c. 5: 'quella giornaliera è fissata nella misura di 1/26') is 1.56 a month: a day of unpaid absence takes off 0.06, and the ferie, the holidays, the 13th, the 14th, the notice indemnity and the TFR count it, as c. 4 says. The other reading counts the days worked one by one: on a five-day week, 22 days are 1.32, 0.24 a month less. Whole for a part-timer, since the amount is for the day and not for the hours, and for an apprentice, whose percentage is of the minimo.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-24T01:56:12Z",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-24T01:56:12Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-24-ai-logistica-trasporto-confetra-viaggiante-counted-amounts"
+            }
+          }
         }
       ],
       "provenance": {
@@ -7325,6 +7725,50 @@
               "verified_by": "claude-opus-5-6",
               "verified_at": "2026-12-23T01:36:02Z",
               "review_id": "2026-12-23-ai-logistica-viaggiante-cash-handling"
+            }
+          }
+        },
+        {
+          "code": "INDENNITA_MENSA_SEZIONE_SECONDA",
+          "description": "Indennità sostitutiva di mensa, 0,06 al giorno (art. 75) (Sezione seconda)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2025-01-01",
+                "valid_until": null,
+                "value": "1.56"
+              }
+            ]
+          },
+          "role": "senza_mensa",
+          "tfr_relevant": true,
+          "apprenticeship_pct_relevant": false,
+          "part_time_proportionable": false,
+          "legacy_section": true,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-logistica-testo-unico-2025",
+                "title": "CCNL Logistica, Trasporto Merci e Spedizione 6 dicembre 2024, testo unico (Verbale di accordo 25 settembre 2025)",
+                "kind": "associazione",
+                "url": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
+                "published_on": "2025-09-25",
+                "sha256": "99d743d0924958c9cea8e80ec97377763090ad2b3b84d1a4bb8aa5900f0d6e24"
+              },
+              "page": "94",
+              "section": "Art. 75, Mense aziendali/Indennità di mensa (Sezione seconda)",
+              "quote": "Qualora non esista una mensa aziendale, verrà corrisposta ai lavoratori un'indennità sostitutiva di € 0,06 giornaliere per i giorni di effettiva prestazione di lavoro. [...] L'indennità sostitutiva di mensa va considerata come elemento utile per il calcolo dell'indennità sostitutiva del preavviso, del trattamento di fine rapporto, del trattamento di festività e di ferie, della tredicesima e della erogazione annuale."
+            },
+            "transformation": "Role 'senza_mensa' of Employment.roles: a worker of the Sezione seconda (EmployerProfile.legacy_section_applicable true) whose workplace has no canteen; a worker who chooses not to use an existing one is not owed it (c. 3). 0.06 a day over the 26 daily quotas of the month (art. 73 c. 5: 'quella giornaliera è fissata nella misura di 1/26') is 1.56 a month: a day of unpaid absence takes off 0.06, and the ferie, the holidays, the 13th, the 14th, the notice indemnity and the TFR count it, as c. 4 says. The other reading counts the days worked one by one: on a five-day week, 22 days are 1.32, 0.24 a month less. Whole for a part-timer, since the amount is for the day and not for the hours, and for an apprentice, whose percentage is of the minimo.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-24T01:56:12Z",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-24T01:56:12Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-24-ai-logistica-trasporto-confetra-viaggiante-counted-amounts"
             }
           }
         }
@@ -8007,6 +8451,50 @@
               "review_id": "2026-12-23-ai-logistica-viaggiante-cash-handling"
             }
           }
+        },
+        {
+          "code": "INDENNITA_MENSA_SEZIONE_SECONDA",
+          "description": "Indennità sostitutiva di mensa, 0,06 al giorno (art. 75) (Sezione seconda)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2025-01-01",
+                "valid_until": null,
+                "value": "1.56"
+              }
+            ]
+          },
+          "role": "senza_mensa",
+          "tfr_relevant": true,
+          "apprenticeship_pct_relevant": false,
+          "part_time_proportionable": false,
+          "legacy_section": true,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-logistica-testo-unico-2025",
+                "title": "CCNL Logistica, Trasporto Merci e Spedizione 6 dicembre 2024, testo unico (Verbale di accordo 25 settembre 2025)",
+                "kind": "associazione",
+                "url": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
+                "published_on": "2025-09-25",
+                "sha256": "99d743d0924958c9cea8e80ec97377763090ad2b3b84d1a4bb8aa5900f0d6e24"
+              },
+              "page": "94",
+              "section": "Art. 75, Mense aziendali/Indennità di mensa (Sezione seconda)",
+              "quote": "Qualora non esista una mensa aziendale, verrà corrisposta ai lavoratori un'indennità sostitutiva di € 0,06 giornaliere per i giorni di effettiva prestazione di lavoro. [...] L'indennità sostitutiva di mensa va considerata come elemento utile per il calcolo dell'indennità sostitutiva del preavviso, del trattamento di fine rapporto, del trattamento di festività e di ferie, della tredicesima e della erogazione annuale."
+            },
+            "transformation": "Role 'senza_mensa' of Employment.roles: a worker of the Sezione seconda (EmployerProfile.legacy_section_applicable true) whose workplace has no canteen; a worker who chooses not to use an existing one is not owed it (c. 3). 0.06 a day over the 26 daily quotas of the month (art. 73 c. 5: 'quella giornaliera è fissata nella misura di 1/26') is 1.56 a month: a day of unpaid absence takes off 0.06, and the ferie, the holidays, the 13th, the 14th, the notice indemnity and the TFR count it, as c. 4 says. The other reading counts the days worked one by one: on a five-day week, 22 days are 1.32, 0.24 a month less. Whole for a part-timer, since the amount is for the day and not for the hours, and for an apprentice, whose percentage is of the minimo.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-24T01:56:12Z",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-24T01:56:12Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-24-ai-logistica-trasporto-confetra-viaggiante-counted-amounts"
+            }
+          }
         }
       ],
       "provenance": {
@@ -8685,6 +9173,50 @@
               "verified_by": "claude-opus-5-6",
               "verified_at": "2026-12-23T01:36:02Z",
               "review_id": "2026-12-23-ai-logistica-viaggiante-cash-handling"
+            }
+          }
+        },
+        {
+          "code": "INDENNITA_MENSA_SEZIONE_SECONDA",
+          "description": "Indennità sostitutiva di mensa, 0,06 al giorno (art. 75) (Sezione seconda)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2025-01-01",
+                "valid_until": null,
+                "value": "1.56"
+              }
+            ]
+          },
+          "role": "senza_mensa",
+          "tfr_relevant": true,
+          "apprenticeship_pct_relevant": false,
+          "part_time_proportionable": false,
+          "legacy_section": true,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-logistica-testo-unico-2025",
+                "title": "CCNL Logistica, Trasporto Merci e Spedizione 6 dicembre 2024, testo unico (Verbale di accordo 25 settembre 2025)",
+                "kind": "associazione",
+                "url": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
+                "published_on": "2025-09-25",
+                "sha256": "99d743d0924958c9cea8e80ec97377763090ad2b3b84d1a4bb8aa5900f0d6e24"
+              },
+              "page": "94",
+              "section": "Art. 75, Mense aziendali/Indennità di mensa (Sezione seconda)",
+              "quote": "Qualora non esista una mensa aziendale, verrà corrisposta ai lavoratori un'indennità sostitutiva di € 0,06 giornaliere per i giorni di effettiva prestazione di lavoro. [...] L'indennità sostitutiva di mensa va considerata come elemento utile per il calcolo dell'indennità sostitutiva del preavviso, del trattamento di fine rapporto, del trattamento di festività e di ferie, della tredicesima e della erogazione annuale."
+            },
+            "transformation": "Role 'senza_mensa' of Employment.roles: a worker of the Sezione seconda (EmployerProfile.legacy_section_applicable true) whose workplace has no canteen; a worker who chooses not to use an existing one is not owed it (c. 3). 0.06 a day over the 26 daily quotas of the month (art. 73 c. 5: 'quella giornaliera è fissata nella misura di 1/26') is 1.56 a month: a day of unpaid absence takes off 0.06, and the ferie, the holidays, the 13th, the 14th, the notice indemnity and the TFR count it, as c. 4 says. The other reading counts the days worked one by one: on a five-day week, 22 days are 1.32, 0.24 a month less. Whole for a part-timer, since the amount is for the day and not for the hours, and for an apprentice, whose percentage is of the minimo.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-24T01:56:12Z",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-24T01:56:12Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-24-ai-logistica-trasporto-confetra-viaggiante-counted-amounts"
             }
           }
         }
@@ -9367,6 +9899,50 @@
               "review_id": "2026-12-23-ai-logistica-viaggiante-cash-handling"
             }
           }
+        },
+        {
+          "code": "INDENNITA_MENSA_SEZIONE_SECONDA",
+          "description": "Indennità sostitutiva di mensa, 0,06 al giorno (art. 75) (Sezione seconda)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2025-01-01",
+                "valid_until": null,
+                "value": "1.56"
+              }
+            ]
+          },
+          "role": "senza_mensa",
+          "tfr_relevant": true,
+          "apprenticeship_pct_relevant": false,
+          "part_time_proportionable": false,
+          "legacy_section": true,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-logistica-testo-unico-2025",
+                "title": "CCNL Logistica, Trasporto Merci e Spedizione 6 dicembre 2024, testo unico (Verbale di accordo 25 settembre 2025)",
+                "kind": "associazione",
+                "url": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
+                "published_on": "2025-09-25",
+                "sha256": "99d743d0924958c9cea8e80ec97377763090ad2b3b84d1a4bb8aa5900f0d6e24"
+              },
+              "page": "94",
+              "section": "Art. 75, Mense aziendali/Indennità di mensa (Sezione seconda)",
+              "quote": "Qualora non esista una mensa aziendale, verrà corrisposta ai lavoratori un'indennità sostitutiva di € 0,06 giornaliere per i giorni di effettiva prestazione di lavoro. [...] L'indennità sostitutiva di mensa va considerata come elemento utile per il calcolo dell'indennità sostitutiva del preavviso, del trattamento di fine rapporto, del trattamento di festività e di ferie, della tredicesima e della erogazione annuale."
+            },
+            "transformation": "Role 'senza_mensa' of Employment.roles: a worker of the Sezione seconda (EmployerProfile.legacy_section_applicable true) whose workplace has no canteen; a worker who chooses not to use an existing one is not owed it (c. 3). 0.06 a day over the 26 daily quotas of the month (art. 73 c. 5: 'quella giornaliera è fissata nella misura di 1/26') is 1.56 a month: a day of unpaid absence takes off 0.06, and the ferie, the holidays, the 13th, the 14th, the notice indemnity and the TFR count it, as c. 4 says. The other reading counts the days worked one by one: on a five-day week, 22 days are 1.32, 0.24 a month less. Whole for a part-timer, since the amount is for the day and not for the hours, and for an apprentice, whose percentage is of the minimo.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-24T01:56:12Z",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-24T01:56:12Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-24-ai-logistica-trasporto-confetra-viaggiante-counted-amounts"
+            }
+          }
         }
       ],
       "provenance": {
@@ -9475,7 +10051,7 @@
     "effective_until": null,
     "source": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
     "verification_status": "unverified",
-    "source_hash": "21da92758e04b788af735fffd4336885e31bab8d7b7b954512b64424cd05558f",
+    "source_hash": "2e3146c39ba19d1a10f78d33d46d296662bc802b2ab1bf68f19e9422e1d0cc7d",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -9901,7 +10477,7 @@
               "section": "Art. 41, parte II, Assemblea e delegato di impresa c. 1",
               "quote": "Nelle unità produttive che occupano fino a quindici dipendenti saranno concesse a ciascun dipendente otto ore annue retribuite per assemblee da tenersi fuori dell'orario di lavoro per le quali le imprese forniranno l'uso dei locali, compatibilmente con le disponibilità aziendali."
             },
-            "transformation": "Paid hours outside the working hours: the hourly quota on top of the month, without a premium, which the clause does not name. The caller states the hours owed: the run counts neither the eight of the year nor the employees of the unit. The craft firms have their own section (p. 58).",
+            "transformation": "Paid hours outside the working hours: the hourly quota on top of the month, without a premium, which the clause does not name. The caller states the hours owed: the run counts neither the eight of the year nor the employees of the unit. The eight hours are not of the craft firms ('Per l’artigianato vedi l’apposita sezione', p. 58), whose section leaves the union rights to the interconfederal agreements of the craft sector (p. 103), nor of the cooperatives, whose art. 41 (p. 99) refers to a negotiation of the confederations: the caller states the hours those agreements give.",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
@@ -10611,7 +11187,8 @@
         "divisor": "26",
         "excluded": [
           "EDR_2021",
-          "MANEGGIO_DENARO_SEZIONE_SECONDA"
+          "MANEGGIO_DENARO_SEZIONE_SECONDA",
+          "INDENNITA_MENSA_SEZIONE_SECONDA"
         ],
         "provenance": {
           "status": "verified",
@@ -12533,6 +13110,35 @@
           "Art. 54 bis c. 4: the first three days of the fourth and later sickness next to a rest day were paid whole.",
           "Art. 41: the paid hours of a meeting outside the working hours, in a unit of up to fifteen, had no rule.",
           "Art. 11 ter: the entry pay of the new drivers had no rule."
+        ]
+      },
+      {
+        "id": "2026-12-24-ai-logistica-trasporto-confetra-viaggiante-counted-amounts",
+        "date": "2026-12-24",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Arts. 23, 41, 50 c. 2, 75, 11 quinquies c. 7 and 11 sexies c. 4, PDF pages 36, 37, 45, 58, 63, 64, 94, 99 and 103.",
+        "independence": "same_process",
+        "checked": [
+          "levels[*].fixed_allowances[INDENNITA_MENSA_SEZIONE_SECONDA]",
+          "parameters.employer_funds",
+          "work_rules.sunday_holidays.legacy_section.excluded",
+          "work_rules.time_supplements.overtime_bands"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
+            "sha256": "99d743d0924958c9cea8e80ec97377763090ad2b3b84d1a4bb8aa5900f0d6e24"
+          }
+        ],
+        "findings": [
+          "Art. 75: the 0.06 a day of a workplace without a canteen, in the Sezione seconda, had no rule.",
+          "Art. 50 c. 2: the canteen allowance was left out of the base of the pension fund.",
+          "Art. 23: the interrupted hours are paid with the events of the engine; nothing changed in the data.",
+          "Art. 41: the craft and the cooperative sections do not take the eight hours of c. 1; the note says so.",
+          "Art. 11 quinquies c. 7: the 13 euro and the 8 euro of level G are minimums of a company agreement, stated by the caller.",
+          "Art. 11 sexies c. 4: the two hours of a day bind the hours the caller states."
         ]
       }
     ],

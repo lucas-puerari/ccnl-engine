@@ -189,6 +189,24 @@
       "remediation": "Recheck arts. 24 and 61 c. 3 at the next renewal"
     },
     {
+      "id": "base_salary_interruption",
+      "institute": "base_salary",
+      "variant": "interruption",
+      "source": {
+        "document_id": "confetra-com-wp-content-uploads-nuovo-testo-unico-del-ccnl-logistica-trasporto-e",
+        "section": "Art. 23"
+      },
+      "discriminant": "interruption (contract worker facts)",
+      "rule": "src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra.json#work_rules.absence_rules",
+      "calculation": "src/ccnl_engine/absence",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_logistica_interruption_text.py::test_the_hours_the_staff_is_warned_of",
+        "tests/knowledge/ccnl_engine/absence/test_logistica_interruption_text.py::test_the_recovery_of_the_staff"
+      ],
+      "remediation": "Art. 23 (p. 45), operai only. Hours lost but kept at the disposal of the firm (c. 1 n. 1), and the first day of a suspension not warned in time (n. 2), are paid whole: no event. Hours warned in time (n. 3), and those after the first day of n. 2, 'non sarà dovuta alcuna retribuzione': AbsenceEvent, at the hourly quota. The hours recovered are 'a salario normale' (c. 4): in the same month the caller states only those not recovered, in a later one OvertimeEvent with multiplier 1, which the run flags as different from the 30% of the overtime. Recheck at the next renewal"
+    },
+    {
       "id": "base_salary_junior_cutoff",
       "institute": "base_salary",
       "variant": "junior_cutoff",
@@ -420,11 +438,14 @@
         "section": "Art. 9"
       },
       "discriminant": "changed_schedule_week",
-      "rule": "ccnl/logistica-trasporto-confetra:fixed_allowance",
-      "calculation": "fixed_allowance",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement fixed_allowance/changed_schedule_week per Art. 9 (text 0 p. 28), including eligibility, formula and a collected variant-specific test."
+      "rule": "src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra.json#work_rules.time_supplements.supplement_bands[DISAGIO_SETTIMANA]",
+      "calculation": "src/ccnl_engine/working_time/supplement",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_logistica_schedule_allowances_text.py::test_the_weeks_of_a_changed_schedule",
+        "tests/knowledge/ccnl_engine/working_time/test_logistica_schedule_allowances_text.py::test_the_allowances_take_the_ordinary_tax"
+      ],
+      "remediation": "Recheck the 50 euro of art. 9 c. 15 at the next renewal. The caller states the weeks (ShiftWorkEvent.shifts), at most four a year"
     },
     {
       "id": "fixed_allowance_ear_non_bilateral",
@@ -479,6 +500,23 @@
       "remediation": "Recheck the pay tables (pp. 80-85) at the next renewal"
     },
     {
+      "id": "fixed_allowance_extended_break",
+      "institute": "fixed_allowance",
+      "variant": "extended_break",
+      "source": {
+        "document_id": "confetra-com-wp-content-uploads-nuovo-testo-unico-del-ccnl-logistica-trasporto-e",
+        "section": "Art. 9 c. 8"
+      },
+      "discriminant": "extended_break",
+      "rule": "src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra.json#work_rules.time_supplements.supplement_bands[PAUSA_ESTESA]",
+      "calculation": "src/ccnl_engine/working_time/supplement",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_logistica_schedule_allowances_text.py::test_the_stretched_lunch_break"
+      ],
+      "remediation": "Recheck the 10% of art. 9 c. 8 at the next renewal. The caller states the hours the break is stretched by, where the company agreement pays them"
+    },
+    {
       "id": "fixed_allowance_fixed_term_overrun",
       "institute": "fixed_allowance",
       "variant": "fixed_term_overrun",
@@ -502,11 +540,13 @@
         "section": "Art. 9"
       },
       "discriminant": "flexibility_day",
-      "rule": "ccnl/logistica-trasporto-confetra:fixed_allowance",
-      "calculation": "fixed_allowance",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement fixed_allowance/flexibility_day per Art. 9 (text 0 p. 28), including eligibility, formula and a collected variant-specific test."
+      "rule": "src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra.json#work_rules.time_supplements.supplement_bands[FLESSIBILITA_GIORNATA]",
+      "calculation": "src/ccnl_engine/working_time/supplement",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_logistica_schedule_allowances_text.py::test_the_days_of_a_flexible_calendar"
+      ],
+      "remediation": "Recheck the 8 euro of art. 9 c. 16 at the next renewal. The caller states the days (ShiftWorkEvent.shifts), those shorter than the normal day left out"
     },
     {
       "id": "fixed_allowance_legacy_warehouse_ad_personam",
@@ -639,11 +679,14 @@
         "section": "Art. 75"
       },
       "discriminant": "warehouse_six_cents",
-      "rule": "ccnl/logistica-trasporto-confetra:meal_allowance",
-      "calculation": "meal_allowance",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Art. 75 (p. 94), Sezione seconda: 0.06 for each day worked without a canteen. Open: c. 4 counts it in the 13th, the 14th, the ferie, the holidays, the notice indemnity and the TFR, which a daily presence allowance does not reach, and no input states whether the workplace has a canteen"
+      "rule": "src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra.json#levels[*].fixed_allowances[INDENNITA_MENSA_SEZIONE_SECONDA]",
+      "calculation": "src/ccnl_engine/compensation",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_logistica_canteen_text.py::test_the_staff_without_a_canteen",
+        "tests/knowledge/ccnl_engine/compensation/test_logistica_canteen_text.py::test_the_extra_months_of_the_staff"
+      ],
+      "remediation": "Recheck the 0.06 of art. 75 and the 1/26 of art. 73 c. 5 at the next renewal. The caller states the role senza_mensa"
     },
     {
       "id": "night_work_guard_shift_and_other",
@@ -826,11 +869,13 @@
         "section": "Art. 9"
       },
       "discriminant": "tenth_hour",
-      "rule": "ccnl/logistica-trasporto-confetra:overtime",
-      "calculation": "overtime",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement overtime/tenth_hour per Art. 9 (text 0 p. 28), including eligibility, formula and a collected variant-specific test."
+      "rule": "src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra.json#work_rules.time_supplements.supplement_bands[DECIMA_ORA]",
+      "calculation": "src/ccnl_engine/working_time/supplement",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_logistica_schedule_allowances_text.py::test_the_tenth_hours"
+      ],
+      "remediation": "Recheck the 35% of art. 9 c. 6 at the next renewal. The caller states the tenth hours of the month"
     },
     {
       "id": "paid_leave_abolished_holidays",
@@ -1084,9 +1129,10 @@
       "scenarios": [
         "tests/knowledge/ccnl_engine/pension_fund/test_logistica_priamo_text.py::test_the_monthly_pay_pays_one_percent_a_side",
         "tests/knowledge/ccnl_engine/pension_fund/test_logistica_priamo_text.py::test_a_superminimo_enters_the_base",
-        "tests/knowledge/ccnl_engine/pension_fund/test_industry_funds_text.py::test_priamo_on_logistics"
+        "tests/knowledge/ccnl_engine/pension_fund/test_industry_funds_text.py::test_priamo_on_logistics",
+        "tests/knowledge/ccnl_engine/compensation/test_logistica_canteen_text.py::test_priamo_counts_the_canteen_of_the_staff"
       ],
-      "remediation": "Recheck the listed elements of art. 50 c. 2 when the text changes. Not modelled: the terzo elemento of the workers with seniority up to 30.9.1981 and the indennità di mensa, which the engine has no input for."
+      "remediation": "Recheck the listed elements of art. 50 c. 2 when the text changes. The terzo elemento is an individual element of the worker; the canteen allowance is that of art. 75 or an element with the code indennita_mensa."
     },
     {
       "id": "relocation_allowance_worker_family_rent",
@@ -1438,6 +1484,21 @@
       "remediation": "Art. 37 c. 2 (p. 54): the monthly elements, the 13th and the 14th are in the TFR and the overtime is out, tested. Open: 'erogazioni di cui all'art. 38, salvo che l'esclusione dal T.F.R. sia prevista dagli accordi di secondo livello', while a BonusEvent of kind productivity_bonus never enters the TFR"
     },
     {
+      "id": "termination_tfr_late_interest",
+      "institute": "termination_tfr",
+      "variant": "late_interest",
+      "source": {
+        "document_id": "confetra-com-wp-content-uploads-nuovo-testo-unico-del-ccnl-logistica-trasporto-e",
+        "section": "Art. 43 c. 7"
+      },
+      "discriminant": "late_interest (contract worker facts)",
+      "rule": "",
+      "calculation": "",
+      "state": "not_applicable",
+      "scenarios": [],
+      "remediation": "Art. 43 c. 7 (p. 60): the interest, two points over the tasso ufficiale di sconto, runs when the final pay is late. It follows from the day the employer pays, after the run, which computes the pay due. Recheck at the next renewal."
+    },
+    {
       "id": "termination_tfr_pre_1982_legacy",
       "institute": "termination_tfr",
       "variant": "pre_1982_legacy",
@@ -1534,6 +1595,21 @@
         "tests/knowledge/ccnl_engine/personal_withholding/test_union_dues_text.py::test_the_dues_of_the_ccnl_come_off_the_net[logistica-trasporto-confetra]"
       ],
       "remediation": "Recheck work_rules.union_dues against art. 41 parte III (pp. 58-59: at least 1% of the minimo tabellare conglobato on every payment, 13th and 14th included) at the next renewal; a higher share the delegation states is not modelled"
+    },
+    {
+      "id": "wage_guarantee_delayed_renewal",
+      "institute": "wage_guarantee",
+      "variant": "delayed_renewal",
+      "source": {
+        "document_id": "confetra-com-wp-content-uploads-nuovo-testo-unico-del-ccnl-logistica-trasporto-e",
+        "section": "Premessa"
+      },
+      "discriminant": "renewal timing and prior-year inflation (contract worker facts)",
+      "rule": "",
+      "calculation": "",
+      "state": "not_applicable",
+      "scenarios": [],
+      "remediation": "Premessa (p. 8): 40% of the inflation, 60% after six months, 'dalla data di scadenza del contratto precedente', if the renewal is late. The CCNL runs to 31 December 2027: no month this file covers can hold it. Recheck at the expiry."
     },
     {
       "id": "workplace_injury_cooperative",

@@ -196,6 +196,10 @@ class SupplementBand(BaseModel):
         tfr: Whether its pay enters the TFR base, in place of what
             :class:`~ccnl_engine.working_time.tfr.models.SupplementTfrRule`
             says of the premiums; ``None`` takes the rule.
+        ordinary_tax: Whether its pay is taxed as ordinary pay: an allowance
+            counted in turns that is no pay of a shift, a night or a holiday
+            (Logistica art. 9 c. 15: "una indennità di disagio pari a 50 euro
+            per ogni settimana"), out of the work-time substitute tax.
         provenance: Source of the band.
     """
 
@@ -223,6 +227,7 @@ class SupplementBand(BaseModel):
     sunday_apart: bool = False
     premium_on_actual_pay: bool = False
     tfr: SupplementTfr | None = None
+    ordinary_tax: bool = False
     provenance: RuleProvenance
 
     @model_validator(mode="after")
