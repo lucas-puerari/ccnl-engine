@@ -2176,7 +2176,7 @@
       "valid_to": "2026-12-31",
       "ruleset_id": "ccnl/trasporto-ferroviario-agens",
       "ruleset_version": "2026.2",
-      "source_hash": "1ff4bb33e97f9f7fb8616a8a78846ea268d37311d271292b40345e4dd6863a09",
+      "source_hash": "4a9d8bc248a569f7b7f0e638d6e814f9e3092d6e163ad990d2a4538dce901839",
       "source_type": "contracting_party",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/trasporto-ferroviario-agens.json.gz"
