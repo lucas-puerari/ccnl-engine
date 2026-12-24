@@ -1349,6 +1349,21 @@
       "remediation": "Recheck art. 56 cc. 13, 16 and 17 at the next renewal"
     },
     {
+      "id": "part_time_prorated_months",
+      "institute": "part_time",
+      "variant": "prorated_months",
+      "source": {
+        "document_id": "confetra-com-wp-content-uploads-nuovo-testo-unico-del-ccnl-logistica-trasporto-e",
+        "section": "Art. 56"
+      },
+      "discriminant": "prorated_months",
+      "rule": "ccnl/logistica-trasporto-confetra-viaggiante:part_time",
+      "calculation": "part_time",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Art. 56 c. 22 (p. 71): ROL and ex festività mature at the hours of each period, tested, and the extra months weigh their ratei. Open: the ferie, whose balance is in days without the hours of the period, so days matured at full time and paid or taken at half time take the half-time pay"
+    },
+    {
       "id": "part_time_rider_minimum",
       "institute": "part_time",
       "variant": "rider_minimum",

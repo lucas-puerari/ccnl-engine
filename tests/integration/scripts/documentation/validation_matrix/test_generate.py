@@ -205,7 +205,8 @@ def test_the_summary_lists_each_provider_comparison() -> None:
     """Federmeccanica C3: six totals matched by PagheOpen, two not compared."""
     block = summary(matrix())
 
-    row = next(line for line in block.splitlines() if "| C3 |" in line)
+    start = "| `metalmeccanico-federmeccanica` | C3 | ordinary month"
+    row = next(line for line in block.splitlines() if line.startswith(start))
     assert "ordinary month, 2026-03, synthetic inputs" in row
     assert "PagheOpen" in row
     assert "base_salary, gross, employee_contributions, tax, net, tfr" in row

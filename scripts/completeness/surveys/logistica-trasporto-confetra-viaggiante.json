@@ -1424,6 +1424,17 @@
       ]
     },
     {
+      "id": "part_time",
+      "variant": "prorated_months",
+      "clause": "Art. 56",
+      "text": 0,
+      "page": 71,
+      "quote": "i ratei di retribuzione globale mensili relativi a tutti gli istituti contrattuali e legali sono calcolati in misura proporzionale",
+      "requirement_ids": [
+        "part_time_prorated_months"
+      ]
+    },
+    {
       "id": "overtime",
       "variant": "flat_trip",
       "clause": "Allegato linee guida A",
