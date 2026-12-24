@@ -18,7 +18,7 @@ import pytest
 
 from ccnl_engine.compensation.individual.inputs import IndividualElement
 from ccnl_engine.events import TravelAllowanceEvent
-from tests.knowledge.ccnl_engine.federturismo_cases import CCNL, items, run
+from tests.knowledge.ccnl_engine.federturismo_cases import items, run
 
 pytestmark = pytest.mark.census("industria-turistica-federturismo")
 
@@ -27,7 +27,7 @@ def _move(dependants: int) -> TravelAllowanceEvent:
     return TravelAllowanceEvent(
         date(2026, 9, 1),
         1,
-        True,  # noqa: FBT003
+        True,
         "none",
         relocation=True,
         dependants=dependants,

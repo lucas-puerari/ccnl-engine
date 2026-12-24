@@ -47,7 +47,7 @@ from ccnl_engine.events import (
 )
 from ccnl_engine.inputs import FixedTerm, NaspiExclusion, Weekday, WeeklyHours
 from ccnl_engine.ledger.models import AccountKind
-from tests.knowledge.ccnl_engine.federturismo_cases import CCNL, amount, items, run
+from tests.knowledge.ccnl_engine.federturismo_cases import amount, items, run
 
 pytestmark = pytest.mark.census("industria-turistica-federturismo")
 
@@ -194,7 +194,7 @@ def _rested(business: str, contract: dict[str, object]) -> Decimal:
 
 def test_the_seasonal_overtime_can_be_rested_at_the_end() -> None:
     """Of the seasonal terms of a seasonal business alone."""
-    contract = {
+    contract: dict[str, object] = {
         "contract_type": FixedTerm(
             renewals=0,
             naspi_exclusion=NaspiExclusion.SEASONAL,
@@ -209,7 +209,7 @@ def test_the_seasonal_overtime_can_be_rested_at_the_end() -> None:
 @pytest.mark.parametrize(
     ("regular", "quota"), [(True, "135.97"), (False, "126.41")], ids=["yes", "no"]
 )
-def test_the_regular_overtime_is_in_the_tfr(regular: bool, quota: str) -> None:  # noqa: FBT001
+def test_the_regular_overtime_is_in_the_tfr(regular: bool, quota: str) -> None:
     """Ten hours by day."""
     event = OvertimeEvent(_DAY, Decimal(10), non_occasional=regular)
     result = run(9, events=(event,))

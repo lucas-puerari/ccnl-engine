@@ -21,7 +21,7 @@ import pytest
 
 from ccnl_engine.inputs import WeeklyHours
 from ccnl_engine.irpef.declaration.inputs import PriorYearTaxFacts
-from tests.knowledge.ccnl_engine.federturismo_cases import CCNL, run
+from tests.knowledge.ccnl_engine.federturismo_cases import run
 
 pytestmark = pytest.mark.census("industria-turistica-federturismo")
 
@@ -98,7 +98,7 @@ def test_a_seasonal_firm_owes_it_too(options: dict[str, str]) -> None:
 
 def test_the_service_and_the_hours_share_it() -> None:
     """Six months of 2025, then half of the hours."""
-    half = {
+    half: dict[str, object] = {
         "weekly_hours": WeeklyHours(Decimal(20)),
         "full_time_weekly_hours": WeeklyHours(Decimal(40)),
     }

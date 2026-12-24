@@ -106,7 +106,7 @@ def test_the_individual_pay_absorbs_the_function_allowance(
         for amount in individual
     )
     result = run(9, employment={"level_code": level, "individual_elements": elements})
-    paid = [a for k, a in items(result, "FUNZIONE").items() if a]
+    paid = [a for a in items(result, "FUNZIONE").values() if a]
     assert paid == ([] if expected is None else [Decimal(expected)])
 
 

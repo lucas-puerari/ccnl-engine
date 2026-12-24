@@ -27,6 +27,9 @@ _PARENT = {
 }
 
 
+_BY_CODE = {"subsector_rules", "seniority_increments_by_subsector"}
+
+
 def _scopes(value: object, path: str = "") -> Iterator[tuple[str, set[str]]]:
     """Yield every list of sub-sectors of the agreement, but the pay tables.
 
@@ -36,9 +39,7 @@ def _scopes(value: object, path: str = "") -> Iterator[tuple[str, set[str]]]:
     if isinstance(value, dict):
         for key, item in value.items():
             here = f"{path}.{key}"
-            if key.endswith("subsectors") and item:
-                yield here, set(item)
-            elif key in {"subsector_rules", "seniority_increments_by_subsector"}:
+            if (key.endswith("subsectors") and item) or key in _BY_CODE:
                 yield here, set(item)
             if not key.endswith("by_subsector"):
                 yield from _scopes(item, here)

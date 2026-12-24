@@ -36,7 +36,7 @@ from ccnl_engine.inputs import (
     PensionFundEnrolment,
     TerminationCause,
 )
-from tests.knowledge.ccnl_engine.federturismo_cases import CCNL, items, run
+from tests.knowledge.ccnl_engine.federturismo_cases import items, run
 
 pytestmark = pytest.mark.census("industria-turistica-federturismo")
 

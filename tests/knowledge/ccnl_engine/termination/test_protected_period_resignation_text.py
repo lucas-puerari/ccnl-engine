@@ -19,9 +19,10 @@ nothing.
 
 The other CCNLs that restate the rule pay the dismissal notice of their
 own bands the same way: DMO Federdistribuzione art. 183, Industria turistica
-(renewal of 21 December 2024, p. 33, c. 5; art. 138: 45 days), AGIDAE allegato 6, Studi professionali art. 110, Terziario Confesercenti art. 200 and
-Turismo Confesercenti 2018 art. 178 (hotels, travel agencies and the
-general part share one notice table).
+(renewal of 21 December 2024, p. 33, c. 5; art. 138: 45 days), AGIDAE allegato 6,
+Studi professionali art. 110, Terziario Confesercenti art. 200 and Turismo
+Confesercenti 2018 art. 178 (hotels, travel agencies and the general part
+share one notice table).
 """
 
 from __future__ import annotations

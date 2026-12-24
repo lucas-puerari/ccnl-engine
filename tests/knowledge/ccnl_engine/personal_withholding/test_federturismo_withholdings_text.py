@@ -30,7 +30,7 @@ from ccnl_engine.events import (
     TrainingHoursEvent,
 )
 from ccnl_engine.inputs import Apprentice
-from tests.knowledge.ccnl_engine.federturismo_cases import CCNL, items, run
+from tests.knowledge.ccnl_engine.federturismo_cases import items, run
 
 pytestmark = pytest.mark.census("industria-turistica-federturismo")
 
@@ -49,7 +49,7 @@ _FINE = "disciplinary_fine"
         (True, 6, "29.77"),
     ],
 )
-def test_the_cap_of_a_fine(absence: bool, days: int | None, cap: str) -> None:  # noqa: FBT001
+def test_the_cap_of_a_fine(absence: bool, days: int | None, cap: str) -> None:
     """A fine of forty euro."""
     fine = DisciplinaryFineEvent(_DAY, Decimal(40), absence, days)
     result = run(9, events=(fine,))

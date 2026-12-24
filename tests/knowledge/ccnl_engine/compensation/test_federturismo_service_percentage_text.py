@@ -50,7 +50,7 @@ from ccnl_engine.events import (
     WorkEvent,
 )
 from ccnl_engine.inputs import CommissionFacts
-from tests.knowledge.ccnl_engine.federturismo_cases import CCNL, amount, items, run
+from tests.knowledge.ccnl_engine.federturismo_cases import amount, items, run
 
 pytestmark = pytest.mark.census("industria-turistica-federturismo")
 
