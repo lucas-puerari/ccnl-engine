@@ -117,6 +117,15 @@ def test_the_pension_fund() -> None:
     assert sorted(posted) == [Decimal("2.53"), Decimal("25.27"), Decimal("25.27")]
 
 
+def test_the_enrolment_fee_of_the_pension_fund() -> None:
+    """Art. 59 (p. 104): 11.36 "in parti eguali", 5.68 with the first 25.27."""
+    enrolled = PensionFundEnrolment(
+        "FONDAPI", Decimal("0.012"), tfr_to_fund=True, enrolled_on=date(2026, 9, 3)
+    )
+    posted = _posted(_PAID, "pension_fund", fund=enrolled)
+    assert posted == [Decimal("30.95"), Decimal("30.95")]
+
+
 def test_the_fixed_terms_of_the_health_fund() -> None:
     """Art. 7 (p. 23): contracts "di durata non inferiore a 6 mesi"."""
     funds = {f.code: f for f in load_ccnl(_ID).parameters.health_funds}

@@ -79,7 +79,7 @@
       },
       {
         "kind": "info",
-        "text": "SALARY MODEL — CONGLOBATED: base_salary values are the total monthly pay at each date: minimo of the table signed on 14 April 2025 (CNEL 216350, p. 12), contingenza of annex 24 of the printed edition of 2021, frozen since 1994, and EDR of EUR 10.33. No level has a function allowance: the EUR 51.65 a month of art. 88 are only of the quadri of the graphic and publishing sector in force on 16 March 1993. fixed_allowances is empty for all levels."
+        "text": "SALARY MODEL — CONGLOBATED: base_salary values are the total monthly pay at each date: minimo of the table signed on 14 April 2025 (CNEL 216350, p. 12), contingenza of annex 24 of the printed edition of 2021, frozen since 1994, and EDR of EUR 10.33. No level has a function allowance: the EUR 51.65 a month of art. 88 are only of the quadri of the graphic and publishing sector in force on 16 March 1993. fixed_allowances holds the cash allowance alone, owed for the role maneggio_denaro."
       },
       {
         "kind": "info",
@@ -485,7 +485,7 @@
         "date": "2026-12-24",
         "reviewer": "claude-opus-5-6",
         "reviewer_kind": "ai",
-        "scope": "General part of the printed edition of 2021: union dues, study permits, fines, training certified by a maker of hardware or software (arts. 21, 50, 51, 61, 82), and the apprentices of the signed text of 2018 (pp. 38-41).",
+        "scope": "General part of the printed edition of 2021: union dues, study permits, fines, pay in the TFR, training certified by a maker of hardware or software (arts. 21, 50, 51, 56, 61, 82), and the apprentices of the signed text of 2018 (pp. 38-41).",
         "independence": "same_process",
         "checked": [
           "work_rules.union_dues",
@@ -493,7 +493,8 @@
           "work_rules.study_permits",
           "work_rules.notice.training_extensions",
           "apprenticeship",
-          "work_rules.insured_absence.injury"
+          "work_rules.insured_absence.injury",
+          "work_rules.supplement_tfr"
         ],
         "outcome": "corrected",
         "sources": [
@@ -517,6 +518,57 @@
         "findings": [
           "The union dues of 1%, the cap of three hours of a fine, the 150 hours of the right to study and the calendar week of the students were missing.",
           "The further two months of notice after a certified training paid by the firm were missing."
+        ]
+      },
+      {
+        "id": "2026-12-25-gpt-unimatica-hours-recheck",
+        "date": "2026-12-25",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "scope": "Blind recheck by a separate model of the hours, standby, permits, apprentices, sickness, funds, cash allowance, dues, fines, study permits, certified training and absences without pay, on the text of the pages without signatures or names; it had neither the values nor the readings of the file.",
+        "independence": "separate_model",
+        "checked": [
+          "work_rules.time_supplements",
+          "work_rules.separate_work",
+          "work_rules.standby_rules",
+          "work_rules.leave_rules.permits",
+          "work_rules.absence_rules",
+          "work_rules.sickness_rules",
+          "work_rules.union_dues",
+          "work_rules.fine_caps",
+          "work_rules.study_permits",
+          "work_rules.notice.training_extensions",
+          "work_rules.supplement_tfr",
+          "parameters.health_funds",
+          "parameters.employer_funds",
+          "apprenticeship"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/90438",
+            "sha256": "10335cae1af07ac048cc8bdf5c1db86f84b5053364031b6b5f64b0fe3ac7e0c5"
+          },
+          {
+            "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/133946",
+            "sha256": "62a5d6b70f731132ba9340f058e0f23c52dd027103b30702b815eadeb825b85b"
+          },
+          {
+            "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/216350",
+            "sha256": "e32edc8edbce7451657dddb85b01ff15b35e5569961a16acc85c98486ea2d83d"
+          },
+          {
+            "url": "https://www.slc-cgil.it/images/20210309-CCNL_CONFAPI_UNIGEC_UNIMATICA.pdf",
+            "sha256": "6bbe76bde0c25e44094fcc648466fa38812a877349d9a9115aff15ba35e01d21"
+          }
+        ],
+        "findings": [
+          "Every rate, amount and period of the file is confirmed. Found: the premium of the Sunday worked with a compensatory rest is in the TFR (art. 115), now included; the premiums of the shifts not occasional count in the thirteenth by their average of the year (art. 114), which the engine does not compute.",
+          "Texts it calls open, where the file declares its reading: the 10% of a short notice added to the premium or in its place (32% or 10% on the hours added); the supplementary hours within the full time, for which it reads no premium at all where the file pays 22%; the minimum of two and three hours with the premium on the minimum (32.64) or on the hours worked (28.78); the standby on the hour of the month (13.95 for 16 hours) or on the minimo and the contingenza (13.62); the permits paid or lost at the end of the employment; the union dues without the EDR (20.55 for 20.65).",
+          "Absences without pay of a whole month: no sentence of the agreement settles them. Absent on 23 working days of 23 it gives the whole month off, 2,105.47, as the file does; absent on 22 of 23 it finds 2,008.29 off and 97.18 left 'more coherent', beside 2,013.93 and 91.54 on the days of the month and nothing left by a plain cap."
+        ],
+        "rechecks": [
+          "2026-12-24-ai-unimatica-pay-clauses"
         ]
       }
     ]
@@ -794,7 +846,7 @@
             "quote": "flex benefits per un importo di euro 258,00 che le aziende dovranno mettere a disposizione di tutti i dipendenti a partire dal mese di febbraio di ogni singolo anno [...] Per gli anni 2025, 2026 e 2027 tale importo è elevato a euro 300."
           },
           "transformation": "300 a year in February for 2025, 2026 and 2027, 258 after them; not reduced for a part-timer, outside the pay.",
-          "note": "The increase is transitory: at the end of 2027 the parties review it, so 258 from 2028 is the text as it stands. A worker hired after February has the whole amount too, which the engine does not post: its month is February. Read on the page image; the CNEL endpoint returns the PDF base64-encoded in model.fileContent, and the sha256 is of the decoded PDF.",
+          "note": "The increase is transitory: at the end of 2027 the parties review it, so 258 from 2028 is the text as it stands. Who is hired after February, or ends the probation after it, has the whole amount in the month of the hiring or of the day after the probation ('superato il periodo di prova, in forza al primo gennaio di ciascun anno o successivamente assunti entro il 31 dicembre'). A probation that ends past 31 December gives the amount of the next year alone. A fixed term has it in the same month when its stated end leaves six months in the year. Read on the page image; the CNEL endpoint returns the PDF base64-encoded in model.fileContent, and the sha256 is of the decoded PDF.",
           "extraction": {
             "method": "ai",
             "model": "claude-opus-5-6",
@@ -805,7 +857,8 @@
             "verification_status": "verified",
             "review_id": "2026-12-24-ai-unimatica-pay-clauses"
           }
-        }
+        },
+        "late_entry_whole": true
       },
       {
         "code": "enfea_salute",
@@ -1030,7 +1083,7 @@
             "section": "Art. 59 - Previdenza complementare, Contribuzione",
             "quote": "In via paritetica, il contributo a FONDAPI viene elevato, con decorrenza dall'01.01.2011, dall'1% all'1.2%."
           },
-          "transformation": "1.2% of the employer and 1.2% at least of the worker who enrols. The base is the pay of the TFR: the article does not name it, the fund does: 'Aliquota stabilita dal CCNL [...] calcolata su \"Retribuzione TFR\"', 1.20% each, for this CCNL (Fondapi, Nota informativa, 'I destinatari e i contributi', p. 5, deposited at COVIP on 30 October 2026, https://www.fondapi.it/documenti/i-destinatari-e-i-contributi, sha256 9ebe01690c2934a5d60a456bd9f82d8577046fff9225804d37697029c6e5cf27). The enrolment fee of 11.36, half each, is not posted.",
+          "transformation": "1.2% of the employer and 1.2% at least of the worker who enrols. The base is the pay of the TFR: the article does not name it, the fund does: 'Aliquota stabilita dal CCNL [...] calcolata su \"Retribuzione TFR\"', 1.20% each, for this CCNL (Fondapi, Nota informativa, 'I destinatari e i contributi', p. 5, deposited at COVIP on 30 October 2026, https://www.fondapi.it/documenti/i-destinatari-e-i-contributi, sha256 9ebe01690c2934a5d60a456bd9f82d8577046fff9225804d37697029c6e5cf27).",
           "note": "Printed edition published by the signatory union: the signed deposits of 2018, 2021 and 2025 hold only the articles they change, and not this one.",
           "extraction": {
             "method": "ai",
@@ -1041,6 +1094,54 @@
             "verified_by": "claude-opus-5-6",
             "verified_at": "2026-12-24T22:35:15Z",
             "review_id": "2026-12-24-ai-unimatica-funds"
+          }
+        },
+        "enrolment_fee": {
+          "employer": {
+            "periods": [
+              {
+                "valid_from": "2011-01-01",
+                "valid_until": null,
+                "value": "5.68"
+              }
+            ]
+          },
+          "employee": {
+            "periods": [
+              {
+                "valid_from": "2011-01-01",
+                "valid_until": null,
+                "value": "5.68"
+              }
+            ]
+          },
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "informatica-pmi-unimatica-ccnl-testo",
+                "title": "Contratto Collettivo Nazionale di Lavoro 9 marzo 2021 per i dipendenti della piccola e media impresa della comunicazione, dell'informatica, dei servizi innovativi e della microimpresa (codice contratto G029)",
+                "kind": "associazione",
+                "url": "https://www.slc-cgil.it/images/20210309-CCNL_CONFAPI_UNIGEC_UNIMATICA.pdf",
+                "published_on": "2021-03-09",
+                "sha256": "6bbe76bde0c25e44094fcc648466fa38812a877349d9a9115aff15ba35e01d21"
+              },
+              "page": "104",
+              "section": "Art. 59 - Previdenza complementare, Quota di iscrizione e quota associativa",
+              "quote": "La quota di iscrizione al Fondo è fissata in Euro 11,36 complessive per ciascun iscritto, suddivisa in parti eguali tra lavoratore e impresa, da versarsi al momento della iscrizione"
+            },
+            "transformation": "5.68 of the employer and 5.68 of the worker, once, in the month the worker joins the fund (PensionFundEnrolment.enrolled_on).",
+            "note": "Printed edition published by the signatory union: the signed deposits of 2018, 2021 and 2025 hold only the articles they change, and not this one.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-24T22:35:15Z",
+              "effective_from": "2011-01-01",
+              "verification_status": "verified",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-24T22:35:15Z",
+              "review_id": "2026-12-24-ai-unimatica-funds"
+            }
           }
         }
       }
@@ -3070,7 +3171,7 @@
     "effective_until": null,
     "source": "https://www.cdltorino.it/ccnl-informatica-piccola-industria-rettifica-tabelle-retributive/",
     "verification_status": "unverified",
-    "source_hash": "f00f9d72f0032da7da957039573f54a6781d917d13e2402c07180c764dddffc4",
+    "source_hash": "afde28cbff6e6477db4b8e53b3cf91fdfbecbbd7f06e5b39c50919be466e5689",
     "published_at": "2026-09-07",
     "source_type": "commercial_secondary"
   },
@@ -3893,7 +3994,7 @@
               "section": "Art. 36 - Tabella maggiorazioni, settori grafico-editoriale e informatico-servizi innovativi",
               "quote": "A far data dal 1° gennaio 2022 le tabelle vengono modificate come segue: Settori grafico-editoriale, informatico-servizi innovativi ... Lavoro domenicale e/o festivo 54% 54,81% 55%"
             },
-            "transformation": "Sunday hours of a worker resting another day: 55% on hours in the monthly pay.",
+            "transformation": "Sunday hours of a worker resting another day: 55% on hours in the monthly pay. In the TFR and in no indirect pay: 'la maggiorazione per lavoro domenicale con riposo compensativo non viene considerata agli effetti della retribuzione indiretta [...]. Tale maggiorazione compete invece sul T.F.R.' (printed edition, art. 115, p. 174).",
             "note": "Scanned PDF: the quote is read from the OCR of the page; the CNEL endpoint returns the PDF base64-encoded in model.fileContent, and the sha256 is of the decoded PDF.",
             "extraction": {
               "method": "ai",
@@ -3905,7 +4006,8 @@
               "verification_status": "verified",
               "review_id": "2026-11-16-ai-unimatica-supplements"
             }
-          }
+          },
+          "tfr": "included"
         },
         {
           "code": "U_HOLIDAY_REST",
@@ -3935,7 +4037,7 @@
               "section": "Art. 36 - Tabella maggiorazioni, settori grafico-editoriale e informatico-servizi innovativi",
               "quote": "A far data dal 1° gennaio 2022 le tabelle vengono modificate come segue: Settori grafico-editoriale, informatico-servizi innovativi ... Lavoro domenicale e/o festivo con riposo compensativo per il settore informatico e servizi innovativi (area tecnica) 30% 30,45% 31%"
             },
-            "transformation": "With a compensatory rest day, for the technical area of the informatica sector: 31%.",
+            "transformation": "With a compensatory rest day, for the technical area of the informatica sector: 31%. In the TFR and in no indirect pay: 'la maggiorazione per lavoro domenicale con riposo compensativo non viene considerata agli effetti della retribuzione indiretta [...]. Tale maggiorazione compete invece sul T.F.R.' (printed edition, art. 115, p. 174).",
             "note": "Scanned PDF: the quote is read from the OCR of the page; the CNEL endpoint returns the PDF base64-encoded in model.fileContent, and the sha256 is of the decoded PDF.",
             "extraction": {
               "method": "ai",
@@ -3947,7 +4049,8 @@
               "verification_status": "verified",
               "review_id": "2026-11-16-ai-unimatica-supplements"
             }
-          }
+          },
+          "tfr": "included"
         },
         {
           "code": "U_SUNDAY_DISCONTINUI",
@@ -3985,7 +4088,7 @@
               "section": "Art. 41 - Lavoro straordinario, notturno e festivo",
               "quote": "Per i lavoratori discontinui, intendendosi per tali i guardiani, gli autisti, i custodi ed i portieri, è considerato lavoro festivo quello compiuto in un giorno di lavoro compensativo mentre in caso di prestazione domenicale la retribuzione oraria dovuta sarà maggiorata del 15%."
             },
-            "transformation": "0.15 on the Sunday hours of a worker of role discontinuo; the hours are in the monthly pay. The classification has the drivers at level 7 and the custodians, guards and porters at level 9 (pp. 141-142): both among the operai: the role is asked of the operai of those levels only.",
+            "transformation": "0.15 on the Sunday hours of a worker of role discontinuo; the hours are in the monthly pay. The classification has the drivers at level 7 and the custodians, guards and porters at level 9 (pp. 141-142): both among the operai: the role is asked of the operai of those levels only. In the TFR and in no indirect pay: 'la maggiorazione per lavoro domenicale con riposo compensativo non viene considerata agli effetti della retribuzione indiretta [...]. Tale maggiorazione compete invece sul T.F.R.' (printed edition, art. 115, p. 174).",
             "note": "Printed edition published by the signatory union. The signed agreement of 9 July 2018 (p. 69) had 14.54% from 2019; the renewal of 2021 brought the rates of these workers to 15% from 1 January 2022.",
             "extraction": {
               "method": "ai",
@@ -3997,7 +4100,8 @@
               "verification_status": "verified",
               "review_id": "2026-12-24-ai-unimatica-pay-clauses"
             }
-          }
+          },
+          "tfr": "included"
         },
         {
           "code": "U_NIGHT_DISCONTINUI",
@@ -4988,7 +5092,7 @@
           "quote": "I termini di disdetta decorrono dal 1° o dal 15° giorno di ciascun mese. La parte che risolve il rapporto senza l'osservanza dei predetti termini di preavviso deve corrispondere all'altra un'indennità pari all'importo della retribuzione per il periodo di mancato preavviso. La retribuzione corrisposta in caso di preavviso viene computata nella retribuzione annua ai fini del trattamento di fine rapporto."
         },
         "transformation": "Impiegati by level and service, and the quadri with levels 1 and 2 (their clauses are those of the impiegati). The list of the third group is '5- 6-7-9': the classification has only operai at the levels 8 and 10, whose notice is that of art. 74. An impiegato at one of them, as at the end of the automatic path of the technical area, has the terms of the third group: a reading. Resignation in the area tecnica (role area_tecnica): 4 months, 4.5 past ten years, for Q, 1 and 2; 3 and 3.5 'Fino al 3° livello', read as level 3 alone, the reading more favourable to the worker, with the general terms for the levels below. Operai (art. 74 of the print, p. 116): two weeks from the Monday after the act, given 'l'ultimo giorno lavorativo della settimana'; the indemnity is the pay of the missing hours, 78 of 169, and its place in the TFR is stated for the graphic sector only. Resignation after training: two months more. 'La retribuzione corrisposta in caso di preavviso' follows the sentence on the indemnity: read as the indemnity too, since the pay of a notice worked is in the base by law. The other reading, level 3 and those below it, would make a level 5 with six years owe three months, 6,842.78, not one and a half, 3,421.39.",
-        "note": "Read in the OCR of the pages; the same words are in art. 82 of the printed edition of 2021 (pp. 124-125). Technical area: 'per il lavoratore che abbia effettuato, nei 36 mesi precedenti alla presentazione delle dimissioni, un intervento formativo, certificato da società produttrici di hardware e/o software [...] il cui costo sia stato sostenuto dall'Azienda, i termini di preavviso sono incrementati di ulteriori n. 2 mesi': the role formazione_certificata of Employment.roles, with the hours of the training, adds four months in all.",
+        "note": "Read in the OCR of the pages; the same words are in art. 82 of the printed edition of 2021 (pp. 124-125). Technical area: 'per il lavoratore che abbia effettuato, nei 36 mesi precedenti alla presentazione delle dimissioni, un intervento formativo, certificato da società produttrici di hardware e/o software [...] il cui costo sia stato sostenuto dall'Azienda, i termini di preavviso sono incrementati di ulteriori n. 2 mesi': the role formazione_certificata of Employment.roles, with the hours of the training, adds four months in all. It is 'in aggiunta' to the two months of a training with external teachers in the 24 months before: when only one of the two holds, state the training without the role.",
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-6",
@@ -5645,6 +5749,38 @@
             "review_id": "2026-12-24-ai-unimatica-general-part"
           }
         }
+      }
+    },
+    "supplement_tfr": {
+      "overtime": "if_regular",
+      "premiums": "if_regular",
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "informatica-pmi-unimatica-ccnl-testo",
+            "title": "Contratto Collettivo Nazionale di Lavoro 9 marzo 2021 per i dipendenti della piccola e media impresa della comunicazione, dell'informatica, dei servizi innovativi e della microimpresa (codice contratto G029)",
+            "kind": "associazione",
+            "url": "https://www.slc-cgil.it/images/20210309-CCNL_CONFAPI_UNIGEC_UNIMATICA.pdf",
+            "published_on": "2021-03-09",
+            "sha256": "6bbe76bde0c25e44094fcc648466fa38812a877349d9a9115aff15ba35e01d21"
+          },
+          "page": "102",
+          "section": "Art. 56 - Trattamento di fine rapporto",
+          "quote": "un trattamento di fine rapporto calcolato sommando per ciascun anno di servizio una quota pari alla retribuzione globale dovuta per l'anno stesso divisa per 13,5. [...] Per quanto non previsto si rinvia alle norme della Legge 29 maggio 1982, n. 297"
+        },
+        "transformation": "The article takes the whole pay owed for the year, names no pay for hours worked left out and sends the rest to L. 297/1982, so art. 2120 c. 2 c.c. decides: what is paid 'a titolo non occasionale' is in. The standby and the calls (art. 98: 'onnicomprensivi dell'incidenza su qualsiasi istituto') and the part-time premiums have their own rule. The premium of the Sunday worked with a compensatory rest is always in (art. 115).",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-24T22:58:53Z",
+          "effective_from": "2021-03-09",
+          "verification_status": "verified",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-24T22:58:53Z",
+          "review_id": "2026-12-24-ai-unimatica-general-part"
+        },
+        "note": "The premiums of the shifts not occasional also count in the thirteenth 'in base alla media maturata nell'anno' and in the ferie as if at work (art. 114, p. 174): the run of the thirteenth has no input for that average, and the shift hours a worker on ferie would have done are stated as ShiftWorkEvent."
       }
     }
   }

@@ -2,13 +2,15 @@
 
 from __future__ import annotations
 
-from datetime import date
+from datetime import date, timedelta
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
 from ccnl_engine.employment.period.causes import TerminationCause
+from ccnl_engine.types import present
 
 if TYPE_CHECKING:
+    from ccnl_engine.employment.period.inputs import EmploymentPeriod
     from ccnl_engine.fund.health.models import ContractualFund
     from ccnl_engine.period.context.services import RunContext
 
@@ -58,7 +60,8 @@ def yearly_share(fund: ContractualFund, ctx: RunContext) -> Decimal | None:
         share of the month (zero in a month not charged), after the hiring
         and the dismissal of a fund with ``enrolment_twelfths``; zero for a
         worker hired in the year of a fund owed for the staff of the year
-        before.
+        before; one in the month a ``late_entry_whole`` fund first owes who
+        came after the month charged.
     """
     day = ctx.contract.tctx.competence
     charged = fund.charged_on(day)
@@ -71,8 +74,9 @@ def yearly_share(fund: ContractualFund, ctx: RunContext) -> Decimal | None:
         return share
     start, end = period.started_on, period.ended_on
     if not fund.enrolment_twelfths:
+        late = fund.late_entry_whole and _enters_late(fund, period, day)
         left_out = fund.prior_year_staff and start.year == day.year
-        return Decimal(0) if left_out else share
+        return Decimal(late) if late or left_out else share
     if start.year == day.year and start > date(day.year, 1, _ENROLMENT_DAY):
         months_left = Decimal(12 - start.month)
         return months_left / 12 if day.month == start.month else Decimal(0)
@@ -81,3 +85,19 @@ def yearly_share(fund: ContractualFund, ctx: RunContext) -> Decimal | None:
         later = sum(1 for month in fund.charged_in_months if month > day.month)
         return share + Decimal(later) / parts
     return share
+
+
+def _enters_late(fund: ContractualFund, period: EmploymentPeriod, day: date) -> bool:
+    """Return whether the fund first owes the worker in the month of ``day``.
+
+    Returns:
+        True in the month of the hiring, or of the day after the prova, when
+        it comes after the month of the year the fund is charged in.
+    """
+    entered = period.started_on
+    if fund.excludes_probation and period.probation_until is not None:
+        entered = max(entered, period.probation_until + timedelta(days=1))
+    if (entered.year, entered.month) != (day.year, day.month):
+        return False
+    charged = present(fund.charged_in_month).period_at(day)
+    return charged is not None and 0 < present(charged.value) < entered.month

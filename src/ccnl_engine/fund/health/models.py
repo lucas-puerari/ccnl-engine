@@ -135,10 +135,9 @@ class ContractualFund(FundScope):
             element also stands for this one (Studi professionali Art. 13: 43
             EUR for CADIPROF and EBIPRO); owed once when either is not paid.
         alternative_extra_months: Whether the extra months pay the element.
-        alternative_extra_payments: Payments a year the element is owed on
-            beyond the monthly payments of the CCNL, each regular run paying
-            a twelfth of them (Vigilanza FEDERDAT servizi fiduciari arts. 21
-            and 64: "per 14 mensilità" in a section with a tredicesima only).
+        alternative_extra_payments: Payments a year of the element beyond the
+            monthly ones, a twelfth on each regular run (Vigilanza FEDERDAT
+            servizi fiduciari arts. 21 and 64: "per 14 mensilità").
         alternative_tfr: Whether the element enters the TFR base.
         alternative_scaled: Whether the element follows the minimo of the run
             (part time, partial month); false when owed in full.
@@ -147,6 +146,8 @@ class ContractualFund(FundScope):
         charged_in_month: Month (1-12, by year; 0: none) the yearly amounts
             are charged whole; ``None`` for a twelfth a month.
         charged_in_months: Months of their equal instalments (FIA: January, June).
+        late_entry_whole: Whether who is hired, or passes the prova, after
+            ``charged_in_month`` has the year whole in that month.
         prior_year_staff: Whether a worker hired in the year is left out.
         enrolment_twelfths: For a fund with ``charged_in_months``: a worker
             hired after 10 January owes, in the month of hiring, as many
@@ -206,6 +207,7 @@ class ContractualFund(FundScope):
     alternative_in_pay: bool = False
     charged_in_month: TimeSeries | None = None
     charged_in_months: frozenset[int] = frozenset()
+    late_entry_whole: bool = False
     prior_year_staff: bool = False
     enrolment_twelfths: bool = False
     enrolment_fee: EnrolmentFee | None = None

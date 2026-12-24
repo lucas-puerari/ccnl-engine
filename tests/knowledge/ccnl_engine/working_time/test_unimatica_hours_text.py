@@ -213,3 +213,41 @@ def test_the_calls_and_the_standby_stay_out_of_the_tfr() -> None:
         Decimal("145.27"),
         Decimal("145.36"),
     ]
+
+
+@pytest.mark.parametrize(
+    ("event", "tfr"),
+    [
+        pytest.param(
+            ShiftWorkEvent(_DAY, hours=Decimal(8), kind=ShiftKind.NIGHT),
+            "147.05",
+            id="shift",
+        ),
+        pytest.param(
+            HolidayWorkEvent(
+                _SUNDAY,
+                hours=Decimal(8),
+                kind=HolidayWorkKind.HOLIDAY_COMPENSATORY_REST,
+            ),
+            "147.57",
+            id="sunday-with-rest",
+        ),
+        pytest.param(
+            HolidayWorkEvent(_SUNDAY, hours=Decimal(8), kind=HolidayWorkKind.SUNDAY),
+            "149.22",
+            id="sunday",
+        ),
+        pytest.param(
+            OvertimeEvent(_DAY, Decimal(4), kind=OvertimeKind.WEEKDAY),
+            "145.10",
+            id="occasional-overtime",
+        ),
+    ],
+)
+def test_the_premiums_in_the_tfr(event: WorkEvent, tfr: str) -> None:
+    """The whole pay of the year, what is occasional left to art. 2120 c.c.
+
+    The Sunday with a compensatory rest always counts (art. 115, p. 174):
+    145.43 and 30.90 / 13.5 less 0.50%.
+    """
+    assert _tfr(_run(event)) == Decimal(tfr)

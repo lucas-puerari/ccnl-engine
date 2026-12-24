@@ -785,6 +785,281 @@
       "requirement_ids": [
         "function_allowance_graphic_quadri_1993"
       ]
+    },
+    {
+      "id": "bilateral_funds",
+      "variant": "contributions",
+      "clause": "Art. 7 point 5, p. 22",
+      "text": 3,
+      "page": 22,
+      "quote": "18,00 euro annui (1,50 euro mensili per 12 mensilità) per ciascun lavoratore",
+      "requirement_ids": [
+        "bilateral_funds_contributions"
+      ]
+    },
+    {
+      "id": "bilateral_funds",
+      "variant": "firm_out",
+      "clause": "Art. 7 point 3, p. 22",
+      "text": 3,
+      "page": 22,
+      "quote": "ciascun lavoratore in busta paga un elemento retributivo aggiuntivo pari ad euro 25,00",
+      "requirement_ids": [
+        "bilateral_funds_firm_out"
+      ]
+    },
+    {
+      "id": "health_fund",
+      "variant": "enfea_salute",
+      "clause": "Art. 7, Sanità integrativa, p. 23",
+      "text": 3,
+      "page": 23,
+      "quote": "La contribuzione annua dovuta ad Enfea Salute è fissata in euro 120,00 anno",
+      "requirement_ids": [
+        "health_fund_enfea_salute"
+      ]
+    },
+    {
+      "id": "pension_fund",
+      "variant": "fondapi",
+      "clause": "Art. 59, pp. 103-104",
+      "text": 3,
+      "page": 103,
+      "quote": "dall’1% all’1.2%.",
+      "requirement_ids": [
+        "pension_fund_fondapi"
+      ]
+    },
+    {
+      "id": "fixed_allowance",
+      "variant": "cash_handling",
+      "clause": "Art. 83, p. 125",
+      "text": 3,
+      "page": 125,
+      "quote": "verrà corrisposta un’indennità pari al 7% dello stipendio contrattuale",
+      "requirement_ids": [
+        "fixed_allowance_cash_handling"
+      ]
+    },
+    {
+      "id": "sickness",
+      "variant": "disability_90_days",
+      "clause": "Art. 70, p. 7",
+      "text": 2,
+      "page": 7,
+      "quote": "di 90 giorni. Durante tale ulteriore periodo di conservazione del posto di lavoro non decorrerà la retribuzione",
+      "requirement_ids": [
+        "sickness_disability_90_days"
+      ]
+    },
+    {
+      "id": "una_tantum",
+      "variant": "june_2025",
+      "clause": "Una tantum, p. 9",
+      "text": 2,
+      "page": 9,
+      "quote": "gennaio 2025 sarà corrisposta a titolo di una tantum una somma forfettaria pari a 100,00 euro lordi.",
+      "requirement_ids": [
+        "una_tantum_june_2025"
+      ]
+    },
+    {
+      "id": "union_dues",
+      "variant": "one_percent",
+      "clause": "Art. 21, p. 40",
+      "text": 3,
+      "page": 40,
+      "quote": "L’azienda opererà la trattenuta in percentuale nella misura dell’1% sullo stipendio",
+      "requirement_ids": [
+        "union_dues_one_percent"
+      ]
+    },
+    {
+      "id": "disciplinary_fine",
+      "variant": "three_hours",
+      "clause": "Art. 61, p. 105",
+      "text": 3,
+      "page": 105,
+      "quote": "multa non superiore a 3 ore di normale retribuzione",
+      "requirement_ids": [
+        "disciplinary_fine_three_hours"
+      ]
+    },
+    {
+      "id": "paid_leave",
+      "variant": "right_to_study",
+      "clause": "Art. 50, p. 96",
+      "text": 3,
+      "page": 96,
+      "quote": "I permessi retribuiti potranno essere richiesti per un massimo di 150 ore pro-capite",
+      "requirement_ids": [
+        "paid_leave_right_to_study"
+      ]
+    },
+    {
+      "id": "paid_leave",
+      "variant": "students",
+      "clause": "Art. 51, p. 97",
+      "text": 3,
+      "page": 97,
+      "quote": "saranno concessi permessi retribuiti, per esigenze di studio, nella misura di una settimana di calendario all’anno",
+      "requirement_ids": [
+        "paid_leave_students"
+      ]
+    },
+    {
+      "id": "absence",
+      "variant": "unpaid_month",
+      "clause": "Artt. 77 and 113",
+      "text": 3,
+      "page": 122,
+      "quote": "La giornata è pari ad un quinto dell’orario medio settimanale.",
+      "requirement_ids": [
+        "absence_unpaid_month"
+      ]
+    },
+    {
+      "id": "paid_leave",
+      "variant": "marriage",
+      "clause": "Artt. 69 and 78",
+      "text": 3,
+      "page": 123,
+      "quote": "Agli impiegati sarà concesso un permesso di giorni 15",
+      "requirement_ids": [
+        "paid_leave_marriage"
+      ]
+    },
+    {
+      "id": "late_payment",
+      "variant": "interest",
+      "clause": "Art. 81, p. 123",
+      "text": 3,
+      "page": 123,
+      "quote": "pieno diritto gli interessi, nella misura del 2% in più del tasso ufficiale di riferimento",
+      "requirement_ids": [
+        "late_payment_interest"
+      ]
+    },
+    {
+      "id": "quadro_insurance",
+      "variant": "death_and_disability",
+      "clause": "Art. 87, p. 128",
+      "text": 3,
+      "page": 128,
+      "quote": "professionale, una somma pari a euro 25.822,84.",
+      "requirement_ids": [
+        "quadro_insurance"
+      ]
+    },
+    {
+      "id": "housing",
+      "variant": "no_lodging_nearby",
+      "clause": "Art. 84, p. 126",
+      "text": 3,
+      "page": 126,
+      "quote": "km, l’azienda che non provveda in modo idoneo al trasporto corrisponderà un adeguato",
+      "requirement_ids": [
+        "housing_indemnity"
+      ]
+    },
+    {
+      "id": "homework",
+      "variant": "percentages",
+      "clause": "Art. 15, p. 31",
+      "text": 3,
+      "page": 31,
+      "quote": "del 18% della retribuzione;",
+      "requirement_ids": [
+        "homework_percentages"
+      ]
+    },
+    {
+      "id": "shift_work",
+      "variant": "average_in_thirteenth",
+      "clause": "Art. 114, p. 174",
+      "text": 3,
+      "page": 174,
+      "quote": "13ma mensilità o gratifica natalizia: in base alla media maturata nell’anno;",
+      "requirement_ids": [
+        "shift_work_average_in_thirteenth"
+      ]
+    },
+    {
+      "id": "military_recall",
+      "variant": "service_counts",
+      "clause": "Art. 55, p. 102",
+      "text": 3,
+      "page": 102,
+      "quote": "Il richiamo alle armi non risolve il rapporto di lavoro",
+      "requirement_ids": [
+        "military_recall"
+      ]
+    },
+    {
+      "id": "unpaid_leave",
+      "variant": "personal_and_training",
+      "clause": "Artt. 48 and 52, pp. 95 and 98",
+      "text": 3,
+      "page": 98,
+      "quote": "Durante il congedo il dipendente ha diritto alla sola conservazione del posto.",
+      "requirement_ids": [
+        "unpaid_leaves"
+      ]
+    },
+    {
+      "id": "seniority",
+      "variant": "biennial_increments",
+      "clause": "Art. 45, p. 94",
+      "text": 3,
+      "page": 94,
+      "quote": "L’importo degli aumenti, rapportato a mese, è il seguente:",
+      "requirement_ids": [
+        "seniority_biennial_increments"
+      ]
+    },
+    {
+      "id": "seniority",
+      "variant": "automatic_level_change",
+      "clause": "Art. 45, p. 94",
+      "text": 3,
+      "page": 94,
+      "quote": "Tale norma, in base a quanto sopra stabilito, non si applica ai passaggi di livello che",
+      "requirement_ids": [
+        "seniority_level_change"
+      ]
+    },
+    {
+      "id": "seniority",
+      "variant": "transition_2001",
+      "clause": "Allegato 14, p. 217",
+      "text": 3,
+      "page": 217,
+      "quote": "utile alla maturazione del successivo scatto al nuovo valore, nell’ambito dei complessivi cinque",
+      "requirement_ids": [
+        "seniority_transition_2001"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "harmonised_superminimo",
+      "clause": "Allegato 14, p. 217",
+      "text": 3,
+      "page": 217,
+      "quote": "contrattuale risulti positiva tale differenziale verrà mantenuto quale superminimo ad personam",
+      "requirement_ids": [
+        "base_salary_harmonised_superminimo"
+      ]
+    },
+    {
+      "id": "paid_leave",
+      "variant": "union_and_assembly",
+      "clause": "Artt. 18 and 22, pp. 31 and 41",
+      "text": 3,
+      "page": 41,
+      "quote": "potranno essere invece concessi permessi retribuiti nella misura di 15 giorni annui",
+      "requirement_ids": [
+        "paid_leave_union"
+      ]
     }
   ],
   "exclusions": [
@@ -837,6 +1112,14 @@
       "reason": "Historical tranche or superseded rate, not directly owed in 2026–2027; current renewed signed scale still needs verification."
     },
     {
+      "institute": "carte_valori",
+      "clause": "Art. 93, p. 143",
+      "text": 3,
+      "page": 143,
+      "quote": "Personale adibito alle lavorazioni di carte valori",
+      "reason": "Printing of securities, graphic sector: outside the informatica payroll perimeter."
+    },
+    {
       "institute": "congedo_violenza_enfea",
       "clause": "p. 6",
       "text": 1,
@@ -859,6 +1142,14 @@
       "page": 87,
       "quote": "Art..... - Quota per servizio contrattuale",
       "reason": "Contribution owed by unaffiliated employers to associations, not employee payroll."
+    },
+    {
+      "institute": "elemento_di_garanzia_2018",
+      "clause": "Art. 11, p. 29",
+      "text": 3,
+      "page": 29,
+      "quote": "L’importo dell’elemento di garanzia viene fissato in Euro 150,00 su base annua",
+      "reason": "Replaced by the flex benefits from 1 January 2019 (renewal of 2025, art. 10 bis)."
     },
     {
       "institute": "flessibilita_volontaria",
@@ -949,12 +1240,28 @@
       "reason": "Organizational and negotiation procedures do not prescribe a calculable employee payment."
     },
     {
+      "institute": "stampa_dei_periodici",
+      "clause": "Artt. 101-112, pp. 168-170",
+      "text": 3,
+      "page": 168,
+      "quote": "cano alle aziende munite di attrezzature occorrenti per la stampa di periodici illustrati con",
+      "reason": "Printing of periodicals: outside the informatica payroll perimeter."
+    },
+    {
       "institute": "telelavoro_e_lavoro_agile",
       "clause": "pp. 30-34",
       "text": 0,
       "page": 30,
       "quote": "Art. 29 - Telelavoro",
       "reason": "Workplace organization and individually negotiated expense reimbursements; no nationally fixed payroll formula."
+    },
+    {
+      "institute": "terzo_turno_grafico",
+      "clause": "Art. 113, p. 174",
+      "text": 3,
+      "page": 174,
+      "quote": "grafico (36 ore), il divisore orario è fissato in 156.",
+      "reason": "Night shift of the graphic sector: outside the informatica payroll perimeter."
     },
     {
       "institute": "turni_cartario",
@@ -965,6 +1272,6 @@
       "reason": "Cartario/cartotecnico sector, outside the informatica payroll perimeter."
     }
   ],
-  "perimeter_verified": false,
-  "perimeter_reason": "The clauses of the printed edition of 2021 that no signed deposit repeats are still being read into the census."
+  "perimeter_verified": true,
+  "perimeter_reason": "On 2026-12-25 the articles 1-117 of the printed edition of 2021 were matched to a row or to an exclusion, with the pages the deposits of 2018, 2021 and 2025 change; annexes 9 and 14 were read for the pay of the workers of 2001. The printed edition is the text published by a signatory union: the signed full text of 2013 or 2021 was not found, and an article no deposit repeats rests on it. The graphic, paper and periodicals sectors are outside the file. Annexes 16 to 18 and 27 are images of agreements on safety and representation, read by their titles alone."
 }

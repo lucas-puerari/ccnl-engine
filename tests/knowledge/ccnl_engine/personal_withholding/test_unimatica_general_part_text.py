@@ -99,5 +99,7 @@ def test_the_study_permits_keep_the_month_whole(
     over = StudyPermitEvent(_DAY, kind, Decimal(hours), hours_taken_before=Decimal(1))
 
     assert _run(taken, hours=week).period_gross == _run(hours=week).period_gross
-    with pytest.raises(InvalidInputError, match=rf"{hours - 1}[.0]* left of the {hours}"):
+    with pytest.raises(
+        InvalidInputError, match=rf"{hours - 1}[.0]* left of the {hours}"
+    ):
         _run(over, hours=week)

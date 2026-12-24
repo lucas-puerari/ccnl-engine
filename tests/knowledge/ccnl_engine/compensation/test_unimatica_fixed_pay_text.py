@@ -65,6 +65,32 @@ def test_the_month_is_the_signed_minimo_the_contingenza_and_the_edr(
     assert [a.code for a in found.fixed_allowances] == ["MANEGGIO_DENARO"]
 
 
+@pytest.mark.parametrize(
+    ("month", "hired", "level", "scatti"),
+    [
+        pytest.param(9, date(2024, 9, 10), "5", None, id="the-month-of-the-two-years"),
+        pytest.param(10, date(2024, 9, 10), "5", "13.43", id="the-month-after"),
+        pytest.param(9, date(2020, 1, 1), "4", "41.82", id="three-of-level-4"),
+        pytest.param(9, date(2010, 9, 10), "3", "72.30", id="no-more-than-five"),
+        pytest.param(9, date(2010, 9, 10), "10", "58.10", id="five-of-level-10"),
+    ],
+)
+def test_the_scatti(month: int, hired: date, level: str, scatti: str | None) -> None:
+    """Art. 45: one for each two years, five at most, at the amount of the level."""
+    result = run(
+        month,
+        ccnl=_ID,
+        level=level,
+        category=WorkerCategory.IMPIEGATO,
+        hired=hired,
+        week=(39, 39),
+        roles=frozenset(),
+    )
+
+    found = [i.amount for i in result.pay_items if "seniority" in i.item_id]
+    assert found == ([] if scatti is None else [Decimal(scatti)])
+
+
 def test_a_quadro_has_no_allowance_of_the_graphic_sector() -> None:
     """2,794.24 in March 2026, not 2,845.89."""
     result = commercio_run(ccnl_id=_ID, level_code="Q", category=WorkerCategory.QUADRO)
@@ -117,12 +143,78 @@ def test_the_ferie_left_at_the_end_of_the_year(taken: str, expected: str) -> Non
             None,
             id="in-probation",
         ),
+        pytest.param(
+            2,
+            {
+                "employment_period": EmploymentPeriod(
+                    date(2026, 1, 12), probation_until=date(2026, 2, 10)
+                )
+            },
+            "300.00",
+            id="probation-ends-in-february",
+        ),
+        pytest.param(
+            5,
+            {
+                "employment_period": EmploymentPeriod(
+                    date(2026, 1, 12), probation_until=date(2026, 4, 30)
+                )
+            },
+            "300.00",
+            id="month-after-the-probation",
+        ),
+        pytest.param(
+            5,
+            {
+                "employment_period": EmploymentPeriod(
+                    date(2026, 1, 12), probation_until=date(2026, 5, 12)
+                )
+            },
+            "300.00",
+            id="month-the-probation-ends",
+        ),
+        pytest.param(
+            6,
+            {
+                "employment_period": EmploymentPeriod(
+                    date(2026, 1, 12), probation_until=date(2026, 5, 12)
+                )
+            },
+            None,
+            id="not-again-in-june",
+        ),
+        pytest.param(
+            9,
+            {"employment_period": EmploymentPeriod(date(2026, 9, 14))},
+            "300.00",
+            id="hired-in-september",
+        ),
+        pytest.param(
+            10,
+            {"employment_period": EmploymentPeriod(date(2026, 9, 14))},
+            None,
+            id="not-again-in-october",
+        ),
+        pytest.param(
+            3,
+            {
+                "employment_period": EmploymentPeriod(
+                    date(2025, 11, 3), probation_until=date(2026, 3, 2)
+                )
+            },
+            "300.00",
+            id="probation-of-the-year-before",
+        ),
     ],
 )
 def test_the_flex_benefits_of_the_year(
     month: int, worker: dict[str, object], expected: str | None
 ) -> None:
-    """300 whole in February, to who has passed the probation."""
+    """300 whole in February, or in the month a later worker is entitled from.
+
+    "Superato il periodo di prova, in forza al primo gennaio di ciascun anno o
+    successivamente assunti entro il 31 dicembre".
+    """
     result = commercio_run(
         month=month,
         ccnl_id=_ID,
