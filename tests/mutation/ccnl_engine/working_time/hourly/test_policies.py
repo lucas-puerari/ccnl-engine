@@ -178,6 +178,7 @@ def test_commercio_counts_the_superminimo_in_the_hour_only() -> None:
     )
     assert holds_hour_only(terms.supplements, hour)
     assert not holds_hour_only(terms.supplements, maggiorazione)
+    assert not holds_hour_only(None, hour)
 
 
 @pytest.mark.parametrize(
