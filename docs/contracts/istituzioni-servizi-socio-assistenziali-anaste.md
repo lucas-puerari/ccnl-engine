@@ -50,7 +50,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Last renewal** | 2025-07-23 |
-| **Last review** | 2026-12-23 |
+| **Last review** | 2026-12-24 |
 | **Latest salary tranche** | 2028-01-01 |
 
 ## Review history
@@ -75,6 +75,7 @@ conseguire, secondo le seguenti progressioni: |
 | 2026-12-11 | claude-opus-5-5 (ai) | Notice article and adjacent PDF pages compared against the agreement level codes and dated sources. | confirmed | The 2026 signed text supersedes the older source. |
 | 2026-12-23 | claude-opus-5-6 (ai) | Signing date and first tranche of the renewal that set the minimo tabellare in force, read in the agreement. | corrected | The renewal is inside the signing window of L. 199/2025 art. 1 c. 7: the increment of the minimo is measured, and the 5% substitute tax applies to an eligible worker.<br>The later agreement of 16 September 2026 is also in the window: its tranches are measured on the minimo before the first of the two. |
 | 2026-12-23 | claude-opus-5-6 (ai) | Arts. 65 cc. 3-4, 66 and 67, PDF pp. 62, on the page images: the pay of a work injury. | corrected | Art. 65 c. 3 brings the pay of a work injury to 100% and art. 66 has the employer advance the INAIL indemnity: neither was in the file, and a work injury was paid the measures of the law alone. The CCNL of 2023-2025 has the same words. |
+| 2026-12-24 | claude-opus-5-6 (ai) | The working week and the hourly divisor, PDF pages 44 and 63, on the page images. | corrected | The INAIL daily base of a run that states no week took 40 hours over the divisor of a shorter week: 38 hours. |
 
 ## Salary table
 

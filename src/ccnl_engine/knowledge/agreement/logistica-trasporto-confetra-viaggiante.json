@@ -9475,7 +9475,7 @@
     "effective_until": null,
     "source": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
     "verification_status": "unverified",
-    "source_hash": "430cbe86576e8f17c807253825c50449d982a64b1d20676d8b9669b29565eca2",
+    "source_hash": "621c2a0bfe14b24e2931b9258ed652142e12d299dfd6c13184c433996d0207e0",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -10084,6 +10084,43 @@
             "verified_at": "2026-12-18T23:30:00Z",
             "verification_status": "verified",
             "review_id": "2026-12-18-ai-logistica-part-time"
+          }
+        }
+      },
+      "normal_week": {
+        "hours": {
+          "periods": [
+            {
+              "valid_from": "2025-01-01",
+              "valid_until": null,
+              "value": "39"
+            }
+          ]
+        },
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "ccnl-logistica-testo-unico-2025",
+              "title": "CCNL Logistica, Trasporto Merci e Spedizione 6 dicembre 2024, testo unico (Verbale di accordo 25 settembre 2025)",
+              "kind": "associazione",
+              "url": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
+              "published_on": "2025-09-25",
+              "sha256": "99d743d0924958c9cea8e80ec97377763090ad2b3b84d1a4bb8aa5900f0d6e24"
+            },
+            "page": "30",
+            "section": "Art. 11 c. 1",
+            "quote": "L'orario di lavoro ordinario settimanale dei conducenti è di 39 ore."
+          },
+          "transformation": "The contractual week, for the INAIL daily base of a run that states none. The hour is the month over 168 (p. 39 and p. 86). The longer weeks need a company procedure or agreement on the discontinuous work: 47 hours for A3, B3, C3, E2, F2 and D2 (art. 11 bis, p. 33), 42 since 1 January 2026 for G1 and H1 (art. 11 quinquies, p. 36); the caller states them. The riders have 39 (art. 11 sexies, p. 37). The CCNL prints one divisor for everybody: a run that states another full-time week keeps it, for the overtime hour as before, and takes that week for the INAIL base.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-24T00:03:22Z",
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-24T00:03:22Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-24-ai-logistica-trasporto-confetra-viaggiante-contract-week"
           }
         }
       }
@@ -12448,6 +12485,28 @@
         ],
         "findings": [
           "EDR_2021: a month wholly without pay still paid it, 8.27 to 10.04 by level. The clauses on the unpaid leaves give no pay of any kind: it is not owed. The other reading is declared."
+        ]
+      },
+      {
+        "id": "2026-12-24-ai-logistica-trasporto-confetra-viaggiante-contract-week",
+        "date": "2026-12-24",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "The working week and the hourly divisor, PDF pages 30, 33, 36 and 86, on the page images.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.time_supplements.normal_week",
+          "parameters.hourly_divisor"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
+            "sha256": "99d743d0924958c9cea8e80ec97377763090ad2b3b84d1a4bb8aa5900f0d6e24"
+          }
+        ],
+        "findings": [
+          "The INAIL daily base of a run that states no week took 40 hours over the divisor of a shorter week: 39 hours."
         ]
       }
     ],

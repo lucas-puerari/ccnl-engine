@@ -716,11 +716,13 @@
         "section": "Art. 42"
       },
       "discriminant": "hourly_divisor",
-      "rule": "src/ccnl_engine/knowledge/agreement/uneba-uneba.json#work_rules.time_supplements.hourly_base_method",
-      "calculation": "base_salary",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Compare values of base_salary/hourly_divisor to text, correct differences, collect test."
+      "rule": "src/ccnl_engine/knowledge/agreement/uneba-uneba.json#parameters.hourly_divisor",
+      "calculation": "src/ccnl_engine: workplace_injury, overtime",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_injury_contract_week_text.py::test_uneba"
+      ],
+      "remediation": "Recheck at the next renewal."
     },
     {
       "id": "base_salary_promotion_ad_personam",
@@ -2852,11 +2854,13 @@
         "section": "Art. 50"
       },
       "discriminant": "weekly_38",
-      "rule": "src/ccnl_engine/knowledge/agreement/uneba-uneba.json#work_rules.time_supplements",
-      "calculation": "working_time",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Compare values of working_time/weekly_38 to text, correct differences, collect test."
+      "rule": "src/ccnl_engine/knowledge/agreement/uneba-uneba.json#work_rules.time_supplements.normal_week",
+      "calculation": "src/ccnl_engine: workplace_injury",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_injury_contract_week_text.py::test_uneba"
+      ],
+      "remediation": "Recheck at the next renewal."
     },
     {
       "id": "workplace_injury_first_180_days",
