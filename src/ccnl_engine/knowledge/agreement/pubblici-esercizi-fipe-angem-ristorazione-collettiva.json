@@ -4322,7 +4322,7 @@
     "effective_until": null,
     "source": "https://www.fipe.it/wp-content/uploads/2025/02/Tabelle-retributive-2024.pdf",
     "verification_status": "unverified",
-    "source_hash": "1c4d2041f1aeadc5c2c3af4b694a6db5e647c516034af5d32569ec884dd73d5a",
+    "source_hash": "85dfb121a545d9926069488601ac21d2a60e24ca36d07463b1b6f76c08804a04",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -5166,6 +5166,7 @@
             }
           ],
           "month_credit": "cumulated",
+          "unpaid_days_unserved": true,
           "provenance": {
             "status": "derived",
             "location": {
@@ -5188,7 +5189,7 @@
               "verification_status": "unverified",
               "effective_from": "2018-02-08"
             },
-            "note": "The 32 hours of the abolished festivities, kept apart from the rest of the 104 hours because Art. 114 c.4 grants only them to the hires after 1 January 2018 for two years. The month fractions of c. 13 are cumulated (month_credit)."
+            "note": "The 32 hours of the abolished festivities, kept apart from the rest of the 104 hours because Art. 114 c.4 grants only them to the hires after 1 January 2018 for two years. The month fractions of c. 13 are cumulated (month_credit). C. 14 (p. 95) takes out the absences without pay, as for the rol bucket."
           }
         },
         {
@@ -5245,6 +5246,7 @@
             "seasonal_terms_excluded": true,
             "sector_seniority": true
           },
+          "unpaid_days_unserved": true,
           "provenance": {
             "status": "derived",
             "location": {
@@ -5267,7 +5269,7 @@
               "verification_status": "unverified",
               "effective_from": "2018-02-08"
             },
-            "transformation": "72 = 104 - 32: the text states the 104-hour total holding the 32 hours of ex festività. Art. 114 c.13 (PDF p. 95 of the 2018 text, read on the page image): 'ai fini della determinazione dei ratei di permessi di cui al comma 2, 3 e 8, le frazioni di mese saranno cumulate. La somma così ottenuta comporterà la corresponsione di un rateo mensile per ogni trenta giorni di calendario, nonché per la eventuale frazione residua pari o superiore a quindici giorni'; c.14: 'I permessi di cui sopra non maturano per i periodi di assenza del lavoratore senza diritto alla retribuzione' (an unpaid absence suspends the accrual). The month fractions of each bucket are cumulated on its own balance (MonthCredit.CUMULATED)."
+            "transformation": "72 = 104 - 32: the text states the 104-hour total holding the 32 hours of ex festività. Art. 114 c.13 (PDF p. 95 of the 2018 text, read on the page image): 'ai fini della determinazione dei ratei di permessi di cui al comma 2, 3 e 8, le frazioni di mese saranno cumulate. La somma così ottenuta comporterà la corresponsione di un rateo mensile per ogni trenta giorni di calendario, nonché per la eventuale frazione residua pari o superiore a quindici giorni'; c.14: 'I permessi di cui sopra non maturano per i periodi di assenza del lavoratore senza diritto alla retribuzione' (unpaid_days_unserved). The month fractions of each bucket are cumulated on its own balance (MonthCredit.CUMULATED). The renewal of 5 June 2024 (p. 15) keeps c. 14 and adds: 'Tuttavia i periodi di congedo per maternità, per paternità e di congedo parentale sono utili ai fini della maturazione.' Every day without any pay is out, a strike too, whatever the caller states of the other institutes (suspends_accrual); a day worked in part is worked, and an absence the CCNL pays in part, a sickness and an injury keep a right to pay and stay in. The month left by the absence is a fraction of c. 13, its calendar days cumulated: one day off a month still gives the month's rateo, a whole month none."
           }
         }
       ],
@@ -7340,6 +7342,61 @@
           "NOT SETTLED for it: the payslip of the withholding. No text names it; it is sure only that the whole 50.00 is of the worker and that the firm pays it at once. The payslip of the enrolment stays a declared reading.",
           "DIFFERENT, only on the cost of the firm: for a quadro enrolled in an earlier year whom a new firm hires on 15 June 2026 it prefers the whole 380.00 to the 222.00 of the table, on the words 'primo anno di iscrizione a QuAS', and calls the texts ambiguous. Kept on the table, as the guide counts every enrolment begun during the year (p. 19).",
           "OPEN: a quadro of an earlier year who leaves in March still owes the fund the whole 50.00; no text says who bears the part not yet withheld. The run withholds a twelfth a month, as before."
+        ]
+      },
+      {
+        "id": "2026-12-24-ai-pubblici-esercizi-fipe-angem-ristorazione-collettiva-permits-unpaid-absence",
+        "date": "2026-12-24",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "The paid permits in an absence without pay: art. 114 cc. 13-14 (2018 text, PDF p. 95) and c. 14 of the renewal of 5 June 2024 (p. 15), on the page images.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.leave_rules.permits"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.confcommerciomilano.it/export/sites/unione/doc/contratti_lavoro/contrattazione_collettiva/ccnl_ristorazione_2018.pdf",
+            "sha256": "32a2831b6ff1965adf82da1714f46ac6dc46102971012d6f646368837f72cf85"
+          },
+          {
+            "url": "https://www.fipe.it/wp-content/uploads/2024/06/Contratto-CCNL-05_06_24.pdf",
+            "sha256": "b133dcca1351c72309389e53eeea21cb9b0459c82736423749206d6f11235c43"
+          }
+        ],
+        "findings": [
+          "An absence without pay took the permits only when the caller stated that it suspends the accrual: a month of unpaid leave of April 2026 still matured 8.67 hours, a strike too. The days without pay are now out of the fraction of month of c. 13: nothing matures in a whole month, and a day alone changes nothing until the days cumulated in the year fall below a rateo."
+        ]
+      },
+      {
+        "id": "2026-12-24-gpt-pubblici-esercizi-fipe-angem-ristorazione-collettiva-permits-unpaid-absence-recheck",
+        "date": "2026-12-24",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "scope": "Canteens, art. 114 (2018 text, PDF pp. 94-96; renewal of 5 June 2024, p. 15), on the text of the pages with open questions, without this file nor its answers.",
+        "independence": "separate_model",
+        "checked": [
+          "work_rules.leave_rules.permits"
+        ],
+        "rechecks": [
+          "2026-12-24-ai-pubblici-esercizi-fipe-angem-ristorazione-collettiva-permits-unpaid-absence"
+        ],
+        "outcome": "flagged",
+        "sources": [
+          {
+            "url": "https://www.confcommerciomilano.it/export/sites/unione/doc/contratti_lavoro/contrattazione_collettiva/ccnl_ristorazione_2018.pdf",
+            "sha256": "32a2831b6ff1965adf82da1714f46ac6dc46102971012d6f646368837f72cf85"
+          },
+          {
+            "url": "https://www.fipe.it/wp-content/uploads/2024/06/Contratto-CCNL-05_06_24.pdf",
+            "sha256": "b133dcca1351c72309389e53eeea21cb9b0459c82736423749206d6f11235c43"
+          }
+        ],
+        "findings": [
+          "Confirmed: 72 and 32 hours a year; nothing in a month without pay; the whole rateo with fifteen days or more left; the days of April, May and June cumulated make two rateos, not three; the parental and the maternity leave stay in.",
+          "OPEN: c. 13 names the permits of 'comma 2, 3 e 8' and not c. 1, where the 104 hours are; the file and the reader apply it to them.",
+          "OPEN: the pages do not say whether a sickness is an absence without a right to pay; the file keeps the permits in it. C. 11 keeps the sickness in for the ferie only."
         ]
       },
       {

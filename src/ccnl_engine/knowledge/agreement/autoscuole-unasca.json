@@ -1569,6 +1569,53 @@
         ]
       },
       {
+        "id": "2026-12-24-ai-autoscuole-unasca-permits-month-fraction",
+        "date": "2026-12-24",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "The abolished holidays in a month worked in part: art. 12 (PDF p. 16) and the fraction of month of arts. 18, 19 and 22 (pp. 20-21).",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.leave_rules.permits"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.unasca.it/PDF/ccnl/CCNL_AUTOSCUOLE_-_SCUOLE_NAUTICHE_-_STUDI_DI_CONSULENZA_AUTOMOBILISTICA_FIRMATO_IL_28-02-2023.pdf",
+            "sha256": "e8bf8811c5a57113fb301082daf1b1cdf034da400c31c9292779e6e7042ddae4"
+          }
+        ],
+        "findings": [
+          "Art. 12 gives the 32 hours 'in ragione d'anno' and no rule for a month in part: the run matured nothing in the month of a hire on 10 June 2026 and lost the whole month for one day that suspends the accrual. It now counts a month of more than 15 days, the rule of the 13th, the 14th and the ferie."
+        ]
+      },
+      {
+        "id": "2026-12-24-gpt-autoscuole-unasca-permits-month-fraction-recheck",
+        "date": "2026-12-24",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "scope": "Arts. 12, 18, 19, 21 and 22 (PDF pp. 16-17, 20-22), on the text of the pages with open questions, without this file nor its answers.",
+        "independence": "separate_model",
+        "checked": [
+          "work_rules.leave_rules.permits"
+        ],
+        "rechecks": [
+          "2026-12-24-ai-autoscuole-unasca-permits-month-fraction"
+        ],
+        "outcome": "flagged",
+        "sources": [
+          {
+            "url": "https://www.unasca.it/PDF/ccnl/CCNL_AUTOSCUOLE_-_SCUOLE_NAUTICHE_-_STUDI_DI_CONSULENZA_AUTOMOBILISTICA_FIRMATO_IL_28-02-2023.pdf",
+            "sha256": "e8bf8811c5a57113fb301082daf1b1cdf034da400c31c9292779e6e7042ddae4"
+          }
+        ],
+        "findings": [
+          "Confirmed: 32 hours a year; the more than 15 days of the 13th, the 14th and the ferie, a whole month for a hire on 10 June 2026 and none for one on the 19th.",
+          "OPEN: art. 12 gives the hours 'in ragione d'anno' and says nothing of a month worked in part; the reader calls 2.67 hours for the hire of 10 June an assumption. The file applies the more than 15 days of the other yearly institutes, declared as our reading; in proportion to the days a hire on 10 June 2026 would have 21/30 of the month.",
+          "OPEN: arts. 18, 19 and 22 speak of who starts or leaves, not of an absence: on that reading an absence that suspends the accrual would leave the hours whole."
+        ]
+      },
+      {
         "id": "2026-12-24-ai-autoscuole-unasca-absence-hour",
         "date": "2026-12-24",
         "reviewer": "claude-opus-5-6",
@@ -4584,7 +4631,7 @@
     "effective_until": null,
     "source": "https://www.unasca.it/PDF/ccnl/Verbale_di_Accordo_Rettifica_tabelle14-03-2023.pdf",
     "verification_status": "unverified",
-    "source_hash": "b5278a1ee396c1834cb8c28b257cc3a7adaede85318867bd0a283acd48f8f30e",
+    "source_hash": "829300e7d996cbc2f50755567ef771d3bc2589477df0968fcf4336c6a0551884",
     "published_at": "2026-09-12",
     "source_type": "contracting_party"
   },
@@ -6418,6 +6465,7 @@
               "hours": "32"
             }
           ],
+          "month_credit": "more_than_half",
           "provenance": {
             "status": "verified",
             "location": {
@@ -6433,7 +6481,7 @@
               "section": "Art. 12 c. 1",
               "quote": "Quattro gruppi di otto ore di permesso individuale retribuito in sostituzione delle 4 festività abolite dalla legge n. 54/77, verranno fruiti dal lavoratore in ragione d'anno (1° gennaio - 31 dicembre)."
             },
-            "transformation": "Four groups of eight hours, 32 a year, by twelfths of the year ('in ragione d'anno'). The clause gives no rule for a fraction of a month.",
+            "transformation": "Four groups of eight hours, 32 a year, by twelfths of the year ('in ragione d'anno'). A month worked in part counts when it has more than 15 days (month_credit): READING, the clause prints no rule and this is the only one the CCNL has for its yearly institutes, the 13th, the 14th and the ferie (arts. 18, 19 and 22, PDF pp. 20-21).",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",

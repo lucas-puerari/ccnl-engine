@@ -53,18 +53,25 @@ def hourly_leave(
 
     Returns:
         ``leave`` with the days from Monday to Friday as the month rule of the
-        ferie and of each permit but the patron day; ``leave`` itself without
-        the ``clause``.
+        ferie and of each permit but the patron day, an absence without pay
+        maturing them too unless it suspends the accrual; ``leave`` itself
+        without the ``clause``.
     """
     if leave is None or clause is None:
         return leave
     credit = {"month_credit": MonthCredit.WEEKDAYS_SHARE}
+    every_absence = {
+        **credit,
+        "absences_by_day": False,
+        "parental_by_day": False,
+        "unpaid_days_unserved": False,
+    }
     ferie = leave.ferie_accrual
     return leave.model_copy(
         update={
             "ferie_accrual": None if ferie is None else ferie.model_copy(update=credit),
             "permits": tuple(
-                p if p.patron_day else p.model_copy(update=credit)
+                p if p.patron_day else p.model_copy(update=every_absence)
                 for p in leave.permits
             ),
         }

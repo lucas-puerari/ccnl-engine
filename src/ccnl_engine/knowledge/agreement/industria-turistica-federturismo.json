@@ -613,6 +613,28 @@
         ]
       },
       {
+        "id": "2026-12-24-ai-industria-turistica-federturismo-permits-twenty-sixths",
+        "date": "2026-12-24",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "The measure of the paid permits in an absence without pay: art. 71, the two last paragraphs (text of 14 November 2016, PDF p. 98).",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.leave_rules.permits"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.federturismo.it/it/documenti/news-2019/12031-ccnl-industria-turistica-federturismo-testo-ufficiale-2016/file.html",
+            "sha256": "2c01fa555644de38b31a327c517edd8f2888545a41a9b28f20eeccdecf0758fc"
+          }
+        ],
+        "findings": [
+          "The absence was measured on the working days of the month, where the article counts a month worked in part in twenty-sixths: one day of April 2026 left 8.254 hours, now 8.333; five days left 6.603, now 7.000. A whole month still matures nothing, a parental leave the whole twelfth.",
+          "OPEN: the article does not say how the days of a week of five become twenty-sixths; the file takes one for each day absent, as in Turismo."
+        ]
+      },
+      {
         "id": "2026-12-24-ai-industria-turistica-federturismo-absence-hour",
         "date": "2026-12-24",
         "reviewer": "claude-opus-5-6",
@@ -13922,7 +13944,7 @@
     "effective_until": null,
     "source": "https://www.federturismo.it/it/documenti/documenti/12210-circolare-tabelle-retributive-ccnl-news-16-gennaio-2025/file.html",
     "verification_status": "unverified",
-    "source_hash": "b4c971db053e7543be8856697845b8a24648c1573ed3cde31d20f48fdafe18ab",
+    "source_hash": "bc80c6eaa9eaa9eef49d1f6a2676b0564b25fda5931dece71b990441c2f22c87",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -15469,7 +15491,7 @@
               "section": "Art. 71 - Riduzione dell'orario",
               "quote": "viene concordata una riduzione dell’orario annuale pari a centoquattro ore, tranne che per gli Stabilimenti balneari, parchi e aziende di intrattenimento in cui la riduzione dell’orario annuale è, invece, pari a centotto ore [...] Tali riduzioni sono comprensive delle trentadue ore relative alle festività religiose abolite [...] I permessi di cui sopra non maturano per i periodi di assenza del lavoratore senza diritto alla retribuzione"
             },
-            "transformation": "104 hours of paid permits a year, 108 in the beaches, parks and entertainment firms, the 32 of the abolished holidays included. A month worked in part matures 26ths, as the ferie (p. 98). An absence without pay takes off its working days (art. 71, last paragraph); the renewal of 21 December 2024 (p. 24) keeps the maternity, the paternity and the parental leave in.",
+            "transformation": "104 hours of paid permits a year, 108 in the beaches, parks and entertainment firms, the 32 of the abolished holidays included. A month worked in part matures 26ths, as the ferie (p. 98). Each day without pay takes a twenty-sixth off the month (art. 71, last paragraph, unpaid_days_unserved), the measure the article has for a month worked in part; an absence of some hours leaves the day served; the renewal of 21 December 2024 (p. 24) keeps the maternity, the paternity and the parental leave in.",
             "note": "The renewal of 21 December 2024 (p. 24) makes them mature in the maternity, paternity and parental leaves too.",
             "extraction": {
               "method": "ai",
@@ -15479,10 +15501,10 @@
               "verified_by": "claude-opus-5-6",
               "verified_at": "2026-12-24T18:00:00Z",
               "verification_status": "verified",
-              "review_id": "2026-12-24-ai-industria-turistica-federturismo-whole-text"
+              "review_id": "2026-12-24-ai-industria-turistica-federturismo-permits-twenty-sixths"
             }
           },
-          "absences_by_day": true
+          "unpaid_days_unserved": true
         }
       ],
       "termination": {
