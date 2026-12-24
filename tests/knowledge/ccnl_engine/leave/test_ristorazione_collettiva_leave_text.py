@@ -1,6 +1,6 @@
 """Ristorazione collettiva arts. 114 and 134: the ferie and the permits.
 
-CCNL of 8 February 2018 (PDF pp. 95-96 and 104): "ventisei giorni" of ferie;
+CCNL of 8 February 2018 (PDF pp. 94 and 104): "ventisei giorni" of ferie;
 104 hours a year, the 32 of the ex festività included.  Hired after 1 January
 2018: the 32 hours for two years, 36 more past two and the whole, 72, past four
 (c. 4).  C. 6: "per i lavoratori coinvolti nei cambi di gestione verrà

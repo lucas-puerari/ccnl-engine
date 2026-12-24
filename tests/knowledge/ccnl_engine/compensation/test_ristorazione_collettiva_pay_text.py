@@ -8,9 +8,9 @@ integrativo of 26 June 2024, p. 3, the table of art. 1 c. 1 par. II):
 - art. 159 (p. 116): a day is 1/26; two unpaid days of August are 2 x 1,652.69
   / 26 = 127.13;
 - art. 160: an hour is 1/172, 9.6087; art. 124 (p. 99): ten night hours at 25%
-  are 24.02; art. 132 (p. 102): eight hours on 2 June are 76.87 and 20%,
+  are 24.02; art. 132 (p. 103): eight hours on 2 June are 76.87 and 20%,
   15.37;
-- art. 182 (p. 126): "sei scatti", every four years; level 4 has 33.05, so
+- art. 182 (pp. 126-127): "sei scatti", every four years; level 4 has 33.05, so
   66.10 after eight years and 198.30 at most;
 - arts. 183-184: the 13th has the scatti, the 14th "gli scatti di anzianità
   maturati" out;
@@ -18,6 +18,11 @@ integrativo of 26 June 2024, p. 3, the table of art. 1 c. 1 par. II):
 - art. 78 and 84 (pp. 79 and 82): a part time is paid by its share, 20 of 40
   hours 826.35, eight weekend hours of level 6 1,458.31 / 5 = 291.66;
 - art. 79 c. 5 (p. 80): two supplementary hours with 30%, 24.98;
+- art. 131 c. 4 (p. 102): a holiday on the weekly rest is "una giornata di
+  retribuzione"; 1 November 2026 is a Sunday, 1,692.69 / 26 = 65.10, and the
+  one of 8 December, a Tuesday not worked, is in the month (c. 3);
+- art. 68 c. 1 (p. 74): the professional apprentice has 80%, 85% and 90% of the
+  pay of the level by the year, 1,322.15, 1,404.79 and 1,487.42;
 - art. 58 c. 1 (p. 67): the pay of the higher duties done.  Level 6 with ten of
   26 days at level 5: 1,458.31 x 16 / 26 + 1,543.86 x 10 / 26 = 1,491.21.
 """
@@ -40,7 +45,12 @@ from ccnl_engine.events import (
     OvertimeEvent,
     OvertimeKind,
 )
-from ccnl_engine.inputs import EmploymentPeriod, WeeklyHours, WorkerCategory
+from ccnl_engine.inputs import (
+    Apprentice,
+    EmploymentPeriod,
+    WeeklyHours,
+    WorkerCategory,
+)
 from ccnl_engine.period.requests import PeriodCalculationRequest
 from ccnl_engine.period.services import (
     bundled_policies,
@@ -195,3 +205,30 @@ def test_the_higher_duties_have_their_own_pay() -> None:
     )
 
     assert _paid(result, "base_salary") == ["1491.21"]
+
+
+@pytest.mark.parametrize(
+    ("month_of_training", "amount"),
+    [(6, "1322.15"), (18, "1404.79"), (30, "1487.42")],
+)
+def test_the_professional_apprentice_has_a_share_of_the_level(
+    month_of_training: int, amount: str
+) -> None:
+    """Art. 68 c. 1: 80%, 85% and 90% of 1,652.69 by the year."""
+    contract = Apprentice(month_of_training, track="professionalizzante")
+    result = run(3, ccnl=CATERING, employment={"contract_type": contract})
+
+    assert _paid(result, "base_salary") == [amount]
+
+
+@pytest.mark.parametrize(
+    ("month", "holiday"), [(11, ["65.10"]), (12, [])], ids=["rest-day", "weekday"]
+)
+def test_a_holiday_on_the_rest_day_is_a_day_of_pay(
+    month: int, holiday: list[str]
+) -> None:
+    """Art. 131 cc. 3-4: 1/26 more on the Sunday, nothing off on a weekday."""
+    result = run(month, ccnl=CATERING)
+
+    assert _paid(result, "base_salary") == ["1692.69"]
+    assert _paid(result, "holiday") == holiday

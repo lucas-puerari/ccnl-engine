@@ -18,7 +18,7 @@ Level 4, EUR 1,652.69 to August 2026, 1,692.69 from September:
   law c. 2 points to), so a part of a month accrues on its pay, also under
   fifteen days: declared reading, the more favourable to the worker;
 - art. 85 c. 5 (p. 83): the extra months of a fixed term by the months worked;
-- art. 147 c. 4 (p. 111): a damage is withheld "posteriormente
+- art. 147 c. 4 (p. 112): a damage is withheld "posteriormente
   all'accertamento", off the net.
 """
 
