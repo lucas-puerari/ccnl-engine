@@ -27,6 +27,7 @@ from typing import TYPE_CHECKING
 from ccnl_engine.absence.named.rules import leave_seniority_issue
 from ccnl_engine.agreement.cohort.rules import cohort_issue
 from ccnl_engine.apprenticeship.completion import benefit_hire_issue
+from ccnl_engine.apprenticeship.valuation.rules import valuation_issue
 from ccnl_engine.compensation.entry.step.rules import chain_entry, hired_within_wait
 from ccnl_engine.compensation.equalisation.issues import equalisation_issues
 from ccnl_engine.compensation.legacy_section.services import section_issues
@@ -257,6 +258,7 @@ def fact_issues(ctx: RunContext) -> tuple[CalculationIssue | None, ...]:
     """
     return (
         benefit_hire_issue(ctx),
+        valuation_issue(ctx),
         level_start_issue(ctx),
         level_service_issue(ctx),
         full_time_issue(ctx),
