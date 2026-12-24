@@ -75,10 +75,7 @@ def yearly_share(fund: ContractualFund, ctx: RunContext) -> Decimal | None:
         return share
     start, end = period.started_on, period.ended_on
     if not fund.enrolment_twelfths:
-        owed = fund.code not in (ctx.request.funds_paid_this_year or ())
-        late = owed and fund.late_entry_whole and _enters_late(fund, period, day)
-        left_out = fund.prior_year_staff and start.year == day.year
-        return Decimal(late) if late or left_out else share
+        return _staff_share(fund, ctx, period, share)
     if start.year == day.year and start > date(day.year, 1, _ENROLMENT_DAY):
         months_left = Decimal(12 - start.month)
         return months_left / 12 if day.month == start.month else Decimal(0)
@@ -89,13 +86,34 @@ def yearly_share(fund: ContractualFund, ctx: RunContext) -> Decimal | None:
     return share
 
 
+def _staff_share(
+    fund: ContractualFund, ctx: RunContext, period: EmploymentPeriod, share: Decimal
+) -> Decimal:
+    """Return the ``share`` of a fund charged whole, after a hiring in the year.
+
+    Returns:
+        One in the month a ``late_entry_whole`` fund not yet paid this year
+        first owes; zero for who a ``prior_year_staff`` fund leaves out.
+    """
+    day = ctx.contract.tctx.competence
+    paid = ctx.request.funds_paid_this_year or frozenset()
+    if fund.code not in paid and _enters_late(fund, period, day):
+        return Decimal(1)
+    if fund.prior_year_staff and period.started_on.year == day.year:
+        return Decimal(0)
+    return share
+
+
 def _enters_late(fund: ContractualFund, period: EmploymentPeriod, day: date) -> bool:
     """Return whether the fund first owes the worker in the month of ``day``.
 
     Returns:
         True in the month of the hiring, or of the day after the prova, when
-        it comes after the month of the year the fund is charged in.
+        it comes after the month of the year the fund is charged in; never
+        without ``late_entry_whole``.
     """
+    if not fund.late_entry_whole:
+        return False
     entered = period.started_on
     if fund.excludes_probation and period.probation_until is not None:
         entered = max(entered, period.probation_until + timedelta(days=1))
