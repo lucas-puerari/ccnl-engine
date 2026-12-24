@@ -6,7 +6,7 @@
 | **Sector** | Industria materiali da costruzione — Lapidei piccola industria |
 | **Family** | `materiali-estrattive` |
 | **Tax sector** | `industria` |
-| **Last renewal** | 2025-09-09 |
+| **Last renewal** | 2026-11-25 |
 | **Workers (est.)** | ~5000 |
 | **Ruleset version** | `2026.2` |
 | **Readiness** | 🧪 Exploratory |
@@ -41,7 +41,7 @@ Derived from the capability registry. The scenario features and the ones outside
 |---|---|---|
 | **Extraction method** | 🤖 AI-assisted | How the values were read from the sources |
 | **Extraction review** | 🔴 Unverified | Whether a person checked the extracted file against its sources |
-| **Rule provenance** | 74 verified / 10 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md#provenance-status)) |
+| **Rule provenance** | 100 verified / 10 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md#provenance-status)) |
 | **Ruleset confidence** | 🔴 Unverified | The confidence the ruleset declares as a whole |
 | **Readiness** | 🧪 Exploratory | Whether runs of this contract can be paid in `operational` mode ([tiers](../trust/what-is-verified.md#the-three-tiers)) |
 
@@ -49,9 +49,9 @@ Derived from the capability registry. The scenario features and the ones outside
 
 | | |
 |---|---|
-| **Last renewal** | 2025-09-09 |
-| **Last review** | 2026-12-16 |
-| **Latest salary tranche** | 2025-01-01 |
+| **Last renewal** | 2026-11-25 |
+| **Last review** | 2026-12-23 |
+| **Latest salary tranche** | 2027-10-01 |
 
 ## Review history
 
@@ -71,6 +71,8 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-12-06 | claude-opus-5-5 (ai) | Art. 39 (Fondapi contractual contribution) and art. 52 (parental top-up) of the testo definitivo of 9 September 2025, with art. 24 (hourly quota), the nota a verbale on the Sunday holidays and art. 51, and the Fondapi circolari of 31 January 2022 and 2026, for the limitations contractual_fund_partial and parental_top_up_scope. | corrected | Art. 39 sets a 'contributo mensile': no amount on the extra months, as modelled. No source rules a partial month or part time: closed by maintainer decision of 2026-12-06 (general criterion: worker-favourable reading), the full monthly amount; limitation contractual_fund_partial removed.<br>Art. 52: the pay base ('retribuzione stessa', the INPS base of the 30%), the hourly leave (regulated, priced over 174), the absorption of company treatments and the caller's count of earlier topped-up days are settled by the text and recorded as a source note; the coverage note said the hourly leave took the half-day criterion, while parental_hourly.regulated already excludes it.<br>'Tre mesi' as 90 days of leave: kept, by maintainer decision of 2026-12-06 (general criterion: worker-favourable reading).<br>Open: no daily quota of an absence in the CCNL, so the handler posts nothing; parental_top_up_scope narrowed to it. |
 | 2026-12-06 | claude-opus-5-5 (ai) | Art. 17 (flexibility), art. 19 (overtime, festivo and night, Lapidei table), art. 24 (hourly quota), art. 36 (trasferte, Disciplina Lapidei), art. 51 (sickness), art. 39 (Fondapi cohort) and art. 52 of the testo definitivo of 9 September 2025. | corrected | The file held no overtime band: added the art. 19 Lapidei rates (30%, 40% sixth day, 50% festivo, 50% night, 50% night festivo by absorption) and the art. 17 flexibility premium (10%, 15% from 1 July 2026).<br>No trasferta was modelled: added art. 36, 20% of the daily pay a day for a mission over 24 hours, out of the TFR; daily pay over 25 by maintainer decision of 2026-12-06 (general criterion: worker-favourable reading).<br>No daily quota of an absence in the CCNL: monthly over 26 by maintainer decision of 2026-12-06, following the decision of 2026-12-05 for Legno-lapidei artigianato (the daily pay is the monthly pay over 26); the parental leave handler now posts, limitation parental_top_up_scope removed.<br>Art. 39 cohort 'in forza alla data dell'1.1.2022': every worker paid, by maintainer decision of 2026-12-06 (general criterion: worker-favourable reading).<br>No sickness rule was modelled: added art. 51 (100% net for 180 days, 50% to the 360th, 180 + 180 over 18 months, restart after 5 months, comporto 426 days over 30 months, serious illnesses +50%); the further half-pay days of a serious illness past day 360 are stated by the caller (rare case). |
 | 2026-12-16 | claude-opus-5-5 (ai) | The notice of art. 69, Disciplina Lapidei, of the CCNL text signed on 9 September 2025. | corrected | Art. 69: the notice was not encoded; operai, intermedi and impiegati share the levels, so the bands name the category or the intermedio role. |
+| 2026-12-23 | claude-opus-5-6 (ai) | The Sunday of a worker who rests on another day: art. 19 (PDF pp. 81-82) and art. 21 (PDF p. 86), page images. | corrected | The overtime on the Sunday of who rests on another day was paid as festive overtime, 50%. Art. 21 says that for that worker 'la domenica viene considerata giorno lavorativo': 30% as on a weekday; at night the amount does not change.<br>The ordinary hours of that Sunday and of the day of rest had no rate and stopped the run: 12% and 50%. |
+| 2026-12-23 | claude-opus-5-6 (ai) | The renewal of 25 November 2026 (22 pages, read on the page images) and its economic part of 23 October 2026 (4 pages): minimi of the lapidei, holidays, scatti, funds, parental leave, duration. | corrected | The minimi stopped at January 2025: October 2026, March 2027 and October 2027 are added. Level 5 was paid 120.00 a month too little from October 2026.<br>No step between January 2025 and September 2026 is missing: the printed 1,631.22 of level 8 holds EDR and superminimo.<br>The text of 23 October heads the March column '1/03/2027' for the increase and '1/3/2026' for the minimo; the text of 25 November prints 1/3/2027 for both.<br>Level 8 in March 2027 is printed 1,785.63, one cent less than the sum: kept as printed.<br>4 October joins the holidays of art. 21.<br>The increases since January 2024 are measured for the 5% tax of L. 199/2025 art. 1 c. 7. |
 
 ## Salary table
 
@@ -78,14 +80,14 @@ Latest effective values per level (monthly gross, EUR).
 
 | Level | Description | Base salary (monthly) | Effective from |
 |---|---|---:|:---:|
-| `1` | Livello 1 — Lavoratori con funzioni direttive apicali e autonomia decisionale (quadri, dirigenti) | € 2,795.46 | 2025-01-01 |
-| `2` | Livello 2 — Lavoratori con responsabilità di unità organizzativa (responsabili amministrazione/produzione) | € 2,587.54 | 2025-01-01 |
-| `3` | Livello 3 — Lavoratori di concetto e coordinamento (responsabili uffici, capi reparto/impianto) | € 2,202.40 | 2025-01-01 |
-| `4` | Livello 4 — Lavoratori con rilevante preparazione tecnico-pratica (capi linea, tecnici specializzati) | € 2,096.25 | 2025-01-01 |
-| `5` | Livello 5 — Lavoratori specializzati (caposquadra, escavatoristi, scalpellini artistici) | € 2,014.85 | 2025-01-01 |
-| `6` | Livello 6 — Lavoratori qualificati con capacità tecnico-pratiche (minatori, scalpellini, gruisti) | € 1,925.43 | 2025-01-01 |
-| `7` | Livello 7 — Lavoratori con normali capacità (cavatori, operai di cantiere, addetti linee produzione) | € 1,813.41 | 2025-01-01 |
-| `8` | Livello 8 — Lavoratori addetti a mansioni semplici (pulizie, manovalanza, prima assunzione) | € 1,613.14 | 2025-01-01 |
+| `1` | Livello 1 — Lavoratori con funzioni direttive apicali e autonomia decisionale (quadri, dirigenti) | € 3,166.05 | 2027-10-01 |
+| `2` | Livello 2 — Lavoratori con responsabilità di unità organizzativa (responsabili amministrazione/produzione) | € 2,921.07 | 2027-10-01 |
+| `3` | Livello 3 — Lavoratori di concetto e coordinamento (responsabili uffici, capi reparto/impianto) | € 2,474.16 | 2027-10-01 |
+| `4` | Livello 4 — Lavoratori con rilevante preparazione tecnico-pratica (capi linea, tecnici specializzati) | € 2,353.90 | 2027-10-01 |
+| `5` | Livello 5 — Lavoratori specializzati (caposquadra, escavatoristi, scalpellini artistici) | € 2,254.85 | 2027-10-01 |
+| `6` | Livello 6 — Lavoratori qualificati con capacità tecnico-pratiche (minatori, scalpellini, gruisti) | € 2,151.31 | 2027-10-01 |
+| `7` | Livello 7 — Lavoratori con normali capacità (cavatori, operai di cantiere, addetti linee produzione) | € 2,021.65 | 2027-10-01 |
+| `8` | Livello 8 — Lavoratori addetti a mansioni semplici (pulizie, manovalanza, prima assunzione) | € 1,789.61 | 2027-10-01 |
 
 ## Seniority increments
 
@@ -264,13 +266,15 @@ Each simplification below is a model limitation of the registry. An open limitat
 | Document | Kind | Date | URL |
 |---|---|---|---|
 | https://www.fenealuil.it/wp-content/uploads/2026/02/CCNL_MaterialiCostruzione_testo-completo.pdf | associazione | 2025-09-09 | [↗](https://www.fenealuil.it/wp-content/uploads/2026/02/CCNL_MaterialiCostruzione_testo-completo.pdf) |
+| Ipotesi di accordo sulla parte economica del CCNL Materiali da costruzione PMI, 23 ottobre 2026 (CONFAPI ANIEM, FENEALUIL, FILCA, FILLEA) | associazione | 2026-10-23 | [↗](https://www.fenealuil.it/wp-content/uploads/2026/10/VERBALE-DI-ACCORDO-rinnovo-ccnl-Materiali-14.10.26.pdf) |
+| Ipotesi di accordo per il rinnovo del CCNL Materiali da costruzione PMI (lapidei, laterizi, cemento), 25 novembre 2026 (CONFAPI ANIEM, FENEALUIL, FILCA, FILLEA), scansione firmata | associazione | 2026-11-25 | [↗](https://www.filleacgil.net/images/DAL-2024/MATERIALI_dipartimento/MATERIALI/ALL.1_DEF_ACCORDO_rinnovo_ccnl_Materiali_25nov2026.pdf) |
 
 ??? note "Coverage notes"
     SCOPE: Lapidei subsector only. Laterizi and Cemento subsectors have different level codes and salary structures; not modelled in this file.
     
     SALARY MODEL: split. Art. 25 Lapidei: contingenza congelata e conglobata nei minimi (Minimo = paga base + contingenza frozen). fixed_allowances: EDR 10.33 EUR (tutti i livelli) and supermin.coll 7.75 EUR (livello 8 only).
     
-    SALARY HISTORY: 6 tranches from Allegato V (accordo 25.1.2024) and Art. 25 Lapidei dal 1.1.2025. Periods: 1.4.2019, 1.9.2020, 1.2.2021, 1.1.2022, 1.1.2024, 1.1.2025 (open). Source: CCNL testo completo FENEAL-UIL.
+    SALARY HISTORY: Allegato V (accordo 25.1.2024) and art. 25 Lapidei: 1.4.2019, 1.9.2020, 1.2.2021, 1.1.2022, 1.1.2024, 1.1.2025. Renewal of 23 October and 25 November 2026: 1.10.2026, 1.3.2027, 1.10.2027. Its tables print the minimo with contingenza, EDR and (level 8) the superminimo collettivo: 1,631.22 on 30 September 2026 is the 1,613.14 of January 2025 plus 10.33 plus 7.75, no other increase.
     
     HOURLY DIVISOR: 174. Art. 24 Disciplina Lapidei: 'Le quote orarie degli elementi mensilizzati della retribuzione si ottengono dividendo gli elementi stessi per 174'.
     
@@ -278,13 +282,13 @@ Each simplification below is a model limitation of the registry. An open limitat
     
     SENIORITY: 5 scatti biennali (cadence 24 months). Art. 26 Lapidei: importi fissi calcolati al 5% dei minimi 1980 e trasformati in cifra fissa. Amounts: L1=12.76, L2=11.83, L3=10.14, L4=9.60, L5=8.99, L6=8.31, L7=7.57, L8=6.76.
     
-    SIGNATORIES: CONFAPI ANIEM + FILLEA-CGIL + FENEAL-UIL + FILCA-CISL. Testo definitivo signed 9 settembre 2025. Contract period 1.7.2022-30.6.2025.
+    SIGNATORIES: CONFAPI ANIEM + FILLEA-CGIL + FENEAL-UIL + FILCA-CISL. Testo definitivo of 9 September 2025 (1.7.2022-30.6.2025); renewal of 25 November 2026, 1.7.2025-30.6.2028 (art. 89), which contains the economic part of 23 October 2026. Both texts are titled 'ipotesi di accordo'; no ratification is asked for in them.
     
     Art. 32 of the cached materials-construction PDF (pp. 112–114) awards cemento workers a non-recurring seniority payment: operai one listed monthly pay at 15 years, intermedi five-sixths at 15 and 23 years, and clerical staff/managers one month at 15 and 23 years. This agreement file covers lapidei only; these cemento terms must not be applied to its levels.
     
     TERMINATION NOTICE: art. 69, Disciplina Lapidei. Operai 7 calendar days; intermedi (Employment.roles intermedio, asked at levels 3 to 6) by level and service, from the middle or the end of the month, halved on resignation; impiegati and quadri by level and service, for either cause. The levels hold every category, so Employment.category is asked. Service before the intermedio qualification counts 50%: state the seniority start that weighting gives. The impiegato may ask to halve a resignation notice: the engine keeps the full term.
     
-    OVERTIME AND TRASFERTA (https://www.fenealuil.it/wp-content/uploads/2026/02/CCNL_MaterialiCostruzione_testo-completo.pdf, sha256 8b7e20601ddae6799292bc6bee96054cdbf136682357837200e823bfac8b983f): art. 19 (PDF pp. 81-82) pays the lapidei 30% on the hours beyond 40 a week, 40% on the sixth day, 50% on a festivo (Sunday, compensatory rest day, holidays), 50% at night (22-6) and, the higher absorbing the lower, 50% at night on a festivo, on the hourly quota of art. 24 (174); art. 17 (p. 80) pays the hours of a flexible schedule beyond the normal week 10%, 15% from 1 July 2026. Art. 36 and its Disciplina Lapidei (pp. 116-117) pay a mission of more than 24 hours 20% of the daily pay a day, out of the pay to every effect; the daily pay is the monthly over 25 by maintainer decision of 2026-12-06 (general criterion: worker-favourable reading). The daily quota of an absence is the monthly pay over 26, by maintainer decision of 2026-12-06, following the decision of 2026-12-05 for Legno-lapidei artigianato (the daily pay is the monthly pay over 26).
+    OVERTIME AND TRASFERTA (https://www.fenealuil.it/wp-content/uploads/2026/02/CCNL_MaterialiCostruzione_testo-completo.pdf, sha256 8b7e20601ddae6799292bc6bee96054cdbf136682357837200e823bfac8b983f): art. 19 (PDF pp. 81-82) pays the lapidei 30% on the hours beyond 40 a week, 40% on the sixth day, 50% on a festivo (Sunday, compensatory rest day, holidays; not the Sunday of who rests on another day, a working day for art. 21, PDF p. 86), 50% at night (22-6) and, the higher absorbing the lower, 50% at night on a festivo, on the hourly quota of art. 24 (174); art. 17 (p. 80) pays the hours of a flexible schedule beyond the normal week 10%, 15% from 1 July 2026. Art. 36 and its Disciplina Lapidei (pp. 116-117) pay a mission of more than 24 hours 20% of the daily pay a day, out of the pay to every effect; the daily pay is the monthly over 25 by maintainer decision of 2026-12-06 (general criterion: worker-favourable reading). The daily quota of an absence is the monthly pay over 26, by maintainer decision of 2026-12-06, following the decision of 2026-12-05 for Legno-lapidei artigianato (the daily pay is the monthly pay over 26).
     
     SICKNESS (art. 51, PDF pp. 145-147): modelled as sickness_rules, 100% of the net pay for 180 days and 50% for 180 more, within 180 + 180 days over 18 months for several illnesses, anew after 5 months of work; comporto 14 months over 30; serious illnesses +50% (comporto 639 days, full pay 270). The half-pay days a serious illness adds past the 360th day of the chain (the text raises the treatment periods by 50%: 270 at half pay) are a rare case the engine does not count: by the maintainer decision of 2026-12-06 (general criterion: rare cases stated by the caller), the caller states them as an individual element.
     
@@ -293,6 +297,10 @@ Each simplification below is a model limitation of the registry. An open limitat
     PARENTAL TOP-UP, WHAT ART. 52 SETTLES (PDF pp. 150-151, https://www.fenealuil.it/wp-content/uploads/2026/02/CCNL_MaterialiCostruzione_testo-completo.pdf, sha256 8b7e20601ddae6799292bc6bee96054cdbf136682357837200e823bfac8b983f): the 50% is of 'la retribuzione stessa', the retribuzione of the 30% indemnity, so the top-up is taken on the INPS daily base of art. 23 D.Lgs. 151/2001 that the 30% is paid on; only the leave of art. 32 c. 1 a) and b) at the 30% rate qualifies ('esclusi i periodi in cui è prevista dalla legge un'indennità superiore al 30%'), from 1 July 2025. The leave by the hour is regulated by the CCNL ('può essere frazionata anche in unità orarie'): a day of leave is the average daily hours, without the half-day criterion of art. 32 c. 1-ter, and the hours are priced at the hourly quota, the monthly elements over 174 (art. 24, p. 91). 'Le aziende non sono tenute al cumulo delle eventuali previdenze aziendali con quelle previste dal presente articolo e pertanto è in loro facoltà di assorbire fino a concorrenza il trattamento aziendale' (p. 150) lets the employer absorb its own treatment into the CCNL one, which the engine pays in full: a company treatment is not an input. The days topped up by earlier leave events are a caller fact (ParentalLeaveEvent.topped_up_days_before), like the INPS counters of the leave (ParentalLeaveEvent.taken). 'Per un periodo non superiore a tre mesi nell'arco del periodo di assenza' is read, by maintainer decision of 2026-12-06 (general criterion: worker-favourable reading), as 90 days of leave, thirty a month as INPS counts the months of the parental leave: a leave taken in fractions keeps the whole cap, which three calendar months from the first topped-up day would cut.
     
     PARENTAL TOP-UP, DAILY QUOTA: art. 52 (PDF p. 151) tops up the 30% indemnity to 50%; the days of the leave are deducted and paid with the daily quota of the absences, the monthly pay over 26, by maintainer decision of 2026-12-06, following the decision of 2026-12-05 for Legno-lapidei artigianato (the daily pay is the monthly pay over 26).
+    
+    RENEWAL OF 2026, PARENTAL TOP-UP (art. 52, p. 12): 'A far data dal 01/01/2027 [...] l'indennità prevista dalla legge è integrata fino al 100% della retribuzione stessa per un periodo non superiore a sei mesi'. The file holds one top-up clause, the 50% for three months: a parental leave of 2027 is topped up too little until the engine takes a second clause by date.
+    
+    RENEWAL OF 2026, NOT MODELLED (sha256 fd12fd85...): welfare of 100.00 in April 2027 and April 2028 for who is in force that month, whole for part-timers, no sum of the payslip (p. 21); 100.00 of the employer to Fondapi for a first hiring or a first enrolment in 2027 (p. 22); from 1 January 2028 the new amounts of the scatti, for those matured from then, and Fondapi at 2.50% (pp. 6-7, 10); the hours of flexibility not compensated within 12 months of the end of the year, paid with the overtime premium less the one already paid (art. 17, p. 4); the meeting of May 2027 on the IPCA-NEI (p. 22). The minimo of October 2026 may be paid with the pay of November 'in caso di difficoltà operative', with every item it moves (p. 21): the engine pays it in October.
     
 
 ## Raw data

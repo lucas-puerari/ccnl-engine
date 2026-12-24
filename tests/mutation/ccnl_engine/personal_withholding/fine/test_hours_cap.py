@@ -119,6 +119,12 @@ def test_the_measure_is_one() -> None:
     assert cap_name(FineCap(**{**stated, "hours": None, "daily_share": "0.5"})) == (
         "50% of a day of pay"
     )
+    assert cap_name(cap.model_copy(update={"of_minimum": True})) == (
+        "3 hours of the minimo"
+    )
+    share = {"hours": None, "daily_share": "0.5"}
+    with pytest.raises(ValidationError, match="of_minimum is of a fine cap in hours"):
+        FineCap(**{**stated, **share, "of_minimum": True})
     for wrong in ({"daily_share": "0.5"}, {"hours": None}):
         with pytest.raises(ValidationError, match="a daily_share or hours"):
             FineCap(**{**stated, **wrong})

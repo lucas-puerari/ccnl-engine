@@ -59,11 +59,15 @@ def test_night_hours_pay_15_percent_of_hour_and_premium() -> None:
     "event",
     [
         OvertimeEvent(_DAY, Decimal(2), kind=OvertimeKind.HOLIDAY),
+        OvertimeEvent(_DAY, Decimal(2), kind=OvertimeKind.HOLIDAY_COMPENSATORY_REST),
         OvertimeEvent(_DAY, Decimal(2), kind=OvertimeKind.NIGHT),
         OvertimeEvent(_DAY, Decimal(2), kind=OvertimeKind.NIGHT_HOLIDAY),
         OvertimeEvent(_SUNDAY, Decimal(2), kind=OvertimeKind.SUNDAY),
         OvertimeEvent(_SUNDAY, Decimal(2), kind=OvertimeKind.NIGHT_SUNDAY),
         OvertimeEvent(_SUNDAY, Decimal(2), kind=OvertimeKind.REST_DAY),
+        OvertimeEvent(
+            _DAY, Decimal(2), kind=OvertimeKind.NIGHT_HOLIDAY_COMPENSATORY_REST
+        ),
     ],
 )
 def test_holiday_and_night_overtime_pay_on_their_gross(event: OvertimeEvent) -> None:

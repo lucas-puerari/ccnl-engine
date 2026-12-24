@@ -42,6 +42,7 @@ from typing import TYPE_CHECKING
 from ccnl_engine.absence.models import DailyDivisorMethod
 from ccnl_engine.agreement.validity.rules import rule_scope
 from ccnl_engine.compensation.probation_exit.rules import (
+    owed_clause,
     paid_until,
     probation_unknown,
 )
@@ -221,10 +222,12 @@ def _table_proration(
     provenance = rules.provenance
     absence: Rule = (f"{name}:work_rules.absence_rules", provenance)
     source = None if provenance is None else provenance.location
-    exit_pay = work_rules.probation_exit
     period = request.employment_period
-    until = paid_until(exit_pay, period, span[1])
-    notice = probation_unknown(exit_pay, period, span[1])
+    exit_pay = owed_clause(
+        work_rules.probation_exit, period, span[1], request.level_code, worker_category
+    )
+    until = paid_until(exit_pay, period, span[1], worker_category)
+    notice = probation_unknown(exit_pay, period, span[1], worker_category)
     cited = (absence, *_exit_rule(exit_pay, name, until))
     paid = (span[0], until or span[1])
     if rules.daily_divisor_method is not DailyDivisorMethod.BY_HOURLY:
@@ -235,6 +238,7 @@ def _table_proration(
                 paid,
                 absent_past_half=worker_category in rules.half_month_categories
                 or _whole_month(paid),
+                rest_day=request.weekly_rest_day.number,
             ),
             rules=cited,
             source=source,
@@ -249,6 +253,7 @@ def _table_proration(
             paid,
             hourly_divisor=divisor,
             daily_hours=rules.daily_hours,
+            rest_day=request.weekly_rest_day.number,
         ),
         rules=(*cited, hourly),
         source=source,

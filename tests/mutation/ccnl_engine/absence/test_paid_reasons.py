@@ -13,7 +13,7 @@ from decimal import Decimal
 import pytest
 from pydantic import ValidationError
 
-from ccnl_engine.absence.paid import PaidAbsence, paid_share
+from ccnl_engine.absence.paid import AbsenceReason, paid_share
 from ccnl_engine.balance.models import PeriodState
 from ccnl_engine.catalog.loaders import load_ccnl
 from ccnl_engine.employer.inputs import EmployerProfile, Headcount
@@ -28,11 +28,11 @@ from ccnl_engine.period.services import (
 from ccnl_engine.run.types import PeriodId
 
 
-def _paid() -> tuple[PaidAbsence, ...]:
+def _paid() -> tuple[AbsenceReason, ...]:
     work = load_ccnl("metalmeccanico-confapi").work_rules
     assert work is not None
     assert work.absence_rules is not None
-    return work.absence_rules.paid_reasons
+    return work.absence_rules.reasons
 
 
 @pytest.mark.parametrize(
@@ -92,4 +92,4 @@ def test_the_shares_increase_in_date() -> None:
     data = _paid()[0].model_dump()
     data["shares"] = list(reversed(data["shares"]))
     with pytest.raises(ValidationError, match="increase in date"):
-        PaidAbsence.model_validate(data)
+        AbsenceReason.model_validate(data)

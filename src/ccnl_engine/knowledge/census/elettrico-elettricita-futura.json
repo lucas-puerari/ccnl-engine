@@ -1153,11 +1153,13 @@
         "section": "Art. 20"
       },
       "discriminant": "mandatory_full_pay",
-      "rule": "src/ccnl_engine/knowledge/agreement/elettrico-elettricita-futura.json#work_rules.insured_absence",
-      "calculation": "src/ccnl_engine: maternity",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Collect a variant-specific test of the bundle values against the signed text; confirm engine calculation."
+      "rule": "src/ccnl_engine/knowledge/agreement/elettrico-elettricita-futura.json#work_rules.insured_absence.maternity",
+      "calculation": "maternity",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_whole_leave_maternity_text.py::test_a_late_birth_is_topped_up_to_its_end[elettrico-elettricita-futura]"
+      ],
+      "remediation": "100% for the whole compulsory leave, a late birth included."
     },
     {
       "id": "medical_visit_paid_and_expenses",

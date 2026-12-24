@@ -31,9 +31,10 @@ CCNL ``time_supplements.individual_elements`` rule says: in the hour and in
 its supplements, in neither, or in the hour only (Commercio art. 149: the
 hour at the retribuzione di fatto, the maggiorazione on the normale
 retribuzione).  A band whose own base is the paga base, with the contingenza
-at most, never counts them.  A worker with individual elements under a CCNL whose rule
-is not verified has no derived base.  Every derived decision reports
-``individual_elements``: ``included``, ``not_included`` or ``none``.
+at most, never counts them.  A worker with individual elements under a CCNL
+whose rule is neither ``verified`` nor ``derived`` has no derived base.  Every
+derived decision reports ``individual_elements``: ``included``,
+``not_included`` or ``none``.
 """
 
 from __future__ import annotations
@@ -73,6 +74,8 @@ if TYPE_CHECKING:
 
 __all__ = ["BASE_PATH", "HourlyBase", "HourlyTerms"]
 
+#: A rule read from a clause, by its words or by a declared reading of them.
+_SOURCED = frozenset({ProvenanceStatus.VERIFIED, ProvenanceStatus.DERIVED})
 #: Bases of a band whose clause names the paga base alone, with the contingenza at
 #: most (Turismo art. 126, Terme art. 24 X: the ordinary hours of a Sunday).
 _PAGA_BASE_ALONE = frozenset({
@@ -119,6 +122,7 @@ class HourlyTerms:
         employed: First and last employed day of the month of the run.
         deduction: What the absence being paid deducts, when the month of
             the run settles it (:mod:`~ccnl_engine.absence.month.services`).
+        holiday_paid: Whether the month pays a holiday quota of its own.
     """
 
     ccnl: CCNL | None = None
@@ -138,6 +142,7 @@ class HourlyTerms:
     full_time_week_days: int | None = None
     employed: tuple[date, date] | None = None
     deduction: MonthDeduction | None = None
+    holiday_paid: bool = False
 
     @property
     def supplements(self) -> TimeSupplements | None:
@@ -266,7 +271,7 @@ class HourlyTerms:
         state = "none"
         if personal:
             rule = supplements.individual_elements
-            if rule is None or rule.provenance.status is not ProvenanceStatus.VERIFIED:
+            if rule is None or rule.provenance.status not in _SOURCED:
                 reject_underived(
                     field,
                     feature,

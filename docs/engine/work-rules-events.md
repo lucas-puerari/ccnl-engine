@@ -125,13 +125,33 @@ whose month it touches. The run deducts the days at the CCNL daily quota
   waiting-period rate (60% by law), from the fourth day the INAIL
   indemnity, 60% of the daily base to the ninetieth day and 75% after it
   (`work_injury_item` when the CCNL makes the employer advance it), and the
-  CCNL top-up.
+  CCNL top-up. The daily base is the monthly pay over the hourly divisor, times
+  a sixth of the full-time week: the one stated, else that of the CCNL divisor
+  (Calzaturiero: 169 for 39 hours), else 40 hours. The top-up can differ by worker category, also within a
+  sub-sector (`injury_rules_by_category`), and a day from which the text
+  leaves it open is told by the run (`injury_top_up_open`). Where the CCNL
+  withholds the part of the indemnity for the 13th
+  and 14th when it pays them (`extra_months_withheld`), the caller states their
+  daily pay in the INAIL base (`WorkInjuryEvent.inail_extra_months_pay`) and
+  that of the ferie (`inail_ferie_pay`): the run pays those parts and records
+  them. The first is withheld with the extra months, the second as the ferie
+  are taken, each day an equal share of the days left, and at the end of the
+  employment (`LeaveAccount.insurer_ferie`). The engine never derives them:
+  without them the run has a `missing_fact` notice and withholds nothing.
 
 A top-up on the net pay grosses the insurer share up by the worker's INPS
 rate. A month whose employed days are all indemnified (after the injury
 day) has no INPS minimum base: the days are credited with figurative
 contributions. A month partly indemnified has an undetermined minimum when
 its base is below the bound, as for any other absence.
+
+A CCNL states how long the maternity top-up lasts in one of three ways:
+`integration_days`, `integration_months` (months of the calendar from the
+first day of the leave) or `integration_whole_leave`, when the clause covers
+the compulsory leave with no length of its own. With the last one the top-up
+follows the dates of the event, so a late birth is topped up to its end. The
+run cannot tell why a leave is longer: an extension ordered under
+D.Lgs. 151/2001 art. 17 is topped up too when the event includes it.
 
 The bundle holds the CCNL treatment of turismo Federalberghi (art. 179:
 100% of the net pay for five months; art. 172: INAIL advanced to permanent
@@ -351,9 +371,13 @@ unpaid absences of the run together, those without `hourly_rate`:
   also holds for a part-time worker and for a CCNL without a verified daily
   quota.
   For a worker hired or leaving in the month it is the pay of the days
-  employed. An element that absences do not reduce (`absence_relevant`
-  false, the Logistica EDR of 2021) is still paid. An absence the employer
-  pays in part (`paid_reasons`) never counts. The decision is
+  employed. It includes the elements no daily quota counts
+  (`absence_relevant` false, the Logistica EDR of 2021), which one day worked
+  keeps whole; so does a holiday of the month paid by itself, on a Sunday or
+  a day off. An element a clause owes all the same (`owed_without_pay`, the
+  Assaeroporti EDR) stays. A territorial element that has lost its days by
+  its own divisor loses only the rest. An absence the employer
+  pays in part (`AbsenceRules.reasons`) never counts. The decision is
   `whole_month_without_pay`. The payable days are those the divisor counts:
   an absence from Monday 2 to 28 February 2026 leaves out a Sunday, on which
   nothing is due, and is a whole month. A Saturday counts with 26 and with a
@@ -366,10 +390,19 @@ unpaid absences of the run together, those without `hourly_rate`:
 - **In a month almost empty the days worked are paid their quota.** An
   absence up to half of the payable days deducts one quota a day. Past half
   the absences deduct at most the pay less one quota for each payable day not
-  covered, and never less than half of the month deducts. Commercio, July
-  2026, 27 Mondays to Saturdays, 1,843.66 a month: 26 days of absence deduct
-  1,772.75, not 1,843.66. A CCNL that deducts by the hour has only the pay as
-  a limit.
+  covered, and never less than half of the month deducts. Logistica, 3rd
+  Super, July 2026, 23 Mondays to Fridays, 2,124.32 a month at 1/22: 22 days of
+  absence deduct 2,027.76, not 2,124.32. A CCNL that deducts by the hour has
+  only the pay as a limit.
+- **A clause of one quota for each day of absence comes first**
+  (`quota_per_absent_day`: Commercio, Turismo Federalberghi and its small
+  hotels, Pubblici esercizi and Ristorazione collettiva, Terziario and Turismo
+  Confesercenti). A month with a day worked, or one the employer owes (the day
+  of an injury), keeps one quota: the clause prices a day of absence and leaves
+  no work unpaid. Commercio, July 2026, 27 Mondays to Saturdays, 1,843.66 a
+  month: 17 days of absence deduct 17/26, 1,205.47, and
+  26 days 1,772.75, one quota of 70.91 being left. The other reading deducts
+  26/26 and pays nothing for the day worked.
 - **`working_days` are the days the divisor counts.** With 26 they are the
   Mondays to Saturdays, a holiday on a weekday included: a whole week is six
   days also for a worker on five. A week stated as five days is deducted as
@@ -387,9 +420,12 @@ unpaid absences of the run together, those without `hourly_rate`:
 
 The second rule is the reading of the engine, modelled on one signed text
 (Attività minerarie operai art. 9 c. 5, the days of presence paid when they do
-not reach half of the month). The other CCNLs do not state it, and Commercio
-art. 239 deducts "tante quote giornaliere [...] quante sono le giornate di
-assenza" for the unjustified ones. The week of six
+not reach half of the month). Turismo art. 150 c. 2 states the opposite: the
+twenty-sixth holds "ivi compresi i casi di trattenuta per assenze non
+retribuite". So does Commercio: art. 214 applies the divisor "in tutti i casi",
+with "l'equivalenza di trattamento sia per le trattenute sia per il pagamento",
+and art. 239 deducts "tante quote giornaliere [...] quante sono le giornate di
+assenza" for the unjustified ones, extended here to the others. The week of six
 days is stated by Commercio art. 162 and FIPE art. 134 for the ferie: on
 absences the texts are silent, so the engine only gives the notice.
 
@@ -411,18 +447,39 @@ Limits:
   beside the 10.00 of the EDR of 2021. In which absences that holiday is due is
   a rule of its own (L. 260/1949, L. 90/1954 and the lists of the CCNLs) that
   the engine does not apply here;
-- beside a sickness or another suspension with its own pay in the same run,
-  none of these rules applies.
+- the allowances no daily quota counts (the Logistica EDR of 2021, 10.00) stay
+  in a month shared with a sickness or another suspension, as in a month wholly
+  in one parental leave: only absences without pay on every day lose them;
+- a sickness and the suspensions the employer pays (maternity, paternity,
+  injury, recall) keep their own quotas, because their top-up is of the same
+  quota: when those alone deduct more than the pay, the run is refused.
+
+The same rules hold beside a sickness or another suspension. Its days deduct
+first, at their quota; the leaves the employer does not pay (parental and
+extraordinary) come next, the unpaid absences last, whatever the order of the
+events. Together they never deduct more than the pay less one quota for each
+day paid, and when the leaves cover every payable day, those without employer
+pay take the rest: the pay of the month ends at 0, the INPS and employer
+amounts of the suspension apart. Commercio, July 2026, 1,843.66 a month: a
+parental leave from 1 to 15 deducts 13/26, 921.83, and an absence from 16 to 31
+the other 921.83, not 14/26. Logistica, the 31st worked: the leave deducts
+11/22, 1,062.16, the absence 965.60, and one quota of 96.56 is left. In February 2026, 24 working days, two such leaves
+deduct 850.93 and 992.73. The decision of the absence that takes the rest is
+`rest_of_month_without_pay`. A strike does not take the rest: beside a
+sickness the pay left in a month nobody worked is the issue
+`sickness_month_quota_mismatch`. A day held by one of these leaves and by another
+absence is refused, the hours and the day of an injury apart.
 
 ### Absences are bounded by the pay of the run
 
 Unpaid absences that deduct more than the monthly pay of the run raise
 `InvalidInputError` before any amount is computed: check the hours and the
-hourly rate. The amounts the engine derives are already
+hourly rate. The amounts the engine derives for unpaid absences are already
 [within the pay](#unpaid-absences-and-the-pay-of-the-month). The sick days of `SicknessEpisode` are capped at the monthly
 pay by construction ([Sickness](work-rules.md#sickness)). An `AbsenceEvent` on a day of
-an episode raises `InvalidInputError`; on another day of the month it is
-deducted at the caller's rate beside the sick days at the CCNL quota, with
+an episode raises `InvalidInputError`; on another day of the month one with
+the caller's rate, or in a CCNL that divides the month of a sickness by a quota
+of its own, does not count the days as the sickness does, with
 the `provisional` issue `sickness_with_unpaid_absence`, and when the two
 exceed the pay the run raises `OutOfScopeError` with reason
 `sickness_with_unpaid_absence`. Absences below the pay can still leave less than the IRPEF and
@@ -508,12 +565,22 @@ paid by 12 January belongs to its year):
 
 | `reference_period` | Taxation | `contract_renewal_arrears` decision |
 |---|---|---|
-| An earlier tax year | Separate, `amount x rate` on `separate_tax` (code 1002) | `separate_taxation`, final |
+| An earlier tax year | Separate, `(amount - INPS) x rate` on `separate_tax` (code 1002) | `separate_taxation`, final |
 | The tax year of the run | Ordinary IRPEF with the run; the rate is not used | `ordinary_taxation`, final |
 | `None` | Separate, as a simulation, with an `arrears_reference_period_unknown` issue and a `missing_fact reference_period` blocker | `reference_period_unknown`, incomplete |
 | A later year | `InvalidInputError` | |
 
-The arrears enter the INPS base of the run in every case.
+The arrears enter the INPS base of the run in every case, and their employee
+contributions follow them. Those of the arrears taxed separately reduce the
+separate taxable and not the ordinary one: art. 51 c. 2 lett. a TUIR leaves
+the contributions paid by law out of the income, and the Certificazione Unica
+states the arrears "al netto dei contributi previdenziali e assistenziali a
+carico del dipendente" (AdE, [istruzioni CU 2026](https://www.agenziaentrate.gov.it/portale/documents/20143/9602395/CU_istr_2026_agg+24+02.pdf/4184818b-05a3-acce-5956-70811c7d2233),
+punti 511-516, p. 43). Their part is that of the arrears in the INPS base of
+the run, so the additional 1%, the IVS ceiling and a base raised to the
+minimum are shared with the other pay. The decision records it as
+`employee_inps`, with the `taxable`. An employer that is not a withholding
+agent withholds none (`not_withholding_agent`) and is not asked for the rate.
 
 ---
 

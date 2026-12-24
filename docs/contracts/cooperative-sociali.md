@@ -52,7 +52,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Last renewal** | 2025-11-20 |
-| **Last review** | 2026-12-13 |
+| **Last review** | 2026-12-23 |
 | **Latest salary tranche** | 2025-10-01 |
 
 ## Review history
@@ -84,6 +84,8 @@ prendistato, con le seguenti progressioni: |
 | 2026-12-13 | claude-opus-5-5 (ai) | The minimi of levels A1-F2 of January 2026 against the labour cost table of the Ministry of Labour (DD 30 of 14 June 2024, national table of January 2026). | confirmed | Table 'GENNAIO 2026' (PDF p. 9), 'Minimi contr.li conglobati' a year over 12: A1 1,359.85, C1 1,545.21, D2 1,727.83, the monthly minimi of the bundle from 1 January 2026. Levels C1 and D2 are verified reference cases (cooperative-sociali_c1_2026_ministry, cooperative-sociali_d2_2026_ministry).<br>Not compared: the three seniority increments and the 'Altre indennità' (3.00% of the minimi) the Ministry assumes for its cost, and its sections B, C and D. |
 | 2026-12-13 | gpt-6-sol (ai) | Fixed allowances of the quadro levels E2Q, F1Q and F2Q against Artt. 47, 57, 78 and 81 of the CCNL Cooperative sociali, testo completo 2025, read by a separate model. | corrected | Art. 47 (p. 86): the pay of a quadro is that of its category and position 'oltre che' the indennità di funzione, so the role allowances of E2, F1 and F2 apply to E2Q, F1Q and F2Q too: the professional indemnity of the medico (Art. 78, p. 109, E2 and F1) and of the direttore (F2), the reperibilità in struttura (Art. 57, p. 93), the cassa (Art. 81, p. 111) and the affiancamento (Art. 78, pp. 109-110). The quadro levels held the function allowance only; they now hold the same role-gated allowances as their base level, paid only for a stated role. |
 | 2026-12-13 | gpt-6-sol (ai) | Independent recheck, by a separate model, of the health fund (Art. 87), every fixed allowance of every level (Artt. 47, 57, 78, 79, 81) and the coverage notes on allowances and events, against the CCNL Cooperative sociali, testo completo 2025. | corrected | Art. 87 (p. 114): EUR 5 a month from 1 May 2013, EUR 10 from 1 January 2025, employer, permanent staff: match. Apprentices are permanent staff by D.Lgs. 81/2015 art. 41 c. 1 ('contratto di lavoro a tempo indeterminato'); the 10% solidarity contribution on the fund is statutory (D.L. 103/1991 art. 9-bis, L. 166/1991).<br>Fixed allowances: rates and roles of R, C, A, the professional indemnities and the ETDR match; the quadro levels lacked the role allowances of their position, corrected in 2026-12-13-gpt-cooperative-sociali-quadri-allowances.<br>Coverage notes: the quadro and role notes match; the events note did not state the conditions of the shift allowance (Art. 56, at least 5 nights a month) and of the reperibilità in struttura (Art. 57), now stated. |
+| 2026-12-23 | claude-opus-5-6 (ai) | How long the maternity top-up lasts: Art. 63 — Tutela della maternità, PDF p. 99 (page image). | corrected | The file counted 150 days of leave, which the clause does not say: "Limitatamente al periodo di astensione obbligatoria": the compulsory leave, with no length of its own.<br>The compulsory leave is longer than 150 days: the last days, and those of a late birth, had the indemnity of the INPS alone. |
+| 2026-12-23 | claude-opus-5-6 (ai) | Art. 72 (PDF p. 105, page image), on the last day of the injury top-up. | corrected | The top-up ended on the 179th day after the injury: 'dal 1° giorno di assenza e fino al 180° giorno' covers the 180th.<br>RSA Aiop, with the same words, ends after the 180th day too. |
 
 ## Salary table
 
@@ -162,7 +164,7 @@ Each simplification below is a model limitation of the registry. An open limitat
     **Remediation:** Resolved: the remaining CCNLs are tracked by their own apprentice_seniority limitation.
 
 !!! note "sickness_inps_daily_base · sickness · impact unknown · resolved"
-    The INPS share of a sick day is computed on the INPS daily base of the episode, on the days INPS pays (the weekdays of an operaio, every day but the national holidays on a Sunday of an impiegato, point 7.3 of INPS circ. 134368/1981): the retribuzione media globale giornaliera of the month before the illness (INPS circ. 134368/1981 point 11; circ. 55/2024 Allegato 1), whole or partial month, impiegato or operaio, or for the lavoratori dello spettacolo the average pay of the last 40 daily contributions, capped for a fixed-term worker (INPS circ. 132/2021 par. 2.4). The base is a fact of the payroll history the episode states (SicknessEpisode.inps_base).
+    The INPS share of a sick day is computed on the INPS daily base of the episode, on the days INPS pays (the weekdays of an operaio, every day but the national holidays on a Sunday of an impiegato, points 7.2.1 and 7.2.2 of INPS circ. 134368/1981): the retribuzione media globale giornaliera of the month before the illness (INPS circ. 134368/1981 point 11; circ. 55/2024 Allegato 1), whole or partial month, impiegato or operaio, or for the lavoratori dello spettacolo the average pay of the last 40 daily contributions, capped for a fixed-term worker (INPS circ. 132/2021 par. 2.4). The base is a fact of the payroll history the episode states (SicknessEpisode.inps_base).
 
     **Applies when:** `sickness` applies; the run takes the engine code path.
 
@@ -314,6 +316,13 @@ Each simplification below is a model limitation of the registry. An open limitat
     **Applies when:** `pension_fund_contribution` applies; the run takes the engine code path.
 
     **Remediation:** Resolved: the extra deduction is an input of the enrolment.
+
+!!! note "inps_minimum_extra_month · inps_employee · impact unknown · resolved"
+    A thirteenth or a fourteenth paid by a run of its own is contributed on its pay, and the ordinary run of the same month is still raised to the minimum daily pay of D.L. 463/1983 art. 7 c. 1 when it is below it. No source found says for every employee whether the extra month counts toward the minimum of the month it is paid in. Reading not taken: it counts, as INPS circ. 196/1995 says for the Fondo Volo, so all or part of the raise of the ordinary run is not due and the contributions shown are too high. The base of the run of the extra month is the same in both readings. Largest difference measured in 2026 (full time, no apprentices): sistemazioni-idraulico-forestali-impiegati level I1, June and December, 438 euros of base each, 38.72 for the worker and 112.26 for the employer.
+
+    **Applies when:** `inps_employee` applies; the run takes the engine code path.
+
+    **Remediation:** Closed as a declared reading, not by a source: general criterion for a silent text. The run of the extra month and the raised ordinary run carry the notice inps_minimum_base_extra_month, which does not block. An INPS text for every employee that counts the extra month in its month would lower the raise of the ordinary run. An adjustment and the ratei settled at termination stay blocked, since there the reading can move the base of the run.
 
 ## Sources
 

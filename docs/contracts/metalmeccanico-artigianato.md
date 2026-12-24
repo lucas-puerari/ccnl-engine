@@ -53,7 +53,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Last renewal** | 2024-11-19 |
-| **Last review** | 2026-12-22 |
+| **Last review** | 2026-12-23 |
 | **Latest salary tranche** | 2026-11-01 |
 
 ## Review history
@@ -91,6 +91,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-12-22 | claude-opus-5-6 (ai) | The daily hour threshold of the overtime bands: which hours of the day it counts. | confirmed | Art. 22 (p. 84, Settore Metalmeccanica and Settore Orafi; p. 85, Odontotecnica): Saturday overtime 25% 'per le prime 3 ore', 50% for 'tutte le ore successive'. The count is that of the Saturday worked; the engine now places the hours from the events of the day. |
 | 2026-12-22 | claude-opus-5-6 (ai) | Arts. 62 and 67 of the CCNL Area Meccanica (EBNA print of 2026, PDF pp. 192, 202), with the quadri (p. 120), the goldsmiths (arts. 75 and 80, pp. 212, 222) and the articles of the other sectors (pp. 223, 232, 242). | corrected | The earlier reading had only art. 66 of the renewal of 2024 (operai); the 2026 print has the impiegati table in art. 67.<br>Art. 62 gives the 2 bis the terms of the third and fourth category by a sentence of its own; an operaio of level 2 and an impiegato of 2 bis have none. |
 | 2026-12-22 | claude-opus-5-6 (ai) | The last sentence of art. 67 (impiegati) and the end of art. 62 (operai) of the CCNL Area Meccanica, EBNA print of 2026 (PDF pp. 192, 202, page images), with art. 68 on the TFR (pp. 202-203). | corrected | Art. 67 counts the notice paid in lieu in the service for the TFR and art. 62 does not: the indemnity of the impiegati and quadri enters the TFR base, that of the operai stays out.<br>Art. 68 leaves the TFR to art. 2120 c.c. and excludes the overtime alone: nothing in it keeps the indemnity out. |
+| 2026-12-23 | claude-opus-5-6 (ai) | Art. 58, Trattamento in caso di malattia e infortunio (operai, Metalmeccanica ed installazione di impianti); arts. 71 and 86 (pp. 210, 230); art. 50 (p. 178), PDF pp. 189-190; 198-200, on the page images: the pay of a work injury. | corrected | Art. 58 pays the operai the whole net pay of a work injury to the recovery and art. 65 the impiegati the whole pay for two or three months: neither was in the file, and a work injury was paid the measures of the law alone. |
 
 ## Salary table
 
@@ -149,7 +150,7 @@ Each simplification below is a model limitation of the registry. An open limitat
     **Remediation:** Resolved: the remaining CCNLs are tracked by their own apprentice_seniority limitation.
 
 !!! note "sickness_inps_daily_base · sickness · impact unknown · resolved"
-    The INPS share of a sick day is computed on the INPS daily base of the episode, on the days INPS pays (the weekdays of an operaio, every day but the national holidays on a Sunday of an impiegato, point 7.3 of INPS circ. 134368/1981): the retribuzione media globale giornaliera of the month before the illness (INPS circ. 134368/1981 point 11; circ. 55/2024 Allegato 1), whole or partial month, impiegato or operaio, or for the lavoratori dello spettacolo the average pay of the last 40 daily contributions, capped for a fixed-term worker (INPS circ. 132/2021 par. 2.4). The base is a fact of the payroll history the episode states (SicknessEpisode.inps_base).
+    The INPS share of a sick day is computed on the INPS daily base of the episode, on the days INPS pays (the weekdays of an operaio, every day but the national holidays on a Sunday of an impiegato, points 7.2.1 and 7.2.2 of INPS circ. 134368/1981): the retribuzione media globale giornaliera of the month before the illness (INPS circ. 134368/1981 point 11; circ. 55/2024 Allegato 1), whole or partial month, impiegato or operaio, or for the lavoratori dello spettacolo the average pay of the last 40 daily contributions, capped for a fixed-term worker (INPS circ. 132/2021 par. 2.4). The base is a fact of the payroll history the episode states (SicknessEpisode.inps_base).
 
     **Applies when:** `sickness` applies; the run takes the engine code path.
 

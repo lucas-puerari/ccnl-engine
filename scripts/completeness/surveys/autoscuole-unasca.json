@@ -572,6 +572,17 @@
       ]
     },
     {
+      "id": "termination_tfr",
+      "variant": "overtime_and_premiums",
+      "clause": "Art. 33 c. 8",
+      "text": 0,
+      "page": 35,
+      "quote": "— qualsiasi importo erogato in maniera fissa e continuativa.",
+      "requirement_ids": [
+        "termination_tfr_overtime_and_premiums"
+      ]
+    },
+    {
       "id": "thirteenth_month",
       "variant": "all",
       "clause": "Art. 18",
@@ -859,13 +870,46 @@
     },
     {
       "id": "sickness",
-      "variant": "all",
+      "variant": "ratei_withheld",
       "clause": "Art. 23 D c. 5",
       "text": 0,
       "page": 25,
       "quote": "La parte di indennità afferente i ratei di 13a e 14a",
       "requirement_ids": [
-        "sickness_ratei_withheld_early"
+        "sickness_ratei_withheld"
+      ]
+    },
+    {
+      "id": "sickness",
+      "variant": "suspension_after_leave",
+      "clause": "Art. 23 A c. 11",
+      "text": 0,
+      "page": 23,
+      "quote": "rimane sospeso, salvo la decorrenza",
+      "requirement_ids": [
+        "sickness_suspension_after_leave"
+      ]
+    },
+    {
+      "id": "workplace_injury",
+      "variant": "ratei",
+      "clause": "Art. 23 D c. 5",
+      "text": 0,
+      "page": 25,
+      "quote": "trattasi di indennità INAIL anche quella afferente le ferie",
+      "requirement_ids": [
+        "workplace_injury_ratei"
+      ]
+    },
+    {
+      "id": "workplace_injury",
+      "variant": "ferie",
+      "clause": "Art. 23 D c. 5",
+      "text": 0,
+      "page": 25,
+      "quote": "trattasi di indennità INAIL anche quella afferente le ferie",
+      "requirement_ids": [
+        "workplace_injury_ferie"
       ]
     }
   ],

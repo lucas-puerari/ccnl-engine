@@ -32,6 +32,7 @@ from ccnl_engine.employment.fact.inputs import (
     WorkPattern,
 )
 from ccnl_engine.employment.period.inputs import EmploymentPeriod
+from ccnl_engine.employment.rest_day.inputs import Weekday
 from ccnl_engine.run.models import PayrollRun, RunKind
 from tests.integration.ccnl_engine.period.degraded import (
     DEGRADED,
@@ -56,19 +57,21 @@ def _request(
     month: int = 3,
     closed: tuple[PayrollRunId, ...] = (),
     pattern: WorkPattern | None = None,
+    rest: Weekday = Weekday.SUNDAY,
 ) -> PeriodCalculationRequest:
     """Return the fields of a request the proration reads.
 
     Returns:
         A request of ``year``-``month`` for an employment from ``started_on``,
         opening on a state that closed the runs ``closed``, with the work
-        pattern ``pattern``.
+        pattern ``pattern`` and the weekly rest on ``rest``.
     """
     fake = SimpleNamespace(
         employment_period=EmploymentPeriod(started_on=started_on),
         period_id=SimpleNamespace(year=year, month=month),
         opening_state=SimpleNamespace(accrual=SimpleNamespace(competence_runs=closed)),
         work_pattern=pattern,
+        weekly_rest_day=rest,
         roles=None,
         level_code="1",
         service_percentage_pay=None,
@@ -109,6 +112,29 @@ def test_termination_run_closing_the_month_is_prorated() -> None:
     assert proration.apply(_CHAIN).base == Decimal("1162.14")
 
 
+@pytest.mark.parametrize(
+    ("ccnl_id", "sunday", "monday"),
+    [(_FEDERMECCANICA, 14, 13), (_SANITA, 12, 11)],
+)
+def test_the_days_are_those_of_the_week_of_the_worker(
+    ccnl_id: str, sunday: int, monday: int
+) -> None:
+    """From Monday 16 March: with the rest on Monday the 16th, 23rd, 30th go.
+
+    By 26: 16-21, 23-28 and 30-31, or 17-22, 24-29 and 31.  By the hour:
+    16-20, 23-27 and 30-31, or Tuesday to Saturday, 17-21, 24-28 and 31.
+    """
+    days = []
+    for rest in (Weekday.SUNDAY, Weekday.MONDAY):
+        run = run_proration(
+            _request(date(2026, 3, 16), rest=rest), load_ccnl(ccnl_id), RunKind.REGULAR
+        )
+        assert run.proration is not None
+        days.append(run.proration.days)
+
+    assert days == [sunday, monday]
+
+
 def test_termination_run_after_the_regular_run_posts_no_monthly_pay() -> None:
     """The regular run of March already posted its 14 daily quotas."""
     regular = PayrollRun.regular(2026, 3).identifier
@@ -141,6 +167,7 @@ def test_untracked_employment_is_a_full_month() -> None:
         employment_period=None,
         period_id=SimpleNamespace(year=2026, month=3),
         work_pattern=None,
+        weekly_rest_day=Weekday.SUNDAY,
         roles=None,
         level_code="1",
         service_percentage_pay=None,
@@ -263,6 +290,7 @@ def _hourly_request(
         hourly_pay_elements=None,
         events=(),
         work_pattern=None,
+        weekly_rest_day=Weekday.SUNDAY,
         roles=None,
         level_code="1",
         service_percentage_pay=None,
@@ -408,6 +436,7 @@ def test_an_exit_in_probation_names_the_day_paid_to() -> None:
             period_id=SimpleNamespace(year=2026, month=6),
             opening_state=SimpleNamespace(accrual=SimpleNamespace(competence_runs=())),
             work_pattern=None,
+            weekly_rest_day=Weekday.SUNDAY,
             roles=None,
             level_code="4",
             service_percentage_pay=None,

@@ -90,6 +90,8 @@ def test_day_and_night_overtime_carry_30_and_60_percent() -> None:
         (MAIN, date(2026, 8, 9), OvertimeKind.NIGHT_SUNDAY, "157.74"),
         (MAIN, date(2026, 8, 10), OvertimeKind.REST_DAY, "128.16"),
         (SMALL, date(2026, 8, 10), OvertimeKind.REST_DAY, "127.66"),
+        (MAIN, date(2026, 8, 10), OvertimeKind.NIGHT, "157.74"),
+        (SMALL, date(2026, 8, 10), OvertimeKind.NIGHT, "157.11"),
     ],
     ids=[
         "turismo-federalberghi-day",
@@ -101,6 +103,8 @@ def test_day_and_night_overtime_carry_30_and_60_percent() -> None:
         "turismo-federalberghi-night-sunday",
         "turismo-federalberghi-rest-day",
         "turismo-federalberghi-alberghi-minori-rest-day",
+        "turismo-federalberghi-rest-day-at-night",
+        "turismo-federalberghi-alberghi-minori-rest-day-at-night",
     ],
 )
 def test_overtime_on_a_holiday_adds_its_20_percent(

@@ -4,14 +4,14 @@ from __future__ import annotations
 
 from datetime import date, timedelta
 from decimal import Decimal
-from typing import Self
+from typing import Literal, Self
 
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
 from ccnl_engine.absence.insured.injury_hourly import HourlyInjuryIntegration
 from ccnl_engine.provenance.source.rule.models import RuleProvenance
 from ccnl_engine.sickness.holiday.models import SicknessHoliday
-from ccnl_engine.sickness.window.rules import months_after
+from ccnl_engine.sickness.window.rules import day_after_months
 
 
 class InjuryIntegrationBand(BaseModel):
@@ -21,6 +21,9 @@ class InjuryIntegrationBand(BaseModel):
     calendar months from the day after it, on which the top-up starts
     (Commercio, operatori di vendita, art. 12: "fino a mesi 5"); a band has
     one of them.  ``rate`` holds until the next band, ``0`` ending the top-up.
+    ``open_point`` is what the text leaves open from that day on, which the
+    run of an injury that reaches it says (Metalmeccanica artigianato arts. 71
+    and 86: 150 days in two of the sectors, no limit in the other).
     """
 
     model_config = ConfigDict(extra="forbid", frozen=True)
@@ -28,6 +31,7 @@ class InjuryIntegrationBand(BaseModel):
     day_from: int | None = Field(default=None, ge=1)
     month_from: int | None = Field(default=None, ge=1)
     rate: Decimal = Field(ge=Decimal(0), le=Decimal(1))
+    open_point: str | None = Field(default=None, min_length=1)
 
     @model_validator(mode="after")
     def _check_start(self) -> Self:
@@ -44,7 +48,7 @@ class InjuryIntegrationBand(BaseModel):
             months after the day that follows it.
         """
         if self.month_from is not None:
-            return months_after(injury_on + timedelta(days=1), self.month_from)
+            return day_after_months(injury_on + timedelta(days=1), self.month_from)
         return injury_on + timedelta(days=self.day_from or 0)
 
 
@@ -108,6 +112,9 @@ class InjuryRules(BaseModel):
             indemnity up to, ``None`` for no top-up.
         integration_bands: The top-up by day, in place of one
             ``integration_rate`` (DMO art. 172: 90% to the 20th day, then 100%).
+        after_probation: Whose treatment starts after the probation:
+            ``everyone`` (Autoscuole art. 23 D: "Ai lavoratori non in prova"),
+            ``apprentices`` (Federmeccanica annex, art. 10) or ``None``.
         apprentice_bands: An apprentice's ``integration_bands`` (art. 189: 80%, 90%).
         seniority_bands: The ``integration_bands`` by the seniority on the
             injury day, in place of one set (Chimica art. 40 C: 3, 4 or 5
@@ -117,6 +124,13 @@ class InjuryRules(BaseModel):
             payslip (and claims it back from INAIL).
         advanced_permanent_only: Whether it advances it to permanent
             workers only.
+        advanced_to_recovery: Whether it goes on advancing it after the last
+            band, at ``0``, which else ends the advance too (Gomma art. 39,
+            chiarimento 1: "L'azienda anticiperà ai lavoratori, anche se in
+            prova, le indennità a carico dell'Inail").
+        not_fixed_term: Whether a fixed-term worker has the pay of the law
+            alone (Telecomunicazioni art. 37 c. 3: "assunto con contratto a
+            tempo indeterminato").
         holiday: Target of a covered holiday during the injury, if any.
         hourly_integration: The daily treatment of an operaio paid by the
             hour, by coefficients of the hourly base, beside the top-up.
@@ -130,6 +144,9 @@ class InjuryRules(BaseModel):
             contrattuali" after the 180th day).
         extra_month_bands: Those days by the seniority on the injury day,
             counted over the injuries of 365 days, in place of one limit.
+        extra_months_withheld: Whether the part of the INAIL indemnity for
+            the ratei of the extra months is withheld when they are paid, and
+            that for the ferie as they are taken (Autoscuole art. 23 D c. 5).
         provenance: Source of the clause.
     """
 
@@ -139,15 +156,19 @@ class InjuryRules(BaseModel):
     extra_months_until: int | None = Field(default=None, ge=1)
     extra_month_bands: tuple[InjuryExtraMonthBand, ...] = ()
     inail_indemnity: bool = True
+    extra_months_withheld: bool = False
     carenza_rate: Decimal | None = Field(default=None, gt=Decimal(0), le=Decimal(1))
     integration_rate: Decimal | None = Field(default=None, gt=Decimal(0), le=Decimal(1))
     integration_bands: tuple[InjuryIntegrationBand, ...] = ()
     apprentice_bands: tuple[InjuryIntegrationBand, ...] = ()
+    after_probation: Literal["everyone", "apprentices"] | None = None
     seniority_bands: tuple[InjurySeniorityBands, ...] = ()
     hourly_integration: HourlyInjuryIntegration | None = None
     net_basis: bool = False
     advanced: bool = False
     advanced_permanent_only: bool = False
+    advanced_to_recovery: bool = False
+    not_fixed_term: bool = False
     provenance: RuleProvenance
 
     @model_validator(mode="after")

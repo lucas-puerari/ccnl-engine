@@ -223,7 +223,9 @@ def test_an_unstated_agreement_pays_none_with_a_notice(ccnl: str) -> None:
 
     assert _gross(unstated) == _gross(_run(ccnl, _NEW))
     assert not notice.blocks
-    assert notice.message.startswith("the elements ELEMENTO_PEREQUATIVO of the level")
+    assert notice.message.startswith(
+        "the elements ELEMENTO_PEREQUATIVO, INDENNITA_TRASPORTI_SPECIALI of the level"
+    )
 
 
 def test_an_apprentice_is_paid_the_element_whole() -> None:

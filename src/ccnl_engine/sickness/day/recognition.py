@@ -60,6 +60,7 @@ def unrecognised(day: _Day) -> _Day:
         inps_rate=_ZERO,
         worker_rate=day.worker_rate - day.inps_rate,
         inps_direct=False,
+        ccnl_rate=None,
     )
 
 
