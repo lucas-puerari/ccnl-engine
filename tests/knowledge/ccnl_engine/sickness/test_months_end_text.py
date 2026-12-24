@@ -7,7 +7,9 @@ compie con l'ultimo giorno dello stesso mese".
   from 31 March 2026 end on 30 November, all its 26 days at half pay: OV1,
   1,682.77 / 2 = 841.39;
 - Gomma plastica art. 39 c. 9: three months of an injury of 30 March, from the
-  day after it, end on 30 June: level I, 356.63 on top of the INAIL.
+  day after it, end on 30 June: level I, 1,614.73 less the INAIL, 1,614.73 /
+  173 x 40 / 6 x 13 / 12 = 67.4109 a day, 28 days at 60% and two at 75%:
+  1,233.60 / 0.9051 = 1,362.94.  The top-up is 251.79.
 """
 
 from __future__ import annotations
@@ -43,7 +45,7 @@ _INJURY = WorkInjuryEvent(date(2026, 3, 30), _END)
             WorkerCategory.OPERAIO,
             _INJURY,
             6,
-            "356.63",
+            "251.79",
         ),
     ],
     ids=["commercio", "gomma"],

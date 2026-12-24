@@ -1,4 +1,8 @@
-"""The holiday target on a work injury nets amounts already paid that day."""
+"""The holiday target on a work injury nets amounts already paid that day.
+
+The pay has no extra month, so the INAIL daily pay is 3,000 / 200 x 40 / 6 = 100;
+the twelfths of the extra months are in ``inail/earnings/test_rules.py``.
+"""
 
 from dataclasses import replace
 from datetime import date
@@ -22,7 +26,7 @@ from ccnl_engine.sickness.term.rules import DailyQuota
 _PAY = MonthPay(
     chain=MonthlyPayChain(base=Decimal(3000), seniority=Decimal(0), allowances=()),
     quota=DailyQuota(DailyDivisorMethod.BY_30, Decimal(30)),
-    extra_months=1,
+    extra_months=0,
     employee_rate=Decimal("0.0919"),
 )
 

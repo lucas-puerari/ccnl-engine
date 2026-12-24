@@ -1,4 +1,7 @@
-"""Hand-computed March 2026 local-holiday targets during insured absences."""
+"""Hand-computed March 2026 local-holiday targets during insured absences.
+
+The pay has one extra month: the INAIL day of an injury is 100 x 13 / 12.
+"""
 
 from datetime import date
 from decimal import Decimal
@@ -95,19 +98,20 @@ def test_paternity_march_patron_top_up() -> None:
 @pytest.mark.parametrize(
     ("name", "ordinary"),
     [
-        ("ced-assoced", Decimal("33.93")),
-        ("impianti-sportivi-sport", Decimal("23.93")),
-        ("studi-professionali-confprofessioni", Decimal("15.00")),
-        ("terziario-confesercenti", Decimal("23.93")),
+        ("ced-assoced", Decimal("28.42")),
+        ("impianti-sportivi-sport", Decimal("18.42")),
+        ("studi-professionali-confprofessioni", Decimal("16.25")),
+        ("terziario-confesercenti", Decimal("18.42")),
     ],
 )
 def test_injury_march_patron_reaches_full_daily_pay(
     name: str, ordinary: Decimal
 ) -> None:
-    """19 March: INAIL 60% x (3000/200 x 40/6) = 60.
+    """19 March: INAIL 60% x (3000/200 x 40/6 x 13/12) = 65.
 
-    Before the local day, the ordinary top-up is 33.93, 23.93 or 15.00;
-    on the patron day total employer top-up reaches 100 - 60 = 40.
+    On the net clauses the day is 100 or 90 less 65 / (1 - 0.0919): 28.42 and
+    18.42; Studi adds 15% of the INAIL day, 16.25.  The patron day reaches
+    the whole 100: 35.
     """
     rules = load_ccnl(name).work_rules
     assert rules is not None
@@ -120,7 +124,7 @@ def test_injury_march_patron_reaches_full_daily_pay(
         (None, ordinary),
         (
             EmployerProfile(headcount=Headcount(50), patron_saint_day="03-19"),
-            Decimal(40),
+            Decimal(35),
         ),
     ):
         holidays = covered_target_holidays(
@@ -137,7 +141,10 @@ def test_injury_march_patron_reaches_full_daily_pay(
             injury,
             holidays,
         )
-        assert (result.indemnity, result.integration) == (Decimal(60), expected)
+        assert (result.indemnity, result.integration) == (
+            Decimal(65),
+            expected,
+        )
 
 
 def test_leap_day_only_occurs_inside_the_leave_interval() -> None:

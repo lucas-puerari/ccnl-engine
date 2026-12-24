@@ -8,28 +8,30 @@ del posto" (p. 158): 183, 274 or 365 days; past them INAIL alone.
 C3 with one scatto: 2,187.90 until May 2026 (2,158.26 + 29.64), 2,241.07 from
 June (2,211.43 + 29.64), a day is a 26th: 84.15 and 86.195.  INAIL pays 60%,
 from the 91st day 75%, of the monthly pay / 173 x 40 / 6, each calendar day
-from the fifth; it bears no contribution, so it stands for the gross / 0.9051
-(the worker's INPS rate is 9.49%).  Injured on 2 March:
+from the fifth, x 13 / 12 for the 13th. It bears no contribution, so it
+stands for the gross / 0.9051 (the worker's INPS rate is 9.49%). Injured on
+2 March:
 
-- March: three waiting days 252.45; 6-31 March 26 x 50.5873 = 1,315.27 of
-  INAIL, 22 paid days 1,851.30 - 1,315.27 / 0.9051 = 398.12;
-- April: 2,187.90 - 1,517.62 / 0.9051 = 511.16, and Easter Monday, which art. 9
-  (p. 124) brings to "l'intera retribuzione globale", read as gross: INAIL
-  50.5873 / 0.9051 - 50.5873 = 5.30; 516.46;
-- June: 2,241.07 - 1,943.12 / 0.9051 = 94.21;
-- the 80% runs from the 123rd day, 3 July: 1 and 2 July 172.39 less 129.54 /
-  0.9051 = 143.12: 29.27; from the 3rd INAIL's 75% on seven days of six is
-  96.7% of the gross, above the 80%, and is not set against the two days;
-- in August 1,792.86, below the 2,007.90 of
-  INAIL, no top-up but for the holiday of 15 August: 86.20 - 64.77 = 21.43;
+- March: three waiting days 252.45; 6-31 March, 26 x 54.8029 = 1,424.88
+  of INAIL; 22 paid days: 1,851.30 - 1,424.88 / 0.9051 = 277.02;
+- April: 2,187.90 - 1,644.09 / 0.9051 = 371.43, and Easter Monday, which
+  art. 9 (p. 124) brings to "l'intera retribuzione globale", read as gross:
+  the unrounded INAIL day / 0.9051 less that day = 5.75; total 377.18;
+- June: 2,241.07 - 2,105.05 / 0.9051 is below zero: no top-up;
+- the 80% runs from the 123rd day, 3 July: 1 and 2 July, 172.39 less
+  140.34 / 0.9051 = 17.34; from the 3rd INAIL's 75% on seven days of six
+  exceeds 80% of the gross, so it is not set against the first two days;
+- in August 1,792.86 is below the 2,175.22 of INAIL, so only the holiday
+  of 15 August is topped up: 86.20 - 70.17 = 16.03;
 - the 183 days end on 1 September: past them "il lavoratore percepirà il normale
-  trattamento assicurativo", from INAIL itself, and the payslip holds one day of
-  thirty, 1,943.12 / 30 = 64.77.
+  trattamento assicurativo", from INAIL itself. The payslip holds one day of
+  thirty, 2,105.05 / 30 without rounding the daily pay = 70.17.
 
 Injured on 2 January, June is past the 122 days of two years of service and
 within the 214 of seven: with three scatti 2,300.35 a month, INAIL 2,300.35 /
-173 x 40 / 6 x 75% x 30 = 1,994.52, top-up 2,300.35 - 1,994.52 / 0.9051 =
-96.70; with one, 1,792.86 is below INAIL: none.
+173 x 40 / 6 with the extra month, x 75% x 30 = 2,160.73. Even
+2,300.35 - 2,160.73 /
+0.9051 is below zero, so neither seniority has a top-up.
 """
 
 from __future__ import annotations
@@ -59,12 +61,12 @@ _INJURED = date(2026, 3, 2)
 @pytest.mark.parametrize(
     ("month", "last", "inail", "top_up"),
     [
-        (3, 31, "1315.27", "398.12"),
-        (4, 30, "1517.62", "516.46"),
-        (6, 30, "1943.12", "94.21"),
-        (7, 31, "2007.90", "29.27"),
-        (8, 31, "2007.90", "21.43"),
-        (9, 30, "64.77", "0"),
+        (3, 31, "1424.88", "277.02"),
+        (4, 30, "1644.09", "377.18"),
+        (6, 30, "2105.05", "0"),
+        (7, 31, "2175.22", "17.34"),
+        (8, 31, "2175.22", "16.03"),
+        (9, 30, "70.17", "0"),
     ],
     ids=["march", "april", "june", "july-to-80", "august-80", "september-past-183"],
 )
@@ -98,7 +100,7 @@ def test_the_net_pay_of_a_whole_month_is_the_ordinary_one() -> None:
 @pytest.mark.census("metalmeccanico-federmeccanica")
 @pytest.mark.parametrize(
     ("hired", "top_up"),
-    [(date(2019, 1, 1), "96.70"), (date(2024, 1, 1), "0")],
+    [(date(2019, 1, 1), "0"), (date(2024, 1, 1), "0")],
     ids=["seven-years", "two-years"],
 )
 def test_the_whole_pay_lasts_by_seniority(hired: date, top_up: str) -> None:

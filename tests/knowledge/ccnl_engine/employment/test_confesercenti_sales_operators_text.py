@@ -17,7 +17,8 @@ By hand, OV1, 1,717.04 a month, a day of pay 1,717.04 / 26 = 66.04:
   and given back: three of waiting 198.12, six at 50% of INPS 198.12 and 198.12
   of the employer;
 - injured on 9 January: two days of waiting in full, 132.08; March, the pay less
-  the INAIL 60% of 31 days, 1,717.04 - 1,267.34 = 449.70;
+  the INAIL 60% of 31 days: 1,717.04 / 168 x 40 / 6 x 14 / 12 for the 13th
+  and 14th x 60% x 31 = 1,478.56; 1,717.04 - 1,478.56 = 238.48;
 - the notice with the ratei: 1,732.54 (one scatto of 15.50) x 14 / 12 =
   2,021.30; 1,748.04 x 1.5 x 14 / 12 = 3,059.07; 1,779.04 x 2 x 14 / 12 =
   4,151.09;
@@ -119,7 +120,7 @@ def test_the_months_of_the_table(level: str) -> None:
 
 @pytest.mark.parametrize(
     ("month", "suffix", "amount"),
-    [(1, "_crnz", "132.08"), (3, "_intg", "449.70"), (7, "_intg", "0")],
+    [(1, "_crnz", "132.08"), (3, "_intg", "238.48"), (7, "_intg", "0")],
     ids=["waiting-days", "full-pay", "half-pay-below-inail"],
 )
 def test_an_injury_reaches_the_pay_of_the_table(
