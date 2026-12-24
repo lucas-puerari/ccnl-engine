@@ -111,6 +111,28 @@ def test_july_at_a_twenty_second() -> None:
     assert deduction_limit(_D(22), _D(1), 11, 23) == _D(11)
 
 
+@pytest.mark.parametrize(
+    ("left", "month", "out", "limit"),
+    [
+        pytest.param(20, 20, 3, 8, id="part-of-the-half-left"),
+        pytest.param(11, 12, 11, 0, id="half-used-up"),
+        pytest.param(7, 12, 11, 4, id="days-worked-kept"),
+        pytest.param(5, 5, 18, 0, id="more-than-half-out"),
+        pytest.param(0, 12, 11, 11, id="none-left"),
+    ],
+)
+def test_the_days_out_of_the_employment_take_their_part_of_the_half(
+    left: int, month: int, out: int, limit: int
+) -> None:
+    """23 weekdays, half 11: three before the hire leave eight to deduct whole.
+
+    The pay is 22 quotas less the days out, one a day worked at least.
+    """
+    pay = _D(max(22 - out, min(month, 11)))
+
+    assert deduction_limit(pay, _D(1), left, month, out) == _D(limit)
+
+
 def test_the_shares_add_up_to_the_total() -> None:
     """100.00 by thirds: the first of the heaviest takes the cent."""
     assert shares(_D("100.00"), (_D(1), _D(1), _D(1))) == (

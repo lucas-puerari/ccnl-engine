@@ -7,8 +7,9 @@ from typing import TYPE_CHECKING
 
 from ccnl_engine.absence.models import DailyDivisorMethod
 from ccnl_engine.absence.month.rules import week_of_five
+from ccnl_engine.absence.policies import verified_rules
 from ccnl_engine.absence.unit.rules import DAILY_DIVISORS
-from ccnl_engine.compensation.proration.rules import month_working_days
+from ccnl_engine.compensation.proration.rules import month_working_days, payable_days
 from ccnl_engine.decision.models import (
     CalculationIssue,
     CalculationStatus,
@@ -26,7 +27,7 @@ if TYPE_CHECKING:
     from ccnl_engine.absence.policies import AbsenceQuota
     from ccnl_engine.working_time.hourly.policies import HourlyTerms
 
-__all__ = ["FIVE_DAY_WEEK", "day_quota", "five_day_notice", "hours_left"]
+__all__ = ["FIVE_DAY_WEEK", "day_quota", "days_out", "five_day_notice", "hours_left"]
 
 #: Notice of a week stated as five days to a CCNL that divides by 26.
 FIVE_DAY_WEEK = "absence_week_of_five_twenty_sixths"
@@ -56,6 +57,27 @@ def day_quota(
     if method is DailyDivisorMethod.BY_MONTH_HOURS:
         return quota.base.monthly / month_working_days(day)
     return quota.base.monthly / DAILY_DIVISORS[method]
+
+
+def days_out(terms: HourlyTerms, method: DailyDivisorMethod) -> int:
+    """Return the payable days of the month a hire or an end already deducted.
+
+    Args:
+        terms: The hourly terms of the run, with the employed span.
+        method: Daily divisor method of the CCNL.
+
+    Returns:
+        The Mondays to Fridays of the calendar month out of the employment
+        when the CCNL deducts their hours from the monthly pay
+        (``AbsenceRules.part_month_less_hours``); 0 for any other CCNL.
+    """
+    if terms.employed is None or method is not DailyDivisorMethod.BY_HOURLY:
+        return 0
+    first, last = terms.employed
+    rules = verified_rules(terms, first)
+    if isinstance(rules, str) or not rules.part_month_less_hours:
+        return 0
+    return int(month_working_days(first)) - payable_days(method, first, last)
 
 
 def hours_left(days: int, absences: Iterable[AbsenceEvent], hours: Decimal) -> Decimal:

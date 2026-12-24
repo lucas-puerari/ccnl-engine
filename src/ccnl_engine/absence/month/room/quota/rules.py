@@ -59,6 +59,7 @@ def changed_limit(
     absent: tuple[date, ...],
     left: tuple[date, ...],
     paid: Decimal | int,
+    out: int = 0,
 ) -> Decimal:
     """Return the most the absences of a month whose terms change deduct.
 
@@ -70,12 +71,13 @@ def changed_limit(
         left: Payable days no absence holds whole.
         paid: How many quotas the absences leave at least
             (:func:`~ccnl_engine.absence.month.rules.paid_quotas`).
+        out: Payable days out of the employment ``pay`` has lost already.
 
     Returns:
         ``pay`` less the quotas of the days left, the highest when a clause
         leaves one alone; never less than the absent days up to half of the
         month, the highest first, nor more than ``pay``.
     """
-    half = len({*absent, *left}) // 2
+    half = max((len({*absent, *left}) + out) // 2 - out, 0)
     kept = _highest(left, stretches, paid)
     return min(pay, max(pay - kept, _highest(absent, stretches, half)))

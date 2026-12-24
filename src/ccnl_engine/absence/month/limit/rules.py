@@ -47,6 +47,7 @@ class MonthLimit:
         per_day: Whether a clause deducts one quota for each day of absence:
             the month keeps one quota, whatever the hours.
         cap: Pay of the run, which no deduction exceeds.
+        out: Payable days out of the employment the pay has lost already.
     """
 
     pay: Decimal
@@ -57,6 +58,7 @@ class MonthLimit:
     hours: Decimal
     per_day: bool
     cap: Decimal
+    out: int = 0
 
     def amount(self, more: int = 0) -> Decimal:
         """Return the limit when the absences hold ``more`` days whole.
@@ -72,7 +74,8 @@ class MonthLimit:
 
     def _limit(self, left: Decimal | int) -> Decimal:
         paid = paid_quotas(left, per_day=self.per_day)
-        return money(deduction_limit(self.pay, self.quota, paid, self.month))
+        limit = deduction_limit(self.pay, self.quota, paid, self.month, self.out)
+        return money(limit)
 
 
 def touched(

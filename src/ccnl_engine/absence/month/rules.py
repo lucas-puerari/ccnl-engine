@@ -148,7 +148,7 @@ def month_method(
 
 
 def deduction_limit(
-    pay: Decimal, quota: Decimal, left: Decimal | int, month: int
+    pay: Decimal, quota: Decimal, left: Decimal | int, month: int, out: int = 0
 ) -> Decimal:
     """Return the most the absences of a month deduct.
 
@@ -157,13 +157,17 @@ def deduction_limit(
         quota: Pay of one payable day.
         left: Payable days no absence covers.
         month: Payable days of the employed span of the month.
+        out: Payable days out of the employment that ``pay`` has lost already
+            (``AbsenceRules.part_month_less_hours``): they take their part of
+            the half, as an absence of the same days would.
 
     Returns:
         ``pay`` less one quota per day left, never less than the quotas of
         half of the month nor more than ``pay``: an absence up to half
         deducts all its quotas, and the deduction never falls as it grows.
     """
-    return min(pay, max(pay - left * quota, month // 2 * quota))
+    half = max((month + out) // 2 - out, 0)
+    return min(pay, max(pay - left * quota, half * quota))
 
 
 def paid_quotas(left: Decimal | int, *, per_day: bool) -> Decimal | int:

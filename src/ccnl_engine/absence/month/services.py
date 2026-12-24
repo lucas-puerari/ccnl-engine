@@ -15,7 +15,12 @@ from ccnl_engine.absence.inputs import AbsenceEvent
 from ccnl_engine.absence.models import DailyDivisorMethod
 from ccnl_engine.absence.month.limit.rules import MonthLimit, hours_deducted, touched
 from ccnl_engine.absence.month.models import MonthDeduction
-from ccnl_engine.absence.month.policies import day_quota, five_day_notice, hours_left
+from ccnl_engine.absence.month.policies import (
+    day_quota,
+    days_out,
+    five_day_notice,
+    hours_left,
+)
 from ccnl_engine.absence.month.room.rules import held_days
 from ccnl_engine.absence.month.rules import (
     month_in_kind,
@@ -163,6 +168,7 @@ def _by_quota(
         hours=hours,
         per_day=rules.quota_per_absent_day,
         cap=pay,
+        out=days_out(terms, method),
     )
     limit = most.amount()
     over = sum(amounts, _ZERO) > limit
