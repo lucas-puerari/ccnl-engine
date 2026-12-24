@@ -10849,7 +10849,7 @@
     "effective_until": null,
     "source": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
     "verification_status": "unverified",
-    "source_hash": "3cf20c12c10c4ec90c4b85f050092228de7c01b04cd893f22d004217e0632bb6",
+    "source_hash": "d50cd37ab1fbc3331f9b076ecf41b05e12c47d9fb66b161530f43b1ef23896c8",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -13961,7 +13961,6 @@
           ],
           "net_basis": false,
           "advanced": true,
-          "whole_indemnity_kept": true,
           "provenance": {
             "status": "verified",
             "location": {
@@ -13977,15 +13976,15 @@
               "section": "Sezione terza, Cooperazione, Art. 63 B cc. 4-6",
               "quote": "la Cooperativa anticipa al socio lavoratore assente per inabilità temporanea assoluta derivante da infortunio sul lavoro le indennità di infortunio a carico dell’INAIL e le integrerà, compresa la carenza, fino a raggiungere: per il primo giorno successivo a quello dell’infortunio, il 100 % della retribuzione giornaliera [...]; dal 2 al 4 giorno successivi a quello dell’infortunio; il 90% [...]; dal 5° giorno successivo a quello dell’infortunio alla fine dell’evento il 100%"
             },
-            "transformation": "The section replaces art. 63 for the 'socio lavoratore' alone: the sub-sector cooperazione_soci states a member of a cooperative, whose other employees keep art. 63. The points 1, 2, 3, 4 and 6 of art. 61 c. 1 are the minimo, the scatti and the individual increases: the EPA and the EDR are not in the pay reached. The day of the injury is whole by the law (DPR 1124/1965 art. 73), the EPA with it. The INAIL indemnity of the days it pays in the month is set against the sum of the pay reached on them, as in art. 63 B; what INAIL pays above it stays with the worker (c. 6).",
+            "transformation": "The section replaces art. 63 for the 'socio lavoratore' alone: the sub-sector cooperazione_soci states a member of a cooperative, whose other employees keep art. 63. The points 1, 2, 3, 4 and 6 of art. 61 c. 1 are the minimo, the scatti and the individual increases: the EPA and the EDR are not in the pay reached. The day of the injury is whole by the law (DPR 1124/1965 art. 73), the EPA with it. The INAIL indemnity of the days it pays in the month is set against the sum of the pay reached on them. This letter B says nothing of the parts of the indemnity for the 13th and the 14th: cc. 8 and 9 of art. 63 B of the general part, which keep them apart, are not repeated here. Two readings. (1) The whole indemnity, those twelfths included, is set against the top-up: c. 5 has the employer advance 'le indennità di infortunio a carico dell'INAIL' and top them up to the pay reached, and the 13th and the 14th are paid whole. (2) The twelfths stay out, since c. 6 speaks of 'la parte d'indennità dovuta dall'INAIL utilizzata per determinare le quote d'integrazione': level C3, injured on 9 March 2026 and back on the 21st, a top-up of 153.30 and not 90.72; in the whole month of March 2026, injured on 9 January, 516.77 and not 274.30. The text does not say which part that is: reading (1) is applied. What INAIL pays above the pay reached stays with the worker (c. 6): 2,121.64 at level C3 in May 2026 against a pay of 1,971.61. C. 6 does not say over which days it compares: the run compares the month. In the month of the 91st day, where INAIL passes from 60% to 75%, the days at 75% then make up for those at 60%: a top-up of 41.60 at level C3 in April 2026, injured on 9 January, and not 134.56 with the two stretches apart.",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
-              "extraction_timestamp": "2026-12-24T02:43:53Z",
+              "extraction_timestamp": "2026-12-24T16:18:43Z",
               "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-24T02:43:53Z",
+              "verified_at": "2026-12-24T16:18:43Z",
               "verification_status": "verified",
-              "review_id": "2026-12-24-ai-logistica-trasporto-confetra-viaggiante-cooperative-members"
+              "review_id": "2026-12-24-ai-logistica-trasporto-confetra-viaggiante-members-inail-months"
             }
           }
         },
@@ -16206,6 +16205,54 @@
           "Confirmed: the leaves of arts. 26, 54, 63 A c. 9 and 78 owe no pay and stop the seniority, art. 26 in both sections; in the suspension after the leave the seniority runs for the notice and the TFR only.",
           "OPEN: whether art. 60 c. 3 covers the leave of art. 21, and whether art. 71 pays a Sunday holiday in an unpaid leave. The pages do not say; the file declares both readings.",
           "OPEN: the pay the TFR accrues on in the suspension, and how the hours of an absence that exceed 168 are deducted when a day is worked. The file takes the reading that favours the worker and declares the other."
+        ]
+      },
+      {
+        "id": "2026-12-24-ai-logistica-trasporto-confetra-viaggiante-members-inail-months",
+        "date": "2026-12-24",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Cooperative section, art. 63 B cc. 5 to 7 (PDF pp. 101 and 102): the parts of the INAIL indemnity for the 13th and the 14th.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.subsector_rules.cooperazione_soci.injury_rules"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
+            "sha256": "99d743d0924958c9cea8e80ec97377763090ad2b3b84d1a4bb8aa5900f0d6e24"
+          }
+        ],
+        "findings": [
+          "The section does not repeat cc. 8 and 9 of art. 63 B of the general part, which keep the twelfths of the 13th and the 14th apart: the rule applied them to the member too. The whole indemnity is now set against the top-up: level C3, injured from 9 to 20 March 2026: a top-up of 90.72 in place of 153.30.",
+          "C. 6 still holds: past the 90th day INAIL alone is above the pay of a whole month, and the member keeps it all."
+        ]
+      },
+      {
+        "id": "2026-12-24-gpt-logistica-trasporto-confetra-viaggiante-members-inail-months-recheck",
+        "date": "2026-12-24",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "scope": "The same clauses (PDF pp. 86, 101 and 102), read twice on the page images without this file nor its answers.",
+        "independence": "separate_model",
+        "checked": [
+          "work_rules.subsector_rules.cooperazione_soci.injury_rules"
+        ],
+        "rechecks": [
+          "2026-12-24-ai-logistica-trasporto-confetra-viaggiante-members-inail-months"
+        ],
+        "outcome": "flagged",
+        "sources": [
+          {
+            "url": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
+            "sha256": "99d743d0924958c9cea8e80ec97377763090ad2b3b84d1a4bb8aa5900f0d6e24"
+          }
+        ],
+        "findings": [
+          "Confirmed: the employer advances the INAIL indemnity; the member reaches 100% on the first day after the injury, 90% from the second to the fourth, 100% from the fifth to the end of the event.",
+          "OPEN: the clause names neither the 13th, nor the 14th, nor the ferie, and does not say whether their part of the indemnity is in the comparison. 'La parte d'indennità [...] utilizzata per determinare le quote d'integrazione' can be read as a part only, or as the INAIL share beside the top-up. The file sets the whole indemnity against the top-up and declares the other reading.",
+          "OPEN: c. 6 does not say whether the comparison is by day, by stretch or by month. The file compares the month and declares the other amount."
         ]
       }
     ],
