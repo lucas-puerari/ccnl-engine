@@ -17,6 +17,12 @@ _INCOME = (
     "individual_income blocker"
 )
 
+_PROLONGED = (
+    "a leave of art. 32 D.Lgs. 151/2001; when the income condition leaves days "
+    "unpaid, the parental_prolongation_unstated notice names the prolongation of "
+    "art. 33"
+)
+
 _AGREEMENT = (
     "unknown company or territorial agreement on the leave by the hour: the run "
     "applies the criterion of art. 32 c. 1-ter D.Lgs. 151/2001, with a "
@@ -30,6 +36,26 @@ _ENTRY = (
 )
 
 PARENTAL_DEFAULTS: Mapping[str, FieldDefault] = {
+    "MaternityLeaveEvent.first_day_of_leave": absence_is_fact(
+        "the leave starts with this event; a CCNL that counts its top-up in "
+        "months has a maternity_first_day_assumed notice when the event is shorter"
+    ),
+    "WorkInjuryEvent.inail_extra_months_pay": requires_fact(
+        "workplace_injury",
+        "event.inail_extra_months_pay",
+        FactEnforcement.REPORTED,
+        "unknown 13th and extra months in the INAIL base: the indemnity is of "
+        "the monthly pay alone; a CCNL that withholds their part, or leaves it "
+        "to the worker, has a missing_fact inail_extra_months_pay notice",
+    ),
+    "WorkInjuryEvent.inail_ferie_pay": requires_fact(
+        "workplace_injury",
+        "event.inail_ferie_pay",
+        FactEnforcement.REPORTED,
+        "unknown ferie in the INAIL base: the indemnity is of the monthly pay "
+        "alone; a CCNL that withholds their part, or leaves it to the worker, "
+        "has a missing_fact inail_ferie_pay notice",
+    ),
     "MaternityLeaveEvent.variable_pay": absence_is_fact(
         "no variable pay in the CCNL top-up: the fixed monthly pay"
     ),
@@ -44,6 +70,9 @@ PARENTAL_DEFAULTS: Mapping[str, FieldDefault] = {
     "HourlyParentalLeaveEvent.entered_family_on": absence_is_fact(_ENTRY),
     "ParentalLeaveEvent.individual_income": requires_fact(
         "parental_leave", "event.individual_income", FactEnforcement.REPORTED, _INCOME
+    ),
+    "ParentalLeaveEvent.prolonged": requires_fact(
+        "parental_leave", "event.prolonged", FactEnforcement.REPORTED, _PROLONGED
     ),
     "HourlyParentalLeaveEvent.individual_income": requires_fact(
         "parental_leave", "event.individual_income", FactEnforcement.REPORTED, _INCOME

@@ -33,6 +33,7 @@ from ccnl_engine.event.facade import (
 )
 from ccnl_engine.event.standard.handlers import _standard_event_gross
 from ccnl_engine.types import present
+from ccnl_engine.working_time.overtime.exclusion.rules import role_exclusion_notices
 from ccnl_engine.working_time.overtime.hourly import HOURLY_RATE_DERIVED, hourly_paid
 from ccnl_engine.working_time.overtime.limit.rules import limit_notices
 from ccnl_engine.working_time.overtime.multiweek import with_multiweek_premium
@@ -42,6 +43,7 @@ from ccnl_engine.working_time.overtime.policies import (
     resolve_overtime_rate,
 )
 from ccnl_engine.working_time.overtime.quota import EXEMPT_QUOTA_UNKNOWN, quota_premium
+from ccnl_engine.working_time.overtime.rest_day.rules import rest_day_notices
 from ccnl_engine.working_time.overtime.supplementary import (
     SUPPLEMENTARY_UNKNOWN,
     excess_rate,
@@ -57,7 +59,7 @@ from ccnl_engine.working_time.supplement.policies import (
     supplement_issue,
 )
 from ccnl_engine.working_time.supplement.sunday.rules import sunday_night_issue
-from ccnl_engine.working_time.tfr.policies import stated_band_tfr
+from ccnl_engine.working_time.tfr.policies import stated_band
 from ccnl_engine.working_time.tfr.rules import TfrShare, tfr_share
 
 if TYPE_CHECKING:
@@ -105,7 +107,9 @@ def _overtime(
         paid, missing = _with_yearly_rules(event, paid, bands, decisions)
     issues = overtime_issues(event, rate) + missing
     notices = exception_notices(event, rate, bands)
+    notices += role_exclusion_notices(event, rate, bands)
     notices += limit_notices(event, bands.annual_limits, patterned=bands.patterned)
+    notices += rest_day_notices(event, rate, bands)
     own = None if rate.band is None else rate.band.tfr
     return WorkResolution(
         paid,
@@ -251,9 +255,11 @@ def resolve_work_event(
     if isinstance(event, AbsenceEvent):
         return WorkResolution(*priced_absence(event, hourly))
     if event.supplement_amount is not None:
-        own = stated_band_tfr(event, hourly)
-        share = tfr_share(hourly.ccnl, event, event.supplement_amount, own)
-        return WorkResolution(event, tfr=share)
+        band = stated_band(event, hourly)
+        amount = event.supplement_amount
+        share = tfr_share(hourly.ccnl, event, amount, band.tfr if band else None)
+        ordinary = band is not None and band.ordinary_tax
+        return WorkResolution(event, tfr=share, ordinary_tax=ordinary)
     pay = resolve_supplement(event, hourly)
     found = supplement_issue(event, pay), sunday_night_issue(event, pay.band)
     pays = (pay, *filter(None, (added_supplement(event, hourly),)))
@@ -262,6 +268,7 @@ def resolve_work_event(
         tuple(supplement_decision(event, p, hourly) for p in pays),
         tuple(filter(None, found)),
         apart=pay.apart,
+        ordinary_tax=pay.band.ordinary_tax,
         tfr=sum(
             (
                 tfr_share(hourly.ccnl, event, p.amount + p.apart, p.band.tfr)

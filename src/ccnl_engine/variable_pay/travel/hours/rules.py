@@ -1,0 +1,193 @@
+"""The pay of the hours of travel of a trasferta."""
+
+from __future__ import annotations
+
+from decimal import Decimal
+from typing import TYPE_CHECKING
+
+from ccnl_engine.decision.models import (
+    CalculationIssue,
+    CalculationStatus,
+    IssueCause,
+)
+from ccnl_engine.employment.category.models import WorkerCategory
+from ccnl_engine.errors import MissingRuleError
+from ccnl_engine.pay_item.rounding.policies import money
+
+if TYPE_CHECKING:
+    from ccnl_engine.variable_pay.travel.inputs import TravelAllowanceEvent
+    from ccnl_engine.variable_pay.travel.terms import TravelTerms
+    from ccnl_engine.working_time.travel.hours.models import TravelHoursTiers
+    from ccnl_engine.working_time.travel.models import CcnlTravelAllowance
+
+__all__ = [
+    "TRAVEL_HOURS_UNSTATED",
+    "travel_hours_pay",
+    "travel_wage",
+    "unstated_hours",
+]
+
+_ZERO = Decimal(0)
+_FEATURE = "travel_allowance"
+#: Notice of a trasferta whose hours of travel are not stated.
+TRAVEL_HOURS_UNSTATED = "travel_hours_unstated"
+
+
+def travel_hours_pay(
+    event: TravelAllowanceEvent, terms: TravelTerms | None, daily: Decimal
+) -> Decimal:
+    """Return the pay of the hours of travel outside the working hours of a day.
+
+    Laterizi art. 89 lett. a: "un'indennità pari al 35% della retribuzione
+    oraria normale calcolata ai sensi dell'art. 23 per le ore di viaggio
+    effettivamente compiute oltre l'orario di lavoro contrattuale".
+
+    Returns:
+        ``travel_hours`` times ``travel_hours_share`` of the hourly base of
+        the worker, the first span of a CCNL with two at all of it; zero
+        when the event states its own amount, the CCNL pays no such share,
+        the worker or the place has no allowance, or the ``daily`` amount of
+        the day absorbs the hours.
+
+    Raises:
+        MissingRuleError: When the event does not state the hours and no
+            amount of the day is due without them, or the run has no hourly
+            base.
+    """
+    rules = _hours_rules(event, terms, daily)
+    if terms is None or rules is None or rules.travel_hours_share is None:
+        return _ZERO
+    if event.travel_hours is None and (daily > _ZERO or _quiet(rules, terms)):
+        return _ZERO
+    if event.travel_hours is None or terms.hourly is None:
+        msg = (
+            "the CCNL pays the hours of travel: state TravelAllowanceEvent.travel_hours"
+        )
+        raise MissingRuleError(msg, as_of=event.event_date, feature=_FEATURE)
+    share = rules.travel_hours_share
+    base = terms.hourly.base(
+        event.event_date,
+        "TravelAllowanceEvent.daily_amount",
+        _FEATURE,
+        rules.travel_hours_base,
+    )
+    hours = event.travel_hours * share
+    if rules.travel_hours_tiers is not None:
+        hours += _whole_hours(event, rules.travel_hours_tiers) * (1 - share)
+    return money(hours * base.rate)
+
+
+def _hours_rules(
+    event: TravelAllowanceEvent, terms: TravelTerms | None, daily: Decimal
+) -> CcnlTravelAllowance | None:
+    """Return the CCNL allowance when it pays the worker the hours of travel.
+
+    Returns:
+        ``None`` when the event states its own amount, the CCNL pays no
+        share of the hour, the worker (the role left out included) or the
+        place has none, or the ``daily`` amount absorbs the hours.
+    """
+    rules = None if terms is None else terms.resolved(event.event_date)
+    if event.daily_amount is not None or terms is None or rules is None:
+        return None
+    tiers = rules.travel_hours_tiers
+    held = terms.roles or ()
+    left_out = tiers is not None and tiers.excluded_role in held
+    if (
+        rules.travel_hours_share is None
+        or left_out
+        or not terms.entitled(rules, event.event_date)
+    ):
+        return None
+    if rules.travel_hours_absorbed and daily > _ZERO:
+        return None
+    if rules.outside_municipality_only and not event.outside_municipality:
+        return None
+    return rules
+
+
+def _quiet(rules: CcnlTravelAllowance, terms: TravelTerms) -> bool:
+    """Return whether the level or the category says the hours are not paid.
+
+    Returns:
+        ``True`` for a level surely of the excluded personnel, or a quadro
+        where the CCNL excludes one.
+    """
+    tiers = rules.travel_hours_tiers
+    if tiers is None or tiers.excluded_role is None:
+        return False
+    level = None if terms.hourly is None else terms.hourly.level_code
+    return level in tiers.quiet_levels or terms.category is WorkerCategory.QUADRO
+
+
+def unstated_hours(
+    event: TravelAllowanceEvent, terms: TravelTerms | None, daily: Decimal
+) -> list[CalculationIssue]:
+    """Return the notice of the hours of travel the event does not state.
+
+    Returns:
+        A notice that does not block: the allowance is right, the pay of the
+        hours may be missing.  None when the CCNL pays the worker no hours,
+        for a quadro and for a level that is of the excluded personnel.
+    """
+    rules = _hours_rules(event, terms, daily)
+    if terms is None or rules is None or event.travel_hours is not None:
+        return []
+    if _quiet(rules, terms):
+        return []
+    share = f"{rules.travel_hours_share:.0%}"
+    message = (
+        f"the CCNL also pays {share} of the hour for the travel outside the "
+        "working hours: the pay of those hours may be missing. State "
+        "TravelAllowanceEvent.travel_hours, 0 for none"
+    )
+    return [
+        CalculationIssue(
+            code=TRAVEL_HOURS_UNSTATED,
+            capability=_FEATURE,
+            message=message,
+            status=CalculationStatus.PROVISIONAL,
+            cause=IssueCause.CONDITION,
+            blocks=False,
+        )
+    ]
+
+
+def _whole_hours(event: TravelAllowanceEvent, tiers: TravelHoursTiers) -> Decimal:
+    """Return the hours of travel outside the working hours paid whole.
+
+    The hours travelled within the working hours, already in the monthly pay,
+    use the span first.
+
+    Returns:
+        The hours of the first span left, at most ``travel_hours``.
+
+    Raises:
+        MissingRuleError: When the event does not state the hours of travel
+            within the working hours.
+    """
+    if not tiers.whole_hours:
+        return _ZERO
+    if event.travel_hours_at_work is None:
+        msg = (
+            "the CCNL pays whole the first hours of travel of the day: state "
+            "TravelAllowanceEvent.travel_hours_at_work, 0 for none"
+        )
+        raise MissingRuleError(msg, as_of=event.event_date, feature=_FEATURE)
+    left = max(_ZERO, tiers.whole_hours - event.travel_hours_at_work)
+    return min(left, event.travel_hours or _ZERO)
+
+
+def travel_wage(
+    event: TravelAllowanceEvent, terms: TravelTerms | None, hours_pay: Decimal
+) -> Decimal:
+    """Return the pay of the travel hours of the event that is wage.
+
+    Returns:
+        ``hours_pay`` for each day when the CCNL pays the hours as wage
+        (:class:`TravelHoursTiers`), else zero.
+    """
+    rules = None if terms is None else terms.resolved(event.event_date)
+    if rules is None or rules.travel_hours_tiers is None:
+        return _ZERO
+    return money(hours_pay * event.days)

@@ -57,6 +57,8 @@ from tests.knowledge.ccnl_engine.period.sector.oracles import (
     ALIMENTARI_YEAR,
     APPRENTICE_JUNE,
     APPRENTICE_YEAR,
+    AUTOSCUOLE_JUNE,
+    AUTOSCUOLE_YEAR,
     CHIMICA_JUNE,
     CHIMICA_YEAR,
     COMMERCIO_JUNE,
@@ -143,6 +145,7 @@ _TERZ = "terziario-confesercenti"
 _COMMERCIO = "commercio-confcommercio"
 _EDIL = "edilizia-ance"
 _EDILIZIA_IMPIEGATI = "edilizia-ance-impiegati"
+_BUILDING = frozenset({_EDIL, _EDILIZIA_IMPIEGATI})
 _CONFAPI = "metalmeccanico-confapi"
 _RISTORAZIONE = "pubblici-esercizi-fipe-angem-ristorazione-collettiva"
 _FIPE = "pubblici-esercizi-fipe-angem"
@@ -153,6 +156,7 @@ _TURISMO = "turismo-federalberghi"
 _STUDI = "studi-professionali-confprofessioni"
 _COOP = "cooperative-sociali"
 _LOGISTICA = "logistica-trasporto-confetra"
+_AUTOSCUOLE = "autoscuole-unasca"
 #: mètaSalute and the flexible benefits of Federmeccanica are modelled, on
 #: the employer cost only; the scenarios state that the employer pays neither,
 #: as their oracles leave them out.
@@ -184,8 +188,30 @@ _CONFAPI_OWED = frozenset({"contractual_funds"})
 #: names the missing fact, owed like an open limitation.
 _EDILIZIA_IMPIEGATI_OWED = frozenset({"work_province"})
 _EDIL_OWED = frozenset({"work_province"})
+#: Autoscuole models the Ente bilaterale and Fondo Est, contractual funds
+#: the scenarios leave unstated.
+_AUTOSCUOLE_OWED = frozenset({"contractual_funds"})
 
 SCENARIOS = {
+    "autoscuole-year": Scenario(
+        _AUTOSCUOLE,
+        "5",
+        WorkerCategory.IMPIEGATO,
+        50,
+        AUTOSCUOLE_YEAR,
+        _AUTOSCUOLE_OWED,
+        net_pay_reliable=False,
+    ),
+    "autoscuole-june": Scenario(
+        _AUTOSCUOLE,
+        "5",
+        WorkerCategory.IMPIEGATO,
+        50,
+        AUTOSCUOLE_JUNE,
+        _AUTOSCUOLE_OWED,
+        net_pay_reliable=False,
+        terminated=True,
+    ),
     "industria-year": Scenario(
         _METAL,
         "C3",
@@ -587,10 +613,11 @@ _RESIDUAL_LEAVE_UNPAID: dict[str, str | None] = {
     _STUDI: None,
     _COOP: None,
     _LOGISTICA: None,
+    _AUTOSCUOLE: None,
     _DMO: None,
     _RISTORAZIONE: None,
+    _EDILIZIA_IMPIEGATI: None,
     _EDIL: "leave_accrual_not_modelled",
-    _EDILIZIA_IMPIEGATI: "leave_accrual_not_modelled",
     _ALIMENTARI: "leave_accrual_not_modelled",
     # Paid at the termination, but the PAR of a rotation of 15 shifts is
     # unknown without Employment.qualifying_shifts: an estimate.
@@ -655,6 +682,9 @@ def _year(name: str) -> CompetenceYearResult:
                 employment_period=_period(s),
                 tfr_treasury_fund=False,
                 pension_fund=NoPensionFund(),
+                # Prevedi from the first month: the late start of a new hire has
+                # its own tests (fund/test_prevedi_new_hires_text.py).
+                paid_into_fund_before=s.ccnl in _BUILDING or None,
                 contract_type=_contract(s),
                 weekly_hours=hours,
                 full_time_weekly_hours=None if hours is None else _FULL_TIME,
@@ -665,8 +695,8 @@ def _year(name: str) -> CompetenceYearResult:
                 headcount=Headcount(s.headcount),
                 provincial_pay_element=s.provincial_pay_element,
                 inps_sector=s.inps_sector,
-                # Chimica: a premio di partecipazione, no elemento perequativo.
-                second_level_premium=True if s.ccnl == _CHIMICA else None,
+                # A company premium: no element of guarantee is owed.
+                second_level_premium=s.ccnl in {_CHIMICA, _ALIMENTARI} or None,
                 contractual_funds=frozenset() if s.ccnl == _METAL else None,
                 # The permits of 2026 are carried to 2027 (art. 158): the
                 # year of the oracle pays none of them.

@@ -11,15 +11,12 @@ band reserved to a role and the request does not state the roles, the band
 cannot be chosen.
 
 The engine posts the supplement (the maggiorazione) only.  A band whose
-CCNL also pays the hours themselves on top of the monthly pay, or whose text
-does not settle it, makes the run provisional with issue
-``supplement_hours_not_posted``: those hours are ordinary pay, with TFR, the
-engine does not post.
+CCNL pays the hours too on top of the monthly pay, or does not settle it, makes
+the run provisional with issue ``supplement_hours_not_posted``.
 
-A CCNL without a band of the work is not derived: the caller states the
-amount.  The bundle leaves out a band when its rate depends on facts the
-request does not carry (a night window the company fixes) or when the text
-is unconfirmed; the coverage notes of the CCNL say which.
+A CCNL without a band of the work is not derived: the caller states the amount.
+The bundle leaves out a band whose rate depends on facts the request does not
+carry or whose text is unconfirmed; the coverage notes of the CCNL say which.
 """
 
 from __future__ import annotations
@@ -40,7 +37,7 @@ from ccnl_engine.event.facade import (
     ShiftWorkEvent,
 )
 from ccnl_engine.pay_item.rounding.policies import money
-from ccnl_engine.working_time.hourly.policies import BASE_PATH
+from ccnl_engine.working_time.hourly.policies import BASE_PATH, PIECEWORK
 from ccnl_engine.working_time.hourly.validators import Unstated, reject_underived
 from ccnl_engine.working_time.inputs import ShiftKind
 from ccnl_engine.working_time.supplement.bands import band_for
@@ -129,10 +126,10 @@ class SupplementPay:
 
     @property
     def apart(self) -> Decimal:
-        """Hours paid on top of the monthly pay at the base; zero otherwise."""
+        """Hours paid on top of the monthly pay, without a piecework minimum."""
         if not self.band.paid_apart or self.base is None:
             return Decimal(0)
-        return money(self.base.hour_rate * self.hours)
+        return money(self.base.without({PIECEWORK}).hour_rate * self.hours)
 
     @property
     def posted(self) -> bool:
@@ -155,7 +152,10 @@ def _band_base(
     if band.fixed_per_hour:
         return None
     actual = band.premium_on_actual_pay
-    base = terms.base(day, field, feature, band.base, supplement=not actual)
+    out = band.base_excluded
+    base = terms.base(
+        day, field, feature, band.base, excluded=out, supplement=not actual
+    )
     return base.plus("commission_average", terms.commission) if actual else base
 
 

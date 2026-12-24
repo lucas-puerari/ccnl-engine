@@ -224,6 +224,27 @@ def _level_rules(file: str, level: dict[str, object]) -> Iterator[PayableRule]:
         yield _rule(file, path, ("base_salary",), record)
 
 
+def _accrual_rules(file: str, params: Mapping[str, Any]) -> Iterator[PayableRule]:
+    """Yield the clauses on the fraction of a month of the extra months.
+
+    Yields:
+        The general clause, ``missing`` without one, that of each category
+        and that of the fixed terms.
+    """
+    accrual = params.get("accrual_rule")
+    if isinstance(accrual, dict):
+        yield _rule(file, "accrual_rule", ("base_salary",), accrual.get("provenance"))
+    else:
+        yield PayableRule(file, "accrual_rule", ("base_salary",), "missing")
+    for category, rule in (params.get("accrual_rule_by_category") or {}).items():
+        path = f"accrual_rule_by_category[{category}]"
+        yield _rule(file, path, ("base_salary",), rule.get("provenance"))
+    fixed = params.get("accrual_rule_fixed_term")
+    if isinstance(fixed, dict):
+        record = fixed.get("provenance")
+        yield _rule(file, "accrual_rule_fixed_term", ("base_salary",), record)
+
+
 def ccnl_rules(file: str, data: Mapping[str, object]) -> Iterator[PayableRule]:
     """Yield the payable rules of one CCNL file.
 
@@ -251,14 +272,7 @@ def ccnl_rules(file: str, data: Mapping[str, object]) -> Iterator[PayableRule]:
     for period in _periods(params.get("additional_months")):
         path = f"additional_months[{period.get('valid_from')}]"
         yield _rule(file, path, ("base_salary",), period.get("provenance"))
-    accrual = params.get("accrual_rule")
-    if isinstance(accrual, dict):
-        yield _rule(file, "accrual_rule", ("base_salary",), accrual.get("provenance"))
-    else:
-        yield PayableRule(file, "accrual_rule", ("base_salary",), "missing")
-    for category, rule in (params.get("accrual_rule_by_category") or {}).items():
-        path = f"accrual_rule_by_category[{category}]"
-        yield _rule(file, path, ("base_salary",), rule.get("provenance"))
+    yield from _accrual_rules(file, params)
     raccordo = params.get("raccordo_element")
     if isinstance(raccordo, dict):
         record = raccordo.get("provenance")

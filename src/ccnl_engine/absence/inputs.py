@@ -21,11 +21,28 @@ if TYPE_CHECKING:
 
 _ZERO = Decimal(0)
 
-__all__ = ["DISCIPLINARY_SUSPENSION", "AbsenceEvent", "SickLeaveEvent"]
+__all__ = [
+    "DISCIPLINARY_SUSPENSION",
+    "IMPUTABLE_ABSENCE",
+    "MISCONDUCT_REASONS",
+    "UNJUSTIFIED_ABSENCE",
+    "AbsenceEvent",
+    "SickLeaveEvent",
+]
 
 
 #: Reason of an absence that is a disciplinary suspension.
 DISCIPLINARY_SUSPENSION = "disciplinary_suspension"
+#: Reason of an absence the worker has not justified.
+UNJUSTIFIED_ABSENCE = "unjustified_absence"
+#: Reason of an absence of another cause imputable to the worker.
+IMPUTABLE_ABSENCE = "imputable_to_worker"
+#: The absences the worker's own conduct brings about: none is a leave.
+MISCONDUCT_REASONS = frozenset((
+    DISCIPLINARY_SUSPENSION,
+    UNJUSTIFIED_ABSENCE,
+    IMPUTABLE_ABSENCE,
+))
 
 
 @dataclass(frozen=True)
@@ -54,7 +71,8 @@ class AbsenceEvent:
             caller states it: the engine does not decide which absences
             suspend accrual under the CCNL.  ``None`` means not known: the
             days count as accruing, and a rateo they could change has a
-            ``missing_fact`` blocker.
+            ``missing_fact`` blocker, unless the CCNL names the ``reason`` as
+            out of the seniority.
         no_pay_due: ``True`` when no pay at all is due for every calendar
             day of the absence (aspettativa senza assegni): the days leave
             the days of the art. 13 TUIR deductions (AdE circ. 15/E/2007 par.
@@ -76,12 +94,18 @@ class AbsenceEvent:
             Fridays for ``by_22``.  Five days for a week of a ``by_26`` CCNL
             have a notice and are deducted as stated.  ``None`` for an
             absence of hours.
-        reason: Why the worker is absent, when the CCNL pays absences of
-            that reason in part (``AbsenceRules.paid_reasons``, e.g.
-            ``child_sickness``): the deduction is the pay less that share.
-            :data:`DISCIPLINARY_SUSPENSION` for a suspension as a sanction: a
-            CCNL may owe no holiday pay in it.  ``None`` for an unpaid absence
-            of a reason not stated.
+        reason: Why the worker is absent, when the CCNL names absences of
+            that reason (``AbsenceRules.reasons``): paid in part, e.g.
+            ``child_sickness``, the deduction is the pay less that share; out
+            of the seniority, e.g. ``drug_rehabilitation``, the days suspend
+            the accrual.  The run where such a leave ends asks for
+            ``Employment.seniority`` without it; a leave that ends on the
+            last day of a month gives no such notice, since it may go on and
+            the state keeps no absence for the next run to see.
+            :data:`DISCIPLINARY_SUSPENSION` for a suspension as a sanction,
+            :data:`UNJUSTIFIED_ABSENCE` and :data:`IMPUTABLE_ABSENCE`: a CCNL
+            may owe no holiday pay in them.  ``None`` for an unpaid absence of
+            a reason not stated.
     """
 
     event_date: date

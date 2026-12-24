@@ -137,8 +137,8 @@ def test_operaio_travel_hours_on_a_one_day_mission() -> None:
     assert _travel_item(day) == Decimal("15.44")
 
 
-def test_operaio_travel_hours_must_be_stated() -> None:
-    """The CCNL pays the hours: an operaio's event must state them."""
+def test_operaio_travel_hours_not_stated_raise_a_notice() -> None:
+    """The CCNL pays the hours: the allowance is paid with a notice on them."""
     event = TravelAllowanceEvent(
         event_date=_DAY,
         days=1,
@@ -157,7 +157,8 @@ def test_operaio_travel_hours_must_be_stated() -> None:
         opening_state=PeriodState.zero(),
         events=(event,),
     )
-    with pytest.raises(MissingRuleError, match="travel_hours"):
-        calculate_period(
-            request, repo=bundled_repository(), resolver=bundled_policies()
-        )
+    result = calculate_period(
+        request, repo=bundled_repository(), resolver=bundled_policies()
+    )
+    notices = [i for i in result.issues if i.code == "travel_hours_unstated"]
+    assert [i.blocks for i in notices] == [False]

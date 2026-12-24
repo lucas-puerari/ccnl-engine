@@ -285,6 +285,30 @@
         "findings": [
           "The three terms, the halving and the 1st or 16th start match the page image of p. 56; the area codes follow art. 69."
         ]
+      },
+      {
+        "id": "2026-12-23-ai-overtime-rates",
+        "date": "2026-12-23",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Overtime: art. 44, PDF p. 41, and art. 71, p. 63 and 64 (page images).",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.time_supplements"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://cislfp.it/wp-content/uploads/2024/11/CCNL-Federcasa-2022-2024.pdf",
+            "sha256": "4c9e5b5a0a22a0712fbbe475c9cc77248f0e0a33b3c338fab6881915146c2c0c"
+          }
+        ],
+        "findings": [
+          "The overtime hour left out the quote of the 13th and 14th (art. 71 c. 5).",
+          "No rule said if the individual elements enter the hour, and a worker with one was refused: art. 71 leaves them out.",
+          "15%, 30% and 50% match the text.",
+          "Not modelled: half the percentage for work from remote during a reperibilità (c. 6)."
+        ]
       }
     ]
   },
@@ -2391,7 +2415,7 @@
     "effective_until": null,
     "source": "https://cislfp.it/wp-content/uploads/2024/11/CCNL-Federcasa-2022-2024.pdf",
     "verification_status": "unverified",
-    "source_hash": "2be10d27e10bd82d8b7ae11e8b19b4a7a245529a0b0edfe43a5e8e3005ac8129",
+    "source_hash": "87c67dd389c0334ddf77fd293c2a2437ac20f677f9f0f9d8909167d3a7bc2bc2",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -2401,13 +2425,13 @@
       "overtime_bands": [
         {
           "code": "OT_DIURNO",
-          "description": "Straordinario feriale diurno",
+          "description": "Straordinario feriale",
           "kind": "percentage",
           "rate": {
             "periods": [
               {
                 "valid_from": "2022-01-01",
-                "value": 0.15,
+                "value": "0.15",
                 "provenance": null,
                 "valid_until": null
               }
@@ -2417,33 +2441,41 @@
             "weekday"
           ],
           "provenance": {
-            "status": "derived",
+            "status": "verified",
             "location": {
               "source_document": {
-                "document_id": "ccnl-federcasa-2022-2024",
-                "title": "CCNL Federcasa 2022-2024",
-                "kind": "tabella_retributiva",
-                "url": "https://cislfp.it/wp-content/uploads/2024/11/CCNL-Federcasa-2022-2024.pdf"
+                "document_id": "CCNL-Federcasa-2022-2024.pdf",
+                "title": "Art. 76, comma 2",
+                "kind": "associazione",
+                "url": "https://cislfp.it/wp-content/uploads/2024/11/CCNL-Federcasa-2022-2024.pdf",
+                "sha256": "4c9e5b5a0a22a0712fbbe475c9cc77248f0e0a33b3c338fab6881915146c2c0c"
               },
-              "section": "Art. 41 — lavoro straordinario feriale 15%"
+              "page": "41",
+              "section": "Art. 44 c. 5 a",
+              "quote": "a) straordinario feriale: 15%;"
             },
+            "transformation": "Weekday overtime by day: 15%. By c. 3 b the Sunday is not festivo for who rests on another day ('escluse le domeniche'): 15%.",
             "extraction": {
-              "method": "manual",
-              "extraction_timestamp": "2026-09-08T00:00:00",
-              "verification_status": "unverified",
-              "effective_from": "2022-01-01"
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-23T15:11:15Z",
+              "effective_from": "2022-01-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T15:11:15Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-23-ai-overtime-rates"
             }
           }
         },
         {
           "code": "OT_NOTTURNO",
-          "description": "Straordinario feriale notturno",
+          "description": "Straordinario notturno, dalle 22 alle 6",
           "kind": "percentage",
           "rate": {
             "periods": [
               {
                 "valid_from": "2022-01-01",
-                "value": 0.3,
+                "value": "0.30",
                 "provenance": null,
                 "valid_until": null
               }
@@ -2453,21 +2485,29 @@
             "night"
           ],
           "provenance": {
-            "status": "derived",
+            "status": "verified",
             "location": {
               "source_document": {
-                "document_id": "ccnl-federcasa-2022-2024",
-                "title": "CCNL Federcasa 2022-2024",
-                "kind": "tabella_retributiva",
-                "url": "https://cislfp.it/wp-content/uploads/2024/11/CCNL-Federcasa-2022-2024.pdf"
+                "document_id": "CCNL-Federcasa-2022-2024.pdf",
+                "title": "Art. 76, comma 2",
+                "kind": "associazione",
+                "url": "https://cislfp.it/wp-content/uploads/2024/11/CCNL-Federcasa-2022-2024.pdf",
+                "sha256": "4c9e5b5a0a22a0712fbbe475c9cc77248f0e0a33b3c338fab6881915146c2c0c"
               },
-              "section": "Art. 41 — lavoro notturno 30%"
+              "page": "41",
+              "section": "Art. 44 c. 5 c",
+              "quote": "c) straordinario notturno: 30%;"
             },
+            "transformation": "Overtime at night: 30%.",
             "extraction": {
-              "method": "manual",
-              "extraction_timestamp": "2026-09-08T00:00:00",
-              "verification_status": "unverified",
-              "effective_from": "2022-01-01"
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-23T15:11:15Z",
+              "effective_from": "2022-01-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T15:11:15Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-23-ai-overtime-rates"
             }
           }
         },
@@ -2479,7 +2519,7 @@
             "periods": [
               {
                 "valid_from": "2022-01-01",
-                "value": 0.3,
+                "value": "0.30",
                 "provenance": null,
                 "valid_until": null
               }
@@ -2489,21 +2529,29 @@
             "holiday"
           ],
           "provenance": {
-            "status": "derived",
+            "status": "verified",
             "location": {
               "source_document": {
-                "document_id": "ccnl-federcasa-2022-2024",
-                "title": "CCNL Federcasa 2022-2024",
-                "kind": "tabella_retributiva",
-                "url": "https://cislfp.it/wp-content/uploads/2024/11/CCNL-Federcasa-2022-2024.pdf"
+                "document_id": "CCNL-Federcasa-2022-2024.pdf",
+                "title": "Art. 76, comma 2",
+                "kind": "associazione",
+                "url": "https://cislfp.it/wp-content/uploads/2024/11/CCNL-Federcasa-2022-2024.pdf",
+                "sha256": "4c9e5b5a0a22a0712fbbe475c9cc77248f0e0a33b3c338fab6881915146c2c0c"
               },
-              "section": "Art. 41 — lavoro festivo 30%"
+              "page": "41",
+              "section": "Art. 44 c. 5 b",
+              "quote": "b) straordinario festivo: 30%;"
             },
+            "transformation": "Overtime on a holiday, or on the Sunday of who rests on it (c. 3 b): 30%.",
             "extraction": {
-              "method": "manual",
-              "extraction_timestamp": "2026-09-08T00:00:00",
-              "verification_status": "unverified",
-              "effective_from": "2022-01-01"
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-23T15:11:15Z",
+              "effective_from": "2022-01-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T15:11:15Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-23-ai-overtime-rates"
             }
           }
         },
@@ -2515,7 +2563,7 @@
             "periods": [
               {
                 "valid_from": "2022-01-01",
-                "value": 0.5,
+                "value": "0.50",
                 "provenance": null,
                 "valid_until": null
               }
@@ -2525,21 +2573,29 @@
             "night_holiday"
           ],
           "provenance": {
-            "status": "derived",
+            "status": "verified",
             "location": {
               "source_document": {
-                "document_id": "ccnl-federcasa-2022-2024",
-                "title": "CCNL Federcasa 2022-2024",
-                "kind": "tabella_retributiva",
-                "url": "https://cislfp.it/wp-content/uploads/2024/11/CCNL-Federcasa-2022-2024.pdf"
+                "document_id": "CCNL-Federcasa-2022-2024.pdf",
+                "title": "Art. 76, comma 2",
+                "kind": "associazione",
+                "url": "https://cislfp.it/wp-content/uploads/2024/11/CCNL-Federcasa-2022-2024.pdf",
+                "sha256": "4c9e5b5a0a22a0712fbbe475c9cc77248f0e0a33b3c338fab6881915146c2c0c"
               },
-              "section": "Art. 41 — notturno festivo 50%"
+              "page": "41",
+              "section": "Art. 44 c. 5 d",
+              "quote": "d) straordinario notturno festivo: 50%."
             },
+            "transformation": "Overtime at night on a holiday or on the rest day (c. 3 d): 50%.",
             "extraction": {
-              "method": "manual",
-              "extraction_timestamp": "2026-09-08T00:00:00",
-              "verification_status": "unverified",
-              "effective_from": "2022-01-01"
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-23T15:11:15Z",
+              "effective_from": "2022-01-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T15:11:15Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-23-ai-overtime-rates"
             }
           }
         }
@@ -2558,7 +2614,7 @@
           "section": "Art. 71 c. 5",
           "quote": "5. Agli effetti di quanto previsto dal presente Contratto per “retribuzione oraria” si intende convenzionalmente un importo pari ad 1/156 della “retribuzione individuale” mensile, maggiorata delle quote di tredicesima e quattordicesima."
         },
-        "transformation": "The supplements are measured on minimo_e_anzianita over the hourly divisor of the CCNL.",
+        "transformation": "The supplements are measured on minimo_e_anzianita over the hourly divisor of the CCNL. The overtime hour holds the quote of the 13th and 14th (c. 5): 14 yearly payments. Art. 44 c. 5 says 'stipendio orario', a term the CCNL does not define: read as the retribuzione oraria of art. 71 c. 5. The other reading, the monthly pay over 156 alone, is a seventh lower (61.46 against 71.71 for four weekday hours at level B1). The IVC stays out: c. 3 makes the retribuzione individuale of the retribuzione base and the increments of seniority.",
         "extraction": {
           "method": "ai",
           "model": "gpt-6-sol",
@@ -2570,7 +2626,37 @@
           "review_id": "2026-11-28-ai-federcasa-time-supplements"
         }
       },
-      "supplement_bands": []
+      "supplement_bands": [],
+      "hourly_base_yearly_payments": 14,
+      "individual_elements": {
+        "in_hourly_base": "excluded",
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "CCNL-Federcasa-2022-2024.pdf",
+              "title": "Art. 76, comma 2",
+              "kind": "associazione",
+              "url": "https://cislfp.it/wp-content/uploads/2024/11/CCNL-Federcasa-2022-2024.pdf",
+              "sha256": "4c9e5b5a0a22a0712fbbe475c9cc77248f0e0a33b3c338fab6881915146c2c0c"
+            },
+            "page": "63",
+            "section": "Art. 71 cc. 3-5",
+            "quote": "L'espressione “retribuzione individuale” designa la somma della retribuzione base con gli importi degli aumenti individuali di anzianità."
+          },
+          "transformation": "The hour is on the retribuzione individuale; the 'retribuzione alla persona' is in the retribuzione globale alone (c. 4).",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-23T15:11:15Z",
+            "effective_from": "2022-01-01",
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-23T15:11:15Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-23-ai-overtime-rates"
+          }
+        }
+      }
     },
     "absence_rules": {
       "daily_divisor_method": "by_26",

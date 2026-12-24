@@ -1,4 +1,4 @@
-"""The fixed terms the health funds and Prevedi cover, clause by clause.
+"""The fixed terms the health funds cover, clause by clause.
 
 At least the months ("pari o superiore", "almeno", "non inferiore a"):
 
@@ -16,8 +16,7 @@ More than the months:
 
 - CED art. 266 (p. 151): "con durata superiore a 12 mesi";
 - Pelli art. 106 (PDF p. 155): "pari o superiore a 12 mesi con decorrenza dal
-  13mo mese": a term of exactly 12 months has no month to pay;
-- Prevedi (CNCE vademecum): "superiore a tre mesi".
+  13mo mese": a term of exactly 12 months has no month to pay.
 
 The end of a term is its last day of work: 1 January to 31 December is twelve
 months.
@@ -109,13 +108,3 @@ def test_a_term_of_exactly_the_months_is_left_out(
 
     assert not _posts(slug, fund, funds, last)
     assert _posts(slug, fund, funds, last + timedelta(days=1))
-
-
-@pytest.mark.parametrize(
-    "slug", ["edilizia-ance-impiegati", "edilizia-ance", "edilizia-artigianato-cna"]
-)
-def test_the_prevedi_minimum_is_of_three_months(slug: str) -> None:
-    """The clause of more than three months, read by ``short_fixed_term``."""
-    contribution = load_ccnl(slug).parameters.contractual_fund_contribution
-    assert contribution is not None
-    assert contribution.minimum_fixed_term_months == 3

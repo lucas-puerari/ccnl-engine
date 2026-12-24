@@ -675,11 +675,13 @@
         "section": "Art. 90 bis"
       },
       "discriminant": "impiegati_part_time",
-      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-pmi-confapi-aniem.json",
-      "calculation": "health_fund",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Validate 0.26% on specified elements and part-time proration and test."
+      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-pmi-confapi-aniem.json#parameters.health_funds",
+      "calculation": "src/ccnl_engine: health_fund",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/fund/test_sanedil_building_text.py::test_the_impiegati_pay_on_the_month[edilizia-pmi-confapi-aniem]"
+      ],
+      "remediation": "Recheck the linked tests against art. 90 bis when the text changes."
     },
     {
       "id": "health_fund_operai_min_120h",
@@ -690,11 +692,13 @@
         "section": "Art. 90 bis"
       },
       "discriminant": "operai_min_120h",
-      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-pmi-confapi-aniem.json",
-      "calculation": "health_fund",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Validate 0.60% on four specified elements with 120-hour minimum and test."
+      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-pmi-confapi-aniem.json#parameters.health_funds",
+      "calculation": "src/ccnl_engine: health_fund",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/fund/test_sanedil_building_text.py::test_the_operai_pay_on_120_hours_at_least[edilizia-pmi-confapi-aniem]"
+      ],
+      "remediation": "Recheck the linked tests against art. 90 bis when the text changes."
     },
     {
       "id": "loyalty_premium_impiegati",
@@ -735,11 +739,14 @@
         "section": "Art. 81 c"
       },
       "discriminant": "full_pay",
-      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-pmi-confapi-aniem.json",
+      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-pmi-confapi-aniem.json#work_rules.insured_absence.maternity",
       "calculation": "maternity",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Verify 100% salary integration and maternity benefit offset; collect test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_building_maternity_text.py::test_a_month_of_leave_is_topped_up_to_the_whole_pay[edilizia-pmi-confapi-aniem-impiegato]",
+        "tests/knowledge/ccnl_engine/absence/test_building_maternity_text.py::test_a_month_of_leave_is_topped_up_to_the_whole_pay[edilizia-pmi-confapi-aniem-operaio]"
+      ],
+      "remediation": "100% for the whole leave. A father in place of the mother is stated with the same event."
     },
     {
       "id": "night_work_night_guard",

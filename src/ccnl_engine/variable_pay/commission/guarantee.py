@@ -40,7 +40,7 @@ def _with_fixed_part(level: Level, fixed_part: Decimal, short: Decimal) -> Level
         return level
     added = Allowance(
         code=COMMISSION_GUARANTEE,
-        description="art. 217 minimum of the staff paid by commission",
+        description="minimum of the staff paid by commission",
         monthly=_constant(short),
         part_time_proportionable=False,
         apprenticeship_pct_relevant=False,

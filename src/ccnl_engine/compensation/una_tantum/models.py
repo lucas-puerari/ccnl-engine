@@ -10,7 +10,29 @@ from pydantic import BaseModel, ConfigDict, Field, model_validator
 
 from ccnl_engine.provenance.source.rule.models import RuleProvenance
 
-__all__ = ["UnaTantum", "UnaTantumInstallment", "UnaTantumReadings"]
+__all__ = [
+    "PartTimeShares",
+    "UnaTantum",
+    "UnaTantumInstallment",
+    "UnaTantumReadings",
+]
+
+
+class PartTimeShares(BaseModel):
+    """The flat share a clause pays a part time, whatever its exact hours.
+
+    Attributes:
+        share: Share of the full-time amount.
+        above_monthly_hours: Hours of a month above which
+            :attr:`above_share` applies.
+        above_share: Share of a part time above those hours.
+    """
+
+    model_config = ConfigDict(extra="forbid", frozen=True)
+
+    share: Decimal = Field(gt=0, le=1)
+    above_monthly_hours: Decimal = Field(gt=0)
+    above_share: Decimal = Field(gt=0, le=1)
 
 
 class UnaTantumInstallment(BaseModel):
@@ -20,19 +42,28 @@ class UnaTantumInstallment(BaseModel):
         paid_in: First day of the month whose regular run pays it.
         amounts: Gross amount by level code, for a full-time worker who
             meets the condition in full.
+        subsector_amounts: Those amounts by sub-sector
+            (``EmployerProfile.subsector``), in place of :attr:`amounts`,
+            when every sub-sector has a table of its own (Autostrade 26 June
+            2026: the five sections); a level out of a table is owed none.
     """
 
     model_config = ConfigDict(extra="forbid", frozen=True)
 
     paid_in: date
-    amounts: dict[str, Decimal]
+    amounts: dict[str, Decimal] = Field(default_factory=dict)
+    subsector_amounts: dict[str, dict[str, Decimal]] = Field(default_factory=dict)
 
     @model_validator(mode="after")
     def _check(self) -> Self:
         if self.paid_in.day != 1:
             msg = "an installment is paid in a month: paid_in is its first day"
             raise ValueError(msg)
-        if not self.amounts or any(v <= 0 for v in self.amounts.values()):
+        if bool(self.amounts) == bool(self.subsector_amounts):
+            msg = "an installment has one table, or one for each sub-sector"
+            raise ValueError(msg)
+        tables = (*self.subsector_amounts.values(),) or (self.amounts,)
+        if not all(t and min(t.values()) > 0 for t in tables):
             msg = "an installment has an amount above zero for each level it pays"
             raise ValueError(msg)
         return self
@@ -91,19 +122,30 @@ class UnaTantum(BaseModel):
             ``None`` uses the number of covered months.
         in_service_on: Day the worker must be in service on (the signing
             of the agreement), ``None`` when the text sets none.
-        permanent_only: Whether only a permanent worker is owed it (Poste
+        permanent_only: Whether a fixed term is not owed it (Poste
             Allegato 10: "esclusivamente al personale con contratto a tempo
-            indeterminato").
+            indeterminato").  An apprentice is: the apprenticeship "è un
+            contratto di lavoro a tempo indeterminato" (art. 41 c. 1 D.Lgs.
+            81/2015).
         apprentice_pay_level: Whether an apprentice on a track below the
             destination level is owed the amount of the level the
             apprenticeship pays in the run of the installment, not that of
             the destination (Terziario Confesercenti 22 March 2024: "in
             misura riproporzionata in base al trattamento economico").
+        apprentice_share: Share of the amounts an apprentice is owed (Pulizia
+            artigianato 17 December 2025: "nella misura del 70%"), ``None``
+            without one.
+        part_time_shares: The flat shares of a part time, in place of its
+            hours (Autostrade 26 June 2026: 60%, 70% above 80 hours a month).
+        paid_on_exit: Whether the last month of the employment pays the
+            installments still to come (Pulizia artigianato: "anche in caso
+            di dimissioni o licenziamento").
         period_reductions: Whether the clause reduces it for the unpaid
             absences, the part time and the agreed reductions of hours of
             the covered period: the months the worker lost to them are
             :attr:`~ccnl_engine.employment.inputs.Employment.una_tantum_reduced_months`,
-            and the hours of the run do not reduce it.
+            and the hours of the run do not reduce it.  With
+            :attr:`part_time_shares` those months leave the part time out.
         whole_in_service: Whether every worker in service in the month of an
             installment is owed it whole, whatever the hire (Autoscuole 18
             November 2026, art. 50: amounts by level, no period and no
@@ -125,6 +167,9 @@ class UnaTantum(BaseModel):
     in_service_on: date | None = None
     permanent_only: bool = False
     apprentice_pay_level: bool = False
+    apprentice_share: Decimal | None = Field(default=None, gt=0, le=1)
+    part_time_shares: PartTimeShares | None = None
+    paid_on_exit: bool = False
     period_reductions: bool = False
     whole_in_service: bool = False
     installments: tuple[UnaTantumInstallment, ...] = Field(min_length=1)
@@ -142,9 +187,15 @@ class UnaTantum(BaseModel):
             self.in_service_on,
             self.hired_by_day,
             self.accrual_denominator,
+            self.apprentice_share,
+            self.part_time_shares,
+            self.paid_on_exit,
         )
         if self.whole_in_service and any(conditions):
             msg = "whole_in_service takes no other condition or reduction"
+            raise ValueError(msg)
+        if self.apprentice_share is not None and self.apprentice_pay_level:
+            msg = "an apprentice is owed a share or the amount of a lower level"
             raise ValueError(msg)
         days = [i.paid_in for i in self.installments]
         if days != sorted(set(days)) or days[0] <= self.covers_from:

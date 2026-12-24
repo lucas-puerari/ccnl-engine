@@ -117,10 +117,14 @@ def trattamento_integrativo_outcome(
     eligible_work_days: int = DAYS_IN_YEAR,
     *,
     constants: WorkDeductionRules,
+    tested_gross: Decimal | None = None,
 ) -> CreditOutcome:
     """Compute the trattamento integrativo and the reason for its amount.
 
-    Same rules and arguments as :func:`trattamento_integrativo`.
+    Same rules and arguments as :func:`trattamento_integrativo`.  The gross
+    tax compared with ``work_deduction`` up to ``threshold_mid`` is
+    ``tested_gross`` when given: the one on the employment income with the pay
+    under a substitute tax, as ``work_deduction`` then is.
 
     Returns:
         The annual amount with reason ``income_above_upper_threshold``,
@@ -136,7 +140,8 @@ def trattamento_integrativo_outcome(
     if gross_annual <= rules.threshold_mid:
         # Eligibility condition: IRPEF > (Art. 13 deduction - EUR 75 corrective).
         threshold = money(max(_ZERO, work_deduction - seventy_five))
-        if irpef_gross > threshold:
+        tested = irpef_gross if tested_gross is None else tested_gross
+        if tested > threshold:
             return CreditOutcome(max_amount, "full_amount")
         return CreditOutcome(_ZERO, "irpef_not_above_work_deduction")
     # 15 000 < RC <= 28 000 (c. 1, second and third periods):

@@ -883,11 +883,13 @@
         "section": "Page 35"
       },
       "discriminant": "ordinary_day_thirty_percent",
-      "rule": "src/ccnl_engine/knowledge/agreement/carta-cartone-assocarta.json",
+      "rule": "src/ccnl_engine/knowledge/agreement/carta-cartone-assocarta.json#work_rules.time_supplements.overtime_bands",
       "calculation": "overtime",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Compute 30-percent ordinary day overtime and account for connected and unconnected shifts."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_carta_overtime_text.py::test_overtime_by_kind_of_day[weekday]"
+      ],
+      "remediation": "Recheck at the next renewal."
     },
     {
       "id": "overtime_ordinary_night_fifty_five_percent",
@@ -898,11 +900,13 @@
         "section": "Page 36"
       },
       "discriminant": "ordinary_night_fifty_five_percent",
-      "rule": "src/ccnl_engine/knowledge/agreement/carta-cartone-assocarta.json",
+      "rule": "src/ccnl_engine/knowledge/agreement/carta-cartone-assocarta.json#work_rules.time_supplements.overtime_bands",
       "calculation": "overtime",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Pay 55-percent unconnected night overtime with the four-hour minimum, distinguishing shift-worker night overtime."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_carta_overtime_text.py::test_overtime_by_kind_of_day[night]"
+      ],
+      "remediation": "Recheck at the next renewal."
     },
     {
       "id": "overtime_premiums_non_cumulative",
@@ -913,11 +917,16 @@
         "section": "Page 36"
       },
       "discriminant": "premiums_non_cumulative",
-      "rule": "src/ccnl_engine/knowledge/agreement/carta-cartone-assocarta.json",
+      "rule": "src/ccnl_engine/knowledge/agreement/carta-cartone-assocarta.json#work_rules.time_supplements.overtime_bands",
       "calculation": "overtime",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Apply only the highest overlapping overtime, night and holiday percentage rather than summing them."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_carta_overtime_text.py::test_overtime_by_kind_of_day[holiday]",
+        "tests/knowledge/ccnl_engine/working_time/test_carta_overtime_text.py::test_overtime_by_kind_of_day[night-holiday]",
+        "tests/knowledge/ccnl_engine/working_time/test_carta_overtime_text.py::test_overtime_by_kind_of_day[rest-day]",
+        "tests/knowledge/ccnl_engine/working_time/test_carta_overtime_text.py::test_overtime_by_kind_of_day[sunday]"
+      ],
+      "remediation": "Recheck at the next renewal."
     },
     {
       "id": "overtime_shift_extension_first_third",

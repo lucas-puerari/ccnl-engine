@@ -7,7 +7,7 @@ from decimal import Decimal
 from typing import TYPE_CHECKING
 
 from ccnl_engine.balance.cash.account.models import RegimeCapAccount
-from ccnl_engine.ledger.models import PostingIntent
+from ccnl_engine.ledger.models import AccountKind, PostingIntent
 from ccnl_engine.pay_item.facade import CompetencePeriod, PayItem
 from ccnl_engine.pay_item.services import _ZERO
 from ccnl_engine.regime.eligibility.rules import RegimeFacts
@@ -32,8 +32,10 @@ if TYPE_CHECKING:
     from ccnl_engine.regime.models import (
         PreferentialTaxRegime,
     )
+    from ccnl_engine.regime.room.rules import SubstituteRoom
     from ccnl_engine.sickness.models import SicknessEpisode
     from ccnl_engine.termination.notice.services import NoticeTerms
+    from ccnl_engine.variable_pay.arrears.models import ApartArrears
     from ccnl_engine.variable_pay.models import TravelAllowanceRules
     from ccnl_engine.variable_pay.travel.terms import TravelTerms
     from ccnl_engine.working_time.availability.handlers import AvailabilityTerms
@@ -94,7 +96,9 @@ class _EventHandlerCtx:
     CCNL notice the indemnity of a termination is computed with;
     ``polling_duty`` what a day of electoral duty is paid on;
     ``cassa_edile_share`` the share of a bilateral fund contribution the
-    INPS base takes (``CCNLParameters.cassa_edile_inps_base_share``).
+    INPS base takes (``CCNLParameters.cassa_edile_inps_base_share``);
+    ``substitute_room`` what the taxable of the run still lets each substitute
+    tax take, ``None`` for no bound.
     """
 
     evt_id: str
@@ -123,6 +127,7 @@ class _EventHandlerCtx:
     notice: NoticeTerms | None = None
     polling_duty: PollingDutyTerms | None = None
     cassa_edile_share: Decimal = _ZERO
+    substitute_room: SubstituteRoom | None = None
 
     @property
     def tax_year(self) -> int:
@@ -148,6 +153,8 @@ class EventEffect:
         apart_inps_delta: Part of ``inps_delta`` taxed apart (art. 17 TUIR):
             its employee contributions reduce that taxable, not the
             ordinary one (art. 19 c. 2).
+        apart_arrears: Arrears taxed apart, whose tax waits for those
+            contributions.
         fringe_value: Total fringe benefit value (FringeEvent only).
         fringe_inps: Fringe INPS-taxable portion (FringeEvent only).
         fringe_irpef: Fringe IRPEF-taxable portion (FringeEvent only).
@@ -155,14 +162,21 @@ class EventEffect:
         new_cumulative_taxed: Updated cumulative taxed fringe (FringeEvent only).
         regime_cap_used: Part of the annual cap of the work-time regime
             consumed by the event.
+        renewal_taxed: Renewal increment of the event taxed at 5%.
         decisions: Decisions taken on the event, e.g. a regime eligibility.
         issues: Conditions raised by the event; each blocks payability.
         sickness_episode: Sickness episode the event processed, cut at its
             last processed day, to record in the accrual state.
-        sick_units: Units of the monthly pay the sickness episode deducted.
+        sick_units: Units of the monthly pay the sickness episode deducted
+            within the comporto.
+        counted_units: All the units it deducted, those past it included.
         sick_days: Sick days within the comporto the episode paid.
         paid_sick_gap: Deduction of the sick days the CCNL pays less what is
             paid for them (``EpisodePay.paid_gap``).
+        insurer_ratei: Part of an insurer indemnity for the ratei of the
+            extra months, which the CCNL withholds when it pays them.
+        insurer_ferie: Part of an INAIL indemnity for the ferie, which the CCNL
+            withholds as they are taken.
         limitations: Ids of the engine limitations whose path it took.
         work_tfr: Place in the TFR base of the overtime or premium it pays.
     """
@@ -175,20 +189,31 @@ class EventEffect:
     separate_irpef_delta: Decimal = _ZERO
     substitute_delta: Decimal = _ZERO
     apart_inps_delta: Decimal = _ZERO
+    apart_arrears: tuple[ApartArrears, ...] = ()
     fringe_value: Decimal = _ZERO
     fringe_inps: Decimal = _ZERO
     fringe_irpef: Decimal = _ZERO
     new_cumulative_fringe: Decimal | None = None
     new_cumulative_taxed: Decimal | None = None
     regime_cap_used: Decimal = _ZERO
+    renewal_taxed: Decimal = _ZERO
     decisions: list[CalculationDecision] = field(default_factory=list)
     issues: list[CalculationIssue] = field(default_factory=list)
     sickness_episode: SicknessEpisode | None = None
     sick_units: Decimal = _ZERO
+    counted_units: Decimal = _ZERO
     sick_days: frozenset[date] = frozenset()
     paid_sick_gap: Decimal = _ZERO
+    insurer_ratei: Decimal = _ZERO
+    insurer_ferie: Decimal = _ZERO
     limitations: tuple[str, ...] = ()
     work_tfr: TfrShare = field(default_factory=TfrShare)
+
+    @property
+    def deducted(self) -> Decimal:
+        """What the event takes off the pay of the run."""
+        account = AccountKind.EMPLOYEE_DEDUCTIONS
+        return sum((i.amount for i in self.intents if i.account is account), _ZERO)
 
 
 def _treatment_deltas(

@@ -88,6 +88,7 @@ def test_the_reduced_bilateralita_of_2024() -> None:
         for f in load_ccnl("alimentari-federalimentare").parameters.health_funds
         if f.code == "bilateralita_aspettativa_sindacale"
     )
+    assert fund.employer is not None
     assert fund.employer.monthly is not None
     assert fund.employer.monthly.value_at(date(2024, 12, 31)) == Decimal("1.50")
     assert fund.group == "bilateralita"

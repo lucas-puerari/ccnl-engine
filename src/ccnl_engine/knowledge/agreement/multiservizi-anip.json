@@ -115,7 +115,7 @@
       },
       {
         "kind": "simplification",
-        "text": "SIGNATORIES AND LATER TRANCHES: ANIP is not among the signatories of the renewal of 13 June 2025 and its tables of 6 August 2025 (CNEL K511, deposits 234754 and 234752), whose level 2 tranches run from 1 July 2025 (+40.00, 819.21), 1 May 2026 (+35.00) and 1 October 2026 (+35.00). A search dated 2026-12-11 (Filcams, Uiltrasporti, Fisascat, Confindustria; anip.it unreachable) found no ANIP accession and no separate ANIP agreement, which are not excluded. From July 2025 the file applies the ANIP-signed fifth tranche of the 8 June 2021 renewal (CNEL 139292 p. 34) and leaves out the unsigned tranches: one limitation from July 2025 covers both decorrenze, the first unsigned tranche (July 2025) and the later ones (May and October 2026). With an accession the 2025 renewal minima would apply instead, from their own dates.",
+        "text": "SIGNATORIES AND LATER TRANCHES: ANIP is not among the signatories of the renewal of 13 June 2025 and its tables of 6 August 2025 (CNEL K511, deposits 234754 and 234752), whose level 2 tranches run from 1 July 2025 (+40.00, 819.21), 1 May 2026 (+35.00) and 1 October 2026 (+35.00). A search dated 2026-12-11 (Filcams, Uiltrasporti, Fisascat, Confindustria; anip.it unreachable) found no ANIP accession and no separate ANIP agreement, which are not excluded. The companies of the four associations that signed (AGCI Servizi, Confcooperative Lavoro e Servizi, Legacoop Produzione e Servizi, Unionservizi Confapi) are in multiservizi-cooperative-confapi. From July 2025 this file applies the ANIP-signed fifth tranche of the 8 June 2021 renewal (CNEL 139292 p. 34) and leaves out the unsigned tranches: at level 2 the tabellare since October 2026 is 779.21 here and 889.21 there. Whether an ANIP company owes the new minimi all the same (by accession, by its own practice or as the measure of a sufficient pay) is open: this file does not say so. One limitation from July 2025 covers the first unsigned tranche and the later ones (May and October 2026).",
         "capability": "base_salary",
         "monetary_impact": "yes",
         "limitation": {
@@ -124,7 +124,7 @@
             "trigger": "run",
             "effective_from": "2025-07-01"
           },
-          "remediation": "Source an ANIP accession to the 13 June 2025 renewal, or an ANIP-signed later agreement, with its decorrenza; then add its minima from their dates (July 2025, May 2026, October 2026).",
+          "remediation": "A company of AGCI Servizi, Confcooperative Lavoro e Servizi, Legacoop Produzione e Servizi or Unionservizi Confapi uses multiservizi-cooperative-confapi: level 2 is 889.21 there against 779.21 here since October 2026. For an ANIP company, source an accession to the 13 June 2025 renewal, or an ANIP-signed later agreement, with its decorrenza; then add its minima from their dates (July 2025, May 2026, October 2026).",
           "status": "unsourced",
           "searched": [
             {
@@ -2301,6 +2301,25 @@
             "verification_status": "verified",
             "review_id": "2026-12-07-ai-multiservizi-anip-hardship"
           }
+        }
+      }
+    ],
+    "renewals": [
+      {
+        "signed_on": "2021-06-08",
+        "tables_from": "2021-07-01",
+        "source": {
+          "source_document": {
+            "document_id": "cnel-multiservizi-139292",
+            "title": "CCNL Multiservizi, ipotesi di rinnovo 8 giugno 2021 (archivio CNEL, accordo 139292)",
+            "kind": "cnel",
+            "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/139292",
+            "published_on": "2021-06-08",
+            "sha256": "4a87d6d51d2c4ccf7d28a9e2708cd45ee122fdebea7d8f8420cdb38e448f6167"
+          },
+          "page": "32",
+          "section": "Art. 73, 'Con decorrenza 1 luglio 2021', row 3; signed on 8 June 2021 (p. 2)",
+          "quote": "3 118 43,30 € 756,94 € 515,42 € 1.272,36 € 10,33 €"
         }
       }
     ]
@@ -7832,7 +7851,7 @@
     "effective_until": null,
     "source": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/139292",
     "verification_status": "unverified",
-    "source_hash": "57e07f5a0fe957cd250305dbff48059e1cda85d92bcc999754265d41de023d10",
+    "source_hash": "66ed8d60cf13c394bf61da6ae6c49c263648bbf4ba24d2e756baea2db443a076",
     "published_at": "2026-09-07",
     "source_type": "official_primary"
   },
@@ -8744,7 +8763,11 @@
     "insured_absence": {
       "maternity": {
         "integration_rate": "1",
-        "integration_days": 150,
+        "integration_months": 4,
+        "integration_categories": [
+          "impiegato",
+          "quadro"
+        ],
         "net_basis": false,
         "provenance": {
           "status": "verified",
@@ -8758,23 +8781,24 @@
             },
             "page": "69",
             "section": "Articolo 52 - CONGEDO DI MATERNITA' E CONGEDO PARENTALE",
-            "quote": "Per le lavoratrici con mansioni impiegatizie si applica, qualora più favorevole rispetto a quanto\nprevisto dalla legge, il seguente trattamento:\ncorresponsione della retribuzione intera per i primi 4 mesi di assenza e di quanto previsto dalla\nnormativa di legge di cui al precedente comma nel mese successivo, fatta deduzione di quanto le\nlavoratrici percepiscono a titolo di indennità a carico dell'ente di previdenza, per disposizioni di\nlegge."
+            "quote": "Per le lavoratrici con mansioni impiegatizie si applica, qualora più favorevole rispetto a quanto previsto dalla legge, il seguente trattamento: corresponsione della retribuzione intera per i primi 4 mesi di assenza e di quanto previsto dalla normativa di legge di cui al precedente comma nel mese successivo, fatta deduzione di quanto le lavoratrici percepiscono a titolo di indennità a carico dell'ente di previdenza, per disposizioni di legge."
           },
-          "transformation": "Only the quoted contractual entitlement is encoded; qualifications and unmodelled distinctions are in notes. integration_days 150: the compulsory leave of art. 16 D.Lgs. 151/2001 (five months) the clause refers to; net_basis false: the clause measures the retribuzione without saying netta",
+          "transformation": "The whole pay for four months, from the first day of the leave, then the 80% of INPS alone (\"quanto previsto dalla normativa di legge [...] nel mese successivo\"), for the \"mansioni impiegatizie\": impiegati and quadri (L. 190/1985 art. 2 c. 3). The operai have the indemnity of the law: \"Per le lavoratrici con mansioni impiegatizie\" is the only treatment of the article. The basis is gross, the clause not saying \"netta\". The renewal of 8 June 2021 (CNEL 139292, p. 25) and that of 13 June 2025 (CNEL 234754, p. 11) go from art. 51 to art. 52 bis and leave the article unchanged.",
           "extraction": {
             "method": "ai",
-            "model": "gpt-6-sol",
-            "extraction_timestamp": "2026-11-08T03:00:00Z",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-23T20:12:33Z",
             "effective_from": null,
-            "verified_by": "claude-opus-5-5",
-            "verified_at": "2026-11-08T03:00:00Z",
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-23T20:12:33Z",
             "verification_status": "verified",
-            "review_id": "2026-11-08-gpt-multiservizi-anip-insured-absence"
+            "review_id": "2026-12-23-ai-multiservizi-anip-maternity-category"
           }
         }
       },
       "injury": {
         "carenza_rate": "1",
+        "integration_rate": "1",
         "provenance": {
           "status": "verified",
           "location": {
@@ -8787,18 +8811,18 @@
             },
             "page": "24",
             "section": "Articolo 51 - TRATTAMENTO DI MALATTIA ED INFORTUNIO; TRATTAMENTO ECONOMICO PER MALATTIA E INFORTUNIO PER GLI OPERAI",
-            "quote": "Nei casi di infortuni sul lavoro indennizzabili dall’INAIL, all’operaio sarà corrisposto il 100%\ndella retribuzione globale a decorrere dal 2° giorno e fino a guarigione clinica."
+            "quote": "Nei casi di infortuni sul lavoro indennizzabili dall'INAIL, all'operaio sarà corrisposto il 100% della retribuzione globale a decorrere dal 2° giorno e fino a guarigione clinica."
           },
-          "transformation": "Only the quoted contractual entitlement is encoded; qualifications and unmodelled distinctions are in notes.",
+          "transformation": "The whole pay from the day after the injury to the recovery, waiting days included; the injury day is whole by law. The basis is gross: the sentence on the sickness says \"netta\", this one does not. On the other reading, the net pay, the INAIL indemnity is grossed up and the top-up is lower. The probation is not left out. The clause does not have the firm advance the INAIL part, so INAIL pays the worker and the payslip holds the top-up alone. The renewal of 13 June 2025 (CNEL 234754, sha256 c48ac1d26759f53553270b626d7acddcb35621707554d8a7e7306f48bf29976d, pp. 9-10) prints the same words.",
           "extraction": {
             "method": "ai",
-            "model": "gpt-6-sol",
-            "extraction_timestamp": "2026-11-08T03:00:00Z",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-23T19:48:42Z",
             "effective_from": null,
-            "verified_by": "claude-opus-5-5",
-            "verified_at": "2026-11-08T03:00:00Z",
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-23T19:48:42Z",
             "verification_status": "verified",
-            "review_id": "2026-11-08-gpt-multiservizi-anip-insured-absence"
+            "review_id": "2026-12-23-ai-multiservizi-anip-work-injury-pay"
           }
         }
       }
@@ -9404,6 +9428,96 @@
       "allowances": [
         "CONTINGENZA"
       ]
+    },
+    "injury_rules_by_category": {
+      "impiegato": {
+        "carenza_rate": "1",
+        "integration_bands": [
+          {
+            "day_from": 1,
+            "rate": "1"
+          },
+          {
+            "month_from": 5,
+            "rate": "0.5"
+          },
+          {
+            "month_from": 12,
+            "rate": "0"
+          }
+        ],
+        "after_probation": "everyone",
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "cnel-139292",
+              "title": "Ipotesi di accordo 8 giugno 2021, ANIP e altri firmatari",
+              "kind": "cnel",
+              "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/139292",
+              "sha256": "4a87d6d51d2c4ccf7d28a9e2708cd45ee122fdebea7d8f8420cdb38e448f6167"
+            },
+            "page": "23",
+            "section": "Articolo 51; TRATTAMENTO ECONOMICO PER MALATTIA E INFORTUNIO PER GLI IMPIEGATI",
+            "quote": "Nel caso di interruzione del servizio dovuta ad infortunio o malattia, non determinati da eventi gravemente colposi imputabili all'impiegato, verrà accordato all'impiegato non in prova il seguente trattamento: - corresponsione, ad integrazione dei trattamenti INPS, dell'intera retribuzione (stipendio e contingenza) per 5 mesi e della metà di essa per gli altri 7 mesi."
+          },
+          "transformation": "The whole pay for five months, half for seven, then INAIL alone. The heading and the sentence name the \"infortunio\" with no limit, so a work injury too; the clause tops up what the institute pays (\"ad integrazione\"), so the INAIL indemnity is set against it, and the half adds nothing to it. On the other reading the text speaks of INPS alone and of an injury outside work, and an impiegato has the law alone. After the probation only. The clause does not have the firm advance the INAIL part, so INAIL pays the worker and the payslip holds the top-up alone. The renewal of 13 June 2025 (CNEL 234754, sha256 c48ac1d26759f53553270b626d7acddcb35621707554d8a7e7306f48bf29976d, pp. 9-10) prints the same words.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-23T19:48:42Z",
+            "effective_from": null,
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-23T19:48:42Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-23-ai-multiservizi-anip-work-injury-pay"
+          }
+        }
+      },
+      "quadro": {
+        "carenza_rate": "1",
+        "integration_bands": [
+          {
+            "day_from": 1,
+            "rate": "1"
+          },
+          {
+            "month_from": 5,
+            "rate": "0.5"
+          },
+          {
+            "month_from": 12,
+            "rate": "0"
+          }
+        ],
+        "after_probation": "everyone",
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "cnel-139292",
+              "title": "Ipotesi di accordo 8 giugno 2021, ANIP e altri firmatari",
+              "kind": "cnel",
+              "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/139292",
+              "sha256": "4a87d6d51d2c4ccf7d28a9e2708cd45ee122fdebea7d8f8420cdb38e448f6167"
+            },
+            "page": "23",
+            "section": "Articolo 51; TRATTAMENTO ECONOMICO PER MALATTIA E INFORTUNIO PER GLI IMPIEGATI",
+            "quote": "Nel caso di interruzione del servizio dovuta ad infortunio o malattia, non determinati da eventi gravemente colposi imputabili all'impiegato, verrà accordato all'impiegato non in prova il seguente trattamento: - corresponsione, ad integrazione dei trattamenti INPS, dell'intera retribuzione (stipendio e contingenza) per 5 mesi e della metà di essa per gli altri 7 mesi."
+          },
+          "transformation": "The whole pay for five months, half for seven, then INAIL alone. The heading and the sentence name the \"infortunio\" with no limit, so a work injury too; the clause tops up what the institute pays (\"ad integrazione\"), so the INAIL indemnity is set against it, and the half adds nothing to it. On the other reading the text speaks of INPS alone and of an injury outside work, and an impiegato has the law alone. After the probation only. The clause does not have the firm advance the INAIL part, so INAIL pays the worker and the payslip holds the top-up alone. The renewal of 13 June 2025 (CNEL 234754, sha256 c48ac1d26759f53553270b626d7acddcb35621707554d8a7e7306f48bf29976d, pp. 9-10) prints the same words. The article has no line for the quadri: read with the impiegati, whose category theirs is a part of; on the other reading they have the law alone.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-23T19:48:42Z",
+            "effective_from": null,
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-23T19:48:42Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-23-ai-multiservizi-anip-work-injury-pay"
+          }
+        }
+      }
     }
   },
   "verification": {
@@ -9973,6 +10087,108 @@
         "findings": [
           "Art. 10 names impiegati and operai at each level from II to VI; the file reserved 2, 3 and 4 to operai and 5 and 6 to impiegati, so the other category was refused.",
           "The scatti of the impiegati of levels 2 to 6 moved from the default to the impiegato amounts: a run without the category would have been paid them without a word."
+        ]
+      },
+      {
+        "id": "2026-12-23-ai-multiservizi-anip-renewal-file",
+        "date": "2026-12-23",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "The signatories of the renewal of 13 June 2025 and of the tables of 6 August 2025, first page of both.",
+        "independence": "same_process",
+        "checked": [
+          "coverage.notes"
+        ],
+        "outcome": "confirmed",
+        "sources": [
+          {
+            "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/234754",
+            "sha256": "c48ac1d26759f53553270b626d7acddcb35621707554d8a7e7306f48bf29976d"
+          },
+          {
+            "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/234752",
+            "sha256": "8f40d0cf7097274493e8baba4949ccc3aa6e4aff1756caf6eb84fa5a3d1c4e61"
+          }
+        ],
+        "findings": [
+          "ANIP signed neither text: the minimi of this file do not change. The notice names the file of the four associations that signed."
+        ]
+      },
+      {
+        "id": "2026-12-23-ai-multiservizi-anip-work-injury-pay",
+        "date": "2026-12-23",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Art. 51, PDF pp. 23-24 of the 2021 text and pp. 9-10 of the renewal of 13 June 2025, on the page images: the pay of a work injury.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.insured_absence.injury",
+          "work_rules.injury_rules_by_category"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/139292",
+            "sha256": "4a87d6d51d2c4ccf7d28a9e2708cd45ee122fdebea7d8f8420cdb38e448f6167"
+          },
+          {
+            "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/234754",
+            "sha256": "c48ac1d26759f53553270b626d7acddcb35621707554d8a7e7306f48bf29976d"
+          }
+        ],
+        "findings": [
+          "Art. 51 pays the operai 100% of the pay to the recovery and the impiegati the whole pay for five months and half for seven: the file held the waiting days alone, for everybody, and never topped up the INAIL indemnity."
+        ]
+      },
+      {
+        "id": "2026-12-23-ai-multiservizi-anip-maternity-category",
+        "date": "2026-12-23",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Art. 52 of the text of 31 May 2011, PDF p. 69, on the page image, and the renewals of 2021 and 2025.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.insured_absence.maternity"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/105782",
+            "sha256": "e4be4aff27e6bd44f3d9bda9aa4ffceb42e2f80ba9af639cec99cdc42676e8f7"
+          },
+          {
+            "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/139292",
+            "sha256": "4a87d6d51d2c4ccf7d28a9e2708cd45ee122fdebea7d8f8420cdb38e448f6167"
+          },
+          {
+            "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/234754",
+            "sha256": "c48ac1d26759f53553270b626d7acddcb35621707554d8a7e7306f48bf29976d"
+          }
+        ],
+        "findings": [
+          "The file topped up the maternity leave of everybody for 150 days; the clause is for the impiegate alone, for four months."
+        ]
+      },
+      {
+        "id": "2026-12-23-ai-multiservizi-anip-renewal-increase",
+        "date": "2026-12-23",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Signing date and first tranche of the renewal that set the minimo tabellare in force, read in the agreement.",
+        "independence": "same_process",
+        "checked": [
+          "renewals"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/139292",
+            "sha256": "4a87d6d51d2c4ccf7d28a9e2708cd45ee122fdebea7d8f8420cdb38e448f6167"
+          }
+        ],
+        "findings": [
+          "The renewal that set the tables in force was signed before the window of L. 199/2025 art. 1 c. 7: no 5% tax and no notice.",
+          "Signed before 1 January 2024: the tranches of July 2024 and July 2025 are taxed as usual. ANIP did not sign the renewal of 13 June 2025."
         ]
       }
     ]

@@ -134,39 +134,36 @@ class Employment:
             its size and the worker is not excluded (DM 30 gennaio 2007 art. 1 cc. 5-8).
             ``None`` means not known: a run that accrues TFR in the company then has a
             ``missing_fact`` blocker.  Domestic work and the public administrations are
-            outside the Fondo: ``True`` there raises ``InvalidInputError``, ``None`` and
-            ``False`` keep the TFR in the company.
+            outside the Fondo: ``True`` is refused, the TFR stays in the company.
         holiday_company_offset: Former-worker holiday pay already paid; zero none.
         una_tantum_reduced_months: Full-time months of an una tantum period lost to
-            absences, part time and reduced hours; zero none, ``None`` unknown.
+            absences, reduced hours, part time without a flat share; ``None`` unknown.
         prior_extra_month_amount: Extra monthly pay already received beyond the
             thirteenth at entry, merit bonuses out; zero none, ``None`` unknown.
         erc_amount: Annual Elemento di Raccordo Contrattuale of the CCNL grafici
             editoriali (renewal of 19 January 2021), frozen in December 2020; zero when
             the worker has none.  It is paid with the tredicesima, by its months, and
             sets the Byblos employer rate (1.4% with one, 1.9% without).  ``None``
-            (unknown; zero after December 2020 hires) gives an enrolled run, or a run
-            paying the tredicesima, on that CCNL a ``missing_fact`` blocker.
+            (unknown; zero for later hires) blocks an enrolled run, or the tredicesima.
         public_end_of_service: End-of-service regime of a public employee (TFS, TFR at
             INPS or at the employer): the INPS Gestione Dipendenti Pubblici
             contributions and whether the run accrues the TFR.  ``None`` (unknown)
             gives a run on a public-administration CCNL a ``missing_fact`` blocker.
         individual_elements: Pay above the CCNL minimum, each with its code.
         personal_withholdings: Garnishments, assignments and advances.
-        union_dues_from: First month of the union delegation the worker signed, from
-            which the runs withhold the CCNL union dues; ``None``: no delegation.
+        union_dues_from: First month of the union delegation; ``union_dues_amount``: the
+            monthly amount agreed in place of the CCNL share, updated by the caller.
         fund_opt_ins: Funds whose optional worker share the worker pays (FASA, FIA
             unless waived, FAST of a fixed term); empty none, ``None`` unknown.
-            ``funds_joined_before`` those an earlier employer enrolled it in.
+            ``funds_joined_before`` those an earlier employer enrolled it in;
+            ``paid_into_fund_before`` if its TFR or share went to the CCNL's (Prevedi).
         elastic_clause_allowance: Yearly allowance in place of the clause premiums.
         tax_returns: The 730-4 statements the payslips settle.
-        service_lodging: The dwelling of the employer the worker lives in, for its TFR
-            and fringe values (Portieri art. 119) and notice; ``None`` not stated.
+        service_lodging: The employer's dwelling the worker lives in; ``None`` unstated.
         impatriati: Request for the impatriati regime (D.Lgs. 209/2023 art. 5).
         contribution_exemption: The exemption of the employer contributions
-            (:mod:`~ccnl_engine.contribution.exemption.inputs`);
-            ``mothers_exemption`` that of the worker's own IVS share;
-            ``type_b_disadvantaged`` and ``type_b_detainee`` L. 381/1991 art. 4.
+            (:mod:`~ccnl_engine.contribution.exemption.inputs`); ``mothers_exemption``
+            that of the worker's own IVS share; ``type_b_*`` L. 381/1991 art. 4.
 
     Raises:
         InvalidInputError: When a field is not of its type, a role or fund code
@@ -206,6 +203,7 @@ class Employment:
     individual_elements: tuple[IndividualElement, ...] = ()
     personal_withholdings: tuple[PersonalWithholding, ...] = ()
     union_dues_from: date | None = None
+    union_dues_amount: Decimal | None = None
     tax_returns: tuple[Form730Settlement, ...] = ()
     contribution_exemption: ContributionExemption | None = None
     mothers_exemption: MothersExemption | None = None
@@ -213,6 +211,7 @@ class Employment:
     type_b_detainee: bool | None = None
     fund_opt_ins: frozenset[str] | None = None
     funds_joined_before: frozenset[str] | None = None
+    paid_into_fund_before: bool | None = None
     elastic_clause_allowance: Decimal | None = None
     service_lodging: ServiceLodging | None = None
     impatriati: ImpatriatiRegime | None = None
@@ -265,6 +264,7 @@ class Employment:
             "prior_extra_month_amount",
             "erc_amount",
             "elastic_clause_allowance",
+            "union_dues_amount",
         ):
             require_decimal(
                 getattr(self, name),

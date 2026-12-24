@@ -104,6 +104,7 @@ def _codes(result: PeriodResult) -> set[str]:
     return {i.code for i in result.issues}
 
 
+@pytest.mark.census("edilizia-ance")
 def test_the_operaio_share_and_its_solidarity() -> None:
     """0.60% of 1,912.25 and 10% of it, paid by default with a notice."""
     result = _run()
@@ -116,12 +117,18 @@ def test_the_operaio_share_and_its_solidarity() -> None:
     assert "contractual_funds_unknown" not in _codes(result)
 
 
+@pytest.mark.census("edilizia-ance")
 def test_the_floor_of_120_hours() -> None:
     """100 hours are read as 120 of the full-time hourly elements."""
     assert _sanedil(_run(hours=Decimal(100))) == {
         "er": Decimal("8.61"),
         "solidarity": Decimal("0.86"),
     }
+
+
+def test_an_hour_short_of_the_floor() -> None:
+    """119 hours and no festività are read as 120: 8.61, not 8.53."""
+    assert _sanedil(_run(hours=Decimal(119)))["er"] == Decimal("8.61")
 
 
 def test_the_hours_with_the_festivita_reach_the_floor() -> None:
@@ -136,6 +143,7 @@ def test_the_hours_with_the_festivita_reach_the_floor() -> None:
     assert _sanedil(result)["er"] == Decimal("8.54")
 
 
+@pytest.mark.census("edilizia-ance-impiegati")
 def test_the_impiegato_share() -> None:
     """0.26% of 2,050.01 and 10% of it."""
     assert _sanedil(_run(impiegato=True)) == {
@@ -195,7 +203,9 @@ def _fund(**kwargs: object) -> ContractualFund:
 
 def _amount() -> FundAmount:
     sanedil = bundled_repository().load_ccnl("edilizia-ance").parameters.health_funds
-    return sanedil[0].employer
+    employer = sanedil[0].employer
+    assert employer is not None
+    return employer
 
 
 def test_a_fund_paid_by_default_is_no_choice() -> None:

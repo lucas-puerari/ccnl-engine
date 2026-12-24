@@ -61,6 +61,8 @@ def period_field_specs(request: PeriodCalculationRequest) -> tuple[FieldSpec, ..
             ContributableHours,
             True,
         ),
+        ("earlier_ordinary_hours", request.earlier_ordinary_hours, tuple, True),
+        ("paid_into_fund_before", request.paid_into_fund_before, bool, True),
         ("paid_holiday_days", request.paid_holiday_days, PaidHolidayDays, True),
         ("hourly_pay_elements", request.hourly_pay_elements, Decimal, True),
         ("commission", request.commission, CommissionFacts, True),
@@ -88,6 +90,7 @@ def period_field_specs(request: PeriodCalculationRequest) -> tuple[FieldSpec, ..
         ("service_lodging", request.service_lodging, ServiceLodging, True),
         ("impatriati", request.impatriati, ImpatriatiRegime, True),
         ("erc_amount", request.erc_amount, Decimal, True),
+        ("union_dues_amount", request.union_dues_amount, Decimal, True),
         ("prior_extra_month_amount", request.prior_extra_month_amount, Decimal, True),
         ("holiday_company_offset", request.holiday_company_offset, Decimal, True),
         (

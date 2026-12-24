@@ -7,7 +7,7 @@ from decimal import Decimal
 from typing import TYPE_CHECKING
 
 from ccnl_engine.contribution.additional_ivs.rules import AdditionalIvsPosition
-from ccnl_engine.fund.contractual.rules import ContractualRun
+from ccnl_engine.fund.contractual.models import ContractualRun
 from ccnl_engine.irpef.position.models import FiscalPosition
 from ccnl_engine.irpef.prior.rules import PriorTotals
 from ccnl_engine.irpef.rules import DAYS_IN_YEAR
@@ -83,6 +83,8 @@ class _AmountsInput:
     distinti a fund owes in place of its contribution on those slots, and
     ``upcoming_substitute`` the renewal increment they pay under the 5%
     substitute tax, which stays out of the ordinary taxable.
+    ``substitute_pay`` is the pay of this run taxed at 5% or 15% (L. 199/2025
+    art. 1 cc. 7 and 10).
     ``eligible_work_days`` are the days of employment in the tax year the
     deductions are proportioned to: the union of the employments the tax
     cash state paid in it, the run's included.
@@ -185,6 +187,7 @@ class _AmountsInput:
     social_relief: SocialRelief | None = None
     upcoming_elements: Decimal = Decimal(0)
     upcoming_substitute: Decimal = Decimal(0)
+    substitute_pay: Decimal = Decimal(0)
 
     @property
     def tfr_pay(self) -> Decimal:

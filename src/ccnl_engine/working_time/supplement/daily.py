@@ -40,6 +40,8 @@ if TYPE_CHECKING:
 
 __all__ = ["DailyQuota", "day_pay"]
 
+_ZERO = Decimal(0)
+
 
 @dataclass(frozen=True)
 class DailyQuota:
@@ -98,10 +100,11 @@ def day_pay(
         where: The caller field and the capability, named in a rejection.
 
     Returns:
-        ``rate * monthly elements / daily divisor``, rounded to cents, and
-        the quota.  The event is rejected (``reject_underived``) when the
-        worker is part time, the absence rule is not verified or not of a
-        daily method, or the pay elements cannot be derived.
+        ``rate * monthly elements / daily divisor``, rounded to cents, less
+        the hours of the event for a ``day_minimum``, and the quota.  The
+        event is rejected (``reject_underived``) when the worker is part
+        time, the absence rule is not verified or not of a daily method, or
+        the pay elements cannot be derived.
     """
     field, feature = where
     day = event.event_date
@@ -127,7 +130,12 @@ def day_pay(
             f"which the band {band.code} paid per day is not derived from",
         )
     base = terms.base(
-        day, field, feature, band.base, supplement=not band.premium_on_actual_pay
+        day,
+        field,
+        feature,
+        band.base,
+        excluded=band.base_excluded,
+        supplement=not band.premium_on_actual_pay,
     )
     if base.direct:
         reject_underived(
@@ -138,4 +146,7 @@ def day_pay(
             f"monthly pay the band {band.code} takes the daily quota of",
         )
     quota = DailyQuota(method, divisor, base)
-    return money(rate * quota.quota), quota
+    owed = rate * quota.quota
+    if band.day_minimum:
+        owed = max(owed - (event.hours or _ZERO) * base.hour_rate, _ZERO)
+    return money(owed), quota

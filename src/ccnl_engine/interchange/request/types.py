@@ -8,6 +8,7 @@ from typing import TYPE_CHECKING
 from ccnl_engine.absence.insured.hours.inputs import LeaveHours
 from ccnl_engine.absence.insured.inputs import MaternityVariablePay
 from ccnl_engine.absence.insured.parental.inputs import ParentalLeaveTaken
+from ccnl_engine.absence.insured.permit.inputs import InsuredPermitKind
 from ccnl_engine.agreement.types import TaxSector
 from ccnl_engine.balance.serializers import STATE_TYPES
 from ccnl_engine.calendar.inputs import CalendarOverride, CalendarOverrideReason
@@ -57,6 +58,7 @@ from ccnl_engine.family.inputs import (
     DependentRelationship,
     FamilyComposition,
 )
+from ccnl_engine.fund.health.stated.inputs import FundRate, FundRateBase
 from ccnl_engine.irpef.declaration.inputs import PriorYearTaxFacts
 from ccnl_engine.irpef.other_income.inputs import (
     CurrentYearTaxFacts,
@@ -145,6 +147,8 @@ REQUEST_TYPES: Mapping[str, type] = MappingProxyType({
             SecondLevelElement,
             SecondLevelRate,
             RateUnit,
+            FundRate,
+            FundRateBase,
             SupplementWork,
             EmploymentChange,
             EmploymentPeriod,
@@ -167,6 +171,7 @@ REQUEST_TYPES: Mapping[str, type] = MappingProxyType({
             MothersExemption,
             Art15Kind,
             HolidayWorkKind,
+            InsuredPermitKind,
             InailCoverage,
             IncomeEstimateQuality,
             IndividualElement,

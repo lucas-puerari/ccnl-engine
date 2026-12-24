@@ -95,7 +95,7 @@
       },
       {
         "kind": "source",
-        "text": "HOLIDAY OVERTIME: Art. 126 (PDF p. 99) gives 30% by day and 60% by night for every overtime hour; Art. 132 (p. 103) gives 20% for the hours worked on a festività. No clause links them: art. 126 c. 3 excludes cumulation only with ordinary night work, art. 130 c. 2 only Sunday work with the festività, and the special parts (arts. 246-247, 263-264) and the 2024 renewal repeat or leave them. The engine pays holiday overtime at 30%/60% without the 20%. The overtime rate absorbs the holiday rate: holiday overtime is paid 30% by day and 60% by night without the 20% (maintainer decision of 2026-12-05)."
+        "text": "HOLIDAY OVERTIME: Art. 126 (PDF p. 99) gives 30% by day and 60% by night for every overtime hour; Art. 132 (p. 103) gives 20% for the hours worked on a festività. No clause links them: art. 126 c. 3 excludes cumulation only with ordinary night work, art. 130 c. 2 only Sunday work with the festività, and the special parts (arts. 246-247, 263-264) and the 2024 renewal repeat or leave them. The overtime of a festività takes both, 50% by day and 80% at night (maintainer decision of 2026-12-23). The reading not taken: the overtime premium absorbs the 20%, 30% by day and 60% at night. Ten hours of a level 4 on 15 August 2026 would be 124.91 by day and 153.74 at night, in place of 144.13 and 172.96. The overtime of the weekly rest day takes 30%, or 60% at night."
       },
       {
         "kind": "info",
@@ -509,6 +509,8 @@
         },
         "alternative_extra_months": true,
         "alternative_tfr": true,
+        "alternative_in_pay": true,
+        "suspended_in_unpaid_leave": true,
         "provenance": {
           "status": "derived",
           "location": {
@@ -522,7 +524,8 @@
             "page": "17",
             "quote": "(5) A decorrere dal 1° febbraio 2018, per il finanziamento del fondo è dovuto un contributo pari a 11,00 euro mensili, per dodici mensilità, a carico del datore di lavoro. A decorrere dal 1° gennaio 2019, per il finanziamento del fondo è dovuto un contributo pari a 12,00 euro mensili, per dodici mensilità, a carico del datore di lavoro. A decorrere dal 1° gennaio 2027, il contributo obbligatorio a favore del Fondo è incrementato di tre euro mensili a carico del datore di lavoro. [...] (12) L'azienda che ometta il versamento delle suddette quote è tenuta ad erogare al lavoratore un elemento distinto della retribuzione non assorbibile di importo pari ad euro 16,00 lordi, da corrispondere per 14 mensilità e che rientra nella retribuzione, di cui all'articolo 157, fermo restando il diritto del lavoratore al risarcimento del maggior danno subito."
           },
-          "note": "No worker share in this CCNL (unlike TDS). Alternative valid_from = CCNL 2018 signature (exact start not stated in the clause). Art. 186 c. 3 enrols the workers 'dipendenti da aziende dei Settori', ristorazione collettiva included (OCR of p. 17 read on 2026-11-05)."
+          "note": "No worker share in this CCNL (unlike TDS). Alternative valid_from = CCNL 2018 signature (exact start not stated in the clause). Art. 186 c. 3 enrols the workers 'dipendenti da aziende dei Settori', ristorazione collettiva included (OCR of p. 17 read on 2026-11-05).",
+          "transformation": "alternative_in_pay: c. 12 puts the 16 euro 'nella retribuzione, di cui all'articolo 157', the pay arts. 159 and 160 divide: the element is in the hour, the day, the overtime and the deduction of an unpaid day. suspended_in_unpaid_leave: Regolamento delle attività of the fund, art. 3, in the same words in the texts of 2016, of 5 June 2023 and of 26 November 2026: 'Di norma nei periodi di aspettativa non retribuita o di applicazione degli ammortizzatori sociali l'Azienda non ha l'obbligo della contribuzione al Fondo Est, salvo che l'azienda medesima, per accordo sindacale o per sua scelta, non prosegua i versamenti [...] facendosi carico del relativo onere'. A month wholly in an unpaid leave posts no share; an employer that goes on paying bears it. The circular 2/2010 of the fund lists these leaves, the parental leave and the unpaid leave for sickness among them."
         }
       }
     ],
@@ -2822,7 +2825,7 @@
     "effective_until": null,
     "source": "https://www.fipe.it/wp-content/uploads/2025/02/Tabelle-retributive-2024.pdf",
     "verification_status": "unverified",
-    "source_hash": "0ac829322763c67c3fad39aec0eedaeb009ef3c8a04004c8b85e6e5ee1157e5a",
+    "source_hash": "14e871818663492156d9ffe0a49566cccf1bc797109b3e2ad678d58bc219d33d",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -2845,7 +2848,8 @@
             ]
           },
           "applies_to_kinds": [
-            "weekday"
+            "weekday",
+            "rest_day"
           ],
           "provenance": {
             "status": "verified",
@@ -2863,14 +2867,16 @@
               "quote": "Il lavoro straordinario è compensato con la retribuzione ragguagliata ad ore maggiorata del 30 per cento se diurno o 60 per cento se notturno."
             },
             "extraction": {
-              "method": "manual",
-              "extraction_timestamp": "2026-09-08T00:00:00",
-              "verification_status": "verified",
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-23T14:30:30Z",
               "effective_from": "2024-06-01",
-              "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-10-11T19:46:50Z",
-              "review_id": "2026-10-11-ai"
-            }
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T14:30:30Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-23-ai-pubblici-esercizi-fipe-angem-ristorazione-collettiva-holiday-overtime"
+            },
+            "note": "The overtime of the weekly rest day is here: art. 126 gives one rate by day, and the 20% of art. 132 is for the festività alone."
           }
         },
         {
@@ -2924,7 +2930,7 @@
             "periods": [
               {
                 "valid_from": "2024-06-01",
-                "value": 0.3,
+                "value": "0.5",
                 "provenance": null,
                 "valid_until": null
               }
@@ -2944,18 +2950,22 @@
                 "published_on": "2018-02-08",
                 "sha256": "32a2831b6ff1965adf82da1714f46ac6dc46102971012d6f646368837f72cf85"
               },
-              "page": "99",
-              "section": "Articolo 126 - Maggiorazione per lavoro straordinario, commi 1-2",
-              "quote": "Il lavoro straordinario è compensato con la retribuzione ragguagliata ad ore maggiorata del 30 per cento se diurno o 60 per cento se notturno."
+              "page": "99, 103",
+              "section": "Articolo 126 commi 1-3 e articolo 132 comma 1",
+              "quote": "Il lavoro straordinario è compensato con la retribuzione ragguagliata ad ore maggiorata del 30 per cento se diurno o 60 per cento se notturno. [...] (art. 132) Al personale che presta la propria opera nelle festività di cui al presente articolo è dovuta, oltre alla normale retribuzione giornaliera, la retribuzione per le ore di servizio effettivamente prestate, con la maggiorazione del 20 percento."
             },
+            "transformation": "The 30% by day of art. 126 plus the 20% of art. 132 for the overtime of a festività: 50%, by maintainer decision of 2026-12-23. Art. 126 c. 3 keeps from adding up only the overtime at night and the ordinary work at night.",
+            "note": "The reading not taken: the overtime premium absorbs the 20%, 30% by day and 60% at night. Ten hours of a level 4 on 15 August 2026 would be 124.91 by day and 153.74 at night, in place of 144.13 and 172.96. On the weekly rest day the 20% is not due: art. 132 names the festività alone, and that overtime takes the 30% (OT_DIURNO) or, at night, the 60%.",
             "extraction": {
               "method": "ai",
-              "model": "claude-opus-5-5",
-              "extraction_timestamp": "2026-10-12T10:33:23Z",
-              "verification_status": "unverified",
-              "effective_from": "2018-02-08"
-            },
-            "note": "Art. 126 sets the overtime rate by time of day only (night: from midnight to 6, c. 2), so it covers overtime on a holiday: 30% by day, 60% by night. Whether the 20% of art. 132 (work on a festività, p. 103) is added is not stated: the overtime rate absorbs it (maintainer decision of 2026-12-05, note HOLIDAY OVERTIME)."
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-23T14:30:30Z",
+              "effective_from": "2018-02-08",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T14:30:30Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-23-ai-pubblici-esercizi-fipe-angem-ristorazione-collettiva-holiday-overtime"
+            }
           }
         },
         {
@@ -2966,7 +2976,7 @@
             "periods": [
               {
                 "valid_from": "2024-06-01",
-                "value": 0.6,
+                "value": "0.8",
                 "provenance": null,
                 "valid_until": null
               }
@@ -2986,18 +2996,22 @@
                 "published_on": "2018-02-08",
                 "sha256": "32a2831b6ff1965adf82da1714f46ac6dc46102971012d6f646368837f72cf85"
               },
-              "page": "99",
-              "section": "Articolo 126 - Maggiorazione per lavoro straordinario, commi 1-2",
-              "quote": "Il lavoro straordinario è compensato con la retribuzione ragguagliata ad ore maggiorata del 30 per cento se diurno o 60 per cento se notturno."
+              "page": "99, 103",
+              "section": "Articolo 126 commi 1-3 e articolo 132 comma 1",
+              "quote": "Il lavoro straordinario è compensato con la retribuzione ragguagliata ad ore maggiorata del 30 per cento se diurno o 60 per cento se notturno. [...] (art. 132) Al personale che presta la propria opera nelle festività di cui al presente articolo è dovuta, oltre alla normale retribuzione giornaliera, la retribuzione per le ore di servizio effettivamente prestate, con la maggiorazione del 20 percento."
             },
+            "transformation": "The 60% at night of art. 126 plus the 20% of art. 132 for the overtime of a festività: 80%, by maintainer decision of 2026-12-23. Art. 126 c. 3 keeps from adding up only the overtime at night and the ordinary work at night.",
+            "note": "The reading not taken: the overtime premium absorbs the 20%, 30% by day and 60% at night. Ten hours of a level 4 on 15 August 2026 would be 124.91 by day and 153.74 at night, in place of 144.13 and 172.96. On the weekly rest day the 20% is not due: art. 132 names the festività alone, and that overtime takes the 30% (OT_DIURNO) or, at night, the 60%.",
             "extraction": {
               "method": "ai",
-              "model": "claude-opus-5-5",
-              "extraction_timestamp": "2026-10-12T10:33:23Z",
-              "verification_status": "unverified",
-              "effective_from": "2018-02-08"
-            },
-            "note": "Art. 126 sets the overtime rate by time of day only (night: from midnight to 6, c. 2), so it covers overtime on a holiday: 30% by day, 60% by night. Whether the 20% of art. 132 (work on a festività, p. 103) is added is not stated: the overtime rate absorbs it (maintainer decision of 2026-12-05, note HOLIDAY OVERTIME)."
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-23T14:30:30Z",
+              "effective_from": "2018-02-08",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T14:30:30Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-23-ai-pubblici-esercizi-fipe-angem-ristorazione-collettiva-holiday-overtime"
+            }
           }
         },
         {
@@ -3282,7 +3296,37 @@
             }
           }
         }
-      ]
+      ],
+      "individual_elements": {
+        "in_hourly_base": "included",
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "fipe-ccnl-2018-02-08",
+              "title": "CCNL per i dipendenti da aziende dei settori Pubblici Esercizi, Ristorazione Collettiva e Commerciale e Turismo, 8 febbraio 2018 (scansione firmata)",
+              "kind": "associazione",
+              "url": "https://www.confcommerciomilano.it/export/sites/unione/doc/contratti_lavoro/contrattazione_collettiva/ccnl_ristorazione_2018.pdf",
+              "published_on": "2018-02-08",
+              "sha256": "32a2831b6ff1965adf82da1714f46ac6dc46102971012d6f646368837f72cf85"
+            },
+            "section": "Arts. 157 c. 1, 159 and 160 - Elementi della retribuzione, retribuzione giornaliera e oraria",
+            "quote": "(1) Di norma, la retribuzione del lavoratore è distinta nelle seguenti voci: a) paga base nazionale; b) eventuali trattamenti salariali integrativi comunque denominati previsti per ciascun comparto nelle parti generale e speciale del presente Contratto; c) indennità di contingenza; d) eventuali scatti di anzianità nelle misure e con le modalità previste all'articolo 182;",
+            "page": "116"
+          },
+          "transformation": "Individual elements (superminimi, assegni ad personam) are in the hourly pay, by the general criterion: the words do not settle it. Arts. 159, 160 (p. 116) and 126 (p. 99) say 'retribuzione' alone; art. 157 c. 1 gives its items only 'di norma', and its letter b) names the integrativi of the Contratto without shutting out the others. It cuts both ways: with a superminimo of 100 a month at level 4, an unpaid day of August 2026 takes 3.84 more and the cap of a fine, three hours, is 1.74 higher. The reading not taken, the list of art. 157 closed on the collective items: ten hours of daytime overtime are 124.91 in place of 132.47. Read on the page images.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-23T12:56:21Z",
+            "effective_from": "2018-02-08",
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-23T12:56:21Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-23-ai-pubblici-esercizi-fipe-angem-ristorazione-collettiva-superminimo"
+          }
+        }
+      }
     },
     "absence_rules": {
       "daily_divisor_method": "by_26",
@@ -3310,8 +3354,10 @@
           "verified_by": "claude-opus-5-5",
           "verified_at": "2026-10-11T19:46:50Z",
           "review_id": "2026-10-11-ai"
-        }
-      }
+        },
+        "transformation": "Art. 159 c. 2 (p. 116): 'Tale indice è valido a tutti i fini contrattuali ivi compresi i casi di trattenuta per assenze non retribuite': each day of absence deducts 1/26 in a month of 27 working days too. The clause prices a day of absence and does not speak of the day worked: that it is paid is our reading, from the law (art. 36 Cost., art. 2094 c.c.), and not the clause's. Absent on 26 working days of the 27 of July 2026 the 4th level keeps one quota for the day worked, 67.65 in the pubblici esercizi and 66.11 in the ristorazione collettiva. The clause taken alone deducts 26/26 and pays nothing for it."
+      },
+      "quota_per_absent_day": true
     },
     "leave_rules": {
       "default_annual_days": "26",
@@ -3597,6 +3643,7 @@
         ],
         "includes_patron_saint": true,
         "includes_fourth_november": true,
+        "when_denied": "whole",
         "provenance": {
           "status": "verified",
           "location": {
@@ -3612,16 +3659,16 @@
             "section": "Art. 131 cc. 1 and 4 - Festività; Art. 133 c. 5 - IV novembre",
             "quote": "[Art. 131] (1) Le festività per le quali viene stabilito il trattamento economico di cui al presente articolo sono le seguenti: [...] Patrono della Città [...] (4) A tutto il personale assente nelle giornate di festività, per riposo settimanale, per malattia, infortunio, dovrà essere corrisposta una giornata di retribuzione contrattuale senza alcuna maggiorazione. [Art. 133, IV novembre] (5) Al lavoratore assente nella suddetta giornata per malattia, infortunio, gravidanza o puerperio [...] dovrà essere corrisposta [...] la integrazione delle indennità corrisposte dagli Istituti medesimi fino a raggiungere il cento per cento della retribuzione giornaliera."
           },
-          "transformation": "On a weekday holiday of the list of art. 131 c. 1 falling in a sickness, the day reaches a whole day of contractual pay, gross ('una giornata di retribuzione contrattuale'), the insurer's share of the day netted.",
-          "note": "The list of c. 1 is closed ('sono le seguenti'): it names the 'Patrono della Città' (includes_patron_saint) and not 4 October, a holiday from 2026 by L. 151/2025 (excluded_days). Whether the day adds to the indemnity of the insurer or takes it in is not said: read as reaching a whole day, not two, since c. 4 owes 'una giornata'. 4 November has left the national calendar (L. 54/1977) and art. 133 c. 5 keeps the hundred per cent for it (includes_fourth_november). The renewal of 2024 leaves arts. 131-133 as they are. The staff paid by the percentuale di servizio (art. 132 c. 2) is not modelled. L. 90/1954 arts. 2 and 3 keep the pay of every holiday of L. 260/1949 art. 2, 4 October now among them, in a sickness or an injury of the private workers paid by the hours they work: the staff under this rule is paid by the month (arts. 159-160 draw the day and the hour from the monthly pay), and the extra and surroga staff, the only one paid by the hour, is hired for at most three days (art. 104 c. 1) at a rate that takes in every institute (art. 164 c. 3).",
+          "transformation": "On a weekday holiday of the list of art. 131 c. 1 falling in a sickness, the day reaches a whole day of contractual pay, gross ('una giornata di retribuzione contrattuale'), the insurer's share of the day netted. The whole day too when INPS denies the sickness.",
+          "note": "The list of c. 1 is closed ('sono le seguenti'): it names the 'Patrono della Città' (includes_patron_saint) and not 4 October, a holiday from 2026 by L. 151/2025 (excluded_days). Whether the day adds to the indemnity of the insurer or takes it in is not said: read as reaching a whole day, not two, since c. 4 owes 'una giornata'. 4 November has left the national calendar (L. 54/1977) and art. 133 c. 5 keeps the hundred per cent for it (includes_fourth_november). The renewal of 2024 leaves arts. 131-133 as they are. The staff paid by the percentuale di servizio (art. 132 c. 2) is not modelled. L. 90/1954 arts. 2 and 3 keep the pay of every holiday of L. 260/1949 art. 2, 4 October now among them, in a sickness or an injury of the private workers paid by the hours they work: the staff under this rule is paid by the month (arts. 159-160 draw the day and the hour from the monthly pay), and the extra and surroga staff, the only one paid by the hour, is hired for at most three days (art. 104 c. 1) at a rate that takes in every institute (art. 164 c. 3). In a sickness INPS denies, which counts only when the caller states inps_recognized=False, the employer owes the whole day (when_denied): c. 4 owes 'una giornata di retribuzione contrattuale' for the holiday itself, not a top-up of the indemnity. For 4 November art. 133 c. 5 names 'la integrazione delle indennità corrisposte dagli Istituti medesimi': the whole day is the reading more favourable to the worker (general criterion). The reading not taken owes nothing on 4 November of a denied sickness, 65.10 EUR less for a level 4 in 2026.",
           "extraction": {
             "method": "ai",
             "model": "claude-opus-5-6",
-            "extraction_timestamp": "2026-12-23T07:50:22Z",
+            "extraction_timestamp": "2026-12-23T09:19:49Z",
             "effective_from": "2018-02-08",
             "verified_by": "claude-opus-5-6",
-            "verified_at": "2026-12-23T07:50:22Z",
-            "review_id": "2026-12-23-ai-pubblici-esercizi-fipe-angem-ristorazione-collettiva-absences-fines-notice"
+            "verified_at": "2026-12-23T09:19:49Z",
+            "review_id": "2026-12-23-ai-pubblici-esercizi-fipe-angem-ristorazione-collettiva-holiday-denied-sickness"
           }
         }
       },
@@ -4070,15 +4117,16 @@
             "section": "Art. 144 c. 1 c) - Sanzioni disciplinari",
             "quote": "c) multa non superiore all'importo di tre ore di lavoro;"
           },
-          "transformation": "Three hours of the hourly base of the CCNL (art. 160), below the four of art. 7 c. 4 L. 300/1970, for every fine but that of an unjustified absence of up to five days.",
+          "transformation": "Three hours of the hourly base of the CCNL (art. 160), below the four of art. 7 c. 4 L. 300/1970, for every fine, that of an unjustified absence included (absence_fine_cap, the lower of the two).",
           "extraction": {
             "method": "ai",
             "model": "claude-opus-5-6",
-            "extraction_timestamp": "2026-12-23T07:50:22Z",
+            "extraction_timestamp": "2026-12-23T11:36:33Z",
             "effective_from": "2018-02-08",
             "verified_by": "claude-opus-5-6",
-            "verified_at": "2026-12-23T07:50:22Z",
-            "review_id": "2026-12-23-ai-pubblici-esercizi-fipe-angem-ristorazione-collettiva-absences-fines-notice"
+            "verified_at": "2026-12-23T11:36:33Z",
+            "review_id": "2026-12-23-ai-pubblici-esercizi-fipe-angem-ristorazione-collettiva-absence-fine-cap",
+            "verification_status": "verified"
           }
         }
       }
@@ -4109,16 +4157,17 @@
           "section": "Art. 145 c. 2 - Assenze non giustificate",
           "quote": "(2) Nel caso di assenza non giustificata oltre alla mancata corresponsione della retribuzione potrà essere applicata, nel caso di assenza fino a tre giorni, una multa non eccedente l'importo del cinque per cento della retribuzione non corrisposta e nel caso di assenza fino a cinque giorni una multa non eccedente l'importo del dieci per cento della retribuzione non corrisposta."
         },
-        "transformation": "5% of the pay of one to three days, 10% of that of four and five (DisciplinaryFineEvent.unjustified_absence true with absence_days), the day at 1/26 of the month (art. 159). The clause is the special one and takes the place of the three hours of art. 144, the four of the law staying above it.",
-        "note": "The band is that of the whole absence, not a share a day by day. A longer absence has no cap here (art. 144 c. 7 a) stops at five days too): the four hours of the law are the only one, with a notice. The reading not taken: art. 144 c. 7 a) (p. 111) names the unjustified absences of up to five days among the cases of the fine, whose cap is the three hours of c. 1 c), so the lower of the two would hold.",
+        "transformation": "5% of the pay of one to three days, 10% of that of four and five (DisciplinaryFineEvent.unjustified_absence true with absence_days), the day at 1/26 of the month (art. 159). The three hours of art. 144 c. 1 c) (p. 110) are the cap of every fine and hold next to it: art. 144 c. 7 a) names among the cases of its fine the unjustified absences 'fino ad un massimo di cinque giorni', and art. 145 c. 2 does not set that cap aside. The lower of the two stops the fine (general criterion).",
+        "note": "The band is that of the whole absence, not a share a day by day. Up to four days the share is below the three hours; at five days they come first: level 4 in March 2026, 28.83 and not 31.78. The reading not taken: art. 145 as the special clause, in place of the three hours. Past five days art. 145 has no share and the three hours hold alone. Arts. 144 and 145 read to the end on the page images.",
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-6",
-          "extraction_timestamp": "2026-12-23T07:50:22Z",
+          "extraction_timestamp": "2026-12-23T11:36:33Z",
           "effective_from": "2018-02-08",
           "verified_by": "claude-opus-5-6",
-          "verified_at": "2026-12-23T07:50:22Z",
-          "review_id": "2026-12-23-ai-pubblici-esercizi-fipe-angem-ristorazione-collettiva-absences-fines-notice"
+          "verified_at": "2026-12-23T11:36:33Z",
+          "review_id": "2026-12-23-ai-pubblici-esercizi-fipe-angem-ristorazione-collettiva-absence-fine-cap",
+          "verification_status": "verified"
         }
       }
     },
@@ -4820,6 +4869,178 @@
           "Every overtime and premium stayed out of the TFR base, with a notice that the clause was not read.",
           "Art. 217 names neither overtime nor premiums (c. 5 left out the scatti only, from 1 January 2018 to 31 October 2021) and c. 2 sends the calculation to L. 297/1982, so art. 2120 c. 2 c.c. decides: every sum paid 'a titolo non occasionale' is in, regular overtime too.",
           "The bands of the part-time supplementary hours (30%, art. 79 c. 5, p. 80) and of the elastic clauses (art. 82, p. 81) were missing: without a multiplier the run was refused, and with one the hours would have entered the TFR base."
+        ]
+      },
+      {
+        "id": "2026-12-23-ai-pubblici-esercizi-fipe-angem-ristorazione-collettiva-absence-fine-cap",
+        "date": "2026-12-23",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Arts. 144 and 145 of the 2018 text, on the page images (PDF pp. 110-112).",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.absence_fine_cap",
+          "work_rules.fine_caps"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.confcommerciomilano.it/export/sites/unione/doc/contratti_lavoro/contrattazione_collettiva/ccnl_ristorazione_2018.pdf",
+            "sha256": "32a2831b6ff1965adf82da1714f46ac6dc46102971012d6f646368837f72cf85"
+          }
+        ],
+        "findings": [
+          "The fine for an unjustified absence stops at the three hours of every fine too, by the general criterion: art. 144 c. 7 a) names those absences among the cases of its own fine and art. 145 c. 2 does not set the cap aside. Level 4 in March 2026, five days: 31.78 before, 28.83 now; six days and more, which had the four hours of the law alone, 28.83 too. Up to four days nothing changes."
+        ]
+      },
+      {
+        "id": "2026-12-23-ai-pubblici-esercizi-fipe-angem-ristorazione-collettiva-fondo-est-unpaid-leave",
+        "date": "2026-12-23",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Regulation of Fondo Est, arts. 3, 4.1 and 4.2, on the contribution in a month without pay.",
+        "independence": "same_process",
+        "checked": [
+          "parameters.health_funds fondo_est"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.fondoest.it/public/uploads/2026-11-26/Regolamento-delle-attivit%C3%A0-2027.pdf",
+            "sha256": "813e3b864457858332fa60489b58e3e67d85f7fd5937eca2ce322d7871033e6a"
+          },
+          {
+            "url": "https://www.fondoest.it/public/uploads/2023-06-21/Circ-3-23-Modifiche-Regolamento-Attivit%C3%A0.pdf",
+            "sha256": "84653f4cc7f0b2ee97f6c4b1fd4f4f600793af808bca9ca85cd6efda9b9c28fb"
+          },
+          {
+            "url": "https://www.fondoest.it/public/uploads/files/circolare%202.16%20mod.%20Regolamento%20+%20all..pdf",
+            "sha256": "58d46b88bb99079e1d0bfd7b5c28beda31a75f6845e7040cd77aebe6bd0b5d96"
+          },
+          {
+            "url": "https://www.fondoest.it/public/uploads/files/CIRCOLARE_2_2010%20-%20Versamento%20volontario.pdf",
+            "sha256": "d309e2e86a79c14dce16c49a25df3e3f1e27fce74316fc8879368b822d0858fa"
+          }
+        ],
+        "findings": [
+          "A month of 2026 wholly in an unpaid leave charged the employer 12.0 EUR and the 10% of solidarity. Nothing is due: the regulation suspends the contribution."
+        ]
+      },
+      {
+        "id": "2026-12-23-ai-pubblici-esercizi-fipe-angem-ristorazione-collettiva-quota-per-absent-day",
+        "date": "2026-12-23",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Art. 159 cc. 1-2 of the 2018 text (p. 116, OCR of the scan), on the deduction of an unpaid absence past half of the month in the catering companies; the renewal of 5 June 2024 (OCR of the scan) searched for a change of the article.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.absence_rules"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.confcommerciomilano.it/export/sites/unione/doc/contratti_lavoro/contrattazione_collettiva/ccnl_ristorazione_2018.pdf",
+            "sha256": "32a2831b6ff1965adf82da1714f46ac6dc46102971012d6f646368837f72cf85"
+          },
+          {
+            "url": "https://www.fipe.it/wp-content/uploads/2024/06/Contratto-CCNL-05_06_24.pdf",
+            "sha256": "b133dcca1351c72309389e53eeea21cb9b0459c82736423749206d6f11235c43"
+          }
+        ],
+        "findings": [
+          "An unpaid absence of 1 to 20 July 2026 (17 working days) deducted 1,057.72 EUR at the 4th level, one quota less than the days: the clause deducts 17/26, 1,123.82 EUR.",
+          "The renewal does not replace art. 159, and neither text sets another daily quota for the catering companies.",
+          "The note took the pay of the day worked from the clause: it is our reading, from art. 36 Cost. and art. 2094 c.c., and the note now says so. The clause taken alone deducts 26/26 for 26 days of absence. No amount changes."
+        ]
+      },
+      {
+        "id": "2026-12-23-ai-pubblici-esercizi-fipe-angem-ristorazione-collettiva-holiday-denied-sickness",
+        "date": "2026-12-23",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Arts. 131 cc. 1-6 and 133 c. 5 of the CCNL of 8 February 2018 on the page images (PDF pp. 102 and 104), for a holiday in a sickness INPS denies.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.sickness_rules.holiday"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.confcommerciomilano.it/export/sites/unione/doc/contratti_lavoro/contrattazione_collettiva/ccnl_ristorazione_2018.pdf",
+            "sha256": "32a2831b6ff1965adf82da1714f46ac6dc46102971012d6f646368837f72cf85"
+          }
+        ],
+        "findings": [
+          "In a sickness INPS denies, a holiday paid only the day less the INPS rate that INPS had not paid: 13.02 in place of 65.10 EUR for a level 4 from September 2026, a figure of no reading of art. 131 c. 4.",
+          "The reading not taken for 4 November (art. 133 c. 5, an integration of the indemnity) is in the note with its amount."
+        ]
+      },
+      {
+        "id": "2026-12-23-ai-pubblici-esercizi-fipe-angem-ristorazione-collettiva-superminimo",
+        "date": "2026-12-23",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "The individual elements in the hourly pay: arts. 126 (PDF p. 99), 157, 159 and 160 (p. 116) of the CCNL of 8 February 2018, on the page images.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.time_supplements.individual_elements"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.confcommerciomilano.it/export/sites/unione/doc/contratti_lavoro/contrattazione_collettiva/ccnl_ristorazione_2018.pdf",
+            "sha256": "32a2831b6ff1965adf82da1714f46ac6dc46102971012d6f646368837f72cf85"
+          }
+        ],
+        "findings": [
+          "The file had no rule on a superminimo in the hourly pay: overtime, night and holiday work and an unpaid day of a worker with one were refused, unless the caller stated the amount. It is in, by the general criterion, with the same words as the main file: ten hours of daytime overtime of a level 4 with 100 a month are 132.47 in August 2026. The holiday overtime is not touched."
+        ]
+      },
+      {
+        "id": "2026-12-23-ai-pubblici-esercizi-fipe-angem-ristorazione-collettiva-holiday-overtime",
+        "date": "2026-12-23",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Overtime on a holiday and on the weekly rest day: arts. 126 and 132, PDF pp. 99 and 103 (page images).",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.time_supplements.overtime_bands"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.confcommerciomilano.it/export/sites/unione/doc/contratti_lavoro/contrattazione_collettiva/ccnl_ristorazione_2018.pdf",
+            "sha256": "32a2831b6ff1965adf82da1714f46ac6dc46102971012d6f646368837f72cf85"
+          }
+        ],
+        "findings": [
+          "Overtime on a festività was paid 30% by day and 60% at night: 50% and 80%, by maintainer decision of 2026-12-23.",
+          "The rest day had no band and took the holiday one: it is now with the working days, at the same 30%."
+        ]
+      },
+      {
+        "id": "2026-12-24-ai-pubblici-esercizi-fipe-angem-ristorazione-collettiva-omitted-fund-in-pay",
+        "date": "2026-12-24",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Arts. 157, 159 and 160 (PDF p. 116) of the CCNL of 8 February 2018, art. 186 c. 12 of the renewal of 5 June 2024 (p. 18), on the page images: whether the element of an employer that does not pay Fondo Est is in the hourly and daily pay.",
+        "independence": "same_process",
+        "checked": [
+          "parameters.health_funds"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.confcommerciomilano.it/export/sites/unione/doc/contratti_lavoro/contrattazione_collettiva/ccnl_ristorazione_2018.pdf",
+            "sha256": "32a2831b6ff1965adf82da1714f46ac6dc46102971012d6f646368837f72cf85"
+          },
+          {
+            "url": "https://www.fipe.it/wp-content/uploads/2024/06/Contratto-CCNL-05_06_24.pdf",
+            "sha256": "b133dcca1351c72309389e53eeea21cb9b0459c82736423749206d6f11235c43"
+          }
+        ],
+        "findings": [
+          "The element was paid each month, in the thirteenth, the fourteenth and the TFR, and left out of the hourly and daily pay. The clause says that it 'rientra nella retribuzione' of art. 157. Level 4 in August 2026, ten hours of overtime: 124.91 before, 126.12 now. The deduction of an unpaid day rises too: 63.57 before, 64.18 now."
         ]
       }
     ],

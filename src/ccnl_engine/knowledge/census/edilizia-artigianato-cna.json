@@ -683,10 +683,18 @@
       },
       "discriminant": "prevedi_by_level",
       "rule": "src/ccnl_engine/knowledge/agreement/edilizia-artigianato-cna.json#parameters.contractual_fund_contribution",
-      "calculation": "src/ccnl_engine: complementary_pension",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Add an exact edilizia-artigianato-cna test for Art. 92 (complementary_pension_prevedi_by_level) exercising the quoted rule and values through parameters.contractual_fund_contribution; no clause-specific collected test establishes this variant."
+      "calculation": "src/ccnl_engine: pension_fund",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/fund/test_prevedi_new_hires_text.py::test_table_a[edilizia-artigianato-cna-7-16.40]",
+        "tests/knowledge/ccnl_engine/fund/test_prevedi_new_hires_text.py::test_table_a[edilizia-artigianato-cna-7Q-16.40]",
+        "tests/knowledge/ccnl_engine/fund/test_prevedi_new_hires_text.py::test_table_b[edilizia-artigianato-cna-1-52]",
+        "tests/knowledge/ccnl_engine/fund/test_prevedi_new_hires_text.py::test_table_b[edilizia-artigianato-cna-2-60]",
+        "tests/knowledge/ccnl_engine/fund/test_prevedi_new_hires_text.py::test_table_b[edilizia-artigianato-cna-3-68]",
+        "tests/knowledge/ccnl_engine/fund/test_prevedi_new_hires_text.py::test_table_b[edilizia-artigianato-cna-4-72]",
+        "tests/knowledge/ccnl_engine/fund/test_prevedi_new_hires_text.py::test_table_b[edilizia-artigianato-cna-5-78]"
+      ],
+      "remediation": "Recheck the linked tests against tables A and B of the accord of 4 July 2025 when the text changes."
     },
     {
       "id": "complementary_pension_voluntary_operai_extra_1_2024_2026",
@@ -982,11 +990,13 @@
         "section": "Art. 98"
       },
       "discriminant": "sanedil_impiegati_026",
-      "rule": "No encoded Art. 98 rule/value in src/ccnl_engine/knowledge/agreement/edilizia-artigianato-cna.json#work_rules or parameters; no corresponding CCNL engine computation.",
-      "calculation": "src/ccnl_engine: healthcare_fund",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Encode Art. 98 (healthcare_fund_sanedil_impiegati_026) values/conditions in the bundle and add an engine path and exact-CCNL test. Encode the clause-specific values/conditions in the bundle, implement their engine computation and add an exact-CCNL test."
+      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-artigianato-cna.json#parameters.health_funds",
+      "calculation": "src/ccnl_engine: health_fund",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/fund/test_sanedil_building_text.py::test_the_impiegati_pay_on_the_month[edilizia-artigianato-cna]"
+      ],
+      "remediation": "Recheck the linked tests against art. 98 when the text changes."
     },
     {
       "id": "healthcare_fund_sanedil_operai_060",
@@ -997,11 +1007,13 @@
         "section": "Art. 98"
       },
       "discriminant": "sanedil_operai_060",
-      "rule": "No encoded Art. 98 rule/value in src/ccnl_engine/knowledge/agreement/edilizia-artigianato-cna.json#work_rules or parameters; no corresponding CCNL engine computation.",
-      "calculation": "src/ccnl_engine: healthcare_fund",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Encode Art. 98 (healthcare_fund_sanedil_operai_060) values/conditions in the bundle and add an engine path and exact-CCNL test. Encode the clause-specific values/conditions in the bundle, implement their engine computation and add an exact-CCNL test."
+      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-artigianato-cna.json#parameters.health_funds",
+      "calculation": "src/ccnl_engine: health_fund",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/fund/test_sanedil_building_text.py::test_the_operai_pay_on_120_hours_at_least[edilizia-artigianato-cna]"
+      ],
+      "remediation": "Recheck the linked tests against art. 98 when the text changes."
     },
     {
       "id": "late_payment_interest_impiegati",
@@ -1121,11 +1133,14 @@
         "section": "Art. 81"
       },
       "discriminant": "full_pay",
-      "rule": "No encoded Art. 81 rule/value in src/ccnl_engine/knowledge/agreement/edilizia-artigianato-cna.json#work_rules or parameters; no corresponding CCNL engine computation.",
-      "calculation": "src/ccnl_engine: maternity",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement 100% maternity pay including statutory offset. Encode the clause-specific values/conditions in the bundle, implement their engine computation and add an exact-CCNL test."
+      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-artigianato-cna.json#work_rules.insured_absence.maternity",
+      "calculation": "maternity",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_building_maternity_text.py::test_a_month_of_leave_is_topped_up_to_the_whole_pay[edilizia-artigianato-cna-impiegato]",
+        "tests/knowledge/ccnl_engine/absence/test_building_maternity_text.py::test_a_month_of_leave_is_topped_up_to_the_whole_pay[edilizia-artigianato-cna-operaio]"
+      ],
+      "remediation": "100% for the whole leave. A father in place of the mother is stated with the same event."
     },
     {
       "id": "night_work_impiegati",

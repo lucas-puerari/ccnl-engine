@@ -53,7 +53,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Last renewal** | 2025-02-21 |
-| **Last review** | 2026-12-23 |
+| **Last review** | 2026-12-24 |
 | **Latest salary tranche** | 2027-03-01 |
 
 ## Review history
@@ -118,6 +118,9 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-12-17 | nemotron-3.5-super-vl (ai) | The minimums of the rows b) and c), the 48 hours of art. 6, the 1/208 of art. 11 and the 9.6 holiday hours of art. 17, read again by a model of another family than the one of the entry 2026-12-17-ai-edilizia-ance-discontinuous (claude-opus-5-5). | confirmed | sha256 of both documents match.<br>ANCE table: b) 5,55 5,81 6,07 and c) 4,94 5,17 5,40 under 01/02/2025, 01/03/2026, 01/03/2027, verbatim.<br>2010 text p. 28 '48 ore settimanali medie annue', p. 31 'a 1/208 dell'ex indennità di contingenza mensile', p. 37 '9,6 ore', verbatim.<br>5,81 x 208 = 1208,48; 5,17 x 208 = 1075,36; 512,87 / 208 = 2,4657. |
 | 2026-12-22 | claude-opus-5-6 (ai) | The apprenticeship annex of the coordinated text of the CCNL of 21 February 2025 (PDF p. 84, page image) with art. 32 (p. 35): the withdrawal of an operaio at the end of the training. | corrected | The annex starts the seven or ten working days of art. 32 from the end of the training; the run started them from the act. |
 | 2026-12-23 | claude-opus-5-6 (ai) | The holidays paid on a Sunday: Art. 17 Festività (operai), PDF p. 18-19. | corrected | Art. 17 point 3) lists '4 ottobre – S. Francesco (dall’anno 2026)', owed as 8 hours on a Saturday or Sunday too: the hours stay a fact of the caller, no amount of the engine changes. |
+| 2026-12-23 | claude-opus-5-6 (ai) | How long the maternity top-up lasts: Art. 81 — Occupazione femminile e tutela della maternità, PDF p. 70 (page image). | corrected | The file counted 150 days of leave, which the clause does not say: The clause names the leave of art. 22 c. 1, with no length of its own.<br>The compulsory leave is longer than 150 days: the last days, and those of a late birth, had the indemnity of the INPS alone. |
+| 2026-12-23 | claude-opus-5-6 (ai) | The paternity leave in the maternity clause: Art. 81, PDF p. 70. | corrected | The note said the paternity leave was not modelled. The father in place of the mother is stated with the maternity event and is already topped up; the ten days of art. 27-bis are at 100% by the law. |
+| 2026-12-24 | claude-opus-5-6 (ai) | The accord of 4 July 2025 on the Prevedi contribution, tables A and B on the page images, and the addendum of 15 July 2025. | corrected | The accord starts from the hires of 1 October 2025; a fixed term of up to three months of a worker hired before owed the contribution and paid none.<br>A permanent hire paid the contribution from the first month instead of the fourth, and the sum at the end of an employment of up to three months was not paid. |
 
 ## Salary table
 
@@ -159,7 +162,7 @@ Each simplification below is a model limitation of the registry. An open limitat
     **Remediation:** When the decree for 2026 is out, model the cut: its rate on the employer contributions other than IVS less the 0.30% for continuing training (not the base the hiring exemptions cut), for full-time operai on 40 hours of a firm the INPS admitted (an employer input), and the same cut on the Cassa Edile contributions.
 
 !!! note "sickness_inps_daily_base · sickness · impact unknown · resolved"
-    The INPS share of a sick day is computed on the INPS daily base of the episode, on the days INPS pays (the weekdays of an operaio, every day but the national holidays on a Sunday of an impiegato, point 7.3 of INPS circ. 134368/1981): the retribuzione media globale giornaliera of the month before the illness (INPS circ. 134368/1981 point 11; circ. 55/2024 Allegato 1), whole or partial month, impiegato or operaio, or for the lavoratori dello spettacolo the average pay of the last 40 daily contributions, capped for a fixed-term worker (INPS circ. 132/2021 par. 2.4). The base is a fact of the payroll history the episode states (SicknessEpisode.inps_base).
+    The INPS share of a sick day is computed on the INPS daily base of the episode, on the days INPS pays (the weekdays of an operaio, every day but the national holidays on a Sunday of an impiegato, points 7.2.1 and 7.2.2 of INPS circ. 134368/1981): the retribuzione media globale giornaliera of the month before the illness (INPS circ. 134368/1981 point 11; circ. 55/2024 Allegato 1), whole or partial month, impiegato or operaio, or for the lavoratori dello spettacolo the average pay of the last 40 daily contributions, capped for a fixed-term worker (INPS circ. 132/2021 par. 2.4). The base is a fact of the payroll history the episode states (SicknessEpisode.inps_base).
 
     **Applies when:** `sickness` applies; the run takes the engine code path.
 

@@ -70,7 +70,7 @@ class IndividualElementsRule(BaseModel):
     Attributes:
         in_hourly_base: Where the elements enter.
         provenance: Source of the rule; the engine reads it only when
-            ``verified``.
+            ``verified``, or ``derived`` from a clause that does not settle it.
     """
 
     model_config = ConfigDict(extra="forbid", frozen=True)
@@ -150,10 +150,19 @@ class SupplementBand(BaseModel):
             fiduciari art. 14: "un compenso pari al 10% della quota
             giornaliera della normale retribuzione", art. 10: "22 o 26 per
             la determinazione della retribuzione giornaliera").
+        day_minimum: Whether the share of the day is the least a call pays:
+            the hours of the event, paid as overtime by their own event, are
+            taken off it (Logistica art. 76 c. 5: "un compenso non inferiore
+            alla metà della retribuzione di fatto").
         base: Monthly pay elements of its hourly base when the CCNL names
             others than those of :attr:`TimeSupplements.hourly_base_method`
             (Pubblici Esercizi art. 130: paga base and contingenza only);
             ``None`` for the hourly base of the CCNL.
+        base_excluded: Allowances its hourly base leaves out, in place of
+            :attr:`TimeSupplements.hourly_base_excluded`, when the CCNL lists
+            other elements for it (Edilizia ANCE art. 43: the Saturday 8% on
+            the elements 1-5, 7 and 8 of art. 44, art. 54 on 1-5, 8 and 9);
+            ``None`` for those of the CCNL.
         hours_paid_apart: ``True`` when the CCNL also pays the hours
             themselves on top of the monthly pay ("oltre alla normale
             retribuzione, quella per le ore"), ``False`` when the monthly pay
@@ -196,6 +205,10 @@ class SupplementBand(BaseModel):
         tfr: Whether its pay enters the TFR base, in place of what
             :class:`~ccnl_engine.working_time.tfr.models.SupplementTfrRule`
             says of the premiums; ``None`` takes the rule.
+        ordinary_tax: Whether its pay is taxed as ordinary pay: an allowance
+            counted in turns that is no pay of a shift, a night or a holiday
+            (Logistica art. 9 c. 15: "una indennità di disagio pari a 50 euro
+            per ogni settimana"), out of the work-time substitute tax.
         provenance: Source of the band.
     """
 
@@ -209,7 +222,9 @@ class SupplementBand(BaseModel):
     per_shift: bool = False
     shift_divisor: int | None = Field(default=None, ge=1)
     per_day: bool = False
+    day_minimum: bool = False
     base: HourlyBaseMethod | None = None
+    base_excluded: tuple[str, ...] | None = None
     hours_paid_apart: bool | None
     service: str | None = Field(default=None, pattern=r"^[a-z][a-z0-9_]*$")
     role: str | None = None
@@ -223,6 +238,7 @@ class SupplementBand(BaseModel):
     sunday_apart: bool = False
     premium_on_actual_pay: bool = False
     tfr: SupplementTfr | None = None
+    ordinary_tax: bool = False
     provenance: RuleProvenance
 
     @model_validator(mode="after")
@@ -234,10 +250,14 @@ class SupplementBand(BaseModel):
 
         Raises:
             ValueError: When ``fixed_per_hour`` and ``per_shift`` are both
-                set, or ``per_day`` is set with either or on an added band.
+                set, or ``per_day`` is set with either or on an added band,
+                or ``day_minimum`` without it.
         """
         if self.per_day and (self.fixed_per_hour or self.per_shift or self.added):
             msg = f"supplement band {self.code} paid per day is a share of the day"
+            raise ValueError(msg)
+        if self.day_minimum and not self.per_day:
+            msg = f"supplement band {self.code} has a day_minimum but no per_day"
             raise ValueError(msg)
         if self.fixed_per_hour and self.per_shift:
             msg = f"supplement band {self.code} is paid per hour or per turn, not both"
