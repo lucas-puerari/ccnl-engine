@@ -307,12 +307,13 @@
           }
         ],
         "findings": [
-          "Art. 47: the file had the struck rates of the redline, 50/35/20%; the text in force has 30/20/10%. Level 5, March 2026: 23.83 a day instead of 39.72.",
+          "Art. 47: the file had the struck rates of the redline, 50/35/20%; the text in force has 30/20/10%. Level 5, March 2026: 28.59 a day, the fifth of the 39 hours over 169, instead of 39.72.",
           "Art. 69: 175 hours and 30 minutes a year, 22.5 days of a week of five, with their accrual and their pay at the end; the file had 26 days without a source and no accrual.",
           "Quadro: the 51.65 of the graphic sector were in the pay: 2,794.24 instead of 2,845.89 in 2026. The other levels match the table signed on 14 April 2025.",
           "Art. 36: 61% for the overtime at night and on holidays of the staff of a night shift, 15% for the Sunday and the night of guards, drivers, custodians and porters: the file paid 55% to all.",
           "Art. 10 bis: the flex benefits, 300 a year until 2027, were missing.",
-          "Arts. 53, 71, 74 and 82: the whole pay in the maternity leave and in the work injury and the notice were missing."
+          "Arts. 53, 71, 74 and 82: the whole pay in the maternity leave and in the work injury and the notice were missing.",
+          "Day of absence: 1/26 had no clause behind it, only the quota of a holiday on a Sunday. It is now 7.8 hours over 169, the only day the CCNL defines: 97.18 instead of 80.98 at level 5 with two increments."
         ]
       },
       {
@@ -351,7 +352,7 @@
           }
         ],
         "findings": [
-          "Trasferta: a first reading from the OCR alone, where the struck figures stand beside the new ones, took 50/35/20% as in force; on the image and the printed article it reads 30% and 150 km, 50 and 50 struck, then 20 and 10%, for the days of work. No divisor of the day in either edition: 1/26 stays a declared reading.",
+          "Trasferta: a first reading from the OCR alone, where the struck figures stand beside the new ones, took 50/35/20% as in force; on the image and the printed article it reads 30% and 150 km, 50 and 50 struck, then 20 and 10%, for the days of work. No divisor of the day in either edition: the day of the ferie, a fifth of the 39 hours, is a declared reading.",
           "The eleven minimi at the three dates, the premiums of 55, 61 and 15%, the levels 7 and 9 of the discontinuous workers, the flex benefits, the 51.65 of the graphic sector alone, the whole pay in the maternity and in the injury and the notice terms are the same.",
           "Notice: it reads the levels 8 and 10 as absent from the groups and level 8 as one of operai in the classification, 'Fino al 3° livello' as open between level 3 alone and level 3 and those below it, and the quadri as not named in the general terms: the file declares its reading of each.",
           "Ferie: it reads 175 hours and 30 minutes in the signed text and 173 hours and 15 minutes in the print and does not choose; the file follows the signed text, the only figure that is four and a half weeks of the 39 hours."
@@ -2135,7 +2136,7 @@
     "effective_until": null,
     "source": "https://www.cdltorino.it/ccnl-informatica-piccola-industria-rettifica-tabelle-retributive/",
     "verification_status": "unverified",
-    "source_hash": "6f54a8b14e7f9915a1919f52d17bde7d2de288420dc57b447c0f857dd35fd3e0",
+    "source_hash": "6590f8e061d3e606b85324e8f96ebc31835bdcb398c71b910da5c1e50a591c22",
     "published_at": "2026-09-07",
     "source_type": "commercial_secondary"
   },
@@ -2841,29 +2842,29 @@
       ]
     },
     "absence_rules": {
-      "daily_divisor_method": "by_26",
-      "daily_hours": null,
+      "daily_divisor_method": "by_hourly",
+      "daily_hours": "7.8",
       "provenance": {
         "status": "verified",
         "location": {
           "source_document": {
-            "document_id": "unimatica-ccnl-2021-edizione-a-stampa",
-            "title": "CCNL UNIGEC/UNIMATICA Confapi 9 marzo 2021, edizione a stampa (SLC-CGIL)",
+            "document_id": "unimatica-ccnl-2018-cnel-90438",
+            "title": "CCNL UNIGEC/UNIMATICA Confapi, accordo 9 luglio 2018 (CNEL 90438)",
             "kind": "associazione",
-            "url": "https://www.slc-cgil.it/images/20210309-CCNL_CONFAPI_UNIGEC_UNIMATICA.pdf",
-            "sha256": "6bbe76bde0c25e44094fcc648466fa38812a877349d9a9115aff15ba35e01d21"
+            "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/90438",
+            "sha256": "10335cae1af07ac048cc8bdf5c1db86f84b5053364031b6b5f64b0fe3ac7e0c5"
           },
-          "page": "121",
-          "section": "Art. 76 - Riposo settimanale e giorni festivi",
-          "quote": "Nel caso in cui le festività sopra elencate cadono di domenica, sarà dovuto, oltre alla normale retribuzione mensile, 1/26 della retribuzione stessa."
+          "page": "81",
+          "section": "Art. 69 - Ferie",
+          "quote": "La giornata è pari ad un quinto dell'orario medio settimanale."
         },
-        "transformation": "A reading: the text gives no divisor for a day of absence. 1/26 is the only fraction of the month it names, for a holiday that falls on a Sunday; art. 67 has the same for the operai.",
-        "note": "Printed edition published by the signatory union: the signed deposits of 2018, 2021 and 2025 hold only the articles they change, and not this one.",
+        "transformation": "A reading: no clause gives a day of absence. Its hours are deducted at the hourly quota, the month over 169 (art. 105): a day is 7.8 hours, the fifth of the 39 hours the ferie define, 1/21.67 of the month. 1/26 is only the quota of a holiday that falls on a Sunday or on another one (arts. 67 and 76 of the print). By it a day at level 5 would be 80.98, not 97.18.",
+        "note": "Read in the OCR of the page; the same words are in art. 77 of the printed edition of 2021 (p. 122).",
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-6",
           "extraction_timestamp": "2026-12-24T21:51:21Z",
-          "effective_from": null,
+          "effective_from": "2019-01-01",
           "verified_by": "claude-opus-5-6",
           "verified_at": "2026-12-24T21:51:21Z",
           "verification_status": "verified",
@@ -3119,7 +3120,7 @@
       "daily_share": {
         "rate": "0.3",
         "base": "pay",
-        "divisor": "26"
+        "divisor": "21.66666666666666666666666667"
       },
       "provenance": {
         "status": "verified",
@@ -3135,7 +3136,7 @@
           "section": "Art. 47 - Missioni/Trasferte",
           "quote": "Se la trasferta ha una durata superiore alle 24 ore, l'indennità di cui sopra verrà calcolata moltiplicando il 30% della retribuzione giornaliera per il numero dei giorni di prestazione lavorativa."
         },
-        "transformation": "30% of the daily pay for each day of work away; after the first month 20% (a third off), after the second 10% (two thirds off), habitual travel 10% (two thirds off); outside the pay to every effect: no TFR. The CCNL has no divisor for the daily pay of this clause: a reading, the monthly over 26, the only fraction it gives for a day (art. 76, holidays); by the day of the ferie, a fifth of the 39 hours, it would be 1/21.67. The scan is a redline: the struck 50/35/20% and 50 km are the old text; 30/20/10% and 150 km, printed beside them, are in force, as in art. 54 of the printed edition of 2021. A day trip owes it outside the comune of the firm, from 150 km and 'per le ore eccedenti il normale orario di lavoro': a shorter one is not a trasferta of this allowance, which the caller tells by not stating the event.",
+        "transformation": "30% of the daily pay for each day of work away; after the first month 20% (a third off), after the second 10% (two thirds off), habitual travel 10% (two thirds off); outside the pay to every effect: no TFR. The clause gives no divisor for the daily pay: a reading, the only day the CCNL defines, a fifth of the 39 hours (art. 69, ferie) at the hourly quota of 169, the month over 21.67. By the 1/26 of a holiday on a Sunday (art. 76 of the print) a day at level 5 with two increments would be 24.29, not 29.15. The scan is a redline: the struck 50/35/20% and 50 km are the old text; 30/20/10% and 150 km, printed beside them, are in force, as in art. 54 of the printed edition of 2021. A day trip owes it outside the comune of the firm, from 150 km and 'per le ore eccedenti il normale orario di lavoro': a shorter one is not a trasferta of this allowance, which the caller tells by not stating the event.",
         "note": "Read on the page image; the CNEL endpoint returns the PDF base64-encoded in model.fileContent, and the sha256 is of the decoded PDF.",
         "extraction": {
           "method": "ai",
@@ -3508,7 +3509,7 @@
           "section": "Art. 74 - Preavviso di licenziamento e di dimissioni",
           "quote": "I termini di disdetta decorrono dal 1° o dal 15° giorno di ciascun mese. La parte che risolve il rapporto senza l'osservanza dei predetti termini di preavviso deve corrispondere all'altra un'indennità pari all'importo della retribuzione per il periodo di mancato preavviso. La retribuzione corrisposta in caso di preavviso viene computata nella retribuzione annua ai fini del trattamento di fine rapporto."
         },
-        "transformation": "Impiegati by level and service, and the quadri with levels 1 and 2 (their clauses are those of the impiegati). The list of the third group is '5- 6-7-9': the classification has only operai at the levels 8 and 10, whose notice is that of art. 74. An impiegato at one of them, as at the end of the automatic path of the technical area, has the terms of the third group: a reading. Resignation in the area tecnica (role area_tecnica): 4 months, 4.5 past ten years, for Q, 1 and 2; 3 and 3.5 'Fino al 3° livello', read as level 3 alone, the reading more favourable to the worker, with the general terms for the levels below. Operai (art. 74 of the print, p. 116): two weeks from the Monday after the act, given 'l'ultimo giorno lavorativo della settimana'; the indemnity is the pay of the missing hours, 78 of 169, and its place in the TFR is stated for the graphic sector only. Resignation after training: two months more. 'La retribuzione corrisposta in caso di preavviso' follows the sentence on the indemnity: read as the indemnity too, since the pay of a notice worked is in the base by law.",
+        "transformation": "Impiegati by level and service, and the quadri with levels 1 and 2 (their clauses are those of the impiegati). The list of the third group is '5- 6-7-9': the classification has only operai at the levels 8 and 10, whose notice is that of art. 74. An impiegato at one of them, as at the end of the automatic path of the technical area, has the terms of the third group: a reading. Resignation in the area tecnica (role area_tecnica): 4 months, 4.5 past ten years, for Q, 1 and 2; 3 and 3.5 'Fino al 3° livello', read as level 3 alone, the reading more favourable to the worker, with the general terms for the levels below. Operai (art. 74 of the print, p. 116): two weeks from the Monday after the act, given 'l'ultimo giorno lavorativo della settimana'; the indemnity is the pay of the missing hours, 78 of 169, and its place in the TFR is stated for the graphic sector only. Resignation after training: two months more. 'La retribuzione corrisposta in caso di preavviso' follows the sentence on the indemnity: read as the indemnity too, since the pay of a notice worked is in the base by law. The other reading, level 3 and those below it, would make a level 5 with six years owe three months, 6,842.78, not one and a half, 3,421.39.",
         "note": "Read in the OCR of the pages; the same words are in art. 82 of the printed edition of 2021 (pp. 124-125). The further two months of who has a professional certification paid by the firm are not modelled: the event states the hours of a training, not a certificate.",
         "extraction": {
           "method": "ai",

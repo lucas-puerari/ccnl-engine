@@ -11,10 +11,11 @@ Level 5, hired in 2020, 2,065.18 + 40.29 = 2,105.47 a month.
 
 - Maternity, all of June 2026: INPS 2,105.47 x 13 / 12 x 80% = 1,824.74, the
   firm 280.73.
-- Injury of Monday 7 September to Friday 18: ten days off, 809.80; the three
-  waiting days whole, 242.94; INAIL pays the eight days from the 11th, 60% of
-  2,105.47 / 169 x 39 / 6 x 13 / 12 = 52.64 a day, 421.09; the firm brings the
-  seven payable days, 566.86, to the whole pay: 145.77.
+- A day is 7.8 hours, the fifth of the 39 the CCNL defines for the ferie, over 169:
+  97.175.  Injury of Monday 7 September to Friday 18: nine days off from the day
+  after, 874.58; the three waiting days whole, 291.53; INAIL pays the eight days
+  from the 11th, 60% of 2,105.47 / 169 x 39 / 6 x 13 / 12 = 52.64 a day, 421.09;
+  the firm brings the six payable days, 583.05, to the whole pay: 161.96.
 """
 
 from __future__ import annotations
@@ -71,7 +72,7 @@ def test_the_injury_has_the_whole_pay_from_the_day_after(
     injury = WorkInjuryEvent(date(2026, 9, 7), date(2026, 9, 18))
 
     assert _lines(injury, 9, category) == {
-        "abs": "809.80",
-        "crnz": "242.94",
-        "intg": "145.77",
+        "abs": "874.58",
+        "crnz": "291.53",
+        "intg": "161.96",
     }

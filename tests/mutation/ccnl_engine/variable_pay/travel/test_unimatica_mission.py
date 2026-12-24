@@ -3,8 +3,9 @@
 Art. 47 (agreement of 9 July 2018, PDF p. 73): 30% of the daily pay for
 each day; after the first month 20%, after the second 10%; 10% when travel
 is habitual to the job.  The 50, 35 and 20% struck in the scan are the text
-before.  Level 5, March 2026: 2,065.18 over 26 = 79.43 a day, so 23.83;
-15.89 after a month; 7.94 after two or when habitual.
+before.  The day is the one of the ferie (art. 69), a fifth of 39 hours over 169.
+Level 5, March 2026: 2,065.18 x 7.8 / 169 = 95.316 a day, so 28.59; 19.06 after a
+month; 9.53 after two or when habitual.
 Art. 36 (renewal of 9 March 2021, from 1 January 2022): ordinary night
 work 55% on 2,065.18 over 169 (art. 105) = 12.22 an hour: 8 hours 53.77.
 """
@@ -28,11 +29,11 @@ _LEVEL = ("informatica-pmi-unimatica", "5")
 @pytest.mark.parametrize(
     ("changes", "daily"),
     [
-        ({}, "23.83"),
-        ({"mission_over_month": True}, "15.89"),
-        ({"mission_over_month": True, "mission_over_two_months": True}, "7.94"),
-        ({"habitual_travel": True}, "7.94"),
-        ({"habitual_travel": True, "mission_over_month": True}, "7.94"),
+        ({}, "28.59"),
+        ({"mission_over_month": True}, "19.06"),
+        ({"mission_over_month": True, "mission_over_two_months": True}, "9.53"),
+        ({"habitual_travel": True}, "9.53"),
+        ({"habitual_travel": True, "mission_over_month": True}, "9.53"),
     ],
     ids=["first-month", "second-month", "third-month", "habitual", "largest"],
 )
