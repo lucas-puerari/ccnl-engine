@@ -89,14 +89,16 @@ def test_the_amount_of_the_delegation(ccnl_id: str, level: str) -> None:
     july = date(2026, 7, 1)
     plain = _run(ccnl_id, level, None)
     delegated = _run(ccnl_id, level, july, "19.82")
-    fourteenth = PayrollRun.fourteenth(year=2026, payment_month=7)
+    fourteenth = PayrollRun.fourteenth(year=2026, payment_month=6)
 
     assert _dues(plain) == Decimal(0)
     assert _dues(delegated) == Decimal("19.82")
     assert delegated.period_gross == plain.period_gross
     assert delegated.period_net == plain.period_net - Decimal("19.82")
     assert _dues(_run(ccnl_id, level, date(2026, 8, 1), "19.82")) == Decimal(0)
-    assert _dues(_run(ccnl_id, level, july, "19.82", fourteenth)) == Decimal(0)
+    assert _dues(
+        _run(ccnl_id, level, date(2026, 6, 1), "19.82", fourteenth)
+    ) == Decimal(0)
 
 
 @_THREE

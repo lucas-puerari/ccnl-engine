@@ -26,18 +26,18 @@ from ccnl_engine.run.models import PayrollRun
 from ccnl_engine.run.types import PeriodId
 
 
-def _july(
+def _june(
     amount: Decimal | None,
     *,
     hired: date | None = date(2020, 1, 1),
 ) -> PeriodResult:
     request = PeriodCalculationRequest(
-        period_id=PeriodId(year=2026, month=7),
-        payment_date=date(2026, 7, 28),
+        period_id=PeriodId(year=2026, month=6),
+        payment_date=date(2026, 6, 28),
         ccnl_id="studi-professionali-confprofessioni",
         level_code="4",
         employer=EmployerProfile(provincial_pay_element=False, headcount=Headcount(10)),
-        run=PayrollRun.fourteenth(2026, 7),
+        run=PayrollRun.fourteenth(2026, 6),
         employment_period=None if hired is None else EmploymentPeriod(hired),
         prior_extra_month_amount=amount,
     )
@@ -46,24 +46,24 @@ def _july(
     )
 
 
-def test_july_fourteenth_offset_and_no_prior_amount() -> None:
-    """Level 4 July: 1,595.42 minus 400 = 1,195.42; zero = 1,595.42."""
-    assert _july(Decimal(0)).period_gross == Decimal("1595.42")
-    reduced = _july(Decimal(400))
+def test_june_fourteenth_offset_and_no_prior_amount() -> None:
+    """Level 4 June: 1,595.42 minus 400 = 1,195.42; zero = 1,595.42."""
+    assert _june(Decimal(0)).period_gross == Decimal("1595.42")
+    reduced = _june(Decimal(400))
     assert reduced.period_gross == Decimal("1195.42")
     assert not any(i.code == "prior_extra_month_unknown" for i in reduced.issues)
-    assert _july(Decimal(2000)).period_gross == Decimal(0)
+    assert _june(Decimal(2000)).period_gross == Decimal(0)
 
 
 def test_historical_amount_unknown_blocks_only_if_clause_can_bite() -> None:
     """Missing historical fact blocks old hires, not 2025 hires: full 1,595.42."""
-    old = _july(None)
+    old = _june(None)
     assert old.period_gross == Decimal("1595.42")
     assert any(i.fact == "prior_extra_month_amount" for i in old.issues)
-    recent = _july(None, hired=date(2025, 1, 1))
+    recent = _june(None, hired=date(2025, 1, 1))
     assert recent.period_gross == Decimal("1595.42")
     assert not any(i.fact == "prior_extra_month_amount" for i in recent.issues)
-    assert _july(Decimal(400), hired=date(2025, 1, 1)).period_gross == Decimal(
+    assert _june(Decimal(400), hired=date(2025, 1, 1)).period_gross == Decimal(
         "1595.42"
     )
 
@@ -135,7 +135,7 @@ def test_offset_can_reach_seniority_and_allowances() -> None:
 def test_negative_historical_amount_is_rejected() -> None:
     """Negative credit is invalid rather than raising the July amount."""
     with pytest.raises(InvalidInputError):
-        _july(Decimal(-1))
+        _june(Decimal(-1))
 
 
 @pytest.mark.parametrize(

@@ -1767,6 +1767,35 @@
           "review_id": "2026-11-16-ai-accrual-rule"
         }
       }
+    },
+    "fourteenth_accrual": {
+      "first_month": 7,
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "tucs-it-wp-content-uploads-2024-07-ipotesi-ccnl-vigilanza-privata-16-02-2024-pdf",
+            "title": "IPOTESI CCNL VIGILANZA PRIVATA 16.02.2024",
+            "kind": "associazione",
+            "url": "https://uiltucs.it/wp-content/uploads/2024/07/IPOTESI-CCNL-VIGILANZA-PRIVATA-16.02.2024.pdf",
+            "sha256": "96a2d7ffc954a3da46969d05eec9bd25e20f8743800b58e268d145daad271cee"
+          },
+          "page": "2",
+          "section": "Art. 26 della Sezione Servizi Fiduciari, come sostituito dal 1° gennaio 2024",
+          "quote": "la 14ma al periodo annuale 1° luglio - 30 giugno."
+        },
+        "transformation": "The period the clause names.",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-24T22:55:00Z",
+          "effective_from": "2024-01-01",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-24T22:55:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-24-ai-vigilanza-privata-assiv-sf-fourteenth-accrual"
+        }
+      }
     }
   },
   "apprenticeship": [
@@ -1797,7 +1826,7 @@
     "effective_until": null,
     "source": "https://uiltucs.it/wp-content/uploads/2024/07/Tabelle-CCNL-16.2.2024_firmato-2023-2026.pdf",
     "verification_status": "unverified",
-    "source_hash": "408bedf9063b39f7b5ca0ac3dbe0623323bc13e2a5530ab11fc053d95dd5620f",
+    "source_hash": "6894d63ca996c8d6d83be6272928da3bff2eb5b53e10f47330f7e9144debd3eb",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -3316,6 +3345,53 @@
         "findings": [
           "The terms agree with the second reading.",
           "The coverage did not name the ferie during a dismissal notice nor the dismissal past the comporto without notice."
+        ]
+      },
+      {
+        "id": "2026-12-24-ai-vigilanza-privata-assiv-sf-fourteenth-accrual",
+        "date": "2026-12-24",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "The months the quattordicesima accrues over, Art. 26 della Sezione Servizi Fiduciari, come sostituito dal 1° gennaio 2024, p. 2 (page image).",
+        "independence": "same_process",
+        "checked": [
+          "parameters.fourteenth_accrual"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://uiltucs.it/wp-content/uploads/2024/07/IPOTESI-CCNL-VIGILANZA-PRIVATA-16.02.2024.pdf",
+            "sha256": "96a2d7ffc954a3da46969d05eec9bd25e20f8743800b58e268d145daad271cee"
+          }
+        ],
+        "findings": [
+          "Added the twelve months of the quattordicesima, July to June. The run of June computed them already; a run of July, which counted August to July and read the pay of July, is now refused."
+        ]
+      },
+      {
+        "id": "2026-12-24-gpt-vigilanza-privata-assiv-sf-fourteenth-accrual-recheck",
+        "date": "2026-12-24",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "scope": "Blind reading of the clause by a separate model on the OCR text of p. 2 alone: the months, the day and the pay of the quattordicesima, and a worker hired on 17 March 2026. It saw neither our data nor our reading.",
+        "independence": "separate_model",
+        "checked": [
+          "parameters.fourteenth_accrual"
+        ],
+        "rechecks": [
+          "2026-12-24-ai-vigilanza-privata-assiv-sf-fourteenth-accrual"
+        ],
+        "outcome": "confirmed",
+        "sources": [
+          {
+            "url": "https://uiltucs.it/wp-content/uploads/2024/07/IPOTESI-CCNL-VIGILANZA-PRIVATA-16.02.2024.pdf",
+            "sha256": "96a2d7ffc954a3da46969d05eec9bd25e20f8743800b58e268d145daad271cee"
+          }
+        ],
+        "findings": [
+          "MATCH: the clause names the twelve months, 1 July to 30 June.",
+          "MATCH: a worker hired on 17 March 2026 does not count July 2026, and a payment in the July payslip does not change the months.",
+          "Not settled by the clause: it gives no day for the pay it is computed on; the engine takes that of June, as before."
         ]
       }
     ]

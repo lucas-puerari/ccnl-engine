@@ -55,7 +55,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Last renewal** | 2023-05-30 |
-| **Last review** | 2026-12-22 |
+| **Last review** | 2026-12-24 |
 | **Latest salary tranche** | 2026-12-01 |
 
 ## Review history
@@ -77,6 +77,8 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-12-10 | api (ai) | GPG art. 73 daily rest-day premiums and HV17 signatory scope against ADAPT 2013 text, ASSIV scan, CNEL list and signed renewals of May 2023 and February 2024. | corrected | GPG art. 73 (ADAPT PDF p. 55, pdftotext checked): 30% of normal daily pay with rest recovered within seven days; 40% instead after seven consecutive days of effective work. Added two per-day service-selected bands.<br>The CNEL list names UGL SICUREZZA CIVILE for HV17, but the signed 30 May 2023 renewal (PDF p. 3) and 16 February 2024 agreement (PDF p. 4) name/sign FILCAMS, FISASCAT, UILTUCS, not UGL. CNEL archive also lists a separate 2013 UGL agreement (id 6164). No evidence that UGL signed or adopted the February 2024 tables: leave meta.signatories limited to parties of the modelled renewal. |
 | 2026-12-22 | claude-opus-5-6 (ai) | Art. 139 of the CCNL of 8 April 2013 (PDF p. 96, page image) against the bands of the bundle. | corrected | The bands are those of the article; the note that called the notice not modelled was older than them and is replaced. |
 | 2026-12-22 | claude-opus-5-6 (ai) | The notice article read a second time by an independent reader, and the clauses outside it that touch the notice (page images). | confirmed | The terms agree with the second reading.<br>The coverage did not name the ferie during a dismissal notice nor the dismissal past the comporto without notice, nor the end after 180 days without the decree or the licence. |
+| 2026-12-24 | claude-opus-5-6 (ai) | The months the quattordicesima accrues over, Art. 117 - Mensilità supplementari (13ma e 14ma), p. 81 (text layer). | corrected | Added the twelve months of the quattordicesima, July to June. The run of June computed them already; a run of July, which counted August to July and read the pay of July, is now refused. |
+| 2026-12-24 | gpt-6-sol (ai) | Blind reading of the clause by a separate model on the text layer of p. 81 alone: the months, the day and the pay of the quattordicesima, and a worker hired on 17 March 2026. It saw neither our data nor our reading. | confirmed | MATCH: the clause names the twelve months, 1 July to 30 June.<br>MATCH: a worker hired on 17 March 2026 does not count July 2026, and a payment in the July payslip does not change the months.<br>Not settled by the clause: it gives no day for the pay it is computed on; the engine takes that of June, as before. |
 
 ## Salary table
 

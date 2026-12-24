@@ -212,14 +212,23 @@ print(len(short.period_results))  # 3: July, August, September
 print(short.annual_gross)  # 6243.15: three months plus 3/12 of each extra month
 ```
 
-```python
-from ccnl_engine.inputs import CalendarOverride, CalendarOverrideReason, WorkCalendar
+Many clauses accrue the quattordicesima from 1 July to 30 June and pay it at
+the beginning of July. Its run is the one of June, whatever the day of the
+payment: a run of July would count one month too many, and is refused. To pay
+it with the July salary, move the day:
 
-july = CalendarOverride(
-    calendar=WorkCalendar.from_additional_months(
-        2026, 14, fourteenth_payment_month=7
+```python
+july = CompetenceYearPlan(
+    year=2026,
+    employment=Employment(
+        ccnl_id="commercio-confcommercio",
+        level_code="4",
+        contract_type=Permanent(),
     ),
-    reason=CalendarOverrideReason.PAYMENT_MONTH,
-    note="quattordicesima paid with the July salary",
+    employer=employer,
+    payment_dates={"2026-06-fourteenth": date(2026, 7, 27)},
 )
 ```
+
+Where the CCNL names no accrual period, a `CalendarOverride` with the reason
+`PAYMENT_MONTH` can move the run itself, and the twelve months with it.

@@ -29,8 +29,8 @@ _COMMERCIO_L4 = Employment(
 def _late_december_then_2027() -> list[Payment]:
     """Return December 2026 paid on 13 January 2027, then the 2027 year.
 
-    Commercio pays the quattordicesima with the July pay and the
-    tredicesima with the December pay, each after its regular run.
+    Commercio pays the quattordicesima of June on 1 July and the tredicesima
+    after the December pay.
 
     Returns:
         Fifteen payments, in payment order, all of tax year 2027: 1 late
@@ -39,8 +39,8 @@ def _late_december_then_2027() -> list[Payment]:
     payments = [Payment(PayrollRun.regular(2026, 12), date(2027, 1, 13))]
     for month in range(1, 13):
         payments.append(Payment(PayrollRun.regular(2027, month), date(2027, month, 27)))
-        if month == 7:
-            payments.append(Payment(PayrollRun.fourteenth(2027, 7), date(2027, 7, 27)))
+        if month == 6:
+            payments.append(Payment(PayrollRun.fourteenth(2027, 6), date(2027, 7, 1)))
     payments.append(Payment(PayrollRun.thirteenth(2027, 12), date(2027, 12, 27)))
     return payments
 

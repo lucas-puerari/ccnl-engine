@@ -55,7 +55,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Last renewal** | 2023-05-30 |
-| **Last review** | 2026-12-22 |
+| **Last review** | 2026-12-24 |
 | **Latest salary tranche** | 2026-12-01 |
 
 ## Review history
@@ -75,6 +75,8 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-12-10 | claude-opus-5-5 (ai) | Rest-day work and the accrual of ferie of the servizi fiduciari section against the CCNL of 8 April 2013 (ADAPT searchable copy checked with pdftotext, ASSIV scan by OCR) and the agreements of 30 May 2023 and 16 February 2024. | corrected | Rest-day work, art. 14 (PDF p. 113): 10% of the daily quota of the normale retribuzione, 15% when the rest is recovered after seven consecutive days of work; now two bands paid per day on the daily quota of art. 10 (26, or 22 on a five-day week), chosen by the service of the event.<br>Ferie: the section had no accrual and no termination basis, so no ferie accrued; art. 33 (p. 120) applies the general part, whose art. 87 (p. 61) accrues a twelfth a month with fractions over 15 days as a month; the indemnity takes the daily quota of art. 10.<br>The agreements of 30/5/2023 and 16/2/2024 change neither art. 14 nor art. 87; the 2024 agreement changes only the Sunday rows of art. 11 and introduces the 14th. |
 | 2026-12-22 | claude-opus-5-6 (ai) | Art. 29 of the section Servizi Fiduciari of the CCNL of 8 April 2013 (PDF p. 119, page image of the signed scan and searchable copy). | corrected | The earlier note quoted art. 139, the table of the guards; the fiduciary services have a notice of their own, by level alone. |
 | 2026-12-22 | claude-opus-5-6 (ai) | The notice article read a second time by an independent reader, and the clauses outside it that touch the notice (page images). | confirmed | The terms agree with the second reading.<br>The coverage did not name the ferie during a dismissal notice nor the dismissal past the comporto without notice. |
+| 2026-12-24 | claude-opus-5-6 (ai) | The months the quattordicesima accrues over, Art. 26 della Sezione Servizi Fiduciari, come sostituito dal 1° gennaio 2024, p. 2 (page image). | corrected | Added the twelve months of the quattordicesima, July to June. The run of June computed them already; a run of July, which counted August to July and read the pay of July, is now refused. |
+| 2026-12-24 | gpt-6-sol (ai) | Blind reading of the clause by a separate model on the OCR text of p. 2 alone: the months, the day and the pay of the quattordicesima, and a worker hired on 17 March 2026. It saw neither our data nor our reading. | confirmed | MATCH: the clause names the twelve months, 1 July to 30 June.<br>MATCH: a worker hired on 17 March 2026 does not count July 2026, and a payment in the July payslip does not change the months.<br>Not settled by the clause: it gives no day for the pay it is computed on; the engine takes that of June, as before. |
 
 ## Salary table
 
