@@ -5037,7 +5037,7 @@
     "notes": [
       {
         "kind": "source",
-        "text": "SALARY TABLES: 1.1.2023-31.12.2023 CCNL 2.11.2022 Tabella D (new classification from 1.1.2023; elevata qualificazione art. 100: 35,000 a year with the tredicesima); from 1.1.2024 CCNL 27.10.2025 Tabella 2a. Monthly = annual / 12, the tredicesima paid apart. The old categories of November and December 2022 and the anticipation increments are not modelled. Overtime hourly base: art. 47 c. 7 counts the retribuzione base with the rateo of tredicesima over 156; the run takes the hourly rate the caller states."
+        "text": "SALARY TABLES: 1.1.2023-31.12.2023 CCNL 2.11.2022 Tabella D (new classification from 1.1.2023; elevata qualificazione art. 100: 35,000 a year with the tredicesima); from 1.1.2024 CCNL 27.10.2025 Tabella 2a. Monthly = annual / 12, the tredicesima paid apart. The old categories of November and December 2022 and the anticipation increments are not modelled. Overtime hourly base: the retribuzione base (tabellare and differenziali) with the rateo of tredicesima over 156 (art. 47 c. 7)."
       },
       {
         "kind": "info",
@@ -5076,6 +5076,10 @@
       {
         "kind": "info",
         "text": "PENSION FUND. Perseo Sirio (1% + 1% of the retribuzione utile ai fini del TFR). Enrolment is a fact: the silenzio-assenso of the hires from 2 January 2019 (accordo ARAN 16/09/2021) is not inferred, nor the three months a fixed term needs to enrol. The TFR conferred stays a notional INPS accrual."
+      },
+      {
+        "kind": "info",
+        "text": "LEAVES PAID BY THE ENTE. The maternity and paternity leave, the first thirty days of parental leave, thirty days a year for a sick child up to three years, the leave of the victims of violence and the permits of L. 104/1992 have the whole pay (CCNL 27.10.2025 arts. 39 and 44, CCNL 2.11.2022 art. 53), paid by the ente with every contribution. The events of these leaves compute the INPS indemnity of the private sector: with no event the month is paid right. A nurse on maternity leave for the whole of March 2026 has 2,070.18 in place of 2,298.21, 228.03 less, when the leave is stated; for one week of the first thirty days of parental leave 108.05 less."
       }
     ]
   },
@@ -5086,7 +5090,7 @@
     "effective_until": "2024-12-31",
     "source": "https://www.quotidianosanita.it/allegati/allegato1736872056.pdf",
     "verification_status": "unverified",
-    "source_hash": "cb25b23b87a2f885320e60426a5a8bd168b4ab187abf2689977674e94111e0c2",
+    "source_hash": "a2ee3a4fb86317fc0acbbd4999a06a94d31f4b83c23ac66212646ddb0d1464d9",
     "published_at": "2026-09-07",
     "source_type": "commercial_secondary"
   },
@@ -5136,7 +5140,13 @@
               "verified_at": "2026-10-12T08:35:16Z",
               "review_id": "2026-10-12-ai"
             }
-          }
+          },
+          "levels": [
+            "SUPPORTO",
+            "OPERATORI",
+            "ASSISTENTI",
+            "PROFESSIONISTI"
+          ]
         },
         {
           "code": "OT_NOTTURNO",
@@ -5180,7 +5190,13 @@
               "verified_at": "2026-10-12T08:35:16Z",
               "review_id": "2026-10-12-ai"
             }
-          }
+          },
+          "levels": [
+            "SUPPORTO",
+            "OPERATORI",
+            "ASSISTENTI",
+            "PROFESSIONISTI"
+          ]
         },
         {
           "code": "OT_FESTIVO",
@@ -5224,7 +5240,13 @@
               "verified_at": "2026-10-12T08:35:16Z",
               "review_id": "2026-10-12-ai"
             }
-          }
+          },
+          "levels": [
+            "SUPPORTO",
+            "OPERATORI",
+            "ASSISTENTI",
+            "PROFESSIONISTI"
+          ]
         },
         {
           "code": "OT_NOTTURNO_FESTIVO",
@@ -5268,6 +5290,257 @@
               "verified_at": "2026-10-12T08:35:16Z",
               "review_id": "2026-10-12-ai"
             }
+          },
+          "levels": [
+            "SUPPORTO",
+            "OPERATORI",
+            "ASSISTENTI",
+            "PROFESSIONISTI"
+          ]
+        },
+        {
+          "code": "OT_SUPPLEMENTARE",
+          "description": "Lavoro supplementare del part-time, maggiorazione del 15% (Art. 75 c. 5)",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2022-11-03",
+                "valid_until": null,
+                "value": "0.15"
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "supplementare"
+          ],
+          "hour_base": "gross_incl_allowances",
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-sanita-2019-2021",
+                "title": "CCNL Comparto Sanità 2019-2021, 2 novembre 2022",
+                "kind": "amministrazione",
+                "url": "https://www.aranagenzia.it/wp-content/uploads/2022/11/2022_11_02_COMP-SANITA_2019-2021.pdf",
+                "published_on": "2022-11-02",
+                "sha256": "c9f57cf60c3ae2cacbfea57dd856ba13d4e9d197a4bc1c58f9b3d37aa5785722"
+              },
+              "page": "112",
+              "section": "Art. 75 c. 5",
+              "quote": "Le ore di lavoro supplementare sono retribuite con un compenso pari alla retribuzione globale di fatto di cui all’art. 94 (Retribuzione e sue definizioni), maggiorata di una percentuale pari al 15 %."
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-24T19:44:05Z",
+              "verification_status": "verified",
+              "effective_from": "2022-11-03",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-24T19:44:05Z",
+              "review_id": "2026-12-24-ai-sanita-aran-clauses"
+            },
+            "transformation": "The retribuzione globale di fatto (art. 59 c. 2 d of the CCNL 27.10.2025) holds the fixed and continuing elements and the rateo of the tredicesima. The rateo of the run counts every fixed element, those paid twelve times too: up to 0.08 euro an hour more for a nurse."
+          }
+        },
+        {
+          "code": "OT_ASSORBITO_WEEKDAY",
+          "description": "Straordinario assorbito dall'indennità di funzione oltre 5.000 euro annui (Art. 23 c. 6)",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2025-10-28",
+                "valid_until": null,
+                "value": "0"
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "weekday"
+          ],
+          "levels": [
+            "PROFESSIONISTI"
+          ],
+          "role": "incarico_elevato",
+          "hour_paid": false,
+          "exception": "the hours of a call during the pronta disponibilità (art. 31 c. 6)",
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-sanita-2022-2024-aran",
+                "title": "CCNL Comparto Sanità 2022-2024, 27 ottobre 2025",
+                "kind": "amministrazione",
+                "url": "https://www.aranagenzia.it/wp-content/uploads/2025/10/2025_10_27_COMP-SANITA_2022-2024.pdf",
+                "published_on": "2025-10-27",
+                "sha256": "44703973da37ba07c1c1455795c18e710a596de00a28d59bbc462662f678235d"
+              },
+              "page": "34",
+              "section": "Art. 23 c. 6 (incarichi di funzione)",
+              "quote": "L'indennità relativa agli incarichi di funzione di valore superiore a 5.000 euro annui assorbe il compenso per il lavoro straordinario, fatto salvo quanto previsto all’art. 22 comma 7"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-24T19:44:05Z",
+              "verification_status": "verified",
+              "effective_from": "2025-10-28",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-24T19:44:05Z",
+              "review_id": "2026-12-24-ai-sanita-aran-clauses"
+            },
+            "transformation": "The assignment of elevata complessità is 9,501 a year at least (c. 7), so it always absorbs the overtime: the hour is paid nothing. One of media complessità is from 4,000 to 9,500 with a variable part the ente sets: the run pays its overtime, and the caller states none when the whole is over 5,000. The calls of the pronta disponibilità are overtime in any case (art. 22 c. 7, art. 31 c. 6): the caller states their multiplier."
+          }
+        },
+        {
+          "code": "OT_ASSORBITO_NIGHT",
+          "description": "Straordinario assorbito dall'indennità di funzione oltre 5.000 euro annui (Art. 23 c. 6)",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2025-10-28",
+                "valid_until": null,
+                "value": "0"
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "night"
+          ],
+          "levels": [
+            "PROFESSIONISTI"
+          ],
+          "role": "incarico_elevato",
+          "hour_paid": false,
+          "exception": "the hours of a call during the pronta disponibilità (art. 31 c. 6)",
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-sanita-2022-2024-aran",
+                "title": "CCNL Comparto Sanità 2022-2024, 27 ottobre 2025",
+                "kind": "amministrazione",
+                "url": "https://www.aranagenzia.it/wp-content/uploads/2025/10/2025_10_27_COMP-SANITA_2022-2024.pdf",
+                "published_on": "2025-10-27",
+                "sha256": "44703973da37ba07c1c1455795c18e710a596de00a28d59bbc462662f678235d"
+              },
+              "page": "34",
+              "section": "Art. 23 c. 6 (incarichi di funzione)",
+              "quote": "L'indennità relativa agli incarichi di funzione di valore superiore a 5.000 euro annui assorbe il compenso per il lavoro straordinario, fatto salvo quanto previsto all’art. 22 comma 7"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-24T19:44:05Z",
+              "verification_status": "verified",
+              "effective_from": "2025-10-28",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-24T19:44:05Z",
+              "review_id": "2026-12-24-ai-sanita-aran-clauses"
+            },
+            "transformation": "The assignment of elevata complessità is 9,501 a year at least (c. 7), so it always absorbs the overtime: the hour is paid nothing. One of media complessità is from 4,000 to 9,500 with a variable part the ente sets: the run pays its overtime, and the caller states none when the whole is over 5,000. The calls of the pronta disponibilità are overtime in any case (art. 22 c. 7, art. 31 c. 6): the caller states their multiplier."
+          }
+        },
+        {
+          "code": "OT_ASSORBITO_HOLIDAY",
+          "description": "Straordinario assorbito dall'indennità di funzione oltre 5.000 euro annui (Art. 23 c. 6)",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2025-10-28",
+                "valid_until": null,
+                "value": "0"
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "holiday"
+          ],
+          "levels": [
+            "PROFESSIONISTI"
+          ],
+          "role": "incarico_elevato",
+          "hour_paid": false,
+          "exception": "the hours of a call during the pronta disponibilità (art. 31 c. 6)",
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-sanita-2022-2024-aran",
+                "title": "CCNL Comparto Sanità 2022-2024, 27 ottobre 2025",
+                "kind": "amministrazione",
+                "url": "https://www.aranagenzia.it/wp-content/uploads/2025/10/2025_10_27_COMP-SANITA_2022-2024.pdf",
+                "published_on": "2025-10-27",
+                "sha256": "44703973da37ba07c1c1455795c18e710a596de00a28d59bbc462662f678235d"
+              },
+              "page": "34",
+              "section": "Art. 23 c. 6 (incarichi di funzione)",
+              "quote": "L'indennità relativa agli incarichi di funzione di valore superiore a 5.000 euro annui assorbe il compenso per il lavoro straordinario, fatto salvo quanto previsto all’art. 22 comma 7"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-24T19:44:05Z",
+              "verification_status": "verified",
+              "effective_from": "2025-10-28",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-24T19:44:05Z",
+              "review_id": "2026-12-24-ai-sanita-aran-clauses"
+            },
+            "transformation": "The assignment of elevata complessità is 9,501 a year at least (c. 7), so it always absorbs the overtime: the hour is paid nothing. One of media complessità is from 4,000 to 9,500 with a variable part the ente sets: the run pays its overtime, and the caller states none when the whole is over 5,000. The calls of the pronta disponibilità are overtime in any case (art. 22 c. 7, art. 31 c. 6): the caller states their multiplier."
+          }
+        },
+        {
+          "code": "OT_ASSORBITO_NIGHT_HOLIDAY",
+          "description": "Straordinario assorbito dall'indennità di funzione oltre 5.000 euro annui (Art. 23 c. 6)",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2025-10-28",
+                "valid_until": null,
+                "value": "0"
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "night_holiday"
+          ],
+          "levels": [
+            "PROFESSIONISTI"
+          ],
+          "role": "incarico_elevato",
+          "hour_paid": false,
+          "exception": "the hours of a call during the pronta disponibilità (art. 31 c. 6)",
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-sanita-2022-2024-aran",
+                "title": "CCNL Comparto Sanità 2022-2024, 27 ottobre 2025",
+                "kind": "amministrazione",
+                "url": "https://www.aranagenzia.it/wp-content/uploads/2025/10/2025_10_27_COMP-SANITA_2022-2024.pdf",
+                "published_on": "2025-10-27",
+                "sha256": "44703973da37ba07c1c1455795c18e710a596de00a28d59bbc462662f678235d"
+              },
+              "page": "34",
+              "section": "Art. 23 c. 6 (incarichi di funzione)",
+              "quote": "L'indennità relativa agli incarichi di funzione di valore superiore a 5.000 euro annui assorbe il compenso per il lavoro straordinario, fatto salvo quanto previsto all’art. 22 comma 7"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-24T19:44:05Z",
+              "verification_status": "verified",
+              "effective_from": "2025-10-28",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-24T19:44:05Z",
+              "review_id": "2026-12-24-ai-sanita-aran-clauses"
+            },
+            "transformation": "The assignment of elevata complessità is 9,501 a year at least (c. 7), so it always absorbs the overtime: the hour is paid nothing. One of media complessità is from 4,000 to 9,500 with a variable part the ente sets: the run pays its overtime, and the caller states none when the whole is over 5,000. The calls of the pronta disponibilità are overtime in any case (art. 22 c. 7, art. 31 c. 6): the caller states their multiplier."
           }
         }
       ],
@@ -5464,7 +5737,13 @@
               "review_id": "2026-11-15-ai-sanita-aran-time-supplements"
             }
           },
-          "per_shift": true
+          "per_shift": true,
+          "levels": [
+            "SUPPORTO",
+            "OPERATORI",
+            "ASSISTENTI",
+            "PROFESSIONISTI"
+          ]
         },
         {
           "code": "U_NIGHT_SHIFT_4",
@@ -5506,10 +5785,145 @@
               "review_id": "2026-11-15-ai-sanita-aran-time-supplements"
             }
           },
-          "per_shift": true
+          "per_shift": true,
+          "levels": [
+            "SUPPORTO",
+            "OPERATORI",
+            "ASSISTENTI",
+            "PROFESSIONISTI"
+          ]
+        },
+        {
+          "code": "U_UNIT_5",
+          "description": "Indennità per l’operatività in particolari UO/Servizi (Art. 68 c. 2), per giornata di presenza",
+          "work": "day_shift",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2025-10-28",
+                "valid_until": null,
+                "value": "5.00"
+              }
+            ]
+          },
+          "per_shift": true,
+          "hours_paid_apart": false,
+          "service": "unita_disagiata",
+          "levels": [
+            "OPERATORI",
+            "ASSISTENTI",
+            "PROFESSIONISTI"
+          ],
+          "ordinary_tax": true,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-sanita-2022-2024-aran",
+                "title": "CCNL Comparto Sanità 2022-2024, 27 ottobre 2025",
+                "kind": "amministrazione",
+                "url": "https://www.aranagenzia.it/wp-content/uploads/2025/10/2025_10_27_COMP-SANITA_2022-2024.pdf",
+                "published_on": "2025-10-27",
+                "sha256": "44703973da37ba07c1c1455795c18e710a596de00a28d59bbc462662f678235d"
+              },
+              "page": "93",
+              "section": "Art. 68 c. 2",
+              "quote": "compete una indennità giornaliera lorda per giornata di presenza, negli importi di seguito indicati"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-24T19:44:05Z",
+              "verification_status": "verified",
+              "effective_from": "2025-10-28",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-24T19:44:05Z",
+              "review_id": "2026-12-24-ai-sanita-aran-clauses"
+            },
+            "transformation": "The staff of the ruoli sanitario, sociosanitario and tecnico of the three areas: 5.00 a day of presence. The caller states the days of presence in the unit as a shift of this service (ShiftWorkEvent.service), beside the day of the shift allowance: art. 67 c. 6 and art. 68 let the two be paid together."
+          }
+        },
+        {
+          "code": "U_UNIT_6",
+          "description": "Indennità per l’operatività in particolari UO/Servizi (Art. 68 c. 2), per giornata di presenza",
+          "work": "day_shift",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2025-10-28",
+                "valid_until": null,
+                "value": "1.50"
+              }
+            ]
+          },
+          "per_shift": true,
+          "hours_paid_apart": false,
+          "service": "unita_disagiata",
+          "levels": [
+            "SUPPORTO"
+          ],
+          "ordinary_tax": true,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-sanita-2022-2024-aran",
+                "title": "CCNL Comparto Sanità 2022-2024, 27 ottobre 2025",
+                "kind": "amministrazione",
+                "url": "https://www.aranagenzia.it/wp-content/uploads/2025/10/2025_10_27_COMP-SANITA_2022-2024.pdf",
+                "published_on": "2025-10-27",
+                "sha256": "44703973da37ba07c1c1455795c18e710a596de00a28d59bbc462662f678235d"
+              },
+              "page": "93",
+              "section": "Art. 68 c. 2",
+              "quote": "compete una indennità giornaliera lorda per giornata di presenza, negli importi di seguito indicati"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-24T19:44:05Z",
+              "verification_status": "verified",
+              "effective_from": "2025-10-28",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-24T19:44:05Z",
+              "review_id": "2026-12-24-ai-sanita-aran-clauses"
+            },
+            "transformation": "The operatore tecnico addetto all'assistenza of the support area: 1.50 a day of presence. The caller states the days of presence in the unit as a shift of this service (ShiftWorkEvent.service), beside the day of the shift allowance: art. 67 c. 6 and art. 68 let the two be paid together."
+          }
         }
       ],
-      "hourly_base_yearly_payments": 13
+      "hourly_base_yearly_payments": 13,
+      "overtime_bank_share": "1",
+      "individual_elements": {
+        "in_hourly_base": "included",
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "ccnl-sanita-2022-2024-aran",
+              "title": "CCNL Comparto Sanità 2022-2024, 27 ottobre 2025",
+              "kind": "amministrazione",
+              "url": "https://www.aranagenzia.it/wp-content/uploads/2025/10/2025_10_27_COMP-SANITA_2022-2024.pdf",
+              "published_on": "2025-10-27",
+              "sha256": "44703973da37ba07c1c1455795c18e710a596de00a28d59bbc462662f678235d"
+            },
+            "page": "87",
+            "section": "Art. 59 c. 2 lett. b) (retribuzione base mensile)",
+            "quote": "retribuzione base mensile: costituita dal valore della retribuzione mensile di cui alla lettera a) e dai differenziali economici di professionalità;"
+          },
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-24T19:44:05Z",
+            "verification_status": "verified",
+            "effective_from": "2025-10-28",
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-24T19:44:05Z",
+            "review_id": "2026-12-24-ai-sanita-aran-clauses"
+          },
+          "transformation": "The differenziali economici di professionalità, individual elements the caller states, are in the base of the overtime (art. 47 c. 7 CCNL 2.11.2022) and of the strike (art. 57). The clause does not list the RIA nor an assegno ad personam: a worker with one of them has it in the base too, the reading more favourable on the overtime."
+        }
+      }
     },
     "absence_rules": {
       "daily_divisor_method": "by_26",
@@ -5538,8 +5952,10 @@
           "verified_by": "claude-opus-5-5",
           "verified_at": "2026-10-12T08:35:16Z",
           "review_id": "2026-10-12-ai"
-        }
-      }
+        },
+        "transformation": "The hours not worked are deducted at the hourly pay: art. 57 c. 1 (PDF p. 84) for a strike shorter than the day, 'la trattenuta per ogni ora è pari alla retribuzione di cui all’art. 59, comma 2, lett. b) (Retribuzione e sue definizioni) diviso 156', with one hour as the least the employer counts."
+      },
+      "hours_at_hourly_quota": true
     },
     "leave_rules": {
       "default_annual_days": "28",
@@ -5579,6 +5995,142 @@
           "review_id": "2026-10-12-ai"
         },
         "transformation": "28 days on a five-day week (c. 2); 26 for a worker hired for the first time in a public administration, for the first three years of service (cc. 4-5). The CCNL counts the three years in any public administration ('a qualsiasi titolo prestato' / 'presso una qualsiasi pubblica amministrazione'); the tiers read the seniority with this employer, so a worker with earlier public service gets 26 (30) days when the text gives 28 (32): state the seniority with the earlier public service included."
+      },
+      "week_days_annual_days": [
+        {
+          "days": 6,
+          "annual_days": "32",
+          "entitlement_tiers": [
+            {
+              "service_months_min": 0,
+              "annual_days": "30"
+            },
+            {
+              "service_months_min": 36,
+              "annual_days": "32"
+            }
+          ],
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-sanita-2022-2024-aran",
+                "title": "CCNL Comparto Sanità 2022-2024, 27 ottobre 2025",
+                "kind": "amministrazione",
+                "url": "https://www.aranagenzia.it/wp-content/uploads/2025/10/2025_10_27_COMP-SANITA_2022-2024.pdf",
+                "published_on": "2025-10-27",
+                "sha256": "44703973da37ba07c1c1455795c18e710a596de00a28d59bbc462662f678235d"
+              },
+              "page": "52",
+              "section": "Art. 35 cc. 3-4 (ferie)",
+              "quote": "Per i dipendenti che invece hanno un’articolazione oraria su sei giorni, la durata delle ferie è di 32 giorni lavorativi."
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-24T19:44:05Z",
+              "verification_status": "verified",
+              "effective_from": "2025-10-28",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-24T19:44:05Z",
+              "review_id": "2026-12-24-ai-sanita-aran-clauses"
+            },
+            "transformation": "32 days on a six-day week; 30 in the first three years of the first employment in a public administration (c. 4). State the seniority with the earlier public service included."
+          }
+        }
+      ],
+      "ferie_accrual": {
+        "month_credit": "more_than_half",
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "ccnl-sanita-2022-2024-aran",
+              "title": "CCNL Comparto Sanità 2022-2024, 27 ottobre 2025",
+              "kind": "amministrazione",
+              "url": "https://www.aranagenzia.it/wp-content/uploads/2025/10/2025_10_27_COMP-SANITA_2022-2024.pdf",
+              "published_on": "2025-10-27",
+              "sha256": "44703973da37ba07c1c1455795c18e710a596de00a28d59bbc462662f678235d"
+            },
+            "page": "53",
+            "section": "Art. 35 c. 7 (ferie)",
+            "quote": "Nell’anno di assunzione o di cessazione dal servizio la durata delle ferie è determinata in proporzione dei dodicesimi di servizio prestato. La frazione di mese superiore a quindici giorni è considerata a tutti gli effetti come mese intero."
+          },
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-24T19:44:05Z",
+            "verification_status": "verified",
+            "effective_from": "2025-10-28",
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-24T19:44:05Z",
+            "review_id": "2026-12-24-ai-sanita-aran-clauses"
+          }
+        }
+      },
+      "termination": {
+        "ferie_divisor": "26",
+        "permits_hourly": false,
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "ccnl-sanita-2022-2024-aran",
+              "title": "CCNL Comparto Sanità 2022-2024, 27 ottobre 2025",
+              "kind": "amministrazione",
+              "url": "https://www.aranagenzia.it/wp-content/uploads/2025/10/2025_10_27_COMP-SANITA_2022-2024.pdf",
+              "published_on": "2025-10-27",
+              "sha256": "44703973da37ba07c1c1455795c18e710a596de00a28d59bbc462662f678235d"
+            },
+            "page": "53",
+            "section": "Art. 35 c. 11 (ferie); art. 59 c. 3",
+            "quote": "il compenso sostitutivo è determinato per ogni giornata, con riferimento all’anno di mancata fruizione prendendo a base di calcolo la retribuzione di cui al comma 1."
+          },
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-24T19:44:05Z",
+            "verification_status": "verified",
+            "effective_from": "2025-10-28",
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-24T19:44:05Z",
+            "review_id": "2026-12-24-ai-sanita-aran-clauses"
+          },
+          "transformation": "The monthly pay over 26 for each day left (art. 59 c. 3, PDF p. 87). Only the days not taken 'per esigenze di servizio' are paid, 'nei limiti delle vigenti norme di legge' (D.L. 95/2012 art. 5 c. 8): the run pays every day left, the reading more favourable to the worker, so the days the worker could take and did not are stated as taken. The 4 days of rest of c. 6 are never paid and are not in the balance."
+        }
+      },
+      "banked_overtime": {
+        "bucket": "banca_ore",
+        "pay_month": 12,
+        "carry_years": 1,
+        "in_tfr": false,
+        "year_end": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "ccnl-sanita-2019-2021",
+              "title": "CCNL Comparto Sanità 2019-2021, 2 novembre 2022",
+              "kind": "amministrazione",
+              "url": "https://www.aranagenzia.it/wp-content/uploads/2022/11/2022_11_02_COMP-SANITA_2019-2021.pdf",
+              "published_on": "2022-11-02",
+              "sha256": "c9f57cf60c3ae2cacbfea57dd856ba13d4e9d197a4bc1c58f9b3d37aa5785722"
+            },
+            "page": "71",
+            "section": "Art. 48 cc. 2-3 (banca delle ore)",
+            "quote": "Nel conto ore confluiscono, su richiesta del lavoratore, le ore di prestazione di lavoro straordinario o supplementare, debitamente autorizzate nei limiti e con le procedure di cui all’art. 47, comma 2 (Lavoro straordinario), da utilizzarsi entro l’anno successivo a quello di maturazione."
+          },
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-24T19:44:05Z",
+            "verification_status": "verified",
+            "effective_from": "2022-11-03",
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-24T19:44:05Z",
+            "review_id": "2026-12-24-ai-sanita-aran-clauses"
+          },
+          "transformation": "The hours go to the account and their premium is paid at once ('escluse le maggiorazioni [...] che in rapporto alle ore accantonate vengono pagate il mese successivo alla prestazione lavorativa'). The text does not say what becomes of the hours not used by the end of the next year: they are paid with that December's pay, the reading more favourable to the worker, as hours worked. Hours whose payment the worker asks by 15 November are stated as not banked."
+        }
       }
     },
     "sickness_rules": {
@@ -5677,6 +6229,50 @@
           ],
           "months": 4,
           "days": 0
+        },
+        {
+          "levels": [
+            "SUPPORTO",
+            "OPERATORI",
+            "ASSISTENTI",
+            "PROFESSIONISTI",
+            "ELEVATA_QUALIFICAZIONE"
+          ],
+          "causes": [
+            "resignation"
+          ],
+          "months": 1,
+          "days": 0,
+          "up_to_months": 60
+        },
+        {
+          "levels": [
+            "SUPPORTO",
+            "OPERATORI",
+            "ASSISTENTI",
+            "PROFESSIONISTI",
+            "ELEVATA_QUALIFICAZIONE"
+          ],
+          "causes": [
+            "resignation"
+          ],
+          "months": 1,
+          "days": 15,
+          "up_to_months": 120
+        },
+        {
+          "levels": [
+            "SUPPORTO",
+            "OPERATORI",
+            "ASSISTENTI",
+            "PROFESSIONISTI",
+            "ELEVATA_QUALIFICAZIONE"
+          ],
+          "causes": [
+            "resignation"
+          ],
+          "months": 2,
+          "days": 0
         }
       ],
       "starts": "first_or_sixteenth",
@@ -5695,7 +6291,7 @@
           "section": "Art. 53, commi 1–4 e 9",
           "quote": "a. 2 mesi per dipendenti con anzianità di servizio fino a 5 anni; b. 3 mesi per dipendenti con anzianità di servizio fino a 10 anni; c. 4 mesi per dipendenti con anzianità di servizio oltre 10 anni. 2. In caso di dimissioni del dipendente i termini di cui al comma 1 sono ridotti alla metà. 3. I termini di preavviso decorrono dal primo o dal sedicesimo giorno di ciascun mese."
         },
-        "transformation": "Bands proposed by a delegated search and checked band by band against the PDF by a separate session. A start day the text does not set is read as the day after the notice. Art. 53 c. 9 (p. 81) computes the indemnity on 'la retribuzione fissa e le stesse voci di trattamento accessorio' of a hospital stay and does not name the 13th. The run adds its rateo: art. 2121 c.c. computes the indemnity of art. 2118 with 'ogni altro compenso di carattere continuativo', and the 13th and 14th are such pay, and art. 2 c. 2 D.Lgs. 165/2001 applies that chapter of the civil code to public employment, save the special rules of the decree. The TFR treatment is not stated. The resignation, half of the dismissal terms (Art. 53 c. 2), gives 1 month 15 days in the middle band and is left out.",
+        "transformation": "Bands proposed by a delegated search and checked band by band against the PDF by a separate session. A start day the text does not set is read as the day after the notice. Art. 53 c. 9 (p. 81) computes the indemnity on 'la retribuzione fissa e le stesse voci di trattamento accessorio' of a hospital stay and does not name the 13th. The run adds its rateo: art. 2121 c.c. computes the indemnity of art. 2118 with 'ogni altro compenso di carattere continuativo', and the 13th and 14th are such pay, and art. 2 c. 2 D.Lgs. 165/2001 applies that chapter of the civil code to public employment, save the special rules of the decree. The TFR treatment is not stated. The resignation has half of the terms (c. 2, p. 80: 'In caso di dimissioni del dipendente i termini di cui al comma 1 sono ridotti alla metà'): 1 month, 1 month and 15 days, 2 months, a day as a thirtieth of the month.",
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-5",
@@ -5730,24 +6326,34 @@
       }
     },
     "parental_hourly": {
-      "day_hours": "6",
-      "part_time_scaled": true,
+      "regulated": true,
       "effective_from": "2025-10-28",
       "provenance": {
-        "status": "derived",
+        "status": "verified",
         "location": {
           "source_document": {
-            "document_id": "2025-10-27-ccnl-comparto-definitivo-3",
-            "title": "2025.10.27 CCNL comparto definitivo 3",
+            "document_id": "ccnl-sanita-2022-2024-aran",
+            "title": "CCNL Comparto Sanità 2022-2024, 27 ottobre 2025",
             "kind": "amministrazione",
-            "url": "https://www.aranagenzia.it/wp-content/uploads/2025/10/2025.10.27-CCNL-comparto-definitivo-3.pdf",
-            "sha256": "2d5a0d966527851b1e06cd2d7e758905877e65eedaf84e0aaaeb083f3b2fac47"
+            "url": "https://www.aranagenzia.it/wp-content/uploads/2025/10/2025_10_27_COMP-SANITA_2022-2024.pdf",
+            "published_on": "2025-10-27",
+            "sha256": "44703973da37ba07c1c1455795c18e710a596de00a28d59bbc462662f678235d"
           },
-          "page": "64",
-          "section": "Art. 45, commi 2–4 (rinvio all'art. 27, comma 1)",
-          "quote": "2. Ai fini della eventuale fruizione del congedo su base oraria, il monte ore annuale del congedo residuo fruibile è determinato dall’Azienda ed ente in misura non superiore al numero delle giornate residue per le ore giornaliere convenzionali di cui all’art. 27, comma 1 (Orario di lavoro) in relazione alla articolazione oraria del dipendente. 3. In caso di rapporto di lavoro a tempo parziale, il monte ore di cui al comma 2 è riproporzionato, in relazione alla ridotta durata della prestazione lavorativa. 4. Qualora il congedo sia fruito per l’intera giornata si determina una decurtazione del monte ore di cui al comma 2, pari all’orario convenzionale di cui all’art. 27, comma 1 (Orario di lavoro) previsto per l’articolazione oraria del dipendente"
+          "page": "65",
+          "section": "Art. 45 cc. 2-4 (congedo parentale su base oraria); art. 27 c. 1",
+          "quote": "Qualora il congedo sia fruito per l’intera giornata si determina una decurtazione del monte ore di cui al comma 2, pari all’orario convenzionale di cui all’art. 27, comma 1 (Orario di lavoro) previsto per l’articolazione oraria del dipendente."
         },
-        "transformation": "L'art. 45, comma 4, equipara espressamente una giornata di congedo all'orario convenzionale dell'art. 27, comma 1: 6 ore per l'articolazione su sei giorni; per quella su cinque giorni sono invece 7 ore e 12 minuti. Il comma 3 riproporziona il monte ore per il part-time. La decorrenza è ricavata dall'art. 2, comma 2 (giorno successivo alla stipulazione del 27 ottobre 2025), non da una data specifica dell'art. 45."
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-24T19:44:05Z",
+          "verification_status": "verified",
+          "effective_from": "2025-10-28",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-24T19:44:05Z",
+          "review_id": "2026-12-24-ai-sanita-aran-clauses"
+        },
+        "transformation": "A day of leave is the conventional day of the worker's own week: 7 hours and 12 minutes on five days, 6 hours on six (art. 27 c. 1, PDF p. 39), in proportion for a part-timer (c. 3). The CCNL regulates the leave, so the hours of a day are those the event states (HourlyParentalLeaveEvent.average_daily_hours). The 6 hours for every worker were the equivalence of art. 46 CCNL 21.5.2018, which c. 6 replaces."
       }
     },
     "capability_basis": {
@@ -5779,6 +6385,176 @@
             "review_id": "2026-11-15-ai-sanita-aran-time-supplements"
           }
         }
+      }
+    },
+    "insured_absence": {
+      "injury": {
+        "carenza_rate": "1",
+        "integration_rate": "1",
+        "advanced": true,
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "ccnl-sanita-2022-2024-aran",
+              "title": "CCNL Comparto Sanità 2022-2024, 27 ottobre 2025",
+              "kind": "amministrazione",
+              "url": "https://www.aranagenzia.it/wp-content/uploads/2025/10/2025_10_27_COMP-SANITA_2022-2024.pdf",
+              "published_on": "2025-10-27",
+              "sha256": "44703973da37ba07c1c1455795c18e710a596de00a28d59bbc462662f678235d"
+            },
+            "page": "62",
+            "section": "Art. 42 c. 1 (infortuni sul lavoro e malattie professionali)",
+            "quote": "In tale periodo di comporto, che è diverso e non cumulabile con quello previsto per la malattia ordinaria, al dipendente spetta la retribuzione di cui all’art. 59, comma 2, lett. c) (Retribuzione e sue definizioni)."
+          },
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-24T19:44:05Z",
+            "verification_status": "verified",
+            "effective_from": "2025-10-28",
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-24T19:44:05Z",
+            "review_id": "2026-12-24-ai-sanita-aran-clauses"
+          },
+          "transformation": "The whole monthly pay from the day after the injury to the clinical recovery. The employer pays it on the payslip: INAIL insures the worker of an azienda or ente and refunds its indemnity, which is therefore advanced and topped up. The 18 months of the comporto, and 18 more in the most serious cases, are not checked."
+        }
+      }
+    },
+    "standby_rules": {
+      "in_tfr_base": false,
+      "turn_hours": "12",
+      "minimum_turn_hours": "0.01",
+      "turn_rate": {
+        "periods": [
+          {
+            "valid_from": "2025-10-28",
+            "valid_until": null,
+            "value": "21.60"
+          }
+        ]
+      },
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "ccnl-sanita-2022-2024-aran",
+            "title": "CCNL Comparto Sanità 2022-2024, 27 ottobre 2025",
+            "kind": "amministrazione",
+            "url": "https://www.aranagenzia.it/wp-content/uploads/2025/10/2025_10_27_COMP-SANITA_2022-2024.pdf",
+            "published_on": "2025-10-27",
+            "sha256": "44703973da37ba07c1c1455795c18e710a596de00a28d59bbc462662f678235d"
+          },
+          "page": "48",
+          "section": "Art. 31 c. 7 (servizio di pronta disponibilità)",
+          "quote": "La pronta disponibilità ha durata di norma di dodici ore; essa dà diritto ad una indennità oraria di euro 1,80 lorde, eventualmente elevabile in sede di contrattazione integrativa."
+        },
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-24T19:44:05Z",
+          "verification_status": "verified",
+          "effective_from": "2025-10-28",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-24T19:44:05Z",
+          "review_id": "2026-12-24-ai-sanita-aran-clauses"
+        },
+        "transformation": "1.80 euro for each hour, 21.60 for a turn of twelve. The clause names no shortest turn, so any part of one is paid at the same 1.80. The hours of a call are overtime (c. 6), stated as such. The administrative staff does no standby (c. 13) and at most seven turns a month are allowed (c. 11): the caller states only the turns due. Outside the TFR base: the pay is one of the condizioni di lavoro (c. 14), not a fixed element."
+      }
+    },
+    "study_permits": {
+      "right_to_study": {
+        "hours": "150",
+        "years": 1,
+        "part_time_proportional": false,
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "ccnl-sanita-2019-2021",
+              "title": "CCNL Comparto Sanità 2019-2021, 2 novembre 2022",
+              "kind": "amministrazione",
+              "url": "https://www.aranagenzia.it/wp-content/uploads/2022/11/2022_11_02_COMP-SANITA_2019-2021.pdf",
+              "published_on": "2022-11-02",
+              "sha256": "c9f57cf60c3ae2cacbfea57dd856ba13d4e9d197a4bc1c58f9b3d37aa5785722"
+            },
+            "page": "88",
+            "section": "Art. 62 c. 1 (diritto allo studio)",
+            "quote": "permessi retribuiti, nella misura massima individuale di 150 ore per ciascun anno solare"
+          },
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-24T19:44:05Z",
+            "verification_status": "verified",
+            "effective_from": "2022-11-03",
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-24T19:44:05Z",
+            "review_id": "2026-12-24-ai-sanita-aran-clauses"
+          },
+          "transformation": "Paid hours of each calendar year. The hours of a horizontal part-timer are not reduced: the clause does not say so, and art. 75 c. 9 (PDF p. 112) puts in proportion the absences of the vertical part-timer alone."
+        }
+      }
+    },
+    "union_dues": {
+      "payments": 12,
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "ccnl-sanita-2022-2024-aran",
+            "title": "CCNL Comparto Sanità 2022-2024, 27 ottobre 2025",
+            "kind": "amministrazione",
+            "url": "https://www.aranagenzia.it/wp-content/uploads/2025/10/2025_10_27_COMP-SANITA_2022-2024.pdf",
+            "published_on": "2025-10-27",
+            "sha256": "44703973da37ba07c1c1455795c18e710a596de00a28d59bbc462662f678235d"
+          },
+          "page": "20",
+          "section": "Art. 12 cc. 1-2 (contributi sindacali)",
+          "quote": "I dipendenti hanno facoltà di rilasciare delega a favore dell’organizzazione sindacale da loro prescelta per la riscossione di una quota mensile dello stipendio per il pagamento dei contributi sindacali nella misura stabilita dai competenti organi statutari."
+        },
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-24T19:44:05Z",
+          "verification_status": "verified",
+          "effective_from": "2025-10-28",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-24T19:44:05Z",
+          "review_id": "2026-12-24-ai-sanita-aran-clauses"
+        },
+        "transformation": "The CCNL sets no share: the union sets it, and the caller gives the amount of the delegation. A monthly quota: the twelve monthly payslips, not the tredicesima. From the first day of the month after the delegation (c. 2)."
+      }
+    },
+    "supplement_tfr": {
+      "overtime": "excluded",
+      "premiums": "excluded",
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "ccnl-sanita-2019-2021",
+            "title": "CCNL Comparto Sanità 2019-2021, 2 novembre 2022",
+            "kind": "amministrazione",
+            "url": "https://www.aranagenzia.it/wp-content/uploads/2022/11/2022_11_02_COMP-SANITA_2019-2021.pdf",
+            "published_on": "2022-11-02",
+            "sha256": "c9f57cf60c3ae2cacbfea57dd856ba13d4e9d197a4bc1c58f9b3d37aa5785722"
+          },
+          "page": "136",
+          "section": "Art. 92 c. 1 lett. b) (trattamento accessorio)",
+          "quote": "b) trattamento accessorio, ove spettante: a) indennità correlate alle condizioni di lavoro (Indennità di turno e di servizio notturno, Indennità per l’operatività in particolari UO/Servizi, Indennità di rischio radiologico, bilinguismo, indennità di polizia giudiziaria); b) premi correlati alla performance organizzativa o individuale; c) pronta disponibilità; d) compensi per lavoro straordinario"
+        },
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-24T19:44:05Z",
+          "verification_status": "verified",
+          "effective_from": "2022-11-03",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-24T19:44:05Z",
+          "review_id": "2026-12-24-ai-sanita-aran-clauses"
+        },
+        "transformation": "Accessory pay: the TFR of a public employee is on the tabellare and the fixed elements that were in the base of the TFS (DPCM 20 dicembre 1999), and none of these is."
       }
     }
   },
@@ -5945,6 +6721,43 @@
           "The professionisti had no base assignment allowance (1,000 a year), assistenti, operatori and supporto no qualification allowance (71.53 and 9.55 a month), no profile its specific allowance (Tabella J), the elevata qualificazione no position allowance (10,000 a year) and nobody the statutory advance (1% from July 2025).",
           "The shift allowance of 2.07 started on 27 October 2025 instead of 1 January 2023.",
           "The role infermiere of OPERATORI and ASSISTENTI held the puericultrice too, whose specific allowance is another."
+        ]
+      },
+      {
+        "id": "2026-12-24-ai-sanita-aran-clauses",
+        "date": "2026-12-24",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Clauses of the census read against the two signed texts: CCNL 27.10.2025 arts. 12, 25, 27, 31, 35, 40-45, 51, 53, 57, 59-60, 67-68; CCNL 2.11.2022 arts. 19, 26, 47-48, 50-55, 62, 75, 84, 91-92 and Tabella E.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.parental_hourly",
+          "work_rules.absence_rules",
+          "work_rules.insured_absence",
+          "work_rules.notice",
+          "work_rules.standby_rules",
+          "work_rules.study_permits",
+          "work_rules.union_dues",
+          "work_rules.time_supplements",
+          "work_rules.supplement_tfr",
+          "work_rules.leave_rules"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.aranagenzia.it/wp-content/uploads/2022/11/2022_11_02_COMP-SANITA_2019-2021.pdf",
+            "sha256": "c9f57cf60c3ae2cacbfea57dd856ba13d4e9d197a4bc1c58f9b3d37aa5785722"
+          },
+          {
+            "url": "https://www.aranagenzia.it/wp-content/uploads/2025/10/2025_10_27_COMP-SANITA_2022-2024.pdf",
+            "sha256": "44703973da37ba07c1c1455795c18e710a596de00a28d59bbc462662f678235d"
+          }
+        ],
+        "findings": [
+          "A day of parental leave by the hour was 6 hours for every worker: on a five-day week it is 7 hours and 12 minutes (art. 45 c. 4).",
+          "A work injury had the statutory pay alone (the 60% of the waiting days, nothing after them) in place of the whole pay (art. 42 c. 1).",
+          "The file held no notice for a resignation, no standby pay, no supplementary hours, no ferie accrual, and refused the overtime and the strike of a worker with a differenziale.",
+          "The overtime was paid to the elevata qualificazione too, whose position allowance absorbs it (art. 26 c. 9). It was paid to the holders of an incarico di elevata complessità as well, over the 5,000 a year that absorb it (CCNL 27.10.2025 art. 23 c. 6)."
         ]
       }
     ],
