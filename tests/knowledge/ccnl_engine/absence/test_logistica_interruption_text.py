@@ -42,13 +42,13 @@ def _paid(worker: tuple[str, str], *events: AbsenceEvent | OvertimeEvent) -> Dec
     return next(i.amount for i in result.pay_items if i.item_id.endswith("evt0"))
 
 
-def _warned() -> AbsenceEvent:
-    """Return a day the worker was warned of in time.
+def _warned(hours: int = 8, days: int | None = 1) -> AbsenceEvent:
+    """Return the time the worker was warned of: a day, or hours without ``days``.
 
     Returns:
-        The unpaid absence of the day.
+        The unpaid absence.
     """
-    return AbsenceEvent(_DAY, Decimal(8), working_days=1, no_pay_due=True)
+    return AbsenceEvent(_DAY, Decimal(hours), working_days=days, no_pay_due=True)
 
 
 def _recovery() -> OvertimeEvent:
@@ -67,6 +67,12 @@ def test_the_hours_the_staff_is_warned_of() -> None:
 
 
 @pytest.mark.census("logistica-trasporto-confetra")
+def test_four_hours_the_staff_is_warned_of() -> None:
+    """Level 3: 46.35 off, the same as their recovery."""
+    assert _paid(_STAFF, _warned(4, None)) == Decimal("46.35")
+
+
+@pytest.mark.census("logistica-trasporto-confetra")
 def test_the_recovery_of_the_staff() -> None:
     """Level 3: 46.35 for four hours."""
     assert _paid(_STAFF, _recovery()) == Decimal("46.35")
@@ -76,6 +82,12 @@ def test_the_recovery_of_the_staff() -> None:
 def test_the_hours_the_drivers_are_warned_of() -> None:
     """Level C3: 91.89 off for a day."""
     assert _paid(_TRAVEL, _warned()) == Decimal("91.89")
+
+
+@pytest.mark.census("logistica-trasporto-confetra-viaggiante")
+def test_four_hours_the_drivers_are_warned_of() -> None:
+    """Level C3: 48.13 off, the same as their recovery."""
+    assert _paid(_TRAVEL, _warned(4, None)) == Decimal("48.13")
 
 
 @pytest.mark.census("logistica-trasporto-confetra-viaggiante")

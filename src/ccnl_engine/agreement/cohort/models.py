@@ -90,14 +90,9 @@ class HireCohort(BaseModel):
             province stated holds no worker, nor does one of categories a
             worker whose category neither the caller nor the level states.
         """
-        if (self.categories and category not in self.categories) or (
-            self.subsectors and subsector not in self.subsectors
-        ):
+        if self.categories and category not in self.categories:
             return False
-        elsewhere = province is not None and province not in self.provinces
-        if (self.provinces and elsewhere) or (
-            self.legacy_section and not legacy_section
-        ):
+        if self._other_employer(subsector, province, legacy_section=legacy_section):
             return False
         if hired_on is not None and hired_on > self.hired_until:
             return False
@@ -107,3 +102,23 @@ class HireCohort(BaseModel):
         if hired_on is None or unplaced:
             return None
         return True
+
+    def _other_employer(
+        self,
+        subsector: str | None,
+        province: str | None,
+        *,
+        legacy_section: bool | None,
+    ) -> bool:
+        """Return whether a fact of the employer rules the worker out.
+
+        Returns:
+            ``True`` for another sub-sector or section than those of the
+            cohort, or a stated province out of its own.
+        """
+        if self.subsectors and subsector not in self.subsectors:
+            return True
+        if self.legacy_section and not legacy_section:
+            return True
+        elsewhere = province is not None and province not in self.provinces
+        return bool(self.provinces) and elsewhere

@@ -207,7 +207,8 @@
       "state": "implemented",
       "scenarios": [
         "tests/knowledge/ccnl_engine/absence/test_logistica_interruption_text.py::test_the_hours_the_staff_is_warned_of",
-        "tests/knowledge/ccnl_engine/absence/test_logistica_interruption_text.py::test_the_recovery_of_the_staff"
+        "tests/knowledge/ccnl_engine/absence/test_logistica_interruption_text.py::test_the_recovery_of_the_staff",
+        "tests/knowledge/ccnl_engine/absence/test_logistica_interruption_text.py::test_four_hours_the_staff_is_warned_of"
       ],
       "remediation": "Art. 23 (p. 45), operai only. Hours lost but kept at the disposal of the firm (c. 1 n. 1), and the first day of a suspension not warned in time (n. 2), are paid whole: no event. Hours warned in time (n. 3), and those after the first day of n. 2, 'non sarà dovuta alcuna retribuzione': AbsenceEvent, at the hourly quota. The hours recovered are 'a salario normale' (c. 4): in the same month the caller states only those not recovered, in a later one OvertimeEvent with multiplier 1, which the run flags as different from the 30% of the overtime. Recheck at the next renewal"
     },
@@ -971,11 +972,14 @@
         "section": "Art. 20"
       },
       "discriminant": "medical_bereavement_care",
-      "rule": "ccnl/logistica-trasporto-confetra:paid_leave",
-      "calculation": "paid_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Art. 20 cc. 3-6 (pp. 42-43): the paid days and the ten paid hours of medical visits leave the pay of the month whole. Open: the unpaid hours of c. 3, because the CCNL deducts an absence by 1/22 a day and an AbsenceEvent of hours alone is refused without the hourly_rate, while art. 61 c. 3 gives it (1/168)"
+      "rule": "src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra.json#work_rules.absence_rules",
+      "calculation": "src/ccnl_engine: paid_leave",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_logistica_hours_text.py::test_the_unpaid_hours_of_the_staff[False]",
+        "tests/knowledge/ccnl_engine/absence/test_logistica_hours_text.py::test_the_unpaid_hours_of_the_staff[True]"
+      ],
+      "remediation": "Recheck art. 20 cc. 3-6 and art. 61 c. 3 at the next renewal. The paid hours and days leave the pay of the month whole; the unpaid hours are deducted at 1/168"
     },
     {
       "id": "paid_leave_new_hire_cohort",

@@ -559,6 +559,34 @@
         ]
       },
       {
+        "id": "2026-12-23-ai-overtime-base",
+        "date": "2026-12-23",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Overtime: art. 74, PDF p. 145 and 146, art. 31, p. 86, and art. 21 c. VII, p. 54; hour of parental leave: art. 43, p. 119, and art. 65, p. 141 (page images).",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.time_supplements.overtime_bands",
+          "work_rules.time_supplements.hourly_base_method",
+          "work_rules.time_supplements.individual_elements",
+          "work_rules.time_supplements.hourly_base_excluded",
+          "work_rules.time_supplements.hourly_base_yearly_payments"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.uilposte.it/wp-content/uploads/2025/01/CCNL-Posteitaliane-Uilposte2024.pdf",
+            "sha256": "84ca233b59d12f2026028da61615d216d540f7c94a72b04c85713ade1115a437"
+          }
+        ],
+        "findings": [
+          "The overtime hour left out the rateo of the 13th and 14th, which art. 74 c. I d) lists.",
+          "The hour of the quadri held the indennità di funzione, which art. 74 does not list for the overtime, the festivo or the notturno.",
+          "The premium on an individual element that art. 74 c. I c) lists was not paid.",
+          "The four rates, 15%, 30%, 30% and 50%, match."
+        ]
+      },
+      {
         "id": "2026-12-24-ai-poste-italiane-k700-contract-week",
         "date": "2026-12-24",
         "reviewer": "claude-opus-5-6",
@@ -2675,7 +2703,7 @@
     "effective_from": "2024-07-23",
     "source": "https://www.uilposte.it/wp-content/uploads/2025/01/CCNL-Posteitaliane-Uilposte2024.pdf",
     "verification_status": "unverified",
-    "source_hash": "8863ebbe8f6c3fcda9eeb255b1a789b05676a6e8316c233b6b9bac8a6cea3383",
+    "source_hash": "d83e164bad9334f33225e6ef61b178f79574831f051a085afaaa66c89f032cff",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -2685,7 +2713,7 @@
       "overtime_bands": [
         {
           "code": "OT_DIURNO",
-          "description": "Straordinario feriale diurno",
+          "description": "Straordinario diurno feriale",
           "kind": "percentage",
           "rate": {
             "periods": [
@@ -2701,27 +2729,36 @@
             "weekday"
           ],
           "provenance": {
-            "status": "derived",
+            "status": "verified",
             "location": {
               "source_document": {
-                "document_id": "ccnl-poste-italiane-2024",
-                "title": "CCNL Poste Italiane (non dirigente) 23/07/2024",
-                "kind": "tabella_retributiva",
-                "url": "https://www.uilposte.it/wp-content/uploads/2025/01/CCNL-Posteitaliane-Uilposte2024.pdf"
+                "document_id": "poste-italiane-k700-personal-ccnl",
+                "title": "Poste Italiane 2024-2027",
+                "kind": "associazione",
+                "url": "https://www.uilposte.it/wp-content/uploads/2025/01/CCNL-Posteitaliane-Uilposte2024.pdf",
+                "sha256": "84ca233b59d12f2026028da61615d216d540f7c94a72b04c85713ade1115a437"
               },
-              "section": "Art. 31 straordinario — maggiorazione feriale 15%"
+              "page": "146",
+              "section": "Art. 74, Lavoro straordinario, c. II",
+              "quote": "straordinario diurno feriale: 15%"
             },
+            "transformation": "15% on the hour of c. I. Of a worker in shifts the festivo is the weekly rest day (art. 31, p. 86), so overtime on a Sunday with the rest on another day is feriale. The quadri take it too: art. 21 c. VII puts them under art. 17 of D.Lgs. 66/2003 and does not say that their overtime is not paid; the other reading pays them nothing.",
             "extraction": {
-              "method": "manual",
-              "extraction_timestamp": "2026-09-08T00:00:00",
-              "verification_status": "unverified",
-              "effective_from": "2024-07-01"
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-23T13:38:03Z",
+              "effective_from": "2024-07-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T13:38:03Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-23-ai-overtime-base"
             }
-          }
+          },
+          "premium_on_actual_pay": true
         },
         {
           "code": "OT_NOTTURNO",
-          "description": "Straordinario feriale notturno",
+          "description": "Straordinario notturno feriale",
           "kind": "percentage",
           "rate": {
             "periods": [
@@ -2737,27 +2774,36 @@
             "night"
           ],
           "provenance": {
-            "status": "derived",
+            "status": "verified",
             "location": {
               "source_document": {
-                "document_id": "ccnl-poste-italiane-2024",
-                "title": "CCNL Poste Italiane (non dirigente) 23/07/2024",
-                "kind": "tabella_retributiva",
-                "url": "https://www.uilposte.it/wp-content/uploads/2025/01/CCNL-Posteitaliane-Uilposte2024.pdf"
+                "document_id": "poste-italiane-k700-personal-ccnl",
+                "title": "Poste Italiane 2024-2027",
+                "kind": "associazione",
+                "url": "https://www.uilposte.it/wp-content/uploads/2025/01/CCNL-Posteitaliane-Uilposte2024.pdf",
+                "sha256": "84ca233b59d12f2026028da61615d216d540f7c94a72b04c85713ade1115a437"
               },
-              "section": "Art. 31 straordinario — notturno 30%"
+              "page": "146",
+              "section": "Art. 74, Lavoro straordinario, c. II",
+              "quote": "straordinario notturno feriale: 30%"
             },
+            "transformation": "30% on the hour of c. I. The quadri take it too: art. 21 c. VII puts them under art. 17 of D.Lgs. 66/2003 and does not say that their overtime is not paid; the other reading pays them nothing.",
             "extraction": {
-              "method": "manual",
-              "extraction_timestamp": "2026-09-08T00:00:00",
-              "verification_status": "unverified",
-              "effective_from": "2024-07-01"
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-23T13:38:03Z",
+              "effective_from": "2024-07-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T13:38:03Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-23-ai-overtime-base"
             }
-          }
+          },
+          "premium_on_actual_pay": true
         },
         {
           "code": "OT_FESTIVO",
-          "description": "Straordinario festivo diurno",
+          "description": "Straordinario diurno festivo",
           "kind": "percentage",
           "rate": {
             "periods": [
@@ -2773,23 +2819,32 @@
             "holiday"
           ],
           "provenance": {
-            "status": "derived",
+            "status": "verified",
             "location": {
               "source_document": {
-                "document_id": "ccnl-poste-italiane-2024",
-                "title": "CCNL Poste Italiane (non dirigente) 23/07/2024",
-                "kind": "tabella_retributiva",
-                "url": "https://www.uilposte.it/wp-content/uploads/2025/01/CCNL-Posteitaliane-Uilposte2024.pdf"
+                "document_id": "poste-italiane-k700-personal-ccnl",
+                "title": "Poste Italiane 2024-2027",
+                "kind": "associazione",
+                "url": "https://www.uilposte.it/wp-content/uploads/2025/01/CCNL-Posteitaliane-Uilposte2024.pdf",
+                "sha256": "84ca233b59d12f2026028da61615d216d540f7c94a72b04c85713ade1115a437"
               },
-              "section": "Art. 31 straordinario — festivo diurno 30%"
+              "page": "146",
+              "section": "Art. 74, Lavoro straordinario, c. II",
+              "quote": "straordinario diurno festivo: 30%"
             },
+            "transformation": "30% on the hour of c. I. The quadri take it too: art. 21 c. VII puts them under art. 17 of D.Lgs. 66/2003 and does not say that their overtime is not paid; the other reading pays them nothing.",
             "extraction": {
-              "method": "manual",
-              "extraction_timestamp": "2026-09-08T00:00:00",
-              "verification_status": "unverified",
-              "effective_from": "2024-07-01"
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-23T13:38:03Z",
+              "effective_from": "2024-07-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T13:38:03Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-23-ai-overtime-base"
             }
-          }
+          },
+          "premium_on_actual_pay": true
         },
         {
           "code": "OT_NOTTURNO_FESTIVO",
@@ -2809,23 +2864,32 @@
             "night_holiday"
           ],
           "provenance": {
-            "status": "derived",
+            "status": "verified",
             "location": {
               "source_document": {
-                "document_id": "ccnl-poste-italiane-2024",
-                "title": "CCNL Poste Italiane (non dirigente) 23/07/2024",
-                "kind": "tabella_retributiva",
-                "url": "https://www.uilposte.it/wp-content/uploads/2025/01/CCNL-Posteitaliane-Uilposte2024.pdf"
+                "document_id": "poste-italiane-k700-personal-ccnl",
+                "title": "Poste Italiane 2024-2027",
+                "kind": "associazione",
+                "url": "https://www.uilposte.it/wp-content/uploads/2025/01/CCNL-Posteitaliane-Uilposte2024.pdf",
+                "sha256": "84ca233b59d12f2026028da61615d216d540f7c94a72b04c85713ade1115a437"
               },
-              "section": "Art. 31 straordinario — notturno festivo 50%"
+              "page": "146",
+              "section": "Art. 74, Lavoro straordinario, c. II",
+              "quote": "straordinario notturno festivo: 50%"
             },
+            "transformation": "50% on the hour of c. I. The quadri take it too: art. 21 c. VII puts them under art. 17 of D.Lgs. 66/2003 and does not say that their overtime is not paid; the other reading pays them nothing.",
             "extraction": {
-              "method": "manual",
-              "extraction_timestamp": "2026-09-08T00:00:00",
-              "verification_status": "unverified",
-              "effective_from": "2024-07-01"
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-23T13:38:03Z",
+              "effective_from": "2024-07-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T13:38:03Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-23-ai-overtime-base"
             }
-          }
+          },
+          "premium_on_actual_pay": true
         }
       ],
       "hourly_base_provenance": {
@@ -2842,16 +2906,16 @@
           "section": "Art. 74, Lavoro straordinario, c. I",
           "quote": "I. La misura oraria della maggiorazione per lavoro straordinario è determinata maggiorando la misura oraria di lavoro ordinario calcolata convenzionalmente dividendo per 156 i seguenti elementi retributivi: a) minimo tabellare; b) indennità di contingenza in godimento; c) ulteriori posizioni economiche oltre i minimi tabellari di ciascun livello, conseguenti al mantenimento, ai sensi del CCNL 26/11/1994, del differente regime retributivo delle ex categorie contrattuali; d) rateo di tredicesima e quattordicesima mensilità relativo alle voci di cui alle precedenti lettere a), b) e c)."
         },
-        "transformation": "The supplements are measured on gross_incl_allowances over the hourly divisor of the CCNL.",
+        "transformation": "Minimo tabellare and contingenza over 156; the overtime hour adds the rateo of the 13th and 14th (hourly_base_yearly_payments 14), its premium too. The indennità di funzione of the quadri is not in the closed lists of art. 74, neither for the overtime nor for the festivo and notturno: hourly_base_excluded. The hour of a leave taken by the hour is deducted at the same base: art. 43 (p. 119) does not name the elements of the hour, and art. 65 (p. 141) makes the retribuzione base oraria of minimo, individual seniority, contingenza and elemento distintivo over 156, without that allowance. The other reading deducts it too, as part of the fixed pay of art. 63: 7.2 hours at A1, 132.05 and not 116.67.",
         "extraction": {
           "method": "ai",
-          "model": "gpt-6-sol",
-          "extraction_timestamp": "2026-12-05T00:00:00Z",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-23T13:38:03Z",
           "effective_from": "2026-01-01",
-          "verified_by": "claude-opus-5-5",
-          "verified_at": "2026-12-05T00:00:00Z",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-23T13:38:03Z",
           "verification_status": "verified",
-          "review_id": "2026-12-05-ai-poste-italiane-k700-time-supplements"
+          "review_id": "2026-12-23-ai-overtime-base"
         }
       },
       "supplement_bands": [
@@ -3488,19 +3552,26 @@
             "section": "Art. 74",
             "quote": "c) ulteriori posizioni economiche oltre i minimi tabellari di ciascun livello, conseguenti al mantenimento, ai sensi del CCNL 26/11/1994, del differente regime retributivo delle ex categorie contrattuali;"
           },
-          "transformation": "The festivo, the domenicale of the turnisti and the notturno are computed on 1/312 of the minimo tabellare and the contingenza only (art. 74, lavoro festivo cc. I-III, lavoro notturno c. I): no individual element enters a maggiorazione. The overtime hour is 1/156 of minimo, contingenza and the differentiated positions kept from the CCNL of 26/11/1994 (lett. c), with their rateo of the 13th and 14th. The engine places the individual elements of a worker as one class, in the hour only: in the overtime hour, out of every maggiorazione. This departs from art. 74 both ways: a differentiated position enters the overtime hour but not its maggiorazione, which the text bases on it too, and a RIA or EDR enters the overtime hour, which the text does not list. Maintainer decision of 2026-12-06 (general criterion: worker-favourable reading): of the readings one rule for every element can express, 'excluded' drops the differentiated positions from the overtime altogether and 'included' adds every element to the festivo and notturno against the explicit text of cc. I-III; 'hour_only' keeps the festivo and notturno as written and pays the overtime hour on the worker's whole fixed pay.",
+          "transformation": "The festivo, the domenicale of the turnisti and the notturno are computed on 1/312 of the minimo tabellare and the contingenza only (art. 74, lavoro festivo cc. I-III, lavoro notturno c. I): no individual element enters a maggiorazione. The overtime hour is 1/156 of minimo, contingenza and the differentiated positions kept from the CCNL of 26/11/1994 (lett. c), with their rateo of the 13th and 14th. The engine places the individual elements of a worker as one class, in the hour only: in the overtime hour, out of the festivo and the notturno. The maggiorazione of the overtime follows its hour (premium_on_actual_pay), as the text asks. This departs from art. 74 one way: a RIA or EDR enters the overtime hour and its maggiorazione, and the text does not list them. Maintainer decision of 2026-12-06 (general criterion: worker-favourable reading): of the readings one rule for every element can express, 'excluded' drops the differentiated positions from the overtime altogether and 'included' adds every element to the festivo and notturno against the explicit text of cc. I-III; 'hour_only' keeps the festivo and notturno as written and pays the overtime hour on the worker's whole fixed pay.",
           "extraction": {
             "method": "ai",
-            "model": "claude-opus-5-5",
-            "extraction_timestamp": "2026-12-06T00:00:00Z",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-23T13:38:03Z",
             "effective_from": "2026-01-01",
-            "verified_at": "2026-12-06T00:00:00Z",
+            "verified_at": "2026-12-23T13:38:03Z",
             "verification_status": "verified",
-            "verified_by": "claude-opus-5-5",
-            "review_id": "2026-12-06-ai-poste-italiane-k700-individual-elements"
+            "verified_by": "claude-opus-5-6",
+            "review_id": "2026-12-23-ai-overtime-base"
           }
         }
       },
+      "hourly_base_yearly_payments": 14,
+      "hourly_base_excluded": [
+        "IND_FUNZIONE_A2",
+        "IND_FUNZIONE_A2_PROD_DELTA",
+        "IND_FUNZIONE_A1",
+        "IND_FUNZIONE_A1_PROD_DELTA"
+      ],
       "normal_week": {
         "hours": {
           "periods": [
