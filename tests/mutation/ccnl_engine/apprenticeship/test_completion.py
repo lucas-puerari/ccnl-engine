@@ -66,11 +66,12 @@ def test_other_tracks_keep_their_open_ended_progression() -> None:
 
 
 def test_a_stated_end_closes_a_track_of_no_set_length() -> None:
-    """DMO sets no length: the stated end converts the apprentice."""
-    ccnl = load_ccnl("dmo-federdistribuzione")
-    level = ccnl.level_by_code("IV")
-    stated = Apprentice(36, track="standard_II_V", training_ends_on=date(2025, 12, 31))
-    unstated = Apprentice(36, track="standard_II_V")
+    """CED sets no length: the stated end converts the apprentice."""
+    ccnl = load_ccnl("ced-assoced")
+    level = ccnl.level_by_code("4")
+    track = "professionalizzante_36"
+    stated = Apprentice(36, track=track, training_ends_on=date(2025, 12, 31))
+    unstated = Apprentice(36, track=track)
 
     assert isinstance(
         completed_contract(ccnl, level, stated, _JANUARY, _START), Permanent
