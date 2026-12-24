@@ -330,6 +330,19 @@ def test_a_job_within_a_month_has_no_earlier_hours() -> None:
     assert _sum(result) == Decimal(5)
 
 
+def test_a_sum_under_half_a_euro_is_not_paid() -> None:
+    """One day of eight hours: 0.060876 x 8 = 0.49, rounded to the euro 0."""
+    result = _run(
+        _REGULAR(2026, 10),
+        ended=date(2026, 10, 1),
+        slug=_OPERAI,
+        level="2",
+        hours="8",
+    )
+    assert _sum(result) is None
+    assert not {c for c in _codes(result) if c.startswith("contractual_fund_")}
+
+
 def test_the_tables_print_no_apprentice() -> None:
     """The sum of an apprentice is left out with an issue."""
     result = _run(_REGULAR(2026, 11), ended=date(2026, 11, 30), apprentice=True)
