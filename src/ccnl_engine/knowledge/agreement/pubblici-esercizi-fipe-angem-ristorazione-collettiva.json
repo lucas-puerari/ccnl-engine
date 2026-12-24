@@ -647,7 +647,7 @@
             "quote": "(5) A decorrere dal 1° febbraio 2018, per il finanziamento del fondo è dovuto un contributo pari a 11,00 euro mensili, per dodici mensilità, a carico del datore di lavoro. A decorrere dal 1° gennaio 2019, per il finanziamento del fondo è dovuto un contributo pari a 12,00 euro mensili, per dodici mensilità, a carico del datore di lavoro. A decorrere dal 1° gennaio 2027, il contributo obbligatorio a favore del Fondo è incrementato di tre euro mensili a carico del datore di lavoro. [...] (12) L'azienda che ometta il versamento delle suddette quote è tenuta ad erogare al lavoratore un elemento distinto della retribuzione non assorbibile di importo pari ad euro 16,00 lordi, da corrispondere per 14 mensilità e che rientra nella retribuzione, di cui all'articolo 157, fermo restando il diritto del lavoratore al risarcimento del maggior danno subito."
           },
           "note": "No worker share in this CCNL (unlike TDS). Alternative valid_from = CCNL 2018 signature (exact start not stated in the clause).",
-          "transformation": "alternative_in_pay: c. 12 puts the 16 euro 'nella retribuzione, di cui all'articolo 157', the pay arts. 159 and 160 divide: the element is in the hour, the day, the overtime and the deduction of an unpaid day. Art. 186 c. 3-4 (renewal p. 17): 'All'atto dell'iscrizione è dovuta al fondo una quota una tantum pari a quindici euro per ciascun iscritto a carico del datore di lavoro' for a full-time worker, 'una quota di iscrizione pari a otto euro' for a part-timer: enrolment_fee, charged in the month of hiring. suspended_in_unpaid_leave: Regolamento delle attività of the fund, art. 3, in the same words in the texts of 2016, of 5 June 2023 and of 26 November 2026: 'Di norma nei periodi di aspettativa non retribuita o di applicazione degli ammortizzatori sociali l'Azienda non ha l'obbligo della contribuzione al Fondo Est, salvo che l'azienda medesima, per accordo sindacale o per sua scelta, non prosegua i versamenti [...] facendosi carico del relativo onere'. A month wholly in an unpaid leave posts no share; an employer that goes on paying bears it. The circular 2/2010 of the fund lists these leaves, the parental leave and the unpaid leave for sickness among them. The enrolment fee is owed once for each worker: the regulation of the fund in force from 26 November 2026 (par. 4.1.2, p. 5, sha256 813e3b86...) asks for it 'per ogni nuovo dipendente assunto, ad esclusione di quei dipendenti già iscritti in precedenza al Fondo', where the CCNL says 'all'atto dell'iscrizione'. A worker enrolled before, by an earlier employer or by this one, owes none (first_only, Employment.funds_joined_before); not stated, the fee is charged with a notice. reduced_employer: the regulation of the fund in force from 26 November 2026 (par. 4.1.2, p. 5, the same file) keeps the school canteens at 12 euro: 'In applicazione dell'accordo del 10 febbraio 2026, per le sole aziende del settore della cd. “Ristorazione collettiva scolastica” e limitatamente ai lavoratori con contratto a tempo parziale verticale e misto, l'importo del contributo rimarrà congelato a 12 euro mensili pro-capite fino al 31 dicembre 2028.' The employer states EmployerProfile.subsector ristorazione_scolastica and the worker's Employment.work_pattern; the 15 euro of every other worker start again on 1 January 2029. The agreement of 10 February 2026 itself was not found: the fund that collects the contribution is the source."
+          "transformation": "alternative_in_pay: c. 12 puts the 16 euro 'nella retribuzione, di cui all'articolo 157', the pay arts. 159 and 160 divide: the element is in the hour, the day, the overtime and the deduction of an unpaid day. Art. 186 c. 3-4 (renewal p. 17): 'All'atto dell'iscrizione è dovuta al fondo una quota una tantum pari a quindici euro per ciascun iscritto a carico del datore di lavoro' for a full-time worker, 'una quota di iscrizione pari a otto euro' for a part-timer: enrolment_fee, charged in the month of hiring. suspended_in_unpaid_leave: Regolamento delle attività of the fund, art. 3, in the same words in the texts of 2016, of 5 June 2023 and of 26 November 2026: 'Di norma nei periodi di aspettativa non retribuita o di applicazione degli ammortizzatori sociali l'Azienda non ha l'obbligo della contribuzione al Fondo Est, salvo che l'azienda medesima, per accordo sindacale o per sua scelta, non prosegua i versamenti [...] facendosi carico del relativo onere'. A month wholly in an unpaid leave posts no share; an employer that goes on paying bears it. The circular 2/2010 of the fund lists these leaves, the parental leave and the unpaid leave for sickness among them. The enrolment fee is owed once for each worker: the regulation of the fund in force from 26 November 2026 (par. 4.1.2, p. 5, sha256 813e3b86...) asks for it 'per ogni nuovo dipendente assunto, ad esclusione di quei dipendenti già iscritti in precedenza al Fondo', where the CCNL says 'all'atto dell'iscrizione'. A worker enrolled before, by an earlier employer or by this one, owes none (first_only, Employment.funds_joined_before); not stated, the fee is charged with a notice. reduced_employer: the regulation of the fund in force from 26 November 2026 (par. 4.1.2, p. 5, the same file) keeps the school canteens at 12 euro: 'In applicazione dell'accordo del 10 febbraio 2026, per le sole aziende del settore della cd. “Ristorazione collettiva scolastica” e limitatamente ai lavoratori con contratto a tempo parziale verticale e misto, l'importo del contributo rimarrà congelato a 12 euro mensili pro-capite fino al 31 dicembre 2028.' The employer states EmployerProfile.subsector ristorazione_scolastica and the worker's Employment.work_pattern; the 15 euro of every other worker start again on 1 January 2029. The agreement of 10 February 2026 itself was not found: the fund that collects the contribution is the source. Who is vertical or mixed: art. 77 c. 5 of the CCNL 2018 (PDF p. 79) calls a) the part time 'con orario giornaliero ridotto rispetto a quanto stabilito dall'articolo 111 per il personale a tempo pieno', b) that 'con prestazioni di attività a tempo pieno, limitatamente a periodi predeterminati nel corso della settimana, del mese, dell'anno', c) 'con la combinazione delle due modalità'. Neither the CCNL nor the regulation attaches the names 'verticale' and 'misto' to these kinds: that b) is the vertical and c) the mixed one is our reading. The engine reads the days: a worker present on every day of the full-time week (five, or Employment.full_time_week_days) is horizontal and costs 15 euro from January 2027, one present on fewer days, or in some months only, is vertical or mixed and stays at 12. A pattern alone is no longer enough for the 12 euro. Two patterns are not named by the text and another reading moves the amount: a full day beside four shorter ones (8, 4, 4, 2 and 2 hours) is horizontal here, 15 euro, and as the combined kind of c) would be 12; five hours on four days is vertical or mixed here, 12 euro, and as the reduced day of a) would be 15. The solidarity contribution follows at 10%, 1.50 or 1.20; nothing is withheld from the worker."
         },
         "enrolment_fee": {
           "employer": {
@@ -4322,7 +4322,7 @@
     "effective_until": null,
     "source": "https://www.fipe.it/wp-content/uploads/2025/02/Tabelle-retributive-2024.pdf",
     "verification_status": "unverified",
-    "source_hash": "7590331fe27f903df766647ffedc7f17901e497183c02a727ff8afa568b29831",
+    "source_hash": "a648932b7e3a1580c451af0d176bf0891b3b205baccd874ea1081e9dca4fb44e",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -5024,15 +5024,15 @@
         },
         "extraction": {
           "method": "manual",
-          "extraction_timestamp": "2026-12-24T19:57:32Z",
+          "extraction_timestamp": "2026-12-24T20:34:08Z",
           "verification_status": "verified",
           "effective_from": "2024-06-01",
           "verified_by": "claude-opus-5-6",
-          "verified_at": "2026-12-24T19:57:32Z",
-          "review_id": "2026-12-24-ai-pubblici-esercizi-fipe-angem-ristorazione-collettiva-part-time-day",
+          "verified_at": "2026-12-24T20:34:08Z",
+          "review_id": "2026-12-24-ai-pubblici-esercizi-fipe-angem-ristorazione-collettiva-part-time-uneven-day",
           "model": "claude-opus-5-6"
         },
-        "transformation": "Art. 159 c. 2 (p. 116): 'Tale indice è valido a tutti i fini contrattuali ivi compresi i casi di trattenuta per assenze non retribuite': each day of absence deducts 1/26 in a month of 27 working days too. The clause prices a day of absence and does not speak of the day worked: that it is paid is our reading, from the law (art. 36 Cost., art. 2094 c.c.), and not the clause's. Absent on 26 working days of the 27 of July 2026 the 4th level keeps one quota for the day worked, 67.65 in the pubblici esercizi and 66.11 in the ristorazione collettiva. The clause taken alone deducts 26/26 and pays nothing for it. A part-timer: no clause names his day. Art. 78 c. 1 (p. 79) and D.Lgs. 81/2015 art. 7 c. 2 proportions the pay to the reduced work, so the day of a horizontal one is 1/26 of the pay at his hours: our reading, the one more favourable to the worker. At level 4, 20 hours of 40, April 2026: 31.78. The other reading, his 4 hours at the 172 of art. 160, deducts 38.43. A day of a vertical one is not derived."
+        "transformation": "Art. 159 c. 2 (p. 116): 'Tale indice è valido a tutti i fini contrattuali ivi compresi i casi di trattenuta per assenze non retribuite': each day of absence deducts 1/26 in a month of 27 working days too. The clause prices a day of absence and does not speak of the day worked: that it is paid is our reading, from the law (art. 36 Cost., art. 2094 c.c.), and not the clause's. Absent on 26 working days of the 27 of July 2026 the 4th level keeps one quota for the day worked, 67.65 in the pubblici esercizi and 66.11 in the ristorazione collettiva. The clause taken alone deducts 26/26 and pays nothing for it. A part-timer: no clause names his day. Art. 78 c. 1 (p. 79) and D.Lgs. 81/2015 art. 7 c. 2 proportions the pay to the reduced work, so the day of a horizontal one is 1/26 of the pay at his hours: our reading, the one more favourable to the worker. At level 4, 20 hours of 40, April 2026: 31.78. The other reading, his 4 hours at the 172 of art. 160, deducts 38.43. A day of a vertical one is not derived. Uneven hours: a part-timer with fewer hours than the full-time day on each of its days (art. 77 c. 5 a), p. 79) deducts the same 1/26 for a long day and for a short one, as art. 159 is valid 'a tutti i fini contrattuali' and names no hours of the day: our reading. With 6, 6, 4, 2 and 2 hours, level 4, April 2026: 31.78 for the day of six hours and 31.78 for that of two. The other readings follow the hours of the day missed: 57.65 and 19.22 at the 172 of art. 160, or 47.67 and 15.89 with the 26th in proportion to the four hours of the mean day (art. 78 c. 1)."
       },
       "quota_per_absent_day": true
     },
@@ -7367,6 +7367,109 @@
           "Confirmed: 72 and 32 hours a year; nothing in a month without pay; the whole rateo with fifteen days or more left; the days of April, May and June cumulated make two rateos, not three; the parental and the maternity leave stay in.",
           "OPEN: c. 13 names the permits of 'comma 2, 3 e 8' and not c. 1, where the 104 hours are; the file and the reader apply it to them.",
           "OPEN: the pages do not say whether a sickness is an absence without a right to pay; the file keeps the permits in it. C. 11 keeps the sickness in for the ferie only."
+        ]
+      },
+      {
+        "id": "2026-12-24-ai-pubblici-esercizi-fipe-angem-ristorazione-collettiva-part-time-uneven-day",
+        "date": "2026-12-24",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "The unpaid day of a part-timer with uneven hours, arts. 77-79 and 159-160 (PDF pp. 78-81 and 116), on the page images.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.absence_rules"
+        ],
+        "outcome": "confirmed",
+        "sources": [
+          {
+            "url": "https://www.confcommerciomilano.it/export/sites/unione/doc/contratti_lavoro/contrattazione_collettiva/ccnl_ristorazione_2018.pdf",
+            "sha256": "32a2831b6ff1965adf82da1714f46ac6dc46102971012d6f646368837f72cf85"
+          }
+        ],
+        "findings": [
+          "No amount changes. What the file deducts for a long and for a short day is now declared as our reading, with the amounts of the others."
+        ]
+      },
+      {
+        "id": "2026-12-24-gpt-pubblici-esercizi-fipe-angem-ristorazione-collettiva-part-time-uneven-day-recheck",
+        "date": "2026-12-24",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "scope": "The kinds of part time and the unpaid day of a part-timer with uneven hours, arts. 77-79 and 159-160 (PDF pp. 78-81 and 116), on the page images with open questions, without this file nor its answers.",
+        "independence": "separate_model",
+        "checked": [
+          "work_rules.absence_rules"
+        ],
+        "rechecks": [
+          "2026-12-24-ai-pubblici-esercizi-fipe-angem-ristorazione-collettiva-part-time-uneven-day"
+        ],
+        "outcome": "flagged",
+        "sources": [
+          {
+            "url": "https://www.confcommerciomilano.it/export/sites/unione/doc/contratti_lavoro/contrattazione_collettiva/ccnl_ristorazione_2018.pdf",
+            "sha256": "32a2831b6ff1965adf82da1714f46ac6dc46102971012d6f646368837f72cf85"
+          }
+        ],
+        "findings": [
+          "Confirmed: under art. 77 c. 5 a) 4 hours on five days, or 6, 6, 4, 2 and 2, are the first kind of part time: the text does not ask that the reduced hours be equal.",
+          "Confirmed: the words of art. 159 favour one deduction whether the day missed had six or two hours; no clause makes it depend on the hours of the day, for a full-timer or for a part-timer.",
+          "OPEN: art. 78 c. 1 ('criteri di proporzionalità all'entità della prestazione lavorativa') also allows the 26th in proportion to the hours of the day missed. The file keeps the 26th and declares the amounts.",
+          "OPEN: five hours on four days (fewer days, all of them shorter), and a full day beside shorter ones on the other four, are not classified by the text; the reader infers the first kind for the former and the combined kind of art. 77 c. 5 c) for the latter. The engine reads the number of days: the former is vertical or mixed, the latter horizontal."
+        ]
+      },
+      {
+        "id": "2026-12-24-ai-pubblici-esercizi-fipe-angem-ristorazione-collettiva-part-time-kinds-fund",
+        "date": "2026-12-24",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "The kinds of part time that decide the contribution to Fondo Est in the school canteens: art. 77 c. 5 of the CCNL 2018 (PDF p. 79) and par. 4.1.2 of the regulation of the fund (p. 5), on the page images.",
+        "independence": "same_process",
+        "checked": [
+          "parameters.health_funds"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.confcommerciomilano.it/export/sites/unione/doc/contratti_lavoro/contrattazione_collettiva/ccnl_ristorazione_2018.pdf",
+            "sha256": "32a2831b6ff1965adf82da1714f46ac6dc46102971012d6f646368837f72cf85"
+          },
+          {
+            "url": "https://www.fondoest.it/public/uploads/2026-11-26/Regolamento-delle-attivit%C3%A0-2027.pdf",
+            "sha256": "813e3b864457858332fa60489b58e3e67d85f7fd5937eca2ce322d7871033e6a"
+          }
+        ],
+        "findings": [
+          "A part-timer present on all the days of the week who stated his hours was taken as vertical and kept at 12 euro from January 2027: he is the first kind of art. 77 c. 5 and costs 15. The two patterns the text does not name are declared with their amounts."
+        ]
+      },
+      {
+        "id": "2026-12-24-gpt-pubblici-esercizi-fipe-angem-ristorazione-collettiva-part-time-kinds-fund-recheck",
+        "date": "2026-12-24",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "scope": "The kinds of part time that decide the contribution to Fondo Est in the school canteens: art. 77 c. 5 of the CCNL 2018 (PDF p. 79) and par. 4.1.2 of the regulation of the fund (p. 5), on the page images, with open questions, without this file nor its answers.",
+        "independence": "separate_model",
+        "checked": [
+          "parameters.health_funds"
+        ],
+        "rechecks": [
+          "2026-12-24-ai-pubblici-esercizi-fipe-angem-ristorazione-collettiva-part-time-kinds-fund"
+        ],
+        "outcome": "flagged",
+        "sources": [
+          {
+            "url": "https://www.confcommerciomilano.it/export/sites/unione/doc/contratti_lavoro/contrattazione_collettiva/ccnl_ristorazione_2018.pdf",
+            "sha256": "32a2831b6ff1965adf82da1714f46ac6dc46102971012d6f646368837f72cf85"
+          },
+          {
+            "url": "https://www.fondoest.it/public/uploads/2026-11-26/Regolamento-delle-attivit%C3%A0-2027.pdf",
+            "sha256": "813e3b864457858332fa60489b58e3e67d85f7fd5937eca2ce322d7871033e6a"
+          }
+        ],
+        "findings": [
+          "Confirmed, as an inference from the words: 4 hours on five days, or 6, 6, 4, 2 and 2, have an 'orario giornaliero ridotto' every day and owe 15 euro from January 2027; 8 hours on two days and 4 on a third, or full time in some months only, are of the kinds the regulation keeps at 12.",
+          "OPEN: neither text attaches the names 'verticale' and 'misto' to the kinds a), b) and c) of art. 77 c. 5. The file declares it.",
+          "OPEN: for 5 hours on four days the reader infers 15 euro (less certain, each day worked is a reduced one) and for 8, 4, 4, 2 and 2 hours 12 euro (a full day beside reduced ones is the combination of c). The engine has 12 and 15. Both are declared with their amounts."
         ]
       }
     ],

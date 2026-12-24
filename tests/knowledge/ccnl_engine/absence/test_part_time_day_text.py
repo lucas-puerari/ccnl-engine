@@ -57,6 +57,15 @@ _COOP = "cooperative-sociali"
 _TURISMO = "turismo-federalberghi"
 _LOGISTICA = "logistica-trasporto-confetra"
 _WEEKS = {_COOP: 38, _LOGISTICA: 39, f"{_LOGISTICA}-viaggiante": 39}
+_UNEVEN = WorkPattern(
+    weekday_hours=tuple(Decimal(h) for h in (6, 6, 4, 2, 2, 0, 0)),
+)
+_EVERY_DAY = WorkPattern(
+    weekday_hours=tuple(Decimal(h) for h in (4, 4, 4, 4, 4, 0, 0)),
+)
+_THREE_DAYS = WorkPattern(
+    weekday_hours=tuple(Decimal(h) for h in (0, 8, 0, 8, 4, 0, 0)),
+)
 _VERTICAL = WorkPattern(
     weekday_hours=tuple(Decimal(h) for h in (8, 0, 8, 0, 4, 0, 0)),
 )
@@ -172,3 +181,48 @@ def test_a_vertical_part_time_is_refused() -> None:
     """Three days a week are not the 26 of the month: the caller states the rate."""
     with pytest.raises(MissingRuleError, match="the day of a vertical part time"):
         _run(_COMMERCIO, "4", _day_off(8), pattern=_VERTICAL)
+
+
+@pytest.mark.parametrize("ccnl_id", [_FIPE, _CATERING])
+@pytest.mark.parametrize("day", [13, 9], ids=["six hours", "two hours"])
+def test_a_long_and_a_short_day_deduct_the_same(ccnl_id: str, day: int) -> None:
+    """Pubblici esercizi, 826.35 / 26: Monday 13 has six hours, Thursday 9 two.
+
+    Art. 77 c. 5 a) (PDF p. 79): "con orario giornaliero ridotto".  At the 172 of
+    art. 160 they would be 57.65 and 19.22.
+    """
+    result = _run(ccnl_id, "4", _day_off(day), pattern=_UNEVEN)
+
+    assert result.unpaid_absence_deduction == Decimal("31.78")
+    assert not [i for i in result.issues if i.fact == "work_pattern"]
+
+
+@pytest.mark.parametrize(
+    ("ccnl_id", "level", "every_day", "three_days"),
+    [
+        (_COMMERCIO, "4", "857.58", "821.10"),
+        (_COOP, "C1", "781.99", "738.35"),
+        (_LOGISTICA, "3S", "979.20", "930.57"),
+        (f"{_LOGISTICA}-viaggiante", "C3", "989.60", "940.45"),
+    ],
+)
+def test_the_last_day_worked_is_paid_beside_hours_of_absence(
+    ccnl_id: str, level: str, every_day: str, three_days: str
+) -> None:
+    """Thursday 30 April worked, all the other hours of the month off.
+
+    At four hours a day 84 of 88 are off and the day keeps its quota: 891.88 -
+    34.30, 813.27 - 31.28, 1,025.83 - 46.63 and 1,036.72 - 47.12.  On three days
+    80 of 88 are off and the eight hours keep the hourly one: 8 x 1,545.21 / 165,
+    8 x 2,000.37 / 168, 8 x 2,021.60 / 168.  In Commercio one quota is left
+    whatever the hours, here of the mean day: 6.67 x 1,783.76 / 168 = 70.78.
+    """
+    hours = [
+        (_EVERY_DAY, Decimal(84), every_day),
+        (_THREE_DAYS, Decimal(80), three_days),
+    ]
+    for pattern, off, expected in hours:
+        event = AbsenceEvent(date(2026, 4, 1), off, end_date=date(2026, 4, 29))
+        result = _run(ccnl_id, level, event, pattern=pattern)
+
+        assert result.unpaid_absence_deduction == Decimal(expected)
