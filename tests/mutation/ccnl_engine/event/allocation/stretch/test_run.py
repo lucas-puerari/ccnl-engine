@@ -55,8 +55,14 @@ from ccnl_engine.period.services import (
 )
 from ccnl_engine.run.models import PayrollRun, RunKind
 from ccnl_engine.run.types import PeriodId
+from ccnl_engine.working_time.availability.inputs import (
+    IntermittentAvailabilityEvent,
+)
+from ccnl_engine.working_time.standby.inputs import StandbyEvent, StandbyKind
 
 if TYPE_CHECKING:
+    from collections.abc import Callable
+
     from ccnl_engine.event.facade import WorkEvent
 
 _FULL = WeeklyHours(Decimal(40))
@@ -65,6 +71,8 @@ type _Terms = tuple[str, WeeklyHours]
 _REDUCED = (("4", _FULL), ("4", _HALF))
 _RAISED = (("4", _HALF), ("4", _FULL))
 _PROMOTED = (("4", _FULL), ("3", _FULL))
+_TO_SALES = (("4", _FULL), ("OV1", _FULL))
+_FROM_SALES = (("OV1", _FULL), ("4", _FULL))
 
 
 def _day(day: int) -> date:
@@ -77,6 +85,7 @@ def _run(
     rest_day: Weekday = Weekday.SUNDAY,
     ccnl_id: str = "commercio-confcommercio",
     promotion: SeniorityPromotion | None = None,
+    category: WorkerCategory = WorkerCategory.IMPIEGATO,
 ) -> PeriodResult:
     """Return the result of a month whose terms change on the 16th.
 
@@ -98,7 +107,7 @@ def _run(
             opening_state=PeriodState.zero(),
             events=events,
             roles=frozenset(),
-            category=WorkerCategory.IMPIEGATO,
+            category=category,
             seniority=replace(
                 SeniorityFact.since(date(2020, 1, 1), SenioritySource.EMPLOYER_RECORDS),
                 promotion=promotion,
@@ -140,6 +149,18 @@ def _of(result: PeriodResult, *names: str) -> list[Decimal]:
 _SICK = ("0_abs", "0_crnz", "0_inps", "0_intg")
 
 
+def _overtime(day: date) -> WorkEvent:
+    return OvertimeEvent(day, Decimal(4))
+
+
+def _standby(day: date) -> WorkEvent:
+    return StandbyEvent(day, StandbyKind.WORKED_DAY, Decimal(1))
+
+
+def _availability(day: date) -> WorkEvent:
+    return IntermittentAvailabilityEvent(day, Decimal("0.5"))
+
+
 @pytest.mark.parametrize(
     ("first", "last", "terms", "expected"),
     [
@@ -148,6 +169,8 @@ _SICK = ("0_abs", "0_crnz", "0_inps", "0_intg")
         (2, 6, _RAISED, ("178.66", "107.19", "35.74", "14.00")),
         (23, 27, _RAISED, ("357.31", "214.39", "71.46", "28.00")),
         (23, 27, _PROMOTED, ("397.35", "238.41", "79.47", "31.15")),
+        (2, 6, _TO_SALES, ("357.31", "214.39", "71.46", "28.00")),
+        (2, 6, _FROM_SALES, ("342.51", "205.51", "68.50", "68.50")),
     ],
 )
 def test_a_sickness_on_one_side_of_the_change(
@@ -156,7 +179,9 @@ def test_a_sickness_on_one_side_of_the_change(
     """Five days at the pay of their side: 5 x 71.461538 or 5 x 35.730769.
 
     Three days at 100%, the fourth and fifth at 50% by INPS and to 75% by the
-    employer, on the net pay.  At level 3 the day is 79.470385.
+    employer, on the net pay.  At level 3 the day is 79.470385.  A sales
+    operator, 68.502308 a day, has the rules of the protocol: the employer
+    adds the half INPS leaves of the fourth and fifth day.
     """
     result = _run(terms, SicknessEpisode("e", _day(first), _day(last)))
 
@@ -519,3 +544,60 @@ def test_a_promotion_the_request_states_as_seniority(first: int, expected: str) 
     result = _run((("4", _FULL),) * 2, leave, promotion=promoted)
 
     assert _of(result, "0_abs") == _amounts(expected)
+
+
+@pytest.mark.parametrize(
+    ("ccnl_id", "levels", "event", "expected"),
+    [
+        ("anas", ("B1", "A"), _overtime, ("98.59", "0.00")),
+        (
+            "metalmeccanico-federmeccanica",
+            ("C1", "B1"),
+            _standby,
+            ("5.87", "8.03"),
+        ),
+        (
+            "studi-professionali-confprofessioni",
+            ("3", "2"),
+            _availability,
+            ("306.31", "332.94"),
+        ),
+    ],
+    ids=["overtime", "standby", "availability"],
+)
+def test_the_rules_of_the_level_of_the_day(
+    ccnl_id: str,
+    levels: tuple[str, str],
+    event: Callable[[date], WorkEvent],
+    expected: tuple[str, str],
+) -> None:
+    """What the clause gives the level held on the 4th, then on the 24th.
+
+    ANAS: four hours at 130% of 2,730.06 x 13 / 12 over 156, none at level A.
+    Federmeccanica: a day of standby of each band.  Studi professionali: half
+    a month at 30% of 1,750.37 and of 1,902.50, with 14 months over 12.
+    """
+    terms = tuple((level, _FULL) for level in levels)
+    found = [
+        _of(_run(terms, event(_day(day)), ccnl_id=ccnl_id), "0")[0] for day in (4, 24)
+    ]
+
+    assert found == _amounts(*expected)
+
+
+def test_a_marriage_leave_across_the_change() -> None:
+    """INPS pays its seven days once, at the pay of the day the leave starts.
+
+    2,097.27 x 7 / 26 = 564.65, and 623.85 with the 9.49% of the worker.
+    """
+    leave = DisabilityPermitEvent(
+        tuple(map(_day, range(12, 27))), kind=InsuredPermitKind.MARRIAGE
+    )
+    result = _run(
+        (("C1", _FULL), ("C1", _HALF)),
+        leave,
+        ccnl_id="metalmeccanico-federmeccanica",
+        category=WorkerCategory.OPERAIO,
+    )
+
+    assert _items(result) == {"0_abs": Decimal("623.85"), "0_inps": Decimal("564.65")}

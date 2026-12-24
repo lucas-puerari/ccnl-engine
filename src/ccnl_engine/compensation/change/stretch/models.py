@@ -19,6 +19,7 @@ from ccnl_engine.compensation.change.rules import blended_segments
 if TYPE_CHECKING:
     from datetime import date
 
+    from ccnl_engine.compensation.change.rules import MonthSegment
     from ccnl_engine.compensation.element.types import MonthlyPayChain
 
 __all__ = ["MonthChains"]
@@ -34,12 +35,15 @@ class MonthChains:
         stretches: First day and chain of each stretch, in day order; empty
             when the terms hold the whole month.
         full_stretches: The full-time chain of each stretch, in the same order.
+        segments: The level and the weekly hours of each stretch, in the same
+            order.
     """
 
     month: MonthlyPayChain
     full_time: MonthlyPayChain
     stretches: tuple[tuple[date, MonthlyPayChain], ...] = ()
     full_stretches: tuple[MonthlyPayChain, ...] = ()
+    segments: tuple[MonthSegment, ...] = ()
 
     def on(self, day: date) -> MonthlyPayChain:
         """Return the chain in force on ``day`` of the month.
@@ -58,38 +62,41 @@ class MonthChains:
         """Chain in force at the end of the month."""
         return self.stretches[-1][1] if self.stretches else self.month
 
-    def parts(self, first: date, last: date) -> tuple[tuple[date, date, int], ...]:
+    def parts(self, first: date, last: date) -> tuple[tuple[date, date], ...]:
         """Return the days of a span on each stretch.
 
         Returns:
-            First day, last day and position of the stretch, for each stretch
-            the span touches, in day order.
+            First and last day of the span on each stretch it touches, in
+            day order.
         """
-        found: list[tuple[date, date, int]] = []
+        found: list[tuple[date, date]] = []
         until = last
-        for position in reversed(range(len(self.stretches))):
-            starts_on = self.stretches[position][0]
+        for starts_on, _ in reversed(self.stretches):
             start = max(first, starts_on)
             if start <= until:
-                found.append((start, until, position))
+                found.append((start, until))
                 until = starts_on - timedelta(days=1)
         return tuple(reversed(found))
 
-    def over(self, days: tuple[date, ...]) -> tuple[MonthlyPayChain, MonthlyPayChain]:
-        """Return the chain and the full-time chain of the days of an event.
+    def over(
+        self, days: tuple[date, ...]
+    ) -> tuple[int, MonthlyPayChain, MonthlyPayChain] | None:
+        """Return the stretch and the chains of the days of an event.
 
         Returns:
-            Those in force on the days, their mean by day when a change falls
-            between them; those of the month without a stretch.
+            Position of the last stretch the days touch, the chain and the
+            full-time chain in force on them, their mean by day when a change
+            falls between them; ``None`` when no stretch holds a day.
         """
         starts = [day for day, _ in self.stretches]
         held = Counter(sum(start <= day for start in starts) - 1 for day in days)
         held.pop(-1, None)
         if not held:
-            return self.month, self.full_time
+            return None
         total = held.total()
         shares = [(n, Decimal(count) / total) for n, count in sorted(held.items())]
         return (
+            max(held),
             blended_segments(tuple((self.stretches[n][1], s) for n, s in shares)),
             blended_segments(tuple((self.full_stretches[n], s) for n, s in shares)),
         )

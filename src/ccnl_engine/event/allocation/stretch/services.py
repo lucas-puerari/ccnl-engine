@@ -25,7 +25,6 @@ from ccnl_engine.event.facade import AbsenceEvent, ArrearsEvent, NoticeIndemnity
 from ccnl_engine.event.total.handlers import EVENT_FEATURES
 from ccnl_engine.sickness.models import SicknessEpisode
 from ccnl_engine.types import present
-from ccnl_engine.variable_pay.travel.inputs import TravelAllowanceEvent
 
 if TYPE_CHECKING:
     from collections.abc import Callable, Iterable, Iterator
@@ -40,9 +39,14 @@ if TYPE_CHECKING:
     from ccnl_engine.event.handlers import _EventHandlerCtx
     from ccnl_engine.sickness.term.rules import SicknessTerms
     from ccnl_engine.variable_pay.travel.terms import TravelTerms
+    from ccnl_engine.working_time.availability.handlers import AvailabilityTerms
+    from ccnl_engine.working_time.hourly.policies import HourlyTerms
+    from ccnl_engine.working_time.overtime.models import CCNLOvertimeBands
+    from ccnl_engine.working_time.standby.handlers import StandbyTerms
 
 __all__ = [
     "MEAN_PAY",
+    "DayTerms",
     "StretchTerms",
     "by_stretch",
     "on_its_days",
@@ -71,14 +75,26 @@ class Part:
     Attributes:
         first: The first of them.
         last: The last of them.
-        stretch: Position of the stretch of the month they are on.
         later: Whether another side of the event comes before.
     """
 
     first: date
     last: date
-    stretch: int
     later: bool
+
+
+@dataclass(frozen=True)
+class DayTerms:
+    """The terms of the run at the level and the weekly hours of some days."""
+
+    sickness: SicknessTerms
+    insured: InsuredTerms
+    hourly: HourlyTerms
+    overtime_bands: CCNLOvertimeBands
+    standby: StandbyTerms
+    availability: AvailabilityTerms
+    polling_duty: PollingDutyTerms
+    travel: TravelTerms
 
 
 @dataclass(frozen=True)
@@ -87,16 +103,12 @@ class StretchTerms:
 
     Attributes:
         chains: The chains of the month and of its stretches.
-        suspension: The sickness and insured terms of a stretch.
-        paid_day: What a day of electoral duty and a trip are paid on, on a
-            chain and its full-time chain.
+        terms_of: The terms of the stretch at a position, on a chain and its
+            full-time chain.
     """
 
     chains: MonthChains
-    suspension: Callable[[int], tuple[SicknessTerms, InsuredTerms]]
-    paid_day: Callable[
-        [MonthlyPayChain, MonthlyPayChain], tuple[PollingDutyTerms, TravelTerms]
-    ]
+    terms_of: Callable[[int, MonthlyPayChain, MonthlyPayChain], DayTerms]
 
 
 def _span(event: WorkEvent, terms: SicknessTerms) -> tuple[date, date] | None:
@@ -142,9 +154,9 @@ def by_stretch(
             yield position, event, None
             continue
         suspension = cast("SicknessEpisode", event)
-        for first, last, n in present(ctx.stretched).chains.parts(*span):
+        for first, last in present(ctx.stretched).chains.parts(*span):
             if suspension.within(first, last) is not None:
-                yield position, event, Part(first, last, n, later=first > span[0])
+                yield position, event, Part(first, last, later=first > span[0])
 
 
 def on_its_days(
@@ -161,34 +173,44 @@ def on_its_days(
         ``ctx`` itself in a month whose terms do not change, and for an event
         the pay of the month measures.
     """
-    stretched, terms = ctx.stretched, ctx.sickness
-    if stretched is None:
-        return ctx
-    if part is not None:
-        sickness, insured = stretched.suspension(part.stretch)
-        span = (part.first, part.last)
-        full = stretched.chains.full_stretches[part.stretch]
-        return replace(
-            ctx,
-            evt_id=f"{ctx.evt_id}_from_{part.first.day}" if part.later else ctx.evt_id,
-            hourly=replace(ctx.hourly, chain=full),
-            sickness=replace(
-                sickness, employed=span, history=terms.history, counted=terms.counted
-            ),
-            insured=replace(insured, employed=span),
-        )
-    if isinstance(event, _NOT_OF_A_DAY):
+    if ctx.stretched is None or (part is None and isinstance(event, _NOT_OF_A_DAY)):
         return ctx
     # A trip names only the date its block of days is of.
     days: tuple[date, ...] = (event.event_date,)
-    if isinstance(event, (AbsenceEvent, PollingDutyEvent)):
+    if part is not None:
+        days = (part.first,)
+    elif isinstance(event, (AbsenceEvent, PollingDutyEvent)):
         days = event.days
-    chain, full = stretched.chains.over(days)
-    ctx = replace(ctx, hourly=replace(ctx.hourly, chain=full))
-    if not isinstance(event, (PollingDutyEvent, TravelAllowanceEvent)):
+    held = ctx.stretched.chains.over(days)
+    if held is None:
         return ctx
-    polling_duty, travel = stretched.paid_day(chain, full)
-    return replace(ctx, polling_duty=polling_duty, ccnl_travel=travel)
+    of_days = ctx.stretched.terms_of(*held)
+    run = ctx.hourly
+    ctx = replace(
+        ctx,
+        hourly=replace(
+            of_days.hourly, pay_chain=run.pay_chain, holiday_paid=run.holiday_paid
+        ),
+        overtime_bands=of_days.overtime_bands,
+        standby=of_days.standby,
+        availability=of_days.availability,
+        polling_duty=of_days.polling_duty,
+        ccnl_travel=of_days.travel,
+    )
+    if part is None:
+        return ctx
+    span, terms = (part.first, part.last), ctx.sickness
+    return replace(
+        ctx,
+        evt_id=f"{ctx.evt_id}_from_{part.first.day}" if part.later else ctx.evt_id,
+        sickness=replace(
+            of_days.sickness,
+            employed=span,
+            history=terms.history,
+            counted=terms.counted,
+        ),
+        insured=replace(of_days.insured, employed=span),
+    )
 
 
 def stretch_issues(

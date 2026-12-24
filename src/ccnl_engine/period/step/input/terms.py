@@ -10,7 +10,9 @@ from ccnl_engine.absence.insured.services import insured_terms
 from ccnl_engine.compensation.polling_duty.rules import polling_duty_terms
 from ccnl_engine.compensation.sunday_holiday.services import sunday_holiday
 from ccnl_engine.errors import InvalidInputError
-from ccnl_engine.event.allocation.stretch.services import StretchTerms
+from ccnl_engine.event.allocation.stretch.services import DayTerms, StretchTerms
+from ccnl_engine.period.context.agreement.category.services import with_premiums
+from ccnl_engine.period.context.agreement.services import load_contract
 from ccnl_engine.sickness.services import sickness_terms
 from ccnl_engine.variable_pay.travel.inputs import TravelAllowanceEvent
 from ccnl_engine.variable_pay.travel.terms import TravelTerms
@@ -24,11 +26,8 @@ from ccnl_engine.working_time.standby.handlers import StandbyTerms
 from ccnl_engine.working_time.supplement.models import HourlyBaseMethod
 
 if TYPE_CHECKING:
-    from ccnl_engine.absence.insured.services import InsuredTerms
     from ccnl_engine.compensation.element.types import MonthlyPayChain
-    from ccnl_engine.compensation.polling_duty.rules import PollingDutyTerms
     from ccnl_engine.period.context.services import RunContext
-    from ccnl_engine.sickness.term.rules import SicknessTerms
     from ccnl_engine.working_time.hourly.policies import HourlyTerms
 
 __all__ = [
@@ -56,29 +55,40 @@ def stretch_terms(ctx: RunContext) -> StretchTerms | None:
     """Return the pay of the days of a month whose terms change inside it.
 
     Returns:
-        The chains of the month with the terms of the run on a stretch, at
-        its weekly hours, and on any chain; ``None`` when the terms hold the
-        whole month.
+        The chains of the month with the terms of the run at the level and
+        the weekly hours of a stretch; ``None`` when the terms hold the whole
+        month.
     """
-    stretches = ctx.month_chains.stretches
-    if not stretches:
+    chains = ctx.month_chains
+    if not chains.stretches:
         return None
 
-    def suspension(position: int) -> tuple[SicknessTerms, InsuredTerms]:
-        starts_on, chain = stretches[position]
-        held = [s for s in ctx.request.month_segments if s.starts_on <= starts_on]
-        hours = held[-1].weekly_hours if held else ctx.request.weekly_hours
-        request = replace(ctx.request, weekly_hours=hours)
-        of_days = replace(ctx, regular_chain=chain, request=request)
-        return sickness_terms(of_days), insured_terms(of_days)
+    def terms_of(
+        position: int, chain: MonthlyPayChain, full_time: MonthlyPayChain
+    ) -> DayTerms:
+        held = chains.segments[position]
+        request = replace(
+            ctx.request, level_code=held.level_code, weekly_hours=held.weekly_hours
+        )
+        of_days = replace(
+            ctx,
+            regular_chain=chain,
+            full_time_chain=full_time,
+            request=request,
+            contract=with_premiums(load_contract(request, ctx.repo), request, ctx.repo),
+        )
+        return DayTerms(
+            sickness_terms(of_days),
+            insured_terms(of_days),
+            hourly_terms(of_days),
+            CCNLOvertimeBands.of_run(of_days),
+            standby_terms(of_days),
+            availability_terms(of_days),
+            polling_duty_terms(of_days),
+            travel_terms(of_days),
+        )
 
-    def paid_day(
-        chain: MonthlyPayChain, full_time: MonthlyPayChain
-    ) -> tuple[PollingDutyTerms, TravelTerms]:
-        of_day = replace(ctx, regular_chain=chain, full_time_chain=full_time)
-        return polling_duty_terms(of_day), travel_terms(of_day)
-
-    return StretchTerms(ctx.month_chains, suspension, paid_day)
+    return StretchTerms(chains, terms_of)
 
 
 def travel_terms(ctx: RunContext) -> TravelTerms:

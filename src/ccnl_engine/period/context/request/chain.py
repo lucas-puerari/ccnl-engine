@@ -6,7 +6,7 @@ from dataclasses import replace
 from typing import TYPE_CHECKING
 
 from ccnl_engine.apprenticeship.dual.settlement import ratei_apprentice
-from ccnl_engine.compensation.change.rules import blended
+from ccnl_engine.compensation.change.rules import MonthSegment, blended
 from ccnl_engine.compensation.change.stretch.models import MonthChains
 from ccnl_engine.compensation.element.services import _resolve_chain
 from ccnl_engine.compensation.entry.step.rules import step_started_on
@@ -195,6 +195,13 @@ def with_change(
         blended(old_full, full_time, change.share),
         ((contract.tctx.competence, old_chain), (change.starts_on, chain)),
         (old_full, full_time),
+        tuple(
+            MonthSegment(starts_on, level_code, request.weekly_hours)
+            for starts_on, level_code in (
+                (contract.tctx.competence, change.from_level),
+                (change.starts_on, request.level_code),
+            )
+        ),
     )
 
 
