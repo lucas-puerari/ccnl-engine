@@ -13,6 +13,9 @@ C1, March 2026, one scatto: 1,563.80 a month, 60.146 a 26th, 9.4776 an hour.
   dell'anzianità ad alcun effetto", six months; art. 45 (p. 78), nine months
   without the driving licence "senza percepire retribuzione alcuna ne maturare
   altra indennità"; L. 300/1970 art. 31 (p. 274), the term of a public office.
+  The 14th "non spetta per il periodo trascorso in aspettativa non retribuita":
+  art. 79 bis of the agreement signed on 26 January 2024 (CNEL T151 179967, p.
+  22, sha256 581327dcc248), a paragraph the edition of 2025 leaves out.
 - Art. 15 (p. 41): the permits of L. 104/1992 cut neither ferie nor 13th.
 - Art. 62 bis (p. 98): the leave of art. 24 D.Lgs. 80/2015, five days at the
   last pay with the ratei of 13.5 payments: 1,563.80 x 13.5 / 12 / 30 x 5.
