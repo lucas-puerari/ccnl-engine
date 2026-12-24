@@ -447,6 +447,30 @@
         "findings": [
           "EAR: In a month wholly without pay it is not owed either (the general rule of the engine: nothing is due in a month that has no pay at all), while a month with one day paid keeps it whole. The clause does not say so for an unpaid leave: on the other reading that month still pays 46.01 to 84.20 by level."
         ]
+      },
+      {
+        "id": "2026-12-23-ai-quadri-overtime",
+        "date": "2026-12-23",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Art. 10 cc. 6 to 15 (PDF p. 11 and 12, page image) and the 7th level of art. 4 (p. 8) of section 15, personale di terra.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.time_supplements.overtime_bands",
+          "work_rules.time_supplements.supplement_bands"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.filtcgil.it/images/Contratti/Mare/15_-_SEZIONE_PERSONALE_DI_TERRA.pdf",
+            "sha256": "747f2eb3af9ec92581cd21f2dfe746554ef4336495cc1738d23579c284088cc3"
+          }
+        ],
+        "findings": [
+          "The quadri were paid the overtime of c. 7: c. 13 absorbs it in the yearly pay, and c. 14 gives the compensatory rest only for a Sunday or a holiday.",
+          "The Sunday and holiday bands named the levels 1 to 6, which the file calls I to VI: no level matched and every such event was refused. They now pay the 50% of the hourly quota of c. 11.",
+          "Overtime on a Sunday took the weekday 30%: c. 6 counts Sunday work as festive, 50%, and 60% at night."
+        ]
       }
     ]
   },
@@ -2965,7 +2989,7 @@
     "effective_until": null,
     "source": "https://www.filtcgil.it/images/Contratti/Mare/15_-_SEZIONE_PERSONALE_DI_TERRA.pdf",
     "verification_status": "verified",
-    "source_hash": "6dfa97eb94809aaa7b1d213152575fbdd9796f085d15234deff8297b3d0737e2",
+    "source_hash": "8f1d0cfb0d7f26094e4f97fb4d765dac6bfcc49f8d28208852e6de25920c9c5e",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -3159,7 +3183,15 @@
               "verification_status": "verified",
               "review_id": "2026-11-29-ai-marittimi-terra-supplements"
             }
-          }
+          },
+          "levels": [
+            "I",
+            "II",
+            "III",
+            "IV",
+            "V",
+            "VI"
+          ]
         },
         {
           "code": "OT_SABATO",
@@ -3203,7 +3235,15 @@
               "verification_status": "verified",
               "review_id": "2026-11-29-ai-marittimi-terra-supplements"
             }
-          }
+          },
+          "levels": [
+            "I",
+            "II",
+            "III",
+            "IV",
+            "V",
+            "VI"
+          ]
         },
         {
           "code": "OT_NOTTURNO",
@@ -3247,7 +3287,15 @@
               "verification_status": "verified",
               "review_id": "2026-11-29-ai-marittimi-terra-supplements"
             }
-          }
+          },
+          "levels": [
+            "I",
+            "II",
+            "III",
+            "IV",
+            "V",
+            "VI"
+          ]
         },
         {
           "code": "OT_FESTIVO",
@@ -3264,7 +3312,8 @@
             ]
           },
           "applies_to_kinds": [
-            "holiday"
+            "holiday",
+            "sunday"
           ],
           "provenance": {
             "status": "verified",
@@ -3280,7 +3329,7 @@
               "section": "Art. 10 c. 7 (lavoro straordinario)",
               "quote": "Il lavoro straordinario è compensato con la retribuzione oraria maggiorata del 30% se diurno, del 50% se notturno feriale o diurno festivo e del 60% se notturno festivo. Per il lavoro straordinario svolto nella giornata del sabato la maggiorazione per le ore diurne è pari al 35%."
             },
-            "transformation": "OT_FESTIVO: 0.50 of the hourly quota (monthly pay over 173, art. 10 c. 8).",
+            "transformation": "OT_FESTIVO: 0.50 of the hourly quota (monthly pay over 173, art. 10 c. 8). Art. 10 c. 6: 'è considerato lavoro festivo quello effettuato nelle giornate di domenica', so the Sunday hours past the 8th (c. 11) take the same rate.",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
@@ -3291,7 +3340,15 @@
               "verification_status": "verified",
               "review_id": "2026-11-29-ai-marittimi-terra-supplements"
             }
-          }
+          },
+          "levels": [
+            "I",
+            "II",
+            "III",
+            "IV",
+            "V",
+            "VI"
+          ]
         },
         {
           "code": "OT_NOTTURNO_FESTIVO",
@@ -3308,7 +3365,8 @@
             ]
           },
           "applies_to_kinds": [
-            "night_holiday"
+            "night_holiday",
+            "night_sunday"
           ],
           "provenance": {
             "status": "verified",
@@ -3324,7 +3382,7 @@
               "section": "Art. 10 c. 7 (lavoro straordinario)",
               "quote": "Il lavoro straordinario è compensato con la retribuzione oraria maggiorata del 30% se diurno, del 50% se notturno feriale o diurno festivo e del 60% se notturno festivo. Per il lavoro straordinario svolto nella giornata del sabato la maggiorazione per le ore diurne è pari al 35%."
             },
-            "transformation": "OT_NOTTURNO_FESTIVO: 0.60 of the hourly quota (monthly pay over 173, art. 10 c. 8).",
+            "transformation": "OT_NOTTURNO_FESTIVO: 0.60 of the hourly quota (monthly pay over 173, art. 10 c. 8). Art. 10 c. 6: 'è considerato lavoro festivo quello effettuato nelle giornate di domenica', so the Sunday hours past the 8th (c. 11) take the same rate.",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
@@ -3335,7 +3393,67 @@
               "verification_status": "verified",
               "review_id": "2026-11-29-ai-marittimi-terra-supplements"
             }
-          }
+          },
+          "levels": [
+            "I",
+            "II",
+            "III",
+            "IV",
+            "V",
+            "VI"
+          ]
+        },
+        {
+          "code": "OT_QUADRI",
+          "description": "Quadri: every overtime is absorbed in the yearly pay (art. 10 c. 13)",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2024-07-01",
+                "valid_until": null,
+                "value": "0"
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "weekday",
+            "saturday",
+            "night",
+            "holiday",
+            "night_holiday"
+          ],
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-marittimi-industria-armatoriale-2024",
+                "title": "CCNL Industria Armatoriale, Sezione 15 Personale di Terra, 11 luglio 2024 (FILT-CGIL)",
+                "kind": "associazione",
+                "url": "https://www.filtcgil.it/images/Contratti/Mare/15_-_SEZIONE_PERSONALE_DI_TERRA.pdf",
+                "sha256": "747f2eb3af9ec92581cd21f2dfe746554ef4336495cc1738d23579c284088cc3"
+              },
+              "page": "12",
+              "section": "Art. 10 c. 13",
+              "quote": "Per i lavoratori inquadrati nella categoria “quadro” (7° livello) [...] i trattamenti economici relativi al lavoro straordinario diurno, notturno e festivo sono assorbiti nel trattamento economico globale annuo, ivi compresa l’indennità di funzione"
+            },
+            "transformation": "Art. 10 c. 13 absorbs every overtime of the quadri, and art. 4 (PDF p. 8) makes a quadro of whoever is in the 7th level: the codes VII and VIIQ. Rate 0, hour not paid. A lump sum of c. 15 is agreed in the company.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-23T12:28:35Z",
+              "effective_from": "2024-07-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T12:28:35Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-23-ai-quadri-overtime"
+            }
+          },
+          "levels": [
+            "VII",
+            "VIIQ"
+          ],
+          "hour_paid": false
         }
       ],
       "hourly_base_excluded": [
@@ -3381,7 +3499,7 @@
               }
             ]
           },
-          "hours_paid_apart": true,
+          "hours_paid_apart": false,
           "provenance": {
             "status": "verified",
             "location": {
@@ -3396,7 +3514,7 @@
               "section": "Art. 10 c. 11",
               "quote": "11 - Al lavoratore, chiamato a prestare la propria opera nella giornata di domenica e negli altri giorni festivi o semifestivi di cui all'art. 12, sarà riconosciuto il riposo compensativo nella misura di mezza giornata qualora la prestazione d'opera sia di durata inferiore a 4 ore e di una intera giornata qualora la prestazione dell'opera superi le 4 ore: oltre al riposo compensativo, al lavoratore che presti la propria opera in tali giornate, sarà corrisposto un importo pari al 50% della quota oraria di retribuzione (com'è indicato al punto 8) - senza maggiorazione - per ogni ora di effettivo lavoro."
             },
-            "transformation": "Prestazione domenicale con riposo compensativo; importo aggiuntivo pari al 50% della quota oraria, non maggiorazione del 50% della retribuzione oraria ordinaria. Per i quadri spetta solo il riposo compensativo.",
+            "transformation": "Prestazione domenicale con riposo compensativo; importo aggiuntivo pari al 50% della quota oraria, non maggiorazione del 50% della retribuzione oraria ordinaria. Per i quadri spetta solo il riposo compensativo. The hours themselves are not paid: the compensatory rest is given for them.",
             "extraction": {
               "method": "ai",
               "model": "gpt-6-sol",
@@ -3409,12 +3527,12 @@
             }
           },
           "levels": [
-            "1",
-            "2",
-            "3",
-            "4",
-            "5",
-            "6"
+            "I",
+            "II",
+            "III",
+            "IV",
+            "V",
+            "VI"
           ]
         },
         {
@@ -3430,7 +3548,7 @@
               }
             ]
           },
-          "hours_paid_apart": true,
+          "hours_paid_apart": false,
           "provenance": {
             "status": "verified",
             "location": {
@@ -3445,7 +3563,7 @@
               "section": "Art. 10 c. 11",
               "quote": "11 - Al lavoratore, chiamato a prestare la propria opera nella giornata di domenica e negli altri giorni festivi o semifestivi di cui all'art. 12, sarà riconosciuto il riposo compensativo nella misura di mezza giornata qualora la prestazione d'opera sia di durata inferiore a 4 ore e di una intera giornata qualora la prestazione dell'opera superi le 4 ore: oltre al riposo compensativo, al lavoratore che presti la propria opera in tali giornate, sarà corrisposto un importo pari al 50% della quota oraria di retribuzione (com'è indicato al punto 8) - senza maggiorazione - per ogni ora di effettivo lavoro."
             },
-            "transformation": "Prestazione in giorno festivo o semifestivo con riposo compensativo; per i quadri spetta solo il riposo compensativo.",
+            "transformation": "Prestazione in giorno festivo o semifestivo con riposo compensativo; per i quadri spetta solo il riposo compensativo. The hours themselves are not paid: the compensatory rest is given for them.",
             "extraction": {
               "method": "ai",
               "model": "gpt-6-sol",
@@ -3458,12 +3576,102 @@
             }
           },
           "levels": [
-            "1",
-            "2",
-            "3",
-            "4",
-            "5",
-            "6"
+            "I",
+            "II",
+            "III",
+            "IV",
+            "V",
+            "VI"
+          ]
+        },
+        {
+          "code": "U_SUNDAY_0_QUADRI",
+          "description": "Quadri: the compensatory rest only, half a day under 4 hours and a whole day over 4 (art. 10 cc. 11 and 14)",
+          "work": "sunday",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2024-07-01",
+                "valid_until": null,
+                "value": "0"
+              }
+            ]
+          },
+          "hours_paid_apart": false,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-marittimi-industria-armatoriale-2024",
+                "title": "CCNL Industria Armatoriale, Sezione 15 Personale di Terra, 11 luglio 2024 (FILT-CGIL)",
+                "kind": "associazione",
+                "url": "https://www.filtcgil.it/images/Contratti/Mare/15_-_SEZIONE_PERSONALE_DI_TERRA.pdf",
+                "sha256": "747f2eb3af9ec92581cd21f2dfe746554ef4336495cc1738d23579c284088cc3"
+              },
+              "page": "12",
+              "section": "Art. 10 c. 14",
+              "quote": "Ai lavoratori di cui al punto precedente, chiamati a prestare la propria attività lavorativa nella giornata di domenica e negli altri giorni festivi o semifestivi, verrà riconosciuto il solo riposo compensativo di cui al comma 11."
+            },
+            "transformation": "No amount: the rest alone is due, half a day for work under 4 hours and a whole day over 4. The text says nothing of exactly 4 hours; the whole day is the reading that favours the worker. The engine pays 0 and does not keep the rest.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-23T12:28:35Z",
+              "effective_from": "2024-07-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T12:28:35Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-23-ai-quadri-overtime"
+            }
+          },
+          "levels": [
+            "VII",
+            "VIIQ"
+          ]
+        },
+        {
+          "code": "U_HOLIDAY_COMPENSATORY_REST_1_QUADRI",
+          "description": "Quadri: the compensatory rest only, half a day under 4 hours and a whole day over 4 (art. 10 cc. 11 and 14)",
+          "work": "holiday_compensatory_rest",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2024-07-01",
+                "valid_until": null,
+                "value": "0"
+              }
+            ]
+          },
+          "hours_paid_apart": false,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-marittimi-industria-armatoriale-2024",
+                "title": "CCNL Industria Armatoriale, Sezione 15 Personale di Terra, 11 luglio 2024 (FILT-CGIL)",
+                "kind": "associazione",
+                "url": "https://www.filtcgil.it/images/Contratti/Mare/15_-_SEZIONE_PERSONALE_DI_TERRA.pdf",
+                "sha256": "747f2eb3af9ec92581cd21f2dfe746554ef4336495cc1738d23579c284088cc3"
+              },
+              "page": "12",
+              "section": "Art. 10 c. 14",
+              "quote": "Ai lavoratori di cui al punto precedente, chiamati a prestare la propria attività lavorativa nella giornata di domenica e negli altri giorni festivi o semifestivi, verrà riconosciuto il solo riposo compensativo di cui al comma 11."
+            },
+            "transformation": "No amount: the rest alone is due, half a day for work under 4 hours and a whole day over 4. The text says nothing of exactly 4 hours; the whole day is the reading that favours the worker. The engine pays 0 and does not keep the rest.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-23T12:28:35Z",
+              "effective_from": "2024-07-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T12:28:35Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-23-ai-quadri-overtime"
+            }
+          },
+          "levels": [
+            "VII",
+            "VIIQ"
           ]
         }
       ]

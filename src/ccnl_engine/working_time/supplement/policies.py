@@ -11,15 +11,12 @@ band reserved to a role and the request does not state the roles, the band
 cannot be chosen.
 
 The engine posts the supplement (the maggiorazione) only.  A band whose
-CCNL also pays the hours themselves on top of the monthly pay, or whose text
-does not settle it, makes the run provisional with issue
-``supplement_hours_not_posted``: those hours are ordinary pay, with TFR, the
-engine does not post.
+CCNL pays the hours too on top of the monthly pay, or does not settle it, makes
+the run provisional with issue ``supplement_hours_not_posted``.
 
-A CCNL without a band of the work is not derived: the caller states the
-amount.  The bundle leaves out a band when its rate depends on facts the
-request does not carry (a night window the company fixes) or when the text
-is unconfirmed; the coverage notes of the CCNL say which.
+A CCNL without a band of the work is not derived: the caller states the amount.
+The bundle leaves out a band whose rate depends on facts the request does not
+carry or whose text is unconfirmed; the coverage notes of the CCNL say which.
 """
 
 from __future__ import annotations
@@ -155,7 +152,10 @@ def _band_base(
     if band.fixed_per_hour:
         return None
     actual = band.premium_on_actual_pay
-    base = terms.base(day, field, feature, band.base, supplement=not actual)
+    out = band.base_excluded
+    base = terms.base(
+        day, field, feature, band.base, excluded=out, supplement=not actual
+    )
     return base.plus("commission_average", terms.commission) if actual else base
 
 

@@ -16,6 +16,7 @@ from ccnl_engine.surtax.jurisdiction.types import check_surtax_codes
 from ccnl_engine.termination.notice.inputs import single_notice
 from ccnl_engine.territorial.province import check_province_code
 from ccnl_engine.validators import (
+    reject,
     require_decimal,
     require_instances,
     require_int,
@@ -25,6 +26,18 @@ from ccnl_engine.variable_pay.commission.inputs import CommissionFacts
 
 if TYPE_CHECKING:
     from ccnl_engine.event.facade import WorkEvent
+
+
+def _hours(value: object, path: str) -> Decimal:
+    """Return ``value`` when it is a number of hours of at least zero.
+
+    Returns:
+        The hours; another value raises ``InvalidInputError``.
+    """
+    if not isinstance(value, Decimal):
+        reject(path, "a Decimal of at least 0", value, feature="period_facts")
+    require_decimal(value, path, feature="period_facts", minimum=Decimal(0))
+    return value
 
 
 @dataclass(frozen=True)
@@ -42,6 +55,12 @@ class PeriodFacts:
             an operaio then has a ``missing_fact`` blocker.  An
             ``AbsenceEvent`` of a worker paid by the hour is rejected: its
             hours are already left out of them.
+        earlier_ordinary_hours: Ordinary hours worked in each month of the
+            employment before the one of the run, the oldest first, read for
+            an operaio of the building CCNLs hired from 1 October 2025: in
+            the fourth month, which pays the Prevedi contribution of the
+            first three, and in the last month of an employment of up to
+            three.  ``None`` is unknown: a ``missing_fact`` blocker there.
         commission: Fixed part and averages of a worker paid by commission;
             ``None`` for any other.  State it in every run of whoever is
             paid by commission, zero included: a commission of an earlier
@@ -124,6 +143,7 @@ class PeriodFacts:
 
     contributable_hours: ContributableHours | None = None
     ordinary_hours_worked: ContributableHours | None = None
+    earlier_ordinary_hours: tuple[Decimal, ...] | None = None
     paid_holiday_days: PaidHolidayDays | None = None
     hourly_pay_elements: Decimal | None = None
     commission: CommissionFacts | None = None
@@ -193,6 +213,10 @@ class PeriodFacts:
             minimum=Decimal(0),
             optional=True,
         )
+        if self.earlier_ordinary_hours is not None:
+            path = "PeriodFacts.earlier_ordinary_hours"
+            hours = tuple_of(self.earlier_ordinary_hours, path, _hours, feature=feature)
+            object.__setattr__(self, "earlier_ordinary_hours", hours)
         validate_presence_days(
             self.presence_days, self.site_presence_days, owner="PeriodFacts"
         )

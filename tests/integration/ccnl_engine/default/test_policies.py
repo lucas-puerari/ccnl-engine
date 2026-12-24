@@ -44,6 +44,15 @@ _CATALOG = load_capability_catalog(2026)
 
 #: ``requires_fact`` fields without a case, and why.
 _NOT_EXERCISED: dict[str, str] = {
+    "Employment.paid_into_fund_before": (
+        "honoured by the non-blocking fund_contributions_before_unknown notice; "
+        "tests/knowledge/ccnl_engine/fund/test_prevedi_new_hires_text.py shows it"
+    ),
+    "PeriodFacts.earlier_ordinary_hours": (
+        "read only for an operaio of the building trade in the fourth month or "
+        "at the end; tests/knowledge/ccnl_engine/fund/"
+        "test_prevedi_new_hires_text.py exercises the missing fact and the hours"
+    ),
     "Permanent.entry_pay_clause": (
         "honoured by the non-blocking entry_pay_clause_unstated notice; "
         "tests/knowledge/ccnl_engine/compensation/"
@@ -133,6 +142,10 @@ _NOT_EXERCISED: dict[str, str] = {
         "read only past the indemnified months, which no registry pair "
         "reaches; tests/mutation/ccnl_engine/absence/insured/parental/"
         "test_handlers.py exercises the missing fact and both sides of the income"
+    ),
+    "ParentalLeaveEvent.prolonged": (
+        "honoured by the non-blocking parental_prolongation_unstated notice past "
+        "the indemnified months, not a blocker; test_prolongation shows it"
     ),
     "HourlyParentalLeaveEvent.individual_income": (
         "read only past the indemnified months; tests/mutation/ccnl_engine/"

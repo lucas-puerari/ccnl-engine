@@ -134,8 +134,7 @@ class Employment:
             its size and the worker is not excluded (DM 30 gennaio 2007 art. 1 cc. 5-8).
             ``None`` means not known: a run that accrues TFR in the company then has a
             ``missing_fact`` blocker.  Domestic work and the public administrations are
-            outside the Fondo: ``True`` there raises ``InvalidInputError``, ``None`` and
-            ``False`` keep the TFR in the company.
+            outside the Fondo: ``True`` is refused, the TFR stays in the company.
         holiday_company_offset: Former-worker holiday pay already paid; zero none.
         una_tantum_reduced_months: Full-time months of an una tantum period lost to
             absences, reduced hours, part time without a flat share; ``None`` unknown.
@@ -145,8 +144,7 @@ class Employment:
             editoriali (renewal of 19 January 2021), frozen in December 2020; zero when
             the worker has none.  It is paid with the tredicesima, by its months, and
             sets the Byblos employer rate (1.4% with one, 1.9% without).  ``None``
-            (unknown; zero after December 2020 hires) gives an enrolled run, or a run
-            paying the tredicesima, on that CCNL a ``missing_fact`` blocker.
+            (unknown; zero for later hires) blocks an enrolled run, or the tredicesima.
         public_end_of_service: End-of-service regime of a public employee (TFS, TFR at
             INPS or at the employer): the INPS Gestione Dipendenti Pubblici
             contributions and whether the run accrues the TFR.  ``None`` (unknown)
@@ -157,7 +155,8 @@ class Employment:
             monthly amount agreed in place of the CCNL share, updated by the caller.
         fund_opt_ins: Funds whose optional worker share the worker pays (FASA, FIA
             unless waived, FAST of a fixed term); empty none, ``None`` unknown.
-            ``funds_joined_before`` those an earlier employer enrolled it in.
+            ``funds_joined_before`` those an earlier employer enrolled it in;
+            ``paid_into_fund_before`` if its TFR or share went to the CCNL's (Prevedi).
         elastic_clause_allowance: Yearly allowance in place of the clause premiums.
         tax_returns: The 730-4 statements the payslips settle.
         service_lodging: The employer's dwelling the worker lives in; ``None`` unstated.
@@ -212,6 +211,7 @@ class Employment:
     type_b_detainee: bool | None = None
     fund_opt_ins: frozenset[str] | None = None
     funds_joined_before: frozenset[str] | None = None
+    paid_into_fund_before: bool | None = None
     elastic_clause_allowance: Decimal | None = None
     service_lodging: ServiceLodging | None = None
     impatriati: ImpatriatiRegime | None = None

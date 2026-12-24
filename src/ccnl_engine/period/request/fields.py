@@ -61,6 +61,8 @@ def period_field_specs(request: PeriodCalculationRequest) -> tuple[FieldSpec, ..
             ContributableHours,
             True,
         ),
+        ("earlier_ordinary_hours", request.earlier_ordinary_hours, tuple, True),
+        ("paid_into_fund_before", request.paid_into_fund_before, bool, True),
         ("paid_holiday_days", request.paid_holiday_days, PaidHolidayDays, True),
         ("hourly_pay_elements", request.hourly_pay_elements, Decimal, True),
         ("commission", request.commission, CommissionFacts, True),
