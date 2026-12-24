@@ -105,9 +105,13 @@
       "discriminant": "collective_catering_2026",
       "rule": "src/ccnl_engine/knowledge/agreement/pubblici-esercizi-fipe-angem-ristorazione-collettiva.json#levels[].base_salary",
       "calculation": "base_salary",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Review a contract-specific test of base_salary:collective_catering_2026 and confirm each value in src/ccnl_engine/knowledge/agreement/pubblici-esercizi-fipe-angem-ristorazione-collettiva.json#levels[].base_salary."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_ristorazione_collettiva_renewal_text.py::test_the_increase_is_taxed_at_five_per_cent[march]",
+        "tests/knowledge/ccnl_engine/compensation/test_ristorazione_collettiva_renewal_text.py::test_the_increase_is_taxed_at_five_per_cent[september]",
+        "tests/knowledge/ccnl_engine/compensation/test_ristorazione_collettiva_renewal_text.py::test_the_tables_of_paragraph_two[sept-2026]"
+      ],
+      "remediation": "Recheck the table of September 2026 (accordo integrativo p. 3) and parameters.renewals at the next renewal"
     },
     {
       "id": "base_salary_collective_catering_2027",
@@ -120,9 +124,12 @@
       "discriminant": "collective_catering_2027",
       "rule": "src/ccnl_engine/knowledge/agreement/pubblici-esercizi-fipe-angem-ristorazione-collettiva.json#levels[].base_salary",
       "calculation": "base_salary",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Review a contract-specific test of base_salary:collective_catering_2027 and confirm each value in src/ccnl_engine/knowledge/agreement/pubblici-esercizi-fipe-angem-ristorazione-collettiva.json#levels[].base_salary."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_ristorazione_collettiva_renewal_text.py::test_the_tables_of_paragraph_two[dec-2027]",
+        "tests/knowledge/ccnl_engine/compensation/test_ristorazione_collettiva_renewal_text.py::test_the_tables_of_paragraph_two[june-2027]"
+      ],
+      "remediation": "Recheck the tables of June and December 2027 (accordo integrativo p. 4) at the next renewal"
     },
     {
       "id": "base_salary_collective_catering_tranches",
@@ -135,9 +142,12 @@
       "discriminant": "collective_catering_tranches",
       "rule": "src/ccnl_engine/knowledge/agreement/pubblici-esercizi-fipe-angem-ristorazione-collettiva.json#levels[].base_salary",
       "calculation": "base_salary",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Review a contract-specific test of base_salary:collective_catering_tranches and confirm each value in src/ccnl_engine/knowledge/agreement/pubblici-esercizi-fipe-angem-ristorazione-collettiva.json#levels[].base_salary."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_ristorazione_collettiva_renewal_text.py::test_the_tables_of_paragraph_two[june-2024]",
+        "tests/knowledge/ccnl_engine/compensation/test_ristorazione_collettiva_renewal_text.py::test_the_tables_of_paragraph_two[sept-2025]"
+      ],
+      "remediation": "Recheck the tables of pp. 3-4 of the accordo integrativo of 26 June 2024 at the next renewal"
     },
     {
       "id": "base_salary_contingency",
@@ -208,11 +218,13 @@
         "section": "Articolo 75"
       },
       "discriminant": "qualification_apprentice",
-      "rule": "ccnl/pubblici-esercizi-fipe-angem-ristorazione-collettiva:base_salary",
+      "rule": "src/ccnl_engine/knowledge/agreement/pubblici-esercizi-fipe-angem-ristorazione-collettiva.json#dual_apprenticeship",
       "calculation": "base_salary",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Articolo 75 (\"- 1° anno: 50%;\"): Closest bundle field src/ccnl_engine/knowledge/agreement/pubblici-esercizi-fipe-angem-ristorazione-collettiva.json#apprenticeship (professionalizzante only; art. 75 qualification track is expressly excluded); it does not encode this variant. Add the clause-specific condition and amount/duration to this CCNL bundle, connect it to the relevant engine calculation, and collect a test for this exact CCNL and variant. Generic pay/absence paths do not establish this clause."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/employment/test_ristorazione_collettiva_contracts_text.py::test_the_pay_of_the_other_apprentices[first-level]"
+      ],
+      "remediation": "Recheck dual_apprenticeship primo_livello against art. 75 c. 1 (PDF p. 77) at the next renewal; the caller states the hours of the month (Apprentice.hours)"
     },
     {
       "id": "bilateral_funds_employee_employer",
@@ -223,11 +235,13 @@
         "section": "Articolo 24 comma 1"
       },
       "discriminant": "employee_employer",
-      "rule": "src/ccnl_engine/knowledge/agreement/pubblici-esercizi-fipe-angem-ristorazione-collettiva.json#parameters.employer_funds",
+      "rule": "src/ccnl_engine/knowledge/agreement/pubblici-esercizi-fipe-angem-ristorazione-collettiva.json#parameters.health_funds",
       "calculation": "bilateral_funds",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Review a contract-specific test of bilateral_funds:employee_employer and confirm each value in src/ccnl_engine/knowledge/agreement/pubblici-esercizi-fipe-angem-ristorazione-collettiva.json#parameters.employer_funds."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/fund/test_ristorazione_collettiva_funds_text.py::test_the_bilateral_body_is_paid_half_each"
+      ],
+      "remediation": "Recheck the fund ebt against art. 24 c. 1 (PDF p. 40) at the next renewal"
     },
     {
       "id": "bilateral_funds_omitted_contribution",
@@ -238,11 +252,13 @@
         "section": "Articolo 24 comma 3"
       },
       "discriminant": "omitted_contribution",
-      "rule": "src/ccnl_engine/knowledge/agreement/pubblici-esercizi-fipe-angem-ristorazione-collettiva.json#parameters.employer_funds",
+      "rule": "src/ccnl_engine/knowledge/agreement/pubblici-esercizi-fipe-angem-ristorazione-collettiva.json#parameters.health_funds",
       "calculation": "bilateral_funds",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Review a contract-specific test of bilateral_funds:omitted_contribution and confirm each value in src/ccnl_engine/knowledge/agreement/pubblici-esercizi-fipe-angem-ristorazione-collettiva.json#parameters.employer_funds."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/fund/test_ristorazione_collettiva_funds_text.py::test_an_employer_that_pays_neither_owes_the_two_elements"
+      ],
+      "remediation": "Recheck the element of the fund ebt against art. 24 c. 3 (PDF p. 40) at the next renewal"
     },
     {
       "id": "board_lodging_meal",
@@ -253,11 +269,13 @@
         "section": "Articolo 151"
       },
       "discriminant": "meal",
-      "rule": "ccnl/pubblici-esercizi-fipe-angem-ristorazione-collettiva:board_lodging",
+      "rule": "src/ccnl_engine/knowledge/agreement/pubblici-esercizi-fipe-angem-ristorazione-collettiva.json#work_rules.board_prices",
       "calculation": "board_lodging",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Articolo 151 (\"provvederanno alla somministrazione di pasti giornalieri ai propri dipendenti,\"): Closest bundle field src/ccnl_engine/knowledge/agreement/pubblici-esercizi-fipe-angem-ristorazione-collettiva.json#parameters (no meal-in-kind rule); it does not encode this variant. Add the clause-specific condition and amount/duration to this CCNL bundle, connect it to the relevant engine calculation, and collect a test for this exact CCNL and variant. Generic pay/absence paths do not establish this clause."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_ristorazione_collettiva_shared_clauses_text.py::test_the_meals_taken_come_off_the_net"
+      ],
+      "remediation": "Art. 151 (p. 114) names 'le aziende della ristorazione in generale'; the caller states the meals taken (BoardTakenEvent). Recheck at the next renewal"
     },
     {
       "id": "board_lodging_meal_price_2026",
@@ -268,11 +286,14 @@
         "section": "Allegato C"
       },
       "discriminant": "meal_price_2026",
-      "rule": "ccnl/pubblici-esercizi-fipe-angem-ristorazione-collettiva:board_lodging",
+      "rule": "src/ccnl_engine/knowledge/agreement/pubblici-esercizi-fipe-angem-ristorazione-collettiva.json#work_rules.board_prices",
       "calculation": "board_lodging",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Allegato C, punti 1-3 (\"è di euro 0,85.\"): Closest bundle field src/ccnl_engine/knowledge/agreement/pubblici-esercizi-fipe-angem-ristorazione-collettiva.json#parameters (no Allegato C meal deduction); it does not encode this variant. Add the clause-specific condition and amount/duration to this CCNL bundle, connect it to the relevant engine calculation, and collect a test for this exact CCNL and variant. Generic pay/absence paths do not establish this clause."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_ristorazione_collettiva_shared_clauses_text.py::test_the_meals_taken_come_off_the_net",
+        "tests/knowledge/ccnl_engine/compensation/test_ristorazione_collettiva_shared_clauses_text.py::test_the_price_of_a_meal_follows_allegato_c"
+      ],
+      "remediation": "Recheck work_rules.board_prices against allegato C c. 2 (PDF p. 201) at the next renewal; a different price in force in the firm or the province is BoardTakenEvent.meal_price"
     },
     {
       "id": "bonus_pdr_company",
@@ -412,9 +433,15 @@
       "discriminant": "company",
       "rule": "src/ccnl_engine/knowledge/agreement/pubblici-esercizi-fipe-angem-ristorazione-collettiva.json#parameters.equalisation_element",
       "calculation": "equalisation_element",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Review a contract-specific test of equalisation_element:company and confirm each value in src/ccnl_engine/knowledge/agreement/pubblici-esercizi-fipe-angem-ristorazione-collettiva.json#parameters.equalisation_element."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_ristorazione_collettiva_renewal_text.py::test_the_guarantee_element_of_november_2027[cash]",
+        "tests/knowledge/ccnl_engine/compensation/test_ristorazione_collettiva_renewal_text.py::test_the_guarantee_element_of_november_2027[no-platform]",
+        "tests/knowledge/ccnl_engine/compensation/test_ristorazione_collettiva_renewal_text.py::test_the_guarantee_element_of_november_2027[seasonal-business]",
+        "tests/knowledge/ccnl_engine/compensation/test_ristorazione_collettiva_renewal_text.py::test_the_guarantee_element_of_november_2027[unpaid-days]",
+        "tests/knowledge/ccnl_engine/compensation/test_ristorazione_collettiva_renewal_text.py::test_the_guarantee_element_of_november_2027[welfare]"
+      ],
+      "remediation": "Recheck against art. 13 cc. 5-13 of the 2024 renewal (pp. 7-8) and art. 11 c. 6 of the 2018 text (PDF p. 27) when the text changes"
     },
     {
       "id": "equalisation_element_company_2021",
@@ -457,11 +484,18 @@
         "section": "Articolo 164"
       },
       "discriminant": "service",
-      "rule": "ccnl/pubblici-esercizi-fipe-angem-ristorazione-collettiva:extra_work",
+      "rule": "src/ccnl_engine/knowledge/agreement/pubblici-esercizi-fipe-angem-ristorazione-collettiva.json#parameters.hourly_pay",
       "calculation": "extra_work",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Articolo 164 (\"4 13,80 14,09 14,38 14,59 14,88\"): Closest bundle field src/ccnl_engine/knowledge/agreement/pubblici-esercizi-fipe-angem-ristorazione-collettiva.json#levels[].base_salary (ordinary monthly, not extra-service tariff); it does not encode this variant. Add the clause-specific condition and amount/duration to this CCNL bundle, connect it to the relevant engine calculation, and collect a test for this exact CCNL and variant. Generic pay/absence paths do not establish this clause."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_ristorazione_collettiva_shared_clauses_text.py::test_an_extra_is_paid_by_the_service",
+        "tests/knowledge/ccnl_engine/compensation/test_ristorazione_collettiva_shared_clauses_text.py::test_the_hourly_rates_of_the_extra_staff[december-2027]",
+        "tests/knowledge/ccnl_engine/compensation/test_ristorazione_collettiva_shared_clauses_text.py::test_the_hourly_rates_of_the_extra_staff[june-2024]",
+        "tests/knowledge/ccnl_engine/compensation/test_ristorazione_collettiva_shared_clauses_text.py::test_the_hourly_rates_of_the_extra_staff[june-2025]",
+        "tests/knowledge/ccnl_engine/compensation/test_ristorazione_collettiva_shared_clauses_text.py::test_the_hourly_rates_of_the_extra_staff[june-2026]",
+        "tests/knowledge/ccnl_engine/compensation/test_ristorazione_collettiva_shared_clauses_text.py::test_the_hourly_rates_of_the_extra_staff[june-2027]"
+      ],
+      "remediation": "Recheck parameters.hourly_pay against art. 164 c. 3 (PDF pp. 119-120) at the next renewal; the territorial pay of c. 1 is a fact of the employer (PeriodFacts.hourly_pay_elements)"
     },
     {
       "id": "extra_work_service_2026_2027",
@@ -472,11 +506,18 @@
         "section": "Articolo 164"
       },
       "discriminant": "service_2026_2027",
-      "rule": "ccnl/pubblici-esercizi-fipe-angem-ristorazione-collettiva:extra_work",
+      "rule": "src/ccnl_engine/knowledge/agreement/pubblici-esercizi-fipe-angem-ristorazione-collettiva.json#parameters.hourly_pay",
       "calculation": "extra_work",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Articolo 164 (\"4 14,88 € 15,60 € 16,17 € 16,74 € 17,17 € 17,75 €\"): Closest bundle field src/ccnl_engine/knowledge/agreement/pubblici-esercizi-fipe-angem-ristorazione-collettiva.json#levels[].base_salary (ordinary monthly, not extra-service tariff); it does not encode this variant. Add the clause-specific condition and amount/duration to this CCNL bundle, connect it to the relevant engine calculation, and collect a test for this exact CCNL and variant. Generic pay/absence paths do not establish this clause."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_ristorazione_collettiva_shared_clauses_text.py::test_an_extra_is_paid_by_the_service",
+        "tests/knowledge/ccnl_engine/compensation/test_ristorazione_collettiva_shared_clauses_text.py::test_the_hourly_rates_of_the_extra_staff[december-2027]",
+        "tests/knowledge/ccnl_engine/compensation/test_ristorazione_collettiva_shared_clauses_text.py::test_the_hourly_rates_of_the_extra_staff[june-2024]",
+        "tests/knowledge/ccnl_engine/compensation/test_ristorazione_collettiva_shared_clauses_text.py::test_the_hourly_rates_of_the_extra_staff[june-2025]",
+        "tests/knowledge/ccnl_engine/compensation/test_ristorazione_collettiva_shared_clauses_text.py::test_the_hourly_rates_of_the_extra_staff[june-2026]",
+        "tests/knowledge/ccnl_engine/compensation/test_ristorazione_collettiva_shared_clauses_text.py::test_the_hourly_rates_of_the_extra_staff[june-2027]"
+      ],
+      "remediation": "Recheck the table of the accordo integrativo of 26 June 2024 (p. 7), which has no apart one for the companies of par. II: the June tranches are theirs too (declared reading, the more favourable to the worker)"
     },
     {
       "id": "family_leave_bereavement",
@@ -614,9 +655,17 @@
       "discriminant": "fondo_est",
       "rule": "src/ccnl_engine/knowledge/agreement/pubblici-esercizi-fipe-angem-ristorazione-collettiva.json#parameters.health_funds",
       "calculation": "health_fund",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Review a contract-specific test of health_fund:fondo_est and confirm each value in src/ccnl_engine/knowledge/agreement/pubblici-esercizi-fipe-angem-ristorazione-collettiva.json#parameters.health_funds."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/fund/test_ristorazione_collettiva_funds_text.py::test_a_fixed_term_joins_the_health_fund_on_request[not-asked]",
+        "tests/knowledge/ccnl_engine/fund/test_ristorazione_collettiva_funds_text.py::test_a_fixed_term_joins_the_health_fund_on_request[on-request]",
+        "tests/knowledge/ccnl_engine/fund/test_ristorazione_collettiva_funds_text.py::test_a_fixed_term_joins_the_health_fund_on_request[three-months]",
+        "tests/knowledge/ccnl_engine/fund/test_ristorazione_collettiva_funds_text.py::test_the_bilateral_body_is_paid_half_each",
+        "tests/knowledge/ccnl_engine/fund/test_ristorazione_collettiva_funds_text.py::test_the_month_of_hiring_adds_the_enrolment_quota[full-time]",
+        "tests/knowledge/ccnl_engine/fund/test_ristorazione_collettiva_funds_text.py::test_the_month_of_hiring_adds_the_enrolment_quota[part-time]",
+        "tests/mutation/ccnl_engine/fund/health/reduced/test_rules.py::test_the_school_canteens_keep_twelve_euro[before-the-rise]"
+      ],
+      "remediation": "Recheck the fund fondo_est against art. 186 of the 2024 renewal (pp. 17-18) at the next renewal"
     },
     {
       "id": "health_fund_fondo_est_2027",
@@ -629,9 +678,18 @@
       "discriminant": "fondo_est_2027",
       "rule": "src/ccnl_engine/knowledge/agreement/pubblici-esercizi-fipe-angem-ristorazione-collettiva.json#parameters.health_funds",
       "calculation": "health_fund",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Collect a test of the actual 2027 effective date and amount for this bundle; existing collected tests check earlier dates only."
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/fund/health/reduced/test_rules.py::test_the_fifteen_euro_start_again_in_2029",
+        "tests/mutation/ccnl_engine/fund/health/reduced/test_rules.py::test_the_school_canteens_keep_twelve_euro[before-the-rise]",
+        "tests/mutation/ccnl_engine/fund/health/reduced/test_rules.py::test_the_school_canteens_keep_twelve_euro[full-time-by-day]",
+        "tests/mutation/ccnl_engine/fund/health/reduced/test_rules.py::test_the_school_canteens_keep_twelve_euro[full-time]",
+        "tests/mutation/ccnl_engine/fund/health/reduced/test_rules.py::test_the_school_canteens_keep_twelve_euro[horizontal]",
+        "tests/mutation/ccnl_engine/fund/health/reduced/test_rules.py::test_the_school_canteens_keep_twelve_euro[months-off]",
+        "tests/mutation/ccnl_engine/fund/health/reduced/test_rules.py::test_the_school_canteens_keep_twelve_euro[other-canteen]",
+        "tests/mutation/ccnl_engine/fund/health/reduced/test_rules.py::test_the_school_canteens_keep_twelve_euro[vertical]"
+      ],
+      "remediation": "Recheck against art. 186 c. 5 (renewal p. 17) and par. 4.1.2 of the regulation of Fondo Est: 15 euro from 2027, 12 until the end of 2028 for the vertical and mixed part time of the school canteens (EmployerProfile.subsector ristorazione_scolastica)"
     },
     {
       "id": "health_fund_quadri",
@@ -644,9 +702,11 @@
       "discriminant": "quadri",
       "rule": "src/ccnl_engine/knowledge/agreement/pubblici-esercizi-fipe-angem-ristorazione-collettiva.json#parameters.health_funds",
       "calculation": "health_fund",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Review a contract-specific test of health_fund:quadri and confirm each value in src/ccnl_engine/knowledge/agreement/pubblici-esercizi-fipe-angem-ristorazione-collettiva.json#parameters.health_funds."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/fund/test_ristorazione_collettiva_funds_text.py::test_the_quadri_have_their_own_funds"
+      ],
+      "remediation": "Recheck the fund quas against art. 153 (PDF p. 114) at the next renewal"
     },
     {
       "id": "health_fund_quadri_2026",
@@ -659,9 +719,11 @@
       "discriminant": "quadri_2026",
       "rule": "src/ccnl_engine/knowledge/agreement/pubblici-esercizi-fipe-angem-ristorazione-collettiva.json#parameters.health_funds",
       "calculation": "health_fund",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Review a contract-specific test of health_fund:quadri_2026 and confirm each value in src/ccnl_engine/knowledge/agreement/pubblici-esercizi-fipe-angem-ristorazione-collettiva.json#parameters.health_funds."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/fund/test_ristorazione_collettiva_funds_text.py::test_the_quadri_have_their_own_funds"
+      ],
+      "remediation": "Recheck the fund quas against art. 153 of the 2024 renewal (p. 15) at the next renewal"
     },
     {
       "id": "health_fund_unpaid_fund_compensation",
@@ -674,9 +736,11 @@
       "discriminant": "unpaid_fund_compensation",
       "rule": "src/ccnl_engine/knowledge/agreement/pubblici-esercizi-fipe-angem-ristorazione-collettiva.json#parameters.health_funds",
       "calculation": "health_fund",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Review a contract-specific test of health_fund:unpaid_fund_compensation and confirm each value in src/ccnl_engine/knowledge/agreement/pubblici-esercizi-fipe-angem-ristorazione-collettiva.json#parameters.health_funds."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/fund/test_ristorazione_collettiva_funds_text.py::test_an_employer_that_pays_neither_owes_the_two_elements"
+      ],
+      "remediation": "Recheck the element of the fund fondo_est against art. 186 c. 12 of the 2024 renewal (p. 18) at the next renewal"
     },
     {
       "id": "marriage_leave_paid",
@@ -702,11 +766,14 @@
         "section": "Articolo 200, rinnovo 2024"
       },
       "discriminant": "net_topup",
-      "rule": "ccnl/pubblici-esercizi-fipe-angem-ristorazione-collettiva:maternity_leave",
+      "rule": "src/ccnl_engine/knowledge/agreement/pubblici-esercizi-fipe-angem-ristorazione-collettiva.json#work_rules.insured_absence.maternity",
       "calculation": "maternity_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Articolo 200, rinnovo 2024 (\"cento per cento della retribuzione giornaliera netta\"): Closest bundle field src/ccnl_engine/knowledge/agreement/pubblici-esercizi-fipe-angem-ristorazione-collettiva.json#work_rules.absence_rules (daily divisor only; no maternity integration); it does not encode this variant. Add the clause-specific condition and amount/duration to this CCNL bundle, connect it to the relevant engine calculation, and collect a test for this exact CCNL and variant. Generic pay/absence paths do not establish this clause."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_ristorazione_collettiva_maternity_text.py::test_the_five_months_are_topped_up[fifth-month]",
+        "tests/knowledge/ccnl_engine/absence/test_ristorazione_collettiva_maternity_text.py::test_the_five_months_are_topped_up[past-it]"
+      ],
+      "remediation": "Recheck work_rules.insured_absence.maternity against art. 200 of the 2024 renewal (p. 21) at the next renewal"
     },
     {
       "id": "maternity_leave_seasonal_paid_by_inps",
@@ -782,11 +849,14 @@
         "section": "Articolo 117 comma 8"
       },
       "discriminant": "multiperiod_threshold",
-      "rule": "ccnl/pubblici-esercizi-fipe-angem-ristorazione-collettiva:overtime",
+      "rule": "src/ccnl_engine/knowledge/agreement/pubblici-esercizi-fipe-angem-ristorazione-collettiva.json#work_rules.time_supplements",
       "calculation": "overtime",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Articolo 117 comma 8 (\"esso decorre dalla prima ora successiva all'orario definito\"): Closest bundle field src/ccnl_engine/knowledge/agreement/pubblici-esercizi-fipe-angem-ristorazione-collettiva.json#work_rules.time_supplements.overtime_bands (rates, not multiperiod threshold); it does not encode this variant. Add the clause-specific condition and amount/duration to this CCNL bundle, connect it to the relevant engine calculation, and collect a test for this exact CCNL and variant. Generic pay/absence paths do not establish this clause."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/employment/test_ristorazione_collettiva_contracts_text.py::test_the_multi_period_schedule[past-it]",
+        "tests/knowledge/ccnl_engine/employment/test_ristorazione_collettiva_contracts_text.py::test_the_multi_period_schedule[programme]"
+      ],
+      "remediation": "Recheck against art. 117 c. 8 (PDF p. 97) at the next renewal; the caller states the hours of the programme (OvertimeKind.MULTIWEEK) apart from those past it"
     },
     {
       "id": "overtime_seasonal_compensatory_rest",
@@ -797,11 +867,16 @@
         "section": "Articolo 127"
       },
       "discriminant": "seasonal_compensatory_rest",
-      "rule": "ccnl/pubblici-esercizi-fipe-angem-ristorazione-collettiva:overtime",
+      "rule": "src/ccnl_engine/knowledge/agreement/pubblici-esercizi-fipe-angem-ristorazione-collettiva.json#work_rules.time_supplements",
       "calculation": "overtime",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Articolo 127 (\"al godimento di riposi compensativi di pari durata\"): Closest bundle field src/ccnl_engine/knowledge/agreement/pubblici-esercizi-fipe-angem-ristorazione-collettiva.json#work_rules.time_supplements.overtime_bands (rates, not compensatory rest); it does not encode this variant. Add the clause-specific condition and amount/duration to this CCNL bundle, connect it to the relevant engine calculation, and collect a test for this exact CCNL and variant. Generic pay/absence paths do not establish this clause."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_ristorazione_collettiva_seasonal_rest_text.py::test_an_ordinary_business_pays_the_overtime",
+        "tests/knowledge/ccnl_engine/working_time/test_ristorazione_collettiva_seasonal_rest_text.py::test_the_rest_extends_the_term_and_the_ratei",
+        "tests/knowledge/ccnl_engine/working_time/test_ristorazione_collettiva_seasonal_rest_text.py::test_the_rested_overtime_is_not_paid[paid]",
+        "tests/knowledge/ccnl_engine/working_time/test_ristorazione_collettiva_seasonal_rest_text.py::test_the_rested_overtime_is_not_paid[rested]"
+      ],
+      "remediation": "Recheck overtime_bank_share 0, overtime_bank_seasonal_only and rest_extension_26ths against arts. 89 and 127 (PDF pp. 85 and 100) at the next renewal; the caller states the rested hours banked and the extended last day"
     },
     {
       "id": "paid_leave_accrual_ramp",
@@ -937,11 +1012,14 @@
         "section": "Articolo 83 comma 2"
       },
       "discriminant": "elastic_annual_allowance",
-      "rule": "ccnl/pubblici-esercizi-fipe-angem-ristorazione-collettiva:part_time",
+      "rule": "src/ccnl_engine/knowledge/agreement/pubblici-esercizi-fipe-angem-ristorazione-collettiva.json#work_rules.time_supplements",
       "calculation": "part_time",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Articolo 83 comma 2 (\"un’indennità annuale in ogni caso pari ad almeno 120 euro\"): Closest bundle field src/ccnl_engine/knowledge/agreement/pubblici-esercizi-fipe-angem-ristorazione-collettiva.json#levels[].base_salary (no elastic allowance); it does not encode this variant. Add the clause-specific condition and amount/duration to this CCNL bundle, connect it to the relevant engine calculation, and collect a test for this exact CCNL and variant. Generic pay/absence paths do not establish this clause."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/employment/test_ristorazione_collettiva_contracts_text.py::test_the_elastic_clauses[added-allowance]",
+        "tests/knowledge/ccnl_engine/employment/test_ristorazione_collettiva_contracts_text.py::test_the_elastic_clauses[moved-allowance]"
+      ],
+      "remediation": "Recheck elastic_allowance against art. 83 c. 2 (PDF p. 81) at the next renewal; the caller states the amount agreed (Employment.elastic_clause_allowance)"
     },
     {
       "id": "part_time_elastic_increase",
@@ -952,11 +1030,13 @@
         "section": "Articolo 82 comma 7"
       },
       "discriminant": "elastic_increase",
-      "rule": "ccnl/pubblici-esercizi-fipe-angem-ristorazione-collettiva:part_time",
+      "rule": "src/ccnl_engine/knowledge/agreement/pubblici-esercizi-fipe-angem-ristorazione-collettiva.json#work_rules.time_supplements",
       "calculation": "part_time",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Articolo 82 comma 7 (\"maggiorazione del 30% + 1,5% da calcolare sulla quota oraria della\"): Closest bundle field src/ccnl_engine/knowledge/agreement/pubblici-esercizi-fipe-angem-ristorazione-collettiva.json#levels[].base_salary (no elastic supplement); it does not encode this variant. Add the clause-specific condition and amount/duration to this CCNL bundle, connect it to the relevant engine calculation, and collect a test for this exact CCNL and variant. Generic pay/absence paths do not establish this clause."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/employment/test_ristorazione_collettiva_contracts_text.py::test_the_elastic_clauses[added]"
+      ],
+      "remediation": "Recheck the band OT_CLAUSOLA_ELASTICA against art. 82 c. 7 (PDF p. 81) at the next renewal"
     },
     {
       "id": "part_time_elastic_location",
@@ -967,11 +1047,13 @@
         "section": "Articolo 82 comma 6"
       },
       "discriminant": "elastic_location",
-      "rule": "ccnl/pubblici-esercizi-fipe-angem-ristorazione-collettiva:part_time",
+      "rule": "src/ccnl_engine/knowledge/agreement/pubblici-esercizi-fipe-angem-ristorazione-collettiva.json#work_rules.time_supplements",
       "calculation": "part_time",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Articolo 82 comma 6 (\"maggiorazione dell’1,5% da calcolare sulla quota oraria della retribuzione.\"): Closest bundle field src/ccnl_engine/knowledge/agreement/pubblici-esercizi-fipe-angem-ristorazione-collettiva.json#levels[].base_salary (no elastic location supplement); it does not encode this variant. Add the clause-specific condition and amount/duration to this CCNL bundle, connect it to the relevant engine calculation, and collect a test for this exact CCNL and variant. Generic pay/absence paths do not establish this clause."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/employment/test_ristorazione_collettiva_contracts_text.py::test_the_elastic_clauses[moved]"
+      ],
+      "remediation": "Recheck the band OT_CLAUSOLA_FLESSIBILE against art. 82 c. 6 (PDF p. 81) at the next renewal"
     },
     {
       "id": "part_time_proportional",
@@ -1355,9 +1437,11 @@
       "discriminant": "sunday",
       "rule": "src/ccnl_engine/knowledge/agreement/pubblici-esercizi-fipe-angem-ristorazione-collettiva.json#work_rules.time_supplements",
       "calculation": "sunday_holiday",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Review a contract-specific test of sunday_holiday:sunday and confirm each value in src/ccnl_engine/knowledge/agreement/pubblici-esercizi-fipe-angem-ristorazione-collettiva.json#work_rules.time_supplements."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_ristorazione_collettiva_shared_clauses_text.py::test_an_ordinary_sunday_hour_takes_ten_percent"
+      ],
+      "remediation": "Recheck the band FIPE_DOMENICA against art. 130 cc. 1-2 (PDF p. 101) at the next renewal"
     },
     {
       "id": "termination_notice_apprentice_end",
@@ -1368,11 +1452,13 @@
         "section": "Articolo 60 comma 4"
       },
       "discriminant": "apprentice_end",
-      "rule": "ccnl/pubblici-esercizi-fipe-angem-ristorazione-collettiva:termination_notice",
+      "rule": "src/ccnl_engine/knowledge/agreement/pubblici-esercizi-fipe-angem-ristorazione-collettiva.json#work_rules.notice",
       "calculation": "termination_notice",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Articolo 60 comma 4 (\"con-un-preavviso-di-\"): No matching clause value/condition in src/ccnl_engine/knowledge/agreement/pubblici-esercizi-fipe-angem-ristorazione-collettiva.json; Add the clause-specific condition and amount/duration to this CCNL bundle, connect it to the relevant engine calculation, and collect a test for this exact CCNL and variant. Generic pay/absence paths do not establish this clause."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/employment/test_ristorazione_collettiva_contracts_text.py::test_the_notice_at_the_end_of_the_apprenticeship"
+      ],
+      "remediation": "Recheck work_rules.notice.apprentice_end_days against art. 60 c. 4 (PDF p. 70) at the next renewal"
     },
     {
       "id": "termination_notice_parental_resignation",
@@ -1523,11 +1609,13 @@
         "section": "Articolo 155"
       },
       "discriminant": "quadrifor",
-      "rule": "ccnl/pubblici-esercizi-fipe-angem-ristorazione-collettiva:training_fund",
+      "rule": "src/ccnl_engine/knowledge/agreement/pubblici-esercizi-fipe-angem-ristorazione-collettiva.json#parameters.health_funds",
       "calculation": "training_fund",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Articolo 155 (\"euro 50,00 a carico dell’azienda ed euro 25,00 a carico del Quadro.\"): No matching clause value/condition in src/ccnl_engine/knowledge/agreement/pubblici-esercizi-fipe-angem-ristorazione-collettiva.json; Add the clause-specific condition and amount/duration to this CCNL bundle, connect it to the relevant engine calculation, and collect a test for this exact CCNL and variant. Generic pay/absence paths do not establish this clause."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/fund/test_ristorazione_collettiva_funds_text.py::test_the_quadri_have_their_own_funds"
+      ],
+      "remediation": "Recheck the fund quadrifor against art. 155 (PDF pp. 114-115): no convention was found for its start (c. 3), so it is posted only when the employer names it"
     },
     {
       "id": "training_pay_apprentice_outside_shift",
@@ -1538,11 +1626,13 @@
         "section": "Articolo 65 comma 3"
       },
       "discriminant": "apprentice_outside_shift",
-      "rule": "ccnl/pubblici-esercizi-fipe-angem-ristorazione-collettiva:training_pay",
+      "rule": "src/ccnl_engine/knowledge/agreement/pubblici-esercizi-fipe-angem-ristorazione-collettiva.json#work_rules.paid_training",
       "calculation": "training_pay",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Articolo 65 comma 3 (\"le ore di formazione saranno retribuite, fermo restando che le stesse\"): No matching clause value/condition in src/ccnl_engine/knowledge/agreement/pubblici-esercizi-fipe-angem-ristorazione-collettiva.json; Add the clause-specific condition and amount/duration to this CCNL bundle, connect it to the relevant engine calculation, and collect a test for this exact CCNL and variant. Generic pay/absence paths do not establish this clause."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/employment/test_ristorazione_collettiva_contracts_text.py::test_the_training_outside_the_shift_is_paid"
+      ],
+      "remediation": "Recheck work_rules.paid_training against art. 65 c. 3 (PDF p. 72) at the next renewal"
     },
     {
       "id": "union_deductions_covelco_employee",
@@ -1568,11 +1658,13 @@
         "section": "Articolo 53"
       },
       "discriminant": "membership",
-      "rule": "ccnl/pubblici-esercizi-fipe-angem-ristorazione-collettiva:union_deductions",
+      "rule": "src/ccnl_engine/knowledge/agreement/pubblici-esercizi-fipe-angem-ristorazione-collettiva.json#work_rules.union_dues",
       "calculation": "union_deductions",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Articolo 53 (\"L'Azienda provvederà alla trattenuta del contributo associativo sindacale.\"): No matching clause value/condition in src/ccnl_engine/knowledge/agreement/pubblici-esercizi-fipe-angem-ristorazione-collettiva.json; Add the clause-specific condition and amount/duration to this CCNL bundle, connect it to the relevant engine calculation, and collect a test for this exact CCNL and variant. Generic pay/absence paths do not establish this clause."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/employment/test_ristorazione_collettiva_contracts_text.py::test_the_union_dues_are_one_per_cent_of_january"
+      ],
+      "remediation": "Recheck work_rules.union_dues against art. 53 c. 1 (PDF p. 56) at the next renewal; a higher share agreed with the union is Employment.union_dues_amount"
     },
     {
       "id": "union_leave_assembly",
@@ -1658,11 +1750,14 @@
         "section": "Articolo 117"
       },
       "discriminant": "multiperiod",
-      "rule": "ccnl/pubblici-esercizi-fipe-angem-ristorazione-collettiva:work_schedule",
+      "rule": "src/ccnl_engine/knowledge/agreement/pubblici-esercizi-fipe-angem-ristorazione-collettiva.json#work_rules.time_supplements",
       "calculation": "work_schedule",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Articolo 117 (\"48 ore settimanali\"): Closest bundle field src/ccnl_engine/knowledge/agreement/pubblici-esercizi-fipe-angem-ristorazione-collettiva.json#work_rules.time_supplements.hourly_divisor_weekly_hours (standard week only); it does not encode this variant. Add the clause-specific condition and amount/duration to this CCNL bundle, connect it to the relevant engine calculation, and collect a test for this exact CCNL and variant. Generic pay/absence paths do not establish this clause."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/employment/test_ristorazione_collettiva_contracts_text.py::test_the_multi_period_schedule[past-it]",
+        "tests/knowledge/ccnl_engine/employment/test_ristorazione_collettiva_contracts_text.py::test_the_multi_period_schedule[programme]"
+      ],
+      "remediation": "Recheck against art. 117 cc. 4-7 (PDF pp. 96-97) at the next renewal"
     },
     {
       "id": "worker_category_catering_level_six_cohort",
@@ -1703,11 +1798,13 @@
         "section": "Articolo 76 comma 4"
       },
       "discriminant": "higher_education_apprentice",
-      "rule": "ccnl/pubblici-esercizi-fipe-angem-ristorazione-collettiva:worker_category",
+      "rule": "src/ccnl_engine/knowledge/agreement/pubblici-esercizi-fipe-angem-ristorazione-collettiva.json#dual_apprenticeship",
       "calculation": "worker_category",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Articolo 76 comma 4 (\"apprendistato di alta formazione\"): Closest bundle field src/ccnl_engine/knowledge/agreement/pubblici-esercizi-fipe-angem-ristorazione-collettiva.json#apprenticeship (professionalizzante tracks only); it does not encode this variant. Add the clause-specific condition and amount/duration to this CCNL bundle, connect it to the relevant engine calculation, and collect a test for this exact CCNL and variant. Generic pay/absence paths do not establish this clause."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/employment/test_ristorazione_collettiva_contracts_text.py::test_the_pay_of_the_other_apprentices[third-level]"
+      ],
+      "remediation": "Recheck dual_apprenticeship alta_formazione_ricerca against art. 75 cc. 3-4 (PDF p. 77) at the next renewal"
     },
     {
       "id": "worker_category_levels_updated",
@@ -1750,9 +1847,12 @@
       "discriminant": "seasonal_apprentice",
       "rule": "src/ccnl_engine/knowledge/agreement/pubblici-esercizi-fipe-angem-ristorazione-collettiva.json#apprenticeship",
       "calculation": "worker_category",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Review a contract-specific test of worker_category:seasonal_apprentice and confirm each value in src/ccnl_engine/knowledge/agreement/pubblici-esercizi-fipe-angem-ristorazione-collettiva.json#apprenticeship."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/employment/test_ristorazione_collettiva_contracts_text.py::test_the_pay_of_the_other_apprentices[fourth-season]",
+        "tests/knowledge/ccnl_engine/employment/test_ristorazione_collettiva_contracts_text.py::test_the_pay_of_the_other_apprentices[second-season]"
+      ],
+      "remediation": "Recheck the track professionalizzante_stagionale against arts. 68 c. 1 and 74 (PDF pp. 74 and 76) at the next renewal"
     },
     {
       "id": "worker_category_superior_duties",

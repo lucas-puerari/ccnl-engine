@@ -59,7 +59,7 @@
     "notes": [
       {
         "kind": "info",
-        "text": "SUB-SECTOR: collective catering companies of art. 1 c. 1 par. II (ristorazione collettiva). Same rules as pubblici-esercizi-fipe-angem; the 2025 and 2026 tranches apply from 1 September (accordo integrativo 26 June 2024, p. 3: 'Per le aziende di cui all'art. 1 comma 1 paragrafo II, le Parti stabiliscono incrementi dei valori di paga base nazionale mensile nelle modalità di seguito indicate')."
+        "text": "SUB-SECTOR: collective catering companies of art. 1 c. 1 par. II (ristorazione collettiva). The general part of the CCNL is the one of pubblici-esercizi-fipe-angem and Titolo X (arts. 222-235) is its own. Not of these companies: the pay of the aziende minori (art. 162: pubblici esercizi and stabilimenti balneari), the service percentage (arts. 166-179) and the CO.VE.L.CO. contribution (art. 38: 'dei soli Pubblici Esercizi'); the 2025 and 2026 tranches apply from 1 September (accordo integrativo 26 June 2024, p. 3: 'Per le aziende di cui all'art. 1 comma 1 paragrafo II, le Parti stabiliscono incrementi dei valori di paga base nazionale mensile nelle modalità di seguito indicate')."
       },
       {
         "kind": "info",
@@ -73,7 +73,7 @@
       },
       {
         "kind": "simplification",
-        "text": "APPRENTICESHIP (CCNL 8 February 2018, arts. 68 and 72, PDF pp. 74-75, read on the signed scan): the professionalizzante apprentice is paid 80%, 85% and 90% of the qualified pay of the level in the first three years (art. 68 c. 1). Durations (art. 72 c. 1): 36 months for levels 2, 3, 4, 5 and 6s, 24 months for level 6. Level 1, level 7 and the quadri are not apprenticeship destinations. Art. 75 (apprenticeship for qualification or diploma) is out of scope.",
+        "text": "APPRENTICESHIP (CCNL 8 February 2018, arts. 68 and 72, PDF pp. 74-75, read on the signed scan): the professionalizzante apprentice is paid 80%, 85% and 90% of the qualified pay of the level in the first three years (art. 68 c. 1). Durations (art. 72 c. 1): 36 months for levels 2, 3, 4, 5 and 6s, 24 months for level 6. Level 1, level 7 and the quadri are not destinations of the professionalizzante; the quadri and level 1 are destinations of the alta formazione only (art. 75 c. 4). Art. 75 (PDF p. 77): the first-level apprentice (qualifica, diploma) is paid 50%, 50%, 65% and 70% of the qualified pay on the work hours beyond the training plan, 10% of the qualified pay on the training at the employer (worker-favourable reading of 'di quella che gli sarebbe dovuta', D.Lgs. 81/2015 art. 43 c. 7), nothing on the school hours (dual_apprenticeship primo_livello); the third-level apprentice takes the percentages of art. 68 on the work hours (alta_formazione_ricerca). Art. 74 (PDF p. 76): a seasonal path is paid by the year of the path from the first hire, 95% in the fourth annualità (track professionalizzante_stagionale).",
         "capability": "base_salary",
         "monetary_impact": "no"
       },
@@ -87,7 +87,7 @@
       },
       {
         "kind": "info",
-        "text": "HOURLY DIVISOR: 172 for a 40-hour week (Art. 160 of the CCNL of 8 February 2018, PDF p. 116; 190 for a 44-hour week, not modelled)."
+        "text": "HOURLY DIVISOR: 172 for a 40-hour week (Art. 160 of the CCNL of 8 February 2018, PDF p. 116; 190 for a 44-hour week, week_divisors)."
       },
       {
         "kind": "info",
@@ -103,11 +103,11 @@
       },
       {
         "kind": "source",
-        "text": "Art. 13 c. 10 of the renewal of 5 June 2024 (p. 7), with commi 5-8 of the CCNL 2018 (p. 29): the amounts of November 2027 (A and B 186, 1-3 158, 4-5 140, 6S-7 112) are parameters.equalisation_element. Approximated: the trigger, read from the second-level facts of 2026 where the text asks whether an agreement on the premio di risultato was defined by 31 October 2026 after a platform was presented; the eligibility of comma 5, read as in service in October 2027 with six months of service; the proportion to the days actually worked in 2026, counted in months of more than 15 days; the absorption of comma 8, which takes any individual or collective treatment granted after 1 June 2024 except the fixed amounts of collective agreements signed before 1 July 1993, the engine deducting only the individual elements. Not modelled: the welfare alternative of comma 11, the worker's choice to pay the amount to Fon.Te. (comma 12) and the crisis exemption of comma 13. Unlike the Federalberghi clause, art. 13 has no territorial floor. The four readings of art. 13 (trigger, eligibility, proportion, absorption) are the rule; the welfare alternative, the Fon.Te. choice and the crisis exemption are facts of the employer and the worker the caller states (maintainer decision of 2026-12-05)."
+        "text": "Art. 13 c. 10 of the renewal of 5 June 2024 (p. 7), with commi 5-8 of the CCNL 2018 (p. 29): the amounts of November 2027 (A and B 186, 1-3 158, 4-5 140, 6S-7 112) are parameters.equalisation_element. Approximated: the trigger, read from the second-level facts of 2026 where the text asks whether an agreement on the premio di risultato was defined by 31 October 2026 after a platform was presented; the eligibility of comma 5, read as in service in October 2027 with six months of service; the absorption of comma 8, which takes any individual or collective treatment granted after 1 June 2024 except the fixed amounts of collective agreements signed before 1 July 1993, the engine deducting only the individual elements. The welfare alternative of comma 11 (140 EUR) and the crisis exemption of comma 13 are the employer option guarantee_element. Not modelled: the worker's choice to pay the amount to Fon.Te. (comma 12). Unlike the Federalberghi clause, art. 13 has no territorial floor. The four readings of art. 13 (trigger, eligibility, proportion, absorption) are the rule; the welfare alternative, the Fon.Te. choice and the crisis exemption are facts of the employer and the worker the caller states (maintainer decision of 2026-12-05)."
       },
       {
         "kind": "simplification",
-        "text": "HEALTH FUND (art. 186): Fondo Est EUR 11/12 (15 from 2027) a month from the employer for the permanent non-quadri, and the element of EUR 16 on 14 months of an employer that does not pay it, as in the Pubblici esercizi file.",
+        "text": "BILATERAL AND HEALTH FUNDS: the EBT contribution of art. 24 (0.20% each of base salary, 14 payments) or its element of 0.60%; Fondo Est (art. 186) EUR 12 a month, 15 from 2027, from the employer for the permanent non-quadri, the vertical and mixed part time of the school canteens at 12 until the end of 2028 (sub-sector ristorazione_scolastica), a quota of 15 or 8 at the enrolment and the element of EUR 16 on 14 months of an employer that does not pay it; Qu.A.S. for the quadri (art. 153) and, when the employer names it, Quadrifor (art. 155).",
         "capability": "bilateral_funds",
         "monetary_impact": "yes",
         "limitation": {
@@ -126,6 +126,14 @@
       {
         "kind": "source",
         "text": "LEAVE RAMP (Art. 114 cc. 4-6 of the text of 8 February 2018, signed scan p. 94, https://www.confcommerciomilano.it/export/sites/unione/doc/contratti_lavoro/contrattazione_collettiva/ccnl_ristorazione_2018.pdf, sha256 32a2831b6ff1965adf82da1714f46ac6dc46102971012d6f646368837f72cf85): a worker hired after 1 January 2018 has the 32 hours of ex festività for two years, 36 more after two years and the 104 hours after four. 'La norma di cui al comma precedente si applica anche ai contratti a tempo determinato ad esclusione dei contratti a tempo determinato in aziende di stagione di cui all'articolo 89 e dei contratti a tempo determinato di cui all'articolo 90': those contracts (FixedTerm.naspi_exclusion seasonal, FixedTerm.peak_period) accrue the whole reduction from the hire; a fixed term whose cause is not stated takes the ramp, the balance marked inexact. The months of the ramp are the recognised seniority (SeniorityFact) when longer than those since the hire: the sector seniority of a worker taken over in a cambio di gestione (c. 6) is stated as the recognised seniority."
+      },
+      {
+        "kind": "source",
+        "text": "EXTRA AND SURROGA (arts. 104 and 164 of the CCNL of 8 February 2018, PDF pp. 90 and 119-120; table of the accordo integrativo of 26 June 2024, PDF p. 7): the caller states the role extra, the level (4 to 7) and the hours of each service, each paid at least four hours, at an all-inclusive rate: no extra month, no leave, no paid holiday and no TFR. A territorial or better rate is a fact of the employer (PeriodFacts.hourly_pay_elements)."
+      },
+      {
+        "kind": "source",
+        "text": "SEASONAL SUPPLEMENT (art. 95 c. 1, PDF p. 87): 20%, 15% or 8% on the fixed terms of a seasonal business for 'il personale dei Pubblici Esercizi'. Not paid by this file: art. 1 c. 1 lists the 'aziende pubblici esercizi' (par. I) apart from the 'aziende della ristorazione collettiva' (par. II). Art. 11 c. 6 (p. 27) keeps art. 95 for the 'aziende stagionali' without distinction, so the reading is open: an employer that pays it states it as an individual element."
       }
     ]
   },
@@ -324,7 +332,38 @@
         "fourteenth"
       ],
       "apprentice_level_amount": true,
-      "apprentice_pct_scaled": true
+      "apprentice_pct_scaled": true,
+      "on_promotion": {
+        "at_next_increment": true,
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "fipe-ccnl-2018-02-08",
+              "title": "CCNL per i dipendenti da aziende dei settori Pubblici Esercizi, Ristorazione Collettiva e Commerciale e Turismo, 8 febbraio 2018 (scansione firmata)",
+              "kind": "associazione",
+              "url": "https://www.confcommerciomilano.it/export/sites/unione/doc/contratti_lavoro/contrattazione_collettiva/ccnl_ristorazione_2018.pdf",
+              "published_on": "2018-02-08",
+              "sha256": "32a2831b6ff1965adf82da1714f46ac6dc46102971012d6f646368837f72cf85"
+            },
+            "page": "127",
+            "section": "Art. 182 c. 5 - Scatti di anzianità",
+            "quote": "Nel caso in cui nel corso del quadriennio intercorrente tra l'uno e l'altro scatto siano intervenuti passaggi a livello superiore, gli importi relativi agli scatti precedenti saranno ricalcolati in base al nuovo valore al momento di maturazione del nuovo scatto senza liquidazione di arretrati per il periodo pregresso."
+          },
+          "transformation": "at_next_increment = true: the increments matured before a promotion keep the amount of the level they were matured at until the next increment matures, then every increment takes the amount of the new level.",
+          "note": "Read on the scanned page (printed page 125).",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-24T11:04:00Z",
+            "effective_from": "2020-01-01",
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-24T11:04:00Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-24-ai-pubblici-esercizi-fipe-angem-ristorazione-collettiva-shared-pay-rules"
+          }
+        }
+      }
     },
     "employer_funds": [
       {
@@ -460,6 +499,62 @@
     },
     "health_funds": [
       {
+        "code": "ebt",
+        "description": "Quota contrattuale di servizio EBNT ed Enti Bilaterali Territoriali, Art. 24 CCNL 2018",
+        "employer": {
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2018-01-01",
+                "valid_until": null,
+                "value": "0.002"
+              }
+            ]
+          }
+        },
+        "employee": {
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2018-01-01",
+                "valid_until": null,
+                "value": "0.002"
+              }
+            ]
+          }
+        },
+        "extra_months": true,
+        "alternative": {
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2018-01-01",
+                "valid_until": null,
+                "value": "0.006"
+              }
+            ]
+          }
+        },
+        "alternative_extra_months": true,
+        "alternative_tfr": true,
+        "alternative_in_pay": true,
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "pe2018",
+              "title": "CCNL Pubblici Esercizi, Ristorazione Collettiva e Commerciale e Turismo (FIPE), 8 febbraio 2018 (scansione firmata)",
+              "kind": "associazione",
+              "url": "https://www.confcommerciomilano.it/export/sites/unione/doc/contratti_lavoro/contrattazione_collettiva/ccnl_ristorazione_2018.pdf",
+              "sha256": "32a2831b6ff1965adf82da1714f46ac6dc46102971012d6f646368837f72cf85"
+            },
+            "page": "40",
+            "quote": "la quota contrattuale di servizio per il relativo finanziamento è fissata nella misura globale dello 0,40 per cento di paga base e contingenza, per quattordici mensilità, di cui lo 0,20 per cento a carico del datore di lavoro e lo 0,20 per cento a carico del lavoratore. [...] (3) Conseguentemente l'azienda che ometta il versamento della quota di cui al comma 1 è tenuta a corrispondere al lavoratore un elemento distinto della retribuzione, non assorbibile, di importo pari allo 0,60% di paga base e contingenza per 14 mensilità, che rientra nella retribuzione di fatto di cui all'art. 157 e la stessa rimane comunque obbligata, verso i lavoratori aventi diritto all'erogazione delle prestazioni assicurate dall'Ente bilaterale. [...] è escluso dalla quota annua della retribuzione utile ai fini del calcolo del trattamento di fine rapporto, l'importo degli scatti di anzianità, dalla data del 1° gennaio 2018 fino al 31 ottobre 2021."
+          },
+          "note": "alternative_in_pay: c. 3 puts the element 'nella retribuzione di fatto di cui all'art. 157', the pay arts. 159 and 160 divide: it is in the hour, the day, the overtime and the deduction of an unpaid day. Not in the repo coverage note. The 2024 renewal (pe2024, 23 pp., only the amended articles) does not amend Art. 24. valid_from 2018-01-01 = CCNL 2018 start; the rate predates it. Art. 24 page image checked; the TFR quote (p. 149) is OCR only."
+        }
+      },
+      {
         "code": "fondo_est",
         "description": "Fondo Est, assistenza sanitaria integrativa, Art. 186 (CCNL 2018 as amended 2024)",
         "levels": [
@@ -473,6 +568,37 @@
           "7"
         ],
         "permanent_only": true,
+        "fixed_term_opt_in": {
+          "initial_months_over": 3,
+          "idle_months_charged": true,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "pe2024",
+                "title": "CCNL Pubblici Esercizi FIPE, accordo di rinnovo 5 giugno 2024 (scansione firmata)",
+                "kind": "associazione",
+                "url": "https://www.fipe.it/wp-content/uploads/2024/06/Contratto-CCNL-05_06_24.pdf",
+                "sha256": "b133dcca1351c72309389e53eeea21cb9b0459c82736423749206d6f11235c43"
+              },
+              "page": "18",
+              "section": "Articolo 186 c. 8 - Assistenza sanitaria integrativa",
+              "quote": "(8) E' consentita l'iscrizione di lavoratori dipendenti assunti con contratto a tempo determinato di durata iniziale superiore a tre mesi, a condizione che il lavoratore ne faccia richiesta all'azienda per iscritto all'atto dell'assunzione, assumendo a proprio carico l'intero onere relativo ai periodi dell'anno non lavorati ed autorizzando la trattenuta del relativo importo dalle competenze di fine rapporto. L'ammontare dei contributi e della quota di iscrizione è determinato ai sensi di quanto previsto ai commi 4 e 5 per i lavoratori a tempo pieno e per i lavoratori a tempo parziale."
+            },
+            "transformation": "A fixed term whose initial term is longer than three months joins Fondo Est when the worker names it in Employment.fund_opt_ins (the written request at the hiring), with the contribution and the enrolment fee of a permanent worker; in the run of the end the worker is withheld the whole contribution of each month of the calendar year after the month of the end.",
+            "note": "'Periodi dell'anno non lavorati' read as the months of the calendar year left after the end (worker-favourable: the fund does not cover the months before the hiring), as in the same clause of Turismo art. 163 c. 3; the regulation of Fondo Est, not read for this, may set another year.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-24T11:04:00Z",
+              "effective_from": "2024-06-05",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-24T11:04:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-24-ai-pubblici-esercizi-fipe-angem-ristorazione-collettiva-shared-pay-rules"
+            }
+          }
+        },
         "employer": {
           "monthly": {
             "periods": [
@@ -524,8 +650,181 @@
             "page": "17",
             "quote": "(5) A decorrere dal 1° febbraio 2018, per il finanziamento del fondo è dovuto un contributo pari a 11,00 euro mensili, per dodici mensilità, a carico del datore di lavoro. A decorrere dal 1° gennaio 2019, per il finanziamento del fondo è dovuto un contributo pari a 12,00 euro mensili, per dodici mensilità, a carico del datore di lavoro. A decorrere dal 1° gennaio 2027, il contributo obbligatorio a favore del Fondo è incrementato di tre euro mensili a carico del datore di lavoro. [...] (12) L'azienda che ometta il versamento delle suddette quote è tenuta ad erogare al lavoratore un elemento distinto della retribuzione non assorbibile di importo pari ad euro 16,00 lordi, da corrispondere per 14 mensilità e che rientra nella retribuzione, di cui all'articolo 157, fermo restando il diritto del lavoratore al risarcimento del maggior danno subito."
           },
-          "note": "No worker share in this CCNL (unlike TDS). Alternative valid_from = CCNL 2018 signature (exact start not stated in the clause). Art. 186 c. 3 enrols the workers 'dipendenti da aziende dei Settori', ristorazione collettiva included (OCR of p. 17 read on 2026-11-05).",
-          "transformation": "alternative_in_pay: c. 12 puts the 16 euro 'nella retribuzione, di cui all'articolo 157', the pay arts. 159 and 160 divide: the element is in the hour, the day, the overtime and the deduction of an unpaid day. suspended_in_unpaid_leave: Regolamento delle attività of the fund, art. 3, in the same words in the texts of 2016, of 5 June 2023 and of 26 November 2026: 'Di norma nei periodi di aspettativa non retribuita o di applicazione degli ammortizzatori sociali l'Azienda non ha l'obbligo della contribuzione al Fondo Est, salvo che l'azienda medesima, per accordo sindacale o per sua scelta, non prosegua i versamenti [...] facendosi carico del relativo onere'. A month wholly in an unpaid leave posts no share; an employer that goes on paying bears it. The circular 2/2010 of the fund lists these leaves, the parental leave and the unpaid leave for sickness among them."
+          "note": "No worker share in this CCNL (unlike TDS). Alternative valid_from = CCNL 2018 signature (exact start not stated in the clause).",
+          "transformation": "alternative_in_pay: c. 12 puts the 16 euro 'nella retribuzione, di cui all'articolo 157', the pay arts. 159 and 160 divide: the element is in the hour, the day, the overtime and the deduction of an unpaid day. Art. 186 c. 3-4 (renewal p. 17): 'All'atto dell'iscrizione è dovuta al fondo una quota una tantum pari a quindici euro per ciascun iscritto a carico del datore di lavoro' for a full-time worker, 'una quota di iscrizione pari a otto euro' for a part-timer: enrolment_fee, charged in the month of hiring. suspended_in_unpaid_leave: Regolamento delle attività of the fund, art. 3, in the same words in the texts of 2016, of 5 June 2023 and of 26 November 2026: 'Di norma nei periodi di aspettativa non retribuita o di applicazione degli ammortizzatori sociali l'Azienda non ha l'obbligo della contribuzione al Fondo Est, salvo che l'azienda medesima, per accordo sindacale o per sua scelta, non prosegua i versamenti [...] facendosi carico del relativo onere'. A month wholly in an unpaid leave posts no share; an employer that goes on paying bears it. The circular 2/2010 of the fund lists these leaves, the parental leave and the unpaid leave for sickness among them. The enrolment fee is owed once for each worker: the regulation of the fund in force from 26 November 2026 (par. 4.1.2, p. 5, sha256 813e3b86...) asks for it 'per ogni nuovo dipendente assunto, ad esclusione di quei dipendenti già iscritti in precedenza al Fondo', where the CCNL says 'all'atto dell'iscrizione'. A worker enrolled before, by an earlier employer or by this one, owes none (first_only, Employment.funds_joined_before); not stated, the fee is charged with a notice. reduced_employer: the regulation of the fund in force from 26 November 2026 (par. 4.1.2, p. 5, the same file) keeps the school canteens at 12 euro: 'In applicazione dell'accordo del 10 febbraio 2026, per le sole aziende del settore della cd. “Ristorazione collettiva scolastica” e limitatamente ai lavoratori con contratto a tempo parziale verticale e misto, l'importo del contributo rimarrà congelato a 12 euro mensili pro-capite fino al 31 dicembre 2028.' The employer states EmployerProfile.subsector ristorazione_scolastica and the worker's Employment.work_pattern; the 15 euro of every other worker start again on 1 January 2029. The agreement of 10 February 2026 itself was not found: the fund that collects the contribution is the source."
+        },
+        "enrolment_fee": {
+          "employer": {
+            "periods": [
+              {
+                "valid_from": "2018-02-08",
+                "valid_until": null,
+                "value": "15.00"
+              }
+            ]
+          },
+          "part_time": {
+            "periods": [
+              {
+                "valid_from": "2018-02-08",
+                "valid_until": null,
+                "value": "8.00"
+              }
+            ]
+          },
+          "first_only": true
+        },
+        "reduced_pattern_subsectors": [
+          "ristorazione_scolastica"
+        ],
+        "reduced_employer": {
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2018-02-01",
+                "valid_until": "2019-01-01",
+                "value": "11.0"
+              },
+              {
+                "valid_from": "2019-01-01",
+                "valid_until": "2029-01-01",
+                "value": "12.0"
+              },
+              {
+                "valid_from": "2029-01-01",
+                "valid_until": null,
+                "value": "15.0"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "code": "quas",
+        "description": "Cassa Qu.A.S. quadri, Art. 153 (CCNL 2018 as amended 2024)",
+        "levels": [
+          "Qa",
+          "Qb"
+        ],
+        "employer": {
+          "annual": {
+            "periods": [
+              {
+                "valid_from": "2018-01-01",
+                "valid_until": "2025-01-01",
+                "value": "340.0"
+              },
+              {
+                "valid_from": "2025-01-01",
+                "valid_until": "2026-01-01",
+                "value": "360.0"
+              },
+              {
+                "valid_from": "2026-01-01",
+                "valid_until": null,
+                "value": "380.0"
+              }
+            ]
+          }
+        },
+        "employee": {
+          "annual": {
+            "periods": [
+              {
+                "valid_from": "2018-01-01",
+                "valid_until": null,
+                "value": "50.0"
+              }
+            ]
+          }
+        },
+        "employee_deductible": true,
+        "solidarity_rate": "0.1",
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "pe2018",
+              "title": "CCNL Pubblici Esercizi, Ristorazione Collettiva e Commerciale e Turismo (FIPE), 8 febbraio 2018 (scansione firmata)",
+              "kind": "associazione",
+              "url": "https://www.confcommerciomilano.it/export/sites/unione/doc/contratti_lavoro/contrattazione_collettiva/ccnl_ristorazione_2018.pdf",
+              "sha256": "32a2831b6ff1965adf82da1714f46ac6dc46102971012d6f646368837f72cf85"
+            },
+            "page": "114",
+            "quote": "(2) La relativa quota contributiva annua è fissata in euro 340,00 a carico dell'azienda e in euro 50,00 a carico del dipendente. (3) La quota costitutiva una tantum è fissata in euro 340,00 a carico dell'azienda."
+          },
+          "transformation": "Also: CCNL Pubblici Esercizi FIPE, accordo di rinnovo 5 giugno 2024 (scansione firmata), p. 15: A decorrere dal 1° gennaio 2025, il contributo obbligatorio annuo a favore della cassa è incrementato di euro 20,00 € a carico del datore di lavoro a favore della categoria dei Quadri. A decorrere dal 1° gennaio 2026, il contributo obbligatorio annuo a favore della cassa è incrementato di euro 20,00 € a carico del datore di lavoro a favore della categoria dei Quadri.",
+          "note": "Not in the repo coverage note. 340 valid_from set to CCNL 2018 start; it predates it. The quota costitutiva una tantum of c. 3 is enrolment_fee, charged in the month of hiring."
+        },
+        "enrolment_fee": {
+          "employer": {
+            "periods": [
+              {
+                "valid_from": "2018-02-08",
+                "valid_until": null,
+                "value": "340.00"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "code": "quadrifor",
+        "description": "Quadrifor, formazione dei quadri, Art. 155",
+        "levels": [
+          "Qa",
+          "Qb"
+        ],
+        "employer": {
+          "annual": {
+            "periods": [
+              {
+                "valid_from": "2024-06-01",
+                "valid_until": null,
+                "value": "50.00"
+              }
+            ]
+          }
+        },
+        "employee": {
+          "annual": {
+            "periods": [
+              {
+                "valid_from": "2024-06-01",
+                "valid_until": null,
+                "value": "25.00"
+              }
+            ]
+          }
+        },
+        "on_statement": true,
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "fipe-ccnl-2018-02-08",
+              "title": "CCNL per i dipendenti da aziende dei settori Pubblici Esercizi, Ristorazione Collettiva e Commerciale e Turismo, 8 febbraio 2018 (scansione firmata)",
+              "kind": "associazione",
+              "url": "https://www.confcommerciomilano.it/export/sites/unione/doc/contratti_lavoro/contrattazione_collettiva/ccnl_ristorazione_2018.pdf",
+              "published_on": "2018-02-08",
+              "sha256": "32a2831b6ff1965adf82da1714f46ac6dc46102971012d6f646368837f72cf85"
+            },
+            "page": "114-115",
+            "section": "Articolo 155 - Formazione ed aggiornamento",
+            "quote": "(1) I Quadri del Settore saranno iscritti all'Istituto per lo sviluppo della formazione dei quadri - Quadrifor. (2) Il contributo annuo a favore di Quadrifor è pari a euro 75,00, di cui euro 50,00 a carico dell'azienda ed euro 25,00 a carico del Quadro. (3) La decorrenza della contribuzione di cui al comma precedente sarà stabilita dalle parti, previa definizione di apposita convenzione e relativa armonizzazione statutaria."
+          },
+          "transformation": "50 EUR a year from the firm and 25 from the quadro, a twelfth a month, posted only when the employer names the fund in EmployerProfile.contractual_funds (the criterion of Commercio art. 259). The start of the periods is the start of the validity of this file, not the date of c. 3.",
+          "note": "The convention of c. 3 and its date were not found (research of 2026: the Quadrifor regulation names the CCNL Terziario only) and the renewal of 5 June 2024 does not touch art. 155. A firm that does not pay it owes nothing here.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-24T11:04:00Z",
+            "effective_from": "2024-06-01",
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-24T11:04:00Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-24-ai-pubblici-esercizi-fipe-angem-ristorazione-collettiva-shared-pay-rules"
+          }
         }
       }
     ],
@@ -547,8 +846,11 @@
       "paid_in_year": 2027,
       "in_service_month_before": true,
       "part_time_proportional": true,
+      "worked_days": true,
+      "employer_option": true,
+      "welfare_yearly": "140",
       "provenance": {
-        "status": "verified",
+        "status": "derived",
         "location": {
           "source_document": {
             "document_id": "pe2024",
@@ -559,20 +861,20 @@
           },
           "page": "7",
           "section": "Art. 13 commi 5-10 - Premio di risultato, elemento di garanzia",
-          "quote": "(10) Qualora, nonostante la presentazione di una piattaforma integrativa ai sensi delle disposizioni dei precedenti articoli, non venga definito un accordo sul premio di risultato entro il 31 ottobre 2026, il datore di lavoro erogherà, con la retribuzione del mese di novembre 2027, i seguenti importi:"
+          "quote": "(10) Qualora, nonostante la presentazione di una piattaforma integrativa ai sensi delle disposizioni dei precedenti articoli, non venga definito un accordo sul premio di risultato entro il 31 ottobre 2026, il datore di lavoro erogherà, con la retribuzione del mese di novembre 2027, i seguenti importi: [...] Si applicano a tali importi le disposizioni di cui ai commi 5, 6, 7 e 8 del presente articolo. (11) In alternativa, alle modalità e alle somme descritte al comma 10, a seguito di accordo aziendale/territoriale, l'azienda destinerà la somma di euro 140,00 a strumenti di welfare di cui alla normativa vigente. Tale somma sarà riproporzionata per il personale a tempo parziale."
         },
-        "transformation": "The table of comma 10 (livello / Euro: A, B 186,00; 1, 2, 3 158,00; 4, 5 140,00; 6S, 6, 7 112,00) by level code (Qa and Qb for A and B, 6s for 6S), paid with the November 2027 pay; commi 5-8 apply ('Si applicano a tali importi le disposizioni di cui ai commi 5, 6, 7 e 8'): in proportion to a part-time (comma 6), outside every legal and contractual institute, the TFR included (comma 7). Readings settled by the maintainer decision of 2026-12-05 (note on art. 13 c. 10): the condition of comma 10 (a platform presented and no agreement on the premio di risultato by 31 October 2026) is read from the employer's second-level facts of 2026 (EmployerProfile.second_level_premium, second_level_elements); the eligibility of comma 5 ('in forza nel mese precedente la scadenza', six months in the LUL) is read as in service in October 2027 with six months of service by 1 October; the proportion 'alle giornate di effettiva prestazione' of 2026 is counted in months with more than 15 days of service; the absorption of comma 8 (treatments granted after 1 June 2024) deducts only the individual elements of the run.",
+        "transformation": "The table of comma 10 (livello / Euro: A, B 186,00; 1, 2, 3 158,00; 4, 5 140,00; 6S, 6, 7 112,00) by level code (Qa and Qb for A and B, 6s for 6S), paid with the November 2027 pay; commi 5-8 apply ('Si applicano a tali importi le disposizioni di cui ai commi 5, 6, 7 e 8'): in proportion to a part-time (comma 6), outside every legal and contractual institute, the TFR included (comma 7). Readings settled by the maintainer decision of 2026-12-05 (note on art. 13 c. 10): the condition of comma 10 (a platform presented and no agreement on the premio di risultato by 31 October 2026) is read from the employer's second-level facts of 2026 (EmployerProfile.second_level_premium, second_level_elements); the eligibility of comma 5 ('in forza nel mese precedente la scadenza', six months in the LUL) is read as in service in October 2027 with six months of service by 1 October; the proportion 'alle giornate di effettiva prestazione lavorativa' of 2026 (c. 5, the same words as Turismo art. 13 c. 5) is the days of employment less the unpaid absence days over 365 (worked_days, maintainer decision of 2026-12-07 for Turismo, worker-favourable reading); the absorption of comma 8 (treatments granted after 1 June 2024) deducts only the individual elements of the run. The option guarantee_element settles it in cash (default, with a notice), as the 140 EUR welfare of c. 11 in proportion to a part time, which the caller states only after a company or territorial agreement and is no choice of the firm alone, or not at all when no platform was presented (c. 10) or in a crisis or an extreme natural event ascertained by the signatories (c. 13, p. 8). A seasonal business (option seasonal_business) owes it only by a local agreement: art. 11 c. 6 of the 2018 text (PDF p. 27), which the renewal of 5 June 2024 leaves in force, 'Salvo diverse intese locali, per le aziende stagionali continuano a trovare applicazione le norme di cui all'articolo 95 del presente CCNL, con conseguente inapplicabilità delle disposizioni inerenti il premio di risultato'. Such an agreement is stated with the option guarantee_element (cash or welfare). The stabilimenti balneari, which art. 240 c. 3 leaves out of art. 95, have nothing in its place and keep the element (general criterion). The other reading, the comma for the premio alone, pays a level 4 140 in November 2027.",
         "extraction": {
           "method": "ai",
-          "model": "claude-opus-5-5",
-          "extraction_timestamp": "2026-11-08T09:00:00Z",
-          "effective_from": "2027-11-01",
-          "verified_by": "claude-opus-5-5",
-          "verified_at": "2026-11-08T09:00:00Z",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-24T11:04:00Z",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-24T11:04:00Z",
           "verification_status": "verified",
-          "review_id": "2026-11-08-gpt-pubblici-esercizi-fipe-angem-ristorazione-collettiva-guarantee-premium-2027"
+          "review_id": "2026-12-24-ai-pubblici-esercizi-fipe-angem-ristorazione-collettiva-shared-pay-rules"
         }
-      }
+      },
+      "local_for_seasonal_business": true
     },
     "parental_leave_accrual": {
       "kinds": [
@@ -669,8 +971,973 @@
             "review_id": "2026-12-23-ai-pubblici-esercizi-fipe-angem-ristorazione-collettiva-absences-fines-notice"
           }
         }
+      },
+      "guarantee_element": {
+        "choices": [
+          "cash",
+          "welfare",
+          "not_due"
+        ],
+        "default": "cash",
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "pe2024",
+              "title": "CCNL Pubblici Esercizi FIPE, accordo di rinnovo 5 giugno 2024 (scansione firmata)",
+              "kind": "associazione",
+              "url": "https://www.fipe.it/wp-content/uploads/2024/06/Contratto-CCNL-05_06_24.pdf",
+              "sha256": "b133dcca1351c72309389e53eeea21cb9b0459c82736423749206d6f11235c43"
+            },
+            "page": "7-8",
+            "section": "Art. 13 commi 10-13",
+            "quote": "(10) Qualora, nonostante la presentazione di una piattaforma integrativa ai sensi delle disposizioni dei precedenti articoli, non venga definito un accordo sul premio di risultato entro il 31 ottobre 2026, il datore di lavoro erogherà, con la retribuzione del mese di novembre 2027, i seguenti importi: [...] (11) In alternativa, alle modalità e alle somme descritte al comma 10, a seguito di accordo aziendale/territoriale, l'azienda destinerà la somma di euro 140,00 a strumenti di welfare di cui alla normativa vigente. [...] (13) A fronte di situazioni di crisi economiche di particolare rilievo o con riferimento ad eventi naturali estremi, accertate dalle organizzazioni stipulanti il presente accordo, anche a livello territoriale o aziendale, le aziende saranno esonerate dall'importo previsto ai commi 10 e 11."
+          },
+          "transformation": "Cash by default (c. 10), maintainer decision of 2026-12-07 (pay by default with a non-blocking notice): the presentation of a platform and the absence of an agreement by 31 October 2026 are facts of the firm; welfare (c. 11) after a company or territorial agreement; not_due without a platform or with the crisis exemption of c. 13 (p. 8)."
+        }
       }
-    }
+    },
+    "hourly_pay": {
+      "rates": [
+        {
+          "role": "extra",
+          "level": "4",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2024-06-01",
+                "valid_until": "2025-06-01",
+                "value": "15.60",
+                "provenance": {
+                  "status": "verified",
+                  "location": {
+                    "source_document": {
+                      "document_id": "fipe-accordo-integrativo-2024-06-26",
+                      "title": "Accordo integrativo all'ipotesi di rinnovo del CCNL Pubblici Esercizi del 5 giugno 2024, tabelle retributive, 26 giugno 2024",
+                      "kind": "tabella_retributiva",
+                      "url": "https://www.confcommerciomilano.it/export/sites/unione/doc/contratti_lavoro/contrattazione_collettiva/ACCORDO-INTEGRATIVO_Tabelle-Retributive_CCNL_P_E_Risto_Collettiva_Commerciale_Turismo.pdf",
+                      "published_on": "2024-06-26",
+                      "sha256": "0e6cb39be926cbf8f461e01a2a841e7141c2d0350b5714feb96176821aedc922"
+                    },
+                    "page": "7",
+                    "section": "Retribuzione dei lavoratori extra e di surroga, art. 164 c. 3",
+                    "quote": "4 14,88 € 15,60 € 16,17 € 16,74 € 17,17 € 17,75 €"
+                  },
+                  "transformation": "Column giu-24 of the row of level 4, whose columns are 'paga base giu-24 giu-25 giu-26 giu-27 dic-27'. The amount is the printed total; where the rounded increments of the table above it add up to a cent more or less, the total is kept.",
+                  "extraction": {
+                    "method": "ai",
+                    "model": "claude-opus-5-6",
+                    "extraction_timestamp": "2026-12-24T11:04:00Z",
+                    "effective_from": "2024-06-01",
+                    "verified_by": "claude-opus-5-6",
+                    "verified_at": "2026-12-24T11:04:00Z",
+                    "verification_status": "verified",
+                    "review_id": "2026-12-24-ai-pubblici-esercizi-fipe-angem-ristorazione-collettiva-shared-pay-rules"
+                  }
+                }
+              },
+              {
+                "valid_from": "2025-06-01",
+                "valid_until": "2026-06-01",
+                "value": "16.17",
+                "provenance": {
+                  "status": "verified",
+                  "location": {
+                    "source_document": {
+                      "document_id": "fipe-accordo-integrativo-2024-06-26",
+                      "title": "Accordo integrativo all'ipotesi di rinnovo del CCNL Pubblici Esercizi del 5 giugno 2024, tabelle retributive, 26 giugno 2024",
+                      "kind": "tabella_retributiva",
+                      "url": "https://www.confcommerciomilano.it/export/sites/unione/doc/contratti_lavoro/contrattazione_collettiva/ACCORDO-INTEGRATIVO_Tabelle-Retributive_CCNL_P_E_Risto_Collettiva_Commerciale_Turismo.pdf",
+                      "published_on": "2024-06-26",
+                      "sha256": "0e6cb39be926cbf8f461e01a2a841e7141c2d0350b5714feb96176821aedc922"
+                    },
+                    "page": "7",
+                    "section": "Retribuzione dei lavoratori extra e di surroga, art. 164 c. 3",
+                    "quote": "4 14,88 € 15,60 € 16,17 € 16,74 € 17,17 € 17,75 €"
+                  },
+                  "transformation": "Column giu-25 of the row of level 4, whose columns are 'paga base giu-24 giu-25 giu-26 giu-27 dic-27'. The amount is the printed total; where the rounded increments of the table above it add up to a cent more or less, the total is kept.",
+                  "extraction": {
+                    "method": "ai",
+                    "model": "claude-opus-5-6",
+                    "extraction_timestamp": "2026-12-24T11:04:00Z",
+                    "effective_from": "2025-06-01",
+                    "verified_by": "claude-opus-5-6",
+                    "verified_at": "2026-12-24T11:04:00Z",
+                    "verification_status": "verified",
+                    "review_id": "2026-12-24-ai-pubblici-esercizi-fipe-angem-ristorazione-collettiva-shared-pay-rules"
+                  }
+                }
+              },
+              {
+                "valid_from": "2026-06-01",
+                "valid_until": "2027-06-01",
+                "value": "16.74",
+                "provenance": {
+                  "status": "verified",
+                  "location": {
+                    "source_document": {
+                      "document_id": "fipe-accordo-integrativo-2024-06-26",
+                      "title": "Accordo integrativo all'ipotesi di rinnovo del CCNL Pubblici Esercizi del 5 giugno 2024, tabelle retributive, 26 giugno 2024",
+                      "kind": "tabella_retributiva",
+                      "url": "https://www.confcommerciomilano.it/export/sites/unione/doc/contratti_lavoro/contrattazione_collettiva/ACCORDO-INTEGRATIVO_Tabelle-Retributive_CCNL_P_E_Risto_Collettiva_Commerciale_Turismo.pdf",
+                      "published_on": "2024-06-26",
+                      "sha256": "0e6cb39be926cbf8f461e01a2a841e7141c2d0350b5714feb96176821aedc922"
+                    },
+                    "page": "7",
+                    "section": "Retribuzione dei lavoratori extra e di surroga, art. 164 c. 3",
+                    "quote": "4 14,88 € 15,60 € 16,17 € 16,74 € 17,17 € 17,75 €"
+                  },
+                  "transformation": "Column giu-26 of the row of level 4, whose columns are 'paga base giu-24 giu-25 giu-26 giu-27 dic-27'. The amount is the printed total; where the rounded increments of the table above it add up to a cent more or less, the total is kept.",
+                  "extraction": {
+                    "method": "ai",
+                    "model": "claude-opus-5-6",
+                    "extraction_timestamp": "2026-12-24T11:04:00Z",
+                    "effective_from": "2026-06-01",
+                    "verified_by": "claude-opus-5-6",
+                    "verified_at": "2026-12-24T11:04:00Z",
+                    "verification_status": "verified",
+                    "review_id": "2026-12-24-ai-pubblici-esercizi-fipe-angem-ristorazione-collettiva-shared-pay-rules"
+                  }
+                }
+              },
+              {
+                "valid_from": "2027-06-01",
+                "valid_until": "2027-12-01",
+                "value": "17.17",
+                "provenance": {
+                  "status": "verified",
+                  "location": {
+                    "source_document": {
+                      "document_id": "fipe-accordo-integrativo-2024-06-26",
+                      "title": "Accordo integrativo all'ipotesi di rinnovo del CCNL Pubblici Esercizi del 5 giugno 2024, tabelle retributive, 26 giugno 2024",
+                      "kind": "tabella_retributiva",
+                      "url": "https://www.confcommerciomilano.it/export/sites/unione/doc/contratti_lavoro/contrattazione_collettiva/ACCORDO-INTEGRATIVO_Tabelle-Retributive_CCNL_P_E_Risto_Collettiva_Commerciale_Turismo.pdf",
+                      "published_on": "2024-06-26",
+                      "sha256": "0e6cb39be926cbf8f461e01a2a841e7141c2d0350b5714feb96176821aedc922"
+                    },
+                    "page": "7",
+                    "section": "Retribuzione dei lavoratori extra e di surroga, art. 164 c. 3",
+                    "quote": "4 14,88 € 15,60 € 16,17 € 16,74 € 17,17 € 17,75 €"
+                  },
+                  "transformation": "Column giu-27 of the row of level 4, whose columns are 'paga base giu-24 giu-25 giu-26 giu-27 dic-27'. The amount is the printed total; where the rounded increments of the table above it add up to a cent more or less, the total is kept.",
+                  "extraction": {
+                    "method": "ai",
+                    "model": "claude-opus-5-6",
+                    "extraction_timestamp": "2026-12-24T11:04:00Z",
+                    "effective_from": "2027-06-01",
+                    "verified_by": "claude-opus-5-6",
+                    "verified_at": "2026-12-24T11:04:00Z",
+                    "verification_status": "verified",
+                    "review_id": "2026-12-24-ai-pubblici-esercizi-fipe-angem-ristorazione-collettiva-shared-pay-rules"
+                  }
+                }
+              },
+              {
+                "valid_from": "2027-12-01",
+                "valid_until": null,
+                "value": "17.75",
+                "provenance": {
+                  "status": "verified",
+                  "location": {
+                    "source_document": {
+                      "document_id": "fipe-accordo-integrativo-2024-06-26",
+                      "title": "Accordo integrativo all'ipotesi di rinnovo del CCNL Pubblici Esercizi del 5 giugno 2024, tabelle retributive, 26 giugno 2024",
+                      "kind": "tabella_retributiva",
+                      "url": "https://www.confcommerciomilano.it/export/sites/unione/doc/contratti_lavoro/contrattazione_collettiva/ACCORDO-INTEGRATIVO_Tabelle-Retributive_CCNL_P_E_Risto_Collettiva_Commerciale_Turismo.pdf",
+                      "published_on": "2024-06-26",
+                      "sha256": "0e6cb39be926cbf8f461e01a2a841e7141c2d0350b5714feb96176821aedc922"
+                    },
+                    "page": "7",
+                    "section": "Retribuzione dei lavoratori extra e di surroga, art. 164 c. 3",
+                    "quote": "4 14,88 € 15,60 € 16,17 € 16,74 € 17,17 € 17,75 €"
+                  },
+                  "transformation": "Column dic-27 of the row of level 4, whose columns are 'paga base giu-24 giu-25 giu-26 giu-27 dic-27'. The amount is the printed total; where the rounded increments of the table above it add up to a cent more or less, the total is kept.",
+                  "extraction": {
+                    "method": "ai",
+                    "model": "claude-opus-5-6",
+                    "extraction_timestamp": "2026-12-24T11:04:00Z",
+                    "effective_from": "2027-12-01",
+                    "verified_by": "claude-opus-5-6",
+                    "verified_at": "2026-12-24T11:04:00Z",
+                    "verification_status": "verified",
+                    "review_id": "2026-12-24-ai-pubblici-esercizi-fipe-angem-ristorazione-collettiva-shared-pay-rules"
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "role": "extra",
+          "level": "5",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2024-06-01",
+                "valid_until": "2025-06-01",
+                "value": "14.84",
+                "provenance": {
+                  "status": "verified",
+                  "location": {
+                    "source_document": {
+                      "document_id": "fipe-accordo-integrativo-2024-06-26",
+                      "title": "Accordo integrativo all'ipotesi di rinnovo del CCNL Pubblici Esercizi del 5 giugno 2024, tabelle retributive, 26 giugno 2024",
+                      "kind": "tabella_retributiva",
+                      "url": "https://www.confcommerciomilano.it/export/sites/unione/doc/contratti_lavoro/contrattazione_collettiva/ACCORDO-INTEGRATIVO_Tabelle-Retributive_CCNL_P_E_Risto_Collettiva_Commerciale_Turismo.pdf",
+                      "published_on": "2024-06-26",
+                      "sha256": "0e6cb39be926cbf8f461e01a2a841e7141c2d0350b5714feb96176821aedc922"
+                    },
+                    "page": "7",
+                    "section": "Retribuzione dei lavoratori extra e di surroga, art. 164 c. 3",
+                    "quote": "5 14,16 € 14,84 € 15,39 € 15,93 € 16,34 € 16,89 €"
+                  },
+                  "transformation": "Column giu-24 of the row of level 5, whose columns are 'paga base giu-24 giu-25 giu-26 giu-27 dic-27'. The amount is the printed total; where the rounded increments of the table above it add up to a cent more or less, the total is kept.",
+                  "extraction": {
+                    "method": "ai",
+                    "model": "claude-opus-5-6",
+                    "extraction_timestamp": "2026-12-24T11:04:00Z",
+                    "effective_from": "2024-06-01",
+                    "verified_by": "claude-opus-5-6",
+                    "verified_at": "2026-12-24T11:04:00Z",
+                    "verification_status": "verified",
+                    "review_id": "2026-12-24-ai-pubblici-esercizi-fipe-angem-ristorazione-collettiva-shared-pay-rules"
+                  }
+                }
+              },
+              {
+                "valid_from": "2025-06-01",
+                "valid_until": "2026-06-01",
+                "value": "15.39",
+                "provenance": {
+                  "status": "verified",
+                  "location": {
+                    "source_document": {
+                      "document_id": "fipe-accordo-integrativo-2024-06-26",
+                      "title": "Accordo integrativo all'ipotesi di rinnovo del CCNL Pubblici Esercizi del 5 giugno 2024, tabelle retributive, 26 giugno 2024",
+                      "kind": "tabella_retributiva",
+                      "url": "https://www.confcommerciomilano.it/export/sites/unione/doc/contratti_lavoro/contrattazione_collettiva/ACCORDO-INTEGRATIVO_Tabelle-Retributive_CCNL_P_E_Risto_Collettiva_Commerciale_Turismo.pdf",
+                      "published_on": "2024-06-26",
+                      "sha256": "0e6cb39be926cbf8f461e01a2a841e7141c2d0350b5714feb96176821aedc922"
+                    },
+                    "page": "7",
+                    "section": "Retribuzione dei lavoratori extra e di surroga, art. 164 c. 3",
+                    "quote": "5 14,16 € 14,84 € 15,39 € 15,93 € 16,34 € 16,89 €"
+                  },
+                  "transformation": "Column giu-25 of the row of level 5, whose columns are 'paga base giu-24 giu-25 giu-26 giu-27 dic-27'. The amount is the printed total; where the rounded increments of the table above it add up to a cent more or less, the total is kept.",
+                  "extraction": {
+                    "method": "ai",
+                    "model": "claude-opus-5-6",
+                    "extraction_timestamp": "2026-12-24T11:04:00Z",
+                    "effective_from": "2025-06-01",
+                    "verified_by": "claude-opus-5-6",
+                    "verified_at": "2026-12-24T11:04:00Z",
+                    "verification_status": "verified",
+                    "review_id": "2026-12-24-ai-pubblici-esercizi-fipe-angem-ristorazione-collettiva-shared-pay-rules"
+                  }
+                }
+              },
+              {
+                "valid_from": "2026-06-01",
+                "valid_until": "2027-06-01",
+                "value": "15.93",
+                "provenance": {
+                  "status": "verified",
+                  "location": {
+                    "source_document": {
+                      "document_id": "fipe-accordo-integrativo-2024-06-26",
+                      "title": "Accordo integrativo all'ipotesi di rinnovo del CCNL Pubblici Esercizi del 5 giugno 2024, tabelle retributive, 26 giugno 2024",
+                      "kind": "tabella_retributiva",
+                      "url": "https://www.confcommerciomilano.it/export/sites/unione/doc/contratti_lavoro/contrattazione_collettiva/ACCORDO-INTEGRATIVO_Tabelle-Retributive_CCNL_P_E_Risto_Collettiva_Commerciale_Turismo.pdf",
+                      "published_on": "2024-06-26",
+                      "sha256": "0e6cb39be926cbf8f461e01a2a841e7141c2d0350b5714feb96176821aedc922"
+                    },
+                    "page": "7",
+                    "section": "Retribuzione dei lavoratori extra e di surroga, art. 164 c. 3",
+                    "quote": "5 14,16 € 14,84 € 15,39 € 15,93 € 16,34 € 16,89 €"
+                  },
+                  "transformation": "Column giu-26 of the row of level 5, whose columns are 'paga base giu-24 giu-25 giu-26 giu-27 dic-27'. The amount is the printed total; where the rounded increments of the table above it add up to a cent more or less, the total is kept.",
+                  "extraction": {
+                    "method": "ai",
+                    "model": "claude-opus-5-6",
+                    "extraction_timestamp": "2026-12-24T11:04:00Z",
+                    "effective_from": "2026-06-01",
+                    "verified_by": "claude-opus-5-6",
+                    "verified_at": "2026-12-24T11:04:00Z",
+                    "verification_status": "verified",
+                    "review_id": "2026-12-24-ai-pubblici-esercizi-fipe-angem-ristorazione-collettiva-shared-pay-rules"
+                  }
+                }
+              },
+              {
+                "valid_from": "2027-06-01",
+                "valid_until": "2027-12-01",
+                "value": "16.34",
+                "provenance": {
+                  "status": "verified",
+                  "location": {
+                    "source_document": {
+                      "document_id": "fipe-accordo-integrativo-2024-06-26",
+                      "title": "Accordo integrativo all'ipotesi di rinnovo del CCNL Pubblici Esercizi del 5 giugno 2024, tabelle retributive, 26 giugno 2024",
+                      "kind": "tabella_retributiva",
+                      "url": "https://www.confcommerciomilano.it/export/sites/unione/doc/contratti_lavoro/contrattazione_collettiva/ACCORDO-INTEGRATIVO_Tabelle-Retributive_CCNL_P_E_Risto_Collettiva_Commerciale_Turismo.pdf",
+                      "published_on": "2024-06-26",
+                      "sha256": "0e6cb39be926cbf8f461e01a2a841e7141c2d0350b5714feb96176821aedc922"
+                    },
+                    "page": "7",
+                    "section": "Retribuzione dei lavoratori extra e di surroga, art. 164 c. 3",
+                    "quote": "5 14,16 € 14,84 € 15,39 € 15,93 € 16,34 € 16,89 €"
+                  },
+                  "transformation": "Column giu-27 of the row of level 5, whose columns are 'paga base giu-24 giu-25 giu-26 giu-27 dic-27'. The amount is the printed total; where the rounded increments of the table above it add up to a cent more or less, the total is kept.",
+                  "extraction": {
+                    "method": "ai",
+                    "model": "claude-opus-5-6",
+                    "extraction_timestamp": "2026-12-24T11:04:00Z",
+                    "effective_from": "2027-06-01",
+                    "verified_by": "claude-opus-5-6",
+                    "verified_at": "2026-12-24T11:04:00Z",
+                    "verification_status": "verified",
+                    "review_id": "2026-12-24-ai-pubblici-esercizi-fipe-angem-ristorazione-collettiva-shared-pay-rules"
+                  }
+                }
+              },
+              {
+                "valid_from": "2027-12-01",
+                "valid_until": null,
+                "value": "16.89",
+                "provenance": {
+                  "status": "verified",
+                  "location": {
+                    "source_document": {
+                      "document_id": "fipe-accordo-integrativo-2024-06-26",
+                      "title": "Accordo integrativo all'ipotesi di rinnovo del CCNL Pubblici Esercizi del 5 giugno 2024, tabelle retributive, 26 giugno 2024",
+                      "kind": "tabella_retributiva",
+                      "url": "https://www.confcommerciomilano.it/export/sites/unione/doc/contratti_lavoro/contrattazione_collettiva/ACCORDO-INTEGRATIVO_Tabelle-Retributive_CCNL_P_E_Risto_Collettiva_Commerciale_Turismo.pdf",
+                      "published_on": "2024-06-26",
+                      "sha256": "0e6cb39be926cbf8f461e01a2a841e7141c2d0350b5714feb96176821aedc922"
+                    },
+                    "page": "7",
+                    "section": "Retribuzione dei lavoratori extra e di surroga, art. 164 c. 3",
+                    "quote": "5 14,16 € 14,84 € 15,39 € 15,93 € 16,34 € 16,89 €"
+                  },
+                  "transformation": "Column dic-27 of the row of level 5, whose columns are 'paga base giu-24 giu-25 giu-26 giu-27 dic-27'. The amount is the printed total; where the rounded increments of the table above it add up to a cent more or less, the total is kept.",
+                  "extraction": {
+                    "method": "ai",
+                    "model": "claude-opus-5-6",
+                    "extraction_timestamp": "2026-12-24T11:04:00Z",
+                    "effective_from": "2027-12-01",
+                    "verified_by": "claude-opus-5-6",
+                    "verified_at": "2026-12-24T11:04:00Z",
+                    "verification_status": "verified",
+                    "review_id": "2026-12-24-ai-pubblici-esercizi-fipe-angem-ristorazione-collettiva-shared-pay-rules"
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "role": "extra",
+          "level": "6s",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2024-06-01",
+                "valid_until": "2025-06-01",
+                "value": "14.21",
+                "provenance": {
+                  "status": "verified",
+                  "location": {
+                    "source_document": {
+                      "document_id": "fipe-accordo-integrativo-2024-06-26",
+                      "title": "Accordo integrativo all'ipotesi di rinnovo del CCNL Pubblici Esercizi del 5 giugno 2024, tabelle retributive, 26 giugno 2024",
+                      "kind": "tabella_retributiva",
+                      "url": "https://www.confcommerciomilano.it/export/sites/unione/doc/contratti_lavoro/contrattazione_collettiva/ACCORDO-INTEGRATIVO_Tabelle-Retributive_CCNL_P_E_Risto_Collettiva_Commerciale_Turismo.pdf",
+                      "published_on": "2024-06-26",
+                      "sha256": "0e6cb39be926cbf8f461e01a2a841e7141c2d0350b5714feb96176821aedc922"
+                    },
+                    "page": "7",
+                    "section": "Retribuzione dei lavoratori extra e di surroga, art. 164 c. 3",
+                    "quote": "6s 13,56 € 14,21 € 14,74 € 15,26 € 15,65 € 16,17 €"
+                  },
+                  "transformation": "Column giu-24 of the row of level 6s, whose columns are 'paga base giu-24 giu-25 giu-26 giu-27 dic-27'. The amount is the printed total; where the rounded increments of the table above it add up to a cent more or less, the total is kept.",
+                  "extraction": {
+                    "method": "ai",
+                    "model": "claude-opus-5-6",
+                    "extraction_timestamp": "2026-12-24T11:04:00Z",
+                    "effective_from": "2024-06-01",
+                    "verified_by": "claude-opus-5-6",
+                    "verified_at": "2026-12-24T11:04:00Z",
+                    "verification_status": "verified",
+                    "review_id": "2026-12-24-ai-pubblici-esercizi-fipe-angem-ristorazione-collettiva-shared-pay-rules"
+                  }
+                }
+              },
+              {
+                "valid_from": "2025-06-01",
+                "valid_until": "2026-06-01",
+                "value": "14.74",
+                "provenance": {
+                  "status": "verified",
+                  "location": {
+                    "source_document": {
+                      "document_id": "fipe-accordo-integrativo-2024-06-26",
+                      "title": "Accordo integrativo all'ipotesi di rinnovo del CCNL Pubblici Esercizi del 5 giugno 2024, tabelle retributive, 26 giugno 2024",
+                      "kind": "tabella_retributiva",
+                      "url": "https://www.confcommerciomilano.it/export/sites/unione/doc/contratti_lavoro/contrattazione_collettiva/ACCORDO-INTEGRATIVO_Tabelle-Retributive_CCNL_P_E_Risto_Collettiva_Commerciale_Turismo.pdf",
+                      "published_on": "2024-06-26",
+                      "sha256": "0e6cb39be926cbf8f461e01a2a841e7141c2d0350b5714feb96176821aedc922"
+                    },
+                    "page": "7",
+                    "section": "Retribuzione dei lavoratori extra e di surroga, art. 164 c. 3",
+                    "quote": "6s 13,56 € 14,21 € 14,74 € 15,26 € 15,65 € 16,17 €"
+                  },
+                  "transformation": "Column giu-25 of the row of level 6s, whose columns are 'paga base giu-24 giu-25 giu-26 giu-27 dic-27'. The amount is the printed total; where the rounded increments of the table above it add up to a cent more or less, the total is kept.",
+                  "extraction": {
+                    "method": "ai",
+                    "model": "claude-opus-5-6",
+                    "extraction_timestamp": "2026-12-24T11:04:00Z",
+                    "effective_from": "2025-06-01",
+                    "verified_by": "claude-opus-5-6",
+                    "verified_at": "2026-12-24T11:04:00Z",
+                    "verification_status": "verified",
+                    "review_id": "2026-12-24-ai-pubblici-esercizi-fipe-angem-ristorazione-collettiva-shared-pay-rules"
+                  }
+                }
+              },
+              {
+                "valid_from": "2026-06-01",
+                "valid_until": "2027-06-01",
+                "value": "15.26",
+                "provenance": {
+                  "status": "verified",
+                  "location": {
+                    "source_document": {
+                      "document_id": "fipe-accordo-integrativo-2024-06-26",
+                      "title": "Accordo integrativo all'ipotesi di rinnovo del CCNL Pubblici Esercizi del 5 giugno 2024, tabelle retributive, 26 giugno 2024",
+                      "kind": "tabella_retributiva",
+                      "url": "https://www.confcommerciomilano.it/export/sites/unione/doc/contratti_lavoro/contrattazione_collettiva/ACCORDO-INTEGRATIVO_Tabelle-Retributive_CCNL_P_E_Risto_Collettiva_Commerciale_Turismo.pdf",
+                      "published_on": "2024-06-26",
+                      "sha256": "0e6cb39be926cbf8f461e01a2a841e7141c2d0350b5714feb96176821aedc922"
+                    },
+                    "page": "7",
+                    "section": "Retribuzione dei lavoratori extra e di surroga, art. 164 c. 3",
+                    "quote": "6s 13,56 € 14,21 € 14,74 € 15,26 € 15,65 € 16,17 €"
+                  },
+                  "transformation": "Column giu-26 of the row of level 6s, whose columns are 'paga base giu-24 giu-25 giu-26 giu-27 dic-27'. The amount is the printed total; where the rounded increments of the table above it add up to a cent more or less, the total is kept.",
+                  "extraction": {
+                    "method": "ai",
+                    "model": "claude-opus-5-6",
+                    "extraction_timestamp": "2026-12-24T11:04:00Z",
+                    "effective_from": "2026-06-01",
+                    "verified_by": "claude-opus-5-6",
+                    "verified_at": "2026-12-24T11:04:00Z",
+                    "verification_status": "verified",
+                    "review_id": "2026-12-24-ai-pubblici-esercizi-fipe-angem-ristorazione-collettiva-shared-pay-rules"
+                  }
+                }
+              },
+              {
+                "valid_from": "2027-06-01",
+                "valid_until": "2027-12-01",
+                "value": "15.65",
+                "provenance": {
+                  "status": "verified",
+                  "location": {
+                    "source_document": {
+                      "document_id": "fipe-accordo-integrativo-2024-06-26",
+                      "title": "Accordo integrativo all'ipotesi di rinnovo del CCNL Pubblici Esercizi del 5 giugno 2024, tabelle retributive, 26 giugno 2024",
+                      "kind": "tabella_retributiva",
+                      "url": "https://www.confcommerciomilano.it/export/sites/unione/doc/contratti_lavoro/contrattazione_collettiva/ACCORDO-INTEGRATIVO_Tabelle-Retributive_CCNL_P_E_Risto_Collettiva_Commerciale_Turismo.pdf",
+                      "published_on": "2024-06-26",
+                      "sha256": "0e6cb39be926cbf8f461e01a2a841e7141c2d0350b5714feb96176821aedc922"
+                    },
+                    "page": "7",
+                    "section": "Retribuzione dei lavoratori extra e di surroga, art. 164 c. 3",
+                    "quote": "6s 13,56 € 14,21 € 14,74 € 15,26 € 15,65 € 16,17 €"
+                  },
+                  "transformation": "Column giu-27 of the row of level 6s, whose columns are 'paga base giu-24 giu-25 giu-26 giu-27 dic-27'. The amount is the printed total; where the rounded increments of the table above it add up to a cent more or less, the total is kept.",
+                  "extraction": {
+                    "method": "ai",
+                    "model": "claude-opus-5-6",
+                    "extraction_timestamp": "2026-12-24T11:04:00Z",
+                    "effective_from": "2027-06-01",
+                    "verified_by": "claude-opus-5-6",
+                    "verified_at": "2026-12-24T11:04:00Z",
+                    "verification_status": "verified",
+                    "review_id": "2026-12-24-ai-pubblici-esercizi-fipe-angem-ristorazione-collettiva-shared-pay-rules"
+                  }
+                }
+              },
+              {
+                "valid_from": "2027-12-01",
+                "valid_until": null,
+                "value": "16.17",
+                "provenance": {
+                  "status": "verified",
+                  "location": {
+                    "source_document": {
+                      "document_id": "fipe-accordo-integrativo-2024-06-26",
+                      "title": "Accordo integrativo all'ipotesi di rinnovo del CCNL Pubblici Esercizi del 5 giugno 2024, tabelle retributive, 26 giugno 2024",
+                      "kind": "tabella_retributiva",
+                      "url": "https://www.confcommerciomilano.it/export/sites/unione/doc/contratti_lavoro/contrattazione_collettiva/ACCORDO-INTEGRATIVO_Tabelle-Retributive_CCNL_P_E_Risto_Collettiva_Commerciale_Turismo.pdf",
+                      "published_on": "2024-06-26",
+                      "sha256": "0e6cb39be926cbf8f461e01a2a841e7141c2d0350b5714feb96176821aedc922"
+                    },
+                    "page": "7",
+                    "section": "Retribuzione dei lavoratori extra e di surroga, art. 164 c. 3",
+                    "quote": "6s 13,56 € 14,21 € 14,74 € 15,26 € 15,65 € 16,17 €"
+                  },
+                  "transformation": "Column dic-27 of the row of level 6s, whose columns are 'paga base giu-24 giu-25 giu-26 giu-27 dic-27'. The amount is the printed total; where the rounded increments of the table above it add up to a cent more or less, the total is kept.",
+                  "extraction": {
+                    "method": "ai",
+                    "model": "claude-opus-5-6",
+                    "extraction_timestamp": "2026-12-24T11:04:00Z",
+                    "effective_from": "2027-12-01",
+                    "verified_by": "claude-opus-5-6",
+                    "verified_at": "2026-12-24T11:04:00Z",
+                    "verification_status": "verified",
+                    "review_id": "2026-12-24-ai-pubblici-esercizi-fipe-angem-ristorazione-collettiva-shared-pay-rules"
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "role": "extra",
+          "level": "6",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2024-06-01",
+                "valid_until": "2025-06-01",
+                "value": "14.04",
+                "provenance": {
+                  "status": "verified",
+                  "location": {
+                    "source_document": {
+                      "document_id": "fipe-accordo-integrativo-2024-06-26",
+                      "title": "Accordo integrativo all'ipotesi di rinnovo del CCNL Pubblici Esercizi del 5 giugno 2024, tabelle retributive, 26 giugno 2024",
+                      "kind": "tabella_retributiva",
+                      "url": "https://www.confcommerciomilano.it/export/sites/unione/doc/contratti_lavoro/contrattazione_collettiva/ACCORDO-INTEGRATIVO_Tabelle-Retributive_CCNL_P_E_Risto_Collettiva_Commerciale_Turismo.pdf",
+                      "published_on": "2024-06-26",
+                      "sha256": "0e6cb39be926cbf8f461e01a2a841e7141c2d0350b5714feb96176821aedc922"
+                    },
+                    "page": "7",
+                    "section": "Retribuzione dei lavoratori extra e di surroga, art. 164 c. 3",
+                    "quote": "6 13,39 € 14,04 € 14,55 € 15,07 € 15,45 € 15,97 €"
+                  },
+                  "transformation": "Column giu-24 of the row of level 6, whose columns are 'paga base giu-24 giu-25 giu-26 giu-27 dic-27'. The amount is the printed total; where the rounded increments of the table above it add up to a cent more or less, the total is kept.",
+                  "extraction": {
+                    "method": "ai",
+                    "model": "claude-opus-5-6",
+                    "extraction_timestamp": "2026-12-24T11:04:00Z",
+                    "effective_from": "2024-06-01",
+                    "verified_by": "claude-opus-5-6",
+                    "verified_at": "2026-12-24T11:04:00Z",
+                    "verification_status": "verified",
+                    "review_id": "2026-12-24-ai-pubblici-esercizi-fipe-angem-ristorazione-collettiva-shared-pay-rules"
+                  }
+                }
+              },
+              {
+                "valid_from": "2025-06-01",
+                "valid_until": "2026-06-01",
+                "value": "14.55",
+                "provenance": {
+                  "status": "verified",
+                  "location": {
+                    "source_document": {
+                      "document_id": "fipe-accordo-integrativo-2024-06-26",
+                      "title": "Accordo integrativo all'ipotesi di rinnovo del CCNL Pubblici Esercizi del 5 giugno 2024, tabelle retributive, 26 giugno 2024",
+                      "kind": "tabella_retributiva",
+                      "url": "https://www.confcommerciomilano.it/export/sites/unione/doc/contratti_lavoro/contrattazione_collettiva/ACCORDO-INTEGRATIVO_Tabelle-Retributive_CCNL_P_E_Risto_Collettiva_Commerciale_Turismo.pdf",
+                      "published_on": "2024-06-26",
+                      "sha256": "0e6cb39be926cbf8f461e01a2a841e7141c2d0350b5714feb96176821aedc922"
+                    },
+                    "page": "7",
+                    "section": "Retribuzione dei lavoratori extra e di surroga, art. 164 c. 3",
+                    "quote": "6 13,39 € 14,04 € 14,55 € 15,07 € 15,45 € 15,97 €"
+                  },
+                  "transformation": "Column giu-25 of the row of level 6, whose columns are 'paga base giu-24 giu-25 giu-26 giu-27 dic-27'. The amount is the printed total; where the rounded increments of the table above it add up to a cent more or less, the total is kept.",
+                  "extraction": {
+                    "method": "ai",
+                    "model": "claude-opus-5-6",
+                    "extraction_timestamp": "2026-12-24T11:04:00Z",
+                    "effective_from": "2025-06-01",
+                    "verified_by": "claude-opus-5-6",
+                    "verified_at": "2026-12-24T11:04:00Z",
+                    "verification_status": "verified",
+                    "review_id": "2026-12-24-ai-pubblici-esercizi-fipe-angem-ristorazione-collettiva-shared-pay-rules"
+                  }
+                }
+              },
+              {
+                "valid_from": "2026-06-01",
+                "valid_until": "2027-06-01",
+                "value": "15.07",
+                "provenance": {
+                  "status": "verified",
+                  "location": {
+                    "source_document": {
+                      "document_id": "fipe-accordo-integrativo-2024-06-26",
+                      "title": "Accordo integrativo all'ipotesi di rinnovo del CCNL Pubblici Esercizi del 5 giugno 2024, tabelle retributive, 26 giugno 2024",
+                      "kind": "tabella_retributiva",
+                      "url": "https://www.confcommerciomilano.it/export/sites/unione/doc/contratti_lavoro/contrattazione_collettiva/ACCORDO-INTEGRATIVO_Tabelle-Retributive_CCNL_P_E_Risto_Collettiva_Commerciale_Turismo.pdf",
+                      "published_on": "2024-06-26",
+                      "sha256": "0e6cb39be926cbf8f461e01a2a841e7141c2d0350b5714feb96176821aedc922"
+                    },
+                    "page": "7",
+                    "section": "Retribuzione dei lavoratori extra e di surroga, art. 164 c. 3",
+                    "quote": "6 13,39 € 14,04 € 14,55 € 15,07 € 15,45 € 15,97 €"
+                  },
+                  "transformation": "Column giu-26 of the row of level 6, whose columns are 'paga base giu-24 giu-25 giu-26 giu-27 dic-27'. The amount is the printed total; where the rounded increments of the table above it add up to a cent more or less, the total is kept.",
+                  "extraction": {
+                    "method": "ai",
+                    "model": "claude-opus-5-6",
+                    "extraction_timestamp": "2026-12-24T11:04:00Z",
+                    "effective_from": "2026-06-01",
+                    "verified_by": "claude-opus-5-6",
+                    "verified_at": "2026-12-24T11:04:00Z",
+                    "verification_status": "verified",
+                    "review_id": "2026-12-24-ai-pubblici-esercizi-fipe-angem-ristorazione-collettiva-shared-pay-rules"
+                  }
+                }
+              },
+              {
+                "valid_from": "2027-06-01",
+                "valid_until": "2027-12-01",
+                "value": "15.45",
+                "provenance": {
+                  "status": "verified",
+                  "location": {
+                    "source_document": {
+                      "document_id": "fipe-accordo-integrativo-2024-06-26",
+                      "title": "Accordo integrativo all'ipotesi di rinnovo del CCNL Pubblici Esercizi del 5 giugno 2024, tabelle retributive, 26 giugno 2024",
+                      "kind": "tabella_retributiva",
+                      "url": "https://www.confcommerciomilano.it/export/sites/unione/doc/contratti_lavoro/contrattazione_collettiva/ACCORDO-INTEGRATIVO_Tabelle-Retributive_CCNL_P_E_Risto_Collettiva_Commerciale_Turismo.pdf",
+                      "published_on": "2024-06-26",
+                      "sha256": "0e6cb39be926cbf8f461e01a2a841e7141c2d0350b5714feb96176821aedc922"
+                    },
+                    "page": "7",
+                    "section": "Retribuzione dei lavoratori extra e di surroga, art. 164 c. 3",
+                    "quote": "6 13,39 € 14,04 € 14,55 € 15,07 € 15,45 € 15,97 €"
+                  },
+                  "transformation": "Column giu-27 of the row of level 6, whose columns are 'paga base giu-24 giu-25 giu-26 giu-27 dic-27'. The amount is the printed total; where the rounded increments of the table above it add up to a cent more or less, the total is kept.",
+                  "extraction": {
+                    "method": "ai",
+                    "model": "claude-opus-5-6",
+                    "extraction_timestamp": "2026-12-24T11:04:00Z",
+                    "effective_from": "2027-06-01",
+                    "verified_by": "claude-opus-5-6",
+                    "verified_at": "2026-12-24T11:04:00Z",
+                    "verification_status": "verified",
+                    "review_id": "2026-12-24-ai-pubblici-esercizi-fipe-angem-ristorazione-collettiva-shared-pay-rules"
+                  }
+                }
+              },
+              {
+                "valid_from": "2027-12-01",
+                "valid_until": null,
+                "value": "15.97",
+                "provenance": {
+                  "status": "verified",
+                  "location": {
+                    "source_document": {
+                      "document_id": "fipe-accordo-integrativo-2024-06-26",
+                      "title": "Accordo integrativo all'ipotesi di rinnovo del CCNL Pubblici Esercizi del 5 giugno 2024, tabelle retributive, 26 giugno 2024",
+                      "kind": "tabella_retributiva",
+                      "url": "https://www.confcommerciomilano.it/export/sites/unione/doc/contratti_lavoro/contrattazione_collettiva/ACCORDO-INTEGRATIVO_Tabelle-Retributive_CCNL_P_E_Risto_Collettiva_Commerciale_Turismo.pdf",
+                      "published_on": "2024-06-26",
+                      "sha256": "0e6cb39be926cbf8f461e01a2a841e7141c2d0350b5714feb96176821aedc922"
+                    },
+                    "page": "7",
+                    "section": "Retribuzione dei lavoratori extra e di surroga, art. 164 c. 3",
+                    "quote": "6 13,39 € 14,04 € 14,55 € 15,07 € 15,45 € 15,97 €"
+                  },
+                  "transformation": "Column dic-27 of the row of level 6, whose columns are 'paga base giu-24 giu-25 giu-26 giu-27 dic-27'. The amount is the printed total; where the rounded increments of the table above it add up to a cent more or less, the total is kept.",
+                  "extraction": {
+                    "method": "ai",
+                    "model": "claude-opus-5-6",
+                    "extraction_timestamp": "2026-12-24T11:04:00Z",
+                    "effective_from": "2027-12-01",
+                    "verified_by": "claude-opus-5-6",
+                    "verified_at": "2026-12-24T11:04:00Z",
+                    "verification_status": "verified",
+                    "review_id": "2026-12-24-ai-pubblici-esercizi-fipe-angem-ristorazione-collettiva-shared-pay-rules"
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "role": "extra",
+          "level": "7",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2024-06-01",
+                "valid_until": "2025-06-01",
+                "value": "13.13",
+                "provenance": {
+                  "status": "verified",
+                  "location": {
+                    "source_document": {
+                      "document_id": "fipe-accordo-integrativo-2024-06-26",
+                      "title": "Accordo integrativo all'ipotesi di rinnovo del CCNL Pubblici Esercizi del 5 giugno 2024, tabelle retributive, 26 giugno 2024",
+                      "kind": "tabella_retributiva",
+                      "url": "https://www.confcommerciomilano.it/export/sites/unione/doc/contratti_lavoro/contrattazione_collettiva/ACCORDO-INTEGRATIVO_Tabelle-Retributive_CCNL_P_E_Risto_Collettiva_Commerciale_Turismo.pdf",
+                      "published_on": "2024-06-26",
+                      "sha256": "0e6cb39be926cbf8f461e01a2a841e7141c2d0350b5714feb96176821aedc922"
+                    },
+                    "page": "7",
+                    "section": "Retribuzione dei lavoratori extra e di surroga, art. 164 c. 3",
+                    "quote": "7 12,53 € 13,13 € 13,62 € 14,10 € 14,46 € 14,94 €"
+                  },
+                  "transformation": "Column giu-24 of the row of level 7, whose columns are 'paga base giu-24 giu-25 giu-26 giu-27 dic-27'. The amount is the printed total; where the rounded increments of the table above it add up to a cent more or less, the total is kept.",
+                  "extraction": {
+                    "method": "ai",
+                    "model": "claude-opus-5-6",
+                    "extraction_timestamp": "2026-12-24T11:04:00Z",
+                    "effective_from": "2024-06-01",
+                    "verified_by": "claude-opus-5-6",
+                    "verified_at": "2026-12-24T11:04:00Z",
+                    "verification_status": "verified",
+                    "review_id": "2026-12-24-ai-pubblici-esercizi-fipe-angem-ristorazione-collettiva-shared-pay-rules"
+                  }
+                }
+              },
+              {
+                "valid_from": "2025-06-01",
+                "valid_until": "2026-06-01",
+                "value": "13.62",
+                "provenance": {
+                  "status": "verified",
+                  "location": {
+                    "source_document": {
+                      "document_id": "fipe-accordo-integrativo-2024-06-26",
+                      "title": "Accordo integrativo all'ipotesi di rinnovo del CCNL Pubblici Esercizi del 5 giugno 2024, tabelle retributive, 26 giugno 2024",
+                      "kind": "tabella_retributiva",
+                      "url": "https://www.confcommerciomilano.it/export/sites/unione/doc/contratti_lavoro/contrattazione_collettiva/ACCORDO-INTEGRATIVO_Tabelle-Retributive_CCNL_P_E_Risto_Collettiva_Commerciale_Turismo.pdf",
+                      "published_on": "2024-06-26",
+                      "sha256": "0e6cb39be926cbf8f461e01a2a841e7141c2d0350b5714feb96176821aedc922"
+                    },
+                    "page": "7",
+                    "section": "Retribuzione dei lavoratori extra e di surroga, art. 164 c. 3",
+                    "quote": "7 12,53 € 13,13 € 13,62 € 14,10 € 14,46 € 14,94 €"
+                  },
+                  "transformation": "Column giu-25 of the row of level 7, whose columns are 'paga base giu-24 giu-25 giu-26 giu-27 dic-27'. The amount is the printed total; where the rounded increments of the table above it add up to a cent more or less, the total is kept.",
+                  "extraction": {
+                    "method": "ai",
+                    "model": "claude-opus-5-6",
+                    "extraction_timestamp": "2026-12-24T11:04:00Z",
+                    "effective_from": "2025-06-01",
+                    "verified_by": "claude-opus-5-6",
+                    "verified_at": "2026-12-24T11:04:00Z",
+                    "verification_status": "verified",
+                    "review_id": "2026-12-24-ai-pubblici-esercizi-fipe-angem-ristorazione-collettiva-shared-pay-rules"
+                  }
+                }
+              },
+              {
+                "valid_from": "2026-06-01",
+                "valid_until": "2027-06-01",
+                "value": "14.10",
+                "provenance": {
+                  "status": "verified",
+                  "location": {
+                    "source_document": {
+                      "document_id": "fipe-accordo-integrativo-2024-06-26",
+                      "title": "Accordo integrativo all'ipotesi di rinnovo del CCNL Pubblici Esercizi del 5 giugno 2024, tabelle retributive, 26 giugno 2024",
+                      "kind": "tabella_retributiva",
+                      "url": "https://www.confcommerciomilano.it/export/sites/unione/doc/contratti_lavoro/contrattazione_collettiva/ACCORDO-INTEGRATIVO_Tabelle-Retributive_CCNL_P_E_Risto_Collettiva_Commerciale_Turismo.pdf",
+                      "published_on": "2024-06-26",
+                      "sha256": "0e6cb39be926cbf8f461e01a2a841e7141c2d0350b5714feb96176821aedc922"
+                    },
+                    "page": "7",
+                    "section": "Retribuzione dei lavoratori extra e di surroga, art. 164 c. 3",
+                    "quote": "7 12,53 € 13,13 € 13,62 € 14,10 € 14,46 € 14,94 €"
+                  },
+                  "transformation": "Column giu-26 of the row of level 7, whose columns are 'paga base giu-24 giu-25 giu-26 giu-27 dic-27'. The amount is the printed total; where the rounded increments of the table above it add up to a cent more or less, the total is kept.",
+                  "extraction": {
+                    "method": "ai",
+                    "model": "claude-opus-5-6",
+                    "extraction_timestamp": "2026-12-24T11:04:00Z",
+                    "effective_from": "2026-06-01",
+                    "verified_by": "claude-opus-5-6",
+                    "verified_at": "2026-12-24T11:04:00Z",
+                    "verification_status": "verified",
+                    "review_id": "2026-12-24-ai-pubblici-esercizi-fipe-angem-ristorazione-collettiva-shared-pay-rules"
+                  }
+                }
+              },
+              {
+                "valid_from": "2027-06-01",
+                "valid_until": "2027-12-01",
+                "value": "14.46",
+                "provenance": {
+                  "status": "verified",
+                  "location": {
+                    "source_document": {
+                      "document_id": "fipe-accordo-integrativo-2024-06-26",
+                      "title": "Accordo integrativo all'ipotesi di rinnovo del CCNL Pubblici Esercizi del 5 giugno 2024, tabelle retributive, 26 giugno 2024",
+                      "kind": "tabella_retributiva",
+                      "url": "https://www.confcommerciomilano.it/export/sites/unione/doc/contratti_lavoro/contrattazione_collettiva/ACCORDO-INTEGRATIVO_Tabelle-Retributive_CCNL_P_E_Risto_Collettiva_Commerciale_Turismo.pdf",
+                      "published_on": "2024-06-26",
+                      "sha256": "0e6cb39be926cbf8f461e01a2a841e7141c2d0350b5714feb96176821aedc922"
+                    },
+                    "page": "7",
+                    "section": "Retribuzione dei lavoratori extra e di surroga, art. 164 c. 3",
+                    "quote": "7 12,53 € 13,13 € 13,62 € 14,10 € 14,46 € 14,94 €"
+                  },
+                  "transformation": "Column giu-27 of the row of level 7, whose columns are 'paga base giu-24 giu-25 giu-26 giu-27 dic-27'. The amount is the printed total; where the rounded increments of the table above it add up to a cent more or less, the total is kept.",
+                  "extraction": {
+                    "method": "ai",
+                    "model": "claude-opus-5-6",
+                    "extraction_timestamp": "2026-12-24T11:04:00Z",
+                    "effective_from": "2027-06-01",
+                    "verified_by": "claude-opus-5-6",
+                    "verified_at": "2026-12-24T11:04:00Z",
+                    "verification_status": "verified",
+                    "review_id": "2026-12-24-ai-pubblici-esercizi-fipe-angem-ristorazione-collettiva-shared-pay-rules"
+                  }
+                }
+              },
+              {
+                "valid_from": "2027-12-01",
+                "valid_until": null,
+                "value": "14.94",
+                "provenance": {
+                  "status": "verified",
+                  "location": {
+                    "source_document": {
+                      "document_id": "fipe-accordo-integrativo-2024-06-26",
+                      "title": "Accordo integrativo all'ipotesi di rinnovo del CCNL Pubblici Esercizi del 5 giugno 2024, tabelle retributive, 26 giugno 2024",
+                      "kind": "tabella_retributiva",
+                      "url": "https://www.confcommerciomilano.it/export/sites/unione/doc/contratti_lavoro/contrattazione_collettiva/ACCORDO-INTEGRATIVO_Tabelle-Retributive_CCNL_P_E_Risto_Collettiva_Commerciale_Turismo.pdf",
+                      "published_on": "2024-06-26",
+                      "sha256": "0e6cb39be926cbf8f461e01a2a841e7141c2d0350b5714feb96176821aedc922"
+                    },
+                    "page": "7",
+                    "section": "Retribuzione dei lavoratori extra e di surroga, art. 164 c. 3",
+                    "quote": "7 12,53 € 13,13 € 13,62 € 14,10 € 14,46 € 14,94 €"
+                  },
+                  "transformation": "Column dic-27 of the row of level 7, whose columns are 'paga base giu-24 giu-25 giu-26 giu-27 dic-27'. The amount is the printed total; where the rounded increments of the table above it add up to a cent more or less, the total is kept.",
+                  "extraction": {
+                    "method": "ai",
+                    "model": "claude-opus-5-6",
+                    "extraction_timestamp": "2026-12-24T11:04:00Z",
+                    "effective_from": "2027-12-01",
+                    "verified_by": "claude-opus-5-6",
+                    "verified_at": "2026-12-24T11:04:00Z",
+                    "verification_status": "verified",
+                    "review_id": "2026-12-24-ai-pubblici-esercizi-fipe-angem-ristorazione-collettiva-shared-pay-rules"
+                  }
+                }
+              }
+            ]
+          }
+        }
+      ],
+      "minimum_service_hours": "4",
+      "minimum_service_provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "fipe-ccnl-2018-02-08",
+            "title": "CCNL per i dipendenti da aziende dei settori Pubblici Esercizi, Ristorazione Collettiva e Commerciale e Turismo, 8 febbraio 2018 (scansione firmata)",
+            "kind": "associazione",
+            "url": "https://www.confcommerciomilano.it/export/sites/unione/doc/contratti_lavoro/contrattazione_collettiva/ccnl_ristorazione_2018.pdf",
+            "published_on": "2018-02-08",
+            "sha256": "32a2831b6ff1965adf82da1714f46ac6dc46102971012d6f646368837f72cf85"
+          },
+          "page": "119",
+          "section": "Art. 164 c. 3 - Retribuzione dei lavoratori extra e di surroga",
+          "quote": "In mancanza della disciplina di cui al comma 1, fatte salve le condizioni di miglior favore in vigore, il compenso orario omnicomprensivo lordo rapportato ad un servizio minimo di quattro ore è fissato nella seguente misura:"
+        },
+        "note": "Each separate service of an extra paid by the table is paid at least four hours, the reading the maintainer decision of 2026-12-07 takes for the same words of the CCNL Turismo, art. 155 c. 3 (worker-favourable reading of 'rapportato ad un servizio minimo di quattro ore').",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-24T11:04:00Z",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-24T11:04:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-24-ai-pubblici-esercizi-fipe-angem-ristorazione-collettiva-shared-pay-rules"
+        }
+      },
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "fipe-accordo-integrativo-2024-06-26",
+            "title": "Accordo integrativo all'ipotesi di rinnovo del CCNL Pubblici Esercizi del 5 giugno 2024, tabelle retributive, 26 giugno 2024",
+            "kind": "tabella_retributiva",
+            "url": "https://www.confcommerciomilano.it/export/sites/unione/doc/contratti_lavoro/contrattazione_collettiva/ACCORDO-INTEGRATIVO_Tabelle-Retributive_CCNL_P_E_Risto_Collettiva_Commerciale_Turismo.pdf",
+            "published_on": "2024-06-26",
+            "sha256": "0e6cb39be926cbf8f461e01a2a841e7141c2d0350b5714feb96176821aedc922"
+          },
+          "page": "7",
+          "section": "Retribuzione dei lavoratori extra e di surroga, art. 164 c. 3",
+          "quote": "La retribuzione dei lavoratori extra e di surroga di cui all’art. 164 e, in particolare, il compenso orario omnicomprensivo lordo rapportato ad un servizio minimo di quattro ore di cui al comma 3 dello stesso art., è fissato nella seguente misura."
+        },
+        "note": "The caller selects the role extra and the level. All-inclusive (art. 164 c. 3 of the 2018 text, PDF p. 120): 'comprensivo degli effetti derivanti da tutti gli istituti economici diretti ed indiretti, determinati per contratto nazionale e/o aziendale e/o territoriale, ivi compresi i ratei di tredicesima e quattordicesima mensilità, nonché di trattamento di fine rapporto'. Sickness, injury and maternity: art. 164 c. 3 has the hour include 'tutti gli istituti economici [...] determinati per contratto nazionale', art. 190 gives the waiting days and the top-up to 'il lavoratore' and neither names the other. General criterion, the reading more favourable to the worker: this staff has the waiting days and the top-ups on top of the hour. The reading not taken: the hour pays them, and an extra of level 4 sick from 8 to 14 June 2026 has 195.31 of waiting days less. Art. 104 (PDF p. 90) hires this staff 'per una durata non superiore a tre giorni' and nothing is due after the term (D.L. 463/1983 art. 5 c. 2), so an extra who worked the first of the three days has a difference of two days, 130.21, and only for a sickness longer than five days (art. 190 c. 3). The table of p. 7 has no apart one for the companies of art. 1 c. 1 par. II, as the two tables of the paga base on p. 3 have: its tranches of June 2025 and June 2026 apply to them from June, not from September (declared reading, the more favourable to the worker). The 20% of art. 164 c. 4 is for the stabilimenti balneari alone and c. 2 for the pubblici esercizi alone.",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-24T11:04:00Z",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-24T11:04:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-24-ai-pubblici-esercizi-fipe-angem-ristorazione-collettiva-shared-pay-rules"
+        }
+      }
+    },
+    "renewals": [
+      {
+        "signed_on": "2024-06-05",
+        "tables_from": "2024-06-01",
+        "source": {
+          "source_document": {
+            "document_id": "fipe-accordo-integrativo-2024-06-26",
+            "title": "Accordo integrativo all'ipotesi d'accordo di rinnovo del CCNL Pubblici Esercizi, Ristorazione Collettiva e Commerciale e Turismo del 5 giugno 2024 (26 giugno 2024)",
+            "kind": "associazione",
+            "url": "https://www.confcommerciomilano.it/export/sites/unione/doc/contratti_lavoro/contrattazione_collettiva/ACCORDO-INTEGRATIVO_Tabelle-Retributive_CCNL_P_E_Risto_Collettiva_Commerciale_Turismo.pdf",
+            "published_on": "2024-06-26",
+            "sha256": "0e6cb39be926cbf8f461e01a2a841e7141c2d0350b5714feb96176821aedc922"
+          },
+          "page": "1",
+          "section": "Articolo 161 - Paga base nazionale, tabella 'Totale giu-24'",
+          "quote": "7 518,45 € 812,03 € 1.330,48 €"
+        },
+        "minimum_before": {
+          "Qa": "2249.19",
+          "Qb": "2078.57",
+          "1": "1932.79",
+          "2": "1762.19",
+          "3": "1659.07",
+          "4": "1562.69",
+          "5": "1462.34",
+          "6s": "1404.15",
+          "6": "1383.47",
+          "7": "1293.15"
+        },
+        "minimum_before_source": {
+          "source_document": {
+            "document_id": "fipe-accordo-integrativo-2024-06-26",
+            "title": "Accordo integrativo all'ipotesi d'accordo di rinnovo del CCNL Pubblici Esercizi, Ristorazione Collettiva e Commerciale e Turismo del 5 giugno 2024 (26 giugno 2024)",
+            "kind": "associazione",
+            "url": "https://www.confcommerciomilano.it/export/sites/unione/doc/contratti_lavoro/contrattazione_collettiva/ACCORDO-INTEGRATIVO_Tabelle-Retributive_CCNL_P_E_Risto_Collettiva_Commerciale_Turismo.pdf",
+            "published_on": "2024-06-26",
+            "sha256": "0e6cb39be926cbf8f461e01a2a841e7141c2d0350b5714feb96176821aedc922"
+          },
+          "page": "1",
+          "section": "Articolo 161 - Paga base nazionale, column 'paga base' (before June 2024) and the table 'Contingenza'",
+          "quote": "3        1.130,81 €            54,48             43,59              43,59             32,69            43,59       217,93        1.348,74"
+        }
+      }
+    ]
   },
   "levels": [
     {
@@ -2816,6 +4083,196 @@
           "effective_from": "2018-02-08"
         }
       }
+    },
+    {
+      "type": "percentage",
+      "name": "professionalizzante_stagionale",
+      "destination_levels": [
+        "2",
+        "3",
+        "4",
+        "5",
+        "6s",
+        "6"
+      ],
+      "periods": [
+        {
+          "months_from": 0,
+          "months_until": 12,
+          "percentage": "0.80"
+        },
+        {
+          "months_from": 12,
+          "months_until": 24,
+          "percentage": "0.85"
+        },
+        {
+          "months_from": 24,
+          "months_until": 36,
+          "percentage": "0.90"
+        },
+        {
+          "months_from": 36,
+          "months_until": null,
+          "percentage": "0.95"
+        }
+      ],
+      "named_only": true,
+      "description": "Apprenticeship in seasonal cycles (art. 74): several fixed-term contracts, the last starting within 48 months of the first hire. Apprentice.months_elapsed counts the calendar months since the first seasonal hire, the gaps between seasons included: each year of the path is an annualità of art. 68 c. 1.",
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "fipe-ccnl-2018-02-08",
+            "title": "CCNL per i dipendenti da aziende dei settori Pubblici Esercizi, Ristorazione Collettiva e Commerciale e Turismo, 8 febbraio 2018 (scansione firmata)",
+            "kind": "associazione",
+            "url": "https://www.confcommerciomilano.it/export/sites/unione/doc/contratti_lavoro/contrattazione_collettiva/ccnl_ristorazione_2018.pdf",
+            "published_on": "2018-02-08",
+            "sha256": "32a2831b6ff1965adf82da1714f46ac6dc46102971012d6f646368837f72cf85"
+          },
+          "page": "74, 76",
+          "section": "Art. 68 c. 1; Art. 74 cc. 1 and 3",
+          "quote": "primo anno 80% - secondo anno 85% - terzo anno 90% - quarto anno 95% La retribuzione degli apprendisti al 95% si applica nei casi in cui la durata massima del contratto di apprendistato professionalizzante sia superiore a 36 mesi e per la quarta annualità dei percorsi di apprendistato in cicli stagionali. [...] è consentito articolare lo svolgimento dell'apprendistato in più stagioni attraverso più rapporti a tempo determinato, l'ultimo dei quali dovrà comunque avere inizio entro quarantotto mesi consecutivi di calendario dalla data di prima assunzione. [...] Sono utili ai fini del computo della durata dell'apprendistato stagionale anche le prestazioni di breve durata eventualmente rese nell'intervallo tra una stagione e l'altra."
+        },
+        "transformation": "Seasonal path of any apprenticeship level (2 to 6): 80%, 85% and 90% in the first three annualità and 95% in the fourth, which art. 68 c. 1 grants to the seasonal cycles whatever the maximum duration of the level; the last contract starts within 48 months, so no fifth annualità. 'anno' is read as the year of the path from the first hire, the seasons and the gaps between them counted (worker-favourable reading: a reading by months of service alone would hold the second season at 80%). Selected by Apprentice.track, the contract being a fixed term (Apprentice.fixed_term).",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-24T11:04:00Z",
+          "effective_from": "2018-02-08",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-24T11:04:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-24-ai-pubblici-esercizi-fipe-angem-ristorazione-collettiva-shared-pay-rules"
+        }
+      }
+    }
+  ],
+  "dual_apprenticeship": [
+    {
+      "name": "primo_livello",
+      "programme": "first_level",
+      "destination_levels": [
+        "2",
+        "3",
+        "4",
+        "5",
+        "6s",
+        "6"
+      ],
+      "periods": [
+        {
+          "work_rate": "0.50",
+          "months_until": 12
+        },
+        {
+          "work_rate": "0.50",
+          "months_from": 12,
+          "months_until": 24
+        },
+        {
+          "work_rate": "0.65",
+          "months_from": 24,
+          "months_until": 36
+        },
+        {
+          "work_rate": "0.70",
+          "months_from": 36
+        }
+      ],
+      "company_training_rate": "0.10",
+      "company_training_on": "reference",
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "fipe-ccnl-2018-02-08",
+            "title": "CCNL per i dipendenti da aziende dei settori Pubblici Esercizi, Ristorazione Collettiva e Commerciale e Turismo, 8 febbraio 2018 (scansione firmata)",
+            "kind": "associazione",
+            "url": "https://www.confcommerciomilano.it/export/sites/unione/doc/contratti_lavoro/contrattazione_collettiva/ccnl_ristorazione_2018.pdf",
+            "published_on": "2018-02-08",
+            "sha256": "32a2831b6ff1965adf82da1714f46ac6dc46102971012d6f646368837f72cf85"
+          },
+          "page": "77",
+          "section": "Art. 75 cc. 1 and 4",
+          "quote": "Per i soli apprendisti assunti ai sensi dell'art. 41, comma 2 del decreto legislativo n. 81/2015, fermo restando quanto previsto dall'art. 43, comma 7, del medesimo decreto per le ore di formazione svolte nella istituzione formativa e per le ore di formazione svolte presso il datore di lavoro contenute nel piano curriculare, la retribuzione per le ore svolte presso il datore di lavoro, eccedenti quelle contenute nel predetto piano di formazione, è stabilita in misura percentuale rispetto a quella corrisposta ai lavoratori qualificati di pari livello, secondo le seguenti misure: - 1° anno: 50%; - 2° anno: 50%; - 3° anno: 65%; - 4° anno: 70% La retribuzione degli apprendisti al 70% si applica nei casi in cui la durata massima del contratto di apprendistato sia superiore a 36 mesi. [...] L'inquadramento finale nei livelli A, B, 1, potrà essere stipulato unicamente il contratto di apprendistato di alta formazione"
+        },
+        "transformation": "Work hours: by year of the apprenticeship contract, 50% (months 0-23), 65% (24-35), 70% (36 on, only a programme longer than 36 months reaches it) of the pay of the destination level (the qualified worker of the same level). Training at the employer: 10% of the same pay, the statutory share of D.Lgs. 81/2015 art. 43 c. 7 the clause keeps ('fermo restando'); school hours unpaid. Destinations: the apprenticeship levels 2 to 6 of art. 72, the quadri and level 1 being reserved to the alta formazione (c. 4). 'anno' is read as the year of the contract. The 10% is read on the pay of the qualified worker of the destination level, not on the reduced pay of the apprentice (worker-favourable reading of 'di quella che gli sarebbe dovuta').",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-24T11:04:00Z",
+          "effective_from": "2018-02-08",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-24T11:04:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-24-ai-pubblici-esercizi-fipe-angem-ristorazione-collettiva-shared-pay-rules"
+        }
+      }
+    },
+    {
+      "name": "alta_formazione_ricerca",
+      "programme": "third_level",
+      "destination_levels": [
+        "Qa",
+        "Qb",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6s",
+        "6"
+      ],
+      "periods": [
+        {
+          "work_rate": "0.80",
+          "months_until": 12
+        },
+        {
+          "work_rate": "0.85",
+          "months_from": 12,
+          "months_until": 24
+        },
+        {
+          "work_rate": "0.90",
+          "months_from": 24,
+          "months_until": 36
+        },
+        {
+          "work_rate": "0.95",
+          "months_from": 36
+        }
+      ],
+      "company_training_rate": "0.10",
+      "company_training_on": "reference",
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "fipe-ccnl-2018-02-08",
+            "title": "CCNL per i dipendenti da aziende dei settori Pubblici Esercizi, Ristorazione Collettiva e Commerciale e Turismo, 8 febbraio 2018 (scansione firmata)",
+            "kind": "associazione",
+            "url": "https://www.confcommerciomilano.it/export/sites/unione/doc/contratti_lavoro/contrattazione_collettiva/ccnl_ristorazione_2018.pdf",
+            "published_on": "2018-02-08",
+            "sha256": "32a2831b6ff1965adf82da1714f46ac6dc46102971012d6f646368837f72cf85"
+          },
+          "page": "74, 77",
+          "section": "Art. 75 cc. 3-4; Art. 68 c. 1",
+          "quote": "Per gli apprendisti assunti ai sensi dell'art. 41, comma 2, lettera c), del decreto legislativo n. 81/2015, fermo restando quanto previsto dall'art. 45, comma 3, del medesimo decreto per le ore di formazione svolte nell'istituzione formativa e per le ore di formazione contenute nel piano curriculare e svolte presso il datore di lavoro, si applica - anche ai fini della retribuzione delle ore eccedenti quelle contenute nel piano di formazione curriculare - quanto previsto per l'apprendistato professionalizzante all'articolo 68 [...] primo anno 80% - secondo anno 85% - terzo anno 90% - quarto anno 95%"
+        },
+        "transformation": "Work hours: the percentages of art. 68 c. 1 by year of the contract, 80%, 85%, 90% and 95% (the fourth year only for a programme longer than 36 months), of the pay of the destination level; training at the employer 10% of the same pay (D.Lgs. 81/2015 art. 45 c. 3, kept by the clause); school hours unpaid. Every level is a destination, the quadri and level 1 included (c. 4). The 10% is read on the pay of the qualified worker of the destination level, not on the reduced pay of the apprentice (worker-favourable reading of 'di quella che gli sarebbe dovuta').",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-24T11:04:00Z",
+          "effective_from": "2018-02-08",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-24T11:04:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-24-ai-pubblici-esercizi-fipe-angem-ristorazione-collettiva-shared-pay-rules"
+        }
+      }
     }
   ],
   "ruleset": {
@@ -2825,7 +4282,7 @@
     "effective_until": null,
     "source": "https://www.fipe.it/wp-content/uploads/2025/02/Tabelle-retributive-2024.pdf",
     "verification_status": "unverified",
-    "source_hash": "14e871818663492156d9ffe0a49566cccf1bc797109b3e2ad678d58bc219d33d",
+    "source_hash": "920678811d2c3c0646da197065deaf6533444b5ffb1e369c7bb9fd59647b5215",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -3151,6 +4608,52 @@
             "transformation": "An added hour is not in the monthly pay, so it is paid with 30% + 1.5% = 31.5% on the hourly quota (OvertimeKind.ELASTIC_INCREASE); maintainer decision of 2026-12-06 (general criterion: worker-favourable reading) reads 'sola maggiorazione' as the premium over the paid hour, as for Multiservizi. Out of the TFR base by art. 83 c. 1 (p. 82): 'Le maggiorazioni previste dal precedente articolo non rientrano nella retribuzione ed escludono il computo del compenso per la prestazione di lavoro a seguito dell’applicazione di clausole elastiche su ogni altro istituto'."
           },
           "tfr": "excluded"
+        },
+        {
+          "code": "OT_PLURISETTIMANALE",
+          "description": "Ore dell'orario multiperiodale oltre l'orario contrattuale (art. 117): nessuna maggiorazione",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2018-02-08",
+                "value": "0",
+                "provenance": null,
+                "valid_until": null
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "plurisettimanale",
+            "plurisettimanale_sabato"
+          ],
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "fipe-ccnl-2018-02-08",
+                "title": "CCNL per i dipendenti da aziende dei settori Pubblici Esercizi, Ristorazione Collettiva e Commerciale e Turismo, 8 febbraio 2018 (scansione firmata)",
+                "kind": "associazione",
+                "url": "https://www.confcommerciomilano.it/export/sites/unione/doc/contratti_lavoro/contrattazione_collettiva/ccnl_ristorazione_2018.pdf",
+                "published_on": "2018-02-08",
+                "sha256": "32a2831b6ff1965adf82da1714f46ac6dc46102971012d6f646368837f72cf85"
+              },
+              "page": "96-97",
+              "section": "Articolo 117 cc. 4, 5, 7 e 8 - Distribuzione multi periodale dell'orario di lavoro",
+              "quote": "l'Azienda potrà realizzare diversi regimi di orario, rispetto all'articolazione prescelta, con il superamento dell'orario contrattuale in particolari periodi dell'anno sino al limite di 48 ore settimanali, per un massimo di 20 settimane. (5) Per altrettante settimane, ci sarà una pari riduzione dell'orario di lavoro [...] (7) I lavoratori interessati percepiranno la retribuzione relativa all'orario settimanale contrattuale, sia nei periodi di superamento che in quelli di corrispondente riduzione dell'orario contrattuale. (8) [...] per quanto riguarda il lavoro straordinario, nel caso di ricorso a regimi di orario plurisettimanale, esso decorre dalla prima ora successiva all'orario definito per il medesimo periodo."
+            },
+            "transformation": "The hours of a programme week above the contractual week (up to 48 hours, at most 20 weeks, offset by as many shorter weeks) are paid by the monthly pay of the contractual week and carry no premium: the plurisettimanale kinds take a 0% band and post nothing more. The hours past the hours of the programme are overtime of art. 126, which the caller states as weekday, night or holiday overtime.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-24T11:04:00Z",
+              "effective_from": "2018-02-08",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-24T11:04:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-24-ai-pubblici-esercizi-fipe-angem-ristorazione-collettiva-shared-pay-rules"
+            }
+          }
         }
       ],
       "week_divisors": [
@@ -3295,6 +4798,51 @@
               "review_id": "2026-11-15-ai-pubblici-esercizi-fipe-angem-ristorazione-collettiva-time-supplements"
             }
           }
+        },
+        {
+          "code": "FIPE_DOMENICA",
+          "description": "Lavoro ordinario domenicale con riposo in altro giorno (art. 130)",
+          "work": "sunday",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2024-06-01",
+                "valid_until": null,
+                "value": "0.10",
+                "provenance": null
+              }
+            ]
+          },
+          "base": "minimo_tabellare",
+          "hours_paid_apart": false,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "fipe-ccnl-2018-02-08",
+                "title": "CCNL per i dipendenti da aziende dei settori Pubblici Esercizi, Ristorazione Collettiva e Commerciale e Turismo, 8 febbraio 2018 (scansione firmata)",
+                "kind": "associazione",
+                "url": "https://www.confcommerciomilano.it/export/sites/unione/doc/contratti_lavoro/contrattazione_collettiva/ccnl_ristorazione_2018.pdf",
+                "published_on": "2018-02-08",
+                "sha256": "32a2831b6ff1965adf82da1714f46ac6dc46102971012d6f646368837f72cf85"
+              },
+              "page": "101",
+              "section": "Art. 130 c.1-2 - Lavoro domenicale",
+              "quote": "(1) A partire dal 1° gennaio 1991, ai lavoratori che, ai sensi della legge 22 febbraio 1934, n. 370, godano del riposo settimanale in giornata diversa dalla domenica, verrà corrisposta una indennità in cifra fissa pari al dieci per cento della quota oraria della paga base e della contingenza per ciascuna ora di lavoro ordinario effettivamente prestato di domenica."
+            },
+            "transformation": "The quota oraria of paga base and contingenza: base_salary, which the tables print as paga base plus contingenza (level 4: 1167.75 + 524.94 = 1692.69), over 172 (minimo_tabellare).",
+            "note": "Quote from the OCR (tesseract) of the scan, which has no text layer.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-24T11:04:00Z",
+              "verification_status": "verified",
+              "effective_from": "2024-06-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-24T11:04:00Z",
+              "review_id": "2026-12-24-ai-pubblici-esercizi-fipe-angem-ristorazione-collettiva-shared-pay-rules"
+            }
+          }
         }
       ],
       "individual_elements": {
@@ -3326,7 +4874,95 @@
             "review_id": "2026-12-23-ai-pubblici-esercizi-fipe-angem-ristorazione-collettiva-superminimo"
           }
         }
-      }
+      },
+      "elastic_allowance": {
+        "minimum_yearly": "120",
+        "band_rates": {
+          "OT_CLAUSOLA_FLESSIBILE": "0"
+        },
+        "tfr_relevant": true,
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "fipe-ccnl-2018-02-08",
+              "title": "CCNL per i dipendenti da aziende dei settori Pubblici Esercizi, Ristorazione Collettiva e Commerciale e Turismo, 8 febbraio 2018 (scansione firmata)",
+              "kind": "associazione",
+              "url": "https://www.confcommerciomilano.it/export/sites/unione/doc/contratti_lavoro/contrattazione_collettiva/ccnl_ristorazione_2018.pdf",
+              "published_on": "2018-02-08",
+              "sha256": "32a2831b6ff1965adf82da1714f46ac6dc46102971012d6f646368837f72cf85"
+            },
+            "page": "81",
+            "section": "Art. 83 c. 2 - Modalità applicative",
+            "quote": "(2) In alternativa alle maggiorazioni dell'1,5% previste dal precedente articolo, al comma 6, le parti interessate possono concordare un'indennità annuale in ogni caso pari ad almeno 120 euro non cumulabili, da corrispondere per quote mensili."
+          },
+          "transformation": "With the allowance agreed (Employment.elastic_clause_allowance, at least 120 EUR a year) the run pays a twelfth of it every month, whole whatever the part-time hours and not on the 13th and 14th ('per quote mensili'), and the 1.5% of the moved hours (art. 82 c. 6) goes to 0. The added hours keep 31.5%: the clause names c. 6 alone, not the '30% + 1,5%' of c. 7.",
+          "note": "Read for the worker (general criterion): art. 83 c. 1 keeps out of every other institute the maggiorazioni, not the allowance, which therefore enters the TFR base (art. 2120 c.c.).",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-24T11:04:00Z",
+            "effective_from": "2018-02-08",
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-24T11:04:00Z",
+            "review_id": "2026-12-24-ai-pubblici-esercizi-fipe-angem-ristorazione-collettiva-shared-pay-rules"
+          }
+        }
+      },
+      "rest_extension_26ths": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "fipe-ccnl-2018-02-08",
+            "title": "CCNL per i dipendenti da aziende dei settori Pubblici Esercizi, Ristorazione Collettiva e Commerciale e Turismo, 8 febbraio 2018 (scansione firmata)",
+            "kind": "associazione",
+            "url": "https://www.confcommerciomilano.it/export/sites/unione/doc/contratti_lavoro/contrattazione_collettiva/ccnl_ristorazione_2018.pdf",
+            "published_on": "2018-02-08",
+            "sha256": "32a2831b6ff1965adf82da1714f46ac6dc46102971012d6f646368837f72cf85"
+          },
+          "page": "100",
+          "section": "Titolo V, Capo III, Art. 127 cc. 3-4 - Riposi compensativi lavoratori stagionali in aziende di stagione",
+          "quote": "(3) Conseguentemente il calcolo dei soli ratei di ferie e tredicesima e quattordicesima mensilità terrà conto dell'intera diversa durata del rapporto e la eventuale frazione di mese darà luogo alla liquidazione di tanti ventiseiesimi di un dodicesimo delle gratifiche e delle ferie suddette per quante sono le giornate risultanti. (4) E' comunque escluso da tale criterio di computo il trattamento di fine rapporto."
+        },
+        "transformation": "The seasonal fixed term of a seasonal business (art. 89: FixedTerm.naspi_exclusion seasonal and option seasonal_business seasonal) whose last day is past its agreed term (EmploymentPeriod.ended_on after FixedTerm.term_ends_on) is extended by the rest: its 13th, 14th and ferie count a fraction of a month in 26ths of a twelfth (working days, six a week). Read for the worker (general criterion of 2026-12-06), the clause never pays less than the cumulated fractions of arts. 135 c. 9 and 183-184 that apply to the other workers: the 13th and the 14th take the higher of the two counts over their window, the ferie the higher credit month by month (the balance keeps only the days summed); the permits keep their rule. The engine is not told why the contract ran past its term: such a term ended after term_ends_on is read as extended, which pays no less than the CCNL's own count. C. 4 keeps the TFR out of 'tale criterio di computo': the TFR follows its own rule (art. 2120 c.c.) and accrues on the pay of the extension (worker-favourable reading of an ambiguous clause, general criterion of 2026-12-06); the reading that would leave the extension out of the TFR base is not applied.",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-24T11:04:00Z",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-24T11:04:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-24-ai-pubblici-esercizi-fipe-angem-ristorazione-collettiva-shared-pay-rules"
+        }
+      },
+      "overtime_bank_provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "fipe-ccnl-2018-02-08",
+            "title": "CCNL per i dipendenti da aziende dei settori Pubblici Esercizi, Ristorazione Collettiva e Commerciale e Turismo, 8 febbraio 2018 (scansione firmata)",
+            "kind": "associazione",
+            "url": "https://www.confcommerciomilano.it/export/sites/unione/doc/contratti_lavoro/contrattazione_collettiva/ccnl_ristorazione_2018.pdf",
+            "published_on": "2018-02-08",
+            "sha256": "32a2831b6ff1965adf82da1714f46ac6dc46102971012d6f646368837f72cf85"
+          },
+          "page": "100",
+          "section": "Titolo V, Capo III, Art. 127 cc. 1, 2 and 5 - Riposi compensativi lavoratori stagionali in aziende di stagione",
+          "quote": "(1) Le prestazioni lavorative straordinarie eccedenti il normale orario di lavoro settimanale potranno dare luogo, per i lavoratori stagionali, anziché al trattamento economico di cui all'articolo 125, al godimento di riposi compensativi di pari durata alla scadenza del contratto a termine che in tal caso deve intendersi automaticamente prorogato. (2) I permessi non goduti di cui all'articolo 114 concorrono, insieme ai riposi compensativi del lavoro straordinario, alla proroga del contratto a termine. [...] (5) Il dipendente che non intenda avvalersi di quanto previsto dal presente articolo è tenuto a darne comunicazione scritta al datore di lavoro all'atto dell'assunzione."
+        },
+        "transformation": "The overtime a seasonal worker of a seasonal business rests (OvertimeEvent.banked) pays nothing in the month: a rest of equal length replaces the whole economic treatment of art. 125, hour and premium (overtime_bank_share 0); only such a worker banks (overtime_bank_seasonal_only): the heading reads 'lavoratori stagionali in aziende di stagione', that is a fixed term for the seasonal activities of DPR 1525/1963 (art. 89 c. 2, FixedTerm.naspi_exclusion seasonal) with an employer that closes to the public in the year (art. 89 c. 1, option seasonal_business 'seasonal'); any other worker is paid by art. 126 and his banked hours are refused. The rest, with the permits not taken (c. 2), is taken at the term, which is extended by it: the caller states the later last day (EmploymentPeriod.ended_on after FixedTerm.term_ends_on) and the run pays those days as ordinary pay. A worker who opts out in writing at hire (c. 5) is not banked: the caller states the hours unbanked and they are paid by arts. 125-126.",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-24T11:04:00Z",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-24T11:04:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-24-ai-pubblici-esercizi-fipe-angem-ristorazione-collettiva-shared-pay-rules"
+        }
+      },
+      "overtime_bank_share": "0",
+      "overtime_bank_seasonal_only": true
     },
     "absence_rules": {
       "daily_divisor_method": "by_26",
@@ -3686,7 +5322,8 @@
             "resignation"
           ],
           "up_to_months": 60,
-          "months": 4
+          "months": 4,
+          "indemnity_months": "4"
         },
         {
           "levels": [
@@ -3698,7 +5335,8 @@
             "resignation"
           ],
           "up_to_months": 120,
-          "months": 5
+          "months": 5,
+          "indemnity_months": "5"
         },
         {
           "levels": [
@@ -3709,7 +5347,8 @@
             "dismissal",
             "resignation"
           ],
-          "months": 6
+          "months": 6,
+          "indemnity_months": "6"
         },
         {
           "levels": [
@@ -3720,7 +5359,8 @@
             "resignation"
           ],
           "up_to_months": 60,
-          "months": 2
+          "months": 2,
+          "indemnity_months": "2"
         },
         {
           "levels": [
@@ -3731,7 +5371,8 @@
             "resignation"
           ],
           "up_to_months": 120,
-          "months": 3
+          "months": 3,
+          "indemnity_months": "3"
         },
         {
           "levels": [
@@ -3741,7 +5382,8 @@
             "dismissal",
             "resignation"
           ],
-          "months": 4
+          "months": 4,
+          "indemnity_months": "4"
         },
         {
           "levels": [
@@ -3753,7 +5395,8 @@
             "resignation"
           ],
           "up_to_months": 60,
-          "months": 1
+          "months": 1,
+          "indemnity_months": "1"
         },
         {
           "levels": [
@@ -3776,7 +5419,8 @@
             "dismissal",
             "resignation"
           ],
-          "months": 2
+          "months": 2,
+          "indemnity_months": "2"
         },
         {
           "levels": [
@@ -3868,15 +5512,15 @@
           "section": "Artt. 208 (preavviso), 209 (indennità sostitutiva); Art. 210 c. 3 - Dimissioni",
           "quote": "Tanto per il caso di licenziamento quanto per quello di dimissioni i termini di preavviso sono i seguenti: a) fino a 5 anni di servizio compiuti: livelli preavviso A e B quattro mesi 1 due mesi 2 e 3 un mese 4 e 5 20 giorni 6S, 6 e 7 15 giorni [...] Il datore di lavoro, in luogo del preavviso, potrà dare al personale licenziato, per l'intero periodo di preavviso stesso, la normale retribuzione [Art. 209] (4) Nei casi di licenziamento il preavviso non può avere inizio né durante la malattia né durante le ferie. [Art. 210] (3) Il datore di lavoro può rinunciare al preavviso se richiesto dal dimissionario facendo cessare subito il rapporto di lavoro. Quando il datore di lavoro voglia di sua iniziativa far cessare il rapporto prima della scadenza del termine di preavviso, potrà farlo corrispondendo però al dimissionario l'indennità relativa al periodo di anticipata risoluzione del rapporto."
         },
-        "transformation": "One table for dismissal and resignation by level and service (up to 5 years, 5 to 10, over 10), in months or days; levels A and B are the quadri Qa and Qb. Art. 209 pays the normale retribuzione of the period and does not name the extra months. The run adds their ratei: art. 2121 c.c. computes the indemnity of art. 2118 with 'ogni altro compenso di carattere continuativo', and the 13th and 14th are such pay. The law is read as the least the clause can give; no start day is set (day after the notice); the TFR treatment of the indemnity is not stated. Checked on the scanned page image. The notice of a dismissal starts after the sickness or the ferie in course (art. 209 c. 4). An employer who ends the employment before the notice of a resignation runs out owes the indemnity of the days left, unless the worker asked for it (art. 210 c. 3).",
+        "transformation": "One table for dismissal and resignation by level and service (up to 5 years, 5 to 10, over 10), in months or days; levels A and B are the quadri Qa and Qb. Art. 209 pays the normale retribuzione of the period and does not name the extra months. The run adds their ratei: art. 2121 c.c. computes the indemnity of art. 2118 with 'ogni altro compenso di carattere continuativo', and the 13th and 14th are such pay. The law is read as the least the clause can give; no start day is set (day after the notice); the TFR treatment of the indemnity is not stated. Checked on the scanned page image. The notice of a dismissal starts after the sickness or the ferie in course (art. 209 c. 4). An employer who ends the employment before the notice of a resignation runs out owes the indemnity of the days left, unless the worker asked for it (art. 210 c. 3). A notice of months is that many monthly pays (indemnity_months); a notice of days is the pay of those days. Art. 60 c. 4 (PDF p. 70): at the end of the apprenticeship either party may withdraw 'con un preavviso di trenta giorni decorrente dal medesimo termine' (apprentice_end_days 30), the band of the level aside.",
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-6",
-          "extraction_timestamp": "2026-12-23T07:50:22Z",
+          "extraction_timestamp": "2026-12-24T11:04:00Z",
           "verified_by": "claude-opus-5-6",
-          "verified_at": "2026-12-23T07:50:22Z",
+          "verified_at": "2026-12-24T11:04:00Z",
           "verification_status": "verified",
-          "review_id": "2026-12-23-ai-pubblici-esercizi-fipe-angem-ristorazione-collettiva-absences-fines-notice",
+          "review_id": "2026-12-24-ai-pubblici-esercizi-fipe-angem-ristorazione-collettiva-shared-pay-rules",
           "effective_from": "2018-02-08"
         }
       },
@@ -3911,7 +5555,8 @@
           },
           "note": "Art. 97 c. 1 names no kind of business, while its heading reads 'in aziende di stagione': it is read for every fixed-term contract, the reading more favourable to the worker (general criterion). The reading not taken owes nothing in an ordinary business, 0 in place of 2,892.21 EUR (level 4, one month and a half left in August 2026). INPS contributions are due on this indemnity (arts. 96-97): maintainer decision, 2026-12-23. It stands for the pay the worker does not earn to the term, the ground INPS circ. 263/1997 letter C keeps in the base. The reading not taken: not due, art. 12 c. 4 lett. b) L. 153/1969 leaving out the sums that arise from the end of the employment, among which letter B of the same circular lists those paid 'per cessazione del rapporto di lavoro a termine prima della scadenza', as sums that ease the leaving. On those 2,892.21 EUR the worker would not pay the 9.19% for the pension, 265.79 EUR, nor the employer its own share."
         }
-      }
+      },
+      "apprentice_end_days": 30
     },
     "sunday_holidays": {
       "holidays": [
@@ -4273,7 +5918,273 @@
           }
         }
       },
-      "seasonal_advanced": false
+      "seasonal_advanced": false,
+      "maternity": {
+        "integration_rate": "1",
+        "net_basis": true,
+        "integration_months": 5,
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "fipe-it-wp-content-uploads-2024-06-contratto-ccnl-05_06_24-pdf",
+              "title": "CCNL rinnovo 5 giugno 2024, testo sottoscritto (FIPE)",
+              "kind": "associazione",
+              "url": "https://www.fipe.it/wp-content/uploads/2024/06/Contratto-CCNL-05_06_24.pdf",
+              "sha256": "b133dcca1351c72309389e53eeea21cb9b0459c82736423749206d6f11235c43"
+            },
+            "page": "21 (PDF 21)",
+            "section": "Articolo 200, comma 1 — Integrazione congedo di maternità",
+            "quote": "Durante il congedo di maternità (astensione obbligatoria) la lavoratrice ha diritto, per un periodo di cinque mesi, ad un’integrazione dell’indennità a carico dell’INPS, da corrispondersi dal datore di lavoro, a proprio carico, in modo da raggiungere complessivamente la misura del cento per cento della retribuzione giornaliera netta cui avrebbe avuto diritto in caso di normale svolgimento del rapporto."
+          },
+          "transformation": "Employer tops up INPS allowance to 100% of net daily pay during compulsory maternity leave for five months (art. 200 c. 1, read on the page image: no text layer). integration_months 5: five months of the calendar from the first day of the leave, as the clause counts them. The days a leave lasts past the five months have the INPS indemnity alone. A seasonal worker is paid the indemnity by INPS (art. 199 c. 10 of the renewal of 5 June 2024, p. 21: 'Nei confronti delle lavoratrici assunte a tempo determinato per i lavori stagionali, l'Inps provvede direttamente al pagamento delle prestazioni di maternità'; seasonal_advanced false): the employer pays the top-up of art. 200, measured on that indemnity.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-24T11:04:00Z",
+            "effective_from": null,
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-24T11:04:00Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-24-ai-pubblici-esercizi-fipe-angem-ristorazione-collettiva-shared-pay-rules"
+          }
+        }
+      },
+      "parental_none": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "fipe-it-wp-content-uploads-2024-06-contratto-ccnl-05_06_24-pdf",
+            "title": "CCNL rinnovo 5 giugno 2024, testo sottoscritto (FIPE)",
+            "kind": "associazione",
+            "url": "https://www.fipe.it/wp-content/uploads/2024/06/Contratto-CCNL-05_06_24.pdf",
+            "sha256": "b133dcca1351c72309389e53eeea21cb9b0459c82736423749206d6f11235c43"
+          },
+          "page": "21",
+          "section": "Articolo 199 cc. 9 e 12 - Tutela della genitorialità",
+          "quote": "Durante il periodo di congedo parentale di cui all'art. 34 del decreto legislativo n. 151 del 2001 e s.m.i. il genitore che ne fruisce ha diritto a una indennità, calcolata secondo quanto previsto dall'art. 23 del D. Lgs. 151 del 2001, pari al 30% della retribuzione [...] 12. Nessuna indennità è dovuta dal datore di lavoro per tutto il periodo di congedo di maternità e parentale, fatto salvo quanto previsto agli artt. 183 e 184 del presente Contratto."
+        },
+        "transformation": "The parental leave is paid by the INPS indemnity of D.Lgs. 151/2001 art. 34 alone, as the law stands on the day of the leave (c. 9 restates the 2024 text, one month at 80%; the law in force pays more, and applies); the employer adds no indemnity. The extra months of arts. 183-184 are kept by parameters.parental_leave_accrual. Scan without text layer, read on the page image.",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-24T11:04:00Z",
+          "effective_from": "2024-06-05",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-24T11:04:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-24-ai-pubblici-esercizi-fipe-angem-ristorazione-collettiva-shared-pay-rules"
+        }
+      }
+    },
+    "board_prices": {
+      "meal": {
+        "periods": [
+          {
+            "valid_from": "2018-01-01",
+            "valid_until": "2019-01-01",
+            "value": "1.05",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "fipe-ccnl-2018-02-08",
+                  "title": "CCNL per i dipendenti da aziende dei settori Pubblici Esercizi, Ristorazione Collettiva e Commerciale e Turismo, 8 febbraio 2018 (scansione firmata)",
+                  "kind": "associazione",
+                  "url": "https://www.confcommerciomilano.it/export/sites/unione/doc/contratti_lavoro/contrattazione_collettiva/ccnl_ristorazione_2018.pdf",
+                  "published_on": "2018-02-08",
+                  "sha256": "32a2831b6ff1965adf82da1714f46ac6dc46102971012d6f646368837f72cf85"
+                },
+                "page": "201",
+                "section": "Allegato C - Vitto, c. 2 lett. a-d",
+                "quote": "I lavoratori che usufruiranno della somministrazione dei pasti dai rispettivi datori di lavoro fornitori corrisponderanno il prezzo relativo al singolo pasto"
+              },
+              "transformation": "0.85 EUR a meal raised by 0.20 on 1 January of 2018, 2019, 2020 and 2021: 1.05 from 2018-01-01. A company or territorial price stands in its place (BoardTakenEvent.meal_price).",
+              "note": "The series is the full-time one. For the part-timers of art. 78 c. 2 the increase of 1 January 2019 applies 'al più tardi, dal rinnovo del presente Contratto': until then their price is 0.20 lower, which the caller states as BoardTakenEvent.meal_price.",
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2026-12-24T11:04:00Z",
+                "effective_from": "2018-01-01",
+                "verified_by": "claude-opus-5-6",
+                "verified_at": "2026-12-24T11:04:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-24-ai-pubblici-esercizi-fipe-angem-ristorazione-collettiva-shared-pay-rules"
+              }
+            }
+          },
+          {
+            "valid_from": "2019-01-01",
+            "valid_until": "2020-01-01",
+            "value": "1.25",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "fipe-ccnl-2018-02-08",
+                  "title": "CCNL per i dipendenti da aziende dei settori Pubblici Esercizi, Ristorazione Collettiva e Commerciale e Turismo, 8 febbraio 2018 (scansione firmata)",
+                  "kind": "associazione",
+                  "url": "https://www.confcommerciomilano.it/export/sites/unione/doc/contratti_lavoro/contrattazione_collettiva/ccnl_ristorazione_2018.pdf",
+                  "published_on": "2018-02-08",
+                  "sha256": "32a2831b6ff1965adf82da1714f46ac6dc46102971012d6f646368837f72cf85"
+                },
+                "page": "201",
+                "section": "Allegato C - Vitto, c. 2 lett. a-d",
+                "quote": "I lavoratori che usufruiranno della somministrazione dei pasti dai rispettivi datori di lavoro fornitori corrisponderanno il prezzo relativo al singolo pasto"
+              },
+              "transformation": "0.85 EUR a meal raised by 0.20 on 1 January of 2018, 2019, 2020 and 2021: 1.25 from 2019-01-01. A company or territorial price stands in its place (BoardTakenEvent.meal_price).",
+              "note": "The series is the full-time one. For the part-timers of art. 78 c. 2 the increase of 1 January 2019 applies 'al più tardi, dal rinnovo del presente Contratto': until then their price is 0.20 lower, which the caller states as BoardTakenEvent.meal_price.",
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2026-12-24T11:04:00Z",
+                "effective_from": "2019-01-01",
+                "verified_by": "claude-opus-5-6",
+                "verified_at": "2026-12-24T11:04:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-24-ai-pubblici-esercizi-fipe-angem-ristorazione-collettiva-shared-pay-rules"
+              }
+            }
+          },
+          {
+            "valid_from": "2020-01-01",
+            "valid_until": "2021-01-01",
+            "value": "1.45",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "fipe-ccnl-2018-02-08",
+                  "title": "CCNL per i dipendenti da aziende dei settori Pubblici Esercizi, Ristorazione Collettiva e Commerciale e Turismo, 8 febbraio 2018 (scansione firmata)",
+                  "kind": "associazione",
+                  "url": "https://www.confcommerciomilano.it/export/sites/unione/doc/contratti_lavoro/contrattazione_collettiva/ccnl_ristorazione_2018.pdf",
+                  "published_on": "2018-02-08",
+                  "sha256": "32a2831b6ff1965adf82da1714f46ac6dc46102971012d6f646368837f72cf85"
+                },
+                "page": "201",
+                "section": "Allegato C - Vitto, c. 2 lett. a-d",
+                "quote": "I lavoratori che usufruiranno della somministrazione dei pasti dai rispettivi datori di lavoro fornitori corrisponderanno il prezzo relativo al singolo pasto"
+              },
+              "transformation": "0.85 EUR a meal raised by 0.20 on 1 January of 2018, 2019, 2020 and 2021: 1.45 from 2020-01-01. A company or territorial price stands in its place (BoardTakenEvent.meal_price).",
+              "note": "The series is the full-time one. For the part-timers of art. 78 c. 2 the increase of 1 January 2019 applies 'al più tardi, dal rinnovo del presente Contratto': until then their price is 0.20 lower, which the caller states as BoardTakenEvent.meal_price.",
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2026-12-24T11:04:00Z",
+                "effective_from": "2020-01-01",
+                "verified_by": "claude-opus-5-6",
+                "verified_at": "2026-12-24T11:04:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-24-ai-pubblici-esercizi-fipe-angem-ristorazione-collettiva-shared-pay-rules"
+              }
+            }
+          },
+          {
+            "valid_from": "2021-01-01",
+            "valid_until": null,
+            "value": "1.65",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "fipe-ccnl-2018-02-08",
+                  "title": "CCNL per i dipendenti da aziende dei settori Pubblici Esercizi, Ristorazione Collettiva e Commerciale e Turismo, 8 febbraio 2018 (scansione firmata)",
+                  "kind": "associazione",
+                  "url": "https://www.confcommerciomilano.it/export/sites/unione/doc/contratti_lavoro/contrattazione_collettiva/ccnl_ristorazione_2018.pdf",
+                  "published_on": "2018-02-08",
+                  "sha256": "32a2831b6ff1965adf82da1714f46ac6dc46102971012d6f646368837f72cf85"
+                },
+                "page": "201",
+                "section": "Allegato C - Vitto, c. 2 lett. a-d",
+                "quote": "I lavoratori che usufruiranno della somministrazione dei pasti dai rispettivi datori di lavoro fornitori corrisponderanno il prezzo relativo al singolo pasto"
+              },
+              "transformation": "0.85 EUR a meal raised by 0.20 on 1 January of 2018, 2019, 2020 and 2021: 1.65 from 2021-01-01. A company or territorial price stands in its place (BoardTakenEvent.meal_price).",
+              "note": "The series is the full-time one. For the part-timers of art. 78 c. 2 the increase of 1 January 2019 applies 'al più tardi, dal rinnovo del presente Contratto': until then their price is 0.20 lower, which the caller states as BoardTakenEvent.meal_price.",
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2026-12-24T11:04:00Z",
+                "effective_from": "2021-01-01",
+                "verified_by": "claude-opus-5-6",
+                "verified_at": "2026-12-24T11:04:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-24-ai-pubblici-esercizi-fipe-angem-ristorazione-collettiva-shared-pay-rules"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "paid_training": {
+      "apprentices_only": true,
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "fipe-ccnl-2018-02-08",
+            "title": "CCNL per i dipendenti da aziende dei settori Pubblici Esercizi, Ristorazione Collettiva e Commerciale e Turismo, 8 febbraio 2018 (scansione firmata)",
+            "kind": "associazione",
+            "url": "https://www.confcommerciomilano.it/export/sites/unione/doc/contratti_lavoro/contrattazione_collettiva/ccnl_ristorazione_2018.pdf",
+            "published_on": "2018-02-08",
+            "sha256": "32a2831b6ff1965adf82da1714f46ac6dc46102971012d6f646368837f72cf85"
+          },
+          "page": "72",
+          "section": "Articolo 65 - Modalità di erogazione della formazione aziendale",
+          "quote": "Qualora l'attività formativa si svolga al di fuori del turno di lavoro, le ore di formazione saranno retribuite, fermo restando che le stesse non rientrano nel computo dell'orario di lavoro."
+        },
+        "transformation": "The apprentice's training hours outside the shift (TrainingHoursEvent) are paid at the apprentice's hourly base (art. 160), with no premium: ordinary pay, not overtime, out of every limit of the working time.",
+        "note": "Quote read on the OCR of the scan ('tumo' for 'turno').",
+        "extraction": {
+          "method": "ai",
+          "extraction_timestamp": "2026-12-24T11:04:00Z",
+          "effective_from": "2018-02-08",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-24T11:04:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-24-ai-pubblici-esercizi-fipe-angem-ristorazione-collettiva-shared-pay-rules",
+          "model": "claude-opus-5-6"
+        }
+      }
+    },
+    "union_dues": {
+      "rate": {
+        "periods": [
+          {
+            "valid_from": "2018-02-08",
+            "valid_until": null,
+            "value": "0.01",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "fipe-ccnl-2018-02-08",
+                  "title": "CCNL per i dipendenti da aziende dei settori Pubblici Esercizi, Ristorazione Collettiva e Commerciale e Turismo, 8 febbraio 2018 (scansione firmata)",
+                  "kind": "associazione",
+                  "url": "https://www.confcommerciomilano.it/export/sites/unione/doc/contratti_lavoro/contrattazione_collettiva/ccnl_ristorazione_2018.pdf",
+                  "published_on": "2018-02-08",
+                  "sha256": "32a2831b6ff1965adf82da1714f46ac6dc46102971012d6f646368837f72cf85"
+                },
+                "page": "56",
+                "section": "Articolo 53 c. 1 - Contributi associativi",
+                "quote": "Tale contributo non sarà inferiore all’1% della paga base e contingenza în atto al primo gennaio di ciascun anno e per 14 mensilità"
+              },
+              "transformation": "1% of the paga base with the contingenza (the bundle base salary) in force on 1 January, on the 14 payments: the least the CCNL sets; a higher share agreed with the union is not modelled.",
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2026-12-24T11:04:00Z",
+                "effective_from": "2018-02-08",
+                "verified_by": "claude-opus-5-6",
+                "verified_at": "2026-12-24T11:04:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-24-ai-pubblici-esercizi-fipe-angem-ristorazione-collettiva-shared-pay-rules"
+              }
+            }
+          }
+        ]
+      },
+      "reference": "january",
+      "payments": 14
     }
   },
   "verification": {
@@ -5041,6 +6952,62 @@
         ],
         "findings": [
           "The element was paid each month, in the thirteenth, the fourteenth and the TFR, and left out of the hourly and daily pay. The clause says that it 'rientra nella retribuzione' of art. 157. Level 4 in August 2026, ten hours of overtime: 124.91 before, 126.12 now. The deduction of an unpaid day rises too: 63.57 before, 64.18 now."
+        ]
+      },
+      {
+        "id": "2026-12-24-ai-pubblici-esercizi-fipe-angem-ristorazione-collettiva-shared-pay-rules",
+        "date": "2026-12-24",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "The blocks of the general part of the CCNL of 8 February 2018, of the renewal of 5 June 2024 and of the accordo integrativo of 26 June 2024 the Pubblici esercizi file had and this one lacked: whether each clause binds the companies of art. 1 c. 1 par. II, and its amounts. Arts. 24, 74, 75, 82, 83, 89, 127, 130, 151, 153, 155, 164 and allegato C read on the page images; Par. 4.1.2 of the regulation of Fondo Est, arts. 53, 60, 65, 117, 182 and 209 on the text layer of the signed copy; the renewal (art. 13, pp. 7-8, arts. 153, 186, 199 and 200) on its OCR.",
+        "independence": "same_process",
+        "checked": [
+          "apprenticeship",
+          "dual_apprenticeship",
+          "parameters.employer_options",
+          "parameters.equalisation_element",
+          "parameters.health_funds",
+          "parameters.hourly_pay",
+          "parameters.renewals",
+          "parameters.seniority_increments",
+          "work_rules.board_prices",
+          "work_rules.insured_absence",
+          "work_rules.notice",
+          "work_rules.paid_training",
+          "work_rules.time_supplements",
+          "work_rules.union_dues"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.confcommerciomilano.it/export/sites/unione/doc/contratti_lavoro/contrattazione_collettiva/ccnl_ristorazione_2018.pdf",
+            "sha256": "32a2831b6ff1965adf82da1714f46ac6dc46102971012d6f646368837f72cf85"
+          },
+          {
+            "url": "https://www.fipe.it/wp-content/uploads/2024/06/Contratto-CCNL-05_06_24.pdf",
+            "sha256": "b133dcca1351c72309389e53eeea21cb9b0459c82736423749206d6f11235c43"
+          },
+          {
+            "url": "https://www.fondoest.it/public/uploads/2026-11-26/Regolamento-delle-attivit%C3%A0-2027.pdf",
+            "sha256": "813e3b864457858332fa60489b58e3e67d85f7fd5937eca2ce322d7871033e6a"
+          },
+          {
+            "url": "https://www.confcommerciomilano.it/export/sites/unione/doc/contratti_lavoro/contrattazione_collettiva/ACCORDO-INTEGRATIVO_Tabelle-Retributive_CCNL_P_E_Risto_Collettiva_Commerciale_Turismo.pdf",
+            "sha256": "0e6cb39be926cbf8f461e01a2a841e7141c2d0350b5714feb96176821aedc922"
+          }
+        ],
+        "findings": [
+          "Missing: the bilateral body of art. 24. Level 4 in August 2026: 3.31 from each side, net 1,450.88 before and 1,447.57 now, employer cost 2,290.54 and 2,293.85. An employer that does not pay it owes 0.60%: 9.92 a month more, gross 1,662.61 with Fondo Est paid.",
+          "Missing: the 10% of art. 130 on the ordinary Sunday hours of a worker who rests on another day. Ten hours of level 4 in August 2026 were refused as a missing rule: now 9.61.",
+          "Missing: the hourly pay of the extra staff (art. 164 c. 3). An extra of level 4 with one service of five hours in June 2026 was paid the whole month, 1,652.69: now 5 x 16.74 = 83.70.",
+          "Missing: Qu.A.S. for the quadri (art. 153). Quadro A in August 2026: 31.67 of the employer with 3.17 of INPS solidarity and 4.17 of the worker, net 1,946.70 before and 1,943.51 now. Quadrifor (art. 155), 4.17 and 2.08 a month, is posted only when named.",
+          "Missing: the enrolment quota of Fondo Est (art. 186 cc. 3-4), 15 or 8 euro in the month of hiring, and the fixed terms that join on request (c. 8).",
+          "Missing: the 5% tax of L. 199/2025 on the renewal increase, not computed for want of parameters.renewals. Level 4 in March 2026: 90.00 at 5%, 4.50.",
+          "Missing: the maternity top-up of art. 200 to 100% of the net pay for five months. Level 4 in November 2026 on an INPS base of 1,300.00 without ratei: 0.00 before, 132.46 now. When the base has the ratei the indemnity can pass the net pay and no top-up is due.",
+          "Missing: the price of a meal (allegato C, 1.65 from 2021): 44 meals were refused without a stated price, now 72.60 off the net.",
+          "Fondo Est from 2027 in the school canteens: the vertical and mixed part time keep 12 euro until the end of 2028 (regulation of the fund, par. 4.1.2). The file had 15 for all; now the employer states the sub-sector ristorazione_scolastica.",
+          "Missing, now as in the Pubblici esercizi file: apprentices of arts. 74 and 75, the paid training of art. 65, the thirty days of notice of art. 60 c. 4, the allowance of art. 83 c. 2, the multi-period schedule of art. 117, the seasonal rest of art. 127, the union dues of art. 53, the welfare and the exemptions of the guarantee element (art. 13 cc. 11-13), the days worked in its proportion (c. 5) and the scatto after a promotion (art. 182 c. 5).",
+          "Not brought here: art. 95 c. 1 ('il personale dei Pubblici Esercizi avrà diritto alla retribuzione maggiorata') on the seasonal fixed terms. Art. 1 lists the 'aziende pubblici esercizi' (par. I) apart from the 'aziende della ristorazione collettiva' (par. II), but art. 11 c. 6 has the 'aziende stagionali' without distinction go on with art. 95 in place of the premio di risultato: the reading is open."
         ]
       }
     ],
