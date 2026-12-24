@@ -139,6 +139,7 @@ _SPECIFIC: Final[dict[str, frozenset[Blocker]]] = {
         "studi-professionali-confprofessioni"
     ),
     "commercio-confcommercio": frozenset(),
+    "cooperative-sociali": frozenset(),
     "edilizia-ance-impiegati": frozenset(),
 }
 #: Pilots whose renewal increment cannot be measured at the middle level:
@@ -161,6 +162,7 @@ _SURTAX_PRIOR_THRESHOLD: Final[frozenset[Blocker]] = frozenset({
 _UNDER_MILAN_THRESHOLD: Final = frozenset({
     "autoscuole-unasca",
     "aziende-termali-federterme",
+    "cooperative-sociali",
     "turismo-federalberghi",
     "pubblici-esercizi-fipe-angem",
     "studi-professionali-confprofessioni",
