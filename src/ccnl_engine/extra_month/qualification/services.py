@@ -27,7 +27,7 @@ from ccnl_engine.extra_month.models import (
     ExtraMonthAccrual,
     MonthAccrualRule,
 )
-from ccnl_engine.extra_month.schedule.models import ExtraMonthKind
+from ccnl_engine.extra_month.schedule.rules import due_at_the_end
 from ccnl_engine.extra_month.sickness.rules import late_sickness_days
 from ccnl_engine.provenance.source.rule.models import ProvenanceStatus, RuleProvenance
 from ccnl_engine.run.models import PayrollRun
@@ -131,28 +131,6 @@ def _absence_days(
     return frozenset(days)
 
 
-def _due_at_the_end(
-    calendar: WorkCalendar,
-    period: EmploymentPeriod,
-    ended_on: date,
-    rule: MonthAccrualRule,
-) -> tuple[ExtraMonthSchedule, ...]:
-    """Return the extra months an end on ``ended_on`` pays the ratei of.
-
-    Returns:
-        Those of the calendar, without the quattordicesima for an end in the
-        probation when ``rule`` gives it only after.
-    """
-    until = period.probation_until
-    if not rule.fourteenth_after_probation or until is None or ended_on > until:
-        return calendar.extra_months
-    return tuple(
-        extra
-        for extra in calendar.extra_months
-        if extra.kind is not ExtraMonthKind.FOURTEENTH
-    )
-
-
 def termination_settlements(
     calendar: WorkCalendar,
     employment_period: EmploymentPeriod | None,
@@ -205,7 +183,7 @@ def termination_settlements(
         )
 
     accruals: list[ExtraMonthAccrual] = []
-    for extra in _due_at_the_end(calendar, employment_period, ended_on, rule):
+    for extra in due_at_the_end(calendar, employment_period, ended_on, rule):
         paid_after = dates.get(extra.kind.value, ended_on) > ended_on
         if extra.payment_month < ended_on.month:
             if paid_after:

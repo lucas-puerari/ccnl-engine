@@ -5446,7 +5446,8 @@
         "CASSONE_0_10",
         "CASSONE_10_16",
         "CASSONE_16_22",
-        "CASSONE_OLTRE_22"
+        "CASSONE_OLTRE_22",
+        "CAPOSQUADRA"
       ],
       "provenance": {
         "status": "verified",
@@ -5484,7 +5485,7 @@
     "effective_until": null,
     "source": "https://ance.it/wp-content/uploads/allegati/Tabella_nuovi_minimi_orari-_CCNL_2025.pdf",
     "verification_status": "unverified",
-    "source_hash": "127bb2e9301da39121fc7293d1b9f4ad978e51847c3e3aaf51fb4013d3bd6571",
+    "source_hash": "fa13f8efa3b57ab22b17efe7cdf7d372727c2770aa125127d5a6f65d862dfed6",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -6610,28 +6611,51 @@
         "status": "verified",
         "location": {
           "source_document": {
-            "document_id": "ccnl-edilizia-industria-2010-fillea",
-            "title": "CCNL 19 aprile 2010 per i dipendenti delle imprese edili ed affini, testo completo (FILLEA CGIL)",
+            "document_id": "ccnl-edilizia-industria-2025-coordinato",
+            "title": "CCNL 21 febbraio 2025 per i dipendenti delle imprese edili e affini, testo coordinato (ANCE)",
             "kind": "associazione",
-            "url": "https://www.filleacgil.net/images/ORGANIZZAZIONE/CONTRATTI_E_TABELLE/EDILIZIA/CCNL_EDILIZIA_INDUSTRIA_2010_TESTO_COMPLETO.pdf",
-            "published_on": "2010-04-19",
-            "sha256": "ddd11bb850de2e7c642eb662b59e40e36c66e3a534162c505aa1c9a94ac5a00b"
+            "url": "https://ance.it/wp-content/uploads/allegati/TESTO_COORDINATO_CCNL_2025.pdf",
+            "published_on": "2026-04-01",
+            "sha256": "22363708bbe4eec342bc220466f25fdb58a62564d52349e5f8addc05ffd55f08"
           },
-          "page": "72, 81",
-          "section": "Art. 56 Trasferta (impiegati); Art. 72",
-          "quote": "All’impiegato occasionalmente e temporaneamente comandato in missione per esigenze di servizio vanno rimborsate, entro i limiti della normalità, a pié di lista, le spese che lo stesso ha incontrate per trasporto, vitto e alloggio. Inoltre, all’impiegato deve essere corrisposto: –– nel caso di pernottamento fuori sede, una indennità giornaliera del quindici per cento sull’ammontare delle spese di soggiorno (spese di vitto ed alloggio); –– nel caso che non sia costretto a pernottare fuori sede e la missione si protragga per l’intera giornata, una indennità del quindici per cento sull’ammontare delle spese di vitto."
+          "page": "47, 48, 54",
+          "section": "Arts. 56, 57 and 72",
+          "quote": "una indennità giornaliera del quindici per cento sull’ammontare delle spese di soggiorno (spese di vitto ed alloggio) [...] se senza familiari a carico: una indennità di trasferimento commisurata a mezza mensilità degli elementi di cui ai nn. 1, 2, 3, 4, 5 dell’art. 44 [...] Verrà inoltre corrisposta dall’impresa una indennità supplementare pari all’importo di cinque giornate degli elementi di cui sopra per ogni componente il nucleo familiare che con lui si trasferisce."
         },
-        "transformation": "Impiegati and quadri: 15% of the board and lodging expenses of each day with an overnight stay, 15% of the board of a whole day without one, the expenses refunded at cost; a flat amount agreed in their place is stated by the caller. Not in the TFR base: Art. 72 lists the elements of the TFR and no indemnity of trasferta.",
+        "transformation": "Impiegati and quadri: 15% of the board and lodging expenses of each day with an overnight stay, 15% of the board of a whole day without one, the expenses refunded at cost; a flat amount agreed in their place is stated by the caller. Not in the TFR base: Art. 72 lists the elements of the TFR and no indemnity of trasferta. A transfer with a change of residence pays half a month of the elements 1 to 5 of art. 44 (minimo, superminimi, contingenza, premio di produzione; not the scatti nor the EDR), a month with dependants, and five days for each member of the family who moves along. A day is 8 hours at the hourly quota of art. 44 (1/173), which holds 'per i vari istituti contrattuali': the text sets no daily quota for it. The refund of the journey, of the furniture and of up to three months of rent is a cost the worker bore, not pay. The same event states the return within ten years of who is dismissed for no fault.",
         "extraction": {
           "method": "ai",
-          "model": "claude-opus-5-5",
-          "extraction_timestamp": "2026-12-08T01:00:00Z",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-24T23:30:00Z",
           "effective_from": null,
-          "verified_by": "claude-opus-5-5",
-          "verified_at": "2026-12-08T01:00:00Z",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-24T23:30:00Z",
           "verification_status": "verified",
-          "review_id": "2026-12-07-ai-edilizia-ance-impiegati-travel"
+          "review_id": "2026-12-24-ai-edilizia-ance-impiegati-transfer"
         }
+      },
+      "relocation_months": {
+        "alone": "0.5",
+        "family": "1",
+        "excluded": [
+          "EDR",
+          "seniority",
+          "DIRETTIVO",
+          "CASH_HANDLING",
+          "GALLERIA",
+          "CASSONE_0_10",
+          "CASSONE_10_16",
+          "CASSONE_16_22",
+          "CASSONE_OLTRE_22",
+          "QUADRI_FUNZIONE",
+          "evr",
+          "mensa",
+          "trasporto",
+          "CAPOSQUADRA"
+        ],
+        "superminimi": true,
+        "member_hours": "40",
+        "divisor": "173"
       }
     },
     "notice": {
@@ -7033,6 +7057,36 @@
           "verified_at": "2026-12-24T16:00:00Z",
           "verification_status": "verified",
           "review_id": "2026-12-24-ai-edilizia-ance-impiegati-leave"
+        }
+      }
+    },
+    "paid_training": {
+      "apprentices_only": false,
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "ccnl-edilizia-industria-2025-coordinato",
+            "title": "CCNL 21 febbraio 2025 per i dipendenti delle imprese edili e affini, testo coordinato (ANCE)",
+            "kind": "associazione",
+            "url": "https://ance.it/wp-content/uploads/allegati/TESTO_COORDINATO_CCNL_2025.pdf",
+            "published_on": "2026-04-01",
+            "sha256": "22363708bbe4eec342bc220466f25fdb58a62564d52349e5f8addc05ffd55f08"
+          },
+          "page": "292",
+          "section": "Allegato 32, Protocollo formazione e sicurezza",
+          "quote": "I corsi di formazione professionalizzante non obbligatori per legge, svolti presso il sistema bilaterale edile, potranno essere effettuati anche nella giornata del sabato e le imprese saranno esonerate dal relativo versamento in Cassa Edile, nonché dal pagamento dello straordinario, fermo restando il riconoscimento della normale retribuzione."
+        },
+        "transformation": "The hours of a course on a Saturday are paid at the hourly quota (TrainingHoursEvent), with no overtime rate, to every clerk.",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-24T23:30:00Z",
+          "effective_from": null,
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-24T23:30:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-24-ai-edilizia-ance-impiegati-transfer"
         }
       }
     }
@@ -8375,6 +8429,30 @@
           "The 5% of the graduates, the 8% of the holders of a diploma and the 10% of the team leader were missing.",
           "An end in the probation paid the twelfths of the premio annuo: art. 64 gives it to who is 'non in prova'.",
           "The absence rule cited the text of 2010 and was derived: art. 44 of the text of 2025 has the same clause, so an unpaid absence is valued without a rate from the caller."
+        ]
+      },
+      {
+        "id": "2026-12-24-ai-edilizia-ance-impiegati-transfer",
+        "date": "2026-12-24",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Arts. 56 and 57 on the pages of the coordinated text: trasferta and transfer of the clerks; allegato 32, courses on a Saturday.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.travel_allowance",
+          "work_rules.paid_training"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://ance.it/wp-content/uploads/allegati/TESTO_COORDINATO_CCNL_2025.pdf",
+            "sha256": "22363708bbe4eec342bc220466f25fdb58a62564d52349e5f8addc05ffd55f08"
+          }
+        ],
+        "findings": [
+          "The indemnity of a transfer was missing: half a month or a month, and five days for each member of the family.",
+          "The 15% of the expenses of a trasferta cited the text of 2010: the text of 2025 is the same.",
+          "The hours of a course on a Saturday had no payment: they are due at the normal hour, without the overtime rate."
         ]
       }
     ],
