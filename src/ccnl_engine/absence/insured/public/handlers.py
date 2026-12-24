@@ -203,7 +203,7 @@ def _days_and_hours(
     effect = post_public_leave(
         capability, pay, span, clause.provenance.location, terms, ctx
     )
-    effect.issues = [*issues]
+    effect.issues += issues
     return effect
 
 

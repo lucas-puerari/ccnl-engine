@@ -184,7 +184,7 @@ def handle_public_parental(
         PARENTAL, pay, span, clause.provenance.location, terms, ctx
     )
     effect.limitations, income = _parental_limitations((), days, [*in_span], event)
-    effect.issues = [
+    effect.issues += [
         *_fact_issues(
             before is None, missing_sixth_end=False, cohort_unknown=days.cohort_unknown
         ),
@@ -243,7 +243,7 @@ def handle_public_parental_hours(
         days.rates(), [*in_span], event.individual_income, PARENTAL
     )
     local = agreement_issue(event.local_hourly_agreement, PARENTAL)
-    effect.issues = [
+    effect.issues += [
         *issues,
         *(i for i in (income, local) if i is not None),
         *_floor_notice(

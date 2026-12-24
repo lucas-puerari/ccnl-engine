@@ -29,6 +29,7 @@ from typing import TYPE_CHECKING
 
 from ccnl_engine.agreement.types import TaxSector
 from ccnl_engine.pay_item.rounding.policies import money
+from ccnl_engine.provenance.source.rule.models import ProvenanceStatus
 
 if TYPE_CHECKING:
     from collections.abc import Iterable, Mapping
@@ -68,10 +69,13 @@ class PublicPayer:
         clauses: The leaves its agreement pays.
         pension_rate: Its rate to the pension fund, which the ceiling of the
             extraordinary leave holds.
+        day_unsettled: Whether no clause of its agreement says what a day
+            without pay takes off (``AbsenceRules.provenance``).
     """
 
     clauses: tuple[EmployerPaidLeave, ...] = ()
     pension_rate: Decimal = _ZERO
+    day_unsettled: bool = False
 
     def clause(self, leave: PublicLeave) -> EmployerPaidLeave | None:
         """Return the clause on ``leave``.
@@ -115,10 +119,13 @@ def public_payer(ctx: RunContext) -> PublicPayer | None:
         return None
     work = ccnl.work_rules
     rules = None if work is None else work.insured_absence
+    absence = None if work is None else work.absence_rules
+    record = None if absence is None else absence.provenance
     inps = ctx.contract.year_rules.inps
     return PublicPayer(
         () if rules is None else rules.employer_paid,
         _ZERO if inps is None else inps.employer_rate,
+        record is None or record.status is not ProvenanceStatus.VERIFIED,
     )
 
 

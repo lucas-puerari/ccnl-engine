@@ -652,7 +652,7 @@
     "effective_until": "2024-12-31",
     "source": "https://quifinanza.it/lavoro/ccnl-istruzione-ricerca-2022-2024-tabelle-retributive/1011686/",
     "verification_status": "unverified",
-    "source_hash": "c9ede619c5add2d1589169f77d74c74eaeb043b0a56d4d08c73ae859a53d3c67",
+    "source_hash": "53f42930229764f3cd73e0cd4d9c9a6f2f7de1d6ef4602f90e9b9e4064256922",
     "published_at": "2026-09-07",
     "source_type": "commercial_secondary"
   },
@@ -668,19 +668,18 @@
         "status": "derived",
         "location": {
           "source_document": {
-            "document_id": "ccnl-area-ir-2022-2024",
-            "title": "CCNL Area Istruzione e Ricerca Dirigenza 2022-2024",
-            "kind": "tabella_retributiva",
-            "url": "https://www.aranagenzia.it/wp-content/uploads/2026/08/2026_08_06_CCNL-area-IR-2022-2024.pdf"
+            "document_id": "ccnl-funzioni-centrali-2022-2024",
+            "title": "CCNL Comparto Funzioni Centrali 2022-2024, 27 gennaio 2025",
+            "kind": "amministrazione",
+            "url": "https://www.aranagenzia.it/wp-content/uploads/2025/01/CCNL_L_C_FC_2022_2024.pdf",
+            "published_on": "2025-01-27",
+            "sha256": "7115a9eb2d432a906e9df8e5fcb275dae415cfe4edcebe9ac40ea0a494eff924"
           },
-          "section": "Art. 21 CCNL IR — Aspettativa (by_26 approx. di by_30 PA)"
+          "page": "46",
+          "section": "Art. 29 c. 4 (retribuzione giornaliera)",
+          "quote": "4. La retribuzione giornaliera si ottiene dividendo la corrispondente retribuzione mensile per 30."
         },
-        "extraction": {
-          "method": "manual",
-          "extraction_timestamp": "2026-09-08T00:00:00",
-          "verification_status": "unverified",
-          "effective_from": "2022-01-01"
-        }
+        "transformation": "The CCNL of the Area Istruzione e Ricerca (2016-2018, 2019-2021 and 2022-2024) states no daily pay and no deduction for a day without pay. The day takes the 1/30 of the comparto Funzioni Centrali (art. 29 c. 4, quoted), as the staff of the comparto Istruzione e Ricerca does. For the managers of the State schools, art. 364 R.D. 827/1924 counts the months of the fixed payments of the State \"tutti di trenta giorni\"."
       }
     },
     "leave_rules": {

@@ -212,29 +212,29 @@ _POSTS = {
         "366.78",
         "308.74",
     ),
-    # 4,009.26 / 156 x 7.6 x 5.
+    # CCNL 23.1.2024 art. 59 c. 3 (p. 96), "per 26": 4,009.26 / 26 x 5.
     "dirigenza-sanitaria-area-sanita-aran": _Post(
         "DIRIGENTE",
         _DIRIGENTE,
         "4009.26",
-        "976.61",
-        "195.32",
-        "337.53",
-        "907.72",
-        "268.39",
-        "217.68",
+        "771.01",
+        "154.20",
+        "341.17",
+        "917.50",
+        "286.59",
+        "232.44",
     ),
-    # 5,606.55 / 156 x 7.6 x 5.
+    # 5,606.55 / 26 x 5 = 1,078.18; its elements are rounded apart, a cent more.
     "dirigenza-sanitaria-medico-veterinaria-aran": _Post(
         "DIRIGENTE",
         _DIRIGENTE,
         "5606.55",
-        "1365.70",
-        "273.14",
-        "472.01",
-        "1269.35",
-        "375.32",
-        "217.68",
+        "1078.19",
+        "215.64",
+        "477.10",
+        "1283.04",
+        "400.76",
+        "232.44",
     ),
 }
 _POLICE = "forze-polizia-ordinamento-civile"
@@ -387,6 +387,30 @@ def test_the_thirty_first_day_of_the_sickness_of_the_child(ccnl: str) -> None:
     assert found["ivs_employee"] == Decimal(post.left)
     assert found["credit_employee"] == worked["credit_employee"]
     assert _tfr(result) == Decimal(post.tfr)
+
+
+#: The agreements that print the pay of a day: Funzioni Centrali art. 29 c. 4,
+#: Funzioni Locali art. 74 c. 4, Area Sanità art. 59 c. 3.
+_DAY_STATED = {
+    "funzioni-centrali-aran",
+    "funzioni-locali-aran",
+    "dirigenza-sanitaria-area-sanita-aran",
+    "dirigenza-sanitaria-medico-veterinaria-aran",
+}
+
+
+@pytest.mark.parametrize("ccnl", _POSTS, ids=list(_POSTS))
+def test_a_day_the_agreement_does_not_price_has_a_notice(ccnl: str) -> None:
+    """Days that lose pay say the quota is a reading; days paid whole do not."""
+    whole, reduced, unpaid = (
+        [i for i in _run(ccnl, e).issues if i.code == "public_leave_day_unsettled"]
+        for e in (_parental(25), _parental(30), _child(30))
+    )
+
+    assert whole == []
+    assert not any(issue.blocks for issue in (*reduced, *unpaid))
+    count = 0 if ccnl in _DAY_STATED else 1
+    assert (len(reduced), len(unpaid)) == (count, count)
 
 
 @pytest.mark.census("istruzione-ricerca-aran")

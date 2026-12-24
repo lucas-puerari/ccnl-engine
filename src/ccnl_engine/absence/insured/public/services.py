@@ -25,6 +25,7 @@ if TYPE_CHECKING:
 
 __all__ = [
     "CLAUSE_UNREAD",
+    "DAY_UNSETTLED",
     "EMPLOYER_PAYS",
     "UNPAID",
     "clause_unread",
@@ -34,6 +35,8 @@ __all__ = [
 
 #: Issue of a leave no clause of the agreement of the administration is read for.
 CLAUSE_UNREAD = "public_leave_clause_unread"
+#: Notice of days whose deduction no clause of the agreement states.
+DAY_UNSETTLED = "public_leave_day_unsettled"
 #: Reason of the decision of a leave the administration pays.
 EMPLOYER_PAYS = "public_employer_pays"
 #: Reason of the decision of days of leave without any pay.
@@ -75,6 +78,38 @@ def unpriced(issue: CalculationIssue, share: Decimal) -> list[CalculationIssue]:
     return [] if share == 1 else [issue]
 
 
+def _day_notice(
+    capability: str, pay: PublicPay, terms: InsuredTerms
+) -> list[CalculationIssue]:
+    """Say that the agreement does not state what a day without pay takes off.
+
+    Returns:
+        A notice on days whose loss depends on it; none for a leave paid whole,
+        which loses nothing at any quota.
+    """
+    payer, month = terms.public, terms.pay
+    if payer is None or month is None or not payer.day_unsettled:
+        return []
+    if pay.paid == pay.deduction and not pay.outside_tfs:
+        return []
+    method = month.quota.method.value
+    return [
+        CalculationIssue(
+            code=DAY_UNSETTLED,
+            message=(
+                f"the days of leave are deducted by {method}, a reading: the "
+                "agreement of the administration does not say what a day without "
+                "pay takes off (work_rules.absence_rules); compare the deduction "
+                "with the quota the administration applies"
+            ),
+            status=CalculationStatus.PROVISIONAL,
+            capability=capability,
+            cause=IssueCause.CONDITION,
+            blocks=False,
+        )
+    ]
+
+
 def post_public_leave(
     capability: str,
     pay: PublicPay,
@@ -100,7 +135,8 @@ def post_public_leave(
         path: Path of the rule in the agreement.
 
     Returns:
-        The items, entries, base deltas and decision of the leave.
+        The items, entries, base deltas and decision of the leave, with the
+        notice of days whose deduction the agreement does not state.
     """
     effect = post_lines(
         (
@@ -112,6 +148,7 @@ def post_public_leave(
     never = Decimal(0) if terms.pay is None else terms.pay.outside_tfr
     effect.tfr_delta = -money(pay.outside_tfs * (1 - never))
     effect.figurative_pay = pay.figurative
+    effect.issues = _day_notice(capability, pay, terms)
     effect.decisions = [
         CalculationDecision(
             capability=capability,

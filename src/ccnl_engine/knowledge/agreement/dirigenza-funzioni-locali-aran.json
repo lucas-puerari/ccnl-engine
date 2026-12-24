@@ -543,7 +543,7 @@
     "effective_until": "2024-12-31",
     "source": "https://www.truenumbers.it/ccnl-dirigenti-enti-locali-aumenti-arretrati/",
     "verification_status": "unverified",
-    "source_hash": "1c1c275488b78df9cf900df3bcd6b30229cd4bc3dbba0a947680d57a97d9bfe5",
+    "source_hash": "b0dd5993baa4ffaf943bd1a7b1e1d42d6dc93bd52f467f6a90fa79cf09014ac1",
     "published_at": "2026-09-07",
     "source_type": "commercial_secondary"
   },
@@ -559,19 +559,18 @@
         "status": "derived",
         "location": {
           "source_document": {
-            "document_id": "ccnl-area-fl-2022-2024",
-            "title": "CCNL Area Funzioni Locali Dirigenza 2022-2024",
-            "kind": "tabella_retributiva",
-            "url": "https://www.aranagenzia.it/wp-content/uploads/2026/02/2026_02_23_AREA-FL-2022-2024.pdf"
+            "document_id": "ccnl-funzioni-centrali-2022-2024",
+            "title": "CCNL Comparto Funzioni Centrali 2022-2024, 27 gennaio 2025",
+            "kind": "amministrazione",
+            "url": "https://www.aranagenzia.it/wp-content/uploads/2025/01/CCNL_L_C_FC_2022_2024.pdf",
+            "published_on": "2025-01-27",
+            "sha256": "7115a9eb2d432a906e9df8e5fcb275dae415cfe4edcebe9ac40ea0a494eff924"
           },
-          "section": "Art. 27 CCNL Area FL — Aspettativa (by_26 approx. di by_30 PA)"
+          "page": "46",
+          "section": "Art. 29 c. 4 (retribuzione giornaliera)",
+          "quote": "4. La retribuzione giornaliera si ottiene dividendo la corrispondente retribuzione mensile per 30."
         },
-        "extraction": {
-          "method": "manual",
-          "extraction_timestamp": "2026-09-08T00:00:00",
-          "verification_status": "unverified",
-          "effective_from": "2022-01-01"
-        }
+        "transformation": "The CCNL of the Area Funzioni Locali (2016-2018, 2019-2021 and 2022-2024) states no daily pay and no deduction for a day without pay. The texts of the other areas differ: 1/30 in the comparto Funzioni Centrali (art. 29 c. 4, quoted), 1/26 in the comparto of the same local administrations (CCNL Funzioni Locali 16.11.2022 art. 74 c. 4). The day takes 1/30, the smaller deduction of a working day."
       }
     },
     "leave_rules": {
