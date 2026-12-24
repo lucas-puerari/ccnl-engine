@@ -23,6 +23,7 @@ from ccnl_engine.sickness.integration.cumulation import SicknessCumulation
 from ccnl_engine.sickness.integration.hourly import HourlyEmployerIntegration
 from ccnl_engine.sickness.integration.share import FixedTermDailyShare
 from ccnl_engine.sickness.integration.tier import SicknessTier
+from ccnl_engine.sickness.owed.models import OwedSickPay
 from ccnl_engine.sickness.short.models import ShortSicknessDeductions
 
 _ONE = Decimal(1)
@@ -121,10 +122,8 @@ class SicknessRules(BaseModel):
         hospital_employer_share: Share of the gross daily pay the employer
             pays on each day of a hospital stay within the comporto
             (``SicknessEpisode.hospital_stays``): on top of the INPS share of
-            an indemnified day, and at least this share on a waiting day
-            (Commercio Art. 54 b: "un'indennità a carico del datore di
-            lavoro, pari al 60% della retribuzione lorda", "oltre a quanto
-            previsto dalla legislazione vigente"); ``None`` without it.
+            an indemnified day, at least this share on a waiting day (Commercio
+            Art. 54 b); ``None`` without it.
         after_probation: The CCNL treatment starts after the periodo di
             prova (``EmploymentPeriod.probation_until``; Commercio Art. 54:
             "a decorrere dal superamento del periodo di prova"): a day of the
@@ -134,9 +133,8 @@ class SicknessRules(BaseModel):
             independent of the INPS daily quota and statutory indemnity.
         employer_share: Share of the daily pay the employer adds to the
             INPS indemnity it pays, in place of a target rate (Pubblici
-            esercizi art. 250: 'una integrazione [...] pari al 28 per cento
-            della retribuzione'); none when INPS pays nothing.  A holiday of
-            ``holiday`` reaches its own target all the same.
+            esercizi art. 250: 28%); none when INPS pays nothing.  A holiday
+            of ``holiday`` reaches its own target all the same.
         rate_of_integration: Whether a rate below the full pay is a share of
             the integration up to the full pay, not of the pay (Esercizi
             cinematografici art. 64: "il 50% della integrazione datoriale").
@@ -167,6 +165,7 @@ class SicknessRules(BaseModel):
         daily_divisor_method: Daily quota of a sick day when not the
             absence rules' (lavoro domestico: calendar days, in thirtieths).
         holiday: The target of a national holiday in the sickness.
+        owed: Elements out of the treatment, and its loss by a missed check.
         short_absence_deductions: Deductions and double counting of the
             short events of a year (Igiene ambientale art. 43 G), applied
             when the employer states the option; ``None`` for none.
@@ -224,6 +223,7 @@ class SicknessRules(BaseModel):
     inps_regime: str | None = None
     daily_divisor_method: DailyDivisorMethod | None = None
     holiday: SicknessHoliday | None = None
+    owed: OwedSickPay | None = None
     short_absence_deductions: ShortSicknessDeductions | None = None
     provenance: RuleProvenance | None = None
     changes: tuple["SicknessRulesChange", ...] = ()

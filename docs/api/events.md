@@ -47,6 +47,8 @@ gross, net and employer cost according to its treatment; see
 
 ::: ccnl_engine.events.TrainingHoursEvent
 
+::: ccnl_engine.events.CallBackEvent
+
 ::: ccnl_engine.events.PieceworkEvent
 
 ::: ccnl_engine.events.AbsentTeammateEvent

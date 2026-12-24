@@ -63,6 +63,7 @@ from ccnl_engine.variable_pay.travel.inputs import TravelAllowanceEvent
 from ccnl_engine.working_time.availability.inputs import (
     IntermittentAvailabilityEvent,
 )
+from ccnl_engine.working_time.call_back.inputs import CallBackEvent
 from ccnl_engine.working_time.inputs import (
     HolidayWorkEvent,
     HolidayWorkKind,
@@ -85,6 +86,7 @@ __all__ = [
     "BoardLodgingEvent",
     "BoardTakenEvent",
     "BonusEvent",
+    "CallBackEvent",
     "DisabilityPermitEvent",
     "DisciplinaryFineEvent",
     "ExtraordinaryLeaveEvent",

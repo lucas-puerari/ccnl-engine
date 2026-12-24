@@ -78,7 +78,9 @@ class RelocationMonths(BaseModel):
     retribuzione se avente familiari a carico e mezza mensilità se non avente
     carichi di famiglia"; IV: "Nel caso che l'Azienda metta a disposizione del
     lavoratore un alloggio nella nuova sede di lavoro tali indennità sono
-    ridotte alla metà".
+    ridotte alla metà".  Edilizia ANCE art. 57: half a month or a month of
+    the elements 1 to 5 of art. 44 and "cinque giornate degli elementi di cui
+    sopra per ogni componente il nucleo familiare che con lui si trasferisce".
 
     Attributes:
         alone: Months of a worker without dependants.
@@ -86,10 +88,20 @@ class RelocationMonths(BaseModel):
         lodged_share: Share paid when the employer gives a lodging at the new
             place (``TravelAllowanceEvent.meals_lodging`` other than
             ``"none"``).
+        excluded: Codes of the elements the month of pay leaves out.
+        superminimi: Whether the individual elements paid in the extra months
+            are in the month of pay.
+        member_hours: Hours of pay added for each dependant or child moving
+            along; ``None`` when the CCNL pays none.
+        divisor: Hours of a month of pay, with ``member_hours``.
     """
 
     model_config = ConfigDict(extra="forbid", frozen=True)
 
     alone: Decimal = Field(gt=0)
     family: Decimal = Field(gt=0)
-    lodged_share: Decimal = Field(gt=0, le=1)
+    lodged_share: Decimal = Field(default=Decimal(1), gt=0, le=1)
+    excluded: tuple[str, ...] = ()
+    superminimi: bool = False
+    member_hours: Decimal | None = Field(default=None, gt=0)
+    divisor: Decimal = Field(default=Decimal(173), gt=0)

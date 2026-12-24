@@ -11,7 +11,7 @@ from ccnl_engine.errors import InvalidInputError
 from ccnl_engine.variable_pay.travel.inputs import TravelAllowanceEvent
 from ccnl_engine.variable_pay.travel.terms import TravelTerms
 from ccnl_engine.working_time.availability.handlers import AvailabilityTerms
-from ccnl_engine.working_time.hourly.components import cash_pay, components
+from ccnl_engine.working_time.hourly.components import cash_pay, components, superminimi
 from ccnl_engine.working_time.hourly.services import hourly_terms
 from ccnl_engine.working_time.inputs import OvertimeEvent
 from ccnl_engine.working_time.overtime.policies import CCNLOvertimeBands
@@ -66,6 +66,7 @@ def travel_terms(ctx: RunContext) -> TravelTerms:
         ctx.request.employer.subsector,
         hourly_terms(ctx),
         tuple(e for e in ctx.request.events if isinstance(e, TravelAllowanceEvent)),
+        superminimi(chain),
     )
 
 

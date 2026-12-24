@@ -39,6 +39,7 @@ from ccnl_engine.sickness.indemnity.services import (
     inps_rule,
 )
 from ccnl_engine.sickness.models import SicknessHistory
+from ccnl_engine.sickness.owed.rules import pay_share
 from ccnl_engine.sickness.seasonal.rules import paid_by_inps
 from ccnl_engine.sickness.short.rules import applied_rules
 from ccnl_engine.sickness.term.rules import DailyQuota, SicknessTerms
@@ -186,6 +187,7 @@ def sickness_terms(ctx: RunContext) -> SicknessTerms:
             fixed_term=contract.type == "fixed_term",
             seasonal_direct=paid_by_inps(contract, ccnl_rules.seasonal_advanced),
             holidays=_holidays(ctx, ccnl_rules),
+            pay_share=pay_share(ctx.regular_chain, ccnl_rules.owed),
         )
         cover_fact = _CATEGORY if cover is None and category is None else None
     provenance = None if ccnl_rules is None else ccnl_rules.provenance
