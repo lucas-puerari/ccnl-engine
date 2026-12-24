@@ -39,7 +39,10 @@ def test_ccnl_limits_and_sources() -> None:
     assert rows["funivie-anef"].cells.limits == "—"
     logistica = rows["logistica-trasporto-confetra"].cells.limits
     assert logistica == "—"
-    assert rows["sanita-aran"].cells.limits == "base_salary"
+    assert rows["sanita-aran"].cells.limits == (
+        "absence, base_salary, disability_permits, gender_violence_leave, "
+        "maternity_leave, parental_leave, paternity_leave, sickness"
+    )
     assert (
         rows["autoferrotranvieri-internavigatori"].cells.limits == "termination_notice"
     )
