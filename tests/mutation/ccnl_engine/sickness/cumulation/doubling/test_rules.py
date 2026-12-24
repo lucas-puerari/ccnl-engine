@@ -94,7 +94,6 @@ def test_nothing_without_the_rule() -> None:
 
 def test_a_long_absence_need_not_be_serious() -> None:
     """The first 90 days of an absence over 30 days; Cinema asks a serious one."""
-
     other = _OTHER
     assert other is not None
 
