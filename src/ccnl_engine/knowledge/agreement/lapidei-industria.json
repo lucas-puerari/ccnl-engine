@@ -380,7 +380,25 @@
         "review_id": "2026-12-07-ai-lapidei-completeness"
       },
       "transformation": "The apprentice's pay less its employee contributions is capped at the qualified worker's pay of the same level less the ordinary employee contributions, as for Turismo."
-    }
+    },
+    "renewals": [
+      {
+        "signed_on": "2025-07-14",
+        "tables_from": "2025-07-01",
+        "source": {
+          "source_document": {
+            "document_id": "lapidei-industria-src-f0ab13f1",
+            "title": "lapidei-industria: renew2025.pdf",
+            "kind": "associazione",
+            "url": "https://www.fenealuil.it/wp-content/uploads/2025/07/Rinnovo-CCNL-Lapidei-Industria-2025-2028.pdf",
+            "sha256": "f0ab13f1548b8063201d9dc061f48bf81fac02d735903c85d1e3bf477b11cdac"
+          },
+          "page": "2",
+          "section": "Art. 8, minimi tabellari mensili, row C; the signed scan prints no date of signature",
+          "quote": "C 136 1.502,64 1.582,64 1.662,64 1.742,64"
+        }
+      }
+    ]
   },
   "levels": [
     {
@@ -3264,7 +3282,7 @@
     "effective_until": null,
     "source": "https://www.consulenza.it/Contenuti/Scadenziario/Scadenza/19851/lapidei-industria",
     "verification_status": "verified",
-    "source_hash": "90050f41610fce18b590af2f46a61c641ba86c3c2ad11b232f111451d11c48c0",
+    "source_hash": "ec07ec93f03fd97e47267f6e0e0ae53a3147658c61010fa58048419d35315a00",
     "published_at": "2026-09-07",
     "source_type": "commercial_secondary"
   },
@@ -3415,7 +3433,8 @@
             ]
           },
           "applies_to_kinds": [
-            "holiday"
+            "holiday",
+            "sunday"
           ],
           "provenance": {
             "status": "verified",
@@ -3435,13 +3454,14 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
-              "extraction_timestamp": "2026-12-19T00:00:00Z",
+              "extraction_timestamp": "2026-12-23T17:41:57Z",
               "effective_from": "2008-04-17",
-              "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-12-19T00:00:00Z",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T17:41:57Z",
               "verification_status": "verified",
-              "review_id": "2026-12-19-ai-lapidei-overtime-rates"
-            }
+              "review_id": "2026-12-23-ai-lapidei-industria-sunday-rest"
+            },
+            "note": "The Sunday of who rests on another day is here by the general criterion (the worker-favourable reading): art. 17 (PDF p. 25) 'E' considerato lavoro festivo quello compiuto nei giorni di domenica o nei giorni compensativi di riposo settimanale e nelle ricorrenze festive', and the 12% of row 7 names the festive work with a compensatory rest, not its overtime. The other reading pays the 30% of a weekday, because art. 18 a) lists 'le domeniche oppure i giorni di riposo compensativo'."
           }
         },
         {
@@ -3722,18 +3742,18 @@
         },
         {
           "code": "U_SUNDAY_3",
-          "description": "Domenica festiva senza riposo compensativo.",
+          "description": "Lavoro ordinario di domenica con riposo in altro giorno.",
           "work": "sunday",
           "rate": {
             "periods": [
               {
                 "valid_from": "2008-04-17",
                 "valid_until": null,
-                "value": "0.50"
+                "value": "0.12"
               }
             ]
           },
-          "hours_paid_apart": null,
+          "hours_paid_apart": false,
           "provenance": {
             "status": "verified",
             "location": {
@@ -3745,20 +3765,21 @@
                 "sha256": "6f52943b02b4a1e2e6a487789f08da8b7a6d2f9dea5c94ef9dbe705a2dd49f67"
               },
               "page": "26",
-              "section": "Art. 17, comma 8, n. 3; definizione: comma 5, pag. 25",
-              "quote": "3) Lavoro festivo, lavoro straordinario festivi: 50%"
+              "section": "Art. 17, comma 8, n. 7; definizione: comma 5, pag. 25",
+              "quote": "7) Lavoro festivo con riposo compensativo: 12%."
             },
-            "transformation": "Domenica festiva senza riposo compensativo.",
+            "transformation": "Ordinary hours inside the schedule, already paid by the monthly salary: the premium alone.",
             "extraction": {
               "method": "ai",
               "model": "gpt-6-sol",
-              "extraction_timestamp": "2026-12-05T00:00:00Z",
+              "extraction_timestamp": "2026-12-23T17:41:57Z",
               "effective_from": "2008-04-17",
-              "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-12-05T00:00:00Z",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T17:41:57Z",
               "verification_status": "verified",
-              "review_id": "2026-12-05-ai-lapidei-industria-time-supplements"
-            }
+              "review_id": "2026-12-23-ai-lapidei-industria-sunday-rest"
+            },
+            "note": "The Sunday without a rest on another day is work on the rest day (U_REST_DAY_4), 50%."
           }
         }
       ]
@@ -4492,6 +4513,51 @@
         ],
         "findings": [
           "Art. 18 pays a 25th for 'una delle festività indicate alle lettere b), c) e d)' on a Sunday or on the compensatory rest day; letter d) is the S. Patrono."
+        ]
+      },
+      {
+        "id": "2026-12-23-ai-lapidei-industria-renewal-increase",
+        "date": "2026-12-23",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Signing date and first tranche of the renewal that set the minimo tabellare in force, read in the agreement.",
+        "independence": "same_process",
+        "checked": [
+          "renewals"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.fenealuil.it/wp-content/uploads/2025/07/Rinnovo-CCNL-Lapidei-Industria-2025-2028.pdf",
+            "sha256": "f0ab13f1548b8063201d9dc061f48bf81fac02d735903c85d1e3bf477b11cdac"
+          }
+        ],
+        "findings": [
+          "The renewal is inside the signing window of L. 199/2025 art. 1 c. 7: the increment of the minimo is measured, and the 5% substitute tax applies to an eligible worker.",
+          "The signed scan prints no date. The union letter closing the consultation, published by ilccnl.it with the consolidated text, says the agreement was signed on 10 July 2025 and completed on 14 July 2025; the same page dates a first accord 10 June 2025. Every one of them is inside the window, so the tax does not change."
+        ]
+      },
+      {
+        "id": "2026-12-23-ai-lapidei-industria-sunday-rest",
+        "date": "2026-12-23",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "The Sunday of a worker who rests on another day: arts. 17 and 18 (PDF pp. 25-26), page images.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.time_supplements.overtime_bands",
+          "work_rules.time_supplements.supplement_bands"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.filleacgil.net/images/ORGANIZZAZIONE/CONTRATTI_E_TABELLE/LAPIDEI/CCNL_LAPIDEI_INDUSTRIA_2008_TESTO_COMPLETO.pdf",
+            "sha256": "6f52943b02b4a1e2e6a487789f08da8b7a6d2f9dea5c94ef9dbe705a2dd49f67"
+          }
+        ],
+        "findings": [
+          "The ordinary hours on the Sunday of who rests on another day were paid 50%, the rate of the festive work without a rest: row 7 pays 'Lavoro festivo con riposo compensativo: 12%'.",
+          "The overtime of that Sunday was paid as on a weekday, 30%. Art. 17 counts the Sundays among the festive days and its row 3 pays 'lavoro straordinario festivi: 50%', with no lower row for a rest on another day: 50% by the general criterion, 30% declared as the other reading."
         ]
       }
     ]

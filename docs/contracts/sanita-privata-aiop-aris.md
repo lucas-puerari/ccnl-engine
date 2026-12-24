@@ -51,7 +51,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Last renewal** | 2020-10-08 |
-| **Last review** | 2026-12-11 |
+| **Last review** | 2026-12-24 |
 | **Latest salary tranche** | 2020-07-01 |
 
 ## Review history
@@ -77,6 +77,8 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-12-07 | claude-opus-5-5 (ai) | Art. 56 frozen RIA, art. 61 c) rotating-shift roles and art. 60 adoption of the pronta disponibilità: what the caller states. | confirmed | The three amounts are facts of the worker or of the employer's roster the caller states; no CCNL amount is missing.<br>The statutory IPCA adjustment of the coverage note has no official text in four searches: left open and escalated. |
 | 2026-12-07 | claude-opus-5-5 (ai) | Arts. 30, 31, 60, 61(a)-(b), 66 and 73: holiday and Sunday turns, radiation risk, on-call TFR; the statutory IPCA note. | corrected | Art. 61(b) pp. 90-91: the indennità festiva of EUR 17.82 (more than half of the turn) or EUR 8.91 (at least two hours, at most half) per turn, one per festività; art. 30 p. 41 pays it on a Sunday worked by a worker resting on another day; art. 31 p. 42 gives a corresponding rest within four months, or the hours paid apart when it cannot be taken. Modelled as per-turn bands by service.<br>Art. 61(a) p. 90: radiation risk EUR 1,239.50 a year, fractioned by actual service, to radiation-protection category A and to the TSRM; art. 66 p. 96 leaves it out of the tredicesima; art. 73 p. 99 'indennità specifiche' puts it in the TFR. Modelled as a role allowance of 103.29 a month on every level.<br>Art. 60 p. 90: the pronta disponibilità enters the TFR base as an indennità specifica (maintainer decision of 2026-12-07, general criterion: worker-favourable reading); the previous non-TFR choice was unverified.<br>The statutory IPCA adjustment note cited a 'Decreto Lavoro 2026' with no official text: deleted by the maintainer's decision of 2026-12-07, to reopen only if a text appears. |
 | 2026-12-11 | claude-opus-5-5 (ai) | Art. 72 permanent-employment notice and Art. 73 TFR base, against the 2020 full agreement | confirmed | Thirty calendar days for all permanent employees past probation; Art. 73 expressly lists substitute notice indemnity in the TFR base; fixed-term formula not represented. |
+| 2026-12-23 | claude-opus-5-6 (ai) | Art. 43, Infortunio sul lavoro and Trattamento economico b), PDF pp. 59-60, on the page images: the pay of a work injury. | corrected | Art. 43 pays a work injury in full to the 365th day and has 60% of the pay advanced: neither was in the file, and a work injury was paid the measures of the law alone. |
+| 2026-12-24 | claude-opus-5-6 (ai) | The working week and the hourly divisor, PDF pages 19, 20 and 88, on the page images. | corrected | The file divided the month by 156 for every level: the levels of 38 hours (D4, DS4, E, E1, E2) divide by 164.58.<br>The INAIL daily base of a run that states no week took 40 hours: 36, or 38 on those levels. |
 
 ## Salary table
 
@@ -165,7 +167,7 @@ Each simplification below is a model limitation of the registry. An open limitat
     **Remediation:** Resolved (review of 2026-12-07). Maintainer decision of 2026-12-07 (general criterion: rare cases through the closest existing input): the adoption of the pronta disponibilità and the profiles it covers are set by the enterprise after the consultation of art. 8 (a verbale even without agreement, art. 60, AIOP PDF pp. 126-127); the turns the employer states are paid at the art. 60 rates, the reading favourable to the worker who served them.
 
 !!! note "sickness_inps_daily_base · sickness · impact unknown · resolved"
-    The INPS share of a sick day is computed on the INPS daily base of the episode, on the days INPS pays (the weekdays of an operaio, every day but the national holidays on a Sunday of an impiegato, point 7.3 of INPS circ. 134368/1981): the retribuzione media globale giornaliera of the month before the illness (INPS circ. 134368/1981 point 11; circ. 55/2024 Allegato 1), whole or partial month, impiegato or operaio, or for the lavoratori dello spettacolo the average pay of the last 40 daily contributions, capped for a fixed-term worker (INPS circ. 132/2021 par. 2.4). The base is a fact of the payroll history the episode states (SicknessEpisode.inps_base).
+    The INPS share of a sick day is computed on the INPS daily base of the episode, on the days INPS pays (the weekdays of an operaio, every day but the national holidays on a Sunday of an impiegato, points 7.2.1 and 7.2.2 of INPS circ. 134368/1981): the retribuzione media globale giornaliera of the month before the illness (INPS circ. 134368/1981 point 11; circ. 55/2024 Allegato 1), whole or partial month, impiegato or operaio, or for the lavoratori dello spettacolo the average pay of the last 40 daily contributions, capped for a fixed-term worker (INPS circ. 132/2021 par. 2.4). The base is a fact of the payroll history the episode states (SicknessEpisode.inps_base).
 
     **Applies when:** `sickness` applies; the run takes the engine code path.
 
@@ -318,6 +320,13 @@ Each simplification below is a model limitation of the registry. An open limitat
 
     **Remediation:** Resolved: the extra deduction is an input of the enrolment.
 
+!!! note "inps_minimum_extra_month · inps_employee · impact unknown · resolved"
+    A thirteenth or a fourteenth paid by a run of its own is contributed on its pay, and the ordinary run of the same month is still raised to the minimum daily pay of D.L. 463/1983 art. 7 c. 1 when it is below it. No source found says for every employee whether the extra month counts toward the minimum of the month it is paid in. Reading not taken: it counts, as INPS circ. 196/1995 says for the Fondo Volo, so all or part of the raise of the ordinary run is not due and the contributions shown are too high. The base of the run of the extra month is the same in both readings. Largest difference measured in 2026 (full time, no apprentices): sistemazioni-idraulico-forestali-impiegati level I1, June and December, 438 euros of base each, 38.72 for the worker and 112.26 for the employer.
+
+    **Applies when:** `inps_employee` applies; the run takes the engine code path.
+
+    **Remediation:** Closed as a declared reading, not by a source: general criterion for a silent text. The run of the extra month and the raised ordinary run carry the notice inps_minimum_base_extra_month, which does not block. An INPS text for every employee that counts the extra month in its month would lower the raise of the ordinary run. An adjustment and the ratei settled at termination stay blocked, since there the reading can move the base of the run.
+
 ## Sources
 
 | Document | Kind | Date | URL |
@@ -334,7 +343,7 @@ Each simplification below is a model limitation of the registry. An open limitat
     
     CCNL covers ospedalieri, IRCCS, riabilitazione (AIOP/ARIS members). Does not apply to RSA governed by separate AIOP RSA or Uneba agreements.
     
-    hourly_divisor=156 (Art. 58: paga giornaliera=monthly/26, oraria=giornaliera/6 for 36h/week). Levels D4, DS4, E, E1, E2 work 38h/week per Art. 18 (oraria=giornaliera/6.33, exact divisor≈164.6), modelled as 156 uniformly.
+    hourly_divisor=156 (Art. 58: paga giornaliera=monthly/26, oraria=giornaliera/6 for 36h/week). Levels D4, DS4, E, E1, E2 work 38h/week per Art. 18 (oraria=giornaliera/6.33): their divisor is 164.58.
     
     Apprenticeship (Art. 23 §14, Art. 23 §2): destination levels are the four category entry positions A, B, C, D only. Horizontal-progression steps (A1-A4, B1-B4, C1-C4, D1-D4) are not apprenticeship destinations. DS and E categories excluded per Art. 23 §2. OSS and Albo-registered health professions excluded per Art. 23 §2 but per-qualification restriction not modellable at level granularity.
     

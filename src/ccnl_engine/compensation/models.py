@@ -14,7 +14,7 @@ from ccnl_engine.compensation.accrual_comparison.models import (
 from ccnl_engine.compensation.accrual_rule.models import ExtraMonthAccrualRule
 from ccnl_engine.compensation.allowance.models import Allowance as Allowance  # noqa: PLC0414
 from ccnl_engine.compensation.cohort.models import ClassTable, CohortSalary
-from ccnl_engine.compensation.entry.models import TransitionHireBand
+from ccnl_engine.compensation.entry.models import LevelPassage, TransitionHireBand
 from ccnl_engine.compensation.equalisation.models import EqualisationElement
 from ccnl_engine.compensation.fixed_term.models import FixedTermPay
 from ccnl_engine.compensation.holiday_bonus.models import HolidayBonus
@@ -66,7 +66,8 @@ class CCNLParameters(BaseModel):
     ``hourly_divisor_by_category``: the divisor of a category, in place of
     ``hourly_divisor`` (Grafica Parte terza art. 3: impiegati "per 170");
     ``accrual_rule_by_category``: the clause on the fraction of a month of a
-    category, ``accrual_rule`` holding that of the categories not listed.
+    category, ``accrual_rule`` holding that of the categories not listed;
+    ``accrual_rule_fixed_term``: the clause of the fixed terms (Terme art. 37 III).
     ``flat_pay_max_weekly_hours``: hours at the full minimum (domestic: 30);
     ``solidarity_fund``: D.Lgs. 148/2015 art. 26, ``solidarity_funds`` the
     funds by INPS sector and date the run selects it from; ``raccordo_element``: ERC;
@@ -135,6 +136,7 @@ class CCNLParameters(BaseModel):
     accrual_rule_by_category: dict[WorkerCategory, ExtraMonthAccrualRule] = Field(
         default_factory=dict
     )
+    accrual_rule_fixed_term: ExtraMonthAccrualRule | None = None
     thirteenth_payment_day: PaymentDay | None = None
     fourteenth_payment_day: PaymentDay | None = None
     assistance_contribution: AssistanceContribution | None = None
@@ -243,6 +245,7 @@ class Level(BaseModel):
         transition_service_months: Entry promotion after these months of
             effective service from the hire date, pushed later by the days
             not of effective service (:mod:`~ccnl_engine.compensation.entry.service`).
+        passages: Passages to a higher level the run notices and does not apply.
         fixed_allowances, category: Fixed allowances and optional worker category.
         flat_pay_max_weekly_hours: As the CCNL parameter, for this level alone
             (lavoro domestico Tabelle D and E).
@@ -277,6 +280,7 @@ class Level(BaseModel):
     transition_by: date | None = None
     transition_apprentice_months: int | None = Field(default=None, gt=0)
     transition_service_months: int | None = Field(default=None, gt=0)
+    passages: tuple[LevelPassage, ...] = ()
     provenance: RuleProvenance | None = None
 
     @model_validator(mode="after")

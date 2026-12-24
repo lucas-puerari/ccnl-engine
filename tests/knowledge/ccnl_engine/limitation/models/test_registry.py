@@ -123,6 +123,7 @@ def test_engine_limitations_are_raised_by_their_code() -> None:
         "arrears_unused_deductions",
         "una_tantum_readings",
         "inps_minimum_base_exempt_category",
+        "inps_minimum_extra_month",
         "dual_apprenticeship_contributions",
         "dual_final_settlement_hours",
         _MIDPOINT,

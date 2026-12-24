@@ -35,6 +35,51 @@ a mid-year projection runs on only while its residual equals the excess
 still paid; otherwise it ends and the conguaglio settles the balance: it
 pays the credit still due, or opens a new recovery of the excess.
 
+## Pay under a substitute tax
+
+Pay taxed apart is outside the reddito complessivo (TUIR art. 3 c. 3 lett. a),
+so it is outside every threshold and deduction measured on it. One test counts
+it: whether the gross tax is above the work deduction, for the trattamento
+integrativo up to 15,000 EUR. The Agenzia delle Entrate wants it there "per
+evitare penalizzazioni": without it a worker would lose 1,200 EUR a year
+because a raise is taxed at 5%.
+
+| Test | Renewal increments 5% | Night, holiday, shift 15% | Premio di risultato | Source |
+|---|---|---|---|---|
+| Trattamento integrativo, gross tax above the work deduction (up to 15,000) | in, on both sides | in, on both sides | in, on both sides | circ. 2/E/2026 pp. 7 and 12; circ. 29/E/2020 par. 1; circ. 28/E/2016 par. 1.5; circolare di liquidazione 730/2026 par. 8.2.3.3 |
+| Trattamento integrativo, thresholds of 15,000 and 28,000 | out | out | out | TUIR art. 3; circ. 28/E/2016 par. 1.5; circolare 730/2026 par. 8.2.3.2 |
+| Trattamento integrativo above 15,000, deductions less gross tax | out | out | out | circolare 730/2026 par. 8.2.6.2 ("Rigo 16", the ordinary tax) |
+| Somma esente, threshold of 20,000 | out | out | out | TUIR art. 3; circolare 730/2026 par. 8.3.2 and 19.33 |
+| Ulteriore detrazione, 20,000, 32,000 and 40,000 | out | out | out | the same; circ. 2/E/2026 p. 7 |
+| Art. 12 and 13 TUIR deductions | out | out | out | circ. 2/E/2026 p. 7; circ. 28/E/2016 par. 1.5 |
+| Regional and municipal surtax | out | out | out | L. 199/2025 art. 1 cc. 7 and 10; D.Lgs. 446/1997 art. 50 c. 2; D.Lgs. 360/1998 art. 1 c. 4 |
+
+Income other than employment, which the worker states, counts in the thresholds
+and stays out of both sides of the gross tax test (circolare 730/2026 par.
+8.2.3.3).
+
+The circolare di liquidazione rules on the income of 2025, when the premio di
+risultato was the only one of the three; the circulars of 2026 give the other
+two the same treatment.
+
+The trattamento integrativo speciale of the tourism sector (L. 199/2025 art. 1
+c. 18) is no substitute tax: it "non concorre alla formazione del reddito", and
+no test counts it.
+
+The run records what it compared: `substitute_income`, `tested_irpef_gross` and
+`tested_work_deduction` beside `irpef_gross` and `work_deduction`. The state
+keeps the pay already taxed apart in `cash.earnings.renewal_taxed`,
+`cash.work_time_regime.used` and `cash.fringe.pdr`; a state imported from
+another provider states the first as `OpeningBalances.renewal_taxed`.
+
+One point is written nowhere: whether the percentage of the somma esente (7.1%,
+5.3% or 4.8%) applies to the pay under a substitute tax too. L. 207/2024 art. 1
+c. 4 says "reddito di lavoro dipendente del contribuente". The engine leaves
+that pay out. The nearest text is on another case: for the impatriati, circ.
+4/E/2025 par. 1.2 applies the percentage "alla sola quota imponibile". Counted,
+the pay would raise the somma esente by its percentage: 90.72 EUR a year on
+1,890 EUR of increments at 4.8%.
+
 ## Ulteriore detrazione recognized and recovered
 
 L. 207/2024 art. 1 c. 7: the employer recognizes the deduction of c. 6 "in
@@ -123,5 +168,5 @@ a condition of a dependant is unknown, or
 (`substitute_tax_applied` or `annual_limit_reached`, only for a bonus routed
 to the PdR substitute tax), `fringe_benefit` (`within_threshold`,
 `above_threshold` or `above_threshold_retroactive`, one per `FringeEvent`,
-see [Fringe benefits](work-rules-events.md#fringe-benefits)) and the substitute tax
+see [Fringe benefits](work-rules-taxed-events.md#fringe-benefits)) and the substitute tax
 regimes described in [Substitute tax regimes](substitute-tax-regimes.md).

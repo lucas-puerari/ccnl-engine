@@ -41,9 +41,11 @@ ROLE_DEFAULTS: Mapping[str, FieldDefault] = {
         "employment.una_tantum_reduced_months",
         FactEnforcement.REPORTED,
         "unknown months of the covered period lost to unpaid absences, part "
-        "time and agreed reductions of hours: an una tantum whose clause "
+        "time (left out where the clause pays it a flat share) and agreed "
+        "reductions of hours: an una tantum whose clause "
         "reduces for them is not paid and its decision is incomplete with "
-        "una_tantum_reduced_months_missing; zero states none",
+        "una_tantum_reduced_months_missing, with a missing_fact blocker; zero "
+        "states none",
     ),
     "Employment.fund_opt_ins": requires_fact(
         "contractual_funds",
@@ -63,6 +65,14 @@ ROLE_DEFAULTS: Mapping[str, FieldDefault] = {
         "one (QuAS, Turismo art. 144 c. 3): the fee is charged in the month of "
         "hiring with a non-blocking fund_first_enrolment_unknown notice; an "
         "empty set states that the worker was in none",
+    ),
+    "EmployerProfile.funds_joined_on": requires_fact(
+        "contractual_funds",
+        "employer.funds_joined_on",
+        FactEnforcement.REPORTED,
+        "unknown day the firm joined a fund that charges a fee for it (Fondo "
+        "Est, Commercio): no fee, with a non-blocking "
+        "fund_firm_joining_unknown notice of the amount in the month of hiring",
     ),
     "Employment.roles": requires_fact(
         "base_salary",

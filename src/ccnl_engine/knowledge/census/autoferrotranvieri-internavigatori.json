@@ -2452,11 +2452,13 @@
         "section": "All. 4 art. 2 comma 3"
       },
       "discriminant": "anav_coverage",
-      "rule": "ccnl/autoferrotranvieri-internavigatori:workplace_injury",
-      "calculation": "workplace_injury",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Top up ANAV injury for entire certified period. Collect a specific pytest node."
+      "rule": "src/ccnl_engine/knowledge/agreement/autoferrotranvieri-internavigatori.json#work_rules.insured_absence.injury",
+      "calculation": "src/ccnl_engine: workplace_injury",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_injury_advance_share_text.py::test_autoferrotranvieri"
+      ],
+      "remediation": "Recheck the agreements of 2005 at the next renewal"
     },
     {
       "id": "workplace_injury_anav_non_rd148_after_four_days",
@@ -2467,11 +2469,13 @@
         "section": "All. 4 addendum art. 2"
       },
       "discriminant": "anav_non_rd148_after_four_days",
-      "rule": "ccnl/autoferrotranvieri-internavigatori:workplace_injury",
-      "calculation": "workplace_injury",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Top up day five onward to ANAV first-six-month sickness treatment. Collect a specific pytest node."
+      "rule": "src/ccnl_engine/knowledge/agreement/autoferrotranvieri-internavigatori.json#work_rules.insured_absence.injury",
+      "calculation": "src/ccnl_engine: workplace_injury",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_injury_advance_share_text.py::test_autoferrotranvieri"
+      ],
+      "remediation": "Recheck the agreements of 2005 at the next renewal"
     },
     {
       "id": "workplace_injury_anav_non_rd148_first_four_days",
@@ -2482,11 +2486,13 @@
         "section": "All. 4 addendum art. 2"
       },
       "discriminant": "anav_non_rd148_first_four_days",
-      "rule": "ccnl/autoferrotranvieri-internavigatori:workplace_injury",
-      "calculation": "workplace_injury",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Pay event day normal wage and subsequent three days 100% normal wage. Collect a specific pytest node."
+      "rule": "src/ccnl_engine/knowledge/agreement/autoferrotranvieri-internavigatori.json#work_rules.insured_absence.injury",
+      "calculation": "src/ccnl_engine: workplace_injury",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_injury_advance_share_text.py::test_autoferrotranvieri"
+      ],
+      "remediation": "Recheck the agreements of 2005 at the next renewal"
     },
     {
       "id": "workplace_injury_auxiliary_apprentice",
@@ -2527,11 +2533,13 @@
         "section": "All. 3 art. 2 comma 3"
       },
       "discriminant": "permanent_inail_topup",
-      "rule": "ccnl/autoferrotranvieri-internavigatori:workplace_injury",
-      "calculation": "workplace_injury",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Top up INAIL to art. 1 sickness basis throughout certified injury. Collect a specific pytest node."
+      "rule": "src/ccnl_engine/knowledge/agreement/autoferrotranvieri-internavigatori.json#work_rules.insured_absence.injury",
+      "calculation": "src/ccnl_engine: workplace_injury",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_injury_advance_share_text.py::test_autoferrotranvieri"
+      ],
+      "remediation": "Recheck the agreements of 2005 at the next renewal"
     }
   ]
 }

@@ -6,7 +6,8 @@ from datetime import date
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine.absence.insured.maternity_holiday import day_quota
+from ccnl_engine.absence.insured.maternity_holiday import holiday_quota
+from ccnl_engine.compensation.proration.rules import SUNDAY
 from ccnl_engine.pay_item.rounding.policies import money
 
 if TYPE_CHECKING:
@@ -49,7 +50,7 @@ def _covers(target: MaternityHoliday | None, day: date) -> bool:
     Returns:
         ``True`` for a weekday, and for a Sunday when the clause covers them.
     """
-    return day.weekday() != 6 or (target is not None and target.includes_sundays)
+    return day.weekday() != SUNDAY or (target is not None and target.includes_sundays)
 
 
 def parental_holiday_units(
@@ -113,6 +114,6 @@ def parental_holiday_extra(
         ordinary = supplements.get(day, Decimal(0))
         if day in sixth_days:
             ordinary = max(ordinary, sixth_rate * daily - insurer, Decimal(0))
-        quota = day_quota(pay) if day.weekday() == 6 else pay.deducted(day, day)[1]
+        quota = holiday_quota(pay, day)
         extra += max(target.rate * quota - insurer - ordinary, Decimal(0))
     return money(extra)

@@ -50,7 +50,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Last renewal** | 2025-02-18 |
-| **Last review** | 2026-12-22 |
+| **Last review** | 2026-12-23 |
 | **Latest salary tranche** | 2027-01-01 |
 
 ## Review history
@@ -72,6 +72,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-12-11 | claude-opus-5-5 (ai) | Art. 64 and art. 14 Parte Operai (2013 coordinated text, CNEL 101877) and art. 63 of the 2025 renewal, OCR. | confirmed | Operai pay 50/100/50 by day; comporto 13 months over 30 by sector, 15 for documented serious illness; hospital stays out of the count in footwear, pens, eyewear and toys. |
 | 2026-12-22 | claude-opus-5-6 (ai) | Arts. 16 (operai), 8 (intermedi), 12 (impiegati and quadri), 30 (fixed term) and the sickness article of the renewal of 18 February 2025 (PDF pp. 5, 9, 15-17, 19-20, page images), with arts. 16-17 (p. 119) and 50 (pp. 75-83) of the CCNL of 7 October 2013 on the page images and art. 57 (p. 85) by OCR. | corrected | The earlier note found no clause in the documents of the bundle: the renewal of 2025 is a scan without a text layer and prints the three articles again.<br>The renewal adds one month to a resignation after a certified training paid by the company, for the operai of levels 3 to 5 only and for all the intermedi, impiegati and quadri.<br>Levels 2 to 3 bis were closed to the impiegati and levels 4 and 5 to the operai: art. 50 of the text of 2013 (p. 75, page image) puts 'impiegati, operai' at 2 and 3 and 'impiegati, intermedi, operai' at 4 and 5. The level no longer fixes the category there; the caller states it. |
 | 2026-12-22 | claude-opus-5-6 (ai) | Art. 12 impiegati and art. 8 intermedi (PDF pp. 17 and 20, page images): the row of exactly five years of service. | corrected | The impiegati and quadri with exactly five years took the row 'fino a 5 anni' on either cause, while 'da 5 a 10 anni' names the day too. A dismissal on that day now takes the longer notice; a resignation keeps the shorter. The intermedi and the fixed terms, which only resign, do not change. |
+| 2026-12-23 | claude-opus-5-6 (ai) | Art. 63 of the parte generale and art. 14 operai (PDF pp. 89 and 118, page images), on the daily quota of a sick or injured day. | corrected | The sick day followed the hours of the month, which no clause gives it: it goes to 1/26, declared.<br>Art. 63 and art. 14 operai are silent on the quota of a sick, injured, maternity or paternity day, so the reading is ours. The other one is the working hours of the month: at level 4 in 2026 the maternity leave of 10-31 March leaves 1,790.06 instead of 1,783.17, the injury of 4-13 March 1,451.24 instead of 1,500.86, and ten days of paternity at level 1 withhold 708.18 instead of 599.23. |
 
 ## Salary table
 
