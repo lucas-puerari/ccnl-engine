@@ -19,7 +19,8 @@ del dipendente": the part for the minimum and the scatti, over 1 - 9.49%.  The
 EPA (point 10), the EDR of 2011 (point 9), the function allowance (point 8) and
 the ratei of the 13th and 14th in the INPS daily base are left out.
 
-The month counts as 30 days.  Sickness, an operaio ill from 2 March 2026 whose
+The month of a sickness counts as 30 days, that of an injury is of the
+calendar.  Sickness, an operaio ill from 2 March 2026 whose
 pay of February is stated with 24 days paid; April has 24 days INPS pays, June
 25, at 66.66%.  Staff, level 3, minimum 1916.84 and EPA 30:
 
@@ -198,7 +199,7 @@ def test_the_travelling_apprentice_has_the_sickness_of_the_others() -> None:
 
 @pytest.mark.census("logistica-trasporto-confetra")
 def test_the_staff_injury_takes_the_treatment_of_the_sickness() -> None:
-    """B c. 5 bis: in full to day 90, then half up to five years of service.
+    """B c. 5 bis: in full for 3 months, then half up to five years of service.
 
     March: 1,946.84 less 1,946.84 / 168 x 39 / 6 x 0.60 x 31 = 1,401.03.
     """
@@ -215,11 +216,29 @@ def test_the_travelling_injury_takes_the_treatment_of_the_sickness() -> None:
 
 
 @pytest.mark.census("logistica-trasporto-confetra")
-def test_the_staff_injury_over_five_years_is_in_full_to_day_150() -> None:
+def test_the_staff_injury_over_five_years_is_in_full_for_five_months() -> None:
     """A c. 12 n. 2, May: 2019.65 less INAIL at 75%."""
     paid = _paid(_STAFF, "3", 5, _SENIOR, _INJURY)
 
     assert paid == _amounts("1816.78", "202.87")
+
+
+@pytest.mark.parametrize(
+    ("ccnl", "level", "insurer", "top_up"),
+    [(_STAFF, "3", "1378.43", "568.41"), (_TRAVEL, "C3", "1431.37", "590.24")],
+    ids=[_STAFF, _TRAVEL],
+)
+def test_the_three_months_of_an_injury_are_of_the_calendar(
+    ccnl: str, level: str, insurer: str, top_up: str
+) -> None:
+    """Injured on 30 June: September is whole, October at half has no top-up.
+
+    INAIL pays 28 days at 60% and the last two at 75%, 18.3 days: staff,
+    1946.84 / 168 x 6.5 = 75.324167, 1378.43; travelling 78.217054, 1431.37.
+    """
+    injury = WorkInjuryEvent(date(2026, 6, 30), date(2026, 12, 31))
+    assert _paid(ccnl, level, 9, _JUNIOR, injury) == _amounts(insurer, top_up)
+    assert _paid(ccnl, level, 10, _JUNIOR, injury)[1] == 0
 
 
 @pytest.mark.parametrize(

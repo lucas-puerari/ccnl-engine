@@ -10849,7 +10849,7 @@
     "effective_until": null,
     "source": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
     "verification_status": "unverified",
-    "source_hash": "2a0fee0d3abf76b0699f21b8a2994a82b1220a3cdcde9e5cba36ffa897ca49f6",
+    "source_hash": "38dac38e0b0d7451e4c2a707188c1bf7db18041aa31af18569b2f3c364077231",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -12532,14 +12532,14 @@
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-6",
-          "extraction_timestamp": "2026-12-24T01:37:24Z",
+          "extraction_timestamp": "2026-12-24T10:15:54Z",
           "verification_status": "verified",
           "effective_from": "2023-05-01",
-          "verified_at": "2026-12-24T01:37:24Z",
-          "review_id": "2026-12-24-ai-logistica-trasporto-confetra-viaggiante-minor-clauses",
+          "verified_at": "2026-12-24T10:15:54Z",
+          "review_id": "2026-12-24-ai-logistica-trasporto-confetra-viaggiante-injury-months",
           "verified_by": "claude-opus-5-6"
         },
-        "transformation": "Up to 5 years of seniority: job kept 245 days (c. 7), counted over the 24 months before the day (c. 8), 3 months in full and 5 at half (c. 12): 90 days at 100%, days 91-240 at 50%, then unpaid. Above 5 years: 365 days over 30 months, 5 months in full and 7 at half: 150 days at 100%, days 151-360 at 50%. Months of 30 days; the band from 60 months reads 'superiore ai 5 anni' as five completed years and any further day. The CCNL treatment tops up the INPS indemnity to these shares of the retribuzione globale (c. 13). Art. 63 A c. 14 (p. 88) sets against the top-up 'unicamente la parte di indennità afferente la normale retribuzione globale mensile di cui all'art.61 del CCNL comma 1 punti 1, 2, 3, 4 e 6 aumentata figurativamente dell'incidenza contributiva a carico del dipendente': a gross target, with that part of the indemnity divided by one less the worker's INPS rate, IRPEF left out. The ratei of the extra months in the INPS daily base and the shares of the elements of points 5 and 7 to 10 (second level, mensa, function allowance, EDR of 2011, EPA) stay with the worker: letter A has no clause that withholds them, and only letter B c. 8 withholds the ratei of an injury. C. 13 compares the treatment with the INPS indemnity 'nell'ambito dei singoli periodi di retribuzione mensile'. Two readings, which part only in the month in which the full pay becomes half pay. (1) The days in full and the days at half are each compared with their own indemnity: applied, the more favourable to the worker, as for the injury. (2) The whole month is one comparison, and the indemnity above the half takes off the top-up of the days in full. Level C3, up to five years of service, ill from 18 March 2026, in June (15 days in full, 15 at half): a top-up of 284.77 EUR on the first, 3.63 on the second. Art. 54 bis c. 4 (p. 66): from the fourth sickness of a calendar year that starts on the day before or after a non-working day, the first three days are paid at 75%, then 50%, 25% and nothing from the seventh (cumulation.short_absences). The measure needs a check with the unions in the company (c. 3), and covers the drivers, the staff who move the goods and the workshops (c. 1). It leaves out the hospital stays, the diseases of INPS circular 95/2016 and the first prognosis of at least 7 days. The caller states whether an event is out, for any of these reasons, with SicknessEpisode.short_absence_exempt: true where the company has made no check. Not stated, the event is paid whole with a missing-fact notice, only when three others of the year are not known to be out. No length sets an event apart (max_days is the whole year): the text looks at the first prognosis, not at the days in the end.",
+        "transformation": "Up to 5 years of seniority: job kept 245 days (c. 7), counted over the 24 months before the day (c. 8), 3 months in full and 5 at half (c. 12): 90 days at 100%, days 91-240 at 50%, then unpaid. Above 5 years: 365 days over 30 months, 5 months in full and 7 at half: 150 days at 100%, days 151-360 at 50%. Months of 30 days: c. 8 adds up the absences of 24 or 30 months, and the text does not say how separate absences make a month. The other reading, months of the calendar for one unbroken sickness, pays more: level C3, ill from 1 July 2026, a top-up of September of 576.07 instead of 523.69; the band from 60 months reads 'superiore ai 5 anni' as five completed years and any further day. The CCNL treatment tops up the INPS indemnity to these shares of the retribuzione globale (c. 13). Art. 63 A c. 14 (p. 88) sets against the top-up 'unicamente la parte di indennità afferente la normale retribuzione globale mensile di cui all'art.61 del CCNL comma 1 punti 1, 2, 3, 4 e 6 aumentata figurativamente dell'incidenza contributiva a carico del dipendente': a gross target, with that part of the indemnity divided by one less the worker's INPS rate, IRPEF left out. The ratei of the extra months in the INPS daily base and the shares of the elements of points 5 and 7 to 10 (second level, mensa, function allowance, EDR of 2011, EPA) stay with the worker: letter A has no clause that withholds them, and only letter B c. 8 withholds the ratei of an injury. C. 13 compares the treatment with the INPS indemnity 'nell'ambito dei singoli periodi di retribuzione mensile'. Two readings, which part only in the month in which the full pay becomes half pay. (1) The days in full and the days at half are each compared with their own indemnity: applied, the more favourable to the worker, as for the injury. (2) The whole month is one comparison, and the indemnity above the half takes off the top-up of the days in full. Level C3, up to five years of service, ill from 18 March 2026, in June (15 days in full, 15 at half): a top-up of 284.77 EUR on the first, 3.63 on the second. Art. 54 bis c. 4 (p. 66): from the fourth sickness of a calendar year that starts on the day before or after a non-working day, the first three days are paid at 75%, then 50%, 25% and nothing from the seventh (cumulation.short_absences). The measure needs a check with the unions in the company (c. 3), and covers the drivers, the staff who move the goods and the workshops (c. 1). It leaves out the hospital stays, the diseases of INPS circular 95/2016 and the first prognosis of at least 7 days. The caller states whether an event is out, for any of these reasons, with SicknessEpisode.short_absence_exempt: true where the company has made no check. Not stated, the event is paid whole with a missing-fact notice, only when three others of the year are not known to be out. No length sets an event apart (max_days is the whole year): the text looks at the first prognosis, not at the days in the end.",
         "note": "Malattie particolarmente gravi (INPS circ. 95/2016): left out of the comporto count (c. 8: 'ad esclusione di quelli per malattie particolarmente gravi') and paid 'con la corresponsione dell'intera retribuzione globale mensile per 18 mesi' (c. 12): 540 days of 30-day months from the first day of the episode, stated by SicknessEpisode.serious_illness."
       },
       "net_basis": true,
@@ -12693,11 +12693,11 @@
                 "rate": "1"
               },
               {
-                "day_from": 91,
+                "month_from": 3,
                 "rate": "0.5"
               },
               {
-                "day_from": 241,
+                "month_from": 8,
                 "rate": "0"
               }
             ]
@@ -12710,11 +12710,11 @@
                 "rate": "1"
               },
               {
-                "day_from": 151,
+                "month_from": 5,
                 "rate": "0.5"
               },
               {
-                "day_from": 361,
+                "month_from": 12,
                 "rate": "0"
               }
             ]
@@ -12768,15 +12768,15 @@
             "section": "Parte speciale, Sezione prima, Art. 63 lettera B c. 5 bis and lettera A c. 12; lettera B cc. 8-10",
             "quote": "Durante il periodo di infortunio o malattia professionale l’Azienda riconoscerà al lavoratore il trattamento complessivo di cui comma 12 della precedente lettera A). [...] 1) corresponsione dell'intera retribuzione globale mensile per 3 mesi e della metà di essa per altri 5 mesi, se aventi anzianità di servizio non superiore a 5 anni; 2) corresponsione dell'intera retribuzione globale mensile per 5 mesi e della metà di essa per altri 7, se aventi anzianità di servizio superiore a 5 anni. [...] La parte di indennità afferente i ratei di 13a e 14a mensilità, anche quella afferente le ferie e i riposi compensativi, sarà trattenuta dall'azienda in quanto poi tali Istituti non potranno subire in nessun caso alcuna decurtazione all'atto del loro pagamento e/o fruizione. [...] qualora la parte d'indennità dovuta dall'INAIL utilizzata per determinare le quote d'integrazione sia maggiore del trattamento previsto dal presente articolo e anticipato dall’Azienda, l’intera indennità risulterà acquisita dal lavoratore e da parte dell’azienda non si farà luogo a ritenute. [...] è data facoltà di recuperare l’anticipazione corrisposta, in occasione del secondo periodo di retribuzione mensile successivo a quello in cui la medesima è avvenuta"
           },
-          "transformation": "The travelling staff of section one: the total treatment of the sickness, INAIL included, on the gross retribuzione globale: 100% for 3 months (90 days) then 50% for 5 (to day 240), 5 and 7 months (150 and 360 days) beyond 5 years of service, the month as 30 days as in the sickness rules; the waiting days in full. Section two keeps art. 77 (legacy_section_injury); an employer that does not state its section is paid section one with a missing-fact issue, neither treatment being the more favourable in every month. Two readings of the INAIL share set against the top-up. (1) The whole indemnity: B c. 5 bis recalls only 'il trattamento complessivo di cui comma 12' and letter B has its own rules on the indemnity (cc. 8 and 9). (2) Only the part of A c. 14, grossed up by the worker's contributions: B c. 9 speaks of 'la parte d'indennità dovuta dall'INAIL utilizzata per determinare le quote d'integrazione', without naming the contribution increase. The text is ambiguous: reading (1) is applied, the more favourable to the worker (general criterion of 2026-12-06). Top-up of a full month, level C3 in March 2026, INAIL 1454.84: 566.77 on the whole indemnity, 453.99 under c. 14. C. 8, the parts of the indemnity for the 13th, the 14th, the ferie and the rests: the employer keeps them, 'in quanto poi tali Istituti non potranno subire in nessun caso alcuna decurtazione all'atto del loro pagamento'. They are not paid on the days the treatment is above INAIL, and nothing is withheld later. C. 9 leaves the whole indemnity to the worker where it is above the treatment: on the half-pay days, at 60% or 75%, INAIL is always above the half, and those parts are paid with it (whole_indemnity_kept), on the daily amounts the employer entered in the claim (WorkInjuryEvent.inail_extra_months_pay and inail_ferie_pay, the second with the festività and the rests). The comparison is by the band of the day, as for the top-up. Cc. 9 and 10 speak of the treatment 'anticipato dall'Azienda' and of 'l'anticipazione corrisposta': the employer advances the INAIL indemnity on the payslip and gets it back.",
+          "transformation": "The travelling staff of section one: the total treatment of the sickness, INAIL included, on the gross retribuzione globale: 100% for 3 months then 50% for 5, 5 and 7 months beyond 5 years of service. The months are of the calendar, from the day after the injury: c. 12 prints months and no conversion, and B c. 6 leaves the injury out of the sum of the sickness absences. Each injury is counted by itself. The other reading, months of 30 days as for the sicknesses, pays less: level C3, injured on 30 June 2026, a top-up of September of 530.20 instead of 597.48; the waiting days in full. Section two keeps art. 77 (legacy_section_injury); an employer that does not state its section is paid section one with a missing-fact issue, neither treatment being the more favourable in every month. Two readings of the INAIL share set against the top-up. (1) The whole indemnity: B c. 5 bis recalls only 'il trattamento complessivo di cui comma 12' and letter B has its own rules on the indemnity (cc. 8 and 9). (2) Only the part of A c. 14, grossed up by the worker's contributions: B c. 9 speaks of 'la parte d'indennità dovuta dall'INAIL utilizzata per determinare le quote d'integrazione', without naming the contribution increase. The text is ambiguous: reading (1) is applied, the more favourable to the worker (general criterion of 2026-12-06). Top-up of a full month, level C3 in March 2026, INAIL 1454.84: 566.77 on the whole indemnity, 453.99 under c. 14. C. 8, the parts of the indemnity for the 13th, the 14th, the ferie and the rests: the employer keeps them, 'in quanto poi tali Istituti non potranno subire in nessun caso alcuna decurtazione all'atto del loro pagamento'. They are not paid on the days the treatment is above INAIL, and nothing is withheld later. C. 9 leaves the whole indemnity to the worker where it is above the treatment: on the half-pay days, at 60% or 75%, INAIL is always above the half, and those parts are paid with it (whole_indemnity_kept), on the daily amounts the employer entered in the claim (WorkInjuryEvent.inail_extra_months_pay and inail_ferie_pay, the second with the festività and the rests). The comparison is by the band of the day, as for the top-up. Cc. 9 and 10 speak of the treatment 'anticipato dall'Azienda' and of 'l'anticipazione corrisposta': the employer advances the INAIL indemnity on the payslip and gets it back.",
           "extraction": {
             "method": "ai",
             "model": "claude-opus-5-6",
-            "extraction_timestamp": "2026-12-24T01:37:24Z",
-            "verified_at": "2026-12-24T01:37:24Z",
+            "extraction_timestamp": "2026-12-24T10:15:54Z",
+            "verified_at": "2026-12-24T10:15:54Z",
             "verification_status": "verified",
             "verified_by": "claude-opus-5-6",
-            "review_id": "2026-12-24-ai-logistica-trasporto-confetra-viaggiante-minor-clauses"
+            "review_id": "2026-12-24-ai-logistica-trasporto-confetra-viaggiante-injury-months"
           }
         },
         "whole_indemnity_kept": true,
@@ -15801,6 +15801,56 @@
           "Confirmed: five months in full and the sixth at 50%, counted in months from the first day of the leave, an early interdiction included; the page prints no conversion into days. The reader gives the same dates as the engine: from 1 July 2026 to 30 November and 31 December, from 15 January to 14 June and 14 July.",
           "OPEN: whether the months go on in a parental leave. The page neither says so nor excludes it. The file counts them, the reading that favours the worker, and declares the other with its amount.",
           "OPEN: 'ad ogni fine mese' could also count payroll months, which parts from the file only in a leave that starts after the first of a month."
+        ]
+      },
+      {
+        "id": "2026-12-24-ai-logistica-trasporto-confetra-viaggiante-injury-months",
+        "date": "2026-12-24",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "The months of the treatment of a sickness and of an injury: art. 63 A cc. 8 and 12, B cc. 5 bis and 6, pp. 88 and 89, on the page images.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.insured_absence.injury",
+          "work_rules.sickness_rules"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
+            "sha256": "99d743d0924958c9cea8e80ec97377763090ad2b3b84d1a4bb8aa5900f0d6e24"
+          }
+        ],
+        "findings": [
+          "Injury: 'per 3 mesi e della metà di essa per altri 5 mesi' and 'per 5 mesi [...] per altri 7' were counted as 90, 240, 150 and 360 days. They are months of the calendar now.",
+          "Sickness: the months stay of 30 days, since c. 8 adds up separate absences. The other reading is declared with its amount."
+        ]
+      },
+      {
+        "id": "2026-12-24-gpt-logistica-trasporto-confetra-viaggiante-injury-months-recheck",
+        "date": "2026-12-24",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "scope": "The months of the treatment of a sickness and of an injury: art. 63 A and B (PDF pp. 88 and 89), read on the page images without this file nor its answers.",
+        "independence": "separate_model",
+        "checked": [
+          "work_rules.insured_absence.injury",
+          "work_rules.sickness_rules"
+        ],
+        "rechecks": [
+          "2026-12-24-ai-logistica-trasporto-confetra-viaggiante-injury-months"
+        ],
+        "outcome": "flagged",
+        "sources": [
+          {
+            "url": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
+            "sha256": "99d743d0924958c9cea8e80ec97377763090ad2b3b84d1a4bb8aa5900f0d6e24"
+          }
+        ],
+        "findings": [
+          "Confirmed: 3 and 5 months, 5 and 7 beyond five years, in months, with no conversion into days. For an injury of 30 June 2026 the reader gives the dates of the engine: full pay to 30 September, or to 30 November beyond five years.",
+          "OPEN: whether two injuries share the months. The pages do not say; each is counted by itself, the reading that favours the worker.",
+          "OPEN: how separate sicknesses make a month. The pages add them up and give no measure; the file counts 30 days and declares the other reading."
         ]
       }
     ],

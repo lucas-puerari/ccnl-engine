@@ -587,3 +587,9 @@ def test_the_clause_of_one_quota_a_day_holds_for_the_hours() -> None:
     """Commercio: 168 hours without a whole day leave one 26th, 70.91."""
     event = replace(_off(1, 31, None), hours=_D(168))
     assert _deducted(_run(_COMMERCIO, event)) == _D("1772.75")
+
+
+def test_hours_of_days_without_pay_leave_the_day_worked_its_quota() -> None:
+    """1 to 30 July without any pay, 176 hours: the 31st keeps 96.56."""
+    event = replace(_off(1, 30, None, unpaid=True), hours=_D(176))
+    assert _deducted(_run(_LOGISTICA, event)) == _D("2027.76")

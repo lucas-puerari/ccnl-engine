@@ -173,10 +173,18 @@ def hours_deducted(
         amounts: What each deducts, in the same order.
 
     Returns:
-        The sum of the amounts of the absences without ``working_days``.
+        The sum of the amounts of the absences without ``working_days``; one
+        with ``no_pay_due`` holds its days whole, so the limit counts them.
     """
     pairs = zip(absences, amounts, strict=True)
-    return sum((a for event, a in pairs if event.working_days is None), Decimal(0))
+    return sum(
+        (
+            amount
+            for event, amount in pairs
+            if event.working_days is None and not event.no_pay_due
+        ),
+        Decimal(0),
+    )
 
 
 def paid_quotas(left: int, *, per_day: bool) -> int:
