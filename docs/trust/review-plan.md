@@ -9,8 +9,8 @@ Groups are ordered by the workers they cover, then by their weak (`assumed` or `
 | Group | CCNLs | Workers | Weak | Derived | Verified | Aggregator | Anchor |
 |---|---:|---:|---:|---:|---:|---:|---|
 | pubblica-amministrazione | 14 | 7 548 000 | 0 | 316 | 358 | 0 | `funzioni-centrali-aran` |
-| terziario | 45 | 5 131 055 | 0 | 701 | 2801 | 4 | `commercio-confcommercio`, `sanita-privata-aiop-aris` |
-| industria | 47 | 5 087 600 | 0 | 1315 | 4154 | 13 | `logistica-trasporto-confetra`, `metalmeccanico-federmeccanica` |
+| terziario | 45 | 5 131 055 | 0 | 693 | 2809 | 4 | `commercio-confcommercio`, `sanita-privata-aiop-aris` |
+| industria | 47 | 5 087 600 | 0 | 1303 | 4169 | 13 | `logistica-trasporto-confetra`, `metalmeccanico-federmeccanica` |
 | lavoro-domestico | 3 | 1 800 000 | 0 | 23 | 119 | 0 | `lavoro-domestico-non-convivente` |
 | artigianato | 8 | 1 244 505 | 0 | 167 | 470 | 2 | `metalmeccanico-artigianato` |
 | agricoltura | 8 | 748 860 | 0 | 70 | 306 | 5 | `operai-agricoli-florovivaisti` |
@@ -72,10 +72,10 @@ Groups are ordered by the workers they cover, then by their weak (`assumed` or `
 | [`scuole-private-laiche-aninsei`](../contracts/scuole-private-laiche-aninsei.md) | 25 000 | exploratory | 0 | 67 | 45 | party or official | none | none |
 | [`ced-assoced`](../contracts/ced-assoced.md) | 22 000 | exploratory | 0 | 4 | 66 | party or official | none | none |
 | [`formazione-professionale`](../contracts/formazione-professionale.md) | 19 800 | exploratory | 0 | 33 | 7 | party or official | none | none |
-| [`rsa-aiop`](../contracts/rsa-aiop.md) | 17 000 | exploratory | 0 | 8 | 91 | party or official | none | none |
+| [`rsa-aiop`](../contracts/rsa-aiop.md) | 17 000 | exploratory | 0 | 4 | 95 | party or official | none | none |
 | [`ooss-unsic-confsal`](../contracts/ooss-unsic-confsal.md) | 7 000 | exploratory | 0 | 13 | 24 | party or official | none | none |
 | [`farmacie-municipalizzate-assofarm`](../contracts/farmacie-municipalizzate-assofarm.md) | 6 000 | exploratory | 0 | 13 | 86 | party or official | none | none |
-| [`federcasa`](../contracts/federcasa.md) | 6 000 | exploratory | 0 | 40 | 2 | party or official | none | none |
+| [`federcasa`](../contracts/federcasa.md) | 6 000 | exploratory | 0 | 36 | 6 | party or official | none | none |
 | [`noleggio-autobus-conducente-anav`](../contracts/noleggio-autobus-conducente-anav.md) | 5 422 | exploratory | 0 | 34 | 50 | party or official | none | none |
 | [`agenzie-marittime-i481`](../contracts/agenzie-marittime-i481.md) | 5 000 | exploratory | 0 | 32 | 13 | party or official | none | none |
 | [`fiori-recisi-ancef`](../contracts/fiori-recisi-ancef.md) | 1 300 | exploratory | 0 | 6 | 42 | party or official | none | none |
@@ -113,7 +113,7 @@ Groups are ordered by the workers they cover, then by their weak (`assumed` or `
 | [`elettrico-elettricita-futura`](../contracts/elettrico-elettricita-futura.md) | 60 000 | exploratory | 0 | 1 | 85 | aggregator | none | none |
 | [`chimica-affini-pmi-unionchimica`](../contracts/chimica-affini-pmi-unionchimica.md) | 56 000 | exploratory | 0 | 8 | 56 | aggregator | none | none |
 | [`tessile-pmi-uniontessile`](../contracts/tessile-pmi-uniontessile.md) | 48 000 | exploratory | 0 | 0 | 62 | aggregator | none | none |
-| [`trasporto-aereo-assaeroporti`](../contracts/trasporto-aereo-assaeroporti.md) | 40 000 | exploratory | 0 | 39 | 65 | party or official | none | none |
+| [`trasporto-aereo-assaeroporti`](../contracts/trasporto-aereo-assaeroporti.md) | 40 000 | exploratory | 0 | 39 | 67 | party or official | none | none |
 | [`energia-petrolio-confindustria`](../contracts/energia-petrolio-confindustria.md) | 38 000 | exploratory | 0 | 31 | 154 | party or official | none | none |
 | [`alimentari-pmi-unionalimentari`](../contracts/alimentari-pmi-unionalimentari.md) | 35 000 | exploratory | 0 | 43 | 273 | party or official | none | none |
 | [`carta-cartone-assocarta`](../contracts/carta-cartone-assocarta.md) | 35 000 | exploratory | 0 | 59 | 26 | aggregator | none | none |
@@ -132,10 +132,10 @@ Groups are ordered by the workers they cover, then by their weak (`assumed` or `
 | [`lavanderie-industriali-assosistema`](../contracts/lavanderie-industriali-assosistema.md) | 17 000 | exploratory | 0 | 52 | 49 | party or official | none | none |
 | [`pelli-cuoio-industria-assopellettieri`](../contracts/pelli-cuoio-industria-assopellettieri.md) | 17 000 | exploratory | 0 | 2 | 50 | party or official | none | none |
 | [`alimentaristi-cooperative-e016`](../contracts/alimentaristi-cooperative-e016.md) | 15 000 | exploratory | 0 | 28 | 63 | aggregator | none | none |
-| [`autostrade-trafori`](../contracts/autostrade-trafori.md) | 15 000 | exploratory | 0 | 97 | 62 | party or official | none | none |
-| [`funivie-anef`](../contracts/funivie-anef.md) | 15 000 | exploratory | 0 | 16 | 39 | party or official | none | none |
+| [`autostrade-trafori`](../contracts/autostrade-trafori.md) | 15 000 | exploratory | 0 | 93 | 66 | party or official | none | none |
+| [`funivie-anef`](../contracts/funivie-anef.md) | 15 000 | exploratory | 0 | 12 | 43 | party or official | none | none |
 | [`marittimi-industria-armatoriale`](../contracts/marittimi-industria-armatoriale.md) | 15 000 | exploratory | 0 | 8 | 42 | party or official | none | none |
-| [`anas`](../contracts/anas.md) | 7 000 | exploratory | 0 | 22 | 36 | party or official | none | none |
+| [`anas`](../contracts/anas.md) | 7 000 | exploratory | 0 | 18 | 41 | party or official | none | none |
 | [`materiali-costruzione-lapidei-confapi`](../contracts/materiali-costruzione-lapidei-confapi.md) | 5 000 | exploratory | 0 | 10 | 100 | party or official | none | none |
 | [`attivita-minerarie-assorisorse`](../contracts/attivita-minerarie-assorisorse.md) | 3 000 | exploratory | 0 | 2 | 93 | party or official | none | none |
 | [`tabacco-apti`](../contracts/tabacco-apti.md) | 2 000 | exploratory | 0 | 29 | 44 | party or official | none | none |
