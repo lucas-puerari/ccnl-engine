@@ -44,6 +44,8 @@ if TYPE_CHECKING:
     from ccnl_engine import PeriodResult
     from ccnl_engine.events import WorkEvent
 
+pytestmark = pytest.mark.census("edilizia-ance")
+
 _DAY = date(2026, 3, 10)
 _EIGHT = Decimal(8)
 
