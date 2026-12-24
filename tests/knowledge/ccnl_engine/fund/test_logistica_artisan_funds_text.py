@@ -210,8 +210,9 @@ def test_the_other_firms_keep_sanilog_and_ebilog(ccnl: str) -> None:
 
 @_BOTH
 def test_an_unknown_sub_sector_is_refused(ccnl: str) -> None:
-    """The CCNL names one sub-sector: another code raises."""
-    with pytest.raises(InvalidInputError, match=r"expected one of \['artigianato'\]"):
+    """The CCNL names the craft firms and the members of a cooperative."""
+    named = r"expected one of \['artigianato', 'cooperazione_soci'\]"
+    with pytest.raises(InvalidInputError, match=named):
         _items(_PAID, ccnl=ccnl, subsector="cooperazione")
 
 

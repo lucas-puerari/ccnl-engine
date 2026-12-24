@@ -133,11 +133,13 @@ def handle_marriage_leave(
                 fact="category",
             )
         )
-    elif event.days[0] >= span[0] and (
-        terms.category in terms.rates.marriage_leave.categories
+    elif (
+        event.days[0] >= span[0]
+        and terms.category in terms.rates.marriage_leave.categories
+        and terms.sector in terms.rates.marriage_leave.sectors
     ):
         units, allowance, replaced = marriage_allowance(
-            pay, terms.rates.marriage_leave.paid_days, net_basis=rules.net_basis
+            pay, terms.rates.marriage_leave, net_basis=rules.net_basis
         )
     effect = post_lines(
         (

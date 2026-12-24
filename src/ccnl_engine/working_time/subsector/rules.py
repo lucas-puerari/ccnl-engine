@@ -26,7 +26,6 @@ from ccnl_engine.working_time.subsector.bands import band_applies, stated_subsec
 from ccnl_engine.working_time.subsector.validators import check_subsector
 
 if TYPE_CHECKING:
-    from ccnl_engine.absence.models import AbsenceRules
     from ccnl_engine.agreement.coverage.models import CCNLWorkRules
     from ccnl_engine.agreement.facade import CCNL
     from ccnl_engine.employment.category.models import WorkerCategory
@@ -251,22 +250,23 @@ def _with_sector_rules(
         "parameters": parameters.model_copy(update=changed),
     }
     if work is not None and rules is not None:
-        absence = rules.absence_rules_by_category.get(category) if category else None
-        update["work_rules"] = _own_work_rules(work, rules, absence)
+        update["work_rules"] = _own_work_rules(work, rules, category)
+        update["entry_pay"] = rules.entry_pay_beside(ccnl.entry_pay)
     return ccnl.model_copy(update=update)
 
 
 def _own_work_rules(
-    work: CCNLWorkRules, rules: SubsectorRules, absence: AbsenceRules | None
+    work: CCNLWorkRules, rules: SubsectorRules, category: WorkerCategory | None
 ) -> CCNLWorkRules:
     """Return the work rules with those the sub-sector sets in their place.
 
     Returns:
         ``work`` with the sickness, injury, Sunday-holiday, trasferta,
-        time-supplement, notice, standby, crew and ``absence`` rules of ``rules``
-        that are set, and
-        the leave rules with the flexibility of the sub-sector.
+        time-supplement, notice, standby and crew rules of ``rules`` that are
+        set, the absence rules of ``category``, and the leave rules with the
+        flexibility of the sub-sector.
     """
+    absence = rules.absence_rules_by_category.get(category) if category else None
     leave = work.leave_rules
     flex = rules.leave_flexibility
     if flex is not None and leave is not None:
@@ -284,4 +284,11 @@ def _own_work_rules(
         "absence_rules": absence,
         "leave_rules": None if flex is None else leave,
     }
-    return work.model_copy(update={k: v for k, v in own.items() if v is not None})
+    update: dict[str, object] = {k: v for k, v in own.items() if v is not None}
+    if rules.sickness_rules is not None:
+        update["legacy_section_sickness_rules"] = None
+    if rules.injury_rules is not None and work.insured_absence is not None:
+        update["insured_absence"] = work.insured_absence.model_copy(
+            update={"injury": rules.injury_rules, "legacy_section_injury": None}
+        )
+    return work.model_copy(update=update)

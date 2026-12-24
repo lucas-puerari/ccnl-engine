@@ -28,6 +28,7 @@ from ccnl_engine.employment.inputs import Apprentice
 from ccnl_engine.run.models import RunKind
 from ccnl_engine.sickness.cumulation.worker import worker_of
 from ccnl_engine.sickness.day.models import SickPayRules
+from ccnl_engine.sickness.event.rules import on_event_base
 from ccnl_engine.sickness.fund.rules import fund_rules
 from ccnl_engine.sickness.holiday.category.rules import category_holidays
 from ccnl_engine.sickness.holiday.rules import covered_holidays
@@ -161,6 +162,7 @@ def sickness_terms(ctx: RunContext) -> SicknessTerms:
     ccnl = ctx.contract.ccnl
     competence, contract = ctx.contract.tctx.competence, ctx.request.contract_type
     ccnl_rules = None if ccnl.work_rules is None else ccnl.work_rules.sickness_rules
+    ccnl_rules = on_event_base(ccnl_rules, ctx.regular_chain)
     ccnl_rules, unstated = applied_rules(ccnl_rules, ctx)
     ccnl_rules, fund_unstated = fund_rules(
         ccnl_rules, ctx.request.employer.extra_legem_fund_member

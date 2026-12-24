@@ -46,6 +46,7 @@ from ccnl_engine.decision.models import (
     CalculationStatus,
 )
 from ccnl_engine.employment.fact.cigo import cigo_activity_issue
+from ccnl_engine.employment.fact.entry_clause.rules import entry_clause_issue
 from ccnl_engine.employment.fact.passage.rules import passage_issues
 from ccnl_engine.employment.fact.premium import premium_issue
 from ccnl_engine.employment.fact.province import province_issues
@@ -261,6 +262,7 @@ def fact_issues(ctx: RunContext) -> tuple[CalculationIssue | None, ...]:
         valuation_issue(ctx),
         level_start_issue(ctx),
         level_service_issue(ctx),
+        entry_clause_issue(ctx),
         full_time_issue(ctx),
         no_pay_issue(ctx),
         roles_issue(ctx),

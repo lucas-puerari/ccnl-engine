@@ -11,6 +11,7 @@ from ccnl_engine.absence.insured.probation.rules import (
     law_alone,
     probation_rules,
 )
+from ccnl_engine.absence.insured.waiting.rules import on_injury_base
 from ccnl_engine.calendar.holiday.loaders import load_national_holidays
 from ccnl_engine.decision.models import CalculationIssue, CalculationStatus, IssueCause
 from ccnl_engine.pay_item.rounding.policies import money
@@ -46,7 +47,7 @@ def worker_rules(
     rules = clause.for_worker(apprentice=terms.apprentice, seniority_months=months)
     if fixed_term_left_out(rules, terms):
         return law_alone(rules)
-    return probation_rules(rules, terms, injury_on)
+    return on_injury_base(probation_rules(rules, terms, injury_on), terms.pay)
 
 
 def netted_apart(rules: InjuryRules, rates: InjuryRates) -> tuple[InjuryRules, ...]:

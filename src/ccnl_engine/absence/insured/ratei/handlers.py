@@ -35,7 +35,7 @@ __all__ = ["with_injury_ratei"]
 _ZERO = Decimal(0)
 
 
-def _unknown(name: str, part: str, when: str) -> CalculationIssue:
+def _unknown(name: str, part: str, effect: str) -> CalculationIssue:
     """Return the notice of a part of the INAIL base not stated.
 
     Returns:
@@ -44,10 +44,9 @@ def _unknown(name: str, part: str, when: str) -> CalculationIssue:
     return CalculationIssue(
         code="missing_fact",
         message=(
-            f"The CCNL withholds the part of the INAIL indemnity for {part} when "
-            f"they are {when}, and the run does not know it: the indemnity is of "
-            "the monthly pay alone and nothing will be withheld. State "
-            f"WorkInjuryEvent.{name}, their daily pay in the INAIL base."
+            f"The CCNL {effect}, and the run does not know it: the indemnity is of "
+            "the monthly pay alone. State "
+            f"WorkInjuryEvent.{name}, the daily pay of {part} in the INAIL base."
         ),
         status=CalculationStatus.PROVISIONAL,
         fact=name,
@@ -67,6 +66,46 @@ def _paid_days(
     first = max(span[0], injury_on + timedelta(days=rates.carenza_days + 1))
     days = (first + timedelta(days=n) for n in range((span[1] - first).days + 1))
     return tuple(day for day in days if tops_up(rules, injury_on, day))
+
+
+def _above_treatment(
+    injury_on: date, days: Iterable[date], rates: InjuryRates, rules: InjuryRules
+) -> tuple[date, ...]:
+    """Return the days INAIL pays at a higher rate than the CCNL.
+
+    Returns:
+        The days of the bands below the INAIL rate of the day; none in the
+        others, a Sunday that holds no pay included.
+    """
+    kept = []
+    for day in days:
+        band = [b for b in rules.integration_bands if b.starts_on(injury_on) <= day]
+        if band and band[-1].rate < rates.rate_on((day - injury_on).days):
+            kept.append(day)
+    return tuple(kept)
+
+
+def _notices(event: WorkInjuryEvent, *, withheld: bool) -> list[CalculationIssue]:
+    """Return the notice of each part of the INAIL base not stated.
+
+    Returns:
+        At most one for the ratei and one for the ferie.
+    """
+    return [
+        _unknown(
+            name,
+            part,
+            f"withholds the part of the INAIL indemnity for {part} when they are {when}"
+            if withheld
+            else f"leaves the worker the part of the INAIL indemnity for {part} on "
+            "the days it is above the treatment",
+        )
+        for name, part, when in (
+            ("inail_extra_months_pay", "the ratei", "paid"),
+            ("inail_ferie_pay", "the ferie", "taken"),
+        )
+        if getattr(event, name) is None
+    ]
 
 
 def _indemnity(
@@ -101,16 +140,24 @@ def with_injury_ratei(
     top-up is recorded, to withhold with the extra months or the ferie.  In the
     other bands the whole indemnity is the worker's (Autoscuole art. 23 D c. 6):
     the half-pay days of a month are not withheld for its full-pay ones.
+
+    A CCNL whose employer keeps those parts at once (``whole_indemnity_kept``)
+    pays them only on the days INAIL is above the treatment, and records none;
+    INAIL pays them itself when the employer does not advance the indemnity.
     """
-    if rules is None or not rules.extra_months_withheld or not pay.days:
+    if rules is None or not pay.days:
         return
-    if event.inail_extra_months_pay is None:
-        effect.issues.append(_unknown("inail_extra_months_pay", "the ratei", "paid"))
-    if event.inail_ferie_pay is None:
-        effect.issues.append(_unknown("inail_ferie_pay", "the ferie", "taken"))
+    if not (rules.extra_months_withheld or rules.whole_indemnity_kept):
+        return
     rates = terms.rates.injury
     paid = _paid_days(event.injury_on, span, rates, rules)
-    kept = [day for day in paid if day in pay.topped_up]
+    if rules.whole_indemnity_kept:
+        paid = _above_treatment(event.injury_on, paid, rates, rules)
+        if not (paid and advanced):
+            return
+    withheld = rules.extra_months_withheld
+    effect.issues.extend(_notices(event, withheld=withheld))
+    kept = [day for day in paid if withheld and day in pay.topped_up]
     (ratei, kept_ratei), (ferie, kept_ferie) = (
         [_indemnity(event.injury_on, daily, days, rates) for days in (paid, kept)]
         for daily in (event.inail_extra_months_pay, event.inail_ferie_pay)

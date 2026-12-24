@@ -79,6 +79,9 @@ class SeniorityIncrements(BaseModel):
     apprenticeship to the increments after the worker is kept on; it does
     not award increments during the apprenticeship. The caller supplies the
     past duration separately from subsequent recognised service.
+    ``counted_after`` leaves out of the increments the first months of service
+    of who holds a role (Logistica art. 4 bis c. 3: a hire of a plan agreed
+    with the unions matures them "a decorrere dal 4° anno di assunzione").
     ``mid_month_days`` pays an increment from the first day of the month its
     period completes in when more than these days of the month remain
     (Noleggio autobus art. 47 c. 3: "superiori a 15").
@@ -125,6 +128,7 @@ class SeniorityIncrements(BaseModel):
     apprentice_level_amount: bool = False
     apprentice_pct_scaled: bool = False
     apprenticeship_credit_share: Decimal | None = Field(default=None, ge=0, le=1)
+    counted_after: Mapping[str, int] = Field(default_factory=dict)
     mid_month_days: int | None = Field(default=None, ge=1, le=27)
     priced_at_maturation: bool = False
     provenance: RuleProvenance | None = None
@@ -184,6 +188,9 @@ class SeniorityIncrements(BaseModel):
                 cat: FrozenDict(inner)
                 for cat, inner in self.amount_by_level_by_category.items()
             }),
+        )
+        object.__setattr__(  # noqa: PLC2801
+            self, "counted_after", FrozenDict(self.counted_after)
         )
         object.__setattr__(  # noqa: PLC2801
             self,

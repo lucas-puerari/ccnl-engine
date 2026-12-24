@@ -5,9 +5,9 @@ from __future__ import annotations
 from datetime import date
 from typing import TYPE_CHECKING
 
+from ccnl_engine.agreement.cohort.issue.rules import leave_issue, unplaced
 from ccnl_engine.compensation.cohort.rules import hire_date, with_hire_cohort
 from ccnl_engine.compensation.legacy_section.rules import with_section_elements
-from ccnl_engine.decision.models import CalculationIssue, CalculationStatus
 from ccnl_engine.employment.apprentice.inputs import Apprentice, ApprenticeshipProgramme
 from ccnl_engine.leave.models import LeaveEntitlementTier
 from ccnl_engine.seniority.rules import _resolve_seniority_count, _seniority_amount
@@ -18,6 +18,7 @@ if TYPE_CHECKING:
     from ccnl_engine.agreement.cohort.models import HireCohort
     from ccnl_engine.agreement.coverage.models import CCNLWorkRules
     from ccnl_engine.agreement.facade import CCNL
+    from ccnl_engine.decision.models import CalculationIssue
     from ccnl_engine.period.context.services import RunContext
     from ccnl_engine.period.requests import PeriodCalculationRequest
     from ccnl_engine.run.types import PeriodId
@@ -91,7 +92,11 @@ def _holds(
         levels = (lv for lv in ccnl.levels if lv.code == request.level_code)
         category = next((lv.category for lv in levels), None)
     return cohort.holds(
-        hired_on, request.employer.subsector, request.work_province, category
+        hired_on,
+        request.employer.subsector,
+        request.work_province,
+        category,
+        legacy_section=request.employer.legacy_section_applicable,
     )
 
 
@@ -154,7 +159,8 @@ def with_cohorts(
     (:func:`~ccnl_engine.compensation.legacy_section.rules.with_section_elements`).
     The sickness rules and days of ferie of the cohort
     (:class:`~ccnl_engine.agreement.cohort.models.HireCohort`) replace the
-    CCNL's, and its increments for a level they price when they pay at
+    CCNL's, the days when they are more (Logistica: 25, but 26 for a week of
+    six days), and its increments for a level they price when they pay at
     least the CCNL's in the month (a level the cohort has no amount for
     keeps the CCNL's), and its apprenticeship tracks for a level they cover;
     then the base salaries of the hire cohort
@@ -171,9 +177,10 @@ def with_cohorts(
         if cohort.sickness_rules is not None:
             update["sickness_rules"] = cohort.sickness_rules
         days = _annual_leave_days(cohort, request)
-        if days is not None and work.leave_rules is not None:
+        leave = work.leave_rules
+        if days is not None and leave and days > leave.default_annual_days:
             tier = LeaveEntitlementTier(service_months_min=0, annual_days=days)
-            update["leave_rules"] = work.leave_rules.model_copy(
+            update["leave_rules"] = leave.model_copy(
                 update={"default_annual_days": days, "entitlement_tiers": (tier,)}
             )
         changed: dict[str, object] = {"work_rules": work.model_copy(update=update)}
@@ -218,61 +225,6 @@ def _unpaid(
     )
 
 
-def _unplaced(cohort: HireCohort, hired_on: date | None) -> CalculationIssue:
-    """Return the issue of a fact ``cohort`` needs and the run does not state.
-
-    Returns:
-        An incomplete issue on the hire date, else on the province of work.
-    """
-    what, fact, capability, field = (
-        (
-            "hire date",
-            "seniority",
-            "base_salary" if cohort.apprenticeship else "seniority",
-            "Employment.employment_period",
-        )
-        if hired_on is None
-        else (
-            "province of work",
-            "work_province",
-            "sickness",
-            "PeriodFacts.work_province",
-        )
-    )
-    return CalculationIssue(
-        code="hire_cohort_unknown",
-        capability=capability,
-        message=(
-            "the CCNL keeps its own rules for the workers hired by "
-            f"{cohort.hired_until.isoformat()} and the {what} is not "
-            f"stated: the run applies the rules of the CCNL; state {field}"
-        ),
-        status=CalculationStatus.INCOMPLETE,
-        fact=fact,
-    )
-
-
-def _leave_issue(cohort: HireCohort) -> CalculationIssue:
-    """Return the issue of a cohort whose days of ferie need a role.
-
-    Returns:
-        An incomplete issue naming ``roles``.
-    """
-    return CalculationIssue(
-        code="hire_cohort_leave_unknown",
-        capability="leave",
-        message=(
-            f"the CCNL keeps {cohort.annual_leave_days} days of ferie for the "
-            f"workers hired by {cohort.hired_until.isoformat()} who already had "
-            "them, and the roles are not stated: the run credits the days of "
-            f"the CCNL; state Employment.roles ({cohort.annual_leave_role} for "
-            "a worker who had them, an empty set for none)"
-        ),
-        status=CalculationStatus.INCOMPLETE,
-        fact="roles",
-    )
-
-
 def cohort_issue(ctx: RunContext) -> CalculationIssue | None:
     """Return the issue of a hire cohort the run cannot place the worker in.
 
@@ -293,7 +245,7 @@ def cohort_issue(ctx: RunContext) -> CalculationIssue | None:
         held = _holds(cohort, ccnl, request, hired_on)
         if held:
             unknown = cohort.annual_leave_role is not None and request.roles is None
-            return _leave_issue(cohort) if unknown else None
+            return leave_issue(cohort) if unknown else None
         if held is None and not _unpaid(cohort, work, request):
-            return _unplaced(cohort, hired_on)
+            return unplaced(cohort, hired_on)
     return None

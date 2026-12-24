@@ -512,6 +512,17 @@
     },
     {
       "id": "overtime",
+      "variant": "legacy_warehouse_shifts",
+      "clause": "Art. 70",
+      "text": 0,
+      "page": 93,
+      "quote": "oltre la 40a saranno retribuite con la maggiorazione del 17%",
+      "requirement_ids": [
+        "overtime_legacy_warehouse_shifts"
+      ]
+    },
+    {
+      "id": "overtime",
       "variant": "normal_bands",
       "clause": "Art. 13",
       "text": 0,
@@ -1048,6 +1059,61 @@
       "requirement_ids": [
         "working_hours_weekly_39"
       ]
+    },
+    {
+      "id": "fixed_allowance",
+      "variant": "extended_break",
+      "clause": "Art. 9 c. 8",
+      "text": 0,
+      "page": 28,
+      "quote": "una maggiorazione pari al 10% della retribuzione oraria per il periodo di maggior estensione della",
+      "requirement_ids": [
+        "fixed_allowance_extended_break"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "interruption",
+      "clause": "Art. 23",
+      "text": 0,
+      "page": 45,
+      "quote": "per le ore perdute, ma passate a disposizione dell'azienda,",
+      "requirement_ids": [
+        "base_salary_interruption"
+      ]
+    },
+    {
+      "id": "termination_tfr",
+      "variant": "late_interest",
+      "clause": "Art. 43 c. 7",
+      "text": 0,
+      "page": 60,
+      "quote": "decorreranno di diritto gli interessi nella misura pari al tasso ufficiale di sconto maggiorato di due punti.",
+      "requirement_ids": [
+        "termination_tfr_late_interest"
+      ]
+    },
+    {
+      "id": "wage_guarantee",
+      "variant": "delayed_renewal",
+      "clause": "Premessa - copertura economica",
+      "text": 0,
+      "page": 8,
+      "quote": "in caso di ritardato rinnovo del CCNL, dalla data di scadenza del contratto precedente, sarà erogata una copertura economica che le parti individuano essere pari al 40% dell’inflazione, riferita all’anno precedente",
+      "requirement_ids": [
+        "wage_guarantee_delayed_renewal"
+      ]
+    },
+    {
+      "id": "sickness",
+      "variant": "fixed_term_pro_rata",
+      "clause": "Art. 55 c. 15",
+      "text": 0,
+      "page": 69,
+      "quote": "rapportato in funzione della durata del rapporto di lavoro",
+      "requirement_ids": [
+        "sickness_fixed_term_pro_rata"
+      ]
     }
   ],
   "exclusions": [
@@ -1154,14 +1220,6 @@
       "text": 0,
       "page": 22,
       "quote": "Profili esemplificativi"
-    },
-    {
-      "institute": "late_renewal_coverage",
-      "clause": "Premessa, copertura economica in caso di ritardato rinnovo",
-      "reason": "Conditional payment only after expiry of the current contract on 31 December 2027; not owed in 2026–2027.",
-      "text": 0,
-      "page": 8,
-      "quote": "in caso di ritardato rinnovo del\nCCNL, dalla data di scadenza del contratto precedente, sarà erogata una copertura economica che le parti"
     },
     {
       "institute": "legacy_1980_fund_contributions",
