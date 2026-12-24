@@ -52,10 +52,9 @@ class Allowance(BaseModel):
     included; ``percentage_include_individual=False`` excludes them when the clause
     enumerates only the contractual elements. ``percentage_include_seniority=True``
     includes accrued seniority increases when the clause uses the worker's monthly
-    remuneration as its base. ``floor_level`` identifies the comparison level for a
-    separate ordinary-remuneration integration, without changing contractual base salary
-    or the supplement percentage. The integration is not the special supplement listed
-    in Art. 24(4) for the Art. 17-18 percentage bases.
+    remuneration as its base. ``percentage_leaves_out`` is the monthly amount taken off
+    that base (Confapi art. 7 XI a: the minimo "al netto dell'ex indennità di
+    contingenza"). ``floor_level`` is the level a separate integration compares to.
 
     ``absorbed_by_absorbable_only`` restricts that reduction to the absorbable
     elements: an assegno ad personam non assorbibile keeps it whole (Lavoro
@@ -172,6 +171,7 @@ class Allowance(BaseModel):
     percentage_base_allowances: tuple[str, ...] = ()
     percentage_include_individual: bool = True
     percentage_include_seniority: bool = False
+    percentage_leaves_out: Decimal | None = Field(default=None, gt=0)
     floor_level: str | None = None
     months_per_year: int | None = Field(default=None, ge=12)
     role_months_per_year: dict[str, Annotated[int, Field(ge=12)]] = Field(
@@ -221,7 +221,9 @@ class Allowance(BaseModel):
             msg = f"allowance {self.code}: a narrowed absorption needs absorption"
             raise ValueError(msg)
         if self.percentage_rate is None and (
-            self.percentage_base_allowances or self.floor_level is not None
+            self.percentage_base_allowances
+            or self.floor_level is not None
+            or self.percentage_leaves_out is not None
         ):
             msg = f"allowance {self.code}: percentage base needs a rate"
             raise ValueError(msg)

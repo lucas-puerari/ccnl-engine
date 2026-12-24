@@ -651,7 +651,8 @@
         "minimum_allowances": [
           "EDR",
           "IND_FUNZIONE_QUADRO",
-          "IND_FUNZIONE_QUADRO_OREFICERIA"
+          "IND_FUNZIONE_QUADRO_OREFICERIA",
+          "LINEE_ITINERANTI"
         ]
       }
     ],
@@ -720,6 +721,23 @@
               "quote": "Il lavoratore, la cui normale mansione consista nel maneggio di denaro per riscossioni e pagamenti con responsabilità per errore anche finanziaria, ha diritto ad una particolare indennità mensile pari al 6% del minimo tabellare della categoria di appartenenza."
             },
             "reading": "Agenzia delle Entrate circ. 2/E of 24 February 2026, p. 5: the 5% is for the 'soli incrementi retributivi, previsti dai rinnovi contrattuali interessati, che confluiscono nella retribuzione diretta, vale a dire le dodici mensilità della retribuzione, la tredicesima e la quattordicesima mensilità'; 'Rimangono sempre esclusi gli scatti di anzianità e le somme corrisposte per prestazioni aggiuntive all’ordinaria attività'. Paid in the twelve months and the 13th. The circular does not name an allowance measured on the minimo: it is monthly pay for the ordinary work, not on its list of exclusions, and the renewal raises it by raising the minimo. The other reading keeps it under the ordinary IRPEF because the renewal does not state its amount."
+          },
+          {
+            "code": "LINEE_ITINERANTI",
+            "source": {
+              "source_document": {
+                "document_id": "ccnl-unionmeccanica-confapi-2017",
+                "title": "CCNL 3 luglio 2017 piccola e media industria metalmeccanica, orafa e installazione impianti (Unionmeccanica-Confapi, Fim-Cisl, Fiom-Cgil, Uilm-Uil), testo a stampa",
+                "kind": "associazione",
+                "url": "https://www.fim-cisl.it/wp-content/uploads/2021/03/CCNL-Unionmeccanica.pdf",
+                "published_on": "2017-07-03",
+                "sha256": "c3e694dc561879c0b5ef510d0e931a16e3562f073a88e8a06a210fbf00451fad"
+              },
+              "page": "43",
+              "section": "Art. 7 - Trasferte, punto XI a)",
+              "quote": "La disciplina del presente articolo non si applica nei confronti dei lavoratori: a) che vengano esplicitamente ed esclusivamente assunti per prestare la loro opera nell’effettuazione di un determinato lotto dei seguenti lavori, che per la loro esecuzione richiedono il successivo e continuo spostamento del lavoratore: palificazione o stesura dei fili o cavi per linee elettriche, telefoniche, telegrafiche, teleferiche, ferroviarie e simili. Per questi lavoratori, peraltro, i minimi di paga base contrattuale, al netto dell’ex indennità di contingenza, saranno maggiorati del 30 per cento."
+            },
+            "reading": "Agenzia delle Entrate circ. 2/E of 24 February 2026, p. 5: the 5% is for the 'soli incrementi retributivi, previsti dai rinnovi contrattuali interessati, che confluiscono nella retribuzione diretta, vale a dire le dodici mensilità della retribuzione, la tredicesima e la quattordicesima mensilità'; 'Rimangono sempre esclusi gli scatti di anzianità e le somme corrisposte per prestazioni aggiuntive all’ordinaria attività'. Paid in the twelve months and the 13th. The clause raises the minimo itself by 30%, so 30% of each increase of the minimo is an increase of the renewal; the former contingenza taken off holds none. The other reading keeps it under the ordinary IRPEF because the renewal does not state its amount."
           }
         ]
       },
@@ -756,6 +774,23 @@
               "quote": "Il lavoratore, la cui normale mansione consista nel maneggio di denaro per riscossioni e pagamenti con responsabilità per errore anche finanziaria, ha diritto ad una particolare indennità mensile pari al 6% del minimo tabellare della categoria di appartenenza."
             },
             "reading": "Agenzia delle Entrate circ. 2/E of 24 February 2026, p. 5: the 5% is for the 'soli incrementi retributivi, previsti dai rinnovi contrattuali interessati, che confluiscono nella retribuzione diretta, vale a dire le dodici mensilità della retribuzione, la tredicesima e la quattordicesima mensilità'; 'Rimangono sempre esclusi gli scatti di anzianità e le somme corrisposte per prestazioni aggiuntive all’ordinaria attività'. Paid in the twelve months and the 13th. The circular does not name an allowance measured on the minimo: it is monthly pay for the ordinary work, not on its list of exclusions, and the renewal raises it by raising the minimo. The other reading keeps it under the ordinary IRPEF because the renewal does not state its amount."
+          },
+          {
+            "code": "LINEE_ITINERANTI",
+            "source": {
+              "source_document": {
+                "document_id": "ccnl-unionmeccanica-confapi-2017",
+                "title": "CCNL 3 luglio 2017 piccola e media industria metalmeccanica, orafa e installazione impianti (Unionmeccanica-Confapi, Fim-Cisl, Fiom-Cgil, Uilm-Uil), testo a stampa",
+                "kind": "associazione",
+                "url": "https://www.fim-cisl.it/wp-content/uploads/2021/03/CCNL-Unionmeccanica.pdf",
+                "published_on": "2017-07-03",
+                "sha256": "c3e694dc561879c0b5ef510d0e931a16e3562f073a88e8a06a210fbf00451fad"
+              },
+              "page": "43",
+              "section": "Art. 7 - Trasferte, punto XI a)",
+              "quote": "La disciplina del presente articolo non si applica nei confronti dei lavoratori: a) che vengano esplicitamente ed esclusivamente assunti per prestare la loro opera nell’effettuazione di un determinato lotto dei seguenti lavori, che per la loro esecuzione richiedono il successivo e continuo spostamento del lavoratore: palificazione o stesura dei fili o cavi per linee elettriche, telefoniche, telegrafiche, teleferiche, ferroviarie e simili. Per questi lavoratori, peraltro, i minimi di paga base contrattuale, al netto dell’ex indennità di contingenza, saranno maggiorati del 30 per cento."
+            },
+            "reading": "Agenzia delle Entrate circ. 2/E of 24 February 2026, p. 5: the 5% is for the 'soli incrementi retributivi, previsti dai rinnovi contrattuali interessati, che confluiscono nella retribuzione diretta, vale a dire le dodici mensilità della retribuzione, la tredicesima e la quattordicesima mensilità'; 'Rimangono sempre esclusi gli scatti di anzianità e le somme corrisposte per prestazioni aggiuntive all’ordinaria attività'. Paid in the twelve months and the 13th. The clause raises the minimo itself by 30%, so 30% of each increase of the minimo is an increase of the renewal; the former contingenza taken off holds none. The other reading keeps it under the ordinary IRPEF because the renewal does not state its amount."
           }
         ]
       }
@@ -970,7 +1005,7 @@
             "section": "Art. 52 - Welfare",
             "quote": "A decorrere dall'anno 2028 il valore degli strumenti di welfare [...] di € 50,00. Pertanto, a decorrere dall'anno 2028, entro il 1° giugno di ciascun anno le aziende dovranno mettere a disposizione dei lavoratori e lavoratrici strumenti di welfare del valore complessivo di € 250,00."
           },
-          "transformation": "200 a year, in February, and 250 by 1 June from 2028. The renewal of 26 May 2021 (p. 16) sets the 200 for 2022, 2023 and 2024, 'entro la fine del mese di febbraio di ciascun anno'; no signed text at hand names 2025, 2026 and 2027; the labour press of January 2025 tells of a joint declaration of 17 January 2025 that keeps the CCNL in force and confirms the 200 for 2025, whose text was not found. Reading taken, a general criterion: the 200 goes on. The CCNL stays in force until it is replaced (art. 90), and the renewal of 2026 raises by 50, to 250, a value it takes as still due. Other reading: nothing is due from 2025 to 2027, 200 a year less. Goods and services out of the pay and of the TFR, 'non [...] riproporzionabili per i lavoratori part-time' (2017, p. 126).",
+          "transformation": "200 a year, in February, and 250 by 1 June from 2028. The renewal of 26 May 2021 (p. 16) sets the 200 for 2022, 2023 and 2024, 'entro la fine del mese di febbraio di ciascun anno'; no signed text at hand names 2025, 2026 and 2027. For 2025 a flyer of Fiom of 17 January 2025 (https://fiom-cgil.it/net/attachments/article/11682/25_02_17-volantino-welfare-Unionmeccanica.pdf, sha256 238eeb38052f9985bcdafaff6780c8da0b0c9a04cafc83d1b09fc7108c10c28a) prints the common declaration of that day: the CCNL stays in force until it is replaced, under art. 90 c. 3, and the firm gives 200 by the end of February. Reading taken, a general criterion: the 200 goes on. The CCNL stays in force until it is replaced (art. 90), and the renewal of 2026 raises by 50, to 250, a value it takes as still due. Other reading: nothing is due from 2025 to 2027, 200 a year less. Goods and services out of the pay and of the TFR, 'non [...] riproporzionabili per i lavoratori part-time' (2017, p. 126).",
           "extraction": {
             "method": "ai",
             "model": "claude-opus-5-6",
@@ -1369,6 +1404,52 @@
               "review_id": "2026-12-24-ai-metalmeccanico-confapi-absence-week-notice-travel"
             }
           }
+        },
+        {
+          "code": "LINEE_ITINERANTI",
+          "description": "Maggiorazione del 30% del minimo al netto dell'ex contingenza, stesura di linee (art. 7 XI a)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2017-07-03",
+                "valid_until": null,
+                "value": "0"
+              }
+            ]
+          },
+          "role": "stesura_linee",
+          "uncommon_role": true,
+          "apprenticeship_pct_relevant": true,
+          "percentage_rate": "0.30",
+          "percentage_include_individual": false,
+          "percentage_leaves_out": "511.10",
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-unionmeccanica-confapi-2017",
+                "title": "CCNL 3 luglio 2017 piccola e media industria metalmeccanica, orafa e installazione impianti (Unionmeccanica-Confapi, Fim-Cisl, Fiom-Cgil, Uilm-Uil), testo a stampa",
+                "kind": "associazione",
+                "url": "https://www.fim-cisl.it/wp-content/uploads/2021/03/CCNL-Unionmeccanica.pdf",
+                "published_on": "2017-07-03",
+                "sha256": "c3e694dc561879c0b5ef510d0e931a16e3562f073a88e8a06a210fbf00451fad"
+              },
+              "page": "43",
+              "section": "Art. 7 - Trasferte, punto XI a)",
+              "quote": "La disciplina del presente articolo non si applica nei confronti dei lavoratori: a) che vengano esplicitamente ed esclusivamente assunti per prestare la loro opera nell’effettuazione di un determinato lotto dei seguenti lavori, che per la loro esecuzione richiedono il successivo e continuo spostamento del lavoratore: palificazione o stesura dei fili o cavi per linee elettriche, telefoniche, telegrafiche, teleferiche, ferroviarie e simili. Per questi lavoratori, peraltro, i minimi di paga base contrattuale, al netto dell’ex indennità di contingenza, saranno maggiorati del 30 per cento."
+            },
+            "transformation": "30% of the minimo of the level less the former contingenza, for the role stesura_linee of Employment.roles: at level 5 from June 2026, 30% of 2,245.87 less 520.83, 517.51 a month. The former contingenza is in the 'Tabella dell'ex indennità di contingenza', 'valori conglobati nei minimi contrattuali dal 1° luglio 1999', annexed to the ipotesi of 25 January 2008 between Unionmeccanica and Fim, Fiom, Uilm (p. 42, PDF page 65, http://www.uilmnazionale.it/wp-content/uploads/contenuti/152/080125UnionmeccanicaAccordoTesto.pdf, sha256 31490d3ca65db192b193450b9694b9e191c47349966b07f1d277bf77675d76f2): 511.10, 513.84, 515.86, 517.61, 520.83, 523.18, 526.69, 530.58 and 535.38 euro for levels 1 to 9. The amounts are those of July 1999 and later texts leave the clause as it was. It raises the minimo, so it enters the thirteenth, the hour, the TFR and the base of Fondapi, and the percentage of an apprentice reduces it with the minimo. Reading taken, a general criterion: in an illness or an injury it is pay as any other; other reading, only within the ten days of point V, 'con i limiti di tempo' of the reimbursements, and nothing after.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-24T17:04:58Z",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-24T17:04:58Z",
+              "verification_status": "verified",
+              "effective_from": "2017-07-03",
+              "review_id": "2026-12-24-ai-metalmeccanico-confapi-line-workers"
+            }
+          }
         }
       ],
       "provenance": {
@@ -1713,6 +1794,52 @@
               "verification_status": "verified",
               "effective_from": "2017-07-03",
               "review_id": "2026-12-24-ai-metalmeccanico-confapi-absence-week-notice-travel"
+            }
+          }
+        },
+        {
+          "code": "LINEE_ITINERANTI",
+          "description": "Maggiorazione del 30% del minimo al netto dell'ex contingenza, stesura di linee (art. 7 XI a)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2017-07-03",
+                "valid_until": null,
+                "value": "0"
+              }
+            ]
+          },
+          "role": "stesura_linee",
+          "uncommon_role": true,
+          "apprenticeship_pct_relevant": true,
+          "percentage_rate": "0.30",
+          "percentage_include_individual": false,
+          "percentage_leaves_out": "513.84",
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-unionmeccanica-confapi-2017",
+                "title": "CCNL 3 luglio 2017 piccola e media industria metalmeccanica, orafa e installazione impianti (Unionmeccanica-Confapi, Fim-Cisl, Fiom-Cgil, Uilm-Uil), testo a stampa",
+                "kind": "associazione",
+                "url": "https://www.fim-cisl.it/wp-content/uploads/2021/03/CCNL-Unionmeccanica.pdf",
+                "published_on": "2017-07-03",
+                "sha256": "c3e694dc561879c0b5ef510d0e931a16e3562f073a88e8a06a210fbf00451fad"
+              },
+              "page": "43",
+              "section": "Art. 7 - Trasferte, punto XI a)",
+              "quote": "La disciplina del presente articolo non si applica nei confronti dei lavoratori: a) che vengano esplicitamente ed esclusivamente assunti per prestare la loro opera nell’effettuazione di un determinato lotto dei seguenti lavori, che per la loro esecuzione richiedono il successivo e continuo spostamento del lavoratore: palificazione o stesura dei fili o cavi per linee elettriche, telefoniche, telegrafiche, teleferiche, ferroviarie e simili. Per questi lavoratori, peraltro, i minimi di paga base contrattuale, al netto dell’ex indennità di contingenza, saranno maggiorati del 30 per cento."
+            },
+            "transformation": "30% of the minimo of the level less the former contingenza, for the role stesura_linee of Employment.roles: at level 5 from June 2026, 30% of 2,245.87 less 520.83, 517.51 a month. The former contingenza is in the 'Tabella dell'ex indennità di contingenza', 'valori conglobati nei minimi contrattuali dal 1° luglio 1999', annexed to the ipotesi of 25 January 2008 between Unionmeccanica and Fim, Fiom, Uilm (p. 42, PDF page 65, http://www.uilmnazionale.it/wp-content/uploads/contenuti/152/080125UnionmeccanicaAccordoTesto.pdf, sha256 31490d3ca65db192b193450b9694b9e191c47349966b07f1d277bf77675d76f2): 511.10, 513.84, 515.86, 517.61, 520.83, 523.18, 526.69, 530.58 and 535.38 euro for levels 1 to 9. The amounts are those of July 1999 and later texts leave the clause as it was. It raises the minimo, so it enters the thirteenth, the hour, the TFR and the base of Fondapi, and the percentage of an apprentice reduces it with the minimo. Reading taken, a general criterion: in an illness or an injury it is pay as any other; other reading, only within the ten days of point V, 'con i limiti di tempo' of the reimbursements, and nothing after.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-24T17:04:58Z",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-24T17:04:58Z",
+              "verification_status": "verified",
+              "effective_from": "2017-07-03",
+              "review_id": "2026-12-24-ai-metalmeccanico-confapi-line-workers"
             }
           }
         }
@@ -2094,6 +2221,52 @@
               "review_id": "2026-12-24-ai-metalmeccanico-confapi-absence-week-notice-travel"
             }
           }
+        },
+        {
+          "code": "LINEE_ITINERANTI",
+          "description": "Maggiorazione del 30% del minimo al netto dell'ex contingenza, stesura di linee (art. 7 XI a)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2017-07-03",
+                "valid_until": null,
+                "value": "0"
+              }
+            ]
+          },
+          "role": "stesura_linee",
+          "uncommon_role": true,
+          "apprenticeship_pct_relevant": true,
+          "percentage_rate": "0.30",
+          "percentage_include_individual": false,
+          "percentage_leaves_out": "515.86",
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-unionmeccanica-confapi-2017",
+                "title": "CCNL 3 luglio 2017 piccola e media industria metalmeccanica, orafa e installazione impianti (Unionmeccanica-Confapi, Fim-Cisl, Fiom-Cgil, Uilm-Uil), testo a stampa",
+                "kind": "associazione",
+                "url": "https://www.fim-cisl.it/wp-content/uploads/2021/03/CCNL-Unionmeccanica.pdf",
+                "published_on": "2017-07-03",
+                "sha256": "c3e694dc561879c0b5ef510d0e931a16e3562f073a88e8a06a210fbf00451fad"
+              },
+              "page": "43",
+              "section": "Art. 7 - Trasferte, punto XI a)",
+              "quote": "La disciplina del presente articolo non si applica nei confronti dei lavoratori: a) che vengano esplicitamente ed esclusivamente assunti per prestare la loro opera nell’effettuazione di un determinato lotto dei seguenti lavori, che per la loro esecuzione richiedono il successivo e continuo spostamento del lavoratore: palificazione o stesura dei fili o cavi per linee elettriche, telefoniche, telegrafiche, teleferiche, ferroviarie e simili. Per questi lavoratori, peraltro, i minimi di paga base contrattuale, al netto dell’ex indennità di contingenza, saranno maggiorati del 30 per cento."
+            },
+            "transformation": "30% of the minimo of the level less the former contingenza, for the role stesura_linee of Employment.roles: at level 5 from June 2026, 30% of 2,245.87 less 520.83, 517.51 a month. The former contingenza is in the 'Tabella dell'ex indennità di contingenza', 'valori conglobati nei minimi contrattuali dal 1° luglio 1999', annexed to the ipotesi of 25 January 2008 between Unionmeccanica and Fim, Fiom, Uilm (p. 42, PDF page 65, http://www.uilmnazionale.it/wp-content/uploads/contenuti/152/080125UnionmeccanicaAccordoTesto.pdf, sha256 31490d3ca65db192b193450b9694b9e191c47349966b07f1d277bf77675d76f2): 511.10, 513.84, 515.86, 517.61, 520.83, 523.18, 526.69, 530.58 and 535.38 euro for levels 1 to 9. The amounts are those of July 1999 and later texts leave the clause as it was. It raises the minimo, so it enters the thirteenth, the hour, the TFR and the base of Fondapi, and the percentage of an apprentice reduces it with the minimo. Reading taken, a general criterion: in an illness or an injury it is pay as any other; other reading, only within the ten days of point V, 'con i limiti di tempo' of the reimbursements, and nothing after.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-24T17:04:58Z",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-24T17:04:58Z",
+              "verification_status": "verified",
+              "effective_from": "2017-07-03",
+              "review_id": "2026-12-24-ai-metalmeccanico-confapi-line-workers"
+            }
+          }
         }
       ],
       "provenance": {
@@ -2406,6 +2579,52 @@
               "review_id": "2026-12-24-ai-metalmeccanico-confapi-absence-week-notice-travel"
             }
           }
+        },
+        {
+          "code": "LINEE_ITINERANTI",
+          "description": "Maggiorazione del 30% del minimo al netto dell'ex contingenza, stesura di linee (art. 7 XI a)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2017-07-03",
+                "valid_until": null,
+                "value": "0"
+              }
+            ]
+          },
+          "role": "stesura_linee",
+          "uncommon_role": true,
+          "apprenticeship_pct_relevant": true,
+          "percentage_rate": "0.30",
+          "percentage_include_individual": false,
+          "percentage_leaves_out": "517.61",
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-unionmeccanica-confapi-2017",
+                "title": "CCNL 3 luglio 2017 piccola e media industria metalmeccanica, orafa e installazione impianti (Unionmeccanica-Confapi, Fim-Cisl, Fiom-Cgil, Uilm-Uil), testo a stampa",
+                "kind": "associazione",
+                "url": "https://www.fim-cisl.it/wp-content/uploads/2021/03/CCNL-Unionmeccanica.pdf",
+                "published_on": "2017-07-03",
+                "sha256": "c3e694dc561879c0b5ef510d0e931a16e3562f073a88e8a06a210fbf00451fad"
+              },
+              "page": "43",
+              "section": "Art. 7 - Trasferte, punto XI a)",
+              "quote": "La disciplina del presente articolo non si applica nei confronti dei lavoratori: a) che vengano esplicitamente ed esclusivamente assunti per prestare la loro opera nell’effettuazione di un determinato lotto dei seguenti lavori, che per la loro esecuzione richiedono il successivo e continuo spostamento del lavoratore: palificazione o stesura dei fili o cavi per linee elettriche, telefoniche, telegrafiche, teleferiche, ferroviarie e simili. Per questi lavoratori, peraltro, i minimi di paga base contrattuale, al netto dell’ex indennità di contingenza, saranno maggiorati del 30 per cento."
+            },
+            "transformation": "30% of the minimo of the level less the former contingenza, for the role stesura_linee of Employment.roles: at level 5 from June 2026, 30% of 2,245.87 less 520.83, 517.51 a month. The former contingenza is in the 'Tabella dell'ex indennità di contingenza', 'valori conglobati nei minimi contrattuali dal 1° luglio 1999', annexed to the ipotesi of 25 January 2008 between Unionmeccanica and Fim, Fiom, Uilm (p. 42, PDF page 65, http://www.uilmnazionale.it/wp-content/uploads/contenuti/152/080125UnionmeccanicaAccordoTesto.pdf, sha256 31490d3ca65db192b193450b9694b9e191c47349966b07f1d277bf77675d76f2): 511.10, 513.84, 515.86, 517.61, 520.83, 523.18, 526.69, 530.58 and 535.38 euro for levels 1 to 9. The amounts are those of July 1999 and later texts leave the clause as it was. It raises the minimo, so it enters the thirteenth, the hour, the TFR and the base of Fondapi, and the percentage of an apprentice reduces it with the minimo. Reading taken, a general criterion: in an illness or an injury it is pay as any other; other reading, only within the ten days of point V, 'con i limiti di tempo' of the reimbursements, and nothing after.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-24T17:04:58Z",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-24T17:04:58Z",
+              "verification_status": "verified",
+              "effective_from": "2017-07-03",
+              "review_id": "2026-12-24-ai-metalmeccanico-confapi-line-workers"
+            }
+          }
         }
       ],
       "provenance": {
@@ -2716,6 +2935,52 @@
               "verification_status": "verified",
               "effective_from": "2017-07-03",
               "review_id": "2026-12-24-ai-metalmeccanico-confapi-absence-week-notice-travel"
+            }
+          }
+        },
+        {
+          "code": "LINEE_ITINERANTI",
+          "description": "Maggiorazione del 30% del minimo al netto dell'ex contingenza, stesura di linee (art. 7 XI a)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2017-07-03",
+                "valid_until": null,
+                "value": "0"
+              }
+            ]
+          },
+          "role": "stesura_linee",
+          "uncommon_role": true,
+          "apprenticeship_pct_relevant": true,
+          "percentage_rate": "0.30",
+          "percentage_include_individual": false,
+          "percentage_leaves_out": "520.83",
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-unionmeccanica-confapi-2017",
+                "title": "CCNL 3 luglio 2017 piccola e media industria metalmeccanica, orafa e installazione impianti (Unionmeccanica-Confapi, Fim-Cisl, Fiom-Cgil, Uilm-Uil), testo a stampa",
+                "kind": "associazione",
+                "url": "https://www.fim-cisl.it/wp-content/uploads/2021/03/CCNL-Unionmeccanica.pdf",
+                "published_on": "2017-07-03",
+                "sha256": "c3e694dc561879c0b5ef510d0e931a16e3562f073a88e8a06a210fbf00451fad"
+              },
+              "page": "43",
+              "section": "Art. 7 - Trasferte, punto XI a)",
+              "quote": "La disciplina del presente articolo non si applica nei confronti dei lavoratori: a) che vengano esplicitamente ed esclusivamente assunti per prestare la loro opera nell’effettuazione di un determinato lotto dei seguenti lavori, che per la loro esecuzione richiedono il successivo e continuo spostamento del lavoratore: palificazione o stesura dei fili o cavi per linee elettriche, telefoniche, telegrafiche, teleferiche, ferroviarie e simili. Per questi lavoratori, peraltro, i minimi di paga base contrattuale, al netto dell’ex indennità di contingenza, saranno maggiorati del 30 per cento."
+            },
+            "transformation": "30% of the minimo of the level less the former contingenza, for the role stesura_linee of Employment.roles: at level 5 from June 2026, 30% of 2,245.87 less 520.83, 517.51 a month. The former contingenza is in the 'Tabella dell'ex indennità di contingenza', 'valori conglobati nei minimi contrattuali dal 1° luglio 1999', annexed to the ipotesi of 25 January 2008 between Unionmeccanica and Fim, Fiom, Uilm (p. 42, PDF page 65, http://www.uilmnazionale.it/wp-content/uploads/contenuti/152/080125UnionmeccanicaAccordoTesto.pdf, sha256 31490d3ca65db192b193450b9694b9e191c47349966b07f1d277bf77675d76f2): 511.10, 513.84, 515.86, 517.61, 520.83, 523.18, 526.69, 530.58 and 535.38 euro for levels 1 to 9. The amounts are those of July 1999 and later texts leave the clause as it was. It raises the minimo, so it enters the thirteenth, the hour, the TFR and the base of Fondapi, and the percentage of an apprentice reduces it with the minimo. Reading taken, a general criterion: in an illness or an injury it is pay as any other; other reading, only within the ten days of point V, 'con i limiti di tempo' of the reimbursements, and nothing after.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-24T17:04:58Z",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-24T17:04:58Z",
+              "verification_status": "verified",
+              "effective_from": "2017-07-03",
+              "review_id": "2026-12-24-ai-metalmeccanico-confapi-line-workers"
             }
           }
         }
@@ -3031,6 +3296,52 @@
               "review_id": "2026-12-24-ai-metalmeccanico-confapi-absence-week-notice-travel"
             }
           }
+        },
+        {
+          "code": "LINEE_ITINERANTI",
+          "description": "Maggiorazione del 30% del minimo al netto dell'ex contingenza, stesura di linee (art. 7 XI a)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2017-07-03",
+                "valid_until": null,
+                "value": "0"
+              }
+            ]
+          },
+          "role": "stesura_linee",
+          "uncommon_role": true,
+          "apprenticeship_pct_relevant": true,
+          "percentage_rate": "0.30",
+          "percentage_include_individual": false,
+          "percentage_leaves_out": "523.18",
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-unionmeccanica-confapi-2017",
+                "title": "CCNL 3 luglio 2017 piccola e media industria metalmeccanica, orafa e installazione impianti (Unionmeccanica-Confapi, Fim-Cisl, Fiom-Cgil, Uilm-Uil), testo a stampa",
+                "kind": "associazione",
+                "url": "https://www.fim-cisl.it/wp-content/uploads/2021/03/CCNL-Unionmeccanica.pdf",
+                "published_on": "2017-07-03",
+                "sha256": "c3e694dc561879c0b5ef510d0e931a16e3562f073a88e8a06a210fbf00451fad"
+              },
+              "page": "43",
+              "section": "Art. 7 - Trasferte, punto XI a)",
+              "quote": "La disciplina del presente articolo non si applica nei confronti dei lavoratori: a) che vengano esplicitamente ed esclusivamente assunti per prestare la loro opera nell’effettuazione di un determinato lotto dei seguenti lavori, che per la loro esecuzione richiedono il successivo e continuo spostamento del lavoratore: palificazione o stesura dei fili o cavi per linee elettriche, telefoniche, telegrafiche, teleferiche, ferroviarie e simili. Per questi lavoratori, peraltro, i minimi di paga base contrattuale, al netto dell’ex indennità di contingenza, saranno maggiorati del 30 per cento."
+            },
+            "transformation": "30% of the minimo of the level less the former contingenza, for the role stesura_linee of Employment.roles: at level 5 from June 2026, 30% of 2,245.87 less 520.83, 517.51 a month. The former contingenza is in the 'Tabella dell'ex indennità di contingenza', 'valori conglobati nei minimi contrattuali dal 1° luglio 1999', annexed to the ipotesi of 25 January 2008 between Unionmeccanica and Fim, Fiom, Uilm (p. 42, PDF page 65, http://www.uilmnazionale.it/wp-content/uploads/contenuti/152/080125UnionmeccanicaAccordoTesto.pdf, sha256 31490d3ca65db192b193450b9694b9e191c47349966b07f1d277bf77675d76f2): 511.10, 513.84, 515.86, 517.61, 520.83, 523.18, 526.69, 530.58 and 535.38 euro for levels 1 to 9. The amounts are those of July 1999 and later texts leave the clause as it was. It raises the minimo, so it enters the thirteenth, the hour, the TFR and the base of Fondapi, and the percentage of an apprentice reduces it with the minimo. Reading taken, a general criterion: in an illness or an injury it is pay as any other; other reading, only within the ten days of point V, 'con i limiti di tempo' of the reimbursements, and nothing after.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-24T17:04:58Z",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-24T17:04:58Z",
+              "verification_status": "verified",
+              "effective_from": "2017-07-03",
+              "review_id": "2026-12-24-ai-metalmeccanico-confapi-line-workers"
+            }
+          }
         }
       ],
       "provenance": {
@@ -3342,6 +3653,52 @@
               "verification_status": "verified",
               "effective_from": "2017-07-03",
               "review_id": "2026-12-24-ai-metalmeccanico-confapi-absence-week-notice-travel"
+            }
+          }
+        },
+        {
+          "code": "LINEE_ITINERANTI",
+          "description": "Maggiorazione del 30% del minimo al netto dell'ex contingenza, stesura di linee (art. 7 XI a)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2017-07-03",
+                "valid_until": null,
+                "value": "0"
+              }
+            ]
+          },
+          "role": "stesura_linee",
+          "uncommon_role": true,
+          "apprenticeship_pct_relevant": true,
+          "percentage_rate": "0.30",
+          "percentage_include_individual": false,
+          "percentage_leaves_out": "526.69",
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-unionmeccanica-confapi-2017",
+                "title": "CCNL 3 luglio 2017 piccola e media industria metalmeccanica, orafa e installazione impianti (Unionmeccanica-Confapi, Fim-Cisl, Fiom-Cgil, Uilm-Uil), testo a stampa",
+                "kind": "associazione",
+                "url": "https://www.fim-cisl.it/wp-content/uploads/2021/03/CCNL-Unionmeccanica.pdf",
+                "published_on": "2017-07-03",
+                "sha256": "c3e694dc561879c0b5ef510d0e931a16e3562f073a88e8a06a210fbf00451fad"
+              },
+              "page": "43",
+              "section": "Art. 7 - Trasferte, punto XI a)",
+              "quote": "La disciplina del presente articolo non si applica nei confronti dei lavoratori: a) che vengano esplicitamente ed esclusivamente assunti per prestare la loro opera nell’effettuazione di un determinato lotto dei seguenti lavori, che per la loro esecuzione richiedono il successivo e continuo spostamento del lavoratore: palificazione o stesura dei fili o cavi per linee elettriche, telefoniche, telegrafiche, teleferiche, ferroviarie e simili. Per questi lavoratori, peraltro, i minimi di paga base contrattuale, al netto dell’ex indennità di contingenza, saranno maggiorati del 30 per cento."
+            },
+            "transformation": "30% of the minimo of the level less the former contingenza, for the role stesura_linee of Employment.roles: at level 5 from June 2026, 30% of 2,245.87 less 520.83, 517.51 a month. The former contingenza is in the 'Tabella dell'ex indennità di contingenza', 'valori conglobati nei minimi contrattuali dal 1° luglio 1999', annexed to the ipotesi of 25 January 2008 between Unionmeccanica and Fim, Fiom, Uilm (p. 42, PDF page 65, http://www.uilmnazionale.it/wp-content/uploads/contenuti/152/080125UnionmeccanicaAccordoTesto.pdf, sha256 31490d3ca65db192b193450b9694b9e191c47349966b07f1d277bf77675d76f2): 511.10, 513.84, 515.86, 517.61, 520.83, 523.18, 526.69, 530.58 and 535.38 euro for levels 1 to 9. The amounts are those of July 1999 and later texts leave the clause as it was. It raises the minimo, so it enters the thirteenth, the hour, the TFR and the base of Fondapi, and the percentage of an apprentice reduces it with the minimo. Reading taken, a general criterion: in an illness or an injury it is pay as any other; other reading, only within the ten days of point V, 'con i limiti di tempo' of the reimbursements, and nothing after.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-24T17:04:58Z",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-24T17:04:58Z",
+              "verification_status": "verified",
+              "effective_from": "2017-07-03",
+              "review_id": "2026-12-24-ai-metalmeccanico-confapi-line-workers"
             }
           }
         }
@@ -3796,6 +4153,52 @@
               "review_id": "2026-12-24-ai-metalmeccanico-confapi-absence-week-notice-travel"
             }
           }
+        },
+        {
+          "code": "LINEE_ITINERANTI",
+          "description": "Maggiorazione del 30% del minimo al netto dell'ex contingenza, stesura di linee (art. 7 XI a)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2017-07-03",
+                "valid_until": null,
+                "value": "0"
+              }
+            ]
+          },
+          "role": "stesura_linee",
+          "uncommon_role": true,
+          "apprenticeship_pct_relevant": true,
+          "percentage_rate": "0.30",
+          "percentage_include_individual": false,
+          "percentage_leaves_out": "530.58",
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-unionmeccanica-confapi-2017",
+                "title": "CCNL 3 luglio 2017 piccola e media industria metalmeccanica, orafa e installazione impianti (Unionmeccanica-Confapi, Fim-Cisl, Fiom-Cgil, Uilm-Uil), testo a stampa",
+                "kind": "associazione",
+                "url": "https://www.fim-cisl.it/wp-content/uploads/2021/03/CCNL-Unionmeccanica.pdf",
+                "published_on": "2017-07-03",
+                "sha256": "c3e694dc561879c0b5ef510d0e931a16e3562f073a88e8a06a210fbf00451fad"
+              },
+              "page": "43",
+              "section": "Art. 7 - Trasferte, punto XI a)",
+              "quote": "La disciplina del presente articolo non si applica nei confronti dei lavoratori: a) che vengano esplicitamente ed esclusivamente assunti per prestare la loro opera nell’effettuazione di un determinato lotto dei seguenti lavori, che per la loro esecuzione richiedono il successivo e continuo spostamento del lavoratore: palificazione o stesura dei fili o cavi per linee elettriche, telefoniche, telegrafiche, teleferiche, ferroviarie e simili. Per questi lavoratori, peraltro, i minimi di paga base contrattuale, al netto dell’ex indennità di contingenza, saranno maggiorati del 30 per cento."
+            },
+            "transformation": "30% of the minimo of the level less the former contingenza, for the role stesura_linee of Employment.roles: at level 5 from June 2026, 30% of 2,245.87 less 520.83, 517.51 a month. The former contingenza is in the 'Tabella dell'ex indennità di contingenza', 'valori conglobati nei minimi contrattuali dal 1° luglio 1999', annexed to the ipotesi of 25 January 2008 between Unionmeccanica and Fim, Fiom, Uilm (p. 42, PDF page 65, http://www.uilmnazionale.it/wp-content/uploads/contenuti/152/080125UnionmeccanicaAccordoTesto.pdf, sha256 31490d3ca65db192b193450b9694b9e191c47349966b07f1d277bf77675d76f2): 511.10, 513.84, 515.86, 517.61, 520.83, 523.18, 526.69, 530.58 and 535.38 euro for levels 1 to 9. The amounts are those of July 1999 and later texts leave the clause as it was. It raises the minimo, so it enters the thirteenth, the hour, the TFR and the base of Fondapi, and the percentage of an apprentice reduces it with the minimo. Reading taken, a general criterion: in an illness or an injury it is pay as any other; other reading, only within the ten days of point V, 'con i limiti di tempo' of the reimbursements, and nothing after.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-24T17:04:58Z",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-24T17:04:58Z",
+              "verification_status": "verified",
+              "effective_from": "2017-07-03",
+              "review_id": "2026-12-24-ai-metalmeccanico-confapi-line-workers"
+            }
+          }
         }
       ],
       "provenance": {
@@ -4176,6 +4579,52 @@
               "review_id": "2026-12-24-ai-metalmeccanico-confapi-absence-week-notice-travel"
             }
           }
+        },
+        {
+          "code": "LINEE_ITINERANTI",
+          "description": "Maggiorazione del 30% del minimo al netto dell'ex contingenza, stesura di linee (art. 7 XI a)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2017-07-03",
+                "valid_until": null,
+                "value": "0"
+              }
+            ]
+          },
+          "role": "stesura_linee",
+          "uncommon_role": true,
+          "apprenticeship_pct_relevant": true,
+          "percentage_rate": "0.30",
+          "percentage_include_individual": false,
+          "percentage_leaves_out": "535.38",
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-unionmeccanica-confapi-2017",
+                "title": "CCNL 3 luglio 2017 piccola e media industria metalmeccanica, orafa e installazione impianti (Unionmeccanica-Confapi, Fim-Cisl, Fiom-Cgil, Uilm-Uil), testo a stampa",
+                "kind": "associazione",
+                "url": "https://www.fim-cisl.it/wp-content/uploads/2021/03/CCNL-Unionmeccanica.pdf",
+                "published_on": "2017-07-03",
+                "sha256": "c3e694dc561879c0b5ef510d0e931a16e3562f073a88e8a06a210fbf00451fad"
+              },
+              "page": "43",
+              "section": "Art. 7 - Trasferte, punto XI a)",
+              "quote": "La disciplina del presente articolo non si applica nei confronti dei lavoratori: a) che vengano esplicitamente ed esclusivamente assunti per prestare la loro opera nell’effettuazione di un determinato lotto dei seguenti lavori, che per la loro esecuzione richiedono il successivo e continuo spostamento del lavoratore: palificazione o stesura dei fili o cavi per linee elettriche, telefoniche, telegrafiche, teleferiche, ferroviarie e simili. Per questi lavoratori, peraltro, i minimi di paga base contrattuale, al netto dell’ex indennità di contingenza, saranno maggiorati del 30 per cento."
+            },
+            "transformation": "30% of the minimo of the level less the former contingenza, for the role stesura_linee of Employment.roles: at level 5 from June 2026, 30% of 2,245.87 less 520.83, 517.51 a month. The former contingenza is in the 'Tabella dell'ex indennità di contingenza', 'valori conglobati nei minimi contrattuali dal 1° luglio 1999', annexed to the ipotesi of 25 January 2008 between Unionmeccanica and Fim, Fiom, Uilm (p. 42, PDF page 65, http://www.uilmnazionale.it/wp-content/uploads/contenuti/152/080125UnionmeccanicaAccordoTesto.pdf, sha256 31490d3ca65db192b193450b9694b9e191c47349966b07f1d277bf77675d76f2): 511.10, 513.84, 515.86, 517.61, 520.83, 523.18, 526.69, 530.58 and 535.38 euro for levels 1 to 9. The amounts are those of July 1999 and later texts leave the clause as it was. It raises the minimo, so it enters the thirteenth, the hour, the TFR and the base of Fondapi, and the percentage of an apprentice reduces it with the minimo. Reading taken, a general criterion: in an illness or an injury it is pay as any other; other reading, only within the ten days of point V, 'con i limiti di tempo' of the reimbursements, and nothing after.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-24T17:04:58Z",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-24T17:04:58Z",
+              "verification_status": "verified",
+              "effective_from": "2017-07-03",
+              "review_id": "2026-12-24-ai-metalmeccanico-confapi-line-workers"
+            }
+          }
         }
       ],
       "category": "quadro",
@@ -4382,7 +4831,7 @@
     "effective_until": null,
     "source": "https://www.uilmnazionale.it/wp-content/uploads/2026/06/20260604-CCNL-Unionmeccanica-Confapi-2025-2028.pdf",
     "verification_status": "unverified",
-    "source_hash": "415708a8c8bb7948ce2141dfc37dfef700f131b4d35de4ae33cbf363aed77f76",
+    "source_hash": "48d32af64ff2f27174a5739cb426b4234bdac68d078c69dae3027474ca093547",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -7220,16 +7669,16 @@
             "section": "Art. 7 - Trasferte, punto XI a)",
             "quote": "La disciplina del presente articolo non si applica nei confronti dei lavoratori: a) che vengano esplicitamente ed esclusivamente assunti per prestare la loro opera nell’effettuazione di un determinato lotto dei seguenti lavori, che per la loro esecuzione richiedono il successivo e continuo spostamento del lavoratore: palificazione o stesura dei fili o cavi per linee elettriche, telefoniche, telegrafiche, teleferiche, ferroviarie e simili. Per questi lavoratori, peraltro, i minimi di paga base contrattuale, al netto dell’ex indennità di contingenza, saranno maggiorati del 30 per cento."
           },
-          "transformation": "A notice alone: the text prints the minimi with the contingenza in them and not how much of each it is, so the 30% cannot be computed from it. The renewals of 26 May 2021 and 4 June 2026 leave the clause as it was.",
+          "transformation": "The trasferta is not for these workers. Their 30% is the allowance LINEE_ITINERANTI of each level, paid every month to the role stesura_linee; an event of trasferta for them has a notice.",
           "extraction": {
             "method": "ai",
             "model": "claude-opus-5-6",
-            "extraction_timestamp": "2026-12-24T14:34:12Z",
+            "extraction_timestamp": "2026-12-24T17:04:58Z",
             "verified_by": "claude-opus-5-6",
-            "verified_at": "2026-12-24T14:34:12Z",
+            "verified_at": "2026-12-24T17:04:58Z",
             "verification_status": "verified",
             "effective_from": "2017-07-03",
-            "review_id": "2026-12-24-ai-metalmeccanico-confapi-absence-week-notice-travel"
+            "review_id": "2026-12-24-ai-metalmeccanico-confapi-line-workers"
           }
         }
       },
@@ -10601,7 +11050,7 @@
         "date": "2026-12-24",
         "reviewer": "gpt-6-sol",
         "reviewer_kind": "ai",
-        "scope": "Blind reading, between 15:55 and 16:01 UTC, of the clauses on pay, paid time, absences and the end of the employment of the CCNL of 3 July 2017 (pp. 24-260), of the renewals of 26 May 2021 and 4 June 2026, of the accord of 24 July 2025 and of the minutes of June 2024, 2025 and 2026: every rule and amount listed from the texts alone, then compared with the census and the data.",
+        "scope": "Blind reading, between 15:55 and 16:01 UTC, of the clauses on pay, paid time, absences and the end of the employment of the CCNL of 3 July 2017 (pp. 24-228 and 238-243: the pages that are images, 221-222, 229-237 and 244-260, had no text for it), of the renewals of 26 May 2021 and 4 June 2026, of the accord of 24 July 2025 and of the minutes of June 2024, 2025 and 2026. It listed the rules and amounts from the texts alone; the list was then compared with the census, to find the clauses without a row.",
         "independence": "separate_model",
         "checked": [
           "pay_scale",
@@ -10645,6 +11094,34 @@
           "The welfare of art. 52 had no census row and no data: added.",
           "Census rows added for the extension of the apprenticeship, the exit permits, the moved day of rest, the end for a late payment or a death, the notice of who is suspended, the job search, the precautionary suspension, the awards of 1994, the continuous training and the TFR of 1998 and 1999.",
           "The minimo of level 3 of June 2026 was read as 2,009.18 on the OCR of the minutes of 17 June 2026: the image prints 2,009.48, as the accord of 2025 and the renewal of 2026 do and as the data has."
+        ]
+      },
+      {
+        "id": "2026-12-24-ai-metalmeccanico-confapi-line-workers",
+        "date": "2026-12-24",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Pay of the workers hired only for a lot of line works, and the welfare of 2025: art. 7 XI a) of the CCNL of 3 July 2017 and the table of the former contingenza annexed to the ipotesi of 25 January 2008, read on the page image.",
+        "independence": "same_process",
+        "checked": [
+          "levels.fixed_allowances",
+          "work_rules.travel_allowance.replaced",
+          "parameters.health_funds"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.fim-cisl.it/wp-content/uploads/2021/03/CCNL-Unionmeccanica.pdf",
+            "sha256": "c3e694dc561879c0b5ef510d0e931a16e3562f073a88e8a06a210fbf00451fad"
+          },
+          {
+            "url": "http://www.uilmnazionale.it/wp-content/uploads/contenuti/152/080125UnionmeccanicaAccordoTesto.pdf",
+            "sha256": "31490d3ca65db192b193450b9694b9e191c47349966b07f1d277bf77675d76f2"
+          }
+        ],
+        "findings": [
+          "The 30% of the line workers was a notice alone, for want of the former contingenza: 517.51 a month at level 5.",
+          "The 200 of welfare for 2025 is in the common declaration of 17 January 2025, printed by a union flyer."
         ]
       }
     ],

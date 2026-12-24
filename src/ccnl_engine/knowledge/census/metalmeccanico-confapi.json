@@ -302,11 +302,20 @@
         "section": "Art. 7 XI a), p. 43"
       },
       "discriminant": "itinerant_30",
-      "rule": "ccnl/metalmeccanico-confapi:base_salary",
+      "rule": "levels.fixed_allowances",
       "calculation": "base_salary",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "30% more on the minimo without the former contingenza, for who is hired only for a lot of works on lines and cables. The texts of 2017, 2021 and 2026 print the minimi with the contingenza in them; the 'Tabella dell'ex indennità di contingenza' is an annex of the CCNL of 7 July 1999, whose copies on line stop before it. Find a signed text that prints it, then add the rate. A run of the role stesura_linee says so meanwhile and does not pay it."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/variable_pay/test_confapi_travel_text.py::test_the_line_workers_have_a_notice[another-worker]",
+        "tests/knowledge/ccnl_engine/variable_pay/test_confapi_travel_text.py::test_the_line_workers_have_a_notice[line-worker]",
+        "tests/knowledge/ccnl_engine/variable_pay/test_confapi_travel_text.py::test_the_line_workers_have_a_notice[not-stated]",
+        "tests/knowledge/ccnl_engine/variable_pay/test_confapi_travel_text.py::test_the_line_workers_have_a_raise_of_the_minimo[level-1]",
+        "tests/knowledge/ccnl_engine/variable_pay/test_confapi_travel_text.py::test_the_line_workers_have_a_raise_of_the_minimo[level-5-may]",
+        "tests/knowledge/ccnl_engine/variable_pay/test_confapi_travel_text.py::test_the_line_workers_have_a_raise_of_the_minimo[level-5]",
+        "tests/knowledge/ccnl_engine/variable_pay/test_confapi_travel_text.py::test_the_line_workers_have_a_raise_of_the_minimo[level-8]",
+        "tests/knowledge/ccnl_engine/variable_pay/test_confapi_travel_text.py::test_the_raise_of_the_line_workers_is_in_the_thirteenth"
+      ],
+      "remediation": "Recheck 30% of the minimo less the former contingenza of the table annexed to the ipotesi of 25 January 2008."
     },
     {
       "id": "base_salary_levels_2024",
@@ -2920,7 +2929,7 @@
         "tests/knowledge/ccnl_engine/compensation/test_confapi_year_text.py::test_the_welfare[june-2026]",
         "tests/knowledge/ccnl_engine/compensation/test_confapi_year_text.py::test_the_welfare[part-time]"
       ],
-      "remediation": "Recheck 200 in February and 250 by 1 June from 2028. No signed text at hand names 2025, 2026 and 2027 (the press tells of a joint declaration of 17 January 2025 for 2025): declared reading, the 200 goes on; other reading, 200 a year less."
+      "remediation": "Recheck 200 in February and 250 by 1 June from 2028. No signed text at hand names 2025, 2026 and 2027 (a union flyer prints the common declaration of 17 January 2025 for 2025): declared reading, the 200 goes on; other reading, 200 a year less."
     },
     {
       "id": "worker_category_apprentice_duration",

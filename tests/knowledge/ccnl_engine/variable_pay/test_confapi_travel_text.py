@@ -75,9 +75,45 @@ def test_the_personale_direttivo_has_no_pay_for_the_travel() -> None:
 def test_the_line_workers_have_a_notice(
     roles: frozenset[str] | None, told: int
 ) -> None:
-    """Point XI a): 30% of the minimo in place of the trasferta, not computed."""
+    """Point XI a): 30% of the minimo in place of the trasferta."""
     result = run(9, _away(), roles=roles)
     notices = [i for i in result.issues if i.code == _REPLACED]
 
     assert len(notices) == told
     assert not any(i.blocks for i in notices)
+
+
+@pytest.mark.parametrize(
+    ("month", "level", "amount"),
+    [
+        pytest.param(9, "1", "338.66", id="level-1"),
+        pytest.param(9, "5", "517.51", id="level-5"),
+        pytest.param(5, "5", "502.51", id="level-5-may"),
+        pytest.param(9, "8", "683.64", id="level-8"),
+    ],
+)
+def test_the_line_workers_have_a_raise_of_the_minimo(
+    month: int, level: str, amount: str
+) -> None:
+    """Point XI a): 30% of the minimo "al netto dell'ex indennità di contingenza".
+
+    Table annexed to the ipotesi of 25 January 2008 (p. 42), "conglobati nei
+    minimi contrattuali dal 1° luglio 1999": 511.10, 520.83 and 530.58.
+    Level 1: 30% of 1,639.96 - 511.10 = 1,128.86.  Level 5: of 2,245.87 -
+    520.83 = 1,725.04, and in May of 2,195.87 - 520.83 = 1,675.04.  Level 8:
+    of 2,809.37 - 530.58 = 2,278.79.
+    """
+    roles = frozenset({"stesura_linee"})
+    raised = run(month, level=level, roles=roles).period_gross
+    plain = run(month, level=level, roles=frozenset()).period_gross
+
+    assert raised - plain == Decimal(amount)
+
+
+def test_the_raise_of_the_line_workers_is_in_the_thirteenth() -> None:
+    """The minimo itself is raised: 517.51 more at Christmas too."""
+    roles = frozenset({"stesura_linee"})
+    raised = run(12, thirteenth=True, roles=roles).period_gross
+    plain = run(12, thirteenth=True, roles=frozenset()).period_gross
+
+    assert raised - plain == Decimal("517.51")
