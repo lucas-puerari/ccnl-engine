@@ -1354,14 +1354,17 @@
       "variant": "prorated_months",
       "source": {
         "document_id": "confetra-com-wp-content-uploads-nuovo-testo-unico-del-ccnl-logistica-trasporto-e",
-        "section": "Art. 56"
+        "section": "Art. 56 c. 22"
       },
       "discriminant": "prorated_months",
-      "rule": "ccnl/logistica-trasporto-confetra-viaggiante:part_time",
-      "calculation": "part_time",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Art. 56 c. 22 (p. 71), in the common part. Open: the ferie, whose balance is in days without the hours of the period, so days matured at full time and paid or taken at half time take the half-time pay. The ex festività, the days of permit of art. 11 c. 11 and the extra months of a driver whose hours change in the year have no test in this file"
+      "rule": "ccnl/logistica-trasporto-confetra-viaggiante:work_rules.leave_rules.period_hours",
+      "calculation": "src/ccnl_engine: leave.hours",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/leave/test_logistica_hours_of_the_period_text.py::test_the_leave_a_driver_is_paid_at_the_end",
+        "tests/knowledge/ccnl_engine/leave/test_logistica_hours_of_the_period_text.py::test_the_extra_month_of_a_driver"
+      ],
+      "remediation": "Recheck art. 56 c. 22 at the next renewal"
     },
     {
       "id": "part_time_rider_minimum",

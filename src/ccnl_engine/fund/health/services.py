@@ -119,7 +119,7 @@ def contractual_funds(ctx: RunContext, *, unpaid_leave: bool = False) -> FundOut
             f.code for f in funds if not a_choice(f)
         )
         outcome = with_opt_ins(ctx, funds, paid, _post)
-    notice = fund_notices(ctx, funds, stated)
+    notice = fund_notices(ctx, funds, stated, outcome.settlement.items)
     return replace(outcome, issues=(*outcome.issues, *notice, *suspension))
 
 

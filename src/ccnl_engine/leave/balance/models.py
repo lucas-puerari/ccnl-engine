@@ -4,9 +4,8 @@ Each bucket of leave (:class:`~ccnl_engine.leave.types.LeaveBucket`) has one
 :class:`LeaveBalance` per year of accrual: the days or hours accrued, taken
 and paid.  Both are kept in twelfths (the accrual is the yearly entitlement
 of each month credited, summed) so that ten months of 26 days are exactly
-260 twelfths, not ten roundings of 26/12, and a residual moved from one
-year to another stays exact: the residual is divided by twelve and rounded
-only when it is paid.  The :class:`LeaveAccount` of the employment
+260 twelfths: the residual is divided by twelve and rounded only when it is
+paid.  The :class:`LeaveAccount` of the employment
 lives in the competence state
 (:class:`~ccnl_engine.balance.competence.models.EmploymentAccrualState`),
 carried unchanged across tax years.
@@ -21,6 +20,7 @@ from typing import final
 from ccnl_engine.amount.policies import in_engine_context
 from ccnl_engine.collection.validators import items_of_type, tuple_of
 from ccnl_engine.errors import InvalidInputError
+from ccnl_engine.leave.hours.rules import hours_credited, hours_left
 from ccnl_engine.leave.types import LeaveBucket
 from ccnl_engine.validators import (
     parse_enum,
@@ -58,6 +58,8 @@ class LeaveBalance:
             is not stated).
         fraction_days: Days of the fractions of month of the year summed,
             under a CCNL that cumulates them (``MonthCredit.CUMULATED``).
+        hours_twelfths: Twelve times the days left, each at the part-time ratio
+            of its month (``LeaveRules.period_hours``); ``None`` when not kept.
 
     Raises:
         InvalidInputError: When a field is not of its type, the year is not
@@ -71,6 +73,7 @@ class LeaveBalance:
     settled: bool = False
     exact: bool = True
     fraction_days: int = 0
+    hours_twelfths: Decimal | None = None
 
     def __post_init__(self) -> None:  # noqa: D105
         bucket = parse_enum(
@@ -80,12 +83,13 @@ class LeaveBalance:
         require_int(
             self.year, "LeaveBalance.year", feature=_FEATURE, minimum=1900, maximum=2999
         )
-        for name in ("accrued_twelfths", "taken_twelfths"):
+        for name in ("accrued_twelfths", "taken_twelfths", "hours_twelfths"):
             require_decimal(
                 getattr(self, name),
                 f"LeaveBalance.{name}",
                 feature=_FEATURE,
                 minimum=_ZERO,
+                optional=name == "hours_twelfths",
             )
         require_bool(self.settled, "LeaveBalance.settled", feature=_FEATURE)
         require_bool(self.exact, "LeaveBalance.exact", feature=_FEATURE)
@@ -211,14 +215,17 @@ class LeaveAccount:
         *,
         exact: bool,
         fraction_days: int | None = None,
+        ratio: Decimal | None = None,
     ) -> LeaveAccount:
         """Return the account with ``twelfths`` accrued on ``bucket`` in ``year``.
 
         Returns:
             A new account; the balance turns inexact with an inexact month,
-            and keeps ``fraction_days`` when given.
+            and keeps ``fraction_days`` when given and the hours of the month
+            when its part-time ``ratio`` is.
         """
         current = self.balance(bucket, year)
+        held = current.hours_twelfths if current in self.balances else _ZERO
         return self.with_balances(
             replace(
                 current,
@@ -227,15 +234,17 @@ class LeaveAccount:
                 fraction_days=(
                     current.fraction_days if fraction_days is None else fraction_days
                 ),
+                hours_twelfths=hours_credited(
+                    current.residual_twelfths, held, twelfths, ratio
+                ),
             )
         )
 
     def taken(self, bucket: LeaveBucket, year: int, quantity: Decimal) -> LeaveAccount:
         """Return the account with ``quantity`` of ``bucket`` taken in ``year``.
 
-        The leave is taken from the oldest balance with a residual first,
-        up to it; what is left is taken from the balance of ``year``, which
-        is overdrawn when it holds less (leave granted in advance).
+        The oldest balance with a residual is taken first, up to it; the rest
+        from the balance of ``year``, overdrawn by leave granted in advance.
 
         Returns:
             A new account.
@@ -255,14 +264,12 @@ class LeaveAccount:
             if item.year >= year or left <= _ZERO or room <= _ZERO:
                 continue
             used = min(room, left)
-            changed.append(replace(item, taken_twelfths=item.taken_twelfths + used))
+            changed.append(_less(item, used))
             left -= used
         account = self.with_balances(*changed)
         if left > _ZERO:
             current = account.balance(bucket, year)
-            account = account.with_balances(
-                replace(current, taken_twelfths=current.taken_twelfths + left)
-            )
+            account = account.with_balances(_less(current, left))
         return account
 
     def settled(self) -> LeaveAccount:
@@ -280,6 +287,12 @@ class LeaveAccount:
             The balances whose residual is still due, in order.
         """
         return tuple(b for b in self.balances if not b.settled)
+
+
+def _less(balance: LeaveBalance, used: Decimal) -> LeaveBalance:
+    held = hours_left(balance.residual_twelfths, balance.hours_twelfths, used)
+    taken = balance.taken_twelfths + used
+    return replace(balance, taken_twelfths=taken, hours_twelfths=held)
 
 
 def _key(balance: LeaveBalance) -> tuple[int, int]:

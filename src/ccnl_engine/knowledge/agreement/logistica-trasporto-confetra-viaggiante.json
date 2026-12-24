@@ -10675,7 +10675,7 @@
     "effective_until": null,
     "source": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
     "verification_status": "unverified",
-    "source_hash": "ec1d2e123a410acc72725d547d8509a33e07c4ec6f9002751b9b593f75a25161",
+    "source_hash": "08ef3c254d492569958c5da5cf7a5f7c5a200beef88e153116991ee1ee81a6af",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -12198,6 +12198,34 @@
             "verified_at": "2026-12-24T03:54:53Z",
             "verification_status": "verified",
             "review_id": "2026-12-24-ai-logistica-trasporto-confetra-viaggiante-bank-and-cures"
+          }
+        }
+      },
+      "period_hours": {
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "ccnl-logistica-testo-unico-2025",
+              "title": "CCNL Logistica, Trasporto Merci e Spedizione 6 dicembre 2024, testo unico (Verbale di accordo 25 settembre 2025)",
+              "kind": "associazione",
+              "url": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
+              "published_on": "2025-09-25",
+              "sha256": "99d743d0924958c9cea8e80ec97377763090ad2b3b84d1a4bb8aa5900f0d6e24"
+            },
+            "page": "71",
+            "section": "Art. 56 c. 22",
+            "quote": "In caso di passaggio dal rapporto a tempo parziale al rapporto a tempo pieno e viceversa, nel relativo anno solare i ratei di retribuzione globale mensili relativi a tutti gli istituti contrattuali e legali sono calcolati in misura proporzionale all’effettiva durata della prestazione lavorativa nei due distinti periodi."
+          },
+          "transformation": "Each day matured keeps the hours of its month, taken or paid later, in both directions: also a day matured at half time and taken at full time, which is worth half. Our reading of \"nel relativo anno solare\": a day left from an earlier year is never worth less than the pay in force. The days of permit of art. 11 c. 11 follow the ferie.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-24T04:51:17Z",
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-24T04:51:17Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-24-ai-logistica-trasporto-confetra-viaggiante-hours-of-the-period"
           }
         }
       }
@@ -15303,6 +15331,28 @@
         ],
         "findings": [
           "All 89 amounts of the two files agree, and so does the EDR of 2021 of every level (pp. 82-83). Of the fixed allowances only these two were compared here. The tables of art. 57 (p. 75) reduce the minimo alone and do not say what an apprentice gets of the EPA: paying it whole is our reading, not a line of the page."
+        ]
+      },
+      {
+        "id": "2026-12-24-ai-logistica-trasporto-confetra-viaggiante-hours-of-the-period",
+        "date": "2026-12-24",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Art. 56 c. 22, PDF page 71.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.leave_rules.period_hours"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
+            "sha256": "99d743d0924958c9cea8e80ec97377763090ad2b3b84d1a4bb8aa5900f0d6e24"
+          }
+        ],
+        "findings": [
+          "The ferie matured at one working time and paid or taken at another took the pay in force: 22 days of a year half at full time and half at 20 hours were paid 11 full days to who ended at half time and 22 to who ended at full time. Each is 16.5.",
+          "The days of permit of art. 11 c. 11 had the same fault."
         ]
       }
     ],

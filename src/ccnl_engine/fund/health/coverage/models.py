@@ -2,9 +2,10 @@
 
 from __future__ import annotations
 
+from decimal import Decimal
 from typing import TYPE_CHECKING, Self
 
-from pydantic import model_validator
+from pydantic import Field, model_validator
 
 from ccnl_engine.agreement.types import TaxSector
 from ccnl_engine.employment.apprentice.inputs import Apprentice
@@ -32,6 +33,8 @@ class FundScope(EmployerSubsectors):
             from the hire once the probation is over.
         unlisted_allowances: Codes of the fixed allowances of the level a
             ``rate_base`` of ``listed_pay`` leaves out.
+        disputed_solidarity: Rate of a solidarity contribution INPS asks for on
+            the firm share and the run leaves out, with a notice (FASC).
         in_place_of: Code of the pension fund of the CCNL whose firm share is
             not owed to the workers this fund covers (Logistica art. 50 c. 2,
             Priamo); ``None`` for none.
@@ -46,6 +49,7 @@ class FundScope(EmployerSubsectors):
     apprentices_excluded: bool = False
     probation_arrears: bool = False
     unlisted_allowances: frozenset[str] = frozenset()
+    disputed_solidarity: Decimal = Field(default=Decimal(0), ge=0, lt=1)
     in_place_of: str | None = None
 
     @model_validator(mode="after")

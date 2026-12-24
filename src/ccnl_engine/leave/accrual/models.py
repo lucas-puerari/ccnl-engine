@@ -81,6 +81,8 @@ class AccrualFacts:
         employment: Days of the employment alone, the absences left in;
             ``None`` for :attr:`service`.
         unpaid_share: Share of the working days of the month without pay.
+        hours_ratio: Part-time ratio of the month the days accrued keep,
+            ``None`` under a CCNL that does not pay them at it.
     """
 
     year: int
@@ -104,6 +106,7 @@ class AccrualFacts:
     festivities: int = 0
     employment: MonthService | None = None
     unpaid_share: Decimal = Decimal(0)
+    hours_ratio: Decimal | None = None
 
     @property
     def last_day(self) -> date:

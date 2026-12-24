@@ -211,6 +211,11 @@ def accrue_month(
     )
     for bucket, (twelfths, exact, summed) in credited:
         account = account.credited(
-            bucket, facts.year, twelfths, exact=exact, fraction_days=summed
+            bucket,
+            facts.year,
+            twelfths,
+            exact=exact,
+            fraction_days=summed,
+            ratio=facts.hours_ratio if bucket.unit == "days" else None,
         )
     return account

@@ -27,16 +27,19 @@ class RunLeave:
         flexibility: Payment of the flexibility permits of a programme
             whose payout month is the run's, ``None`` otherwise.
         bank: Payment of the banked overtime hours left, ``None`` without any.
+        hours: Difference of the days taken that matured at other hours,
+            ``None`` without any.
     """
 
     account: LeaveAccount
     settlement: LeaveSettlement | None = None
     flexibility: LeaveSettlement | None = None
     bank: LeaveSettlement | None = None
+    hours: LeaveSettlement | None = None
 
     @property
     def _paid(self) -> tuple[LeaveSettlement, ...]:
-        paid = (self.settlement, self.flexibility, self.bank)
+        paid = (self.settlement, self.flexibility, self.bank, self.hours)
         return tuple(s for s in paid if s is not None)
 
     @property

@@ -49,8 +49,9 @@ def test_a_fund_is_told_to_its_levels_and_provinces(
         ),
         request=SimpleNamespace(work_province="IT-MI", funds_joined_before=None),
         proration=SimpleNamespace(idle=Decimal(0)),
+        run_id="run",
     )
 
-    notices = fund_notices(ctx, (), None)  # type: ignore[arg-type]
+    notices = fund_notices(ctx, (), None, ())  # type: ignore[arg-type]
 
     assert (ON_STATEMENT in {n.code for n in notices}) is told

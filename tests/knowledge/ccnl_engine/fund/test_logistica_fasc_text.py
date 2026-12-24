@@ -185,3 +185,14 @@ def test_priamo_beside_the_fasc_has_no_share_of_the_firm() -> None:
     assert shares(_run(pension=priamo)) == [Decimal("19.47"), Decimal("0.00")]
     outside = _run(pension=priamo, sector=TaxSector.INDUSTRIA)
     assert shares(outside) == [Decimal("19.47"), Decimal("19.47")]
+
+
+@pytest.mark.census("logistica-trasporto-confetra")
+def test_the_solidarity_contribution_is_a_notice() -> None:
+    """10% of 60.35 is 6.04: not charged, named on the runs that owe the fund."""
+    code = "contractual_fund_solidarity_disputed"
+    notice = next(i for i in _run().issues if i.code == code)
+
+    assert notice.message.endswith("would cost the firm EUR 6.04")
+    assert notice.blocks is False
+    assert code not in {i.code for i in _run(legacy=True).issues}
