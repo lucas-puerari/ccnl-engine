@@ -102,6 +102,8 @@ class MonthAccrualRule:
         previous: Rule of the months before :attr:`valid_from`.
         fourteenth: Rule of the quattordicesima, when the CCNL counts it
             apart (Recapito FISE artt. 40-41); ``None`` for this one.
+        fourteenth_after_probation: An end in the probation liquidates no
+            ratei of the quattordicesima (Edilizia ANCE art. 64).
 
     Raises:
         ValueError: When a full 28-day month would not count or the
@@ -117,6 +119,7 @@ class MonthAccrualRule:
     valid_from: date | None = None
     previous: MonthAccrualRule | None = None
     fourteenth: MonthAccrualRule | None = None
+    fourteenth_after_probation: bool = False
 
     def __post_init__(self) -> None:  # noqa: D105
         if self.by_working_days:

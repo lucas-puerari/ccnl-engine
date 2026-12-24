@@ -224,11 +224,13 @@
         "section": "Art. 73 INDENNITA’ IN CASO DI MORTE"
       },
       "discriminant": "Applicable all office-worker/quadri/apprentice facts and effective period; Pay notice and severance indemnities to eligible heirs.; Office employee survivors receive severance and notice indemnity as legally apportioned.",
-      "rule": "Not modelled in the bundle",
-      "calculation": "No confirmed calculation for this variant",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Model death_indemnity (all) in the agreement and payroll, checking the cited 2026–27 clause and territorial applicability; add exact scenarios."
+      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-ance-impiegati.json#work_rules.notice",
+      "calculation": "src/ccnl_engine: termination",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_ance_impiegati_events_text.py::test_the_notice_to_the_heirs_and_for_a_late_pay[death]"
+      ],
+      "remediation": "Recheck the linked tests against art. 73 when the text changes."
     },
     {
       "id": "elastic_hours_part_time",
@@ -364,11 +366,13 @@
         "section": "Art. 59 MUTAMENTO DI MANSIONI"
       },
       "discriminant": "Applicable all office-worker/quadri/apprentice facts and effective period; Higher category pay differential and minimum uplift after promotion.; Office employee temporarily performing higher duties receives at least difference to higher category minimum.; Noncontinuous spells of higher duties count towards office worker's permanent grade promotion.",
-      "rule": "Not modelled in the bundle",
-      "calculation": "No confirmed calculation for this variant",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Model higher_duties (all) in the agreement and payroll, checking the cited 2026–27 clause and territorial applicability; add exact scenarios."
+      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-ance-impiegati.json#levels",
+      "calculation": "src/ccnl_engine: compensation.change",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_ance_impiegati_events_text.py::test_the_days_of_a_higher_category_are_paid_at_it"
+      ],
+      "remediation": "Recheck the linked tests against art. 59 when the text changes. The caller states the days by category; the 20% of the difference between the minimi, owed on the final move to a worker paid above them, is an individual element of the caller."
     },
     {
       "id": "injury_all",
@@ -396,11 +400,13 @@
         "section": "Art. 68 CONGEDO MATRIMONIALE"
       },
       "discriminant": "Applicable all office-worker/quadri/apprentice facts and effective period; Fifteen calendar days paid marriage leave.; Fifteen consecutive calendar days paid marriage leave.",
-      "rule": "Not modelled in the bundle",
-      "calculation": "No confirmed calculation for this variant",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Model marriage_leave (all) in the agreement and payroll, checking the cited 2026–27 clause and territorial applicability; add exact scenarios."
+      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-ance-impiegati.json#work_rules.absence_rules",
+      "calculation": "src/ccnl_engine: absence",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_ance_impiegati_events_text.py::test_the_days_of_the_marriage_keep_the_month_whole"
+      ],
+      "remediation": "Recheck the linked tests against art. 68 when the text changes."
     },
     {
       "id": "maternity_pay_all",
@@ -992,11 +998,18 @@
         "section": "Art. 42 PERIODO DI PROVA"
       },
       "discriminant": "Applicable all office-worker/quadri/apprentice facts and effective period; Employer termination during probation pays through the middle or end of month.; Employer terminating office employee in probation pays through mid-month or month end according to termination date.; Employer pays probationer through midpoint or end of termination month.",
-      "rule": "Not modelled in the bundle",
-      "calculation": "No confirmed calculation for this variant",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Model probation_pay (all) in the agreement and payroll, checking the cited 2026–27 clause and territorial applicability; add exact scenarios."
+      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-ance-impiegati.json#work_rules.probation_exit; parameters.accrual_rule",
+      "calculation": "src/ccnl_engine: employment.probation",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_ance_impiegati_events_text.py::test_the_end_in_the_probation[first-half]",
+        "tests/knowledge/ccnl_engine/compensation/test_ance_impiegati_events_text.py::test_the_end_in_the_probation[second-half]",
+        "tests/knowledge/ccnl_engine/compensation/test_ance_impiegati_events_text.py::test_the_end_in_the_probation[resignation]",
+        "tests/knowledge/ccnl_engine/compensation/test_ance_impiegati_events_text.py::test_the_end_after_the_probation_pays_the_premio_annuo",
+        "tests/knowledge/ccnl_engine/compensation/test_ance_impiegati_events_text.py::test_a_sickness_in_the_probation_is_not_paid[in-probation]",
+        "tests/knowledge/ccnl_engine/compensation/test_ance_impiegati_events_text.py::test_a_sickness_in_the_probation_is_not_paid[after]"
+      ],
+      "remediation": "Recheck the linked tests against arts. 42 and 64 when the text changes."
     },
     {
       "id": "qualification_premium_all",
@@ -1007,11 +1020,14 @@
         "section": "Art. 77 LAUREATI E DIPLOMATI"
       },
       "discriminant": "Applicable all office-worker/quadri/apprentice facts and effective period; Graduates retained in second category after probation receive 5% of monthly minimum.; Qualified diploma holders retained in third category after probation receive 8% of minimum.",
-      "rule": "Not modelled in the bundle",
-      "calculation": "No confirmed calculation for this variant",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Model qualification_premium (all) in the agreement and payroll, checking the cited 2026–27 clause and territorial applicability; add exact scenarios."
+      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-ance-impiegati.json#levels.fixed_allowances",
+      "calculation": "src/ccnl_engine: compensation",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_ance_impiegati_events_text.py::test_the_premium_of_a_title_or_of_a_team[graduate]",
+        "tests/knowledge/ccnl_engine/compensation/test_ance_impiegati_events_text.py::test_the_premium_of_a_title_or_of_a_team[diploma]"
+      ],
+      "remediation": "Recheck the linked tests against art. 77 when the text changes."
     },
     {
       "id": "qualification_premium_diploma",
@@ -1022,11 +1038,13 @@
         "section": "Art. 77 LAUREATI E DIPLOMATI"
       },
       "discriminant": "Applicable diploma office-worker/quadri/apprentice facts and effective period; 8% diploma premium if retained in third category.",
-      "rule": "Not modelled in the bundle",
-      "calculation": "No confirmed calculation for this variant",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Model qualification_premium (diploma) in the agreement and payroll, checking the cited 2026–27 clause and territorial applicability; add exact scenarios."
+      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-ance-impiegati.json#levels.fixed_allowances",
+      "calculation": "src/ccnl_engine: compensation",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_ance_impiegati_events_text.py::test_the_premium_of_a_title_or_of_a_team[diploma]"
+      ],
+      "remediation": "Recheck the linked tests against art. 77 when the text changes."
     },
     {
       "id": "qualification_premium_graduate",
@@ -1037,11 +1055,13 @@
         "section": "Art. 77 LAUREATI E DIPLOMATI"
       },
       "discriminant": "Applicable graduate office-worker/quadri/apprentice facts and effective period; 5% graduate premium if retained in second category.",
-      "rule": "Not modelled in the bundle",
-      "calculation": "No confirmed calculation for this variant",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Model qualification_premium (graduate) in the agreement and payroll, checking the cited 2026–27 clause and territorial applicability; add exact scenarios."
+      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-ance-impiegati.json#levels.fixed_allowances",
+      "calculation": "src/ccnl_engine: compensation",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_ance_impiegati_events_text.py::test_the_premium_of_a_title_or_of_a_team[graduate]"
+      ],
+      "remediation": "Recheck the linked tests against art. 77 when the text changes."
     },
     {
       "id": "qualification_training_fund_all",
@@ -1157,11 +1177,14 @@
         "section": "Art. 101 PASSAGGIO DA OPERAIO AD IMPIEGATO"
       },
       "discriminant": "Applicable former_operai office-worker/quadri/apprentice facts and effective period; Prior operative service counted for office-worker severance and notice.",
-      "rule": "Not modelled in the bundle",
-      "calculation": "No confirmed calculation for this variant",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Model severance (former_operai) in the agreement and payroll, checking the cited 2026–27 clause and territorial applicability; add exact scenarios."
+      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-ance-impiegati.json#work_rules.notice",
+      "calculation": "src/ccnl_engine: termination.notice",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_ance_impiegati_events_text.py::test_the_years_as_operaio_are_in_the_notice[as-clerk]",
+        "tests/knowledge/ccnl_engine/compensation/test_ance_impiegati_events_text.py::test_the_years_as_operaio_are_in_the_notice[with-the-years-as-operaio]"
+      ],
+      "remediation": "Recheck the linked tests against art. 101 when the text changes. The TFR matured as operaio is in the fund the caller states."
     },
     {
       "id": "severance_prior_operai_service",
@@ -1172,11 +1195,14 @@
         "section": "Art. 101 PASSAGGIO DA OPERAIO A IMPIEGATO"
       },
       "discriminant": "Applicable prior_operai_service office-worker/quadri/apprentice facts and effective period; Office employee promoted from worker retains earlier service for severance and notice calculation.",
-      "rule": "Not modelled in the bundle",
-      "calculation": "No confirmed calculation for this variant",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Model severance (prior_operai_service) in the agreement and payroll, checking the cited 2026–27 clause and territorial applicability; add exact scenarios."
+      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-ance-impiegati.json#work_rules.notice",
+      "calculation": "src/ccnl_engine: termination.notice",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_ance_impiegati_events_text.py::test_the_years_as_operaio_are_in_the_notice[as-clerk]",
+        "tests/knowledge/ccnl_engine/compensation/test_ance_impiegati_events_text.py::test_the_years_as_operaio_are_in_the_notice[with-the-years-as-operaio]"
+      ],
+      "remediation": "Recheck the linked tests against art. 101 when the text changes. The TFR matured as operaio is in the fund the caller states."
     },
     {
       "id": "sickness_all",
@@ -1217,11 +1243,14 @@
         "section": "Art. 66 TRATTAMENTO IN CASO DI MALATTIA"
       },
       "discriminant": "Applicable probation office-worker/quadri/apprentice facts and effective period; No contractual sickness treatment during probation.",
-      "rule": "Not modelled in the bundle",
-      "calculation": "No confirmed calculation for this variant",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Model sickness (probation) in the agreement and payroll, checking the cited 2026–27 clause and territorial applicability; add exact scenarios."
+      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-ance-impiegati.json#work_rules.sickness_rules",
+      "calculation": "src/ccnl_engine: sickness",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_ance_impiegati_events_text.py::test_a_sickness_in_the_probation_is_not_paid[in-probation]",
+        "tests/knowledge/ccnl_engine/compensation/test_ance_impiegati_events_text.py::test_a_sickness_in_the_probation_is_not_paid[after]"
+      ],
+      "remediation": "Recheck the linked tests against arts. 42 and 66 when the text changes."
     },
     {
       "id": "student_exam_leave_all",
@@ -1297,11 +1326,13 @@
         "section": "Art. 77 CAPOSQUADRA"
       },
       "discriminant": "Applicable general_2025 office-worker/quadri/apprentice facts and effective period; Any category including technical office staff personally leading and executing work in crew of five-plus receives 10% site-leader premium.",
-      "rule": "Not modelled in the bundle",
-      "calculation": "No confirmed calculation for this variant",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Model team_leader (general_2025) in the agreement and payroll, checking the cited 2026–27 clause and territorial applicability; add exact scenarios. Condition: Owed even to an impiegato if expressly appointed to supervise and guide five or more operai AND personally participates in their execution: 10% on art.24(3) items for duration of assignment; art.77 explicitly says any category/qualification. Source: ../s-survey4-edilizia-ance/pages/22363708bbe4eec342bc220466f25fdb58a62564d52349e5f8addc05ffd55f08/68.txt (Art. 77 CAPOSQUADRA): “a\nqualunque categoria o qualifica appartenga, sia espressamente preposto dall’impresa a sorvegliare ed a” Additional source: ../s-survey4-edilizia-ance/pages/22363708bbe4eec342bc220466f25fdb58a62564d52349e5f8addc05ffd55f08/68.txt: “a\nqualunque categoria o qualifica appartenga, sia espressamente preposto dall’impresa a sorvegliare ed a\nguidare l’attività esecutiva di un gruppo di cinque o più operai di qualsiasi categoria o qualifica, e partecipi egli\nstesso direttamente all’esecuzione dei lavori, è riconosciuta, per tale particolare incarico e limitatamente alla\ndurata dello stesso, una maggiorazione del 10%”"
+      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-ance-impiegati.json#levels.fixed_allowances",
+      "calculation": "src/ccnl_engine: compensation",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_ance_impiegati_events_text.py::test_the_premium_of_a_title_or_of_a_team[team-leader]"
+      ],
+      "remediation": "Recheck the linked tests against arts. 24 and 77 when the text changes. The floor of the operaio qualificato is not applied: it exceeds the minimo of level 1 alone."
     },
     {
       "id": "temporary_agency_training_contribution_agency_staff",

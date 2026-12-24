@@ -27,6 +27,7 @@ from ccnl_engine.extra_month.models import (
     ExtraMonthAccrual,
     MonthAccrualRule,
 )
+from ccnl_engine.extra_month.schedule.models import ExtraMonthKind
 from ccnl_engine.extra_month.sickness.rules import late_sickness_days
 from ccnl_engine.provenance.source.rule.models import ProvenanceStatus, RuleProvenance
 from ccnl_engine.run.models import PayrollRun
@@ -130,6 +131,28 @@ def _absence_days(
     return frozenset(days)
 
 
+def _due_at_the_end(
+    calendar: WorkCalendar,
+    period: EmploymentPeriod,
+    ended_on: date,
+    rule: MonthAccrualRule,
+) -> tuple[ExtraMonthSchedule, ...]:
+    """Return the extra months an end on ``ended_on`` pays the ratei of.
+
+    Returns:
+        Those of the calendar, without the quattordicesima for an end in the
+        probation when ``rule`` gives it only after.
+    """
+    until = period.probation_until
+    if not rule.fourteenth_after_probation or until is None or ended_on > until:
+        return calendar.extra_months
+    return tuple(
+        extra
+        for extra in calendar.extra_months
+        if extra.kind is not ExtraMonthKind.FOURTEENTH
+    )
+
+
 def termination_settlements(
     calendar: WorkCalendar,
     employment_period: EmploymentPeriod | None,
@@ -155,7 +178,8 @@ def termination_settlements(
     ``rule``; the days of ``unknown_days`` count as accruing and mark
     an accrual they change as undetermined, the months ``pattern``
     does not work accrue nothing, and the days of ``kind_days`` accrue
-    nothing of their extra month only.
+    nothing of their extra month only.  An end in the probation pays no
+    quattordicesima when ``rule`` says so.
 
     Returns:
         The accruals keyed by the ``run_id`` of the termination month's
@@ -181,7 +205,7 @@ def termination_settlements(
         )
 
     accruals: list[ExtraMonthAccrual] = []
-    for extra in calendar.extra_months:
+    for extra in _due_at_the_end(calendar, employment_period, ended_on, rule):
         paid_after = dates.get(extra.kind.value, ended_on) > ended_on
         if extra.payment_month < ended_on.month:
             if paid_after:
@@ -280,4 +304,5 @@ def _month_rule(
         valid_from=stored.valid_from,
         previous=None if previous is None else _month_rule(ccnl, previous, rule),
         fourteenth=None if fourteenth is None else _month_rule(ccnl, fourteenth, rule),
+        fourteenth_after_probation=stored.fourteenth_after_probation,
     )

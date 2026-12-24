@@ -44,7 +44,7 @@ Derived from the capability registry. The scenario features and the ones outside
 |---|---|---|
 | **Extraction method** | 🤖 AI-assisted | How the values were read from the sources |
 | **Extraction review** | 🔴 Unverified | Whether a person checked the extracted file against its sources |
-| **Rule provenance** | 93 verified / 23 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md#provenance-status)) |
+| **Rule provenance** | 103 verified / 22 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md#provenance-status)) |
 | **Ruleset confidence** | 🟢 Verified | The confidence the ruleset declares as a whole |
 | **Readiness** | 🔍 Reviewed | Whether runs of this contract can be paid in `operational` mode ([tiers](../trust/what-is-verified.md#the-three-tiers)) |
 
@@ -106,6 +106,7 @@ fessionalizzante è quello di un livello inferiore a quello della categoria per 
 | 2026-12-24 | claude-opus-5-6 (ai) | The accord of 4 July 2025 on the Prevedi contribution, tables A and B on the page images, and the addendum of 15 July 2025. | corrected | The accord starts from the hires of 1 October 2025; a fixed term of up to three months of a worker hired before owed the contribution and paid none.<br>A permanent hire paid the contribution from the first month instead of the fourth, and the sum at the end of an employment of up to three months was not paid.<br>The indemnity of the permits left entered the TFR base: art. 72 does not list it. |
 | 2026-12-24 | claude-opus-5-6 (ai) | Arts. 43, 43-bis, 54, 61 and 78 of the testo coordinato signed on 24 March 2026 (PDF pp. 42-43, 46, 49-50 and 68-70): hours, overtime, night, holidays and part time. | corrected | The 8% of the Saturday of a week on six days (art. 43) was missing. |
 | 2026-12-24 | claude-opus-5-6 (ai) | Arts. 44, 47, 50, 52, 63 to 65, 72 and 76 and annex B, read on the pages of the coordinated text: the minimi, the allowances of a role and what enters the TFR. | corrected | The caisson allowance was in the monthly base of the TFR: art. 72 does not list it.<br>The part of the EDR inside the tredicesima and the premio annuo was out of the TFR: art. 72 lists the two whole.<br>MATCH: the seven minimi of the three dates of annex B, the 8% of art. 50, the 25% of art. 47, the 25.82 of art. 52 and the 140 of art. 76. |
+| 2026-12-24 | claude-opus-5-6 (ai) | Arts. 42, 43, 44, 64, 66 and 77 on the pages of the coordinated text: sickness and end in the probation, graduates and holders of a diploma, team leaders. | corrected | A sickness in the probation was paid whole: arts. 42 and 66 give nothing.<br>A dismissal in the probation paid the days served: art. 42 pays to the 15th or to the end of the month.<br>The 5% of the graduates, the 8% of the holders of a diploma and the 10% of the team leader were missing.<br>An end in the probation paid the twelfths of the premio annuo: art. 64 gives it to who is 'non in prova'.<br>The absence rule cited the text of 2010 and was derived: art. 44 of the text of 2025 has the same clause, so an unpaid absence is valued without a rate from the caller. |
 
 ## Salary table
 
