@@ -1,0 +1,178 @@
+{
+  "_description": "pubblici-esercizi-fipe-angem-ristorazione-collettiva level 4, October 2026: Ordinary month, full time, hired in September, computed by an independent payroll program on the pay table of the sibling CCNL, synthetic data.",
+  "artifact": {
+    "id": "pagheopen-02.80.34/pubblici-esercizi-fipe-angem-ristorazione-collettiva/4-2026-10-own-table",
+    "kind": "provider_output",
+    "sha256": "1d568477fc4abd1735393fd18c9a51319c957daed748d5e660cb6da2ca96f785"
+  },
+  "provenance": {
+    "source": "October 2026 payslip computed by PagheOpen 02.80.34 (open-source payroll software, run locally without network) on the inputs of this packet, its contract detail 106, level 4, after September with the same facts; exported as JSON from its CEDOLINO and CEDOLINO_ELEMENTO tables.",
+    "obtained_on": "2026-12-24",
+    "independence": "Independent calculation on the pay table of the sibling CCNL, never an observed payslip: software with its own pay table, INPS row and tax tables, not derived from ccnl-engine; no amount was typed. Its contract detail 106, 'Pubblici esercizi e stabilimenti balneari', is labelled CNEL H052 by the program, not the code of this CCNL. The amounts of the collective catering come from the signed table: the accordo integrativo of 26 June 2024 prints for it, at level 4, the same contingenza, 524.94, and the same paga base, 1167.75 (tables 'Totale giu-26' and 'Totale set-26'), as for the pubblici esercizi in this month. Its divisors, 26 and 172, and its 14 payments a year are its own. INPS on its own row 'Mense aziendali con più di 15 dipendenti' (worker 9.41%, employer 30.18%, dated 2019, with the 0.77% of the public establishments), chosen by content and not changed. Hired on 1 September 2026, when the catering reaches the amounts that the pubblici esercizi have since June: no earlier month enters the comparison.",
+    "anonymisation": "Synthetic worker and employer: no personal data.",
+    "retention": "The exported payslip is kept by the maintainer outside the repository; the packet pins it by SHA-256."
+  },
+  "inputs": {
+    "scenario": "ordinary_month",
+    "ccnl_id": "pubblici-esercizi-fipe-angem-ristorazione-collettiva",
+    "level_code": "4",
+    "year": 2026,
+    "month": 10,
+    "headcount": 20,
+    "contract_type": "permanent",
+    "category": "impiegato",
+    "hired_on": "2026-09-01",
+    "weekly_hours": 40,
+    "full_time_weekly_hours": 40,
+    "regione": "IT-25",
+    "comune_belfiore": "A005",
+    "prior_year_employment_income": "40000.00",
+    "current_year_employment_only_on": "2026-09-01",
+    "tfr_treasury_fund": false,
+    "pension_fund": "none",
+    "seniority_months": 0,
+    "seniority_as_of": "2026-09-01",
+    "family_composition": "none",
+    "employment_sector": "private",
+    "contractual_funds": [
+      "ebt",
+      "fondo_est"
+    ],
+    "provincial_pay_element": false,
+    "opening": "zero_balances_at_january"
+  },
+  "outputs": [
+    {
+      "output": "base_salary",
+      "value": "1692.69",
+      "perimeter": "Paga base (minimo tabellare) of the month, before any other element",
+      "tolerance": "0.01",
+      "rounding": "half_up_cents",
+      "result": "match",
+      "explanation": "Provider 1692.69 = 1167.75 of paga base + 524.94 of contingenza, on its own table."
+    },
+    {
+      "output": "gross",
+      "value": "1692.69",
+      "perimeter": "Gross pay of the run: every earning of the run before contributions and taxes",
+      "tolerance": "0.01",
+      "rounding": "half_up_cents",
+      "result": "explained_difference",
+      "explanation": "Provider 1757.79 = 1692.69 + 65.10, one line '4 ottobre Festività da retribuire' (1692.69 / 26): 4 October 2026 is a Sunday. The engine does not pay it: art. 131 closes its list ('sono le seguenti') and 4 October is not in it; L. 151/2025 art. 1 added the day to art. 2 of L. 260/1949, while the extra daily pay of art. 5 for a holiday that falls on a Sunday covers its 'suindicate festività', 2 June, 25 April, 1 May and 4 November. The provider is wrong for this CCNL."
+    },
+    {
+      "output": "employee_contributions",
+      "value": "165.18",
+      "perimeter": "INPS contributions withheld from the worker in the run",
+      "tolerance": "0.01",
+      "rounding": "half_up_cents",
+      "result": "explained_difference",
+      "explanation": "Provider 165.43 = 1758 x 9.41%, engine 165.18 = 1693 x 9.75667%. On the base, without the 65.10: 65 x 9.41% = 6.12 less. On the rate: 1693 x 0.34667% = 5.87 more, later than the 2019 row of the program, from 1 January 2022, for an employer outside the CIGO and the bilateral funds (D.Lgs. 148/2015): FIS, art. 29 c. 8, 'allo 0,80 per cento, per i datori di lavoro che [...] abbiano occupato mediamente più di cinque dipendenti', a third to the worker (art. 33 c. 1); CIGS above fifteen employees, art. 23 c. 1-bis, 'nella misura dello 0,90 per cento [...] di cui lo 0,30 per cento è a carico del lavoratore'."
+    },
+    {
+      "output": "employer_contributions",
+      "value": "524.06",
+      "perimeter": "INPS contributions due by the employer for the run (INAIL excluded)",
+      "tolerance": "0.01",
+      "rounding": "half_up_cents",
+      "result": "explained_difference",
+      "explanation": "Provider 530.56 = 1758 x 30.18%, engine 524.06 = 1693 x 30.88333% + 1.20. On the base, without the 65.10: 65 x 30.18% = 19.62 less. On the rate: 1693 x 0.70333% = 11.91 more, later than the 2019 row of the program, from 1 January 2022, for an employer outside the CIGO and the bilateral funds (D.Lgs. 148/2015): FIS, art. 29 c. 8, 'allo 0,80 per cento, per i datori di lavoro che [...] abbiano occupato mediamente più di cinque dipendenti', a third to the worker (art. 33 c. 1); CIGS above fifteen employees, art. 23 c. 1-bis, 'nella misura dello 0,90 per cento [...] di cui lo 0,30 per cento è a carico del lavoratore'. 1.20 is the solidarity contribution, 10% of the 12.00 that the employer pays to Fondo Est, which the program does not enrol. Neither side has INAIL. 0.01 is rounding."
+    },
+    {
+      "output": "tax",
+      "value": "185.29",
+      "perimeter": "IRPEF and surtaxes withheld in the run net of refunds, before tax credits",
+      "tolerance": "0.01",
+      "rounding": "half_up_cents",
+      "result": "explained_difference",
+      "explanation": "Provider 200.20, engine 185.29. The taxable pay is 1592.36 and 1527.51: 64.85 less, 65.10 of the 4 October less 0.25 of INPS, at 23% is 14.91 (cut from 14.9155). The deduction for work is the same, 166.04."
+    },
+    {
+      "output": "net",
+      "value": "1492.37",
+      "perimeter": "Net pay of the run, before advances and deductions unrelated to payroll",
+      "tolerance": "0.01",
+      "rounding": "half_up_cents",
+      "result": "explained_difference",
+      "explanation": "Provider 1534.50 = 1757.79 - 165.43 - 200.20 + 100.00 + 42.34, engine 1492.37 = 1692.69 - 165.18 - 185.29 + 80.22 + 73.32 - 3.39. The 42.13 less: -65.10 of 4 October, +0.25 of INPS, +14.91 of tax; -19.78 of trattamento integrativo, a matter of time (the provider pays 1200 / 12 a month, the engine the 122 days of the job, 1200 x 122 / 365, over its five payments); +30.98 of the somma esente of L. 207/2024 art. 1 c. 4; -3.39 of the bilateral body, 0.20% of 1692.69 (art. 24). On the somma esente the provider takes 7.1% of the 7155.9 of the four months, as if they were the income of a year, and pays a twelfth; c. 5 says 'Ai soli fini dell'individuazione della percentuale applicabile ai sensi del comma 4 il reddito di lavoro dipendente è rapportato all'intero anno': above 15,000 euros it is 4.8%, of the 1527.51 of the month."
+    },
+    {
+      "output": "tfr",
+      "value": "116.91",
+      "perimeter": "TFR accrued in the run, kept by the employer or paid to a fund",
+      "tolerance": "0.01",
+      "rounding": "half_up_cents",
+      "result": "explained_difference",
+      "explanation": "Provider 121.42 = 1757.79 / 13.5 - 0.5% x 1757.79, engine 116.91 = 1692.69 / 13.5 - 0.5% x 1693. The 4.51 less is 65.10 / 13.5 = 4.82 less 0.5% x 65.10 = 0.33, with 0.02 of rounding."
+    },
+    {
+      "output": "employer_cost",
+      "value": "2349.05",
+      "perimeter": "Gross pay, employer contributions, TFR accrual and employer fund contributions of the run",
+      "tolerance": "0.01",
+      "rounding": "half_up_cents",
+      "result": "explained_difference",
+      "explanation": "Provider total by components 2409.77 = gross 1757.79 + INPS 530.56 + TFR 121.42, no funds. Engine 2349.05. The 60.72 less is 65.10 of 4 October, 6.50 of INPS and 4.51 of TFR, less 15.39 of funds: 3.39 for the bilateral body and 12.00 for Fondo Est."
+    }
+  ],
+  "review": {
+    "reviewer": "claude-opus-5-6",
+    "date": "2026-12-24",
+    "owner": "maintainer",
+    "review_by": "2027-06-24"
+  },
+  "versions": {
+    "engine": "0.6.0",
+    "bundle": "bundled",
+    "provider": "PagheOpen 02.80.34, tables of 2026-10-15"
+  },
+  "provider_status": "reconciled",
+  "provider": {
+    "totals": {
+      "base_salary": "1692.69",
+      "gross": "1757.79",
+      "employee_contributions": "165.43",
+      "employer_contributions": "530.56",
+      "tax": "200.20",
+      "net": "1534.50",
+      "tfr": "121.42",
+      "employer_cost": "2409.77"
+    },
+    "pending": [],
+    "progressivi": {
+      "opening": "zero_balances_at_january",
+      "september": "September computed in PagheOpen with the same inputs",
+      "october": "compared run"
+    },
+    "excluded_items": [
+      "no fund contributions and no INAIL in the provider payslip",
+      "no employer cost total in the provider: the cost is the sum of its components",
+      "the program pays 4 October, on a Sunday, as a holiday: this CCNL does not"
+    ],
+    "perimeter": {
+      "base_salary": "Paga base (minimo tabellare) of the month, before any other element",
+      "gross": "Gross pay of the run: every earning of the run before contributions and taxes",
+      "employee_contributions": "INPS contributions withheld from the worker in the run",
+      "employer_contributions": "INPS contributions due by the employer for the run (INAIL excluded)",
+      "tax": "IRPEF and surtaxes withheld in the run net of refunds, before tax credits",
+      "net": "Net pay of the run, before advances and deductions unrelated to payroll",
+      "tfr": "TFR accrued in the run, kept by the employer or paid to a fund",
+      "employer_cost": "Gross pay, employer contributions, TFR accrual and employer fund contributions of the run"
+    },
+    "tolerances": {
+      "base_salary": "0.01",
+      "gross": "0.01",
+      "employee_contributions": "0.01",
+      "employer_contributions": "0.01",
+      "tax": "0.01",
+      "net": "0.01",
+      "tfr": "0.01",
+      "employer_cost": "0.01"
+    },
+    "date": "2026-12-24",
+    "reason": "Same synthetic inputs computed by an independent payroll program",
+    "closure_evidence": "Base salary matches; the rest differs, to the cent, by the 4 October the program pays, the FIS and CIGS rates later than its 2019 row, the two funds it does not hold and the two tax credits",
+    "artifact_sha256": "1d568477fc4abd1735393fd18c9a51319c957daed748d5e660cb6da2ca96f785",
+    "provider_version": "PagheOpen 02.80.34, tables of 2026-10-15"
+  }
+}
