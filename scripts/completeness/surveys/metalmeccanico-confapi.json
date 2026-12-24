@@ -2057,6 +2057,17 @@
       "requirement_ids": [
         "termination_tfr_december_1998_1999"
       ]
+    },
+    {
+      "id": "sickness",
+      "variant": "itinerant_30_limit",
+      "clause": "Art. 7 XI",
+      "text": 0,
+      "page": 43,
+      "quote": "con i limiti di tempo e con le modalità previste",
+      "requirement_ids": [
+        "sickness_itinerant_30_limit"
+      ]
     }
   ],
   "exclusions": [

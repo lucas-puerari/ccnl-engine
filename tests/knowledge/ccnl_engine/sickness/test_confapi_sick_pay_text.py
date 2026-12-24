@@ -199,3 +199,24 @@ def test_a_long_stay_in_hospital_is_paid_whole(
     )
     result = run(9, episode, category=IMPIEGATO)
     assert paid(result, "_intg") == Decimal(integration)
+
+
+@pytest.mark.parametrize(
+    ("days", "lost"),
+    [
+        pytest.param(10, "0.00", id="ten-days"),
+        pytest.param(11, "19.90", id="eleven-days"),
+        pytest.param(30, "338.37", id="the-month"),
+    ],
+)
+def test_the_raise_of_the_line_workers_in_an_illness(days: int, lost: str) -> None:
+    """Art. 7 XI a) (p. 43): the 30% "con i limiti di tempo" of point V, ten days.
+
+    517.51 a month, 19.904 a day of 26.  Ill from Tuesday 1 September: the
+    eleventh day is a Friday, and 17 days without Sundays are left, 338.37.
+    """
+    roles = frozenset({"stesura_linee"})
+    result = run(9, _ill(date(2026, 9, 1), days), category=IMPIEGATO, roles=roles)
+    kept = paid(result, "_crnz") + paid(result, "_intg")
+
+    assert paid(result, "_abs") - kept == Decimal(lost)

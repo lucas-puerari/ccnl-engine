@@ -13,6 +13,7 @@ from typing import Any
 import pytest
 
 from ccnl_engine.events import TravelAllowanceEvent
+from ccnl_engine.inputs import Apprentice
 from tests.knowledge.ccnl_engine.confapi_cases import run
 from tests.knowledge.ccnl_engine.federmeccanica_cases import paid
 
@@ -65,18 +66,19 @@ def test_the_personale_direttivo_has_no_pay_for_the_travel() -> None:
 
 
 @pytest.mark.parametrize(
-    ("roles", "told"),
+    ("roles", "told", "amount"),
     [
-        pytest.param(None, 1, id="not-stated"),
-        pytest.param(frozenset({"stesura_linee"}), 1, id="line-worker"),
-        pytest.param(frozenset(), 0, id="another-worker"),
+        pytest.param(None, 1, "84.97", id="not-stated"),
+        pytest.param(frozenset({"stesura_linee"}), 1, "0", id="line-worker"),
+        pytest.param(frozenset(), 0, "84.97", id="another-worker"),
     ],
 )
 def test_the_line_workers_have_a_notice(
-    roles: frozenset[str] | None, told: int
+    roles: frozenset[str] | None, told: int, amount: str
 ) -> None:
-    """Point XI a): 30% of the minimo in place of the trasferta."""
-    result = run(9, _away(), roles=roles)
+    """Point XI a): the 30% "è alternativa" to the trasferta, travel included."""
+    result = run(9, _away(travel_hours=Decimal(3)), roles=roles)
+    assert paid(result, "_evt0") == Decimal(amount)
     notices = [i for i in result.issues if i.code == _REPLACED]
 
     assert len(notices) == told
@@ -117,3 +119,13 @@ def test_the_raise_of_the_line_workers_is_in_the_thirteenth() -> None:
     plain = run(12, thirteenth=True, roles=frozenset()).period_gross
 
     assert raised - plain == Decimal("517.51")
+
+
+def test_an_apprentice_on_the_lines_has_the_raise_of_the_level_that_pays() -> None:
+    """A level 3 apprentice of the first period is paid as level 1: 338.66."""
+    first = Apprentice(0, "professionalizzante_24")
+    roles = frozenset({"stesura_linee"})
+    raised = run(9, level="3", apprentice=first, roles=roles).period_gross
+    plain = run(9, level="3", apprentice=first, roles=frozenset()).period_gross
+
+    assert raised - plain == Decimal("338.66")

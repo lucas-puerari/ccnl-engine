@@ -58,9 +58,8 @@ def test_the_notice(roles: frozenset[str] | None) -> None:
         "the trasferta of the CCNL is not for workers hired only for a lot of "
         "works on pylons, power, telephone or cable lines (role 'stesura_linee' "
         "in Employment.roles), who are paid instead 30% of the minimo without the "
-        "ex indennità di contingenza. The run shows the trasferta of the event: for "
-        "such a worker leave the event out and state the role, which pays that "
-        "amount every month"
+        "ex indennità di contingenza. With the role stated the run pays that "
+        "amount every month and nothing for the event; without it, the trasferta"
     )
     assert issue.status is CalculationStatus.PROVISIONAL
     assert issue.cause is IssueCause.CONDITION

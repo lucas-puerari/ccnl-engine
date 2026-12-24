@@ -306,6 +306,7 @@
       "calculation": "base_salary",
       "state": "implemented",
       "scenarios": [
+        "tests/knowledge/ccnl_engine/variable_pay/test_confapi_travel_text.py::test_an_apprentice_on_the_lines_has_the_raise_of_the_level_that_pays",
         "tests/knowledge/ccnl_engine/variable_pay/test_confapi_travel_text.py::test_the_line_workers_have_a_notice[another-worker]",
         "tests/knowledge/ccnl_engine/variable_pay/test_confapi_travel_text.py::test_the_line_workers_have_a_notice[line-worker]",
         "tests/knowledge/ccnl_engine/variable_pay/test_confapi_travel_text.py::test_the_line_workers_have_a_notice[not-stated]",
@@ -2103,6 +2104,26 @@
         "tests/knowledge/ccnl_engine/sickness/test_confapi_sick_pay_text.py::test_a_check_that_does_not_find_the_worker[operaio]"
       ],
       "remediation": "Recheck nothing for ten days and half after, out of the hospital and of the days a check confirmed."
+    },
+    {
+      "id": "sickness_itinerant_30_limit",
+      "institute": "sickness",
+      "variant": "itinerant_30_limit",
+      "source": {
+        "document_id": "ccnl-unionmeccanica-confapi-2017",
+        "section": "Art. 7 XI a), p. 43"
+      },
+      "discriminant": "itinerant_30_limit",
+      "rule": "work_rules.sickness_rules.owed",
+      "calculation": "sickness",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_confapi_injury_text.py::test_the_raise_of_the_line_workers_in_an_injury",
+        "tests/knowledge/ccnl_engine/sickness/test_confapi_sick_pay_text.py::test_the_raise_of_the_line_workers_in_an_illness[eleven-days]",
+        "tests/knowledge/ccnl_engine/sickness/test_confapi_sick_pay_text.py::test_the_raise_of_the_line_workers_in_an_illness[ten-days]",
+        "tests/knowledge/ccnl_engine/sickness/test_confapi_sick_pay_text.py::test_the_raise_of_the_line_workers_in_an_illness[the-month]"
+      ],
+      "remediation": "Recheck the 30% of the line workers in an illness or an injury, for the ten days of point V alone."
     },
     {
       "id": "sickness_long_hospital_exclusion",
