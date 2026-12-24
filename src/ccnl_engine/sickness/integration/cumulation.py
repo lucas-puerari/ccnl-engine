@@ -24,6 +24,7 @@ from ccnl_engine.sickness.integration.condition.models import (
     SeriousIllnessRule,
     ShortAbsenceReduction,
 )
+from ccnl_engine.sickness.integration.proportion.models import ContractProportion
 
 __all__ = ["SicknessCumulation"]
 
@@ -72,6 +73,8 @@ class SicknessCumulation(BaseModel):
             CCNL caps it below the band's (Alimentari art. 47: 4 months).
         fixed_term_comporto_share: The same cap as a part of the planned
             length of the contract (Autoscuole art. 41 c. 14).
+        fixed_term_proportion: The full pay and the comporto of a short
+            fixed-term contract, in proportion to its planned length.
         hospital_restart_day: Day of a hospital stay from which the
             treatment starts anew (Concia art. 60 C: "Il trattamento
             economico suindicato ricomincia ex novo [...] dal 16° giorno di
@@ -122,6 +125,9 @@ class SicknessCumulation(BaseModel):
             può sommarsi all'indennità INPS e pertanto opererà esclusivamente
             per i periodi [...] non coperti dall'intervento economico
             dell'INPS"); ``False`` tops the INPS share up to the rate.
+        extra_months_within_comporto: Whether the extra months accrue only
+            for the sick days within the comporto (Lavoro domestico art. 39
+            c. 3: "nei limiti del periodo di conservazione del posto").
     """
 
     model_config = ConfigDict(extra="forbid", frozen=True)
@@ -138,6 +144,7 @@ class SicknessCumulation(BaseModel):
     convalescence_max_days: int | None = Field(default=None, ge=1)
     disability_increase: Decimal | None = Field(default=None, gt=0, le=1)
     excluded_from_counts: CountExclusions | None = None
+    fixed_term_proportion: ContractProportion | None = None
     hospital_restart_day: int | None = Field(default=None, ge=1)
     fixed_term_comporto_days: int | None = Field(default=None, ge=1)
     fixed_term_comporto_share: ContractShareComporto | None = None
@@ -156,11 +163,33 @@ class SicknessCumulation(BaseModel):
     therapy_unpaid: bool = False
     exhausted_restart_stay_days: int | None = Field(default=None, ge=1)
     reduced_uncovered_only: bool = False
+    extra_months_within_comporto: bool = False
 
     @property
     def scales_term(self) -> bool:
         """Whether the length of a fixed-term contract sets its sickness."""
-        return bool(self.term_bands) or self.fixed_term_comporto_share is not None
+        return (
+            bool(self.term_bands)
+            or self.fixed_term_comporto_share is not None
+            or self.fixed_term_proportion is not None
+        )
+
+    def in_proportion(self, months: int | None) -> Self:
+        """Return the cumulation of a fixed-term contract of ``months``.
+
+        Returns:
+            Its first bands in proportion for a contract the CCNL scales;
+            the cumulation itself otherwise, and when ``months`` is unknown.
+        """
+        rule = self.fixed_term_proportion
+        if rule is None or months is None or months > rule.months_until:
+            return self
+        return self.model_copy(
+            update={
+                "bands": (rule.band(self.bands[0], months),),
+                "prolonged": rule.prolonged(self.prolonged, months),
+            }
+        )
 
     def fixed_term_cap(self, months: int | None) -> int | None:
         """Return the most days a fixed-term contract of ``months`` keeps the job.

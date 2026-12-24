@@ -192,6 +192,11 @@ class ApprenticeshipUnderClassification(BaseModel):
     45, renewal of 19 May 2026: "l'idoneità a passare al modulo superiore al
     termine di 12 mesi", a first period of 20): the apprentice states it in
     ``Apprentice.valuation_passed``.
+
+    ``qualified_sickness`` gives the apprentice who names the track the
+    sickness pay of the qualified workers in place of the one of the
+    apprentices (Commercio, annex on the revisione legale, art. 5: "il
+    medesimo trattamento economico previsto per i lavoratori qualificati").
     """
 
     model_config = ConfigDict(extra="forbid", frozen=True)
@@ -212,6 +217,7 @@ class ApprenticeshipUnderClassification(BaseModel):
     level_groups: dict[str, str] = Field(default_factory=dict)
     midpoint_month_second: bool = False
     valuation_months: int | None = Field(default=None, ge=1)
+    qualified_sickness: bool = False
     provenance: RuleProvenance | None = None
 
     @model_validator(mode="after")

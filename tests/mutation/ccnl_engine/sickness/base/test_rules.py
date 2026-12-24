@@ -253,7 +253,7 @@ def test_an_impiegato_loses_a_holiday_falling_on_a_sunday() -> None:
 def test_only_an_operaio_of_the_general_base_is_paid_weekdays(
     category: WorkerCategory, base: RegimeDailyBase | None, weekdays: bool
 ) -> None:
-    """Point 7.3 of the 1981 circular; spettacolo pays every day."""
+    """Point 7.2.2 of the 1981 circular; spettacolo pays every day."""
     terms = replace(_TERMS, category=category, daily_base=base)
 
     assert weekdays_only(terms) is weekdays

@@ -30,8 +30,9 @@ from typing import TYPE_CHECKING
 
 from ccnl_engine.absence.insured.base.rules import leave_base, run_daily_base
 from ccnl_engine.absence.insured.days.rules import deducted_days
-from ccnl_engine.absence.insured.handlers import _decision, _no_quota, _span
+from ccnl_engine.absence.insured.handlers import _decision, _span
 from ccnl_engine.absence.insured.hours.rules import hours_pay
+from ccnl_engine.absence.insured.issue.rules import no_quota
 from ccnl_engine.absence.insured.posting.services import post_lines
 from ccnl_engine.absence.insured.rules import InsuredPay
 from ccnl_engine.absence.insured.violence.inputs import FEATURE
@@ -110,7 +111,7 @@ def _handle_gender_violence_leave(
     terms = ctx.insured
     span = _span(event, terms, FEATURE)
     if terms is None or terms.pay is None:
-        return _no_quota(FEATURE)
+        return no_quota(FEATURE)
     rates = terms.rates.gender_violence
     rules = None if terms.rules is None else terms.rules.gender_violence
     shares = tuple(

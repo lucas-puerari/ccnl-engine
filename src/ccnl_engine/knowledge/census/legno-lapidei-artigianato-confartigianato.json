@@ -1341,11 +1341,13 @@
         "section": "Art. 49"
       },
       "discriminant": "wood_and_stone",
-      "rule": "src/ccnl_engine/knowledge/agreement/legno-lapidei-artigianato-confartigianato.json#work_rules",
-      "calculation": "workplace_injury",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement INAIL-offset integration to 100% net from first day until clinical recovery."
+      "rule": "src/ccnl_engine/knowledge/agreement/legno-lapidei-artigianato-confartigianato.json#work_rules.insured_absence.injury",
+      "calculation": "src/ccnl_engine: workplace_injury",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_injury_full_pay_text.py::test_legno_and_lapidei"
+      ],
+      "remediation": "Recheck art. 49 at the next renewal"
     }
   ]
 }

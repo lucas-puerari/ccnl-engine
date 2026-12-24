@@ -955,12 +955,9 @@
       "discriminant": "apprentice_hospital",
       "rule": "ccnl/ced-assoced:sickness",
       "calculation": "sickness",
-      "state": "implemented",
-      "scenarios": [
-        "tests/knowledge/ccnl_engine/sickness/test_ced_apprentice_sickness_text.py::test_a_stay_does_not_count",
-        "tests/knowledge/ccnl_engine/sickness/test_ced_apprentice_sickness_text.py::test_a_stay_past_the_cap_keeps_the_ordinary_treatment"
-      ],
-      "remediation": "Recheck art. 17 of the accordo at the next renewal of the apprenticeship rules."
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "The days of a stay stay out of the 12 days of the year (tested), but the ordinary treatment they have is 75% of the net pay on days 4 to 20 (art. 145) and the engine pays 100% of the gross pay: the rule needs a measure of the days at home apart from that of the stay; add it and test the amounts."
     },
     {
       "id": "sickness_apprentice_outpatient",
@@ -992,9 +989,11 @@
       "discriminant": "holiday",
       "rule": "src/ccnl_engine/knowledge/agreement/ced-assoced.json#work_rules.sickness_rules.holiday",
       "calculation": "sickness",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Check holiday full actual pay during sickness including INPS offset; test. Add an exact ced-assoced calculation test for this clause and its stated values/boundaries; collect its pytest node ID before promotion."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/sickness/test_ced_sickness_text.py::test_the_holiday_reaches_the_gross_pay"
+      ],
+      "remediation": "Recheck art. 149 at the next renewal."
     },
     {
       "id": "sickness_ordinary",
@@ -1007,9 +1006,13 @@
       "discriminant": "ordinary",
       "rule": "src/ccnl_engine/knowledge/agreement/ced-assoced.json#work_rules.sickness_rules",
       "calculation": "sickness",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Check INPS advance 50% days 4-20 and 2/3 later, employer supplement to 100/75/100 net and 180 days; test. Add an exact ced-assoced calculation test for this clause and its stated values/boundaries; collect its pytest node ID before promotion."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/sickness/test_ced_sickness_text.py::test_a_week_of_sickness",
+        "tests/knowledge/ccnl_engine/sickness/test_ced_sickness_text.py::test_the_whole_pay_is_back_from_day_21",
+        "tests/knowledge/ccnl_engine/sickness/test_ced_sickness_text.py::test_the_days_of_the_year"
+      ],
+      "remediation": "Recheck arts. 144 and 145 at the next renewal. Open: art. 144 sums the days of injury in the 180, the engine counts the sickness alone."
     },
     {
       "id": "sickness_repeat_short_absences",
@@ -1020,11 +1023,19 @@
         "section": "Art. 145"
       },
       "discriminant": "repeat_short_absences",
-      "rule": "ccnl/ced-assoced:sickness",
+      "rule": "src/ccnl_engine/knowledge/agreement/ced-assoced.json#work_rules.sickness_rules.carenza_by_event",
       "calculation": "sickness",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "No escalating short-illness episode count and 50% fourth/fifth event rule in work_rules.sickness_rules; add and test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/sickness/test_ced_sickness_text.py::test_the_waiting_days_by_rank_in_the_year[third]",
+        "tests/knowledge/ccnl_engine/sickness/test_ced_sickness_text.py::test_the_waiting_days_by_rank_in_the_year[fourth]",
+        "tests/knowledge/ccnl_engine/sickness/test_ced_sickness_text.py::test_the_waiting_days_by_rank_in_the_year[fifth]",
+        "tests/knowledge/ccnl_engine/sickness/test_ced_sickness_text.py::test_the_waiting_days_by_rank_in_the_year[sixth]",
+        "tests/knowledge/ccnl_engine/sickness/test_ced_sickness_text.py::test_an_exempt_sickness_keeps_its_waiting_days",
+        "tests/knowledge/ccnl_engine/sickness/test_ced_sickness_text.py::test_an_exempt_sickness_takes_no_rank",
+        "tests/knowledge/ccnl_engine/sickness/test_ced_sickness_text.py::test_an_injury_takes_no_rank"
+      ],
+      "remediation": "Recheck art. 145 at the next renewal."
     },
     {
       "id": "sunday_holiday_holiday_on_sunday",
@@ -1280,6 +1291,33 @@
       "state": "unverified",
       "scenarios": [],
       "remediation": "Check 2x actual daily pay per trip with one-third reduction no overnight and 10% reduction >1 month; test. Add an exact ced-assoced calculation test for this clause and its stated values/boundaries; collect its pytest node ID before promotion."
+    },
+    {
+      "id": "una_tantum_renewal_2025",
+      "institute": "una_tantum",
+      "variant": "renewal_2025",
+      "source": {
+        "document_id": "ccnl-ced-rinnovo-2025",
+        "section": "Art. 172, Una tantum"
+      },
+      "discriminant": "renewal_2025",
+      "rule": "src/ccnl_engine/knowledge/agreement/ced-assoced.json#parameters.una_tantum",
+      "calculation": "src/ccnl_engine/compensation/una_tantum/rules.py",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_vacancy_una_tantum_text.py::test_ced_pays_the_two_sums_in_september_2025[QDIR-120.00]",
+        "tests/knowledge/ccnl_engine/compensation/test_vacancy_una_tantum_text.py::test_ced_pays_the_two_sums_in_september_2025[Q-120.00]",
+        "tests/knowledge/ccnl_engine/compensation/test_vacancy_una_tantum_text.py::test_ced_pays_the_two_sums_in_september_2025[1-120.00]",
+        "tests/knowledge/ccnl_engine/compensation/test_vacancy_una_tantum_text.py::test_ced_pays_the_two_sums_in_september_2025[2-120.00]",
+        "tests/knowledge/ccnl_engine/compensation/test_vacancy_una_tantum_text.py::test_ced_pays_the_two_sums_in_september_2025[3S-80.00]",
+        "tests/knowledge/ccnl_engine/compensation/test_vacancy_una_tantum_text.py::test_ced_pays_the_two_sums_in_september_2025[3-80.00]",
+        "tests/knowledge/ccnl_engine/compensation/test_vacancy_una_tantum_text.py::test_ced_pays_the_two_sums_in_september_2025[4-80.00]",
+        "tests/knowledge/ccnl_engine/compensation/test_vacancy_una_tantum_text.py::test_ced_pays_the_two_sums_in_september_2025[5-80.00]",
+        "tests/knowledge/ccnl_engine/compensation/test_vacancy_una_tantum_text.py::test_ced_pays_the_two_sums_in_september_2025[6-80.00]",
+        "tests/knowledge/ccnl_engine/compensation/test_vacancy_una_tantum_text.py::test_ced_counts_five_months_and_what_was_lost",
+        "tests/knowledge/ccnl_engine/compensation/test_vacancy_una_tantum_text.py::test_ced_pays_an_apprentice_on_the_level_of_inquadramento"
+      ],
+      "remediation": "Paid in September 2025, a year the bundle has no tax tables for: the sum and its year are tested."
     },
     {
       "id": "valuables_allowance_occasional",

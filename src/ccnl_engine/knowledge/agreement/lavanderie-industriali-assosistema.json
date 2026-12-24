@@ -5011,7 +5011,7 @@
     "effective_until": null,
     "source": "https://www.assosistema.it/11527-2/",
     "verification_status": "unverified",
-    "source_hash": "825e4d238cf977e1aa85f6a18d37f75344f2721556777c66fa5ac3c744ecf019",
+    "source_hash": "7e2e8a9f4d545a433156ec6f5cadc7ac475e8ff749303b0229e8ed3f5adff3db",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -5514,25 +5514,33 @@
       ]
     },
     "absence_rules": {
-      "daily_divisor_method": "by_26",
+      "daily_divisor_method": "by_month_hours",
       "daily_hours": null,
       "provenance": {
-        "status": "derived",
+        "status": "verified",
         "location": {
           "source_document": {
-            "document_id": "ccnl-lavanderie-industria-assosistema",
-            "title": "CCNL Lavanderie e Tintorie — Industria (Assosistema)",
-            "kind": "tabella_retributiva",
-            "url": "https://www.assosistema.it/11527-2/"
+            "document_id": "cnel-testo-unico-2023.pdf",
+            "title": "Art. 111",
+            "kind": "associazione",
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/245795",
+            "sha256": "cdfa2207cd7010a97b45d65123fccd7822632475cc14e7b4eef5b5e6cf705aa7"
           },
-          "section": "Art. orario — divisore mensile standard"
+          "page": "106",
+          "section": "Art. 73 - Determinazione della retribuzione oraria",
+          "quote": "Per procedere alle detrazioni si opererà secondo la seguente formula: retribuzione mensile / ore lavorative del mese. Per ore lavorative del mese si intendono quelle che si sarebbero prestate secondo l’intero orario contrattuale come se non ci fossero assenze di alcun genere (malattia, ferie, festività, ecc.)."
         },
         "extraction": {
-          "method": "manual",
-          "extraction_timestamp": "2026-09-08T00:00:00",
-          "verification_status": "unverified",
-          "effective_from": "2022-01-01"
-        }
+          "method": "ai",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-23T14:16:32Z",
+          "effective_from": "2022-01-01",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-23T14:16:32Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-23-ai-lavanderie-industriali-assosistema-month-hours"
+        },
+        "transformation": "An unworked hour is the monthly pay over the working hours of the month: by_month_hours. The clause counts the hours of the whole schedule 'come se non ci fossero assenze di alcun genere (malattia, ferie, festività, ecc.)', weekday holidays included. A day is one of the Mondays to Fridays of the month: July 2026 has 23, February 20. Art. 105 lett. b) repeats it for the operai (PDF p. 127) and for a period shorter than a month. The renewal of 19 May 2026 does not list arts. 73 and 105 among the articles it amends. It replaces a daily divisor of 26 no clause stated."
       }
     },
     "leave_rules": {
@@ -5565,6 +5573,7 @@
     "sickness_rules": {
       "carenza_integration_rate": "0.50",
       "full_pay_integration_rate": "1",
+      "daily_divisor_method": "by_26",
       "day_bands": [
         {
           "day_from": 181,
@@ -5608,7 +5617,7 @@
           "section": "Artt. 84 (comporto) and 112 (operai)",
           "quote": "Al lavoratore ammalato non in prova sarà conservato il posto di lavoro [...] per 395 gg. [...] L'obbligo di conservazione del posto per l'azienda cesserà comunque ove nell'arco di 30 mesi si superi il predetto limite di 395 gg. anche con più malattie, con esclusione, per entrambi i limiti, dei periodi di ricovero ospedaliero. Ai lavoratori affetti da gravi patologie oncologiche [...] l'impresa riconoscerà un limite più ampio del termine di conservazione del posto, fissato in complessivi 455 giorni nell'arco di 30 mesi [...] Il trattamento economico dovuto al lavoratore in caso di malattia sarà corrisposto per un massimo di 13 mesi secondo la disciplina di cui agli artt. 112 e 122 [...] il periodo di conservazione del posto si considera nell'ambito di un periodo mobile da determinare con riferimento ai 912 giorni di calendario immediatamente precedenti. [...] all'operaio non in prova saranno corrisposti trattamenti assistenziali, a integrazione dell'indennità di malattia riconosciuta dall'INPS, fino al raggiungimento dei seguenti limiti massimi: a) dal 1° al 3° giorno di malattia, il 50% della retribuzione normale di fatto; b) dal 4° al 180° giorno di malattia, il 100% della retribuzione normale di fatto. In aggiunta a quanto sopra, all'operaio ammalato, ove venisse a cessare il trattamento mutualistico INPS, l'azienda riconoscerà una indennità pari al 50% della retribuzione normale di fatto per i periodi di malattia eccedenti il 6° mese compiuto e fino al termine del periodo di conservazione del posto [...] ed una indennità pari al 100% ai lavoratori affetti da gravi patologie oncologiche o malattie equivalenti, dalle quali risultino effetti invalidanti di terapie salvavita [...]"
         },
-        "transformation": "Operai and apprentices (art. 45: the treatment of art. 112 to the apprentice operaio and impiegato): carenza at 50%, days 4-180 at 100%, from day 181 to the comporto at 50% (day_bands), at 100% for a serious illness (serious_day_bands, SicknessEpisode.serious_illness). Comporto 395 days, 455 for a serious illness, in the 912 days before the day, hospital stays left out (comporto_windows). One illness is paid up to 395 days, 455 for a serious one (comporto_bands): art. 84 caps the pay at 13 months, art. 112 pays the serious illness 'fino al termine del periodo di conservazione del posto', the worker-favourable reading.",
+        "transformation": "Operai and apprentices (art. 45: the treatment of art. 112 to the apprentice operaio and impiegato): carenza at 50%, days 4-180 at 100%, from day 181 to the comporto at 50% (day_bands), at 100% for a serious illness (serious_day_bands, SicknessEpisode.serious_illness). Comporto 395 days, 455 for a serious illness, in the 912 days before the day, hospital stays left out (comporto_windows). One illness is paid up to 395 days, 455 for a serious one (comporto_bands): art. 84 caps the pay at 13 months, art. 112 pays the serious illness 'fino al termine del periodo di conservazione del posto', the worker-favourable reading. No clause states the daily quota of a sick or injured day, and the hours of the month of absence_rules are for the hours not worked: the day stays 1/26 of the monthly pay, Mondays to Saturdays (daily_divisor_method, our reading). By the hours of the month level B1, sick 2-6 February 2026, would have 1,770.95 instead of 1,804.08. In a month partly employed the day is one of its working days, as its pay is.",
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-5",
@@ -5987,6 +5996,7 @@
     "apprentice_sickness_rules": {
       "carenza_integration_rate": "0.50",
       "full_pay_integration_rate": "1",
+      "daily_divisor_method": "by_26",
       "day_bands": [
         {
           "day_from": 181,
@@ -6030,7 +6040,7 @@
           "section": "Artt. 84 (comporto) and 112 (operai)",
           "quote": "Al lavoratore ammalato non in prova sarà conservato il posto di lavoro [...] per 395 gg. [...] L'obbligo di conservazione del posto per l'azienda cesserà comunque ove nell'arco di 30 mesi si superi il predetto limite di 395 gg. anche con più malattie, con esclusione, per entrambi i limiti, dei periodi di ricovero ospedaliero. Ai lavoratori affetti da gravi patologie oncologiche [...] l'impresa riconoscerà un limite più ampio del termine di conservazione del posto, fissato in complessivi 455 giorni nell'arco di 30 mesi [...] Il trattamento economico dovuto al lavoratore in caso di malattia sarà corrisposto per un massimo di 13 mesi secondo la disciplina di cui agli artt. 112 e 122 [...] il periodo di conservazione del posto si considera nell'ambito di un periodo mobile da determinare con riferimento ai 912 giorni di calendario immediatamente precedenti. [...] all'operaio non in prova saranno corrisposti trattamenti assistenziali, a integrazione dell'indennità di malattia riconosciuta dall'INPS, fino al raggiungimento dei seguenti limiti massimi: a) dal 1° al 3° giorno di malattia, il 50% della retribuzione normale di fatto; b) dal 4° al 180° giorno di malattia, il 100% della retribuzione normale di fatto. In aggiunta a quanto sopra, all'operaio ammalato, ove venisse a cessare il trattamento mutualistico INPS, l'azienda riconoscerà una indennità pari al 50% della retribuzione normale di fatto per i periodi di malattia eccedenti il 6° mese compiuto e fino al termine del periodo di conservazione del posto [...] ed una indennità pari al 100% ai lavoratori affetti da gravi patologie oncologiche o malattie equivalenti, dalle quali risultino effetti invalidanti di terapie salvavita [...]"
         },
-        "transformation": "Operai and apprentices (art. 45: the treatment of art. 112 to the apprentice operaio and impiegato): carenza at 50%, days 4-180 at 100%, from day 181 to the comporto at 50% (day_bands), at 100% for a serious illness (serious_day_bands, SicknessEpisode.serious_illness). Comporto 395 days, 455 for a serious illness, in the 912 days before the day, hospital stays left out (comporto_windows). One illness is paid up to 395 days, 455 for a serious one (comporto_bands): art. 84 caps the pay at 13 months, art. 112 pays the serious illness 'fino al termine del periodo di conservazione del posto', the worker-favourable reading.",
+        "transformation": "Operai and apprentices (art. 45: the treatment of art. 112 to the apprentice operaio and impiegato): carenza at 50%, days 4-180 at 100%, from day 181 to the comporto at 50% (day_bands), at 100% for a serious illness (serious_day_bands, SicknessEpisode.serious_illness). Comporto 395 days, 455 for a serious illness, in the 912 days before the day, hospital stays left out (comporto_windows). One illness is paid up to 395 days, 455 for a serious one (comporto_bands): art. 84 caps the pay at 13 months, art. 112 pays the serious illness 'fino al termine del periodo di conservazione del posto', the worker-favourable reading. No clause states the daily quota of a sick or injured day, and the hours of the month of absence_rules are for the hours not worked: the day stays 1/26 of the monthly pay, Mondays to Saturdays (daily_divisor_method, our reading). By the hours of the month level B1, sick 2-6 February 2026, would have 1,770.95 instead of 1,804.08. In a month partly employed the day is one of its working days, as its pay is.",
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-5",
@@ -6048,6 +6058,7 @@
       "impiegato": {
         "carenza_integration_rate": "1",
         "full_pay_integration_rate": "1",
+        "daily_divisor_method": "by_26",
         "day_bands": [
           {
             "day_from": 123,
@@ -6085,7 +6096,7 @@
             "section": "Artt. 84 (comporto) and 122 (impiegati)",
             "quote": "Al lavoratore ammalato non in prova sarà conservato il posto di lavoro [...] per 395 gg. [...] L'obbligo di conservazione del posto per l'azienda cesserà comunque ove nell'arco di 30 mesi si superi il predetto limite di 395 gg. anche con più malattie, con esclusione, per entrambi i limiti, dei periodi di ricovero ospedaliero. Ai lavoratori affetti da gravi patologie oncologiche [...] l'impresa riconoscerà un limite più ampio del termine di conservazione del posto, fissato in complessivi 455 giorni nell'arco di 30 mesi [...] Il trattamento economico dovuto al lavoratore in caso di malattia sarà corrisposto per un massimo di 13 mesi secondo la disciplina di cui agli artt. 112 e 122 [...] il periodo di conservazione del posto si considera nell'ambito di un periodo mobile da determinare con riferimento ai 912 giorni di calendario immediatamente precedenti. [...] l'impiegato non in prova, nell'ambito della conservazione del posto prevista all'art. 84 – Parte Generale, avrà diritto al seguente trattamento economico: a) corresponsione dell'intera retribuzione di fatto, per i primi 4 mesi di ogni malattia; b) corresponsione di metà retribuzione di fatto, per i successivi mesi."
           },
-          "transformation": "Impiegati and quadri (L. 190/1985 art. 2: the rules of the impiegati apply to the quadri unless stated otherwise): the whole pay for 122 days of each illness (four months of 365/12 days, rounded half up), carenza included, then half to the comporto; comporto as the operai (comporto_bands and comporto_windows).",
+          "transformation": "Impiegati and quadri (L. 190/1985 art. 2: the rules of the impiegati apply to the quadri unless stated otherwise): the whole pay for 122 days of each illness (four months of 365/12 days, rounded half up), carenza included, then half to the comporto; comporto as the operai (comporto_bands and comporto_windows). No clause states the daily quota of a sick or injured day, and the hours of the month of absence_rules are for the hours not worked: the day stays 1/26 of the monthly pay, Mondays to Saturdays (daily_divisor_method, our reading). By the hours of the month level B1, sick 2-6 February 2026, would have 1,770.95 instead of 1,804.08. In a month partly employed the day is one of its working days, as its pay is.",
           "extraction": {
             "method": "ai",
             "model": "claude-opus-5-5",
@@ -6102,6 +6113,7 @@
       "quadro": {
         "carenza_integration_rate": "1",
         "full_pay_integration_rate": "1",
+        "daily_divisor_method": "by_26",
         "day_bands": [
           {
             "day_from": 123,
@@ -6139,7 +6151,7 @@
             "section": "Artt. 84 (comporto) and 122 (impiegati)",
             "quote": "Al lavoratore ammalato non in prova sarà conservato il posto di lavoro [...] per 395 gg. [...] L'obbligo di conservazione del posto per l'azienda cesserà comunque ove nell'arco di 30 mesi si superi il predetto limite di 395 gg. anche con più malattie, con esclusione, per entrambi i limiti, dei periodi di ricovero ospedaliero. Ai lavoratori affetti da gravi patologie oncologiche [...] l'impresa riconoscerà un limite più ampio del termine di conservazione del posto, fissato in complessivi 455 giorni nell'arco di 30 mesi [...] Il trattamento economico dovuto al lavoratore in caso di malattia sarà corrisposto per un massimo di 13 mesi secondo la disciplina di cui agli artt. 112 e 122 [...] il periodo di conservazione del posto si considera nell'ambito di un periodo mobile da determinare con riferimento ai 912 giorni di calendario immediatamente precedenti. [...] l'impiegato non in prova, nell'ambito della conservazione del posto prevista all'art. 84 – Parte Generale, avrà diritto al seguente trattamento economico: a) corresponsione dell'intera retribuzione di fatto, per i primi 4 mesi di ogni malattia; b) corresponsione di metà retribuzione di fatto, per i successivi mesi."
           },
-          "transformation": "Impiegati and quadri (L. 190/1985 art. 2: the rules of the impiegati apply to the quadri unless stated otherwise): the whole pay for 122 days of each illness (four months of 365/12 days, rounded half up), carenza included, then half to the comporto; comporto as the operai (comporto_bands and comporto_windows).",
+          "transformation": "Impiegati and quadri (L. 190/1985 art. 2: the rules of the impiegati apply to the quadri unless stated otherwise): the whole pay for 122 days of each illness (four months of 365/12 days, rounded half up), carenza included, then half to the comporto; comporto as the operai (comporto_bands and comporto_windows). No clause states the daily quota of a sick or injured day, and the hours of the month of absence_rules are for the hours not worked: the day stays 1/26 of the monthly pay, Mondays to Saturdays (daily_divisor_method, our reading). By the hours of the month level B1, sick 2-6 February 2026, would have 1,770.95 instead of 1,804.08. In a month partly employed the day is one of its working days, as its pay is.",
           "extraction": {
             "method": "ai",
             "model": "claude-opus-5-5",
@@ -6230,7 +6242,40 @@
           }
         }
       }
-    ]
+    ],
+    "insured_absence": {
+      "injury": {
+        "carenza_rate": "1",
+        "integration_rate": "1",
+        "net_basis": true,
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "cnel-testo-unico-2023.pdf",
+              "title": "Art. 111",
+              "kind": "associazione",
+              "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/245795",
+              "sha256": "cdfa2207cd7010a97b45d65123fccd7822632475cc14e7b4eef5b5e6cf705aa7"
+            },
+            "page": "116-117",
+            "section": "Art. 85, Infortunio sul lavoro e malattie professionali",
+            "quote": "Al lavoratore sarà riconosciuto inoltre, a partire dal primo giorno di assenza e fino a guarigione clinica, un trattamento assistenziale a integrazione dell'indennità corrisposta dall'INAIL, fino a raggiungere il 100% della retribuzione netta di fatto."
+          },
+          "transformation": "From the first day of absence to the recovery the pay reaches the whole net pay, so the three waiting days are in full too. The clause leaves the advance of the INAIL indemnity to a study of the Ente Bilaterale: the payslip holds the top-up alone and INAIL pays the worker. The clause does not take out a worker in the probation.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-23T15:14:00Z",
+            "effective_from": null,
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-23T15:14:00Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-23-ai-lavanderie-injury-net-pay"
+          }
+        }
+      }
+    }
   },
   "verification": {
     "reviews": [
@@ -6501,6 +6546,59 @@
         ],
         "findings": [
           "The fund was not modelled: employer 2.24% insurance included, worker 2.00%, and the one-off fee of 2.58 EUR of the worker."
+        ]
+      },
+      {
+        "id": "2026-12-23-ai-lavanderie-industriali-assosistema-month-hours",
+        "date": "2026-12-23",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Arts. 73 and 105 of the CCNL of 28 March 2023 (PDF pp. 106 and 127, page image of p. 106), with the articles the renewal of 19 May 2026 amends, on the deduction of an unpaid absence; Arts. 85, 112 and 122 (PDF pp. 116, 132 and 139, page images), on the daily quota of a sick or injured day.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.absence_rules",
+          "work_rules.sickness_rules",
+          "work_rules.apprentice_sickness_rules",
+          "work_rules.sickness_rules_by_category.impiegato",
+          "work_rules.sickness_rules_by_category.quadro"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/245795",
+            "sha256": "cdfa2207cd7010a97b45d65123fccd7822632475cc14e7b4eef5b5e6cf705aa7"
+          },
+          {
+            "url": "https://www.filctemcgil.it/images/download/CONTRATTI/lavanderie_industriali/260519_LAVANDERIE_ACCORDO%20DI_%20RINNOVO_2026_2028.pdf",
+            "sha256": "83bb3fb4692e220dc0369233c55ba851fc882169625730bd17c4dc1e6c99664e"
+          }
+        ],
+        "findings": [
+          "The file held 1/26 without a source and no clause of the CCNL states it: an unpaid absence was refused.",
+          "Art. 73 divides the monthly pay by the working hours of the month, weekday holidays included.",
+          "The sickness and injury clauses state no daily quota: the sick day keeps 1/26, declared, so the amounts of sickness and injury stay as they were.",
+          "Art. 85 tops the INAIL indemnity up to the whole net pay from the first day: the file has no injury rule yet."
+        ]
+      },
+      {
+        "id": "2026-12-23-ai-lavanderie-injury-net-pay",
+        "date": "2026-12-23",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Art. 85, Infortunio sul lavoro e malattie professionali (PDF pp. 116-117), on the page images: the pay of a work injury.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.insured_absence.injury"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/245795",
+            "sha256": "cdfa2207cd7010a97b45d65123fccd7822632475cc14e7b4eef5b5e6cf705aa7"
+          }
+        ],
+        "findings": [
+          "The top-up of the INAIL indemnity to the whole net pay was not in the file: a work injury was paid the measures of the law alone."
         ]
       },
       {

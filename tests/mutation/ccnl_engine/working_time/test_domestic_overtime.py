@@ -27,7 +27,6 @@ from ccnl_engine import (
     EmployerProfile,
     Employment,
     Headcount,
-    MissingRuleError,
     PayrollEngine,
     PayrollRun,
     PeriodFacts,
@@ -91,8 +90,10 @@ def _overtime(result: PeriodResult) -> Decimal:
         (_CONVIVENTE, OvertimeKind.WEEKDAY, Decimal("25.00")),
         (_CONVIVENTE, OvertimeKind.NIGHT, Decimal("30.00")),
         (_CONVIVENTE, OvertimeKind.HOLIDAY, Decimal("32.00")),
+        (_CONVIVENTE, OvertimeKind.SUNDAY, Decimal("32.00")),
         (_NON_CONVIVENTE, OvertimeKind.NIGHT, Decimal("30.00")),
         (_NON_CONVIVENTE, OvertimeKind.HOLIDAY, Decimal("32.00")),
+        (_NON_CONVIVENTE, OvertimeKind.SUNDAY, Decimal("32.00")),
     ],
 )
 def test_art_15_supplements(slug: str, kind: OvertimeKind, amount: Decimal) -> None:
@@ -130,7 +131,12 @@ def test_non_convivente_tiers_by_the_hours_of_the_week(
     assert _overtime(_run(_NON_CONVIVENTE, OvertimeKind.WEEKDAY, before)) == amount
 
 
-def test_night_overtime_on_a_holiday_has_no_band() -> None:
-    """Art. 15 sets no rate of its own for it: the event needs a multiplier."""
-    with pytest.raises(MissingRuleError, match="no multiplier"):
-        _run(_CONVIVENTE, OvertimeKind.NIGHT_HOLIDAY)
+@pytest.mark.parametrize(
+    "kind", [OvertimeKind.NIGHT_HOLIDAY, OvertimeKind.NIGHT_SUNDAY]
+)
+@pytest.mark.parametrize("slug", [_CONVIVENTE, _NON_CONVIVENTE])
+def test_night_overtime_on_a_holiday_takes_the_holiday_rate(
+    slug: str, kind: OvertimeKind
+) -> None:
+    """Art. 15 c. 3 does not rank 50% and 60%: 60%, 2 x 10.00 x 1.60."""
+    assert _overtime(_run(slug, kind)) == Decimal("32.00")

@@ -54,9 +54,18 @@
       "discriminant": "other final levels two lower then one lower",
       "rule": "src/ccnl_engine/knowledge/agreement/aziende-termali-federterme.json#apprenticeship",
       "calculation": "base_salary",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Add a collected value-specific payroll test for base_salary_apprentice_other; verify the cited bundle values."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/apprenticeship/test_termali_apprentices_text.py::test_the_two_halves_of_the_training[5-impiegato-8-1346.49]",
+        "tests/knowledge/ccnl_engine/apprenticeship/test_termali_apprentices_text.py::test_the_two_halves_of_the_training[5-impiegato-9-1405.30]",
+        "tests/knowledge/ccnl_engine/apprenticeship/test_termali_apprentices_text.py::test_the_two_halves_of_the_training[4-impiegato-11-1346.49]",
+        "tests/knowledge/ccnl_engine/apprenticeship/test_termali_apprentices_text.py::test_the_two_halves_of_the_training[4-impiegato-12-1464.11]",
+        "tests/knowledge/ccnl_engine/apprenticeship/test_termali_apprentices_text.py::test_the_two_halves_of_the_training[4S-operaio-11-1346.49]",
+        "tests/knowledge/ccnl_engine/apprenticeship/test_termali_apprentices_text.py::test_the_two_halves_of_the_training[4S-operaio-12-1464.11]",
+        "tests/knowledge/ccnl_engine/apprenticeship/test_termali_apprentices_text.py::test_the_two_halves_of_the_training[3-impiegato-17-1464.11]",
+        "tests/knowledge/ccnl_engine/apprenticeship/test_termali_apprentices_text.py::test_the_two_halves_of_the_training[3-impiegato-18-1581.38]"
+      ],
+      "remediation": "Recheck art. 13 II h (PDF p. 23) at the next renewal: the levels of the two halves of the training"
     },
     {
       "id": "base_salary_contingency",
@@ -140,11 +149,30 @@
         "section": "Art. 82"
       },
       "discriminant": "nine levels and five increments 2024-2026",
-      "rule": "src/ccnl_engine/knowledge/agreement/aziende-termali-federterme.json#levels.*.base_salary",
+      "rule": "src/ccnl_engine/knowledge/agreement/aziende-termali-federterme.json#levels",
       "calculation": "base_salary",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Add a collected value-specific payroll test for base_salary_nine_levels; verify the cited bundle values."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_termali_monthly_pay_text.py::test_the_nine_levels[december-2025-1SA]",
+        "tests/knowledge/ccnl_engine/compensation/test_termali_monthly_pay_text.py::test_the_nine_levels[december-2025-1SB]",
+        "tests/knowledge/ccnl_engine/compensation/test_termali_monthly_pay_text.py::test_the_nine_levels[december-2025-1]",
+        "tests/knowledge/ccnl_engine/compensation/test_termali_monthly_pay_text.py::test_the_nine_levels[december-2025-2]",
+        "tests/knowledge/ccnl_engine/compensation/test_termali_monthly_pay_text.py::test_the_nine_levels[december-2025-3]",
+        "tests/knowledge/ccnl_engine/compensation/test_termali_monthly_pay_text.py::test_the_nine_levels[december-2025-4S]",
+        "tests/knowledge/ccnl_engine/compensation/test_termali_monthly_pay_text.py::test_the_nine_levels[december-2025-4]",
+        "tests/knowledge/ccnl_engine/compensation/test_termali_monthly_pay_text.py::test_the_nine_levels[december-2025-5]",
+        "tests/knowledge/ccnl_engine/compensation/test_termali_monthly_pay_text.py::test_the_nine_levels[december-2025-6]",
+        "tests/knowledge/ccnl_engine/compensation/test_termali_monthly_pay_text.py::test_the_nine_levels[june-2026-1SA]",
+        "tests/knowledge/ccnl_engine/compensation/test_termali_monthly_pay_text.py::test_the_nine_levels[june-2026-1SB]",
+        "tests/knowledge/ccnl_engine/compensation/test_termali_monthly_pay_text.py::test_the_nine_levels[june-2026-1]",
+        "tests/knowledge/ccnl_engine/compensation/test_termali_monthly_pay_text.py::test_the_nine_levels[june-2026-2]",
+        "tests/knowledge/ccnl_engine/compensation/test_termali_monthly_pay_text.py::test_the_nine_levels[june-2026-3]",
+        "tests/knowledge/ccnl_engine/compensation/test_termali_monthly_pay_text.py::test_the_nine_levels[june-2026-4S]",
+        "tests/knowledge/ccnl_engine/compensation/test_termali_monthly_pay_text.py::test_the_nine_levels[june-2026-4]",
+        "tests/knowledge/ccnl_engine/compensation/test_termali_monthly_pay_text.py::test_the_nine_levels[june-2026-5]",
+        "tests/knowledge/ccnl_engine/compensation/test_termali_monthly_pay_text.py::test_the_nine_levels[june-2026-6]"
+      ],
+      "remediation": "Recheck art. 82 (PDF p. 69) at the next renewal: the minimi of the nine levels"
     },
     {
       "id": "base_salary_unworked_hours",
@@ -157,9 +185,11 @@
       "discriminant": "unpaid hours monthly pay /173.33",
       "rule": "src/ccnl_engine/knowledge/agreement/aziende-termali-federterme.json#work_rules.absence_rules",
       "calculation": "base_salary",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Add a collected value-specific payroll test for base_salary_unworked_hours; verify the cited bundle values."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_termali_monthly_pay_text.py::test_the_hours_not_worked_are_off_at_the_hourly_quota"
+      ],
+      "remediation": "Recheck art. 35 II b (PDF p. 45) at the next renewal: the monthly pay over 173.33"
     },
     {
       "id": "bilateral_funds_osservatorio",
@@ -187,11 +217,13 @@
         "section": "Art. 50"
       },
       "discriminant": "remote site housing/transport compensation unspecified amount",
-      "rule": "",
+      "rule": "src/ccnl_engine/knowledge/agreement/aziende-termali-federterme.json#parameters",
       "calculation": "board_lodging",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Compute remote site housing/transport compensation unspecified amount; collect exact test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_termali_agreed_amounts_text.py::test_an_agreed_indemnity_is_paid_with_the_month_alone[lodging]"
+      ],
+      "remediation": "Recheck art. 50 (PDF p. 58) at the next renewal: the CCNL sets no amount, an IndividualElement of the caller"
     },
     {
       "id": "bonus_pdr_company",
@@ -202,11 +234,13 @@
         "section": "Art. 39 I-III"
       },
       "discriminant": "company negotiated performance bonus",
-      "rule": "",
+      "rule": "src/ccnl_engine/knowledge/agreement/aziende-termali-federterme.json#parameters",
       "calculation": "bonus_pdr",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Compute company negotiated performance bonus; collect exact test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_termali_agreed_amounts_text.py::test_the_premio_di_risultato_is_out_of_every_institute"
+      ],
+      "remediation": "Recheck art. 39 (PDF p. 48) at the next renewal: the amount is of the company agreement, a BonusEvent of the caller; VI keeps it out of every institute"
     },
     {
       "id": "cash_handling_impiegati",
@@ -236,11 +270,11 @@
         "section": "Art. 53 I-II"
       },
       "discriminant": "school transport pass or half regular pass",
-      "rule": "",
+      "rule": "ccnl/aziende-termali-federterme:child_school_transport",
       "calculation": "child_school_transport",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Compute school transport pass or half regular pass; collect exact test."
+      "remediation": "Art. 53 (PDF p. 59): the employer bears the school transport pass of a child up to 14, or half the ordinary pass, on presentation of the pass (IV: 'il rimborso di cui sopra avverrà a presentazione del documento'): the refund of a cost of the worker, not pay"
     },
     {
       "id": "disciplinary_deduction_fine",
@@ -276,9 +310,11 @@
       "discriminant": "disciplinary suspension <= three days",
       "rule": "src/ccnl_engine/knowledge/agreement/aziende-termali-federterme.json#work_rules.absence_rules",
       "calculation": "disciplinary_deduction",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Art. 62 II c (PDF p. 61), up to three days without pay: an AbsenceEvent deducts the hours, tests/mutation/ccnl_engine/personal_withholding/fine/test_hours_cap.py, but does not state its reason, so the three days are not checked. Check them when the event states a disciplinary suspension, then link the test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_termali_leaves_text.py::test_a_disciplinary_suspension_takes_its_days_off"
+      ],
+      "remediation": "Recheck art. 62 II c (PDF p. 61) at the next renewal: up to three working days without pay; the limit binds the employer and is declared in the notes, not checked"
     },
     {
       "id": "domestic_violence_leave_protected_worker",
@@ -289,11 +325,13 @@
         "section": "Art. 1 F V-VII"
       },
       "discriminant": "certified protected worker; 3+3 months",
-      "rule": "",
+      "rule": "src/ccnl_engine/knowledge/agreement/aziende-termali-federterme.json#work_rules.insured_absence.gender_violence",
       "calculation": "domestic_violence_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement certified protected worker; 3+3 months; collect exact payroll test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_termali_leaves_text.py::test_the_leave_of_the_victims_of_violence_is_paid_for_six_months"
+      ],
+      "remediation": "Recheck art. 1 F) V and VII (PDF p. 15) at the next renewal: three months of INPS and three of the employer"
     },
     {
       "id": "fourteenth_month_all",
@@ -306,9 +344,12 @@
       "discriminant": "14th monthly actual pay",
       "rule": "src/ccnl_engine/knowledge/agreement/aziende-termali-federterme.json#parameters.additional_months",
       "calculation": "fourteenth_month",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Add a collected value-specific payroll test for fourteenth_month_all; verify the cited bundle values."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_termali_monthly_pay_text.py::test_the_extra_months_are_a_month_of_pay[fourteenth]",
+        "tests/knowledge/ccnl_engine/compensation/test_termali_pay_items_text.py::test_the_ratei_of_a_fixed_term_count_in_twenty_sixths"
+      ],
+      "remediation": "Recheck art. 37 I (PDF p. 47) at the next renewal: a month of pay in June, without the EDR of art. 83; the fixed terms count a part month in twenty-sixths (III)"
     },
     {
       "id": "health_funds_nonpayment_edr",
@@ -408,9 +449,9 @@
       "discriminant": "monthly wages more than 10 days overdue",
       "rule": "",
       "calculation": "late_pay_interest",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement official discount rate plus 2 percentage points on late wages; collect a specific test."
+      "remediation": "Art. 35 V (PDF p. 45): the interest, 2 points over the tasso ufficiale di sconto, runs when the pay is more than 10 days late. It follows from the day the employer pays, after the run: a late payment is outside the run, which computes the pay due. Recheck at the next renewal."
     },
     {
       "id": "night_work_impiegati",
@@ -538,11 +579,13 @@
         "section": "Art. 1 E XIV"
       },
       "discriminant": "employee; annual hour",
-      "rule": "",
+      "rule": "src/ccnl_engine/knowledge/agreement/aziende-termali-federterme.json#levels",
       "calculation": "paid_assembly",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement employee; annual hour; collect exact payroll test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_termali_leaves_text.py::test_a_paid_permit_keeps_the_month_whole[harassment-assembly]"
+      ],
+      "remediation": "Recheck art. 1 E) XIV (PDF p. 14) at the next renewal: one hour a year with the pay"
     },
     {
       "id": "paid_assembly_union",
@@ -553,11 +596,13 @@
         "section": "Art. 75 I"
       },
       "discriminant": "union assembly paid 10 hours/year",
-      "rule": "",
+      "rule": "src/ccnl_engine/knowledge/agreement/aziende-termali-federterme.json#levels",
       "calculation": "paid_assembly",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Compute union assembly paid 10 hours/year; collect exact test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_termali_leaves_text.py::test_a_paid_permit_keeps_the_month_whole[assembly]"
+      ],
+      "remediation": "Recheck art. 75 I (PDF p. 66) at the next renewal: 10 hours a year with the pay"
     },
     {
       "id": "paid_leave_bereavement",
@@ -568,11 +613,13 @@
         "section": "Art. 10-bis II"
       },
       "discriminant": "bereavement or grave illness 3 days",
-      "rule": "",
+      "rule": "src/ccnl_engine/knowledge/agreement/aziende-termali-federterme.json#levels",
       "calculation": "paid_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement bereavement or grave illness 3 days; collect exact payroll test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_termali_leaves_text.py::test_a_paid_permit_keeps_the_month_whole[bereavement]"
+      ],
+      "remediation": "Recheck art. 10-bis II (PDF p. 20) at the next renewal: three working days a year with the pay"
     },
     {
       "id": "paid_leave_ex_holidays",
@@ -610,11 +657,13 @@
         "section": "Art. 33 I"
       },
       "discriminant": "15 calendar days paid marriage leave",
-      "rule": "",
+      "rule": "src/ccnl_engine/knowledge/agreement/aziende-termali-federterme.json#levels",
       "calculation": "paid_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Compute 15 calendar days paid marriage leave; collect exact test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_termali_leaves_text.py::test_a_paid_permit_keeps_the_month_whole[marriage]"
+      ],
+      "remediation": "Recheck art. 33 (PDF p. 44) at the next renewal: 15 calendar days with the pay"
     },
     {
       "id": "paid_leave_rol",
@@ -656,11 +705,13 @@
         "section": "Art. 47 III"
       },
       "discriminant": "student examination paid days plus two preceding university",
-      "rule": "",
+      "rule": "src/ccnl_engine/knowledge/agreement/aziende-termali-federterme.json#levels",
       "calculation": "paid_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Compute student examination paid days plus two preceding university; collect exact test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_termali_leaves_text.py::test_a_paid_permit_keeps_the_month_whole[university-exam]"
+      ],
+      "remediation": "Recheck art. 47 III (PDF p. 56) at the next renewal: the days of the exams with the pay"
     },
     {
       "id": "paid_leave_study_150",
@@ -705,11 +756,13 @@
         "section": "Art. 71 III"
       },
       "discriminant": "union directors 75 paid hours/year",
-      "rule": "",
+      "rule": "src/ccnl_engine/knowledge/agreement/aziende-termali-federterme.json#levels",
       "calculation": "paid_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Compute union directors 75 paid hours/year; collect exact test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_termali_leaves_text.py::test_a_paid_permit_keeps_the_month_whole[union-directors]"
+      ],
+      "remediation": "Recheck art. 71 III (PDF p. 65) at the next renewal: 75 hours a year with the pay"
     },
     {
       "id": "paid_leave_union_representatives",
@@ -720,11 +773,13 @@
         "section": "Art. 71 VI-VII"
       },
       "discriminant": "union representatives paid pool 1 hour per employee plus 10%",
-      "rule": "",
+      "rule": "src/ccnl_engine/knowledge/agreement/aziende-termali-federterme.json#levels",
       "calculation": "paid_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement or verify union representatives paid pool 1 hour per employee plus 10% with a collected test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_termali_leaves_text.py::test_a_paid_permit_keeps_the_month_whole[union-representatives]"
+      ],
+      "remediation": "Recheck art. 71 VI, VII and note (PDF p. 65) at the next renewal: an hour for each employee and 10% more"
     },
     {
       "id": "parental_leave_hourly",
@@ -737,9 +792,13 @@
       "discriminant": "parental hourly leave limit 120 hours",
       "rule": "src/ccnl_engine/knowledge/agreement/aziende-termali-federterme.json#work_rules.parental_hourly",
       "calculation": "parental_leave",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Add a collected value-specific payroll test for parental_leave_hourly; verify the cited bundle values."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_termali_leaves_text.py::test_the_parental_leave_by_the_hour",
+        "tests/knowledge/ccnl_engine/leave/test_termali_leave_text.py::test_what_is_left_is_paid_by_the_hour[five-days]",
+        "tests/knowledge/ccnl_engine/leave/test_termali_leave_text.py::test_what_is_left_is_paid_by_the_hour[six-days]"
+      ],
+      "remediation": "Recheck art. 10 V (PDF p. 19) at the next renewal: the hours at the hourly quota and the INPS indemnity; the 120 hours together with the other permits of D.Lgs. 151/2001 are the caller's to check"
     },
     {
       "id": "part_time_elastic_hours_4_days",
@@ -873,9 +932,55 @@
       "discriminant": "five biennial increments by level",
       "rule": "src/ccnl_engine/knowledge/agreement/aziende-termali-federterme.json#parameters.seniority_increments",
       "calculation": "seniority",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Add a collected value-specific payroll test for seniority_general; verify the cited bundle values."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_termali_monthly_pay_text.py::test_the_five_increments[23-months-1SA]",
+        "tests/knowledge/ccnl_engine/compensation/test_termali_monthly_pay_text.py::test_the_five_increments[23-months-1SB]",
+        "tests/knowledge/ccnl_engine/compensation/test_termali_monthly_pay_text.py::test_the_five_increments[23-months-1]",
+        "tests/knowledge/ccnl_engine/compensation/test_termali_monthly_pay_text.py::test_the_five_increments[23-months-2]",
+        "tests/knowledge/ccnl_engine/compensation/test_termali_monthly_pay_text.py::test_the_five_increments[23-months-3]",
+        "tests/knowledge/ccnl_engine/compensation/test_termali_monthly_pay_text.py::test_the_five_increments[23-months-4S]",
+        "tests/knowledge/ccnl_engine/compensation/test_termali_monthly_pay_text.py::test_the_five_increments[23-months-4]",
+        "tests/knowledge/ccnl_engine/compensation/test_termali_monthly_pay_text.py::test_the_five_increments[23-months-5]",
+        "tests/knowledge/ccnl_engine/compensation/test_termali_monthly_pay_text.py::test_the_five_increments[23-months-6]",
+        "tests/knowledge/ccnl_engine/compensation/test_termali_monthly_pay_text.py::test_the_five_increments[two-years-1SA]",
+        "tests/knowledge/ccnl_engine/compensation/test_termali_monthly_pay_text.py::test_the_five_increments[two-years-1SB]",
+        "tests/knowledge/ccnl_engine/compensation/test_termali_monthly_pay_text.py::test_the_five_increments[two-years-1]",
+        "tests/knowledge/ccnl_engine/compensation/test_termali_monthly_pay_text.py::test_the_five_increments[two-years-2]",
+        "tests/knowledge/ccnl_engine/compensation/test_termali_monthly_pay_text.py::test_the_five_increments[two-years-3]",
+        "tests/knowledge/ccnl_engine/compensation/test_termali_monthly_pay_text.py::test_the_five_increments[two-years-4S]",
+        "tests/knowledge/ccnl_engine/compensation/test_termali_monthly_pay_text.py::test_the_five_increments[two-years-4]",
+        "tests/knowledge/ccnl_engine/compensation/test_termali_monthly_pay_text.py::test_the_five_increments[two-years-5]",
+        "tests/knowledge/ccnl_engine/compensation/test_termali_monthly_pay_text.py::test_the_five_increments[two-years-6]",
+        "tests/knowledge/ccnl_engine/compensation/test_termali_monthly_pay_text.py::test_the_five_increments[eight-years-1SA]",
+        "tests/knowledge/ccnl_engine/compensation/test_termali_monthly_pay_text.py::test_the_five_increments[eight-years-1SB]",
+        "tests/knowledge/ccnl_engine/compensation/test_termali_monthly_pay_text.py::test_the_five_increments[eight-years-1]",
+        "tests/knowledge/ccnl_engine/compensation/test_termali_monthly_pay_text.py::test_the_five_increments[eight-years-2]",
+        "tests/knowledge/ccnl_engine/compensation/test_termali_monthly_pay_text.py::test_the_five_increments[eight-years-3]",
+        "tests/knowledge/ccnl_engine/compensation/test_termali_monthly_pay_text.py::test_the_five_increments[eight-years-4S]",
+        "tests/knowledge/ccnl_engine/compensation/test_termali_monthly_pay_text.py::test_the_five_increments[eight-years-4]",
+        "tests/knowledge/ccnl_engine/compensation/test_termali_monthly_pay_text.py::test_the_five_increments[eight-years-5]",
+        "tests/knowledge/ccnl_engine/compensation/test_termali_monthly_pay_text.py::test_the_five_increments[eight-years-6]",
+        "tests/knowledge/ccnl_engine/compensation/test_termali_monthly_pay_text.py::test_the_five_increments[ten-years-1SA]",
+        "tests/knowledge/ccnl_engine/compensation/test_termali_monthly_pay_text.py::test_the_five_increments[ten-years-1SB]",
+        "tests/knowledge/ccnl_engine/compensation/test_termali_monthly_pay_text.py::test_the_five_increments[ten-years-1]",
+        "tests/knowledge/ccnl_engine/compensation/test_termali_monthly_pay_text.py::test_the_five_increments[ten-years-2]",
+        "tests/knowledge/ccnl_engine/compensation/test_termali_monthly_pay_text.py::test_the_five_increments[ten-years-3]",
+        "tests/knowledge/ccnl_engine/compensation/test_termali_monthly_pay_text.py::test_the_five_increments[ten-years-4S]",
+        "tests/knowledge/ccnl_engine/compensation/test_termali_monthly_pay_text.py::test_the_five_increments[ten-years-4]",
+        "tests/knowledge/ccnl_engine/compensation/test_termali_monthly_pay_text.py::test_the_five_increments[ten-years-5]",
+        "tests/knowledge/ccnl_engine/compensation/test_termali_monthly_pay_text.py::test_the_five_increments[ten-years-6]",
+        "tests/knowledge/ccnl_engine/compensation/test_termali_monthly_pay_text.py::test_the_five_increments[sixteen-years-1SA]",
+        "tests/knowledge/ccnl_engine/compensation/test_termali_monthly_pay_text.py::test_the_five_increments[sixteen-years-1SB]",
+        "tests/knowledge/ccnl_engine/compensation/test_termali_monthly_pay_text.py::test_the_five_increments[sixteen-years-1]",
+        "tests/knowledge/ccnl_engine/compensation/test_termali_monthly_pay_text.py::test_the_five_increments[sixteen-years-2]",
+        "tests/knowledge/ccnl_engine/compensation/test_termali_monthly_pay_text.py::test_the_five_increments[sixteen-years-3]",
+        "tests/knowledge/ccnl_engine/compensation/test_termali_monthly_pay_text.py::test_the_five_increments[sixteen-years-4S]",
+        "tests/knowledge/ccnl_engine/compensation/test_termali_monthly_pay_text.py::test_the_five_increments[sixteen-years-4]",
+        "tests/knowledge/ccnl_engine/compensation/test_termali_monthly_pay_text.py::test_the_five_increments[sixteen-years-5]",
+        "tests/knowledge/ccnl_engine/compensation/test_termali_monthly_pay_text.py::test_the_five_increments[sixteen-years-6]"
+      ],
+      "remediation": "Recheck art. 36 1 (PDF pp. 45-46) at the next renewal: five increments, one every two years"
     },
     {
       "id": "seniority_legacy_1979",
@@ -925,11 +1030,13 @@
         "section": "Art. 10-bis VIII"
       },
       "discriminant": "disabled workers care leave 30 days",
-      "rule": "",
+      "rule": "src/ccnl_engine/knowledge/agreement/aziende-termali-federterme.json#work_rules.sickness_rules",
       "calculation": "sickness",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement disabled workers care leave 30 days; collect exact payroll test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_termali_leaves_text.py::test_a_paid_permit_keeps_the_month_whole[care-of-the-disabled]"
+      ],
+      "remediation": "Recheck art. 10-bis IV-VIII (PDF p. 20) at the next renewal: 30 days a year at the pay of the sickness, 100%, the reduced waiting days of art. 44 not applied; the caller keeps the days out of the sickness, so out of the comporto"
     },
     {
       "id": "sickness_integration",
@@ -1017,9 +1124,30 @@
       "discriminant": "4 November treated as Sunday coincident holiday",
       "rule": "src/ccnl_engine/knowledge/agreement/aziende-termali-federterme.json#work_rules.sunday_holidays",
       "calculation": "sunday_holiday",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Implement or verify 4 November treated as Sunday coincident holiday with a collected test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_termali_monthly_pay_text.py::test_a_holiday_on_a_sunday_pays_a_quota[ognissanti-and-4-november]"
+      ],
+      "remediation": "Recheck art. 32 (PDF p. 43) at the next renewal: 4 November pays 1/26 as a holiday on a Sunday"
+    },
+    {
+      "id": "sunday_holiday_patron_injured_operaio",
+      "institute": "sunday_holiday",
+      "variant": "patron_injured_operaio",
+      "source": {
+        "document_id": "ce-mu-it-rapportolavoro-contratti-cms_magazine-uploads-aziendetermali_ccnl_2024_",
+        "section": "Art. 30 III"
+      },
+      "discriminant": "patron holiday in an injury of an operaio",
+      "rule": "src/ccnl_engine/knowledge/agreement/aziende-termali-federterme.json#work_rules.insured_absence.injury.holiday",
+      "calculation": "sunday_holiday",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_terme_patron_saint_text.py::test_the_day_of_an_operaio_reaches_the_normal_pay[injury]",
+        "tests/knowledge/ccnl_engine/absence/test_terme_patron_saint_text.py::test_the_day_of_an_operaio_reaches_the_normal_pay[injury-in-its-fifth-month]",
+        "tests/knowledge/ccnl_engine/absence/test_terme_patron_saint_text.py::test_the_day_of_an_operaio_reaches_the_normal_pay[injury-waiting-day]"
+      ],
+      "remediation": "The day is raised to the normal pay, gross, less what INAIL pays; a waiting day is already whole. Recheck art. 30 III (PDF p. 42) at the next renewal."
     },
     {
       "id": "sunday_holiday_patron_sick_operaio",
@@ -1029,7 +1157,7 @@
         "document_id": "ce-mu-it-rapportolavoro-contratti-cms_magazine-uploads-aziendetermali_ccnl_2024_",
         "section": "Art. 30 III"
       },
-      "discriminant": "patron holiday on sickness or injury for operai",
+      "discriminant": "patron holiday on sickness and maternity for operai",
       "rule": "src/ccnl_engine/knowledge/agreement/aziende-termali-federterme.json#work_rules.sickness_rules_by_category[operaio].holiday; work_rules.insured_absence.maternity.holiday",
       "calculation": "sunday_holiday",
       "state": "implemented",
@@ -1053,7 +1181,7 @@
         "tests/knowledge/ccnl_engine/absence/test_terme_patron_saint_text.py::test_the_category_is_not_asked_when_the_day_is_the_same[events5-03-24]",
         "tests/knowledge/ccnl_engine/absence/test_terme_patron_saint_text.py::test_a_national_holiday_has_no_top_up"
       ],
-      "remediation": "The day is raised to the normal pay of the operaio in a sickness and in the maternity leave; an injury is already whole. Past the 180 days INPS pays, the general criterion (worker-favourable reading) keeps the day due."
+      "remediation": "The day is raised to the normal pay of the operaio, gross, in a sickness and in the maternity leave; the injury has its own row. Past the 180 days INPS pays, the general criterion (worker-favourable reading) keeps the day due."
     },
     {
       "id": "sunday_holiday_sunday_festivity",
@@ -1066,9 +1194,11 @@
       "discriminant": "holiday falling Sunday 1/26",
       "rule": "src/ccnl_engine/knowledge/agreement/aziende-termali-federterme.json#work_rules.sunday_holidays",
       "calculation": "sunday_holiday",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Add a collected value-specific payroll test for sunday_holiday_sunday_festivity; verify the cited bundle values."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_termali_monthly_pay_text.py::test_a_holiday_on_a_sunday_pays_a_quota[san-francesco]"
+      ],
+      "remediation": "Recheck art. 30 IV (PDF p. 42) at the next renewal: 1/26 of the monthly pay"
     },
     {
       "id": "sunday_holiday_sunday_ordinary",
@@ -1115,9 +1245,14 @@
       "discriminant": "notice indemnity ordinary wage",
       "rule": "src/ccnl_engine/knowledge/agreement/aziende-termali-federterme.json#work_rules.notice",
       "calculation": "termination_notice",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "The collected test exercises adjacent notice/injury behavior but does not assert this exact indemnity or injury-day earning; add a value-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/termination/test_termali_ends_text.py::test_the_indemnity_of_the_notice[twenty-days]",
+        "tests/knowledge/ccnl_engine/termination/test_termali_ends_text.py::test_the_indemnity_of_the_notice[a-month]",
+        "tests/knowledge/ccnl_engine/termination/test_termali_ends_text.py::test_the_indemnity_of_the_notice[a-month-and-a-half]",
+        "tests/knowledge/ccnl_engine/termination/test_termali_ends_text.py::test_the_indemnity_of_the_notice[fifteen-days]"
+      ],
+      "remediation": "Recheck art. 42 (PDF pp. 50-51) at the next renewal: the lengths, the start and the indemnity"
     },
     {
       "id": "termination_notice_levels_by_seniority",
@@ -1145,11 +1280,14 @@
         "section": "Art. 14 III"
       },
       "discriminant": "probation no notice",
-      "rule": "src/ccnl_engine/knowledge/agreement/aziende-termali-federterme.json#work_rules.notice.bands; src/ccnl_engine/termination/notice/worker.py#in_probation",
+      "rule": "src/ccnl_engine/knowledge/agreement/aziende-termali-federterme.json#work_rules.notice",
       "calculation": "termination_notice",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Add a collected test for this CCNL ending employment during probation, asserting zero notice and zero indemnity (Art. 14 III)."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/termination/test_termali_ends_text.py::test_the_end_in_probation[dismissal]",
+        "tests/knowledge/ccnl_engine/termination/test_termali_ends_text.py::test_the_end_in_probation[resignation]"
+      ],
+      "remediation": "Recheck art. 14 III (PDF p. 23) at the next renewal: no notice in probation"
     },
     {
       "id": "termination_tfr_included_elements",
@@ -1199,11 +1337,14 @@
         "section": "Art. 14 IV"
       },
       "discriminant": "TFR and leave accrued in probation",
-      "rule": "src/ccnl_engine/knowledge/agreement/aziende-termali-federterme.json#levels.*.base_salary; src/ccnl_engine/leave/accrual/rules.py (monthly service); generic termination TFR settlement",
+      "rule": "src/ccnl_engine/knowledge/agreement/aziende-termali-federterme.json#work_rules.leave_rules",
       "calculation": "termination_tfr",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Add a collected this-CCNL probation-termination test asserting the TFR and accrued leave amounts of Art. 14 IV; verify generic settlement does not omit probation."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/termination/test_termali_ends_text.py::test_the_end_in_probation[dismissal]",
+        "tests/knowledge/ccnl_engine/termination/test_termali_ends_text.py::test_the_end_in_probation[resignation]"
+      ],
+      "remediation": "Recheck art. 14 IV (PDF p. 24) at the next renewal: the ratei, the TFR and the ferie"
     },
     {
       "id": "thirteenth_month_all",
@@ -1216,9 +1357,12 @@
       "discriminant": "13th monthly actual pay",
       "rule": "src/ccnl_engine/knowledge/agreement/aziende-termali-federterme.json#parameters.additional_months",
       "calculation": "thirteenth_month",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Add a collected value-specific payroll test for thirteenth_month_all; verify the cited bundle values."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_termali_monthly_pay_text.py::test_the_extra_months_are_a_month_of_pay[thirteenth]",
+        "tests/knowledge/ccnl_engine/compensation/test_termali_pay_items_text.py::test_the_ratei_of_a_fixed_term_count_in_twenty_sixths"
+      ],
+      "remediation": "Recheck art. 37 I (PDF p. 47) at the next renewal: a month of pay at Christmas; the fixed terms count a part month in twenty-sixths (III)"
     },
     {
       "id": "thirteenth_month_parental_accrual",
@@ -1249,11 +1393,13 @@
         "section": "Art. 4 II b"
       },
       "discriminant": "ECM course hours during shift",
-      "rule": "",
+      "rule": "src/ccnl_engine/knowledge/agreement/aziende-termali-federterme.json#levels",
       "calculation": "training_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement ECM course hours during shift; collect exact payroll test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_termali_leaves_text.py::test_a_paid_permit_keeps_the_month_whole[ecm-course]"
+      ],
+      "remediation": "Recheck art. 4 II b (PDF p. 17) at the next renewal: the hours of the courses with the pay"
     },
     {
       "id": "transfer_allowance_family",
@@ -1301,11 +1447,13 @@
         "section": "Art. 52"
       },
       "discriminant": "negotiated monthly own vehicle allowance",
-      "rule": "",
+      "rule": "src/ccnl_engine/knowledge/agreement/aziende-termali-federterme.json#parameters",
       "calculation": "transport_allowance",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Compute negotiated monthly own vehicle allowance; collect exact test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_termali_agreed_amounts_text.py::test_an_agreed_indemnity_is_paid_with_the_month_alone[own_vehicle]"
+      ],
+      "remediation": "Recheck art. 52 (PDF pp. 58-59) at the next renewal: the monthly amount is agreed with the worker, an IndividualElement of the caller"
     },
     {
       "id": "travel_time_beyond_8",
@@ -1356,11 +1504,13 @@
         "section": "Art. 11 II"
       },
       "discriminant": "unpaid leave up to 3 days",
-      "rule": "",
+      "rule": "src/ccnl_engine/knowledge/agreement/aziende-termali-federterme.json#work_rules.absence_rules",
       "calculation": "unpaid_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement unpaid leave up to 3 days; collect exact payroll test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_termali_leaves_text.py::test_a_short_permit_without_pay_keeps_the_ratei"
+      ],
+      "remediation": "Recheck art. 11 II (PDF p. 20) at the next renewal: up to three days without pay, the seniority kept"
     },
     {
       "id": "worker_category_bagnino_cohort",
@@ -1371,11 +1521,13 @@
         "section": "Art. 15, 5° livello, nota 1"
       },
       "discriminant": "bagnino promoted after 15 months",
-      "rule": "",
+      "rule": "src/ccnl_engine/knowledge/agreement/aziende-termali-federterme.json#levels",
       "calculation": "worker_category",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Compute bagnino promoted after 15 months and add a collected test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_termali_higher_duties_text.py::test_the_bagnino_passes_to_level_5_after_fifteen_months"
+      ],
+      "remediation": "Recheck art. 15, 5° livello, nota 1 (PDF p. 29) at the next renewal: the caller states the day of the passage after 15 months, also in more periods"
     },
     {
       "id": "worker_category_level_1sa_1sb",
@@ -1453,9 +1605,11 @@
       "discriminant": "injury date full normal pay",
       "rule": "src/ccnl_engine/knowledge/agreement/aziende-termali-federterme.json#work_rules.insured_absence.injury",
       "calculation": "workplace_injury",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "The collected test exercises adjacent notice/injury behavior but does not assert this exact indemnity or injury-day earning; add a value-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_termali_leaves_text.py::test_the_day_of_the_injury_is_paid_whole"
+      ],
+      "remediation": "Recheck art. 46 III (PDF p. 55) at the next renewal: the day of the injury paid whole"
     },
     {
       "id": "workplace_injury_net_integration",

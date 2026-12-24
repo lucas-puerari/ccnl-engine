@@ -1723,7 +1723,7 @@
           "section": "Table 'Paga base dal 2023-04-01', row I, column 'Totale mensile'",
           "quote": "2292,93"
         },
-        "transformation": "The level exists in the official tables of the accordo integrativo (Quadro, I-VII).",
+        "transformation": "The level exists in the official tables of the accordo integrativo (Quadro, I-VII). Category (definitive text of 27 February 2026, art. 113, p. 73): 'la distinzione tra quadri, personale con mansioni impiegatizie e personale con mansioni non impiegatizie, viene mantenuta agli effetti di tutte le norme'. Art. 115 (p. 74) lists at this level heads, managers and professionals alone, 'lavoratori con funzioni ad alto contenuto professionale': impiegato.",
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-5",
@@ -2104,7 +2104,7 @@
           "section": "Table 'Paga base dal 2023-04-01', row II, column 'Totale mensile'",
           "quote": "II 1518,42 532,54"
         },
-        "transformation": "The level exists in the official tables of the accordo integrativo (Quadro, I-VII).",
+        "transformation": "The level exists in the official tables of the accordo integrativo (Quadro, I-VII). Category (definitive text of 27 February 2026, art. 113, p. 73): 'la distinzione tra quadri, personale con mansioni impiegatizie e personale con mansioni non impiegatizie, viene mantenuta agli effetti di tutte le norme'. Art. 115 (p. 75) gives this level to the 'lavoratori di concetto' and to creative technical or scientific staff: impiegato.",
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-5",
@@ -2121,7 +2121,6 @@
       "code": "III",
       "order": 5,
       "description": "Third Level",
-      "category": "impiegato",
       "base_salary": {
         "periods": [
           {
@@ -2485,7 +2484,7 @@
           "section": "Table 'Paga base dal 2023-04-01', row III, column 'Totale mensile'",
           "quote": "III 1297,84 527,90 1825,74"
         },
-        "transformation": "The level exists in the official tables of the accordo integrativo (Quadro, I-VII).",
+        "transformation": "The level exists in the official tables of the accordo integrativo (Quadro, I-VII). Category (definitive text of 27 February 2026, art. 113, p. 73): 'la distinzione tra quadri, personale con mansioni impiegatizie e personale con mansioni non impiegatizie, viene mantenuta agli effetti di tutte le norme'. Art. 115 (pp. 76-77) has at this level both 'mansioni di concetto' and the 'operaio specializzato provetto': the caller states the category.",
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-5",
@@ -2502,7 +2501,6 @@
       "code": "IV",
       "order": 4,
       "description": "Fourth Level",
-      "category": "impiegato",
       "base_salary": {
         "periods": [
           {
@@ -2866,7 +2864,7 @@
           "section": "Table 'Paga base dal 2023-04-01', row IV, column 'Totale mensile'",
           "quote": "IV 1122,46 524,22 1646,68"
         },
-        "transformation": "The level exists in the official tables of the accordo integrativo (Quadro, I-VII).",
+        "transformation": "The level exists in the official tables of the accordo integrativo (Quadro, I-VII). Category (definitive text of 27 February 2026, art. 113, p. 73): 'la distinzione tra quadri, personale con mansioni impiegatizie e personale con mansioni non impiegatizie, viene mantenuta agli effetti di tutte le norme'. Art. 115 (p. 78) has at this level both the 'contabile d'ordine' and the 'operaio specializzato': the caller states the category.",
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-5",
@@ -2883,7 +2881,6 @@
       "code": "V",
       "order": 3,
       "description": "Fifth Level",
-      "category": "impiegato",
       "base_salary": {
         "periods": [
           {
@@ -3247,7 +3244,7 @@
           "section": "Table 'Paga base dal 2023-04-01', row V, column 'Totale mensile'",
           "quote": "V 1014,11 521,94 1536,05"
         },
-        "transformation": "The level exists in the official tables of the accordo integrativo (Quadro, I-VII).",
+        "transformation": "The level exists in the official tables of the accordo integrativo (Quadro, I-VII). Category (definitive text of 27 February 2026, art. 113, p. 73): 'la distinzione tra quadri, personale con mansioni impiegatizie e personale con mansioni non impiegatizie, viene mantenuta agli effetti di tutte le norme'. Art. 115 (pp. 80-81) has at this level both the 'fatturista' and the 'operaio qualificato': the caller states the category.",
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-5",
@@ -3264,7 +3261,6 @@
       "code": "VI",
       "order": 2,
       "description": "Sixth Level",
-      "category": "impiegato",
       "base_salary": {
         "periods": [
           {
@@ -3628,7 +3624,7 @@
           "section": "Table 'Paga base dal 2023-04-01', row VI, column 'Totale mensile'",
           "quote": "VI 910,44 519,76 1430,20"
         },
-        "transformation": "The level exists in the official tables of the accordo integrativo (Quadro, I-VII).",
+        "transformation": "The level exists in the official tables of the accordo integrativo (Quadro, I-VII). Category (definitive text of 27 February 2026, art. 113, p. 73): 'la distinzione tra quadri, personale con mansioni impiegatizie e personale con mansioni non impiegatizie, viene mantenuta agli effetti di tutte le norme'. Art. 115 (pp. 81-82) has at this level both the 'dimostratore' and the 'operaio comune': the caller states the category.",
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-5",
@@ -3645,7 +3641,6 @@
       "code": "VII",
       "order": 1,
       "description": "Seventh Level",
-      "category": "impiegato",
       "base_salary": {
         "periods": [
           {
@@ -4009,7 +4004,7 @@
           "section": "Table 'Paga base dal 2023-04-01', row VII, column 'Totale mensile'",
           "quote": "VII 779,47 5,16 517,51 1302,14"
         },
-        "transformation": "The level exists in the official tables of the accordo integrativo (Quadro, I-VII).",
+        "transformation": "The level exists in the official tables of the accordo integrativo (Quadro, I-VII). Category (definitive text of 27 February 2026, art. 113, p. 73): 'la distinzione tra quadri, personale con mansioni impiegatizie e personale con mansioni non impiegatizie, viene mantenuta agli effetti di tutte le norme'. Art. 115 (p. 82) has at this level the 'addetto alle pulizie' and the 'garzone' and names no category: the caller states it.",
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-5",
@@ -4894,7 +4889,7 @@
     "effective_until": "2027-03-31",
     "source": "https://www.confesercenti.it/wp-content/uploads/2023/01/CCNL_contratto-collettivo-nazionale.pdf",
     "verification_status": "unverified",
-    "source_hash": "1c51d70529a4d64e4c5e54aa0463a067541ae0d2dd8a02d191236627be1fafef",
+    "source_hash": "2c7571655fc50921802498f6c7f9b032f27800764af6646e93fe90f9999cf7e4",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -5625,8 +5620,9 @@
           "verification_status": "verified",
           "review_id": "2026-12-23-ai-terziario-confesercenti-2026-text"
         },
-        "transformation": "Same rule in the Testo Unico of 12 December 2019, Art. 210 - Quota giornaliera (p. 155)."
-      }
+        "transformation": "Same rule in the Testo Unico of 12 December 2019, Art. 210 - Quota giornaliera (p. 155). Each day of absence deducts 1/26 in a month of 27 working days too: the daily quota is a twenty-sixth 'in tutti i casi', with 'l’equivalenza di trattamento sia per le trattenute sia per il pagamento delle giornate lavorative' (art. 214 with its Chiarimento; art. 210, pp. 155-156, in 2019). Art. 239 (PDF p. 159; art. 235, p. 165, in 2019) deducts 'tante quote giornaliere [...] quante sono le giornate di assenza' for the unjustified absences: that it holds for the others is our reading. The clause prices a day of absence and does not speak of the day worked: that it is paid is our reading, from the law (art. 36 Cost., art. 2094 c.c.), and not the clause's. Absent on 26 working days of the 27 of July 2026 the 4th level keeps one quota, 70.91, for the day worked. The clause taken alone deducts 26/26 and pays nothing for it."
+      },
+      "quota_per_absent_day": true
     },
     "leave_rules": {
       "default_annual_days": "26",
@@ -7360,7 +7356,7 @@
         "sources": [
           {
             "url": "https://www.gazzettaufficiale.it/eli/gu/2025/10/10/236/sg/pdf",
-            "sha256": "8a28793ab75e1c7aa626cb0e1240fc91bf87c78821c7b7d6c41d3f6661ec28b59a335b9"
+            "sha256": "8a28793ab75e1c7aa626cb0e1240fc91bf87c78821c7b7d6c41d3f7f2da5107a"
           }
         ],
         "findings": [
@@ -7671,6 +7667,54 @@
           "Missing: the holidays in the maternity and parental leave at 100% of the daily quota (art. 204) and the top-up of art. 201.",
           "OPEN: pages 173-328 and 353-423 were read at a low resolution: an independent recheck should take them first.",
           "OPEN: the parental leave counts for the ferie and the 13th from 13 August 2022 by law (art. 34 c. 5 D.Lgs. 151/2001), 'salvo quanto diversamente previsto dalla contrattazione collettiva', while art. 198 of the text of 12 December 2019 still left them out: the file reads the months whole (general criterion); on the other reading a month of parental leave before 27 February 2026 would lose its share of ferie, 13th and 14th. Art. 202 of this text counts them, and the permessi from 1 March 2026. The first year the engine computes is 2026, so only January and February 2026 are open to the other reading."
+        ]
+      },
+      {
+        "id": "2026-12-23-ai-terziario-confesercenti-quota-per-absent-day",
+        "date": "2026-12-23",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Arts. 210 with its Chiarimento a verbale and 235 of the 2019 text, arts. 214 and 239 of the text of 27 February 2026 (OCR of the scan), on the deduction of an unpaid absence past half of the month.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.absence_rules"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.confesercenti.it/wp-content/uploads/2023/01/CCNL_contratto-collettivo-nazionale.pdf",
+            "sha256": "18a2f10cf41209a56523473660321348214c1d8d54900257cf805ad8488f7ec0"
+          },
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/246163",
+            "sha256": "e5d819cc8a79fdc74aa284891b9305be0a5572837777f7d156a80aa61f79015c"
+          }
+        ],
+        "findings": [
+          "An unpaid absence of 1 to 20 July 2026 (17 working days) deducted 1,134.56 EUR at the 4th level, one quota less than the days: the clause deducts 17/26, 1,205.47 EUR.",
+          "The text of 2026 repeats the two clauses with other numbers. That art. 235 holds for the justified absences too rests on art. 210 and is declared.",
+          "The note took the pay of the day worked from the clause: it is our reading, from art. 36 Cost. and art. 2094 c.c., and the note now says so. The clause taken alone deducts 26/26 for 26 days of absence. No amount changes."
+        ]
+      },
+      {
+        "id": "2026-12-23-ai-terziario-confesercenti-categories",
+        "date": "2026-12-23",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Arts. 113 and 115 (pp. 73-82) of the definitive text of 27 February 2026, read on the page images: the category each level admits.",
+        "independence": "same_process",
+        "checked": [
+          "levels"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/246163",
+            "sha256": "e5d819cc8a79fdc74aa284891b9305be0a5572837777f7d156a80aa61f79015c"
+          }
+        ],
+        "findings": [
+          "Levels III to VII were reserved to the impiegati: an operaio was refused, and one whose category was not stated was taken for an impiegato, with the INPS sickness base and the recall to arms of an impiegato."
         ]
       }
     ],

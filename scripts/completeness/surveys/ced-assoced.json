@@ -1070,6 +1070,17 @@
       "requirement_ids": [
         "workplace_injury_ordinary"
       ]
+    },
+    {
+      "id": "una_tantum",
+      "variant": "renewal_2025",
+      "clause": "Art. 172, Una tantum",
+      "text": 0,
+      "page": 29,
+      "quote": "da erogare con la retribuzione di settembre 2025.",
+      "requirement_ids": [
+        "una_tantum_renewal_2025"
+      ]
     }
   ],
   "exclusions": [
@@ -1080,14 +1091,6 @@
       "page": 30,
       "quote": "Art. 177 (Elemento economico di garanzia) – Articolo Abrogato",
       "reason": "Abrogated in this agreement; the sole previous payment was due April 2025"
-    },
-    {
-      "institute": "one_off",
-      "clause": "Art. 172, Una tantum",
-      "text": 0,
-      "page": 29,
-      "quote": "da erogare con la retribuzione di settembre 2025.",
-      "reason": "September 2025 only, not owed in 2026-2027"
     },
     {
       "institute": "territorial_tax_bonus_template",

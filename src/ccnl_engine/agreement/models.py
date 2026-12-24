@@ -18,6 +18,7 @@ from ccnl_engine.agreement.validators import (
     _assert_unique,
     _check_category_level_codes,
     _check_flat_level_codes,
+    _check_passages,
     _check_salary_ordering_at_date,
     _check_tier_level_codes,
     _collect_transition_dates,
@@ -86,6 +87,7 @@ class CCNL(BaseModel):
         self._assert_unique_orders()
         self._assert_unique_codes()
         self._assert_level_transitions()
+        _check_passages(list(self.levels))
         self._assert_seniority_level_codes()
         self._assert_salary_order_non_decreasing()
         self._assert_apprenticeship_tracks()

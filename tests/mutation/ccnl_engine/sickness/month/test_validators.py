@@ -181,3 +181,65 @@ def test_an_unpaid_absence_on_another_day_is_accepted() -> None:
     """9 March is not a day of the 2-6 March episode."""
     absence = AbsenceEvent(date(2026, 3, 9), Decimal(8), Decimal("12.75"))
     check_absences_off_sick_days((_EPISODE, absence))
+
+
+def test_the_rest_of_the_worker_is_no_day_worked() -> None:
+    """Rest on Monday: sick on every other day, nobody worked."""
+    monday = DailyQuota(DailyDivisorMethod.BY_26, Decimal(26), rest_day=0)
+    sick = frozenset(day for day in _days(*_FEBRUARY) if day.weekday() != 0)
+
+    def issues(quota: DailyQuota) -> list[str]:
+        found = month_issues((_EPISODE,), _terms(_FEBRUARY, quota), sick, Decimal(24))
+        return [i.code for i in found]
+
+    assert issues(_BY_26) == []
+    assert issues(monday) == [QUOTA_MISMATCH]
+
+
+def test_the_days_posted_leave_out_the_rest_of_the_worker() -> None:
+    """Hired on Monday 16 March, sick to the end: 13 days posted and deducted."""
+    monday = DailyQuota(DailyDivisorMethod.BY_26, Decimal(26), rest_day=0)
+    assert _codes(_HIRED_16_MARCH, monday, _HIRED_16_MARCH, Decimal(13)) == []
+
+
+def test_the_days_of_an_absence_at_the_quota_are_not_worked() -> None:
+    """Sick 1 to 14 February by 26, absent the rest: no pay of days unworked.
+
+    Without the absence the days from the 16th are worked; sick 26 days of
+    March by 30 units and absent the last day, no worked day is left unpaid.
+    """
+    absent = _days(date(2026, 2, 15), date(2026, 2, 28))
+    sick = _days(date(2026, 2, 1), date(2026, 2, 14))
+    terms = _terms(_FEBRUARY, _BY_26)
+    assert month_issues((_EPISODE,), terms, sick, Decimal(12), absent=absent) == ()
+    left = month_issues(
+        (_EPISODE,), terms, sick, Decimal(12), absent=absent, pay_left=True
+    )
+    assert [i.code for i in left] == [QUOTA_MISMATCH]
+    assert "no payable day is worked" in left[0].message
+
+    march = _days(date(2026, 3, 1), date(2026, 3, 30))
+    by_30 = _terms(_MARCH, _BY_30)
+    last = frozenset({date(2026, 3, 31)})
+    assert month_issues((_EPISODE,), by_30, march, Decimal(30), absent=last) == ()
+    other = frozenset({date(2026, 3, 30)})
+    issues = month_issues((_EPISODE,), by_30, march, Decimal(30), absent=other)
+    assert [i.code for i in issues] == [QUOTA_MISMATCH]
+
+
+@pytest.mark.parametrize(
+    ("one_quota", "codes"), [(True, []), (False, [WITH_UNPAID_ABSENCE])]
+)
+def test_an_absence_at_the_ccnl_quota_counts_like_the_sickness(
+    one_quota: bool, codes: list[str]
+) -> None:
+    """No issue on the quota of the sickness; one when the CCNL has two."""
+    absence = AbsenceEvent(date(2026, 3, 10), Decimal(8), working_days=1)
+    issues = month_issues(
+        (_EPISODE, absence),
+        _terms(_MARCH, _BY_26),
+        _days(date(2026, 3, 2), date(2026, 3, 6)),
+        Decimal(5),
+        one_quota=one_quota,
+    )
+    assert [i.code for i in issues] == codes
