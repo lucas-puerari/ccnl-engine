@@ -17,6 +17,7 @@ from pydantic import BaseModel, ConfigDict, Field, StringConstraints, model_vali
 
 from ccnl_engine.agreement.validity.rules import TimeSeries  # noqa: TC001
 from ccnl_engine.employment.category.models import WorkerCategory  # noqa: TC001
+from ccnl_engine.fund.health.floor.models import FundFloor  # noqa: TC001
 from ccnl_engine.provenance.source.models import SourceDocument  # noqa: TC001
 from ccnl_engine.provenance.source.rule.models import RuleProvenance  # noqa: TC001
 
@@ -57,6 +58,7 @@ class TerritorialElement(BaseModel):
             hours stated.
         rate_individual: Whether a fund rate reads the individual elements of
             the worker too, as a base of the "paga base di fatto" does.
+        floor: The least employer share of a fund for each worker and month.
         tfr_relevant: Whether an allowance enters the TFR base.
         percentage_base: Whether an allowance joins the base of the hourly
             percentages of the CCNL that count territorial elements
@@ -98,6 +100,7 @@ class TerritorialElement(BaseModel):
     employee_rate: TimeSeries | None = None
     rate_allowances: frozenset[str] = frozenset()
     rate_individual: bool = False
+    floor: FundFloor | None = None
     tfr_relevant: bool = True
     percentage_base: bool = False
     extra_months: bool = False

@@ -1,0 +1,104 @@
+"""The A.P.E. contribution of the building operai: regional rate and minimum.
+
+CCNL edilizia industria, coordinated text of 2025: art. 29 (PDF p. 33) "Il
+contributo è computato sugli elementi della retribuzione di cui al punto 3)
+dell'art. 24"; the rates of the regions from 1 October 2025 are in Allegato 49
+(pp. 333-336).  Allegato 34 (p. 296): the contribution is owed "su un minimo di
+140 ore", "a 160 ore dal 1° ottobre 2024"; the accord of 31 January 2018 makes it
+a sum in euro for each worker (tabella 2: 30.00 at 2.5% on 120 hours, so 10.00 an
+hour) and leaves it out (point 4) for a hire after the 13th, an end before the
+19th and absences of at least 60 hours in the month.
+"""
+
+from __future__ import annotations
+
+from datetime import date
+from decimal import Decimal
+
+import pytest
+
+from ccnl_engine import PayrollRun
+from tests.knowledge.ccnl_engine.compensation.building_payslips import building_payslip
+
+pytestmark = pytest.mark.census("edilizia-ance")
+
+_WORKER = "edilizia-ance 3 operaio"
+
+
+def _ape(
+    province: str, hours: int, weekly: int | None = None, **dates: date
+) -> Decimal:
+    result = building_payslip(
+        _WORKER, hours=hours, province=province, weekly=weekly, **dates
+    )
+    return sum(
+        (i.amount for i in result.pay_items if i.item_id.startswith("ape_")),
+        Decimal(0),
+    )
+
+
+@pytest.mark.parametrize(
+    ("province", "expected"),
+    [
+        # 1,971.72 / 173 x 176 = 2,005.91, x 2.63% and x 2.52%
+        ("IT-MO", "52.76"),
+        ("IT-AN", "50.55"),
+        # no ITS of Firenze is known for March 2026; x 2.75%
+        ("IT-FI", "55.16"),
+        # plus an ITS of 1.48, 1.37 and 1.35 an hour; x 3.16%, 2.18%, 3.02%
+        ("IT-UD", "71.62"),
+        ("IT-CA", "48.99"),
+        ("IT-PG", "67.75"),
+    ],
+    ids=["IT-MO", "IT-AN", "IT-FI", "IT-UD", "IT-CA", "IT-PG"],
+)
+def test_a_month_of_a_province_without_a_cassa_table(
+    province: str, expected: str
+) -> None:
+    """The regional rate on the elements of art. 24 point 3."""
+    assert _ape(province, 176) == Decimal(expected)
+
+
+@pytest.mark.parametrize(
+    ("hours", "weekly", "expected"),
+    [
+        # 1,600.00 x 3.04% = 48.64, to the euro
+        (120, None, "49"),
+        # a half time of 88 hours: no reduction
+        (88, 20, "49"),
+        # 173.33 - 112 = 61.33 hours of absence: 1,971.72 and the EDR 10.33 over
+        # 173 and the ITS 1.49, x 112 = 1,450.06, x 3.04%
+        (112, None, "44.08"),
+    ],
+    ids=["short_month", "half_time", "sixty_hours_away"],
+)
+def test_the_least_contribution_of_vicenza(
+    hours: int, weekly: int | None, expected: str
+) -> None:
+    """160 hours at 10.00 euro, unless 60 hours are of absence."""
+    assert _ape("IT-VI", hours, weekly) == Decimal(expected)
+
+
+@pytest.mark.parametrize(
+    ("dates", "least"),
+    [
+        ({"hired": date(2026, 3, 13)}, True),
+        ({"hired": date(2026, 3, 14)}, False),
+        ({"ended": date(2026, 3, 19)}, True),
+        ({"ended": date(2026, 3, 18)}, False),
+    ],
+    ids=["hired_13", "hired_14", "ended_19", "ended_18"],
+)
+def test_a_month_begun_or_ended_inside(dates: dict[str, date], least: bool) -> None:
+    """Point 4: "successivo al giorno 13", "antecedente il giorno 19"."""
+    paid = _ape("IT-VI", 100, **dates)
+    assert (paid == Decimal(49)) is least
+    assert paid > 0
+
+
+def test_the_hours_not_stated() -> None:
+    """Without the hours the month has a blocker, and no least contribution."""
+    result = building_payslip(
+        _WORKER, province="IT-MO", run=PayrollRun.regular(2026, 3)
+    )
+    assert not [i for i in result.pay_items if i.item_id.startswith("ape_")]

@@ -9,6 +9,7 @@ from pydantic import Field, model_validator
 
 from ccnl_engine.agreement.types import TaxSector
 from ccnl_engine.employment.apprentice.inputs import Apprentice
+from ccnl_engine.fund.health.floor.models import FundFloor
 from ccnl_engine.fund.health.subsector.models import EmployerSubsectors
 
 if TYPE_CHECKING:
@@ -36,6 +37,8 @@ class FundScope(EmployerSubsectors):
         rate_individual: Whether a rate of the ``minimum`` base reads the
             individual elements of the worker too: a "paga base di fatto" is
             the minimo with the superminimo (Edilizia ANCE art. 24).
+        floor: The least employer share of a month, for each worker (FNAPE);
+            ``None`` without one.
         disputed_solidarity: Rate of a solidarity contribution INPS asks for on
             the firm share and the run leaves out, with a notice (FASC).
         association_share: Part of the rate of the firm the members of an
@@ -56,6 +59,7 @@ class FundScope(EmployerSubsectors):
     probation_arrears: bool = False
     unlisted_allowances: frozenset[str] = frozenset()
     rate_individual: bool = False
+    floor: FundFloor | None = None
     disputed_solidarity: Decimal = Field(default=Decimal(0), ge=0, lt=1)
     association_share: Decimal = Field(default=Decimal(0), ge=0, lt=1)
     in_place_of: str | None = None

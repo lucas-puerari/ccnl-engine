@@ -53,10 +53,13 @@ def building_payslip(
     holidays: int | None = None,
     weekly: int | None = None,
     individual: tuple[IndividualElement, ...] = (),
+    hired: date = _HIRED,
+    ended: date | None = None,
 ) -> PeriodResult:
     """Return the payslip of ``worker``: CCNL, level, category, then any role.
 
-    Hired on 1 May 2025, 25,000 of employment income in 2025; ``hours`` are the
+    Hired on 1 May 2025 unless ``hired`` (up to ``ended``), with 25,000 of
+    employment income in 2025; ``hours`` are the
     ones worked by an operaio and ``holidays`` the ones paid to him, ``province``
     that of the work; ``weekly`` the hours of a part time, on a week of 40;
     ``individual`` the elements of the worker alone.
@@ -75,8 +78,8 @@ def building_payslip(
                 level_code=level,
                 category=WorkerCategory(category),
                 contract_type=Permanent(),
-                employment_period=EmploymentPeriod(_HIRED, None),
-                seniority=SeniorityFact.since(_HIRED, SenioritySource.EMPLOYER_RECORDS),
+                employment_period=EmploymentPeriod(hired, ended),
+                seniority=SeniorityFact.since(hired, SenioritySource.EMPLOYER_RECORDS),
                 sector=EmploymentSector.PRIVATE,
                 pension_fund=NoPensionFund(),
                 tfr_treasury_fund=False,

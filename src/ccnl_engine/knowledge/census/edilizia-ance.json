@@ -1095,7 +1095,7 @@
       "calculation": "",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Open. The conventional pay on which the Cassa Edile takes its contributions was set again by Allegato 17 (PDF p. 236: 9.67, 9.19, 8.52 and 7.74 an hour from 1 January 2015, 'fino alla determinazione di nuovi valori convenzionali'). Missing: the values in force in 2026, not found. The run uses the pay of the hours, as the payslip the Cassa Edile of Vicenza published for March 2026.",
+      "remediation": "Open. The conventional pay on which the Casse Edili take their contributions was last set by Allegato 17 (PDF p. 236: 9.67, 9.19, 8.52 and 7.74 an hour from 1 January 2015, 'fino alla determinazione di nuovi valori convenzionali'). Missing: the national accord with the values in force in 2026. The Casse use the minima in force: Vicenza in its example payslip of March 2026, and the 'retribuzione oraria convenzionale' of the ANCE Cremona table of 1 March 2026 (13.71, 12.95, 11.95 and 10.64: minimo, contingenza and ITS). The run does the same.",
       "origin": "text",
       "links": {
         "limitations": [],
@@ -1461,7 +1461,7 @@
       "calculation": "No amount passes through the payslip",
       "state": "not_applicable",
       "scenarios": [],
-      "remediation": "A rebate the Cassa Edile grants the firm afterwards on its requisites and on the money at hand (Allegato 47, PDF p. 327: 'compensazione a valere sulle denunce delle Casse Edili'). It is no part of one payslip.",
+      "remediation": "A reward the Cassa Edile grants the firm on its requisites and on the money at hand, as a cut of the contribution or as a set-off on the returns (Allegato 47, PDF p. 327: 'compensazione a valere sulle denunce delle Casse Edili'). No amount of the worker. A firm that has the cut states the contribution it owes in a BilateralFundEvent that names the fund, which replaces the one of the run.",
       "origin": "text",
       "links": {
         "limitations": [],
@@ -1481,7 +1481,7 @@
       "calculation": "No amount passes through the payslip",
       "state": "not_applicable",
       "scenarios": [],
-      "remediation": "A rebate the Cassa Edile grants the firm afterwards on its requisites and on the money at hand (Allegato 49, PDF p. 332: 'la riduzione pari al 20% del contributo dovuto all’Ente unificato territoriale'). It is no part of one payslip.",
+      "remediation": "A reward the Cassa Edile grants the firm on its requisites and on the money at hand, as a cut of the contribution or as a set-off on the returns (Allegato 49, PDF p. 332: 'la riduzione pari al 20% del contributo dovuto all’Ente unificato territoriale'). No amount of the worker. A firm that has the cut states the contribution it owes in a BilateralFundEvent that names the fund, which replaces the one of the run.",
       "origin": "text",
       "links": {
         "limitations": [],
@@ -1501,7 +1501,7 @@
       "calculation": "No amount passes through the payslip",
       "state": "not_applicable",
       "scenarios": [],
-      "remediation": "A rebate the Cassa Edile grants the firm afterwards on its requisites and on the money at hand (Allegato 47, PDF p. 327: 'riduzione contributiva, rispetto all’aliquota dello 0,75% [...] nella misura massima del 40%'). It is no part of one payslip.",
+      "remediation": "A reward the Cassa Edile grants the firm on its requisites and on the money at hand, as a cut of the contribution or as a set-off on the returns (Allegato 47, PDF p. 327: 'riduzione contributiva, rispetto all’aliquota dello 0,75% [...] nella misura massima del 40%'). No amount of the worker. A firm that has the cut states the contribution it owes in a BilateralFundEvent that names the fund, which replaces the one of the run.",
       "origin": "text",
       "links": {
         "limitations": [],
@@ -1521,7 +1521,7 @@
       "calculation": "No amount passes through the payslip",
       "state": "not_applicable",
       "scenarios": [],
-      "remediation": "A rebate the Cassa Edile grants the firm afterwards on its requisites and on the money at hand (Allegato 47, PDF p. 327: 'una riduzione pari al 20% del contributo dovuto all’Ente unificato territoriale'). It is no part of one payslip.",
+      "remediation": "A reward the Cassa Edile grants the firm on its requisites and on the money at hand, as a cut of the contribution or as a set-off on the returns (Allegato 47, PDF p. 327: 'una riduzione pari al 20% del contributo dovuto all’Ente unificato territoriale'). No amount of the worker. A firm that has the cut states the contribution it owes in a BilateralFundEvent that names the fund, which replaces the one of the run.",
       "origin": "text",
       "links": {
         "limitations": [],
@@ -1681,11 +1681,19 @@
         "section": "2022 Annex 7 FNAPE APE contribution minimum 140h from October 2022, 150h October 2023, 160h October 2024"
       },
       "discriminant": "FNAPE APE minimum contributory hours effective in stages; regional rate table follows",
-      "rule": "",
-      "calculation": "",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Open. Allegato 34 (PDF p. 296): the A.P.E. contribution is paid 'su un minimo di 140 ore', 150 from 1 October 2023 and 160 from 1 October 2024. The provincial elements have no minimum of hours (ContractualFund.minimum_hours exists for Sanedil), and the rule for a part-time worker and for a month begun or ended inside was not found.",
+      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-ance.json#parameters.health_funds",
+      "calculation": "src/ccnl_engine: fund.health",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/fund/test_ance_operai_ape_text.py::test_the_least_contribution_of_vicenza[short_month]",
+        "tests/knowledge/ccnl_engine/fund/test_ance_operai_ape_text.py::test_the_least_contribution_of_vicenza[half_time]",
+        "tests/knowledge/ccnl_engine/fund/test_ance_operai_ape_text.py::test_the_least_contribution_of_vicenza[sixty_hours_away]",
+        "tests/knowledge/ccnl_engine/fund/test_ance_operai_ape_text.py::test_a_month_begun_or_ended_inside[hired_13]",
+        "tests/knowledge/ccnl_engine/fund/test_ance_operai_ape_text.py::test_a_month_begun_or_ended_inside[hired_14]",
+        "tests/knowledge/ccnl_engine/fund/test_ance_operai_ape_text.py::test_a_month_begun_or_ended_inside[ended_19]",
+        "tests/knowledge/ccnl_engine/fund/test_ance_operai_ape_text.py::test_a_month_begun_or_ended_inside[ended_18]"
+      ],
+      "remediation": "Allegato 34 (PDF p. 296) and point 4 of the accord of 31 January 2018 (pp. 2 and 6): 160 hours at 10.00 euro, whole for a part time, not owed for a hire after the 13th, an end before the 19th or 60 hours of absence. The CNCE circular 40/2025 with the euro of each region is for members alone: the amounts are computed, equal to those the Casse of Torino, Brescia, Bari and Catania print.",
       "origin": "text",
       "links": {
         "limitations": [],
@@ -1765,7 +1773,7 @@
       "calculation": "",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Check bundle and engine against this edition; implement applicable rule and collect exact pytest node.",
+      "remediation": "Open. The rate is in Allegato 49 (PDF pp. 333-336), but the engine has no table of a province of the region: a table with the A.P.E. alone would hide that its indennità territoriale di settore is missing. Missing: the pay table of one Cassa Edile of the region.",
       "origin": "text",
       "links": {
         "limitations": [],
@@ -1785,7 +1793,7 @@
       "calculation": "",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Check bundle and engine; implement applicable benefit and collect exact pytest node.",
+      "remediation": "Open. The rate is in Allegato 49 (PDF pp. 333-336), but the engine has no table of a province of the region: a table with the A.P.E. alone would hide that its indennità territoriale di settore is missing. Missing: the pay table of one Cassa Edile of the region.",
       "origin": "text",
       "links": {
         "limitations": [],
@@ -1805,7 +1813,7 @@
       "calculation": "",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Check bundle and engine against this edition; implement applicable rule and collect exact pytest node.",
+      "remediation": "Open. The rate is in Allegato 49 (PDF pp. 333-336), but the engine has no table of a province of the region: a table with the A.P.E. alone would hide that its indennità territoriale di settore is missing. Missing: the pay table of one Cassa Edile of the region.",
       "origin": "text",
       "links": {
         "limitations": [],
@@ -1825,7 +1833,7 @@
       "calculation": "",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Check bundle and engine against this edition; implement applicable rule and collect exact pytest node.",
+      "remediation": "Open. The rate is in Allegato 49 (PDF pp. 333-336), but the engine has no table of a province of the region: a table with the A.P.E. alone would hide that its indennità territoriale di settore is missing. Missing: the pay table of one Cassa Edile of the region.",
       "origin": "text",
       "links": {
         "limitations": [],
@@ -1863,11 +1871,13 @@
         "section": "Allegato 49, FNAPE aliquote regionali ottobre 2025"
       },
       "discriminant": "Employee grade, effective date and territory as applicable",
-      "rule": "",
-      "calculation": "",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Check bundle and engine against this edition; implement applicable rule and collect exact pytest node.",
+      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-ance.json#parameters.health_funds",
+      "calculation": "src/ccnl_engine: fund.health",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/fund/test_ance_operai_ape_text.py::test_a_month_of_a_province_without_a_cassa_table[IT-MO]"
+      ],
+      "remediation": "Allegato 49 (PDF p. 334): 2.63% from 1 October 2025, on the elements of Art. 24 point 3, in the tables of the provinces of the region that are read. Recheck the linked test when the parties set new rates (a meeting is due by July 2026).",
       "origin": "text",
       "links": {
         "limitations": [],
@@ -1883,11 +1893,13 @@
         "section": "Allegato 49, FNAPE aliquote regionali ottobre 2025"
       },
       "discriminant": "Employee grade, effective date and territory as applicable",
-      "rule": "",
-      "calculation": "",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Check bundle and engine against this edition; implement applicable rule and collect exact pytest node.",
+      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-ance.json#parameters.health_funds",
+      "calculation": "src/ccnl_engine: fund.health",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/fund/test_ance_operai_ape_text.py::test_a_month_of_a_province_without_a_cassa_table[IT-UD]"
+      ],
+      "remediation": "Allegato 49 (PDF p. 334): 3.16% from 1 October 2025, on the elements of Art. 24 point 3, in the tables of the provinces of the region that are read. Recheck the linked test when the parties set new rates (a meeting is due by July 2026).",
       "origin": "text",
       "links": {
         "limitations": [],
@@ -1969,11 +1981,13 @@
         "section": "Allegato 49, FNAPE aliquote regionali ottobre 2025"
       },
       "discriminant": "Employee grade, effective date and territory as applicable",
-      "rule": "",
-      "calculation": "",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Check bundle and engine against this edition; implement applicable rule and collect exact pytest node.",
+      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-ance.json#parameters.health_funds",
+      "calculation": "src/ccnl_engine: fund.health",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/fund/test_ance_operai_ape_text.py::test_a_month_of_a_province_without_a_cassa_table[IT-AN]"
+      ],
+      "remediation": "Allegato 49 (PDF p. 334): 2.52% from 1 October 2025, on the elements of Art. 24 point 3, in the tables of the provinces of the region that are read. Recheck the linked test when the parties set new rates (a meeting is due by July 2026).",
       "origin": "text",
       "links": {
         "limitations": [],
@@ -1993,7 +2007,7 @@
       "calculation": "",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Check bundle and engine against this edition; implement applicable rule and collect exact pytest node.",
+      "remediation": "Open. The rate is in Allegato 49 (PDF pp. 333-336), but the engine has no table of a province of the region: a table with the A.P.E. alone would hide that its indennità territoriale di settore is missing. Missing: the pay table of one Cassa Edile of the region.",
       "origin": "text",
       "links": {
         "limitations": [],
@@ -2053,11 +2067,13 @@
         "section": "Allegato 49, FNAPE aliquote regionali ottobre 2025"
       },
       "discriminant": "Employee grade, effective date and territory as applicable",
-      "rule": "",
-      "calculation": "",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Check bundle and engine against this edition; implement applicable rule and collect exact pytest node.",
+      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-ance.json#parameters.health_funds",
+      "calculation": "src/ccnl_engine: fund.health",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/fund/test_ance_operai_ape_text.py::test_a_month_of_a_province_without_a_cassa_table[IT-CA]"
+      ],
+      "remediation": "Allegato 49 (PDF p. 336): 2.18% from 1 October 2025, on the elements of Art. 24 point 3, in the tables of the provinces of the region that are read. Recheck the linked test when the parties set new rates (a meeting is due by July 2026).",
       "origin": "text",
       "links": {
         "limitations": [],
@@ -2095,11 +2111,13 @@
         "section": "Allegato 49, FNAPE aliquote regionali ottobre 2025"
       },
       "discriminant": "Employee grade, effective date and territory as applicable",
-      "rule": "",
-      "calculation": "",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Check bundle and engine against this edition; implement applicable rule and collect exact pytest node.",
+      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-ance.json#parameters.health_funds",
+      "calculation": "src/ccnl_engine: fund.health",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/fund/test_ance_operai_ape_text.py::test_a_month_of_a_province_without_a_cassa_table[IT-FI]"
+      ],
+      "remediation": "Allegato 49 (PDF p. 334): 2.75% from 1 October 2025, on the elements of Art. 24 point 3, in the tables of the provinces of the region that are read. Recheck the linked test when the parties set new rates (a meeting is due by July 2026).",
       "origin": "text",
       "links": {
         "limitations": [],
@@ -2119,7 +2137,7 @@
       "calculation": "",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Check bundle and engine against this edition; implement applicable rule and collect exact pytest node.",
+      "remediation": "Open. The rate is in Allegato 49 (PDF pp. 333-336), but the engine has no table of a province of the region: a table with the A.P.E. alone would hide that its indennità territoriale di settore is missing. Missing: the pay table of one Cassa Edile of the region.",
       "origin": "text",
       "links": {
         "limitations": [],
@@ -2135,11 +2153,13 @@
         "section": "Allegato 49, FNAPE aliquote regionali ottobre 2025"
       },
       "discriminant": "Employee grade, effective date and territory as applicable",
-      "rule": "",
-      "calculation": "",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Check bundle and engine against this edition; implement applicable rule and collect exact pytest node.",
+      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-ance.json#parameters.health_funds",
+      "calculation": "src/ccnl_engine: fund.health",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/fund/test_ance_operai_ape_text.py::test_a_month_of_a_province_without_a_cassa_table[IT-PG]"
+      ],
+      "remediation": "Allegato 49 (PDF p. 334): 3.02% from 1 October 2025, on the elements of Art. 24 point 3, in the tables of the provinces of the region that are read. Recheck the linked test when the parties set new rates (a meeting is due by July 2026).",
       "origin": "text",
       "links": {
         "limitations": [],
@@ -4665,7 +4685,7 @@
       "calculation": "No amount passes through the payslip",
       "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Art. 88 (PDF p. 76): 'l’impresa deve provvedere ad alloggiare, gratuitamente, in baraccamenti o in altri locali': a lodging given in kind on the site, nothing charged and nothing paid.",
+      "remediation": "Art. 88 (PDF p. 76): 'l’impresa deve provvedere ad alloggiare, gratuitamente, in baraccamenti o in altri locali': a lodging given in kind on the site, nothing charged and nothing paid. The food the firm supplies on request is 'a prezzo di costo': the text states no deduction from the pay.",
       "origin": "text",
       "links": {
         "limitations": [],
@@ -5706,7 +5726,7 @@
       "calculation": "No amount passes through the payslip",
       "state": "not_applicable",
       "scenarios": [],
-      "remediation": "A benefit of the firm from the Cassa Edile (Allegato 39, PDF p. 304, art. 2 c): 'un “buono formazione” pari ad euro 100', used for a course). It is set off by the firm against the sums due to the Cassa Edile, outside the payslip of the worker and the cost of one run.",
+      "remediation": "A benefit of the firm from the Cassa Edile (Allegato 39, PDF p. 304, art. 2 c): 'un “buono formazione” pari ad euro 100', used for a course). It pays for a course of the worker, on the firm's request, and touches neither the payslip nor the contributions of a month.",
       "origin": "text",
       "links": {
         "limitations": [],
@@ -5870,7 +5890,7 @@
       "calculation": "No amount passes through the payslip",
       "state": "not_applicable",
       "scenarios": [],
-      "remediation": "A benefit of the firm from the Cassa Edile (Allegato 39, PDF p. 304, art. 2 c): 'un “buono formazione” pari ad euro 100', used for a course). It is set off by the firm against the sums due to the Cassa Edile, outside the payslip of the worker and the cost of one run.",
+      "remediation": "A benefit of the firm from the Cassa Edile (Allegato 39, PDF p. 304, art. 2 c): 'un “buono formazione” pari ad euro 100', used for a course). It pays for a course of the worker, on the firm's request, and touches neither the payslip nor the contributions of a month.",
       "origin": "text",
       "links": {
         "limitations": [],
