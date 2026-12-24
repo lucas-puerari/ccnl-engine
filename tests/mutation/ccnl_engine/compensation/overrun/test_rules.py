@@ -14,17 +14,20 @@ from ccnl_engine.compensation.overrun.rules import (
     converted_on,
     in_scope,
     overrun_days,
+    short_service,
     surcharge_units,
 )
 from ccnl_engine.employment.category.models import WorkerCategory
 from ccnl_engine.employment.fixed_term.inputs import FixedTerm, NaspiExclusion
 from ccnl_engine.employment.inputs import Permanent
+from ccnl_engine.regime.models import EmploymentSector
 
 if TYPE_CHECKING:
     from ccnl_engine.period.context.services import RunContext
 
 _TERM = date(2026, 4, 30)
 _YEAR = date(2025, 5, 1)
+_SEASONAL = NaspiExclusion.SEASONAL
 
 
 @pytest.mark.parametrize(
@@ -77,6 +80,7 @@ def _context(
     sector: TaxSector = TaxSector.TERZIARIO,
     exempt: frozenset[WorkerCategory] = frozenset(),
     source: object | None = None,
+    employer: EmploymentSector | None = EmploymentSector.PRIVATE,
 ) -> RunContext:
     supplements = SimpleNamespace(rest_extension_26ths=source)
     ccnl = SimpleNamespace(
@@ -93,7 +97,9 @@ def _context(
                 year_rules=SimpleNamespace(fixed_term_exempt_categories=exempt),
             ),
             request=SimpleNamespace(
-                contract_type=contract, employer=SimpleNamespace(options={})
+                contract_type=contract,
+                sector=employer,
+                employer=SimpleNamespace(options={}),
             ),
         ),
     )
@@ -110,18 +116,35 @@ def test_who_the_law_is_for() -> None:
     assert in_scope(_context(stated))
     assert in_scope(_context(stated, None))
     assert in_scope(_context(replacing))
+    assert in_scope(_context(stated, employer=None))
+    assert in_scope(_context(FixedTerm(term_ends_on=_TERM, naspi_exclusion=_SEASONAL)))
     assert in_scope(_context(stated, WorkerCategory.IMPIEGATO, exempt=operai))
 
 
 def test_who_the_law_leaves_out() -> None:
     """Art. 29, the public sector and a contract without a term."""
     stated = FixedTerm(term_ends_on=_TERM)
-    short = FixedTerm(term_ends_on=_TERM, naspi_exclusion=NaspiExclusion.SHORT_SERVICE)
+    public = FixedTerm(
+        term_ends_on=_TERM, naspi_exclusion=NaspiExclusion.PUBLIC_ADMINISTRATION
+    )
     operai = frozenset({WorkerCategory.OPERAIO})
 
     assert not in_scope(_context(Permanent()))
     assert not in_scope(_context(FixedTerm()))
-    assert not in_scope(_context(short))
+    assert not in_scope(_context(public))
+    assert not in_scope(_context(stated, employer=EmploymentSector.PUBLIC))
     assert not in_scope(_context(stated, WorkerCategory.DIRIGENTE))
     assert not in_scope(_context(stated, exempt=operai))
     assert not in_scope(_context(stated, sector=TaxSector.PUBBLICA_AMMINISTRAZIONE))
+
+
+def test_a_special_service_lasts_three_days() -> None:
+    """29 April to 1 May is one; to 2 May it is an employment like the others."""
+    start, third, fourth = date(2026, 4, 29), date(2026, 5, 1), date(2026, 5, 2)
+    service = FixedTerm(
+        term_ends_on=_TERM, naspi_exclusion=NaspiExclusion.SHORT_SERVICE
+    )
+
+    assert short_service(service, start, third)
+    assert not short_service(service, start, fourth)
+    assert not short_service(FixedTerm(term_ends_on=_TERM), start, third)

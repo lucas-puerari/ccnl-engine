@@ -58,6 +58,7 @@ from ccnl_engine.family.inputs import (
     DependentRelationship,
     FamilyComposition,
 )
+from ccnl_engine.fund.health.stated.inputs import FundRate, FundRateBase
 from ccnl_engine.irpef.declaration.inputs import PriorYearTaxFacts
 from ccnl_engine.irpef.other_income.inputs import (
     CurrentYearTaxFacts,
@@ -152,6 +153,8 @@ REQUEST_TYPES: Mapping[str, type] = MappingProxyType({
             SecondLevelElement,
             SecondLevelRate,
             RateUnit,
+            FundRate,
+            FundRateBase,
             SupplementWork,
             EmploymentChange,
             EmploymentPeriod,

@@ -26,6 +26,7 @@ from ccnl_engine.inputs import (
 )
 
 if TYPE_CHECKING:
+    from ccnl_engine.decision.models import CalculationIssue
     from ccnl_engine.period.results import PeriodResult
 
 _HIRED = date(2025, 5, 1)
@@ -80,15 +81,42 @@ def test_the_item_and_the_decision() -> None:
     }
 
 
-def test_the_notice_of_a_permanent_contract() -> None:
-    """One that does not block, from the fifty-first day."""
-    notice = next(i for i in _result(7).issues if i.code == "fixed_term_converted")
+def _notice(month: int) -> CalculationIssue:
+    found = [i for i in _result(month).issues if i.code.startswith("fixed_term_")]
+    assert len(found) == 1
+    return found[0]
 
+
+def test_the_notice_of_an_old_term() -> None:
+    """One that does not block, which names the term and says what to update."""
+    notice = _notice(5)
+
+    assert notice.code == "fixed_term_past_its_term"
     assert notice.message == (
-        "the fixed term went on past its term: from 2026-06-20 the contract is "
-        "permanent (D.Lgs. 81/2015 art. 22 c. 2) and is to be stated so"
+        "the employment goes on past 2026-04-30, the term stated: each day past "
+        "it takes the surcharge of D.Lgs. 81/2015 art. 22 c. 1; if the contract "
+        "was extended or renewed, state its new term in FixedTerm.term_ends_on"
     )
     assert notice.status is CalculationStatus.PROVISIONAL
-    assert notice.cause is IssueCause.RULE
+    assert notice.cause is IssueCause.CONDITION
     assert notice.capability == "base_salary"
     assert notice.blocks is False
+
+
+def test_the_notice_of_a_permanent_contract() -> None:
+    """From the fifty-first day, in the month it comes and after."""
+    notice = _notice(7)
+
+    assert notice.code == _notice(6).code == "fixed_term_converted"
+    assert notice.message == (
+        "the employment goes on past 2026-04-30, the term stated: from "
+        "2026-06-20 the contract is permanent and is to be stated so, with no "
+        "surcharge from that day (D.Lgs. 81/2015 art. 22 c. 2); if the contract "
+        "was extended or renewed, state its new term in FixedTerm.term_ends_on"
+    )
+    assert notice.blocks is False
+
+
+def test_a_month_within_the_term_has_no_notice() -> None:
+    """April ends on the day of the term."""
+    assert [i for i in _result(4).issues if i.code.startswith("fixed_term_")] == []

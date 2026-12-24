@@ -18,7 +18,8 @@ Level 4 hired in 2020, 1,823.00 a month, 1,823.00 / 26 = 70.1154 a day.
   eight days, 420.69, less the INPS 280.46 / (1 - 0.0975667) = 310.78, 109.91.
 - Art. 157: "Nulla è dovuto ad alcun titolo [...] nel caso che la festività
   ricorra in un periodo di sospensione [...] in conseguenza di provvedimenti
-  disciplinari".  Sunday 1 November 2026 is Ognissanti and the day of the 4
+  disciplinari", nor in an unjustified absence or another cause imputable to
+  the worker.  Sunday 1 November 2026 is Ognissanti and the day of the 4
   November: two quotas of 1,858.00 / 26 = 71.46, 142.92, or nothing.
 - Art. 193: "L'indennità a carico del datore di lavoro non è dovuta se
   l'INAIL non corrisponde per qualsiasi motivo l'indennità prevista dalla
@@ -99,11 +100,16 @@ def test_a_hospital_stay_without_dependants() -> None:
 @pytest.mark.census("commercio-confcommercio")
 @pytest.mark.parametrize(
     ("reason", "owed"),
-    [("disciplinary_suspension", "0"), ("unpaid_leave", "142.92")],
-    ids=["suspended", "another-reason"],
+    [
+        ("disciplinary_suspension", "0"),
+        ("unjustified_absence", "0"),
+        ("imputable_to_worker", "0"),
+        ("unpaid_leave", "142.92"),
+    ],
+    ids=["suspended", "unjustified", "imputable", "another-reason"],
 )
 def test_the_holidays_of_a_disciplinary_suspension(reason: str, owed: str) -> None:
-    """Two quotas of November, or none in the suspension."""
+    """Two quotas of November, or none in an absence the worker causes."""
     absence = AbsenceEvent(
         date(2026, 11, 1),
         Decimal(16),

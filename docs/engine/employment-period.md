@@ -134,6 +134,9 @@ employment dates and never from the runs already closed:
   - with no history (the zero state, or a state without windows) the run
     counts from the employment dates only: the absences and hours of the
     earlier months are not known;
+- the days of a sickness past the months the post is kept for accrue no extra
+  month where the CCNL says so (`SicknessCumulation.extra_months_within_comporto`;
+  Commercio, operatori di vendita, protocol art. 17);
 - when the employment ends before an extra month's payment month, the ratei
   accrued up to the termination are paid on the last regular run as
   `extra_month_earning` items (ordinary IRPEF, INPS and TFR base). A

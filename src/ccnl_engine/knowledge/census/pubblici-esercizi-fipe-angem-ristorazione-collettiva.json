@@ -766,9 +766,12 @@
       "discriminant": "day_night",
       "rule": "src/ccnl_engine/knowledge/agreement/pubblici-esercizi-fipe-angem-ristorazione-collettiva.json#work_rules.time_supplements",
       "calculation": "overtime",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Review a contract-specific test of overtime:day_night and confirm each value in src/ccnl_engine/knowledge/agreement/pubblici-esercizi-fipe-angem-ristorazione-collettiva.json#work_rules.time_supplements."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_ristorazione_collettiva_holiday_overtime_text.py::test_overtime_on_a_holiday_adds_its_20_percent[day]",
+        "tests/knowledge/ccnl_engine/working_time/test_ristorazione_collettiva_holiday_overtime_text.py::test_overtime_on_a_holiday_adds_its_20_percent[night]"
+      ],
+      "remediation": "Recheck art. 126 when the text changes."
     },
     {
       "id": "overtime_multiperiod_threshold",

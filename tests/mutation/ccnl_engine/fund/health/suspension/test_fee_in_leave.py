@@ -65,6 +65,7 @@ def test_the_fee_is_left_alone() -> None:
 
     assert (kept.code, kept.enrolment_fee) == (fund.code, fund.enrolment_fee)
     share = kept.employer
+    assert share is not None
     assert share.monthly is not None
     assert share.monthly.value_at(_HIRED) == 0
     assert share.annual is None

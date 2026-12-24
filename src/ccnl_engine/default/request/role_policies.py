@@ -111,6 +111,14 @@ ROLE_DEFAULTS: Mapping[str, FieldDefault] = {
         "Est, Commercio): no fee, with a non-blocking "
         "fund_firm_joining_unknown notice of the amount in the month of hiring",
     ),
+    "EmployerProfile.fund_rates": requires_fact(
+        "contractual_funds",
+        "employer.fund_rates",
+        FactEnforcement.REPORTED,
+        "unknown rate of a fund the employer names and the CCNL prints no "
+        "measure of (Commercio art. 259): nothing is posted for it, with a "
+        "non-blocking contractual_fund_rate_unknown notice",
+    ),
     "Employment.roles": requires_fact(
         "base_salary",
         "employment.roles",

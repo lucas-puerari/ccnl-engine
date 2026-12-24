@@ -131,7 +131,8 @@ class SicknessCumulation(BaseModel):
             dell'INPS"); ``False`` tops the INPS share up to the rate.
         extra_months_within_comporto: Whether the extra months accrue only
             for the sick days within the comporto (Lavoro domestico art. 39
-            c. 3: "nei limiti del periodo di conservazione del posto").
+            c. 3: "nei limiti del periodo di conservazione del posto";
+            Commercio, protocol of the operatori di vendita, art. 17).
     """
 
     model_config = ConfigDict(extra="forbid", frozen=True)

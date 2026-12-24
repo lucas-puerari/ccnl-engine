@@ -329,6 +329,14 @@ run raises `notice_indemnity_tax_rate_unknown`. An employer that is not a
 withholding agent (a household, for the domestic CCNLs) withholds nothing on
 it: the decision is `not_withholding_agent` and no rate is asked.
 
+A CCNL may count, for a dismissal notice alone, the months of the worker's titles
+(Commercio, Allegato 6: at most 36; `NoticeIndemnityEvent.conventional_seniority_months`).
+
+An interest on a TFR paid past a term (`WorkRules.late_tfr_interest`; Commercio
+art. 255: 45 days, official rate plus two points) is posted at
+`TerminationTFREvent.official_rate`, by the day, taxed at the rate of the TFR;
+without it, the notice `tfr_late_interest_rate_unstated` does not block.
+
 ### NASpI contribution on the end of the employment
 
 The run that closes an open-ended employment or an apprenticeship (the

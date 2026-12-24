@@ -94,32 +94,27 @@ class ContractualFund(FundScope):
         fixed_term_opt_in: Fixed terms a ``permanent_only`` fund enrols on
             request (``Employment.fund_opt_ins``); ``None`` for none.
         fixed_term_only: Whether only fixed terms are covered (EBAN 0.60%).
-        minimum_fixed_term_months: Months a stated fixed term must reach to
-            be covered (FASDA: "almeno pari a 12 mesi").
+        minimum_fixed_term_months: Months a fixed term must reach (FASDA: 12).
         fixed_term_over_months: Whether to exceed them (EASI: "superiore a 12").
         fixed_term_months_in_year: Whether those months count only within the
             calendar year of the run (FASA: nine months "nell'anno solare").
-        minimum_weekly_hours: Weekly hours a covered part-timer has at least.
-        excludes_probation: Whether a month that starts within the periodo
-            di prova (``EmploymentPeriod.probation_until``) is not covered.
-        provinces: ISO 3166-2:IT work provinces the fund covers alone
-            (Commercio, Sanimpresa: Lazio), ``None`` for all.
+        minimum_weekly_hours: Weekly hours a part-timer must reach (FASDA: 19).
+        excludes_probation: Whether a month starting in the prova is left out.
+        provinces: The only ISO 3166-2:IT work provinces, ``None`` for all.
         group: Funds that are alternative ways to meet one obligation (the
             EBM contribution of a firm with or without an internal RLS): the
             employer names the one it pays; none owes the first's element.
-        rate_allowances: Codes of the fixed allowances of the level a rate
-            reads besides the base salary: the contingenza a table lists apart
-            (Commercio Art. 23, "paga base e contingenza").
+        rate_allowances: Codes of the fixed allowances a rate reads besides the
+            base salary (Commercio Art. 23, "paga base e contingenza").
         rate_base: ``minimum`` for the base salary and the
             ``rate_allowances``, ``monthly_pay``, ``listed_pay`` (rules).
-        employer: Employer share a month.
-        reduced_employer: Employer share of a part-timer working at most
-            ``reduced_up_to_weekly_hours`` a week, when the fund sets one.
+        employer: Employer share a month; ``None`` when the CCNL prints none.
+        reduced_employer: Share at most at ``reduced_up_to_weekly_hours``.
         reduced_up_to_weekly_hours: Weekly hours of the reduced shares.
         employee: Worker share a month, withheld from the pay.
         reduced_employee: Worker share at most at those hours (Multiservizi
             art. 66: ONBSI 0.25 EUR each below 20 hours).
-        extra_months: Whether the shares are due on the extra months too.
+        extra_months: Whether the extra months owe the shares too.
         employee_deductible: Whether the worker share leaves the IRPEF base.
         inps_base_share: Share of the shares that enters the INPS base of
             the worker (a Cassa Edile fund, L. 153/1969 art. 12 c. 6: 15%),
@@ -128,11 +123,10 @@ class ContractualFund(FundScope):
         solidarity_rate: INPS solidarity contribution the employer owes on
             its share (10% for a health fund, L. 166/1991 art. 9-bis).
         default_paid: Whether the fund is paid when the employer states no
-            funds, with a notice that does not block the run, and only when
-            named once the employer states them (Sanedil: posted at its
-            national rate unless the employer's Cassa Edile collects it).
+            funds, with a notice, and only when named once it states them
+            (Sanedil: unless the employer's Cassa Edile collects it).
         on_statement: Whether the fund is posted only when the employer names
-            it, with a notice when it states none (Commercio art. 259).
+            it (Commercio art. 259).
         minimum_hours: Hours a month a rate is read on at least, for a
             worker paid by the hour: the full-time hourly base of the named
             elements times the paid hours or this floor (Sanedil: "da
@@ -195,7 +189,7 @@ class ContractualFund(FundScope):
     group: str | None = None
     rate_allowances: frozenset[str] = frozenset()
     rate_base: Literal["minimum", "monthly_pay", "listed_pay"] = "minimum"
-    employer: FundAmount
+    employer: FundAmount | None = None
     reduced_employer: FundAmount | None = None
     reduced_up_to_weekly_hours: Decimal | None = Field(default=None, gt=0)
     employee: FundAmount | None = None
@@ -230,6 +224,9 @@ class ContractualFund(FundScope):
         if (self.default_paid or self.on_statement) and choice:
             msg = f"{self.code}: a fund paid by default has no alternative or group"
             raise ValueError(msg)
+        if self.employer is None and not self.on_statement:
+            msg = f"{self.code}: a fund without a measure is posted on_statement"
+            raise ValueError(msg)
         if self.charged_in_months and self.charged_in_month is not None:
             msg = f"{self.code}: state charged_in_month or charged_in_months"
             raise ValueError(msg)
@@ -241,6 +238,9 @@ class ContractualFund(FundScope):
             raise ValueError(msg)
         if not self.charged_in_months <= frozenset(range(1, 13)):
             msg = f"{self.code}: charged_in_months are months 1-12"
+            raise ValueError(msg)
+        if self.alternative_in_pay and self.alternative is None:
+            msg = f"{self.code}: alternative_in_pay needs an alternative"
             raise ValueError(msg)
         return self
 

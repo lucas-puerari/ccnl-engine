@@ -20,6 +20,7 @@ from ccnl_engine.compensation.overrun.rules import (
     converted_on,
     in_scope,
     overrun_days,
+    short_service,
     surcharge_units,
 )
 from ccnl_engine.compensation.sunday_holiday.rules import monthly_pay
@@ -42,25 +43,41 @@ from ccnl_engine.pay_item.services import (
 if TYPE_CHECKING:
     from ccnl_engine.period.context.services import RunContext
 
-__all__ = ["CONVERTED", "overrun_surcharge"]
+__all__ = ["CONVERTED", "PAST_TERM", "overrun_surcharge"]
 
 _KIND = "fixed_allowance_earning"
 _RULE = "law/fixed-term-overrun:dlgs81-2015-art22"
 _MONTH_DAYS = 30
 #: Notice code of a contract the law has made permanent.
 CONVERTED = "fixed_term_converted"
+#: Notice code of a month worked past the stated term.
+PAST_TERM = "fixed_term_past_its_term"
 
 
-def _converted(day: date) -> CalculationIssue:
+def _notice(term: date, permanent: date, last: date) -> CalculationIssue:
+    """Return the notice of a month past ``term``, which ends on ``last``.
+
+    Returns:
+        A notice that does not block: the contract is permanent when
+        ``permanent`` has come, else the surcharge rests on ``term``.
+    """
+    code = PAST_TERM
+    told = "each day past it takes the surcharge of D.Lgs. 81/2015 art. 22 c. 1"
+    if permanent <= last:
+        code = CONVERTED
+        told = (
+            f"from {permanent.isoformat()} the contract is permanent and is to be "
+            "stated so, with no surcharge from that day (D.Lgs. 81/2015 art. 22 c. 2)"
+        )
     return CalculationIssue(
-        code=CONVERTED,
+        code=code,
         message=(
-            f"the fixed term went on past its term: from {day.isoformat()} the "
-            "contract is permanent (D.Lgs. 81/2015 art. 22 c. 2) and is to be "
-            "stated so"
+            f"the employment goes on past {term.isoformat()}, the term stated: "
+            f"{told}; if the contract was extended or renewed, state its new "
+            "term in FixedTerm.term_ends_on"
         ),
         status=CalculationStatus.PROVISIONAL,
-        cause=IssueCause.RULE,
+        cause=IssueCause.CONDITION,
         capability="base_salary",
         blocks=False,
     )
@@ -119,9 +136,8 @@ def overrun_surcharge(ctx: RunContext) -> OverrunSurcharge:
 
     Returns:
         Nothing on a run that does not pay the month, for a contract art. 22
-        is not for or a month within the term; else the surcharge, with a
-        notice when the contract has become permanent within the month or
-        before it.
+        is not for or a month within the term; else the surcharge, with the
+        notice that names the term.
     """
     request = ctx.request
     terms, period = request.contract_type, request.employment_period
@@ -137,6 +153,8 @@ def overrun_surcharge(ctx: RunContext) -> OverrunSurcharge:
     first = max(date(month.year, month.month, 1), period.started_on)
     last = date(month.year, month.month, monthrange(month.year, month.month)[1])
     last = last if period.ended_on is None else min(last, period.ended_on)
+    if last <= term or short_service(terms, period.started_on, last):
+        return OverrunSurcharge()
     unpaid = {
         day
         for event in request.events
@@ -147,6 +165,4 @@ def overrun_surcharge(ctx: RunContext) -> OverrunSurcharge:
     paid = tuple(day for day in days if day not in unpaid)
     surcharge = _posted(ctx, term, paid) if paid else OverrunSurcharge()
     permanent = converted_on(period.started_on, term)
-    if permanent > last:
-        return surcharge
-    return surcharge.with_notice(_converted(permanent))
+    return surcharge.with_notice(_notice(term, permanent, last))

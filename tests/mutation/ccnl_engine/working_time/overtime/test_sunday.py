@@ -3,8 +3,8 @@
 - commercio-confcommercio and terziario-confesercenti (art. 149) and
   dmo-federdistribuzione (art. 132 c. 2): "le ore straordinarie di lavoro
   prestato nei giorni festivi o la domenica" are paid 30%, the OT_FESTIVO
-  band (OT_DOMENICA of Commercio and DMO, the quadri apart), also when the
-  weekly rest falls on another day (fourth level);
+  band (OT_DOMENICA of the three, the quadri apart), also when the weekly
+  rest falls on another day (the fourth level);
 - metalmeccanico-federmeccanica (art. 7 rows f and m): the Sunday is a
   festive day, and the overtime of a worker who rests on another day is
   "straordinario festivo con riposo compensativo", 35%, at night 55%;
@@ -32,10 +32,10 @@ _SUNDAY = date(2026, 3, 8)
     ("slug", "level", "code", "multiplier"),
     [
         ("commercio-confcommercio", "4", "OT_DOMENICA", "1.30"),
-        ("terziario-confesercenti", "4", "OT_FESTIVO", "1.3"),
+        ("terziario-confesercenti", "IV", "OT_DOMENICA", "1.3"),
         ("dmo-federdistribuzione", "IV", "OT_DOMENICA", "1.30"),
-        ("metalmeccanico-federmeccanica", "4", "OT_FESTIVO_RIPOSO", "1.35"),
-        ("anas", "4", "OT_DIURNO", None),
+        ("metalmeccanico-federmeccanica", "C3", "OT_FESTIVO_RIPOSO", "1.35"),
+        ("anas", "B", "OT_DIURNO", None),
     ],
     ids=["commercio", "confesercenti", "dmo", "metal", "anas_falls_back_on_weekday"],
 )

@@ -34,12 +34,14 @@ from ccnl_engine import (
 )
 from ccnl_engine.events import AbsenceEvent
 from ccnl_engine.inputs import (
+    ContributableHours,
     EmploymentPeriod,
     FixedTerm,
     NaspiExclusion,
     NoPensionFund,
     SeniorityFact,
     SenioritySource,
+    WeeklyHours,
     WorkerCategory,
 )
 
@@ -63,12 +65,17 @@ def _run(
     events: tuple[AbsenceEvent, ...] = (),
     options: dict[str, str] | None = None,
     fourteenth: bool = False,
+    hours: tuple[int, int, int] | None = None,
 ) -> PeriodResult:
     """Run a month of a fixed term ended on 30 April 2026.
+
+    ``hours`` are those of domestic work: of the week, of a full week and
+    those of the month that owe the INPS.
 
     Returns:
         The result of the run.
     """
+    week, full, month_hours = hours or (None, None, None)
     return PayrollEngine.bundled().calculate_period(
         PeriodInput(
             run=(
@@ -91,9 +98,20 @@ def _run(
                 seniority=SeniorityFact.since(hired, SenioritySource.EMPLOYER_RECORDS),
                 pension_fund=NoPensionFund(),
                 tfr_treasury_fund=False,
+                weekly_hours=None if week is None else WeeklyHours(Decimal(week)),
+                full_time_weekly_hours=(
+                    None if full is None else WeeklyHours(Decimal(full))
+                ),
             ),
             employer=EmployerProfile(headcount=Headcount(20), options=options or {}),
-            facts=PeriodFacts(events=events),
+            facts=PeriodFacts(
+                events=events,
+                contributable_hours=(
+                    None
+                    if month_hours is None
+                    else ContributableHours(Decimal(month_hours))
+                ),
+            ),
         )
     )
 
@@ -118,9 +136,8 @@ def _surcharge(result: PeriodResult) -> Decimal | None:
     )
 
 
-def _notice(result: PeriodResult) -> str | None:
-    found = (i for i in result.issues if i.code == "fixed_term_converted")
-    return next((i.message.split(": ")[1].split(" the ")[0] for i in found), None)
+def _notices(result: PeriodResult) -> list[str]:
+    return [i.code for i in result.issues if i.code.startswith("fixed_term_")]
 
 
 @pytest.mark.census("logistica-trasporto-confetra")
@@ -140,9 +157,10 @@ def test_the_contract_becomes_permanent() -> None:
     assert _surcharge(june) == Decimal("495.66")
     assert _surcharge(july) is None
     assert _surcharge(short) == Decimal("652.18")
-    assert _notice(_staff()) is None
-    assert (_notice(june), _notice(july)) == ("from 2026-06-20",) * 2
-    assert _notice(short) == "from 2026-05-31"
+    assert _notices(_staff(4)) == []
+    assert _notices(_staff()) == ["fixed_term_past_its_term"]
+    assert _notices(june) == _notices(july) == ["fixed_term_converted"]
+    assert _notices(short) == ["fixed_term_converted"]
 
 
 @pytest.mark.census("logistica-trasporto-confetra")
@@ -183,6 +201,61 @@ def test_the_law_is_for_every_ccnl(
     result = _run(ccnl_id, level, category)
 
     assert _surcharge(result) == Decimal(amount)
+
+
+@pytest.mark.parametrize(
+    ("ccnl_id", "hours", "amount"),
+    [
+        ("lavoro-domestico-convivente", (54, 54, 234), "434.44"),
+        ("lavoro-domestico-convivente-orario-ridotto", (30, 54, 130), "324.89"),
+        ("lavoro-domestico-non-convivente", (25, 40, 108), "279.79"),
+    ],
+)
+def test_domestic_work(ccnl_id: str, hours: tuple[int, int, int], amount: str) -> None:
+    """Level BS: 1,253.19, 937.18 and 807.08 over 30, times 10.4.
+
+    The pay of a worker who lives in holds the board and lodging: 1,053.39
+    and 737.39 in money, 199.80 the indemnity of the month.
+    """
+    result = _run(ccnl_id, "BS", WorkerCategory.OPERAIO, hours=hours)
+
+    assert _surcharge(result) == Decimal(amount)
+
+
+def test_seasonal_work_takes_the_surcharge() -> None:
+    """Art. 29 does not leave it out: 587.84 at the Alberghi, as the others."""
+    result = _run(
+        "turismo-federalberghi",
+        "4",
+        WorkerCategory.OPERAIO,
+        exclusion=NaspiExclusion.SEASONAL,
+    )
+
+    assert _surcharge(result) == Decimal("587.84")
+
+
+def test_a_special_service_past_its_three_days() -> None:
+    """Hired on 29 April to the 30th: nothing to 1 May, a surcharge to the 5th.
+
+    The five days of May are five fifths of a day: 1,695.69 / 30 = 56.52.
+    """
+
+    def surcharge(ended: date) -> tuple[Decimal | None, list[str]]:
+        result = _run(
+            "turismo-federalberghi",
+            "4",
+            WorkerCategory.OPERAIO,
+            hired=date(2026, 4, 29),
+            ended=ended,
+            exclusion=NaspiExclusion.SHORT_SERVICE,
+        )
+        return _surcharge(result), _notices(result)
+
+    assert surcharge(date(2026, 5, 1)) == (None, [])
+    assert surcharge(date(2026, 5, 5)) == (
+        Decimal("56.52"),
+        ["fixed_term_past_its_term"],
+    )
 
 
 def test_an_unpaid_day_adds_nothing() -> None:

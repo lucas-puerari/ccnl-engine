@@ -131,6 +131,8 @@ EXPECTED_PUBLIC: dict[str, frozenset[str]] = {
         "SecondLevelAgreement",
         "SecondLevelElement",
         "SecondLevelRate",
+        "FundRate",
+        "FundRateBase",
         "SeniorityFact",
         "SeniorityPromotion",
         "SenioritySource",

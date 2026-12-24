@@ -92,6 +92,7 @@ from ccnl_engine.family.inputs import (
     DependentRelationship,
     FamilyComposition,
 )
+from ccnl_engine.fund.health.stated.inputs import FundRate, FundRateBase
 from ccnl_engine.interchange.request.serializers import (
     REQUEST_SCHEMA_VERSION,
     REQUEST_TYPES,
@@ -398,6 +399,11 @@ def _employer() -> EmployerProfile:
         inps_sector=next(iter(TaxSector)),
         inail_rate=InailCoverage.NOT_APPLICABLE,
         options={"patron_permits": "permits"},
+        fund_rates={
+            "ascom_covelco": FundRate(
+                Decimal("0.012"), Decimal("0.001"), FundRateBase.MONTHLY_PAY
+            )
+        },
         second_level_elements=(
             SecondLevelElement(
                 "premio_presenza",

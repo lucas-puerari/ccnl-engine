@@ -7,6 +7,7 @@ from decimal import Decimal
 from typing import TYPE_CHECKING, Any
 
 from ccnl_engine.apprenticeship.completion import training_end
+from ccnl_engine.compensation.board.live_in.rules import free_board_value
 from ccnl_engine.compensation.element.indemnity import (
     extra_months_unpaid,
     indemnity_allowances,
@@ -23,6 +24,7 @@ from ccnl_engine.termination.notice.protection.rules import housed_notice
 from ccnl_engine.termination.notice.regime.rules import regime_unknown
 from ccnl_engine.variable_pay.commission.window.rules import Window
 from ccnl_engine.variable_pay.reflection.services import run_pay_share
+from ccnl_engine.working_time.hourly.policies import HourlyTerms
 
 if TYPE_CHECKING:
     from datetime import date
@@ -52,7 +54,7 @@ class NoticeTerms:
         just_cause: Whether a dismissal or resignation has a just cause.
         permanent: Whether the contract is open-ended: a permanent one, or
             an apprenticeship without a term (D.Lgs. 81/2015 art. 41 c. 1).
-        probation_until: Last day of the probation, ``None`` when not stated.
+        probation_until: Last day of the probation.
         hired_on: First day of the employment, which selects a cohort's bands.
         week_days: Working days of the full-time week, ``None`` when not
             stated; with the national ``holidays`` it counts a notice in
@@ -62,8 +64,7 @@ class NoticeTerms:
         deferral: The sickness, work injuries and ferie a dismissal notice
             may not start in, by a CCNL that says so (:mod:`.deferral.rules`).
         ground: The ground of a dismissal, ``None`` when not stated.
-        disciplinary: Whether a dismissal is disciplinary, ``None`` when not
-            stated.
+        disciplinary: Whether a dismissal is disciplinary.
         roles: Roles of the worker, ``None`` when not stated.
         training_hours: Hours of the training a longer resignation notice
             follows (:mod:`.training`), ``None`` when not stated.
@@ -73,17 +74,16 @@ class NoticeTerms:
             of a parent (``EmploymentPeriod.naspi_case`` protected
             maternity): D.Lgs. 151/2001 art. 55 cc. 1 and 5 give the
             indemnities of a dismissal and owe no notice.
-        training_ended_on: Last day of an apprentice's training, ``None``
-            for another worker or when not known.
-        fixed_term: The fixed-term contract of the worker, ``None`` for
-            another contract.
+        training_ended_on: Last day of an apprentice's training.
+        fixed_term: The fixed-term contract of the worker.
         closure_covered: Whether the CCNL owes its closure share to the
             employer's business (:func:`.fixed_term.rules.closure_covered`).
         regime_unknown: Whether the CCNL sets the notice by the employer's
             sub-sector (Servizi ambientali art. 69 c. 4) and the run states
             none.
         monthly: Monthly pay of art. 2121 c.c.: base salary, seniority,
-            cash allowances and the pay share of an agreed diaria.
+            cash allowances, the pay share of an agreed diaria and the free
+            board and lodging.
         yearly_payments: Monthly payments of a year (13 with the 13th, 14
             with the 14th).
         extra_unpaid: What the extra months of a year leave out of
@@ -250,6 +250,7 @@ def notice_terms(ctx: RunContext) -> NoticeTerms:
     rules = housed_notice(rules, request.service_lodging)
     resigned = _fixed_term_resigned(ctx, rules)
     chain = ctx.regular_chain
+    board = free_board_value(request.events, HourlyTerms(ccnl=ccnl, pay_chain=chain))
     payments = ccnl.parameters.additional_months.value_at(ctx.contract.tctx.competence)
     period = request.employment_period
     name = f"ccnl/{ccnl.meta.ccnl_id}" if ccnl.ruleset is None else ccnl.ruleset.id
@@ -269,9 +270,10 @@ def notice_terms(ctx: RunContext) -> NoticeTerms:
         monthly=chain.base
         + chain.seniority
         + indemnity_allowances(chain)
-        + run_pay_share(ctx, Window.NOTICE),
+        + run_pay_share(ctx, Window.NOTICE)
+        + board,
         yearly_payments=payments,
-        extra_unpaid=extra_months_unpaid(chain, payments),
+        extra_unpaid=extra_months_unpaid(chain, payments) + board * (payments - 12),
         rule=f"{name}:work_rules.notice",
         rule_version=str(year) if ccnl.ruleset is None else ccnl.ruleset.version,
         source=None if rules is None else rules.provenance.location,

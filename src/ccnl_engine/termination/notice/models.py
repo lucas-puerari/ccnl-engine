@@ -124,6 +124,11 @@ class NoticeRules(BaseModel):
             extra months (Farmacie private art. 75: "una somma corrispondente
             alla retribuzione di fatto del periodo", where art. 69 adds the
             ratei for the employer); ``False`` owes the same pay.
+        conventional_seniority_max_months: The most months of conventional
+            seniority the notice of a dismissal counts
+            (``NoticeIndemnityEvent.conventional_seniority_months``;
+            Commercio, Allegato 6: "cumulabili fino al limite di trentasei
+            mesi"); ``None`` for a CCNL that adds none.
         early_end_indemnity: Whether an employer that ends the notice of a
             resignation early, by its own choice, owes the days left
             (Commercio art. 256, Turismo art. 189 c. 2); ``False`` when the
@@ -155,6 +160,7 @@ class NoticeRules(BaseModel):
     housed_bands: tuple[NoticeBand, ...] = ()
     probation_notice: ProbationNotice | None = None
     worker_debt_without_ratei: bool = False
+    conventional_seniority_max_months: int | None = Field(default=None, ge=1)
     early_end_indemnity: bool = False
     provenance: RuleProvenance
 
