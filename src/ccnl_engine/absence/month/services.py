@@ -13,7 +13,7 @@ from typing import TYPE_CHECKING
 
 from ccnl_engine.absence.inputs import AbsenceEvent
 from ccnl_engine.absence.models import DailyDivisorMethod
-from ccnl_engine.absence.month.limit.rules import MonthLimit, hours_deducted
+from ccnl_engine.absence.month.limit.rules import MonthLimit, hours_deducted, touched
 from ccnl_engine.absence.month.models import MonthDeduction
 from ccnl_engine.absence.month.policies import five_day_notice
 from ccnl_engine.absence.month.room.rules import held_days
@@ -156,7 +156,7 @@ def _by_quota(
         return {}
     method = rules.daily_divisor_method
     left = payable(set(month) - absent, method, terms.full_time_week_days)
-    touched = absent.union(*(event.days for event in derived.values()))
+    worked = set(month) - touched(derived.values(), absent, month)
     one = next(iter(quotas.values()))
     divided = _quota_pay(one, terms)
     amounts = tuple(
@@ -168,7 +168,7 @@ def _by_quota(
         quota=_day_quota(one, method, terms, first),
         month=payable(month, method, terms.full_time_week_days),
         left=left,
-        worked=payable(set(month) - touched, method, terms.full_time_week_days),
+        worked=payable(worked, method, terms.full_time_week_days),
         hours=hours_deducted(derived.values(), amounts),
         per_day=rules.quota_per_absent_day,
         cap=pay,

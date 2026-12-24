@@ -599,6 +599,15 @@ def test_hours_leave_a_day_no_absence_touches_its_quota(
     assert _deducted(_run(_LOGISTICA, event)) == _D("2027.76")
 
 
+@pytest.mark.parametrize(("hours", "deducted"), [(120, "1517.37"), (168, "2124.32")])
+def test_hours_stated_on_one_date_have_the_pay_as_a_limit(
+    hours: int, deducted: str
+) -> None:
+    """The total of the month on its first day: 1/168 for each hour."""
+    event = AbsenceEvent(date(2026, 7, 1), _D(hours))
+    assert _deducted(_run(_LOGISTICA, event)) == _D(deducted)
+
+
 def test_hours_of_days_without_pay_leave_the_day_worked_its_quota() -> None:
     """1 to 30 July without any pay, 176 hours: the 31st keeps 96.56."""
     event = replace(_off(1, 30, None, unpaid=True), hours=_D(176))

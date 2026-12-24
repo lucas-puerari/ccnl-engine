@@ -5,7 +5,9 @@ counts a day short of some hours as worked.  Those hours come on top of it at
 the hourly quota (Logistica art. 61 c. 3, 1/168 each): the rest of the day is
 paid as they leave it.  A day no absence touches is worked whole and keeps its
 own quota all the same: 176 hours are more than 168, and would leave it
-nothing.  The other reading deducts every hour, up to the pay.
+nothing.  The other reading deducts every hour, up to the pay.  Hours that the
+dates of their absence cannot hold (168 stated on one day) do not tell which
+days were worked: they have only the pay as a limit.
 """
 
 from __future__ import annotations
@@ -19,10 +21,15 @@ from ccnl_engine.pay_item.rounding.policies import money
 
 if TYPE_CHECKING:
     from collections.abc import Iterable
+    from datetime import date
 
     from ccnl_engine.absence.inputs import AbsenceEvent
 
-__all__ = ["MonthLimit", "hours_deducted"]
+__all__ = ["MonthLimit", "hours_deducted", "touched"]
+
+#: Most hours of absence one date can stand for: past them the dates stated
+#: are not those of the hours.  A bound of the engine, above any shift.
+_DAY_HOURS = 12
 
 
 @dataclass(frozen=True)
@@ -65,6 +72,29 @@ class MonthLimit:
     def _limit(self, left: int) -> Decimal:
         paid = paid_quotas(left, per_day=self.per_day)
         return money(deduction_limit(self.pay, self.quota, paid, self.month))
+
+
+def touched(
+    absences: Iterable[AbsenceEvent], absent: frozenset[date], month: Iterable[date]
+) -> frozenset[date]:
+    """Return the days of the month an absence may have taken hours of.
+
+    Args:
+        absences: The absences of the month.
+        absent: The days the absences hold whole.
+        month: The days of the employed span of the month.
+
+    Returns:
+        The days absent and the dates of the absences; every day of the
+        month when an absence of hours has more than its dates can hold.
+    """
+    days = set(absent)
+    for event in absences:
+        in_days = event.working_days is not None or event.no_pay_due
+        if not in_days and event.hours > _DAY_HOURS * len(event.days):
+            return frozenset(month)
+        days.update(event.days)
+    return frozenset(days)
 
 
 def hours_deducted(

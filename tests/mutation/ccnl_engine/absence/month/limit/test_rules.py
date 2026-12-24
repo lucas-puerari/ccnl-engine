@@ -11,7 +11,11 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.absence.month.limit.rules import MonthLimit, hours_deducted
+from ccnl_engine.absence.month.limit.rules import (
+    MonthLimit,
+    hours_deducted,
+    touched,
+)
 from ccnl_engine.events import AbsenceEvent
 
 _D = Decimal
@@ -72,6 +76,38 @@ def test_the_limit_is_in_cents() -> None:
     pay = _D("2124.32")
     month = replace(_LIMIT, pay=pay, quota=pay / 22, worked=1, hours=pay, cap=pay)
     assert month.amount() == _D("2027.76")
+
+
+_JULY = tuple(date(2026, 7, n) for n in range(1, 32))
+
+
+@pytest.mark.parametrize(
+    ("hours", "last", "changes", "days"),
+    [
+        (12, 1, {}, 1),  # one date holds twelve hours
+        (13, 1, {}, 31),  # not thirteen: the days are not known
+        (24, 2, {}, 2),
+        (25, 2, {"no_pay_due": False}, 31),
+        (176, 30, {}, 30),
+        (168, 1, {"working_days": 1}, 1),  # whole days say which they are
+        (168, 1, {"no_pay_due": True}, 1),
+    ],
+)
+def test_the_dates_that_cannot_hold_the_hours_touch_the_whole_month(
+    hours: int, last: int, changes: dict[str, bool | int], days: int
+) -> None:
+    """168 hours on one date say nothing of the other days."""
+    event = AbsenceEvent(date(2026, 7, 1), _D(hours), end_date=date(2026, 7, last))
+    event = replace(event, **changes)  # type: ignore[arg-type]
+
+    assert touched((event,), frozenset(), _JULY) == frozenset(_JULY[:days])
+
+
+def test_the_days_absent_are_touched_too() -> None:
+    """The days held whole and the dates of every absence, together."""
+    first, second, third = _JULY[:3]
+    events = (AbsenceEvent(first, _D(4)), AbsenceEvent(second, _D(4)))
+    assert touched(events, frozenset({third}), _JULY) == {first, second, third}
 
 
 def test_the_hours_are_of_the_absences_without_days() -> None:
