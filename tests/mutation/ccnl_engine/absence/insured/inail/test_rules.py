@@ -9,7 +9,7 @@ from typing import TYPE_CHECKING, cast
 
 import pytest
 
-from ccnl_engine.absence.insured.cover.rules import netted_apart
+from ccnl_engine.absence.insured.inail.rules import netted_apart
 from ccnl_engine.absence.insured.loaders import load_insured_absence_rates
 from ccnl_engine.catalog.loaders import load_ccnl
 
