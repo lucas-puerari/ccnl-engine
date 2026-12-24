@@ -122,7 +122,8 @@ class PeriodCalculationRequest:
         meal_benefit_days: Days of electronic meal vouchers; ``None`` is unknown.
         hourly_pay_elements: Additional hourly remuneration elements; ``None`` unknown.
         commission: Fixed part and averages of a worker paid by commission;
-            ``agreed_diaria_*``, ``service_percentage_*``: PeriodFacts.
+            ``agreed_diaria_*``, ``service_percentage_*``, ``holidays_as_permit``:
+            PeriodFacts.
         category: Worker category declared on the employment.  ``None``
             takes the one the level fixes, which it must match; required when
             seniority increments for the level differ by category.
@@ -209,6 +210,7 @@ class PeriodCalculationRequest:
     paid_into_fund_before: bool | None = None
     presence_days: int | None = None
     site_presence_days: int | None = None
+    holidays_as_permit: tuple[str, ...] = ()
     meal_benefit_days: int | None = None
     individual_elements: tuple[IndividualElement, ...] = ()
     category: WorkerCategory | None = None
