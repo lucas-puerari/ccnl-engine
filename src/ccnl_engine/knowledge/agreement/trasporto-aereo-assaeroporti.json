@@ -452,6 +452,32 @@
           "EDR: It stays in a month wholly without pay (owed_without_pay): the clause owes it 'non legati alla presenza, per 12 mensilità annue'. On the other reading, that presence is one thing and a suspended contract another, that month pays none of its 27.23 to 59.93 by level.",
           "CONTRIBUTO_DPI: In a month wholly without pay it is not owed either (the general rule of the engine: nothing is due in a month that has no pay at all), while a month with one day paid keeps it whole. The clause does not say so for an unpaid leave: on the other reading that month still pays 10.00."
         ]
+      },
+      {
+        "id": "2026-12-23-ai-overtime-rates",
+        "date": "2026-12-23",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Overtime: art. G15, PDF p. 34 (page image); artt. G17 and G19, p. 35 and 38 (text layer).",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.time_supplements"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://assaeroporti.com/wp-content/uploads/2026/03/CCNL-2025-2027-accessibile.pdf",
+            "sha256": "350fe520f50eda3ac9cf61b4c4ae0d820b0e483332bdc354f8c9944646048c7b"
+          }
+        ],
+        "findings": [
+          "Overtime on a holiday or a rest day was 30%, the rate of the feriale day not worked: 45%.",
+          "Overtime at night had no rate and was refused: 45%.",
+          "Overtime on the feriale day not worked was 25%: 30%.",
+          "No rule said that the aumenti di merito enter the hour, and a worker with one was refused.",
+          "25% and the 45% of a holiday night match.",
+          "Not modelled: the four hours paid for a call after the end of the day (c. 9)."
+        ]
       }
     ]
   },
@@ -5254,7 +5280,7 @@
     "effective_until": "2027-12-31",
     "source": "https://assaeroporti.com/wp-content/uploads/2025/06/CCNL-Parte-Specifica-versione-accessibile.pdf",
     "verification_status": "unverified",
-    "source_hash": "3a0733ca69ebabc4f46857450dbb593a2f549b47f36f643b2a1b34425d1661a6",
+    "source_hash": "ebc84c4e2710cc7ffa672fc2d1ab285ae93c661973b6a6428bd36e6d15bd3689",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -5264,13 +5290,13 @@
       "overtime_bands": [
         {
           "code": "OT_DIURNO",
-          "description": "Straordinario feriale diurno",
+          "description": "Straordinario diurno feriale",
           "kind": "percentage",
           "rate": {
             "periods": [
               {
                 "valid_from": "2020-01-17",
-                "value": 0.25,
+                "value": "0.25",
                 "provenance": null,
                 "valid_until": null
               }
@@ -5280,33 +5306,42 @@
             "weekday"
           ],
           "provenance": {
-            "status": "derived",
+            "status": "verified",
             "location": {
               "source_document": {
-                "document_id": "ccnl-trasporto-aereo-assaeroporti-2020",
-                "title": "CCNL Trasporto Aereo – Parte Specifica Gestori (Assaeroporti) 2020",
-                "kind": "tabella_retributiva",
-                "url": "https://assaeroporti.com/wp-content/uploads/2025/06/CCNL-Parte-Specifica-versione-accessibile.pdf"
+                "document_id": "ccnl-trasporto-aereo-assaeroporti-2025-2027-accessibile",
+                "title": "CCNL Trasporto aereo, Parte specifica Gestori aeroportuali 2025-2027 (versione accessibile, marzo 2026)",
+                "kind": "associazione",
+                "url": "https://assaeroporti.com/wp-content/uploads/2026/03/CCNL-2025-2027-accessibile.pdf",
+                "published_on": "2026-03-27",
+                "sha256": "350fe520f50eda3ac9cf61b4c4ae0d820b0e483332bdc354f8c9944646048c7b"
               },
-              "section": "Art. lavoro straordinario"
+              "page": "34",
+              "section": "Art. G15 c. 7 a",
+              "quote": "a) straordinario diurno feriale 25%"
             },
+            "transformation": "Weekday overtime by day: 25%. By art. G17 c. 1 a (p. 35) the rest day is festivo 'in sostituzione' of the Sunday: a Sunday with the rest on another day takes 25%.",
             "extraction": {
-              "method": "manual",
-              "extraction_timestamp": "2026-09-08T00:00:00",
-              "verification_status": "unverified",
-              "effective_from": "2020-01-17"
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-23T15:11:15Z",
+              "effective_from": "2020-01-17",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T15:11:15Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-23-ai-overtime-rates"
             }
           }
         },
         {
           "code": "OT_FESTIVO",
-          "description": "Straordinario diurno in giorno non lavorativo",
+          "description": "Straordinario festivo",
           "kind": "percentage",
           "rate": {
             "periods": [
               {
                 "valid_from": "2020-01-17",
-                "value": 0.3,
+                "value": "0.45",
                 "provenance": null,
                 "valid_until": null
               }
@@ -5319,30 +5354,39 @@
             "status": "derived",
             "location": {
               "source_document": {
-                "document_id": "ccnl-trasporto-aereo-assaeroporti-2020",
-                "title": "CCNL Trasporto Aereo – Parte Specifica Gestori (Assaeroporti) 2020",
-                "kind": "tabella_retributiva",
-                "url": "https://assaeroporti.com/wp-content/uploads/2025/06/CCNL-Parte-Specifica-versione-accessibile.pdf"
+                "document_id": "ccnl-trasporto-aereo-assaeroporti-2025-2027-accessibile",
+                "title": "CCNL Trasporto aereo, Parte specifica Gestori aeroportuali 2025-2027 (versione accessibile, marzo 2026)",
+                "kind": "associazione",
+                "url": "https://assaeroporti.com/wp-content/uploads/2026/03/CCNL-2025-2027-accessibile.pdf",
+                "published_on": "2026-03-27",
+                "sha256": "350fe520f50eda3ac9cf61b4c4ae0d820b0e483332bdc354f8c9944646048c7b"
               },
-              "section": "Art. lavoro straordinario"
+              "page": "34",
+              "section": "Art. G15 c. 7 c",
+              "quote": "c) straordinario notturno e festivo 45%"
             },
+            "transformation": "Overtime on a holiday, or on the rest day by art. G17 c. 1 a (p. 35): 45%. The 30% held before is that of letter b, the feriale day not worked. Read as 'notturno' and 'festivo', 45% each: the ordinary hours of a holiday take 45% too (art. G17 c. 2 iii). Read as the night of a holiday alone, the overtime of a holiday by day would have no rate.",
             "extraction": {
-              "method": "manual",
-              "extraction_timestamp": "2026-09-08T00:00:00",
-              "verification_status": "unverified",
-              "effective_from": "2020-01-17"
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-23T15:11:15Z",
+              "effective_from": "2020-01-17",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T15:11:15Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-23-ai-overtime-rates"
             }
           }
         },
         {
           "code": "OT_NOTTURNO_FESTIVO",
-          "description": "Straordinario notturno e festivo",
+          "description": "Straordinario notturno festivo",
           "kind": "percentage",
           "rate": {
             "periods": [
               {
                 "valid_from": "2020-01-17",
-                "value": 0.45,
+                "value": "0.45",
                 "provenance": null,
                 "valid_until": null
               }
@@ -5352,23 +5396,122 @@
             "night_holiday"
           ],
           "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-trasporto-aereo-assaeroporti-2025-2027-accessibile",
+                "title": "CCNL Trasporto aereo, Parte specifica Gestori aeroportuali 2025-2027 (versione accessibile, marzo 2026)",
+                "kind": "associazione",
+                "url": "https://assaeroporti.com/wp-content/uploads/2026/03/CCNL-2025-2027-accessibile.pdf",
+                "published_on": "2026-03-27",
+                "sha256": "350fe520f50eda3ac9cf61b4c4ae0d820b0e483332bdc354f8c9944646048c7b"
+              },
+              "page": "34",
+              "section": "Art. G15 c. 7 c",
+              "quote": "c) straordinario notturno e festivo 45%"
+            },
+            "transformation": "Overtime at night on a holiday: 45%, one premium (c. 8: 'non sono cumulabili').",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-23T15:11:15Z",
+              "effective_from": "2020-01-17",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T15:11:15Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-23-ai-overtime-rates"
+            }
+          }
+        },
+        {
+          "code": "OT_NOTTURNO",
+          "description": "Straordinario notturno, dalle 20 alle 8",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2020-01-17",
+                "valid_until": null,
+                "value": "0.45"
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "night"
+          ],
+          "provenance": {
             "status": "derived",
             "location": {
               "source_document": {
-                "document_id": "ccnl-trasporto-aereo-assaeroporti-2020",
-                "title": "CCNL Trasporto Aereo – Parte Specifica Gestori (Assaeroporti) 2020",
-                "kind": "tabella_retributiva",
-                "url": "https://assaeroporti.com/wp-content/uploads/2025/06/CCNL-Parte-Specifica-versione-accessibile.pdf"
+                "document_id": "ccnl-trasporto-aereo-assaeroporti-2025-2027-accessibile",
+                "title": "CCNL Trasporto aereo, Parte specifica Gestori aeroportuali 2025-2027 (versione accessibile, marzo 2026)",
+                "kind": "associazione",
+                "url": "https://assaeroporti.com/wp-content/uploads/2026/03/CCNL-2025-2027-accessibile.pdf",
+                "published_on": "2026-03-27",
+                "sha256": "350fe520f50eda3ac9cf61b4c4ae0d820b0e483332bdc354f8c9944646048c7b"
               },
-              "section": "Art. lavoro straordinario"
+              "page": "34",
+              "section": "Art. G15 c. 7 c",
+              "quote": "c) straordinario notturno e festivo 45%"
             },
+            "transformation": "Overtime at night: 45%, by the same reading as the holiday. It had no rate and was refused.",
             "extraction": {
-              "method": "manual",
-              "extraction_timestamp": "2026-09-08T00:00:00",
-              "verification_status": "unverified",
-              "effective_from": "2020-01-17"
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-23T15:11:15Z",
+              "effective_from": "2020-01-17",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T15:11:15Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-23-ai-overtime-rates"
             }
-          }
+          },
+          "hour_paid": true
+        },
+        {
+          "code": "OT_GIORNO_NON_LAVORATIVO",
+          "description": "Straordinario diurno nel giorno feriale settimanale non lavorativo",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2020-01-17",
+                "valid_until": null,
+                "value": "0.30"
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "saturday"
+          ],
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-trasporto-aereo-assaeroporti-2025-2027-accessibile",
+                "title": "CCNL Trasporto aereo, Parte specifica Gestori aeroportuali 2025-2027 (versione accessibile, marzo 2026)",
+                "kind": "associazione",
+                "url": "https://assaeroporti.com/wp-content/uploads/2026/03/CCNL-2025-2027-accessibile.pdf",
+                "published_on": "2026-03-27",
+                "sha256": "350fe520f50eda3ac9cf61b4c4ae0d820b0e483332bdc354f8c9944646048c7b"
+              },
+              "page": "34",
+              "section": "Art. G15 c. 7 b",
+              "quote": "b) straordinario diurno nel giorno feriale settimanale non lavorativo 30%"
+            },
+            "transformation": "The feriale day not worked of a week of five days, the Saturday by rule: 30%. When it is another day of the week the caller states the kind saturday for it.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-23T15:11:15Z",
+              "effective_from": "2020-01-17",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T15:11:15Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-23-ai-overtime-rates"
+            }
+          },
+          "hour_paid": true
         }
       ],
       "hourly_base_provenance": {
@@ -5691,7 +5834,37 @@
         "CONTRIBUTO_DPI",
         "EDR",
         "IND_MANEGGIO_DENARO"
-      ]
+      ],
+      "individual_elements": {
+        "in_hourly_base": "included",
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "ccnl-trasporto-aereo-assaeroporti-2025-2027-accessibile",
+              "title": "CCNL Trasporto aereo, Parte specifica Gestori aeroportuali 2025-2027 (versione accessibile, marzo 2026)",
+              "kind": "associazione",
+              "url": "https://assaeroporti.com/wp-content/uploads/2026/03/CCNL-2025-2027-accessibile.pdf",
+              "published_on": "2026-03-27",
+              "sha256": "350fe520f50eda3ac9cf61b4c4ae0d820b0e483332bdc354f8c9944646048c7b"
+            },
+            "page": "38",
+            "section": "Art. G19 c. 1 a; art. G15 c. 10",
+            "quote": "a) stipendio di fatto (minimo tabellare, aumenti periodici di anzianità, aumenti di merito ed eventuali altre eccedenze sul minimo tabellare);"
+          },
+          "transformation": "Art. G15 c. 10 takes the retribuzione mensile of art. G19 as the only reference of the overtime, and it holds the aumenti di merito.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-23T15:11:15Z",
+            "effective_from": "2020-01-17",
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-23T15:11:15Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-23-ai-overtime-rates"
+          }
+        }
+      }
     },
     "absence_rules": {
       "daily_divisor_method": "by_26",

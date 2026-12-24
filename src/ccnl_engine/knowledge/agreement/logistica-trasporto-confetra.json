@@ -1108,6 +1108,169 @@
           }
         }
       }
+    ],
+    "renewals": [
+      {
+        "signed_on": "2024-12-06",
+        "tables_from": "2025-01-01",
+        "source": {
+          "source_document": {
+            "document_id": "ccnl-logistica-testo-unico-2025",
+            "title": "CCNL Logistica, Trasporto Merci e Spedizione, consolidated text 2025",
+            "kind": "associazione",
+            "url": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
+            "sha256": "99d743d0924958c9cea8e80ec97377763090ad2b3b84d1a4bb8aa5900f0d6e24"
+          },
+          "page": "80",
+          "section": "Minimi contrattuali mensili ed EPA, 1.1.2025",
+          "quote": "3°                     (+87,27) 1.878,05              30,00   1.908,05      128"
+        },
+        "minimum_before": {
+          "Q": "2361.89",
+          "1": "2218.21",
+          "2": "2037.77",
+          "3S": "1840.37",
+          "3": "1790.78",
+          "4": "1703.42",
+          "4J": "1659.07",
+          "5": "1624.06",
+          "6": "1518.05",
+          "6J": "1396.35"
+        },
+        "minimum_before_source": {
+          "source_document": {
+            "document_id": "ccnl-logistica-testo-unico-2025",
+            "title": "CCNL Logistica, Trasporto Merci e Spedizione, consolidated text 2025",
+            "kind": "associazione",
+            "url": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
+            "sha256": "99d743d0924958c9cea8e80ec97377763090ad2b3b84d1a4bb8aa5900f0d6e24"
+          },
+          "page": "80",
+          "section": "Minimi contrattuali mensili ed EPA, 1.1.2025: each minimo less the increase printed beside it",
+          "quote": "3°                     (+87,27) 1.878,05              30,00   1.908,05      128"
+        },
+        "allowances": [
+          {
+            "code": "EPA",
+            "created": true,
+            "source": {
+              "source_document": {
+                "document_id": "ccnl-logistica-testo-unico-2025",
+                "title": "CCNL Logistica, Trasporto Merci e Spedizione, consolidated text 2025",
+                "kind": "associazione",
+                "url": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
+                "sha256": "99d743d0924958c9cea8e80ec97377763090ad2b3b84d1a4bb8aa5900f0d6e24"
+              },
+              "page": "82",
+              "section": "Minimi contrattuali mensili ed EPA, note under the tables",
+              "quote": "L'aumento contrattuale complessivo è pari a € 260,00 al livello B3 personale viaggiante composto da € 140,00 sui minimi tabellari e € 120,00 di Elemento Professionale d'Area (EPA); per il personale non viaggiante l’aumento contrattuale complessivo è pari a € 230,00 al livello 3s composta da € 140,00 sui minimi tabellari e € 90,00 di Elemento Professionale d'Area (EPA). L’EPA avrà effetto su tutti gli istituti contrattuali e di Legge."
+            },
+            "reading": "Agenzia delle Entrate circ. 2/E of 24 February 2026, p. 5: the 5% is for the 'soli incrementi retributivi, previsti dai rinnovi contrattuali interessati, che confluiscono nella retribuzione diretta, vale a dire le dodici mensilità della retribuzione, la tredicesima e la quattordicesima mensilità'. The renewal created the EPA: the increase of it that p. 82 states, 120.00 at B3 and 90.00 at 3S, is the whole EPA of the last table (1 June 2027), so there was none before. It has effect on every institute: it is paid in the twelve months, the 13th and the 14th, so all of it is an increment. At level 3 30.00 a month in 2026."
+          },
+          {
+            "code": "ELEMENTO_PEREQUATIVO",
+            "source": {
+              "source_document": {
+                "document_id": "ccnl-logistica-testo-unico-2025",
+                "title": "CCNL Logistica, Trasporto Merci e Spedizione 6 dicembre 2024, testo unico (Verbale di accordo 25 settembre 2025)",
+                "kind": "associazione",
+                "url": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
+                "published_on": "2025-09-25",
+                "sha256": "99d743d0924958c9cea8e80ec97377763090ad2b3b84d1a4bb8aa5900f0d6e24"
+              },
+              "page": "56",
+              "section": "Art. 38 c. 5 - Secondo livello di contrattazione",
+              "quote": "Laddove a livello territoriale non si pervenisse ad un accordo entro i termini previsti dalla procedura di cui al comma 2 del presente articolo, ai lavoratori interessati sarà corrisposto a titolo di elemento perequativo un’erogazione pari al 1,5% del minimo conglobato, provvisoria ed assorbibile da eventuali accordi di secondo livello sottoscritti nel triennio di riferimento. Trascorso tale termine l’importo diventerà definitivo e non riassorbibile da nessuna erogazione successiva concessa a titolo di contrattazione di secondo livello."
+            },
+            "reading": "Agenzia delle Entrate circ. 2/E of 24 February 2026, p. 5: the 5% is for the 'soli incrementi retributivi, previsti dai rinnovi contrattuali interessati, che confluiscono nella retribuzione diretta, vale a dire le dodici mensilità della retribuzione, la tredicesima e la quattordicesima mensilità'. The circular does not name an allowance measured on the minimo: it is monthly pay for the ordinary work, not on its list of exclusions, and it rises with the minimo and the EPA the renewal set. The other reading keeps it under the ordinary IRPEF."
+          },
+          {
+            "code": "INDENNITA_TRASPORTI_SPECIALI",
+            "source": {
+              "source_document": {
+                "document_id": "ccnl-logistica-testo-unico-2025",
+                "title": "CCNL Logistica, Trasporto Merci e Spedizione 6 dicembre 2024, testo unico (Verbale di accordo 25 settembre 2025)",
+                "kind": "associazione",
+                "url": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
+                "published_on": "2025-09-25",
+                "sha256": "99d743d0924958c9cea8e80ec97377763090ad2b3b84d1a4bb8aa5900f0d6e24"
+              },
+              "page": "61",
+              "section": "Art. 45 c. 2 and dichiarazione a verbale - Trasporti speciali",
+              "quote": "Tenuto presente la non applicazione degli accordi integrativi per i settori di cui al comma precedente delle presenti disposizioni particolari, le imprese di detti settori corrisponderanno una indennità sostitutiva nella misura del 9,80% del minimo contrattuale conglobato. [...] Le parti si danno atto che l'indennità sostitutiva di cui al comma 2 viene calcolata a far data dall'1 febbraio 1977 sulla sola retribuzione tabellare in applicazione dell'accordo 24 giugno 1977."
+            },
+            "reading": "Agenzia delle Entrate circ. 2/E of 24 February 2026, p. 5: the 5% is for the 'soli incrementi retributivi, previsti dai rinnovi contrattuali interessati, che confluiscono nella retribuzione diretta, vale a dire le dodici mensilità della retribuzione, la tredicesima e la quattordicesima mensilità'. The circular does not name an allowance measured on the minimo: it is monthly pay for the ordinary work, not on its list of exclusions, and it rises with the minimo the renewal set. It stands in for the provincial agreements that c. 1 keeps out of these transports, not for extra work. The other reading keeps it under the ordinary IRPEF."
+          },
+          {
+            "code": "INDENNITA_CASSA",
+            "source": {
+              "source_document": {
+                "document_id": "ccnl-logistica-testo-unico-2025",
+                "title": "CCNL Logistica, Trasporto Merci e Spedizione 6 dicembre 2024, testo unico (Verbale di accordo 25 settembre 2025)",
+                "kind": "associazione",
+                "url": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
+                "published_on": "2025-09-25",
+                "sha256": "99d743d0924958c9cea8e80ec97377763090ad2b3b84d1a4bb8aa5900f0d6e24"
+              },
+              "page": "40",
+              "section": "Art. 15 cc. 1 and 3 - Indennità di cassa e maneggio denaro",
+              "quote": "All'impiegato con qualifica di cassiere verrà corrisposta una indennità di cassa nella misura del 5% della retribuzione mensile composta da minimo tabellare, eventuali aumenti periodici di anzianità e eventuali altri aumenti comunque denominati."
+            },
+            "reading": "Agenzia delle Entrate circ. 2/E of 24 February 2026, p. 5: the 5% is for the 'soli incrementi retributivi, previsti dai rinnovi contrattuali interessati, che confluiscono nella retribuzione diretta, vale a dire le dodici mensilità della retribuzione, la tredicesima e la quattordicesima mensilità'. The circular does not name an allowance measured on the minimo: it is monthly pay for the ordinary work, not on its list of exclusions, and it rises with the minimo and the EPA the renewal set. The other reading keeps it under the ordinary IRPEF."
+          },
+          {
+            "code": "INDENNITA_CASSA_SEZIONE_SECONDA",
+            "source": {
+              "source_document": {
+                "document_id": "ccnl-logistica-testo-unico-2025",
+                "title": "CCNL Logistica, Trasporto Merci e Spedizione 6 dicembre 2024, testo unico (Verbale di accordo 25 settembre 2025)",
+                "kind": "associazione",
+                "url": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
+                "published_on": "2025-09-25",
+                "sha256": "99d743d0924958c9cea8e80ec97377763090ad2b3b84d1a4bb8aa5900f0d6e24"
+              },
+              "page": "40",
+              "section": "Art. 15 cc. 1 and 3 - Indennità di cassa e maneggio denaro",
+              "quote": "All'impiegato con qualifica di cassiere verrà corrisposta una indennità di cassa nella misura del 5% della retribuzione mensile composta da minimo tabellare, eventuali aumenti periodici di anzianità e eventuali altri aumenti comunque denominati."
+            },
+            "reading": "Agenzia delle Entrate circ. 2/E of 24 February 2026, p. 5: the 5% is for the 'soli incrementi retributivi, previsti dai rinnovi contrattuali interessati, che confluiscono nella retribuzione diretta, vale a dire le dodici mensilità della retribuzione, la tredicesima e la quattordicesima mensilità'. The circular does not name an allowance measured on the minimo: it is monthly pay for the ordinary work, not on its list of exclusions, and it rises with the minimo and the EPA the renewal set. The other reading keeps it under the ordinary IRPEF."
+          },
+          {
+            "code": "MANEGGIO_DENARO",
+            "source": {
+              "source_document": {
+                "document_id": "ccnl-logistica-testo-unico-2025",
+                "title": "CCNL Logistica, Trasporto Merci e Spedizione 6 dicembre 2024, testo unico (Verbale di accordo 25 settembre 2025)",
+                "kind": "associazione",
+                "url": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
+                "published_on": "2025-09-25",
+                "sha256": "99d743d0924958c9cea8e80ec97377763090ad2b3b84d1a4bb8aa5900f0d6e24"
+              },
+              "page": "40",
+              "section": "Art. 15 cc. 2 and 3 - Indennità di cassa e maneggio denaro",
+              "quote": "Agli altri lavoratori, che hanno normalmente maneggio di denaro, verrà corrisposta un'indennità di cassa nella misura del 4% della retribuzione mensile di cui al precedente comma."
+            },
+            "reading": "Agenzia delle Entrate circ. 2/E of 24 February 2026, p. 5: the 5% is for the 'soli incrementi retributivi, previsti dai rinnovi contrattuali interessati, che confluiscono nella retribuzione diretta, vale a dire le dodici mensilità della retribuzione, la tredicesima e la quattordicesima mensilità'. The circular does not name an allowance measured on the minimo: it is monthly pay for the ordinary work, not on its list of exclusions, and it rises with the minimo and the EPA the renewal set. The other reading keeps it under the ordinary IRPEF."
+          },
+          {
+            "code": "MANEGGIO_DENARO_SEZIONE_SECONDA",
+            "source": {
+              "source_document": {
+                "document_id": "ccnl-logistica-testo-unico-2025",
+                "title": "CCNL Logistica, Trasporto Merci e Spedizione 6 dicembre 2024, testo unico (Verbale di accordo 25 settembre 2025)",
+                "kind": "associazione",
+                "url": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
+                "published_on": "2025-09-25",
+                "sha256": "99d743d0924958c9cea8e80ec97377763090ad2b3b84d1a4bb8aa5900f0d6e24"
+              },
+              "page": "40",
+              "section": "Art. 15 cc. 2 and 3 - Indennità di cassa e maneggio denaro",
+              "quote": "Agli altri lavoratori, che hanno normalmente maneggio di denaro, verrà corrisposta un'indennità di cassa nella misura del 4% della retribuzione mensile di cui al precedente comma."
+            },
+            "reading": "Agenzia delle Entrate circ. 2/E of 24 February 2026, p. 5: the 5% is for the 'soli incrementi retributivi, previsti dai rinnovi contrattuali interessati, che confluiscono nella retribuzione diretta, vale a dire le dodici mensilità della retribuzione, la tredicesima e la quattordicesima mensilità'. The circular does not name an allowance measured on the minimo: it is monthly pay for the ordinary work, not on its list of exclusions, and it rises with the minimo and the EPA the renewal set. The other reading keeps it under the ordinary IRPEF."
+          }
+        ]
+      }
     ]
   },
   "levels": [
@@ -1457,21 +1620,24 @@
               {
                 "valid_from": "2026-01-01",
                 "valid_until": "2027-01-01",
-                "value": "24.38"
+                "value": "24.73"
               },
               {
                 "valid_from": "2027-01-01",
                 "valid_until": "2027-06-01",
-                "value": "24.38"
+                "value": "25.08"
               },
               {
                 "valid_from": "2027-06-01",
                 "valid_until": null,
-                "value": "24.51"
+                "value": "25.56"
               }
             ]
           },
           "percentage_rate": "0.015",
+          "percentage_base_allowances": [
+            "EPA"
+          ],
           "percentage_include_individual": false,
           "option": "equalisation_element",
           "option_choices": [
@@ -1492,7 +1658,7 @@
               "section": "Art. 38 c. 5 - Secondo livello di contrattazione",
               "quote": "Laddove a livello territoriale non si pervenisse ad un accordo entro i termini previsti dalla procedura di cui al comma 2 del presente articolo, ai lavoratori interessati sarà corrisposto a titolo di elemento perequativo un’erogazione pari al 1,5% del minimo conglobato, provvisoria ed assorbibile da eventuali accordi di secondo livello sottoscritti nel triennio di riferimento. Trascorso tale termine l’importo diventerà definitivo e non riassorbibile da nessuna erogazione successiva concessa a titolo di contrattazione di secondo livello."
             },
-            "transformation": "1.5% a month of the minimo of the level, where the contingenza and the EDR of 10.33 are conglobated (nota to art. 61); the scatti and the individual elements stay out of its base, and the EPA too, which art. 37 c. 2, art. 61 c. 1 (points 1 and 10), art. 74 and the tables of pp. 80-82 list apart from the minimo. The text does not say the period: the minimo conglobato is a monthly amount, so the 1.5% is monthly. Art. 61 c. 1 point 5 counts the erogazioni of art. 38 in the retribuzione globale, so it is paid in the 14 mensilità, and art. 37 c. 2 in the TFR base (worker-favourable reading where the text is silent). Paid only when the employer states the option equalisation_element no_agreement. The monthly values are 1.5% of the minimo of each tranche. An apprentice is paid it whole, as the EPA: art. 57 c. 8 reduces the minimo contrattuale alone (worker-favourable reading). The text does not define the 'minimo conglobato' and leaves the other reading open: the EPA inside the base, as the Confetra circular 283/2024 calls it an integral part of the minimo. That reading favours the worker, by EUR 0.35 a month at this level in 2026 and EUR 1.05 from June 2027.",
+            "transformation": "1.5% a month of the minimo of the level, where the contingenza and the EDR of 10.33 are conglobated (nota to art. 61), and of its EPA; the scatti and the individual elements stay out of the base. The text does not say the period: the minimo conglobato is a monthly amount, so the 1.5% is monthly. Art. 61 c. 1 point 5 counts the erogazioni of art. 38 in the retribuzione globale, so it is paid in the 14 mensilità, and art. 37 c. 2 in the TFR base (worker-favourable reading where the text is silent). Paid only when the employer states the option equalisation_element no_agreement. The monthly values are 1.5% of the minimo and the EPA of each tranche. An apprentice is paid it whole, as the EPA: art. 57 c. 8 reduces the minimo contrattuale alone (worker-favourable reading). The text does not define the 'minimo conglobato'. For the EPA in the base: 'L’EPA avrà effetto su tutti gli istituti contrattuali e di Legge' (p. 82), and the Confetra circular 283/2024 calls it an integral part of the minimo. Against: art. 50 c. 2 (p. 63) lists 'minimo tabellare conglobato, EPA, scatti di anzianità' one after the other, as do art. 37 c. 2, art. 61 c. 1, art. 74 and the tables of pp. 80-82. The words lean to the second and do not settle it, so the reading that favours the worker is taken. The other reading, the minimo alone, is EUR 0.35 a month less in the tranche of 2026-01-01 and EUR 1.05 less in that of 2027-06-01.",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
@@ -2233,26 +2399,29 @@
               {
                 "valid_from": "2025-01-01",
                 "valid_until": "2026-01-01",
-                "value": "23.89"
+                "value": "24.24"
               },
               {
                 "valid_from": "2026-01-01",
                 "valid_until": "2027-01-01",
-                "value": "24.38"
+                "value": "24.73"
               },
               {
                 "valid_from": "2027-01-01",
                 "valid_until": "2027-06-01",
-                "value": "24.38"
+                "value": "25.08"
               },
               {
                 "valid_from": "2027-06-01",
                 "valid_until": null,
-                "value": "24.51"
+                "value": "25.56"
               }
             ]
           },
           "percentage_rate": "0.015",
+          "percentage_base_allowances": [
+            "EPA"
+          ],
           "percentage_include_individual": false,
           "option": "equalisation_element",
           "option_choices": [
@@ -2273,7 +2442,7 @@
               "section": "Art. 38 c. 5 - Secondo livello di contrattazione",
               "quote": "Laddove a livello territoriale non si pervenisse ad un accordo entro i termini previsti dalla procedura di cui al comma 2 del presente articolo, ai lavoratori interessati sarà corrisposto a titolo di elemento perequativo un’erogazione pari al 1,5% del minimo conglobato, provvisoria ed assorbibile da eventuali accordi di secondo livello sottoscritti nel triennio di riferimento. Trascorso tale termine l’importo diventerà definitivo e non riassorbibile da nessuna erogazione successiva concessa a titolo di contrattazione di secondo livello."
             },
-            "transformation": "1.5% a month of the minimo of the level, where the contingenza and the EDR of 10.33 are conglobated (nota to art. 61); the scatti and the individual elements stay out of its base, and the EPA too, which art. 37 c. 2, art. 61 c. 1 (points 1 and 10), art. 74 and the tables of pp. 80-82 list apart from the minimo. The text does not say the period: the minimo conglobato is a monthly amount, so the 1.5% is monthly. Art. 61 c. 1 point 5 counts the erogazioni of art. 38 in the retribuzione globale, so it is paid in the 14 mensilità, and art. 37 c. 2 in the TFR base (worker-favourable reading where the text is silent). Paid only when the employer states the option equalisation_element no_agreement. The monthly values are 1.5% of the minimo of each tranche. An apprentice is paid it whole, as the EPA: art. 57 c. 8 reduces the minimo contrattuale alone (worker-favourable reading). The text does not define the 'minimo conglobato' and leaves the other reading open: the EPA inside the base, as the Confetra circular 283/2024 calls it an integral part of the minimo. That reading favours the worker, by EUR 0.35 a month at this level in 2026 and EUR 1.05 from June 2027.",
+            "transformation": "1.5% a month of the minimo of the level, where the contingenza and the EDR of 10.33 are conglobated (nota to art. 61), and of its EPA; the scatti and the individual elements stay out of the base. The text does not say the period: the minimo conglobato is a monthly amount, so the 1.5% is monthly. Art. 61 c. 1 point 5 counts the erogazioni of art. 38 in the retribuzione globale, so it is paid in the 14 mensilità, and art. 37 c. 2 in the TFR base (worker-favourable reading where the text is silent). Paid only when the employer states the option equalisation_element no_agreement. The monthly values are 1.5% of the minimo and the EPA of each tranche. An apprentice is paid it whole, as the EPA: art. 57 c. 8 reduces the minimo contrattuale alone (worker-favourable reading). The text does not define the 'minimo conglobato'. For the EPA in the base: 'L’EPA avrà effetto su tutti gli istituti contrattuali e di Legge' (p. 82), and the Confetra circular 283/2024 calls it an integral part of the minimo. Against: art. 50 c. 2 (p. 63) lists 'minimo tabellare conglobato, EPA, scatti di anzianità' one after the other, as do art. 37 c. 2, art. 61 c. 1, art. 74 and the tables of pp. 80-82. The words lean to the second and do not settle it, so the reading that favours the worker is taken. The other reading, the minimo alone, is EUR 0.35 a month less in the tranche of 2026-01-01 and EUR 1.05 less in that of 2027-06-01.",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
@@ -2995,26 +3164,29 @@
               {
                 "valid_from": "2025-01-01",
                 "valid_until": "2026-01-01",
-                "value": "25.55"
+                "value": "25.90"
               },
               {
                 "valid_from": "2026-01-01",
                 "valid_until": "2027-01-01",
-                "value": "26.07"
+                "value": "26.42"
               },
               {
                 "valid_from": "2027-01-01",
                 "valid_until": "2027-06-01",
-                "value": "26.07"
+                "value": "26.77"
               },
               {
                 "valid_from": "2027-06-01",
                 "valid_until": null,
-                "value": "26.21"
+                "value": "27.26"
               }
             ]
           },
           "percentage_rate": "0.015",
+          "percentage_base_allowances": [
+            "EPA"
+          ],
           "percentage_include_individual": false,
           "option": "equalisation_element",
           "option_choices": [
@@ -3035,7 +3207,7 @@
               "section": "Art. 38 c. 5 - Secondo livello di contrattazione",
               "quote": "Laddove a livello territoriale non si pervenisse ad un accordo entro i termini previsti dalla procedura di cui al comma 2 del presente articolo, ai lavoratori interessati sarà corrisposto a titolo di elemento perequativo un’erogazione pari al 1,5% del minimo conglobato, provvisoria ed assorbibile da eventuali accordi di secondo livello sottoscritti nel triennio di riferimento. Trascorso tale termine l’importo diventerà definitivo e non riassorbibile da nessuna erogazione successiva concessa a titolo di contrattazione di secondo livello."
             },
-            "transformation": "1.5% a month of the minimo of the level, where the contingenza and the EDR of 10.33 are conglobated (nota to art. 61); the scatti and the individual elements stay out of its base, and the EPA too, which art. 37 c. 2, art. 61 c. 1 (points 1 and 10), art. 74 and the tables of pp. 80-82 list apart from the minimo. The text does not say the period: the minimo conglobato is a monthly amount, so the 1.5% is monthly. Art. 61 c. 1 point 5 counts the erogazioni of art. 38 in the retribuzione globale, so it is paid in the 14 mensilità, and art. 37 c. 2 in the TFR base (worker-favourable reading where the text is silent). Paid only when the employer states the option equalisation_element no_agreement. The monthly values are 1.5% of the minimo of each tranche. An apprentice is paid it whole, as the EPA: art. 57 c. 8 reduces the minimo contrattuale alone (worker-favourable reading). The text does not define the 'minimo conglobato' and leaves the other reading open: the EPA inside the base, as the Confetra circular 283/2024 calls it an integral part of the minimo. That reading favours the worker, by EUR 0.35 a month at this level in 2026 and EUR 1.05 from June 2027.",
+            "transformation": "1.5% a month of the minimo of the level, where the contingenza and the EDR of 10.33 are conglobated (nota to art. 61), and of its EPA; the scatti and the individual elements stay out of the base. The text does not say the period: the minimo conglobato is a monthly amount, so the 1.5% is monthly. Art. 61 c. 1 point 5 counts the erogazioni of art. 38 in the retribuzione globale, so it is paid in the 14 mensilità, and art. 37 c. 2 in the TFR base (worker-favourable reading where the text is silent). Paid only when the employer states the option equalisation_element no_agreement. The monthly values are 1.5% of the minimo and the EPA of each tranche. An apprentice is paid it whole, as the EPA: art. 57 c. 8 reduces the minimo contrattuale alone (worker-favourable reading). The text does not define the 'minimo conglobato'. For the EPA in the base: 'L’EPA avrà effetto su tutti gli istituti contrattuali e di Legge' (p. 82), and the Confetra circular 283/2024 calls it an integral part of the minimo. Against: art. 50 c. 2 (p. 63) lists 'minimo tabellare conglobato, EPA, scatti di anzianità' one after the other, as do art. 37 c. 2, art. 61 c. 1, art. 74 and the tables of pp. 80-82. The words lean to the second and do not settle it, so the reading that favours the worker is taken. The other reading, the minimo alone, is EUR 0.35 a month less in the tranche of 2026-01-01 and EUR 1.05 less in that of 2027-06-01.",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
@@ -3782,26 +3954,29 @@
               {
                 "valid_from": "2025-01-01",
                 "valid_until": "2026-01-01",
-                "value": "26.10"
+                "value": "26.50"
               },
               {
                 "valid_from": "2026-01-01",
                 "valid_until": "2027-01-01",
-                "value": "26.64"
+                "value": "27.04"
               },
               {
                 "valid_from": "2027-01-01",
                 "valid_until": "2027-06-01",
-                "value": "26.64"
+                "value": "27.44"
               },
               {
                 "valid_from": "2027-06-01",
                 "valid_until": null,
-                "value": "26.78"
+                "value": "27.98"
               }
             ]
           },
           "percentage_rate": "0.015",
+          "percentage_base_allowances": [
+            "EPA"
+          ],
           "percentage_include_individual": false,
           "option": "equalisation_element",
           "option_choices": [
@@ -3822,7 +3997,7 @@
               "section": "Art. 38 c. 5 - Secondo livello di contrattazione",
               "quote": "Laddove a livello territoriale non si pervenisse ad un accordo entro i termini previsti dalla procedura di cui al comma 2 del presente articolo, ai lavoratori interessati sarà corrisposto a titolo di elemento perequativo un’erogazione pari al 1,5% del minimo conglobato, provvisoria ed assorbibile da eventuali accordi di secondo livello sottoscritti nel triennio di riferimento. Trascorso tale termine l’importo diventerà definitivo e non riassorbibile da nessuna erogazione successiva concessa a titolo di contrattazione di secondo livello."
             },
-            "transformation": "1.5% a month of the minimo of the level, where the contingenza and the EDR of 10.33 are conglobated (nota to art. 61); the scatti and the individual elements stay out of its base, and the EPA too, which art. 37 c. 2, art. 61 c. 1 (points 1 and 10), art. 74 and the tables of pp. 80-82 list apart from the minimo. The text does not say the period: the minimo conglobato is a monthly amount, so the 1.5% is monthly. Art. 61 c. 1 point 5 counts the erogazioni of art. 38 in the retribuzione globale, so it is paid in the 14 mensilità, and art. 37 c. 2 in the TFR base (worker-favourable reading where the text is silent). Paid only when the employer states the option equalisation_element no_agreement. The monthly values are 1.5% of the minimo of each tranche. An apprentice is paid it whole, as the EPA: art. 57 c. 8 reduces the minimo contrattuale alone (worker-favourable reading). The text does not define the 'minimo conglobato' and leaves the other reading open: the EPA inside the base, as the Confetra circular 283/2024 calls it an integral part of the minimo. That reading favours the worker, by EUR 0.40 a month at this level in 2026 and EUR 1.20 from June 2027.",
+            "transformation": "1.5% a month of the minimo of the level, where the contingenza and the EDR of 10.33 are conglobated (nota to art. 61), and of its EPA; the scatti and the individual elements stay out of the base. The text does not say the period: the minimo conglobato is a monthly amount, so the 1.5% is monthly. Art. 61 c. 1 point 5 counts the erogazioni of art. 38 in the retribuzione globale, so it is paid in the 14 mensilità, and art. 37 c. 2 in the TFR base (worker-favourable reading where the text is silent). Paid only when the employer states the option equalisation_element no_agreement. The monthly values are 1.5% of the minimo and the EPA of each tranche. An apprentice is paid it whole, as the EPA: art. 57 c. 8 reduces the minimo contrattuale alone (worker-favourable reading). The text does not define the 'minimo conglobato'. For the EPA in the base: 'L’EPA avrà effetto su tutti gli istituti contrattuali e di Legge' (p. 82), and the Confetra circular 283/2024 calls it an integral part of the minimo. Against: art. 50 c. 2 (p. 63) lists 'minimo tabellare conglobato, EPA, scatti di anzianità' one after the other, as do art. 37 c. 2, art. 61 c. 1, art. 74 and the tables of pp. 80-82. The words lean to the second and do not settle it, so the reading that favours the worker is taken. The other reading, the minimo alone, is EUR 0.40 a month less in the tranche of 2026-01-01 and EUR 1.20 less in that of 2027-06-01.",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
@@ -4542,26 +4717,29 @@
               {
                 "valid_from": "2025-01-01",
                 "valid_until": "2026-01-01",
-                "value": "26.80"
+                "value": "27.20"
               },
               {
                 "valid_from": "2026-01-01",
                 "valid_until": "2027-01-01",
-                "value": "27.35"
+                "value": "27.75"
               },
               {
                 "valid_from": "2027-01-01",
                 "valid_until": "2027-06-01",
-                "value": "27.35"
+                "value": "28.15"
               },
               {
                 "valid_from": "2027-06-01",
                 "valid_until": null,
-                "value": "27.49"
+                "value": "28.69"
               }
             ]
           },
           "percentage_rate": "0.015",
+          "percentage_base_allowances": [
+            "EPA"
+          ],
           "percentage_include_individual": false,
           "option": "equalisation_element",
           "option_choices": [
@@ -4582,7 +4760,7 @@
               "section": "Art. 38 c. 5 - Secondo livello di contrattazione",
               "quote": "Laddove a livello territoriale non si pervenisse ad un accordo entro i termini previsti dalla procedura di cui al comma 2 del presente articolo, ai lavoratori interessati sarà corrisposto a titolo di elemento perequativo un’erogazione pari al 1,5% del minimo conglobato, provvisoria ed assorbibile da eventuali accordi di secondo livello sottoscritti nel triennio di riferimento. Trascorso tale termine l’importo diventerà definitivo e non riassorbibile da nessuna erogazione successiva concessa a titolo di contrattazione di secondo livello."
             },
-            "transformation": "1.5% a month of the minimo of the level, where the contingenza and the EDR of 10.33 are conglobated (nota to art. 61); the scatti and the individual elements stay out of its base, and the EPA too, which art. 37 c. 2, art. 61 c. 1 (points 1 and 10), art. 74 and the tables of pp. 80-82 list apart from the minimo. The text does not say the period: the minimo conglobato is a monthly amount, so the 1.5% is monthly. Art. 61 c. 1 point 5 counts the erogazioni of art. 38 in the retribuzione globale, so it is paid in the 14 mensilità, and art. 37 c. 2 in the TFR base (worker-favourable reading where the text is silent). Paid only when the employer states the option equalisation_element no_agreement. The monthly values are 1.5% of the minimo of each tranche. An apprentice is paid it whole, as the EPA: art. 57 c. 8 reduces the minimo contrattuale alone (worker-favourable reading). The text does not define the 'minimo conglobato' and leaves the other reading open: the EPA inside the base, as the Confetra circular 283/2024 calls it an integral part of the minimo. That reading favours the worker, by EUR 0.40 a month at this level in 2026 and EUR 1.20 from June 2027.",
+            "transformation": "1.5% a month of the minimo of the level, where the contingenza and the EDR of 10.33 are conglobated (nota to art. 61), and of its EPA; the scatti and the individual elements stay out of the base. The text does not say the period: the minimo conglobato is a monthly amount, so the 1.5% is monthly. Art. 61 c. 1 point 5 counts the erogazioni of art. 38 in the retribuzione globale, so it is paid in the 14 mensilità, and art. 37 c. 2 in the TFR base (worker-favourable reading where the text is silent). Paid only when the employer states the option equalisation_element no_agreement. The monthly values are 1.5% of the minimo and the EPA of each tranche. An apprentice is paid it whole, as the EPA: art. 57 c. 8 reduces the minimo contrattuale alone (worker-favourable reading). The text does not define the 'minimo conglobato'. For the EPA in the base: 'L’EPA avrà effetto su tutti gli istituti contrattuali e di Legge' (p. 82), and the Confetra circular 283/2024 calls it an integral part of the minimo. Against: art. 50 c. 2 (p. 63) lists 'minimo tabellare conglobato, EPA, scatti di anzianità' one after the other, as do art. 37 c. 2, art. 61 c. 1, art. 74 and the tables of pp. 80-82. The words lean to the second and do not settle it, so the reading that favours the worker is taken. The other reading, the minimo alone, is EUR 0.40 a month less in the tranche of 2026-01-01 and EUR 1.20 less in that of 2027-06-01.",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
@@ -5415,26 +5593,29 @@
               {
                 "valid_from": "2025-01-01",
                 "valid_until": "2026-01-01",
-                "value": "28.17"
+                "value": "28.62"
               },
               {
                 "valid_from": "2026-01-01",
                 "valid_until": "2027-01-01",
-                "value": "28.75"
+                "value": "29.20"
               },
               {
                 "valid_from": "2027-01-01",
                 "valid_until": "2027-06-01",
-                "value": "28.75"
+                "value": "29.65"
               },
               {
                 "valid_from": "2027-06-01",
                 "valid_until": null,
-                "value": "28.90"
+                "value": "30.25"
               }
             ]
           },
           "percentage_rate": "0.015",
+          "percentage_base_allowances": [
+            "EPA"
+          ],
           "percentage_include_individual": false,
           "option": "equalisation_element",
           "option_choices": [
@@ -5455,7 +5636,7 @@
               "section": "Art. 38 c. 5 - Secondo livello di contrattazione",
               "quote": "Laddove a livello territoriale non si pervenisse ad un accordo entro i termini previsti dalla procedura di cui al comma 2 del presente articolo, ai lavoratori interessati sarà corrisposto a titolo di elemento perequativo un’erogazione pari al 1,5% del minimo conglobato, provvisoria ed assorbibile da eventuali accordi di secondo livello sottoscritti nel triennio di riferimento. Trascorso tale termine l’importo diventerà definitivo e non riassorbibile da nessuna erogazione successiva concessa a titolo di contrattazione di secondo livello."
             },
-            "transformation": "1.5% a month of the minimo of the level, where the contingenza and the EDR of 10.33 are conglobated (nota to art. 61); the scatti and the individual elements stay out of its base, and the EPA too, which art. 37 c. 2, art. 61 c. 1 (points 1 and 10), art. 74 and the tables of pp. 80-82 list apart from the minimo. The text does not say the period: the minimo conglobato is a monthly amount, so the 1.5% is monthly. Art. 61 c. 1 point 5 counts the erogazioni of art. 38 in the retribuzione globale, so it is paid in the 14 mensilità, and art. 37 c. 2 in the TFR base (worker-favourable reading where the text is silent). Paid only when the employer states the option equalisation_element no_agreement. The monthly values are 1.5% of the minimo of each tranche. An apprentice is paid it whole, as the EPA: art. 57 c. 8 reduces the minimo contrattuale alone (worker-favourable reading). The text does not define the 'minimo conglobato' and leaves the other reading open: the EPA inside the base, as the Confetra circular 283/2024 calls it an integral part of the minimo. That reading favours the worker, by EUR 0.45 a month at this level in 2026 and EUR 1.35 from June 2027.",
+            "transformation": "1.5% a month of the minimo of the level, where the contingenza and the EDR of 10.33 are conglobated (nota to art. 61), and of its EPA; the scatti and the individual elements stay out of the base. The text does not say the period: the minimo conglobato is a monthly amount, so the 1.5% is monthly. Art. 61 c. 1 point 5 counts the erogazioni of art. 38 in the retribuzione globale, so it is paid in the 14 mensilità, and art. 37 c. 2 in the TFR base (worker-favourable reading where the text is silent). Paid only when the employer states the option equalisation_element no_agreement. The monthly values are 1.5% of the minimo and the EPA of each tranche. An apprentice is paid it whole, as the EPA: art. 57 c. 8 reduces the minimo contrattuale alone (worker-favourable reading). The text does not define the 'minimo conglobato'. For the EPA in the base: 'L’EPA avrà effetto su tutti gli istituti contrattuali e di Legge' (p. 82), and the Confetra circular 283/2024 calls it an integral part of the minimo. Against: art. 50 c. 2 (p. 63) lists 'minimo tabellare conglobato, EPA, scatti di anzianità' one after the other, as do art. 37 c. 2, art. 61 c. 1, art. 74 and the tables of pp. 80-82. The words lean to the second and do not settle it, so the reading that favours the worker is taken. The other reading, the minimo alone, is EUR 0.45 a month less in the tranche of 2026-01-01 and EUR 1.35 less in that of 2027-06-01.",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
@@ -6288,26 +6469,29 @@
               {
                 "valid_from": "2025-01-01",
                 "valid_until": "2026-01-01",
-                "value": "28.96"
+                "value": "29.41"
               },
               {
                 "valid_from": "2026-01-01",
                 "valid_until": "2027-01-01",
-                "value": "29.56"
+                "value": "30.01"
               },
               {
                 "valid_from": "2027-01-01",
                 "valid_until": "2027-06-01",
-                "value": "29.56"
+                "value": "30.46"
               },
               {
                 "valid_from": "2027-06-01",
                 "valid_until": null,
-                "value": "29.71"
+                "value": "31.06"
               }
             ]
           },
           "percentage_rate": "0.015",
+          "percentage_base_allowances": [
+            "EPA"
+          ],
           "percentage_include_individual": false,
           "option": "equalisation_element",
           "option_choices": [
@@ -6328,7 +6512,7 @@
               "section": "Art. 38 c. 5 - Secondo livello di contrattazione",
               "quote": "Laddove a livello territoriale non si pervenisse ad un accordo entro i termini previsti dalla procedura di cui al comma 2 del presente articolo, ai lavoratori interessati sarà corrisposto a titolo di elemento perequativo un’erogazione pari al 1,5% del minimo conglobato, provvisoria ed assorbibile da eventuali accordi di secondo livello sottoscritti nel triennio di riferimento. Trascorso tale termine l’importo diventerà definitivo e non riassorbibile da nessuna erogazione successiva concessa a titolo di contrattazione di secondo livello."
             },
-            "transformation": "1.5% a month of the minimo of the level, where the contingenza and the EDR of 10.33 are conglobated (nota to art. 61); the scatti and the individual elements stay out of its base, and the EPA too, which art. 37 c. 2, art. 61 c. 1 (points 1 and 10), art. 74 and the tables of pp. 80-82 list apart from the minimo. The text does not say the period: the minimo conglobato is a monthly amount, so the 1.5% is monthly. Art. 61 c. 1 point 5 counts the erogazioni of art. 38 in the retribuzione globale, so it is paid in the 14 mensilità, and art. 37 c. 2 in the TFR base (worker-favourable reading where the text is silent). Paid only when the employer states the option equalisation_element no_agreement. The monthly values are 1.5% of the minimo of each tranche. An apprentice is paid it whole, as the EPA: art. 57 c. 8 reduces the minimo contrattuale alone (worker-favourable reading). The text does not define the 'minimo conglobato' and leaves the other reading open: the EPA inside the base, as the Confetra circular 283/2024 calls it an integral part of the minimo. That reading favours the worker, by EUR 0.45 a month at this level in 2026 and EUR 1.35 from June 2027.",
+            "transformation": "1.5% a month of the minimo of the level, where the contingenza and the EDR of 10.33 are conglobated (nota to art. 61), and of its EPA; the scatti and the individual elements stay out of the base. The text does not say the period: the minimo conglobato is a monthly amount, so the 1.5% is monthly. Art. 61 c. 1 point 5 counts the erogazioni of art. 38 in the retribuzione globale, so it is paid in the 14 mensilità, and art. 37 c. 2 in the TFR base (worker-favourable reading where the text is silent). Paid only when the employer states the option equalisation_element no_agreement. The monthly values are 1.5% of the minimo and the EPA of each tranche. An apprentice is paid it whole, as the EPA: art. 57 c. 8 reduces the minimo contrattuale alone (worker-favourable reading). The text does not define the 'minimo conglobato'. For the EPA in the base: 'L’EPA avrà effetto su tutti gli istituti contrattuali e di Legge' (p. 82), and the Confetra circular 283/2024 calls it an integral part of the minimo. Against: art. 50 c. 2 (p. 63) lists 'minimo tabellare conglobato, EPA, scatti di anzianità' one after the other, as do art. 37 c. 2, art. 61 c. 1, art. 74 and the tables of pp. 80-82. The words lean to the second and do not settle it, so the reading that favours the worker is taken. The other reading, the minimo alone, is EUR 0.45 a month less in the tranche of 2026-01-01 and EUR 1.35 less in that of 2027-06-01.",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
@@ -7161,26 +7345,29 @@
               {
                 "valid_from": "2025-01-01",
                 "valid_until": "2026-01-01",
-                "value": "32.06"
+                "value": "32.61"
               },
               {
                 "valid_from": "2026-01-01",
                 "valid_until": "2027-01-01",
-                "value": "32.72"
+                "value": "33.27"
               },
               {
                 "valid_from": "2027-01-01",
                 "valid_until": "2027-06-01",
-                "value": "32.72"
+                "value": "33.82"
               },
               {
                 "valid_from": "2027-06-01",
                 "valid_until": null,
-                "value": "32.89"
+                "value": "34.54"
               }
             ]
           },
           "percentage_rate": "0.015",
+          "percentage_base_allowances": [
+            "EPA"
+          ],
           "percentage_include_individual": false,
           "option": "equalisation_element",
           "option_choices": [
@@ -7201,7 +7388,7 @@
               "section": "Art. 38 c. 5 - Secondo livello di contrattazione",
               "quote": "Laddove a livello territoriale non si pervenisse ad un accordo entro i termini previsti dalla procedura di cui al comma 2 del presente articolo, ai lavoratori interessati sarà corrisposto a titolo di elemento perequativo un’erogazione pari al 1,5% del minimo conglobato, provvisoria ed assorbibile da eventuali accordi di secondo livello sottoscritti nel triennio di riferimento. Trascorso tale termine l’importo diventerà definitivo e non riassorbibile da nessuna erogazione successiva concessa a titolo di contrattazione di secondo livello."
             },
-            "transformation": "1.5% a month of the minimo of the level, where the contingenza and the EDR of 10.33 are conglobated (nota to art. 61); the scatti and the individual elements stay out of its base, and the EPA too, which art. 37 c. 2, art. 61 c. 1 (points 1 and 10), art. 74 and the tables of pp. 80-82 list apart from the minimo. The text does not say the period: the minimo conglobato is a monthly amount, so the 1.5% is monthly. Art. 61 c. 1 point 5 counts the erogazioni of art. 38 in the retribuzione globale, so it is paid in the 14 mensilità, and art. 37 c. 2 in the TFR base (worker-favourable reading where the text is silent). Paid only when the employer states the option equalisation_element no_agreement. The monthly values are 1.5% of the minimo of each tranche. An apprentice is paid it whole, as the EPA: art. 57 c. 8 reduces the minimo contrattuale alone (worker-favourable reading). The text does not define the 'minimo conglobato' and leaves the other reading open: the EPA inside the base, as the Confetra circular 283/2024 calls it an integral part of the minimo. That reading favours the worker, by EUR 0.55 a month at this level in 2026 and EUR 1.65 from June 2027.",
+            "transformation": "1.5% a month of the minimo of the level, where the contingenza and the EDR of 10.33 are conglobated (nota to art. 61), and of its EPA; the scatti and the individual elements stay out of the base. The text does not say the period: the minimo conglobato is a monthly amount, so the 1.5% is monthly. Art. 61 c. 1 point 5 counts the erogazioni of art. 38 in the retribuzione globale, so it is paid in the 14 mensilità, and art. 37 c. 2 in the TFR base (worker-favourable reading where the text is silent). Paid only when the employer states the option equalisation_element no_agreement. The monthly values are 1.5% of the minimo and the EPA of each tranche. An apprentice is paid it whole, as the EPA: art. 57 c. 8 reduces the minimo contrattuale alone (worker-favourable reading). The text does not define the 'minimo conglobato'. For the EPA in the base: 'L’EPA avrà effetto su tutti gli istituti contrattuali e di Legge' (p. 82), and the Confetra circular 283/2024 calls it an integral part of the minimo. Against: art. 50 c. 2 (p. 63) lists 'minimo tabellare conglobato, EPA, scatti di anzianità' one after the other, as do art. 37 c. 2, art. 61 c. 1, art. 74 and the tables of pp. 80-82. The words lean to the second and do not settle it, so the reading that favours the worker is taken. The other reading, the minimo alone, is EUR 0.55 a month less in the tranche of 2026-01-01 and EUR 1.65 less in that of 2027-06-01.",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
@@ -8034,26 +8221,29 @@
               {
                 "valid_from": "2025-01-01",
                 "valid_until": "2026-01-01",
-                "value": "34.90"
+                "value": "35.45"
               },
               {
                 "valid_from": "2026-01-01",
                 "valid_until": "2027-01-01",
-                "value": "35.62"
+                "value": "36.17"
               },
               {
                 "valid_from": "2027-01-01",
                 "valid_until": "2027-06-01",
-                "value": "35.62"
+                "value": "36.72"
               },
               {
                 "valid_from": "2027-06-01",
                 "valid_until": null,
-                "value": "35.80"
+                "value": "37.45"
               }
             ]
           },
           "percentage_rate": "0.015",
+          "percentage_base_allowances": [
+            "EPA"
+          ],
           "percentage_include_individual": false,
           "option": "equalisation_element",
           "option_choices": [
@@ -8074,7 +8264,7 @@
               "section": "Art. 38 c. 5 - Secondo livello di contrattazione",
               "quote": "Laddove a livello territoriale non si pervenisse ad un accordo entro i termini previsti dalla procedura di cui al comma 2 del presente articolo, ai lavoratori interessati sarà corrisposto a titolo di elemento perequativo un’erogazione pari al 1,5% del minimo conglobato, provvisoria ed assorbibile da eventuali accordi di secondo livello sottoscritti nel triennio di riferimento. Trascorso tale termine l’importo diventerà definitivo e non riassorbibile da nessuna erogazione successiva concessa a titolo di contrattazione di secondo livello."
             },
-            "transformation": "1.5% a month of the minimo of the level, where the contingenza and the EDR of 10.33 are conglobated (nota to art. 61); the scatti and the individual elements stay out of its base, and the EPA too, which art. 37 c. 2, art. 61 c. 1 (points 1 and 10), art. 74 and the tables of pp. 80-82 list apart from the minimo. The text does not say the period: the minimo conglobato is a monthly amount, so the 1.5% is monthly. Art. 61 c. 1 point 5 counts the erogazioni of art. 38 in the retribuzione globale, so it is paid in the 14 mensilità, and art. 37 c. 2 in the TFR base (worker-favourable reading where the text is silent). Paid only when the employer states the option equalisation_element no_agreement. The monthly values are 1.5% of the minimo of each tranche. An apprentice is paid it whole, as the EPA: art. 57 c. 8 reduces the minimo contrattuale alone (worker-favourable reading). The text does not define the 'minimo conglobato' and leaves the other reading open: the EPA inside the base, as the Confetra circular 283/2024 calls it an integral part of the minimo. That reading favours the worker, by EUR 0.55 a month at this level in 2026 and EUR 1.65 from June 2027.",
+            "transformation": "1.5% a month of the minimo of the level, where the contingenza and the EDR of 10.33 are conglobated (nota to art. 61), and of its EPA; the scatti and the individual elements stay out of the base. The text does not say the period: the minimo conglobato is a monthly amount, so the 1.5% is monthly. Art. 61 c. 1 point 5 counts the erogazioni of art. 38 in the retribuzione globale, so it is paid in the 14 mensilità, and art. 37 c. 2 in the TFR base (worker-favourable reading where the text is silent). Paid only when the employer states the option equalisation_element no_agreement. The monthly values are 1.5% of the minimo and the EPA of each tranche. An apprentice is paid it whole, as the EPA: art. 57 c. 8 reduces the minimo contrattuale alone (worker-favourable reading). The text does not define the 'minimo conglobato'. For the EPA in the base: 'L’EPA avrà effetto su tutti gli istituti contrattuali e di Legge' (p. 82), and the Confetra circular 283/2024 calls it an integral part of the minimo. Against: art. 50 c. 2 (p. 63) lists 'minimo tabellare conglobato, EPA, scatti di anzianità' one after the other, as do art. 37 c. 2, art. 61 c. 1, art. 74 and the tables of pp. 80-82. The words lean to the second and do not settle it, so the reading that favours the worker is taken. The other reading, the minimo alone, is EUR 0.55 a month less in the tranche of 2026-01-01 and EUR 1.65 less in that of 2027-06-01.",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
@@ -8946,26 +9136,29 @@
               {
                 "valid_from": "2025-01-01",
                 "valid_until": "2026-01-01",
-                "value": "37.16"
+                "value": "37.86"
               },
               {
                 "valid_from": "2026-01-01",
                 "valid_until": "2027-01-01",
-                "value": "37.92"
+                "value": "38.62"
               },
               {
                 "valid_from": "2027-01-01",
                 "valid_until": "2027-06-01",
-                "value": "37.92"
+                "value": "39.32"
               },
               {
                 "valid_from": "2027-06-01",
                 "valid_until": null,
-                "value": "38.12"
+                "value": "40.22"
               }
             ]
           },
           "percentage_rate": "0.015",
+          "percentage_base_allowances": [
+            "EPA"
+          ],
           "percentage_include_individual": false,
           "option": "equalisation_element",
           "option_choices": [
@@ -8986,7 +9179,7 @@
               "section": "Art. 38 c. 5 - Secondo livello di contrattazione",
               "quote": "Laddove a livello territoriale non si pervenisse ad un accordo entro i termini previsti dalla procedura di cui al comma 2 del presente articolo, ai lavoratori interessati sarà corrisposto a titolo di elemento perequativo un’erogazione pari al 1,5% del minimo conglobato, provvisoria ed assorbibile da eventuali accordi di secondo livello sottoscritti nel triennio di riferimento. Trascorso tale termine l’importo diventerà definitivo e non riassorbibile da nessuna erogazione successiva concessa a titolo di contrattazione di secondo livello."
             },
-            "transformation": "1.5% a month of the minimo of the level, where the contingenza and the EDR of 10.33 are conglobated (nota to art. 61); the scatti and the individual elements stay out of its base, and the EPA too, which art. 37 c. 2, art. 61 c. 1 (points 1 and 10), art. 74 and the tables of pp. 80-82 list apart from the minimo. The text does not say the period: the minimo conglobato is a monthly amount, so the 1.5% is monthly. Art. 61 c. 1 point 5 counts the erogazioni of art. 38 in the retribuzione globale, so it is paid in the 14 mensilità, and art. 37 c. 2 in the TFR base (worker-favourable reading where the text is silent). Paid only when the employer states the option equalisation_element no_agreement. The monthly values are 1.5% of the minimo of each tranche. An apprentice is paid it whole, as the EPA: art. 57 c. 8 reduces the minimo contrattuale alone (worker-favourable reading). The text does not define the 'minimo conglobato' and leaves the other reading open: the EPA inside the base, as the Confetra circular 283/2024 calls it an integral part of the minimo. That reading favours the worker, by EUR 0.70 a month at this level in 2026 and EUR 2.10 from June 2027.",
+            "transformation": "1.5% a month of the minimo of the level, where the contingenza and the EDR of 10.33 are conglobated (nota to art. 61), and of its EPA; the scatti and the individual elements stay out of the base. The text does not say the period: the minimo conglobato is a monthly amount, so the 1.5% is monthly. Art. 61 c. 1 point 5 counts the erogazioni of art. 38 in the retribuzione globale, so it is paid in the 14 mensilità, and art. 37 c. 2 in the TFR base (worker-favourable reading where the text is silent). Paid only when the employer states the option equalisation_element no_agreement. The monthly values are 1.5% of the minimo and the EPA of each tranche. An apprentice is paid it whole, as the EPA: art. 57 c. 8 reduces the minimo contrattuale alone (worker-favourable reading). The text does not define the 'minimo conglobato'. For the EPA in the base: 'L’EPA avrà effetto su tutti gli istituti contrattuali e di Legge' (p. 82), and the Confetra circular 283/2024 calls it an integral part of the minimo. Against: art. 50 c. 2 (p. 63) lists 'minimo tabellare conglobato, EPA, scatti di anzianità' one after the other, as do art. 37 c. 2, art. 61 c. 1, art. 74 and the tables of pp. 80-82. The words lean to the second and do not settle it, so the reading that favours the worker is taken. The other reading, the minimo alone, is EUR 0.70 a month less in the tranche of 2026-01-01 and EUR 2.10 less in that of 2027-06-01.",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
@@ -9466,7 +9659,7 @@
     "effective_until": null,
     "source": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
     "verification_status": "unverified",
-    "source_hash": "71d0c0ed4cfabc6d85c4e23e19fe3c2341a78205f871d945e7ca9888ce9f8677",
+    "source_hash": "9f9824e1adbfff7e8ca42071c7854fea1e005901a3d2b8bfe112139955bcc1cb",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -16231,6 +16424,103 @@
         ]
       },
       {
+        "id": "2026-12-24-gpt-logistica-trasporto-confetra-equalisation-base",
+        "date": "2026-12-24",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "scope": "The base of the 1.5% of art. 38 (PDF p. 56): whether the 'minimo conglobato' holds the EPA. Pages 56, 61, 63, 82 and 86 of the testo unico, on the page images, without this file nor its answers.",
+        "independence": "separate_model",
+        "checked": [
+          "levels[*].fixed_allowances[ELEMENTO_PEREQUATIVO]"
+        ],
+        "outcome": "flagged",
+        "sources": [
+          {
+            "url": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
+            "sha256": "99d743d0924958c9cea8e80ec97377763090ad2b3b84d1a4bb8aa5900f0d6e24"
+          }
+        ],
+        "findings": [
+          "OPEN: the pages do not settle whether the 'minimo conglobato' of the 1.5% holds the EPA. Art. 50 c. 2 (p. 63) lists 'minimo tabellare conglobato, EPA' one after the other; p. 82 says 'L’EPA avrà effetto su tutti gli istituti contrattuali e di Legge'. The reader leans to the EPA out, with moderate confidence and not conclusively."
+        ]
+      },
+      {
+        "id": "2026-12-24-ai-logistica-trasporto-confetra-equalisation-base",
+        "date": "2026-12-24",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "The base of the 1.5% of art. 38 c. 5, after the blind reading of its pages.",
+        "independence": "same_process",
+        "checked": [
+          "levels[*].fixed_allowances[ELEMENTO_PEREQUATIVO]"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
+            "sha256": "99d743d0924958c9cea8e80ec97377763090ad2b3b84d1a4bb8aa5900f0d6e24"
+          }
+        ],
+        "findings": [
+          "The text does not settle the point, so the reading that favours the worker is taken, against the lean of the blind reader: the EPA enters the base of the rate. 3S in 2026: 29.56 before, 30.01 now; from June 2027 29.71 before, 31.06 now. The other reading is declared with its amount at each level."
+        ]
+      },
+      {
+        "id": "2026-12-24-ai-logistica-trasporto-confetra-renewal-increments",
+        "date": "2026-12-24",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "The renewal of 6 December 2024 for the 5% of L. 199/2025 art. 1 c. 7: the minimo before it (tables of pp. 80-81, each value less the increase printed) and the EPA it created (p. 82), against circ. 2/E/2026 par. 1.",
+        "independence": "same_process",
+        "checked": [
+          "parameters.renewals"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.agenziaentrate.gov.it/portale/documents/20143/9680913/Circolare+n.+2+del+24+febbraio+2026.pdf/a340d513-97f7-061b-108f-cbf31ceb21d9",
+            "sha256": "5847d45c1c1c7f21b4574bf2487289ac4268fb14b661f5165efe2a73030109d1"
+          },
+          {
+            "url": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
+            "sha256": "99d743d0924958c9cea8e80ec97377763090ad2b3b84d1a4bb8aa5900f0d6e24"
+          }
+        ],
+        "findings": [
+          "The file listed no renewal, so every run of an eligible worker had a blocker and the ordinary IRPEF on the whole pay."
+        ]
+      },
+      {
+        "id": "2026-12-24-gpt-logistica-trasporto-confetra-renewal-increments-recheck",
+        "date": "2026-12-24",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "scope": "The circular on the 5%, the tables of pp. 80-82 and arts. 15, 38 and 45, on the page images alone, without the data nor our reasoning.",
+        "independence": "separate_model",
+        "checked": [
+          "parameters.renewals"
+        ],
+        "rechecks": [
+          "2026-12-24-ai-logistica-trasporto-confetra-renewal-increments"
+        ],
+        "outcome": "flagged",
+        "sources": [
+          {
+            "url": "https://www.agenziaentrate.gov.it/portale/documents/20143/9680913/Circolare+n.+2+del+24+febbraio+2026.pdf/a340d513-97f7-061b-108f-cbf31ceb21d9",
+            "sha256": "5847d45c1c1c7f21b4574bf2487289ac4268fb14b661f5165efe2a73030109d1"
+          },
+          {
+            "url": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
+            "sha256": "99d743d0924958c9cea8e80ec97377763090ad2b3b84d1a4bb8aa5900f0d6e24"
+          }
+        ],
+        "findings": [
+          "Every minimo before the renewal is the one in the data, but for level 6: the reader took the increase as 74.23. The page image, read again, prints (+74,33): 1,592.38 - 74.33 = 1,518.05, the amount in the data.",
+          "The EPA is part of the increase and has effect on every institute, so its increase is under the 5% in the twelve months, the 13th and the 14th. The reader notes that no page says it did not exist before: the increase of 120.00 at B3 and 90.00 at 3S against the same EPA in the last table answers it.",
+          "OPEN: the circular does not name an allowance measured on the minimo. For the 5%: the allowance rises with the minimo, it is monthly pay, and it is not on the list of what is excluded. Against: the circular speaks of increases 'previsti dai rinnovi contrattuali interessati', and the renewal does not state this one. The reader calls the 5% on the share of the renewal plausible and not certain."
+        ]
+      },
+      {
         "id": "2026-12-24-gpt-logistica-trasporto-confetra-ministry-tables",
         "date": "2026-12-24",
         "reviewer": "gpt-6-sol",
@@ -16254,6 +16544,31 @@
           "Base salary, EPA and seniority increment are equal at the nine levels of the two tables, and the EDR of 2021 at eight.",
           "Level 2: the table has an EDR of 139.20 a year, 11.60 a month. The signed text prints 11.06 (testo unico of 25 September 2025, p. 82), which is also 10.00 x 146 / 132 by the parametri: the file keeps it. The table is 0.54 a month more.",
           "The table counts the EDR of 2021 in the thirteenth and in the TFR and leaves it out of the fourteenth, as this file does: at every column the thirteenth is the total A over 12, the fourteenth is the same less the EDR, the TFR is A and B over 13.5."
+        ]
+      },
+      {
+        "id": "2026-12-24-gpt-logistica-trasporto-confetra-equalisation-base-recheck",
+        "date": "2026-12-24",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "scope": "The base of the 1.5% of art. 38 (PDF p. 56) and of the 9.80% of art. 45 (p. 61), read again on the page images after the correction, without this file nor its answers.",
+        "independence": "separate_model",
+        "checked": [
+          "levels[*].fixed_allowances[ELEMENTO_PEREQUATIVO]"
+        ],
+        "rechecks": [
+          "2026-12-24-ai-logistica-trasporto-confetra-equalisation-base"
+        ],
+        "outcome": "flagged",
+        "sources": [
+          {
+            "url": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
+            "sha256": "99d743d0924958c9cea8e80ec97377763090ad2b3b84d1a4bb8aa5900f0d6e24"
+          }
+        ],
+        "findings": [
+          "The rate and the words are confirmed: 'un’erogazione pari al 1,5% del minimo conglobato' (p. 56).",
+          "OPEN: whether that base holds the EPA. The page says neither 'minimo tabellare' nor the whole pay, and the reader finds in it no ground to count the EPA. The file keeps the EPA in, the reading that favours the worker, and declares the other with its amount."
         ]
       }
     ],

@@ -2,7 +2,8 @@
 
 Each production CCNL (the three pilots, Ristorazione collettiva, Turismo,
 Pubblici esercizi, the ANCE operai, the Cooperative sociali and the
-two Logistica Confetra), the Autoscuole, the Terme and the three of domestic work, has a
+two Logistica Confetra), the Autoscuole, the Terme, the Terziario
+Confesercenti and the three of domestic work, has a
 packet for each scenario of the minimum set of the validation review, ready
 to hand to a payroll provider.  Until a provider
 computes them they are ``engine_provisional``: valid, covering nothing,
@@ -54,6 +55,7 @@ _PILOTS = (
     "logistica-trasporto-confetra-viaggiante",
     "autoscuole-unasca",
     "aziende-termali-federterme",
+    "terziario-confesercenti",
     "lavoro-domestico-convivente",
     "lavoro-domestico-convivente-orario-ridotto",
     "lavoro-domestico-non-convivente",
@@ -108,6 +110,13 @@ _PROVIDED = {
         "employer_contributions",
         "employer_cost",
         "gross",
+        "net",
+        "tax",
+        "tfr",
+    ),
+    "terziario-confesercenti_ordinary_month": (
+        "employee_contributions",
+        "employer_contributions",
         "net",
         "tax",
         "tfr",

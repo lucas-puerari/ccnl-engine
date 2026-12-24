@@ -87,7 +87,7 @@
     },
     {
       "output": "tax",
-      "value": "175.30",
+      "value": "128.69",
       "perimeter": "IRPEF and surtaxes withheld in the run net of refunds, before tax credits",
       "tolerance": "0.01",
       "rounding": "half_up_cents",
@@ -95,7 +95,7 @@
     },
     {
       "output": "net",
-      "value": "1755.69",
+      "value": "1802.30",
       "perimeter": "Net pay of the run, before advances and deductions unrelated to payroll",
       "tolerance": "0.01",
       "rounding": "half_up_cents",
@@ -122,7 +122,8 @@
     "reviewer": "claude-opus-5-6",
     "date": "2026-12-24",
     "owner": "maintainer",
-    "review_by": "2027-06-24"
+    "review_by": "2027-06-24",
+    "rewritten_because": "The renewal of 6 December 2024 is listed: its increments in the minimo and the EPA are taxed at 5% (L. 199/2025 art. 1 c. 7)"
   },
   "versions": {
     "engine": "0.6.0",
