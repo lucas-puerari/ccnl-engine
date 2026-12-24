@@ -3,7 +3,7 @@
 
 # CCNL Coverage
 
-**12 production, 13 reviewed, 112 exploratory.**
+**14 production, 11 reviewed, 112 exploratory.**
 Only a `production` contract is paid in `operational` mode; the others
 are for simulation (see
 [Readiness](../trust/reading-a-result.md#simulation-and-operational-modes)).
