@@ -2,7 +2,7 @@
 
 Each production CCNL (the three pilots, Ristorazione collettiva, Turismo,
 Pubblici esercizi, the ANCE operai, the Cooperative sociali and the
-Logistica Confetra), the Autoscuole, the Terme, the Terziario
+two Logistica Confetra), the Autoscuole, the Terme, the Terziario
 Confesercenti and the three of domestic work, has a
 packet for each scenario of the minimum set of the validation review, ready
 to hand to a payroll provider.  Until a provider
@@ -52,6 +52,7 @@ _PILOTS = (
     "turismo-federalberghi",
     "pubblici-esercizi-fipe-angem",
     "logistica-trasporto-confetra",
+    "logistica-trasporto-confetra-viaggiante",
     "autoscuole-unasca",
     "aziende-termali-federterme",
     "terziario-confesercenti",
@@ -65,6 +66,8 @@ _NO_PENSION_FUND = frozenset({"aziende-termali-federterme"})
 _EXTRA = {
     "autoscuole-unasca_ordinary_month_own_table",
     "aziende-termali-federterme_ordinary_month_own_table",
+    "logistica-trasporto-confetra-viaggiante_ordinary_month_own_table",
+    "logistica-trasporto-confetra_ordinary_month_own_table",
     "pubblici-esercizi-fipe-angem_ordinary_month_own_table",
 }
 _PACKETS: dict[str, dict[str, Any]] = {
@@ -132,9 +135,32 @@ _PROVIDED = {
         "employee_contributions",
         "employer_contributions",
         "employer_cost",
-        "gross",
         "net",
         "tax",
+        "tfr",
+    ),
+    "logistica-trasporto-confetra_ordinary_month_own_table": (
+        "base_salary",
+        "employee_contributions",
+        "employer_contributions",
+        "employer_cost",
+        "gross",
+        "tfr",
+    ),
+    "logistica-trasporto-confetra-viaggiante_ordinary_month": (
+        "employee_contributions",
+        "employer_contributions",
+        "employer_cost",
+        "net",
+        "tax",
+        "tfr",
+    ),
+    "logistica-trasporto-confetra-viaggiante_ordinary_month_own_table": (
+        "base_salary",
+        "employee_contributions",
+        "employer_contributions",
+        "employer_cost",
+        "gross",
         "tfr",
     ),
     "pubblici-esercizi-fipe-angem_ordinary_month": (

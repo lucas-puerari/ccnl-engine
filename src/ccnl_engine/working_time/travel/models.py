@@ -155,6 +155,8 @@ class CcnlTravelAllowance(BaseModel):
             none, with a non-blocking notice.
         agreed_diaria: The levels whose diaria is the individual agreement's
             and its shares (:class:`AgreedDiaria`); ``None`` for no such level.
+        trip_agreement: The clause that lets the parties pay by the trip and
+            keeps the flat trasferta whole; ``None`` without one.
         excluded_levels: Levels paid none (Logistica art. 6: the riders).
         relocation_child_share: Share of the diaria of a transfer paid for
             each dependent child moving with the worker, the other dependants
@@ -210,6 +212,7 @@ class CcnlTravelAllowance(BaseModel):
     subsectors: tuple[str, ...] = ()
     others_agreed: bool = False
     agreed_diaria: AgreedDiaria | None = None
+    trip_agreement: RuleProvenance | None = None
     excluded_levels: tuple[str, ...] = ()
     relocation_child_share: Decimal | None = Field(default=None, gt=0, le=Decimal(1))
     relocation_days: RelocationDays | None = None

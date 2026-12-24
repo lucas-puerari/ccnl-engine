@@ -114,7 +114,7 @@ def calendar_band(
         day the counts hold in the window that ends on the first day of the
         episode.
     """
-    if band.comporto_months is None:
+    if band.full_pay_months is None:
         return band
     start, earlier = treatment.episode.started_on, treatment.earlier
     first = window_start(start, 0, band.window_months or 0)

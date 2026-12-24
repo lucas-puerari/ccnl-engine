@@ -139,6 +139,10 @@ assignments](../engine/payroll-state-next-year.md#garnishments-and-salary-assign
 
 ::: ccnl_engine.inputs.PersonalWithholdingKind
 
+::: ccnl_engine.inputs.DamageClaim
+
+::: ccnl_engine.inputs.DamagedThing
+
 ## Calendar and engine mode
 
 ::: ccnl_engine.inputs.WorkCalendar

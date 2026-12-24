@@ -144,7 +144,7 @@ def settle_extra_months(
                 quantity=accrual.fraction,
                 amount=gross,
                 month_number=14 if accrual.kind is ExtraMonthKind.FOURTEENTH else 13,
-                source=f"ratei at termination: {accrual.accrued}/12",
+                source=f"ratei: {accrual.accrued}/12",
             )
         )
         entries.append(

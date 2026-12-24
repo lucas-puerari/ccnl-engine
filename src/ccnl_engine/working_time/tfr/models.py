@@ -39,6 +39,10 @@ class SupplementTfrRule(BaseModel):
         premiums: The premiums on normal hours (night, shift, Sunday and
             holiday work) with the hours paid apart with them, and the
             part-time and multi-week hours within the normal week.
+        second_level_bonus: The productivity bonus of a second-level
+            agreement that does not say (Logistica art. 37 c. 2: in "salvo che
+            l'esclusione dal T.F.R. sia prevista dagli accordi di secondo
+            livello"); ``None`` keeps the policy of the pay item.
         provenance: Source of the rule.
     """
 
@@ -46,4 +50,5 @@ class SupplementTfrRule(BaseModel):
 
     overtime: SupplementTfr
     premiums: SupplementTfr
+    second_level_bonus: SupplementTfr | None = None
     provenance: RuleProvenance

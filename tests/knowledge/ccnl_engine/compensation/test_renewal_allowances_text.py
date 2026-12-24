@@ -77,6 +77,7 @@ def _taxed(
     run: PayrollRun,
     role: str | None = None,
     contract: Permanent | Apprentice | None = None,
+    options: dict[str, str] | None = None,
 ) -> tuple[str, str]:
     """Return the increment the run taxes at 5%, and the tax.
 
@@ -98,7 +99,7 @@ def _taxed(
                 roles=frozenset() if role is None else frozenset({role}),
                 sector=EmploymentSector.PRIVATE,
             ),
-            employer=EmployerProfile(headcount=Headcount(20)),
+            employer=EmployerProfile(headcount=Headcount(20), options=options or {}),
             prior_year=PriorYearTaxFacts(employment_income=Decimal(25_000)),
         )
     )
@@ -114,6 +115,20 @@ def test_the_epa_is_an_increment_in_every_payment(run: PayrollRun) -> None:
     """126.06 + 30.00 and 130.49 + 50.00, in June and in the thirteenth."""
     assert _taxed(_STAFF, "3", run) == ("156.06", "7.80")
     assert _taxed(_DRIVERS, "C3", run) == ("180.49", "9.02")
+
+
+def test_the_equalisation_element_of_logistica_rises_with_both() -> None:
+    """Art. 38: 1.5% of the minimo and the EPA, so of their increment too.
+
+    3S: 1,970.37 less 1,840.37 = 130.00, the EPA 30.00, 1.5% of 160.00 = 2.40.
+    """
+    taxed = _taxed(
+        _STAFF,
+        "3S",
+        PayrollRun.regular(2026, 6),
+        options={"equalisation_element": "no_agreement"},
+    )
+    assert taxed == ("162.40", "8.12")
 
 
 def test_the_cash_indemnity_of_logistica_rises_with_both() -> None:

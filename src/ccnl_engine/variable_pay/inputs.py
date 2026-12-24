@@ -39,7 +39,7 @@ __all__ = [
 
 @dataclass(frozen=True)
 class BonusEvent:
-    """One-off bonus: INPS + IRPEF (ordinary or substitute) + TFR excluded.
+    """One-off bonus: INPS and IRPEF (ordinary or substitute), out of the TFR.
 
     Attributes:
         event_date: Date the bonus is attributed to.
@@ -57,6 +57,11 @@ class BonusEvent:
             of the regime (1 January 2024 to 31 December 2026); ``None``
             means not known: ordinary IRPEF and a provisional result.  Only
             allowed with ``kind="contract_renewal"``.
+        tfr_relevant: Whether the agreement the bonus comes from puts it in
+            the TFR base; ``None`` takes the CCNL, which can put in a
+            productivity bonus (Logistica art. 37 c. 2) with a notice, and
+            without a clause leaves it out.  Only allowed with
+            ``"bonus"`` and ``"productivity_bonus"``.
 
     The prior-year income and the written waiver the regimes check are
     declared once in
@@ -69,6 +74,7 @@ class BonusEvent:
         "bonus"
     )
     agreement_signed_on: date | None = None
+    tfr_relevant: bool | None = None
 
     def __post_init__(self) -> None:  # noqa: D105
         check_amount(self.event_date, self.amount, "BonusEvent", "bonus")
@@ -86,6 +92,17 @@ class BonusEvent:
             )
             raise InvalidInputError(
                 msg, field="BonusEvent.agreement_signed_on", feature="bonus"
+            )
+        if self.tfr_relevant is None:
+            return
+        require_bool(self.tfr_relevant, "BonusEvent.tfr_relevant", feature="bonus")
+        if self.kind not in _BONUS_KINDS[:2]:
+            msg = (
+                "BonusEvent.tfr_relevant applies only to the kinds 'bonus' and "
+                f"'productivity_bonus'; got kind={self.kind!r}"
+            )
+            raise InvalidInputError(
+                msg, field="BonusEvent.tfr_relevant", feature="bonus"
             )
 
 

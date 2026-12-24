@@ -40,7 +40,7 @@ from ccnl_engine.capability.trace.services import (
 )
 from ccnl_engine.decision.models import DecisionOrigin
 from ccnl_engine.errors import DataIntegrityError
-from ccnl_engine.event.facade import BonusEvent
+from ccnl_engine.event.facade import BonusEvent, MonthlyRateiEvent
 from ccnl_engine.event.registry.handlers import _HANDLER_REGISTRY
 from ccnl_engine.event.total.handlers import EVENT_FEATURES
 from ccnl_engine.period.decision.override.services import (
@@ -61,8 +61,8 @@ if TYPE_CHECKING:
 __all__ = ["capability_report", "case_facts", "registry_errors", "validate_registry"]
 
 #: Event types whose handler is traced through a decision, not an event
-#: capability: a bonus is traced by the ``bonus_pdr`` decision of the run.
-_TRACED_BY_DECISION = frozenset({BonusEvent})
+#: capability: a bonus by the ``bonus_pdr`` one, the ratei of a month by theirs.
+_TRACED_BY_DECISION = frozenset({BonusEvent, MonthlyRateiEvent})
 
 _TAKES_CALLER_VALUES = frozenset({
     CapabilityImplementation.CALLER_SUPPLIED,

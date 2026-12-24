@@ -112,7 +112,7 @@ def test_the_late_payment_is_a_notice() -> None:
     assert not BANKED_OVERTIME_LATE.blocks
     assert BANKED_OVERTIME_LATE.status is CalculationStatus.PROVISIONAL
     assert BANKED_OVERTIME_LATE.capability == "leave"
-    assert "calculate that December again" in BANKED_OVERTIME_LATE.message
+    assert "calculate that month again" in BANKED_OVERTIME_LATE.message
 
 
 @pytest.mark.parametrize(
@@ -167,3 +167,36 @@ def test_an_unknown_account_is_not_paid() -> None:
     paid = bank_payout(account, _terms(_rules(_OWN)), PeriodId(2026, 12))
     assert paid is not None
     assert [i.code for i in paid.issues] == ["leave_history_unknown"]
+
+
+_MAY = OvertimeBank(
+    bucket=_BANK,
+    year_end=RuleProvenance(status=ProvenanceStatus.ASSUMED),
+    pay_month=5,
+    carry_years=1,
+)
+
+
+@pytest.mark.parametrize(
+    ("month", "years", "late"),
+    [(4, [2024], True), (5, [2024, 2025], True), (6, [2024, 2025], True)],
+)
+def test_the_hours_carried_into_the_next_year(
+    month: int, years: list[int], late: bool
+) -> None:
+    """May pays the hours of the year before; those of 2026 wait for May 2027."""
+    account = _account(
+        *(LeaveBalance(_BANK, y, _TWO_HOURS, _NONE) for y in (2024, 2025, 2026))
+    )
+    paid = bank_payout(account, _terms(_rules(_MAY)), PeriodId(2026, month))
+    assert paid is not None
+    assert [b.year for b in paid.account.balances if b.settled] == years
+    assert (paid.issues == (BANKED_OVERTIME_LATE,)) is late
+
+
+@pytest.mark.parametrize(("month", "late"), [(4, None), (5, False), (6, True)])
+def test_the_month_that_pays_on_time(month: int, late: bool | None) -> None:
+    """Nothing before May, no notice in May, a notice after it."""
+    account = _account(LeaveBalance(_BANK, 2025, _TWO_HOURS, _NONE))
+    paid = bank_payout(account, _terms(_rules(_MAY)), PeriodId(2026, month))
+    assert (None if paid is None else bool(paid.issues)) is late

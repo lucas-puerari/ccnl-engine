@@ -1,0 +1,197 @@
+"""What the leave of a run is worth at the hours it matured at.
+
+Only for a CCNL with :class:`~ccnl_engine.leave.hours.models.PeriodHours`:
+the buckets counted in days mature the same days at any hours, so the pay in
+force on the day they are taken or settled is not that of the months they
+matured in.  The buckets in hours mature at the hours of the month and are
+paid by the hour: nothing is added to them.
+
+The monthly pay holds the days taken at the hours in force: the difference
+is an item of its own, positive after a passage to fewer hours and negative
+after one to more.  A balance whose hours are not kept (an import, a state of
+an earlier schema) is worth the pay in force.
+"""
+
+from __future__ import annotations
+
+from datetime import date, timedelta
+from decimal import Decimal
+from itertools import pairwise
+from typing import TYPE_CHECKING
+
+from ccnl_engine.decision.models import CalculationDecision, CalculationStatus
+from ccnl_engine.employment.full_time.rules import part_time_ratio
+from ccnl_engine.leave.hours.rules import days_gap
+from ccnl_engine.leave.settlement.models import LeaveSettlement
+from ccnl_engine.ledger.models import AccountKind
+from ccnl_engine.pay_item.facade import FixedAllowanceEarning
+from ccnl_engine.pay_item.rounding.policies import money
+from ccnl_engine.pay_item.services import (
+    _make_entry,
+    _require_resolution,
+    _treatment_from_resolution,
+)
+
+if TYPE_CHECKING:
+    from ccnl_engine.leave.balance.models import LeaveAccount, LeaveBalance
+    from ccnl_engine.leave.hours.models import PeriodHours
+    from ccnl_engine.leave.settlement.models import SettlementTerms
+    from ccnl_engine.leave.types import LeaveBucket
+    from ccnl_engine.period.requests import PeriodCalculationRequest
+
+__all__ = ["day_ratio", "hours_shares", "month_ratio", "taken_difference"]
+
+_KIND = "fixed_allowance_earning"
+_ZERO = Decimal(0)
+_ONE = Decimal(1)
+_TWELVE = Decimal(12)
+
+
+def day_ratio(request: PeriodCalculationRequest, day: date) -> Decimal:
+    """Return the part-time ratio in force on ``day`` of the month of the run.
+
+    Returns:
+        The weekly hours of the stretch that holds the day over the full-time
+        ones, ``1`` for a full-time worker.
+    """
+    hours, full = request.weekly_hours, request.full_time_weekly_hours
+    for segment in request.month_segments:
+        if segment.starts_on <= day:
+            hours = segment.weekly_hours
+    if hours is None or full is None:
+        return _ONE
+    return min(Decimal(hours.value) / Decimal(full.value), _ONE) or _ONE
+
+
+def month_ratio(request: PeriodCalculationRequest) -> Decimal:
+    """Return the part-time ratio of the month of the run.
+
+    Returns:
+        The mean of the ratio of its calendar days.
+    """
+    month = request.period_id
+    if not request.month_segments:
+        return part_time_ratio(request) or _ONE
+    day, ratios = date(month.year, month.month, 1), []
+    while day.month == month.month:
+        ratios.append(day_ratio(request, day))
+        day += timedelta(days=1)
+    return sum(ratios, _ZERO) / len(ratios)
+
+
+def hours_shares(
+    account: LeaveAccount, year: int, ratio: Decimal
+) -> dict[LeaveBucket, Decimal]:
+    """Return what a day left of each bucket is worth in days of the pay in force.
+
+    Returns:
+        The share of the buckets with a balance whose hours are kept and a
+        residual above zero; the days of a balance without them count one.
+    """
+    totals: dict[LeaveBucket, tuple[Decimal, Decimal]] = {}
+    kept: set[LeaveBucket] = set()
+    for balance in account.unsettled():
+        held, left = balance.hours_twelfths, balance.residual_twelfths
+        gap = _ZERO
+        if held is not None:
+            kept.add(balance.bucket)
+            gap = days_gap(max(left, _ZERO), held, ratio, own_year=balance.year == year)
+        days, gaps = totals.get(balance.bucket, (_ZERO, _ZERO))
+        totals[balance.bucket] = (days + left, gaps + gap)
+    return {
+        bucket: _ONE + gap / days
+        for bucket, (days, gap) in totals.items()
+        if days > 0 and bucket in kept
+    }
+
+
+def _taken_gap(
+    before: LeaveBalance, account: LeaveAccount, ratio: Decimal, year: int
+) -> Decimal:
+    after = account.balance(before.bucket, before.year)
+    if before.hours_twelfths is None or after.hours_twelfths is None:
+        return _ZERO
+    days = max(before.residual_twelfths, _ZERO) - max(after.residual_twelfths, _ZERO)
+    return days_gap(
+        days,
+        before.hours_twelfths - after.hours_twelfths,
+        ratio,
+        own_year=before.year == year,
+    )
+
+
+def taken_difference(
+    accounts: tuple[tuple[LeaveAccount, Decimal], ...],
+    terms: SettlementTerms,
+    clause: PeriodHours,
+) -> LeaveSettlement | None:
+    """Pay the difference of the days taken in the run.
+
+    Args:
+        accounts: The account before the first event of the run, with any
+            ratio, then after each one, with the ratio in force on its day.
+        terms: The pay in force and what its item needs.
+        clause: The clause of the CCNL.
+
+    Returns:
+        The item of the difference, ``None`` when the days are worth the pay
+        in force or the CCNL gives no daily pay.
+    """
+    rules = terms.leave.rules
+    basis = None if rules is None else rules.termination
+    if basis is None or basis.ferie_divisor is None:
+        return None
+    year = terms.competence_period.year
+    days = sum(
+        (
+            ratio * _taken_gap(balance, after, ratio, year)
+            for (before, _), (after, ratio) in pairwise(accounts)
+            for balance in before.unsettled()
+        ),
+        _ZERO,
+    )
+    full = terms.monthly_pay / (terms.part_time_ratio or _ONE)
+    amount = money(days * full / (_TWELVE * basis.ferie_divisor))
+    if not amount:
+        return None
+    resolution = _require_resolution(terms.resolver, _KIND, terms.context)
+    treatment = _treatment_from_resolution(resolution)
+    item_id = f"leave_hours_{terms.tag}"
+    item = FixedAllowanceEarning(
+        item_id=item_id,
+        competence_period=terms.competence_period,
+        payment_date=terms.payment_date,
+        quantity=Decimal(1),
+        amount=amount,
+        source="leave taken, at the hours of the months it matured in",
+    )
+    entry = _make_entry(
+        item_id,
+        item_id,
+        _KIND,
+        terms.competence_period,
+        terms.payment_date,
+        AccountKind.CASH_EARNINGS,
+        amount,
+        policy_id=resolution.policy_id,
+    )
+    provenance = clause.provenance
+    decision = CalculationDecision(
+        capability="leave",
+        status=CalculationStatus.FINAL,
+        reason_code="hours_of_the_period",
+        rule=f"{terms.leave.ruleset}:work_rules.leave_rules.period_hours",
+        rule_version=terms.leave.version,
+        inputs={"full_time_days": days / _TWELVE, "full_time_monthly_pay": full},
+        source=None if provenance is None else provenance.location,
+        amount=amount,
+    )
+    return LeaveSettlement(
+        account=accounts[-1][0],
+        decision=decision,
+        items=(item,),
+        entries=(entry,),
+        inps_base=amount if treatment.inps else _ZERO,
+        tfr_base=amount if treatment.tfr else _ZERO,
+        irpef_base=amount if treatment.irpef else _ZERO,
+    )

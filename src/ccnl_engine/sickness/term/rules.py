@@ -19,6 +19,7 @@ if TYPE_CHECKING:
     from ccnl_engine.employment.category.models import WorkerCategory
     from ccnl_engine.provenance.source.models import SourceLocation
     from ccnl_engine.sickness.base.models import RegimeDailyBase
+    from ccnl_engine.sickness.cure.models import ThermalCure
     from ccnl_engine.sickness.day.models import SickPayRules
     from ccnl_engine.sickness.short.models import ShortSicknessDeductions
 
@@ -104,6 +105,7 @@ class SicknessTerms:
             neither the deduction nor the INPS indemnity.
         category_holidays: Holidays some categories are paid in full, when
             the one of the worker is not known.
+        thermal_cure: The clause on the thermal cures, if the CCNL has one.
     """
 
     employed: tuple[date, date] | None = None
@@ -132,3 +134,4 @@ class SicknessTerms:
     reference_wages: dict[int, Decimal] = field(default_factory=dict)
     agreed_share: Decimal = Decimal(0)
     category_holidays: frozenset[date] = frozenset()
+    thermal_cure: ThermalCure | None = None

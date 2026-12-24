@@ -174,6 +174,7 @@ def _posting(
     """
     divisor, pay = quota_of(bucket, rules, terms)
     premium = _ONE + terms.premiums.get(bucket, _ZERO)
+    premium *= terms.hours_shares.get(bucket, _ONE)
     amount = money(twelfths * pay * premium / (_TWELVE * divisor))
     item_id = f"leave_{bucket}_{terms.tag}"
     when = "termination" if terms.deadline is None else "the deadline"
@@ -260,6 +261,8 @@ def settle_leave(account: LeaveAccount, terms: SettlementTerms) -> LeaveSettleme
             bucket, twelfths, rules, terms, resolution.policy_id
         )
         inputs[f"{bucket}_divisor"] = divisor
+        if bucket in terms.hours_shares:
+            inputs[f"{bucket}_hours_share"] = terms.hours_shares[bucket]
         items.append(item)
         entries.append(entry)
         if rules.settlement_in_tfr(bucket, policy=treatment.tfr):

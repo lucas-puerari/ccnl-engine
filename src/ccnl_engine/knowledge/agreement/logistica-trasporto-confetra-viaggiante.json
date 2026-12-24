@@ -1488,26 +1488,29 @@
               {
                 "valid_from": "2025-01-01",
                 "valid_until": "2026-01-01",
-                "value": "23.95"
+                "value": "24.10"
               },
               {
                 "valid_from": "2026-01-01",
                 "valid_until": "2027-01-01",
-                "value": "24.44"
+                "value": "24.59"
               },
               {
                 "valid_from": "2027-01-01",
                 "valid_until": "2027-06-01",
-                "value": "24.44"
+                "value": "24.74"
               },
               {
                 "valid_from": "2027-06-01",
                 "valid_until": null,
-                "value": "24.57"
+                "value": "25.02"
               }
             ]
           },
           "percentage_rate": "0.015",
+          "percentage_base_allowances": [
+            "EPA"
+          ],
           "percentage_include_individual": false,
           "option": "equalisation_element",
           "option_choices": [
@@ -1528,7 +1531,7 @@
               "section": "Art. 38 c. 5 - Secondo livello di contrattazione",
               "quote": "Laddove a livello territoriale non si pervenisse ad un accordo entro i termini previsti dalla procedura di cui al comma 2 del presente articolo, ai lavoratori interessati sarà corrisposto a titolo di elemento perequativo un’erogazione pari al 1,5% del minimo conglobato, provvisoria ed assorbibile da eventuali accordi di secondo livello sottoscritti nel triennio di riferimento. Trascorso tale termine l’importo diventerà definitivo e non riassorbibile da nessuna erogazione successiva concessa a titolo di contrattazione di secondo livello."
             },
-            "transformation": "1.5% a month of the minimo of the level, where the contingenza and the EDR of 10.33 are conglobated (nota to art. 61); the scatti and the individual elements stay out of its base, and the EPA too, which art. 37 c. 2, art. 61 c. 1 (points 1 and 10), art. 74 and the tables of pp. 80-82 list apart from the minimo. The text does not say the period: the minimo conglobato is a monthly amount, so the 1.5% is monthly. Art. 61 c. 1 point 5 counts the erogazioni of art. 38 in the retribuzione globale, so it is paid in the 14 mensilità, and art. 37 c. 2 in the TFR base (worker-favourable reading where the text is silent). Paid only when the employer states the option equalisation_element no_agreement. The monthly values are 1.5% of the minimo of each tranche. An apprentice is paid it whole, as the EPA: art. 57 c. 8 reduces the minimo contrattuale alone (worker-favourable reading). The text does not define the 'minimo conglobato' and leaves the other reading open: the EPA inside the base, as the Confetra circular 283/2024 calls it an integral part of the minimo. That reading favours the worker, by EUR 0.15 a month at this level in 2026 and EUR 0.45 from June 2027.",
+            "transformation": "1.5% a month of the minimo of the level, where the contingenza and the EDR of 10.33 are conglobated (nota to art. 61), and of its EPA; the scatti and the individual elements stay out of the base. The text does not say the period: the minimo conglobato is a monthly amount, so the 1.5% is monthly. Art. 61 c. 1 point 5 counts the erogazioni of art. 38 in the retribuzione globale, so it is paid in the 14 mensilità, and art. 37 c. 2 in the TFR base (worker-favourable reading where the text is silent). Paid only when the employer states the option equalisation_element no_agreement. The monthly values are 1.5% of the minimo and the EPA of each tranche. An apprentice is paid it whole, as the EPA: art. 57 c. 8 reduces the minimo contrattuale alone (worker-favourable reading). The text does not define the 'minimo conglobato'. For the EPA in the base: 'L’EPA avrà effetto su tutti gli istituti contrattuali e di Legge' (p. 82), and the Confetra circular 283/2024 calls it an integral part of the minimo. Against: art. 50 c. 2 (p. 63) lists 'minimo tabellare conglobato, EPA, scatti di anzianità' one after the other, as do art. 37 c. 2, art. 61 c. 1, art. 74 and the tables of pp. 80-82. The words lean to the second and do not settle it, so the reading that favours the worker is taken. The other reading, the minimo alone, is EUR 0.15 a month less in the tranche of 2026-01-01 and EUR 0.45 less in that of 2027-06-01.",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
@@ -2177,26 +2180,29 @@
               {
                 "valid_from": "2025-01-01",
                 "valid_until": "2026-01-01",
-                "value": "23.95"
+                "value": "24.20"
               },
               {
                 "valid_from": "2026-01-01",
                 "valid_until": "2027-01-01",
-                "value": "24.44"
+                "value": "24.69"
               },
               {
                 "valid_from": "2027-01-01",
                 "valid_until": "2027-06-01",
-                "value": "24.44"
+                "value": "24.94"
               },
               {
                 "valid_from": "2027-06-01",
                 "valid_until": null,
-                "value": "24.57"
+                "value": "25.32"
               }
             ]
           },
           "percentage_rate": "0.015",
+          "percentage_base_allowances": [
+            "EPA"
+          ],
           "percentage_include_individual": false,
           "option": "equalisation_element",
           "option_choices": [
@@ -2217,7 +2223,7 @@
               "section": "Art. 38 c. 5 - Secondo livello di contrattazione",
               "quote": "Laddove a livello territoriale non si pervenisse ad un accordo entro i termini previsti dalla procedura di cui al comma 2 del presente articolo, ai lavoratori interessati sarà corrisposto a titolo di elemento perequativo un’erogazione pari al 1,5% del minimo conglobato, provvisoria ed assorbibile da eventuali accordi di secondo livello sottoscritti nel triennio di riferimento. Trascorso tale termine l’importo diventerà definitivo e non riassorbibile da nessuna erogazione successiva concessa a titolo di contrattazione di secondo livello."
             },
-            "transformation": "1.5% a month of the minimo of the level, where the contingenza and the EDR of 10.33 are conglobated (nota to art. 61); the scatti and the individual elements stay out of its base, and the EPA too, which art. 37 c. 2, art. 61 c. 1 (points 1 and 10), art. 74 and the tables of pp. 80-82 list apart from the minimo. The text does not say the period: the minimo conglobato is a monthly amount, so the 1.5% is monthly. Art. 61 c. 1 point 5 counts the erogazioni of art. 38 in the retribuzione globale, so it is paid in the 14 mensilità, and art. 37 c. 2 in the TFR base (worker-favourable reading where the text is silent). Paid only when the employer states the option equalisation_element no_agreement. The monthly values are 1.5% of the minimo of each tranche. An apprentice is paid it whole, as the EPA: art. 57 c. 8 reduces the minimo contrattuale alone (worker-favourable reading). The text does not define the 'minimo conglobato' and leaves the other reading open: the EPA inside the base, as the Confetra circular 283/2024 calls it an integral part of the minimo. That reading favours the worker, by EUR 0.25 a month at this level in 2026 and EUR 0.75 from June 2027.",
+            "transformation": "1.5% a month of the minimo of the level, where the contingenza and the EDR of 10.33 are conglobated (nota to art. 61), and of its EPA; the scatti and the individual elements stay out of the base. The text does not say the period: the minimo conglobato is a monthly amount, so the 1.5% is monthly. Art. 61 c. 1 point 5 counts the erogazioni of art. 38 in the retribuzione globale, so it is paid in the 14 mensilità, and art. 37 c. 2 in the TFR base (worker-favourable reading where the text is silent). Paid only when the employer states the option equalisation_element no_agreement. The monthly values are 1.5% of the minimo and the EPA of each tranche. An apprentice is paid it whole, as the EPA: art. 57 c. 8 reduces the minimo contrattuale alone (worker-favourable reading). The text does not define the 'minimo conglobato'. For the EPA in the base: 'L’EPA avrà effetto su tutti gli istituti contrattuali e di Legge' (p. 82), and the Confetra circular 283/2024 calls it an integral part of the minimo. Against: art. 50 c. 2 (p. 63) lists 'minimo tabellare conglobato, EPA, scatti di anzianità' one after the other, as do art. 37 c. 2, art. 61 c. 1, art. 74 and the tables of pp. 80-82. The words lean to the second and do not settle it, so the reading that favours the worker is taken. The other reading, the minimo alone, is EUR 0.25 a month less in the tranche of 2026-01-01 and EUR 0.75 less in that of 2027-06-01.",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
@@ -2863,26 +2869,29 @@
               {
                 "valid_from": "2025-01-01",
                 "valid_until": "2026-01-01",
-                "value": "25.25"
+                "value": "25.40"
               },
               {
                 "valid_from": "2026-01-01",
                 "valid_until": "2027-01-01",
-                "value": "25.78"
+                "value": "25.93"
               },
               {
                 "valid_from": "2027-01-01",
                 "valid_until": "2027-06-01",
-                "value": "25.78"
+                "value": "26.08"
               },
               {
                 "valid_from": "2027-06-01",
                 "valid_until": null,
-                "value": "25.91"
+                "value": "26.36"
               }
             ]
           },
           "percentage_rate": "0.015",
+          "percentage_base_allowances": [
+            "EPA"
+          ],
           "percentage_include_individual": false,
           "option": "equalisation_element",
           "option_choices": [
@@ -2903,7 +2912,7 @@
               "section": "Art. 38 c. 5 - Secondo livello di contrattazione",
               "quote": "Laddove a livello territoriale non si pervenisse ad un accordo entro i termini previsti dalla procedura di cui al comma 2 del presente articolo, ai lavoratori interessati sarà corrisposto a titolo di elemento perequativo un’erogazione pari al 1,5% del minimo conglobato, provvisoria ed assorbibile da eventuali accordi di secondo livello sottoscritti nel triennio di riferimento. Trascorso tale termine l’importo diventerà definitivo e non riassorbibile da nessuna erogazione successiva concessa a titolo di contrattazione di secondo livello."
             },
-            "transformation": "1.5% a month of the minimo of the level, where the contingenza and the EDR of 10.33 are conglobated (nota to art. 61); the scatti and the individual elements stay out of its base, and the EPA too, which art. 37 c. 2, art. 61 c. 1 (points 1 and 10), art. 74 and the tables of pp. 80-82 list apart from the minimo. The text does not say the period: the minimo conglobato is a monthly amount, so the 1.5% is monthly. Art. 61 c. 1 point 5 counts the erogazioni of art. 38 in the retribuzione globale, so it is paid in the 14 mensilità, and art. 37 c. 2 in the TFR base (worker-favourable reading where the text is silent). Paid only when the employer states the option equalisation_element no_agreement. The monthly values are 1.5% of the minimo of each tranche. An apprentice is paid it whole, as the EPA: art. 57 c. 8 reduces the minimo contrattuale alone (worker-favourable reading). The text does not define the 'minimo conglobato' and leaves the other reading open: the EPA inside the base, as the Confetra circular 283/2024 calls it an integral part of the minimo. That reading favours the worker, by EUR 0.15 a month at this level in 2026 and EUR 0.45 from June 2027.",
+            "transformation": "1.5% a month of the minimo of the level, where the contingenza and the EDR of 10.33 are conglobated (nota to art. 61), and of its EPA; the scatti and the individual elements stay out of the base. The text does not say the period: the minimo conglobato is a monthly amount, so the 1.5% is monthly. Art. 61 c. 1 point 5 counts the erogazioni of art. 38 in the retribuzione globale, so it is paid in the 14 mensilità, and art. 37 c. 2 in the TFR base (worker-favourable reading where the text is silent). Paid only when the employer states the option equalisation_element no_agreement. The monthly values are 1.5% of the minimo and the EPA of each tranche. An apprentice is paid it whole, as the EPA: art. 57 c. 8 reduces the minimo contrattuale alone (worker-favourable reading). The text does not define the 'minimo conglobato'. For the EPA in the base: 'L’EPA avrà effetto su tutti gli istituti contrattuali e di Legge' (p. 82), and the Confetra circular 283/2024 calls it an integral part of the minimo. Against: art. 50 c. 2 (p. 63) lists 'minimo tabellare conglobato, EPA, scatti di anzianità' one after the other, as do art. 37 c. 2, art. 61 c. 1, art. 74 and the tables of pp. 80-82. The words lean to the second and do not settle it, so the reading that favours the worker is taken. The other reading, the minimo alone, is EUR 0.15 a month less in the tranche of 2026-01-01 and EUR 0.45 less in that of 2027-06-01.",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
@@ -3552,26 +3561,29 @@
               {
                 "valid_from": "2025-01-01",
                 "valid_until": "2026-01-01",
-                "value": "25.25"
+                "value": "25.50"
               },
               {
                 "valid_from": "2026-01-01",
                 "valid_until": "2027-01-01",
-                "value": "25.78"
+                "value": "26.03"
               },
               {
                 "valid_from": "2027-01-01",
                 "valid_until": "2027-06-01",
-                "value": "25.78"
+                "value": "26.28"
               },
               {
                 "valid_from": "2027-06-01",
                 "valid_until": null,
-                "value": "25.91"
+                "value": "26.66"
               }
             ]
           },
           "percentage_rate": "0.015",
+          "percentage_base_allowances": [
+            "EPA"
+          ],
           "percentage_include_individual": false,
           "option": "equalisation_element",
           "option_choices": [
@@ -3592,7 +3604,7 @@
               "section": "Art. 38 c. 5 - Secondo livello di contrattazione",
               "quote": "Laddove a livello territoriale non si pervenisse ad un accordo entro i termini previsti dalla procedura di cui al comma 2 del presente articolo, ai lavoratori interessati sarà corrisposto a titolo di elemento perequativo un’erogazione pari al 1,5% del minimo conglobato, provvisoria ed assorbibile da eventuali accordi di secondo livello sottoscritti nel triennio di riferimento. Trascorso tale termine l’importo diventerà definitivo e non riassorbibile da nessuna erogazione successiva concessa a titolo di contrattazione di secondo livello."
             },
-            "transformation": "1.5% a month of the minimo of the level, where the contingenza and the EDR of 10.33 are conglobated (nota to art. 61); the scatti and the individual elements stay out of its base, and the EPA too, which art. 37 c. 2, art. 61 c. 1 (points 1 and 10), art. 74 and the tables of pp. 80-82 list apart from the minimo. The text does not say the period: the minimo conglobato is a monthly amount, so the 1.5% is monthly. Art. 61 c. 1 point 5 counts the erogazioni of art. 38 in the retribuzione globale, so it is paid in the 14 mensilità, and art. 37 c. 2 in the TFR base (worker-favourable reading where the text is silent). Paid only when the employer states the option equalisation_element no_agreement. The monthly values are 1.5% of the minimo of each tranche. An apprentice is paid it whole, as the EPA: art. 57 c. 8 reduces the minimo contrattuale alone (worker-favourable reading). The text does not define the 'minimo conglobato' and leaves the other reading open: the EPA inside the base, as the Confetra circular 283/2024 calls it an integral part of the minimo. That reading favours the worker, by EUR 0.25 a month at this level in 2026 and EUR 0.75 from June 2027.",
+            "transformation": "1.5% a month of the minimo of the level, where the contingenza and the EDR of 10.33 are conglobated (nota to art. 61), and of its EPA; the scatti and the individual elements stay out of the base. The text does not say the period: the minimo conglobato is a monthly amount, so the 1.5% is monthly. Art. 61 c. 1 point 5 counts the erogazioni of art. 38 in the retribuzione globale, so it is paid in the 14 mensilità, and art. 37 c. 2 in the TFR base (worker-favourable reading where the text is silent). Paid only when the employer states the option equalisation_element no_agreement. The monthly values are 1.5% of the minimo and the EPA of each tranche. An apprentice is paid it whole, as the EPA: art. 57 c. 8 reduces the minimo contrattuale alone (worker-favourable reading). The text does not define the 'minimo conglobato'. For the EPA in the base: 'L’EPA avrà effetto su tutti gli istituti contrattuali e di Legge' (p. 82), and the Confetra circular 283/2024 calls it an integral part of the minimo. Against: art. 50 c. 2 (p. 63) lists 'minimo tabellare conglobato, EPA, scatti di anzianità' one after the other, as do art. 37 c. 2, art. 61 c. 1, art. 74 and the tables of pp. 80-82. The words lean to the second and do not settle it, so the reading that favours the worker is taken. The other reading, the minimo alone, is EUR 0.25 a month less in the tranche of 2026-01-01 and EUR 0.75 less in that of 2027-06-01.",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
@@ -4238,26 +4250,29 @@
               {
                 "valid_from": "2025-01-01",
                 "valid_until": "2026-01-01",
-                "value": "25.91"
+                "value": "26.16"
               },
               {
                 "valid_from": "2026-01-01",
                 "valid_until": "2027-01-01",
-                "value": "26.44"
+                "value": "26.69"
               },
               {
                 "valid_from": "2027-01-01",
                 "valid_until": "2027-06-01",
-                "value": "26.44"
+                "value": "26.94"
               },
               {
                 "valid_from": "2027-06-01",
                 "valid_until": null,
-                "value": "26.58"
+                "value": "27.33"
               }
             ]
           },
           "percentage_rate": "0.015",
+          "percentage_base_allowances": [
+            "EPA"
+          ],
           "percentage_include_individual": false,
           "option": "equalisation_element",
           "option_choices": [
@@ -4278,7 +4293,7 @@
               "section": "Art. 38 c. 5 - Secondo livello di contrattazione",
               "quote": "Laddove a livello territoriale non si pervenisse ad un accordo entro i termini previsti dalla procedura di cui al comma 2 del presente articolo, ai lavoratori interessati sarà corrisposto a titolo di elemento perequativo un’erogazione pari al 1,5% del minimo conglobato, provvisoria ed assorbibile da eventuali accordi di secondo livello sottoscritti nel triennio di riferimento. Trascorso tale termine l’importo diventerà definitivo e non riassorbibile da nessuna erogazione successiva concessa a titolo di contrattazione di secondo livello."
             },
-            "transformation": "1.5% a month of the minimo of the level, where the contingenza and the EDR of 10.33 are conglobated (nota to art. 61); the scatti and the individual elements stay out of its base, and the EPA too, which art. 37 c. 2, art. 61 c. 1 (points 1 and 10), art. 74 and the tables of pp. 80-82 list apart from the minimo. The text does not say the period: the minimo conglobato is a monthly amount, so the 1.5% is monthly. Art. 61 c. 1 point 5 counts the erogazioni of art. 38 in the retribuzione globale, so it is paid in the 14 mensilità, and art. 37 c. 2 in the TFR base (worker-favourable reading where the text is silent). Paid only when the employer states the option equalisation_element no_agreement. The monthly values are 1.5% of the minimo of each tranche. An apprentice is paid it whole, as the EPA: art. 57 c. 8 reduces the minimo contrattuale alone (worker-favourable reading). The text does not define the 'minimo conglobato' and leaves the other reading open: the EPA inside the base, as the Confetra circular 283/2024 calls it an integral part of the minimo. That reading favours the worker, by EUR 0.25 a month at this level in 2026 and EUR 0.75 from June 2027.",
+            "transformation": "1.5% a month of the minimo of the level, where the contingenza and the EDR of 10.33 are conglobated (nota to art. 61), and of its EPA; the scatti and the individual elements stay out of the base. The text does not say the period: the minimo conglobato is a monthly amount, so the 1.5% is monthly. Art. 61 c. 1 point 5 counts the erogazioni of art. 38 in the retribuzione globale, so it is paid in the 14 mensilità, and art. 37 c. 2 in the TFR base (worker-favourable reading where the text is silent). Paid only when the employer states the option equalisation_element no_agreement. The monthly values are 1.5% of the minimo and the EPA of each tranche. An apprentice is paid it whole, as the EPA: art. 57 c. 8 reduces the minimo contrattuale alone (worker-favourable reading). The text does not define the 'minimo conglobato'. For the EPA in the base: 'L’EPA avrà effetto su tutti gli istituti contrattuali e di Legge' (p. 82), and the Confetra circular 283/2024 calls it an integral part of the minimo. Against: art. 50 c. 2 (p. 63) lists 'minimo tabellare conglobato, EPA, scatti di anzianità' one after the other, as do art. 37 c. 2, art. 61 c. 1, art. 74 and the tables of pp. 80-82. The words lean to the second and do not settle it, so the reading that favours the worker is taken. The other reading, the minimo alone, is EUR 0.25 a month less in the tranche of 2026-01-01 and EUR 0.75 less in that of 2027-06-01.",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
@@ -5007,26 +5022,29 @@
               {
                 "valid_from": "2025-01-01",
                 "valid_until": "2026-01-01",
-                "value": "27.18"
+                "value": "27.58"
               },
               {
                 "valid_from": "2026-01-01",
                 "valid_until": "2027-01-01",
-                "value": "27.74"
+                "value": "28.14"
               },
               {
                 "valid_from": "2027-01-01",
                 "valid_until": "2027-06-01",
-                "value": "27.74"
+                "value": "28.54"
               },
               {
                 "valid_from": "2027-06-01",
                 "valid_until": null,
-                "value": "27.88"
+                "value": "29.08"
               }
             ]
           },
           "percentage_rate": "0.015",
+          "percentage_base_allowances": [
+            "EPA"
+          ],
           "percentage_include_individual": false,
           "option": "equalisation_element",
           "option_choices": [
@@ -5047,7 +5065,7 @@
               "section": "Art. 38 c. 5 - Secondo livello di contrattazione",
               "quote": "Laddove a livello territoriale non si pervenisse ad un accordo entro i termini previsti dalla procedura di cui al comma 2 del presente articolo, ai lavoratori interessati sarà corrisposto a titolo di elemento perequativo un’erogazione pari al 1,5% del minimo conglobato, provvisoria ed assorbibile da eventuali accordi di secondo livello sottoscritti nel triennio di riferimento. Trascorso tale termine l’importo diventerà definitivo e non riassorbibile da nessuna erogazione successiva concessa a titolo di contrattazione di secondo livello."
             },
-            "transformation": "1.5% a month of the minimo of the level, where the contingenza and the EDR of 10.33 are conglobated (nota to art. 61); the scatti and the individual elements stay out of its base, and the EPA too, which art. 37 c. 2, art. 61 c. 1 (points 1 and 10), art. 74 and the tables of pp. 80-82 list apart from the minimo. The text does not say the period: the minimo conglobato is a monthly amount, so the 1.5% is monthly. Art. 61 c. 1 point 5 counts the erogazioni of art. 38 in the retribuzione globale, so it is paid in the 14 mensilità, and art. 37 c. 2 in the TFR base (worker-favourable reading where the text is silent). Paid only when the employer states the option equalisation_element no_agreement. The monthly values are 1.5% of the minimo of each tranche. An apprentice is paid it whole, as the EPA: art. 57 c. 8 reduces the minimo contrattuale alone (worker-favourable reading). The text does not define the 'minimo conglobato' and leaves the other reading open: the EPA inside the base, as the Confetra circular 283/2024 calls it an integral part of the minimo. That reading favours the worker, by EUR 0.40 a month at this level in 2026 and EUR 1.20 from June 2027.",
+            "transformation": "1.5% a month of the minimo of the level, where the contingenza and the EDR of 10.33 are conglobated (nota to art. 61), and of its EPA; the scatti and the individual elements stay out of the base. The text does not say the period: the minimo conglobato is a monthly amount, so the 1.5% is monthly. Art. 61 c. 1 point 5 counts the erogazioni of art. 38 in the retribuzione globale, so it is paid in the 14 mensilità, and art. 37 c. 2 in the TFR base (worker-favourable reading where the text is silent). Paid only when the employer states the option equalisation_element no_agreement. The monthly values are 1.5% of the minimo and the EPA of each tranche. An apprentice is paid it whole, as the EPA: art. 57 c. 8 reduces the minimo contrattuale alone (worker-favourable reading). The text does not define the 'minimo conglobato'. For the EPA in the base: 'L’EPA avrà effetto su tutti gli istituti contrattuali e di Legge' (p. 82), and the Confetra circular 283/2024 calls it an integral part of the minimo. Against: art. 50 c. 2 (p. 63) lists 'minimo tabellare conglobato, EPA, scatti di anzianità' one after the other, as do art. 37 c. 2, art. 61 c. 1, art. 74 and the tables of pp. 80-82. The words lean to the second and do not settle it, so the reading that favours the worker is taken. The other reading, the minimo alone, is EUR 0.40 a month less in the tranche of 2026-01-01 and EUR 1.20 less in that of 2027-06-01.",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
@@ -5778,26 +5796,29 @@
               {
                 "valid_from": "2025-01-01",
                 "valid_until": "2026-01-01",
-                "value": "27.29"
+                "value": "27.72"
               },
               {
                 "valid_from": "2026-01-01",
                 "valid_until": "2027-01-01",
-                "value": "27.85"
+                "value": "28.28"
               },
               {
                 "valid_from": "2027-01-01",
                 "valid_until": "2027-06-01",
-                "value": "27.85"
+                "value": "28.70"
               },
               {
                 "valid_from": "2027-06-01",
                 "valid_until": null,
-                "value": "27.99"
+                "value": "29.27"
               }
             ]
           },
           "percentage_rate": "0.015",
+          "percentage_base_allowances": [
+            "EPA"
+          ],
           "percentage_include_individual": false,
           "option": "equalisation_element",
           "option_choices": [
@@ -5818,7 +5839,7 @@
               "section": "Art. 38 c. 5 - Secondo livello di contrattazione",
               "quote": "Laddove a livello territoriale non si pervenisse ad un accordo entro i termini previsti dalla procedura di cui al comma 2 del presente articolo, ai lavoratori interessati sarà corrisposto a titolo di elemento perequativo un’erogazione pari al 1,5% del minimo conglobato, provvisoria ed assorbibile da eventuali accordi di secondo livello sottoscritti nel triennio di riferimento. Trascorso tale termine l’importo diventerà definitivo e non riassorbibile da nessuna erogazione successiva concessa a titolo di contrattazione di secondo livello."
             },
-            "transformation": "1.5% a month of the minimo of the level, where the contingenza and the EDR of 10.33 are conglobated (nota to art. 61); the scatti and the individual elements stay out of its base, and the EPA too, which art. 37 c. 2, art. 61 c. 1 (points 1 and 10), art. 74 and the tables of pp. 80-82 list apart from the minimo. The text does not say the period: the minimo conglobato is a monthly amount, so the 1.5% is monthly. Art. 61 c. 1 point 5 counts the erogazioni of art. 38 in the retribuzione globale, so it is paid in the 14 mensilità, and art. 37 c. 2 in the TFR base (worker-favourable reading where the text is silent). Paid only when the employer states the option equalisation_element no_agreement. The monthly values are 1.5% of the minimo of each tranche. An apprentice is paid it whole, as the EPA: art. 57 c. 8 reduces the minimo contrattuale alone (worker-favourable reading). The text does not define the 'minimo conglobato' and leaves the other reading open: the EPA inside the base, as the Confetra circular 283/2024 calls it an integral part of the minimo. That reading favours the worker, by EUR 0.42 a month at this level in 2026 and EUR 1.28 from June 2027.",
+            "transformation": "1.5% a month of the minimo of the level, where the contingenza and the EDR of 10.33 are conglobated (nota to art. 61), and of its EPA; the scatti and the individual elements stay out of the base. The text does not say the period: the minimo conglobato is a monthly amount, so the 1.5% is monthly. Art. 61 c. 1 point 5 counts the erogazioni of art. 38 in the retribuzione globale, so it is paid in the 14 mensilità, and art. 37 c. 2 in the TFR base (worker-favourable reading where the text is silent). Paid only when the employer states the option equalisation_element no_agreement. The monthly values are 1.5% of the minimo and the EPA of each tranche. An apprentice is paid it whole, as the EPA: art. 57 c. 8 reduces the minimo contrattuale alone (worker-favourable reading). The text does not define the 'minimo conglobato'. For the EPA in the base: 'L’EPA avrà effetto su tutti gli istituti contrattuali e di Legge' (p. 82), and the Confetra circular 283/2024 calls it an integral part of the minimo. Against: art. 50 c. 2 (p. 63) lists 'minimo tabellare conglobato, EPA, scatti di anzianità' one after the other, as do art. 37 c. 2, art. 61 c. 1, art. 74 and the tables of pp. 80-82. The words lean to the second and do not settle it, so the reading that favours the worker is taken. The other reading, the minimo alone, is EUR 0.43 a month less in the tranche of 2026-01-01 and EUR 1.28 less in that of 2027-06-01.",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
@@ -6549,26 +6570,29 @@
               {
                 "valid_from": "2025-01-01",
                 "valid_until": "2026-01-01",
-                "value": "28.16"
+                "value": "28.61"
               },
               {
                 "valid_from": "2026-01-01",
                 "valid_until": "2027-01-01",
-                "value": "28.74"
+                "value": "29.19"
               },
               {
                 "valid_from": "2027-01-01",
                 "valid_until": "2027-06-01",
-                "value": "28.74"
+                "value": "29.64"
               },
               {
                 "valid_from": "2027-06-01",
                 "valid_until": null,
-                "value": "28.88"
+                "value": "30.23"
               }
             ]
           },
           "percentage_rate": "0.015",
+          "percentage_base_allowances": [
+            "EPA"
+          ],
           "percentage_include_individual": false,
           "option": "equalisation_element",
           "option_choices": [
@@ -6589,7 +6613,7 @@
               "section": "Art. 38 c. 5 - Secondo livello di contrattazione",
               "quote": "Laddove a livello territoriale non si pervenisse ad un accordo entro i termini previsti dalla procedura di cui al comma 2 del presente articolo, ai lavoratori interessati sarà corrisposto a titolo di elemento perequativo un’erogazione pari al 1,5% del minimo conglobato, provvisoria ed assorbibile da eventuali accordi di secondo livello sottoscritti nel triennio di riferimento. Trascorso tale termine l’importo diventerà definitivo e non riassorbibile da nessuna erogazione successiva concessa a titolo di contrattazione di secondo livello."
             },
-            "transformation": "1.5% a month of the minimo of the level, where the contingenza and the EDR of 10.33 are conglobated (nota to art. 61); the scatti and the individual elements stay out of its base, and the EPA too, which art. 37 c. 2, art. 61 c. 1 (points 1 and 10), art. 74 and the tables of pp. 80-82 list apart from the minimo. The text does not say the period: the minimo conglobato is a monthly amount, so the 1.5% is monthly. Art. 61 c. 1 point 5 counts the erogazioni of art. 38 in the retribuzione globale, so it is paid in the 14 mensilità, and art. 37 c. 2 in the TFR base (worker-favourable reading where the text is silent). Paid only when the employer states the option equalisation_element no_agreement. The monthly values are 1.5% of the minimo of each tranche. An apprentice is paid it whole, as the EPA: art. 57 c. 8 reduces the minimo contrattuale alone (worker-favourable reading). The text does not define the 'minimo conglobato' and leaves the other reading open: the EPA inside the base, as the Confetra circular 283/2024 calls it an integral part of the minimo. That reading favours the worker, by EUR 0.45 a month at this level in 2026 and EUR 1.35 from June 2027.",
+            "transformation": "1.5% a month of the minimo of the level, where the contingenza and the EDR of 10.33 are conglobated (nota to art. 61), and of its EPA; the scatti and the individual elements stay out of the base. The text does not say the period: the minimo conglobato is a monthly amount, so the 1.5% is monthly. Art. 61 c. 1 point 5 counts the erogazioni of art. 38 in the retribuzione globale, so it is paid in the 14 mensilità, and art. 37 c. 2 in the TFR base (worker-favourable reading where the text is silent). Paid only when the employer states the option equalisation_element no_agreement. The monthly values are 1.5% of the minimo and the EPA of each tranche. An apprentice is paid it whole, as the EPA: art. 57 c. 8 reduces the minimo contrattuale alone (worker-favourable reading). The text does not define the 'minimo conglobato'. For the EPA in the base: 'L’EPA avrà effetto su tutti gli istituti contrattuali e di Legge' (p. 82), and the Confetra circular 283/2024 calls it an integral part of the minimo. Against: art. 50 c. 2 (p. 63) lists 'minimo tabellare conglobato, EPA, scatti di anzianità' one after the other, as do art. 37 c. 2, art. 61 c. 1, art. 74 and the tables of pp. 80-82. The words lean to the second and do not settle it, so the reading that favours the worker is taken. The other reading, the minimo alone, is EUR 0.45 a month less in the tranche of 2026-01-01 and EUR 1.35 less in that of 2027-06-01.",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
@@ -7320,26 +7344,29 @@
               {
                 "valid_from": "2025-01-01",
                 "valid_until": "2026-01-01",
-                "value": "28.17"
+                "value": "28.62"
               },
               {
                 "valid_from": "2026-01-01",
                 "valid_until": "2027-01-01",
-                "value": "28.75"
+                "value": "29.20"
               },
               {
                 "valid_from": "2027-01-01",
                 "valid_until": "2027-06-01",
-                "value": "28.75"
+                "value": "29.65"
               },
               {
                 "valid_from": "2027-06-01",
                 "valid_until": null,
-                "value": "28.90"
+                "value": "30.25"
               }
             ]
           },
           "percentage_rate": "0.015",
+          "percentage_base_allowances": [
+            "EPA"
+          ],
           "percentage_include_individual": false,
           "option": "equalisation_element",
           "option_choices": [
@@ -7360,7 +7387,7 @@
               "section": "Art. 38 c. 5 - Secondo livello di contrattazione",
               "quote": "Laddove a livello territoriale non si pervenisse ad un accordo entro i termini previsti dalla procedura di cui al comma 2 del presente articolo, ai lavoratori interessati sarà corrisposto a titolo di elemento perequativo un’erogazione pari al 1,5% del minimo conglobato, provvisoria ed assorbibile da eventuali accordi di secondo livello sottoscritti nel triennio di riferimento. Trascorso tale termine l’importo diventerà definitivo e non riassorbibile da nessuna erogazione successiva concessa a titolo di contrattazione di secondo livello."
             },
-            "transformation": "1.5% a month of the minimo of the level, where the contingenza and the EDR of 10.33 are conglobated (nota to art. 61); the scatti and the individual elements stay out of its base, and the EPA too, which art. 37 c. 2, art. 61 c. 1 (points 1 and 10), art. 74 and the tables of pp. 80-82 list apart from the minimo. The text does not say the period: the minimo conglobato is a monthly amount, so the 1.5% is monthly. Art. 61 c. 1 point 5 counts the erogazioni of art. 38 in the retribuzione globale, so it is paid in the 14 mensilità, and art. 37 c. 2 in the TFR base (worker-favourable reading where the text is silent). Paid only when the employer states the option equalisation_element no_agreement. The monthly values are 1.5% of the minimo of each tranche. An apprentice is paid it whole, as the EPA: art. 57 c. 8 reduces the minimo contrattuale alone (worker-favourable reading). The text does not define the 'minimo conglobato' and leaves the other reading open: the EPA inside the base, as the Confetra circular 283/2024 calls it an integral part of the minimo. That reading favours the worker, by EUR 0.45 a month at this level in 2026 and EUR 1.35 from June 2027.",
+            "transformation": "1.5% a month of the minimo of the level, where the contingenza and the EDR of 10.33 are conglobated (nota to art. 61), and of its EPA; the scatti and the individual elements stay out of the base. The text does not say the period: the minimo conglobato is a monthly amount, so the 1.5% is monthly. Art. 61 c. 1 point 5 counts the erogazioni of art. 38 in the retribuzione globale, so it is paid in the 14 mensilità, and art. 37 c. 2 in the TFR base (worker-favourable reading where the text is silent). Paid only when the employer states the option equalisation_element no_agreement. The monthly values are 1.5% of the minimo and the EPA of each tranche. An apprentice is paid it whole, as the EPA: art. 57 c. 8 reduces the minimo contrattuale alone (worker-favourable reading). The text does not define the 'minimo conglobato'. For the EPA in the base: 'L’EPA avrà effetto su tutti gli istituti contrattuali e di Legge' (p. 82), and the Confetra circular 283/2024 calls it an integral part of the minimo. Against: art. 50 c. 2 (p. 63) lists 'minimo tabellare conglobato, EPA, scatti di anzianità' one after the other, as do art. 37 c. 2, art. 61 c. 1, art. 74 and the tables of pp. 80-82. The words lean to the second and do not settle it, so the reading that favours the worker is taken. The other reading, the minimo alone, is EUR 0.45 a month less in the tranche of 2026-01-01 and EUR 1.35 less in that of 2027-06-01.",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
@@ -8078,26 +8105,29 @@
               {
                 "valid_from": "2025-01-01",
                 "valid_until": "2026-01-01",
-                "value": "28.19"
+                "value": "28.64"
               },
               {
                 "valid_from": "2026-01-01",
                 "valid_until": "2027-01-01",
-                "value": "28.77"
+                "value": "29.22"
               },
               {
                 "valid_from": "2027-01-01",
                 "valid_until": "2027-06-01",
-                "value": "28.77"
+                "value": "29.67"
               },
               {
                 "valid_from": "2027-06-01",
                 "valid_until": null,
-                "value": "28.92"
+                "value": "30.27"
               }
             ]
           },
           "percentage_rate": "0.015",
+          "percentage_base_allowances": [
+            "EPA"
+          ],
           "percentage_include_individual": false,
           "option": "equalisation_element",
           "option_choices": [
@@ -8118,7 +8148,7 @@
               "section": "Art. 38 c. 5 - Secondo livello di contrattazione",
               "quote": "Laddove a livello territoriale non si pervenisse ad un accordo entro i termini previsti dalla procedura di cui al comma 2 del presente articolo, ai lavoratori interessati sarà corrisposto a titolo di elemento perequativo un’erogazione pari al 1,5% del minimo conglobato, provvisoria ed assorbibile da eventuali accordi di secondo livello sottoscritti nel triennio di riferimento. Trascorso tale termine l’importo diventerà definitivo e non riassorbibile da nessuna erogazione successiva concessa a titolo di contrattazione di secondo livello."
             },
-            "transformation": "1.5% a month of the minimo of the level, where the contingenza and the EDR of 10.33 are conglobated (nota to art. 61); the scatti and the individual elements stay out of its base, and the EPA too, which art. 37 c. 2, art. 61 c. 1 (points 1 and 10), art. 74 and the tables of pp. 80-82 list apart from the minimo. The text does not say the period: the minimo conglobato is a monthly amount, so the 1.5% is monthly. Art. 61 c. 1 point 5 counts the erogazioni of art. 38 in the retribuzione globale, so it is paid in the 14 mensilità, and art. 37 c. 2 in the TFR base (worker-favourable reading where the text is silent). Paid only when the employer states the option equalisation_element no_agreement. The monthly values are 1.5% of the minimo of each tranche. An apprentice is paid it whole, as the EPA: art. 57 c. 8 reduces the minimo contrattuale alone (worker-favourable reading). The text does not define the 'minimo conglobato' and leaves the other reading open: the EPA inside the base, as the Confetra circular 283/2024 calls it an integral part of the minimo. That reading favours the worker, by EUR 0.45 a month at this level in 2026 and EUR 1.35 from June 2027.",
+            "transformation": "1.5% a month of the minimo of the level, where the contingenza and the EDR of 10.33 are conglobated (nota to art. 61), and of its EPA; the scatti and the individual elements stay out of the base. The text does not say the period: the minimo conglobato is a monthly amount, so the 1.5% is monthly. Art. 61 c. 1 point 5 counts the erogazioni of art. 38 in the retribuzione globale, so it is paid in the 14 mensilità, and art. 37 c. 2 in the TFR base (worker-favourable reading where the text is silent). Paid only when the employer states the option equalisation_element no_agreement. The monthly values are 1.5% of the minimo and the EPA of each tranche. An apprentice is paid it whole, as the EPA: art. 57 c. 8 reduces the minimo contrattuale alone (worker-favourable reading). The text does not define the 'minimo conglobato'. For the EPA in the base: 'L’EPA avrà effetto su tutti gli istituti contrattuali e di Legge' (p. 82), and the Confetra circular 283/2024 calls it an integral part of the minimo. Against: art. 50 c. 2 (p. 63) lists 'minimo tabellare conglobato, EPA, scatti di anzianità' one after the other, as do art. 37 c. 2, art. 61 c. 1, art. 74 and the tables of pp. 80-82. The words lean to the second and do not settle it, so the reading that favours the worker is taken. The other reading, the minimo alone, is EUR 0.45 a month less in the tranche of 2026-01-01 and EUR 1.35 less in that of 2027-06-01.",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
@@ -8849,26 +8879,29 @@
               {
                 "valid_from": "2025-01-01",
                 "valid_until": "2026-01-01",
-                "value": "28.94"
+                "value": "29.44"
               },
               {
                 "valid_from": "2026-01-01",
                 "valid_until": "2027-01-01",
-                "value": "29.54"
+                "value": "30.04"
               },
               {
                 "valid_from": "2027-01-01",
                 "valid_until": "2027-06-01",
-                "value": "29.54"
+                "value": "30.54"
               },
               {
                 "valid_from": "2027-06-01",
                 "valid_until": null,
-                "value": "29.69"
+                "value": "31.19"
               }
             ]
           },
           "percentage_rate": "0.015",
+          "percentage_base_allowances": [
+            "EPA"
+          ],
           "percentage_include_individual": false,
           "option": "equalisation_element",
           "option_choices": [
@@ -8889,7 +8922,7 @@
               "section": "Art. 38 c. 5 - Secondo livello di contrattazione",
               "quote": "Laddove a livello territoriale non si pervenisse ad un accordo entro i termini previsti dalla procedura di cui al comma 2 del presente articolo, ai lavoratori interessati sarà corrisposto a titolo di elemento perequativo un’erogazione pari al 1,5% del minimo conglobato, provvisoria ed assorbibile da eventuali accordi di secondo livello sottoscritti nel triennio di riferimento. Trascorso tale termine l’importo diventerà definitivo e non riassorbibile da nessuna erogazione successiva concessa a titolo di contrattazione di secondo livello."
             },
-            "transformation": "1.5% a month of the minimo of the level, where the contingenza and the EDR of 10.33 are conglobated (nota to art. 61); the scatti and the individual elements stay out of its base, and the EPA too, which art. 37 c. 2, art. 61 c. 1 (points 1 and 10), art. 74 and the tables of pp. 80-82 list apart from the minimo. The text does not say the period: the minimo conglobato is a monthly amount, so the 1.5% is monthly. Art. 61 c. 1 point 5 counts the erogazioni of art. 38 in the retribuzione globale, so it is paid in the 14 mensilità, and art. 37 c. 2 in the TFR base (worker-favourable reading where the text is silent). Paid only when the employer states the option equalisation_element no_agreement. The monthly values are 1.5% of the minimo of each tranche. An apprentice is paid it whole, as the EPA: art. 57 c. 8 reduces the minimo contrattuale alone (worker-favourable reading). The text does not define the 'minimo conglobato' and leaves the other reading open: the EPA inside the base, as the Confetra circular 283/2024 calls it an integral part of the minimo. That reading favours the worker, by EUR 0.50 a month at this level in 2026 and EUR 1.50 from June 2027.",
+            "transformation": "1.5% a month of the minimo of the level, where the contingenza and the EDR of 10.33 are conglobated (nota to art. 61), and of its EPA; the scatti and the individual elements stay out of the base. The text does not say the period: the minimo conglobato is a monthly amount, so the 1.5% is monthly. Art. 61 c. 1 point 5 counts the erogazioni of art. 38 in the retribuzione globale, so it is paid in the 14 mensilità, and art. 37 c. 2 in the TFR base (worker-favourable reading where the text is silent). Paid only when the employer states the option equalisation_element no_agreement. The monthly values are 1.5% of the minimo and the EPA of each tranche. An apprentice is paid it whole, as the EPA: art. 57 c. 8 reduces the minimo contrattuale alone (worker-favourable reading). The text does not define the 'minimo conglobato'. For the EPA in the base: 'L’EPA avrà effetto su tutti gli istituti contrattuali e di Legge' (p. 82), and the Confetra circular 283/2024 calls it an integral part of the minimo. Against: art. 50 c. 2 (p. 63) lists 'minimo tabellare conglobato, EPA, scatti di anzianità' one after the other, as do art. 37 c. 2, art. 61 c. 1, art. 74 and the tables of pp. 80-82. The words lean to the second and do not settle it, so the reading that favours the worker is taken. The other reading, the minimo alone, is EUR 0.50 a month less in the tranche of 2026-01-01 and EUR 1.50 less in that of 2027-06-01.",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
@@ -9620,26 +9653,29 @@
               {
                 "valid_from": "2025-01-01",
                 "valid_until": "2026-01-01",
-                "value": "28.96"
+                "value": "29.56"
               },
               {
                 "valid_from": "2026-01-01",
                 "valid_until": "2027-01-01",
-                "value": "29.56"
+                "value": "30.16"
               },
               {
                 "valid_from": "2027-01-01",
                 "valid_until": "2027-06-01",
-                "value": "29.56"
+                "value": "30.76"
               },
               {
                 "valid_from": "2027-06-01",
                 "valid_until": null,
-                "value": "29.71"
+                "value": "31.51"
               }
             ]
           },
           "percentage_rate": "0.015",
+          "percentage_base_allowances": [
+            "EPA"
+          ],
           "percentage_include_individual": false,
           "option": "equalisation_element",
           "option_choices": [
@@ -9660,7 +9696,7 @@
               "section": "Art. 38 c. 5 - Secondo livello di contrattazione",
               "quote": "Laddove a livello territoriale non si pervenisse ad un accordo entro i termini previsti dalla procedura di cui al comma 2 del presente articolo, ai lavoratori interessati sarà corrisposto a titolo di elemento perequativo un’erogazione pari al 1,5% del minimo conglobato, provvisoria ed assorbibile da eventuali accordi di secondo livello sottoscritti nel triennio di riferimento. Trascorso tale termine l’importo diventerà definitivo e non riassorbibile da nessuna erogazione successiva concessa a titolo di contrattazione di secondo livello."
             },
-            "transformation": "1.5% a month of the minimo of the level, where the contingenza and the EDR of 10.33 are conglobated (nota to art. 61); the scatti and the individual elements stay out of its base, and the EPA too, which art. 37 c. 2, art. 61 c. 1 (points 1 and 10), art. 74 and the tables of pp. 80-82 list apart from the minimo. The text does not say the period: the minimo conglobato is a monthly amount, so the 1.5% is monthly. Art. 61 c. 1 point 5 counts the erogazioni of art. 38 in the retribuzione globale, so it is paid in the 14 mensilità, and art. 37 c. 2 in the TFR base (worker-favourable reading where the text is silent). Paid only when the employer states the option equalisation_element no_agreement. The monthly values are 1.5% of the minimo of each tranche. An apprentice is paid it whole, as the EPA: art. 57 c. 8 reduces the minimo contrattuale alone (worker-favourable reading). The text does not define the 'minimo conglobato' and leaves the other reading open: the EPA inside the base, as the Confetra circular 283/2024 calls it an integral part of the minimo. That reading favours the worker, by EUR 0.60 a month at this level in 2026 and EUR 1.80 from June 2027.",
+            "transformation": "1.5% a month of the minimo of the level, where the contingenza and the EDR of 10.33 are conglobated (nota to art. 61), and of its EPA; the scatti and the individual elements stay out of the base. The text does not say the period: the minimo conglobato is a monthly amount, so the 1.5% is monthly. Art. 61 c. 1 point 5 counts the erogazioni of art. 38 in the retribuzione globale, so it is paid in the 14 mensilità, and art. 37 c. 2 in the TFR base (worker-favourable reading where the text is silent). Paid only when the employer states the option equalisation_element no_agreement. The monthly values are 1.5% of the minimo and the EPA of each tranche. An apprentice is paid it whole, as the EPA: art. 57 c. 8 reduces the minimo contrattuale alone (worker-favourable reading). The text does not define the 'minimo conglobato'. For the EPA in the base: 'L’EPA avrà effetto su tutti gli istituti contrattuali e di Legge' (p. 82), and the Confetra circular 283/2024 calls it an integral part of the minimo. Against: art. 50 c. 2 (p. 63) lists 'minimo tabellare conglobato, EPA, scatti di anzianità' one after the other, as do art. 37 c. 2, art. 61 c. 1, art. 74 and the tables of pp. 80-82. The words lean to the second and do not settle it, so the reading that favours the worker is taken. The other reading, the minimo alone, is EUR 0.60 a month less in the tranche of 2026-01-01 and EUR 1.80 less in that of 2027-06-01.",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
@@ -10391,26 +10427,29 @@
               {
                 "valid_from": "2025-01-01",
                 "valid_until": "2026-01-01",
-                "value": "28.97"
+                "value": "29.72"
               },
               {
                 "valid_from": "2026-01-01",
                 "valid_until": "2027-01-01",
-                "value": "29.57"
+                "value": "30.32"
               },
               {
                 "valid_from": "2027-01-01",
                 "valid_until": "2027-06-01",
-                "value": "29.57"
+                "value": "31.07"
               },
               {
                 "valid_from": "2027-06-01",
                 "valid_until": null,
-                "value": "29.72"
+                "value": "31.97"
               }
             ]
           },
           "percentage_rate": "0.015",
+          "percentage_base_allowances": [
+            "EPA"
+          ],
           "percentage_include_individual": false,
           "option": "equalisation_element",
           "option_choices": [
@@ -10431,7 +10470,7 @@
               "section": "Art. 38 c. 5 - Secondo livello di contrattazione",
               "quote": "Laddove a livello territoriale non si pervenisse ad un accordo entro i termini previsti dalla procedura di cui al comma 2 del presente articolo, ai lavoratori interessati sarà corrisposto a titolo di elemento perequativo un’erogazione pari al 1,5% del minimo conglobato, provvisoria ed assorbibile da eventuali accordi di secondo livello sottoscritti nel triennio di riferimento. Trascorso tale termine l’importo diventerà definitivo e non riassorbibile da nessuna erogazione successiva concessa a titolo di contrattazione di secondo livello."
             },
-            "transformation": "1.5% a month of the minimo of the level, where the contingenza and the EDR of 10.33 are conglobated (nota to art. 61); the scatti and the individual elements stay out of its base, and the EPA too, which art. 37 c. 2, art. 61 c. 1 (points 1 and 10), art. 74 and the tables of pp. 80-82 list apart from the minimo. The text does not say the period: the minimo conglobato is a monthly amount, so the 1.5% is monthly. Art. 61 c. 1 point 5 counts the erogazioni of art. 38 in the retribuzione globale, so it is paid in the 14 mensilità, and art. 37 c. 2 in the TFR base (worker-favourable reading where the text is silent). Paid only when the employer states the option equalisation_element no_agreement. The monthly values are 1.5% of the minimo of each tranche. An apprentice is paid it whole, as the EPA: art. 57 c. 8 reduces the minimo contrattuale alone (worker-favourable reading). The text does not define the 'minimo conglobato' and leaves the other reading open: the EPA inside the base, as the Confetra circular 283/2024 calls it an integral part of the minimo. That reading favours the worker, by EUR 0.75 a month at this level in 2026 and EUR 2.25 from June 2027.",
+            "transformation": "1.5% a month of the minimo of the level, where the contingenza and the EDR of 10.33 are conglobated (nota to art. 61), and of its EPA; the scatti and the individual elements stay out of the base. The text does not say the period: the minimo conglobato is a monthly amount, so the 1.5% is monthly. Art. 61 c. 1 point 5 counts the erogazioni of art. 38 in the retribuzione globale, so it is paid in the 14 mensilità, and art. 37 c. 2 in the TFR base (worker-favourable reading where the text is silent). Paid only when the employer states the option equalisation_element no_agreement. The monthly values are 1.5% of the minimo and the EPA of each tranche. An apprentice is paid it whole, as the EPA: art. 57 c. 8 reduces the minimo contrattuale alone (worker-favourable reading). The text does not define the 'minimo conglobato'. For the EPA in the base: 'L’EPA avrà effetto su tutti gli istituti contrattuali e di Legge' (p. 82), and the Confetra circular 283/2024 calls it an integral part of the minimo. Against: art. 50 c. 2 (p. 63) lists 'minimo tabellare conglobato, EPA, scatti di anzianità' one after the other, as do art. 37 c. 2, art. 61 c. 1, art. 74 and the tables of pp. 80-82. The words lean to the second and do not settle it, so the reading that favours the worker is taken. The other reading, the minimo alone, is EUR 0.75 a month less in the tranche of 2026-01-01 and EUR 2.25 less in that of 2027-06-01.",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
@@ -10810,7 +10849,7 @@
     "effective_until": null,
     "source": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
     "verification_status": "unverified",
-    "source_hash": "b7ff3dd824143a4d03b1bc275238f2619faa6a55ada7fbe8657177e08d6a8223",
+    "source_hash": "e04fe778e6b9d3d64a0979a01b43e4e91b98ddcd1b5783992ac397d3c585b7aa",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -11321,6 +11360,49 @@
               "verified_at": "2026-12-24T03:03:46Z",
               "verification_status": "verified",
               "review_id": "2026-12-24-ai-logistica-trasporto-confetra-viaggiante-plan-hires-and-calls"
+            }
+          }
+        },
+        {
+          "code": "OT_FORMAZIONE",
+          "description": "Formazione fuori dal normale orario di lavoro: retribuzione oraria ordinaria, senza maggiorazione",
+          "kind": "percentage",
+          "applies_to_kinds": [
+            "formazione"
+          ],
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2025-01-01",
+                "valid_until": null,
+                "value": "0"
+              }
+            ]
+          },
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-logistica-testo-unico-2025",
+                "title": "CCNL Logistica, Trasporto Merci e Spedizione 6 dicembre 2024, testo unico (Verbale di accordo 25 settembre 2025)",
+                "kind": "associazione",
+                "url": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
+                "published_on": "2025-09-25",
+                "sha256": "99d743d0924958c9cea8e80ec97377763090ad2b3b84d1a4bb8aa5900f0d6e24"
+              },
+              "page": "39",
+              "section": "Art. 13 c. 13",
+              "quote": "Qualora sia svolta dal datore di lavoro o da enti/soggetti dallo stesso autorizzati oppure in ogni caso previa autorizzazione del datore di lavoro attività formativa fuori dal normale orario di lavoro, al lavoratore verrà riconosciuta esclusivamente la retribuzione oraria ordinaria."
+            },
+            "transformation": "A band of 0%: the hour is paid at a 168th of the monthly pay with no premium. It is out of the TFR as the paid meetings: the list of art. 37 c. 2 is closed ('tassativamente') and does not name it.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-24T04:19:03Z",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-24T04:19:03Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-24-ai-logistica-trasporto-confetra-viaggiante-training-hours"
             }
           }
         }
@@ -11838,6 +11920,33 @@
             "review_id": "2026-12-24-ai-logistica-trasporto-confetra-viaggiante-contract-week"
           }
         }
+      },
+      "overtime_bank_share": "1",
+      "overtime_bank_provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "ccnl-logistica-testo-unico-2025",
+            "title": "CCNL Logistica, trasporto merci e spedizione, Testo Unico 25 settembre 2025 (Confetra)",
+            "kind": "associazione",
+            "url": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
+            "published_on": "2025-09-25",
+            "sha256": "99d743d0924958c9cea8e80ec97377763090ad2b3b84d1a4bb8aa5900f0d6e24"
+          },
+          "page": "38",
+          "section": "Art. 13 cc. 1 bis and 1 ter",
+          "quote": "ferma restando, in tal caso, la sola corresponsione delle maggiorazioni di cui al presente articolo in quanto spettanti"
+        },
+        "transformation": "The whole premium is paid with the month of the overtime, the hour goes to the bank. The engine does not check that the hours are past the 165 of the year (a choice of the worker) or past the 250 (always banked): the caller says which are banked.",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-24T03:54:53Z",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-24T03:54:53Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-24-ai-logistica-trasporto-confetra-viaggiante-bank-and-cures"
+        }
       }
     },
     "absence_rules": {
@@ -11867,9 +11976,136 @@
           "verified_at": "2026-10-11T19:57:35Z",
           "review_id": "2026-10-11-ai"
         },
-        "transformation": "An absence of hours, such as those of art. 20 c. 3 (p. 42) that are not paid or the job search of a resignation (art. 36 c. 6, p. 54), is deducted at the retribuzione oraria: 'dividendo la retribuzione mensile per 168' (art. 61 c. 3, p. 86). An absence of whole days states working_days and keeps the daily quota."
+        "transformation": "An absence of hours, such as those of art. 20 c. 3 (p. 42) that are not paid or the job search of a resignation (art. 36 c. 6, p. 54), is deducted at the retribuzione oraria: 'dividendo la retribuzione mensile per 168' (art. 61 c. 3, p. 86). An absence of whole days states working_days and keeps the daily quota. The hours come off up to the pay of the month, less one quota for each working day no absence touches, so that a day worked is always paid. The other reading deducts each hour: 176 hours from 1 to 30 July 2026 would leave nothing for the work of the 31st. Hours that the dates stated cannot hold, more than 12 for each, have only the pay as a limit."
       },
-      "hours_at_hourly_quota": true
+      "hours_at_hourly_quota": true,
+      "reasons": [
+        {
+          "reason": "leave_after_comporto",
+          "suspends_accrual": true,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-logistica-testo-unico-2025",
+                "title": "CCNL Logistica, Trasporto Merci e Spedizione 6 dicembre 2024, testo unico (Verbale di accordo 25 settembre 2025)",
+                "kind": "associazione",
+                "url": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
+                "published_on": "2025-09-25",
+                "sha256": "99d743d0924958c9cea8e80ec97377763090ad2b3b84d1a4bb8aa5900f0d6e24"
+              },
+              "page": "88",
+              "section": "Art. 63 A c. 9",
+              "quote": "Superati i periodi di conservazione del posto, al lavoratore verrà accordato, previa richiesta scritta, un periodo di aspettativa per malattia, nella misura massima di 6 mesi non retribuiti. Tale aspettativa non è computabile ad alcun effetto contrattuale nell'anzianità di servizio."
+            },
+            "transformation": "Up to six months, which the run does not count. The days leave the ratei and the ferie; the increments follow the seniority the caller states, and a notice asks for it without the leave. A holiday in the leave is not paid (sunday_holidays.unpaid_reasons).",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-24T10:30:20Z",
+              "verification_status": "verified",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-24T10:30:20Z",
+              "review_id": "2026-12-24-ai-logistica-trasporto-confetra-viaggiante-corrections",
+              "effective_from": "2023-05-01"
+            }
+          }
+        },
+        {
+          "reason": "suspension_after_leave",
+          "suspends_accrual": true,
+          "tfr_accrues": true,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-logistica-testo-unico-2025",
+                "title": "CCNL Logistica, Trasporto Merci e Spedizione 6 dicembre 2024, testo unico (Verbale di accordo 25 settembre 2025)",
+                "kind": "associazione",
+                "url": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
+                "published_on": "2025-09-25",
+                "sha256": "99d743d0924958c9cea8e80ec97377763090ad2b3b84d1a4bb8aa5900f0d6e24"
+              },
+              "page": "88",
+              "section": "Art. 63 A c. 11",
+              "quote": "Ove ciò non avvenga e l'azienda non proceda al licenziamento, il rapporto, per il periodo successivo all'aspettativa, rimane sospeso, salvo la decorrenza dell'anzianità agli effetti del preavviso e del T.F.R.."
+            },
+            "transformation": "When nobody ends the employment. The clause does not say on which pay the TFR accrues: the full monthly pay, the reading more favourable to the worker, 150.49 a month at level C3 in 2026 (section one, hired in 2025); the other reading, no pay and so no TFR (art. 2120 c. 2 c.c.), gives nothing. Same words and same reading as Autoscuole. The text does not name the holidays: a holiday in the suspension stays paid.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-24T10:30:20Z",
+              "verification_status": "verified",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-24T10:30:20Z",
+              "review_id": "2026-12-24-ai-logistica-trasporto-confetra-viaggiante-corrections",
+              "effective_from": "2023-05-01"
+            }
+          }
+        },
+        {
+          "reason": "drug_rehabilitation",
+          "suspends_accrual": true,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-logistica-testo-unico-2025",
+                "title": "CCNL Logistica, Trasporto Merci e Spedizione 6 dicembre 2024, testo unico (Verbale di accordo 25 settembre 2025)",
+                "kind": "associazione",
+                "url": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
+                "published_on": "2025-09-25",
+                "sha256": "99d743d0924958c9cea8e80ec97377763090ad2b3b84d1a4bb8aa5900f0d6e24"
+              },
+              "page": "65-66",
+              "section": "Art. 54 cc. 1-2",
+              "quote": "L'assenza di lungo periodo per il trattamento terapeutico-riabilitativo è considerata, ai fini normativi, economici e previdenziali, quale aspettativa non retribuita, senza corresponsione della retribuzione e senza decorrenza di anzianità."
+            },
+            "transformation": "Up to twelve months, which the run does not count. The days leave the ratei and the ferie; the increments follow the seniority the caller states, and a notice asks for it without the leave. A holiday in the leave is not paid (sunday_holidays.unpaid_reasons). The leave of a relative (c. 3) is unpaid too, but c. 3 does not take it out of the seniority: it is stated without this reason. The transitional rule extends the article to the Sezione seconda.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-24T10:30:20Z",
+              "verification_status": "verified",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-24T10:30:20Z",
+              "review_id": "2026-12-24-ai-logistica-trasporto-confetra-viaggiante-corrections",
+              "effective_from": "2023-05-01"
+            }
+          }
+        },
+        {
+          "reason": "alcohol_rehabilitation",
+          "suspends_accrual": true,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-logistica-testo-unico-2025",
+                "title": "CCNL Logistica, Trasporto Merci e Spedizione 6 dicembre 2024, testo unico (Verbale di accordo 25 settembre 2025)",
+                "kind": "associazione",
+                "url": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
+                "published_on": "2025-09-25",
+                "sha256": "99d743d0924958c9cea8e80ec97377763090ad2b3b84d1a4bb8aa5900f0d6e24"
+              },
+              "page": "47",
+              "section": "Art. 26 cc. 1 and 3",
+              "quote": "L'aspettativa prevista dal comma 1 costituisce interruzione dal servizio. Pertanto durante i suddetti periodi non decorrerà retribuzione, né si avrà decorrenza di anzianità di servizio per alcun istituto di legge e/o di contratto."
+            },
+            "transformation": "Once, up to three months, which the run does not count. The days leave the ratei and the ferie; the increments follow the seniority the caller states, and a notice asks for it without the leave. A holiday in the leave is not paid (sunday_holidays.unpaid_reasons).",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-24T10:30:20Z",
+              "verification_status": "verified",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-24T10:30:20Z",
+              "review_id": "2026-12-24-ai-logistica-trasporto-confetra-viaggiante-corrections",
+              "effective_from": "2023-05-01"
+            }
+          }
+        }
+      ]
     },
     "legacy_section_absence_rules": {
       "daily_divisor_method": "by_26",
@@ -11901,7 +12137,134 @@
         },
         "transformation": "An employer of Sezione seconda divides the month by 26 wherever the CCNL pays or deducts a day: absences, sick and insured days, polling days, a month partly employed or with a change of level. Art. 61 c. 3 (1/22) is of Sezione prima. A day of ferie left at the termination is 1/22: art. 24 c. 1 counts the 22 days without the Saturday, which the 26 count. An absence of hours, such as those of art. 20 c. 3 (p. 42) that are not paid or the job search of a resignation (art. 36 c. 6, p. 54), is deducted at the retribuzione oraria: 1/168 (art. 73 c. 5). An absence of whole days states working_days and keeps the daily quota."
       },
-      "hours_at_hourly_quota": true
+      "hours_at_hourly_quota": true,
+      "reasons": [
+        {
+          "reason": "leave_after_comporto",
+          "suspends_accrual": true,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-logistica-testo-unico-2025",
+                "title": "CCNL Logistica, Trasporto Merci e Spedizione 6 dicembre 2024, testo unico (Verbale di accordo 25 settembre 2025)",
+                "kind": "associazione",
+                "url": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
+                "published_on": "2025-09-25",
+                "sha256": "99d743d0924958c9cea8e80ec97377763090ad2b3b84d1a4bb8aa5900f0d6e24"
+              },
+              "page": "96",
+              "section": "Art. 78 cc. 1 and 3 (Sezione seconda)",
+              "quote": "Gli anzidetti periodi di aspettativa non comportano retribuzione, né maturazione di alcun effetto contrattuale."
+            },
+            "transformation": "Up to six months and six more, which the run does not count. The days leave the ratei and the ferie; the increments follow the seniority the caller states, and a notice asks for it without the leave. A holiday in the leave is not paid (sunday_holidays.unpaid_reasons). The aspettativa for personal and family needs (c. 2) is under the same c. 3; it has no reason of its own, so its holiday is paid.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-24T10:30:20Z",
+              "verification_status": "verified",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-24T10:30:20Z",
+              "review_id": "2026-12-24-ai-logistica-trasporto-confetra-viaggiante-corrections",
+              "effective_from": "2023-05-01"
+            }
+          }
+        },
+        {
+          "reason": "suspension_after_leave",
+          "suspends_accrual": true,
+          "tfr_accrues": true,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-logistica-testo-unico-2025",
+                "title": "CCNL Logistica, Trasporto Merci e Spedizione 6 dicembre 2024, testo unico (Verbale di accordo 25 settembre 2025)",
+                "kind": "associazione",
+                "url": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
+                "published_on": "2025-09-25",
+                "sha256": "99d743d0924958c9cea8e80ec97377763090ad2b3b84d1a4bb8aa5900f0d6e24"
+              },
+              "page": "96",
+              "section": "Art. 77 c. 10 (Sezione seconda)",
+              "quote": "Ove ciò non avvenga e l’azienda non proceda al licenziamento, il rapporto rimane sospeso, con maturazione dell’anzianità agli effetti del preavviso e del trattamento di fine rapporto."
+            },
+            "transformation": "When nobody ends the employment. The clause does not say on which pay the TFR accrues: the full monthly pay, the reading more favourable to the worker, 150.49 a month at level C3 in 2026 (section one, hired in 2025); the other reading, no pay and so no TFR (art. 2120 c. 2 c.c.), gives nothing. Same words and same reading as Autoscuole. The text does not name the holidays: a holiday in the suspension stays paid.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-24T10:30:20Z",
+              "verification_status": "verified",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-24T10:30:20Z",
+              "review_id": "2026-12-24-ai-logistica-trasporto-confetra-viaggiante-corrections",
+              "effective_from": "2023-05-01"
+            }
+          }
+        },
+        {
+          "reason": "drug_rehabilitation",
+          "suspends_accrual": true,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-logistica-testo-unico-2025",
+                "title": "CCNL Logistica, Trasporto Merci e Spedizione 6 dicembre 2024, testo unico (Verbale di accordo 25 settembre 2025)",
+                "kind": "associazione",
+                "url": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
+                "published_on": "2025-09-25",
+                "sha256": "99d743d0924958c9cea8e80ec97377763090ad2b3b84d1a4bb8aa5900f0d6e24"
+              },
+              "page": "65-66",
+              "section": "Art. 54 cc. 1-2",
+              "quote": "L'assenza di lungo periodo per il trattamento terapeutico-riabilitativo è considerata, ai fini normativi, economici e previdenziali, quale aspettativa non retribuita, senza corresponsione della retribuzione e senza decorrenza di anzianità."
+            },
+            "transformation": "Up to twelve months, which the run does not count. The days leave the ratei and the ferie; the increments follow the seniority the caller states, and a notice asks for it without the leave. A holiday in the leave is not paid (sunday_holidays.unpaid_reasons). The leave of a relative (c. 3) is unpaid too, but c. 3 does not take it out of the seniority: it is stated without this reason. The transitional rule extends the article to the Sezione seconda.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-24T10:30:20Z",
+              "verification_status": "verified",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-24T10:30:20Z",
+              "review_id": "2026-12-24-ai-logistica-trasporto-confetra-viaggiante-corrections",
+              "effective_from": "2023-05-01"
+            }
+          }
+        },
+        {
+          "reason": "alcohol_rehabilitation",
+          "suspends_accrual": true,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-logistica-testo-unico-2025",
+                "title": "CCNL Logistica, Trasporto Merci e Spedizione 6 dicembre 2024, testo unico (Verbale di accordo 25 settembre 2025)",
+                "kind": "associazione",
+                "url": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
+                "published_on": "2025-09-25",
+                "sha256": "99d743d0924958c9cea8e80ec97377763090ad2b3b84d1a4bb8aa5900f0d6e24"
+              },
+              "page": "47",
+              "section": "Art. 26 cc. 1 and 3",
+              "quote": "L'aspettativa prevista dal comma 1 costituisce interruzione dal servizio. Pertanto durante i suddetti periodi non decorrerà retribuzione, né si avrà decorrenza di anzianità di servizio per alcun istituto di legge e/o di contratto."
+            },
+            "transformation": "Once, up to three months, which the run does not count. The days leave the ratei and the ferie; the increments follow the seniority the caller states, and a notice asks for it without the leave. A holiday in the leave is not paid (sunday_holidays.unpaid_reasons).",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-24T10:30:20Z",
+              "verification_status": "verified",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-24T10:30:20Z",
+              "review_id": "2026-12-24-ai-logistica-trasporto-confetra-viaggiante-corrections",
+              "effective_from": "2023-05-01"
+            }
+          }
+        }
+      ]
     },
     "leave_rules": {
       "default_annual_days": "22",
@@ -12232,6 +12595,67 @@
             "review_id": "2026-12-06-ai-logistica-trasporto-confetra-viaggiante-leave-ledger"
           }
         }
+      },
+      "banked_overtime": {
+        "bucket": "banca_ore",
+        "pay_month": 5,
+        "carry_years": 1,
+        "year_end_pay": true,
+        "in_tfr": false,
+        "year_end": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "ccnl-logistica-testo-unico-2025",
+              "title": "CCNL Logistica, trasporto merci e spedizione, Testo Unico 25 settembre 2025 (Confetra)",
+              "kind": "associazione",
+              "url": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
+              "published_on": "2025-09-25",
+              "sha256": "99d743d0924958c9cea8e80ec97377763090ad2b3b84d1a4bb8aa5900f0d6e24"
+            },
+            "page": "40",
+            "section": "Art. 13, Banca ore c. 9",
+            "quote": "Al termine di tale periodo le eventuali ore che risultassero ancora accantonate saranno liquidate con le competenze del mese di maggio, sulla base della retribuzione al 31 dicembre dell’anno di maturazione"
+          },
+          "transformation": "Clause of the hours of letter a), between the 165 and the 250 of the year. The text gives the hours of letter b), past the 250, no month of payment: they are read the same way, so that no hour worked stays unpaid. Out of the TFR like the overtime they come from (art. 37 c. 2 does not list it).",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-24T03:54:53Z",
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-24T03:54:53Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-24-ai-logistica-trasporto-confetra-viaggiante-bank-and-cures"
+          }
+        }
+      },
+      "period_hours": {
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "ccnl-logistica-testo-unico-2025",
+              "title": "CCNL Logistica, Trasporto Merci e Spedizione 6 dicembre 2024, testo unico (Verbale di accordo 25 settembre 2025)",
+              "kind": "associazione",
+              "url": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
+              "published_on": "2025-09-25",
+              "sha256": "99d743d0924958c9cea8e80ec97377763090ad2b3b84d1a4bb8aa5900f0d6e24"
+            },
+            "page": "71",
+            "section": "Art. 56 c. 22",
+            "quote": "In caso di passaggio dal rapporto a tempo parziale al rapporto a tempo pieno e viceversa, nel relativo anno solare i ratei di retribuzione globale mensili relativi a tutti gli istituti contrattuali e legali sono calcolati in misura proporzionale all’effettiva durata della prestazione lavorativa nei due distinti periodi."
+          },
+          "transformation": "Each day matured keeps the hours of its month, taken or paid later, in both directions: also a day matured at half time and taken at full time, which is worth half. Our reading of \"nel relativo anno solare\": a day left from an earlier year is never worth less than the pay in force. The days of permit of art. 11 c. 11 follow the ferie.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-24T04:51:17Z",
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-24T04:51:17Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-24-ai-logistica-trasporto-confetra-viaggiante-hours-of-the-period"
+          }
+        }
       }
     },
     "sickness_rules": {
@@ -12286,7 +12710,9 @@
                 "day_until": 241,
                 "integration_rate": "0.5"
               }
-            ]
+            ],
+            "full_pay_months": 3,
+            "treatment_months": 8
           },
           {
             "seniority_months_from": 60,
@@ -12299,12 +12725,15 @@
                 "day_until": 361,
                 "integration_rate": "0.5"
               }
-            ]
+            ],
+            "full_pay_months": 5,
+            "treatment_months": 12
           }
         ],
         "serious_illness": {
           "full_pay_days": 540,
-          "outside_comporto": true
+          "outside_comporto": true,
+          "full_pay_months": 18
         },
         "short_absences": {
           "max_days": 366,
@@ -12362,14 +12791,14 @@
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-6",
-          "extraction_timestamp": "2026-12-24T01:37:24Z",
+          "extraction_timestamp": "2026-12-24T10:30:20Z",
           "verification_status": "verified",
           "effective_from": "2023-05-01",
-          "verified_at": "2026-12-24T01:37:24Z",
-          "review_id": "2026-12-24-ai-logistica-trasporto-confetra-viaggiante-minor-clauses",
+          "verified_at": "2026-12-24T10:30:20Z",
+          "review_id": "2026-12-24-ai-logistica-trasporto-confetra-viaggiante-corrections",
           "verified_by": "claude-opus-5-6"
         },
-        "transformation": "Up to 5 years of seniority: job kept 245 days (c. 7), counted over the 24 months before the day (c. 8), 3 months in full and 5 at half (c. 12): 90 days at 100%, days 91-240 at 50%, then unpaid. Above 5 years: 365 days over 30 months, 5 months in full and 7 at half: 150 days at 100%, days 151-360 at 50%. Months of 30 days; the band from 60 months reads 'superiore ai 5 anni' as five completed years and any further day. The CCNL treatment tops up the INPS indemnity to these shares of the retribuzione globale (c. 13). Art. 63 A c. 14 (p. 88) sets against the top-up 'unicamente la parte di indennità afferente la normale retribuzione globale mensile di cui all'art.61 del CCNL comma 1 punti 1, 2, 3, 4 e 6 aumentata figurativamente dell'incidenza contributiva a carico del dipendente': a gross target, with that part of the indemnity divided by one less the worker's INPS rate, IRPEF left out. The ratei of the extra months in the INPS daily base and the shares of the elements of points 5 and 7 to 10 (second level, mensa, function allowance, EDR of 2011, EPA) stay with the worker: letter A has no clause that withholds them, and only letter B c. 8 withholds the ratei of an injury. C. 13 compares the treatment with the INPS indemnity 'nell'ambito dei singoli periodi di retribuzione mensile'. Two readings, which part only in the month in which the full pay becomes half pay. (1) The days in full and the days at half are each compared with their own indemnity: applied, the more favourable to the worker, as for the injury. (2) The whole month is one comparison, and the indemnity above the half takes off the top-up of the days in full. Level C3, up to five years of service, ill from 18 March 2026, in June (15 days in full, 15 at half): a top-up of 284.77 EUR on the first, 3.63 on the second. Art. 54 bis c. 4 (p. 66): from the fourth sickness of a calendar year that starts on the day before or after a non-working day, the first three days are paid at 75%, then 50%, 25% and nothing from the seventh (cumulation.short_absences). The measure needs a check with the unions in the company (c. 3), and covers the drivers, the staff who move the goods and the workshops (c. 1). It leaves out the hospital stays, the diseases of INPS circular 95/2016 and the first prognosis of at least 7 days. The caller states whether an event is out, for any of these reasons, with SicknessEpisode.short_absence_exempt: true where the company has made no check. Not stated, the event is paid whole with a missing-fact notice, only when three others of the year are not known to be out. No length sets an event apart (max_days is the whole year): the text looks at the first prognosis, not at the days in the end.",
+        "transformation": "Up to 5 years of seniority: job kept 245 days (c. 7), counted over the 24 months before the day (c. 8), 3 months in full and 5 at half (c. 12): 90 days at 100%, days 91-240 at 50%, then unpaid. Above 5 years: 365 days over 30 months, 5 months in full and 7 at half: 150 days at 100%, days 151-360 at 50%. One unbroken sickness, its relapses included, counts months of the calendar from its first day (full_pay_months, treatment_months), and so do the 18 months of a serious illness: c. 12 prints months. Separate absences add up as c. 8 says, and their months are of 30 days, which the text does not say. The other reading, 30 days always, pays less: level C3, ill from 1 July 2026, a top-up of September of 523.69 instead of 576.07. C. 7 keeps the job in days; the band from 60 months reads 'superiore ai 5 anni' as five completed years and any further day. The CCNL treatment tops up the INPS indemnity to these shares of the retribuzione globale (c. 13). Art. 63 A c. 14 (p. 88) sets against the top-up 'unicamente la parte di indennità afferente la normale retribuzione globale mensile di cui all'art.61 del CCNL comma 1 punti 1, 2, 3, 4 e 6 aumentata figurativamente dell'incidenza contributiva a carico del dipendente': a gross target, with that part of the indemnity divided by one less the worker's INPS rate, IRPEF left out. The ratei of the extra months in the INPS daily base and the shares of the elements of points 5 and 7 to 10 (second level, mensa, function allowance, EDR of 2011, EPA) stay with the worker: letter A has no clause that withholds them, and only letter B c. 8 withholds the ratei of an injury. C. 13 compares the treatment with the INPS indemnity 'nell'ambito dei singoli periodi di retribuzione mensile'. Two readings, which part only in the month in which the full pay becomes half pay. (1) The days in full and the days at half are each compared with their own indemnity: applied, the more favourable to the worker, as for the injury. (2) The whole month is one comparison, and the indemnity above the half takes off the top-up of the days in full. Level C3, up to five years of service, ill from 18 March 2026, in June (15 days in full, 15 at half): a top-up of 284.77 EUR on the first, 3.63 on the second. Art. 54 bis c. 4 (p. 66): from the fourth sickness of a calendar year that starts on the day before or after a non-working day, the first three days are paid at 75%, then 50%, 25% and nothing from the seventh (cumulation.short_absences). The measure needs a check with the unions in the company (c. 3), and covers the drivers, the staff who move the goods and the workshops (c. 1). It leaves out the hospital stays, the diseases of INPS circular 95/2016 and the first prognosis of at least 7 days. The caller states whether an event is out, for any of these reasons, with SicknessEpisode.short_absence_exempt: true where the company has made no check. Not stated, the event is paid whole with a missing-fact notice, only when three others of the year are not known to be out. No length sets an event apart (max_days is the whole year): the text looks at the first prognosis, not at the days in the end.",
         "note": "Malattie particolarmente gravi (INPS circ. 95/2016): left out of the comporto count (c. 8: 'ad esclusione di quelli per malattie particolarmente gravi') and paid 'con la corresponsione dell'intera retribuzione globale mensile per 18 mesi' (c. 12): 540 days of 30-day months from the first day of the episode, stated by SicknessEpisode.serious_illness."
       },
       "net_basis": true,
@@ -12414,15 +12843,15 @@
           "section": "Art. 60(1)(b), (2-4) - Giorni festivi",
           "quote": "Per le festività di cui al punto b), escluse invece le semi festività di cui al punto c), cadenti di sabato, di domenica o in altra festività è dovuta, in aggiunta alla retribuzione mensile, la retribuzione globale di una giornata, calcolata in base ad un ventiduesimo di quella mensile. [...] Uguale trattamento spetterà al lavoratore che in tale festività coincidente con il sabato, la domenica o con altra festività, sia in infortunio, malattia, gravidanza, puerperio e periodo di assenza facoltativa seguente al puerperio, congedo matrimoniale, ferie e permessi per giustificati motivi. [...] fermo restando che non è dovuto alcun compenso nel caso di coincidenza della festività col giorno di riposo compensativo."
         },
-        "transformation": "National letter (b) holidays on Saturday, Sunday or another national holiday pay an extra 1/22 of monthly global pay, also during absence. Local patron and locally substituted holidays require a calendar input not available here. Art. 60(4) excludes a holiday on the worker's non-Sunday compensatory rest day. The EDR_2021 has no incidence on contractual institutes (p. 83) and is excluded from the quota. The statutory Sunday holidays remain covered; the same quota is not paid twice. The patron saint of the place of work (art. 60 c. 1 b) 12), EmployerProfile.patron_saint_day, or the replacement agreed locally stated in its place) is listed as 'patron' and paid on the same triggers.",
+        "transformation": "National letter (b) holidays on Saturday, Sunday or another national holiday pay an extra 1/22 of monthly global pay, also during absence. Local patron and locally substituted holidays require a calendar input not available here. Art. 60(4) excludes a holiday on the worker's non-Sunday compensatory rest day. The EDR_2021 has no incidence on contractual institutes (p. 83) and is excluded from the quota. The statutory Sunday holidays remain covered; the same quota is not paid twice. The patron saint of the place of work (art. 60 c. 1 b) 12), EmployerProfile.patron_saint_day, or the replacement agreed locally stated in its place) is listed as 'patron' and paid on the same triggers. The holiday in an unpaid leave (unpaid_in_suspension, unpaid_reasons): nothing in the aspettativa of arts. 26 c. 3, 54 c. 2 and 63 A c. 9, which owe no pay and stop the seniority; art. 60 c. 3 lists the absences that keep the holiday, up to the 'permessi per giustificati motivi', and names no aspettativa. L. 90/1954 art. 2 keeps the holiday of a suspension 'indipendente dalla volontà del lavoratore', which a leave the worker asks for is not. A short leave (art. 20 c. 2) and the family leave (art. 21) keep it, the reading more favourable to the worker: 93.02 for 15 August 2026 at level C3, nothing in the other. A leave without a reason is paid the holiday, with a notice.",
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-5",
-          "extraction_timestamp": "2026-11-10T02:14:49Z",
-          "verified_at": "2026-11-10T02:14:49Z",
+          "extraction_timestamp": "2026-12-24T10:30:20Z",
+          "verified_at": "2026-12-24T10:30:20Z",
           "verification_status": "verified",
           "verified_by": "claude-opus-5-5",
-          "review_id": "2026-11-10-ai-coincident-holiday-travelling"
+          "review_id": "2026-12-24-ai-logistica-trasporto-confetra-viaggiante-corrections"
         }
       },
       "legacy_section": {
@@ -12461,26 +12890,65 @@
             "section": "Art. 71 cc. 1-4, art. 73 c. 5 and art. 74 (Sezione seconda)",
             "quote": "Qualora una delle festività di cui ai punti b) e c), coincidesse con la domenica, ai lavoratori è dovuta, in aggiunta al normale trattamento economico mensile, una giornata di retribuzione di fatto. [...] non è dovuto alcun compenso nel caso di coincidenza della festività con il giorno di riposo compensativo. [...] La quota oraria di retribuzione è fissata nella misura di 1/168 mentre quella giornaliera è fissata nella misura di 1/26."
           },
-          "transformation": "Employer of Sezione seconda (EmployerProfile.legacy_section_applicable true): a further 1/26 of the monthly pay for a holiday of points b) and c), the Patrono of the seat of the firm included, that falls on a Sunday, also for a worker who works on Sunday and rests on another day. Nothing for a Saturday or another holiday, which art. 71 does not name: c. 4 has the territorial associations set another day for a Patrono on another holiday (state that day in EmployerProfile.patron_saint_day). 4 October is out: points b) and c) are a closed list, without the clause of art. 60 c. 1 b) on the holidays the authority adds. The retribuzione di fatto of art. 74 names the minimo, the EDR of 4 November, the scatti, the superminimi and the substitute of the production premium. The EPA is in, since it has effect 'su tutti gli istituti contrattuali e di Legge' (p. 82); the EDR of 2021 is out, without effect on any institute (p. 83). Art. 74 names neither the function allowance of the quadri nor the elemento perequativo of art. 38: both are kept in, fixed monthly pay the text does not exclude (worker-favourable reading). The substitute holidays the unions agree by January take the place of this pay (c. 2): the engine has no such input and pays the day.",
+          "transformation": "Employer of Sezione seconda (EmployerProfile.legacy_section_applicable true): a further 1/26 of the monthly pay for a holiday of points b) and c), the Patrono of the seat of the firm included, that falls on a Sunday, also for a worker who works on Sunday and rests on another day. Nothing for a Saturday or another holiday, which art. 71 does not name: c. 4 has the territorial associations set another day for a Patrono on another holiday (state that day in EmployerProfile.patron_saint_day). 4 October is out: points b) and c) are a closed list, without the clause of art. 60 c. 1 b) on the holidays the authority adds. The retribuzione di fatto of art. 74 names the minimo, the EDR of 4 November, the scatti, the superminimi and the substitute of the production premium. The EPA is in, since it has effect 'su tutti gli istituti contrattuali e di Legge' (p. 82); the EDR of 2021 is out, without effect on any institute (p. 83). Art. 74 names neither the function allowance of the quadri nor the elemento perequativo of art. 38: both are kept in, fixed monthly pay the text does not exclude (worker-favourable reading). The substitute holidays the unions agree by January take the place of this pay (c. 2): the engine has no such input and pays the day. The holiday in the leaves of arts. 26, 54 and 78 c. 1 is not paid, as in the general rules: art. 26 is of the Capitolo II, common to the sections, and the transitional rule of art. 54 extends that article to this one.",
           "extraction": {
             "method": "ai",
             "model": "claude-opus-5-6",
-            "extraction_timestamp": "2026-12-23T01:20:00Z",
+            "extraction_timestamp": "2026-12-24T10:30:20Z",
             "verification_status": "verified",
             "effective_from": "2025-01-01",
             "verified_by": "claude-opus-5-6",
-            "verified_at": "2026-12-23T01:20:00Z",
-            "review_id": "2026-12-23-ai-logistica-viaggiante-section-holidays"
+            "verified_at": "2026-12-24T10:30:20Z",
+            "review_id": "2026-12-24-ai-logistica-trasporto-confetra-viaggiante-corrections"
           }
-        }
-      }
+        },
+        "unpaid_in_suspension": [
+          "01-01",
+          "01-06",
+          "easter_monday",
+          "04-25",
+          "05-01",
+          "06-02",
+          "08-15",
+          "11-01",
+          "12-08",
+          "12-25",
+          "12-26",
+          "patron"
+        ],
+        "unpaid_reasons": [
+          "leave_after_comporto",
+          "drug_rehabilitation",
+          "alcohol_rehabilitation"
+        ]
+      },
+      "unpaid_in_suspension": [
+        "01-01",
+        "01-06",
+        "easter_monday",
+        "04-25",
+        "05-01",
+        "06-02",
+        "08-15",
+        "11-01",
+        "12-08",
+        "12-25",
+        "12-26",
+        "10-04",
+        "patron"
+      ],
+      "unpaid_reasons": [
+        "leave_after_comporto",
+        "drug_rehabilitation",
+        "alcohol_rehabilitation"
+      ]
     },
     "insured_absence": {
       "maternity": {
         "integration_rate": "1",
-        "integration_days": 150,
+        "integration_months": 5,
         "next_integration_rate": "0.5",
-        "next_integration_days": 30,
+        "next_integration_months": 1,
         "parental_sixth_month": true,
         "net_basis": true,
         "provenance": {
@@ -12497,16 +12965,16 @@
             "section": "Parte speciale, sezione prima, Art. 64, comma 1(b)",
             "quote": "corrispondere ad ogni fine mese, mediante integrazione con gli stessi criteri previsti dal precedente art.63 di quanto le lavoratrici percepiscono per atti di previdenza a cui l'azienda è tenuta per disposizioni di legge, l'intera retribuzione globale mensile per i primi 5 mesi della sua assenza ed il 50% di essa per il 6° mese."
           },
-          "transformation": "Art. 64 is in the Sezione prima and binds the travelling staff as the rest of the staff. First 150 calendar days from the recorded leave start target the full monthly global pay; the following 30 calendar days target 50% of that pay. Both targets include the INPS indemnity, so employer integration cannot be negative. Thirty-day months are the existing engine convention for five months = 150 days; the source itself specifies months, not a calendar-day conversion. When the following 30 days after compulsory maternity leave are parental leave, those days also target 50% of global pay net of the INPS parental indemnity. The integration follows 'gli stessi criteri previsti dal precedente art.63': art. 63 A c. 14 (p. 88) sets against the top-up 'unicamente la parte di indennità afferente la normale retribuzione globale mensile di cui all'art.61 del CCNL comma 1 punti 1, 2, 3, 4 e 6 aumentata figurativamente dell'incidenza contributiva a carico del dipendente': a gross target, with that part of the indemnity divided by one less the worker's INPS rate, IRPEF left out. The ratei of the extra months in the INPS daily base are not set against the top-up and stay with the worker; the 50% of the sixth month is of a thirtieth of the monthly pay for each day.",
+          "transformation": "Art. 64 is in the Sezione prima and binds the travelling staff as the rest of the staff. integration_months 5 and next_integration_months 1: months of the calendar, as the clause counts them, from the first day of the leave, which c. 2 sets at the early interdiction where there is one. The first five target the full monthly global pay, the sixth 50% of that pay. Both targets include the INPS indemnity, so employer integration cannot be negative. When the month after compulsory maternity leave is parental leave, its days also target 50% of global pay net of the INPS parental indemnity. The clause says 'della sua assenza' and does not name the parental leave: counting it favours the worker and is applied. The other reading stops with the compulsory leave and pays no top-up: at level C3, 373.53 less in July 2026 after a leave that ends on 30 June. The integration follows 'gli stessi criteri previsti dal precedente art.63': art. 63 A c. 14 (p. 88) sets against the top-up 'unicamente la parte di indennità afferente la normale retribuzione globale mensile di cui all'art.61 del CCNL comma 1 punti 1, 2, 3, 4 e 6 aumentata figurativamente dell'incidenza contributiva a carico del dipendente': a gross target, with that part of the indemnity divided by one less the worker's INPS rate, IRPEF left out. The ratei of the extra months in the INPS daily base are not set against the top-up and stay with the worker; the 50% of the sixth month is of a thirtieth of the monthly pay for each day.",
           "extraction": {
             "method": "ai",
             "model": "claude-opus-5-6",
-            "extraction_timestamp": "2026-12-22T22:17:43Z",
+            "extraction_timestamp": "2026-12-24T09:54:16Z",
             "effective_from": "2025-01-01",
             "verified_by": "claude-opus-5-6",
-            "verified_at": "2026-12-22T22:17:43Z",
+            "verified_at": "2026-12-24T09:54:16Z",
             "verification_status": "verified",
-            "review_id": "2026-12-22-ai-logistica-viaggiante-indemnity-share"
+            "review_id": "2026-12-24-ai-logistica-trasporto-confetra-viaggiante-maternity-months"
           }
         },
         "normal_pay_indemnity": true
@@ -12523,11 +12991,11 @@
                 "rate": "1"
               },
               {
-                "day_from": 91,
+                "month_from": 3,
                 "rate": "0.5"
               },
               {
-                "day_from": 241,
+                "month_from": 8,
                 "rate": "0"
               }
             ]
@@ -12540,11 +13008,11 @@
                 "rate": "1"
               },
               {
-                "day_from": 151,
+                "month_from": 5,
                 "rate": "0.5"
               },
               {
-                "day_from": 361,
+                "month_from": 12,
                 "rate": "0"
               }
             ]
@@ -12598,15 +13066,15 @@
             "section": "Parte speciale, Sezione prima, Art. 63 lettera B c. 5 bis and lettera A c. 12; lettera B cc. 8-10",
             "quote": "Durante il periodo di infortunio o malattia professionale l’Azienda riconoscerà al lavoratore il trattamento complessivo di cui comma 12 della precedente lettera A). [...] 1) corresponsione dell'intera retribuzione globale mensile per 3 mesi e della metà di essa per altri 5 mesi, se aventi anzianità di servizio non superiore a 5 anni; 2) corresponsione dell'intera retribuzione globale mensile per 5 mesi e della metà di essa per altri 7, se aventi anzianità di servizio superiore a 5 anni. [...] La parte di indennità afferente i ratei di 13a e 14a mensilità, anche quella afferente le ferie e i riposi compensativi, sarà trattenuta dall'azienda in quanto poi tali Istituti non potranno subire in nessun caso alcuna decurtazione all'atto del loro pagamento e/o fruizione. [...] qualora la parte d'indennità dovuta dall'INAIL utilizzata per determinare le quote d'integrazione sia maggiore del trattamento previsto dal presente articolo e anticipato dall’Azienda, l’intera indennità risulterà acquisita dal lavoratore e da parte dell’azienda non si farà luogo a ritenute. [...] è data facoltà di recuperare l’anticipazione corrisposta, in occasione del secondo periodo di retribuzione mensile successivo a quello in cui la medesima è avvenuta"
           },
-          "transformation": "The travelling staff of section one: the total treatment of the sickness, INAIL included, on the gross retribuzione globale: 100% for 3 months (90 days) then 50% for 5 (to day 240), 5 and 7 months (150 and 360 days) beyond 5 years of service, the month as 30 days as in the sickness rules; the waiting days in full. Section two keeps art. 77 (legacy_section_injury); an employer that does not state its section is paid section one with a missing-fact issue, neither treatment being the more favourable in every month. Two readings of the INAIL share set against the top-up. (1) The whole indemnity: B c. 5 bis recalls only 'il trattamento complessivo di cui comma 12' and letter B has its own rules on the indemnity (cc. 8 and 9). (2) Only the part of A c. 14, grossed up by the worker's contributions: B c. 9 speaks of 'la parte d'indennità dovuta dall'INAIL utilizzata per determinare le quote d'integrazione', without naming the contribution increase. The text is ambiguous: reading (1) is applied, the more favourable to the worker (general criterion of 2026-12-06). Top-up of a full month, level C3 in March 2026, INAIL 1454.84: 566.77 on the whole indemnity, 453.99 under c. 14. C. 8, the parts of the indemnity for the 13th, the 14th, the ferie and the rests: the employer keeps them, 'in quanto poi tali Istituti non potranno subire in nessun caso alcuna decurtazione all'atto del loro pagamento'. They are not paid on the days the treatment is above INAIL, and nothing is withheld later. C. 9 leaves the whole indemnity to the worker where it is above the treatment: on the half-pay days, at 60% or 75%, INAIL is always above the half, and those parts are paid with it (whole_indemnity_kept), on the daily amounts the employer entered in the claim (WorkInjuryEvent.inail_extra_months_pay and inail_ferie_pay, the second with the festività and the rests). The comparison is by the band of the day, as for the top-up. Cc. 9 and 10 speak of the treatment 'anticipato dall'Azienda' and of 'l'anticipazione corrisposta': the employer advances the INAIL indemnity on the payslip and gets it back.",
+          "transformation": "The travelling staff of section one: the total treatment of the sickness, INAIL included, on the gross retribuzione globale: 100% for 3 months then 50% for 5, 5 and 7 months beyond 5 years of service. The months are of the calendar, from the day after the injury: c. 12 prints months and no conversion, and B c. 6 leaves the injury out of the sum of the sickness absences. Each injury is counted by itself. The other reading, months of 30 days as for the sicknesses, pays less: level C3, injured on 30 June 2026, a top-up of September of 530.20 instead of 597.48; the waiting days in full. Section two keeps art. 77 (legacy_section_injury); an employer that does not state its section is paid section one with a missing-fact issue, neither treatment being the more favourable in every month. Two readings of the INAIL share set against the top-up. (1) The whole indemnity: B c. 5 bis recalls only 'il trattamento complessivo di cui comma 12' and letter B has its own rules on the indemnity (cc. 8 and 9). (2) Only the part of A c. 14, grossed up by the worker's contributions: B c. 9 speaks of 'la parte d'indennità dovuta dall'INAIL utilizzata per determinare le quote d'integrazione', without naming the contribution increase. The text is ambiguous: reading (1) is applied, the more favourable to the worker (general criterion of 2026-12-06). Top-up of a full month, level C3 in March 2026, INAIL 1454.84: 566.77 on the whole indemnity, 453.99 under c. 14. C. 8, the parts of the indemnity for the 13th, the 14th, the ferie and the rests: the employer keeps them, 'in quanto poi tali Istituti non potranno subire in nessun caso alcuna decurtazione all'atto del loro pagamento'. They are not paid on the days the treatment is above INAIL, and nothing is withheld later. C. 9 leaves the whole indemnity to the worker where it is above the treatment: on the half-pay days, at 60% or 75%, INAIL is always above the half, and those parts are paid with it (whole_indemnity_kept), on the daily amounts the employer entered in the claim (WorkInjuryEvent.inail_extra_months_pay and inail_ferie_pay, the second with the festività and the rests). The comparison is by the band of the day, as for the top-up. Cc. 9 and 10 speak of the treatment 'anticipato dall'Azienda' and of 'l'anticipazione corrisposta': the employer advances the INAIL indemnity on the payslip and gets it back.",
           "extraction": {
             "method": "ai",
             "model": "claude-opus-5-6",
-            "extraction_timestamp": "2026-12-24T01:37:24Z",
-            "verified_at": "2026-12-24T01:37:24Z",
+            "extraction_timestamp": "2026-12-24T10:15:54Z",
+            "verified_at": "2026-12-24T10:15:54Z",
             "verification_status": "verified",
             "verified_by": "claude-opus-5-6",
-            "review_id": "2026-12-24-ai-logistica-trasporto-confetra-viaggiante-minor-clauses"
+            "review_id": "2026-12-24-ai-logistica-trasporto-confetra-viaggiante-injury-months"
           }
         },
         "whole_indemnity_kept": true,
@@ -12891,7 +13359,33 @@
         "L110",
         "L116",
         "L119"
-      ]
+      ],
+      "trip_agreement": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "ccnl-logistica-testo-unico-2025",
+            "title": "CCNL Logistica, Trasporto Merci e Spedizione 6 dicembre 2024, testo unico (Verbale di accordo 25 settembre 2025)",
+            "kind": "associazione",
+            "url": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
+            "published_on": "2025-09-25",
+            "sha256": "99d743d0924958c9cea8e80ec97377763090ad2b3b84d1a4bb8aa5900f0d6e24"
+          },
+          "page": "116-117",
+          "section": "Linee guida per forfettizzazione, A",
+          "quote": "assicura al lavoratore, anche nel caso in cui il totale dei compensi per viaggio, diviso per le giornate di attività in trasferta, dia un importo giornaliero inferiore a quello dell’indennità forfettizzata di trasferta, il pagamento di tale indennità forfettizzata, che costituisce, il valore giornaliero minimo irriducibile"
+        },
+        "transformation": "The caller states the agreed pay of the trips of the block and the flat trasferta of a day; what is above the flat trasferta is overtime, wholly taxable and out of the TFR. The division is on the days of the event: one event for the month reads the clause as the text does. 'In questo modo [...] il lavoratore riceve un compenso non inferiore al 75 per cento circa del compenso che riceverebbe per l’attività prestata nella misura massima consentita' is read as the effect of the method, not as a second floor: 'circa', and no text fixes the hours of the largest activity.",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-24T04:01:30Z",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-24T04:01:30Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-24-ai-logistica-trasporto-confetra-viaggiante-trips"
+        }
+      }
     },
     "parental_hourly": {
       "provenance": {
@@ -13137,6 +13631,7 @@
     "supplement_tfr": {
       "overtime": "excluded",
       "premiums": "excluded",
+      "second_level_bonus": "included",
       "provenance": {
         "status": "verified",
         "location": {
@@ -13152,7 +13647,7 @@
           "section": "Art. 37 c. 2 - Trattamento di fine rapporto",
           "quote": "La retribuzione annua da prendere in considerazione agli effetti del T.F.R. è quella composta tassativamente dai seguenti elementi"
         },
-        "transformation": "Art. 37 c. 2 is a closed list ('tassativamente') and names neither the overtime nor the premiums of arts. 9, 10, 12, 13 and 56: all out, regular or not. The 'indennità di lavoro notturno a norma del precedente art. 16' of the list is the 0.93 of the travelling staff (p. 40), paid and counted by TravelAllowanceEvent, not the night premium of art. 12.",
+        "transformation": "Art. 37 c. 2 is a closed list ('tassativamente') and names neither the overtime nor the premiums of arts. 9, 10, 12, 13 and 56: all out, regular or not. The 'indennità di lavoro notturno a norma del precedente art. 16' of the list is the 0.93 of the travelling staff (p. 40), paid and counted by TravelAllowanceEvent, not the night premium of art. 12. 'Erogazioni di cui all'art. 38, salvo che l'esclusione dal T.F.R. sia prevista dagli accordi di secondo livello': the productivity bonus is in, and the caller states an agreement that leaves it out.",
         "note": "Read on the text layer. Cass. order 30331 of 17 November 2025 (read in full in a republication) holds that a list of some pays does not by itself leave the others out: it needs an express will. Taken: 'composta tassativamente' is that will. The other reading, a list that is only an example, would put the regular premiums in. Eight regular hours of holiday work of an I110 (123.47) would then add 9.15 to the 128.68 of the month; the night premium of art. 12 is 0% for the travelling staff.",
         "extraction": {
           "method": "ai",
@@ -13354,6 +13849,32 @@
               }
             }
           }
+        },
+        "monthly_extra_months": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "ccnl-logistica-testo-unico-2025",
+              "title": "CCNL Logistica, Trasporto Merci e Spedizione 6 dicembre 2024, testo unico (Verbale di accordo 25 settembre 2025)",
+              "kind": "associazione",
+              "url": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
+              "published_on": "2025-09-25",
+              "sha256": "99d743d0924958c9cea8e80ec97377763090ad2b3b84d1a4bb8aa5900f0d6e24"
+            },
+            "page": "111",
+            "section": "Sezione artigiana, art. 8",
+            "quote": "le aziende artigiane, previo consenso reso per iscritto del lavoratore interessato, potranno erogare mensilmente i ratei relativi alle predette mensilità supplementari"
+          },
+          "transformation": "One MonthlyRateiEvent for each month the written consent is in force: the month pays its rateo of the 13th and of the 14th, the extra month and the end of the employment only the others. The consent 'potrà essere revocato dal lavoratore in qualsiasi momento': the months without the event go back to the extra month.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-24T04:07:33Z",
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-24T04:07:33Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-24-ai-logistica-trasporto-confetra-viaggiante-ratei"
+          }
         }
       },
       "cooperazione_soci": {
@@ -13467,6 +13988,107 @@
               "review_id": "2026-12-24-ai-logistica-trasporto-confetra-viaggiante-cooperative-members"
             }
           }
+        },
+        "accrual_by_hour": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "ccnl-logistica-testo-unico-2025",
+              "title": "CCNL Logistica, Trasporto Merci e Spedizione 6 dicembre 2024, testo unico (Verbale di accordo 25 settembre 2025)",
+              "kind": "associazione",
+              "url": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
+              "published_on": "2025-09-25",
+              "sha256": "99d743d0924958c9cea8e80ec97377763090ad2b3b84d1a4bb8aa5900f0d6e24"
+            },
+            "page": "98",
+            "section": "Sezione terza, art. 61 c. 1",
+            "quote": "Successivamente al 1° gennaio 2025 le ferie e gli istituti differiti relativi a permessi, ROL, ex festività retribuite, 13ª mensilità, 14ª mensilità, TFR, matureranno per ogni ora comunque giustificata in virtù delle previsioni di Legge e di CCNL"
+          },
+          "transformation": "The hours of a week are spread evenly from Monday to Friday: a month served in part matures the share of those days, in place of the threshold of 15 days of arts. 18, 19 and 24. An absence justified by the law or the CCNL matures; one that is not is stated with suspends_accrual. The TFR follows the pay of the month as for everyone. Read for the member of the cooperative, the only sub-sector the file has for this section; its field of application ('tutti gli organismi economici cooperativi') may reach the employees who are no members.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-24T04:07:33Z",
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-24T04:07:33Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-24-ai-logistica-trasporto-confetra-viaggiante-ratei"
+          }
+        }
+      }
+    },
+    "damage_charge": {
+      "general": {
+        "whole_up_to": "1000",
+        "share": "0.75",
+        "maximum": "5000"
+      },
+      "heavy_vehicle": {
+        "whole_up_to": "3000",
+        "share": "0.75",
+        "maximum": "15000"
+      },
+      "light_vehicle_shares": [
+        "0",
+        "0.65"
+      ],
+      "acknowledged_below": "1000",
+      "acknowledged_share": "0.75",
+      "monthly_share": "0.2",
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "ccnl-logistica-testo-unico-2025",
+            "title": "CCNL Logistica, trasporto merci e spedizione, Testo Unico 25 settembre 2025 (Confetra)",
+            "kind": "associazione",
+            "url": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
+            "published_on": "2025-09-25",
+            "sha256": "99d743d0924958c9cea8e80ec97377763090ad2b3b84d1a4bb8aa5900f0d6e24"
+          },
+          "page": "50-51",
+          "section": "Art. 32 B cc. 2 and 13",
+          "quote": "saranno trattenuti con rate mensili, esposte in busta paga, la cui somma non dovrà superare 1/5 della retribuzione base lorda mensile; in caso di cessazione del rapporto di lavoro l’importo residuo sarà detratto dalle competenze di fine rapporto"
+        },
+        "transformation": "Letters c), d) and e): the whole damage up to 1,000 EUR (3,000 for a vehicle over 35 q), past it 75% up to 5,000 (15,000); all of it with intent or gross fault. A vehicle up to 35 q: the first damage of the year is not charged, the second at 65%. C. 13: 75% of a damage under 1,000 EUR the worker signs for. 'Verrà addebitato l'importo inferiore tra danno e franchigia assicurativa': the measures are read on the lower of the two, so 75% of an excess of 2,000 EUR is 1,500; read as a further ceiling the charge would be the whole 2,000. The 'retribuzione base lorda mensile' is the minimo: at level 3 in June 2026 383.37 a month; on the whole monthly pay it would be 391.31, the reading less favourable to the worker.",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-24T03:50:06Z",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-24T03:50:06Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-24-ai-logistica-trasporto-confetra-viaggiante-damages"
+        }
+      }
+    },
+    "thermal_cure": {
+      "rate": "0.90",
+      "max_days": 14,
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "ccnl-logistica-testo-unico-2025",
+            "title": "CCNL Logistica, trasporto merci e spedizione, Testo Unico 25 settembre 2025 (Confetra)",
+            "kind": "associazione",
+            "url": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
+            "published_on": "2025-09-25",
+            "sha256": "99d743d0924958c9cea8e80ec97377763090ad2b3b84d1a4bb8aa5900f0d6e24"
+          },
+          "page": "89",
+          "section": "Art. 63 E c. 1",
+          "quote": "un ciclo di cure idrotermali nell'anno (per un massimo di 2 settimane) sarà applicato per ogni giornata di assenza il trattamento economico di malattia di cui al comma 12 [...] nella misura del 90% della retribuzione"
+        },
+        "transformation": "'Per ogni giornata di assenza': the first three days too are at 90%. 'Il trattamento di cui al comma 12' is read as the amounts of c. 12 without its lower pay of the repeated absences, and the cure enters neither the count of a later illness nor its comporto: read otherwise a cure after three absences would pay less. The absence is outside the ferie by D.L. 463/1983 art. 13 cc. 3 to 5 (L. 412/1991 art. 16 c. 5 keeps it for a prescribed cure); the INPS indemnity is taken off as for an illness, and where INPS does not pay it (inps_recognized false) the employer pays its own part only. The engine does not check that it is the only cycle of the year.",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-24T03:54:53Z",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-24T03:54:53Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-24-ai-logistica-trasporto-confetra-viaggiante-bank-and-cures"
         }
       }
     }
@@ -14926,6 +15548,406 @@
         ]
       },
       {
+        "id": "2026-12-24-ai-logistica-trasporto-confetra-viaggiante-damages",
+        "date": "2026-12-24",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Art. 32 B cc. 2 and 13, PDF pages 50 and 51, on the page images.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.damage_charge"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
+            "sha256": "99d743d0924958c9cea8e80ec97377763090ad2b3b84d1a4bb8aa5900f0d6e24"
+          }
+        ],
+        "findings": [
+          "The file had no measure of the damages charged to the worker: the caller stated the sum and the instalment, and nothing kept them within the clause."
+        ]
+      },
+      {
+        "id": "2026-12-24-ai-logistica-trasporto-confetra-viaggiante-bank-and-cures",
+        "date": "2026-12-24",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Art. 13 (Lavoro straordinario cc. 1 bis and 1 ter, Banca ore) and art. 63 E, PDF pages 38 to 40 and 89, on the page images.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.time_supplements.overtime_bank_share",
+          "work_rules.leave_rules.banked_overtime",
+          "work_rules.thermal_cure"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
+            "sha256": "99d743d0924958c9cea8e80ec97377763090ad2b3b84d1a4bb8aa5900f0d6e24"
+          }
+        ],
+        "findings": [
+          "The file had no rule on the banked overtime: a run with it was refused.",
+          "The file had no rule on the thermal cures: stated as an illness they were paid the percentages of the illness."
+        ]
+      },
+      {
+        "id": "2026-12-24-ai-logistica-trasporto-confetra-viaggiante-bonus-tfr",
+        "date": "2026-12-24",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Art. 37 c. 2 and art. 38 on the second-level bonus, PDF page 54 on the page image, 55 and 56 on the text layer.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.supplement_tfr.second_level_bonus"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
+            "sha256": "99d743d0924958c9cea8e80ec97377763090ad2b3b84d1a4bb8aa5900f0d6e24"
+          }
+        ],
+        "findings": [
+          "The productivity bonus never entered the TFR base, against the sixth item of the list."
+        ]
+      },
+      {
+        "id": "2026-12-24-ai-logistica-trasporto-confetra-viaggiante-trips",
+        "date": "2026-12-24",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Linee guida per forfettizzazione, letter A, PDF pages 116 and 117, on the page images.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.travel_allowance.trip_agreement"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
+            "sha256": "99d743d0924958c9cea8e80ec97377763090ad2b3b84d1a4bb8aa5900f0d6e24"
+          }
+        ],
+        "findings": [
+          "No input stated the agreed pay of the trips: nothing kept it above the flat trasferta of the days."
+        ]
+      },
+      {
+        "id": "2026-12-24-ai-logistica-trasporto-confetra-viaggiante-ratei",
+        "date": "2026-12-24",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Craft section art. 8, PDF page 111, and cooperative section art. 61 c. 1, PDF page 98, on the page images.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.subsector_rules.artigianato.monthly_extra_months",
+          "work_rules.subsector_rules.cooperazione_soci.accrual_by_hour"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
+            "sha256": "99d743d0924958c9cea8e80ec97377763090ad2b3b84d1a4bb8aa5900f0d6e24"
+          }
+        ],
+        "findings": [
+          "The ratei of the extra months could not be paid by the month in a craft firm.",
+          "A month served in part by the member of a cooperative matured by the threshold of 15 days, not by the hour."
+        ]
+      },
+      {
+        "id": "2026-12-24-ai-logistica-trasporto-confetra-viaggiante-training-hours",
+        "date": "2026-12-24",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Art. 13 c. 13, PDF page 39.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.time_supplements.overtime_bands"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
+            "sha256": "99d743d0924958c9cea8e80ec97377763090ad2b3b84d1a4bb8aa5900f0d6e24"
+          }
+        ],
+        "findings": [
+          "The hours of training outside the working time had no band and could only be stated as overtime at 30%."
+        ]
+      },
+      {
+        "id": "2026-12-24-gpt-logistica-trasporto-confetra-viaggiante-blind-reading",
+        "date": "2026-12-24",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "scope": "The testo unico (PDF pages 15-117, those of the clauses encoded), the Priamo note and the FSBA regulation, on the page images alone, in four parts.",
+        "independence": "separate_model",
+        "checked": [
+          "entry_pay",
+          "levels[*].fixed_allowances[INDENNITA_MENSA_SEZIONE_SECONDA]",
+          "levels[*].fixed_allowances[MANEGGIO_DENARO]",
+          "levels[*].fixed_allowances[MANEGGIO_DENARO_SEZIONE_SECONDA]",
+          "levels[I110].transition_to",
+          "levels[L110].transition_to",
+          "levels[L116].transition_to",
+          "levels[].fixed_allowances[EDR_2021].indemnity_relevant",
+          "parameters.employer_funds",
+          "parameters.fourteenth_payment_day",
+          "parameters.health_funds.ebna",
+          "parameters.health_funds[ebilog]",
+          "parameters.health_funds[sanilog]",
+          "parameters.hourly_divisor",
+          "parameters.thirteenth_payment_day",
+          "work_rules.absence_rules",
+          "work_rules.damage_charge",
+          "work_rules.insured_absence.injury",
+          "work_rules.insured_absence.maternity",
+          "work_rules.leave_rules.banked_overtime",
+          "work_rules.legacy_section_absence_rules",
+          "work_rules.notice",
+          "work_rules.sickness_rules",
+          "work_rules.subsector_rules.artigianato.monthly_extra_months",
+          "work_rules.subsector_rules.cooperazione_soci.accrual_by_hour",
+          "work_rules.sunday_holidays.excluded",
+          "work_rules.sunday_holidays.legacy_section.excluded",
+          "work_rules.supplement_tfr",
+          "work_rules.supplement_tfr.second_level_bonus",
+          "work_rules.thermal_cure",
+          "work_rules.time_supplements.hourly_base_excluded",
+          "work_rules.time_supplements.normal_week",
+          "work_rules.time_supplements.overtime_bands",
+          "work_rules.time_supplements.overtime_bands[OT_ELASTICA_AUMENTO]",
+          "work_rules.time_supplements.overtime_bands[OT_ELASTICA_COLLOCAZIONE]",
+          "work_rules.time_supplements.overtime_bands[OT_SUPPLEMENTARE]",
+          "work_rules.time_supplements.overtime_bank_share",
+          "work_rules.time_supplements.supplementary_excess",
+          "work_rules.travel",
+          "work_rules.travel_allowance",
+          "work_rules.travel_allowance.relocation_share",
+          "work_rules.travel_allowance.trip_agreement"
+        ],
+        "rechecks": [
+          "2026-12-16-ai-logistica-viaggiante-notice",
+          "2026-12-16-ai-logistica-viaggiante-extra-month-days",
+          "2026-12-18-ai-logistica-sanilog-apprentices",
+          "2026-12-18-ai-logistica-travel-six-hours",
+          "2026-12-18-ai-logistica-part-time",
+          "2026-12-18-ai-logistica-travelling-maternity",
+          "2026-12-19-ai-logistica-rider-steps",
+          "2026-12-22-ai-logistica-trasporto-confetra-viaggiante-priamo-fund",
+          "2026-12-22-ai-logistica-viaggiante-edr-2021-indemnities",
+          "2026-12-22-ai-logistica-viaggiante-indemnity-share",
+          "2026-12-23-ai-logistica-viaggiante-injury-indemnity",
+          "2026-12-23-ai-logistica-viaggiante-cash-handling",
+          "2026-12-23-ai-logistica-viaggiante-relocation",
+          "2026-12-23-ai-logistica-trasporto-confetra-viaggiante-supplement-tfr",
+          "2026-12-23-ai-logistica-trasporto-confetra-viaggiante-hours-of-absence",
+          "2026-12-23-ai-logistica-trasporto-confetra-viaggiante-riders-travel",
+          "2026-12-23-ai-logistica-trasporto-confetra-viaggiante-overtime-rates",
+          "2026-12-24-ai-logistica-trasporto-confetra-viaggiante-contract-week",
+          "2026-12-24-ai-logistica-trasporto-confetra-viaggiante-minor-clauses",
+          "2026-12-24-ai-logistica-trasporto-confetra-viaggiante-counted-amounts",
+          "2026-12-24-ai-logistica-trasporto-confetra-viaggiante-blind-comparison",
+          "2026-12-24-ai-logistica-trasporto-confetra-viaggiante-damages",
+          "2026-12-24-ai-logistica-trasporto-confetra-viaggiante-bank-and-cures",
+          "2026-12-24-ai-logistica-trasporto-confetra-viaggiante-bonus-tfr",
+          "2026-12-24-ai-logistica-trasporto-confetra-viaggiante-trips",
+          "2026-12-24-ai-logistica-trasporto-confetra-viaggiante-ratei",
+          "2026-12-24-ai-logistica-trasporto-confetra-viaggiante-training-hours"
+        ],
+        "outcome": "confirmed",
+        "sources": [
+          {
+            "url": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
+            "sha256": "99d743d0924958c9cea8e80ec97377763090ad2b3b84d1a4bb8aa5900f0d6e24"
+          },
+          {
+            "url": "https://www.fondopriamo.it/cms/resource/1422/fondo-priamo-139-nota-informativa-integrale-cda-29102026(1).pdf",
+            "sha256": "97d9ae1b88f2d9265ef743fe05c3fd76bd97cc838f40fadb33eee26d1a94f182"
+          },
+          {
+            "url": "https://www.fondofsba.it/wp-content/uploads/2024/11/Regolamento_FSBA_11_09_2024.pdf",
+            "sha256": "c345db470ee7a3427e302419a59ed5ce0733502b6a597c9f46fd5df37944b3db"
+          }
+        ],
+        "findings": [
+          "The model answered 64 questions on the page images alone, without the data or our reasoning. Its answers were then compared with the data field by field: every number it reads on a page is the one in the data.",
+          "It leaves these points open, and the data hold our reading of each: the notice of a rider and of a driver of qualifica 1 (6 working days, as the operai); the pay past the paid months of an injury; the rate of the eight hours of assembly (the plain hour); the share of the hours of a month in a cooperative, measured on its days from Monday to Friday; the canteen allowance of 0.06 a day counted on 26 days.",
+          "Not seen on its pages: art. 55 c. 11, art. 32 B c. 1, art. 48 cc. 1-4. The entries of 18 December name parameters.pension_funds[PRIAMO] and work_rules.travel, now parameters.employer_funds and work_rules.travel_allowance: the comparison is on the present fields.",
+          "Not cleared, because a field holds a value or a choice no page shows: common-part, cooperative-members, craft-notice-marriage, holiday-law, plan-hires-and-calls, section-day, section-leave-options."
+        ]
+      },
+      {
+        "id": "2026-12-24-ai-logistica-trasporto-confetra-viaggiante-recheck-tables",
+        "date": "2026-12-24",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "The tables of the minimi and of the EPA, and of the EDR of 2021, PDF pages 80-83, every level and date, by script on the text layer with the values in view: not a blind reading. The values were written by another model, claude-opus-5-5.",
+        "independence": "separate_model",
+        "checked": [
+          "levels[*].base_salary",
+          "levels[*].fixed_allowances"
+        ],
+        "rechecks": [
+          "2026-12-19-ai-logistica-epa-apprentices"
+        ],
+        "outcome": "confirmed",
+        "sources": [
+          {
+            "url": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
+            "sha256": "99d743d0924958c9cea8e80ec97377763090ad2b3b84d1a4bb8aa5900f0d6e24"
+          }
+        ],
+        "findings": [
+          "All 89 amounts of the two files agree, and so does the EDR of 2021 of every level (pp. 82-83). Of the fixed allowances only these two were compared here. The tables of art. 57 (p. 75) reduce the minimo alone and do not say what an apprentice gets of the EPA: paying it whole is our reading, not a line of the page."
+        ]
+      },
+      {
+        "id": "2026-12-24-ai-logistica-trasporto-confetra-viaggiante-hours-of-the-period",
+        "date": "2026-12-24",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Art. 56 c. 22, PDF page 71.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.leave_rules.period_hours"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
+            "sha256": "99d743d0924958c9cea8e80ec97377763090ad2b3b84d1a4bb8aa5900f0d6e24"
+          }
+        ],
+        "findings": [
+          "The ferie matured at one working time and paid or taken at another took the pay in force: 22 days of a year half at full time and half at 20 hours were paid 11 full days to who ended at half time and 22 to who ended at full time. Each is 16.5.",
+          "The days of permit of art. 11 c. 11 had the same fault."
+        ]
+      },
+      {
+        "id": "2026-12-24-gpt-logistica-trasporto-confetra-viaggiante-blind-reading-2",
+        "date": "2026-12-24",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "scope": "The testo unico (PDF pages 15-117, those of the clauses encoded) and the FSBA regulation, on the page images alone, in three further parts.",
+        "independence": "separate_model",
+        "checked": [
+          "entry_pay",
+          "levels[*].fixed_allowances EDR_2021",
+          "levels[*].fixed_allowances[EDR_2011]",
+          "levels[*].fixed_allowances[EDR_2011_SEZIONE_SECONDA]",
+          "levels[*].fixed_allowances[ELEMENTO_PEREQUATIVO]",
+          "levels[*].fixed_allowances[INDENNITA_TRASPORTI_SPECIALI]",
+          "meta.inps_sectors",
+          "parameters.employer_funds",
+          "parameters.employer_options.equalisation_element",
+          "parameters.employer_options.patron_permits",
+          "parameters.health_funds",
+          "parameters.seniority_increments.counted_after",
+          "parameters.seniority_increments.frozen_cohort",
+          "parameters.seniority_increments.in_service_cohort",
+          "parameters.solidarity_funds",
+          "work_rules.insured_absence.gender_violence",
+          "work_rules.insured_absence.injury",
+          "work_rules.insured_absence.injury.holiday.provenance",
+          "work_rules.insured_absence.legacy_section_injury.holiday.provenance",
+          "work_rules.insured_absence.marriage_leave",
+          "work_rules.leave_rules.period_hours",
+          "work_rules.leave_rules.permits",
+          "work_rules.leave_rules.termination",
+          "work_rules.leave_rules.termination.provenance",
+          "work_rules.legacy_section_absence_rules",
+          "work_rules.sickness_rules.cumulation.fixed_term_whole",
+          "work_rules.sickness_rules.holiday.provenance",
+          "work_rules.study_permits",
+          "work_rules.subsector_rules.artigianato.notice",
+          "work_rules.subsector_rules.artigianato.other_entry_pay",
+          "work_rules.subsector_rules.cooperazione_soci.injury_rules",
+          "work_rules.subsector_rules.cooperazione_soci.sickness_rules",
+          "work_rules.sunday_holidays.legacy_section",
+          "work_rules.time_supplements.overtime_bands",
+          "work_rules.time_supplements.supplement_bands"
+        ],
+        "rechecks": [
+          "2026-12-23-ai-logistica-viaggiante-section-elements",
+          "2026-12-23-ai-logistica-viaggiante-section-holidays",
+          "2026-12-23-ai-logistica-viaggiante-section-leave-options",
+          "2026-12-23-ai-logistica-viaggiante-fsba",
+          "2026-12-23-ai-logistica-viaggiante-section-day",
+          "2026-12-23-ai-logistica-viaggiante-holiday-law",
+          "2026-12-23-ai-logistica-viaggiante-common-part",
+          "2026-12-23-ai-logistica-viaggiante-special-transport",
+          "2026-12-23-ai-logistica-trasporto-confetra-viaggiante-month-without-pay",
+          "2026-12-24-ai-logistica-trasporto-confetra-viaggiante-craft-notice-marriage",
+          "2026-12-24-ai-logistica-trasporto-confetra-viaggiante-cooperative-members",
+          "2026-12-24-ai-logistica-trasporto-confetra-viaggiante-plan-hires-and-calls",
+          "2026-12-24-ai-logistica-trasporto-confetra-viaggiante-hours-of-the-period"
+        ],
+        "outcome": "confirmed",
+        "sources": [
+          {
+            "url": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
+            "sha256": "99d743d0924958c9cea8e80ec97377763090ad2b3b84d1a4bb8aa5900f0d6e24"
+          },
+          {
+            "url": "https://www.fondofsba.it/wp-content/uploads/2024/11/Regolamento_FSBA_11_09_2024.pdf",
+            "sha256": "c345db470ee7a3427e302419a59ed5ce0733502b6a597c9f46fd5df37944b3db"
+          }
+        ],
+        "findings": [
+          "The model answered a second set of questions on the page images alone, without the data or our reasoning; the answers of the first reading on the same pages were used too. Compared field by field, every number of the entries cleared here is on a page and is the one in the data, the EDR of 2011 of both sections and the EDR of 2021 at every level.",
+          "Now seen, and in agreement: art. 55 c. 11 (20% to the tenth day, 40% to the twentieth, no rate after it), art. 32 B c. 1 (a fine of at most three hours to INPS, suspensions of 1 to 5 and of 6 to 10 days), art. 48 cc. 1-4 (no sum and no paid time), art. 56 c. 22 (22 days of a year half at 40 and half at 20 hours are worth 16.5 whole days at both ends).",
+          "Wrong answers, settled on the page image: a holiday of art. 60 c. 2 is worth 1/22 and not 1/26, and art. 71 names the Sunday alone, as two other answers of the model on the same pages say; art. 5 of the craft section is for the workers over 29, 'più di 29 anni', as its last answer says, where two earlier ones had them under it; the incentives of art. 4 bis bring the whole ROL and ex festività from the third year, 'avverranno dal terzo anno dall’assunzione', and not from their start; the E.A.R. of the craft section is out of the TFR, 'escluso il TFR', as another answer says.",
+          "Open on the pages, with our reading declared in the data: the base and the period of the 1.5% of art. 38; the payments a year and the TFR of the 9.80% of art. 45; the EDR of 2021 in a month without pay; the days of ferie of an earlier year; the days before the first paid one in the second, third and fourth sickness of a cooperative member; the scale of art. 55 c. 15; the split of the further 0.40% of the FSBA above 15 employees.",
+          "Art. 20 c. 8 pays the fifteen days of the marriage leave and does not say what INPS owes: that is national data with a source of its own. The two months of the leave for gender violence on the employer are the five of art. 48 c. 5 less the three of the law."
+        ]
+      },
+      {
+        "id": "2026-12-24-gpt-logistica-trasporto-confetra-viaggiante-equalisation-base",
+        "date": "2026-12-24",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "scope": "The base of the 1.5% of art. 38 (PDF p. 56): whether the 'minimo conglobato' holds the EPA. Pages 56, 61, 63, 82 and 86 of the testo unico, on the page images, without this file nor its answers.",
+        "independence": "separate_model",
+        "checked": [
+          "levels[*].fixed_allowances[ELEMENTO_PEREQUATIVO]"
+        ],
+        "outcome": "flagged",
+        "sources": [
+          {
+            "url": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
+            "sha256": "99d743d0924958c9cea8e80ec97377763090ad2b3b84d1a4bb8aa5900f0d6e24"
+          }
+        ],
+        "findings": [
+          "OPEN: the pages do not settle whether the 'minimo conglobato' of the 1.5% holds the EPA. Art. 50 c. 2 (p. 63) lists 'minimo tabellare conglobato, EPA' one after the other; p. 82 says 'L’EPA avrà effetto su tutti gli istituti contrattuali e di Legge'. The reader leans to the EPA out, with moderate confidence and not conclusively."
+        ]
+      },
+      {
+        "id": "2026-12-24-ai-logistica-trasporto-confetra-viaggiante-equalisation-base",
+        "date": "2026-12-24",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "The base of the 1.5% of art. 38 c. 5, after the blind reading of its pages.",
+        "independence": "same_process",
+        "checked": [
+          "levels[*].fixed_allowances[ELEMENTO_PEREQUATIVO]"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
+            "sha256": "99d743d0924958c9cea8e80ec97377763090ad2b3b84d1a4bb8aa5900f0d6e24"
+          }
+        ],
+        "findings": [
+          "The text does not settle the point, so the reading that favours the worker is taken, against the lean of the blind reader: the EPA enters the base of the rate. C3 in 2026: 29.57 before, 30.32 now; from June 2027 29.72 before, 31.97 now. The other reading is declared with its amount at each level."
+        ]
+      },
+      {
         "id": "2026-12-24-ai-logistica-trasporto-confetra-viaggiante-renewal-increments",
         "date": "2026-12-24",
         "reviewer": "claude-opus-5-6",
@@ -14978,6 +16000,77 @@
           "Every minimo before the renewal is the one in the data.",
           "The EPA is part of the increase and has effect on every institute, so its increase is under the 5% in the twelve months, the 13th and the 14th. The reader notes that no page says it did not exist before: the increase of 120.00 at B3 and 90.00 at 3S against the same EPA in the last table answers it.",
           "OPEN: the circular does not name an allowance measured on the minimo. For the 5%: the allowance rises with the minimo, it is monthly pay, and it is not on the list of what is excluded. Against: the circular speaks of increases 'previsti dai rinnovi contrattuali interessati', and the renewal does not state this one. The reader calls the 5% on the share of the renewal plausible and not certain."
+        ]
+      },
+      {
+        "id": "2026-12-24-ai-logistica-trasporto-confetra-viaggiante-maternity-months",
+        "date": "2026-12-24",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "How long the maternity top-up lasts: art. 64 c. 1 b) and c. 2, p. 90, on the page image.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.insured_absence.maternity"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
+            "sha256": "99d743d0924958c9cea8e80ec97377763090ad2b3b84d1a4bb8aa5900f0d6e24"
+          }
+        ],
+        "findings": [
+          "The clause counts months, 'per i primi 5 mesi della sua assenza ed il 50% di essa per il 6° mese'. The file counted 150 days and 30: the full top-up ended up to three days early, and the sixth month had 30 days whatever its length."
+        ]
+      },
+      {
+        "id": "2026-12-24-ai-logistica-trasporto-confetra-viaggiante-injury-months",
+        "date": "2026-12-24",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "The months of the treatment of a sickness and of an injury: art. 63 A cc. 8 and 12, B cc. 5 bis and 6, pp. 88 and 89, on the page images.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.insured_absence.injury",
+          "work_rules.sickness_rules"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
+            "sha256": "99d743d0924958c9cea8e80ec97377763090ad2b3b84d1a4bb8aa5900f0d6e24"
+          }
+        ],
+        "findings": [
+          "Injury: 'per 3 mesi e della metà di essa per altri 5 mesi' and 'per 5 mesi [...] per altri 7' were counted as 90, 240, 150 and 360 days. They are months of the calendar now.",
+          "Sickness: the months stay of 30 days, since c. 8 adds up separate absences. The other reading is declared with its amount."
+        ]
+      },
+      {
+        "id": "2026-12-24-ai-logistica-trasporto-confetra-viaggiante-corrections",
+        "date": "2026-12-24",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Months of a sickness (art. 63 A), unpaid hours (art. 61 c. 3), holidays in an unpaid leave (arts. 20, 21, 26, 54, 60, 63 A, 71, 77, 78) and the share of the FASC of the FAI members (art. 66), on the signed text.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.sickness_rules",
+          "work_rules.absence_rules",
+          "work_rules.legacy_section_absence_rules",
+          "work_rules.sunday_holidays"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
+            "sha256": "99d743d0924958c9cea8e80ec97377763090ad2b3b84d1a4bb8aa5900f0d6e24"
+          }
+        ],
+        "findings": [
+          "Sickness: 'per 3 mesi [...] per altri 5 mesi' were always months of 30 days. One unbroken sickness counts them on the calendar now; c. 8 adds up the separate absences, which keep 30 days.",
+          "A holiday on a day off was paid in the leaves of arts. 26, 54, 63 A c. 9 and 78, which owe no pay.",
+          "Unpaid hours: 176 hours of a month with one day worked took its pay too. The day keeps its quota; the other reading is declared.",
+          "The leave and the suspension after the comporto (art. 63 A cc. 9 and 11, arts. 77 c. 10 and 78 c. 1) were not in the file: added, with the TFR of the suspension on the full pay."
         ]
       }
     ],
