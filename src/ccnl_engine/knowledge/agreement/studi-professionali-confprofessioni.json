@@ -84,7 +84,7 @@
       },
       {
         "kind": "info",
-        "text": "BILATERAL CONTRIBUTION: EBIPRO and CADIPROF are paid with a unified contribution of EUR 29 a month for 12 months, EUR 2 of it by the worker (Art. 13), modelled as the contractual funds cadiprof (20 EUR, health fund) and ebipro (7 + 2 EUR); an employer outside the bilateral system owes the worker 43 EUR for 14 months instead. The CADIPROF enrolment of EUR 24 (Art. 16) stays a caller BilateralFundEvent."
+        "text": "BILATERAL CONTRIBUTION: EBIPRO and CADIPROF are paid with a unified contribution of EUR 29 a month for 12 months, EUR 2 of it by the worker (Art. 13), modelled as the contractual funds cadiprof (20 EUR, health fund) and ebipro (7 + 2 EUR); an employer outside the bilateral system owes the worker 43 EUR for 14 months instead. The CADIPROF enrolment of EUR 24 (Art. 16) is posted once, in the month of the hiring of a worker no earlier studio enrolled."
       },
       {
         "kind": "info",
@@ -600,7 +600,7 @@
             "section": "Art. 13 - Contribuzione alla bilateralità di settore",
             "quote": "A partire dalla mensilità di marzo 2024 il finanziamento di tutte le attività che vengono esercitate dagli enti bilaterali di settore (CADIPROF EBIPRO), come elencate dal presente Ccnl, viene effettuato mediante un contributo unificato mensile, per dodici mensilità, di 29 euro, di cui 2 euro a carico del lavoratore [...] Per i lavoratori assunti a tempo parziale i versamenti di cui sopra saranno comunque dovuti in misura intera. [...] 20 euro per 12 mensilità a CADIPROF. 9 euro di cui 2 euro a carico del lavoratore e 7 euro a carico del datore di lavoro, per 12 mensilità ad EBIPRO. In caso di mancata adesione al sistema della bilateralità e di omesso versamento del relativo contributo, il datore di lavoro è tenuto a corrispondere al lavoratore un importo pari ad euro 43 (quarantatre) corrisposto per 14 mensilità. [...] incide su tutti gli istituti retributivi di legge e contrattuali, compresi quelli indiretti o differiti, incluso il trattamento di fine rapporto. Per i lavoratori assunti con contratto di lavoro a tempo parziale il suddetto importo non è riproporzionabile."
           },
-          "transformation": "CADIPROF 20 EUR a month of the employer, 12 months, in full for a part-time worker; health fund, so the employer owes the INPS solidarity contribution of 10% on it. An employer outside the bilateral system owes instead 43 EUR for 14 months, not reproportioned for part time, in the TFR base.",
+          "transformation": "CADIPROF 20 EUR a month of the employer, 12 months, in full for a part-time worker; health fund, so the employer owes the INPS solidarity contribution of 10% on it. An employer outside the bilateral system owes instead 43 EUR for 14 months, not reproportioned for part time, in the TFR base. The 43 EUR of an employer outside the system are an element of the pay 'che incide su tutti gli istituti retributivi' (art. 13, PDF p. 31), 'non [...] riproporzionabile': the run pays them whole for 14 months, in the TFR base, but not in the quotas of the hour and of the day (about 0.25 EUR an hour, 1.65 EUR a day).",
           "note": "The 43 EUR element replaces the whole unified contribution (CADIPROF and EBIPRO): it is carried by CADIPROF only, so an employer that states neither fund owes it once; stating EBIPRO alone owes it too. The reimbursement of the benefits a non-adhering employer owes on top of the element and the enrolment fee of Art. 16 are not modelled.",
           "extraction": {
             "method": "ai",
@@ -612,6 +612,45 @@
             "effective_from": "2024-03-01",
             "review_id": "2026-10-20-ai-funds"
           }
+        },
+        "enrolment_fee": {
+          "employer": {
+            "periods": [
+              {
+                "valid_from": "2024-02-16",
+                "valid_until": null,
+                "value": "24.00",
+                "provenance": {
+                  "status": "verified",
+                  "location": {
+                    "source_document": {
+                      "document_id": "ccnl-studi-professionali-2026-testo-ufficiale",
+                      "title": "CCNL per i dipendenti degli studi e delle attività professionali, testo ufficiale con allegati (edizione aprile 2026, Confprofessioni)",
+                      "kind": "associazione",
+                      "url": "https://www.confprofessioni.eu/wp-content/uploads/2026/07/00274046_CCNL_Studi_Professionali_2026.04.10_completo.pdf",
+                      "published_on": "2026-04-10",
+                      "sha256": "35cc1ec44a282f39fa401949828f180897872a8c7907eb39d4f7a51420e04477"
+                    },
+                    "page": "35",
+                    "section": "Art. 16 c. 3 - CADIPROF",
+                    "quote": "24 (ventiquattro) Euro “Una Tantum” quale quota di iscrizione per ogni soggetto beneficiario"
+                  },
+                  "transformation": "Employer only, once for each worker, in the run of the month of hiring; not proportioned to the hours. DECLARED READING: 'Una Tantum [...] per ogni soggetto beneficiario' is of the first enrolment alone (first_only): a worker an earlier studio enrolled owes none again. It is a contribution to the health fund, so the solidarity contribution of 10% is due on it as on the monthly one.",
+                  "extraction": {
+                    "method": "ai",
+                    "model": "claude-opus-5-6",
+                    "extraction_timestamp": "2026-12-24T14:05:47Z",
+                    "effective_from": "2024-02-16",
+                    "verified_by": "claude-opus-5-6",
+                    "verified_at": "2026-12-24T14:05:47Z",
+                    "verification_status": "verified",
+                    "review_id": "2026-12-24-ai-studi-testo-ufficiale-second-reading"
+                  }
+                }
+              }
+            ]
+          },
+          "first_only": true
         }
       },
       {
@@ -786,6 +825,37 @@
           "verified_at": "2026-11-08T13:33:48Z",
           "verification_status": "verified",
           "review_id": "2026-11-08-ai-fourteenth-offset"
+        }
+      }
+    },
+    "fourteenth_payment_day": {
+      "month": 6,
+      "day": 28,
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "ccnl-studi-professionali-2026-testo-ufficiale",
+            "title": "CCNL per i dipendenti degli studi e delle attività professionali, testo ufficiale con allegati (edizione aprile 2026, Confprofessioni)",
+            "kind": "associazione",
+            "url": "https://www.confprofessioni.eu/wp-content/uploads/2026/07/00274046_CCNL_Studi_Professionali_2026.04.10_completo.pdf",
+            "published_on": "2026-04-10",
+            "sha256": "35cc1ec44a282f39fa401949828f180897872a8c7907eb39d4f7a51420e04477"
+          },
+          "page": "128",
+          "section": "Art. 143 - Quattordicesima mensilità",
+          "quote": "non oltre il 30 giugno di ogni anno verrà corrisposto a tutti i lavoratori una quattordicesima mensilità di importo pari a una mensilità della retribuzione globale mensile di fatto in atto allo stesso 30 giugno"
+        },
+        "transformation": "Paid by 30 June at the pay in force on that day; a payment day is stored up to the 28th, so 28 June is the nearest allowed day.",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-24T14:05:47Z",
+          "effective_from": "2024-02-16",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-24T14:05:47Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-24-ai-studi-testo-ufficiale-second-reading"
         }
       }
     }
@@ -1109,7 +1179,73 @@
           "verification_status": "verified",
           "review_id": "2026-10-13-ai-production"
         }
-      }
+      },
+      "passages": [
+        {
+          "to": "4S",
+          "after_months": 3,
+          "condition": "employed as assistente di studio medico di famiglia who began the specific training of the agreement of 25 October 2012 and has done those tasks for three months",
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-studi-professionali-2026-testo-ufficiale",
+                "title": "CCNL per i dipendenti degli studi e delle attività professionali, testo ufficiale con allegati (edizione aprile 2026, Confprofessioni)",
+                "kind": "associazione",
+                "url": "https://www.confprofessioni.eu/wp-content/uploads/2026/07/00274046_CCNL_Studi_Professionali_2026.04.10_completo.pdf",
+                "published_on": "2026-04-10",
+                "sha256": "35cc1ec44a282f39fa401949828f180897872a8c7907eb39d4f7a51420e04477"
+              },
+              "page": "55",
+              "section": "Art. 24 D - Area professionale medico-sanitaria e odontoiatrica",
+              "quote": "qualora abbia iniziato il percorso formativo specifico previsto dal Verbale di Accordo sul Percorso Formativo Specifico dell’Assistente di Studio Medico di Famiglia del 25 ottobre 2012 e abbia iniziato a svolgere le relative mansioni da almeno tre mesi"
+            },
+            "transformation": "The declaration under level IV super moves to it the assistant classed at IV. The job and the experience are facts the run does not know: it gives a notice and the level stays the caller's fact.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-24T14:05:47Z",
+              "effective_from": "2024-02-16",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-24T14:05:47Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-24-ai-studi-testo-ufficiale-second-reading"
+            }
+          }
+        },
+        {
+          "to": "4S",
+          "after_months": 24,
+          "condition": "employed as assistente di studio odontoiatrico (ASO) with 24 months of effective work in the tasks of level IV",
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-studi-professionali-2026-testo-ufficiale",
+                "title": "CCNL per i dipendenti degli studi e delle attività professionali, testo ufficiale con allegati (edizione aprile 2026, Confprofessioni)",
+                "kind": "associazione",
+                "url": "https://www.confprofessioni.eu/wp-content/uploads/2026/07/00274046_CCNL_Studi_Professionali_2026.04.10_completo.pdf",
+                "published_on": "2026-04-10",
+                "sha256": "35cc1ec44a282f39fa401949828f180897872a8c7907eb39d4f7a51420e04477"
+              },
+              "page": "54-55",
+              "section": "Art. 24 D - Area professionale medico-sanitaria e odontoiatrica",
+              "quote": "con esperienza lavorativa effettiva di almeno 24 mesi nello svolgimento delle mansioni di cui al livello IV"
+            },
+            "transformation": "An example of level IV super. The job and the experience are facts the run does not know: it gives a notice and the level stays the caller's fact.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-24T14:05:47Z",
+              "effective_from": "2024-02-16",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-24T14:05:47Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-24-ai-studi-testo-ufficiale-second-reading"
+            }
+          }
+        }
+      ]
     },
     {
       "code": "4S",
@@ -1269,7 +1405,105 @@
           "verification_status": "verified",
           "review_id": "2026-10-13-ai-production"
         }
-      }
+      },
+      "passages": [
+        {
+          "to": "3",
+          "after_months": 18,
+          "condition": "employed as assistente di studio medico di famiglia, or as tecnico veterinario, with 18 months of effective work in those tasks",
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-studi-professionali-2026-testo-ufficiale",
+                "title": "CCNL per i dipendenti degli studi e delle attività professionali, testo ufficiale con allegati (edizione aprile 2026, Confprofessioni)",
+                "kind": "associazione",
+                "url": "https://www.confprofessioni.eu/wp-content/uploads/2026/07/00274046_CCNL_Studi_Professionali_2026.04.10_completo.pdf",
+                "published_on": "2026-04-10",
+                "sha256": "35cc1ec44a282f39fa401949828f180897872a8c7907eb39d4f7a51420e04477"
+              },
+              "page": "54",
+              "section": "Art. 24 D - Area professionale medico-sanitaria e odontoiatrica",
+              "quote": "con esperienza lavorativa effettiva di almeno diciotto mesi nello svolgimento delle mansioni indicate nel profilo professionale relativo al livello quarto super"
+            },
+            "transformation": "An example of level III. The job and the experience are facts the run does not know: it gives a notice and the level stays the caller's fact.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-24T14:05:47Z",
+              "effective_from": "2024-02-16",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-24T14:05:47Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-24-ai-studi-testo-ufficiale-second-reading"
+            }
+          }
+        },
+        {
+          "to": "3",
+          "after_months": 24,
+          "condition": "employed as assistente di studio odontoiatrico (ASO) with 24 months of effective work in the tasks of level IV super",
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-studi-professionali-2026-testo-ufficiale",
+                "title": "CCNL per i dipendenti degli studi e delle attività professionali, testo ufficiale con allegati (edizione aprile 2026, Confprofessioni)",
+                "kind": "associazione",
+                "url": "https://www.confprofessioni.eu/wp-content/uploads/2026/07/00274046_CCNL_Studi_Professionali_2026.04.10_completo.pdf",
+                "published_on": "2026-04-10",
+                "sha256": "35cc1ec44a282f39fa401949828f180897872a8c7907eb39d4f7a51420e04477"
+              },
+              "page": "54",
+              "section": "Art. 24 D - Area professionale medico-sanitaria e odontoiatrica",
+              "quote": "Assistente di studio odontoiatrico (ASO) con esperienza lavorativa effettiva di almeno 24 mesi nello svolgimento delle mansioni di cui al livello IV super"
+            },
+            "transformation": "An example of level III. The job and the experience are facts the run does not know: it gives a notice and the level stays the caller's fact.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-24T14:05:47Z",
+              "effective_from": "2024-02-16",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-24T14:05:47Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-24-ai-studi-testo-ufficiale-second-reading"
+            }
+          }
+        },
+        {
+          "to": "3S",
+          "after_months": 36,
+          "condition": "employed as assistente di studio medico di famiglia who coordinates other workers, or as tecnico veterinario, with three years of effective work in those tasks",
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-studi-professionali-2026-testo-ufficiale",
+                "title": "CCNL per i dipendenti degli studi e delle attività professionali, testo ufficiale con allegati (edizione aprile 2026, Confprofessioni)",
+                "kind": "associazione",
+                "url": "https://www.confprofessioni.eu/wp-content/uploads/2026/07/00274046_CCNL_Studi_Professionali_2026.04.10_completo.pdf",
+                "published_on": "2026-04-10",
+                "sha256": "35cc1ec44a282f39fa401949828f180897872a8c7907eb39d4f7a51420e04477"
+              },
+              "page": "53",
+              "section": "Art. 24 D - Area professionale medico-sanitaria e odontoiatrica",
+              "quote": "con funzioni di coordinamento dell’attività di altri lavoratori e con esperienza lavorativa effettiva almeno triennale nello svolgimento delle mansioni indicate nel profilo professionale relativo al livello quarto super"
+            },
+            "transformation": "An example of level III super. The job and the experience are facts the run does not know: it gives a notice and the level stays the caller's fact.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-24T14:05:47Z",
+              "effective_from": "2024-02-16",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-24T14:05:47Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-24-ai-studi-testo-ufficiale-second-reading"
+            }
+          }
+        }
+      ]
     },
     {
       "code": "3",
@@ -2243,18 +2477,20 @@
           "section": "Allegato B, Tabelle 2-3 (printed p. 130); Art. 30 B (integrale p. 31)",
           "quote": "Per i primi 12 mesi 70% [...] Per i mesi successivi e fino 85% [...] Per i mesi successivi 93% [...] Quadri, livello 30 mesi 260"
         },
-        "transformation": "Professionalizzante of Quadri, I and II: 30 months (Tabella 2), 70% for months 1-12, 85% for 13-24, 93% after (Tabella 3) of the minimo of the destination level. The 93% band is open-ended so that a prolongation of Art. 28 I keeps it.",
+        "transformation": "Professionalizzante of Quadri, I and II: 30 months (Tabella 2), 70% for months 1-12, 85% for 13-24, 93% after (Tabella 3) of the minimo of the destination level. The 93% lasts to the end of the 30 months, then the pay is that of the level of destination. Text of 10 April 2026, art. 28 I (PDF pp. 63-64): an illness, an injury, a maternity or a leave 'superiore a trenta giorni di calendario' moves the end 'per una durata pari al periodo dell'evento': the caller states the suspensions, or the last day of the training.",
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-5",
           "extraction_timestamp": "2026-10-13T07:21:14Z",
           "effective_from": "2024-02-16",
-          "verified_by": "claude-opus-5-5",
-          "verified_at": "2026-10-13T07:21:14Z",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-24T14:05:47Z",
           "verification_status": "verified",
-          "review_id": "2026-10-13-ai-production"
+          "review_id": "2026-12-24-ai-studi-testo-ufficiale-second-reading"
         }
-      }
+      },
+      "training_months": 30,
+      "suspension_extension_over_days": 30
     },
     {
       "type": "percentage",
@@ -2297,18 +2533,20 @@
           "section": "Allegato B, Tabelle 2-3 (printed p. 130); Art. 30 B (integrale p. 31)",
           "quote": "Per i primi 12 mesi 70% [...] Per i mesi successivi e fino 85% [...] Per i mesi successivi 93% [...] livello terzo (III)"
         },
-        "transformation": "Professionalizzante of III S, III, IV S and IV: 36 months (Tabella 2), same percentages as the 30-month profiles (Tabella 3). Level V is excluded (Art. 30 B, integrale p. 31). The 93% band is open-ended so that a prolongation of Art. 28 I keeps it.",
+        "transformation": "Professionalizzante of III S, III, IV S and IV: 36 months (Tabella 2), same percentages as the 30-month profiles (Tabella 3). Level V is excluded (Art. 30 B, integrale p. 31). The 93% lasts to the end of the 36 months, then the pay is that of the level of destination. Text of 10 April 2026, art. 28 I (PDF pp. 63-64): an illness, an injury, a maternity or a leave 'superiore a trenta giorni di calendario' moves the end 'per una durata pari al periodo dell'evento': the caller states the suspensions, or the last day of the training.",
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-5",
           "extraction_timestamp": "2026-10-13T07:21:14Z",
           "effective_from": "2024-02-16",
-          "verified_by": "claude-opus-5-5",
-          "verified_at": "2026-10-13T07:21:14Z",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-24T14:05:47Z",
           "verification_status": "verified",
-          "review_id": "2026-10-13-ai-production"
+          "review_id": "2026-12-24-ai-studi-testo-ufficiale-second-reading"
         }
-      }
+      },
+      "training_months": 36,
+      "suspension_extension_over_days": 30
     },
     {
       "type": "percentage",
@@ -2430,7 +2668,7 @@
     "effective_until": null,
     "source": "https://confprofessioni.eu/wp-content/uploads/2025/11/CCNL-Studi-2024-integrale-definitivo.pdf",
     "verification_status": "unverified",
-    "source_hash": "4489577af24fc56c0fd25cab4da7c2e8f0be48c2bc6cbef71929b0d5512de0ac",
+    "source_hash": "b43928e458caac43f6f5dde872f6276305438a07eb684f080cbb3dd86a5cba3d",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -2714,6 +2952,98 @@
               "effective_from": "2024-02-16"
             },
             "note": "The same words are in Art. 42 of the text of 10 April 2026 (p. 74)."
+          },
+          "tfr": "excluded"
+        },
+        {
+          "code": "OT_CLAUSOLA_COLLOCAZIONE",
+          "description": "Part-time hours moved under an elastic clause: 10% of the hourly retribuzione globale di fatto (art. 40 c. 6)",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2024-02-16",
+                "valid_until": null,
+                "value": "0.10"
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "elastica_collocazione"
+          ],
+          "premium_on_actual_pay": true,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-studi-professionali-2026-testo-ufficiale",
+                "title": "CCNL per i dipendenti degli studi e delle attività professionali, testo ufficiale con allegati (edizione aprile 2026, Confprofessioni)",
+                "kind": "associazione",
+                "url": "https://www.confprofessioni.eu/wp-content/uploads/2026/07/00274046_CCNL_Studi_Professionali_2026.04.10_completo.pdf",
+                "published_on": "2026-04-10",
+                "sha256": "35cc1ec44a282f39fa401949828f180897872a8c7907eb39d4f7a51420e04477"
+              },
+              "page": "73",
+              "section": "Art. 40 c. 6 - Clausole elastiche",
+              "quote": "il diritto ad una maggiorazione della retribuzione oraria globale di fatto dell’intera prestazione, nella misura del 10 per cento limitatamente alla durata della variazione"
+            },
+            "transformation": "The hours moved are already in the monthly pay (OvertimeKind.ELASTIC_PLACEMENT, premium only): 10% of the hourly retribuzione di fatto, individual elements included, on the hours of the variation. Not in the list of art. 148, so in the TFR base only when regular, as the other premiums on ordinary hours.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-24T14:05:47Z",
+              "effective_from": "2024-02-16",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-24T14:05:47Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-24-ai-studi-testo-ufficiale-second-reading"
+            }
+          }
+        },
+        {
+          "code": "OT_CLAUSOLA_AUMENTO",
+          "description": "Part-time hours added under an elastic clause: the hour plus 40% (arts. 40 c. 6 and 42)",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2024-02-16",
+                "valid_until": null,
+                "value": "0.40"
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "elastica_aumento"
+          ],
+          "tfr": "excluded",
+          "premium_on_actual_pay": true,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-studi-professionali-2026-testo-ufficiale",
+                "title": "CCNL per i dipendenti degli studi e delle attività professionali, testo ufficiale con allegati (edizione aprile 2026, Confprofessioni)",
+                "kind": "associazione",
+                "url": "https://www.confprofessioni.eu/wp-content/uploads/2026/07/00274046_CCNL_Studi_Professionali_2026.04.10_completo.pdf",
+                "published_on": "2026-04-10",
+                "sha256": "35cc1ec44a282f39fa401949828f180897872a8c7907eb39d4f7a51420e04477"
+              },
+              "page": "73",
+              "section": "Art. 40 c. 6 - Clausole elastiche",
+              "quote": "Per il solo periodo dove la prestazione è in aumento la maggiorazione è stabilita nella misura prevista dal lavoro supplementare, così come previsto dal successivo articolo 42."
+            },
+            "transformation": "The hours added are paid at the hourly retribuzione di fatto plus the 40% of art. 42 c. 3 (OvertimeKind.ELASTIC_INCREASE) and, as the supplementary hours of art. 42 c. 4, are in no deferred institute and not in the TFR.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-24T14:05:47Z",
+              "effective_from": "2024-02-16",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-24T14:05:47Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-24-ai-studi-testo-ufficiale-second-reading"
+            }
           }
         }
       ],
@@ -2759,7 +3089,8 @@
               "verified_at": "2026-10-19T09:00:00Z",
               "review_id": "2026-10-19-ai-hourly-rates"
             }
-          }
+          },
+          "tfr": "excluded"
         },
         {
           "code": "STUDI_RIPOSO",
@@ -2812,28 +3143,30 @@
         "status": "verified",
         "location": {
           "source_document": {
-            "document_id": "ccnl-studi-professionali-2024-02-16",
-            "title": "CCNL per i dipendenti degli studi e delle attività professionali, 16 febbraio 2024, testo integrale definitivo (Confprofessioni)",
+            "document_id": "ccnl-studi-professionali-2026-testo-ufficiale",
+            "title": "CCNL per i dipendenti degli studi e delle attività professionali, testo ufficiale con allegati (edizione aprile 2026, Confprofessioni)",
             "kind": "associazione",
-            "url": "https://confprofessioni.eu/wp-content/uploads/2025/11/CCNL-Studi-2024-integrale-definitivo.pdf",
-            "published_on": "2024-02-16",
-            "sha256": "89c22bb20be410166e3538e3cdc14b011e712ce93d00ed94b54dfb67a4e8b544"
+            "url": "https://www.confprofessioni.eu/wp-content/uploads/2026/07/00274046_CCNL_Studi_Professionali_2026.04.10_completo.pdf",
+            "published_on": "2026-04-10",
+            "sha256": "35cc1ec44a282f39fa401949828f180897872a8c7907eb39d4f7a51420e04477"
           },
-          "page": "70",
+          "page": "122-123",
           "section": "Art. 137 - Frazionamento della retribuzione",
-          "quote": "dividendo l’importo mensile per il divisore convenzionale 26 (ventisei), fatto salvo quanto previsto al"
+          "quote": "La quota giornaliera della retribuzione ed il computo dell'indennità sostitutiva delle ferie, si ottiene dividendo l’importo mensile per il divisore convenzionale 26 (ventisei) [...] La quota oraria della retribuzione si ottiene dividendo l’importo mensile per il divisore convenzionale 170 (centosettanta)."
         },
+        "transformation": "A day of absence deducts 1/26 of the monthly pay (art. 108, PDF p. 100: 'tante quote giornaliere della retribuzione [...] quante sono le giornate di assenza'); hours of absence, as a late arrival (art. 155, PDF p. 133: 'una trattenuta pari all'importo delle spettanze corrispondenti al ritardo'), deduct 1/170 each. In a month begun or ended by the employment or absent beyond its half, the days left are paid a quota each ('le quote giornaliere [...] corrispondente alle presenze effettive').",
         "extraction": {
           "method": "ai",
-          "model": "claude-opus-5-5",
-          "extraction_timestamp": "2026-10-13T07:21:14Z",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-24T14:05:47Z",
           "effective_from": "2024-02-16",
-          "verified_by": "claude-opus-5-5",
-          "verified_at": "2026-10-13T07:21:14Z",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-24T14:05:47Z",
           "verification_status": "verified",
-          "review_id": "2026-10-13-ai-production"
+          "review_id": "2026-12-24-ai-studi-testo-ufficiale-second-reading"
         }
-      }
+      },
+      "hours_at_hourly_quota": true
     },
     "leave_rules": {
       "default_annual_days": "22",
@@ -3061,13 +3394,15 @@
             "model": "claude-opus-5-5",
             "extraction_timestamp": "2026-10-31T15:00:00Z",
             "effective_from": "2024-02-16",
-            "verified_by": "claude-opus-5-5",
-            "verified_at": "2026-10-31T15:00:00Z",
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-24T14:05:47Z",
             "verification_status": "verified",
-            "review_id": "2026-10-31-ai-leave-termination"
+            "review_id": "2026-12-24-ai-studi-testo-ufficiale-second-reading"
           },
-          "transformation": "Ferie: residual days x monthly pay / 26, as quoted (Art. 124, the exception, is the daily quota of sickness and injury). The divisor is the same for every weekly schedule while the file carries the 22 days of the settimana corta (Art. 99, p. 51): the text does not convert the days of a five-day week, and the quote is applied as written. ROL: residual hours x monthly pay / 170, the hourly quota of the same article ('La quota oraria della retribuzione si ottiene dividendo l’importo mensile per il divisore convenzionale 170'), the measure Art. 91 c.5 (p. 47) uses for the permits not taken ('saranno pagati con la retribuzione di fatto in atto al momento della scadenza'), the reading adopted for Commercio. Ex festività: by the day (permits[ex_festivita].day_hours 8), each 8 hours at the monthly pay / 26, the 'retribuzione normale giornaliera' of Art. 98 (p. 51) for each festività not used."
-        }
+          "transformation": "Ferie: residual days x monthly pay / 26, as quoted (Art. 124, the exception, is the daily quota of sickness and injury). The divisor is the same for every weekly schedule while the file carries the 22 days of the settimana corta (Art. 99, p. 51): the text does not convert the days of a five-day week, and the quote is applied as written. ROL: residual hours x monthly pay / 170, the hourly quota of the same article ('La quota oraria della retribuzione si ottiene dividendo l’importo mensile per il divisore convenzionale 170'), the measure Art. 91 c.5 (p. 47) uses for the permits not taken ('saranno pagati con la retribuzione di fatto in atto al momento della scadenza'), the reading adopted for Commercio. Ex festività: by the day (permits[ex_festivita].day_hours 8), each 8 hours at the monthly pay / 26, the 'retribuzione normale giornaliera' of Art. 98 (p. 51) for each festività not used. The indemnities of the ferie and of the permits left stay out of the TFR base (ferie_in_tfr and permits_in_tfr false): art. 148 (text of 10 April 2026, PDF p. 130) makes the base 'esclusivamente' of a list of eight items, and names neither."
+        },
+        "ferie_in_tfr": false,
+        "permits_in_tfr": false
       },
       "week_days_annual_days": [
         {
@@ -3263,16 +3598,16 @@
           "section": "Art. 120 - Periodo di comporto per malattia; Art. 121 - Trattamento economico di malattia",
           "quote": "Nei casi di assenze dovute a patologie oncologiche di rilevante gravità, ictus o sclerosi multipla gravemente invalidanti, distrofia muscolare, morbo di Cooley ovvero periodi di degenza ospedaliera determinati da trapianti chirurgici di organi vitali, il periodo di comporto di cui al precedente capoverso sarà elevato di ulteriori 90 (novanta) giorni."
         },
-        "transformation": "Ordinary rates: 100% days 1-3, 75% days 4-20, 100% from day 21; 180 days of comporto. For the documented enumerated illnesses or hospital admission due to vital organ transplant (episode serious_illness), both the episode and 12-month window limits increase to 270 days. Days 181-240 are paid at 100%, days 241-270 at 70%. Dates stated as day hospital or life-saving therapy (excluded_comporto_days) do not count toward either comporto but still receive their ordinary day rate. The 12 calendar months are an approximation of the source's exact 365-day lookback; see the narrowed limitation. Verified against signed PDF pp. 65-66 on 2026-11-08.",
+        "transformation": "Ordinary rates: 100% days 1-3, 75% days 4-20, 100% from day 21; 180 days of comporto. For the documented enumerated illnesses or hospital admission due to vital organ transplant (episode serious_illness), both the episode and 12-month window limits increase to 270 days. Days 181-240 are paid at 100%, days 241-270 at 70%. Dates stated as day hospital or life-saving therapy (excluded_comporto_days) do not count toward either comporto but still receive their ordinary day rate. The 12 calendar months are an approximation of the source's exact 365-day lookback; see the narrowed limitation. Verified against signed PDF pp. 65-66 on 2026-11-08. Text of 10 April 2026, art. 121 last paragraph (PDF p. 117): 'Le indennità a carico del datore di lavoro nei primi 180 (centottanta) giorni non sono dovute se l'INPS non corrisponde per qualsiasi motivo l'indennità a carico dell'Istituto; se l'indennità stessa è corrisposta dall'INPS in misura ridotta il datore di lavoro non è tenuto a integrare la parte di indennità non corrisposta dall'Istituto' (integration_follows_indemnity): an illness INPS denies has no top-up from the fourth day, and the part INPS does not pay in a hospital stay of a worker without dependants is not made up. DECLARED READING: the three waiting days, which INPS never pays, stay due by the employer.",
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-5",
           "extraction_timestamp": "2026-11-08T13:26:08Z",
           "effective_from": "2024-02-16",
-          "verified_by": "claude-opus-5-5",
-          "verified_at": "2026-11-08T13:26:08Z",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-24T14:05:47Z",
           "verification_status": "verified",
-          "review_id": "2026-11-08-ai-studi-serious-illness"
+          "review_id": "2026-12-24-ai-studi-testo-ufficiale-second-reading"
         }
       },
       "comporto_windows": [
@@ -3312,7 +3647,8 @@
           }
         },
         "includes_patron_saint": true
-      }
+      },
+      "integration_follows_indemnity": true
     },
     "insured_absence": {
       "injury": {
@@ -3461,6 +3797,64 @@
             }
           },
           "includes_patron_saint": true
+        }
+      },
+      "gender_violence": {
+        "employer_days": 90,
+        "employer_rate": "1",
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "ccnl-studi-professionali-2026-testo-ufficiale",
+              "title": "CCNL per i dipendenti degli studi e delle attività professionali, testo ufficiale con allegati (edizione aprile 2026, Confprofessioni)",
+              "kind": "associazione",
+              "url": "https://www.confprofessioni.eu/wp-content/uploads/2026/07/00274046_CCNL_Studi_Professionali_2026.04.10_completo.pdf",
+              "published_on": "2026-04-10",
+              "sha256": "35cc1ec44a282f39fa401949828f180897872a8c7907eb39d4f7a51420e04477"
+            },
+            "page": "37-38",
+            "section": "Art. 19 ter - Congedi per le donne vittime di violenza di genere",
+            "quote": "il congedo di cui al comma 1 sarà prorogato per ulteriori 90 giorni con il pagamento a carico del datore di lavoro di una indennità pari alla normale retribuzione secondo le modalità di cui al comma 3"
+          },
+          "transformation": "After the 90 working days INPS pays (art. 24 D.Lgs. 80/2015), 90 more on the worker's request, paid by the employer at the normal pay of each day (employer_rate 1): the caller passes them in the event only when asked. 'Secondo le modalità di cui al comma 3' refers to the paragraph on the seniority, ferie, 13th, 14th and TFR: DECLARED READING, the 90 more days count for them as the first ones do. The clause leaves the statutory rules of the first 90 days as they are.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-24T14:05:47Z",
+            "effective_from": "2024-02-16",
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-24T14:05:47Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-24-ai-studi-testo-ufficiale-second-reading"
+          }
+        }
+      },
+      "parental_none": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "ccnl-studi-professionali-2026-testo-ufficiale",
+            "title": "CCNL per i dipendenti degli studi e delle attività professionali, testo ufficiale con allegati (edizione aprile 2026, Confprofessioni)",
+            "kind": "associazione",
+            "url": "https://www.confprofessioni.eu/wp-content/uploads/2026/07/00274046_CCNL_Studi_Professionali_2026.04.10_completo.pdf",
+            "published_on": "2026-04-10",
+            "sha256": "35cc1ec44a282f39fa401949828f180897872a8c7907eb39d4f7a51420e04477"
+          },
+          "page": "106-108",
+          "section": "Art. 113 - Congedo parentale",
+          "quote": "CONGEDO PARENTALE (EX ASTENSIONE FACOLTATIVA)"
+        },
+        "transformation": "The table of art. 113 gives the parental leave the INPS indemnity alone, 30% raised to 80% within the limits of the law, advanced 'secondo le stesse leggi e le stesse modalità previste per l'astensione obbligatoria', and names no part of the employer, while the table of the maternity leave does. The leave counts in the service, 'inclusi gli effetti relativi alle ferie, permessi e alle mensilità supplementari' (PDF p. 108). DECLARED READING: no top-up is due. The holiday pay of art. 124 is for the 'astensione obbligatoria' only.",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-24T14:05:47Z",
+          "effective_from": "2024-02-16",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-24T14:05:47Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-24-ai-studi-testo-ufficiale-second-reading"
         }
       }
     },
@@ -3792,18 +4186,20 @@
           "section": "Artt. 146 (termini di preavviso), 147 (indennità sostitutiva), 148 (trattamento di fine rapporto)",
           "quote": "I termini di preavviso, intesi in giorni di calendario, in caso di dimissioni sono i seguenti [...] I termini di preavviso di cui sopra hanno inizio dal 1° o dal 16° giorno di ciascun mese. [...] una indennità equivalente all'importo della retribuzione globale di fatto corrispondente al periodo di cui all'articolo precedente comprensiva dei ratei di tredicesima mensilità e quattordicesima mensilità."
         },
-        "transformation": "Two tables in calendar days by level and seniority (up to 5 years, 5 to 10, over 10), one for dismissal and one for resignation; the levels Quadri, I, II, III Super, III, IV Super, IV, V are the codes Q, 1, 2, 3S, 3, 4S, 4, 5. The indemnity carries the ratei of the 13th and 14th (Art. 147); Art. 148 lists the elements of the TFR base and not the indemnity, so it is out of it.",
+        "transformation": "Two tables in calendar days by level and seniority (up to 5 years, 5 to 10, over 10), one for dismissal and one for resignation; the levels Quadri, I, II, III Super, III, IV Super, IV, V are the codes Q, 1, 2, 3S, 3, 4S, 4, 5. The indemnity carries the ratei of the 13th and 14th (Art. 147); Art. 148 lists the elements of the TFR base and not the indemnity, so it is out of it. Text of 10 April 2026, art. 131 (PDF p. 120): the conventional seniority for war service counts 'agli effetti del preavviso' and for the TFR 'in caso di licenziamento', 'cumulabili fino al limite di 36 (trentasei) mesi' (conventional_seniority_max_months; the caller states the months). Art. 147 (PDF p. 130): 'Ove invece il datore di lavoro intenda di sua iniziativa far cessare il rapporto prima della scadenza del preavviso, [...] dovrà corrispondere al lavoratore l'indennità sostitutiva per il periodo di anticipata risoluzione' (early_end_indemnity).",
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-5",
           "extraction_timestamp": "2026-11-01T11:25:29Z",
           "effective_from": "2024-03-01",
-          "verified_by": "claude-opus-5-5",
-          "verified_at": "2026-11-01T11:25:29Z",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-24T14:05:47Z",
           "verification_status": "verified",
-          "review_id": "2026-11-01-ai-notice"
+          "review_id": "2026-12-24-ai-studi-testo-ufficiale-second-reading"
         }
-      }
+      },
+      "conventional_seniority_max_months": 36,
+      "early_end_indemnity": true
     },
     "travel_allowance": {
       "bands": [
@@ -3861,29 +4257,30 @@
         "status": "verified",
         "location": {
           "source_document": {
-            "document_id": "confprofessioni-eu-wp-content-uploads-2025-11-ccnl-studi-2024-integrale-definiti",
-            "title": "CCNL Studi Professionali 16 February 2024",
-            "kind": "altro",
-            "url": "https://confprofessioni.eu/wp-content/uploads/2025/11/CCNL-Studi-2024-integrale-definitivo.pdf",
-            "published_on": "2024-02-16",
-            "sha256": "89c22bb20be410166e3538e3cdc14b011e712ce93d00ed94b54dfb67a4e8b544"
+            "document_id": "ccnl-studi-professionali-2026-testo-ufficiale",
+            "title": "CCNL per i dipendenti degli studi e delle attività professionali, testo ufficiale con allegati (edizione aprile 2026, Confprofessioni)",
+            "kind": "associazione",
+            "url": "https://www.confprofessioni.eu/wp-content/uploads/2026/07/00274046_CCNL_Studi_Professionali_2026.04.10_completo.pdf",
+            "published_on": "2026-04-10",
+            "sha256": "35cc1ec44a282f39fa401949828f180897872a8c7907eb39d4f7a51420e04477"
           },
-          "page": "64",
-          "section": "Art. 115 point 4, missions and travel",
-          "quote": "Una diaria di euro 15 (quindici) giornaliere per missioni eccedenti le 8 (otto) ore e fino alle 24 (ventiquattro) ore e di euro 30 (trenta) giornaliere per missioni eccedenti la giornata. Per missioni di durata superiore al mese verrà corrisposta una diaria ridotta del 10% (dieci per cento, pari rispettivamente a 13,50 Euro e 27,00 Euro giornaliere). Analogamente si procederà quando le attribuzioni del lavoratore comportino viaggi abituali."
+          "page": "113-114",
+          "section": "Art. 115 c. 4 - Missione e trasferta; Art. 116 - Trasferimenti",
+          "quote": "Per i figli conviventi a carico, la diaria è ridotta a tre quinti."
         },
-        "transformation": "Total mission duration selects a daily rate: over 8 through 24 hours EUR 15, over 24 hours EUR 30. Over one calendar month or habitual travel reduces the applicable daily rate by 10%, once even if both apply. No amount is inferred at exactly 8 hours. The clause does not establish a TFR inclusion rule, so the event must state tfr_base. Documented expenses are reimbursed separately.",
+        "transformation": "Total mission duration selects a daily rate: over 8 through 24 hours EUR 15, over 24 hours EUR 30. Over one calendar month or habitual travel reduces the applicable daily rate by 10%, once even if both apply. No amount is inferred at exactly 8 hours. The clause does not establish a TFR inclusion rule, so the event must state tfr_base. Documented expenses are reimbursed separately. Transfer with a change of residence (art. 116): the diaria of art. 115 for the worker and, for a capofamiglia, for each dependant, 3/5 of it for each dependent child (relocation_child_share); the days are those 'strettamente necessario al trasloco', up to 8 after the furniture arrives: the caller's days.",
         "extraction": {
           "method": "ai",
-          "model": "claude-opus-5-5",
-          "extraction_timestamp": "2026-11-08T14:27:33Z",
-          "verified_at": "2026-11-08T14:27:33Z",
-          "verified_by": "claude-opus-5-5",
-          "verification_status": "verified",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-24T14:05:47Z",
           "effective_from": "2024-02-16",
-          "review_id": "2026-11-08-ai-studi-travel"
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-24T14:05:47Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-24-ai-studi-testo-ufficiale-second-reading"
         }
-      }
+      },
+      "relocation_child_share": "0.6"
     },
     "sunday_holidays": {
       "holidays": [
@@ -3905,31 +4302,53 @@
       ],
       "divisor": "26",
       "on_coincident_holiday": true,
+      "unpaid_in_suspension": [
+        "04-25",
+        "05-01",
+        "06-02",
+        "01-01",
+        "01-06",
+        "easter_monday",
+        "08-15",
+        "11-01",
+        "12-08",
+        "12-25",
+        "12-26",
+        "patron",
+        "11-04",
+        "03-19",
+        "06-29"
+      ],
+      "unpaid_reasons": [
+        "disciplinary_suspension",
+        "unjustified_absence",
+        "imputable_to_worker"
+      ],
       "provenance": {
         "status": "verified",
         "location": {
           "source_document": {
-            "document_id": "ccnl-studi-professionali-2024-02-16",
-            "title": "CCNL per i dipendenti degli studi e delle attività professionali, 16 febbraio 2024, testo integrale definitivo (Confprofessioni)",
+            "document_id": "ccnl-studi-professionali-2026-testo-ufficiale",
+            "title": "CCNL per i dipendenti degli studi e delle attività professionali, testo ufficiale con allegati (edizione aprile 2026, Confprofessioni)",
             "kind": "associazione",
-            "url": "https://confprofessioni.eu/wp-content/uploads/2025/11/CCNL-Studi-2024-integrale-definitivo.pdf",
-            "published_on": "2024-02-16",
-            "sha256": "89c22bb20be410166e3538e3cdc14b011e712ce93d00ed94b54dfb67a4e8b544"
+            "url": "https://www.confprofessioni.eu/wp-content/uploads/2026/07/00274046_CCNL_Studi_Professionali_2026.04.10_completo.pdf",
+            "published_on": "2026-04-10",
+            "sha256": "35cc1ec44a282f39fa401949828f180897872a8c7907eb39d4f7a51420e04477"
           },
-          "page": "49-50",
-          "section": "Art. 97 C-D - Festivita; Art. 98 - Festivita abolite; Art. 44 - Quota giornaliera",
-          "quote": "In caso di coincidenza di una delle festività sopra elencate con una domenica o altra festività, in aggiunta alla normale retribuzione sarà corrisposta ai lavoratori un ulteriore importo pari alla retribuzione giornaliera comprensiva di ogni elemento accessorio. [...] Per la festività civile del 4 Novembre [...] il lavoratore beneficerà del trattamento previsto al comma precedente. [Art. 98:] Nel caso in cui le suddette festività abolite coincidano con la domenica, ai lavoratori spetterà lo stesso trattamento di cui al precedente articolo 97 lettera C)."
+          "page": "94-95",
+          "section": "Art. 97 B-D - Festività; Art. 98 - Festività abolite",
+          "quote": "Nulla è dovuto ad alcun titolo al prestatore d’opera – qualunque sia la misura e il sistema di retribuzione – nel caso che la festività ricorra in un periodo di sospensione della retribuzione e dal servizio in conseguenza di provvedimenti disciplinari o di assenza ingiustificata e comunque derivante da ogni altra causa imputabile al lavoratore stesso. [...] In caso di coincidenza di una delle festività sopra elencate con una domenica o altra festività, in aggiunta alla normale retribuzione sarà corrisposta ai lavoratori un ulteriore importo pari alla retribuzione giornaliera comprensiva di ogni elemento accessorio. [...] Nel caso in cui le suddette festività abolite coincidano con la domenica, ai lavoratori spetterà lo stesso trattamento di cui al precedente articolo 97 lettera C)."
         },
-        "transformation": "The permits of a year not taken lapse and are paid at the employer's choice (EmployerProfile.permit_carryover): with the December pay, or carried and paid with the pay of month 7 of the next year for what is left; the hours are paid at the basis of the residual leave of the termination.",
+        "transformation": "A holiday of the closed list of art. 97 on a Sunday, or on the day of another holiday, is paid one more daily quota (monthly pay / 26); 4 November on the first Sunday of the month (lett. D); the abolished 19 March and 29 June on a Sunday (art. 98), the other two abolished ones being always on a Thursday. 4 October is not in the list, so it has no extra quota (decision of 2026-11-17). Nothing is due for a holiday within a disciplinary suspension, an unjustified absence or another absence imputable to the worker (art. 97 B); the abolished ones follow, art. 98 paying them in a paid absence alone. DECLARED READING: the quota stays in the TFR base: art. 148 does not name it, but it is more ordinary pay, and the reading favours the worker.",
         "extraction": {
           "method": "ai",
-          "model": "claude-opus-5-5",
-          "extraction_timestamp": "2026-11-06T13:00:00Z",
-          "verified_by": "claude-opus-5-5",
-          "verified_at": "2026-11-06T13:00:00Z",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-24T14:05:47Z",
+          "effective_from": "2024-02-16",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-24T14:05:47Z",
           "verification_status": "verified",
-          "review_id": "2026-11-14-ai-sunday-holidays",
-          "effective_from": "2024-02-16"
+          "review_id": "2026-12-24-ai-studi-testo-ufficiale-second-reading"
         }
       }
     },
@@ -4039,6 +4458,132 @@
           "verified_at": "2026-11-28T00:00:00Z",
           "verification_status": "verified",
           "review_id": "2026-11-28-ai-studi-intermittent"
+        }
+      }
+    },
+    "supplement_tfr": {
+      "overtime": "excluded",
+      "premiums": "if_regular",
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "ccnl-studi-professionali-2026-testo-ufficiale",
+            "title": "CCNL per i dipendenti degli studi e delle attività professionali, testo ufficiale con allegati (edizione aprile 2026, Confprofessioni)",
+            "kind": "associazione",
+            "url": "https://www.confprofessioni.eu/wp-content/uploads/2026/07/00274046_CCNL_Studi_Professionali_2026.04.10_completo.pdf",
+            "published_on": "2026-04-10",
+            "sha256": "35cc1ec44a282f39fa401949828f180897872a8c7907eb39d4f7a51420e04477"
+          },
+          "page": "130",
+          "section": "Art. 148 - Trattamento di fine rapporto",
+          "quote": "La retribuzione annua da prendere a base per la determinazione della quota di cui al primo comma del novellato articolo 2120 Codice civile è quella composta esclusivamente dalle somme erogate a specifico titolo di: - paga base tabellare conglobata [...] eventuali indennità erogate con continuità"
+        },
+        "transformation": "A closed list ('esclusivamente') without the overtime, which is out. DECLARED READING: a premium on ordinary hours enters only when it is regular, as one of the 'eventuali indennità erogate con continuità'; the premium of a holiday worked is paid 'come lavoro straordinario festivo' (art. 97 E, PDF p. 94) and is out by the value of its own band.",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-24T14:05:47Z",
+          "effective_from": "2024-02-16",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-24T14:05:47Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-24-ai-studi-testo-ufficiale-second-reading"
+        }
+      }
+    },
+    "study_permits": {
+      "right_to_study": {
+        "hours": "40",
+        "years": 1,
+        "part_time_proportional": false,
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "ccnl-studi-professionali-2026-testo-ufficiale",
+              "title": "CCNL per i dipendenti degli studi e delle attività professionali, testo ufficiale con allegati (edizione aprile 2026, Confprofessioni)",
+              "kind": "associazione",
+              "url": "https://www.confprofessioni.eu/wp-content/uploads/2026/07/00274046_CCNL_Studi_Professionali_2026.04.10_completo.pdf",
+              "published_on": "2026-04-10",
+              "sha256": "35cc1ec44a282f39fa401949828f180897872a8c7907eb39d4f7a51420e04477"
+            },
+            "page": "100",
+            "section": "Art. 109 - Diritto allo studio",
+            "quote": "concedere permessi retribuiti nella misura massima individuale pari a 40 (quaranta) ore annue. Questi permessi sono aggiuntivi rispetto a quanto previsto dal punto c"
+          },
+          "transformation": "40 paid hours a calendar year for each worker who studies, on top of the days of the exams and of the two working days before the session (lett. c), which are paid days with no number of hours: they run in the pay of the month. DECLARED READING: the article has no proportion for a part-time worker, who keeps the 40 hours, the reading more favourable to the worker. The probation, the certificates and the one worker at a time (lett. e) are the employer's checks. The 40 hours of the E.C.M. (point 3) are another allowance.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-24T14:05:47Z",
+            "effective_from": "2024-02-16",
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-24T14:05:47Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-24-ai-studi-testo-ufficiale-second-reading"
+          }
+        }
+      }
+    },
+    "union_dues": {
+      "payments": 12,
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "ccnl-studi-professionali-2026-testo-ufficiale",
+            "title": "CCNL per i dipendenti degli studi e delle attività professionali, testo ufficiale con allegati (edizione aprile 2026, Confprofessioni)",
+            "kind": "associazione",
+            "url": "https://www.confprofessioni.eu/wp-content/uploads/2026/07/00274046_CCNL_Studi_Professionali_2026.04.10_completo.pdf",
+            "published_on": "2026-04-10",
+            "sha256": "35cc1ec44a282f39fa401949828f180897872a8c7907eb39d4f7a51420e04477"
+          },
+          "page": "28",
+          "section": "Art. 10 - Trattenuta sindacale",
+          "quote": "l’indicazione dell’ammontare del contributo da trattenere e le modalità di versamento alla Organizzazione Sindacale prescelta"
+        },
+        "transformation": "The CCNL sets no share: the delegation states the amount, which the caller gives (Employment.union_dues_amount), from its first month (union_dues_from); without the amount the run asks for it. DECLARED READING: the clause does not say on how many payments; the twelve monthly payslips withhold it, the 13th and the 14th do not.",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-24T14:05:47Z",
+          "effective_from": "2024-02-16",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-24T14:05:47Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-24-ai-studi-testo-ufficiale-second-reading"
+        }
+      }
+    },
+    "late_tfr_interest": {
+      "within_days": 30,
+      "points": "0.02",
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "ccnl-studi-professionali-2026-testo-ufficiale",
+            "title": "CCNL per i dipendenti degli studi e delle attività professionali, testo ufficiale con allegati (edizione aprile 2026, Confprofessioni)",
+            "kind": "associazione",
+            "url": "https://www.confprofessioni.eu/wp-content/uploads/2026/07/00274046_CCNL_Studi_Professionali_2026.04.10_completo.pdf",
+            "published_on": "2026-04-10",
+            "sha256": "35cc1ec44a282f39fa401949828f180897872a8c7907eb39d4f7a51420e04477"
+          },
+          "page": "131",
+          "section": "Art. 149 - Corresponsione del trattamento di fine rapporto",
+          "quote": "comunque non oltre 30 giorni dalla data di cessazione del rapporto di lavoro. In caso di ritardo dovuto a cause non imputabili al lavoratore, sarà corrisposto dalla scadenza di cui al precedente comma un interesse del 2% (due per cento) superiore al tasso ufficiale di sconto."
+        },
+        "transformation": "The interest runs on the TFR paid from the day after the 30th to the payment, on a year of 365 days, at the official rate the caller states plus two points. D.Lgs. 213/1998 art. 2 c. 1 replaced the 'tasso ufficiale di sconto' from 1 January 1999, 'per un periodo massimo di cinque anni', with a rate of the Banca d'Italia; the act that names the rate after 2003 was not read, so no rate is stored. The clause has the interest include the monetary revaluation.",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-24T14:05:47Z",
+          "effective_from": "2024-02-16",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-24T14:05:47Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-24-ai-studi-testo-ufficiale-second-reading"
         }
       }
     }
@@ -4885,6 +5430,83 @@
         ],
         "findings": [
           "Art. 130 counts as a whole month a fraction of 15 days or more 'a tutti gli effetti contrattuali': the file left it open or asked for a month served whole."
+        ]
+      },
+      {
+        "id": "2026-12-24-ai-studi-testo-ufficiale-second-reading",
+        "date": "2026-12-24",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "The whole testo ufficiale of April 2026 (162 PDF pages) read again against the pay rules of the file.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.supplement_tfr",
+          "work_rules.leave_rules.termination",
+          "work_rules.time_supplements.overtime_bands",
+          "work_rules.sunday_holidays",
+          "work_rules.insured_absence.gender_violence",
+          "work_rules.absence_rules",
+          "work_rules.study_permits",
+          "work_rules.union_dues",
+          "work_rules.late_tfr_interest",
+          "work_rules.travel_allowance",
+          "work_rules.notice",
+          "work_rules.sickness_rules",
+          "apprenticeship",
+          "parameters.fourteenth_payment_day",
+          "parameters.health_funds",
+          "levels[4,4S].passages"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.confprofessioni.eu/wp-content/uploads/2026/07/00274046_CCNL_Studi_Professionali_2026.04.10_completo.pdf",
+            "sha256": "35cc1ec44a282f39fa401949828f180897872a8c7907eb39d4f7a51420e04477"
+          }
+        ],
+        "findings": [
+          "Refused before: the hours moved or added by an elastic clause (art. 40), the 90 further days of the victims of gender violence (art. 19 ter), the study hours (art. 109), an absence of hours (arts. 137 and 155), the conventional seniority of the notice (art. 131).",
+          "Paid before and not due: the holidays on a Sunday in a disciplinary suspension or an unjustified absence (art. 97 B); the top-up of an illness INPS denies (art. 121).",
+          "Not posted before: the 24 EUR of the CADIPROF enrolment (art. 16), the interest on a late TFR (art. 149), the diaria of the dependent children in a transfer (art. 116), the notice of the passages of level of the health area (art. 24 D).",
+          "Paid at 93% after the 30 or 36 months of the training: the pay of the level is due (arts. 28 and 30). Kept in the TFR base and not named by art. 148: the ferie and the permits left at the end.",
+          "The parental leave has the INPS indemnity alone (art. 113): the notice of a clause not modelled is gone.",
+          "The maternity top-up to 90% (art. 113) stays out: its reading is with the maintainer."
+        ]
+      },
+      {
+        "id": "2026-12-24-gpt-studi-professionali-confprofessioni-recheck",
+        "date": "2026-12-24",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "scope": "Blind reading by a separate model of the text of 10 April 2026, in four parts: levels, seniority, pay, extra months, notice, TFR and discipline (arts. 24, 128-157); apprenticeship, part time, fixed term and intermittent work (arts. 28-58); bilateral bodies, funds, hours, overtime, holidays and ferie (arts. 10-23, 58-103); leaves, travel, sickness and injury (arts. 104-127). It had the text of PDF pages 27 to 132, neither the page images nor the annexes, and neither the file nor our answers. Each rule it listed was then compared with the file by the process that keeps this file.",
+        "independence": "separate_model",
+        "checked": [
+          "levels",
+          "parameters.hourly_divisor",
+          "parameters.seniority_increments",
+          "parameters.health_funds",
+          "work_rules.time_supplements",
+          "work_rules.sunday_holidays",
+          "work_rules.leave_rules",
+          "work_rules.sickness_rules",
+          "work_rules.insured_absence.injury",
+          "work_rules.insured_absence.gender_violence",
+          "work_rules.notice",
+          "work_rules.travel_allowance",
+          "work_rules.absence_rules",
+          "work_rules.study_permits",
+          "apprenticeship"
+        ],
+        "outcome": "confirmed",
+        "sources": [
+          {
+            "url": "https://www.confprofessioni.eu/wp-content/uploads/2026/07/00274046_CCNL_Studi_Professionali_2026.04.10_completo.pdf",
+            "sha256": "35cc1ec44a282f39fa401949828f180897872a8c7907eb39d4f7a51420e04477"
+          }
+        ],
+        "findings": [
+          "The minimi, the scatti, the days of notice, the funds, the divisors 26 and 170, the permits, the travel diaria and the bands of the sickness agree with the file.",
+          "Left as doubts of the text and read by us in the provenance of each rule: the 30% of the night (art. 95), the waiting days of an illness INPS denies (art. 121), the months of the ramp of the permits (art. 91), the pay of the maternity from January 2025 (art. 113), which stays open."
         ]
       }
     ],
