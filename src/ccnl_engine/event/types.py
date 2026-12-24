@@ -46,6 +46,7 @@ from ccnl_engine.variable_pay.travel.inputs import TravelAllowanceEvent
 from ccnl_engine.working_time.availability.inputs import (
     IntermittentAvailabilityEvent,
 )
+from ccnl_engine.working_time.call_back.inputs import CallBackEvent
 from ccnl_engine.working_time.inputs import (
     HolidayWorkEvent,
     NightShiftEvent,
@@ -96,6 +97,7 @@ WorkEvent = (
     | MealIndennityEvent
     | HardshipWorkEvent
     | TrainingHoursEvent
+    | CallBackEvent
     | PollingDutyEvent
     | StudyPermitEvent
     | PieceworkEvent
@@ -141,6 +143,7 @@ WORK_EVENT_TYPES: tuple[type[WorkEvent], ...] = (
     MealIndennityEvent,
     HardshipWorkEvent,
     TrainingHoursEvent,
+    CallBackEvent,
     PollingDutyEvent,
     StudyPermitEvent,
     PieceworkEvent,

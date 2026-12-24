@@ -14,6 +14,7 @@ from itertools import groupby
 from typing import TYPE_CHECKING
 
 from ccnl_engine.sickness.base.normal.rules import normal_share
+from ccnl_engine.sickness.owed.rules import share_without
 
 if TYPE_CHECKING:
     from datetime import date
@@ -30,14 +31,23 @@ def on_injury_base(rules: InjuryRules, pay: MonthPay | None) -> InjuryRules:
     """Return ``rules`` with the rates on the pay the clause measures.
 
     Returns:
-        ``rules``, or a copy whose waiting shares and bands are lowered to the
-        share of the normal pay in the monthly pay, for a ``normal_pay`` rule.
+        ``rules``, or a copy whose rates are lowered to the share of the normal
+        pay in the monthly pay, for a ``normal_pay`` rule, or to that of the
+        elements it does not leave out.
     """
-    if not rules.normal_pay or pay is None:
+    if pay is None or not (rules.normal_pay or rules.excluded):
         return rules
-    share = normal_share(pay.chain)
+    share = (
+        normal_share(pay.chain)
+        if rules.normal_pay
+        else share_without(pay.chain, rules.excluded)
+    )
+    carenza = rules.carenza_rate
+    if rules.excluded and carenza is not None:
+        carenza *= share
     return rules.model_copy(
         update={
+            "carenza_rate": carenza,
             "waiting_shares": tuple(s * share for s in rules.waiting_shares),
             "integration_bands": tuple(
                 b.model_copy(update={"rate": b.rate * share})

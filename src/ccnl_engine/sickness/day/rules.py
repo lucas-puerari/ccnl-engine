@@ -43,12 +43,13 @@ from ccnl_engine.sickness.day.worker import rate_below_inps, worker_rate
 from ccnl_engine.sickness.history import unbroken_since
 from ccnl_engine.sickness.holiday.rules import gross_holiday_boundary
 from ccnl_engine.sickness.hospital.rules import paid_share
+from ccnl_engine.sickness.owed.rules import owed_treatment
 
 if TYPE_CHECKING:
     from collections.abc import Iterator
 
     from ccnl_engine.sickness.cumulation.rules import CcnlDay
-    from ccnl_engine.sickness.day.models import DayTreatment, SickPayRules
+    from ccnl_engine.sickness.day.models import SickPayRules
     from ccnl_engine.sickness.models import SicknessEpisode, SicknessHistory
     from ccnl_engine.sickness.term.rules import DailyQuota
 
@@ -218,7 +219,7 @@ def _walk(
     offset = history.offset(episode)
     if chain_days is None:
         chain_days = history.chain_days(episode)
-    ccnl: DayTreatment = rules.treatment(episode, history)
+    ccnl = owed_treatment(rules.treatment(episode, history), episode, rules)
     since = unbroken_since(episode, history)
     limit = fixed_term_limit(episode, rules, since)
     required = rules.inps.min_daily_contributions

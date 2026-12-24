@@ -32,7 +32,7 @@ and a 2025 income of 40,000 EUR (no renewal substitute tax):
   Super impiegato, 50 employees, fourteen payments and the holidays that
   fall on a Saturday or a Sunday;
 - edilizia-impiegati: ANCE impiegato of the 3rd level, 30 employees,
-  fourteen payments, the EDR outside the TFR and the Prevedi contributo
+  fourteen payments, the EDR of the month outside the TFR and the Prevedi contributo
   contrattuale;
 - autoscuole: Autoscuole UNASCA 5th level impiegato, 50 employees,
   fourteen payments, the tranche of November, the holidays that fall on a
@@ -1539,10 +1539,13 @@ def _imp_pay(run_id: str, months: int, month: int, *, extra: bool = False) -> Pa
     edr = _cents(_IMP_EDR * months / 12)
     fund = _cents(_IMP_PREVEDI * months / 12) if extra else _IMP_PREVEDI
     sanedil = _cents((pay + edr) * _IMP_SANEDIL)
+    #: Art. 72 (testo coordinato 2025, p. 54) lists "esclusivamente" the pay of
+    #: the TFR: no EDR of the month, but "13ª mensilità" and "premio annuo"
+    #: whole, with the EDR paid in them.
     return Pay(
         run_id,
         pay + edr,
-        pay,
+        pay + edr if extra else pay,
         fund=fund + sanedil,
         solidarity=_cents(fund / 10) + _cents(sanedil / 10),
     )

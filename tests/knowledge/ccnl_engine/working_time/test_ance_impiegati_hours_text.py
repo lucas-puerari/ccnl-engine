@@ -10,6 +10,8 @@ hour over 173 (art. 44, p. 43).
   festive 55% 177.58, festive night 70% 194.77.  Eight ordinary hours: night
   34% 31.16, night in periodic shifts 10% 9.17; on a holiday the hours are due
   too, 91.66: 45% 132.90, at night 50% 137.49.
+- Art. 54, a sudden call after the worker has left: "in aggiunta" to the
+  overtime two hours "a regime normale" by day, 22.91, and three at night, 34.37.
 - Art. 43 (p. 42): the ordinary week split on six days pays the Saturday 8% on
   the elements 1-5, 7 and 8, without the EDR: 1,971.72 / 173 x 8 x 8% = 7.29.
   With the indennità of art. 47 (point 7), 25% of 1,971.72: 9.12.
@@ -38,7 +40,9 @@ from ccnl_engine import (
     PeriodInput,
     PeriodResult,
 )
+from ccnl_engine.errors import InvalidInputError
 from ccnl_engine.events import (
+    CallBackEvent,
     HolidayWorkEvent,
     HolidayWorkKind,
     NightShiftEvent,
@@ -57,6 +61,7 @@ from ccnl_engine.inputs import (
     WeeklyHours,
     WorkerCategory,
 )
+from tests.knowledge.ccnl_engine.termination.builders import tfr_quota
 
 pytestmark = pytest.mark.census("edilizia-ance-impiegati")
 
@@ -71,6 +76,7 @@ def _run(
     month: int = 3,
     roles: frozenset[str] = frozenset(),
     part_time: bool = False,
+    ccnl_id: str = "edilizia-ance-impiegati",
 ) -> PeriodResult:
     full = WeeklyHours(Decimal(40))
     return _ENGINE.calculate_period(
@@ -78,7 +84,7 @@ def _run(
             run=PayrollRun.regular(2026, month),
             payment_date=date(2026, month, 27),
             employment=Employment(
-                ccnl_id="edilizia-ance-impiegati",
+                ccnl_id=ccnl_id,
                 level_code="3",
                 category=WorkerCategory.IMPIEGATO,
                 contract_type=Permanent(),
@@ -119,6 +125,28 @@ def _added(event: WorkEvent, **run: object) -> Decimal:
 def test_the_overtime_of_art_54(kind: OvertimeKind, pay: str) -> None:
     """The hour and 35%, 47%, 55% or 70%."""
     assert _added(OvertimeEvent(_DAY, _TEN, kind=kind)) == Decimal(pay)
+
+
+@pytest.mark.parametrize(
+    ("at_night", "pay"), [(False, "22.91"), (True, "34.37")], ids=["day", "night"]
+)
+def test_a_sudden_call_after_the_hours(at_night: bool, pay: str) -> None:
+    """Two or three normal hours, out of the TFR as an occasional overtime.
+
+    The quota of the TFR moves by the 0.50% of the INPS base alone.
+    """
+    call = CallBackEvent(_DAY, at_night=at_night)
+
+    assert _added(call) == Decimal(pay)
+    contribution = Decimal(pay) * Decimal("0.005")
+    lowered = tfr_quota(_run()) - tfr_quota(_run(call))
+    assert abs(lowered - contribution) < Decimal("0.01")
+
+
+def test_a_ccnl_without_the_clause_refuses_the_call() -> None:
+    """Nothing is paid in silence for a clause the CCNL does not have."""
+    with pytest.raises(InvalidInputError, match="no rule for a call"):
+        _run(CallBackEvent(_DAY), ccnl_id="commercio-confcommercio")
 
 
 @pytest.mark.parametrize(

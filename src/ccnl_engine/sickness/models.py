@@ -116,6 +116,12 @@ class SicknessEpisode:
             the illness started; ``None`` when there were none.  Read only by
             a CCNL that reduces its treatment by them (Edilizia ANCE Art. 26:
             1/173 of the treatment for each hour).
+        missed_check_on: Day of a medical check that did not find the worker
+            at home, without a justified reason; read by a CCNL that takes
+            the treatment away for it (Edilizia ANCE art. 98), an error for
+            another.  The pay of the days of an earlier run is not taken back.
+        checked_until: Last day of the illness an earlier check confirmed,
+            whose pay is kept; read with ``missed_check_on``.
 
     Raises:
         InvalidInputError: When the identifier is blank, a day is not a
@@ -150,6 +156,8 @@ class SicknessEpisode:
     contractual_daily_wage_by_year: dict[int, Decimal] | None = None
     certified_until: date | None = None
     unjustified_absence_hours_before: Decimal | None = None
+    missed_check_on: date | None = None
+    checked_until: date | None = None
 
     def __post_init__(self) -> None:  # noqa: D105
         validate_episode(self)
@@ -205,6 +213,8 @@ class SicknessEpisode:
         excluded = self.excluded_comporto_days
         if excluded is not None:
             excluded = tuple(d for d in excluded if d <= day)
+        missed = self.missed_check_on
+        known_missed = missed is not None and missed <= day
         return replace(
             self,
             ended_on=day,
@@ -212,6 +222,8 @@ class SicknessEpisode:
             hospital_stays=_cut(self.hospital_stays, day),
             convalescence=_cut(self.convalescence, day),
             excluded_comporto_days=excluded,
+            missed_check_on=missed if known_missed else None,
+            checked_until=self.checked_until if known_missed else None,
         )
 
     def before(self, day: date) -> SicknessEpisode | None:

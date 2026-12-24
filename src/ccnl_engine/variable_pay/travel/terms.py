@@ -47,6 +47,7 @@ class TravelTerms:
         hourly: The hourly base of the worker, for the hours of travel.
         events: The trasferta events of the run, in order, for a CCNL that
             pays a number of days a month.
+        superminimi: Monthly individual elements paid in the extra months.
     """
 
     rules: CcnlTravelAllowance | None
@@ -61,6 +62,7 @@ class TravelTerms:
     subsector: str | None = None
     hourly: HourlyTerms | None = None
     events: tuple[TravelAllowanceEvent, ...] = ()
+    superminimi: Decimal = _ZERO
 
     def monthly(
         self,
