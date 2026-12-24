@@ -161,6 +161,9 @@ def handle_marriage_leave(
         ),
         ctx,
     )
+    if top_up:
+        # The month holds no pay of the leave: both parts are the base of the TFR.
+        effect.tfr_delta += allowance + top_up
     result = InsuredPay(units, replaced, allowance, int(units), top_up)
     effect.decisions = [
         _decision(
