@@ -52,7 +52,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Last renewal** | 2025-11-20 |
-| **Last review** | 2026-12-23 |
+| **Last review** | 2026-12-24 |
 | **Latest salary tranche** | 2025-10-01 |
 
 ## Review history
@@ -86,6 +86,7 @@ prendistato, con le seguenti progressioni: |
 | 2026-12-13 | gpt-6-sol (ai) | Independent recheck, by a separate model, of the health fund (Art. 87), every fixed allowance of every level (Artt. 47, 57, 78, 79, 81) and the coverage notes on allowances and events, against the CCNL Cooperative sociali, testo completo 2025. | corrected | Art. 87 (p. 114): EUR 5 a month from 1 May 2013, EUR 10 from 1 January 2025, employer, permanent staff: match. Apprentices are permanent staff by D.Lgs. 81/2015 art. 41 c. 1 ('contratto di lavoro a tempo indeterminato'); the 10% solidarity contribution on the fund is statutory (D.L. 103/1991 art. 9-bis, L. 166/1991).<br>Fixed allowances: rates and roles of R, C, A, the professional indemnities and the ETDR match; the quadro levels lacked the role allowances of their position, corrected in 2026-12-13-gpt-cooperative-sociali-quadri-allowances.<br>Coverage notes: the quadro and role notes match; the events note did not state the conditions of the shift allowance (Art. 56, at least 5 nights a month) and of the reperibilità in struttura (Art. 57), now stated. |
 | 2026-12-23 | claude-opus-5-6 (ai) | How long the maternity top-up lasts: Art. 63 — Tutela della maternità, PDF p. 99 (page image). | corrected | The file counted 150 days of leave, which the clause does not say: "Limitatamente al periodo di astensione obbligatoria": the compulsory leave, with no length of its own.<br>The compulsory leave is longer than 150 days: the last days, and those of a late birth, had the indemnity of the INPS alone. |
 | 2026-12-23 | claude-opus-5-6 (ai) | Art. 72 (PDF p. 105, page image), on the last day of the injury top-up. | corrected | The top-up ended on the 179th day after the injury: 'dal 1° giorno di assenza e fino al 180° giorno' covers the 180th.<br>RSA Aiop, with the same words, ends after the 180th day too. |
+| 2026-12-24 | claude-opus-5-6 (ai) | The working week and the hourly divisor, PDF pages 90, 91 and 106, on the page images. | corrected | The INAIL daily base of a run that states no week took 40 hours over the divisor of a shorter week: 38 hours. |
 
 ## Salary table
 
