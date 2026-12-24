@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import calendar
 from datetime import date
-from decimal import Decimal
+from decimal import ROUND_HALF_UP, Decimal
 from typing import TYPE_CHECKING
 
 from ccnl_engine.agreement.validity.rules import TimeSeries, ValidityPeriod
@@ -84,7 +84,9 @@ def _percentage(
         rate=TimeSeries(
             periods=(
                 ValidityPeriod(
-                    valid_from=day, valid_until=None, value=rate.quantize(_PLACES)
+                    valid_from=day,
+                    valid_until=None,
+                    value=rate.quantize(_PLACES, ROUND_HALF_UP),
                 ),
             )
         ),
