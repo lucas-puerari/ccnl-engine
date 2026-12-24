@@ -5092,7 +5092,7 @@
     "effective_until": null,
     "source": "https://uiltucs.it/wp-content/uploads/2022/02/testo-unico-CCNL-TDS-Confcommercio-2019.pdf",
     "verification_status": "unverified",
-    "source_hash": "593653035980122537df8c0c1a192f5e02f81d1121570e21e0cdf9656bda3560",
+    "source_hash": "bf48692a8cb8d8022f54d65a93ba79554bb9e85bcbaf619969ef61111fac3483",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -11983,6 +11983,28 @@
         "findings": [
           "The rates of 22 December 2026 (1.20% and 0.10%, Bolzano 0.40% each) rested on pages of the associations alone: no signed agreement or INPS document prints them. They are taken out with the funds of Lazio and Bolzano; the employer states the rate of the agreement it applies.",
           "At level 4, 1,781.68 a month, a run that named the fund posted 21.38 of the employer and 1.78 of the worker (7.13 each in Bolzano): it posts them now only with the rate stated, and gives a notice without it."
+        ]
+      },
+      {
+        "id": "2026-12-24-ai-commercio-live-in-board-notice",
+        "date": "2026-12-24",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Art. 252 (PDF p. 246) and art. 2121 c. 3 c.c. (Normattiva), the free board and lodging of art. 233 (PDF p. 237) in the notice indemnity.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.live_in_board"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.confcommercio.it/documents/20126/64376/CCNL_dipendenti-terziario-distribuzione-servizi_2026.pdf/f0e7f8ce-b355-e3bf-fe51-6200636391a8?version=1.0&t=1",
+            "sha256": "5701a97dd70639aa718f949c7899aff33d313cb04e18b073649399a46dc6eb51"
+          }
+        ],
+        "findings": [
+          "Wrong: the notice indemnity left out the free board and lodging. Art. 2121 c. 3 c.c.: 'Fa parte della retribuzione anche l'equivalente del vitto e dell'alloggio dovuto al prestatore di lavoro'. At level 4, 1,823.00 a month, a month of notice with free board and lodging is 3,038.33 and not 2,126.83.",
+          "The value enters by the month: the 13th and the 14th are pay of art. 212, which the board is not part of. A board the worker pays stays out."
         ]
       }
     ],
