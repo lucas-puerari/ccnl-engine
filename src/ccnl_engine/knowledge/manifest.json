@@ -3138,7 +3138,7 @@
       "valid_to": null,
       "ruleset_id": null,
       "ruleset_version": null,
-      "source_hash": "9cecd6230b177804367d9b4e1a04f41c54bfa932728e0b506c4fc06fcb900ef6",
+      "source_hash": "37c330cb70b16fcd316c999057b5e6731a075328e1faa93da9eac9e0e4ca31be",
       "source_type": null,
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "census/cooperative-sociali.json.gz",

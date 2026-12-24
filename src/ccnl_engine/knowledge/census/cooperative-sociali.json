@@ -1837,7 +1837,7 @@
       "scenarios": [
         "tests/knowledge/ccnl_engine/compensation/test_cooperative_sociali_level_change_text.py::test_an_educatore_of_2026_is_a_d2_without_the_element"
       ],
-      "remediation": "Recheck art. 47 (PDF pp. 84-85)."
+      "remediation": "Recheck art. 47 (PDF pp. 84-85). The caller states D2 from January 2026: a run at D1 with the role educatore_etdr pays D1, 92.84 a month less with a scatto, without a notice."
     },
     {
       "id": "worker_category_profiles_a_b",
