@@ -24,6 +24,7 @@ _CHANGED = MonthChains(
         (date(2026, 11, 16), _SECOND),
         (date(2026, 11, 21), _THIRD),
     ),
+    tuple(_chain(n) for n in (100, 200, 300)),
 )
 
 
@@ -48,3 +49,54 @@ def test_a_month_of_one_pay() -> None:
     assert whole.stretches == ()
     assert whole.on(date(2026, 11, 1)) is _MONTH
     assert whole.closing is _MONTH
+
+
+@pytest.mark.parametrize(
+    ("span", "expected"),
+    [
+        ((2, 15), [(2, 15)]),
+        ((16, 16), [(16, 16)]),
+        ((21, 30), [(21, 30)]),
+        ((15, 16), [(15, 15), (16, 16)]),
+        ((14, 23), [(14, 15), (16, 20), (21, 23)]),
+    ],
+)
+def test_the_sides_of_a_span(
+    span: tuple[int, int], expected: list[tuple[int, int]]
+) -> None:
+    """Each stretch holds its own days of the span, in day order."""
+    parts = _CHANGED.parts(*(date(2026, 11, d) for d in span))
+
+    assert [(a.day, b.day) for a, b in parts] == expected
+
+
+@pytest.mark.parametrize(
+    ("days", "expected", "position"),
+    [
+        ((2, 15), ("10", "100"), 0),
+        ((16,), ("20", "200"), 1),
+        ((21, 30), ("30", "300"), 2),
+        ((15, 16), ("15", "150"), 1),
+        ((1, 22), ("20", "200"), 2),
+        ((1, 2, 3, 16), ("12.5", "125"), 1),
+    ],
+)
+def test_the_pay_of_the_days_of_an_event(
+    days: tuple[int, ...], expected: tuple[str, str], position: int
+) -> None:
+    """In force on the days, else their mean: three at 10 and one at 20, 12.50."""
+    found = _CHANGED.over(tuple(date(2026, 11, d) for d in days))
+
+    assert found is not None
+    assert found[0] == position
+    assert (found[1].base, found[2].base) == tuple(Decimal(v) for v in expected)
+
+
+def test_days_outside_the_stretches() -> None:
+    """No stretch holds a day before the month; another day beside it counts."""
+    before, first = date(2026, 10, 31), date(2026, 11, 1)
+    found = _CHANGED.over((before, first))
+
+    assert _CHANGED.over((before,)) is None
+    assert found is not None
+    assert (found[0], found[1].base) == (0, Decimal(10))
