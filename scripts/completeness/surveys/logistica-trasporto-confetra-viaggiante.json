@@ -1259,6 +1259,17 @@
       ]
     },
     {
+      "id": "paid_leave",
+      "variant": "unpaid_absence",
+      "clause": "Art. 11 c. 11",
+      "requirement_ids": [
+        "paid_leave_unpaid_absence"
+      ],
+      "text": 0,
+      "page": 32,
+      "quote": "riproporzionate su base annua in rapporto alle assenze non retribuite"
+    },
+    {
       "id": "travel_allowance",
       "variant": "cooperative_regulation",
       "clause": "Sezione III Art. 62",

@@ -2711,7 +2711,7 @@
     "effective_until": null,
     "source": "https://confprofessioni.eu/wp-content/uploads/2025/11/CCNL-Studi-2024-integrale-definitivo.pdf",
     "verification_status": "unverified",
-    "source_hash": "18b6c9f0d930cc29cc2ad74707745dfe37addcb42f8a55bd3b42a3b7c0c0a289",
+    "source_hash": "be3564c097f3556f5784591276f89af2dccc0e6de55086c8dfda3f0f0dcff9ef",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -5797,6 +5797,35 @@
         "findings": [
           "The note already read the days without pay as not served, but the run took them out only when the caller stated that they suspend the accrual: a month of unpaid leave of April 2026 still matured 3.33 hours. It now matures none; one day or a week keep the month, which has fifteen days or more left (art. 130).",
           "Unchanged: the 32 hours of art. 98 have no such clause ('i permessi di cui al presente articolo' are those of art. 91)."
+        ]
+      },
+      {
+        "id": "2026-12-24-gpt-studi-professionali-confprofessioni-permits-unpaid-absence-recheck",
+        "date": "2026-12-24",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "scope": "Arts. 91, 98, 101 and 130 and the table of the parental leave (2024 text, PDF pp. 47, 51, 59, 68), on the text of the pages with open questions, without this file nor its answers.",
+        "independence": "separate_model",
+        "checked": [
+          "work_rules.leave_rules.permits"
+        ],
+        "rechecks": [
+          "2026-12-24-ai-studi-professionali-confprofessioni-permits-unpaid-absence"
+        ],
+        "outcome": "flagged",
+        "sources": [
+          {
+            "url": "https://confprofessioni.eu/wp-content/uploads/2025/11/CCNL-Studi-2024-integrale-definitivo.pdf",
+            "sha256": "89c22bb20be410166e3538e3cdc14b011e712ce93d00ed94b54dfb67a4e8b544"
+          },
+          {
+            "url": "https://www.confprofessioni.eu/wp-content/uploads/2026/07/00274046_CCNL_Studi_Professionali_2026.04.10_completo.pdf",
+            "sha256": "35cc1ec44a282f39fa401949828f180897872a8c7907eb39d4f7a51420e04477"
+          }
+        ],
+        "findings": [
+          "Confirmed: 40 hours a year on five days; nothing in a month without pay nor with fourteen days left; the whole twelfth with fifteen, by art. 130; the parental leave counts for the permits.",
+          "OPEN: the stricter reading of 'per ogni mese intero' would lose the twelfth for one hour; the reader too prefers art. 130. The pages do not say whether the employer owes the pay of a maternity leave or of a sickness; the file keeps the permits in both."
         ]
       }
     ],

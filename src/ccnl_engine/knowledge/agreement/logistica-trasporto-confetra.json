@@ -9712,7 +9712,7 @@
     "effective_until": null,
     "source": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
     "verification_status": "unverified",
-    "source_hash": "077b8ebdaaeba9a68d62f7d350aa6d4646f687d83cc8b94ee6814f644291a47b",
+    "source_hash": "064e6f859394ca1dbfd9476898ecb427ff5c9c757f4171d4c2e0ca72cd6ab854",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -12194,7 +12194,7 @@
               "section": "Art. 9 c. 14 - Orario di lavoro per il personale non viaggiante",
               "quote": "vengono riconosciute 40 ore annuali complessive in 5 gruppi di 8 ore ciascuno da usufruire mediante permessi individuali e/o collettivi retribuiti in ragione di anno di servizio o frazione di esso."
             },
-            "transformation": "40 hours a year, by twelfths of the year of service; the text gives no rule for a fraction of month. Art. 9 c. 14 (PDF p. 28): 'riproporzionati su base annua in rapporto alle assenze non retribuite (assenze facoltative post-partum, aspettativa, ecc.)' (read on the page image). A proportion, not a month lost: an absence without pay takes off its share of the working days of the month from the twelfth (absences_by_day), a strike and an absence of some hours too. The clause names the parental leave ('assenze facoltative post-partum'), which leaves the hours too (parental_by_day): art. 34 c. 5 D.Lgs. 151/2001 keeps ferie, riposi and 13th in it 'salvo quanto diversamente previsto dalla contrattazione collettiva'. READING: the share is taken month by month, and the sixth month the employer tops up (art. 64) is one of the absences the clause names. The hours of a parental leave taken by the hour are not taken off.",
+            "transformation": "40 hours a year, by twelfths of the year of service; the text gives no rule for a fraction of month. Art. 9 c. 14 (PDF p. 28): 'riproporzionati su base annua in rapporto alle assenze non retribuite (assenze facoltative post-partum, aspettativa, ecc.)' (read on the page image). A proportion, not a month lost: an absence without pay takes off its share of the working days of the month from the twelfth (absences_by_day), a strike and an absence of some hours too. The clause names the parental leave ('assenze facoltative post-partum'), which leaves the hours too (parental_by_day): art. 34 c. 5 D.Lgs. 151/2001 keeps ferie, riposi and 13th in it 'salvo quanto diversamente previsto dalla contrattazione collettiva'. READING: the share is taken month by month, and the sixth month the employer tops up (art. 64) is one of the absences the clause names. The other count, on the calendar days, would leave 25/30 for five days from Monday to Friday where this one leaves 16/21. The hours of a parental leave taken by the hour are not taken off. In the cooperatives art. 61 c. 1 of their section (p. 98) matures the permits 'per ogni ora comunque giustificata': there only an absence that suspends the accrual takes them off.",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
@@ -17271,6 +17271,32 @@
         "findings": [
           "The clause reduces the 40 hours in proportion to the absences without pay and names the parental leave and the aspettativa. The run took off only an absence the caller stated as suspending the accrual, and then the whole month for one day, with no exact balance. Now: April 2026, a month of either 0, five days of twenty-one 2.54 hours of 3.33, one day 3.17.",
           "Unchanged: art. 14 has no such words for the 32 hours of the abolished festivities."
+        ]
+      },
+      {
+        "id": "2026-12-24-gpt-logistica-trasporto-confetra-permits-unpaid-absence-recheck",
+        "date": "2026-12-24",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "scope": "Non-travelling staff, arts. 9 and 14 (PDF pp. 28, 32, 40), on the text of the pages with open questions, without this file nor its answers.",
+        "independence": "separate_model",
+        "checked": [
+          "work_rules.leave_rules.permits"
+        ],
+        "rechecks": [
+          "2026-12-24-ai-logistica-trasporto-confetra-permits-unpaid-absence"
+        ],
+        "outcome": "flagged",
+        "sources": [
+          {
+            "url": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
+            "sha256": "99d743d0924958c9cea8e80ec97377763090ad2b3b84d1a4bb8aa5900f0d6e24"
+          }
+        ],
+        "findings": [
+          "Confirmed: the 40 hours follow the absences without pay in proportion, with no threshold; on the working days April 2026 gives 1.746 hours for the second half, 2.540 without five days, 3.175 without a strike day, 3.313 without an hour, nothing in a month without pay; a parental leave named by the clause gives nothing.",
+          "OPEN: the clause names no divisor; on the calendar days the same cases give 1.667, 2.778, 3.222 and 3.319 hours. 'Su base annua' can also mean one count at the end of the year.",
+          "OPEN: whether every parental leave is one of the 'assenze facoltative post-partum' the text does not say in so many words."
         ]
       }
     ],

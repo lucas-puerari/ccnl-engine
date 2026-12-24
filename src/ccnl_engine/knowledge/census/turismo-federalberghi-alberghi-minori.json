@@ -1704,7 +1704,7 @@
         "tests/knowledge/ccnl_engine/leave/test_turismo_unpaid_permits_text.py::test_the_permits_mature_on_the_days_worked[strike-turismo-federalberghi-alberghi-minori]",
         "tests/knowledge/ccnl_engine/leave/test_turismo_unpaid_permits_text.py::test_the_permits_mature_on_the_days_worked[week-turismo-federalberghi-alberghi-minori]"
       ],
-      "remediation": "The days left count in twenty-sixths (art. 225 c. 1, 2010 text p. 183): our reading of February and of a month of 27 working days is in the note of the rule. The caller states a strike or an unpaid leave as an AbsenceEvent. Recheck the linked tests against the clause when the text changes"
+      "remediation": "Each day absent takes a twenty-sixth off the month (art. 225 cc. 1-2, 2010 text p. 183): our reading, in the note of the rule. The caller states a strike or an unpaid leave as an AbsenceEvent. Recheck the linked tests against the clause when the text changes"
     },
     {
       "id": "parental_leave_hourly",

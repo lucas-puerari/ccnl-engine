@@ -110,7 +110,8 @@ class PermitRules(BaseModel):
             the absences too.
         unpaid_days_unserved: Whether the days without any pay are not served
             toward these hours, whatever the caller states of the other
-            institutes, the month rule counting the days left (Turismo art.
+            institutes: the month rule counts the days left, or takes a
+            twenty-sixth off for each under that rule (Turismo art.
             111 c. 9, FIPE art. 114 c. 14: "non maturano per i periodi di
             assenza del lavoratore senza diritto alla retribuzione"). A day
             worked in part is a day served.

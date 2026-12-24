@@ -5114,7 +5114,7 @@
     "effective_until": null,
     "source": "https://uiltucs.it/wp-content/uploads/2022/02/testo-unico-CCNL-TDS-Confcommercio-2019.pdf",
     "verification_status": "unverified",
-    "source_hash": "8839f958c72cb22517844d61988ba2324913a9a2f84ce8a6d8818e8f18e886b0",
+    "source_hash": "38647932f62e2fb79ec17d718388b8901a47d7bc5485615a206cfb4b82815112",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -12765,6 +12765,33 @@
         "findings": [
           "The note already read the days without pay as not served, but the run took them out only when the caller stated that they suspend the accrual: a month of unpaid leave of April 2026 still matured 6.00 hours of ROL (72 a year) and 2.67 of ex festività. It now matures none; one day or a week keep the month, which has fifteen days or more left (art. 208).",
           "OPEN: art. 193 excludes 'tutti gli istituti contrattuali e di legge' after the 180th day of an injury; the file stops the 13th and the 14th there and keeps the permits."
+        ]
+      },
+      {
+        "id": "2026-12-24-gpt-commercio-confcommercio-permits-unpaid-absence-recheck",
+        "date": "2026-12-24",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "scope": "Arts. 161, 202 and 208 and art. 6 of the protocol of the operatori di vendita (PDF pp. 186-188, 218, 222-223, 494-495), on the text of the pages with open questions, without this file nor its answers.",
+        "independence": "separate_model",
+        "checked": [
+          "work_rules.leave_rules.permits",
+          "work_rules.leave_rules_by_level"
+        ],
+        "rechecks": [
+          "2026-12-24-ai-commercio-confcommercio-permits-unpaid-absence"
+        ],
+        "outcome": "flagged",
+        "sources": [
+          {
+            "url": "https://www.confcommercio.it/documents/20126/64376/CCNL_dipendenti-terziario-distribuzione-servizi_2026.pdf/f0e7f8ce-b355-e3bf-fe51-6200636391a8?version=1.0&t=1",
+            "sha256": "5701a97dd70639aa718f949c7899aff33d313cb04e18b073649399a46dc6eb51"
+          }
+        ],
+        "findings": [
+          "Confirmed: 32 and 72 hours a year above fifteen employees; nothing in a month without pay nor with fourteen days left; the whole twelfth with fifteen, by art. 208; the same for the operatori di vendita; the parental leave keeps the permits of art. 161.",
+          "OPEN: art. 202 names the permits of art. 161 only. For the operatori di vendita, whose permits are of the protocol, the reader finds zero in a month of parental leave the closer reading and calls it uncertain; the file keeps them (general criterion).",
+          "OPEN: the pages do not say whether the employer owes the pay of a maternity leave or of a sickness; the file keeps the permits in both."
         ]
       }
     ],

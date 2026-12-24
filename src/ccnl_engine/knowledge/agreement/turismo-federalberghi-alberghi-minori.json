@@ -5013,7 +5013,7 @@
     "effective_until": null,
     "source": "https://intranet.federalberghi.it/pubblicazioni/CCNL%20Turismo/CCNL%20Turismo%205%20luglio%202024/ccnl%20turismo%20-%20ipotesi%20di%20accordo%205%20luglio%202024.pdf",
     "verification_status": "unverified",
-    "source_hash": "4dd427355ff3d8a7c497766a2772f01667de9198a4f86bfc4b7c1de947a0520d",
+    "source_hash": "c1e08d161ea7d20a1fbfe456c6645a6152cd8a3e062aa4942a4fcfb5f6195653",
     "published_at": "2026-11-01",
     "source_type": "contracting_party"
   },
@@ -5902,7 +5902,7 @@
               "review_id": "2026-12-23-ai-turismo-federalberghi-alberghi-minori-independent-recheck"
             },
             "note": "One pool of 104 hours holding the 32 hours of the abolished festivities. No new-hire ramp found in the 2010 text, the 2014 version and the 2024 ipotesi. Quote read on the OCR of the scan. In alberghi and campeggi the days worked in a partial month, counted in 26ths, accrue as many 26ths of a monthly rateo of ferie and permessi (art. 225 c. 1, p. 183; art. 277 for the campeggi): month_credit twenty_sixths.",
-            "transformation": "Art. 111 c.2: 108 hours for the stabilimenti balneari (EmployerProfile.subsector 'stabilimenti_balneari'), read on the OCR of p. 114 on 2026-11-06. Art. 111 c. 9 (PDF p. 115; the agreement of 5 July 2024, p. 40, read on the page images): 'I permessi di cui sopra non maturano per i periodi di assenza del lavoratore senza diritto alla retribuzione, eccezion fatta per i periodi di congedo per maternità, per paternità e di congedo parentale.' Every day without any pay is out, a strike too, whatever the caller states of the other institutes (suspends_accrual); a day worked in part is worked, and an absence the CCNL pays in part, a sickness and an injury keep a right to pay and stay in. The days left count in twenty-sixths, the measure art. 225 c. 1 gives the ratei of the 13th, the 14th, the ferie and the permits together ('i giorni lavorati - determinati in ventiseiesimi - relativi alle frazioni di mese non interamente lavorato'): one day of April 2026 leaves 25/26, 8.33 hours of 8.67. READING: the days worked are those from Monday to Saturday, so one day of February 2026 (24 of them) leaves 23/26 and one of July (27) loses nothing; the other count, a twenty-sixth off the month for each day absent, would leave 25/26 in both."
+            "transformation": "Art. 111 c.2: 108 hours for the stabilimenti balneari (EmployerProfile.subsector 'stabilimenti_balneari'), read on the OCR of p. 114 on 2026-11-06. Art. 111 c. 9 (PDF p. 115; the agreement of 5 July 2024, p. 40, read on the page images): 'I permessi di cui sopra non maturano per i periodi di assenza del lavoratore senza diritto alla retribuzione, eccezion fatta per i periodi di congedo per maternità, per paternità e di congedo parentale.' Every day without any pay is out, a strike too, whatever the caller states of the other institutes (suspends_accrual); a day worked in part is worked, and an absence the CCNL pays in part, a sickness and an injury keep a right to pay and stay in. Each day absent takes a twenty-sixth off the month, the measure art. 225 c. 1 gives the ratei of the 13th, the 14th, the ferie and the permits together ('i giorni lavorati - determinati in ventiseiesimi - relativi alle frazioni di mese non interamente lavorato'): one day leaves 25/26, 8.33 hours of 8.67. READING: c. 2 of art. 225 leaves art. 111 c. 9 as it is, so the day absent matures nothing and the other days do, in every month. The days served over 26, the count of a hire or an end, would leave 23/26 for a day of February 2026 (24 days from Monday to Saturday) and take nothing for one of July (27); the 13th, the 14th and the ferie keep that count for an absence that suspends the accrual."
           }
         }
       ],
@@ -8411,8 +8411,8 @@
           }
         ],
         "findings": [
-          "An absence without pay took the permits only when the caller stated that it suspends the accrual: a month of unpaid leave of April 2026 still matured 8.67 hours, a strike too. They now mature on the days left in twenty-sixths: 0 for the month, 8.33 for a day, 7.00 for a week from Monday to Friday.",
-          "OPEN: art. 225 counts the days worked, so a day of February 2026 costs three twenty-sixths and one of July none; the file keeps the one measure the clause gives the 13th, the 14th, the ferie and the permits."
+          "An absence without pay took the permits only when the caller stated that it suspends the accrual: a month of unpaid leave of April 2026 still matured 8.67 hours, a strike too. Each day absent now takes a twenty-sixth: 0 for the month, 8.33 for a day, 7.00 for a week from Monday to Friday.",
+          "OPEN: for an absence that suspends the accrual the 13th, the 14th and the ferie count the days served over 26, so a day of February 2026 costs three twenty-sixths and one of July none, though art. 225 c. 2 keeps art. 160 c. 3 and art. 161 c. 5 as well."
         ]
       }
     ]

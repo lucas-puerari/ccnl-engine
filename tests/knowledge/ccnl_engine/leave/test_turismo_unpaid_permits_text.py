@@ -13,8 +13,9 @@ di un rateo di tredicesima, quattordicesima, ferie e permessi."
 104 hours a year, 8.6667 a month.  April 2026 has 26 days from Monday to
 Saturday: a day off leaves 25/26, 8.3333; Monday to Friday 21/26, 7.0000; the
 first half of the month 13/26, 4.3333; the month nothing.  An hour leaves a day
-worked.  February has 24 such days, a day off leaves 23/26, 7.6667; July has 27,
-a day off leaves 26/26.
+worked.  C. 2 of art. 225: "Resta fermo quanto stabilito agli articoli 160 comma 3,
+161 comma 5 e 111, comma 9", so the day absent matures nothing and the others do:
+25/26 also in February, of 24 such days, and in July, of 27.
 
 Level 4, hired in 2025, 1,660.69 (small hotels 1,653.98) over 172, the hours
 left on 30 April: whole 83.68 (83.34), a strike 80.46 (80.13), half 41.84 (41.67).
@@ -69,8 +70,8 @@ _FERIE = Decimal("2.1667")
         (STRIKE, 4, "8.3333"),
         (HOUR, 4, "8.6667"),
         (PARENTAL, 4, "8.6667"),
-        (absent(4, 4, 8, month=2), 2, "7.6667"),
-        (absent(8, 8, 8, month=7), 7, "8.6667"),
+        (absent(4, 4, 8, month=2), 2, "8.3333"),
+        (absent(8, 8, 8, month=7), 7, "8.3333"),
     ],
     ids=["month", "half", "week", "strike", "hour", "parental", "february", "july"],
 )
