@@ -9,7 +9,9 @@ the share stands for is deducted from the pay, so that:
 
 - a medical permit deducts its hours, pays the indemnity and tops it up to
   the rate of the CCNL;
-- a marriage leave changes only the gross pay the allowance stands for: the
+- a marriage leave of a worker paid by the hour pays the hours of the CCNL on
+  top of those worked, less the allowance, which INPS owes for the same title;
+- another marriage leave changes only the gross pay the allowance stands for: the
   days after the seven, and every day of a worker INPS owes nothing to, stay
   in the monthly pay.  On a net basis the net pay is that of a month worked.
 
@@ -26,6 +28,7 @@ from ccnl_engine.absence.insured.handlers import _INTEGRATION, _decision
 from ccnl_engine.absence.insured.hours.rules import hours_pay
 from ccnl_engine.absence.insured.issue.rules import not_modelled
 from ccnl_engine.absence.insured.permit.allowance.rules import (
+    hourly_marriage_pay,
     marriage_allowance,
     medical_base,
 )
@@ -120,7 +123,7 @@ def handle_marriage_leave(
     """
     rules = None if terms.rules is None else terms.rules.marriage_leave
     issues: list[CalculationIssue] = []
-    units = allowance = replaced = _ZERO
+    units = allowance = replaced = top_up = _ZERO
     if rules is None:
         issues.append(not_modelled(FEATURE))
     elif terms.category is None:
@@ -141,17 +144,24 @@ def handle_marriage_leave(
         and terms.category in terms.rates.marriage_leave.categories
         and terms.sector in terms.rates.marriage_leave.sectors
     ):
-        units, allowance, replaced = marriage_allowance(
-            pay, terms.rates.marriage_leave, net_basis=rules.net_basis
-        )
+        rates = terms.rates.marriage_leave
+        if rules.paid_hours is not None and terms.paid_by_the_hour:
+            units, allowance, top_up = hourly_marriage_pay(
+                ctx.hourly, terms, rates, rules.paid_hours, event.days[0]
+            )
+        else:
+            units, allowance, replaced = marriage_allowance(
+                pay, rates, net_basis=rules.net_basis
+            )
     effect = post_lines(
         (
             ("abs", -replaced, _INTEGRATION, units),
             ("inps", allowance, "maternity_item", units),
+            ("intg", top_up, _INTEGRATION, units),
         ),
         ctx,
     )
-    result = InsuredPay(units, replaced, allowance, int(units))
+    result = InsuredPay(units, replaced, allowance, int(units), top_up)
     effect.decisions = [
         _decision(
             FEATURE, terms, span, result, modelled=rules is not None, advanced=True

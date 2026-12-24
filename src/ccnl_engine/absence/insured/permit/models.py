@@ -100,10 +100,16 @@ class MarriageLeaveRules(BaseModel):
             Federmeccanica Titolo VI art. 3: "fino al raggiungimento del
             normale trattamento economico complessivo netto"): the allowance,
             free of contributions, then stands for a higher gross pay.
+        paid_hours: Hours of the leave a worker paid by the hour is owed, at the
+            hour of the premiums of the CCNL (Edilizia ANCE Art. 28: "diritto
+            al trattamento economico di cui al punto 3) dell'art. 24 per 104
+            ore"), in proportion for a part-timer; ``None`` for a CCNL that
+            keeps the monthly pay.
         provenance: The clause.
     """
 
     model_config = ConfigDict(extra="forbid", frozen=True)
 
     net_basis: bool
+    paid_hours: Decimal | None = Field(default=None, gt=0)
     provenance: RuleProvenance
