@@ -121,9 +121,9 @@ class PeriodCalculationRequest:
             those at the work site; ``None`` means the count is missing, not zero.
         meal_benefit_days: Days of electronic meal vouchers; ``None`` is unknown.
         hourly_pay_elements: Additional hourly remuneration elements; ``None`` unknown.
-        commission: Fixed part and averages of a worker paid by commission;
-            ``agreed_diaria_*``, ``service_percentage_*``, ``holidays_as_permit``:
-            PeriodFacts.
+        commission: Fixed part and averages of a worker paid by commission, with
+            ``agreed_diaria_*``, ``service_percentage_*``: PeriodFacts.
+        days_without_commissions: Set by the run, never by a caller.
         category: Worker category declared on the employment.  ``None``
             takes the one the level fixes, which it must match; required when
             seniority increments for the level differ by category.
@@ -191,6 +191,7 @@ class PeriodCalculationRequest:
     paid_holiday_days: PaidHolidayDays | None = None
     hourly_pay_elements: Decimal | None = None
     commission: CommissionFacts | None = None
+    days_without_commissions: frozenset[date] = frozenset()
     agreed_diaria_average: Decimal | None = None
     agreed_diaria_days: Decimal | None = None
     service_percentage_pay: Decimal | None = None

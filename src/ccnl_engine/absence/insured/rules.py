@@ -75,6 +75,8 @@ class MonthPay:
             pay share of an agreed diaria, which no day of the absence is paid
             (Commercio, operatori di vendita art. 11).  Neither the deduction
             nor the insurer's base holds it.
+        tfr_share: ``agreed_share`` with the commissions a CCNL counts in the
+            TFR alone: what a suspension of art. 2120 c. 3 c.c. adds to its base.
         room: The most a leave the employer does not pay deducts, the other
             absences of the month considered; ``None`` without a limit.
         takes_rest: Whether that leave deducts all of ``room``: no day of the
@@ -86,6 +88,7 @@ class MonthPay:
     extra_months: int | Decimal
     employee_rate: Decimal
     agreed_share: Decimal = _ZERO
+    tfr_share: Decimal = _ZERO
     room: Decimal | None = None
     takes_rest: bool = False
 

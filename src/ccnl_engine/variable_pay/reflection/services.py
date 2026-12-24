@@ -9,6 +9,7 @@ a month: each institute adds them on its own window.
 
 from __future__ import annotations
 
+from decimal import Decimal
 from typing import TYPE_CHECKING
 
 from ccnl_engine.variable_pay.commission.rules import (
@@ -17,12 +18,14 @@ from ccnl_engine.variable_pay.commission.rules import (
     monthly_commission,
     with_commission,
 )
-from ccnl_engine.variable_pay.commission.window.rules import Window
+from ccnl_engine.variable_pay.commission.window.rules import (
+    Window,
+    suspension_average,
+)
 from ccnl_engine.variable_pay.travel.agreed import services as diaria
 
 if TYPE_CHECKING:
     from datetime import date
-    from decimal import Decimal
 
     from ccnl_engine.agreement.facade import CCNL
     from ccnl_engine.compensation.element.types import MonthlyPayChain
@@ -30,7 +33,13 @@ if TYPE_CHECKING:
     from ccnl_engine.period.requests import PeriodCalculationRequest
     from ccnl_engine.run.models import RunKind
 
-__all__ = ["absence_pay", "run_commission", "run_month_pay", "run_pay_share"]
+__all__ = [
+    "absence_pay",
+    "run_commission",
+    "run_month_pay",
+    "run_pay_share",
+    "suspension_share",
+]
 
 
 def run_month_pay(
@@ -77,3 +86,14 @@ def run_pay_share(ctx: RunContext, window: Window = Window.OTHER) -> Decimal:
         The diaria share and the average commissions of ``window``.
     """
     return diaria.run_pay_share(ctx) + run_commission(ctx, window)
+
+
+def suspension_share(ctx: RunContext) -> Decimal:
+    """Return the monthly variable elements the TFR of a suspension holds.
+
+    Returns:
+        The diaria share and the average commissions, also of a worker whose
+        absences are paid without them (Alimentaristi cooperative art. 57).
+    """
+    average = suspension_average(ctx.contract.ccnl, ctx.request)
+    return diaria.run_pay_share(ctx) + (average or Decimal(0))

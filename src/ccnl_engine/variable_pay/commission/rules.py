@@ -13,6 +13,7 @@ from ccnl_engine.event.facade import (
     GenderViolenceLeaveEvent,
     LeaveTakenEvent,
     MaternityLeaveEvent,
+    PaternityLeaveEvent,
     SicknessEpisode,
     WorkInjuryEvent,
 )
@@ -123,16 +124,17 @@ def leave_commission(
     return money(ferie + day_off_pay(ccnl, request, competence, average, events))
 
 
-def _paid_days(request: PeriodCalculationRequest, competence: date) -> set[date]:
-    """Return the days of the month paid as sickness, injury or leave.
+def _days_away(request: PeriodCalculationRequest, competence: date) -> set[date]:
+    """Return the days of the month in a sickness, an injury or a leave.
 
     Returns:
         The Mondays to Saturdays of the week of 26 days, each once, of the
-        sickness, the injury, the maternity and the gender-violence leave.
+        sickness, the injury, the maternity, the paternity and the
+        gender-violence leave.
     """
     days: set[date] = set()
     for event in request.events:
-        if isinstance(event, GenderViolenceLeaveEvent):
+        if isinstance(event, (GenderViolenceLeaveEvent, PaternityLeaveEvent)):
             days.update(event.days)
         elif isinstance(event, (SicknessEpisode, MaternityLeaveEvent)):
             days.update(_span(event.started_on, event.ended_on))
@@ -153,13 +155,17 @@ def _span(first: date, last: date) -> Iterator[date]:
 
 
 def paid_absence_commission(
-    ccnl: CCNL, request: PeriodCalculationRequest, competence: date
+    ccnl: CCNL,
+    request: PeriodCalculationRequest,
+    competence: date,
+    left_out: frozenset[date] = frozenset(),
 ) -> Decimal:
     """Return the commissions the month pays for the days not worked.
 
     They count towards the minimum of the month beside those of its sales:
     the days of sickness, injury and leave are already paid on the average,
-    so the minimum does not pay them again.
+    so the minimum does not pay them again.  ``left_out`` are the days whose
+    pay holds no commissions.
 
     Returns:
         The commissions of the ferie and permits, and the average for each
@@ -167,6 +173,7 @@ def paid_absence_commission(
     """
     if not commission_worker(ccnl, request):
         return _ZERO
-    share = min(Decimal(len(_paid_days(request, competence))) / _MONTH_DAYS, _ONE)
+    days = _days_away(request, competence) - left_out
+    share = min(Decimal(len(days)) / _MONTH_DAYS, _ONE)
     average = monthly_commission(ccnl, request, Window.OTHER)
     return leave_commission(ccnl, request, competence) + average * share

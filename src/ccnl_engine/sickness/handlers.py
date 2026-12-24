@@ -62,6 +62,7 @@ from ccnl_engine.sickness.pay.handlers import (
 )
 from ccnl_engine.sickness.short.rules import short_notice, with_short_deduction
 from ccnl_engine.sickness.variant.rules import section_issue
+from ccnl_engine.variable_pay.reflection.policies import suspension_tfr
 
 if TYPE_CHECKING:
     from datetime import date
@@ -141,7 +142,8 @@ def _postings(
     )
     items: list[PayItem] = []
     intents: list[PostingIntent] = []
-    deltas = [_ZERO, _ZERO, _ZERO]
+    away = sum((pay.units_of(kind) for kind in SickDayKind), _ZERO)
+    deltas = [_ZERO, suspension_tfr(ctx.insured, away), _ZERO]
     for item_id, amount, resolution, units in lines:
         if amount == _ZERO:
             continue

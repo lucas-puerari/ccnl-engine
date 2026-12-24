@@ -63,7 +63,7 @@
       },
       {
         "kind": "info",
-        "text": "VIAGGIATORI O PIAZZISTI (art. 21; protocollo aggiuntivo, TU 2019-2023 pp. 123-127, PDF p. 63): levels 2 and 3 with their minimi, role viaggiatore_piazzista; the tredicesima holds the average of the commissions (art. 2); the 14th is computed on the minimo, the contingenza and the scatti only (art. 5): the EDR is paid 13 times and the IAR is left out of it for the role (role_months_per_year); the cash-handling allowance is 6.50% of minimo and contingenza for 12 months (art. 6, role vp_maneggio_denaro). The diaria fissa (art. 8), whose amount the company sets, is 'ad ogni effetto per il 50 per cento parte integrante della retribuzione': the caller states that half as an IndividualElement (in the extra months and the TFR) and the other half as a TravelAllowanceEvent with its daily_amount and tfr_base 'none'.",
+        "text": "VIAGGIATORI O PIAZZISTI (art. 21; protocollo aggiuntivo, TU 2019-2023 pp. 123-127, PDF p. 63): levels 2 and 3 with their minimi, role viaggiatore_piazzista; the tredicesima holds the average of the commissions (art. 2), and so does the TFR base of a sickness, an injury or a maternity, paternity or gender-violence leave (art. 57, TU 2019-2023 p. 109, PDF p. 55: 'provvigioni, interessenze, target e incentivi di carattere non occasionale per VV.PP.', 'anche nei casi delle assenze dal lavoro previste dal 3° comma dell'art. 2120 C.C.'); the 14th is computed on the minimo, the contingenza and the scatti only (art. 5): the EDR is paid 13 times and the IAR is left out of it for the role (role_months_per_year); the cash-handling allowance is 6.50% of minimo and contingenza for 12 months (art. 6, role vp_maneggio_denaro). The diaria fissa (art. 8), whose amount the company sets, is 'ad ogni effetto per il 50 per cento parte integrante della retribuzione': the caller states that half as an IndividualElement (in the extra months and the TFR) and the other half as a TravelAllowanceEvent with its daily_amount and tfr_base 'none'.",
         "capability": "base_salary"
       },
       {
@@ -4611,7 +4611,7 @@
     "effective_until": null,
     "source": "https://www.lavoro-economia.it/ccnl/ccnl.aspx?c=E016",
     "verification_status": "unverified",
-    "source_hash": "ac05e70e8b06e13752566fab7285440ffccd62f61c8b7b8073ffc3db968cd642",
+    "source_hash": "ebbb18ef8f3839f828a10205117b66161c2b2027e73ad4eac79a35109e45c05e",
     "published_at": "2026-09-07",
     "source_type": "commercial_secondary"
   },
