@@ -91,6 +91,7 @@ Proof of each total of the `production` CCNLs: `independent` (a provider output 
 | `commercio-confcommercio` | independent | independent | explained | explained | explained | explained | independent | explained |
 | `cooperative-sociali` | independent | independent | explained | explained | explained | explained | independent | explained |
 | `edilizia-ance-impiegati` | independent | independent | explained | explained | explained | explained | explained | explained |
+| `industria-turistica-federturismo` | independent | independent | explained | explained | explained | explained | independent | explained |
 | `lavoro-domestico-convivente` | independent | independent | independent | independent | independent | independent | explained | explained |
 | `lavoro-domestico-convivente-orario-ridotto` | independent | independent | independent | independent | independent | independent | explained | explained |
 | `lavoro-domestico-non-convivente` | independent | independent | independent | independent | independent | independent | independent | independent |
@@ -103,7 +104,7 @@ Proof of each total of the `production` CCNLs: `independent` (a provider output 
 | `studi-professionali-confprofessioni` | independent | independent | explained | explained | explained | explained | independent | explained |
 | `turismo-federalberghi` | independent | independent | explained | explained | explained | explained | independent | explained |
 
-Totals with an independent match: 52 of 128; net 4 of 16; employer cost 1 of 16.
+Totals with an independent match: 55 of 136; net 4 of 17; employer cost 1 of 17.
 
 <!-- validation-summary:end -->
 
@@ -125,7 +126,7 @@ Totals with an independent match: 52 of 128; net 4 of 16; employer cost 1 of 16.
 | `edilizia-pmi-confapi-aniem` | exploratory | primary | ordinary month | permanent, full time | — | — | base_salary (source-linked), gross (source-linked) | fixed_allowances (source-linked) | — | match | 2026-12-24 | 2027-03-01 |
 | `funzioni-centrali-aran` | reviewed | primary | ordinary month | permanent, full time | — | — | base_salary (source-linked) | — | — | match | 2026-12-23 | 2027-12-31 |
 | `funzioni-locali-aran` | reviewed | real payslip | ordinary month | permanent, hours not stated | — | headcount 50 | base_salary (provider output) | — | — | explained variance | 2026-12-23 | 2027-01-31 |
-| `industria-turistica-federturismo` | reviewed | payslip or official example, real payslip, validation packet | ordinary month | permanent, full time, permanent, hours not stated | — | headcount 50 | base_salary (provider output), employee_contributions (provider output), employer_contributions (provider output), employer_cost (provider output), gross (provider output), net (provider output), tax (provider output), tfr (provider output) | — | — | explained variance, match | 2026-12-24 | 2027-03-31 |
+| `industria-turistica-federturismo` | production | payslip or official example, real payslip, validation packet | ordinary month | permanent, full time, permanent, hours not stated | — | headcount 50 | base_salary (provider output), employee_contributions (provider output), employer_contributions (provider output), employer_cost (provider output), gross (provider output), net (provider output), tax (provider output), tfr (provider output) | — | — | explained variance, match | 2026-12-24 | 2027-04-30 |
 | `lavoro-domestico-convivente-orario-ridotto` | production | payslip generated on fictitious data, primary, validation packet | ordinary month | permanent, full time | — | — | base_salary (provider output), employee_contributions (provider output), employer_contributions (provider output), employer_cost (provider output), gross (provider output), net (provider output), tax (provider output), tfr (provider output) | fixed_allowances (source-linked) | — | explained variance, match | 2026-12-23 | 2027-01-31 |
 | `lavoro-domestico-convivente` | production | payslip generated on fictitious data, primary, validation packet | ordinary month | permanent, full time | — | — | base_salary (provider output), employee_contributions (provider output), employer_contributions (provider output), employer_cost (provider output), gross (provider output), net (provider output), tax (provider output), tfr (provider output) | fixed_allowances (source-linked) | — | explained variance, match | 2026-12-23 | 2027-01-31 |
 | `lavoro-domestico-non-convivente` | production | payslip generated on fictitious data, primary, validation packet | ordinary month | permanent, full time | — | — | base_salary (provider output), employee_contributions (provider output), employer_contributions (provider output), employer_cost (provider output), gross (provider output), net (provider output), tax (provider output), tfr (provider output) | fixed_allowances (source-linked) | — | match | 2026-12-23 | 2027-01-31 |
