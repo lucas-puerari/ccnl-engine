@@ -64,6 +64,8 @@ _NO_PENSION_FUND = frozenset({"aziende-termali-federterme"})
 _EXTRA = {
     "autoscuole-unasca_ordinary_month_own_table",
     "aziende-termali-federterme_ordinary_month_own_table",
+    "logistica-trasporto-confetra-viaggiante_ordinary_month_own_table",
+    "logistica-trasporto-confetra_ordinary_month_own_table",
     "pubblici-esercizi-fipe-angem_ordinary_month_own_table",
 }
 _PACKETS: dict[str, dict[str, Any]] = {
@@ -107,18 +109,32 @@ _PROVIDED = {
         "employee_contributions",
         "employer_contributions",
         "employer_cost",
-        "gross",
         "net",
         "tax",
+        "tfr",
+    ),
+    "logistica-trasporto-confetra_ordinary_month_own_table": (
+        "base_salary",
+        "employee_contributions",
+        "employer_contributions",
+        "employer_cost",
+        "gross",
         "tfr",
     ),
     "logistica-trasporto-confetra-viaggiante_ordinary_month": (
         "employee_contributions",
         "employer_contributions",
         "employer_cost",
-        "gross",
         "net",
         "tax",
+        "tfr",
+    ),
+    "logistica-trasporto-confetra-viaggiante_ordinary_month_own_table": (
+        "base_salary",
+        "employee_contributions",
+        "employer_contributions",
+        "employer_cost",
+        "gross",
         "tfr",
     ),
     "pubblici-esercizi-fipe-angem_ordinary_month": (

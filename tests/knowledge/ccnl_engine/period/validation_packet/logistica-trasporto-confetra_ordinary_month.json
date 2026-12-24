@@ -8,7 +8,7 @@
   "provenance": {
     "source": "March 2026 payslip computed by PagheOpen 02.80.34 (open-source payroll software, run locally without network) on the inputs of this packet, contract detail 88 (Autotrasporto merci e logistica), level 3S, after January and February with the same facts; exported as JSON from its CEDOLINO and CEDOLINO_ELEMENTO tables.",
     "obtained_on": "2026-12-17",
-    "independence": "Independent software with its own CCNL, INPS and tax tables, not derived from ccnl-engine; INPS on its own industry row (employee 9.49%, employer 29.06%), chosen by content. Entered by hand as facts of the case: the EDR of the renewal of 18 May 2021, 10.00 (missing from the provider table), and the EAR of art. 52 c. 3, 8.00, owed by an employer that does not pay Ebilog. The provider does not know Sanilog.",
+    "independence": "Independent software with its own CCNL, INPS and tax tables, not derived from ccnl-engine; INPS on its own industry row (employee 9.49%, employer 29.06%), chosen by content. Entered by hand as facts of the case: the EDR of the renewal of 18 May 2021, 10.00 (missing from the provider table), and the EAR of art. 52 c. 3, 8.00, owed by an employer that does not pay Ebilog. The provider does not know Sanilog. So the gross is not counted.",
     "anonymisation": "Synthetic worker and employer: no personal data.",
     "retention": "The exported payslip is kept by the maintainer outside the repository; the packet pins it by SHA-256."
   },
@@ -52,7 +52,7 @@
       "tolerance": "0.01",
       "rounding": "half_up_cents",
       "result": "pending",
-      "explanation": "The provider payslip has one daily line for the whole monthly pay (91.74409 x 22), no base salary of its own."
+      "explanation": "The provider payslip has one daily line for the whole monthly pay (91.74409 x 22), no base salary of its own. Its own table is compared in logistica-trasporto-confetra_ordinary_month_own_table."
     },
     {
       "output": "gross",
@@ -60,8 +60,8 @@
       "perimeter": "Gross pay of the run: every earning of the run before contributions and taxes",
       "tolerance": "0.01",
       "rounding": "half_up_cents",
-      "result": "match",
-      "explanation": "Single daily line 91.74409 x 22 = 2018.37: minimum 1970.37 (our base salary) and EPA 30.00 (our allowance EPA), EDR 2021 10.00 and EAR 8.00 entered by hand."
+      "result": "pending",
+      "explanation": "Not independent: of the 2018.37 the program has 1970.37 and the EPA 30.00 of its own, while the EDR 2021 of 10.00 and the EAR of 8.00 were typed by us. The gross on its own table is compared in logistica-trasporto-confetra_ordinary_month_own_table."
     },
     {
       "output": "employee_contributions",
@@ -119,8 +119,8 @@
     }
   ],
   "review": {
-    "reviewer": "claude-opus-5-5",
-    "date": "2026-12-17",
+    "reviewer": "claude-opus-5-6",
+    "date": "2026-12-24",
     "owner": "maintainer",
     "review_by": "2027-06-17"
   },
@@ -132,11 +132,11 @@
   "provider_status": "reconciled",
   "provider": {
     "totals": {
-      "gross": "2018.37",
       "employee_contributions": "191.51"
     },
     "pending": [
-      "base_salary"
+      "base_salary",
+      "gross"
     ],
     "progressivi": {
       "opening": "zero_balances_at_january",
@@ -144,20 +144,19 @@
       "march": "compared run"
     },
     "excluded_items": [
+      "EDR 2021 and EAR typed by us: no evidence for the gross",
       "no Sanilog in the provider",
       "no INAIL in the provider payslip"
     ],
     "perimeter": {
-      "gross": "Gross pay of the run: every earning of the run before contributions and taxes",
       "employee_contributions": "INPS contributions withheld from the worker in the run"
     },
     "tolerances": {
-      "gross": "0.01",
       "employee_contributions": "0.01"
     },
     "date": "2026-12-17",
     "reason": "Same synthetic inputs computed by an independent payroll program",
-    "closure_evidence": "Gross and employee INPS equal; employer INPS equal on the pay, the engine adding the Sanilog solidarity; TFR differs by the EAR the CCNL leaves out (art. 37 c. 2); tax and net by 0.07, the provider presuming fourteen whole months",
+    "closure_evidence": "Employee INPS equal on equal pay; employer INPS equal on the pay, the engine adding the Sanilog solidarity; TFR differs by the EAR the CCNL leaves out (art. 37 c. 2); tax and net by 0.07, the provider presuming fourteen whole months",
     "artifact_sha256": "9512fccf8c1510bcce91094da00200f3002177a3cbefd67ff2c5611d3a876656",
     "provider_version": "PagheOpen 02.80.34"
   }
