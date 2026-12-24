@@ -10,12 +10,15 @@ import pytest
 from ccnl_engine.absence.hour.rules import (
     beyond_its_dates,
     days_deducted,
+    mean_share,
     over_an_even_day,
     share_on,
 )
 from ccnl_engine.event.facade import AbsenceEvent
 from ccnl_engine.inputs import WorkPattern
 from ccnl_engine.working_time.hourly.policies import HourlyTerms
+
+_EVEN = HourlyTerms()
 
 
 def _off(
@@ -45,7 +48,7 @@ def test_the_hours_of_a_date_stop_at_its_quota(
     """Four hours make a day here: nothing is held to it up to four a date."""
     event = _off(hours, 8, last)
 
-    days = days_deducted(event, (event,), Decimal(4), 1)
+    days = days_deducted(event, (event,), Decimal(4), 1, _EVEN)
 
     assert days == (None if expected is None else Decimal(expected))
 
@@ -55,9 +58,9 @@ def test_two_absences_share_the_quota_of_their_date() -> None:
     long, short = _off("6", 8), _off("2", 8)
     both = (long, short)
 
-    assert days_deducted(long, both, Decimal(4), 1) == Decimal("0.75")
-    assert days_deducted(short, both, Decimal(4), 1) == Decimal("0.25")
-    assert days_deducted(short, (_off("6", 9), short), Decimal(4), 1) is None
+    assert days_deducted(long, both, Decimal(4), 1, _EVEN) == Decimal("0.75")
+    assert days_deducted(short, both, Decimal(4), 1, _EVEN) == Decimal("0.25")
+    assert days_deducted(short, (_off("6", 9), short), Decimal(4), 1, _EVEN) is None
 
 
 def test_only_the_dates_past_their_quota_are_held() -> None:
@@ -69,8 +72,8 @@ def test_only_the_dates_past_their_quota_are_held() -> None:
     two_days, late = _off("6", 8, 9), _off("3", 9)
     both = (two_days, late)
 
-    assert days_deducted(two_days, both, Decimal(4), 1) == Decimal("1.25")
-    assert days_deducted(late, both, Decimal(4), 1) == Decimal("0.5")
+    assert days_deducted(two_days, both, Decimal(4), 1, _EVEN) == Decimal("1.25")
+    assert days_deducted(late, both, Decimal(4), 1, _EVEN) == Decimal("0.5")
 
 
 @pytest.mark.parametrize(
@@ -82,7 +85,7 @@ def test_a_week_leaves_out_its_rest_days(last: int, rests: int, expected: str) -
     """From Monday 6 April, 200 hours at four a day: one quota a day counted."""
     event = _off("200", 6, last)
 
-    days = days_deducted(event, (event,), Decimal(4), rests)
+    days = days_deducted(event, (event,), Decimal(4), rests, _EVEN)
 
     assert days == Decimal(expected)
     assert str(days) == expected
@@ -93,8 +96,8 @@ def test_the_hours_on_a_day_off_whole_deduct_nothing() -> None:
     whole = _off("4", 8, days=1)
     same, across = _off("2", 8), _off("6", 8, 9)
 
-    assert days_deducted(same, (whole, same), Decimal(4), 1) == Decimal(0)
-    assert days_deducted(across, (whole, across), Decimal(4), 1) == Decimal(1)
+    assert days_deducted(same, (whole, same), Decimal(4), 1, _EVEN) == Decimal(0)
+    assert days_deducted(across, (whole, across), Decimal(4), 1, _EVEN) == Decimal(1)
 
 
 @pytest.mark.parametrize(
@@ -122,12 +125,12 @@ def test_the_hours_in_force_are_those_of_the_date(day: int, share: str) -> None:
     """Full time to the 8th, half to the 15th and a quarter from the 16th."""
     terms = HourlyTerms(hours_changes=_CHANGES, day_share=Decimal("0.25"))
 
-    assert share_on(_off("4", day), terms) == Decimal(share)
+    assert share_on(date(2026, 4, day), terms) == Decimal(share)
 
 
 def test_without_a_change_the_share_is_that_of_the_run() -> None:
     """The hours of the run hold on every date."""
-    assert share_on(_off("4", 8), HourlyTerms(day_share=Decimal("0.6"))) == Decimal(
+    assert share_on(date(2026, 4, 8), HourlyTerms(day_share=Decimal("0.6"))) == Decimal(
         "0.6"
     )
 
@@ -161,3 +164,49 @@ def test_a_stated_pattern_or_no_week_shows_nothing() -> None:
 
     assert not over_an_even_day(_off("8", 8), stated, Decimal("0.5"))
     assert not over_an_even_day(_off("8", 8), HourlyTerms(), Decimal("0.5"))
+
+
+_HALVED = HourlyTerms(
+    hours_changes=((date(2026, 4, 1), Decimal(1)), (date(2026, 4, 9), Decimal("0.5"))),
+    day_share=Decimal("0.5"),
+)
+
+
+@pytest.mark.parametrize(
+    ("first", "last", "share"),
+    [(6, 8, "1"), (8, 9, "0.75"), (7, 10, "0.75"), (9, 9, "0.5")],
+)
+def test_the_mean_share_of_the_dates(first: int, last: int, share: str) -> None:
+    """Full time to the 8th and half from the 9th."""
+    assert mean_share(_off("8", first, last), _HALVED) == Decimal(share)
+
+
+def test_the_hours_across_a_change_are_those_of_each_date() -> None:
+    """The 8th has a day of eight hours and the 9th one of four, six in the mean.
+
+    Twelve hours fill both; of fifteen, two mean days are left.  With the 8th
+    held by a whole day the twelve are all of the 9th, which stops at its four:
+    two thirds of six.
+    """
+    both, more, held = _off("12", 8, 9), _off("15", 8, 9), _off("8", 8, days=1)
+
+    assert days_deducted(both, (both,), Decimal(6), 1, _HALVED) is None
+    assert days_deducted(more, (more,), Decimal(6), 1, _HALVED) == Decimal(2)
+    assert days_deducted(both, (held, both), Decimal(6), 1, _HALVED) == Decimal(
+        "0.666666666667"
+    )
+
+
+def test_two_absences_share_a_date_after_the_change() -> None:
+    """Eight hours on the 8th, four on the 9th and two more on the 9th.
+
+    The 9th stops at four: 2.6667 of the first absence, 10.6667 with the 8th or
+    1.7778 mean days, and 1.3333 of the second, a third of its day.
+    """
+    both, beside = _off("12", 8, 9), _off("2", 9)
+
+    first = days_deducted(both, (both, beside), Decimal(6), 1, _HALVED)
+    second = days_deducted(beside, (both, beside), Decimal(4), 1, _HALVED)
+
+    assert first == Decimal("1.777777777778")
+    assert second == Decimal("0.333333333333")

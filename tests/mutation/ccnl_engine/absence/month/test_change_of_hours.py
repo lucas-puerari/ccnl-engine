@@ -134,6 +134,8 @@ def test_beside_a_sickness_the_count_is_the_same(
 
 
 _STUDI = ("studi-professionali-confprofessioni", "4")
+_COMMERCIO = ("commercio-confcommercio", "4")
+_FIPE = ("pubblici-esercizi-fipe-angem", "4")
 
 
 @pytest.mark.parametrize(
@@ -219,3 +221,36 @@ def test_the_hours_of_whole_days_cost_the_days() -> None:
     ]
 
     assert amounts == [Decimal("1233.47")] * 3
+
+
+@pytest.mark.parametrize(
+    ("ccnl", "before", "after", "hours", "expected"),
+    [
+        (_COMMERCIO, _FULL, _HALF, (24, 8), "274.10"),
+        (_COMMERCIO, _HALF, _FULL, (12, 16), "239.84"),
+        (_STUDI, _FULL, _HALF, (24, 8), "245.45"),
+        (_STUDI, _HALF, _FULL, (12, 16), "214.77"),
+        (_FIPE, _FULL, _HALF, (24, 8), "254.26"),
+        (_FIPE, _HALF, _FULL, (12, 16), "222.48"),
+    ],
+)
+def test_one_absence_across_the_change_costs_its_two_sides(
+    ccnl: tuple[str, str],
+    before: WeeklyHours,
+    after: WeeklyHours,
+    hours: tuple[int, int],
+    expected: str,
+) -> None:
+    """From Monday 13 to Friday 17 April, as one absence or as two.
+
+    Commercio 4, 68.526 at 40 hours: 3 days and 2 halves are four, 274.10; 3
+    halves and 2 days are 3.5, 239.84.  Studi 4, 61.362: 245.45 and 214.77.
+    FIPE 4, 63.565: 254.26 and 222.48.
+    """
+    first, second = hours
+    sides = (_off(13, 15, first), _off(16, 17, second))
+
+    one = _deducted(before, after, (_off(13, 17, first + second),), ccnl)[0]
+
+    assert one == Decimal(expected)
+    assert abs(one - _deducted(before, after, sides, ccnl)[0]) <= Decimal("0.01")

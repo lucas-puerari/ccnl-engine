@@ -48,8 +48,8 @@ from typing import TYPE_CHECKING
 from ccnl_engine.absence.hour.rules import (
     beyond_its_dates,
     days_deducted,
+    mean_share,
     over_an_even_day,
-    share_on,
 )
 from ccnl_engine.absence.models import DailyDivisorMethod, HoursMethod
 from ccnl_engine.absence.unit.rules import DAILY_DIVISORS, absent_units
@@ -241,7 +241,7 @@ def day_limit(
 
     Returns:
         The quota of a day of absence (:func:`day_base`), at the hours in force on
-        its date in a month whose hours change; ``None`` for a clause
+        its dates in a month whose hours change; ``None`` for a clause
         that prices each hour, a rule without a daily divisor, an hourly minimum
         printed as such, more hours than the dates hold, and the days of a
         vertical part time, stated or shown by more hours on a date than a
@@ -251,7 +251,7 @@ def day_limit(
     each = rules.hours is not None and rules.hours.method is HoursMethod.EACH_HOUR
     if divisor is None or each or base.direct or beyond_its_dates(event):
         return None
-    share = share_on(event, terms)
+    share = mean_share(event, terms)
     changed = share != terms.day_share
     part_time = share < 1 if changed else terms.part_time
     if part_time and (terms.vertical or over_an_even_day(event, terms, share)):
@@ -276,7 +276,11 @@ def _by_the_hour(
         None
         if day is None
         else days_deducted(
-            event, terms.absences or (event,), day / base.rate, _RESTS.get(method, 1)
+            event,
+            terms.absences or (event,),
+            day / base.rate,
+            _RESTS.get(method, 1),
+            terms,
         )
     )
     if day is None or days is None:
