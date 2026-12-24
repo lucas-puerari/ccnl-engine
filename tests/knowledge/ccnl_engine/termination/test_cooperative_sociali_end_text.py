@@ -7,7 +7,8 @@ C1 in 2026, 1,545.21 a month, three scatti of 18.59 from January 2020.
 - Art. 32 (p. 67): an end in the prova pays "le giornate e [...] ore di lavoro,
   nonché i ratei di ferie, di 13a e di trattamento di fine rapporto", "senza
   obbligo di preavviso né di relativa indennità".  The 14th of art. 79 bis,
-  born in 2025, is not in the list: its twelfth is paid (declared).
+  born in 2025, is not in the list, the same as in the CCNL of 2019; it pays
+  the twelfths at every "cessazione": its twelfth is paid (declared).
 - Art. 33 (p. 68): "un'indennità pari all'importo della retribuzione del
   periodo di mancato preavviso", 15 days to three years, 30 past them; art. 79
   bis puts the 14th in it.  1,600.98 x 13.5 / 12, 1,545.21 x 13.5 / 12 / 2.
