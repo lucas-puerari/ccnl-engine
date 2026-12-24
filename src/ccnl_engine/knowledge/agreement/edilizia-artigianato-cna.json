@@ -1200,6 +1200,46 @@
           }
         }
       }
+    ],
+    "renewals": [
+      {
+        "signed_on": "2025-05-20",
+        "tables_from": "2025-05-01",
+        "source": {
+          "source_document": {
+            "document_id": "feneal-ccnl-edilizia-artigiani-pmi-2025",
+            "title": "CCNL dipendenti delle imprese artigiane e delle PMI industriali dell'edilizia e affini, testo integrale armonizzato 20 maggio 2025 (FENEAL-UIL)",
+            "kind": "associazione",
+            "url": "https://www.fenealuil.it/wp-content/uploads/2026/02/20251222_CCNL_EDILIZIA-ARTIGIANI-E-PMI.pdf",
+            "sha256": "0c6e4b8d8ade933714625ae443c2fce283ad503acf121c22bd5177dfe7bc5d94"
+          },
+          "page": "156",
+          "section": "Allegato A, Aumenti and Nuovi minimi, column 01/05/2025",
+          "quote": "4° 139 247,42 104,25 48,65 48,65 45,87 1.485,23 1.533,88 1.582,53 1.628,40"
+        },
+        "minimum_before": {
+          "1": "987.30",
+          "2": "1153.65",
+          "3": "1283.72",
+          "4": "1380.98",
+          "5": "1481.04",
+          "6": "1777.08",
+          "7": "1993.46",
+          "7Q": "1993.46"
+        },
+        "minimum_before_source": {
+          "source_document": {
+            "document_id": "feneal-ccnl-edilizia-artigiani-pmi-2025",
+            "title": "CCNL dipendenti delle imprese artigiane e delle PMI industriali dell'edilizia e affini, testo integrale armonizzato 20 maggio 2025 (FENEAL-UIL)",
+            "kind": "associazione",
+            "url": "https://www.fenealuil.it/wp-content/uploads/2026/02/20251222_CCNL_EDILIZIA-ARTIGIANI-E-PMI.pdf",
+            "sha256": "0c6e4b8d8ade933714625ae443c2fce283ad503acf121c22bd5177dfe7bc5d94"
+          },
+          "page": "156",
+          "section": "Allegato A, the Nuovi minimi of 01/05/2025 less the Aumenti of the same day (level 4: 1,485.23 - 104.25)",
+          "quote": "4° 139 247,42 104,25 48,65 48,65 45,87 1.485,23 1.533,88 1.582,53 1.628,40"
+        }
+      }
     ]
   },
   "levels": [
@@ -3147,7 +3187,7 @@
     "effective_until": "2028-09-30",
     "source": "https://www.ediltecnico.it/ccnl-edilizia-artigianato-novita-su-campo-di-applicazione-classificazione-personale-e-apprendistato/",
     "verification_status": "unverified",
-    "source_hash": "ce60882d0c0c32cc0cfdc9c495c521dac7eb2d07a21ae981286d7929c966da09",
+    "source_hash": "861597ff9bbb959d8c31a08efb2cd5c0cba5c0eadb4ad807142ebee1cec63a3a",
     "published_at": "2026-09-07",
     "source_type": "commercial_secondary"
   },
@@ -6375,6 +6415,30 @@
         "findings": [
           "The ferie and the 88 hours of permits of the impiegati were missing: what was left at the end, and the permits left on 30 June, was not paid.",
           "The 22 days of ferie after five years came from a website: art. 18 and art. 62 give four weeks to all."
+        ]
+      },
+      {
+        "id": "2026-12-24-ai-edilizia-artigianato-cna-renewal",
+        "date": "2026-12-24",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "The renewal of 20 May 2025 and the minimo before it, for the 5% of L. 199/2025 art. 1 c. 7, read on the image of PDF p. 156.",
+        "independence": "same_process",
+        "checked": [
+          "renewals"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.fenealuil.it/wp-content/uploads/2026/02/20251222_CCNL_EDILIZIA-ARTIGIANI-E-PMI.pdf",
+            "sha256": "0c6e4b8d8ade933714625ae443c2fce283ad503acf121c22bd5177dfe7bc5d94"
+          }
+        ],
+        "findings": [
+          "The renewal was not listed: a worker with employment income of 2025 up to 33,000 had ordinary IRPEF on the whole minimo and a provisional result.",
+          "DERIVED: the minimo before is the new minimo of 1 May 2025 less the increase of the same day, both printed in Allegato A (level 4: 1,485.23 - 104.25 = 1,380.98). The table of the earlier agreement was not read.",
+          "The renewal does not touch the 140.00 of the quadri, in force since 2008.",
+          "DECLARED LIMIT: the 18.5% for ferie and gratifica natalizia and the 4.95% for the riposi, paid with the hourly pay of the operai, also rise with the minimo; the 5% is counted only on the increment in the minimo of the hours paid."
         ]
       }
     ]

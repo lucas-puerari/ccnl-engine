@@ -762,7 +762,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/edilizia-ance",
       "ruleset_version": "2026.2",
-      "source_hash": "f54c9e70e01b3d6b2e80bbd6a1d91bd9fd6accb7f942e541b228166bac174c89",
+      "source_hash": "24cce40e59aaee8866d779efc380dcd7e118ce5c2a9d6bd463ed77a3590b96f5",
       "source_type": "contracting_party",
       "owner": "maintainer",
       "wheel_resource": "agreement/edilizia-ance.json.gz"
@@ -779,7 +779,7 @@
       "valid_to": "2028-09-30",
       "ruleset_id": "ccnl/edilizia-artigianato-cna",
       "ruleset_version": "2026.2",
-      "source_hash": "ce60882d0c0c32cc0cfdc9c495c521dac7eb2d07a21ae981286d7929c966da09",
+      "source_hash": "861597ff9bbb959d8c31a08efb2cd5c0cba5c0eadb4ad807142ebee1cec63a3a",
       "source_type": "commercial_secondary",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/edilizia-artigianato-cna.json.gz"
@@ -796,7 +796,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/edilizia-cooperative-ancpl",
       "ruleset_version": "2026.1",
-      "source_hash": "cb2f9b5372aa69be5f929bf5bb3e889a5d6054b2169864c58d74f90e3ce6078b",
+      "source_hash": "aebec09bb772cbb7ba6a6d3e06d838af7fe214c15e8029d95a0abd6e15c8c19e",
       "source_type": "contracting_party",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/edilizia-cooperative-ancpl.json.gz"
@@ -813,7 +813,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/edilizia-pmi-confapi-aniem",
       "ruleset_version": "2025.1",
-      "source_hash": "9e25b19c46cf478b193b1f9a864cd2d792b3a0b8cd47093bd02ec1d7161468e4",
+      "source_hash": "5356af429059bb52481aea1e488710bbcb761efa23f36770c5faf6e9700003a9",
       "source_type": "contracting_party",
       "owner": "maintainer",
       "wheel_resource": "agreement/edilizia-pmi-confapi-aniem.json.gz"

@@ -41,7 +41,7 @@ Derived from the capability registry. The scenario features and the ones outside
 |---|---|---|
 | **Extraction method** | 🤖 AI-assisted | How the values were read from the sources |
 | **Extraction review** | 🟢 Verified | Whether a person checked the extracted file against its sources |
-| **Rule provenance** | 39 verified / 28 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md#provenance-status)) |
+| **Rule provenance** | 40 verified / 28 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md#provenance-status)) |
 | **Ruleset confidence** | 🔴 Unverified | The confidence the ruleset declares as a whole |
 | **Readiness** | 🧪 Exploratory | Whether runs of this contract can be paid in `operational` mode ([tiers](../trust/what-is-verified.md#the-three-tiers)) |
 
@@ -85,6 +85,8 @@ ritoriale di settore. E.V.R. e percentuale per i riposi annui spettante al lavor
 | 2026-12-23 | claude-opus-5-6 (ai) | The maternity top-up: Art. 81 c) - Indennità di maternità e congedi parentali, PDF p. 133 (page image). | corrected | The file had no maternity rule: the leave had the indemnity of the INPS alone, and the clause gives 100% of the pay. |
 | 2026-12-24 | claude-opus-5-6 (ai) | Sanedil: rate, base, minimum hours and start for operai and impiegati. | corrected | The contribution of the employer to Sanedil was missing: 0.60% for the operai and 0.26% for the impiegati. |
 | 2026-12-24 | claude-opus-5-6 (ai) | Ferie, permits and TFR of the impiegati and quadri, read on the images of the pages. | corrected | The ferie and the 88 hours of permits of the impiegati were missing: what was left at the end, and the permits left on 30 June, was not paid. |
+| 2026-12-24 | claude-opus-5-6 (ai) | The function allowance of the quadri, art. 76, read on the image of PDF p. 102. | corrected | The 140.00 a month of the quadri were missing: a quadro was paid like an impiegato di 1a super, in the month, in the extra months and in the TFR. |
+| 2026-12-24 | claude-opus-5-6 (ai) | The renewal of 15 April 2025 and the minimo before it, for the 5% of L. 199/2025 art. 1 c. 7, read on the image of PDF p. 188. | corrected | The renewal was not listed: a worker with employment income of 2025 up to 33,000 had ordinary IRPEF on the whole minimo and a provisional result.<br>DERIVED: the minimo before is the new minimo of 1 April 2025 less the increase of the same day, both printed in Allegato B (level 4: 1,523.17 - 140.00 = 1,383.17). The table of the earlier agreement was not read. The row of 180 prints 'VII' for level VI: a misprint, the other rows run from I to VII.<br>The renewal does not touch the 140.00 of the quadri, in force since 2008.<br>DECLARED LIMIT: the 18.5% for ferie and gratifica natalizia and the 4.95% for the riposi, paid with the hourly pay of the operai, also rise with the minimo; the 5% is counted only on the increment in the minimo of the hours paid. |
 
 ## Salary table
 

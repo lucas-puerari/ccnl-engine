@@ -1362,7 +1362,64 @@
           }
         }
       ]
-    }
+    },
+    "renewals": [
+      {
+        "signed_on": "2025-02-21",
+        "tables_from": "2025-02-01",
+        "source": {
+          "source_document": {
+            "document_id": "ance-verbale-rinnovo-2025-02-21",
+            "title": "Verbale di accordo 21 febbraio 2025 di rinnovo del CCNL edilizia industria e cooperative, copia firmata (ANCE)",
+            "kind": "associazione",
+            "url": "https://ance.it/wp-content/uploads/allegati/20250221_Verbale_accordo_rinnovo_CCNL_firmato.pdf",
+            "published_on": "2025-02-21",
+            "sha256": "0b7cb19806ab34c07589282ce8b01a41905d2a79b885203ebf3dc04a47228554"
+          },
+          "page": "31",
+          "section": "Allegato 10 - Aumenti retributivi e minimi di paga base e di stipendio, Industria, column 01/02/2025",
+          "quote": "IV 140 252,00 112,00 70,00 70,00 1.494,31 1.564,31 1.634,31"
+        },
+        "minimum_before": {
+          "1": "987.36",
+          "2": "1155.21",
+          "3": "1283.56",
+          "4": "1382.31"
+        },
+        "minimum_before_source": {
+          "source_document": {
+            "document_id": "fillea-verbale-rinnovo-2022-03-03",
+            "title": "Verbale di accordo 3 marzo 2022 di rinnovo del CCNL edilizia industria e cooperative, copia firmata (FILLEA CGIL)",
+            "kind": "associazione",
+            "url": "https://www.filleacgil.net/images/ORGANIZZAZIONE/CONTRATTI_E_TABELLE/EDILIZIA/Verbale_di_Accordo_CCNL_Edilizia_industria_2022_firmato.pdf",
+            "published_on": "2022-03-03",
+            "sha256": "8842aac0e23bd7060d5d9f81f7ab79ceaee2c5591b879daf0f8acfbcac2438d5"
+          },
+          "page": "24",
+          "section": "Allegato 17 - Aumenti retributivi e minimi di paga base e di stipendio, Industria, column 01/07/2023",
+          "quote": "IV 140 128,80 72,80 56,00 1.326,31 1.382,31"
+        },
+        "allowances": [
+          {
+            "code": "CAPOSQUADRA",
+            "source": {
+              "source_document": {
+                "document_id": "ccnl-edilizia-industria-2025-coordinato",
+                "title": "CCNL 21 febbraio 2025 per i dipendenti delle imprese edili e affini, testo coordinato (ANCE)",
+                "kind": "associazione",
+                "url": "https://ance.it/wp-content/uploads/allegati/TESTO_COORDINATO_CCNL_2025.pdf",
+                "published_on": "2026-04-01",
+                "sha256": "22363708bbe4eec342bc220466f25fdb58a62564d52349e5f8addc05ffd55f08"
+              },
+              "page": "68",
+              "section": "Art. 77 - Caposquadra",
+              "quote": "è riconosciuta, per tale particolare incarico e limitatamente alla durata dello stesso, una maggiorazione del 10% da computarsi sugli elementi della retribuzione di cui al punto 3) dell’art. 24"
+            },
+            "reading": "Agenzia delle Entrate circ. 2/E of 24 February 2026, p. 5: the 5% is for the 'soli incrementi retributivi, previsti dai rinnovi contrattuali interessati, che confluiscono nella retribuzione diretta, vale a dire le dodici mensilità della retribuzione, la tredicesima e la quattordicesima mensilità'. The circular does not name an allowance measured on the minimo: it is monthly pay for the ordinary work, not on its list of exclusions, and the renewal raises it by raising the minimo. The other reading keeps it under the ordinary IRPEF because the renewal does not state its amount: at level 4 from March 2026 18.20 a month (10% of 182.00) would not be taxed at 5%."
+          }
+        ]
+      }
+    ]
   },
   "levels": [
     {
@@ -3149,7 +3206,7 @@
     "effective_until": null,
     "source": "https://ance.it/wp-content/uploads/allegati/Tabella_nuovi_minimi_orari-_CCNL_2025.pdf",
     "verification_status": "unverified",
-    "source_hash": "f54c9e70e01b3d6b2e80bbd6a1d91bd9fd6accb7f942e541b228166bac174c89",
+    "source_hash": "24cce40e59aaee8866d779efc380dcd7e118ce5c2a9d6bd463ed77a3590b96f5",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -6176,6 +6233,43 @@
         "findings": [
           "The accord starts from the hires of 1 October 2025; a fixed term of up to three months of a worker hired before owed the contribution and paid none.",
           "A permanent hire paid the contribution from the first month instead of the fourth, and the sum at the end of an employment of up to three months was not paid."
+        ]
+      },
+      {
+        "id": "2026-12-24-ai-edilizia-ance-renewal",
+        "date": "2026-12-24",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "The renewal of 21 February 2025 and the minimo before it, for the 5% of L. 199/2025 art. 1 c. 7, read on the page images of the two signed agreements.",
+        "independence": "same_process",
+        "checked": [
+          "renewals",
+          "parameters.renewals[*].allowances"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://ance.it/wp-content/uploads/allegati/20250221_Verbale_accordo_rinnovo_CCNL_firmato.pdf",
+            "sha256": "0b7cb19806ab34c07589282ce8b01a41905d2a79b885203ebf3dc04a47228554"
+          },
+          {
+            "url": "https://www.filleacgil.net/images/ORGANIZZAZIONE/CONTRATTI_E_TABELLE/EDILIZIA/Verbale_di_Accordo_CCNL_Edilizia_industria_2022_firmato.pdf",
+            "sha256": "8842aac0e23bd7060d5d9f81f7ab79ceaee2c5591b879daf0f8acfbcac2438d5"
+          },
+          {
+            "url": "https://ance.it/wp-content/uploads/allegati/TESTO_COORDINATO_CCNL_2025.pdf",
+            "sha256": "22363708bbe4eec342bc220466f25fdb58a62564d52349e5f8addc05ffd55f08"
+          },
+          {
+            "url": "https://www.agenziaentrate.gov.it/portale/documents/20143/9680913/Circolare+n.+2+del+24+febbraio+2026.pdf/a340d513-97f7-061b-108f-cbf31ceb21d9",
+            "sha256": "5847d45c1c1c7f21b4574bf2487289ac4268fb14b661f5165efe2a73030109d1"
+          }
+        ],
+        "findings": [
+          "The renewal was not listed: a worker with employment income of 2025 up to 33,000 had ordinary IRPEF on the whole minimo and a provisional result.",
+          "The minimo before is that of 1 July 2023. At each of the four levels it adds up with the tranche of 1 February 2025 to the table in force from that day (level 4: 1,382.31 + 112.00 = 1,494.31).",
+          "OPEN: the hourly minimo of the custodi and guardiani (levels D1 and D2) on 1 July 2023 is in neither signed agreement: the two levels are left out and their result stays provisional.",
+          "DECLARED LIMIT: the 18.5% for ferie and gratifica natalizia and the 4.95% for the riposi, paid with the hourly pay of the operai, also rise with the minimo; the 5% is counted only on the increment in the minimo of the hours paid."
         ]
       }
     ],

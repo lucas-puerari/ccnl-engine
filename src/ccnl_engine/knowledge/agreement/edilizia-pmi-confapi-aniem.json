@@ -1022,6 +1022,47 @@
           }
         }
       }
+    ],
+    "renewals": [
+      {
+        "signed_on": "2025-04-15",
+        "tables_from": "2025-04-01",
+        "source": {
+          "source_document": {
+            "document_id": "edilizia-pmi-confapi-aniem-ccnl-testo",
+            "title": "Contratto collettivo nazionale di lavoro lavoratori della piccola e media industria delle costruzioni edilizie e affini, 15 aprile 2025",
+            "kind": "associazione",
+            "url": "https://www.filleacgil.net/images/ORGANIZZAZIONE/CONTRATTI_E_TABELLE/EDILIZIA/CCNL%20_Aniem_Confapi%20Armonizzato_15042025.pdf",
+            "published_on": "2025-04-15",
+            "sha256": "25828567c377c4892c46d6e1c47734aef275933f4a3619ee74dc424fd080dcba"
+          },
+          "page": "188",
+          "section": "Allegato B, Aumenti and Nuovi minimi, column 01/04/2025",
+          "quote": "IV 140 Assistenti tecnici già inquadrati in 3° 245,00 140,00 105,00 1523,17 1628,17"
+        },
+        "minimum_before": {
+          "1": "987.99",
+          "2": "1155.94",
+          "3": "1284.38",
+          "4": "1383.17",
+          "5": "1481.98",
+          "6": "1778.36",
+          "7": "1975.96"
+        },
+        "minimum_before_source": {
+          "source_document": {
+            "document_id": "edilizia-pmi-confapi-aniem-ccnl-testo",
+            "title": "Contratto collettivo nazionale di lavoro lavoratori della piccola e media industria delle costruzioni edilizie e affini, 15 aprile 2025",
+            "kind": "associazione",
+            "url": "https://www.filleacgil.net/images/ORGANIZZAZIONE/CONTRATTI_E_TABELLE/EDILIZIA/CCNL%20_Aniem_Confapi%20Armonizzato_15042025.pdf",
+            "published_on": "2025-04-15",
+            "sha256": "25828567c377c4892c46d6e1c47734aef275933f4a3619ee74dc424fd080dcba"
+          },
+          "page": "188",
+          "section": "Allegato B, the Nuovi minimi of 01/04/2025 less the Aumenti of the same day (level 4: 1,523.17 - 140.00)",
+          "quote": "IV 140 Assistenti tecnici già inquadrati in 3° 245,00 140,00 105,00 1523,17 1628,17"
+        }
+      }
     ]
   },
   "apprenticeship": [
@@ -2401,6 +2442,49 @@
             }
           },
           "apprenticeship_pct_relevant": false
+        },
+        {
+          "code": "QUADRI_FUNZIONE",
+          "description": "Indennità di funzione dei quadri (art. 76)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2025-04-01",
+                "valid_until": null,
+                "value": "140.00"
+              }
+            ]
+          },
+          "role": "quadro",
+          "tfr_relevant": true,
+          "apprenticeship_pct_relevant": true,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "edilizia-pmi-confapi-aniem-ccnl-testo",
+                "title": "Contratto collettivo nazionale di lavoro lavoratori della piccola e media industria delle costruzioni edilizie e affini, 15 aprile 2025",
+                "kind": "associazione",
+                "url": "https://www.filleacgil.net/images/ORGANIZZAZIONE/CONTRATTI_E_TABELLE/EDILIZIA/CCNL%20_Aniem_Confapi%20Armonizzato_15042025.pdf",
+                "published_on": "2025-04-15",
+                "sha256": "25828567c377c4892c46d6e1c47734aef275933f4a3619ee74dc424fd080dcba"
+              },
+              "page": "102",
+              "section": "Art. 76 Regolamentazione speciale per i quadri, Indennità di funzione",
+              "quote": "A decorrere dal 1° giugno 2008 l’indennità di funzione è stabilita in un importo pari a 140 euro mensili. Tale indennità è utile ai fini degli artt. 52, 53, 57, 62, 63, 64, 65, 66, 67, 68, 71, 72 e 99."
+            },
+            "transformation": "EUR 140 a month to the quadri from 1 June 2008, paid to a worker holding the role 'quadro': level 7 is also the one of the impiegati di 1a super, who have no allowance. It counts for the 13th month (art. 63), the premio annuo (64), the premio di fedeltà (65), sickness (66), injury (67), maternity (68), notice (71) and the TFR (72). This text, unlike those of the ANCE and of the artisans, does not let an individual superminimo absorb it. Arts. 52 (caissons and tunnels) and 57 (transfer), where it also counts, are not computed for the impiegati of this CCNL.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-24T09:09:06Z",
+              "effective_from": "2025-04-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-24T09:09:06Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-24-ai-edilizia-pmi-confapi-aniem-quadri"
+            }
+          }
         }
       ],
       "provenance": {
@@ -2430,7 +2514,7 @@
     "effective_until": null,
     "source": "https://www.filleacgil.net/images/ORGANIZZAZIONE/CONTRATTI_E_TABELLE/EDILIZIA/CCNL%20_Aniem_Confapi%20Armonizzato_15042025.pdf",
     "verification_status": "verified",
-    "source_hash": "9e25b19c46cf478b193b1f9a864cd2d792b3a0b8cd47093bd02ec1d7161468e4",
+    "source_hash": "5356af429059bb52481aea1e488710bbcb761efa23f36770c5faf6e9700003a9",
     "published_at": "2026-09-18",
     "source_type": "contracting_party"
   },
@@ -5375,6 +5459,51 @@
         ],
         "findings": [
           "The ferie and the 88 hours of permits of the impiegati were missing: what was left at the end, and the permits left on 30 June, was not paid."
+        ]
+      },
+      {
+        "id": "2026-12-24-ai-edilizia-pmi-confapi-aniem-quadri",
+        "date": "2026-12-24",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "The function allowance of the quadri, art. 76, read on the image of PDF p. 102.",
+        "independence": "same_process",
+        "checked": [
+          "levels[7].fixed_allowances[QUADRI_FUNZIONE]"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.filleacgil.net/images/ORGANIZZAZIONE/CONTRATTI_E_TABELLE/EDILIZIA/CCNL%20_Aniem_Confapi%20Armonizzato_15042025.pdf",
+            "sha256": "25828567c377c4892c46d6e1c47734aef275933f4a3619ee74dc424fd080dcba"
+          }
+        ],
+        "findings": [
+          "The 140.00 a month of the quadri were missing: a quadro was paid like an impiegato di 1a super, in the month, in the extra months and in the TFR."
+        ]
+      },
+      {
+        "id": "2026-12-24-ai-edilizia-pmi-confapi-aniem-renewal",
+        "date": "2026-12-24",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "The renewal of 15 April 2025 and the minimo before it, for the 5% of L. 199/2025 art. 1 c. 7, read on the image of PDF p. 188.",
+        "independence": "same_process",
+        "checked": [
+          "renewals"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.filleacgil.net/images/ORGANIZZAZIONE/CONTRATTI_E_TABELLE/EDILIZIA/CCNL%20_Aniem_Confapi%20Armonizzato_15042025.pdf",
+            "sha256": "25828567c377c4892c46d6e1c47734aef275933f4a3619ee74dc424fd080dcba"
+          }
+        ],
+        "findings": [
+          "The renewal was not listed: a worker with employment income of 2025 up to 33,000 had ordinary IRPEF on the whole minimo and a provisional result.",
+          "DERIVED: the minimo before is the new minimo of 1 April 2025 less the increase of the same day, both printed in Allegato B (level 4: 1,523.17 - 140.00 = 1,383.17). The table of the earlier agreement was not read. The row of 180 prints 'VII' for level VI: a misprint, the other rows run from I to VII.",
+          "The renewal does not touch the 140.00 of the quadri, in force since 2008.",
+          "DECLARED LIMIT: the 18.5% for ferie and gratifica natalizia and the 4.95% for the riposi, paid with the hourly pay of the operai, also rise with the minimo; the 5% is counted only on the increment in the minimo of the hours paid."
         ]
       }
     ],

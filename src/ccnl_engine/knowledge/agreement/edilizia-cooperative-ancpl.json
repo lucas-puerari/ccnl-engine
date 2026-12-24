@@ -691,6 +691,33 @@
         "findings": [
           "The ferie and the 88 hours of permits of the impiegati were missing: what was left at the end was not paid."
         ]
+      },
+      {
+        "id": "2026-12-24-ai-edilizia-cooperative-ancpl-renewal",
+        "date": "2026-12-24",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "The renewal of 21 February 2025 and the minimo before it, for the 5% of L. 199/2025 art. 1 c. 7, read on the page images of the two signed agreements.",
+        "independence": "same_process",
+        "checked": [
+          "renewals"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://ance.it/wp-content/uploads/allegati/20250221_Verbale_accordo_rinnovo_CCNL_firmato.pdf",
+            "sha256": "0b7cb19806ab34c07589282ce8b01a41905d2a79b885203ebf3dc04a47228554"
+          },
+          {
+            "url": "https://www.filleacgil.net/images/ORGANIZZAZIONE/CONTRATTI_E_TABELLE/EDILIZIA/Verbale_di_Accordo_CCNL_Edilizia_industria_2022_firmato.pdf",
+            "sha256": "8842aac0e23bd7060d5d9f81f7ab79ceaee2c5591b879daf0f8acfbcac2438d5"
+          }
+        ],
+        "findings": [
+          "The renewal was not listed: a worker with employment income of 2025 up to 33,000 had ordinary IRPEF on the whole minimo and a provisional result.",
+          "The minimo before is that of 1 July 2023. At each of the eight levels it adds up with the tranche of 1 February 2025 to the table in force from that day (level 4: 1,376.29 + 109.20 = 1,485.49). The quadri take the minimo of their level; the renewal does not touch their 170.00.",
+          "DECLARED LIMIT: the 18.5% for ferie and gratifica natalizia and the 4.95% for the riposi, paid with the hourly pay of the operai, also rise with the minimo; the 5% is counted only on the increment in the minimo of the hours paid."
+        ]
       }
     ]
   },
@@ -1400,6 +1427,50 @@
             "verification_status": "verified",
             "review_id": "2026-12-24-ai-edilizia-cooperative-ancpl-sanedil"
           }
+        }
+      }
+    ],
+    "renewals": [
+      {
+        "signed_on": "2025-02-21",
+        "tables_from": "2025-02-01",
+        "source": {
+          "source_document": {
+            "document_id": "ance-verbale-rinnovo-2025-02-21",
+            "title": "Verbale di accordo 21 febbraio 2025 di rinnovo del CCNL edilizia industria e cooperative, copia firmata (ANCE)",
+            "kind": "associazione",
+            "url": "https://ance.it/wp-content/uploads/allegati/20250221_Verbale_accordo_rinnovo_CCNL_firmato.pdf",
+            "published_on": "2025-02-21",
+            "sha256": "0b7cb19806ab34c07589282ce8b01a41905d2a79b885203ebf3dc04a47228554"
+          },
+          "page": "31",
+          "section": "Allegato 10 - Aumenti retributivi e minimi di paga base e di stipendio, Cooperative, column 01/02/2025",
+          "quote": "IV 136,5 245,70 109,20 68,25 68,25 1.485,49 1.553,74 1.621,99"
+        },
+        "minimum_before": {
+          "1": "1005.21",
+          "2": "1149.52",
+          "3": "1280.21",
+          "4": "1376.29",
+          "5": "1536.76",
+          "6": "1809.34",
+          "7": "2106.90",
+          "7Q": "2106.90",
+          "8": "2512.99",
+          "8Q": "2512.99"
+        },
+        "minimum_before_source": {
+          "source_document": {
+            "document_id": "fillea-verbale-rinnovo-2022-03-03",
+            "title": "Verbale di accordo 3 marzo 2022 di rinnovo del CCNL edilizia industria e cooperative, copia firmata (FILLEA CGIL)",
+            "kind": "associazione",
+            "url": "https://www.filleacgil.net/images/ORGANIZZAZIONE/CONTRATTI_E_TABELLE/EDILIZIA/Verbale_di_Accordo_CCNL_Edilizia_industria_2022_firmato.pdf",
+            "published_on": "2022-03-03",
+            "sha256": "8842aac0e23bd7060d5d9f81f7ab79ceaee2c5591b879daf0f8acfbcac2438d5"
+          },
+          "page": "24",
+          "section": "Allegato 17 - Aumenti retributivi e minimi di paga base e di stipendio, Cooperative, column 01/07/2023",
+          "quote": "IV 136,5 125,58 70,98 54,60 1.321,69 1.376,29"
         }
       }
     ]
@@ -3639,7 +3710,7 @@
     "effective_until": null,
     "source": "https://www.studiocani.com/ccnl-edilizia-industria-e-cooperative-aumento-dei-minimi-dal-1-marzo/",
     "verification_status": "unverified",
-    "source_hash": "cb2f9b5372aa69be5f929bf5bb3e889a5d6054b2169864c58d74f90e3ce6078b",
+    "source_hash": "aebec09bb772cbb7ba6a6d3e06d838af7fe214c15e8029d95a0abd6e15c8c19e",
     "published_at": "2026-09-18",
     "source_type": "contracting_party"
   },
