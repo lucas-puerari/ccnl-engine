@@ -27,9 +27,11 @@ out "le domeniche" (reproduction of proia.it).  Its daily base is 65.2188 +
 - Sick from Monday 9 to Sunday 15 November: with the rest on Monday the waiting
   days hold two days of pay, 130.44, and four are left, Sunday among them; with
   the rest on Sunday 195.66 and three.  Six days in both, and INPS 114.79.
-- Hurt on 26 October: from the fourth day INAIL pays 39.4347 a day (1,695.69 / 172
-  x 40 / 6 x 60%), and the employer the rest of the 1st and of the 4th:
-  130.44 - 78.87 = 51.57, in place of 65.22 - 39.43 = 25.79 for the 4th alone.
+- Hurt on 26 October: from the fourth day INAIL pays 46.0071 a day
+  (1,695.69 / 172 x 40 / 6 x 60% x 14 / 12 for the 13th and 14th).
+  Ten days pay 460.07.  The separate holiday top-up is 65.22 - 46.01 = 19.21;
+  with Monday rest the 1st joins the 4th: 130.44 - round(2 x 46.0071)
+  = 38.43.
 """
 
 from __future__ import annotations
@@ -138,12 +140,12 @@ def test_the_sunday_is_a_day_of_the_sickness(
 
 
 @pytest.mark.parametrize(
-    ("rest", "employer"), [(Weekday.SUNDAY, "25.79"), (Weekday.MONDAY, "51.57")]
+    ("rest", "employer"), [(Weekday.SUNDAY, "19.21"), (Weekday.MONDAY, "38.43")]
 )
 def test_the_holiday_of_an_injured_worker(rest: Weekday, employer: str) -> None:
     """The 1st joins the 4th when the Sunday is a working day."""
     hurt = WorkInjuryEvent(date(2026, 10, 26), date(2026, 11, 10))
     parts = _parts(run("regular", 11, events=(hurt,), weekly_rest_day=rest))
 
-    assert (parts["abs"], parts["inail"]) == ("521.75", "394.35")
+    assert (parts["abs"], parts["inail"]) == ("521.75", "460.07")
     assert parts["intg"] == employer

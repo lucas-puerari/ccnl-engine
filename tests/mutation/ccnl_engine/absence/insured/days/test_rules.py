@@ -1,4 +1,7 @@
-"""The days an insured absence deducts, and the daily base on the run's pay."""
+"""The days an insured absence deducts, and the daily base on the run's pay.
+
+INAIL's daily injury base includes x 13 / 12 for the 13th month of Chimica.
+"""
 
 from __future__ import annotations
 
@@ -98,8 +101,9 @@ def test_an_injury_with_a_ccnl_carenza_and_top_up() -> None:
 
     The 11 days after the injury day are deducted, 1,100.00; the carenza of
     3 days, 300.00, at the CCNL 100% (the statutory 60% gives 180.00); INAIL
-    pays 60% of 3,000 / 173 x 40 / 6 on 8 days, 554.91; the CCNL tops the
-    INAIL share up to the whole pay of those days: 1,100 - 300 - 554.91.
+    pays 60% of 3,000 / 173 x 40 / 6 on 8 days, 601.16; the CCNL tops the
+    INAIL share up to the whole pay of those days: 1,100 - 300 - 601.16 =
+    198.84.
     """
     work = load_ccnl("chimica-farmaceutica-federchimica").work_rules
     assert work is not None
@@ -127,8 +131,8 @@ def test_an_injury_with_a_ccnl_carenza_and_top_up() -> None:
     assert (paid.deduction, paid.carenza, paid.indemnity, paid.integration) == (
         Decimal("1100.00"),
         Decimal("300.00"),
-        Decimal("554.91"),
-        Decimal("245.09"),
+        Decimal("601.16"),
+        Decimal("198.84"),
     )
 
 
@@ -183,14 +187,14 @@ def test_the_top_up_follows_the_bands_of_the_days() -> None:
 def test_a_band_at_zero_ends_the_top_up() -> None:
     """100% from day 4 to day 9 only: 600.00 less the INAIL share of those 6.
 
-    INAIL pays days 4 to 11 (6-13 March), 554.91 for 8 days; the top-up
+    INAIL pays days 4 to 11 (6-13 March), 601.16 for 8 days; the top-up
     runs on days 4 to 9, so only 6 of them are set against it: 600.00 less
-    6 x 554.91 / 8 = 416.18, 183.82.  Days 10 and 11 keep their indemnity
-    and take nothing from the days before.
+    6 x the unrounded daily INAIL pay = 450.87, or 149.13. Days 10 and 11
+    keep their indemnity and take nothing from the days before.
     """
     indemnity, integration = _injured(date(2026, 3, 13), _banded((4, "1"), (10, "0")))
 
-    assert (indemnity, integration) == (Decimal("554.91"), Decimal("183.82"))
+    assert (indemnity, integration) == (Decimal("601.16"), Decimal("149.13"))
 
 
 def test_the_days_before_the_first_band_still_count() -> None:

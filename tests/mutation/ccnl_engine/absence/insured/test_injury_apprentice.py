@@ -3,7 +3,8 @@
 "Per gli apprendisti le misure previste dai punti 2) e 3) del precedente
 comma sono fissate rispettivamente nell'80% e nel 90%": the bands of
 points 2) and 3) drop from 90% and 100% to 80% and 90%; the waiting days
-of point 1) stay at 60%.
+of point 1) stay at 60%. The pay has one extra month: the INAIL
+day is 100 x 13 / 12 for both.
 """
 
 from __future__ import annotations
@@ -63,13 +64,12 @@ def _rules(name: str) -> InjuryRules:
 
 @pytest.mark.parametrize("name", ["terziario-confesercenti", "impianti-sportivi-sport"])
 def test_apprentice_month_uses_the_80_and_90_bands(name: str) -> None:
-    """January injury of an apprentice: integration 422.13.
+    """January injury: waiting days 2-4 pay 3 x 60 = 180.
 
-    Waiting days 2-4 pay 3*60 = 180; INAIL pays 27*60 = 1620 from day 5.
-    The target is 16*80 + 10*90 = 2180 (January 31 is outside the BY_30
-    quota); the net-basis INAIL offset is 1620 / .9081 = 1783.94, and the
-    January 6 holiday adds 100 - (60 + 80 - 60/.9081) = 26.07:
-    2180 - 1783.94 + 26.07 = 422.13, against 672.13 of a non-apprentice.
+    The target is 16 x 80 + 10 x 90 = 2180 (January 31 is outside BY_30).
+    INAIL pays 27 x 65 = 1755; the net offset is 1755 / .9081 = 1932.61.
+    The January 6 holiday adds 100 - (65 + 80 - 65 / .9081) = 26.58,
+    leaving 2180 - 1932.61 + 26.58 = 273.97 in both cases.
     """
     clause = _rules(name)
     apprentice = clause.for_worker(apprentice=True)
@@ -91,8 +91,8 @@ def test_apprentice_month_uses_the_80_and_90_bands(name: str) -> None:
     )
     assert (paid.carenza, paid.indemnity, paid.integration) == (
         Decimal("180.00"),
-        Decimal("1620.00"),
-        Decimal("422.13"),
+        Decimal("1755.00"),
+        Decimal("273.97"),
     )
 
 
@@ -138,9 +138,12 @@ def _intg(contract: Permanent | Apprentice) -> Decimal:
         )
     )
     lines = {i.item_id.rsplit("_", 1)[-1]: i.amount for i in result.pay_items}
-    return lines["intg"]
+    return lines.get("intg", Decimal(0))
 
 
 def test_the_run_selects_the_apprentice_bands() -> None:
-    """The same March injury tops up an apprentice less than a permanent worker."""
+    """The same March injury tops up an apprentice less than a permanent worker.
+
+    INAIL covers the 80% of the first days by itself: the apprentice has none.
+    """
     assert _intg(Apprentice(months_elapsed=6, track="standard")) < _intg(Permanent())

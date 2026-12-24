@@ -31,7 +31,9 @@ By hand, level 4 in March 2026: paga base 1,257.46 and contingenza 524.22,
 - OV1 at an average of 500, on 1,717.04 (1,187.00 and 530.04), protocol art. 12
   "alla retribuzione di fatto".  Sick from 2 to 6 March: three waiting days
   2,217.04 x 3 / 26 = 255.81; two days at 170.54 less the INPS 66.04 = 104.50.
-  Injured on 9 January: March 2,217.04 less the INAIL 1,267.34 = 949.70.
+  Injured on 9 January: INAIL on fixed 1,717.04 / 168 x 40 / 6, for 31
+  days at 60%, x 14 / 12 for the 13th and 14th, is 1,478.56. March top-up:
+  2,217.04 - 1,478.56 = 738.48.
   Notice of more than ten years, 60 days (protocol art. 19): 900 x 14 / 12 x 2 =
   2,100.
 - Minimum of art. 221 with a fixed part of 1,000: 1,257.46 x 1.05 - 1,000 =
@@ -303,7 +305,7 @@ def test_a_worker_without_commissions_needs_no_average() -> None:
     ("event", "lines"),
     [
         (_WEEK, {"crnz": "255.81", "inps": "66.04", "intg": "104.50"}),
-        (_INJURY, {"intg": "949.70"}),
+        (_INJURY, {"intg": "738.48"}),
     ],
     ids=["sickness", "injury"],
 )
