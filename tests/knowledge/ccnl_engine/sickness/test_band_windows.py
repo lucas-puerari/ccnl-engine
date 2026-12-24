@@ -42,16 +42,17 @@ def _treatment(slug: str, months: int) -> CumulativeTreatment:
         # Logistica up to 5 years: in full to 31 March, at half to 31 August.
         ("logistica-trasporto-confetra", 12, date(2026, 3, 31), "1"),
         ("logistica-trasporto-confetra", 12, date(2026, 4, 1), "0.5"),
-        ("logistica-trasporto-confetra", 12, date(2026, 8, 31), "0.5"),
         ("logistica-trasporto-confetra", 12, date(2026, 9, 1), "0"),
         # Above 5 years: in full to 31 May, at half to 31 December.
-        ("logistica-trasporto-confetra", 72, date(2026, 5, 31), "1"),
         ("logistica-trasporto-confetra", 72, date(2026, 6, 1), "0.5"),
-        ("logistica-trasporto-confetra", 72, date(2026, 12, 31), "0.5"),
-        ("logistica-trasporto-confetra", 72, date(2027, 1, 1), "0"),
         # Funzioni Locali: day 271 (28 September) at 90%, day 361 at 50%.
         ("funzioni-locali-aran", 12, date(2026, 9, 28), "0.9"),
         ("funzioni-locali-aran", 12, date(2026, 12, 27), "0.5"),
+        # Logistica, the last day of each part.
+        ("logistica-trasporto-confetra", 12, date(2026, 8, 31), "0.5"),
+        ("logistica-trasporto-confetra", 72, date(2026, 5, 31), "1"),
+        ("logistica-trasporto-confetra", 72, date(2026, 12, 31), "0.5"),
+        ("logistica-trasporto-confetra", 72, date(2027, 1, 1), "0"),
     ],
 )
 def test_rate_of_the_day(slug: str, months: int, day: date, rate: str) -> None:
