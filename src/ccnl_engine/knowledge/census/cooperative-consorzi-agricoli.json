@@ -814,6 +814,24 @@
       "remediation": "Add an exact-CCNL Art. 58 operai_weekday_25 test asserting the bundle value and payroll applicability."
     },
     {
+      "id": "overtime_sunday_rest_on_another_day",
+      "institute": "overtime",
+      "variant": "sunday_rest_on_another_day",
+      "source": {
+        "document_id": "ccnl-cooperative-agricole-stesura-2019-2023-uila",
+        "section": "Arts. 28, 46 and 58, the same in the text 2024-2027, PDF pp. 67, 94 and 107"
+      },
+      "discriminant": "OvertimeEvent.kind",
+      "rule": "work_rules.time_supplements.overtime_bands",
+      "calculation": "overtime",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_sunday_festive_day_text.py::test_the_overtime_of_a_sunday[cooperative-consorzi-agricoli-operaio]",
+        "tests/knowledge/ccnl_engine/working_time/test_sunday_festive_day_text.py::test_the_overtime_of_a_sunday[cooperative-consorzi-agricoli-impiegato]"
+      ],
+      "remediation": "Recheck 50% (operai) and 60% (impiegati), at night 65%."
+    },
+    {
       "id": "paid_leave_annual_12_hours",
       "institute": "paid_leave",
       "variant": "annual_12_hours",

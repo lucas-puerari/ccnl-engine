@@ -4648,7 +4648,7 @@
     "effective_until": null,
     "source": "https://www.federdistribuzione.it/app/uploads/2026/04/Testo-Unico-CCNL-DMO.pdf",
     "verification_status": "unverified",
-    "source_hash": "8af9856fada83dd6d361aeee650eb291242c9fe197a86ed77ded102ceb2713f8",
+    "source_hash": "b860ab6288e69e919cf49d6375196c6cc02df67aca9489c3862b637b8e13636a",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -4714,6 +4714,66 @@
       },
       "hourly_divisor_weekly_hours": 40,
       "week_divisors": [
+        {
+          "weekly_hours": 38,
+          "divisor": "168",
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-dmo-testo-unico-2025-09-29",
+                "title": "CCNL Distribuzione Moderna Organizzata, Testo Unico 29 settembre 2025 (Federdistribuzione)",
+                "kind": "associazione",
+                "url": "https://www.federdistribuzione.it/app/uploads/2026/04/Testo-Unico-CCNL-DMO.pdf",
+                "published_on": "2025-09-29",
+                "sha256": "9bb56adb31c2f6aa2c65c48dbe60774701367658177dd544391ccf2da70fbbaf"
+              },
+              "page": "40, 58",
+              "section": "Art. 118 - Articolazione dell'orario settimanale; Art. 120 - Retribuzione ore eccedenti; Art. 194 - Quota oraria",
+              "quote": "c) 38 ore settimanali. Si realizza attraverso l'assorbimento di 72 ore di permesso retributivo [...] Le ore di lavoro eccedenti l'articolazione dell'orario di lavoro di cui all'art. 118, lettere b) e c) e all'art. 119, fino al raggiungimento dell'orario normale settimanale previsto dall'art. 115, verranno retribuite con le maggiorazioni previste dall'art. 132."
+            },
+            "transformation": "Divisor 168 for a full-time week (Employment.full_time_weekly_hours) of 38 hours. Art. 194 divides by 168 for a normal week of 40 hours and names no 38. The week of 38 hours is a week of 40 paid in part with the permits it absorbs: art. 120 keeps the 'orario normale settimanale previsto dall'art. 115' at 40 and pays the hours up to it with the premiums of art. 132. DECLARED READING (general criterion of 2026-12-06): level IV, 1,823.00 a month, 10.85 an hour, two hours of overtime 24.96; a divisor in proportion to the hours, 168 x 38 / 40, would give 11.42 and 26.27, but no clause sets one.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-23T18:00:00Z",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T18:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-23-ai-dmo-federdistribuzione-reduced-week"
+            }
+          }
+        },
+        {
+          "weekly_hours": 39,
+          "divisor": "168",
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-dmo-testo-unico-2025-09-29",
+                "title": "CCNL Distribuzione Moderna Organizzata, Testo Unico 29 settembre 2025 (Federdistribuzione)",
+                "kind": "associazione",
+                "url": "https://www.federdistribuzione.it/app/uploads/2026/04/Testo-Unico-CCNL-DMO.pdf",
+                "published_on": "2025-09-29",
+                "sha256": "9bb56adb31c2f6aa2c65c48dbe60774701367658177dd544391ccf2da70fbbaf"
+              },
+              "page": "40, 58",
+              "section": "Art. 118 - Articolazione dell'orario settimanale; Art. 120 - Retribuzione ore eccedenti; Art. 194 - Quota oraria",
+              "quote": "b) 9 ore settimanali. Si realizza attraverso l'assorbimento di 36 ore di permesso retribuito [...] Le ore di lavoro eccedenti l'articolazione dell'orario di lavoro di cui all'art. 118, lettere b) e c) e all'art. 119, fino al raggiungimento dell'orario normale settimanale previsto dall'art. 115, verranno retribuite con le maggiorazioni previste dall'art. 132."
+            },
+            "transformation": "Divisor 168 for a full-time week (Employment.full_time_weekly_hours) of 39 hours. Art. 194 divides by 168 for a normal week of 40 hours and names no 39. The week of 39 hours is a week of 40 paid in part with the permits it absorbs: art. 120 keeps the 'orario normale settimanale previsto dall'art. 115' at 40 and pays the hours up to it with the premiums of art. 132. The text prints '9 ore' for 39 at letter b). DECLARED READING (general criterion of 2026-12-06): level IV, 1,823.00 a month, 10.85 an hour, two hours of overtime 24.96; a divisor in proportion to the hours, 168 x 39 / 40, would give 11.13 and 25.60, but no clause sets one.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-23T18:00:00Z",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T18:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-23-ai-dmo-federdistribuzione-reduced-week"
+            }
+          }
+        },
         {
           "weekly_hours": 42,
           "divisor": "182",
@@ -5521,8 +5581,10 @@
           "verified_at": "2026-10-13T07:00:31Z",
           "verification_status": "verified",
           "review_id": "2026-10-13-ai-production"
-        }
-      }
+        },
+        "transformation": "A late arrival, an absence of hours: art. 220 (PDF p. 62), 'sarà operata una trattenuta, che dovrà figurare sul prospetto paga, di importo pari alle spettanze corrispondenti al ritardo', read at the quota oraria of art. 194, the monthly pay divided by 168 for the 40-hour week; an absence of whole days keeps the 26th of art. 193, as art. 219 deducts 'tante quote giornaliere della retribuzione di fatto'."
+      },
+      "hours_at_hourly_quota": true
     },
     "leave_rules": {
       "default_annual_days": "26",
@@ -7368,6 +7430,51 @@
         ]
       },
       {
+        "id": "2026-12-23-ai-quadri-overtime",
+        "date": "2026-12-23",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Overtime of the quadri: arts. 110, 129 and 132, PDF p. 38 and 42 (page images).",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.time_supplements.overtime_bands"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.federdistribuzione.it/app/uploads/2026/04/Testo-Unico-CCNL-DMO.pdf",
+            "sha256": "9bb56adb31c2f6aa2c65c48dbe60774701367658177dd544391ccf2da70fbbaf"
+          }
+        ],
+        "findings": [
+          "The quadri took the overtime of art. 132, the hour with 15%, 20% or 30%: art. 110 applies art. 129 to them, no pay on weekdays and the 30% alone on Sundays. Holidays and nights were right.",
+          "Art. 129 also names the heads of a department by their duties, at any level: not modelled below level Q."
+        ]
+      },
+      {
+        "id": "2026-12-23-ai-dmo-federdistribuzione-reduced-week",
+        "date": "2026-12-23",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Arts. 118 to 120, 194, 219 and 220 of the Testo Unico of 29 September 2025, on the page images (PDF pp. 40, 58 and 62): the hour of a week of 38 or 39 hours and the deduction of an hour of absence.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.time_supplements",
+          "work_rules.absence_rules"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.federdistribuzione.it/app/uploads/2026/04/Testo-Unico-CCNL-DMO.pdf",
+            "sha256": "9bb56adb31c2f6aa2c65c48dbe60774701367658177dd544391ccf2da70fbbaf"
+          }
+        ],
+        "findings": [
+          "The weeks of 38 and 39 hours had no hourly divisor: the overtime and the night work of those workers were refused.",
+          "An absence of hours was refused at any week: art. 220 deducts the pay of the hours."
+        ]
+      },
+      {
         "id": "2026-12-23-ai-dmo-federdistribuzione-fondo-est-unpaid-leave",
         "date": "2026-12-23",
         "reviewer": "claude-opus-5-6",
@@ -7419,28 +7526,6 @@
         ],
         "findings": [
           "The renewal is inside the signing window of L. 199/2025 art. 1 c. 7: the increment of the minimo is measured, and the 5% substitute tax applies to an eligible worker."
-        ]
-      },
-      {
-        "id": "2026-12-23-ai-quadri-overtime",
-        "date": "2026-12-23",
-        "reviewer": "claude-opus-5-6",
-        "reviewer_kind": "ai",
-        "scope": "Overtime of the quadri: arts. 110, 129 and 132, PDF p. 38 and 42 (page images).",
-        "independence": "same_process",
-        "checked": [
-          "work_rules.time_supplements.overtime_bands"
-        ],
-        "outcome": "corrected",
-        "sources": [
-          {
-            "url": "https://www.federdistribuzione.it/app/uploads/2026/04/Testo-Unico-CCNL-DMO.pdf",
-            "sha256": "9bb56adb31c2f6aa2c65c48dbe60774701367658177dd544391ccf2da70fbbaf"
-          }
-        ],
-        "findings": [
-          "The quadri took the overtime of art. 132, the hour with 15%, 20% or 30%: art. 110 applies art. 129 to them, no pay on weekdays and the 30% alone on Sundays. Holidays and nights were right.",
-          "Art. 129 also names the heads of a department by their duties, at any level: not modelled below level Q."
         ]
       },
       {

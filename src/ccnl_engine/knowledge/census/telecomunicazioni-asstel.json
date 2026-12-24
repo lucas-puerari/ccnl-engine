@@ -1127,11 +1127,13 @@
         "section": "Art. 30"
       },
       "discriminant": "daytime_first_two",
-      "rule": "ccnl/telecomunicazioni-asstel:overtime",
+      "rule": "src/ccnl_engine/knowledge/agreement/telecomunicazioni-asstel.json#work_rules.time_supplements.overtime_bands",
       "calculation": "overtime",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement overtime/daytime_first_two per Art. 30 page 82; collect a variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_telecomunicazioni_overtime_table_text.py::test_four_overtime_hours[day-first-two]"
+      ],
+      "remediation": "Art. 30 c. 11. The caller states the kind of the hours and whether the worker is on shifts."
     },
     {
       "id": "overtime_daytime_later",
@@ -1142,11 +1144,14 @@
         "section": "Art. 30"
       },
       "discriminant": "daytime_later",
-      "rule": "ccnl/telecomunicazioni-asstel:overtime",
+      "rule": "src/ccnl_engine/knowledge/agreement/telecomunicazioni-asstel.json#work_rules.time_supplements.overtime_bands",
       "calculation": "overtime",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement overtime/daytime_later per Art. 30 page 82; collect a variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_telecomunicazioni_overtime_table_text.py::test_four_overtime_hours[day]",
+        "tests/knowledge/ccnl_engine/working_time/test_telecomunicazioni_overtime_table_text.py::test_four_overtime_hours[day-after-two-earlier]"
+      ],
+      "remediation": "Art. 30 c. 11. The caller states the kind of the hours and whether the worker is on shifts."
     },
     {
       "id": "overtime_exempt_c3_c4_d1",
@@ -1189,11 +1194,17 @@
         "section": "Art. 26 comma 3"
       },
       "discriminant": "flex_over_45",
-      "rule": "ccnl/telecomunicazioni-asstel:overtime",
+      "rule": "src/ccnl_engine/knowledge/agreement/telecomunicazioni-asstel.json#work_rules.time_supplements.overtime_bands",
       "calculation": "overtime",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement 15% on weekly hours above 45 in multiweek flexible schedule. Collect a variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_telecomunicazioni_overtime_table_text.py::test_multi_week_hours[up-to-45]",
+        "tests/knowledge/ccnl_engine/working_time/test_telecomunicazioni_overtime_table_text.py::test_multi_week_hours[past-45]",
+        "tests/knowledge/ccnl_engine/working_time/test_telecomunicazioni_overtime_table_text.py::test_multi_week_hours[across-45]",
+        "tests/knowledge/ccnl_engine/working_time/test_telecomunicazioni_overtime_table_text.py::test_multi_week_hours[saturday-past-45]",
+        "tests/knowledge/ccnl_engine/working_time/test_telecomunicazioni_overtime_table_text.py::test_multi_week_hours_without_the_week_ask_for_it"
+      ],
+      "remediation": "Art. 26 c. 3. The caller states the hours of the week before the event."
     },
     {
       "id": "overtime_holiday",
@@ -1204,11 +1215,14 @@
         "section": "Art. 30"
       },
       "discriminant": "holiday",
-      "rule": "ccnl/telecomunicazioni-asstel:overtime",
+      "rule": "src/ccnl_engine/knowledge/agreement/telecomunicazioni-asstel.json#work_rules.time_supplements.overtime_bands",
       "calculation": "overtime",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement overtime/holiday per Art. 30 page 82; collect a variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_telecomunicazioni_overtime_table_text.py::test_four_overtime_hours[holiday]",
+        "tests/knowledge/ccnl_engine/working_time/test_telecomunicazioni_overtime_table_text.py::test_four_overtime_hours[rest-day]"
+      ],
+      "remediation": "Art. 30 c. 11. The caller states the kind of the hours and whether the worker is on shifts."
     },
     {
       "id": "overtime_holiday_rest",
@@ -1219,11 +1233,13 @@
         "section": "Art. 30"
       },
       "discriminant": "holiday_rest",
-      "rule": "ccnl/telecomunicazioni-asstel:overtime",
+      "rule": "src/ccnl_engine/knowledge/agreement/telecomunicazioni-asstel.json#work_rules.time_supplements.overtime_bands",
       "calculation": "overtime",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement overtime/holiday_rest per Art. 30 page 82; collect a variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_telecomunicazioni_overtime_table_text.py::test_four_overtime_hours[sunday-with-rest]"
+      ],
+      "remediation": "Art. 30 c. 11. The caller states the kind of the hours and whether the worker is on shifts."
     },
     {
       "id": "overtime_night_holiday",
@@ -1234,11 +1250,16 @@
         "section": "Art. 30"
       },
       "discriminant": "night_holiday",
-      "rule": "ccnl/telecomunicazioni-asstel:overtime",
+      "rule": "src/ccnl_engine/knowledge/agreement/telecomunicazioni-asstel.json#work_rules.time_supplements.overtime_bands",
       "calculation": "overtime",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement overtime/night_holiday per Art. 30 page 82; collect a variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_telecomunicazioni_overtime_table_text.py::test_four_overtime_hours[night-holiday]",
+        "tests/knowledge/ccnl_engine/working_time/test_telecomunicazioni_overtime_table_text.py::test_four_overtime_hours[night-holiday-shifts]",
+        "tests/knowledge/ccnl_engine/working_time/test_telecomunicazioni_overtime_table_text.py::test_four_overtime_hours[night-sunday-with-rest]",
+        "tests/knowledge/ccnl_engine/working_time/test_telecomunicazioni_overtime_table_text.py::test_four_overtime_hours[night-sunday-with-rest-shifts]"
+      ],
+      "remediation": "Art. 30 c. 11. The caller states the kind of the hours and whether the worker is on shifts."
     },
     {
       "id": "overtime_night_other",
@@ -1249,11 +1270,13 @@
         "section": "Art. 30"
       },
       "discriminant": "night_other",
-      "rule": "ccnl/telecomunicazioni-asstel:overtime",
+      "rule": "src/ccnl_engine/knowledge/agreement/telecomunicazioni-asstel.json#work_rules.time_supplements.overtime_bands",
       "calculation": "overtime",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement overtime/night_other per Art. 30 page 82; collect a variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_telecomunicazioni_overtime_table_text.py::test_four_overtime_hours[night]"
+      ],
+      "remediation": "Art. 30 c. 11. The caller states the kind of the hours and whether the worker is on shifts."
     },
     {
       "id": "overtime_night_shift",
@@ -1264,11 +1287,13 @@
         "section": "Art. 30"
       },
       "discriminant": "night_shift",
-      "rule": "ccnl/telecomunicazioni-asstel:overtime",
+      "rule": "src/ccnl_engine/knowledge/agreement/telecomunicazioni-asstel.json#work_rules.time_supplements.overtime_bands",
       "calculation": "overtime",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement overtime/night_shift per Art. 30 page 82; collect a variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_telecomunicazioni_overtime_table_text.py::test_four_overtime_hours[night-shifts]"
+      ],
+      "remediation": "Art. 30 c. 11. The caller states the kind of the hours and whether the worker is on shifts."
     },
     {
       "id": "overtime_over_40",
@@ -1279,11 +1304,13 @@
         "section": "Art. 30"
       },
       "discriminant": "over_40",
-      "rule": "ccnl/telecomunicazioni-asstel:overtime",
+      "rule": "src/ccnl_engine/knowledge/agreement/telecomunicazioni-asstel.json#work_rules.time_supplements.overtime_bands",
       "calculation": "overtime",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement overtime/over_40 per Art. 30 page 81; collect a variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_telecomunicazioni_overtime_table_text.py::test_supplementary_hours_take_the_same_table"
+      ],
+      "remediation": "Art. 30 cc. 1, 2 and 11: the hours up to 40 and those past 40 take one table, so the event needs no split."
     },
     {
       "id": "overtime_schedule_shift_15",
@@ -2411,11 +2438,11 @@
         "section": "Art. 30"
       },
       "discriminant": "overtime_rest_choice",
-      "rule": "ccnl/telecomunicazioni-asstel:time_bank",
-      "calculation": "time_bank",
-      "state": "absent",
+      "rule": "src/ccnl_engine/knowledge/agreement/telecomunicazioni-asstel.json#work_rules.time_supplements.overtime_bank_share",
+      "calculation": "src/ccnl_engine: overtime",
+      "state": "unverified",
       "scenarios": [],
-      "remediation": "Implement time_bank/overtime_rest_choice per Art. 30 page 83; collect a variant-specific test."
+      "remediation": "Half of the premium is paid and tested. Missing: the account of the banked hours, used and paid as the conto ore of art. 26 c. 12, which needs the permits of c. 9."
     },
     {
       "id": "travel_allowance_company_daily",

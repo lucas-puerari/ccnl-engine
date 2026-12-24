@@ -14,15 +14,23 @@ from datetime import date, timedelta
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine.absence.insured.maternity_base import maternity_daily_base
+from ccnl_engine.absence.insured.maternity_base import maternity_daily_base, ratei_share
 from ccnl_engine.decision.models import CalculationIssue, CalculationStatus
 
 if TYPE_CHECKING:
+    from ccnl_engine.absence.insured.inputs import MaternityLeaveEvent
+    from ccnl_engine.absence.insured.maternity_rules import MaternityRules
     from ccnl_engine.absence.insured.rules import MonthPay
     from ccnl_engine.absence.insured.services import InsuredTerms
     from ccnl_engine.sickness.base.inputs import InpsSicknessBase
 
-__all__ = ["LeaveBase", "leave_base", "payments_before", "run_daily_base"]
+__all__ = [
+    "LeaveBase",
+    "leave_base",
+    "payments_before",
+    "run_daily_base",
+    "withheld_share",
+]
 
 _MONTHS = 12
 
@@ -102,6 +110,25 @@ def leave_base(
         fact=field.rsplit(".", 1)[-1],
     )
     return LeaveBase(None, issues=(issue,))
+
+
+def withheld_share(
+    rules: MaternityRules | None,
+    terms: InsuredTerms,
+    event: MaternityLeaveEvent,
+    rmgg: Decimal | None,
+) -> Decimal:
+    """Return the share of the INPS indemnity withheld with the extra months.
+
+    Returns:
+        That of their ratei; zero for a CCNL without the clause or an
+        unknown number of extra months.
+    """
+    payments = payments_before(terms, event.started_on)
+    if rules is None or not rules.extra_months_withheld or payments is None:
+        return Decimal(0)
+    extra = max(payments - _MONTHS, Decimal(0))
+    return ratei_share(event.maternity_base_pay, terms.category, extra, rmgg)
 
 
 def run_daily_base(pay: MonthPay, divisor: int) -> Decimal:

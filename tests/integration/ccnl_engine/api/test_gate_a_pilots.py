@@ -145,6 +145,7 @@ _SPECIFIC: Final[dict[str, frozenset[Blocker]]] = {
     "commercio-confcommercio": frozenset(),
     "logistica-trasporto-confetra": frozenset(),
     "logistica-trasporto-confetra-viaggiante": frozenset(),
+    "edilizia-ance-impiegati": frozenset(),
 }
 #: Pilots whose renewal increment cannot be measured at the middle level:
 #: the CCNL does not list its renewal (``parameters.renewals``) or the
@@ -221,6 +222,7 @@ _INPS_SECTOR: Final = {
     _STAFF: TaxSector.TERZIARIO,
     _DRIVERS: TaxSector.INDUSTRIA,
 }
+_ANCE = "edilizia-ance-impiegati"
 
 
 def _base_case(
@@ -281,6 +283,8 @@ def _base_case(
                 regione="IT-25",
                 comune_belfiore=comune,
                 family_composition=FamilyComposition(),
+                # Edilizia: the premio di produzione is of the province.
+                work_province="IT-MI" if ccnl_id == _ANCE else None,
             ),
         )
     )

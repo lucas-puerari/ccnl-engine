@@ -3,11 +3,14 @@
 INPS and INAIL pay on a base that holds the 13th and the 14th.  Autoscuole
 art. 23 D c. 5 (p. 25): "La parte di indennità afferente i ratei di 13a e 14a
 mensilità [...] sarà trattenuta dall'azienda all'atto del loro pagamento".
-The run of the illness gives that part (``_EventTotals.insurer_ratei``), in
-equal shares to the extra months of the CCNL; the window of each keeps it
-(:attr:`ExtraMonthWindow.insurer_ratei`) and the run that pays the extra
-month, or liquidates it at the end of the employment, withholds it.  The part
-of a month whose extra month is already paid is withheld by its own run.
+Tessile art. 95, nota a verbale n. 1, says the same of the maternity: the
+quotas of the 13th "sono invece a carico dell'INPS".
+The run of the illness or of the leave gives that part
+(``_EventTotals.insurer_ratei``), in equal shares to the extra months of the
+CCNL; the window of each keeps it (:attr:`ExtraMonthWindow.insurer_ratei`) and
+the run that pays the extra month, or liquidates it at the end of the
+employment, withholds it.  The part of a month whose extra month is already
+paid is withheld by its own run.
 
 It bears no contributions and is not taxed twice, so it leaves the INPS and
 IRPEF bases; the TFR keeps the whole extra month (art. 2120 c. 3 c.c.).
@@ -57,7 +60,8 @@ _UNKNOWN = CalculationIssue(
         "The CCNL withholds from this extra month the part of the INPS and "
         "INAIL indemnities for its ratei, and the opening state does not know "
         "that of the months before: nothing is withheld for them. It does not "
-        "matter without a sickness or an injury in those months; else state "
+        "matter without a sickness, an injury or a maternity leave in those "
+        "months; else state "
         "ImportedRatei.insurer_ratei in OpeningBalances.extra_month_windows."
     ),
     status=CalculationStatus.PROVISIONAL,
@@ -67,20 +71,24 @@ _UNKNOWN = CalculationIssue(
 )
 
 
-def _withholds(ccnl: CCNL) -> bool:
-    """Return whether the CCNL withholds the ratei an insurer paid.
+def _clause(ccnl: CCNL) -> str | None:
+    """Return the path of the clause that withholds the ratei an insurer paid.
 
     Returns:
-        ``True`` with the clause on the sickness or on the work injury.
+        That on the sickness, else on the work injury or the maternity leave;
+        ``None`` for a CCNL without one.
     """
     work = ccnl.work_rules
     if work is None:
-        return False
+        return None
     sick, insured = work.sickness_rules, work.insured_absence
-    injury = None if insured is None else insured.injury
-    return (
-        sick is not None and sick.counted_indemnity is CountedIndemnity.MONTHLY_PAY
-    ) or (injury is not None and injury.extra_months_withheld)
+    if sick is not None and sick.counted_indemnity is CountedIndemnity.MONTHLY_PAY:
+        return "work_rules.sickness_rules.counted_indemnity"
+    for name in () if insured is None else ("injury", "maternity"):
+        rules = getattr(insured, name)
+        if rules is not None and rules.extra_months_withheld:
+            return f"work_rules.insured_absence.{name}.extra_months_withheld"
+    return None
 
 
 def _share(ctx: RunContext, run: PayrollRun, ratei: Decimal) -> Decimal:
@@ -191,7 +199,8 @@ def withheld_ratei(ctx: RunContext, totals: _EventTotals) -> WithheldRatei:
         One deduction of the parts known, and a notice when one is not;
         nothing for a CCNL without the clause.
     """
-    if not _withholds(ctx.contract.ccnl):
+    clause = _clause(ctx.contract.ccnl)
+    if clause is None:
         return WithheldRatei()
     due = _due(ctx, totals.insurer_ratei)
     issues = (_UNKNOWN,) if None in due else ()
@@ -203,6 +212,6 @@ def withheld_ratei(ctx: RunContext, totals: _EventTotals) -> WithheldRatei:
         "insurer_ratei",
         amount,
         "ratei of the extra months already in the INPS or INAIL indemnity",
-        "work_rules.sickness_rules.counted_indemnity",
+        clause,
     )
     return replace(withheld, issues=issues)

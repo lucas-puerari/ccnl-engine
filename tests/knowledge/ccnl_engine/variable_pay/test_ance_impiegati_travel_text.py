@@ -7,7 +7,7 @@ Coordinated text of 2025 (PDF 22363708bbe4):
 - art. 57 (p. 48): "mezza mensilità degli elementi di cui ai nn. 1, 2, 3, 4, 5
   dell'art. 44", a month with dependants, and "cinque giornate" for each
   member of the family who moves along; half exempt to 1,549.37 (art. 51 c. 7
-  TUIR);
+  TUIR); the 140.00 of the quadri count for it (art. 76, p. 55);
 - arts. 51, 53, 55 and 58 (pp. 45-48) and art. 38 lett. e) (p. 38): own vehicle,
   malaria zone, work outside the zone, no lodging, on call: amounts "da
   concordare", which the caller states;
@@ -62,6 +62,7 @@ def _run(
     *events: WorkEvent,
     elements: tuple[IndividualElement, ...] = (),
     run: PayrollRun | None = None,
+    quadro: bool = False,
 ) -> PeriodResult:
     run = run or PayrollRun.regular(2026, 5)
     return PayrollEngine.bundled().calculate_period(
@@ -70,14 +71,14 @@ def _run(
             payment_date=date(2026, run.month, 27),
             employment=Employment(
                 ccnl_id="edilizia-ance-impiegati",
-                level_code="6",
-                category=WorkerCategory.IMPIEGATO,
+                level_code="7" if quadro else "6",
+                category=WorkerCategory.QUADRO if quadro else WorkerCategory.IMPIEGATO,
                 contract_type=Permanent(),
                 employment_period=EmploymentPeriod(_HIRED, None),
                 seniority=SeniorityFact.since(_HIRED, SenioritySource.EMPLOYER_RECORDS),
                 pension_fund=NoPensionFund(),
                 tfr_treasury_fund=False,
-                roles=frozenset(),
+                roles=frozenset({"quadro"} if quadro else ()),
                 full_time_week_days=5,
                 individual_elements=elements,
             ),
@@ -121,6 +122,19 @@ def test_a_transfer(dependants: int, children: int, amount: str, exempt: str) ->
 
     assert (item.amount, item.exempt_amount) == (Decimal(amount), Decimal(exempt))
     assert tfr_quota(result) <= tfr_quota(_run())
+
+
+@pytest.mark.parametrize(
+    ("dependants", "amount"),
+    [pytest.param(0, "1454.27", id="alone"), pytest.param(1, "3581.02", id="spouse")],
+)
+def test_the_transfer_of_a_quadro_counts_the_function_allowance(
+    dependants: int, amount: str
+) -> None:
+    """2,234.71 + 533.82 + 140.00 = 2,908.53: the half, or 1 + 40/173 of it."""
+    result = _run(_transfer(dependants, 0), quadro=True)
+
+    assert _travel_item(result).amount == Decimal(amount)
 
 
 def test_the_superminimo_is_in_the_month_of_a_transfer() -> None:

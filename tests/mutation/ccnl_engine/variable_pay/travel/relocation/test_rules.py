@@ -17,7 +17,12 @@ import pytest
 from ccnl_engine.errors import InvalidInputError, MissingRuleError
 from ccnl_engine.pay_item.facade import TravelAllowanceItem
 from ccnl_engine.variable_pay.loaders import load_variable_pay_rules
-from ccnl_engine.variable_pay.travel.relocation.rules import relocation_assessment
+from ccnl_engine.variable_pay.travel.relocation.rules import (
+    _months_paid,
+    relocation_assessment,
+)
+from ccnl_engine.variable_pay.travel.terms import TravelTerms
+from ccnl_engine.working_time.travel.relocation.models import RelocationMonths
 from tests.mutation.ccnl_engine.variable_pay.travel.test_daily_share import _trip
 from tests.mutation.ccnl_engine.variable_pay.travel.test_handlers import _run
 
@@ -154,3 +159,22 @@ def test_invalid_transfer_facts(changes: dict[str, object]) -> None:
     """Counts within 0-20, the used exemption not negative, a bool flag."""
     with pytest.raises(InvalidInputError):
         _trip(**changes)
+
+
+@pytest.mark.parametrize(
+    ("counted", "amount"), [(True, "600.00"), (False, "500.00")], ids=["in", "out"]
+)
+def test_the_superminimo_in_the_months_of_a_transfer(
+    counted: bool, amount: str
+) -> None:
+    """Half of 1,000 a month, with 200 of superminimo where the clause counts it."""
+    clause = RelocationMonths(
+        family=Decimal(1),
+        alone=Decimal("0.5"),
+        lodged_share=Decimal("0.5"),
+        superminimi=counted,
+    )
+    terms = TravelTerms(None, "x", monthly_pay=Decimal(1000), superminimi=Decimal(200))
+    event = _trip(relocation=True)
+
+    assert _months_paid(event, clause, terms).daily_amount == Decimal(amount)

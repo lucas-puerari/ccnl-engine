@@ -56,14 +56,14 @@ def test_the_independence_of_each_kind_of_evidence_is_kept_apart() -> None:
 def test_an_output_keeps_the_independence_of_its_own_evidence() -> None:
     """A provider output on the net lends nothing to the employer cost.
 
-    Edilizia holds a provider output on the gross and a hand oracle on the
+    Cooperative sociali holds a provider output on the gross and a hand oracle on the
     employer cost, which is not independently covered.
     """
-    edilizia = matrix()["edilizia-ance-impiegati"]
+    row = matrix()["cooperative-sociali"]
 
-    assert edilizia.covered("gross", "provider output")
-    assert edilizia.covered("employer_cost", "hand oracle")
-    assert not edilizia.covered("employer_cost", "provider output")
+    assert row.covered("gross", "provider output")
+    assert row.covered("employer_cost", "hand oracle")
+    assert not row.covered("employer_cost", "provider output")
 
 
 def test_the_page_shows_the_strongest_independence_of_each_output() -> None:

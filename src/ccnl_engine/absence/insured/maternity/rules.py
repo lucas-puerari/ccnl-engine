@@ -46,6 +46,8 @@ def top_up_of_category(
             "integration_whole_leave": False,
             "next_integration_rate": None,
             "next_integration_days": None,
+            "next_integration_months": None,
+            "extra_months_withheld": False,
         }
     )
     return law, () if category is not None else (_unknown(),)

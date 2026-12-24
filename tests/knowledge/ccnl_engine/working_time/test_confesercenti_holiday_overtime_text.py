@@ -6,8 +6,10 @@ two night premiums do not add up, so a holiday takes both: 50% and 80%.  The
 rest day takes 30%.  Travel agencies, art. 394 (pp. 257-258): 30%, 40% "nei
 giorni festivi", 50% at night, "non [...] cumulabili fra loro".
 
-Level 4, ten hours, 1,695.69 / 172 = 9.858663 an hour: x 1.30 = 128.16, x 1.40 =
-138.02, x 1.50 = 147.88, x 1.60 = 157.74, x 1.80 = 177.46.
+Level 4, ten hours, 1,695.69 / 172 = 9.858663 an hour: x 1.30 = 128.16, x 1.50 =
+147.88, x 1.60 = 157.74, x 1.80 = 177.46.  The agencies have their own table (art.
+159, p. 116): 1,640.69 / 172 = 9.538895, x 1.30 = 124.01, x 1.40 = 133.54, x 1.50
+= 143.08.
 """
 
 from __future__ import annotations
@@ -31,11 +33,11 @@ pytestmark = pytest.mark.census("turismo-confesercenti")
         (None, OvertimeKind.HOLIDAY, "147.88"),
         (None, OvertimeKind.NIGHT_HOLIDAY, "177.46"),
         (None, OvertimeKind.REST_DAY, "128.16"),
-        ("agenzie_viaggio", OvertimeKind.WEEKDAY, "128.16"),
-        ("agenzie_viaggio", OvertimeKind.NIGHT, "147.88"),
-        ("agenzie_viaggio", OvertimeKind.HOLIDAY, "138.02"),
-        ("agenzie_viaggio", OvertimeKind.NIGHT_HOLIDAY, "147.88"),
-        ("agenzie_viaggio", OvertimeKind.REST_DAY, "138.02"),
+        ("agenzie_viaggio", OvertimeKind.WEEKDAY, "124.01"),
+        ("agenzie_viaggio", OvertimeKind.NIGHT, "143.08"),
+        ("agenzie_viaggio", OvertimeKind.HOLIDAY, "133.54"),
+        ("agenzie_viaggio", OvertimeKind.NIGHT_HOLIDAY, "143.08"),
+        ("agenzie_viaggio", OvertimeKind.REST_DAY, "133.54"),
     ],
     ids=[
         "day",

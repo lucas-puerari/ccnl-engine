@@ -65,7 +65,7 @@ class ParentalTopUp(BaseModel):
 def sixth_month_days(
     event: ParentalLeaveEvent, days: list[date], rules: MaternityRules | None
 ) -> tuple[list[date], bool]:
-    """Select parental days in the 30 days after compulsory maternity.
+    """Select parental days in the sixth month, after compulsory maternity.
 
     Returns:
         The covered days and whether a potentially covered leave lacks the
@@ -76,7 +76,7 @@ def sixth_month_days(
     if event.protection_ended_on is None:
         return [], event.started_on <= event.child_born_on + timedelta(days=180)
     first = event.protection_ended_on + timedelta(days=1)
-    last = event.protection_ended_on + timedelta(days=rules.next_integration_days or 0)
+    last = rules.next_integration_end(event.protection_ended_on)
     return [day for day in days if first <= day <= last], False
 
 

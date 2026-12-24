@@ -445,6 +445,24 @@
       "remediation": "Add the Art. 42 del verbale 2022 / Art. 43 CCNL overtime/agricultural_special_night_provincial value/rule to src/ccnl_engine/knowledge/agreement/operai-agricoli-florovivaisti.json and wire its engine calculation (including employment/subsector/provincial facts where applicable); collect a CCNL-specific test."
     },
     {
+      "id": "overtime_sunday_rest_on_another_day",
+      "institute": "overtime",
+      "variant": "sunday_rest_on_another_day",
+      "source": {
+        "document_id": "agricoli-verbale-2022",
+        "section": "Arts. 41, 43 and 44, PDF pp. 44 and 47-49 of the coordinated text"
+      },
+      "discriminant": "OvertimeEvent.kind",
+      "rule": "work_rules.time_supplements.overtime_bands",
+      "calculation": "overtime",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_sunday_festive_day_text.py::test_the_overtime_of_a_sunday[operai-agricoli-florovivaisti-agricoli]",
+        "tests/knowledge/ccnl_engine/working_time/test_sunday_festive_day_text.py::test_the_overtime_of_a_sunday[operai-agricoli-florovivaisti-fiori]"
+      ],
+      "remediation": "Recheck 40% and 45% (agricoli), 50% and 55% (florovivaisti)."
+    },
+    {
       "id": "paid_leave_bereavement",
       "institute": "paid_leave",
       "variant": "bereavement",
