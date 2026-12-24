@@ -124,6 +124,16 @@ def test_the_caisson_bands(
     assert paid[code] == Decimal(expected)
 
 
+def test_the_caisson_band_of_a_quadro_takes_the_function_allowance() -> None:
+    """Art. 76 counts it for Art. 52: 54% of 2,234.71 + 533.82 + 140."""
+    level = _CCNL.level_by_code("7")
+    roles = frozenset({"quadro", "cassone_fino_10_metri"})
+    chain = _level_chain(_CCNL, level, 0, roles, _MARCH, is_apprentice=False)
+    paid = {a.code: amount for a, amount in chain.allowances}
+
+    assert paid["CASSONE_0_10"] == Decimal("1570.61")
+
+
 def test_the_caisson_band_takes_the_scatti() -> None:
     """One scatto of level 3 joins the 54% base."""
     level = _CCNL.level_by_code("3")

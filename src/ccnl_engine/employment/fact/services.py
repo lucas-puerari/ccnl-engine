@@ -48,6 +48,7 @@ from ccnl_engine.decision.models import (
 from ccnl_engine.employment.fact.cigo import cigo_activity_issue
 from ccnl_engine.employment.fact.entry_clause.rules import entry_clause_issue
 from ccnl_engine.employment.fact.passage.rules import passage_issues
+from ccnl_engine.employment.fact.pay_table.rules import pay_table_issue
 from ccnl_engine.employment.fact.premium import premium_issue
 from ccnl_engine.employment.fact.province import province_issues
 from ccnl_engine.employment.fact.reflection.services import reflected_issues
@@ -279,6 +280,7 @@ def fact_issues(ctx: RunContext) -> tuple[CalculationIssue | None, ...]:
         sector_issue(ctx),
         cigo_activity_issue(ctx),
         *subsector_issues(ctx),
+        pay_table_issue(ctx),
         *reflected_issues(ctx),
         *province_issues(ctx),
         *sunday_holiday_issues(ctx),
