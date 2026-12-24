@@ -38,6 +38,9 @@ __all__ = [
     "INTEGRATIVE_LEAVE",
     "INTEGRATIVE_NO_AGREEMENT",
     "KNOWN_OPTIONS",
+    "OIL_SECTOR",
+    "OIL_SECTOR_GPL",
+    "OIL_SECTOR_LUBRICANTS",
     "PATRON_HOLIDAY",
     "PATRON_PERMITS",
     "PATRON_REPLACED",
@@ -121,6 +124,13 @@ EQUALISATION_NO_AGREEMENT = "no_agreement"
 #: Choice of :data:`EQUALISATION`: a special transport firm, which no territorial
 #: agreement covers, owes a larger allowance instead (Logistica art. 45 c. 2).
 EQUALISATION_SPECIAL_TRANSPORT = "special_transport"
+#: Which of the two sectors of the chapter "Lubrificanti e GPL" the firm is of
+#: (Chimica art. 50, note 1: the elemento perequativo is of the GPL alone).
+OIL_SECTOR = "oil_sector"
+#: Choice of :data:`OIL_SECTOR`: a firm of the GPL.
+OIL_SECTOR_GPL = "gpl"
+#: Choice of :data:`OIL_SECTOR`: a firm of the lubricants.
+OIL_SECTOR_LUBRICANTS = "lubricants"
 #: The options the engine applies, with the choices it knows for each.
 KNOWN_OPTIONS: Mapping[str, frozenset[str]] = MappingProxyType({
     ASSOCIATION_SHARE: frozenset({ASSOCIATION_SHARE_DUE, ASSOCIATION_SHARE_NOT_DUE}),
@@ -137,6 +147,7 @@ KNOWN_OPTIONS: Mapping[str, frozenset[str]] = MappingProxyType({
         EQUALISATION_NO_AGREEMENT,
         EQUALISATION_SPECIAL_TRANSPORT,
     }),
+    OIL_SECTOR: frozenset({OIL_SECTOR_GPL, OIL_SECTOR_LUBRICANTS}),
     SEASONAL: frozenset({SEASONAL_ORDINARY, SEASONAL_SEASONAL}),
 })
 

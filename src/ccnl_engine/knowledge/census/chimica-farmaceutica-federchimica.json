@@ -98,11 +98,17 @@
         "section": "Art.13, settori Lubrificanti/GPL"
       },
       "discriminant": "lubricants_gpl_ten_eighteen_bands",
-      "rule": "ccnl/chimica-farmaceutica-federchimica:annual_leave",
+      "rule": "src/ccnl_engine/knowledge/agreement/chimica-farmaceutica-federchimica.json#work_rules.subsector_rules.lubrificanti.leave_rules",
       "calculation": "annual_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "PDF p. 58: 20, 23 and 27 days for every level but F, which is also a chemical category and takes the general 20 and 25. Needs the leave rules of a sub-sector."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/leave/test_chimica_time_off_text.py::test_the_ferie_of_a_year[lub]",
+        "tests/knowledge/ccnl_engine/leave/test_chimica_time_off_text.py::test_the_ferie_of_a_year[lub-past-ten]",
+        "tests/knowledge/ccnl_engine/leave/test_chimica_time_off_text.py::test_the_ferie_of_a_year[lub-past-eighteen]",
+        "tests/knowledge/ccnl_engine/leave/test_chimica_time_off_text.py::test_the_ferie_of_a_year[lub-f-past-ten]",
+        "tests/knowledge/ccnl_engine/leave/test_chimica_time_off_text.py::test_the_ferie_of_a_year[lub-f-past-eighteen]"
+      ],
+      "remediation": "Recheck chapter XVII, art. 13 (PDF p. 58)."
     },
     {
       "id": "annual_leave_part_time_vertical_prorated",
@@ -113,11 +119,14 @@
         "section": "Art.3 D(15)"
       },
       "discriminant": "part_time_vertical_prorated",
-      "rule": "ccnl/chimica-farmaceutica-federchimica:annual_leave",
+      "rule": "src/ccnl_engine/knowledge/agreement/chimica-farmaceutica-federchimica.json#work_rules.leave_rules",
       "calculation": "annual_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Art. 3 D 15 b) (p. 24): 'dovrà essere riproporzionato in relazione alla prestazione concordata'. A part-time by days of the week is right in value: 20 days of three fifths of a day are 12 whole ones. Engine work: a part-time by months accrues in the months not worked too: employed from January to June, ten days of ferie, 1,106.40 for D1, and 54 hours of permits, 746.82, too many a year."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/leave/test_chimica_time_off_text.py::test_a_part_time_by_months_matures_in_its_months[worked]",
+        "tests/knowledge/ccnl_engine/leave/test_chimica_time_off_text.py::test_a_part_time_by_months_matures_in_its_months[not-worked]"
+      ],
+      "remediation": "Recheck art. 3 D 15 b) (PDF p. 24)."
     },
     {
       "id": "annual_leave_residual_indemnity_global_pay",
@@ -214,11 +223,16 @@
         "section": "Art.3 A(7)"
       },
       "discriminant": "apprentice_two_periods_no_ipo",
-      "rule": "ccnl/chimica-farmaceutica-federchimica:base_salary",
+      "rule": "src/ccnl_engine/knowledge/agreement/chimica-farmaceutica-federchimica.json#apprenticeship[0]",
       "calculation": "base_salary",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Art. 3 A 7 (PDF pp. 16-17). The two halves at the minimo without the IPO are tested (test_the_two_halves_of_an_apprenticeship). Left: 'per gli stessi non è previsto l’EDR', which the engine pays from July 2027, D1 26.00 a month: an allowance that leaves the apprentices out is needed."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_chimica_monthly_pay_text.py::test_the_two_halves_of_an_apprenticeship[first]",
+        "tests/knowledge/ccnl_engine/compensation/test_chimica_monthly_pay_text.py::test_the_two_halves_of_an_apprenticeship[second]",
+        "tests/knowledge/ccnl_engine/compensation/test_chimica_part_month_text.py::test_the_apprentices_have_no_edr[apprentice]",
+        "tests/knowledge/ccnl_engine/compensation/test_chimica_part_month_text.py::test_the_apprentices_have_no_edr[qualified]"
+      ],
+      "remediation": "Recheck art. 3 A 7 (PDF pp. 16-17)."
     },
     {
       "id": "base_salary_category_transition_absorption",
@@ -551,9 +565,37 @@
       "discriminant": "without_pdp",
       "rule": "src/ccnl_engine/knowledge/agreement/chimica-farmaceutica-federchimica.json#levels[*].fixed_allowances",
       "calculation": "equalisation_element",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Art. 50 (pp. 132-133): the amounts of the chemical sector and of the fibre are tested (test_the_elemento_perequativo). The levels shared with the Abrasivi take them too: A 41 for 37, B 37 for 33, D 31 for 28, E 26 for 22, F 21 for 19; the GPL levels, due 18 to 42, have none. An allowance by sub-sector is needed."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_chimica_monthly_pay_text.py::test_the_elemento_perequativo[A2-41]",
+        "tests/knowledge/ccnl_engine/compensation/test_chimica_monthly_pay_text.py::test_the_elemento_perequativo[B2-37]",
+        "tests/knowledge/ccnl_engine/compensation/test_chimica_monthly_pay_text.py::test_the_elemento_perequativo[C2-33]",
+        "tests/knowledge/ccnl_engine/compensation/test_chimica_monthly_pay_text.py::test_the_elemento_perequativo[D3-31]",
+        "tests/knowledge/ccnl_engine/compensation/test_chimica_monthly_pay_text.py::test_the_elemento_perequativo[E4-26]",
+        "tests/knowledge/ccnl_engine/compensation/test_chimica_monthly_pay_text.py::test_the_elemento_perequativo[F-21]",
+        "tests/knowledge/ccnl_engine/compensation/test_chimica_sector_pay_text.py::test_the_elemento_perequativo_of_the_sector[abrasivi-A1]",
+        "tests/knowledge/ccnl_engine/compensation/test_chimica_sector_pay_text.py::test_the_elemento_perequativo_of_the_sector[abrasivi-B1]",
+        "tests/knowledge/ccnl_engine/compensation/test_chimica_sector_pay_text.py::test_the_elemento_perequativo_of_the_sector[abrasivi-B2]",
+        "tests/knowledge/ccnl_engine/compensation/test_chimica_sector_pay_text.py::test_the_elemento_perequativo_of_the_sector[abrasivi-C3]",
+        "tests/knowledge/ccnl_engine/compensation/test_chimica_sector_pay_text.py::test_the_elemento_perequativo_of_the_sector[abrasivi-D1]",
+        "tests/knowledge/ccnl_engine/compensation/test_chimica_sector_pay_text.py::test_the_elemento_perequativo_of_the_sector[abrasivi-E1]",
+        "tests/knowledge/ccnl_engine/compensation/test_chimica_sector_pay_text.py::test_the_elemento_perequativo_of_the_sector[abrasivi-F]",
+        "tests/knowledge/ccnl_engine/compensation/test_chimica_sector_pay_text.py::test_the_elemento_perequativo_of_the_sector[gpl-Q1]",
+        "tests/knowledge/ccnl_engine/compensation/test_chimica_sector_pay_text.py::test_the_elemento_perequativo_of_the_sector[gpl-Q2]",
+        "tests/knowledge/ccnl_engine/compensation/test_chimica_sector_pay_text.py::test_the_elemento_perequativo_of_the_sector[gpl-A]",
+        "tests/knowledge/ccnl_engine/compensation/test_chimica_sector_pay_text.py::test_the_elemento_perequativo_of_the_sector[gpl-B]",
+        "tests/knowledge/ccnl_engine/compensation/test_chimica_sector_pay_text.py::test_the_elemento_perequativo_of_the_sector[gpl-C]",
+        "tests/knowledge/ccnl_engine/compensation/test_chimica_sector_pay_text.py::test_the_elemento_perequativo_of_the_sector[gpl-D]",
+        "tests/knowledge/ccnl_engine/compensation/test_chimica_sector_pay_text.py::test_the_elemento_perequativo_of_the_sector[gpl-E]",
+        "tests/knowledge/ccnl_engine/compensation/test_chimica_sector_pay_text.py::test_the_elemento_perequativo_of_the_sector[gpl-F]",
+        "tests/knowledge/ccnl_engine/compensation/test_chimica_sector_pay_text.py::test_the_elemento_perequativo_of_the_sector[gpl-G]",
+        "tests/knowledge/ccnl_engine/compensation/test_chimica_sector_pay_text.py::test_the_elemento_perequativo_of_the_sector[gpl-H]",
+        "tests/knowledge/ccnl_engine/compensation/test_chimica_sector_pay_text.py::test_the_elemento_perequativo_of_the_sector[gpl-I]",
+        "tests/knowledge/ccnl_engine/compensation/test_chimica_sector_pay_text.py::test_the_lubricants_have_no_elemento_perequativo[gpl]",
+        "tests/knowledge/ccnl_engine/compensation/test_chimica_sector_pay_text.py::test_the_lubricants_have_no_elemento_perequativo[lubricants]",
+        "tests/knowledge/ccnl_engine/compensation/test_chimica_sector_pay_text.py::test_the_lubricants_have_no_elemento_perequativo[not-stated]"
+      ],
+      "remediation": "Recheck art. 50 (PDF pp. 132-133)."
     },
     {
       "id": "expense_reimbursement_sales_operator_vehicle_damage_80_percent",
@@ -583,7 +625,7 @@
       "calculation": "fixed_allowance",
       "state": "unverified",
       "scenarios": [],
-      "remediation": "Chapter XVI, art. 15 B1. The amounts of July 2027 of the Abrasivi are not published: the levels they share with the chemical sector take its EDR (D1 26)."
+      "remediation": "Chapter XVI, art. 15 B1 (p. 219). The table of July 2027 of the Abrasivi is not published: a run from that month stops, in place of the chemical EDR (D1 26). To be read when it is."
     },
     {
       "id": "fixed_allowance_ear_quadri_b",
@@ -598,7 +640,7 @@
       "calculation": "fixed_allowance",
       "state": "unverified",
       "scenarios": [],
-      "remediation": "Art. 15 B 3 (PDF p. 70). 190 EUR of A and 100 of B are tested (test_the_ear_by_category), and overtime of A and B is refused, so the two never add up. Left: the firm may absorb the EAR in the superminimo ('potranno essere assorbiti'), which it cannot state: up to 190.00 a month; and the B of the Abrasivi, whose table (p. 221) names the quadri alone, take 100.00 not due: an allowance by sub-sector is needed."
+      "remediation": "Art. 15 B 3 (PDF p. 70). 190 EUR of A and 100 of B are tested (test_the_ear_by_category), and overtime of A and B is refused, so the two never add up. Left: the firm may absorb the EAR in the superminimo ('potranno essere assorbiti'), which it cannot state: up to 190.00 a month. The B of the Abrasivi have none (test_the_ear_of_the_sector)."
     },
     {
       "id": "fixed_allowance_edr_levels_2027",
@@ -679,7 +721,7 @@
       "calculation": "fixed_allowance",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Chapter XVII, art. 15 B1 (p. 268). The table of July 2027 of the sector is not published: to be read when it is."
+      "remediation": "Chapter XVII, art. 15 B1 (p. 268). The table of July 2027 of the sector is not published: a run from that month stops. To be read when it is."
     },
     {
       "id": "fixed_allowance_lub_gpl_quadro_ear_180_158",
@@ -768,11 +810,17 @@
         "section": "Abrasivi Gratifica feriale"
       },
       "discriminant": "abrasivi_22_percent_tem_july",
-      "rule": "ccnl/chimica-farmaceutica-federchimica:holiday_bonus",
+      "rule": "src/ccnl_engine/knowledge/agreement/chimica-farmaceutica-federchimica.json#work_rules.subsector_rules.abrasivi.holiday_bonus",
       "calculation": "holiday_bonus",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Chapter XVI (p. 220): 22% of the TEM in July, by twelfths from 1 July to 30 June. Engine work: parameters.holiday_bonus cannot be limited to a sub-sector. D1 476.63 a year."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_chimica_sector_pay_text.py::test_the_gratifica_feriale_of_the_abrasivi[year]",
+        "tests/knowledge/ccnl_engine/compensation/test_chimica_sector_pay_text.py::test_the_gratifica_feriale_of_the_abrasivi[four-twelfths]",
+        "tests/knowledge/ccnl_engine/compensation/test_chimica_sector_pay_text.py::test_the_gratifica_feriale_of_the_abrasivi[chimica]",
+        "tests/knowledge/ccnl_engine/compensation/test_chimica_sector_pay_text.py::test_the_gratifica_feriale_of_the_abrasivi[fibre]",
+        "tests/knowledge/ccnl_engine/compensation/test_chimica_sector_pay_text.py::test_the_gratifica_feriale_is_out_of_the_tfr"
+      ],
+      "remediation": "Recheck chapter XVI, Gratifica feriale (PDF p. 220)."
     },
     {
       "id": "late_payment_interest_five_points_over_official",
@@ -1335,11 +1383,16 @@
         "section": "Settori Lubrificanti e GPL artt. 9-12, p. 263"
       },
       "discriminant": "lub_gpl_ex_holidays_rol_by_shift",
-      "rule": "ccnl/chimica-farmaceutica-federchimica:paid_leave",
+      "rule": "src/ccnl_engine/knowledge/agreement/chimica-farmaceutica-federchimica.json#work_rules.subsector_rules.lubrificanti.leave_rules",
       "calculation": "paid_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "PDF p. 263: 40 hours and 68 or 72 for every level but F, whose 3x5 and 3x6 take the general 56 and 76. Needs the leave rules of a sub-sector."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/leave/test_chimica_time_off_text.py::test_the_permits_of_a_year[lub-day]",
+        "tests/knowledge/ccnl_engine/leave/test_chimica_time_off_text.py::test_the_permits_of_a_year[lub-semicontinuous]",
+        "tests/knowledge/ccnl_engine/leave/test_chimica_time_off_text.py::test_the_permits_of_a_year[lub-cycle]",
+        "tests/knowledge/ccnl_engine/leave/test_chimica_time_off_text.py::test_the_permits_of_a_year[lub-f-semicontinuous]"
+      ],
+      "remediation": "Recheck chapter XVII, art. 12 (PDF p. 263)."
     },
     {
       "id": "paid_leave_marriage_fifteen_days",
@@ -1849,11 +1902,15 @@
         "section": "Settori Lubrificanti e GPL artt. 9-12, p. 262"
       },
       "discriminant": "lub_gpl_sunday_holiday_daily_pay",
-      "rule": "ccnl/chimica-farmaceutica-federchimica:sunday_holiday",
+      "rule": "src/ccnl_engine/knowledge/agreement/chimica-farmaceutica-federchimica.json#work_rules.sunday_holidays",
       "calculation": "sunday_holiday",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Chapter XVII, art. 11 (p. 262): the day more is for the day workers and the 2x5 and 2x6. Engine work: today every worker has it, D 99.40 too much for the other shifts."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_chimica_holidays_text.py::test_a_holiday_on_a_sunday_is_a_25th[D-lubrificanti-99.40]",
+        "tests/knowledge/ccnl_engine/compensation/test_chimica_holidays_text.py::test_the_shifts_of_the_lubricants_have_none[turno_semicontinuo]",
+        "tests/knowledge/ccnl_engine/compensation/test_chimica_holidays_text.py::test_the_shifts_of_the_lubricants_have_none[turno_3x7]"
+      ],
+      "remediation": "Recheck chapter XVII, art. 11 (PDF p. 262)."
     },
     {
       "id": "sunday_holiday_sunday_coincident_holiday_daily",
@@ -1864,11 +1921,17 @@
         "section": "Art.11"
       },
       "discriminant": "sunday_coincident_holiday_daily",
-      "rule": "src/ccnl_engine/knowledge/agreement/chimica-farmaceutica-federchimica.json#work_rules.sunday_holidays.divisor",
+      "rule": "src/ccnl_engine/knowledge/agreement/chimica-farmaceutica-federchimica.json#work_rules.sunday_holidays",
       "calculation": "sunday_holiday",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Art. 11 (p. 55): 1/25 for the day workers and the 2x5 and 2x6. The amount is right for them (test_chimica_holidays_text.py). Engine work, an exclusion by role: the 3x5, 3x6 and 3x7 have it too, D1 96.81 too much a holiday."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_chimica_part_month_text.py::test_the_shifts_keep_the_holidays_of_the_law_alone[day]",
+        "tests/knowledge/ccnl_engine/compensation/test_chimica_part_month_text.py::test_the_shifts_keep_the_holidays_of_the_law_alone[3x5-3x6]",
+        "tests/knowledge/ccnl_engine/compensation/test_chimica_part_month_text.py::test_the_shifts_keep_the_holidays_of_the_law_alone[2x7]",
+        "tests/knowledge/ccnl_engine/compensation/test_chimica_part_month_text.py::test_the_shifts_keep_the_holidays_of_the_law_alone[3x7]",
+        "tests/knowledge/ccnl_engine/compensation/test_chimica_part_month_text.py::test_the_run_names_the_shift_it_does_not_know[not-stated]"
+      ],
+      "remediation": "Recheck art. 11 (PDF p. 55). The rest day of the 3x5 and 3x6 (art. 12, p. 56) is not credited: the run says so."
     },
     {
       "id": "sunday_holiday_weekly_rest_shift_short_notice",

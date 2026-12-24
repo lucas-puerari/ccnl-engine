@@ -54,6 +54,14 @@ def test_a_holiday_on_a_sunday_is_a_25th(
     assert amount(result, "sunday_holiday_2026-11-regular") == Decimal(quota)
 
 
+@pytest.mark.parametrize("role", ["turno_semicontinuo", "turno_3x7"])
+def test_the_shifts_of_the_lubricants_have_none(role: str) -> None:
+    """Art. 11 of the sector (p. 262): the day workers, the 2x5 and the 2x6."""
+    result = month(11, "D", "lubrificanti", employment={"roles": frozenset({role})})
+
+    assert result.period_gross == Decimal("2485.00")
+
+
 def test_the_abrasivi_have_the_patron_saint_too() -> None:
     """20 September 2026, a Sunday: 2,166.50 / 25 = 86.66 (art. 11 c) 8)."""
     result = month(9, "D1", "abrasivi", employer={"patron_saint_day": "09-20"})

@@ -1,0 +1,175 @@
+"""Chimica: a month of hire or end, the shift workers and the apprentices.
+
+Text of 19 July 2018.  Art. 16 point 1 b (PDF p. 71): "Ai lavoratori che abbiano
+prestato la loro opera per un periodo inferiore ad un mese [...] verrà detratta
+la retribuzione afferente le ore non lavorate", an hour being 1/175 of the
+month.  D1, 2,360.26 to June 2026 and 2,420.26 from July, days of 8 hours:
+
+- to 12 February: 11 days left out of 20, 88 hours; 87 x 2,360.26 / 175 =
+  1,173.39;
+- from Monday 2 February: no working day left out, the whole 2,360.26;
+- from 16 July: 11 days out, 87 hours: 87 x 2,420.26 / 175 = 1,203.21;
+- to 10 September: 14 days out of 22 leave 63 hours for the 64 worked: "in base
+  alle ore effettivamente lavorate" (same page) keeps 64, 885.12.
+
+Art. 11 (p. 55) pays the holiday on a Sunday to the day workers and the turni
+2x5 and 2x6 alone.  25 April stays paid to all by law (L. 260/1949 art. 5): in
+2027 it is a Sunday, 2,420.26 / 25 = 96.81.
+
+Art. 3 A 7 (pp. 16-17): "Agli apprendisti non si applica quanto previsto
+dall'art. 15 punto 5) e quindi per gli stessi non è previsto l'EDR".  The minimo
+of category D from July 2027 is 2,098.03 (renewal
+of 15 April 2025, PDF p. 48) and the EDR of D1 is 26.00.
+"""
+
+from __future__ import annotations
+
+from datetime import date
+from decimal import Decimal
+from typing import TYPE_CHECKING
+
+import pytest
+
+from ccnl_engine import (
+    EmployerProfile,
+    Employment,
+    Headcount,
+    PayrollEngine,
+    PayrollRun,
+    PeriodInput,
+)
+from ccnl_engine.events import AbsenceEvent
+from ccnl_engine.inputs import (
+    Apprentice,
+    EmploymentPeriod,
+    NoPensionFund,
+    Permanent,
+    SeniorityFact,
+    SenioritySource,
+)
+from tests.knowledge.ccnl_engine.chimica_cases import CCNL, HIRED, month
+from tests.knowledge.ccnl_engine.turismo_cases import amount
+
+if TYPE_CHECKING:
+    from ccnl_engine import PeriodResult
+
+pytestmark = pytest.mark.census("chimica-farmaceutica-federchimica")
+
+
+@pytest.mark.parametrize(
+    ("number", "hired", "ended", "gross"),
+    [
+        pytest.param(2, HIRED, date(2026, 2, 12), "1173.39", id="end-of-february"),
+        pytest.param(2, date(2026, 2, 2), None, "2360.26", id="hired-on-monday"),
+        pytest.param(7, date(2026, 7, 16), None, "1203.21", id="hired-in-july"),
+        pytest.param(9, HIRED, date(2026, 9, 10), "885.12", id="hours-worked"),
+    ],
+)
+def test_a_part_month_loses_the_hours_not_worked(
+    number: int, hired: date, ended: date | None, gross: str
+) -> None:
+    """The pay of the month less 1/175 for each hour not worked."""
+    result = month(number, hired=hired, ended=ended)
+
+    assert amount(result, f"base_salary_2026-{number:02d}-regular") == Decimal(gross)
+
+
+def _on_the_run(year: int, number: int, **facts: object) -> PeriodResult:
+    worker = {
+        "ccnl_id": CCNL,
+        "level_code": "D1",
+        "contract_type": Permanent(),
+        "employment_period": EmploymentPeriod(HIRED),
+        "seniority": SeniorityFact.since(HIRED, SenioritySource.EMPLOYER_RECORDS),
+        "pension_fund": NoPensionFund(),
+        **facts,
+    }
+    return PayrollEngine.bundled().calculate_period(
+        PeriodInput(
+            run=PayrollRun.regular(year, number),
+            payment_date=date(year, number, 27),
+            employment=Employment(**worker),  # type: ignore[arg-type]
+            employer=EmployerProfile(
+                headcount=Headcount(50), second_level_premium=True
+            ),
+        )
+    )
+
+
+@pytest.mark.parametrize(
+    ("role", "november", "april"),
+    [
+        pytest.param(None, "96.81", "96.81", id="day"),
+        pytest.param("turno_semicontinuo", "0", "96.81", id="3x5-3x6"),
+        pytest.param("turno_2x7", "0", "96.81", id="2x7"),
+        pytest.param("turno_3x7", "0", "96.81", id="3x7"),
+    ],
+)
+def test_the_shifts_keep_the_holidays_of_the_law_alone(
+    role: str | None, november: str, april: str
+) -> None:
+    """1 November 2026 and 25 April 2027 are Sundays."""
+    roles = frozenset() if role is None else frozenset({role})
+    contractual = _on_the_run(2026, 11, roles=roles)
+    statutory = _on_the_run(2027, 4, roles=roles)
+
+    assert contractual.period_gross == Decimal("2420.26") + Decimal(november)
+    assert statutory.period_gross == Decimal("2420.26") + Decimal(april)
+
+
+@pytest.mark.parametrize(
+    ("roles", "code"),
+    [
+        pytest.param(None, "sunday_holiday_shift_unknown", id="not-stated"),
+        pytest.param(
+            frozenset({"turno_semicontinuo"}), "sunday_holiday_rest_day", id="3x5-3x6"
+        ),
+        pytest.param(frozenset(), None, id="day"),
+    ],
+)
+def test_the_run_names_the_shift_it_does_not_know(
+    roles: frozenset[str] | None, code: str | None
+) -> None:
+    """A shift not stated is paid as a day worker, and the run says so."""
+    codes = {
+        i.code
+        for i in _on_the_run(2026, 11, roles=roles).issues
+        if i.code.startswith("sunday_holiday")
+    }
+
+    assert codes == ({code} if code else set())
+
+
+@pytest.mark.parametrize(
+    ("contract", "edr", "gross"),
+    [
+        pytest.param(
+            Apprentice(months_elapsed=30, programme_months=36),
+            None,
+            "2098.03",
+            id="apprentice",
+        ),
+        pytest.param(Permanent(), "26.00", "2506.26", id="qualified"),
+    ],
+)
+def test_the_apprentices_have_no_edr(
+    contract: Apprentice | Permanent, edr: str | None, gross: str
+) -> None:
+    """July 2027, D1: 2,480.26 and 26.00 of EDR for the qualified worker alone."""
+    result = _on_the_run(2027, 7, contract_type=contract, roles=frozenset())
+    paid = [i.amount for i in result.pay_items if i.item_id.startswith("allowance_EDR")]
+
+    assert paid == ([] if edr is None else [Decimal(edr)])
+    assert result.period_gross == Decimal(gross)
+
+
+def test_an_end_and_an_absence_of_the_same_days_pay_the_same() -> None:
+    """13-28 February not worked: 88 hours are 1,186.87, 1,173.39 are left."""
+    absence = AbsenceEvent(
+        date(2026, 2, 13), Decimal(88), end_date=date(2026, 2, 28), no_pay_due=True
+    )
+    result = month(2, events=(absence,))
+    withheld = [i.amount for i in result.pay_items if i.kind == "absence_deduction"]
+
+    assert withheld == [Decimal("1186.87")]
+    assert result.period_gross - withheld[0] == Decimal("1173.39")
