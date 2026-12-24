@@ -137,6 +137,37 @@ def test_promotion_keeps_the_matured_scatti_fixed() -> None:
     ) == Decimal("255.28")
 
 
+@pytest.mark.parametrize(
+    ("category", "kept"),
+    [
+        (WorkerCategory.IMPIEGATO, True),
+        (WorkerCategory.QUADRO, True),
+        (WorkerCategory.OPERAIO, False),
+        (None, False),
+    ],
+)
+def test_the_scatti_are_kept_for_the_named_categories_only(
+    category: WorkerCategory | None, kept: bool
+) -> None:
+    """Art. 22: the text on the passage of level is of the impiegati."""
+    rule = _RULES.on_promotion
+    assert rule is not None
+    assert rule.keeps_matured(category) is kept
+
+
+def test_without_named_categories_the_rule_is_for_everybody() -> None:
+    """No category named: kept for all, or for none without a way to keep."""
+    rule = _RULES.on_promotion
+    assert rule is not None
+    everybody = rule.model_copy(update={"categories": None})
+    assert everybody.keeps_matured(None)
+    assert everybody.keeps_matured(WorkerCategory.OPERAIO)
+    assert not everybody.model_copy(update={"kept_fixed": False}).keeps_matured(None)
+    assert everybody.model_copy(
+        update={"kept_fixed": False, "at_next_increment": True}
+    ).keeps_matured(None)
+
+
 _AUTOSCUOLE = load_ccnl("autoscuole-unasca").parameters.seniority_increments
 
 

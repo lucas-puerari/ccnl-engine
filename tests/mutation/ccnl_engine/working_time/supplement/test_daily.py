@@ -239,3 +239,13 @@ def test_a_minimum_of_the_day_is_paid_per_day() -> None:
     code = whole.code
     with pytest.raises(ValidationError, match=f"{code} has a day_minimum but no per_"):
         SupplementBand.model_validate({**band, "day_minimum": True, "per_day": False})
+
+
+def test_the_hour_on_the_base_of_the_ccnl_is_paid_apart() -> None:
+    """A band whose hours the monthly pay holds has no hour to price."""
+    data = _band().model_dump() | {"per_day": False, "hour_on_ccnl_base": True}
+    code = data["code"]
+    with pytest.raises(ValidationError, match=f"{code} pays no hour of its own"):
+        SupplementBand.model_validate(data | {"hours_paid_apart": False})
+    apart = SupplementBand.model_validate(data | {"hours_paid_apart": True})
+    assert apart.hour_on_ccnl_base

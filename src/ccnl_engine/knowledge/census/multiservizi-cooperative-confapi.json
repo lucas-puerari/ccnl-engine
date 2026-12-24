@@ -11,11 +11,16 @@
         "section": "Articolo 42"
       },
       "discriminant": "five_six_day",
-      "rule": "ccnl/multiservizi-cooperative-confapi:annual_leave",
-      "calculation": "annual_leave",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Read the clause in the signed text again, then add a test of its own before calling the row implemented."
+      "rule": "src/ccnl_engine/knowledge/agreement/multiservizi-cooperative-confapi.json#work_rules.leave_rules",
+      "calculation": "src/ccnl_engine: leave.accrual",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/leave/test_multiservizi_leave_text.py::test_the_ferie_by_days_of_the_week[five-days-cooperative]",
+        "tests/knowledge/ccnl_engine/leave/test_multiservizi_leave_text.py::test_the_ferie_by_days_of_the_week[six-days-cooperative]",
+        "tests/knowledge/ccnl_engine/leave/test_multiservizi_leave_text.py::test_the_month_of_the_hire[sixteen-days-cooperative]",
+        "tests/knowledge/ccnl_engine/leave/test_multiservizi_leave_text.py::test_the_month_of_the_hire[fifteen-days-cooperative]"
+      ],
+      "remediation": "Recheck the linked tests against articolo 42 at the next renewal. The caller states the days of the week (full_time_week_days)."
     },
     {
       "id": "base_salary_apprentice_grade",
@@ -26,11 +31,32 @@
         "section": "Articolo 12"
       },
       "discriminant": "apprentice_grade",
-      "rule": "ccnl/multiservizi-cooperative-confapi:base_salary",
-      "calculation": "base_salary",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Read the clause in the signed text again, then add a test of its own before calling the row implemented."
+      "rule": "src/ccnl_engine/knowledge/agreement/multiservizi-cooperative-confapi.json#apprenticeship",
+      "calculation": "src/ccnl_engine: apprenticeship",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/apprenticeship/test_multiservizi_grades_text.py::test_the_pay_of_an_apprentice[2-23-1237.91-1274.61]",
+        "tests/knowledge/ccnl_engine/apprenticeship/test_multiservizi_grades_text.py::test_the_pay_of_an_apprentice[2-24-1303.50-1343.50]",
+        "tests/knowledge/ccnl_engine/apprenticeship/test_multiservizi_grades_text.py::test_the_pay_of_an_apprentice[2par115-23-1237.91-1274.61]",
+        "tests/knowledge/ccnl_engine/apprenticeship/test_multiservizi_grades_text.py::test_the_pay_of_an_apprentice[2par115-24-1346.40-1388.60]",
+        "tests/knowledge/ccnl_engine/apprenticeship/test_multiservizi_grades_text.py::test_the_pay_of_an_apprentice[3-14-1237.91-1274.61]",
+        "tests/knowledge/ccnl_engine/apprenticeship/test_multiservizi_grades_text.py::test_the_pay_of_an_apprentice[3-29-1303.50-1343.50]",
+        "tests/knowledge/ccnl_engine/apprenticeship/test_multiservizi_grades_text.py::test_the_pay_of_an_apprentice[3-30-1369.30-1412.60]",
+        "tests/knowledge/ccnl_engine/apprenticeship/test_multiservizi_grades_text.py::test_the_pay_of_an_apprentice[4-14-1303.50-1343.50]",
+        "tests/knowledge/ccnl_engine/apprenticeship/test_multiservizi_grades_text.py::test_the_pay_of_an_apprentice[4-15-1369.30-1412.60]",
+        "tests/knowledge/ccnl_engine/apprenticeship/test_multiservizi_grades_text.py::test_the_pay_of_an_apprentice[4-29-1369.30-1412.60]",
+        "tests/knowledge/ccnl_engine/apprenticeship/test_multiservizi_grades_text.py::test_the_pay_of_an_apprentice[4-30-1442.86-1489.83]",
+        "tests/knowledge/ccnl_engine/apprenticeship/test_multiservizi_grades_text.py::test_the_pay_of_an_apprentice[5-17-1369.30-1412.60]",
+        "tests/knowledge/ccnl_engine/apprenticeship/test_multiservizi_grades_text.py::test_the_pay_of_an_apprentice[5-35-1442.86-1489.83]",
+        "tests/knowledge/ccnl_engine/apprenticeship/test_multiservizi_grades_text.py::test_the_pay_of_an_apprentice[5-36-1529.67-1581.04]",
+        "tests/knowledge/ccnl_engine/apprenticeship/test_multiservizi_grades_text.py::test_the_pay_of_an_apprentice[6-17-1442.86-1489.83]",
+        "tests/knowledge/ccnl_engine/apprenticeship/test_multiservizi_grades_text.py::test_the_pay_of_an_apprentice[6-35-1529.67-1581.04]",
+        "tests/knowledge/ccnl_engine/apprenticeship/test_multiservizi_grades_text.py::test_the_pay_of_an_apprentice[6-36-1778.96-1842.82]",
+        "tests/knowledge/ccnl_engine/apprenticeship/test_multiservizi_grades_text.py::test_the_pay_of_an_apprentice[7-17-1529.67-1581.04]",
+        "tests/knowledge/ccnl_engine/apprenticeship/test_multiservizi_grades_text.py::test_the_pay_of_an_apprentice[7-35-1778.96-1842.82]",
+        "tests/knowledge/ccnl_engine/apprenticeship/test_multiservizi_grades_text.py::test_the_pay_of_an_apprentice[7-36-1979.27-2053.03]"
+      ],
+      "remediation": "Recheck the linked tests against articolo 12 at the next renewal."
     },
     {
       "id": "base_salary_hourly_daily_divisors",
@@ -41,11 +67,15 @@
         "section": "Articolo 19"
       },
       "discriminant": "hourly_daily_divisors",
-      "rule": "ccnl/multiservizi-cooperative-confapi:base_salary",
-      "calculation": "base_salary",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Read the clause in the signed text again, then add a test of its own before calling the row implemented."
+      "rule": "src/ccnl_engine/knowledge/agreement/multiservizi-cooperative-confapi.json#work_rules.absence_rules",
+      "calculation": "src/ccnl_engine: absence.day",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_multiservizi_monthly_pay_text.py::test_the_day_of_the_month[cooperative-five]",
+        "tests/knowledge/ccnl_engine/compensation/test_multiservizi_monthly_pay_text.py::test_the_day_of_the_month[cooperative-six]",
+        "tests/knowledge/ccnl_engine/working_time/test_multiservizi_hours_text.py::test_eight_hours_of_overtime[day]"
+      ],
+      "remediation": "Recheck the linked tests against articolo 19 at the next renewal. The hour is a 173rd (parameters.hourly_divisor), the day a 22nd or a 26th."
     },
     {
       "id": "base_salary_ipca_after_2028",
@@ -124,11 +154,14 @@
         "section": "Articolo 66"
       },
       "discriminant": "onbsi_threshold_20_hours",
-      "rule": "ccnl/multiservizi-cooperative-confapi:bilateral_funds",
-      "calculation": "bilateral_funds",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Read the clause in the signed text again, then add a test of its own before calling the row implemented."
+      "rule": "src/ccnl_engine/knowledge/agreement/multiservizi-cooperative-confapi.json#parameters.health_funds",
+      "calculation": "src/ccnl_engine: fund",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_multiservizi_monthly_pay_text.py::test_the_bilateral_body_by_hours[cooperative-twenty]",
+        "tests/knowledge/ccnl_engine/compensation/test_multiservizi_monthly_pay_text.py::test_the_bilateral_body_by_hours[cooperative-nineteen]"
+      ],
+      "remediation": "Recheck the linked tests against articolo 66 at the next renewal."
     },
     {
       "id": "board_lodging_free_accommodation",
@@ -140,10 +173,10 @@
       },
       "discriminant": "free_accommodation",
       "rule": "ccnl/multiservizi-cooperative-confapi:board_lodging",
-      "calculation": "board_lodging",
-      "state": "unverified",
+      "calculation": "No amount passes through the payslip",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Read the clause in the signed text again, then add a test of its own before calling the row implemented."
+      "remediation": "Art. 25 (p. 45): the lodging the firm asks the worker to stay in for the service is free, so nothing is withheld or paid. A taxable benefit, if any, is a benefit in kind the caller states."
     },
     {
       "id": "bonus_pdr_company",
@@ -155,10 +188,10 @@
       },
       "discriminant": "company",
       "rule": "ccnl/multiservizi-cooperative-confapi:bonus_pdr",
-      "calculation": "bonus_pdr",
-      "state": "unverified",
+      "calculation": "No amount passes through the payslip",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Read the clause in the signed text again, then add a test of its own before calling the row implemented."
+      "remediation": "Art. 3 leaves the premio di risultato to the company agreements: no national amount. A premium agreed there is paid with the variable pay events."
     },
     {
       "id": "duty_allowance_cash_handling",
@@ -169,11 +202,14 @@
         "section": "Articolo 24"
       },
       "discriminant": "cash_handling",
-      "rule": "ccnl/multiservizi-cooperative-confapi:duty_allowance",
-      "calculation": "duty_allowance",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Read the clause in the signed text again, then add a test of its own before calling the row implemented."
+      "rule": "src/ccnl_engine/knowledge/agreement/multiservizi-cooperative-confapi.json#levels.fixed_allowances",
+      "calculation": "src/ccnl_engine: compensation.element",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_multiservizi_monthly_pay_text.py::test_the_allowances_of_the_duties[cash]",
+        "tests/knowledge/ccnl_engine/compensation/test_multiservizi_monthly_pay_text.py::test_the_allowances_of_the_duties[collection]"
+      ],
+      "remediation": "Recheck the linked tests against articolo 24 at the next renewal. The caller states the duty as a role; the hourly amounts are paid on the 173 hours of the month."
     },
     {
       "id": "duty_allowance_difficult_work",
@@ -184,11 +220,13 @@
         "section": "Articolo 24"
       },
       "discriminant": "difficult_work",
-      "rule": "ccnl/multiservizi-cooperative-confapi:duty_allowance",
-      "calculation": "duty_allowance",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Read the clause in the signed text again, then add a test of its own before calling the row implemented."
+      "rule": "src/ccnl_engine/knowledge/agreement/multiservizi-cooperative-confapi.json#parameters.daily_presence_allowances",
+      "calculation": "src/ccnl_engine: compensation.presence",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/compensation/test_multiservizi_hardship.py::test_a_run_pays_the_hardship_days[cooperative]"
+      ],
+      "remediation": "Recheck the linked tests against articolo 24 at the next renewal. The caller states the role lavoro_disagiato and the days."
     },
     {
       "id": "duty_allowance_industrial_premises",
@@ -199,11 +237,14 @@
         "section": "Articolo 24"
       },
       "discriminant": "industrial_premises",
-      "rule": "ccnl/multiservizi-cooperative-confapi:duty_allowance",
-      "calculation": "duty_allowance",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Read the clause in the signed text again, then add a test of its own before calling the row implemented."
+      "rule": "src/ccnl_engine/knowledge/agreement/multiservizi-cooperative-confapi.json#levels.fixed_allowances",
+      "calculation": "src/ccnl_engine: compensation.element",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_multiservizi_monthly_pay_text.py::test_the_allowances_of_the_duties[slag]",
+        "tests/knowledge/ccnl_engine/compensation/test_multiservizi_monthly_pay_text.py::test_the_allowances_of_the_duties[industrial]"
+      ],
+      "remediation": "Recheck the linked tests against articolo 24 at the next renewal. The caller states the duty as a role; the hourly amounts are paid on the 173 hours of the month."
     },
     {
       "id": "duty_allowance_radiation",
@@ -214,11 +255,13 @@
         "section": "Articolo 24"
       },
       "discriminant": "radiation",
-      "rule": "ccnl/multiservizi-cooperative-confapi:duty_allowance",
-      "calculation": "duty_allowance",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Read the clause in the signed text again, then add a test of its own before calling the row implemented."
+      "rule": "src/ccnl_engine/knowledge/agreement/multiservizi-cooperative-confapi.json#levels.fixed_allowances",
+      "calculation": "src/ccnl_engine: compensation.element",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_multiservizi_monthly_pay_text.py::test_the_allowances_of_the_duties[radiation]"
+      ],
+      "remediation": "Recheck the linked tests against articolo 24 at the next renewal. The caller states the duty as a role; the hourly amounts are paid on the 173 hours of the month."
     },
     {
       "id": "duty_allowance_underground",
@@ -229,11 +272,13 @@
         "section": "Articolo 24"
       },
       "discriminant": "underground",
-      "rule": "ccnl/multiservizi-cooperative-confapi:duty_allowance",
-      "calculation": "duty_allowance",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Read the clause in the signed text again, then add a test of its own before calling the row implemented."
+      "rule": "src/ccnl_engine/knowledge/agreement/multiservizi-cooperative-confapi.json#levels.fixed_allowances",
+      "calculation": "src/ccnl_engine: compensation.element",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_multiservizi_monthly_pay_text.py::test_the_allowances_of_the_duties[underground]"
+      ],
+      "remediation": "Recheck the linked tests against articolo 24 at the next renewal. The caller states the duty as a role; the hourly amounts are paid on the 173 hours of the month."
     },
     {
       "id": "fourteenth_month_global_accrual",
@@ -244,11 +289,14 @@
         "section": "Articolo 21"
       },
       "discriminant": "global_accrual",
-      "rule": "ccnl/multiservizi-cooperative-confapi:fourteenth_month",
-      "calculation": "fourteenth_month",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Read the clause in the signed text again, then add a test of its own before calling the row implemented."
+      "rule": "src/ccnl_engine/knowledge/agreement/multiservizi-cooperative-confapi.json#parameters.additional_months",
+      "calculation": "src/ccnl_engine: extra_month",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_multiservizi_monthly_pay_text.py::test_the_twelfths_of_the_extra_months[cooperative-14th-fifteen-days]",
+        "tests/knowledge/ccnl_engine/compensation/test_multiservizi_monthly_pay_text.py::test_the_twelfths_of_the_extra_months[cooperative-14th-sixteen-days]"
+      ],
+      "remediation": "Recheck the linked tests against articolo 21 at the next renewal. The run is that of June, the end of the reference period, paid by 15 July."
     },
     {
       "id": "health_funds_asim_hours_and_enrolment",
@@ -319,11 +367,13 @@
         "section": "Articolo 42"
       },
       "discriminant": "rol_40_hours",
-      "rule": "ccnl/multiservizi-cooperative-confapi:leave",
-      "calculation": "leave",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Read the clause in the signed text again, then add a test of its own before calling the row implemented."
+      "rule": "src/ccnl_engine/knowledge/agreement/multiservizi-cooperative-confapi.json#work_rules.leave_rules.permits",
+      "calculation": "src/ccnl_engine: leave.accrual",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/leave/test_multiservizi_leave_text.py::test_the_hours_of_reduction[cooperative]"
+      ],
+      "remediation": "Recheck the linked tests against articolo 42 at the next renewal."
     },
     {
       "id": "leave_student_exams",
@@ -413,11 +463,13 @@
         "section": "Articolo 38"
       },
       "discriminant": "continuous_in_deferred_pay",
-      "rule": "ccnl/multiservizi-cooperative-confapi:night_work",
-      "calculation": "night_work",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Read the clause in the signed text again, then add a test of its own before calling the row implemented."
+      "rule": "src/ccnl_engine/knowledge/agreement/multiservizi-cooperative-confapi.json#work_rules.time_supplements",
+      "calculation": "src/ccnl_engine: individual_element",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_multiservizi_hours_text.py::test_the_continuous_night_work_in_every_pay[cooperative]"
+      ],
+      "remediation": "Recheck the linked tests against articolo 38 at the next renewal. The caller states the monthly premium as the element notturno_continuativo and posts no night event for those hours."
     },
     {
       "id": "overtime_day_night_holiday",
@@ -428,11 +480,21 @@
         "section": "Articolo 38"
       },
       "discriminant": "day_night_holiday",
-      "rule": "ccnl/multiservizi-cooperative-confapi:overtime",
-      "calculation": "overtime",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Read the clause in the signed text again, then add a test of its own before calling the row implemented."
+      "rule": "src/ccnl_engine/knowledge/agreement/multiservizi-cooperative-confapi.json#work_rules.time_supplements.overtime_bands",
+      "calculation": "src/ccnl_engine: overtime",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_multiservizi_hours_text.py::test_eight_hours_of_overtime[day]",
+        "tests/knowledge/ccnl_engine/working_time/test_multiservizi_hours_text.py::test_eight_hours_of_overtime[night]",
+        "tests/knowledge/ccnl_engine/working_time/test_multiservizi_hours_text.py::test_eight_hours_of_overtime[holiday]",
+        "tests/knowledge/ccnl_engine/working_time/test_multiservizi_hours_text.py::test_eight_hours_of_overtime[night-holiday]",
+        "tests/knowledge/ccnl_engine/working_time/test_multiservizi_hours_text.py::test_eight_hours_of_overtime[rest-day]",
+        "tests/knowledge/ccnl_engine/working_time/test_multiservizi_hours_text.py::test_a_holiday_worked_pays_its_hours[cooperative-day]",
+        "tests/knowledge/ccnl_engine/working_time/test_multiservizi_hours_text.py::test_a_holiday_worked_pays_its_hours[cooperative-night]",
+        "tests/knowledge/ccnl_engine/working_time/test_multiservizi_hours_text.py::test_a_holiday_worked_pays_its_hours[cooperative-seniority-day]",
+        "tests/knowledge/ccnl_engine/working_time/test_multiservizi_hours_text.py::test_a_holiday_worked_pays_its_hours[cooperative-seniority-night]"
+      ],
+      "remediation": "Recheck the linked tests against articolo 38 at the next renewal. The hours of a public holiday are added to the monthly pay on art. 41 and L. 260/1949 art. 5, a reading art. 38 does not state."
     },
     {
       "id": "overtime_part_time_supplementary_28",
@@ -443,11 +505,14 @@
         "section": "Articolo 33"
       },
       "discriminant": "part_time_supplementary_28",
-      "rule": "ccnl/multiservizi-cooperative-confapi:overtime",
-      "calculation": "overtime",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Read the clause in the signed text again, then add a test of its own before calling the row implemented."
+      "rule": "src/ccnl_engine/knowledge/agreement/multiservizi-cooperative-confapi.json#work_rules.time_supplements.overtime_bands[code=OT_SUPPLEMENTARE]",
+      "calculation": "src/ccnl_engine: overtime",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_multiservizi_hours_text.py::test_eight_hours_of_a_part_time[supplementary]",
+        "tests/knowledge/ccnl_engine/working_time/test_multiservizi_hours_text.py::test_eight_hours_of_a_part_time[added]"
+      ],
+      "remediation": "Recheck the linked tests against articolo 33 at the next renewal."
     },
     {
       "id": "part_time_apprentice_minimum",
@@ -459,10 +524,10 @@
       },
       "discriminant": "apprentice_minimum",
       "rule": "ccnl/multiservizi-cooperative-confapi:part_time",
-      "calculation": "part_time",
-      "state": "unverified",
+      "calculation": "No amount passes through the payslip",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Read the clause in the signed text again, then add a test of its own before calling the row implemented."
+      "remediation": "Allegato 8 (p. 122): the part-time of an apprentice is at least half the full time, a limit on the contract. The pay follows the hours stated."
     },
     {
       "id": "part_time_elastic_placement",
@@ -473,11 +538,13 @@
         "section": "Articolo 33"
       },
       "discriminant": "elastic_placement",
-      "rule": "ccnl/multiservizi-cooperative-confapi:part_time",
-      "calculation": "part_time",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Read the clause in the signed text again, then add a test of its own before calling the row implemented."
+      "rule": "src/ccnl_engine/knowledge/agreement/multiservizi-cooperative-confapi.json#work_rules.time_supplements.overtime_bands[code=OT_CLAUSOLA_FLESSIBILE]",
+      "calculation": "src/ccnl_engine: overtime",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_multiservizi_hours_text.py::test_eight_hours_of_a_part_time[moved]"
+      ],
+      "remediation": "Recheck the linked tests against articolo 33 at the next renewal."
     },
     {
       "id": "pension_fund_fondapi_previdenza_cooperativa",
@@ -488,11 +555,16 @@
         "section": "Articolo 54"
       },
       "discriminant": "fondapi_previdenza_cooperativa",
-      "rule": "ccnl/multiservizi-cooperative-confapi:pension_fund",
-      "calculation": "pension_fund",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Read the clause in the signed text again, then add a test of its own before calling the row implemented."
+      "rule": "src/ccnl_engine/knowledge/agreement/multiservizi-cooperative-confapi.json#parameters.employer_funds",
+      "calculation": "src/ccnl_engine: pension_fund",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/pension_fund/test_multiservizi_cooperative_funds_text.py::test_the_funds_on_the_bases_of_2001[FONDAPI-2par115-9.13-0.91]",
+        "tests/knowledge/ccnl_engine/pension_fund/test_multiservizi_cooperative_funds_text.py::test_the_funds_on_the_bases_of_2001[FONDAPI-2-8.93-0.89]",
+        "tests/knowledge/ccnl_engine/pension_fund/test_multiservizi_cooperative_funds_text.py::test_the_funds_on_the_bases_of_2001[PREVIDENZA_COOPERATIVA-2par115-9.13-0.91]",
+        "tests/knowledge/ccnl_engine/pension_fund/test_multiservizi_cooperative_funds_text.py::test_the_funds_on_the_bases_of_2001[PREVIDENZA_COOPERATIVA-2-8.93-0.89]"
+      ],
+      "remediation": "Recheck the linked tests against articolo 54 at the next renewal."
     },
     {
       "id": "pension_fund_historical_level_bases",
@@ -503,11 +575,32 @@
         "section": "Appendice Articolo 54"
       },
       "discriminant": "historical_level_bases",
-      "rule": "ccnl/multiservizi-cooperative-confapi:pension_fund",
-      "calculation": "pension_fund",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Read the clause in the signed text again, then add a test of its own before calling the row implemented."
+      "rule": "src/ccnl_engine/knowledge/agreement/multiservizi-cooperative-confapi.json#parameters.employer_funds",
+      "calculation": "src/ccnl_engine: pension_fund",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/pension_fund/test_multiservizi_cooperative_funds_text.py::test_the_funds_on_the_bases_of_2001[FONDAPI-Q-12.23-1.22]",
+        "tests/knowledge/ccnl_engine/pension_fund/test_multiservizi_cooperative_funds_text.py::test_the_funds_on_the_bases_of_2001[FONDAPI-7-12.23-1.22]",
+        "tests/knowledge/ccnl_engine/pension_fund/test_multiservizi_cooperative_funds_text.py::test_the_funds_on_the_bases_of_2001[FONDAPI-6-10.90-1.09]",
+        "tests/knowledge/ccnl_engine/pension_fund/test_multiservizi_cooperative_funds_text.py::test_the_funds_on_the_bases_of_2001[FONDAPI-5-9.77-0.98]",
+        "tests/knowledge/ccnl_engine/pension_fund/test_multiservizi_cooperative_funds_text.py::test_the_funds_on_the_bases_of_2001[FONDAPI-4par125-9.53-0.95]",
+        "tests/knowledge/ccnl_engine/pension_fund/test_multiservizi_cooperative_funds_text.py::test_the_funds_on_the_bases_of_2001[FONDAPI-4-9.58-0.96]",
+        "tests/knowledge/ccnl_engine/pension_fund/test_multiservizi_cooperative_funds_text.py::test_the_funds_on_the_bases_of_2001[FONDAPI-3-9.20-0.92]",
+        "tests/knowledge/ccnl_engine/pension_fund/test_multiservizi_cooperative_funds_text.py::test_the_funds_on_the_bases_of_2001[FONDAPI-2par115-9.13-0.91]",
+        "tests/knowledge/ccnl_engine/pension_fund/test_multiservizi_cooperative_funds_text.py::test_the_funds_on_the_bases_of_2001[FONDAPI-2-8.93-0.89]",
+        "tests/knowledge/ccnl_engine/pension_fund/test_multiservizi_cooperative_funds_text.py::test_the_funds_on_the_bases_of_2001[FONDAPI-1-8.71-0.87]",
+        "tests/knowledge/ccnl_engine/pension_fund/test_multiservizi_cooperative_funds_text.py::test_the_funds_on_the_bases_of_2001[PREVIDENZA_COOPERATIVA-Q-12.23-1.22]",
+        "tests/knowledge/ccnl_engine/pension_fund/test_multiservizi_cooperative_funds_text.py::test_the_funds_on_the_bases_of_2001[PREVIDENZA_COOPERATIVA-7-12.23-1.22]",
+        "tests/knowledge/ccnl_engine/pension_fund/test_multiservizi_cooperative_funds_text.py::test_the_funds_on_the_bases_of_2001[PREVIDENZA_COOPERATIVA-6-10.90-1.09]",
+        "tests/knowledge/ccnl_engine/pension_fund/test_multiservizi_cooperative_funds_text.py::test_the_funds_on_the_bases_of_2001[PREVIDENZA_COOPERATIVA-5-9.77-0.98]",
+        "tests/knowledge/ccnl_engine/pension_fund/test_multiservizi_cooperative_funds_text.py::test_the_funds_on_the_bases_of_2001[PREVIDENZA_COOPERATIVA-4par125-9.53-0.95]",
+        "tests/knowledge/ccnl_engine/pension_fund/test_multiservizi_cooperative_funds_text.py::test_the_funds_on_the_bases_of_2001[PREVIDENZA_COOPERATIVA-4-9.58-0.96]",
+        "tests/knowledge/ccnl_engine/pension_fund/test_multiservizi_cooperative_funds_text.py::test_the_funds_on_the_bases_of_2001[PREVIDENZA_COOPERATIVA-3-9.20-0.92]",
+        "tests/knowledge/ccnl_engine/pension_fund/test_multiservizi_cooperative_funds_text.py::test_the_funds_on_the_bases_of_2001[PREVIDENZA_COOPERATIVA-2par115-9.13-0.91]",
+        "tests/knowledge/ccnl_engine/pension_fund/test_multiservizi_cooperative_funds_text.py::test_the_funds_on_the_bases_of_2001[PREVIDENZA_COOPERATIVA-2-8.93-0.89]",
+        "tests/knowledge/ccnl_engine/pension_fund/test_multiservizi_cooperative_funds_text.py::test_the_funds_on_the_bases_of_2001[PREVIDENZA_COOPERATIVA-1-8.71-0.87]"
+      ],
+      "remediation": "Recheck the linked tests against appendice articolo 54 at the next renewal."
     },
     {
       "id": "pension_fund_joining_fees",
@@ -533,11 +626,13 @@
         "section": "Articolo 10"
       },
       "discriminant": "monthly",
-      "rule": "ccnl/multiservizi-cooperative-confapi:quadri_allowance",
-      "calculation": "quadri_allowance",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Read the clause in the signed text again, then add a test of its own before calling the row implemented."
+      "rule": "src/ccnl_engine/knowledge/agreement/multiservizi-cooperative-confapi.json#levels[code=Q].fixed_allowances",
+      "calculation": "src/ccnl_engine: compensation.element",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_multiservizi_monthly_pay_text.py::test_the_quadri_have_their_allowance[cooperative]"
+      ],
+      "remediation": "Recheck the linked tests against articolo 10 at the next renewal."
     },
     {
       "id": "seniority_apprentice_time",
@@ -548,11 +643,13 @@
         "section": "Allegato 8"
       },
       "discriminant": "apprentice_time",
-      "rule": "ccnl/multiservizi-cooperative-confapi:seniority",
-      "calculation": "seniority",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Read the clause in the signed text again, then add a test of its own before calling the row implemented."
+      "rule": "src/ccnl_engine/knowledge/agreement/multiservizi-cooperative-confapi.json#parameters.seniority_increments.apprentice_amount",
+      "calculation": "src/ccnl_engine: seniority",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/seniority/test_multiservizi_scatti_text.py::test_the_apprenticeship_counts_for_the_scatti[cooperative]"
+      ],
+      "remediation": "Recheck the linked tests against allegato 8 at the next renewal."
     },
     {
       "id": "seniority_apprentice_transfer",
@@ -563,11 +660,14 @@
         "section": "Articolo 4"
       },
       "discriminant": "apprentice_transfer",
-      "rule": "ccnl/multiservizi-cooperative-confapi:seniority",
-      "calculation": "seniority",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Read the clause in the signed text again, then add a test of its own before calling the row implemented."
+      "rule": "src/ccnl_engine/knowledge/agreement/multiservizi-cooperative-confapi.json#parameters.seniority_increments",
+      "calculation": "src/ccnl_engine: seniority",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/seniority/test_multiservizi_scatti_text.py::test_the_years_with_the_firm_before[cooperative]",
+        "tests/knowledge/ccnl_engine/seniority/test_multiservizi_scatti_text.py::test_the_apprenticeship_counts_for_the_scatti[cooperative]"
+      ],
+      "remediation": "Recheck the linked tests against articolo 4 at the next renewal. The caller states the service with the firm before (SeniorityFact)."
     },
     {
       "id": "seniority_impiegati",
@@ -578,11 +678,14 @@
         "section": "Articolo 22"
       },
       "discriminant": "impiegati",
-      "rule": "ccnl/multiservizi-cooperative-confapi:seniority",
-      "calculation": "seniority",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Read the clause in the signed text again, then add a test of its own before calling the row implemented."
+      "rule": "src/ccnl_engine/knowledge/agreement/multiservizi-cooperative-confapi.json#parameters.seniority_increments",
+      "calculation": "src/ccnl_engine: seniority",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/seniority/test_multiservizi_scatti_text.py::test_the_scatti_are_eight[cooperative]",
+        "tests/knowledge/ccnl_engine/seniority/test_multiservizi_scatti_text.py::test_the_passage_of_level[cooperative-impiegato]"
+      ],
+      "remediation": "Recheck the linked tests against articolo 22 at the next renewal."
     },
     {
       "id": "seniority_impiegati_table",
@@ -610,11 +713,17 @@
         "section": "Articolo 22"
       },
       "discriminant": "operai_sector",
-      "rule": "ccnl/multiservizi-cooperative-confapi:seniority",
-      "calculation": "seniority",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Read the clause in the signed text again, then add a test of its own before calling the row implemented."
+      "rule": "src/ccnl_engine/knowledge/agreement/multiservizi-cooperative-confapi.json#parameters.seniority_increments",
+      "calculation": "src/ccnl_engine: seniority",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/seniority/test_multiservizi_scatti_text.py::test_the_operai_from_the_fifth_year[fourth-year-cooperative]",
+        "tests/knowledge/ccnl_engine/seniority/test_multiservizi_scatti_text.py::test_the_operai_from_the_fifth_year[fifth-year-cooperative]",
+        "tests/knowledge/ccnl_engine/seniority/test_multiservizi_scatti_text.py::test_the_operai_from_the_fifth_year[twenty-years-cooperative]",
+        "tests/knowledge/ccnl_engine/seniority/test_multiservizi_scatti_text.py::test_the_years_with_the_firm_before[cooperative]",
+        "tests/knowledge/ccnl_engine/seniority/test_multiservizi_scatti_text.py::test_the_passage_of_level[cooperative-operaio]"
+      ],
+      "remediation": "Recheck the linked tests against articolo 22 at the next renewal. The caller states the service in the sector (SeniorityFact)."
     },
     {
       "id": "seniority_operai_table",
@@ -625,11 +734,20 @@
         "section": "Appendice Articolo 22"
       },
       "discriminant": "operai_table",
-      "rule": "ccnl/multiservizi-cooperative-confapi:seniority",
-      "calculation": "seniority",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Read the clause in the signed text again, then add a test of its own before calling the row implemented."
+      "rule": "src/ccnl_engine/knowledge/agreement/multiservizi-cooperative-confapi.json#parameters.seniority_increments",
+      "calculation": "src/ccnl_engine: seniority",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/seniority/test_multiservizi_scatti_text.py::test_the_table_of_the_operai[1-51.02-cooperative]",
+        "tests/knowledge/ccnl_engine/seniority/test_multiservizi_scatti_text.py::test_the_table_of_the_operai[2-54.39-cooperative]",
+        "tests/knowledge/ccnl_engine/seniority/test_multiservizi_scatti_text.py::test_the_table_of_the_operai[2par115-55.50-cooperative]",
+        "tests/knowledge/ccnl_engine/seniority/test_multiservizi_scatti_text.py::test_the_table_of_the_operai[3-58.18-cooperative]",
+        "tests/knowledge/ccnl_engine/seniority/test_multiservizi_scatti_text.py::test_the_table_of_the_operai[4par125-62.59-cooperative]",
+        "tests/knowledge/ccnl_engine/seniority/test_multiservizi_scatti_text.py::test_the_table_of_the_operai[4-63.15-cooperative]",
+        "tests/knowledge/ccnl_engine/seniority/test_multiservizi_scatti_text.py::test_the_table_of_the_operai[5-66.77-cooperative]",
+        "tests/knowledge/ccnl_engine/seniority/test_multiservizi_scatti_text.py::test_the_table_of_the_operai[6-82.99-cooperative]"
+      ],
+      "remediation": "Recheck the linked tests against appendice articolo 22 at the next renewal."
     },
     {
       "id": "sickness_fixed_term_comporto",
@@ -655,11 +773,17 @@
         "section": "Articolo 51"
       },
       "discriminant": "impiegati_5_7_months",
-      "rule": "ccnl/multiservizi-cooperative-confapi:sickness",
-      "calculation": "sickness",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Read the clause in the signed text again, then add a test of its own before calling the row implemented."
+      "rule": "src/ccnl_engine/knowledge/agreement/multiservizi-cooperative-confapi.json#work_rules.sickness_rules_by_category",
+      "calculation": "src/ccnl_engine: sickness",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/sickness/test_multiservizi_sickness_text.py::test_half_the_pay_in_september[impiegato]",
+        "tests/knowledge/ccnl_engine/sickness/test_multiservizi_sickness_text.py::test_half_the_pay_in_september[quadro]",
+        "tests/knowledge/ccnl_engine/sickness/test_multiservizi_sickness_text.py::test_the_whole_gross_pay_in_the_first_five_months[impiegato]",
+        "tests/knowledge/ccnl_engine/sickness/test_multiservizi_sickness_text.py::test_the_whole_gross_pay_in_the_first_five_months[quadro]",
+        "tests/knowledge/ccnl_engine/sickness/test_multiservizi_sickness_text.py::test_the_quadro_in_june[cooperative]"
+      ],
+      "remediation": "Recheck the linked tests against articolo 51 at the next renewal."
     },
     {
       "id": "sickness_operai_180_270_days",
@@ -670,11 +794,14 @@
         "section": "Articolo 51"
       },
       "discriminant": "operai_180_270_days",
-      "rule": "ccnl/multiservizi-cooperative-confapi:sickness",
-      "calculation": "sickness",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Read the clause in the signed text again, then add a test of its own before calling the row implemented."
+      "rule": "src/ccnl_engine/knowledge/agreement/multiservizi-cooperative-confapi.json#work_rules.sickness_rules",
+      "calculation": "src/ccnl_engine: sickness",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/sickness/test_multiservizi_sickness_text.py::test_half_the_pay_in_september[operaio]",
+        "tests/knowledge/ccnl_engine/sickness/test_multiservizi_sickness_text.py::test_the_operaio_after_the_270th_day"
+      ],
+      "remediation": "Recheck the linked tests against articolo 51 at the next renewal."
     },
     {
       "id": "sickness_rolling_comporto",
@@ -685,11 +812,13 @@
         "section": "Articolo 51"
       },
       "discriminant": "rolling_comporto",
-      "rule": "ccnl/multiservizi-cooperative-confapi:sickness",
-      "calculation": "sickness",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Read the clause in the signed text again, then add a test of its own before calling the row implemented."
+      "rule": "src/ccnl_engine/knowledge/agreement/multiservizi-cooperative-confapi.json#work_rules.sickness_rules.comporto_windows",
+      "calculation": "src/ccnl_engine: sickness.comporto",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/sickness/test_comporto_texts.py::test_the_comporto_summed_over_a_window[multiservizi-cooperative-confapi-36-365]"
+      ],
+      "remediation": "Recheck the linked tests against articolo 51 at the next renewal. Twelve months are read as 365 days."
     },
     {
       "id": "sixth_day_work_premium",
@@ -700,11 +829,13 @@
         "section": "Articolo 30"
       },
       "discriminant": "premium",
-      "rule": "ccnl/multiservizi-cooperative-confapi:sixth_day_work",
-      "calculation": "sixth_day_work",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Read the clause in the signed text again, then add a test of its own before calling the row implemented."
+      "rule": "src/ccnl_engine/knowledge/agreement/multiservizi-cooperative-confapi.json#work_rules.time_supplements.overtime_bands",
+      "calculation": "src/ccnl_engine: overtime",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_multiservizi_hours_text.py::test_eight_hours_of_overtime[sixth-day]"
+      ],
+      "remediation": "Recheck the linked tests against articolo 30 at the next renewal. The caller posts the hours of the sixth day as OvertimeKind.SATURDAY; a company agreement may leave the 25% out."
     },
     {
       "id": "sunday_holiday_coincident_rest",
@@ -715,11 +846,15 @@
         "section": "Articolo 41"
       },
       "discriminant": "coincident_rest",
-      "rule": "ccnl/multiservizi-cooperative-confapi:sunday_holiday",
-      "calculation": "sunday_holiday",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Read the clause in the signed text again, then add a test of its own before calling the row implemented."
+      "rule": "src/ccnl_engine/knowledge/agreement/multiservizi-cooperative-confapi.json#work_rules.sunday_holidays",
+      "calculation": "src/ccnl_engine: sunday_holiday",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_multiservizi_hours_text.py::test_a_holiday_on_the_weekly_rest[cooperative-4-october]",
+        "tests/knowledge/ccnl_engine/working_time/test_multiservizi_hours_text.py::test_a_holiday_on_the_weekly_rest[cooperative-1-and-4-november]",
+        "tests/knowledge/ccnl_engine/working_time/test_multiservizi_hours_text.py::test_a_holiday_on_the_weekly_rest[cooperative-2-june-on-the-rest]"
+      ],
+      "remediation": "Recheck the linked tests against articolo 41 at the next renewal."
     },
     {
       "id": "sunday_holiday_shifted_rest_day",
@@ -746,10 +881,10 @@
       },
       "discriminant": "change_of_contract",
       "rule": "ccnl/multiservizi-cooperative-confapi:termination_notice",
-      "calculation": "termination_notice",
-      "state": "unverified",
+      "calculation": "No amount passes through the payslip",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Read the clause in the signed text again, then add a test of its own before calling the row implemented."
+      "remediation": "Art. 4 (p. 19): the outgoing firm is exempt from the indemnity in lieu of notice for the staff who pass to the new one. The caller posts no notice event for them."
     },
     {
       "id": "termination_notice_impiegati_levels_tenure",
@@ -760,11 +895,17 @@
         "section": "Articolo 57"
       },
       "discriminant": "impiegati_levels_tenure",
-      "rule": "ccnl/multiservizi-cooperative-confapi:termination_notice",
-      "calculation": "termination_notice",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Read the clause in the signed text again, then add a test of its own before calling the row implemented."
+      "rule": "src/ccnl_engine/knowledge/agreement/multiservizi-cooperative-confapi.json#work_rules.notice",
+      "calculation": "src/ccnl_engine: termination_notice",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/termination/test_multiservizi_end_text.py::test_the_notice_of_the_impiegati[seventh-cooperative]",
+        "tests/knowledge/ccnl_engine/termination/test_multiservizi_end_text.py::test_the_notice_of_the_impiegati[quadri-cooperative]",
+        "tests/knowledge/ccnl_engine/termination/test_multiservizi_end_text.py::test_the_notice_of_the_impiegati[sixth-cooperative]",
+        "tests/knowledge/ccnl_engine/termination/test_multiservizi_end_text.py::test_the_notice_of_the_impiegati[fifth-to-second-cooperative]",
+        "tests/knowledge/ccnl_engine/termination/test_multiservizi_end_text.py::test_the_indemnity_of_the_cooperatives[impiegato]"
+      ],
+      "remediation": "Recheck the linked tests against articolo 57 at the next renewal."
     },
     {
       "id": "termination_notice_operai",
@@ -775,11 +916,21 @@
         "section": "Articolo 57"
       },
       "discriminant": "operai",
-      "rule": "ccnl/multiservizi-cooperative-confapi:termination_notice",
-      "calculation": "termination_notice",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Read the clause in the signed text again, then add a test of its own before calling the row implemented."
+      "rule": "src/ccnl_engine/knowledge/agreement/multiservizi-cooperative-confapi.json#work_rules.notice",
+      "calculation": "src/ccnl_engine: termination_notice",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/termination/test_multiservizi_end_text.py::test_the_notice_of_the_operai[1-cooperative]",
+        "tests/knowledge/ccnl_engine/termination/test_multiservizi_end_text.py::test_the_notice_of_the_operai[2-cooperative]",
+        "tests/knowledge/ccnl_engine/termination/test_multiservizi_end_text.py::test_the_notice_of_the_operai[2par115-cooperative]",
+        "tests/knowledge/ccnl_engine/termination/test_multiservizi_end_text.py::test_the_notice_of_the_operai[3-cooperative]",
+        "tests/knowledge/ccnl_engine/termination/test_multiservizi_end_text.py::test_the_notice_of_the_operai[4par125-cooperative]",
+        "tests/knowledge/ccnl_engine/termination/test_multiservizi_end_text.py::test_the_notice_of_the_operai[4-cooperative]",
+        "tests/knowledge/ccnl_engine/termination/test_multiservizi_end_text.py::test_the_notice_of_the_operai[5-cooperative]",
+        "tests/knowledge/ccnl_engine/termination/test_multiservizi_end_text.py::test_the_notice_of_the_operai[6-cooperative]",
+        "tests/knowledge/ccnl_engine/termination/test_multiservizi_end_text.py::test_the_indemnity_of_the_cooperatives[operaio]"
+      ],
+      "remediation": "Recheck the linked tests against articolo 57 at the next renewal."
     },
     {
       "id": "termination_notice_probation",
@@ -790,11 +941,14 @@
         "section": "Articolo 8"
       },
       "discriminant": "probation",
-      "rule": "ccnl/multiservizi-cooperative-confapi:termination_notice",
-      "calculation": "termination_notice",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Read the clause in the signed text again, then add a test of its own before calling the row implemented."
+      "rule": "src/ccnl_engine/knowledge/agreement/multiservizi-cooperative-confapi.json#work_rules.notice",
+      "calculation": "src/ccnl_engine: termination_notice",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/termination/test_multiservizi_end_text.py::test_no_indemnity_in_the_probation[dismissal-cooperative]",
+        "tests/knowledge/ccnl_engine/termination/test_multiservizi_end_text.py::test_no_indemnity_in_the_probation[resignation-cooperative]"
+      ],
+      "remediation": "Recheck the linked tests against articolo 8 at the next renewal. The caller states the end of the probation (probation_until)."
     },
     {
       "id": "termination_notice_probation_end_month",
@@ -820,11 +974,13 @@
         "section": "Articolo 55"
       },
       "discriminant": "included_elements",
-      "rule": "ccnl/multiservizi-cooperative-confapi:termination_tfr",
-      "calculation": "termination_tfr",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Read the clause in the signed text again, then add a test of its own before calling the row implemented."
+      "rule": "src/ccnl_engine/knowledge/agreement/multiservizi-cooperative-confapi.json#work_rules.supplement_tfr",
+      "calculation": "src/ccnl_engine: severance",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/termination/test_multiservizi_end_text.py::test_the_tfr_of_the_cooperatives"
+      ],
+      "remediation": "Recheck the linked tests against articolo 55 at the next renewal. The EDR stays in as an allowance of every month, though the list does not name it."
     },
     {
       "id": "thirteenth_month_global_accrual",
@@ -835,11 +991,14 @@
         "section": "Articolo 20"
       },
       "discriminant": "global_accrual",
-      "rule": "ccnl/multiservizi-cooperative-confapi:thirteenth_month",
-      "calculation": "thirteenth_month",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Read the clause in the signed text again, then add a test of its own before calling the row implemented."
+      "rule": "src/ccnl_engine/knowledge/agreement/multiservizi-cooperative-confapi.json#parameters.additional_months",
+      "calculation": "src/ccnl_engine: extra_month",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_multiservizi_monthly_pay_text.py::test_the_twelfths_of_the_extra_months[cooperative-13th-fifteen-days]",
+        "tests/knowledge/ccnl_engine/compensation/test_multiservizi_monthly_pay_text.py::test_the_twelfths_of_the_extra_months[cooperative-13th-sixteen-days]"
+      ],
+      "remediation": "Recheck the linked tests against articolo 20 at the next renewal."
     },
     {
       "id": "time_bank_multiperiod",
@@ -880,11 +1039,13 @@
         "section": "Articolo 61"
       },
       "discriminant": "delegated_one_percent",
-      "rule": "ccnl/multiservizi-cooperative-confapi:union_dues",
-      "calculation": "union_dues",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Read the clause in the signed text again, then add a test of its own before calling the row implemented."
+      "rule": "src/ccnl_engine/knowledge/agreement/multiservizi-cooperative-confapi.json#work_rules.union_dues",
+      "calculation": "src/ccnl_engine: union_dues",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/personal_withholding/test_union_dues_text.py::test_the_dues_of_the_ccnl_come_off_the_net[multiservizi-cooperative-confapi]"
+      ],
+      "remediation": "Recheck the linked tests against articolo 61 at the next renewal."
     },
     {
       "id": "work_interruption_operai_unannounced_70",
@@ -910,11 +1071,24 @@
         "section": "Allegato 8, Durata"
       },
       "discriminant": "apprentice_duration_current",
-      "rule": "ccnl/multiservizi-cooperative-confapi:worker_category",
-      "calculation": "worker_category",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Read the clause in the signed text again, then add a test of its own before calling the row implemented."
+      "rule": "src/ccnl_engine/knowledge/agreement/multiservizi-cooperative-confapi.json#apprenticeship",
+      "calculation": "src/ccnl_engine: apprenticeship",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/apprenticeship/test_multiservizi_grades_text.py::test_the_pay_of_an_apprentice[2-23-1237.91-1274.61]",
+        "tests/knowledge/ccnl_engine/apprenticeship/test_multiservizi_grades_text.py::test_the_pay_of_an_apprentice[2-24-1303.50-1343.50]",
+        "tests/knowledge/ccnl_engine/apprenticeship/test_multiservizi_grades_text.py::test_the_pay_of_an_apprentice[3-29-1303.50-1343.50]",
+        "tests/knowledge/ccnl_engine/apprenticeship/test_multiservizi_grades_text.py::test_the_pay_of_an_apprentice[3-30-1369.30-1412.60]",
+        "tests/knowledge/ccnl_engine/apprenticeship/test_multiservizi_grades_text.py::test_the_pay_of_an_apprentice[4-29-1369.30-1412.60]",
+        "tests/knowledge/ccnl_engine/apprenticeship/test_multiservizi_grades_text.py::test_the_pay_of_an_apprentice[4-30-1442.86-1489.83]",
+        "tests/knowledge/ccnl_engine/apprenticeship/test_multiservizi_grades_text.py::test_the_pay_of_an_apprentice[5-35-1442.86-1489.83]",
+        "tests/knowledge/ccnl_engine/apprenticeship/test_multiservizi_grades_text.py::test_the_pay_of_an_apprentice[5-36-1529.67-1581.04]",
+        "tests/knowledge/ccnl_engine/apprenticeship/test_multiservizi_grades_text.py::test_the_pay_of_an_apprentice[6-35-1529.67-1581.04]",
+        "tests/knowledge/ccnl_engine/apprenticeship/test_multiservizi_grades_text.py::test_the_pay_of_an_apprentice[6-36-1778.96-1842.82]",
+        "tests/knowledge/ccnl_engine/apprenticeship/test_multiservizi_grades_text.py::test_the_pay_of_an_apprentice[7-35-1778.96-1842.82]",
+        "tests/knowledge/ccnl_engine/apprenticeship/test_multiservizi_grades_text.py::test_the_pay_of_an_apprentice[7-36-1979.27-2053.03]"
+      ],
+      "remediation": "Recheck the linked tests against allegato 8, durata at the next renewal. A shorter term (diploma, laurea) is Apprentice.programme_months."
     },
     {
       "id": "worker_category_level_two_first_18_months",
@@ -926,10 +1100,10 @@
       },
       "discriminant": "level_two_first_18_months",
       "rule": "ccnl/multiservizi-cooperative-confapi:worker_category",
-      "calculation": "worker_category",
-      "state": "unverified",
+      "calculation": "No amount passes through the payslip",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Read the clause in the signed text again, then add a test of its own before calling the row implemented."
+      "remediation": "Art. 10 (p. 30): the impiegati esecutivi are of level 2 for their first 18 months, then of level 3. The caller states the level of the month."
     },
     {
       "id": "worker_category_machine_diameter_cohort",
@@ -941,10 +1115,10 @@
       },
       "discriminant": "machine_diameter_cohort",
       "rule": "ccnl/multiservizi-cooperative-confapi:worker_category",
-      "calculation": "worker_category",
-      "state": "unverified",
+      "calculation": "No amount passes through the payslip",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Read the clause in the signed text again, then add a test of its own before calling the row implemented."
+      "remediation": "Allegato 11 defines the industrial machines of over 60 cm that set the level of a cleaner. The caller states the level."
     },
     {
       "id": "worker_category_mixed_levels",
@@ -955,11 +1129,19 @@
         "section": "Articolo 10"
       },
       "discriminant": "mixed_levels",
-      "rule": "ccnl/multiservizi-cooperative-confapi:worker_category",
-      "calculation": "worker_category",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Read the clause in the signed text again, then add a test of its own before calling the row implemented."
+      "rule": "src/ccnl_engine/knowledge/agreement/multiservizi-cooperative-confapi.json#levels[*].category",
+      "calculation": "src/ccnl_engine: worker_category",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/seniority/test_multiservizi_scatti_text.py::test_the_table_of_the_operai[3-58.18-cooperative]",
+        "tests/knowledge/ccnl_engine/seniority/test_multiservizi_scatti_text.py::test_the_table_of_the_operai[4-63.15-cooperative]",
+        "tests/knowledge/ccnl_engine/seniority/test_multiservizi_scatti_text.py::test_the_table_of_the_operai[5-66.77-cooperative]",
+        "tests/knowledge/ccnl_engine/seniority/test_multiservizi_scatti_text.py::test_the_table_of_the_operai[6-82.99-cooperative]",
+        "tests/knowledge/ccnl_engine/seniority/test_multiservizi_scatti_text.py::test_the_scatto_of_each_level[cooperative]",
+        "tests/knowledge/ccnl_engine/termination/test_multiservizi_end_text.py::test_the_indemnity_of_the_cooperatives[operaio]",
+        "tests/knowledge/ccnl_engine/termination/test_multiservizi_end_text.py::test_the_indemnity_of_the_cooperatives[impiegato]"
+      ],
+      "remediation": "Recheck the linked tests against articolo 10 at the next renewal."
     },
     {
       "id": "worker_category_new_sector_nine_months",
@@ -971,10 +1153,10 @@
       },
       "discriminant": "new_sector_nine_months",
       "rule": "ccnl/multiservizi-cooperative-confapi:worker_category",
-      "calculation": "worker_category",
-      "state": "unverified",
+      "calculation": "No amount passes through the payslip",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Read the clause in the signed text again, then add a test of its own before calling the row implemented."
+      "remediation": "Art. 10 (p. 33): who is new to the sector is of level 1 for the first nine months of actual service, then of level 2. The caller states the level of the month."
     },
     {
       "id": "worker_category_prior_apprenticeship_periods",
@@ -985,11 +1167,14 @@
         "section": "Allegato 8"
       },
       "discriminant": "prior_apprenticeship_periods",
-      "rule": "ccnl/multiservizi-cooperative-confapi:worker_category",
-      "calculation": "worker_category",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Read the clause in the signed text again, then add a test of its own before calling the row implemented."
+      "rule": "src/ccnl_engine/knowledge/agreement/multiservizi-cooperative-confapi.json#apprenticeship",
+      "calculation": "src/ccnl_engine: apprenticeship",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/apprenticeship/test_multiservizi_grades_text.py::test_the_pay_of_an_apprentice[3-29-1303.50-1343.50]",
+        "tests/knowledge/ccnl_engine/apprenticeship/test_multiservizi_grades_text.py::test_the_pay_of_an_apprentice[4-15-1369.30-1412.60]"
+      ],
+      "remediation": "Recheck the linked tests against allegato 8 at the next renewal. The months served with other firms are in Apprentice.months_elapsed: the engine cannot check the break of a year or the activity."
     },
     {
       "id": "working_time_apprentice_training_paid",
@@ -1015,11 +1200,14 @@
         "section": "Articolo 32"
       },
       "discriminant": "discontinuous_forty_five",
-      "rule": "ccnl/multiservizi-cooperative-confapi:working_time",
-      "calculation": "working_time",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Read the clause in the signed text again, then add a test of its own before calling the row implemented."
+      "rule": "src/ccnl_engine/knowledge/agreement/multiservizi-cooperative-confapi.json#work_rules.time_supplements.week_divisors",
+      "calculation": "src/ccnl_engine: working_time.week",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_multiservizi_hours_text.py::test_the_discontinuous_work_of_45_hours[cooperative]",
+        "tests/knowledge/ccnl_engine/working_time/test_multiservizi_hours_text.py::test_the_seniority_of_the_45_hours[cooperative]"
+      ],
+      "remediation": "Recheck the linked tests against articolo 32 at the next renewal. The month x 45 / 40 is a reading of art. 19 (a pay of 40 hours); the text does not state it."
     },
     {
       "id": "workplace_injury_operai_100",
