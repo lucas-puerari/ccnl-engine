@@ -180,7 +180,7 @@ when they drift.
 | Status | CCNL rules | Fiscal blocks | Total |
 |---|---:|---:|---:|
 | `verified` | 8 939 | 387 | 9 326 |
-| `derived` | 2 682 | 52 | 2 734 |
+| `derived` | 2 685 | 52 | 2 737 |
 | `assumed` | 0 | 146 | 146 |
 | `missing` | 0 | 0 | 0 |
 
