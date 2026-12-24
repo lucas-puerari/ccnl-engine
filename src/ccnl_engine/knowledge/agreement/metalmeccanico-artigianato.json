@@ -3131,7 +3131,7 @@
     "effective_until": null,
     "source": "https://www.ebna.it/wp-content/uploads/2022/01/CCNL-artigianato-metalmeccanico-2021.pdf",
     "verification_status": "unverified",
-    "source_hash": "f90e2c75f232406ac9aa6c932064c382ccf564b34c8f47da686e03c8556a5e15",
+    "source_hash": "0dd6bc67732f2b02e8eec067cd5e0af409b9bf59b68959294628698d7fb60097",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -4290,7 +4290,7 @@
           "section": "par. 2.1",
           "quote": "in assenza di una contrattazione collettiva che disciplini compiutamente il congedo parentale su base oraria, i genitori lavoratori dipendenti possono fruire del congedo parentale ad ore in misura pari alla metà dell’orario medio giornaliero"
         },
-        "transformation": "The CCNL text read sets no rule on the parental leave by the hour, nor the hours of a day of leave: the general criterion of art. 32 c. 1-ter D.Lgs. 151/2001 applies (documents read: https://c, sha256 6f8424cb05c74d81e1a9e58f2b6c972f6f3d61a9639ded36b4c316e13a4e00e1; https://w, sha256 d186f0321098fc171e06272da7f2acc7ef36eb5c0b12fb9715665ec44b13b472)."
+        "transformation": "The CCNL text read sets no rule on the parental leave by the hour, nor the hours of a day of leave: the general criterion of art. 32 c. 1-ter D.Lgs. 151/2001 applies (documents read: https://confartigianatomarcatrevigiana.it/wp-content/uploads/2024/11/CCNL-MEC-ART.19.11.2425.11.24-BW.pdf, sha256 6f8424cb05c74d81e1a9e58f2b6c972f6f3d61a9639ded36b4c316e13a4e00e1; https://www.ebat.tn.it/wp-content/uploads/2024/02/EBNA-Contratto-CCNL-Area-Meccanica_web_LR_compressed-1.pdf, sha256 f8cd3c42582324aa4484bb2bb9465a5a0a442467aae64e3ea3a1c57e089f3151; https://www.uilmnazionale.it/wp-content/uploads/2021/12/20230126-CCNL-Artigiani-Area-Meccanica-2019-2022-Roma-17-dicembre-2021.pdf, sha256 d186f0321098fc171e06272da7f2acc7ef36eb5c0b12fb9715665ec44b13b472)."
       }
     },
     "sunday_holidays": {

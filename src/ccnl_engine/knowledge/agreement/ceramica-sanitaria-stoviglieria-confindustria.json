@@ -4413,7 +4413,7 @@
     "effective_until": null,
     "source": "https://www.filctemcgil.it/images/download/CONTRATTI/ceramica_piastrelle/240722_CERAMICHE_RINNOVO_1LUGLIO2023_30GIUGNO2027_TABELLE.pdf",
     "verification_status": "unverified",
-    "source_hash": "bf5e23e2a1777ff1037372bb96d4412336bae3d2c415ef957ed2561e0a214dc6",
+    "source_hash": "4b0a066aaf981950ceba39713fbe581071ff964d423dd943faf4382942f40581",
     "published_at": "2026-11-01",
     "source_type": "contracting_party"
   },
@@ -5235,7 +5235,7 @@
           "section": "par. 2.1",
           "quote": "in assenza di una contrattazione collettiva che disciplini compiutamente il congedo parentale su base oraria, i genitori lavoratori dipendenti possono fruire del congedo parentale ad ore in misura pari alla metà dell’orario medio giornaliero"
         },
-        "transformation": "The CCNL text read sets no rule on the parental leave by the hour, nor the hours of a day of leave: the general criterion of art. 32 c. 1-ter D.Lgs. 151/2001 applies (documents read: https://w, sha256 9b93ef29503bb26488f68cfeaa5959552022692f9906703398a87d05244010c5; https://a, sha256 6a62203105c06f3b9d53b1278bce2271beb9a1dcd9a6538b336b461b0a19c154)."
+        "transformation": "The renewal of 22 July 2024 (p. 4) adds to art. 39 that company bargaining can set the ways of the leave by the hour: 'In sede di contrattazione aziendale potranno essere stabilite le modalità di fruizione su base oraria del congedo parentale'. It sets no rule of its own: without a company agreement the general criterion of art. 32 c. 1-ter D.Lgs. 151/2001 applies (documents read: https://www.filctemcgil.it/images/download/CONTRATTI/ceramica_piastrelle/240722_CERAMICHE_RINNOVO_1LUGLIO2023_30GIUGNO2027.pdf, sha256 b3ba1b4418666d8e2dfb9e98787a93006734fb1b887feba2159f0058cdb5593d; https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/allegati?path=archivio/2013/a5dc2df1-dc55-4075-91e6-c584d2408274/15978.pdf, sha256 6a62203105c06f3b9d53b1278bce2271beb9a1dcd9a6538b336b461b0a19c154; https://www.filctemcgil.it/images/download/CONTRATTI/ceramica_piastrelle/201126_CERAMICA_RINNOVO%20CCNL%202020-2023.pdf, sha256 6f931d1fe75ba974637eb4e3c6f2a4571864c56e05aff913f3c417e7b3b4d820; https://www.filctemcgil.it/images/download/CONTRATTI/ceramica_piastrelle/161116_CERAMICA_RINNOVO%20CCNL%202016-2019.pdf, sha256 dbf86daec6db507ed410ce1f6163876802a7e95806d96313a605ef38d6b79236; https://www.filctemcgil.it/images/download/CONTRATTI/ceramica_piastrelle/240722_CERAMICHE_RINNOVO_1LUGLIO2023_30GIUGNO2027_TABELLE.pdf, sha256 9b93ef29503bb26488f68cfeaa5959552022692f9906703398a87d05244010c5)."
       }
     },
     "sunday_holidays": {

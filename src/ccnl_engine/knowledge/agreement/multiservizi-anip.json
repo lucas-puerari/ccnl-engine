@@ -2581,6 +2581,7 @@
             ]
           },
           "role": "maneggio_denaro",
+          "uncommon_role": true,
           "percentage_rate": "0.03",
           "percentage_include_individual": false,
           "provenance": {
@@ -2623,6 +2624,7 @@
             ]
           },
           "role": "riscossione",
+          "uncommon_role": true,
           "percentage_rate": "0.05",
           "percentage_base_allowances": [
             "CONTINGENZA"
@@ -3100,6 +3102,7 @@
             ]
           },
           "role": "maneggio_denaro",
+          "uncommon_role": true,
           "percentage_rate": "0.03",
           "percentage_include_individual": false,
           "provenance": {
@@ -3142,6 +3145,7 @@
             ]
           },
           "role": "riscossione",
+          "uncommon_role": true,
           "percentage_rate": "0.05",
           "percentage_base_allowances": [
             "CONTINGENZA"
@@ -3612,6 +3616,7 @@
             ]
           },
           "role": "maneggio_denaro",
+          "uncommon_role": true,
           "percentage_rate": "0.03",
           "percentage_include_individual": false,
           "provenance": {
@@ -3654,6 +3659,7 @@
             ]
           },
           "role": "riscossione",
+          "uncommon_role": true,
           "percentage_rate": "0.05",
           "percentage_base_allowances": [
             "CONTINGENZA"
@@ -4173,6 +4179,7 @@
             ]
           },
           "role": "riscossione",
+          "uncommon_role": true,
           "percentage_rate": "0.05",
           "percentage_base_allowances": [
             "CONTINGENZA"
@@ -4685,6 +4692,7 @@
             ]
           },
           "role": "riscossione",
+          "uncommon_role": true,
           "percentage_rate": "0.05",
           "percentage_base_allowances": [
             "CONTINGENZA"
@@ -5204,6 +5212,7 @@
             ]
           },
           "role": "riscossione",
+          "uncommon_role": true,
           "percentage_rate": "0.05",
           "percentage_base_allowances": [
             "CONTINGENZA"
@@ -5721,6 +5730,7 @@
             ]
           },
           "role": "riscossione",
+          "uncommon_role": true,
           "percentage_rate": "0.05",
           "percentage_base_allowances": [
             "CONTINGENZA"
@@ -6196,6 +6206,7 @@
             ]
           },
           "role": "maneggio_denaro",
+          "uncommon_role": true,
           "percentage_rate": "0.03",
           "percentage_include_individual": false,
           "provenance": {
@@ -6238,6 +6249,7 @@
             ]
           },
           "role": "riscossione",
+          "uncommon_role": true,
           "percentage_rate": "0.05",
           "percentage_base_allowances": [
             "CONTINGENZA"
@@ -6713,6 +6725,7 @@
             ]
           },
           "role": "maneggio_denaro",
+          "uncommon_role": true,
           "percentage_rate": "0.03",
           "percentage_include_individual": false,
           "provenance": {
@@ -6755,6 +6768,7 @@
             ]
           },
           "role": "riscossione",
+          "uncommon_role": true,
           "percentage_rate": "0.05",
           "percentage_base_allowances": [
             "CONTINGENZA"
@@ -7271,6 +7285,7 @@
             ]
           },
           "role": "maneggio_denaro",
+          "uncommon_role": true,
           "percentage_rate": "0.03",
           "percentage_include_individual": false,
           "provenance": {
@@ -7313,6 +7328,7 @@
             ]
           },
           "role": "riscossione",
+          "uncommon_role": true,
           "percentage_rate": "0.05",
           "percentage_base_allowances": [
             "CONTINGENZA"
@@ -7851,7 +7867,7 @@
     "effective_until": null,
     "source": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/139292",
     "verification_status": "unverified",
-    "source_hash": "66ed8d60cf13c394bf61da6ae6c49c263648bbf4ba24d2e756baea2db443a076",
+    "source_hash": "b86cdc13d300bdb2c09e3ba0f167c83f5da681a151656acde5a94c356249408e",
     "published_at": "2026-09-07",
     "source_type": "official_primary"
   },
@@ -8899,7 +8915,7 @@
           "section": "par. 2.1",
           "quote": "in assenza di una contrattazione collettiva che disciplini compiutamente il congedo parentale su base oraria, i genitori lavoratori dipendenti possono fruire del congedo parentale ad ore in misura pari alla metà dell’orario medio giornaliero"
         },
-        "transformation": "The CCNL text read sets no rule on the parental leave by the hour, nor the hours of a day of leave: the general criterion of art. 32 c. 1-ter D.Lgs. 151/2001 applies (documents read: https://a, sha256 4a87d6d51d2c4ccf7d28a9e2708cd45ee122fdebea7d8f8420cdb38e448f6167; https://w, sha256 ca01d1213d006e18f2955501a333393f548b4398fac85ff37837510ae664593f)."
+        "transformation": "The CCNL text read sets no rule on the parental leave by the hour, nor the hours of a day of leave: the general criterion of art. 32 c. 1-ter D.Lgs. 151/2001 applies (documents read: https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/105782, sha256 e4be4aff27e6bd44f3d9bda9aa4ffceb42e2f80ba9af639cec99cdc42676e8f7; https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/139292, sha256 4a87d6d51d2c4ccf7d28a9e2708cd45ee122fdebea7d8f8420cdb38e448f6167; https://www.filcams.cgil.it/GetMedia.aspx?id=7bef7b20933046cdac04bba6babe5cc5&s=0, sha256 ca01d1213d006e18f2955501a333393f548b4398fac85ff37837510ae664593f)."
       }
     },
     "capability_basis": {
@@ -10189,6 +10205,29 @@
         "findings": [
           "The renewal that set the tables in force was signed before the window of L. 199/2025 art. 1 c. 7: no 5% tax and no notice.",
           "Signed before 1 January 2024: the tranches of July 2024 and July 2025 are taxed as usual. ANIP did not sign the renewal of 13 June 2025."
+        ]
+      },
+      {
+        "id": "2026-12-23-ai-multiservizi-anip-cash-role",
+        "date": "2026-12-23",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Whether the cash allowance belongs to a common job of the level.",
+        "independence": "same_process",
+        "checked": [
+          "levels[*].fixed_allowances[CASH_HANDLING]",
+          "levels[*].fixed_allowances[COLLECTION]"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/105782",
+            "sha256": "e4be4aff27e6bd44f3d9bda9aa4ffceb42e2f80ba9af639cec99cdc42676e8f7"
+          }
+        ],
+        "findings": [
+          "Art. 24 (p. 43): the worker 'che ha normalmente maneggio di denaro con oneri per errori'. The job lists name who sells tickets at levels III (p. 27), IV (p. 24) and V (p. 22): the block stays there for the 3%. No job collects 'bollette, fatture, note': the 5% has the notice at every level.",
+          "At the levels 1, 2, 2par115, 6, 7, Q a run without the roles has a notice in place of a block. No amount changes."
         ]
       }
     ]

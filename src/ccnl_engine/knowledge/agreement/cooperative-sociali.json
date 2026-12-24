@@ -545,6 +545,53 @@
             "verification_status": "verified",
             "review_id": "2026-10-13-ai-production"
           }
+        },
+        "enrolment_fee": {
+          "employer": {
+            "periods": [
+              {
+                "valid_from": "2024-02-01",
+                "valid_until": null,
+                "value": "10.00"
+              }
+            ]
+          },
+          "employee": {
+            "periods": [
+              {
+                "valid_from": "2024-02-01",
+                "valid_until": null,
+                "value": "0"
+              }
+            ]
+          },
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-cooperative-sociali-2023-2025-legacoop",
+                "title": "CCNL Cooperative sociali 2023-2025, testo completo (edizione Legacoopsociali 2025)",
+                "kind": "associazione",
+                "url": "https://www.legacoopsociali.it/wp-content/uploads/low-LEGACOOP-Contratto-Collettivo-2025-COMPLETO.pdf",
+                "published_on": "2025-11-20",
+                "sha256": "3ed1d09098959f8b7fb50da86d4f6f1bf3a22023bf1d8852614899ed88919440"
+              },
+              "page": "113",
+              "section": "Art. 86 - Fondo previdenza complementare, Quota d'iscrizione",
+              "quote": "All’atto del primo versamento contributivo successivo all’adesione, sia in forma esplicita che tacita, del lavoratore a Previdenza Cooperativa, l’azienda versa a titolo di quota d’iscrizione, a proprio carico, l’importo di €10 per ciascun nuovo iscritto."
+            },
+            "transformation": "10 euro of the employer alone, once, in the month the worker joins (PensionFundEnrolment.enrolled_on): the contributions run 'dal mese di presentazione della domanda d’adesione all’azienda', so the first of them is of that month. A worker who comes from another cooperative with the enrolment in force owes none ('senza obbligo di versamento della quota d’iscrizione', PDF p. 114): the day of the enrolment, before the hiring, says so.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-24T12:57:19Z",
+              "effective_from": null,
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-24T12:57:19Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-24-ai-cooperative-sociali-fine-dues-study-recall"
+            }
+          }
         }
       }
     ],
@@ -598,6 +645,144 @@
           }
         },
         "apprentices_permanent": true
+      },
+      {
+        "code": "servizio_contrattuale",
+        "description": "Contributo di servizio contrattuale, cooperativa non associata, Disposizione finale",
+        "rate_base": "monthly_pay",
+        "employer": {
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2024-02-01",
+                "valid_until": null,
+                "value": "0.001"
+              }
+            ]
+          }
+        },
+        "extra_months": true,
+        "on_statement": true,
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "ccnl-cooperative-sociali-2023-2025-legacoop",
+              "title": "CCNL Cooperative sociali 2023-2025, testo completo (edizione Legacoopsociali 2025)",
+              "kind": "associazione",
+              "url": "https://www.legacoopsociali.it/wp-content/uploads/low-LEGACOOP-Contratto-Collettivo-2025-COMPLETO.pdf",
+              "published_on": "2025-11-20",
+              "sha256": "3ed1d09098959f8b7fb50da86d4f6f1bf3a22023bf1d8852614899ed88919440"
+            },
+            "page": "116",
+            "section": "Disposizione finale - Contributi di servizio contrattuale, Regolamento",
+            "quote": "Il contributo di servizio contrattuale di cui alla disposizione finale del presente CCNL viene fissato nella misura dello 0,1%, sull’ammontare annuo delle retribuzioni lorde e sono tenute a corrisponderlo le cooperative"
+          },
+          "transformation": "Share of the gross pay owed by the cooperative to its association, posted on each run only when the employer names the fund (EmployerProfile.contractual_funds): which of the three rates it owes depends on the association it belongs to, a fact of the employer. The text has it paid once, by December, on the pay of the year: the runs post it as it accrues. The share of the workers who are not members of a union is not withheld: it is due 'su base volontaria' and 'Le modalità di raccolta del contributo di servizio richiesto ai lavoratori non associati saranno in sede di successivo accordo tra le parti'.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-24T12:57:19Z",
+            "effective_from": null,
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-24T12:57:19Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-24-ai-cooperative-sociali-fine-dues-study-recall"
+          },
+          "note": "The rate is read on the monthly pay (rate_base monthly_pay), which leaves out the overtime, while the text speaks of the 'ammontare annuo delle retribuzioni lorde': 0.10 euro less on ten hours of C1 at 0.1%."
+        }
+      },
+      {
+        "code": "servizio_contrattuale_federsolidarieta",
+        "description": "Contributo di servizio contrattuale, aderenti a Federsolidarietà Confcooperative, Disposizione finale",
+        "rate_base": "monthly_pay",
+        "employer": {
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2024-02-01",
+                "valid_until": null,
+                "value": "0.00015"
+              }
+            ]
+          }
+        },
+        "extra_months": true,
+        "on_statement": true,
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "ccnl-cooperative-sociali-2023-2025-legacoop",
+              "title": "CCNL Cooperative sociali 2023-2025, testo completo (edizione Legacoopsociali 2025)",
+              "kind": "associazione",
+              "url": "https://www.legacoopsociali.it/wp-content/uploads/low-LEGACOOP-Contratto-Collettivo-2025-COMPLETO.pdf",
+              "published_on": "2025-11-20",
+              "sha256": "3ed1d09098959f8b7fb50da86d4f6f1bf3a22023bf1d8852614899ed88919440"
+            },
+            "page": "116",
+            "section": "Disposizione finale - Contributi di servizio contrattuale, Regolamento",
+            "quote": "Il contributo a carico delle cooperative aderenti a FEDERSOLIDARIETÀ/ COFCOOPERATIVE sarà̀ pari allo 0,015% dello stesso ammontare di cui al comma precedente"
+          },
+          "transformation": "Share of the gross pay owed by the cooperative to its association, posted on each run only when the employer names the fund (EmployerProfile.contractual_funds): which of the three rates it owes depends on the association it belongs to, a fact of the employer. The text has it paid once, by December, on the pay of the year: the runs post it as it accrues. The share of the workers who are not members of a union is not withheld: it is due 'su base volontaria' and 'Le modalità di raccolta del contributo di servizio richiesto ai lavoratori non associati saranno in sede di successivo accordo tra le parti'.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-24T12:57:19Z",
+            "effective_from": null,
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-24T12:57:19Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-24-ai-cooperative-sociali-fine-dues-study-recall"
+          },
+          "note": "The rate is read on the monthly pay (rate_base monthly_pay), which leaves out the overtime, while the text speaks of the 'ammontare annuo delle retribuzioni lorde': 0.10 euro less on ten hours of C1 at 0.1%."
+        }
+      },
+      {
+        "code": "servizio_contrattuale_legacoop_agci",
+        "description": "Contributo di servizio contrattuale, aderenti a Legacoopsociali e ad AGCI Solidarietà, Disposizione finale",
+        "rate_base": "monthly_pay",
+        "employer": {
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2024-02-01",
+                "valid_until": null,
+                "value": "0.0002"
+              }
+            ]
+          }
+        },
+        "extra_months": true,
+        "on_statement": true,
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "ccnl-cooperative-sociali-2023-2025-legacoop",
+              "title": "CCNL Cooperative sociali 2023-2025, testo completo (edizione Legacoopsociali 2025)",
+              "kind": "associazione",
+              "url": "https://www.legacoopsociali.it/wp-content/uploads/low-LEGACOOP-Contratto-Collettivo-2025-COMPLETO.pdf",
+              "published_on": "2025-11-20",
+              "sha256": "3ed1d09098959f8b7fb50da86d4f6f1bf3a22023bf1d8852614899ed88919440"
+            },
+            "page": "116",
+            "section": "Disposizione finale - Contributi di servizio contrattuale, Regolamento",
+            "quote": "ed il contributo a carico delle cooperative aderenti a LEGACOOPSOCIALI e ad AGCI-SOLIDARIETÀ sarà pari allo 0,02% dello stesso ammontare di cui al comma precedente"
+          },
+          "transformation": "Share of the gross pay owed by the cooperative to its association, posted on each run only when the employer names the fund (EmployerProfile.contractual_funds): which of the three rates it owes depends on the association it belongs to, a fact of the employer. The text has it paid once, by December, on the pay of the year: the runs post it as it accrues. The share of the workers who are not members of a union is not withheld: it is due 'su base volontaria' and 'Le modalità di raccolta del contributo di servizio richiesto ai lavoratori non associati saranno in sede di successivo accordo tra le parti'.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-24T12:57:19Z",
+            "effective_from": null,
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-24T12:57:19Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-24-ai-cooperative-sociali-fine-dues-study-recall"
+          },
+          "note": "The rate is read on the monthly pay (rate_base monthly_pay), which leaves out the overtime, while the text speaks of the 'ammontare annuo delle retribuzioni lorde': 0.10 euro less on ten hours of C1 at 0.1%."
+        }
       }
     ],
     "renewals": [
@@ -859,6 +1044,7 @@
             ]
           },
           "role": "maneggio_denaro",
+          "uncommon_role": true,
           "provenance": {
             "status": "derived",
             "location": {
@@ -1190,6 +1376,7 @@
             ]
           },
           "role": "maneggio_denaro",
+          "uncommon_role": true,
           "provenance": {
             "status": "derived",
             "location": {
@@ -1521,6 +1708,7 @@
             ]
           },
           "role": "maneggio_denaro",
+          "uncommon_role": true,
           "provenance": {
             "status": "derived",
             "location": {
@@ -1853,6 +2041,7 @@
             ]
           },
           "role": "maneggio_denaro",
+          "uncommon_role": true,
           "provenance": {
             "status": "derived",
             "location": {
@@ -2184,6 +2373,7 @@
             ]
           },
           "role": "maneggio_denaro",
+          "uncommon_role": true,
           "provenance": {
             "status": "derived",
             "location": {
@@ -2515,6 +2705,7 @@
             ]
           },
           "role": "maneggio_denaro",
+          "uncommon_role": true,
           "provenance": {
             "status": "derived",
             "location": {
@@ -3022,6 +3213,7 @@
             ]
           },
           "role": "maneggio_denaro",
+          "uncommon_role": true,
           "provenance": {
             "status": "derived",
             "location": {
@@ -3488,6 +3680,7 @@
             ]
           },
           "role": "maneggio_denaro",
+          "uncommon_role": true,
           "provenance": {
             "status": "derived",
             "location": {
@@ -3819,6 +4012,7 @@
             ]
           },
           "role": "maneggio_denaro",
+          "uncommon_role": true,
           "provenance": {
             "status": "derived",
             "location": {
@@ -4151,6 +4345,7 @@
             ]
           },
           "role": "maneggio_denaro",
+          "uncommon_role": true,
           "provenance": {
             "status": "derived",
             "location": {
@@ -4592,6 +4787,7 @@
             ]
           },
           "role": "maneggio_denaro",
+          "uncommon_role": true,
           "provenance": {
             "status": "derived",
             "location": {
@@ -5031,6 +5227,7 @@
             ]
           },
           "role": "maneggio_denaro",
+          "uncommon_role": true,
           "provenance": {
             "status": "derived",
             "location": {
@@ -5473,6 +5670,7 @@
             ]
           },
           "role": "maneggio_denaro",
+          "uncommon_role": true,
           "provenance": {
             "status": "derived",
             "location": {
@@ -5912,6 +6110,7 @@
             ]
           },
           "role": "maneggio_denaro",
+          "uncommon_role": true,
           "provenance": {
             "status": "derived",
             "location": {
@@ -6354,6 +6553,7 @@
             ]
           },
           "role": "maneggio_denaro",
+          "uncommon_role": true,
           "provenance": {
             "status": "derived",
             "location": {
@@ -6793,6 +6993,7 @@
             ]
           },
           "role": "maneggio_denaro",
+          "uncommon_role": true,
           "provenance": {
             "status": "derived",
             "location": {
@@ -7139,7 +7340,7 @@
     "effective_until": null,
     "source": "https://www.legacoopsociali.it/wp-content/uploads/low-LEGACOOP-Contratto-Collettivo-2025-COMPLETO.pdf",
     "verification_status": "unverified",
-    "source_hash": "c479712aa53783e456d920834ac5bf626b42941bd683343868101251159ab1ed",
+    "source_hash": "225f242c68bd0dbc7c0b303d559a6d4118fd30124410b38a9eadf7e56f4bc091",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -8349,6 +8550,35 @@
             "rate": "0"
           }
         ]
+      },
+      "military_recall": {
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "ccnl-cooperative-sociali-2023-2025-legacoop",
+              "title": "CCNL Cooperative sociali 2023-2025, testo completo (edizione Legacoopsociali 2025)",
+              "kind": "associazione",
+              "url": "https://www.legacoopsociali.it/wp-content/uploads/low-LEGACOOP-Contratto-Collettivo-2025-COMPLETO.pdf",
+              "published_on": "2025-11-20",
+              "sha256": "3ed1d09098959f8b7fb50da86d4f6f1bf3a22023bf1d8852614899ed88919440"
+            },
+            "page": "99",
+            "section": "Art. 64 - Servizio militare, servizi assimilati e richiamo alle armi",
+            "quote": "Per tutto il periodo di richiamo alle armi, al lavoratore viene anticipata un’indennità pari alla sua ordinaria retribuzione a carico dell’Inps."
+          },
+          "transformation": "The indemnity is that of L. 653/1940, borne by INPS: the clause has the employer advance it ('viene anticipata'), to every category, so no category is paid by INPS directly. DECLARED READING: the recall days accrue no ferie and no extra months and stay in the TFR base. The clause says it of the leva, 'con decorrenza dell’anzianità di servizio, (ai soli fini del TFR e degli scatti d’anzianità)', and gives the recalled workers the keeping of the post without another word on the service; the indemnity holds a share of the extra months already.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-24T13:09:04Z",
+            "effective_from": null,
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-24T13:09:04Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-24-ai-cooperative-sociali-fine-dues-study-recall"
+          }
+        }
       }
     },
     "sunday_holidays": {
@@ -8437,7 +8667,7 @@
           "section": "par. 2.1",
           "quote": "in assenza di una contrattazione collettiva che disciplini compiutamente il congedo parentale su base oraria, i genitori lavoratori dipendenti possono fruire del congedo parentale ad ore in misura pari alla metà dell’orario medio giornaliero"
         },
-        "transformation": "The CCNL text read sets no rule on the parental leave by the hour, nor the hours of a day of leave: the general criterion of art. 32 c. 1-ter D.Lgs. 151/2001 applies (documents read: https://w, sha256 3ed1d09098959f8b7fb50da86d4f6f1bf3a22023bf1d8852614899ed88919440)."
+        "transformation": "The CCNL text read sets no rule on the parental leave by the hour, nor the hours of a day of leave: the general criterion of art. 32 c. 1-ter D.Lgs. 151/2001 applies (documents read: https://www.legacoopsociali.it/wp-content/uploads/low-LEGACOOP-Contratto-Collettivo-2025-COMPLETO.pdf, sha256 3ed1d09098959f8b7fb50da86d4f6f1bf3a22023bf1d8852614899ed88919440)."
       }
     },
     "capability_basis": {
@@ -8576,6 +8806,155 @@
           "verified_at": "2026-12-24T12:28:29Z",
           "verification_status": "verified",
           "review_id": "2026-12-24-ai-cooperative-sociali-pay-clauses"
+        }
+      }
+    },
+    "absence_fine_cap": {
+      "bands": [
+        {
+          "days_to": 1,
+          "share": "0.05"
+        }
+      ],
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "ccnl-cooperative-sociali-2023-2025-legacoop",
+            "title": "CCNL Cooperative sociali 2023-2025, testo completo (edizione Legacoopsociali 2025)",
+            "kind": "associazione",
+            "url": "https://www.legacoopsociali.it/wp-content/uploads/low-LEGACOOP-Contratto-Collettivo-2025-COMPLETO.pdf",
+            "published_on": "2025-11-20",
+            "sha256": "3ed1d09098959f8b7fb50da86d4f6f1bf3a22023bf1d8852614899ed88919440"
+          },
+          "page": "76",
+          "section": "Art. 42 C, Provvedimenti disciplinari - Multa",
+          "quote": "assenza non giustificata non superiore a 1 giorno; per tale caso la multa sarà pari al 5% della paga globale corrispondente alle ore non lavorate"
+        },
+        "transformation": "The fine of an unjustified absence of one day at most is 5% of the pay the absence loses. Any other fine stops at the four hours of the retribuzione (fine_caps). A longer absence is punished with the suspension (art. 42 D) or the dismissal (E), not with a fine.",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-24T12:57:19Z",
+          "effective_from": null,
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-24T12:57:19Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-24-ai-cooperative-sociali-fine-dues-study-recall"
+        }
+      }
+    },
+    "fine_caps": [
+      {
+        "levels": [
+          "A1",
+          "A2",
+          "B",
+          "C1",
+          "C2",
+          "C3",
+          "D1",
+          "D2",
+          "D3",
+          "E1",
+          "E2",
+          "E2Q",
+          "F1",
+          "F1Q",
+          "F2",
+          "F2Q"
+        ],
+        "hours": "4",
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "ccnl-cooperative-sociali-2023-2025-legacoop",
+              "title": "CCNL Cooperative sociali 2023-2025, testo completo (edizione Legacoopsociali 2025)",
+              "kind": "associazione",
+              "url": "https://www.legacoopsociali.it/wp-content/uploads/low-LEGACOOP-Contratto-Collettivo-2025-COMPLETO.pdf",
+              "published_on": "2025-11-20",
+              "sha256": "3ed1d09098959f8b7fb50da86d4f6f1bf3a22023bf1d8852614899ed88919440"
+            },
+            "page": "74",
+            "section": "Art. 42 - Provvedimenti disciplinari",
+            "quote": "multa non superiore all’importo di 4 ore della retribuzione;"
+          },
+          "transformation": "Four hours of the monthly pay over 165 (art. 75), the scatti included: the same limit as art. 7 c. 4 L. 300/1970.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-24T12:57:19Z",
+            "effective_from": null,
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-24T12:57:19Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-24-ai-cooperative-sociali-fine-dues-study-recall"
+          }
+        }
+      }
+    ],
+    "union_dues": {
+      "payments": 12,
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "ccnl-cooperative-sociali-2023-2025-legacoop",
+            "title": "CCNL Cooperative sociali 2023-2025, testo completo (edizione Legacoopsociali 2025)",
+            "kind": "associazione",
+            "url": "https://www.legacoopsociali.it/wp-content/uploads/low-LEGACOOP-Contratto-Collettivo-2025-COMPLETO.pdf",
+            "published_on": "2025-11-20",
+            "sha256": "3ed1d09098959f8b7fb50da86d4f6f1bf3a22023bf1d8852614899ed88919440"
+          },
+          "page": "43-44",
+          "section": "Art. 22 - Contributi sindacali",
+          "quote": "per la riscossione di una quota mensile dello stipendio, paga o retribuzione per il pagamento dei contributi sindacali nella misura stabilita dai competenti organi statutari. La delega ha validità dal 1° giorno del mese successivo a quello del rilascio"
+        },
+        "transformation": "The CCNL sets no share: the union sets it, and the caller gives the monthly amount (Employment.union_dues_amount) from the first month of the delegation (union_dues_from), the one after the signature; without the amount the run asks for it. The clause speaks of a 'quota mensile' and of 'trattenute mensili': the twelve monthly payslips withhold it, the tredicesima and the quattordicesima do not.",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-24T12:57:19Z",
+          "effective_from": null,
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-24T12:57:19Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-24-ai-cooperative-sociali-fine-dues-study-recall"
+        }
+      }
+    },
+    "study_permits": {
+      "right_to_study": {
+        "hours": "150",
+        "years": 1,
+        "part_time_proportional": false,
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "ccnl-cooperative-sociali-2023-2025-legacoop",
+              "title": "CCNL Cooperative sociali 2023-2025, testo completo (edizione Legacoopsociali 2025)",
+              "kind": "associazione",
+              "url": "https://www.legacoopsociali.it/wp-content/uploads/low-LEGACOOP-Contratto-Collettivo-2025-COMPLETO.pdf",
+              "published_on": "2025-11-20",
+              "sha256": "3ed1d09098959f8b7fb50da86d4f6f1bf3a22023bf1d8852614899ed88919440"
+            },
+            "page": "102",
+            "section": "Art. 69 - Diritto allo studio, point 2",
+            "quote": "Il limite massimo di tempo per il diritto allo studio è di 150 ore annue individuali retribuite."
+          },
+          "transformation": "150 paid hours a calendar year for each worker; the caller states the hours (StudyPermitEvent, right_to_study) and those taken before. DECLARED READING: the clause has no proportion for a part-time worker, who keeps the 150 hours, the reading more favourable to the worker; in proportion they would be 79 at 20 of 38 hours. The paid permits for the exams (point 1) have no number of hours: they are in the pay of the month and need no event. The 100 hours of art. 70 are not added to these ('non sono cumulabili', PDF p. 103).",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-24T12:57:19Z",
+            "effective_from": null,
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-24T12:57:19Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-24-ai-cooperative-sociali-fine-dues-study-recall"
+          }
         }
       }
     }
@@ -9130,6 +9509,28 @@
         ]
       },
       {
+        "id": "2026-12-23-ai-cooperative-sociali-cash-role",
+        "date": "2026-12-23",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Whether the cash allowance belongs to a common job of the level.",
+        "independence": "same_process",
+        "checked": [
+          "levels[*].fixed_allowances[IND_CASSA]"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.legacoopsociali.it/wp-content/uploads/low-LEGACOOP-Contratto-Collettivo-2025-COMPLETO.pdf",
+            "sha256": "3ed1d09098959f8b7fb50da86d4f6f1bf3a22023bf1d8852614899ed88919440"
+          }
+        ],
+        "findings": [
+          "Art. 81 (p. 111): who 'effettua normalmente maneggio di denaro con onere per errori'. The job lists of art. 47 name no cashier and no job that takes money, at any category.",
+          "At the levels A1, A2, B, C1, C2, C3, D1, D2, D3, E1, E2, E2Q, F1, F1Q, F2, F2Q a run without the roles has a notice in place of a block. No amount changes."
+        ]
+      },
+      {
         "id": "2026-12-24-ai-cooperative-sociali-contract-week",
         "date": "2026-12-24",
         "reviewer": "claude-opus-5-6",
@@ -9186,6 +9587,33 @@
           "An unpaid absence stopped the run unless its rate was stated: the hours are at 1/165.",
           "Nothing was said of the premiums in the TFR, and the run left them out: the law puts the regular ones in.",
           "The 26th of a holiday was paid in an unpaid leave too: no ordinary pay is there to add it to."
+        ]
+      },
+      {
+        "id": "2026-12-24-ai-cooperative-sociali-fine-dues-study-recall",
+        "date": "2026-12-24",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Fines, union dues, study hours, recall to arms, enrolment fee of the pension fund and contributo di servizio contrattuale, read on the page images of the signed text.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.fine_caps",
+          "work_rules.absence_fine_cap",
+          "work_rules.union_dues",
+          "work_rules.study_permits",
+          "work_rules.insured_absence.military_recall",
+          "parameters.employer_funds",
+          "parameters.health_funds"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.legacoopsociali.it/wp-content/uploads/low-LEGACOOP-Contratto-Collettivo-2025-COMPLETO.pdf",
+            "sha256": "3ed1d09098959f8b7fb50da86d4f6f1bf3a22023bf1d8852614899ed88919440"
+          }
+        ],
+        "findings": [
+          "Seven clauses of the text had no data: they are encoded with the quote of each article."
         ]
       }
     ],

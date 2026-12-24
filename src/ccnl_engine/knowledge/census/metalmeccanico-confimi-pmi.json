@@ -1162,6 +1162,23 @@
       "remediation": "No matching clause-specific value and engine path in this agreement bundle; add the quoted insurance/quadro_disability_four_years amount/eligibility and calculation to the bundle and engine, then collect a CCNL-specific pytest node."
     },
     {
+      "id": "level_passages",
+      "institute": "base_salary",
+      "variant": "level_passages",
+      "source": {
+        "document_id": "ccnl-confimi-meccanica-2021",
+        "section": "Art. 10 B, p. 112"
+      },
+      "discriminant": "Employment.level_code, category, level_started_on and employment_period",
+      "rule": "levels[*].passages",
+      "calculation": "base_salary",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_metal_level_passages_text.py::test_confimi[impiegato-2]"
+      ],
+      "remediation": "Recheck the notice after 18 months of the administrative work and its amount, 197.85 a month from June 2026. The caller states the level. The other passages of an operaio have no notice: 3 months from the hire with the certificate of a vocational school, 18 or 9 after vocational courses, 20 for the jobs over more levels and 36 for the others, these two after a month of trial, the last one with a check and a year more: facts the run does not know, and no right by the months alone."
+    },
+    {
       "id": "marriage_leave_fifteen_days_net_topup",
       "institute": "marriage_leave",
       "variant": "fifteen_days_net_topup",
@@ -3904,12 +3921,14 @@
         "document_id": "ccnl-confimi-meccanica-2021",
         "section": "Art. 10 B"
       },
-      "discriminant": "chain_2_to_3",
-      "rule": "ccnl/metalmeccanico-confimi-pmi:worker_category",
-      "calculation": "worker_category",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "No matching clause-specific value and engine path in this agreement bundle; add the quoted worker_category/chain_2_to_3 amount/eligibility and calculation to the bundle and engine, then collect a CCNL-specific pytest node."
+      "discriminant": "Employment.level_code, category, level_started_on and employment_period",
+      "rule": "levels[*].passages",
+      "calculation": "base_salary",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_metal_level_passages_text.py::test_confimi[operaio-2]"
+      ],
+      "remediation": "Recheck the notice after 36 months on the assembly lines and its amount, 197.85 a month from June 2026. The caller states the level."
     },
     {
       "id": "worker_category_discontinuous_groups",
