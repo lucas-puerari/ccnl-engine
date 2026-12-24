@@ -15,6 +15,7 @@ from ccnl_engine.decision.models import (
     IssueCause,
 )
 from ccnl_engine.employment.full_time.rules import part_time_ratio
+from ccnl_engine.leave.hours.services import day_ratio
 
 if TYPE_CHECKING:
     from ccnl_engine.leave.balance.models import LeaveAccount, LeaveBalance
@@ -30,13 +31,13 @@ def _hours_matter(request: PeriodCalculationRequest) -> bool:
     """Return whether the worker is, or was, not at full time.
 
     Returns:
-        ``True`` for a part-time worker, a change of hours in the month and a
+        ``True`` for a part-time worker, a part-time stretch of the month and a
         state with ratei that matured at fewer hours.
     """
     windows = request.opening_state.accrual.extra_month_windows
     return (
         part_time_ratio(request) is not None
-        or bool(request.month_segments)
+        or any(day_ratio(request, s.starts_on) < 1 for s in request.month_segments)
         or any(
             w.weighted is not None and w.weighted < w.matured - w.unweighted
             for w in windows

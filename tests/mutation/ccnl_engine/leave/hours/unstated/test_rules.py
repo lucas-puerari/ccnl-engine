@@ -3,12 +3,14 @@
 from __future__ import annotations
 
 from dataclasses import replace
+from datetime import date
 from decimal import Decimal
 from types import SimpleNamespace
 from typing import TYPE_CHECKING, cast
 
 import pytest
 
+from ccnl_engine.compensation.change.rules import MonthSegment
 from ccnl_engine.decision.models import CalculationStatus, IssueCause
 from ccnl_engine.employment.fact.inputs import WeeklyHours
 from ccnl_engine.leave.balance.models import LeaveAccount, LeaveBalance
@@ -22,9 +24,14 @@ _FERIE = LeaveBucket.FERIE
 _D = Decimal
 
 
+def _stretch(day: int, weekly: int | None) -> MonthSegment:
+    hours = None if weekly is None else WeeklyHours(_D(weekly))
+    return MonthSegment(date(2026, 11, day), "3", hours)
+
+
 def _request(
     weekly: int = 40,
-    segments: tuple[object, ...] = (),
+    segments: tuple[MonthSegment, ...] = (),
     ratei: tuple[str | None, str, str] | None = None,
 ) -> PeriodCalculationRequest:
     windows = ()
@@ -83,7 +90,8 @@ def test_the_notice_names_the_balances_paid() -> None:
     [
         (_request(), False),
         (_request(20), True),
-        (_request(segments=(object(),)), True),
+        (_request(segments=(_stretch(1, 20), _stretch(16, None))), True),
+        (_request(segments=(_stretch(1, 40), _stretch(16, None))), False),
         (_request(ratei=("3", "4", "0")), True),
         (_request(ratei=("3", "4", "1")), False),
         (_request(ratei=("4", "4", "0")), False),
@@ -93,7 +101,7 @@ def test_the_notice_names_the_balances_paid() -> None:
 def test_only_where_the_hours_can_matter(
     request_: PeriodCalculationRequest, *, told: bool
 ) -> None:
-    """Part time, a change in the month, or ratei matured at fewer hours."""
+    """Part time, a part-time stretch (not a new level), or ratei matured at fewer hours."""
     account = _account()
 
     assert bool(hours_notice(request_, account, account.settled())) is told
