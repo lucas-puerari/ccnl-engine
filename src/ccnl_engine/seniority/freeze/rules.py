@@ -2,14 +2,42 @@
 
 from __future__ import annotations
 
+from datetime import timedelta
 from typing import TYPE_CHECKING
+
+from ccnl_engine.seniority.freeze.models import SeniorityFreeze
 
 if TYPE_CHECKING:
     from datetime import date
 
-    from ccnl_engine.seniority.freeze.models import SeniorityFreeze
+    from ccnl_engine.seniority.models import SeniorityIncrements
 
-__all__ = ["months_in_cohort", "months_without_freeze"]
+__all__ = ["frozen_training", "months_in_cohort", "months_without_freeze"]
+
+
+def frozen_training(
+    rules: SeniorityIncrements, hired_on: date | None, training_end: date | None
+) -> SeniorityIncrements:
+    """Return ``rules`` with the training that matures no increment left out.
+
+    Args:
+        rules: Seniority rules of the CCNL.
+        hired_on: First day of the apprenticeship, ``None`` when unknown.
+        training_end: Its last day, ``None`` while it lasts.
+
+    Returns:
+        ``rules`` with a freeze from the hire to ``apprentice_counted_from``,
+        or to the end of a training over before that day; ``rules`` itself
+        without the clause or for a later hire.
+    """
+    start = rules.apprentice_counted_from
+    if start is None or hired_on is None or hired_on >= start:
+        return rules
+    until = (
+        start if training_end is None else min(start, training_end + timedelta(days=1))
+    )
+    freeze = SeniorityFreeze(valid_from=hired_on, valid_until=until)
+    return rules.model_copy(update={"freezes": (*rules.freezes, freeze)})
 
 
 def _whole_months(start: date, end: date) -> int:

@@ -18,6 +18,7 @@ from ccnl_engine.employment.contract.types import Permanent
 from ccnl_engine.employment.inputs import Apprentice
 from ccnl_engine.errors import InvalidInputError
 from ccnl_engine.period.context.request.chain import base_chain, with_change
+from ccnl_engine.period.context.request.net_cap.services import stretch_capped
 from ccnl_engine.run.models import RunKind
 
 if TYPE_CHECKING:
@@ -64,23 +65,24 @@ def training_stretch(
     except InvalidInputError:
         return None
     qualified = replace(request, contract_type=Permanent())
-    pairs = [
-        tuple(
-            base_chain(terms, contract, worker_category, part_time=part_time)[0]
-            for terms in (request, qualified)
+    paid, whole = (
+        (
+            base_chain(request, contract, worker_category, part_time=part_time)[0],
+            base_chain(qualified, contract, worker_category, part_time=part_time)[0],
         )
         for part_time in (True, False)
-    ]
+    )
+    paid = stretch_capped(request, contract, worker_category, paid)
     month, full_time = (
         blended_segments(((before, shares[0]), (after, shares[1])))
-        for before, after in pairs
+        for before, after in (paid, whole)
     )
-    before, after = pairs[0]
+    before, after = paid
     return MonthChains(
         month,
         full_time,
         ((first, before), (segments[1].starts_on, after)),
-        pairs[1],
+        whole,
         segments,
     )
 

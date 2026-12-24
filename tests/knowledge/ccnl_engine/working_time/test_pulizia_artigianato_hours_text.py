@@ -34,7 +34,7 @@ from ccnl_engine.events import (
     ShiftKind,
     ShiftWorkEvent,
 )
-from ccnl_engine.inputs import IndividualElement
+from ccnl_engine.inputs import IndividualElement, WeeklyHours
 from tests.knowledge.ccnl_engine.employment.builders import amounts, commercio_run
 
 if TYPE_CHECKING:
@@ -105,6 +105,17 @@ def test_eight_hours_over_the_week(
 
     assert _paid(event) == Decimal(plain)
     assert _paid(event, individual_elements=_SUPERMINIMO) == Decimal(superminimo)
+
+
+def test_the_overtime_of_a_vertical_part_time() -> None:
+    """Art. 25 e) (2022, p. 10): three days of eight hours, as at full time."""
+    event = OvertimeEvent(_DAY, _EIGHT, kind=OvertimeKind.WEEKDAY)
+    week = {
+        "weekly_hours": WeeklyHours(Decimal(24)),
+        "full_time_weekly_hours": WeeklyHours(Decimal(40)),
+    }
+
+    assert _paid(event, **week) == Decimal("81.87")
 
 
 @pytest.mark.parametrize(

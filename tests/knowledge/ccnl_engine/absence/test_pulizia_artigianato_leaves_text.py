@@ -122,6 +122,36 @@ def test_the_month_of_parental_leave(month: int, paid: dict[str, str]) -> None:
 
 
 @pytest.mark.parametrize(
+    ("taken", "income", "inps"),
+    [
+        (ParentalLeaveTaken(0, 0, 0), None, "1251.69"),
+        (ParentalLeaveTaken(90, 90, 90), Decimal(15000), "469.38"),
+        (ParentalLeaveTaken(90, 90, 90), Decimal(25000), "0"),
+    ],
+    ids=["first-month-80", "past-nine-months", "past-them-with-more-income"],
+)
+def test_the_other_months_of_parental_leave(
+    taken: ParentalLeaveTaken, income: Decimal | None, inps: str
+) -> None:
+    """June: thirty INPS days of 52.1538, at the 80% of the law or at 30%.
+
+    Past the nine months (p. 15) only under two and a half times the trattamento
+    minimo of INPS.
+    """
+    leave = ParentalLeaveEvent(
+        date(2026, 6, 1),
+        date(2026, 6, 30),
+        date(2025, 6, 1),
+        taken,
+        single_parent=False,
+        parental_base_pay=_BASE,
+        individual_income=income,
+    )
+
+    assert _items(_run(leave, month=6)).get("inps", Decimal(0)) == Decimal(inps)
+
+
+@pytest.mark.parametrize(
     ("month", "paid"),
     [
         (3, {"abs": "277.75", "inps": "260.77"}),

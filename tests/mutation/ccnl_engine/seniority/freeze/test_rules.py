@@ -9,7 +9,7 @@ from pydantic import ValidationError
 
 from ccnl_engine.catalog.loaders import load_ccnl
 from ccnl_engine.seniority.freeze.models import SeniorityFreeze
-from ccnl_engine.seniority.freeze.rules import months_without_freeze
+from ccnl_engine.seniority.freeze.rules import frozen_training, months_without_freeze
 
 _ABI = SeniorityFreeze(valid_from=date(2013, 1, 1), valid_until=date(2014, 8, 1))
 
@@ -47,3 +47,43 @@ def test_bancari_abi_declares_the_2013_2014_freeze() -> None:
     increments = load_ccnl("bancari-abi").parameters.seniority_increments
 
     assert increments.freezes == (_ABI,)
+
+
+@pytest.mark.parametrize(
+    ("hired_on", "training_end", "until"),
+    [
+        (date(2023, 3, 1), None, date(2026, 1, 1)),
+        (date(2023, 3, 1), date(2026, 2, 28), date(2026, 1, 1)),
+        (date(2021, 3, 1), date(2024, 2, 29), date(2024, 3, 1)),
+        (date(2025, 12, 31), None, date(2026, 1, 1)),
+    ],
+    ids=["in-training", "ended-after", "ended-before", "eve"],
+)
+def test_the_training_before_the_clause_is_frozen(
+    hired_on: date, training_end: date | None, until: date
+) -> None:
+    """Pulizia art. 58 point 7 bis: from 2026, or the end of an earlier training."""
+    rules = load_ccnl(
+        "pulizia-artigianato-confartigianato"
+    ).parameters.seniority_increments
+
+    (freeze,) = frozen_training(rules, hired_on, training_end).freezes
+
+    assert (freeze.valid_from, freeze.valid_until) == (hired_on, until)
+
+
+@pytest.mark.parametrize("hired_on", [None, date(2026, 1, 1)])
+def test_a_later_hire_keeps_the_rules(hired_on: date | None) -> None:
+    """Nothing to leave out, or no hire to count from."""
+    rules = load_ccnl(
+        "pulizia-artigianato-confartigianato"
+    ).parameters.seniority_increments
+
+    assert frozen_training(rules, hired_on, None) is rules
+
+
+def test_a_ccnl_without_the_clause_keeps_its_freezes() -> None:
+    """Bancari ABI counts its apprentices from the hire."""
+    rules = load_ccnl("bancari-abi").parameters.seniority_increments
+
+    assert frozen_training(rules, date(2020, 1, 1), None) is rules

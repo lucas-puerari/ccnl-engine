@@ -1,0 +1,64 @@
+"""The net cap after the training, and in the month the training ends inside.
+
+Pulizia artigianato art. 58 point 7, level 5 in March 2026: the ceiling of
+1,393.14 at 9.19% is 1,343.58 at the 5.84% of an apprentice, 49.56 less.
+"""
+
+from __future__ import annotations
+
+from datetime import date
+from decimal import Decimal
+
+import pytest
+
+from ccnl_engine.inputs import Apprentice, EmploymentPeriod
+from tests.knowledge.ccnl_engine.employment.builders import commercio_run
+
+pytestmark = pytest.mark.census("pulizia-artigianato-confartigianato")
+
+_HIRED = EmploymentPeriod(date(2025, 1, 1))
+
+
+def _gross(
+    end: date,
+    *,
+    ccnl: str = "pulizia-artigianato-confartigianato",
+    track: str = "1-gruppo-4anni-L5",
+    level: str = "5",
+) -> Decimal:
+    result = commercio_run(
+        ccnl_id=ccnl,
+        level_code=level,
+        contract_type=Apprentice(
+            months_elapsed=48,
+            track=track,
+            training_ends_on=end,
+            hired_on_unemployment_benefit=False,
+        ),
+        employment_period=_HIRED,
+    )
+    return result.period_gross
+
+
+@pytest.mark.parametrize(
+    ("end", "gross"),
+    [
+        pytest.param(date(2026, 3, 31), "1343.58", id="in-training"),
+        pytest.param(date(2026, 3, 15), "1343.58", id="ends-inside"),
+        pytest.param(date(2026, 2, 28), "1343.58", id="after"),
+        pytest.param(date(2025, 3, 1), "1343.58", id="last-month-of-the-year"),
+        pytest.param(date(2025, 2, 28), "1393.14", id="after-the-year"),
+    ],
+)
+def test_the_cap_lasts_as_long_as_the_lower_contributions(
+    end: date, gross: str
+) -> None:
+    """The whole pay is cut in training and for a year after it."""
+    assert _gross(end) == Decimal(gross)
+
+
+def test_a_clause_on_the_training_alone_ends_with_it() -> None:
+    """Turismo art. 58 c. 3 says nothing of the worker kept on."""
+    turismo = {"ccnl": "turismo-federalberghi", "track": "standard", "level": "4"}
+
+    assert _gross(date(2026, 2, 28), **turismo) == _gross(date(2024, 2, 28), **turismo)

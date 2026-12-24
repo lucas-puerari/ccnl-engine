@@ -21,12 +21,21 @@ from typing import TYPE_CHECKING, Any
 
 import pytest
 
-from ccnl_engine import EmployerProfile, Headcount, PayrollRun
+from ccnl_engine import (
+    EmployerProfile,
+    Employment,
+    Headcount,
+    PayrollEngine,
+    PayrollRun,
+    PeriodInput,
+)
 from ccnl_engine.catalog.loaders import load_ccnl
 from ccnl_engine.events import AbsenceEvent
 from ccnl_engine.inputs import (
     EmploymentPeriod,
     IndividualElement,
+    NoPensionFund,
+    Permanent,
     SeniorityFact,
     SeniorityPromotion,
     SenioritySource,
@@ -34,6 +43,7 @@ from ccnl_engine.inputs import (
     WeeklyHours,
     WorkerCategory,
 )
+from tests.knowledge.ccnl_engine.balance.builders import fresh_tax_year
 from tests.knowledge.ccnl_engine.employment.builders import amounts, commercio_run
 
 if TYPE_CHECKING:
@@ -166,6 +176,40 @@ def test_the_tredicesima(worker: dict[str, Any], paid: str) -> None:
     result = _run(run=PayrollRun.thirteenth(2026, 12), month=12, **worker)
 
     assert result.period_gross == Decimal(paid)
+
+
+def test_the_tredicesima_of_two_schedules() -> None:
+    """Renewal of 2022, p. 11: "nei due distinti periodi".
+
+    Hired on 1 January, full time to March and half from April: 3/12 of 1,329.97
+    and 9/12 of 664.99.
+    """
+    state = fresh_tax_year(2026)
+    runs = [(m, PayrollRun.regular(2026, m)) for m in range(1, 13)]
+    runs.append((12, PayrollRun.thirteenth(2026, 12)))
+    for month, run in runs:
+        result = PayrollEngine.bundled().calculate_period(
+            PeriodInput(
+                run=run,
+                payment_date=date(2026, month, 20),
+                employment=Employment(
+                    ccnl_id=_ID,
+                    level_code="5",
+                    contract_type=Permanent(),
+                    employment_period=EmploymentPeriod(date(2026, 1, 1)),
+                    weekly_hours=WeeklyHours(Decimal(40 if month < 4 else 20)),
+                    full_time_weekly_hours=WeeklyHours(Decimal(40)),
+                    pension_fund=NoPensionFund(),
+                    tfr_treasury_fund=False,
+                    roles=frozenset(),
+                ),
+                employer=EmployerProfile(headcount=Headcount(20)),
+                opening_state=state,
+            )
+        )
+        state = result.closing_state
+
+    assert result.period_gross == Decimal("831.24")
 
 
 @pytest.mark.parametrize(

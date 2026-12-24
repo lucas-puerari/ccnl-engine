@@ -89,6 +89,24 @@ def test_the_fixed_terms_of_twelve_months(ends: date, paid: str) -> None:
     assert abs(_paid(result)) == Decimal(paid)
 
 
+@pytest.mark.parametrize(
+    ("headcount", "firm", "worker"), [(15, "6.80", "2.27"), (16, "11.33", "3.78")]
+)
+def test_the_wage_integration_fund(headcount: int, firm: str, worker: str) -> None:
+    """FSBA: 0.60% to fifteen employees and 1% above, a quarter withheld.
+
+    On the INPS base, raised to the 1,511 of the minimum daily pay of 2026.
+    """
+    employer = EmployerProfile(
+        headcount=Headcount(headcount), contractual_funds=frozenset({"ebna", "sanarti"})
+    )
+    result = commercio_run(ccnl_id=_ID, level_code="5", employer=employer)
+    found = {c.name: c.amount for c in result.contribution_breakdown.components}
+
+    assert found["solidarity_fund_employer"] == Decimal(firm)
+    assert found["solidarity_fund_employee"] == Decimal(worker)
+
+
 def test_one_percent_a_side_to_the_pension_fund() -> None:
     """1,304.97 x 1% = 13.05, and 10% of it to INPS."""
     result = _run(

@@ -26,6 +26,8 @@ from ccnl_engine.errors import OutOfScopeError
 from ccnl_engine.inputs import (
     Apprentice,
     EmploymentPeriod,
+    SeniorityFact,
+    SenioritySource,
     TerminationCause,
     WorkerCategory,
 )
@@ -47,10 +49,8 @@ def _run(level: str, track: str, elapsed: int, **worker: Any) -> PeriodResult:  
     fields: dict[str, Any] = {
         "employment_period": EmploymentPeriod(date(2026, 1, 1))
     } | worker
-    contract = Apprentice(months_elapsed=elapsed, track=track)
-    return commercio_run(
-        ccnl_id=_ID, level_code=level, contract_type=contract, **fields
-    )
+    fields.setdefault("contract_type", Apprentice(months_elapsed=elapsed, track=track))
+    return commercio_run(ccnl_id=_ID, level_code=level, **fields)
 
 
 @pytest.mark.parametrize(
@@ -96,15 +96,73 @@ def test_the_levels_a_group_leaves_out(level: str, track: str) -> None:
 
 
 @pytest.mark.parametrize(
-    ("hired", "paid"),
-    [(date(2024, 3, 2), []), (date(2024, 3, 1), ["6"]), (date(2022, 3, 1), ["12"])],
+    ("months", "paid"),
+    [(23, []), (24, ["6"]), (48, ["12"])],
     ids=["two-years", "past-them", "four-years"],
 )
-def test_the_increments_of_the_apprentice(hired: date, paid: list[str]) -> None:
-    """Six euro each, the first the month after the two years."""
-    result = _run("5", _FIRST, 24, employment_period=EmploymentPeriod(hired))
+def test_the_increments_of_the_apprentice(months: int, paid: list[str]) -> None:
+    """Six euro for each two years of the service that counts."""
+    counted = SeniorityFact(months, date(2026, 3, 1), SenioritySource.EMPLOYER_RECORDS)
+    result = _run("5", _FIRST, 24, seniority=counted)
 
     assert [a for a in amounts(result, "seniority") if a] == [Decimal(a) for a in paid]
+
+
+@pytest.mark.parametrize(
+    ("hired", "elapsed", "paid"),
+    [
+        (date(2023, 4, 1), 35, []),
+        (date(2023, 3, 1), 36, []),
+        (date(2021, 3, 1), 60, ["21.17"]),
+    ],
+    ids=["in-training", "kept-on", "kept-on-two-years-ago"],
+)
+def test_the_training_before_2026_matures_no_increment(
+    hired: date, elapsed: int, paid: list[str]
+) -> None:
+    """Point 7 bis: "decorre da pari data"; art. 39: "esclusi gli apprendisti".
+
+    Level 3 in March 2026.  The service of who was still in training counts from
+    1 January, three years from the hire or not; that of a training over on 28
+    February 2024 from the day after: two years, one increment.
+    """
+    period = EmploymentPeriod(hired)
+    result = _run("3", _SECOND, elapsed, employment_period=period)
+
+    assert [a for a in amounts(result, "seniority") if a] == [Decimal(a) for a in paid]
+
+
+@pytest.mark.parametrize(
+    ("hired", "elapsed", "unemployed", "pay"),
+    [
+        (date(2023, 4, 1), 35, False, "1283.48"),
+        (date(2023, 3, 1), 36, False, "1371.73"),
+        (date(2022, 3, 1), 48, False, "1426.09"),
+        (date(2023, 3, 1), 36, True, "1426.09"),
+    ],
+    ids=["last-month", "kept-on", "after-a-year", "from-unemployment"],
+)
+def test_the_pay_of_the_worker_kept_on(
+    hired: date, elapsed: int, *, unemployed: bool, pay: str
+) -> None:
+    """Point 7: "la stessa regola si applica al lavoratore ex apprendista".
+
+    Level 3, 1,426.09 and 101.81: 90% to the thirty-sixth month, then the whole
+    pay.  In the year of the lower contributions it is cut to the net pay of the
+    level: 1,527.90 x (1 - 9.19%) / (1 - 5.84%) = 1,473.54, less 101.81.
+    """
+    contract = Apprentice(
+        months_elapsed=elapsed, track=_SECOND, hired_on_unemployment_benefit=unemployed
+    )
+    result = _run(
+        "3",
+        _SECOND,
+        elapsed,
+        contract_type=contract,
+        employment_period=EmploymentPeriod(hired),
+    )
+
+    assert amounts(result, "base_salary") == [Decimal(pay)]
 
 
 def test_a_dismissal_in_the_probation_pays_the_days() -> None:

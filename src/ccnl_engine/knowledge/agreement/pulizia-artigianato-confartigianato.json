@@ -134,11 +134,11 @@
       {
         "kind": "info",
         "capability": "leave",
-        "text": "LEAVE (artt. 21, 23, 24, 34 of the 2014 text): 22 days of ferie on five days, 26 on six (Employment.full_time_week_days), in twelfths with the month over 15 days; 32 hours of ex festività (month of 15 days or more), usable until 30 September of the next year and then paid; 16 hours of permits (art. 21), paid when unused. At termination a day of ferie is the monthly pay over 22 (26 on six days), an hour of permits over 173. The 30 September deadline and payment are modelled by leave_rules.permit_deadline.carry_fixed. Still not modelled: the 8 further hours of a flexible week above 40 hours and the 4 compensatory days for Rome."
+        "text": "LEAVE (artt. 21, 23, 24, 34 of the 2014 text): 22 days of ferie on five days, 26 on six (Employment.full_time_week_days), in twelfths with the month over 15 days; 32 hours of ex festività (month of 15 days or more), usable until 30 September of the next year and then paid; 16 hours of permits (art. 21), paid when unused. At termination a day of ferie is the monthly pay over 22 (26 on six days), an hour of permits over 173. The 30 September deadline and payment are modelled by leave_rules.permit_deadline.carry_fixed. In a year with a flexible week the permits are 24 hours, not 16 (art. 21). For Rome art. 23 keeps the 4 days of rest although 29 June, its patron saint, is a holiday again: the same 32 hours."
       },
       {
         "kind": "info",
-        "text": "APPRENTICE SENIORITY (Art. 58 point 7-bis of the renewal of 17 December 2025, p. 5): from 1 January 2026 the apprentices mature the increments at 6 euro each, not scaled by the apprenticeship percentage (seniority_increments.apprentice_amount); none before. The service of the apprentices already employed counts from 1 January 2026 (caller's Employment.seniority); the repricing at qualification follows the level from then."
+        "text": "APPRENTICE SENIORITY (Art. 58 point 7-bis of the renewal of 17 December 2025, p. 5): from 1 January 2026 the apprentices mature the increments at 6 euro each, not scaled by the apprenticeship percentage; none before, art. 39 of 2014 leaving them out. The run takes the training before 1 January 2026 out of the service it counts from the hire (seniority_increments.apprentice_counted_from), also after the qualification, when the increments take the amounts of the final level."
       },
       {
         "kind": "info",
@@ -148,8 +148,8 @@
     ]
   },
   "verification": {
-    "confidence": "unverified",
-    "readiness": "exploratory",
+    "confidence": "verified",
+    "readiness": "reviewed",
     "verified_cases": 0,
     "reviews": [
       {
@@ -848,13 +848,17 @@
           "Art. 31 (p. 18): the superminimo and the ad personam are in the hourly pay; the file did not say so and the run refused the overtime of a worker who had one. The daily pay of a week of five days, a 22nd (art. 34), was not marked as verified and stopped a daily allowance.",
           "Arts. 49, 50 and 51 (pp. 29-30): a closed list of the elements of the TFR. The indemnity of the ferie and of the permits left was in the base: a level 5 leaving on 31 March 2026 had 1,937.03 for the month in place of 1,783.28. The indemnity of the notice of impiegati and 3S was out of it: at level 1, two months, 4,062.16 more in the base.",
           "Art. 58 point 7 of 2022 (p. 21): the pay of an apprentice was not held to the net pay of a worker of the level: in the fourth year at level 5, 1,304.97 of tabellare before, 1,255.41 now. Point 4 (p. 18): an apprentice dismissed in the probation is paid the hours worked.",
+          "Art. 58 of 2022 (pp. 19-21) and point 7-bis of 2025 (p. 5): the pay did not become that of the qualified worker at the end of the training (level 3 after three years, 1,283.48 of tabellare in March 2026 in place of 1,371.73); the net cap reaches the worker kept on for the year of the lower contributions; the training before 1 January 2026 was counted for the increments (level 5 hired in March 2022: 12.00 a month, none due).",
+          "Art. 44 of 2014 (p. 25): a missed check takes the integration of the first ten days away; the run refused the case.",
           "Art. 23 (p. 13): the patron saint day on the weekly rest day is paid as the other holidays of the list; it was left out. The hours of the abolished holidays left are paid by the hour, not by the day of a week of five days.",
           "Read again on the text and confirmed: art. 23 (holidays on the rest day), art. 34, art. 36 of 2022 (EDAR), art. 38, art. 58 point 7-bis and the una tantum of 2025.",
           "Art. 32 (pp. 18-19): 1% and 1% to Fon.Te. on the tabellare. Art. 58 point 7 (2022, p. 21): the net cap of the apprentice.",
           "Arts. 14, 15, 16, 38, 47, 51, 55: study hours, probation, the nine months at level 6, 20 December, fines, elements of the TFR, recall to arms."
         ]
       }
-    ]
+    ],
+    "owner": "maintainer",
+    "review_due": "2027-01-31"
   },
   "parameters": {
     "hourly_divisor": {
@@ -891,9 +895,9 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
-              "extraction_timestamp": "2026-12-24T21:13:23Z",
+              "extraction_timestamp": "2026-12-24T21:28:04Z",
               "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-24T21:13:23Z",
+              "verified_at": "2026-12-24T21:28:04Z",
               "verification_status": "verified",
               "review_id": "2026-12-24-ai-pulizia-artigianato-confartigianato-other-clauses",
               "effective_from": "2022-11-01"
@@ -1203,11 +1207,11 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-6",
-                "extraction_timestamp": "2026-12-24T21:13:23Z",
+                "extraction_timestamp": "2026-12-24T21:28:04Z",
                 "effective_from": "2022-11-01",
                 "verification_status": "verified",
                 "verified_by": "claude-opus-5-6",
-                "verified_at": "2026-12-24T21:13:23Z",
+                "verified_at": "2026-12-24T21:28:04Z",
                 "review_id": "2026-12-24-ai-pulizia-artigianato-confartigianato-other-clauses"
               }
             }
@@ -1231,21 +1235,22 @@
                 "quote": "A decorrere dal 1° gennaio 2026 i lavoratori assunti con contratto di apprendistato iniziano a maturare gli scatti di anzianità. [...] L’importo dello scatto di anzianità maturato durante il periodo di apprendistato è di 6 euro, non rapportato alla percentuale di progressione retributiva."
               },
               "transformation": "6 euro for each increment matured during the apprenticeship, not scaled by the apprenticeship percentage.",
-              "note": "Read on the page image. The service counts from 1 January 2026 for the apprentices already employed then: the caller states it in Employment.seniority. At qualification the increments are repriced at the final level.",
+              "note": "Read on the page image. 'Per gli apprendisti già in forza al 1° gennaio 2026, la maturazione dell'anzianità di servizio ai fini del riconoscimento degli scatti decorre da pari data': the run leaves out the training before that day (apprentice_counted_from), also for the worker kept on afterwards, whose increments art. 39 (2014, p. 22) gave 'esclusi gli apprendisti'. At qualification the increments are repriced at the final level.",
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-6",
-                "extraction_timestamp": "2026-12-24T21:13:23Z",
+                "extraction_timestamp": "2026-12-24T21:28:04Z",
                 "effective_from": "2026-01-01",
                 "verification_status": "verified",
                 "verified_by": "claude-opus-5-6",
-                "verified_at": "2026-12-24T21:13:23Z",
+                "verified_at": "2026-12-24T21:28:04Z",
                 "review_id": "2026-12-24-ai-pulizia-artigianato-confartigianato-other-clauses"
               }
             }
           }
         ]
-      }
+      },
+      "apprentice_counted_from": "2026-01-01"
     },
     "accrual_rule": {
       "min_days": 15,
@@ -1265,7 +1270,7 @@
           "section": "Art. 38 Tredicesima mensilità",
           "quote": "Nel caso di inizio o di cessazione del rapporto durante il corso dell'anno, il lavoratore non in prova avrà diritto a tanti dodicesimi dell'ammontare della tredicesima mensilità per quanti sono i mesi di servizio prestato. Le frazioni di mese non superiori ai 15 giorni non saranno calcolate, mentre saranno considerate come mese intero se superiori ai 15 giorni."
         },
-        "transformation": "Fractions of a month of more than 15 days count as a whole month.",
+        "transformation": "Fractions of a month of more than 15 days count as a whole month. DECLARED READING: 'il lavoratore non in prova' is read as the worker who passes the probation, whose twelfths count from the hire, and an exit inside the probation is paid them too, as the engine does for every CCNL; the other reading pays none: 277.00 for a level 1 hired on 2 January 2026 and out on 10 March.",
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-5",
@@ -1537,9 +1542,9 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
-              "extraction_timestamp": "2026-12-24T21:13:23Z",
+              "extraction_timestamp": "2026-12-24T21:28:04Z",
               "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-24T21:13:23Z",
+              "verified_at": "2026-12-24T21:28:04Z",
               "verification_status": "verified",
               "review_id": "2026-12-24-ai-pulizia-artigianato-confartigianato-other-clauses",
               "effective_from": "2022-11-01"
@@ -1564,9 +1569,9 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
-              "extraction_timestamp": "2026-12-24T21:13:23Z",
+              "extraction_timestamp": "2026-12-24T21:28:04Z",
               "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-24T21:13:23Z",
+              "verified_at": "2026-12-24T21:28:04Z",
               "verification_status": "verified",
               "review_id": "2026-12-24-ai-pulizia-artigianato-confartigianato-other-clauses",
               "effective_from": "2022-11-01"
@@ -1591,9 +1596,9 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
-              "extraction_timestamp": "2026-12-24T21:13:23Z",
+              "extraction_timestamp": "2026-12-24T21:28:04Z",
               "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-24T21:13:23Z",
+              "verified_at": "2026-12-24T21:28:04Z",
               "verification_status": "verified",
               "review_id": "2026-12-24-ai-pulizia-artigianato-confartigianato-other-clauses",
               "effective_from": "2022-11-01"
@@ -1643,10 +1648,10 @@
           "extraction": {
             "method": "ai",
             "model": "claude-opus-5-6",
-            "extraction_timestamp": "2026-12-24T21:13:23Z",
+            "extraction_timestamp": "2026-12-24T21:28:04Z",
             "effective_from": "2022-11-01",
             "verified_by": "claude-opus-5-6",
-            "verified_at": "2026-12-24T21:13:23Z",
+            "verified_at": "2026-12-24T21:28:04Z",
             "verification_status": "verified",
             "review_id": "2026-12-24-ai-pulizia-artigianato-confartigianato-other-clauses"
           }
@@ -1665,16 +1670,16 @@
         },
         "page": "21",
         "section": "Articolo 58, punto 7 - Retribuzione",
-        "quote": "La retribuzione dell'apprendista non potrà superare - per effetto delle minori trattenute contributive - la retribuzione netta del lavoratore non apprendista di analogo livello"
+        "quote": "La retribuzione dell'apprendista non potrà superare - per effetto delle minori trattenute contributive - la retribuzione netta del lavoratore non apprendista di analogo livello; la stessa regola si applica al lavoratore ex apprendista che continui a godere del più favorevole regime contributivo per il periodo successivo alla qualificazione."
       },
-      "transformation": "The cap binds only an apprentice paid close to the whole tabellare (the fourth year of the first group, 100%).",
+      "transformation": "The cap binds an apprentice paid close to the whole tabellare (the fourth year of the first group, 100%), and the worker kept on for the twelve months in which the apprentice contributions last (net_cap_after_training).",
       "extraction": {
         "method": "ai",
         "model": "claude-opus-5-6",
-        "extraction_timestamp": "2026-12-24T21:13:23Z",
+        "extraction_timestamp": "2026-12-24T21:28:04Z",
         "effective_from": "2022-10-27",
         "verified_by": "claude-opus-5-6",
-        "verified_at": "2026-12-24T21:13:23Z",
+        "verified_at": "2026-12-24T21:28:04Z",
         "verification_status": "verified",
         "review_id": "2026-12-24-ai-pulizia-artigianato-confartigianato-other-clauses"
       }
@@ -1699,15 +1704,16 @@
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-6",
-          "extraction_timestamp": "2026-12-24T21:13:23Z",
+          "extraction_timestamp": "2026-12-24T21:28:04Z",
           "effective_from": "2014-09-18",
           "verified_by": "claude-opus-5-6",
-          "verified_at": "2026-12-24T21:13:23Z",
+          "verified_at": "2026-12-24T21:28:04Z",
           "verification_status": "verified",
           "review_id": "2026-12-24-ai-pulizia-artigianato-confartigianato-other-clauses"
         }
       }
-    }
+    },
+    "net_cap_after_training": true
   },
   "apprenticeship": [
     {
@@ -1737,7 +1743,34 @@
           "months_until": null,
           "percentage": "1.00"
         }
-      ]
+      ],
+      "training_months": 48,
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "pulizia-artigianato-accordo-2022-10-27",
+            "title": "Accordo di rinnovo del CCNL pulizia artigianato, 27 ottobre 2022 (copia ce-mu.it)",
+            "kind": "associazione",
+            "url": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/Pulizia_Artigianato_Accordo_Rinnovo_27.10.22.pdf",
+            "sha256": "037e5a830b9027e280d0a84285afe7c69190550e5704b236270ba6ebd62f6424"
+          },
+          "page": "21",
+          "section": "Articolo 58, punti 6, 7 e 12",
+          "quote": "Progressione della retribuzione - 1° Gruppo [...] 4 anni 70% 80% 90% 100%"
+        },
+        "transformation": "The share of the tabellare of the level of destination for 48 months (point 6, pp. 19-20), then the pay of the qualified worker: before, the last share ran on with no end. Point 12 (p. 24): 'è possibile prolungare la durata' for suspensions of 30 days or more, and the employer tells the new end before the old one; point 6: a school title shortens it by six months, a qualification by three. In both cases Apprentice.training_ends_on states the end.",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-24T21:28:04Z",
+          "effective_from": "2022-10-27",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-24T21:28:04Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-24-ai-pulizia-artigianato-confartigianato-other-clauses"
+        }
+      }
     },
     {
       "type": "percentage",
@@ -1762,7 +1795,34 @@
           "months_until": null,
           "percentage": "0.90"
         }
-      ]
+      ],
+      "training_months": 36,
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "pulizia-artigianato-accordo-2022-10-27",
+            "title": "Accordo di rinnovo del CCNL pulizia artigianato, 27 ottobre 2022 (copia ce-mu.it)",
+            "kind": "associazione",
+            "url": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/Pulizia_Artigianato_Accordo_Rinnovo_27.10.22.pdf",
+            "sha256": "037e5a830b9027e280d0a84285afe7c69190550e5704b236270ba6ebd62f6424"
+          },
+          "page": "21",
+          "section": "Articolo 58, punti 6, 7 e 12",
+          "quote": "Progressione della retribuzione - 2° Gruppo [...] 3 anni 70% 80% 90%"
+        },
+        "transformation": "The share of the tabellare of the level of destination for 36 months (point 6, pp. 19-20), then the pay of the qualified worker: before, the last share ran on with no end. Point 12 (p. 24): 'è possibile prolungare la durata' for suspensions of 30 days or more, and the employer tells the new end before the old one; point 6: a school title shortens it by six months, a qualification by three. In both cases Apprentice.training_ends_on states the end.",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-24T21:28:04Z",
+          "effective_from": "2022-10-27",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-24T21:28:04Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-24-ai-pulizia-artigianato-confartigianato-other-clauses"
+        }
+      }
     },
     {
       "type": "percentage",
@@ -1787,7 +1847,34 @@
           "months_until": null,
           "percentage": "0.90"
         }
-      ]
+      ],
+      "training_months": 18,
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "pulizia-artigianato-accordo-2022-10-27",
+            "title": "Accordo di rinnovo del CCNL pulizia artigianato, 27 ottobre 2022 (copia ce-mu.it)",
+            "kind": "associazione",
+            "url": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/Pulizia_Artigianato_Accordo_Rinnovo_27.10.22.pdf",
+            "sha256": "037e5a830b9027e280d0a84285afe7c69190550e5704b236270ba6ebd62f6424"
+          },
+          "page": "21",
+          "section": "Articolo 58, punti 6, 7 e 12",
+          "quote": "Progressione della retribuzione - 3° Gruppo [...] 1 anno e 6 mesi 65% 80% 90%"
+        },
+        "transformation": "The share of the tabellare of the level of destination for 18 months (point 6, pp. 19-20), then the pay of the qualified worker: before, the last share ran on with no end. Point 12 (p. 24): 'è possibile prolungare la durata' for suspensions of 30 days or more, and the employer tells the new end before the old one; point 6: a school title shortens it by six months, a qualification by three. In both cases Apprentice.training_ends_on states the end. The table gives three years to a training of eighteen months: read as three half-years, as point 5 names 'semestre'.",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-24T21:28:04Z",
+          "effective_from": "2022-10-27",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-24T21:28:04Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-24-ai-pulizia-artigianato-confartigianato-other-clauses"
+        }
+      }
     },
     {
       "type": "percentage",
@@ -1813,7 +1900,34 @@
           "months_until": null,
           "percentage": "0.90"
         }
-      ]
+      ],
+      "training_months": 30,
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "pulizia-artigianato-accordo-2022-10-27",
+            "title": "Accordo di rinnovo del CCNL pulizia artigianato, 27 ottobre 2022 (copia ce-mu.it)",
+            "kind": "associazione",
+            "url": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/Pulizia_Artigianato_Accordo_Rinnovo_27.10.22.pdf",
+            "sha256": "037e5a830b9027e280d0a84285afe7c69190550e5704b236270ba6ebd62f6424"
+          },
+          "page": "21",
+          "section": "Articolo 58, punti 6, 7 e 12",
+          "quote": "Progressione della retribuzione - 4° Gruppo [...] 2 anni e 6 mesi 70% 80% 90%"
+        },
+        "transformation": "The share of the tabellare of the level of destination for 30 months (point 6, pp. 19-20), then the pay of the qualified worker: before, the last share ran on with no end. Point 12 (p. 24): 'è possibile prolungare la durata' for suspensions of 30 days or more, and the employer tells the new end before the old one; point 6: a school title shortens it by six months, a qualification by three. In both cases Apprentice.training_ends_on states the end.",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-24T21:28:04Z",
+          "effective_from": "2022-10-27",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-24T21:28:04Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-24-ai-pulizia-artigianato-confartigianato-other-clauses"
+        }
+      }
     }
   ],
   "levels": [
@@ -2308,11 +2422,11 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
-              "extraction_timestamp": "2026-12-24T21:13:23Z",
+              "extraction_timestamp": "2026-12-24T21:28:04Z",
               "effective_from": "2022-11-01",
               "verification_status": "verified",
               "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-24T21:13:23Z",
+              "verified_at": "2026-12-24T21:28:04Z",
               "review_id": "2026-12-24-ai-pulizia-artigianato-confartigianato-other-clauses"
             }
           },
@@ -2907,11 +3021,11 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
-              "extraction_timestamp": "2026-12-24T21:13:23Z",
+              "extraction_timestamp": "2026-12-24T21:28:04Z",
               "effective_from": "2022-11-01",
               "verification_status": "verified",
               "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-24T21:13:23Z",
+              "verified_at": "2026-12-24T21:28:04Z",
               "review_id": "2026-12-24-ai-pulizia-artigianato-confartigianato-other-clauses"
             }
           },
@@ -3506,11 +3620,11 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
-              "extraction_timestamp": "2026-12-24T21:13:23Z",
+              "extraction_timestamp": "2026-12-24T21:28:04Z",
               "effective_from": "2022-11-01",
               "verification_status": "verified",
               "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-24T21:13:23Z",
+              "verified_at": "2026-12-24T21:28:04Z",
               "review_id": "2026-12-24-ai-pulizia-artigianato-confartigianato-other-clauses"
             }
           },
@@ -4105,11 +4219,11 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
-              "extraction_timestamp": "2026-12-24T21:13:23Z",
+              "extraction_timestamp": "2026-12-24T21:28:04Z",
               "effective_from": "2022-11-01",
               "verification_status": "verified",
               "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-24T21:13:23Z",
+              "verified_at": "2026-12-24T21:28:04Z",
               "review_id": "2026-12-24-ai-pulizia-artigianato-confartigianato-other-clauses"
             }
           },
@@ -4704,11 +4818,11 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
-              "extraction_timestamp": "2026-12-24T21:13:23Z",
+              "extraction_timestamp": "2026-12-24T21:28:04Z",
               "effective_from": "2022-11-01",
               "verification_status": "verified",
               "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-24T21:13:23Z",
+              "verified_at": "2026-12-24T21:28:04Z",
               "review_id": "2026-12-24-ai-pulizia-artigianato-confartigianato-other-clauses"
             }
           },
@@ -5303,11 +5417,11 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
-              "extraction_timestamp": "2026-12-24T21:13:23Z",
+              "extraction_timestamp": "2026-12-24T21:28:04Z",
               "effective_from": "2022-11-01",
               "verification_status": "verified",
               "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-24T21:13:23Z",
+              "verified_at": "2026-12-24T21:28:04Z",
               "review_id": "2026-12-24-ai-pulizia-artigianato-confartigianato-other-clauses"
             }
           },
@@ -5902,11 +6016,11 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
-              "extraction_timestamp": "2026-12-24T21:13:23Z",
+              "extraction_timestamp": "2026-12-24T21:28:04Z",
               "effective_from": "2022-11-01",
               "verification_status": "verified",
               "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-24T21:13:23Z",
+              "verified_at": "2026-12-24T21:28:04Z",
               "review_id": "2026-12-24-ai-pulizia-artigianato-confartigianato-other-clauses"
             }
           },
@@ -6098,10 +6212,10 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
-              "extraction_timestamp": "2026-12-24T21:13:23Z",
+              "extraction_timestamp": "2026-12-24T21:28:04Z",
               "effective_from": "2014-09-18",
               "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-24T21:13:23Z",
+              "verified_at": "2026-12-24T21:28:04Z",
               "verification_status": "verified",
               "review_id": "2026-12-24-ai-pulizia-artigianato-confartigianato-other-clauses"
             }
@@ -6118,7 +6232,7 @@
     "source": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/Pulizia_Artigianato_Accordo_Rinnovo_27.10.22.pdf",
     "verification_status": "unverified",
     "published_at": "2026-09-12",
-    "source_hash": "25ba75a14d6116a893a17f2d894a803b544165265ea5f0bba8406bd3d6635066",
+    "source_hash": "c8e4735501dd5673314b44c49c77c854ec9bdd62f8d5d2bcb9f10ddd2813250c",
     "source_type": "commercial_secondary"
   },
   "work_rules": {
@@ -6613,10 +6727,10 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
-              "extraction_timestamp": "2026-12-24T21:13:23Z",
+              "extraction_timestamp": "2026-12-24T21:28:04Z",
               "effective_from": "2014-09-18",
               "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-24T21:13:23Z",
+              "verified_at": "2026-12-24T21:28:04Z",
               "verification_status": "verified",
               "review_id": "2026-12-24-ai-pulizia-artigianato-confartigianato-other-clauses"
             }
@@ -6873,10 +6987,10 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
-              "extraction_timestamp": "2026-12-24T21:13:23Z",
+              "extraction_timestamp": "2026-12-24T21:28:04Z",
               "effective_from": "2014-09-18",
               "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-24T21:13:23Z",
+              "verified_at": "2026-12-24T21:28:04Z",
               "verification_status": "verified",
               "review_id": "2026-12-24-ai-pulizia-artigianato-confartigianato-other-clauses"
             }
@@ -6918,10 +7032,10 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
-              "extraction_timestamp": "2026-12-24T21:13:23Z",
+              "extraction_timestamp": "2026-12-24T21:28:04Z",
               "effective_from": "2014-09-18",
               "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-24T21:13:23Z",
+              "verified_at": "2026-12-24T21:28:04Z",
               "verification_status": "verified",
               "review_id": "2026-12-24-ai-pulizia-artigianato-confartigianato-other-clauses"
             }
@@ -6963,10 +7077,10 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
-              "extraction_timestamp": "2026-12-24T21:13:23Z",
+              "extraction_timestamp": "2026-12-24T21:28:04Z",
               "effective_from": "2014-09-18",
               "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-24T21:13:23Z",
+              "verified_at": "2026-12-24T21:28:04Z",
               "verification_status": "verified",
               "review_id": "2026-12-24-ai-pulizia-artigianato-confartigianato-other-clauses"
             }
@@ -7008,10 +7122,10 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
-              "extraction_timestamp": "2026-12-24T21:13:23Z",
+              "extraction_timestamp": "2026-12-24T21:28:04Z",
               "effective_from": "2014-09-18",
               "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-24T21:13:23Z",
+              "verified_at": "2026-12-24T21:28:04Z",
               "verification_status": "verified",
               "review_id": "2026-12-24-ai-pulizia-artigianato-confartigianato-other-clauses"
             }
@@ -7053,10 +7167,10 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
-              "extraction_timestamp": "2026-12-24T21:13:23Z",
+              "extraction_timestamp": "2026-12-24T21:28:04Z",
               "effective_from": "2014-09-18",
               "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-24T21:13:23Z",
+              "verified_at": "2026-12-24T21:28:04Z",
               "verification_status": "verified",
               "review_id": "2026-12-24-ai-pulizia-artigianato-confartigianato-other-clauses"
             }
@@ -7098,10 +7212,10 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
-              "extraction_timestamp": "2026-12-24T21:13:23Z",
+              "extraction_timestamp": "2026-12-24T21:28:04Z",
               "effective_from": "2014-09-18",
               "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-24T21:13:23Z",
+              "verified_at": "2026-12-24T21:28:04Z",
               "verification_status": "verified",
               "review_id": "2026-12-24-ai-pulizia-artigianato-confartigianato-other-clauses"
             }
@@ -7141,10 +7255,10 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
-              "extraction_timestamp": "2026-12-24T21:13:23Z",
+              "extraction_timestamp": "2026-12-24T21:28:04Z",
               "effective_from": "2014-09-18",
               "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-24T21:13:23Z",
+              "verified_at": "2026-12-24T21:28:04Z",
               "verification_status": "verified",
               "review_id": "2026-12-24-ai-pulizia-artigianato-confartigianato-other-clauses"
             }
@@ -7196,10 +7310,10 @@
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-6",
-          "extraction_timestamp": "2026-12-24T21:13:23Z",
+          "extraction_timestamp": "2026-12-24T21:28:04Z",
           "effective_from": "2014-09-18",
           "verified_by": "claude-opus-5-6",
-          "verified_at": "2026-12-24T21:13:23Z",
+          "verified_at": "2026-12-24T21:28:04Z",
           "verification_status": "verified",
           "review_id": "2026-12-24-ai-pulizia-artigianato-confartigianato-other-clauses"
         }
@@ -7224,10 +7338,10 @@
           "extraction": {
             "method": "ai",
             "model": "claude-opus-5-6",
-            "extraction_timestamp": "2026-12-24T21:13:23Z",
+            "extraction_timestamp": "2026-12-24T21:28:04Z",
             "effective_from": "2014-09-18",
             "verified_by": "claude-opus-5-6",
-            "verified_at": "2026-12-24T21:13:23Z",
+            "verified_at": "2026-12-24T21:28:04Z",
             "verification_status": "verified",
             "review_id": "2026-12-24-ai-pulizia-artigianato-confartigianato-other-clauses"
           }
@@ -7287,11 +7401,11 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
-              "extraction_timestamp": "2026-12-24T21:13:23Z",
+              "extraction_timestamp": "2026-12-24T21:28:04Z",
               "effective_from": "2014-09-18",
               "verification_status": "verified",
               "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-24T21:13:23Z",
+              "verified_at": "2026-12-24T21:28:04Z",
               "review_id": "2026-12-24-ai-pulizia-artigianato-confartigianato-other-clauses"
             }
           }
@@ -7326,7 +7440,7 @@
           "section": "Art. 44 Malattia",
           "quote": "In caso di malattia il lavoratore non in prova avrà diritto alla conservazione del posto per periodo di 9 mesi. [...] In caso di più malattie il lavoratore avrà diritto alla conservazione del posto per 10 mesi nell'arco dei 24 mesi precedenti. [...] fino al 100% della retribuzione globale netta comprensiva dell'indennità speciale. Tale integrazione verrà corrisposta a partire dal 1° giorno di malattia. [...] Le integrazioni di cui sopra saranno corrisposte per la durata massima di 180 giorni nell’anno solare (1° gennaio — 31 dicembre)."
         },
-        "transformation": "Art. 44: the net pay is integrated to 100% from the first day of illness for at most 180 sick days of the calendar year (1 January - 31 December), the days of every illness of the year summed (integration_year_days, corrected 2026-12-10); a later day of the year has no integration, the next year starts a new count. Comporto: 9 months of one illness (274 days, months of 365/12 days) and 10 months (304 days) of the sick days within the 24 months that end on the day. Read on 2026-10-31 on the OCR of the signed scan; the renewals of 27.10.2022 and 17.12.2025 do not touch Art. 44.",
+        "transformation": "Art. 44: the net pay is integrated to 100% from the first day of illness for at most 180 sick days of the calendar year (1 January - 31 December), the days of every illness of the year summed (integration_year_days, corrected 2026-12-10); a later day of the year has no integration, the next year starts a new count. Comporto: 9 months of one illness (274 days, months of 365/12 days) and 10 months (304 days) of the sick days within the 24 months that end on the day. Read on 2026-10-31 on the OCR of the signed scan; the renewals of 27.10.2022 and 17.12.2025 do not touch Art. 44. A missed check (art. 44, p. 25): 'decade dal diritto all'integrazione da parte dell'azienda per lo stesso periodo per il quale l'INPS non erogherà l'indennità di malattia'. INPS pays nothing for the first ten days (D.L. 463/1983 art. 5 c. 14, as the Constitutional Court left it with judgment 78/1988, https://www.cortecostituzionale.it/scheda-pronuncia/1988/78): the integration of those days is lost, and none of the later ones.",
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-5",
@@ -7338,6 +7452,10 @@
           "review_id": "2026-12-10-ai-pulizia-artigianato-confartigianato-integration-year"
         },
         "note": "Not modelled: the 4 months of unpaid aspettativa of a serious illness, once per employment."
+      },
+      "owed": {
+        "missed_check_days": 10,
+        "missed_check_share": "0"
       }
     },
     "sunday_holidays": {
@@ -7380,11 +7498,11 @@
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-6",
-          "extraction_timestamp": "2026-12-24T21:13:23Z",
+          "extraction_timestamp": "2026-12-24T21:28:04Z",
           "effective_from": "2014-09-18",
           "verification_status": "verified",
           "verified_by": "claude-opus-5-6",
-          "verified_at": "2026-12-24T21:13:23Z",
+          "verified_at": "2026-12-24T21:28:04Z",
           "review_id": "2026-12-24-ai-pulizia-artigianato-confartigianato-other-clauses"
         }
       }
@@ -7513,9 +7631,9 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
-              "extraction_timestamp": "2026-12-24T21:13:23Z",
+              "extraction_timestamp": "2026-12-24T21:28:04Z",
               "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-24T21:13:23Z",
+              "verified_at": "2026-12-24T21:28:04Z",
               "verification_status": "verified",
               "effective_from": "2014-09-18",
               "review_id": "2026-12-24-ai-pulizia-artigianato-confartigianato-other-clauses"
@@ -7581,10 +7699,10 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-6",
-                  "extraction_timestamp": "2026-12-24T21:13:23Z",
+                  "extraction_timestamp": "2026-12-24T21:28:04Z",
                   "effective_from": "2014-09-18",
                   "verified_by": "claude-opus-5-6",
-                  "verified_at": "2026-12-24T21:13:23Z",
+                  "verified_at": "2026-12-24T21:28:04Z",
                   "verification_status": "verified",
                   "review_id": "2026-12-24-ai-pulizia-artigianato-confartigianato-other-clauses"
                 }
@@ -7615,11 +7733,11 @@
           "extraction": {
             "method": "ai",
             "model": "claude-opus-5-6",
-            "extraction_timestamp": "2026-12-24T21:13:23Z",
+            "extraction_timestamp": "2026-12-24T21:28:04Z",
             "verification_status": "verified",
             "effective_from": "2014-09-18",
             "verified_by": "claude-opus-5-6",
-            "verified_at": "2026-12-24T21:13:23Z",
+            "verified_at": "2026-12-24T21:28:04Z",
             "review_id": "2026-12-24-ai-pulizia-artigianato-confartigianato-other-clauses"
           },
           "note": "OCR of the signed scan; the renewals of 27 October 2022 and 17 December 2025 do not amend arts. 21, 23, 24 or 34."
@@ -7685,10 +7803,10 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
-              "extraction_timestamp": "2026-12-24T21:13:23Z",
+              "extraction_timestamp": "2026-12-24T21:28:04Z",
               "effective_from": "2014-09-18",
               "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-24T21:13:23Z",
+              "verified_at": "2026-12-24T21:28:04Z",
               "verification_status": "verified",
               "review_id": "2026-12-24-ai-pulizia-artigianato-confartigianato-other-clauses"
             }
@@ -7721,10 +7839,10 @@
           "extraction": {
             "method": "ai",
             "model": "claude-opus-5-6",
-            "extraction_timestamp": "2026-12-24T21:13:23Z",
+            "extraction_timestamp": "2026-12-24T21:28:04Z",
             "effective_from": "2014-09-18",
             "verified_by": "claude-opus-5-6",
-            "verified_at": "2026-12-24T21:13:23Z",
+            "verified_at": "2026-12-24T21:28:04Z",
             "verification_status": "verified",
             "review_id": "2026-12-24-ai-pulizia-artigianato-confartigianato-other-clauses"
           }
@@ -7753,9 +7871,9 @@
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-6",
-          "extraction_timestamp": "2026-12-24T21:13:23Z",
+          "extraction_timestamp": "2026-12-24T21:28:04Z",
           "verified_by": "claude-opus-5-6",
-          "verified_at": "2026-12-24T21:13:23Z",
+          "verified_at": "2026-12-24T21:28:04Z",
           "verification_status": "verified",
           "review_id": "2026-12-24-ai-pulizia-artigianato-confartigianato-other-clauses",
           "effective_from": "2022-11-01"
@@ -8339,10 +8457,10 @@
           "extraction": {
             "method": "ai",
             "model": "claude-opus-5-6",
-            "extraction_timestamp": "2026-12-24T21:13:23Z",
+            "extraction_timestamp": "2026-12-24T21:28:04Z",
             "effective_from": "2014-09-18",
             "verified_by": "claude-opus-5-6",
-            "verified_at": "2026-12-24T21:13:23Z",
+            "verified_at": "2026-12-24T21:28:04Z",
             "verification_status": "verified",
             "review_id": "2026-12-24-ai-pulizia-artigianato-confartigianato-other-clauses"
           }
@@ -8380,10 +8498,10 @@
           "extraction": {
             "method": "ai",
             "model": "claude-opus-5-6",
-            "extraction_timestamp": "2026-12-24T21:13:23Z",
+            "extraction_timestamp": "2026-12-24T21:28:04Z",
             "effective_from": "2022-10-27",
             "verified_by": "claude-opus-5-6",
-            "verified_at": "2026-12-24T21:13:23Z",
+            "verified_at": "2026-12-24T21:28:04Z",
             "verification_status": "verified",
             "review_id": "2026-12-24-ai-pulizia-artigianato-confartigianato-other-clauses"
           }
@@ -8413,10 +8531,10 @@
           "extraction": {
             "method": "ai",
             "model": "claude-opus-5-6",
-            "extraction_timestamp": "2026-12-24T21:13:23Z",
+            "extraction_timestamp": "2026-12-24T21:28:04Z",
             "effective_from": "2014-09-18",
             "verified_by": "claude-opus-5-6",
-            "verified_at": "2026-12-24T21:13:23Z",
+            "verified_at": "2026-12-24T21:28:04Z",
             "verification_status": "verified",
             "review_id": "2026-12-24-ai-pulizia-artigianato-confartigianato-other-clauses"
           }
@@ -8451,10 +8569,10 @@
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-6",
-          "extraction_timestamp": "2026-12-24T21:13:23Z",
+          "extraction_timestamp": "2026-12-24T21:28:04Z",
           "effective_from": "2014-09-18",
           "verified_by": "claude-opus-5-6",
-          "verified_at": "2026-12-24T21:13:23Z",
+          "verified_at": "2026-12-24T21:28:04Z",
           "verification_status": "verified",
           "review_id": "2026-12-24-ai-pulizia-artigianato-confartigianato-other-clauses"
         }
@@ -8481,10 +8599,10 @@
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-6",
-          "extraction_timestamp": "2026-12-24T21:13:23Z",
+          "extraction_timestamp": "2026-12-24T21:28:04Z",
           "effective_from": "2014-09-18",
           "verified_by": "claude-opus-5-6",
-          "verified_at": "2026-12-24T21:13:23Z",
+          "verified_at": "2026-12-24T21:28:04Z",
           "verification_status": "verified",
           "review_id": "2026-12-24-ai-pulizia-artigianato-confartigianato-other-clauses"
         }

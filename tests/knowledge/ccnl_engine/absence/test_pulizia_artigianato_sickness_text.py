@@ -13,6 +13,7 @@ CCNL of 18 September 2014, PDF pages.
 
 from __future__ import annotations
 
+from dataclasses import replace
 from datetime import date
 from decimal import Decimal
 from typing import TYPE_CHECKING, Any
@@ -60,6 +61,22 @@ def test_an_illness_from_the_first_day() -> None:
     assert found["abs"] == Decimal("611.03")
     assert found["crnz"] == Decimal("166.64")
     assert found["inps"] == Decimal("222.20")
+    assert found["intg"] == Decimal("199.70")
+
+
+def test_a_check_that_does_not_find_the_worker() -> None:
+    """Art. 44 (p. 25): the integration is lost for the days INPS does not pay.
+
+    9 to 27 March, the first ten days to the 18th: no waiting days and nothing to
+    the 18th, then eight days of a 26th, 444.39 - 222.20 / 0.9081 = 199.70.
+    """
+    episode = replace(
+        sickness_episode("s", date(2026, 3, 9), date(2026, 3, 27)),
+        missed_check_on=date(2026, 3, 9),
+    )
+    found = _items(_run(episode))
+
+    assert "crnz" not in found
     assert found["intg"] == Decimal("199.70")
 
 
