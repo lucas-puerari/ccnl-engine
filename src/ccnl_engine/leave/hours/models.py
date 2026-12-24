@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+from decimal import Decimal  # noqa: TC003
+
 from pydantic import BaseModel, ConfigDict
 
 from ccnl_engine.provenance.source.rule.models import RuleProvenance  # noqa: TC001
@@ -18,10 +20,32 @@ class PeriodHours(BaseModel):
     misura proporzionale all'effettiva durata della prestazione lavorativa nei
     due distinti periodi".
 
+    Commercio art. 94 and its sister clauses: the ferie of "i lavoratori a
+    tempo parziale" are paid at "la prestazione di lavoro ordinario riferita al
+    periodo di maturazione delle ferie", with no limit to the year.
+
     Attributes:
+        part_time_only: Whether the clause speaks of the part-time workers
+            alone, and of the days of any year.
         provenance: Source of the clause.
     """
 
     model_config = ConfigDict(extra="forbid", frozen=True)
 
+    part_time_only: bool = False
     provenance: RuleProvenance | None = None
+
+    def floors(self, ratio: Decimal, *, own_year: bool) -> bool:
+        """Return whether a day is worth at least the pay in force.
+
+        Args:
+            ratio: Part-time ratio in force on the day.
+            own_year: Whether the days matured in the calendar year of the
+                payment.
+
+        Returns:
+            For a clause on the part-time workers, whether the worker is now at
+            full time; else whether the days are of an earlier year, out of
+            the "relativo anno solare".
+        """
+        return ratio == 1 if self.part_time_only else not own_year

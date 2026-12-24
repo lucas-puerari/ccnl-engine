@@ -678,6 +678,53 @@
         "findings": [
           "Art. 152 counts as a whole month a fraction of 15 days or more 'a tutti gli effetti contrattuali': the file left it open or asked for a month served whole."
         ]
+      },
+      {
+        "id": "2026-12-24-ai-agenti-immobiliari-fiaip-leave-hours-of-accrual",
+        "date": "2026-12-24",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Art. 71, Ferie (tempo parziale), PDF page 62: the pay of the ferie of a part-time worker whose hours have changed.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.leave_rules.period_hours"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.ebnaip.it/download.aspx?file=/public/ccnl/1_CCNL_CONTRATTO_COLLETTIVO_NAZIONALE_LAVORO_2025.pdf",
+            "sha256": "560d16410d3e41dc0bfb00bfe2a40ef65f2cd900234aeaee92018ed9fa21ead5"
+          }
+        ],
+        "findings": [
+          "The ferie matured at one working time and taken or paid at another took the pay in force. They now take the hours of the months they matured in."
+        ]
+      },
+      {
+        "id": "2026-12-24-gpt-agenti-immobiliari-fiaip-leave-hours-of-accrual-recheck",
+        "date": "2026-12-24",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "scope": "How the ferie of a part-time worker are paid when the hours have changed, on the text of the clause alone, without the data nor our reading.",
+        "independence": "separate_model",
+        "checked": [
+          "work_rules.leave_rules.period_hours"
+        ],
+        "rechecks": [
+          "2026-12-24-ai-agenti-immobiliari-fiaip-leave-hours-of-accrual"
+        ],
+        "outcome": "confirmed",
+        "sources": [
+          {
+            "url": "https://www.ebnaip.it/download.aspx?file=/public/ccnl/1_CCNL_CONTRATTO_COLLETTIVO_NAZIONALE_LAVORO_2025.pdf",
+            "sha256": "560d16410d3e41dc0bfb00bfe2a40ef65f2cd900234aeaee92018ed9fa21ead5"
+          }
+        ],
+        "findings": [
+          "MATCH: the pay follows the ordinary hours of the period the leave accrued in, not those of the day it is taken; ten days accrued at 20 hours and taken at 30 of 40 are paid at 20.",
+          "The text sets no limit to the current year and does not speak of permits nor of the indemnity at the end.",
+          "AMBIGUOUS in the text: whether a worker who was, or is now, at full time is covered. The file keeps the reading that pays more in both cases, declared in the rule."
+        ]
       }
     ]
   },
@@ -2450,7 +2497,7 @@
     "source": "https://www.fiaip.it/wp-content/uploads/2025/06/250519-Ipotesi-di-accordo-Fiaip-OOSS-firmata-1.pdf",
     "source_type": "contracting_party",
     "verification_status": "unverified",
-    "source_hash": "5fdb1bf462eb8ae895dc5309856866a1795ad96489117a15d3d8486f62b054ec"
+    "source_hash": "d0d23519bce7d701da8ace0283560cc7b642b45c340b36a88c6610744ba34bcd"
   },
   "work_rules": {
     "sickness_rules": {
@@ -2930,6 +2977,36 @@
             "verified_at": "2026-11-14T00:00:00Z",
             "verification_status": "verified",
             "review_id": "2026-11-14-ai-overtime"
+          }
+        }
+      },
+      "period_hours": {
+        "part_time_only": true,
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "ebnaip-ccnl-fiaip-2025",
+              "title": "CCNL FIAIP 2025, testo definitivo (EBNAIP)",
+              "kind": "associazione",
+              "url": "https://www.ebnaip.it/download.aspx?file=/public/ccnl/1_CCNL_CONTRATTO_COLLETTIVO_NAZIONALE_LAVORO_2025.pdf",
+              "published_on": "2025-05-01",
+              "sha256": "560d16410d3e41dc0bfb00bfe2a40ef65f2cd900234aeaee92018ed9fa21ead5"
+            },
+            "page": "62",
+            "section": "Art. 71, Ferie (tempo parziale)",
+            "quote": "La retribuzione va commisurata alla prestazione di lavoro ordinario riferita al periodo di maturazione delle ferie."
+          },
+          "transformation": "A day of ferie of a part-time worker is paid at the hours of the months it matured in, taken or left at the end, in any year: days matured at full time and taken at half time are paid at full time, and days matured at fewer hours less. DECLARED READING: the clause speaks of 'i lavoratori a tempo parziale', so a worker now at full time is paid the days matured at part time at the pay in force; the other reading pays them less. The number of days does not change.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-24T16:58:39Z",
+            "effective_from": "2025-05-01",
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-24T16:58:39Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-24-ai-agenti-immobiliari-fiaip-leave-hours-of-accrual"
           }
         }
       }

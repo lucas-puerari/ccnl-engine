@@ -67,8 +67,9 @@ stretch for its payable days. What is due at the end of the employment (the
 leave left, the notice) takes the pay of the last stretch, and a holiday on a
 Sunday the pay in force on its day, never the mean of the month. Two
 exceptions for the ferie: those left after a lower pay keep the mean, unless
-the CCNL values them at the hours they matured at (Logistica art. 56), and
-those taken beyond the accrual are withheld at the lowest pay of the month.
+the CCNL values them at the hours they matured at (Logistica art. 56; for the
+part-time workers Commercio, DMO, Confesercenti, Studi professionali, CED and
+FIAIP), and those taken beyond the accrual are withheld at the lowest pay of the month.
 
 A sickness, a work injury and a leave are deducted and paid at the pay of
 their days: the two sides of one that crosses the change are paid apart, like
