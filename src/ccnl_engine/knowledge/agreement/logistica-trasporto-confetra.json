@@ -9712,7 +9712,7 @@
     "effective_until": null,
     "source": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
     "verification_status": "unverified",
-    "source_hash": "9b62f8f60a00f4c467a797ebd6cabcef26314696211943cda66032bb2aca0cdc",
+    "source_hash": "400850a9c4981711a889e2556d7f8b3d494e9244cc881383a63e185904e3931e",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -11931,7 +11931,7 @@
               "section": "Art. 78 cc. 1 and 3 (Sezione seconda)",
               "quote": "Gli anzidetti periodi di aspettativa non comportano retribuzione, né maturazione di alcun effetto contrattuale."
             },
-            "transformation": "Up to six months and six more, which the run does not count. The days leave the ratei and the ferie; the increments follow the seniority the caller states, and a notice asks for it without the leave. A holiday in the leave is not paid (sunday_holidays.unpaid_reasons). The aspettativa for personal and family needs (c. 2) is under the same c. 3; it has no reason of its own, so its holiday is paid.",
+            "transformation": "Up to six months and six more, which the run does not count. The days leave the ratei and the ferie; the increments follow the seniority the caller states, and a notice asks for it without the leave. A holiday in the leave is not paid (sunday_holidays.unpaid_reasons).",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
@@ -12034,6 +12034,37 @@
               "verified_by": "claude-opus-5-6",
               "verified_at": "2026-12-24T10:30:20Z",
               "review_id": "2026-12-24-ai-logistica-trasporto-confetra-corrections",
+              "effective_from": "2023-05-01"
+            }
+          }
+        },
+        {
+          "reason": "personal_or_family_leave",
+          "suspends_accrual": true,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-logistica-testo-unico-2025",
+                "title": "CCNL Logistica, Trasporto Merci e Spedizione 6 dicembre 2024, testo unico (Verbale di accordo 25 settembre 2025)",
+                "kind": "associazione",
+                "url": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
+                "published_on": "2025-09-25",
+                "sha256": "99d743d0924958c9cea8e80ec97377763090ad2b3b84d1a4bb8aa5900f0d6e24"
+              },
+              "page": "96",
+              "section": "Art. 78 cc. 2 and 3 (Sezione seconda)",
+              "quote": "Sempre che ricorrano gli stessi requisiti di anzianità, l’Azienda può concedere al lavoratore che ne faccia richiesta per comprovate e riconosciute necessità personali e familiari una aspettativa, in relazione alla natura della necessità, che ha motivato la richiesta stessa. Gli anzidetti periodi di aspettativa non comportano retribuzione, né maturazione di alcun effetto contrattuale."
+            },
+            "transformation": "The leave the firm grants after three years of service for personal and family needs; the run does not check the three years. C. 3 is common to the leave of c. 1 and names no single institute: the days leave the ratei, the ferie and the TFR; the increments follow the seniority the caller states, and a notice asks for it without the leave. A holiday in the leave is not paid (sunday_holidays.unpaid_reasons). The general rules have no such leave.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-24T17:45:31Z",
+              "verification_status": "verified",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-24T17:45:31Z",
+              "review_id": "2026-12-24-ai-logistica-trasporto-confetra-personal-leave",
               "effective_from": "2023-05-01"
             }
           }
@@ -13068,16 +13099,16 @@
             "section": "Art. 71 cc. 1-4, art. 73 c. 5 and art. 74 (Sezione seconda)",
             "quote": "Qualora una delle festività di cui ai punti b) e c), coincidesse con la domenica, ai lavoratori è dovuta, in aggiunta al normale trattamento economico mensile, una giornata di retribuzione di fatto. [...] non è dovuto alcun compenso nel caso di coincidenza della festività con il giorno di riposo compensativo. [...] La quota oraria di retribuzione è fissata nella misura di 1/168 mentre quella giornaliera è fissata nella misura di 1/26."
           },
-          "transformation": "Employer of Sezione seconda (EmployerProfile.legacy_section_applicable true): a further 1/26 of the monthly pay for a holiday of points b) and c), the Patrono of the seat of the firm included, that falls on a Sunday, also for a worker who works on Sunday and rests on another day. Nothing for a Saturday or another holiday, which art. 71 does not name: c. 4 has the territorial associations set another day for a Patrono on another holiday (state that day in EmployerProfile.patron_saint_day). 4 October is out: points b) and c) are a closed list, without the clause of art. 60 c. 1 b) on the holidays the authority adds. The retribuzione di fatto of art. 74 names the minimo, the EDR of 4 November, the scatti, the superminimi and the substitute of the production premium. The EPA is in, since it has effect 'su tutti gli istituti contrattuali e di Legge' (p. 82); the EDR of 2021 is out, without effect on any institute (p. 83). Art. 74 names neither the function allowance of the quadri nor the elemento perequativo of art. 38: both are kept in, fixed monthly pay the text does not exclude (worker-favourable reading). The substitute holidays the unions agree by January take the place of this pay (c. 2): the engine has no such input and pays the day. The holiday in the leaves of arts. 26, 54 and 78 c. 1 is not paid, as in the general rules: art. 26 is of the Capitolo II, common to the sections, and the transitional rule of art. 54 extends that article to this one.",
+          "transformation": "Employer of Sezione seconda (EmployerProfile.legacy_section_applicable true): a further 1/26 of the monthly pay for a holiday of points b) and c), the Patrono of the seat of the firm included, that falls on a Sunday, also for a worker who works on Sunday and rests on another day. Nothing for a Saturday or another holiday, which art. 71 does not name: c. 4 has the territorial associations set another day for a Patrono on another holiday (state that day in EmployerProfile.patron_saint_day). 4 October is out: points b) and c) are a closed list, without the clause of art. 60 c. 1 b) on the holidays the authority adds. The retribuzione di fatto of art. 74 names the minimo, the EDR of 4 November, the scatti, the superminimi and the substitute of the production premium. The EPA is in, since it has effect 'su tutti gli istituti contrattuali e di Legge' (p. 82); the EDR of 2021 is out, without effect on any institute (p. 83). Art. 74 names neither the function allowance of the quadri nor the elemento perequativo of art. 38: both are kept in, fixed monthly pay the text does not exclude (worker-favourable reading). The substitute holidays the unions agree by January take the place of this pay (c. 2): the engine has no such input and pays the day. The holiday in the leaves of arts. 26, 54 and 78 is not paid: c. 3 of art. 78 gives its two leaves, after the sickness and for personal and family needs, no pay and no contractual effect. Art. 26 is of the Capitolo II, common to the sections, and the transitional rule of art. 54 extends that article to this one.",
           "extraction": {
             "method": "ai",
             "model": "claude-opus-5-6",
-            "extraction_timestamp": "2026-12-24T10:30:20Z",
+            "extraction_timestamp": "2026-12-24T17:45:31Z",
             "verification_status": "verified",
             "effective_from": "2025-01-01",
             "verified_by": "claude-opus-5-6",
-            "verified_at": "2026-12-24T10:30:20Z",
-            "review_id": "2026-12-24-ai-logistica-trasporto-confetra-corrections"
+            "verified_at": "2026-12-24T17:45:31Z",
+            "review_id": "2026-12-24-ai-logistica-trasporto-confetra-personal-leave"
           }
         },
         "unpaid_in_suspension": [
@@ -13097,7 +13128,8 @@
         "unpaid_reasons": [
           "leave_after_comporto",
           "drug_rehabilitation",
-          "alcohol_rehabilitation"
+          "alcohol_rehabilitation",
+          "personal_or_family_leave"
         ]
       },
       "unpaid_in_suspension": [
@@ -17164,6 +17196,57 @@
           "OPEN: c. 6 does not say whether the comparison is by day, by stretch or by month. The file compares the month and declares the other amount.",
           "Confirmed: the job lists of the levels 1, 2, 3 and 4 name jobs that handle money; those of the quadri, 4 Junior, 5, 6 and 6 Junior name none.",
           "OPEN: at 3 Super the reader lists the payroll of the Sezione seconda ('stipendi e paghe'), 'not necessarily physical cash handling'. The file reads it as no cash job: a run without the roles has a notice there, not a block."
+        ]
+      },
+      {
+        "id": "2026-12-24-ai-logistica-trasporto-confetra-personal-leave",
+        "date": "2026-12-24",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Sezione seconda, the unpaid leaves of art. 78 (PDF p. 96) and the holidays of art. 71 (p. 93).",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.legacy_section_absence_rules",
+          "work_rules.sunday_holidays"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
+            "sha256": "99d743d0924958c9cea8e80ec97377763090ad2b3b84d1a4bb8aa5900f0d6e24"
+          }
+        ],
+        "findings": [
+          "The leave for personal and family needs (art. 78 c. 2) had no reason of its own, so a holiday on a Sunday in it was paid. It is now personal_or_family_leave, under the same c. 3 as the leave after the sickness: level 3 Super, November 2026 all in the leave, nothing in place of 76.94 for 1 November.",
+          "With the reason the days also leave the ratei, the ferie and the TFR without the caller saying that they suspend the accrual. The increments follow the seniority stated."
+        ]
+      },
+      {
+        "id": "2026-12-24-gpt-logistica-trasporto-confetra-personal-leave-recheck",
+        "date": "2026-12-24",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "scope": "Sezione seconda, arts. 71 and 78 with the pages around them (PDF pp. 91-94 and 96), on the page images with open questions, without this file nor its answers.",
+        "independence": "separate_model",
+        "checked": [
+          "work_rules.legacy_section_absence_rules",
+          "work_rules.sunday_holidays"
+        ],
+        "rechecks": [
+          "2026-12-24-ai-logistica-trasporto-confetra-personal-leave"
+        ],
+        "outcome": "flagged",
+        "sources": [
+          {
+            "url": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
+            "sha256": "99d743d0924958c9cea8e80ec97377763090ad2b3b84d1a4bb8aa5900f0d6e24"
+          }
+        ],
+        "findings": [
+          "Confirmed: art. 78 has two leaves, after the sickness (c. 1) and for personal and family needs (c. 2), both after three years of service; c. 3 gives both no pay and no contractual effect.",
+          "Confirmed: art. 71 keeps the holiday whole in a sickness and an injury and does not name the leaves. The most direct reading is no pay for a holiday in them.",
+          "OPEN: no sentence settles that case by itself; 'ai lavoratori è dovuta' (art. 71 c. 2) can be read more widely. The file pays nothing.",
+          "OPEN: c. 3 names neither the ratei, nor the ferie, nor the increments, nor the TFR. The reader takes the first three out as contractual effects and leaves the TFR uncertain. The file gives none of them."
         ]
       }
     ],
