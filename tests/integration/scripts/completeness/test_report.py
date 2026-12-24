@@ -359,6 +359,7 @@ def test_the_complete_ccnls() -> None:
         "aziende-termali-federterme",
         "commercio-confcommercio",
         "cooperative-sociali",
+        "dmo-federdistribuzione",
         "edilizia-ance-impiegati",
         "industria-turistica-federturismo",
         "lavoro-domestico-convivente",

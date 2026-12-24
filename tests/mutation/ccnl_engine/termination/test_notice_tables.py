@@ -246,6 +246,7 @@ def test_the_cemento_areas(level: str, service: int, months: int, days: int) -> 
         ("funzioni-centrali-aran", "FUNZIONARI", 61, _D, 3, 0, None),
         ("funzioni-locali-aran", "ISTRUTTORI", 121, _D, 4, 0, None),
         ("sanita-aran", "OPERATORI", 120, _D, 3, 0, None),
+        ("sanita-aran", "OPERATORI", 120, _R, 1, 15, None),
         # Logistica art. 36: Q 2m15d up to five years, the other impiegati
         # levels 1m15d past five and up to ten.
         ("logistica-trasporto-confetra", "Q", 60, _D, 2, 15, _QUADRO),
@@ -274,9 +275,7 @@ def test_the_second_batch_of_tables(
     assert (band.months, band.days) == (months, days)
 
 
-@pytest.mark.parametrize(
-    "ccnl_id", ["funzioni-centrali-aran", "funzioni-locali-aran", "sanita-aran"]
-)
+@pytest.mark.parametrize("ccnl_id", ["funzioni-centrali-aran", "funzioni-locali-aran"])
 def test_the_aran_resignation_is_left_to_the_caller(ccnl_id: str) -> None:
     """Half the dismissal terms: a fraction of a month in the middle band."""
     level = load_ccnl(ccnl_id).levels[0].code
