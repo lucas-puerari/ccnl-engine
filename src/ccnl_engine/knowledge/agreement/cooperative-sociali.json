@@ -80,11 +80,11 @@
       },
       {
         "kind": "info",
-        "text": "QUADRO LEVELS: levels E2Q, F1Q, F2Q are modelled as separate levels with fixed_allowances (function allowance EUR 77.47, EUR 154.94, EUR 232.41/month respectively). The base_salary is identical to the corresponding non-Q level; the allowance is fixed and unchanged across tranches. Seniority increments for Q levels carry the same amount as the corresponding base level."
+        "text": "QUADRO LEVELS: levels E2Q, F1Q, F2Q are modelled as separate levels with fixed_allowances (function allowance EUR 77.47, EUR 154.94, EUR 232.41/month respectively). The base_salary is identical to the corresponding non-Q level; the allowance is fixed and unchanged across tranches. The qualifica of quadro is not automatic for a position (Art. 47 E): a worker of E2, F1 or F2 stated as quadro by the category, or by the role 'quadro', is paid the same allowance, and the levels E2Q, F1Q and F2Q state him by the level. Seniority increments for Q levels carry the same amount as the corresponding base level."
       },
       {
         "kind": "info",
-        "text": "ADDITIONAL MONTHS: 13 until 31 December 2024 (thirteenth month only). From 1 January 2025: 13.5 (thirteenth month + fourteenth month equal to 50% of one monthly salary, paid in June, introduced by the 26 January 2024 renewal)."
+        "text": "ADDITIONAL MONTHS: 13 until 31 December 2024 (thirteenth month only). From 1 January 2025: 13.5 (thirteenth month + fourteenth month equal to 50% of one monthly salary, paid in June, introduced by the 26 January 2024 renewal, Art. 79 bis). The 5% tax of L. 199/2025 art. 1 c. 7 is on the increase of the minimo inside the fourteenth, not on the whole of it: AdE circ. 2/E/2026 p. 5 speaks of the 'soli incrementi retributivi' that go into the monthly pays, and says nothing of an extra month that is itself new. Declared reading: a withheld tax relief is not applied beyond the text, and the worker can claim it in the yearly return. C1 in June 2026: 60.00 at 5%; the wide reading would put the whole 772.61, and the half of the scatti, at 5%, about 95 euro a year more net."
       },
       {
         "kind": "info",
@@ -96,7 +96,7 @@
       },
       {
         "kind": "info",
-        "text": "SENIORITY INCREMENTS: one scatto per biennio, at most 5 (Art. 80, pp. 110-111). C3 is printed 20,63 in Art. 80 but 20.66 in the D.D. 30/2024 and CNEL cost tables and in the D1 row: 20.66 kept as derived. Apprentices accrue none (Art. 28 I.5, apprentice_amount 0); the recognised seniority of a qualified ex-apprentice starts at the end of the apprenticeship (caller's SeniorityFact)."
+        "text": "SENIORITY INCREMENTS: one scatto per biennio, at most 5 (Art. 80, pp. 110-111). C3 is printed 20,63 in Art. 80 but 20.66 in the D.D. 30/2024 and CNEL cost tables and in the D1 row: 20.66 is paid, since C3 and D1 'hanno uguale parametro e retribuzione' (nota esplicativa of Art. 47, PDF p. 84); declared reading, the more favourable one. Apprentices accrue none (Art. 28 I.5, apprentice_amount 0); the recognised seniority of a qualified ex-apprentice starts at the end of the apprenticeship (caller's SeniorityFact)."
       },
       {
         "kind": "info",
@@ -112,7 +112,7 @@
       },
       {
         "kind": "source",
-        "text": "EVENTS, LEAVE AND SECOND-LEVEL ITEMS (2026-12-07). Art. 54 night work: EUR 12.39 a night beyond four hours up to eight, EUR 6.20 beyond two up to four, nothing up to two (NightShiftEvent with shifts and service 'oltre_4_ore' or 'da_2_a_4_ore'); the night-only custody staff not on shifts take 10% of the gross hourly pay for each hour instead (service 'custodia_notturna'); not due with the Art. 56 shift allowance (ShiftWorkEvent). Art. 55: 15% of the minimi on Sunday and holiday hours (supplement bands). Art. 56: 10% of the quota oraria lorda on every shift hour, on the hourly quota of the whole monthly pay, owed only in services on rotating shifts over the 24 hours with at least 5 nights a month for the worker ('comprensivi di almeno 5 notti al mese', p. 93): the caller states ShiftWorkEvent only then. Art. 57: EUR 77.47 a month by role (residential services where the worker is on standby staying in the structure on a schedule, p. 93), EUR 20 a night with 7 hours of standby 00-07 (StandbyEvent kind 'night'). Art. 58: pronta disponibilità EUR 1.55 an hour on turns of 4 to 12 hours (StandbyEvent hours), the calls as overtime of Art. 53. Art. 59: the 1/26 of a holiday on the rest day and the 4 November (sunday_holidays). Art. 60: ferie of 26 days by twelfths (a fraction above 15 days counts whole), paid at 1/26 at the end of the employment, and the 4 days of ex festività (giornate_permesso). Art. 54.2: the 26 hours a year of the night workers (ROL of the role 'lavoratore_notturno'). Art. 71 and Art. 28 M: no integration during the prova (EmploymentPeriod.probation_until), comporto of 12 months in 36 with the life-saving therapy days left out. Art. 28 N.2: the educatore professionale with the specific title on D2 takes the 24-month track (Apprentice.track 'professionalizzante_educatore_titolato_24m'). No national amount, closed by maintainer decision of 2026-12-07 (general criteria): the PTR of Art. 10 is set by the territorial agreement and stated by the caller as a BonusEvent, outside the TFR as the clause wants ('non è utile ai fini del calcolo di alcun istituto di legge o contrattuale'); the salari di primo ingresso of Art. 2 B.4 have no national rate, so the minimum is paid (worker-favourable reading); the territorial gradualità of Art. 77 can only delay a tranche, so the national dates apply (worker-favourable reading; the February 2024 tranche is excluded from any slip); the EUR 10 quota d'iscrizione of Previdenza Cooperativa (Art. 86) is a one-off employer fee to the fund, neither pay nor a contribution on pay, left out (rare case)."
+        "text": "EVENTS, LEAVE AND SECOND-LEVEL ITEMS (2026-12-07). Art. 54 night work: EUR 12.39 a night beyond four hours up to eight, EUR 6.20 beyond two up to four, nothing up to two (NightShiftEvent with shifts and service 'oltre_4_ore' or 'da_2_a_4_ore'); the night-only custody staff not on shifts take 10% of the gross hourly pay for each hour instead (service 'custodia_notturna'); not due with the Art. 56 shift allowance (ShiftWorkEvent). Art. 55: 15% of the minimi on Sunday and holiday hours (supplement bands). Art. 56: 10% of the quota oraria lorda on every shift hour, on the hourly quota of the whole monthly pay, owed only in services on rotating shifts over the 24 hours with at least 5 nights a month for the worker ('comprensivi di almeno 5 notti al mese', p. 93): the caller states ShiftWorkEvent only then. Art. 57: EUR 77.47 a month by role (residential services where the worker is on standby staying in the structure on a schedule, p. 93), EUR 20 a night with 7 hours of standby 00-07 (StandbyEvent kind 'night'). Art. 58: pronta disponibilità EUR 1.55 an hour on turns of 4 to 12 hours (StandbyEvent hours), the calls as overtime of Art. 53. Art. 53: the hour at the whole pay over 165 and 15%, 30%, 30% or 50% of the minimo over 165; the clause is silent on the hour. Art. 26: supplementary hours of a part time at 27% of the whole hourly pay, out of the TFR; 2% on the hours moved (OvertimeKind elastic placement: all the hours the contract sets for the days moved, or for the month when they pass 30% of it) and on the hours added by an elastic clause. Art. 41: an unpaid absence stated in hours costs 1/165 an hour, in working days 1/26 a day. Art. 59: the 1/26 of a holiday on the rest day and the 4 November (sunday_holidays), not in an unpaid absence the worker chose or caused (AbsenceEvent.reason). Art. 60: ferie of 26 days by twelfths (a fraction above 15 days counts whole), paid at 1/26 at the end of the employment, and the 4 days of ex festività (giornate_permesso). Art. 54.2: the 26 hours a year of the night workers (ROL of the role 'lavoratore_notturno'). Art. 71 and Art. 28 M: no integration during the prova (EmploymentPeriod.probation_until), comporto of 12 months in 36 with the life-saving therapy days left out. Art. 28 N.2: the educatore professionale with the specific title on D2 takes the 24-month track (Apprentice.track 'professionalizzante_educatore_titolato_24m'). No national amount, closed by maintainer decision of 2026-12-07 (general criteria): the PTR of Art. 10 is set by the territorial agreement and stated by the caller as a BonusEvent, outside the TFR as the clause wants ('non è utile ai fini del calcolo di alcun istituto di legge o contrattuale'); the salari di primo ingresso of Art. 2 B.4 have no national rate, so the minimum is paid (worker-favourable reading); the territorial gradualità of Art. 77 can only delay a tranche, so the national dates apply (worker-favourable reading; the February 2024 tranche is excluded from any slip); the EUR 10 quota d'iscrizione of Previdenza Cooperativa (Art. 86) is a one-off employer fee to the fund, neither pay nor a contribution on pay, left out (rare case)."
       },
       {
         "kind": "source",
@@ -209,7 +209,7 @@
               "section": "Art. 79bis - Quattordicesima mensilità",
               "quote": "A partire dal 1° gennaio 2025 i lavoratori in forza matureranno la quattordicesi- [...] di ogni anno, per un importo pari alla metà di una retribuzione mensile in vigo-"
             },
-            "transformation": "13 + half a monthly pay paid in June, from 1 January 2025.",
+            "transformation": "13 + half a monthly pay paid in June, from 1 January 2025. The run taxes at 5% the increase of the minimo inside the fourteenth alone (coverage note ADDITIONAL MONTHS).",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
@@ -280,7 +280,7 @@
               "valid_until": null,
               "value": "20.66",
               "provenance": {
-                "status": "derived",
+                "status": "verified",
                 "location": {
                   "source_document": {
                     "document_id": "ccnl-cooperative-sociali-2023-2025-legacoop",
@@ -290,17 +290,20 @@
                     "published_on": "2025-11-20",
                     "sha256": "3ed1d09098959f8b7fb50da86d4f6f1bf3a22023bf1d8852614899ed88919440"
                   },
-                  "page": "111",
-                  "section": "Art. 80 - Scatti di anzianità, row C3",
-                  "quote": "C3 € 20,63"
+                  "page": "84, 111",
+                  "section": "Art. 47 - nota esplicativa; Art. 80 - Scatti di anzianità, rows C3 and D1",
+                  "quote": "Le posizioni C3 e D1 hanno uguale parametro e retribuzione [...] C3 € 20,63 [...] D1 € 20,66"
                 },
-                "note": "Conflict: the signed Art. 80 table prints 20,63 for C3; the Ministry D.D. 30/2024 cost tables agreed by the parties (p. 186: three scatti C3/D1 743,76 / 36 = 20.66) and the parties' cost tables deposited at CNEL with the verbale of 5 March 2024 (id 183378) use 20.66, and C3 shares the minimo of D1 (20,66). 20.66 kept until a signed text settles it.",
+                "transformation": "The table prints 20,63 for C3 and 20,66 for D1, which the contract gives the same pay. 20.66 is paid: declared reading, the more favourable one, and the amount of the cost tables of D.D. 30/2024 (p. 186: three scatti C3/D1 743,76 / 36).",
                 "extraction": {
                   "method": "ai",
-                  "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-10-13T07:21:20Z",
+                  "model": "claude-opus-5-6",
+                  "extraction_timestamp": "2026-12-24T12:35:03Z",
                   "effective_from": "2024-02-01",
-                  "verification_status": "unverified"
+                  "verified_by": "claude-opus-5-6",
+                  "verified_at": "2026-12-24T12:35:03Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-24-ai-cooperative-sociali-pay-clauses"
                 }
               }
             }
@@ -595,6 +598,55 @@
           }
         },
         "apprentices_permanent": true
+      }
+    ],
+    "renewals": [
+      {
+        "signed_on": "2024-01-26",
+        "tables_from": "2024-02-01",
+        "source": {
+          "source_document": {
+            "document_id": "ccnl-cooperative-sociali-2023-2025-legacoop",
+            "title": "CCNL Cooperative sociali 2023-2025, testo completo (edizione Legacoopsociali 2025)",
+            "kind": "associazione",
+            "url": "https://www.legacoopsociali.it/wp-content/uploads/low-LEGACOOP-Contratto-Collettivo-2025-COMPLETO.pdf",
+            "published_on": "2025-11-20",
+            "sha256": "3ed1d09098959f8b7fb50da86d4f6f1bf3a22023bf1d8852614899ed88919440"
+          },
+          "page": "106",
+          "section": "Art. 76 - Minimi contrattuali conglobati mensili, column 02/2024",
+          "quote": "C1 € 60,00 € 1.485,21 € 30,00 € 1.515,21 € 30,00 € 1.545,21 € 120,00"
+        },
+        "minimum_before": {
+          "A1": "1254.62",
+          "A2": "1266.21",
+          "B": "1325.20",
+          "C1": "1425.21",
+          "C2": "1467.90",
+          "C3": "1511.24",
+          "D1": "1511.24",
+          "D2": "1594.15",
+          "D3": "1697.06",
+          "E1": "1697.06",
+          "E2": "1831.71",
+          "E2Q": "1831.71",
+          "F1": "2023.07",
+          "F1Q": "2023.07",
+          "F2": "2310.42",
+          "F2Q": "2310.42"
+        },
+        "minimum_before_source": {
+          "source_document": {
+            "document_id": "ccnl-cooperative-sociali-2017-2019-legacoop",
+            "title": "CCNL Cooperative sociali 2017-2019, sottoscritto il 21 maggio 2019 (edizione Legacoopsociali)",
+            "kind": "associazione",
+            "url": "https://www.legacoopsociali.it/wp-content/uploads/LibroCCNL_2017-2019.pdf",
+            "sha256": "b2bd187016dda40e8dc7b1afbeb238da1f140bee18ad509fa63cfe1e7576c561"
+          },
+          "page": "85",
+          "section": "Art. 76 - Minimi contrattuali conglobati mensili, column 01/09/2020",
+          "quote": "C1 € 1.345,21 € 35,00 € 1.380,21 € 25,00 € 1.405,21 € 20,00 € 1.425,21 € 80,00"
+        }
       }
     ]
   },
@@ -4326,6 +4378,48 @@
       },
       "fixed_allowances": [
         {
+          "code": "IND_FUN",
+          "description": "Quadro E2 function allowance",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2024-02-01",
+                "valid_until": null,
+                "value": "77.47"
+              }
+            ]
+          },
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-cooperative-sociali-2023-2025-legacoop",
+                "title": "CCNL Cooperative sociali 2023-2025, testo completo (edizione Legacoopsociali 2025)",
+                "kind": "associazione",
+                "url": "https://www.legacoopsociali.it/wp-content/uploads/low-LEGACOOP-Contratto-Collettivo-2025-COMPLETO.pdf",
+                "published_on": "2025-11-20",
+                "sha256": "3ed1d09098959f8b7fb50da86d4f6f1bf3a22023bf1d8852614899ed88919440"
+              },
+              "page": "86",
+              "section": "Art. 47, Quadri, E) Retribuzione",
+              "quote": "da una indennità di funzione, con decorrenza dalla data di riconoscimento della qualifica di quadro. L’indennità sarà mensile minima e articolata nelle seguenti fasce: Posizione E2 - € 77,47 Posizione F1 - € 154,94 Posizione F2 - € 232,41"
+            },
+            "transformation": "The area quadri is drawn from the positions E2, F1 and F2, 'non vi è coincidenza automatica': who has the qualifica of quadro is told by the category of the employment, or by the role 'quadro'. The levels E2Q, F1Q and F2Q state the same worker by the level.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-24T12:28:29Z",
+              "effective_from": "2024-02-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-24T12:28:29Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-24-ai-cooperative-sociali-pay-clauses"
+            }
+          },
+          "apprenticeship_pct_relevant": false,
+          "role": "quadro"
+        },
+        {
           "code": "IND_PROF_MEDICO",
           "description": "Indennità professionale, medico (art. 78)",
           "monthly": {
@@ -5165,6 +5259,48 @@
       },
       "fixed_allowances": [
         {
+          "code": "IND_FUN",
+          "description": "Quadro F1 function allowance",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2024-02-01",
+                "valid_until": null,
+                "value": "154.94"
+              }
+            ]
+          },
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-cooperative-sociali-2023-2025-legacoop",
+                "title": "CCNL Cooperative sociali 2023-2025, testo completo (edizione Legacoopsociali 2025)",
+                "kind": "associazione",
+                "url": "https://www.legacoopsociali.it/wp-content/uploads/low-LEGACOOP-Contratto-Collettivo-2025-COMPLETO.pdf",
+                "published_on": "2025-11-20",
+                "sha256": "3ed1d09098959f8b7fb50da86d4f6f1bf3a22023bf1d8852614899ed88919440"
+              },
+              "page": "86",
+              "section": "Art. 47, Quadri, E) Retribuzione",
+              "quote": "da una indennità di funzione, con decorrenza dalla data di riconoscimento della qualifica di quadro. L’indennità sarà mensile minima e articolata nelle seguenti fasce: Posizione E2 - € 77,47 Posizione F1 - € 154,94 Posizione F2 - € 232,41"
+            },
+            "transformation": "The area quadri is drawn from the positions E2, F1 and F2, 'non vi è coincidenza automatica': who has the qualifica of quadro is told by the category of the employment, or by the role 'quadro'. The levels E2Q, F1Q and F2Q state the same worker by the level.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-24T12:28:29Z",
+              "effective_from": "2024-02-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-24T12:28:29Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-24-ai-cooperative-sociali-pay-clauses"
+            }
+          },
+          "apprenticeship_pct_relevant": false,
+          "role": "quadro"
+        },
+        {
           "code": "IND_PROF_MEDICO",
           "description": "Indennità professionale, medico (5 anni nel settore cooperativo) (art. 78)",
           "monthly": {
@@ -6003,6 +6139,48 @@
         ]
       },
       "fixed_allowances": [
+        {
+          "code": "IND_FUN",
+          "description": "Quadro F2 function allowance",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2024-02-01",
+                "valid_until": null,
+                "value": "232.41"
+              }
+            ]
+          },
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-cooperative-sociali-2023-2025-legacoop",
+                "title": "CCNL Cooperative sociali 2023-2025, testo completo (edizione Legacoopsociali 2025)",
+                "kind": "associazione",
+                "url": "https://www.legacoopsociali.it/wp-content/uploads/low-LEGACOOP-Contratto-Collettivo-2025-COMPLETO.pdf",
+                "published_on": "2025-11-20",
+                "sha256": "3ed1d09098959f8b7fb50da86d4f6f1bf3a22023bf1d8852614899ed88919440"
+              },
+              "page": "86",
+              "section": "Art. 47, Quadri, E) Retribuzione",
+              "quote": "da una indennità di funzione, con decorrenza dalla data di riconoscimento della qualifica di quadro. L’indennità sarà mensile minima e articolata nelle seguenti fasce: Posizione E2 - € 77,47 Posizione F1 - € 154,94 Posizione F2 - € 232,41"
+            },
+            "transformation": "The area quadri is drawn from the positions E2, F1 and F2, 'non vi è coincidenza automatica': who has the qualifica of quadro is told by the category of the employment, or by the role 'quadro'. The levels E2Q, F1Q and F2Q state the same worker by the level.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-24T12:28:29Z",
+              "effective_from": "2024-02-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-24T12:28:29Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-24-ai-cooperative-sociali-pay-clauses"
+            }
+          },
+          "apprenticeship_pct_relevant": false,
+          "role": "quadro"
+        },
         {
           "code": "IND_PROF_DIRETTORE",
           "description": "Indennità professionale, direttrice e direttore aziendale (art. 78)",
@@ -6961,13 +7139,13 @@
     "effective_until": null,
     "source": "https://www.legacoopsociali.it/wp-content/uploads/low-LEGACOOP-Contratto-Collettivo-2025-COMPLETO.pdf",
     "verification_status": "unverified",
-    "source_hash": "59c4d0eaa4f3ef8680d15a7dec39f8da6746b688f751bb52c2461f56b05cd0b8",
+    "source_hash": "c479712aa53783e456d920834ac5bf626b42941bd683343868101251159ab1ed",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
   "work_rules": {
     "time_supplements": {
-      "hourly_base_method": "minimo_tabellare",
+      "hourly_base_method": "gross_incl_allowances",
       "overtime_bands": [
         {
           "code": "OT_DIURNO",
@@ -7001,18 +7179,19 @@
               "section": "Art. 53 - Lavoro straordinario",
               "quote": "sottoindicate riferite ai minimi contrattuali conglobati: [...] a) lavoro diurno straordinario 15%"
             },
-            "transformation": "Premium on the hourly minimo conglobato (minimo / 165); night 22:00-06:00, festivo the holidays of Art. 59 or the scheduled rest day.",
+            "transformation": "The hour at the retribuzione globale over 165 (art. 75) and the maggiorazione on the minimo conglobato over 165 (art. 53). Night 22:00-06:00; festivo the holidays of art. 59 or the scheduled rest day.",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
               "extraction_timestamp": "2026-10-13T07:21:20Z",
               "effective_from": "2024-02-01",
-              "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-10-13T07:21:20Z",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-24T12:28:29Z",
               "verification_status": "verified",
-              "review_id": "2026-10-13-ai-production"
+              "review_id": "2026-12-24-ai-cooperative-sociali-pay-clauses"
             }
-          }
+          },
+          "premium_base": "minimo_tabellare"
         },
         {
           "code": "OT_NOTTURNO",
@@ -7046,18 +7225,19 @@
               "section": "Art. 53 - Lavoro straordinario",
               "quote": "sottoindicate riferite ai minimi contrattuali conglobati: [...] b) lavoro notturno straordinario 30%"
             },
-            "transformation": "Premium on the hourly minimo conglobato (minimo / 165); night 22:00-06:00, festivo the holidays of Art. 59 or the scheduled rest day.",
+            "transformation": "The hour at the retribuzione globale over 165 (art. 75) and the maggiorazione on the minimo conglobato over 165 (art. 53). Night 22:00-06:00; festivo the holidays of art. 59 or the scheduled rest day.",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
               "extraction_timestamp": "2026-10-13T07:21:20Z",
               "effective_from": "2024-02-01",
-              "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-10-13T07:21:20Z",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-24T12:28:29Z",
               "verification_status": "verified",
-              "review_id": "2026-10-13-ai-production"
+              "review_id": "2026-12-24-ai-cooperative-sociali-pay-clauses"
             }
-          }
+          },
+          "premium_base": "minimo_tabellare"
         },
         {
           "code": "OT_FESTIVO",
@@ -7091,18 +7271,19 @@
               "section": "Art. 53 - Lavoro straordinario",
               "quote": "sottoindicate riferite ai minimi contrattuali conglobati: [...] c) lavoro festivo diurno straordinario 30%"
             },
-            "transformation": "Premium on the hourly minimo conglobato (minimo / 165); night 22:00-06:00, festivo the holidays of Art. 59 or the scheduled rest day.",
+            "transformation": "The hour at the retribuzione globale over 165 (art. 75) and the maggiorazione on the minimo conglobato over 165 (art. 53). Night 22:00-06:00; festivo the holidays of art. 59 or the scheduled rest day.",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
               "extraction_timestamp": "2026-10-13T07:21:20Z",
               "effective_from": "2024-02-01",
-              "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-10-13T07:21:20Z",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-24T12:28:29Z",
               "verification_status": "verified",
-              "review_id": "2026-10-13-ai-production"
+              "review_id": "2026-12-24-ai-cooperative-sociali-pay-clauses"
             }
-          }
+          },
+          "premium_base": "minimo_tabellare"
         },
         {
           "code": "OT_NOTTURNO_FESTIVO",
@@ -7136,16 +7317,151 @@
               "section": "Art. 53 - Lavoro straordinario",
               "quote": "sottoindicate riferite ai minimi contrattuali conglobati: [...] d) lavoro festivo notturno straordinario 50%"
             },
-            "transformation": "Premium on the hourly minimo conglobato (minimo / 165); night 22:00-06:00, festivo the holidays of Art. 59 or the scheduled rest day.",
+            "transformation": "The hour at the retribuzione globale over 165 (art. 75) and the maggiorazione on the minimo conglobato over 165 (art. 53). Night 22:00-06:00; festivo the holidays of art. 59 or the scheduled rest day.",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
               "extraction_timestamp": "2026-10-13T07:21:20Z",
               "effective_from": "2024-02-01",
-              "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-10-13T07:21:20Z",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-24T12:28:29Z",
               "verification_status": "verified",
-              "review_id": "2026-10-13-ai-production"
+              "review_id": "2026-12-24-ai-cooperative-sociali-pay-clauses"
+            }
+          },
+          "premium_base": "minimo_tabellare"
+        },
+        {
+          "code": "OT_SUPPLEMENTARE",
+          "description": "Lavoro supplementare del part-time, maggiorazione del 27%",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2024-02-01",
+                "valid_until": null,
+                "value": "0.27"
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "supplementare"
+          ],
+          "tfr": "excluded",
+          "premium_on_actual_pay": true,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-cooperative-sociali-2023-2025-legacoop",
+                "title": "CCNL Cooperative sociali 2023-2025, testo completo (edizione Legacoopsociali 2025)",
+                "kind": "associazione",
+                "url": "https://www.legacoopsociali.it/wp-content/uploads/low-LEGACOOP-Contratto-Collettivo-2025-COMPLETO.pdf",
+                "published_on": "2025-11-20",
+                "sha256": "3ed1d09098959f8b7fb50da86d4f6f1bf3a22023bf1d8852614899ed88919440"
+              },
+              "page": "53",
+              "section": "Art. 26 C) - Lavoro supplementare",
+              "quote": "Le ore supplementari, escluse quelle recuperate, saranno retribuite con una maggiorazione determinata convenzionalmente [...] e quindi comprensiva di tutti gli effetti sugli altri istituti di legge e contrattuali, pari al 27% della retribuzione oraria globale dovuta di cui all’art. 75."
+            },
+            "transformation": "The hour and 27% of it, both on the retribuzione globale over 165. The 27% already pays the effects on every other institute of the law and of the contract: the hours are out of the TFR. Up to 50% of the hours may be made up within six months instead: those are not stated.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-24T12:28:29Z",
+              "effective_from": "2024-02-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-24T12:28:29Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-24-ai-cooperative-sociali-pay-clauses"
+            }
+          }
+        },
+        {
+          "code": "OT_CLAUSOLA_COLLOCAZIONE",
+          "description": "Part time: working time moved under an elastic clause, 2% of the hours of the individual contract",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2024-02-01",
+                "valid_until": null,
+                "value": "0.02"
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "elastica_collocazione"
+          ],
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-cooperative-sociali-2023-2025-legacoop",
+                "title": "CCNL Cooperative sociali 2023-2025, testo completo (edizione Legacoopsociali 2025)",
+                "kind": "associazione",
+                "url": "https://www.legacoopsociali.it/wp-content/uploads/low-LEGACOOP-Contratto-Collettivo-2025-COMPLETO.pdf",
+                "published_on": "2025-11-20",
+                "sha256": "3ed1d09098959f8b7fb50da86d4f6f1bf3a22023bf1d8852614899ed88919440"
+              },
+              "page": "53",
+              "section": "Art. 26 D) - Clausole elastiche",
+              "quote": "un orario complessivo superiore al 30% dell’orario mensile derivante dal contratto individuale, si applicherà una maggiorazione del 2% sulla retribuzione mensile derivante dal contratto individuale di cui sopra. Laddove tale percentuale sia inferiore o uguale al 30% si procederà ad una maggiorazione del 2% per le sole giornate"
+            },
+            "transformation": "2% alone, on the retribuzione globale. The hours to state are all those the contract sets for the days moved ('vanno considerate tutte le ore previste dal contratto individuale per ogni giornata interessata'); when they pass 30% of the hours of the month, all the contract hours of the month: the 2% is then of the monthly pay.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-24T12:28:29Z",
+              "effective_from": "2024-02-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-24T12:28:29Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-24-ai-cooperative-sociali-pay-clauses"
+            }
+          }
+        },
+        {
+          "code": "OT_CLAUSOLA_AUMENTO",
+          "description": "Part time of part of the year: work in days or periods added under an elastic clause, 2%",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2024-02-01",
+                "valid_until": null,
+                "value": "0.02"
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "elastica_aumento"
+          ],
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-cooperative-sociali-2023-2025-legacoop",
+                "title": "CCNL Cooperative sociali 2023-2025, testo completo (edizione Legacoopsociali 2025)",
+                "kind": "associazione",
+                "url": "https://www.legacoopsociali.it/wp-content/uploads/low-LEGACOOP-Contratto-Collettivo-2025-COMPLETO.pdf",
+                "published_on": "2025-11-20",
+                "sha256": "3ed1d09098959f8b7fb50da86d4f6f1bf3a22023bf1d8852614899ed88919440"
+              },
+              "page": "54",
+              "section": "Art. 26 E) - Clausole elastiche in aumento",
+              "quote": "si procederà ad una maggiorazione del 2% per le sole giornate nelle quali si sia effettuata la prestazione lavorativa con variazione"
+            },
+            "transformation": "The hours added, paid as worked, and 2% of them. When they pass 30% of the hours of the month the 2% is of the whole monthly pay of the contract: the contract hours of the month are stated beside them as hours moved.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-24T12:28:29Z",
+              "effective_from": "2024-02-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-24T12:28:29Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-24-ai-cooperative-sociali-pay-clauses"
             }
           }
         }
@@ -7154,26 +7470,27 @@
         "status": "verified",
         "location": {
           "source_document": {
-            "document_id": "ociali-it-wp-content-uploads-low-legacoop-contratto-collettivo-2025-completo-pdf",
-            "title": "https://www.legacoopsociali.it/wp-content/uploads/low-LEGACOOP-Contratto-Collettivo-2025-COMPLETO.pdf",
+            "document_id": "ccnl-cooperative-sociali-2023-2025-legacoop",
+            "title": "CCNL Cooperative sociali 2023-2025, testo completo (edizione Legacoopsociali 2025)",
             "kind": "associazione",
             "url": "https://www.legacoopsociali.it/wp-content/uploads/low-LEGACOOP-Contratto-Collettivo-2025-COMPLETO.pdf",
+            "published_on": "2025-11-20",
             "sha256": "3ed1d09098959f8b7fb50da86d4f6f1bf3a22023bf1d8852614899ed88919440"
           },
-          "page": "92",
-          "section": "Art. 53 c. 4",
-          "quote": "sottoindicate riferite ai minimi contrattuali conglobati: a) lavoro diurno straordinario 15%"
+          "page": "106",
+          "section": "Art. 75 - Elementi della retribuzione mensile",
+          "quote": "Per determinare la paga oraria dei singoli elementi del trattamento economico globale assunti a base di calcolo per i vari istituti contrattuali, si divide l’importo mensile degli elementi stessi per 165"
         },
-        "transformation": "The supplements are measured on minimo_tabellare over the hourly divisor of the CCNL.",
+        "transformation": "An hour of work is the retribuzione globale, minimo, scatti and every other element of the month, over 165. Art. 53 (PDF p. 92) and art. 55 (p. 93) put their maggiorazioni, and only these, on the minimi contrattuali conglobati: 'valgono le maggiorazioni sottoindicate riferite ai minimi contrattuali conglobati'. They are silent on the hour itself, which takes the normal pay: declared reading, the more favourable one. The PTR of the list is out: art. 10 B (p. 39) calls it 'non [...] utile ai fini del calcolo di alcun istituto di legge o contrattuale'.",
         "extraction": {
           "method": "ai",
-          "model": "gpt-6-sol",
-          "extraction_timestamp": "2026-12-05T00:00:00Z",
-          "effective_from": "2026-01-01",
-          "verified_by": "claude-opus-5-5",
-          "verified_at": "2026-12-05T00:00:00Z",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-24T12:28:29Z",
+          "effective_from": "2024-02-01",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-24T12:28:29Z",
           "verification_status": "verified",
-          "review_id": "2026-12-05-ai-cooperative-sociali-time-supplements"
+          "review_id": "2026-12-24-ai-cooperative-sociali-pay-clauses"
         }
       },
       "supplement_bands": [
@@ -7300,7 +7617,8 @@
               "verification_status": "verified",
               "review_id": "2026-11-16-ai-cooperative-sociali-time-supplements"
             }
-          }
+          },
+          "base": "minimo_tabellare"
         },
         {
           "code": "U_SUNDAY_4",
@@ -7341,7 +7659,8 @@
               "verification_status": "verified",
               "review_id": "2026-11-16-ai-cooperative-sociali-time-supplements"
             }
-          }
+          },
+          "base": "minimo_tabellare"
         },
         {
           "code": "U_NIGHT_OVER_4H",
@@ -7511,13 +7830,43 @@
             "review_id": "2026-12-24-ai-cooperative-sociali-contract-week"
           }
         }
+      },
+      "individual_elements": {
+        "in_hourly_base": "included",
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "ccnl-cooperative-sociali-2023-2025-legacoop",
+              "title": "CCNL Cooperative sociali 2023-2025, testo completo (edizione Legacoopsociali 2025)",
+              "kind": "associazione",
+              "url": "https://www.legacoopsociali.it/wp-content/uploads/low-LEGACOOP-Contratto-Collettivo-2025-COMPLETO.pdf",
+              "published_on": "2025-11-20",
+              "sha256": "3ed1d09098959f8b7fb50da86d4f6f1bf3a22023bf1d8852614899ed88919440"
+            },
+            "page": "106",
+            "section": "Art. 75 - Elementi della retribuzione mensile",
+            "quote": "- ogni altro elemento retributivo corrisposto alla lavoratrice o al lavoratore."
+          },
+          "transformation": "The individual elements are elements of the retribuzione globale: they are in the hour of work and out of the maggiorazioni on the minimi.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-24T12:28:29Z",
+            "effective_from": "2024-02-01",
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-24T12:28:29Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-24-ai-cooperative-sociali-pay-clauses"
+          }
+        }
       }
     },
     "absence_rules": {
       "daily_divisor_method": "by_26",
       "daily_hours": null,
       "provenance": {
-        "status": "derived",
+        "status": "verified",
         "location": {
           "source_document": {
             "document_id": "ccnl-cooperative-sociali-2023-2025-legacoop",
@@ -7527,19 +7876,23 @@
             "published_on": "2025-11-20",
             "sha256": "3ed1d09098959f8b7fb50da86d4f6f1bf3a22023bf1d8852614899ed88919440"
           },
-          "page": "74",
-          "section": "Art. 41 - Ritardi e assenze",
-          "quote": "comportano la perdita dell’importo della retribuzione corrispondente alla non [...] effettuazione delle ore lavorabili."
+          "page": "74, 96, 106",
+          "section": "Art. 41 - Ritardi e assenze; Art. 59 - Festività; Art. 75",
+          "quote": "i ritardi e le assenze comportano la perdita dell’importo della retribuzione corrispondente alla non effettuazione delle ore lavorabili. [...] un ulteriore importo pari alla retribuzione normale di fatto giornaliera (1/26). [...] si divide l’importo mensile degli elementi stessi per 165"
         },
-        "note": "The CCNL deducts the pay of the working hours not worked, at 1/165 of the monthly pay (Art. 75); by_26 approximates it on the six-day week of Art. 60 (165 / 26 = 6.35 hours a day). The CCNL states no fixed daily hours for by_hourly.",
+        "transformation": "An absence costs the pay of its hours, each at 1/165 of the retribuzione globale: AbsenceEvent.hours. The day of the contract is a 26th of the month (art. 59, and the ferie of art. 60 on a week of six days): it is the quota of a day of illness, of a month begun or ended in part and of an absence stated in working days. The 26 count six days a week: a week is 6 / 26 = 0.2308 of the month, 38 / 165 = 0.2303 by the hour.",
         "extraction": {
           "method": "ai",
-          "model": "claude-opus-5-5",
-          "extraction_timestamp": "2026-10-13T07:21:20Z",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-24T12:28:29Z",
           "effective_from": "2024-02-01",
-          "verification_status": "unverified"
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-24T12:28:29Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-24-ai-cooperative-sociali-pay-clauses"
         }
-      }
+      },
+      "hours_at_hourly_quota": true
     },
     "leave_rules": {
       "default_annual_days": "26",
@@ -8021,28 +8374,52 @@
       "exclude_compensatory_rest_day": false,
       "fourth_november_on_sunday": true,
       "provenance": {
-        "status": "derived",
+        "status": "verified",
         "location": {
           "source_document": {
-            "document_id": "ccnl-cooperative-sociali-2023-2025",
-            "title": "CCNL Cooperative sociali 2023–2025",
+            "document_id": "ccnl-cooperative-sociali-2023-2025-legacoop",
+            "title": "CCNL Cooperative sociali 2023-2025, testo completo (edizione Legacoopsociali 2025)",
             "kind": "associazione",
             "url": "https://www.legacoopsociali.it/wp-content/uploads/low-LEGACOOP-Contratto-Collettivo-2025-COMPLETO.pdf",
+            "published_on": "2025-11-20",
             "sha256": "3ed1d09098959f8b7fb50da86d4f6f1bf3a22023bf1d8852614899ed88919440"
           },
-          "page": "PDF pp. 96–97",
-          "section": "artt. 59–60",
-          "quote": "Tutte le lavoratrici e i lavoratori devono fruire di 1 giorno di riposo in occasione di ciascuna delle seguenti festività:\n1) Capodanno;\n2) Epifania;\n3) Anniversario della Liberazione;\n4) Lunedì di Pasqua;\n5) Festa del Lavoro;\n6) 2 giugno (Festa della Repubblica)\n7) Assunzione della Madonna;\n8) Ognissanti;\n9) Immacolata Concezione;\n10) S. Natale;\n11) S. Stefano;\n12) S. Patrono (a Roma tale festività ricorre il 29 giugno).\n\nIn occasione delle suddette festività decorre a favore della lavoratrice e del lavoratore la normale retribuzione. Nel caso in cui una delle festività sopra indicate cada nel giorno di riposo settimanale, in aggiunta alla normale retribuzione viene corrisposto un ulteriore importo pari alla retribuzione normale di fatto giornaliera (1/26).\n\nPer la festività nazionale del 4 novembre, la cui celebrazione è stata spostata alla 1a domenica del mese, si provvederà a una retribuzione giornaliera suppletiva secondo la regola delle festività cadenti di domenica. Su richiesta anticipata del lavoratore e compatibilmente con le esigenze di servizio la direzione aziendale potrà concedere in sostituzione della retribuzione aggiuntiva di cui al presente comma il corrispondente permesso retribuito."
+          "page": "96, 97",
+          "section": "Art. 59 - Festività; Art. 60 - Ferie",
+          "quote": "Nel caso in cui una delle festività sopra indicate cada nel giorno di riposo settimanale, in aggiunta alla normale retribuzione viene corrisposto un ulteriore importo pari alla retribuzione normale di fatto giornaliera (1/26). [...] Per la festività nazionale del 4 novembre, la cui celebrazione è stata spostata alla 1a domenica del mese, si provvederà a una retribuzione giornaliera suppletiva secondo la regola delle festività cadenti di domenica."
         },
-        "transformation": "Le dodici festività dell'art. 59 sono codificate nel calendario nazionale; l'importo aggiuntivo spetta quando coincidono con il riposo settimanale e la quota espressa è 1/26. L'art. 60 aggiunge il 4 novembre, celebrato la prima domenica del mese, con retribuzione suppletiva secondo la regola delle festività domenicali; può essere sostituita da un permesso retribuito su richiesta e alle condizioni indicate.",
+        "transformation": "A 26th of the month for a holiday on the weekly rest day and for the 4 November. It comes 'in aggiunta alla normale retribuzione': in an absence the worker chose or caused (an unpaid leave of art. 67, a disciplinary suspension, an unjustified absence) there is none, and L. 90/1954 art. 2 lett. c keeps the holiday pay only in the suspensions 'indipendente dalla volontà del lavoratore'. Declared reading; an absence without a reason is paid with a notice. The patron saint is 29 June in Rome.",
         "extraction": {
           "method": "ai",
-          "model": "gpt-6-sol",
-          "extraction_timestamp": "2026-11-14T00:00:00Z",
-          "effective_from": "2024-01-26",
-          "verification_status": "unverified"
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-24T12:28:29Z",
+          "effective_from": "2024-02-01",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-24T12:28:29Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-24-ai-cooperative-sociali-pay-clauses"
         }
-      }
+      },
+      "unpaid_in_suspension": [
+        "01-01",
+        "01-06",
+        "easter_monday",
+        "04-25",
+        "05-01",
+        "06-02",
+        "08-15",
+        "11-01",
+        "11-04",
+        "12-08",
+        "12-25",
+        "12-26",
+        "patron"
+      ],
+      "unpaid_reasons": [
+        "disciplinary_suspension",
+        "unjustified_absence",
+        "imputable_to_worker"
+      ]
     },
     "parental_hourly": {
       "provenance": {
@@ -8168,6 +8545,37 @@
           "verified_at": "2026-12-07T00:00:00Z",
           "verification_status": "verified",
           "review_id": "2026-12-07-ai-cooperative-sociali-completeness"
+        }
+      }
+    },
+    "supplement_tfr": {
+      "overtime": "if_regular",
+      "premiums": "if_regular",
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "ccnl-cooperative-sociali-2023-2025-legacoop",
+            "title": "CCNL Cooperative sociali 2023-2025, testo completo (edizione Legacoopsociali 2025)",
+            "kind": "associazione",
+            "url": "https://www.legacoopsociali.it/wp-content/uploads/low-LEGACOOP-Contratto-Collettivo-2025-COMPLETO.pdf",
+            "published_on": "2025-11-20",
+            "sha256": "3ed1d09098959f8b7fb50da86d4f6f1bf3a22023bf1d8852614899ed88919440"
+          },
+          "page": "69",
+          "section": "Art. 35 - Trattamento di fine rapporto",
+          "quote": "Il trattamento di fine rapporto è regolato dalle norme della legge n. 297/82."
+        },
+        "transformation": "The CCNL leaves the base to the law: what is paid 'a titolo non occasionale' is in (art. 2120 c. 2 c.c.). A shift is regular by its rota; a night, a Sunday, a holiday or an overtime is in when the event states that the work is regular.",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-24T12:28:29Z",
+          "effective_from": "2024-02-01",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-24T12:28:29Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-24-ai-cooperative-sociali-pay-clauses"
         }
       }
     }
@@ -8741,6 +9149,43 @@
         ],
         "findings": [
           "The INAIL daily base of a run that states no week took 40 hours over the divisor of a shorter week: 38 hours."
+        ]
+      },
+      {
+        "id": "2026-12-24-ai-cooperative-sociali-pay-clauses",
+        "date": "2026-12-24",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "The clauses of the hour of work, of the part time, of the absences, of the quadri and the tables of the two last renewals, on the page images of the text of 2025 (PDF pp. 39, 53, 54, 69, 74, 86, 92, 93, 96, 97, 106) and of 2019 (p. 85).",
+        "independence": "same_process",
+        "checked": [
+          "parameters.renewals",
+          "levels[E2,F1,F2].fixed_allowances[IND_FUN]",
+          "work_rules.time_supplements.hourly_base_method",
+          "work_rules.time_supplements.overtime_bands",
+          "work_rules.absence_rules",
+          "work_rules.supplement_tfr",
+          "work_rules.sunday_holidays"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.legacoopsociali.it/wp-content/uploads/low-LEGACOOP-Contratto-Collettivo-2025-COMPLETO.pdf",
+            "sha256": "3ed1d09098959f8b7fb50da86d4f6f1bf3a22023bf1d8852614899ed88919440"
+          },
+          {
+            "url": "https://www.legacoopsociali.it/wp-content/uploads/LibroCCNL_2017-2019.pdf",
+            "sha256": "b2bd187016dda40e8dc7b1afbeb238da1f140bee18ad509fa63cfe1e7576c561"
+          }
+        ],
+        "findings": [
+          "The renewal of 26 January 2024 was not recorded: the increases paid in 2026 were left under the ordinary IRPEF instead of the 5% of L. 199/2025 art. 1 c. 7.",
+          "A quadro of E2, F1 or F2 stated by the category was not paid the indennità di funzione.",
+          "The hour of overtime was paid on the minimo alone; the clause puts only the maggiorazione on it.",
+          "The supplementary hours at 27% and the elastic clauses at 2% had no band: the run stopped.",
+          "An unpaid absence stopped the run unless its rate was stated: the hours are at 1/165.",
+          "Nothing was said of the premiums in the TFR, and the run left them out: the law puts the regular ones in.",
+          "The 26th of a holiday was paid in an unpaid leave too: no ordinary pay is there to add it to."
         ]
       }
     ],
