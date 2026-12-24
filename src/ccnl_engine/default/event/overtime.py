@@ -69,7 +69,9 @@ OVERTIME_DEFAULTS: Mapping[str, FieldDefault] = {
         FactEnforcement.REPORTED,
         "unknown turnista status: the overtime takes the bands of the non "
         "turnisti; an event in the regime of the quote esenti in a firm up to "
-        "the CCNL headcount has a missing_fact in_periodic_shift",
+        "the CCNL headcount has a missing_fact in_periodic_shift, and hours the "
+        "CCNL does not pay to the non turnisti (Energia art. 28, the quadri) the "
+        "issue overtime_shift_status_unknown",
     ),
     "OvertimeEvent.supplementary_hours_before": requires_fact(
         "overtime",
