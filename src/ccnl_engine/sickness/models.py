@@ -130,11 +130,12 @@ class SicknessEpisode:
             hours to work and the integrazione salariale, net of the
             contributions of the worker and before the income tax.  The
             engine cannot know of a cassa integrazione by itself: ``None``
-            means there was none, and the ordinary sick pay is due.  Not for a
-            suspension at zero hours, whose integrazione salariale takes the
-            place of the INPS indemnity and of the top-up (D.Lgs. 148/2015
-            art. 3 c. 7): those days are no episode of the run.  An error for
-            a CCNL without such a clause.
+            means there was none, and the ordinary sick pay is due.  It is an
+            amount of one run: state it anew in each month of the illness.
+            Not for a suspension at zero hours, whose integrazione salariale
+            takes the place of the INPS indemnity and of the top-up (D.Lgs.
+            148/2015 art. 3 c. 7): those days are no episode of the run.  An
+            error for a CCNL without such a clause.
 
     Raises:
         InvalidInputError: When the identifier is blank, a day is not a

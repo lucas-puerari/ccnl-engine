@@ -728,7 +728,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/dmo-federdistribuzione",
       "ruleset_version": "2026.2",
-      "source_hash": "ac7b17c5d6f6c34f5276316c2b5017cf3ad86fb0a093d4c55c5c0f8bb397ba8a",
+      "source_hash": "2d48257fd5f1507d120f2bc589045c3935fea461259ba65a7b2c7f899cb6811a",
       "source_type": "contracting_party",
       "owner": "maintainer",
       "wheel_resource": "agreement/dmo-federdistribuzione.json.gz"
@@ -1394,7 +1394,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/logistica-trasporto-confetra-viaggiante",
       "ruleset_version": "2026.2",
-      "source_hash": "e04fe778e6b9d3d64a0979a01b43e4e91b98ddcd1b5783992ac397d3c585b7aa",
+      "source_hash": "a73cdba9e5e204228c79fbe5ace87538f9b869e90c8ace8b4675c6ce067533e3",
       "source_type": "contracting_party",
       "owner": "maintainer",
       "wheel_resource": "agreement/logistica-trasporto-confetra-viaggiante.json.gz"
@@ -1411,7 +1411,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/logistica-trasporto-confetra",
       "ruleset_version": "2026.2",
-      "source_hash": "625495db2ec6de84d82b637e2033978b7e245f37e5f5640434e7290bc6a60f0f",
+      "source_hash": "400850a9c4981711a889e2556d7f8b3d494e9244cc881383a63e185904e3931e",
       "source_type": "contracting_party",
       "owner": "maintainer",
       "wheel_resource": "agreement/logistica-trasporto-confetra.json.gz"
@@ -1496,7 +1496,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/metalmeccanico-confapi",
       "ruleset_version": "2026.2",
-      "source_hash": "a1ded7dabc99040281740dd8ad6bb0a93c0b1ee4127df6cab14e5fdce456c0a6",
+      "source_hash": "9c233c0a2c7cf60bf8479072809f08edf8cad640207fcad6746e4fb87ba61c85",
       "source_type": "contracting_party",
       "owner": "maintainer",
       "wheel_resource": "agreement/metalmeccanico-confapi.json.gz"
@@ -4158,7 +4158,7 @@
       "valid_to": null,
       "ruleset_id": null,
       "ruleset_version": null,
-      "source_hash": "39bda63689783f95bce4e7dfce45e1f6267f141b7257638cb9e16d11fc4e2e44",
+      "source_hash": "efd3594a3112df6596ca687e780a404ba8d2db80ea612f362c60b2bfb9467655",
       "source_type": null,
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "census/metalmeccanico-confapi.json.gz",

@@ -22,7 +22,11 @@ June, 87.917.
   17 at half = 13.5 x 85.994 = 1,160.92; the INPS share is not touched;
 - a stay in hospital of more than ten days (p. 139) does not use the days at
   full pay: September in hospital after 150 days of illness is 2,285.84, at
-  home the half, 1,142.92.
+  home the half, 1,142.92;
+- an illness of more than 21 days (p. 139, letter b) leaves out 60 days too: at
+  home since 4 April the whole pay lasts 120 days, to 1 August.  July is
+  2,285.84; August has the 1st and the holiday of the 15th whole and 24 days
+  half, 14 x 87.917 = 1,230.84, a cent more in the two roundings.
 """
 
 from __future__ import annotations
@@ -272,3 +276,37 @@ def test_an_illness_in_a_reduction_of_the_hours(
 
     assert paid(result, "_intg") == Decimal(integration)
     assert paid(result, "_crnz") == Decimal(waiting)
+
+
+@pytest.mark.parametrize(
+    ("month", "integration"),
+    [pytest.param(7, "2285.84", id="july"), pytest.param(8, "1230.85", id="august")],
+)
+def test_a_long_illness_is_paid_whole_for_sixty_days_more(
+    month: int, integration: str
+) -> None:
+    """The hundred and twentieth day of an illness of 4 April is 1 August."""
+    result = run(month, _ill(_HALF, 150), category=IMPIEGATO)
+
+    assert paid(result, "_intg") == Decimal(integration)
+
+
+def test_each_month_has_its_own_net_pay_of_the_reduced_hours() -> None:
+    """August (700 - 307.71) / 0.9051 = 433.42, 263.75 on the waiting days.
+
+    September, on the episode the August run recorded: INPS gives 7 days at
+    50% and 19 at 66.66%, 1,421.21; (1,700 - 1,421.21) / 0.9051 = 308.02.
+    """
+    start, end = date(2026, 8, 20), date(2026, 9, 30)
+    august = SicknessEpisode("cig", start, end, wage_guarantee_net=Decimal(700))
+    first = run(8, august, category=OPERAIO)
+    september = SicknessEpisode("cig", start, end, wage_guarantee_net=Decimal(1700))
+    second = run(
+        9,
+        september,
+        category=OPERAIO,
+        earlier=first.closing_state.accrual.sickness_episodes,
+    )
+
+    assert paid(first, "_crnz") + paid(first, "_intg") == Decimal("433.42")
+    assert paid(second, "_intg") == Decimal("308.02")

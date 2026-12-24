@@ -95,6 +95,14 @@ def test_a_promotion_inside_the_month() -> None:
         (date(2026, 7, 1), Decimal("1136.07")),
         (date(2026, 7, 16), Decimal("1257.46")),
     ]
+    assert [c.base for c in chains.full_stretches] == [
+        Decimal("1136.07"),
+        Decimal("1257.46"),
+    ]
+    assert chains.segments == (
+        MonthSegment(date(2026, 7, 1), "5", _FULL),
+        MonthSegment(date(2026, 7, 16), "4", _FULL),
+    )
 
 
 def test_the_training_ends_inside_the_month() -> None:
@@ -108,23 +116,31 @@ def test_the_training_ends_inside_the_month() -> None:
         (date(2026, 1, 1), Decimal("1522.17")),
         (date(2026, 1, 15), Decimal("1652.61")),
     ]
+    assert [chain_gross(c) for c in chains.full_stretches] == [
+        Decimal("1522.17"),
+        Decimal("1652.61"),
+    ]
+    assert chains.segments == (
+        MonthSegment(date(2026, 1, 1), "4", _FULL),
+        MonthSegment(date(2026, 1, 15), "4", _FULL),
+    )
 
 
 def test_the_stretches_of_the_hours() -> None:
     """Half the paga base from the 16th; the full-time chain does not change."""
-    chains = _chains(
-        7,
-        segments=(
-            MonthSegment(date(2026, 7, 1), "4", _FULL),
-            MonthSegment(date(2026, 7, 16), "4", _HALF),
-        ),
+    segments = (
+        MonthSegment(date(2026, 7, 1), "4", _FULL),
+        MonthSegment(date(2026, 7, 16), "4", _HALF),
     )
+    chains = _chains(7, segments=segments)
 
     assert [(day, chain.base) for day, chain in chains.stretches] == [
         (date(2026, 7, 1), Decimal("1257.46")),
         (date(2026, 7, 16), Decimal("628.73")),
     ]
     assert chains.full_time.base == Decimal("1257.46")
+    assert [c.base for c in chains.full_stretches] == [Decimal("1257.46")] * 2
+    assert chains.segments == segments
 
 
 def test_the_training_of_a_part_time_worker() -> None:

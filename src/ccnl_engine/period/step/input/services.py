@@ -45,6 +45,7 @@ from ccnl_engine.period.step.input.terms import (
     event_hourly_terms,
     presence_terms,
     standby_terms,
+    stretch_terms,
     travel_terms,
 )
 from ccnl_engine.regime.requirement.rules import worker_facts_of
@@ -117,19 +118,18 @@ def variable_events(
         polling_duty=polling_duty_terms(ctx),
         cassa_edile_share=event_cassa_share(ctx),
         substitute_room=ctx.substitute_room,
+        stretched=stretch_terms(ctx),
     )
 
 
 def _children_within_limit(ctx: RunContext) -> bool | None:
     """Return whether a child of the family is within the limit of art. 12 c. 2.
 
-    Only a fringe benefit reads it: a run without one does not load the
-    art. 12 rules for it.
+    Only a run with a fringe benefit loads the art. 12 rules.
 
     Returns:
-        ``None`` without a fringe benefit in the run, without a family
-        composition, or with a child whose own income is unknown and none
-        within the limit; ``False`` without a child.
+        ``None`` without a fringe benefit or a family composition, or with a
+        child of unknown income and none within the limit; ``False`` without one.
     """
     family, events = ctx.request.family_composition, ctx.request.events
     if family is None or not any(isinstance(e, FringeEvent) for e in events):

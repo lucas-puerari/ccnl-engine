@@ -1286,9 +1286,11 @@ def _dmo_june() -> tuple[Pay, ...]:
     #: 44), 16 hours at the monthly pay over 168 (Art. 194, p. 58); no ROL in
     #: the first two years of a hire after 1 March 2011 (Art. 141 c. 8).
     pay = _DMO_UNTIL_OCTOBER
-    leave = _cents(Decimal(13) * pay / 26) + _cents(Decimal(16) * pay / 168)
-    june = pay + _cents(pay * 6 / 12) + _DMO_FOURTEENTH + leave
-    return (*pays, Pay(_run(6), june, june))
+    ferie = _cents(Decimal(13) * pay / 26)
+    permits = _cents(Decimal(16) * pay / 168)
+    june = pay + _cents(pay * 6 / 12) + _DMO_FOURTEENTH + permits
+    #: Art. 233 c. 3 (PDF p. 64) leaves the ferie, not the permits, out of the TFR.
+    return (*pays, Pay(_run(6), june + ferie, june))
 
 
 DMO_YEAR = sector_year(_dmo_year(), _TERZIARIO, _FULL_YEAR, terminated=False)

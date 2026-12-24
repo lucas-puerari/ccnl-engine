@@ -2073,7 +2073,8 @@
         "tests/knowledge/ccnl_engine/sickness/test_confapi_sick_pay_text.py::test_an_illness_in_a_reduction_of_the_hours[the-ordinary-pay-at-most]",
         "tests/knowledge/ccnl_engine/sickness/test_confapi_sick_pay_text.py::test_an_illness_in_a_reduction_of_the_hours[impiegato]",
         "tests/knowledge/ccnl_engine/sickness/test_confapi_sick_pay_text.py::test_an_illness_in_a_reduction_of_the_hours[operaio-at-half-pay]",
-        "tests/knowledge/ccnl_engine/sickness/test_confapi_sick_pay_text.py::test_an_illness_in_a_reduction_of_the_hours[impiegato-at-half-pay]"
+        "tests/knowledge/ccnl_engine/sickness/test_confapi_sick_pay_text.py::test_an_illness_in_a_reduction_of_the_hours[impiegato-at-half-pay]",
+        "tests/knowledge/ccnl_engine/sickness/test_confapi_sick_pay_text.py::test_each_month_has_its_own_net_pay_of_the_reduced_hours"
       ],
       "remediation": "Recheck art. 25 (p. 96) at the next renewal. The caller states the net pay of the days with the hours worked and the CIG (SicknessEpisode.wage_guarantee_net), which the engine does not compute."
     },
@@ -2148,9 +2149,11 @@
       "state": "implemented",
       "scenarios": [
         "tests/knowledge/ccnl_engine/sickness/test_confapi_sick_pay_text.py::test_a_long_stay_in_hospital_is_paid_whole[home]",
-        "tests/knowledge/ccnl_engine/sickness/test_confapi_sick_pay_text.py::test_a_long_stay_in_hospital_is_paid_whole[hospital]"
+        "tests/knowledge/ccnl_engine/sickness/test_confapi_sick_pay_text.py::test_a_long_stay_in_hospital_is_paid_whole[hospital]",
+        "tests/knowledge/ccnl_engine/sickness/test_confapi_sick_pay_text.py::test_a_long_illness_is_paid_whole_for_sixty_days_more[july]",
+        "tests/knowledge/ccnl_engine/sickness/test_confapi_sick_pay_text.py::test_a_long_illness_is_paid_whole_for_sixty_days_more[august]"
       ],
-      "remediation": "Recheck the stays of more than ten days, paid whole and out of the count."
+      "remediation": "Recheck the stays of more than ten days and the illnesses of more than 21 (p. 139, letters a and b), paid whole and out of the count: 60, 75 or 90 days each, 120 together."
     },
     {
       "id": "sickness_probation",
