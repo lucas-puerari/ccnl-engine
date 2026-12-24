@@ -206,7 +206,11 @@ def _band(
         return missing
     assert terms.rules is not None
     band, months = service_band(
-        terms, TerminationCause.DISMISSAL, event.received_on, terms.ground
+        terms,
+        TerminationCause.DISMISSAL,
+        event.received_on,
+        terms.ground,
+        event.conventional_seniority_months,
     )
     if band is None and terms.ground is None and terms.rules.grounded:
         return _issue(

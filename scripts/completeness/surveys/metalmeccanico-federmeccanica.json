@@ -12,9 +12,70 @@
       "sha256": "4feefd5872effa1335bcc60799a3a99279c7194a079c1482472fb4a5dd47bf6d",
       "version": "CCNL 22 November 2025, definitive text of 29 July 2026",
       "signed_on": "2026-07-29"
+    },
+    {
+      "url": "https://www.uilmnazionale.it/wp-content/uploads/2026/06/20260616-CCNL-Federmeccanica-Assistal-IPCA-Minimi-giugno-2026-trasferta.pdf",
+      "sha256": "67faca45b8d363b7d9c11e309daea103f05ccc1d4793321846c8ed0b0e4b0195",
+      "version": "Minutes on the minimi, the trasferta and the standby from June 2026",
+      "signed_on": "2026-06-16"
     }
   ],
   "institutes": [
+    {
+      "id": "absence",
+      "variant": "child_sickness",
+      "clause": "Sez. IV Tit. VI art. 5, pp. 163-164",
+      "text": 1,
+      "page": 163,
+      "quote": "per le malattie di ciascun figlio di età non superiore ai 4 anni",
+      "requirement_ids": [
+        "child_sickness_permits"
+      ]
+    },
+    {
+      "id": "allowance",
+      "variant": "cash_handling",
+      "clause": "Sez. IV Tit. IV art. 11, p. 136",
+      "text": 1,
+      "page": 136,
+      "quote": "indennità mensile pari al 6 per cento del minimo tabellare",
+      "requirement_ids": [
+        "cash_handling_allowance"
+      ]
+    },
+    {
+      "id": "apprenticeship",
+      "variant": "first_and_third_level",
+      "clause": "Apprenticeship annexes, pp. 229-234",
+      "text": 1,
+      "page": 230,
+      "quote": "sarà determinata dall’applicazione delle percentuali di seguito",
+      "requirement_ids": [
+        "apprenticeship_first_and_third_level"
+      ]
+    },
+    {
+      "id": "apprenticeship",
+      "variant": "first_level_ferie_under_16",
+      "clause": "Apprenticeship annex of the first level, art. 7, p. 231",
+      "text": 1,
+      "page": 231,
+      "quote": "4 settimane di ferie (30 giorni lavorativi fino a 16 anni",
+      "requirement_ids": [
+        "apprenticeship_first_level_ferie_under_16"
+      ]
+    },
+    {
+      "id": "apprenticeship",
+      "variant": "first_level_permits",
+      "clause": "Apprenticeship annex of the first level, art. 7, p. 231",
+      "text": 1,
+      "page": 231,
+      "quote": "40 ore a titolo di PAR",
+      "requirement_ids": [
+        "apprenticeship_first_level_permits"
+      ]
+    },
     {
       "id": "apprenticeship",
       "variant": "notice_at_training_end",
@@ -27,6 +88,61 @@
       ]
     },
     {
+      "id": "apprenticeship",
+      "variant": "professional_percentages",
+      "clause": "Apprenticeship annex art. 8, p. 226",
+      "text": 1,
+      "page": 226,
+      "quote": "La retribuzione oraria viene determinata sulla base del divisore 173",
+      "requirement_ids": [
+        "apprenticeship_professional_percentages"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "level_passages",
+      "clause": "Sez. IV Tit. II art. 1 point 1.2, p. 68",
+      "text": 1,
+      "page": 68,
+      "quote": "dopo 24 mesi di ininterrotta permanenza in attività inerenti al diploma conseguito",
+      "requirement_ids": [
+        "level_passages"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "minimi",
+      "clause": "Sez. IV Tit. IV art. 5, table of p. 149",
+      "text": 1,
+      "page": 149,
+      "quote": "2.211,43 2.271,01 2.335,88",
+      "requirement_ids": [
+        "base_salary_minimi"
+      ]
+    },
+    {
+      "id": "disability_permits",
+      "variant": "marriage",
+      "clause": "Sez. IV Tit. VI art. 3, p. 161",
+      "text": 1,
+      "page": 161,
+      "quote": "compete ai lavoratori ed alle lavoratrici non in prova",
+      "requirement_ids": [
+        "marriage_leave"
+      ]
+    },
+    {
+      "id": "disability_permits",
+      "variant": "oncology",
+      "clause": "Sez. IV Tit. VI art. 12, pp. 182-183",
+      "text": 1,
+      "page": 183,
+      "quote": "un’integrazione a carico azienda fino al raggiungimento della normale retribuzione",
+      "requirement_ids": [
+        "oncology_permits"
+      ]
+    },
+    {
       "id": "disciplinary_fine",
       "variant": "three_hours_of_minimum",
       "clause": "Sez. IV Tit. VII art. 8, p. 188",
@@ -35,6 +151,94 @@
       "quote": "multa non superiore a tre ore di retribuzione oraria calcolata sul minimo tabellare",
       "requirement_ids": [
         "disciplinary_fine_three_hours_of_minimum"
+      ]
+    },
+    {
+      "id": "extra_months",
+      "variant": "thirteenth",
+      "clause": "Sez. IV Tit. IV art. 7, p. 135",
+      "text": 1,
+      "page": 135,
+      "quote": "La frazione di mese superiore a 15 giorni va considerata a questi effetti come mese intero",
+      "requirement_ids": [
+        "thirteenth_month"
+      ]
+    },
+    {
+      "id": "health_fund",
+      "variant": "metasalute",
+      "clause": "Sez. IV Tit. IV art. 16, pp. 141-142",
+      "text": 1,
+      "page": 142,
+      "quote": "156 euro annui",
+      "requirement_ids": [
+        "health_fund_metasalute"
+      ]
+    },
+    {
+      "id": "higher_duties",
+      "variant": "difference",
+      "clause": "Sez. IV Tit. II art. 3, p. 74",
+      "text": 1,
+      "page": 74,
+      "quote": "un adeguato compenso non inferiore alla differenza",
+      "requirement_ids": [
+        "higher_duties_difference"
+      ]
+    },
+    {
+      "id": "holiday_work",
+      "variant": "table",
+      "clause": "Sez. IV Tit. III art. 7 rows c), h) and i), p. 120",
+      "text": 1,
+      "page": 120,
+      "quote": "festivo con riposo compensativo",
+      "requirement_ids": [
+        "holiday_work_table"
+      ]
+    },
+    {
+      "id": "late_payment",
+      "variant": "interest",
+      "clause": "Sez. IV Tit. IV art. 4, p. 133",
+      "text": 1,
+      "page": 133,
+      "quote": "interessi nella misura del 5 per cento in più del tasso ufficiale di sconto",
+      "requirement_ids": [
+        "late_payment_interest"
+      ]
+    },
+    {
+      "id": "leave",
+      "variant": "bereavement",
+      "clause": "Sez. IV Tit. VI art. 10, p. 180",
+      "text": 1,
+      "page": 180,
+      "quote": "tre giorni complessivi di permesso retribuito all’anno",
+      "requirement_ids": [
+        "bereavement_permits"
+      ]
+    },
+    {
+      "id": "leave",
+      "variant": "health_fund_delegates",
+      "clause": "Sez. IV Tit. IV art. 16, p. 142",
+      "text": 1,
+      "page": 142,
+      "quote": "permessi retribuiti pari a 16 ore annue",
+      "requirement_ids": [
+        "health_fund_delegates"
+      ]
+    },
+    {
+      "id": "leave",
+      "variant": "hours_account_expiry",
+      "clause": "Sez. IV Tit. III art. 5, p. 116",
+      "text": 1,
+      "page": 116,
+      "quote": "saranno liquidate con la retribuzione in atto al momento della scadenza",
+      "requirement_ids": [
+        "hours_account_expiry"
       ]
     },
     {
@@ -50,6 +254,17 @@
     },
     {
       "id": "leave",
+      "variant": "safety_delegates",
+      "clause": "Sez. IV Tit. V art. 1, p. 154",
+      "text": 1,
+      "page": 154,
+      "quote": "sono pari a 50 ore annue nelle unità produttive che occupano da 51 a 100 dipendenti",
+      "requirement_ids": [
+        "safety_delegate_permits"
+      ]
+    },
+    {
+      "id": "leave",
       "variant": "seniority_permits",
       "clause": "Sez. IV Tit. III arts. 5 and 10, pp. 114 and 124",
       "text": 1,
@@ -57,6 +272,50 @@
       "quote": "cinque permessi annui retribuiti di 8 ore, pari a 40 ore complessive",
       "requirement_ids": [
         "leave_seniority_permits"
+      ]
+    },
+    {
+      "id": "leave",
+      "variant": "steel_shift_hours_paid",
+      "clause": "Sez. IV Tit. III art. 5, p. 114",
+      "text": 1,
+      "page": 114,
+      "quote": "tale permesso di 8 ore è monetizzato",
+      "requirement_ids": [
+        "leave_steel_shift_hours_paid"
+      ]
+    },
+    {
+      "id": "leave",
+      "variant": "study",
+      "clause": "Sez. IV Tit. VI art. 8, pp. 176-177",
+      "text": 1,
+      "page": 176,
+      "quote": "permessi retribuiti a carico del monte ore triennale",
+      "requirement_ids": [
+        "study_permits"
+      ]
+    },
+    {
+      "id": "maternity",
+      "variant": "whole_pay",
+      "clause": "Sez. IV Tit. VI art. 4, p. 162",
+      "text": 1,
+      "page": 162,
+      "quote": "retribuzione globale. In caso di estensione",
+      "requirement_ids": [
+        "maternity_whole_pay"
+      ]
+    },
+    {
+      "id": "military_recall",
+      "variant": "military_recall",
+      "clause": "Sez. IV Tit. VI art. 6, p. 164",
+      "text": 1,
+      "page": 164,
+      "quote": "richiamato alle armi ha diritto alla conservazione del posto",
+      "requirement_ids": [
+        "military_recall"
       ]
     },
     {
@@ -71,9 +330,45 @@
       ]
     },
     {
+      "id": "night_work",
+      "variant": "table",
+      "clause": "Sez. IV Tit. III art. 7 row b), p. 120",
+      "text": 1,
+      "page": 120,
+      "quote": "dalle ore 22 alle ore 6",
+      "requirement_ids": [
+        "night_work_table"
+      ]
+    },
+    {
+      "id": "overtime",
+      "variant": "bank",
+      "clause": "Sez. IV Tit. III art. 7 Banca ore, p. 122",
+      "text": 1,
+      "page": 122,
+      "quote": "verrà corrisposta la maggiorazione onnicomprensiva pari al 50% di quella prevista per il lavoro straordinario",
+      "requirement_ids": [
+        "overtime_bank"
+      ]
+    },
+    {
+      "id": "overtime",
+      "variant": "daytime_table",
+      "clause": "Sez. IV Tit. III art. 7 row a), p. 120",
+      "text": 1,
+      "page": 120,
+      "quote": "Le percentuali di maggiorazione per il lavoro straordinario",
+      "requirement_ids": [
+        "overtime_daytime_table"
+      ]
+    },
+    {
       "id": "overtime",
       "variant": "exempt_quota",
-      "clause": "Art. 7, signed renewal, p. 35: 8% exempt-quota overtime supplement",
+      "clause": "Sez. IV Tit. III art. 7, p. 122",
+      "text": 1,
+      "page": 122,
+      "quote": "sarà corrisposta una maggiorazione aggiuntiva pari all’8%",
       "requirement_ids": [
         "overtime_exempt_quota"
       ]
@@ -87,6 +382,28 @@
       "quote": "oltre la quarantesima ora e fino al normale orario individuale",
       "requirement_ids": [
         "overtime_longer_week"
+      ]
+    },
+    {
+      "id": "overtime",
+      "variant": "night_table",
+      "clause": "Sez. IV Tit. III art. 7 row g), p. 120",
+      "text": 1,
+      "page": 120,
+      "quote": "straordinario notturno: prime due",
+      "requirement_ids": [
+        "overtime_night_table"
+      ]
+    },
+    {
+      "id": "overtime",
+      "variant": "saturday",
+      "clause": "Sez. IV Tit. III art. 7, p. 121",
+      "text": 1,
+      "page": 121,
+      "quote": "quando le prestazioni straordinarie superino le 2 ore",
+      "requirement_ids": [
+        "overtime_saturday"
       ]
     },
     {
@@ -109,6 +426,171 @@
       "quote": "straordinario festivo con riposo compensativo",
       "requirement_ids": [
         "overtime_weekday_holiday_with_rest"
+      ]
+    },
+    {
+      "id": "part_time",
+      "variant": "supplementary_and_elastic",
+      "clause": "Sez. IV Tit. I art. 4, pp. 50-51",
+      "text": 1,
+      "page": 51,
+      "quote": "ed è compensato con una maggiorazione onnicomprensiva del 10%",
+      "requirement_ids": [
+        "part_time_supplementary_and_elastic"
+      ]
+    },
+    {
+      "id": "pension_fund",
+      "variant": "cometa",
+      "clause": "Sez. IV Tit. IV art. 15, p. 139",
+      "text": 1,
+      "page": 139,
+      "quote": "pari al 2% dei minimi contrattuali",
+      "requirement_ids": [
+        "pension_fund_cometa"
+      ]
+    },
+    {
+      "id": "piecework",
+      "variant": "average",
+      "clause": "Sez. IV Tit. III art. 10, p. 124; Tit. I art. 7, p. 57",
+      "text": 1,
+      "page": 124,
+      "quote": "verrà computato l’utile medio di cottimo realizzato nei periodi di paga del trimestre",
+      "requirement_ids": [
+        "piecework_average_in_leave_and_travel"
+      ]
+    },
+    {
+      "id": "piecework",
+      "variant": "concottimisti",
+      "clause": "Sez. IV Tit. IV art. 2 point 22, p. 131",
+      "text": 1,
+      "page": 131,
+      "quote": "La misura della partecipazione di cui sopra si intende riferita alle caratteristiche di ciascuna azienda",
+      "requirement_ids": [
+        "piecework_concottimisti"
+      ]
+    },
+    {
+      "id": "piecework",
+      "variant": "contingent_changes",
+      "clause": "Sez. IV Tit. IV art. 2 point 15, p. 130",
+      "text": 1,
+      "page": 130,
+      "quote": "verranno corrisposti benefici in proporzione al grado di variazione riscontrato",
+      "requirement_ids": [
+        "piecework_contingent_changes"
+      ]
+    },
+    {
+      "id": "piecework",
+      "variant": "kept_by_the_hour",
+      "clause": "Sez. IV Tit. IV art. 2 point 21, p. 131",
+      "text": 1,
+      "page": 131,
+      "quote": "ha diritto alla conservazione dell’utile di cottimo",
+      "requirement_ids": [
+        "piecework_kept_by_the_hour"
+      ]
+    },
+    {
+      "id": "piecework",
+      "variant": "long_jobs",
+      "clause": "Sez. IV Tit. IV art. 2 points 19-20, p. 131",
+      "text": 1,
+      "page": 131,
+      "quote": "acconti di circa il 90 per cento del presumibile guadagno",
+      "requirement_ids": [
+        "piecework_long_jobs"
+      ]
+    },
+    {
+      "id": "piecework",
+      "variant": "minimum",
+      "clause": "Sez. IV Tit. IV art. 2, p. 128",
+      "text": 1,
+      "page": 128,
+      "quote": "un utile di cottimo non inferiore alle seguenti percentuali dei",
+      "requirement_ids": [
+        "piecework_minimum"
+      ]
+    },
+    {
+      "id": "piecework",
+      "variant": "overtime_base",
+      "clause": "Sez. IV Tit. III art. 7, p. 121",
+      "text": 1,
+      "page": 121,
+      "quote": "computate sulla retribuzione come sopra definita aumentata della percentuale minima contrattuale di cottimo",
+      "requirement_ids": [
+        "piecework_overtime_base"
+      ]
+    },
+    {
+      "id": "piecework",
+      "variant": "settling",
+      "clause": "Sez. IV Tit. IV art. 2 points 12 and 18, pp. 130-131",
+      "text": 1,
+      "page": 130,
+      "quote": "guadagno di cottimo realizzato con le tariffe in corso di assestamento",
+      "requirement_ids": [
+        "piecework_settling"
+      ]
+    },
+    {
+      "id": "piecework",
+      "variant": "thirteenth",
+      "clause": "Sez. IV Tit. IV art. 7, p. 135",
+      "text": 1,
+      "page": 135,
+      "quote": "Per i lavoratori retribuiti a cottimo si farà riferimento al guadagno medio orario",
+      "requirement_ids": [
+        "piecework_thirteenth_average"
+      ]
+    },
+    {
+      "id": "seniority",
+      "variant": "scatti",
+      "clause": "Sez. IV Tit. IV art. 6, p. 134",
+      "text": 1,
+      "page": 134,
+      "quote": "dal primo giorno del mese immediatamente successivo a quello in cui si compie il biennio",
+      "requirement_ids": [
+        "seniority_scatti"
+      ]
+    },
+    {
+      "id": "severance",
+      "variant": "overtime_and_premiums_in_base",
+      "clause": "Sez. IV Tit. VIII art. 5, p. 193",
+      "text": 1,
+      "page": 193,
+      "quote": "effettuate oltre il normale orario di lavoro",
+      "requirement_ids": [
+        "severance_overtime_and_premiums_in_base"
+      ]
+    },
+    {
+      "id": "sickness",
+      "variant": "disability_comporto",
+      "clause": "Sez. IV Tit. VI art. 2, p. 159",
+      "text": 1,
+      "page": 159,
+      "quote": "ulteriori 30 giorni di conservazione del posto per i lavoratori con anzianità di servizio fino a 3 anni",
+      "requirement_ids": [
+        "disability_comporto"
+      ]
+    },
+    {
+      "id": "sickness",
+      "variant": "fixed_term_proportion",
+      "clause": "Sez. IV Tit. I art. 4 A), p. 47",
+      "text": 1,
+      "page": 47,
+      "quote": "si applicano secondo il principio di proporzionalità diretta",
+      "requirement_ids": [
+        "fixed_term_absence_proportion"
       ]
     },
     {
@@ -167,6 +649,116 @@
       ]
     },
     {
+      "id": "special_supplement",
+      "variant": "yearly_element_of_monthly_pay",
+      "clause": "Sez. IV Tit. IV art. 3, p. 132",
+      "text": 1,
+      "page": 132,
+      "quote": "un’erogazione annua ragguagliata a 11 ore e 10 minuti",
+      "requirement_ids": [
+        "yearly_element_of_monthly_pay"
+      ]
+    },
+    {
+      "id": "standby",
+      "variant": "call_travel_time",
+      "clause": "Sez. IV Tit. III art. 6, p. 119",
+      "text": 1,
+      "page": 119,
+      "quote": "un trattamento pari all’85% della normale retribuzione oraria lorda senza maggiorazioni",
+      "requirement_ids": [
+        "standby_call_travel_time"
+      ]
+    },
+    {
+      "id": "standby",
+      "variant": "direttivi",
+      "clause": "Sez. IV Tit. III art. 6, p. 119",
+      "text": 1,
+      "page": 119,
+      "quote": "Il personale direttivo è escluso dall’applicazione della presente normativa",
+      "requirement_ids": [
+        "standby_direttivi"
+      ]
+    },
+    {
+      "id": "standby",
+      "variant": "table",
+      "clause": "Sez. IV Tit. III art. 6, pp. 118-119",
+      "text": 1,
+      "page": 118,
+      "quote": "COMPENSO GIORNALIERO COMPENSO SETTIMANALE",
+      "requirement_ids": [
+        "standby_table"
+      ]
+    },
+    {
+      "id": "steel",
+      "variant": "absent_teammate",
+      "clause": "Sez. IV Tit. II art. 9, p. 77",
+      "text": 1,
+      "page": 77,
+      "quote": "la retribuzione globale di fatto che sarebbe spettata allo stesso verrà ripartita tra i lavoratori della squadra",
+      "requirement_ids": [
+        "steel_absent_teammate"
+      ]
+    },
+    {
+      "id": "steel",
+      "variant": "crew_changes",
+      "clause": "Sez. IV Tit. II art. 8, p. 77",
+      "text": 1,
+      "page": 77,
+      "quote": "si seguirà la procedura stabilita dall’articolo 7, Sezione quarta, Titolo VII",
+      "requirement_ids": [
+        "steel_crew_changes"
+      ]
+    },
+    {
+      "id": "steel",
+      "variant": "extra_hours",
+      "clause": "Sez. IV Tit. II art. 7 point 2, p. 77",
+      "text": 1,
+      "page": 77,
+      "quote": "retribuite con una retribuzione oraria uguale a quella media realizzata nel periodo di paga in corso",
+      "requirement_ids": [
+        "steel_extra_hours"
+      ]
+    },
+    {
+      "id": "steel",
+      "variant": "indirect_work",
+      "clause": "Sez. IV Tit. II art. 7 point 1.A, p. 76",
+      "text": 1,
+      "page": 76,
+      "quote": "inferiore all’85 per cento dell’utile medio orario di cottimo",
+      "requirement_ids": [
+        "steel_indirect_work"
+      ]
+    },
+    {
+      "id": "steel",
+      "variant": "rest_past_seventh_holiday",
+      "clause": "Sez. IV Tit. III art. 5, p. 112",
+      "text": 1,
+      "page": 112,
+      "quote": "a compenso delle festività individualmente lavorate nello stesso periodo oltre il numero di 7",
+      "requirement_ids": [
+        "steel_rest_past_seventh_holiday"
+      ]
+    },
+    {
+      "id": "steel",
+      "variant": "weekly_stop",
+      "clause": "Sez. IV Tit. II art. 7 point 1.B, p. 77",
+      "text": 1,
+      "page": 77,
+      "quote": "verranno retribuiti con una retribuzione pari a quella media oraria realizzata per le ore ordinarie",
+      "requirement_ids": [
+        "steel_weekly_stop"
+      ]
+    },
+    {
       "id": "sunday_holiday",
       "variant": "fourth_of_october",
       "clause": "Sez. IV Tit. III art. 9, pp. 123-124",
@@ -189,6 +781,28 @@
       ]
     },
     {
+      "id": "termination",
+      "variant": "precautionary_suspension",
+      "clause": "Sez. IV Tit. VII art. 11, p. 191",
+      "text": 1,
+      "page": 191,
+      "quote": "esso avrà effetto dal momento della disposta sospensione",
+      "requirement_ids": [
+        "precautionary_suspension"
+      ]
+    },
+    {
+      "id": "termination_notice",
+      "variant": "contract_change",
+      "clause": "Sez. IV Tit. I art. 10, p. 61",
+      "text": 1,
+      "page": 61,
+      "quote": "non è tenuta al pagamento del preavviso",
+      "requirement_ids": [
+        "contract_change_no_notice"
+      ]
+    },
+    {
       "id": "termination_notice",
       "variant": "suspended_by_injury",
       "clause": "Sez. IV Tit. VI art. 1, p. 157",
@@ -200,6 +814,138 @@
       ]
     },
     {
+      "id": "termination_notice",
+      "variant": "table",
+      "clause": "Sez. IV Tit. VIII art. 1, p. 192",
+      "text": 1,
+      "page": 192,
+      "quote": "La parte che risolve il rapporto senza",
+      "requirement_ids": [
+        "termination_notice_table"
+      ]
+    },
+    {
+      "id": "training",
+      "variant": "costs",
+      "clause": "Sez. IV Tit. VI art. 7, p. 166",
+      "text": 1,
+      "page": 166,
+      "quote": "sosterrà direttamente i costi fino a un massimo di 300 euro",
+      "requirement_ids": [
+        "training_costs"
+      ]
+    },
+    {
+      "id": "training_fund",
+      "variant": "metapprendo",
+      "clause": "Sez. IV Tit. VI art. 7, p. 167",
+      "text": 1,
+      "page": 167,
+      "quote": "contribuiranno a MetApprendo con un versamento",
+      "requirement_ids": [
+        "metapprendo_contribution"
+      ]
+    },
+    {
+      "id": "travel_allowance",
+      "variant": "mountain_underground",
+      "clause": "Sez. IV Tit. I art. 7, p. 56",
+      "text": 1,
+      "page": 56,
+      "quote": "sono maggiorati del 10 per cento",
+      "requirement_ids": [
+        "travel_allowance_mountain_underground"
+      ]
+    },
+    {
+      "id": "travel_allowance",
+      "variant": "quotas",
+      "clause": "Sez. IV Tit. I art. 7, p. 56",
+      "text": 1,
+      "page": 56,
+      "quote": "Quota per il pasto meridiano o serale 13,13",
+      "requirement_ids": [
+        "travel_allowance_quotas"
+      ]
+    },
+    {
+      "id": "travel_allowance",
+      "variant": "sickness",
+      "clause": "Sez. IV Tit. I art. 7, p. 57",
+      "text": 1,
+      "page": 57,
+      "quote": "è dovuto per un periodo massimo di giorni 10",
+      "requirement_ids": [
+        "travel_allowance_sickness"
+      ]
+    },
+    {
+      "id": "travel_allowance",
+      "variant": "time_outside_hours",
+      "clause": "Sez. IV Tit. I art. 7, p. 57",
+      "text": 1,
+      "page": 57,
+      "quote": "85 per cento per le ore eccedenti il normale orario di lavoro",
+      "requirement_ids": [
+        "travel_time_outside_hours"
+      ]
+    },
+    {
+      "id": "union_dues",
+      "variant": "one_percent",
+      "clause": "Sez. II art. 7, p. 36",
+      "text": 1,
+      "page": 36,
+      "quote": "percentuale dell’1% del minimo tabellare in vigore nel mese di giugno di ciascun anno",
+      "requirement_ids": [
+        "union_dues_share"
+      ]
+    },
+    {
+      "id": "union_dues",
+      "variant": "quota_non_members",
+      "clause": "Allegato 2, pp. 197-198",
+      "text": 1,
+      "page": 197,
+      "quote": "chiedono ai lavoratori non iscritti al sindacato una quota associativa straordinaria di 30,00 euro",
+      "requirement_ids": [
+        "union_quota_non_members"
+      ]
+    },
+    {
+      "id": "violence_leave",
+      "variant": "six_months",
+      "clause": "Sez. IV Tit. VI art. 13, p. 183",
+      "text": 1,
+      "page": 183,
+      "quote": "per un periodo retribuito massimo di sei mesi",
+      "requirement_ids": [
+        "gender_violence_leave"
+      ]
+    },
+    {
+      "id": "welfare",
+      "variant": "equalising_element_discontinuous_weeks",
+      "clause": "Sez. IV Tit. II art. 6 c. III, p. 75; Tit. IV art. 13, p. 138",
+      "text": 1,
+      "page": 75,
+      "quote": "ai fini di tutti gli istituti contrattuali si applica il principio della proporzionalità diretta",
+      "requirement_ids": [
+        "welfare_equalising_element_discontinuous_weeks"
+      ]
+    },
+    {
+      "id": "welfare",
+      "variant": "equalising_element_full_time",
+      "clause": "Sez. IV Tit. IV art. 13, p. 138",
+      "text": 1,
+      "page": 138,
+      "quote": "onnicomprensiva e non incidente sul Tfr",
+      "requirement_ids": [
+        "equalising_element_full_time"
+      ]
+    },
+    {
       "id": "welfare",
       "variant": "equalising_element_part_time",
       "clause": "Sez. IV Tit. IV art. 13, p. 138",
@@ -208,6 +954,28 @@
       "quote": "onnicomprensiva e non incidente sul Tfr",
       "requirement_ids": [
         "welfare_equalising_element_part_time"
+      ]
+    },
+    {
+      "id": "welfare",
+      "variant": "yearly",
+      "clause": "Sez. IV Tit. IV art. 17, pp. 142-143",
+      "text": 1,
+      "page": 142,
+      "quote": "I suddetti valori non sono riproporzionabili per i lavoratori part-time",
+      "requirement_ids": [
+        "welfare_yearly"
+      ]
+    },
+    {
+      "id": "working_time",
+      "variant": "multiweek",
+      "clause": "Sez. IV Tit. III art. 5, pp. 112-113",
+      "text": 1,
+      "page": 112,
+      "quote": "potrà essere attivato, per ragioni produttive, dalla Direzione aziendale per un massimo di 96 ore annue",
+      "requirement_ids": [
+        "working_time_multiweek"
       ]
     },
     {
@@ -255,18 +1023,128 @@
       ]
     },
     {
-      "id": "severance",
-      "variant": "overtime_and_premiums_in_base",
-      "clause": "Sez. IV Tit. VIII art. 5, p. 193",
+      "id": "leave",
+      "variant": "permits_of_a_month_in_part",
+      "clause": "Sez. IV Tit. III art. 5, p. 113",
+      "text": 1,
+      "page": 113,
+      "quote": "in misura proporzionalmente ridotta per le frazioni di esso",
+      "requirement_ids": [
+        "leave_permits_of_a_month_in_part"
+      ]
+    },
+    {
+      "id": "seniority",
+      "variant": "apprenticeship_credit",
+      "clause": "Apprenticeship annex art. 13, p. 227",
+      "text": 1,
+      "page": 227,
+      "quote": "sarà computato nella misura del 65%",
+      "requirement_ids": [
+        "seniority_apprenticeship_credit"
+      ]
+    },
+    {
+      "id": "leave",
+      "variant": "union_permits_and_assemblies",
+      "clause": "Sez. II arts. 1 and 5, pp. 33-35",
+      "text": 1,
+      "page": 35,
+      "quote": "Le ore di permesso sindacale retribuite saranno liquidate in base alla retribuzione globale di fatto",
+      "requirement_ids": [
+        "union_permits_and_assemblies"
+      ]
+    },
+    {
+      "id": "travel",
+      "variant": "long_leave",
+      "clause": "Sez. IV Tit. I, Trasferte con pernottamento, p. 58",
+      "text": 1,
+      "page": 58,
+      "quote": "una licenza minima di tre giorni dei quali uno retribuito",
+      "requirement_ids": [
+        "travel_long_leave"
+      ]
+    },
+    {
+      "id": "leave",
+      "variant": "permits_of_a_year",
+      "clause": "Sez. IV Tit. III art. 5, pp. 113-114",
+      "text": 1,
+      "page": 113,
+      "quote": "13 permessi annui retribuiti di 8 ore",
+      "requirement_ids": [
+        "leave_permits_of_a_year"
+      ]
+    },
+    {
+      "id": "leave",
+      "variant": "ferie_four_weeks",
+      "clause": "Sez. IV Tit. III art. 10, pp. 124-125",
+      "text": 1,
+      "page": 124,
+      "quote": "un periodo di ferie retribuito pari a 4 settimane",
+      "requirement_ids": [
+        "leave_ferie_four_weeks"
+      ]
+    },
+    {
+      "id": "leave",
+      "variant": "unpaid",
+      "clause": "Sez. IV Tit. VI arts. 8, 9, 11 and 14, pp. 177-184",
+      "text": 1,
+      "page": 182,
+      "quote": "non ha diritto alla retribuzione né alla decorrenza dell’anzianità per nessun istituto",
+      "requirement_ids": [
+        "unpaid_leaves"
+      ]
+    },
+    {
+      "id": "personal_withholding",
+      "variant": "damages_by_instalments",
+      "clause": "Sez. IV Tit. VII art. 1, p. 187",
+      "text": 1,
+      "page": 187,
+      "quote": "quote non superiori al 10 per cento della retribuzione stessa",
+      "requirement_ids": [
+        "damages_by_instalments"
+      ]
+    },
+    {
+      "id": "absence",
+      "variant": "disciplinary_suspension",
+      "clause": "Sez. IV Tit. VII art. 8 d), p. 188",
+      "text": 1,
+      "page": 188,
+      "quote": "sospensione dal lavoro e dalla retribuzione fino ad un massimo di tre giorni",
+      "requirement_ids": [
+        "disciplinary_suspension_three_days"
+      ]
+    },
+    {
+      "id": "termination",
+      "variant": "death",
+      "clause": "Sez. IV Tit. VIII art. 4, p. 193",
       "text": 1,
       "page": 193,
-      "quote": "effettuate oltre il normale orario di lavoro",
+      "quote": "In caso di morte del lavoratore l’indennità sostitutiva del preavviso",
       "requirement_ids": [
-        "severance_overtime_and_premiums_in_base"
+        "termination_death"
+      ]
+    },
+    {
+      "id": "apprenticeship",
+      "variant": "prolonged",
+      "clause": "Apprenticeship annex art. 11, p. 227",
+      "text": 1,
+      "page": 227,
+      "quote": "il contratto sarà prolungato per un periodo pari alla durata dell’assenza",
+      "requirement_ids": [
+        "apprenticeship_prolonged"
       ]
     }
   ],
   "exclusions": [],
-  "perimeter_verified": false,
-  "perimeter_reason": ""
+  "perimeter_verified": true,
+  "perimeter_reason": "Signed texts in force on 23 December 2026: the CCNL of 22 November 2025, in force until 30 June 2028, in its definitive text of 29 July 2026 (236 pages), which takes the place of the renewal agreement of 22 November 2025 and of the CCNL of 5 February 2021; and the minutes of 16 June 2026 on the minimi, the trasferta and the standby. Later texts were looked for on 23 December 2026 on the public pages of the signatories: the CCNL page of Uilm, the news and the files of Fim, the pages of Fiom on the contract of the industry and on its negotiation, the CCNL documents of Federmeccanica and the home page of Assistal. None shows an agreement signed after 29 July 2026; the notes of Fim and Fiom of October 2026 on ferie and permits from 2027 explain the same text. The archive of CNEL, searched by the code C011, lists nothing signed after 11 June 2024: it does not hold the renewal of 2025 either, so it says nothing on later texts. Certified on 23 December 2026: every page was read in its text layer; the clauses of Sections three and four on pay, paid time, absences and the end of the employment, the trade union rights, the contributions and the three kinds of apprenticeship (139 pages) were read again by another model on the page images, and each difference was judged on the image. The job profiles (pp. 70-73 and 78-109), the industrial relations and the rules on bargaining (pp. 1-32 and 38-43), the working environment (pp. 150-153) and the annexes 3-7 (pp. 200-206 and 209-220) had the first reading and the search of the words of pay and hours. The clauses the second reading found without a row have one."
 }

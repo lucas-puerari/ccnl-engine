@@ -1361,6 +1361,28 @@
       "requirement_ids": [
         "severance_overtime_and_premiums_in_base"
       ]
+    },
+    {
+      "id": "union_dues",
+      "variant": "delegated",
+      "clause": "Art. 35",
+      "text": 0,
+      "page": 57,
+      "quote": "Art. 35 - Trattenuta contributi sindacali Ferma restando la norma di cui all’art. 259, l’azienda provvederà altresì alla trattenuta del contributo associativo sindacale ai dipen- denti che ne facciano rich",
+      "requirement_ids": [
+        "union_dues_delegated"
+      ]
+    },
+    {
+      "id": "overtime",
+      "variant": "managers",
+      "clause": "Art. 149; Art. 115",
+      "text": 0,
+      "page": 179,
+      "quote": "la sola maggiorazione del 30% sulla quota oraria della nor- male retribuzione di cui all’art. 210, per le ore prestate di do- menica",
+      "requirement_ids": [
+        "overtime_managers"
+      ]
     }
   ],
   "exclusions": [
@@ -1579,14 +1601,6 @@
       "text": 0,
       "page": 57,
       "quote": "Art. 34 - Referendum Il datore di lavoro deve consentire nell’ambito aziendale lo svolgi- mento, fuori dall’orario di lavoro, di referendum, sia generali che per categoria, su materie inerenti all’attività"
-    },
-    {
-      "institute": "trattenuta_contributi_sindacali",
-      "clause": "Art. 35",
-      "reason": "union membership dues: no contractual contribution rate and no corresponding engine institute",
-      "text": 0,
-      "page": 57,
-      "quote": "Art. 35 - Trattenuta contributi sindacali Ferma restando la norma di cui all’art. 259, l’azienda provvederà altresì alla trattenuta del contributo associativo sindacale ai dipen- denti che ne facciano rich"
     },
     {
       "institute": "delegato_aziendale",

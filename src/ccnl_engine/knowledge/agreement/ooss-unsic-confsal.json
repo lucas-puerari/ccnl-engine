@@ -378,6 +378,27 @@
         "findings": [
           "Art. 45 lists 4 October and the patron saint among the paid holidays; no clause gives a further quota for a holiday on a Sunday. The three days of L. 260/1949 art. 5 stay, and the notes now say that the engine pays nothing for the others."
         ]
+      },
+      {
+        "id": "2026-12-23-ai-ooss-unsic-confsal-renewal-increase",
+        "date": "2026-12-23",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Signing date and first tranche of the renewal that set the minimo tabellare in force, read in the agreement.",
+        "independence": "same_process",
+        "checked": [
+          "renewals"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/239762",
+            "sha256": "1546200b784416c11ca28857e3205e38150c808eac9888203be72ff7064db5f3"
+          }
+        ],
+        "findings": [
+          "The renewal is inside the signing window of L. 199/2025 art. 1 c. 7: the increment of the minimo is measured, and the 5% substitute tax applies to an eligible worker."
+        ]
       }
     ]
   },
@@ -557,7 +578,25 @@
         },
         "note": "Quote read by OCR of a scanned PDF."
       }
-    }
+    },
+    "renewals": [
+      {
+        "signed_on": "2026-03-26",
+        "tables_from": "2026-01-01",
+        "source": {
+          "source_document": {
+            "document_id": "cnel-v925-2026-03-26",
+            "title": "CCNL OOSS UNSIC-CONFSAL, testo definitivo 26 marzo 2026, depositato al CNEL (V925)",
+            "kind": "cnel",
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/239762",
+            "sha256": "1546200b784416c11ca28857e3205e38150c808eac9888203be72ff7064db5f3"
+          },
+          "page": "34",
+          "section": "Art. 58 c. V, row IV; signed on 26 March 2026 (p. 1)",
+          "quote": "IV 1.835,90 € 27,54 € 1.863,44 €"
+        }
+      }
+    ]
   },
   "apprenticeship": [
     {
@@ -1504,7 +1543,7 @@
     "effective_until": null,
     "source": "https://unsic.it/wp-content/uploads/2023/02/CCNL-OOSS.pdf",
     "verification_status": "unverified",
-    "source_hash": "f738deb25e37771933fd9ceb5eb0926516e4b414e55563ab4fde8ba24719dbe1",
+    "source_hash": "6b2017f87d711baefd24a99c5cf88de4689e014c67ec9ab8d621bbb4bfac2046",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },

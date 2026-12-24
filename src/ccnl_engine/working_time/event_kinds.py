@@ -8,10 +8,17 @@ class OvertimeKind(StrEnum):
 
     Attributes:
         WEEKDAY: Daytime overtime on a working day (straordinario diurno).
-        NIGHT: Night overtime (straordinario notturno).
-        HOLIDAY: Overtime on a public holiday or rest day (straordinario festivo).
-        REST_DAY: Overtime on the weekly rest day where the CCNL pays it
-            apart from the holidays; without a rest-day band, as ``HOLIDAY``.
+        NIGHT: Night overtime (straordinario notturno), that of the weekly
+            rest day too where the festive premium is for the holidays alone
+            (Turismo art. 220).
+        HOLIDAY: Daytime overtime on a public holiday (straordinario festivo).
+        HOLIDAY_COMPENSATORY_REST: The same overtime with a compensatory rest,
+            where the CCNL pays it apart (Federmeccanica art. 7 row f: 35%,
+            not 55%); without a band, as ``HOLIDAY``.  The rest must really
+            be given: without it the overtime is ``HOLIDAY``.
+        REST_DAY: Daytime overtime on the weekly rest day; without a rest-day
+            band, as ``HOLIDAY``.  At night it is ``NIGHT_HOLIDAY`` where the
+            CCNL pays the rest day like a holiday, ``NIGHT`` where not.
         SATURDAY: Overtime on Saturday where the CCNL pays it apart
             (Metalmeccanico artigianato); without a band, as ``WEEKDAY``.
         SUNDAY: Daytime overtime on a Sunday that is not the weekly rest day
@@ -22,7 +29,11 @@ class OvertimeKind(StrEnum):
             another day: the festive overtime 'con riposo compensativo'
             (Federmeccanica art. 7 row f, 35%).  A Sunday without that rest
             is ``HOLIDAY`` or ``REST_DAY`` (row e, 55%).
-        NIGHT_HOLIDAY: Night overtime on a public holiday (festivo notturno).
+        NIGHT_HOLIDAY: Night overtime on a public holiday (festivo notturno),
+            and on the rest day of a CCNL that pays it like a holiday.
+        NIGHT_HOLIDAY_COMPENSATORY_REST: The same night overtime with a
+            compensatory rest really given (Federmeccanica row m); without a
+            band, as ``NIGHT_HOLIDAY``.
         NIGHT_SUNDAY: Night overtime on a Sunday that is not a holiday, where
             the CCNL pays it apart (Energia art. 28: "Notturno domenicale
             1,75"); without a band, as ``NIGHT``.  The rest falls on another
@@ -58,8 +69,10 @@ class OvertimeKind(StrEnum):
     WEEKDAY = "weekday"
     NIGHT = "night"
     HOLIDAY = "holiday"
+    HOLIDAY_COMPENSATORY_REST = "holiday_compensatory_rest"
     REST_DAY = "rest_day"
     NIGHT_HOLIDAY = "night_holiday"
+    NIGHT_HOLIDAY_COMPENSATORY_REST = "night_holiday_compensatory_rest"
     NIGHT_SUNDAY = "night_sunday"
     SATURDAY = "saturday"
     SUNDAY = "sunday"

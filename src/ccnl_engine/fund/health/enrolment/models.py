@@ -20,6 +20,11 @@ class EnrolmentFee(BaseModel):
             the fund, not at a new hiring (Turismo art. 144 c. 3: "all'atto
             della prima iscrizione del Quadro"): a worker who states the fund
             in ``Employment.funds_joined_before`` owes none.
+        firm_joining: The fee is owed once, when the firm first joins the
+            fund, for the staff in force that month, and not at a later hiring
+            (Fondo Est regulation par. 4.1.7: "esclusivamente all'atto della
+            prima iscrizione dell'azienda al Fondo"): the employer states the
+            day in ``EmployerProfile.funds_joined_on``.
     """
 
     model_config = ConfigDict(extra="forbid", frozen=True)
@@ -27,3 +32,4 @@ class EnrolmentFee(BaseModel):
     employer: TimeSeries
     part_time: TimeSeries | None = None
     first_only: bool = False
+    firm_joining: bool = False

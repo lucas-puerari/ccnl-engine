@@ -8,6 +8,7 @@ from decimal import Decimal
 
 from pydantic import BaseModel, ConfigDict, Field
 
+from ccnl_engine.absence.inputs import DISCIPLINARY_SUSPENSION
 from ccnl_engine.employment.category.models import WorkerCategory
 from ccnl_engine.provenance.source.rule.models import RuleProvenance
 
@@ -140,6 +141,9 @@ class SundayHolidayPay(BaseModel):
             lavorativa"); the pay of the month holds the others.
         unpaid_in_suspension: Day codes not paid on a day of a disciplinary
             suspension (:mod:`~.suspension.rules`; Turismo art. 127 c. 6).
+        unpaid_reasons: The ``AbsenceEvent.reason`` codes of the absences those
+            days are not paid in (Commercio art. 157: also an unjustified
+            absence and any other cause imputable to the worker).
         by_category: The clause of a worker category in place of this one
             (operai paid in hours, impiegati a 26th); on a CCNL that has it
             an unknown category reads no clause.
@@ -172,6 +176,7 @@ class SundayHolidayPay(BaseModel):
     sunday_paid: tuple[str, ...] | None = None
     unworked_day_levels: tuple[str, ...] = ()
     unpaid_in_suspension: tuple[str, ...] = ()
+    unpaid_reasons: tuple[str, ...] = (DISCIPLINARY_SUSPENSION,)
     by_category: dict[WorkerCategory, SundayHolidayPay] = Field(default_factory=dict)
     legacy_section: SundayHolidayPay | None = None
     provenance: RuleProvenance

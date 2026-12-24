@@ -64,6 +64,8 @@ CALLER_MULTIPLIER_DIFFERS = "caller_multiplier_differs_from_ccnl"
 TIER_NOT_APPLIED = "overtime_tier_not_applied"
 _OVERTIME_PREFIX = "OT_"
 _FALLBACK = {
+    WorkKind.HOLIDAY_COMPENSATORY_REST: WorkKind.HOLIDAY,
+    WorkKind.NIGHT_HOLIDAY_COMPENSATORY_REST: WorkKind.NIGHT_HOLIDAY,
     WorkKind.REST_DAY: WorkKind.HOLIDAY,
     WorkKind.SATURDAY: WorkKind.WEEKDAY,
     WorkKind.SUNDAY: WorkKind.WEEKDAY,
@@ -128,8 +130,7 @@ def _kind_bands(
 ) -> list[tuple[OvertimeBand, Decimal]]:
     """Return the unconditional percentage overtime bands of the event's kind.
 
-    Rest-day overtime takes the holiday bands, Saturday and Sunday overtime
-    the weekday ones, when the CCNL has none of their own (``_FALLBACK``).
+    A kind without a band of its own takes the bands of its ``_FALLBACK``.
 
     Returns:
         ``(band, supplement)`` for each band in force on the event date.

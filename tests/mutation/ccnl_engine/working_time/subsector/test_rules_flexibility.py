@@ -1,8 +1,8 @@
 """The flexibility permits a sub-sector sets in place of the CCNL's.
 
 Commercio, agenti immobiliari FIMAA protocol art. 5: 45 minutes a week up
-to 44 hours, 70 up to 48; the general text and the other sub-sectors set
-none.
+to 44 hours, 70 up to 48; the other sub-sectors keep the programmes of arts.
+140 to 142 of the general text.
 """
 
 from __future__ import annotations
@@ -30,21 +30,22 @@ def test_the_fimaa_employer_takes_the_flexibility_of_its_protocol() -> None:
         (Decimal(44), Decimal(45)),
         (Decimal(48), Decimal(70)),
     ]
-    assert work.leave_rules.model_copy(update={"flexibility": None}) == (
-        general.leave_rules
+    assert flex != general.leave_rules.flexibility
+    assert work.leave_rules == general.leave_rules.model_copy(
+        update={"flexibility": flex}
     )
     assert work.sickness_rules == general.sickness_rules
 
 
 def test_another_sub_sector_keeps_the_leave_rules() -> None:
-    """The parking employers and the main sector have no flexibility."""
+    """The parking employers and the main sector have the general one."""
     for subsector in ("sosta_parcheggi", None):
         ccnl, _ = with_subsector(_CCNL, subsector, None, level_code="4")
         assert ccnl.work_rules is not None
         assert _CCNL.work_rules is not None
         assert ccnl.work_rules.leave_rules == _CCNL.work_rules.leave_rules
         assert ccnl.work_rules.leave_rules is not None
-        assert ccnl.work_rules.leave_rules.flexibility is None
+        assert ccnl.work_rules.leave_rules.flexibility is not None
 
 
 def test_no_leave_rules_get_no_flexibility() -> None:

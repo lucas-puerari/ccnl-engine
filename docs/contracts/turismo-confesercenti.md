@@ -46,7 +46,7 @@ Derived from the capability registry. The scenario features and the ones outside
 |---|---|---|
 | **Extraction method** | 🤖 AI-assisted | How the values were read from the sources |
 | **Extraction review** | 🔴 Unverified | Whether a person checked the extracted file against its sources |
-| **Rule provenance** | 61 verified / 5 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md#provenance-status)) |
+| **Rule provenance** | 62 verified / 8 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md#provenance-status)) |
 | **Ruleset confidence** | 🔴 Unverified | The confidence the ruleset declares as a whole |
 | **Readiness** | 🧪 Exploratory | Whether runs of this contract can be paid in `operational` mode ([tiers](../trust/what-is-verified.md#the-three-tiers)) |
 
@@ -78,6 +78,8 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-12-06 | claude-opus-5-5 (ai) | Agenzie di viaggio staff in service on 30 April 1990: art. 408 c. 2 of CNEL 246905 (p. 264) and the art. 317 it refers to, read in the plain text of the CCNL of 22 July 2003 (CNEL 715). | corrected | The limitation agenzie_pre_1993_reproportioning is closed by the maintainer decision of 2026-12-06: the matured amount of the 1990 cohort is the caller's SeniorityFact.earned, later increments at the art. 407 amounts up to eight.<br>Art. 317 is not applied: art. 78 of the CCNL of 16 February 1987 is available only as an untranscribed scan, and no re-proportioning event falls after about 2015. |
 | 2026-12-16 | claude-opus-5-5 (ai) | The termination notice of arts. 193-195, 217 and 263, from a proposal by gpt-6-sol on the signed text of 22 July 2024. | confirmed | The three tables and art. 194 c. 4 match the page images of pp. 139-140; arts. 217 and 263 (OCR of pp. 161 and 185) set 15 days for the seasonal hotels and campsites. |
 | 2026-12-23 | claude-opus-5-6 (ai) | The holidays paid on a Sunday or on the weekly rest day: Art. 117 c.1, c.4 - Festività; Art. 118 c.4 - 4 novembre; Art. 142 - Determinazione della retribuzione giornaliera, PDF p. n/a (plain text). | corrected | Art. 117 c. 1 and c. 4, art. 142: the list of the festività holds the 'S. Patrono della città', and 'a tutto il personale assente nelle giornate di festività, per riposo settimanale' a day of pay is owed: the weekly rest day, whatever day it is, over 26. |
+| 2026-12-23 | claude-opus-5-6 (ai) | Art. 157 cc. 1-2 of the signed text of 22 July 2024 (p. 110, OCR of the scan) and art. 142 of the 2003 text: the daily quota and the deduction of an unpaid absence. | corrected | The divisor came from a web table and was derived: an unpaid absence was refused. The signed text states it.<br>An unpaid absence of 1 to 20 July 2026 (17 working days) now deducts 17/26, 1,173.55 EUR at the 4th level.<br>The note took the pay of the day worked from the clause: it is our reading, from art. 36 Cost. and art. 2094 c.c., and the note now says so. The clause taken alone deducts 26/26 for 26 days of absence. No amount changes. |
+| 2026-12-23 | claude-opus-5-6 (ai) | Overtime on a holiday, at night on a holiday and on the weekly rest day: arts. 226-227 (p. 163), 272-273, 298-299, 357-358, 381-382 and, for the travel agencies, 394-395 (pp. 257-258), page images. | corrected | Overtime on a festività was paid 30%: 50% by day and 80% at night, by maintainer decision of 2026-12-23.<br>Night overtime on a festività had no band and stopped the run, in the travel agencies too (50%).<br>The rest day took the holiday band: it has its own, at the rate it had, 30% and 40% in the travel agencies. |
 
 ## Salary table
 
@@ -132,7 +134,7 @@ Each simplification below is a model limitation of the registry. An open limitat
     **Remediation:** Resolved: the remaining CCNLs are tracked by their own apprentice_seniority limitation.
 
 !!! note "sickness_inps_daily_base · sickness · impact unknown · resolved"
-    The INPS share of a sick day is computed on the INPS daily base of the episode, on the days INPS pays (the weekdays of an operaio, every day but the national holidays on a Sunday of an impiegato, point 7.3 of INPS circ. 134368/1981): the retribuzione media globale giornaliera of the month before the illness (INPS circ. 134368/1981 point 11; circ. 55/2024 Allegato 1), whole or partial month, impiegato or operaio, or for the lavoratori dello spettacolo the average pay of the last 40 daily contributions, capped for a fixed-term worker (INPS circ. 132/2021 par. 2.4). The base is a fact of the payroll history the episode states (SicknessEpisode.inps_base).
+    The INPS share of a sick day is computed on the INPS daily base of the episode, on the days INPS pays (the weekdays of an operaio, every day but the national holidays on a Sunday of an impiegato, points 7.2.1 and 7.2.2 of INPS circ. 134368/1981): the retribuzione media globale giornaliera of the month before the illness (INPS circ. 134368/1981 point 11; circ. 55/2024 Allegato 1), whole or partial month, impiegato or operaio, or for the lavoratori dello spettacolo the average pay of the last 40 daily contributions, capped for a fixed-term worker (INPS circ. 132/2021 par. 2.4). The base is a fact of the payroll history the episode states (SicknessEpisode.inps_base).
 
     **Applies when:** `sickness` applies; the run takes the engine code path.
 
@@ -284,6 +286,13 @@ Each simplification below is a model limitation of the registry. An open limitat
     **Applies when:** `pension_fund_contribution` applies; the run takes the engine code path.
 
     **Remediation:** Resolved: the extra deduction is an input of the enrolment.
+
+!!! note "inps_minimum_extra_month · inps_employee · impact unknown · resolved"
+    A thirteenth or a fourteenth paid by a run of its own is contributed on its pay, and the ordinary run of the same month is still raised to the minimum daily pay of D.L. 463/1983 art. 7 c. 1 when it is below it. No source found says for every employee whether the extra month counts toward the minimum of the month it is paid in. Reading not taken: it counts, as INPS circ. 196/1995 says for the Fondo Volo, so all or part of the raise of the ordinary run is not due and the contributions shown are too high. The base of the run of the extra month is the same in both readings. Largest difference measured in 2026 (full time, no apprentices): sistemazioni-idraulico-forestali-impiegati level I1, June and December, 438 euros of base each, 38.72 for the worker and 112.26 for the employer.
+
+    **Applies when:** `inps_employee` applies; the run takes the engine code path.
+
+    **Remediation:** Closed as a declared reading, not by a source: general criterion for a silent text. The run of the extra month and the raised ordinary run carry the notice inps_minimum_base_extra_month, which does not block. An INPS text for every employee that counts the extra month in its month would lower the raise of the ordinary run. An adjustment and the ratei settled at termination stay blocked, since there the reading can move the base of the run.
 
 ## Sources
 

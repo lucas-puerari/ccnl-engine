@@ -156,7 +156,10 @@ def test_a_terziario_apprentice_takes_the_sixty_percent(slug: str) -> None:
     assert rules.after_probation
     assert not rules.net_basis
     assert not rules.apprentices_excluded
-    assert rules.comporto_calendar_year
+    assert [w.window_days for w in rules.comporto_windows] == (
+        [] if slug == "dmo-federdistribuzione" else [365]
+    )
+    assert rules.comporto_calendar_year is not bool(rules.comporto_windows)
     assert rules.max_duration_days == 180
 
 
@@ -228,3 +231,42 @@ def test_injury_rules_by_level_need_the_insured_absence() -> None:
     ccnl = with_sickness_variant(bare, WorkerCategory.IMPIEGATO, Permanent(), "OV1")
     assert ccnl.work_rules is not None
     assert ccnl.work_rules.insured_absence is None
+
+
+_METAL_CRAFTS = load_ccnl("metalmeccanico-artigianato")
+
+
+@pytest.mark.parametrize(
+    ("category", "net_basis"),
+    [
+        (WorkerCategory.OPERAIO, True),
+        (WorkerCategory.IMPIEGATO, False),
+        (WorkerCategory.QUADRO, False),
+        (None, True),
+    ],
+)
+def test_a_category_with_injury_rules_takes_them(
+    category: WorkerCategory | None, net_basis: bool
+) -> None:
+    """The impiegati take art. 65, on the gross pay; the others art. 58."""
+    ccnl = with_sickness_variant(_METAL_CRAFTS, category, Permanent(), "4")
+    assert ccnl.work_rules is not None
+    insured = ccnl.work_rules.insured_absence
+    assert insured is not None
+    assert insured.injury is not None
+    assert insured.injury.net_basis is net_basis
+
+
+def test_the_injury_rules_of_the_level_come_before_those_of_the_category() -> None:
+    """With both, OV1 keeps the injury rules of its level, paid in full."""
+    work = _COMMERCIO.work_rules
+    assert work is not None
+    assert work.insured_absence is not None
+    general = {WorkerCategory.IMPIEGATO: work.insured_absence.injury}
+    both = _COMMERCIO.model_copy(
+        update={
+            "work_rules": work.model_copy(update={"injury_rules_by_category": general})
+        }
+    )
+    ccnl = with_sickness_variant(both, WorkerCategory.IMPIEGATO, Permanent(), "OV1")
+    assert _injury_rate(ccnl) == Decimal(1)

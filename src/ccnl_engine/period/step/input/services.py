@@ -42,6 +42,7 @@ from ccnl_engine.pension_fund.decision.services import pension_terms
 from ccnl_engine.period.step.input.projection import upcoming_adjustments
 from ccnl_engine.period.step.input.terms import (
     availability_terms,
+    event_hourly_terms,
     presence_terms,
     standby_terms,
     travel_terms,
@@ -52,7 +53,6 @@ from ccnl_engine.severance.provision.services import tfr_treasury_fund
 from ccnl_engine.sickness.services import sickness_terms
 from ccnl_engine.termination.notice.services import notice_terms
 from ccnl_engine.variable_pay.benefit.handlers import fringe_threshold_of
-from ccnl_engine.working_time.hourly.services import hourly_terms
 from ccnl_engine.working_time.overtime.policies import CCNLOvertimeBands
 
 if TYPE_CHECKING:
@@ -79,8 +79,7 @@ def variable_events(
     Returns:
         The event totals, and the items and entries of the events.
     """
-    request, opening = ctx.request, ctx.opening
-    var_pay = ctx.var_pay_rules
+    request, opening, var_pay = ctx.request, ctx.opening, ctx.var_pay_rules
     return _process_events(
         (*request.events, *meal_benefit(ctx)),
         ctx.cp,
@@ -105,7 +104,7 @@ def variable_events(
             request, ctx.withholding_agent, ctx.contract.year_rules.irpef_brackets
         ),
         overtime_bands=CCNLOvertimeBands.of_run(ctx),
-        hourly=hourly_terms(ctx),
+        hourly=event_hourly_terms(ctx),
         sickness=sickness_terms(ctx),
         insured=insured_terms(ctx),
         travel_allowance=var_pay.travel_allowance,
@@ -117,6 +116,7 @@ def variable_events(
         notice=notice_terms(ctx),
         polling_duty=polling_duty_terms(ctx),
         cassa_edile_share=event_cassa_share(ctx),
+        substitute_room=ctx.substitute_room,
     )
 
 
@@ -131,9 +131,8 @@ def _children_within_limit(ctx: RunContext) -> bool | None:
         composition, or with a child whose own income is unknown and none
         within the limit; ``False`` without a child.
     """
-    request = ctx.request
-    family = request.family_composition
-    if family is None or not any(isinstance(e, FringeEvent) for e in request.events):
+    family, events = ctx.request.family_composition, ctx.request.events
+    if family is None or not any(isinstance(e, FringeEvent) for e in events):
         return None
     children = [
         d for d in family.dependents if d.relationship is DependentRelationship.CHILD
@@ -221,6 +220,7 @@ def amounts_input(
     return _AmountsInput(
         upcoming_elements=upcoming_elements,
         upcoming_substitute=upcoming_substitute,
+        substitute_pay=totals.renewal_taxed + totals.work_time_cap_used,
         monthly_gross=ctx.monthly_gross,
         in_kind=ctx.chain.in_kind_total,
         tfr_excluded=inclusive_tfr_excluded(ctx.chain, ctx.proration),

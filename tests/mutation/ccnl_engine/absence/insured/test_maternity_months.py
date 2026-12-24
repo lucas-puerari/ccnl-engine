@@ -15,8 +15,8 @@ from ccnl_engine.absence.insured.maternity_rules import MaternityRules
 from ccnl_engine.catalog.loaders import load_ccnl
 
 
-def _rules(ccnl_id: str = "turismo-federalberghi") -> MaternityRules:
-    work = load_ccnl(ccnl_id).work_rules
+def _rules() -> MaternityRules:
+    work = load_ccnl("turismo-federalberghi").work_rules
     assert work is not None
     assert work.insured_absence is not None
     assert work.insured_absence.maternity is not None
@@ -40,9 +40,11 @@ def test_five_months_of_the_calendar(started_on: date, end: date) -> None:
 
 
 def test_the_length_in_days() -> None:
-    """Commercio: 150 days, the first one counted."""
-    end = _rules("commercio-confcommercio").integration_end(date(2026, 3, 1))
-    assert end == date(2026, 7, 28)
+    """150 days, the first one counted."""
+    rules = _rules().model_copy(
+        update={"integration_months": None, "integration_days": 150}
+    )
+    assert rules.integration_end(date(2026, 3, 1)) == date(2026, 7, 28)
 
 
 def test_no_length_no_top_up() -> None:
@@ -52,9 +54,9 @@ def test_no_length_no_top_up() -> None:
 
 
 def test_days_or_months() -> None:
-    """The two lengths together are refused."""
+    """Two lengths together are refused."""
     data = _rules().model_dump() | {"integration_days": 150}
-    with pytest.raises(ValidationError, match="days or months, not both"):
+    with pytest.raises(ValidationError, match="days, months or the whole leave"):
         MaternityRules.model_validate(data)
 
 

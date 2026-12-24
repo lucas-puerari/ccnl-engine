@@ -159,6 +159,17 @@
       ]
     },
     {
+      "id": "base_salary",
+      "variant": "probation",
+      "clause": "Art. 5 cc. 5-6",
+      "text": 0,
+      "page": 16,
+      "quote": "la retribuzione fino alla metà o alla fine del mese in corso",
+      "requirement_ids": [
+        "base_salary_probation"
+      ]
+    },
+    {
       "id": "bilateral_funds",
       "variant": "artisan_ebna_fsba",
       "clause": "Sezione artigiana art. 1",
@@ -1025,6 +1036,17 @@
       "quote": "La retribuzione annua da prendere in considerazione agli effetti del T.F.R.",
       "requirement_ids": [
         "severance_overtime_and_premiums_in_base"
+      ]
+    },
+    {
+      "id": "working_hours",
+      "variant": "weekly_39",
+      "clause": "Art. 9 c. 1",
+      "text": 0,
+      "page": 27,
+      "quote": "La durata dell'orario di lavoro è di norma 39 ore settimanali da calcolarsi su un arco temporale di 4 mesi al netto delle giornate non lavorate ma retribuite.",
+      "requirement_ids": [
+        "working_hours_weekly_39"
       ]
     }
   ],

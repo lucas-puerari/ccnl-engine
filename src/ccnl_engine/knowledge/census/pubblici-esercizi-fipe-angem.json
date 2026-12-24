@@ -21,7 +21,7 @@
         "tests/knowledge/ccnl_engine/working_time/test_fipe_seaside_day_hotels_text.py::test_the_low_categories_take_the_table_of_the_aziende_minori",
         "tests/knowledge/ccnl_engine/working_time/test_fipe_seaside_day_hotels_text.py::test_the_supplements_of_the_special_parts[seaside-low-category]"
       ],
-      "remediation": "Recheck the linked tests against arts. 162 and 249 (PDF pp. 118 and 167) of the CCNL of 8 February 2018 when the text changes; the employer states the sub-sector stabilimenti_balneari_terza_quarta_categoria, whose table is the one of the aziende minori: update both together at the next renewal"
+      "remediation": "Recheck the linked tests against arts. 162 and 249 (PDF pp. 118 and 167) of the CCNL of 8 February 2018 when the text changes; the employer states the sub-sector stabilimenti_balneari_terza_quarta_categoria for the bar and restaurant staff alone (art. 249) and stabilimenti_balneari for the others; its table is the one of the aziende minori: update both together at the next renewal"
     },
     {
       "id": "base_salary_catering_transfer_guarantee",
@@ -973,7 +973,8 @@
       "state": "implemented",
       "scenarios": [
         "tests/knowledge/ccnl_engine/absence/test_fipe_holiday_in_absence_text.py::test_a_holiday_in_a_sickness_is_a_whole_day[easter-monday-pubblici-esercizi-fipe-angem]",
-        "tests/knowledge/ccnl_engine/absence/test_fipe_holiday_in_absence_text.py::test_the_list_of_the_clause_covers_no_other_holiday[pubblici-esercizi-fipe-angem]"
+        "tests/knowledge/ccnl_engine/absence/test_fipe_holiday_in_absence_text.py::test_the_list_of_the_clause_covers_no_other_holiday[pubblici-esercizi-fipe-angem]",
+        "tests/knowledge/ccnl_engine/absence/test_fipe_holiday_in_absence_text.py::test_a_holiday_in_a_denied_sickness_is_a_whole_day[easter-monday-pubblici-esercizi-fipe-angem]"
       ],
       "remediation": "Recheck the linked tests against art. 131 cc. 1 and 4 (2018 text, p. 102); the list is closed: 4 October (L. 151/2025) is not covered when the text changes"
     },
@@ -1009,7 +1010,8 @@
       "state": "implemented",
       "scenarios": [
         "tests/knowledge/ccnl_engine/absence/test_fipe_holiday_in_absence_text.py::test_a_holiday_in_a_sickness_is_a_whole_day[fourth-of-november-pubblici-esercizi-fipe-angem]",
-        "tests/knowledge/ccnl_engine/absence/test_fipe_holiday_in_absence_text.py::test_the_fourth_of_november_in_a_work_injury_is_a_whole_day[pubblici-esercizi-fipe-angem]"
+        "tests/knowledge/ccnl_engine/absence/test_fipe_holiday_in_absence_text.py::test_the_fourth_of_november_in_a_work_injury_is_a_whole_day[pubblici-esercizi-fipe-angem]",
+        "tests/knowledge/ccnl_engine/absence/test_fipe_holiday_in_absence_text.py::test_a_holiday_in_a_denied_sickness_is_a_whole_day[fourth-of-november-pubblici-esercizi-fipe-angem]"
       ],
       "remediation": "Recheck the linked tests against art. 133 c. 5 (2018 text, p. 104) when the text changes"
     },
@@ -1865,6 +1867,9 @@
       "calculation": "src/ccnl_engine: sickness",
       "state": "implemented",
       "scenarios": [
+        "tests/knowledge/ccnl_engine/sickness/test_fipe_subsector_inps_text.py::test_a_sick_day_is_half_from_inps_and_the_share[alberghi_diurni]",
+        "tests/knowledge/ccnl_engine/sickness/test_fipe_subsector_inps_text.py::test_the_employer_pays_no_additional_contribution[alberghi_diurni]",
+        "tests/knowledge/ccnl_engine/absence/test_fipe_holiday_subsector_text.py::test_the_fourth_of_november_in_a_sickness[denied-alberghi_diurni]",
         "tests/knowledge/ccnl_engine/sickness/test_fipe_sickness_text.py::test_the_sections_of_arts_250_and_266[alberghi_diurni]",
         "tests/mutation/ccnl_engine/sickness/test_fipe_balneari_recognition.py::test_the_share_needs_the_recognition[alberghi_diurni]"
       ],
@@ -1883,6 +1888,9 @@
       "calculation": "src/ccnl_engine: sickness",
       "state": "implemented",
       "scenarios": [
+        "tests/knowledge/ccnl_engine/sickness/test_fipe_subsector_inps_text.py::test_a_sick_day_is_half_from_inps_and_the_share[stabilimenti_balneari]",
+        "tests/knowledge/ccnl_engine/sickness/test_fipe_subsector_inps_text.py::test_the_employer_pays_no_additional_contribution[stabilimenti_balneari]",
+        "tests/knowledge/ccnl_engine/absence/test_fipe_holiday_subsector_text.py::test_the_fourth_of_november_in_a_sickness[denied-stabilimenti_balneari]",
         "tests/knowledge/ccnl_engine/sickness/test_fipe_sickness_text.py::test_the_sections_of_arts_250_and_266[stabilimenti_balneari]",
         "tests/mutation/ccnl_engine/sickness/test_fipe_balneari_recognition.py::test_the_share_makes_up_no_inps_shortfall",
         "tests/mutation/ccnl_engine/sickness/test_fipe_balneari_recognition.py::test_the_share_needs_the_recognition[stabilimenti_balneari]"

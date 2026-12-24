@@ -257,11 +257,13 @@
         "section": "Art. 35 Una Tantum"
       },
       "discriminant": "apprentice_2026",
-      "rule": "ccnl/pulizia-artigianato-confartigianato:bonus_one_off",
-      "calculation": "bonus_one_off",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement payroll rule and case-specific inputs; collect a specific pytest scenario."
+      "rule": "src/ccnl_engine/knowledge/agreement/pulizia-artigianato-confartigianato.json#parameters.una_tantum[0].apprentice_share",
+      "calculation": "src/ccnl_engine/compensation/una_tantum/rules.py",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_vacancy_una_tantum_text.py::test_pulizia_pays_an_apprentice_70_percent"
+      ],
+      "remediation": "The engine reads the contract of the run, not that of 17 December 2025."
     },
     {
       "id": "bonus_one_off_february_june_2026",
@@ -272,11 +274,34 @@
         "section": "Art. 35 Una Tantum"
       },
       "discriminant": "february_june_2026",
-      "rule": "ccnl/pulizia-artigianato-confartigianato:bonus_one_off",
-      "calculation": "bonus_one_off",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement payroll rule and case-specific inputs; collect a specific pytest scenario."
+      "rule": "src/ccnl_engine/knowledge/agreement/pulizia-artigianato-confartigianato.json#parameters.una_tantum",
+      "calculation": "src/ccnl_engine/compensation/una_tantum/rules.py",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_vacancy_una_tantum_text.py::test_pulizia_pays_52_in_february_and_june_2026[1-2]",
+        "tests/knowledge/ccnl_engine/compensation/test_vacancy_una_tantum_text.py::test_pulizia_pays_52_in_february_and_june_2026[1-6]",
+        "tests/knowledge/ccnl_engine/compensation/test_vacancy_una_tantum_text.py::test_pulizia_pays_52_in_february_and_june_2026[2-2]",
+        "tests/knowledge/ccnl_engine/compensation/test_vacancy_una_tantum_text.py::test_pulizia_pays_52_in_february_and_june_2026[2-6]",
+        "tests/knowledge/ccnl_engine/compensation/test_vacancy_una_tantum_text.py::test_pulizia_pays_52_in_february_and_june_2026[3S-2]",
+        "tests/knowledge/ccnl_engine/compensation/test_vacancy_una_tantum_text.py::test_pulizia_pays_52_in_february_and_june_2026[3S-6]",
+        "tests/knowledge/ccnl_engine/compensation/test_vacancy_una_tantum_text.py::test_pulizia_pays_52_in_february_and_june_2026[3-2]",
+        "tests/knowledge/ccnl_engine/compensation/test_vacancy_una_tantum_text.py::test_pulizia_pays_52_in_february_and_june_2026[3-6]",
+        "tests/knowledge/ccnl_engine/compensation/test_vacancy_una_tantum_text.py::test_pulizia_pays_52_in_february_and_june_2026[4-2]",
+        "tests/knowledge/ccnl_engine/compensation/test_vacancy_una_tantum_text.py::test_pulizia_pays_52_in_february_and_june_2026[4-6]",
+        "tests/knowledge/ccnl_engine/compensation/test_vacancy_una_tantum_text.py::test_pulizia_pays_52_in_february_and_june_2026[5-2]",
+        "tests/knowledge/ccnl_engine/compensation/test_vacancy_una_tantum_text.py::test_pulizia_pays_52_in_february_and_june_2026[5-6]",
+        "tests/knowledge/ccnl_engine/compensation/test_vacancy_una_tantum_text.py::test_pulizia_pays_52_in_february_and_june_2026[6-2]",
+        "tests/knowledge/ccnl_engine/compensation/test_vacancy_una_tantum_text.py::test_pulizia_pays_52_in_february_and_june_2026[6-6]",
+        "tests/knowledge/ccnl_engine/compensation/test_vacancy_una_tantum_text.py::test_pulizia_counts_the_months_of_2025",
+        "tests/knowledge/ccnl_engine/compensation/test_vacancy_una_tantum_text.py::test_pulizia_pays_a_leaver_what_is_left[before]",
+        "tests/knowledge/ccnl_engine/compensation/test_vacancy_una_tantum_text.py::test_pulizia_pays_a_leaver_what_is_left[december]",
+        "tests/knowledge/ccnl_engine/compensation/test_vacancy_una_tantum_text.py::test_pulizia_pays_a_leaver_what_is_left[january]",
+        "tests/knowledge/ccnl_engine/compensation/test_vacancy_una_tantum_text.py::test_pulizia_pays_a_leaver_what_is_left[february]",
+        "tests/knowledge/ccnl_engine/compensation/test_vacancy_una_tantum_text.py::test_pulizia_pays_a_leaver_what_is_left[march]",
+        "tests/knowledge/ccnl_engine/compensation/test_vacancy_una_tantum_text.py::test_pulizia_pays_a_leaver_what_is_left[july]",
+        "tests/knowledge/ccnl_engine/compensation/test_vacancy_una_tantum_text.py::test_pulizia_is_taxed_apart_and_asks_for_the_months_lost"
+      ],
+      "remediation": "The advances already paid (p. 7) are not deducted."
     },
     {
       "id": "hardship_allowance_airport_territorial",

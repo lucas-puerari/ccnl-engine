@@ -34,12 +34,14 @@ from ccnl_engine.sickness.models import SicknessEpisode
 from ccnl_engine.termination.inputs import TerminationTFREvent
 from ccnl_engine.termination.notice.inputs import NoticeIndemnityEvent
 from ccnl_engine.variable_pay.arrears.inputs import ArrearsEvent
+from ccnl_engine.variable_pay.crew.inputs import AbsentTeammateEvent
 from ccnl_engine.variable_pay.inputs import (
     BilateralFundEvent,
     BonusEvent,
     FringeEvent,
     WelfareEvent,
 )
+from ccnl_engine.variable_pay.piecework.inputs import PieceworkEvent
 from ccnl_engine.variable_pay.travel.inputs import TravelAllowanceEvent
 from ccnl_engine.working_time.availability.inputs import (
     IntermittentAvailabilityEvent,
@@ -96,6 +98,8 @@ WorkEvent = (
     | TrainingHoursEvent
     | PollingDutyEvent
     | StudyPermitEvent
+    | PieceworkEvent
+    | AbsentTeammateEvent
 )
 
 #: The classes of :data:`WorkEvent`, for ``isinstance`` checks.
@@ -139,4 +143,6 @@ WORK_EVENT_TYPES: tuple[type[WorkEvent], ...] = (
     TrainingHoursEvent,
     PollingDutyEvent,
     StudyPermitEvent,
+    PieceworkEvent,
+    AbsentTeammateEvent,
 )
