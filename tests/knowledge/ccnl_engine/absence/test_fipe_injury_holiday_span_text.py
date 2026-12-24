@@ -6,9 +6,10 @@ corrisposta una giornata di retribuzione".
 
 Level 4, 1,692.69 a month, hurt on Wednesday 2 December 2026 and away to the
 8th.  INAIL pays 1,692.69 / 172 x 40 / 6 x 60% = 39.3649 on Sunday 6, Monday 7
-and Tuesday 8.  The 7th is 65.1035 against the 78.73 of the first two days:
-nothing.  The 8th is 65.1035 - 39.3649 = 25.74.  Compared all together the
-three days gave 130.21 - 118.09 = 12.12.
+and Tuesday 8, x 14 / 12 for the 13th and 14th: 45.9257 per day, or
+137.78 once rounded for three days. The 7th is 65.1035 against the 91.85
+of the first two days: nothing. The 8th is 65.1035 - 45.9257, to the cent below: 19.17.
+Compared all together the three days give 130.21 - 137.78, so no top-up.
 """
 
 from __future__ import annotations
@@ -45,4 +46,4 @@ def test_a_holiday_after_a_sunday_is_a_whole_day(ccnl: str) -> None:
         events=(WorkInjuryEvent(date(2026, 12, 2), date(2026, 12, 8)),),
     )
     paid = {i.item_id.rsplit("_", 1)[1]: str(i.amount) for i in result.pay_items}
-    assert (paid["inail"], paid["intg"]) == ("118.09", "25.74")
+    assert (paid["inail"], paid["intg"]) == ("137.78", "19.17")

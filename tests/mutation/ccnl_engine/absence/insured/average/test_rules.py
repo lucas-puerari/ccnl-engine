@@ -1,7 +1,8 @@
 """The injury top-up on the average daily pay of INAIL, not on the quotas.
 
 INAIL's daily earnings are 3,000 / 160 x 40 / 6 = 125, the contractual daily
-quota is 3,000 / 30 = 100: the two bases give different amounts.
+quota is 3,000 / 30 = 100: the two bases give different amounts.  The pay has no
+extra month: their twelfths are in ``inail/earnings/test_rules.py``.
 """
 
 from __future__ import annotations
@@ -44,7 +45,7 @@ def _paid(
     pay = MonthPay(
         chain=MonthlyPayChain(base=Decimal(3000), seniority=Decimal(0), allowances=()),
         quota=DailyQuota(DailyDivisorMethod.BY_30, Decimal(30)),
-        extra_months=1,
+        extra_months=0,
         employee_rate=Decimal("0.0919"),
     )
     return injury_pay(

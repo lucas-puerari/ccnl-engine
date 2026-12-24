@@ -11,10 +11,11 @@ I.A.R.), hourly 2184.22 / 173 = 12.6256; injured on Tuesday 10 March (paid
 in full), absent to 31 March, five days of eight hours:
 - deduction: 15 working days from 11 March, 120 hours = 1515.06;
 - the three days after the injury (11-13 March), 24 hours at 100% = 303.01;
-- INAIL from 14 March, 18 days at 60% of 2184.22 / 173 x 40 / 6 = 909.04;
+- INAIL from 14 March, 18 days at 60% of 2184.22 / 173 x 40 / 6,
+  including x 14 / 12 for the 13th and 14th = 1060.55;
 - integration of the INAIL days: 96 hours = 1212.05 less the INAIL share,
-  free of contributions, grossed up at the worker's 9.49%: 909.04 / 0.9051
-  = 1004.35; 1212.05 - 1004.35 = 207.70, so that the net reaches 100%.
+  free of contributions, grossed up at the worker's 9.49%: 1060.55 / 0.9051
+  = 1171.75; 1212.05 - 1171.75 = 40.30, so that the net reaches 100%.
 """
 
 from datetime import date
@@ -64,6 +65,6 @@ def test_the_injury_reaches_the_whole_net_pay() -> None:
     } == {
         "deduction": Decimal("1515.06"),
         "carenza": Decimal("303.01"),
-        "indemnity": Decimal("909.04"),
-        "integration": Decimal("207.70"),
+        "indemnity": Decimal("1060.55"),
+        "integration": Decimal("40.30"),
     }

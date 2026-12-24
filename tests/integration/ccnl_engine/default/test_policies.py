@@ -74,8 +74,8 @@ _NOT_EXERCISED: dict[str, str] = {
         "test_logistica_craft_drivers_text.py shows it"
     ),
     "WorkInjuryEvent.inail_extra_months_pay": (
-        "honoured by a non-blocking missing_fact notice; tests/mutation/"
-        "ccnl_engine/absence/insured/ratei/test_handlers.py shows it"
+        "derived when not stated; tests/mutation/ccnl_engine/absence/insured/"
+        "ratei/test_handlers.py shows it"
     ),
     "WorkInjuryEvent.inail_ferie_pay": (
         "honoured by a non-blocking missing_fact notice; tests/mutation/"
