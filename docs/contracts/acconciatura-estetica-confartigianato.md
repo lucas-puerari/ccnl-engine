@@ -44,7 +44,7 @@ Derived from the capability registry. The scenario features and the ones outside
 |---|---|---|
 | **Extraction method** | 🤖 AI-assisted | How the values were read from the sources |
 | **Extraction review** | 🔴 Unverified | Whether a person checked the extracted file against its sources |
-| **Rule provenance** | 26 verified / 10 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md#provenance-status)) |
+| **Rule provenance** | 27 verified / 8 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md#provenance-status)) |
 | **Ruleset confidence** | 🔴 Unverified | The confidence the ruleset declares as a whole |
 | **Readiness** | 🧪 Exploratory | Whether runs of this contract can be paid in `operational` mode ([tiers](../trust/what-is-verified.md#the-three-tiers)) |
 
@@ -72,6 +72,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-12-05 | claude-opus-5-5 (ai) | The INPS rates of the artigianato employees against the INPS tables of 2007 and 2013 and circ. 70/2023. | corrected | The artigianato rates are sourced on the INPS tables of 2007 (circ. 136/2007 allegato 2) and 2013 (Tabella 4.1), with the Fondo garanzia 0.20% of circ. 70/2023; their continuity to 2026 is the maintainer decision of 2026-12-05 (contribution/2026/artigianato.json). |
 | 2026-12-11 | claude-opus-5-5 (ai) | Art. 38 notice, verbale integrativo of 21 May 2024, PDF p. 3. | confirmed | Read on the OCR of the page: 20 working days for levels 1-3, 15 for level 4, from any day of the month, for a dismissal or a resignation. |
 | 2026-12-23 | claude-opus-5-6 (ai) | Signing date and first tranche of the renewal that set the minimo tabellare in force, read in the agreement. | corrected | The renewal is inside the signing window of L. 199/2025 art. 1 c. 7: the increment of the minimo is measured, and the 5% substitute tax applies to an eligible worker. |
+| 2026-12-23 | claude-opus-5-6 (ai) | Art. 13: the category each level admits, on the page images of the agreement of 20 May 2024 (pp. 10-13, 15 and 16) and of the CCNL of 2011 (pp. 18-19). | corrected | Level 1 was reserved to the impiegati and levels 2 and 3 to the operai: a hairdresser of level 1 stated as operaio and a receptionist of level 2 stated as impiegato were refused, and an unstated category was taken for the one of the level.<br>The allowance of the Responsabile Tecnico was also at level 2 and ran from 1 February 2023: art. 13 has it at level 1 alone, from the signing of 20 May 2024. |
 
 ## Salary table
 
@@ -310,7 +311,7 @@ Each simplification below is a model limitation of the registry. An open limitat
     
     APPRENTICE SENIORITY: apprentice-specific scatto of 6 EUR (Art. 25 of the 2024 renewal, from 2024-10-01) modelled as seniority_increments.apprentice_amount.
     
-    RESPONSABILE TECNICO: 100 EUR x 13 mensilità for workers designated Responsabile Tecnico at level 1 or 2, modelled as a role-scoped allowance (role 'responsabile_tecnico').
+    RESPONSABILE TECNICO: at least 100 EUR a month for 13 months to a worker of level 1 with that role (role 'responsabile_tecnico'), from 20 May 2024; a higher amount agreed is an individual element.
     
     PRE-MAY-2024 SALARY: the final tranche of the 2022 renewal (from 2023-02-01: L1=1511.46, L2=1380.74, L3=1309.00, L4=1234.19) is modelled; earlier periods are not.
     
