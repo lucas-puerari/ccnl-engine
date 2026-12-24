@@ -3353,7 +3353,7 @@
     "effective_until": null,
     "source": "https://ance.it/wp-content/uploads/allegati/Tabella_nuovi_minimi_orari-_CCNL_2025.pdf",
     "verification_status": "unverified",
-    "source_hash": "0d9653e9f8f4fb7e84e68cf1b6d26735d943f048ab202f384643e500cd301685",
+    "source_hash": "de1aa1da10043990d5223d30310168fdce93b1e47d11eb1b10859602413cd20b",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -6742,6 +6742,145 @@
         "findings": [
           "The 10% of one group is the rate and the base of the role caposquadra, which now serves both.",
           "The 14% over several groups was not recorded: a role of its own at level 3."
+        ]
+      },
+      {
+        "id": "2026-12-24-gpt-edilizia-ance-notice-recheck",
+        "date": "2026-12-24",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "scope": "Blind recheck by a separate model, given the pages of the coordinated text of 2025 and the data of the worker, without our values or readings: notice of the operai (Art. 32, Art. 24 point 5, Art. 11).",
+        "independence": "separate_model",
+        "checked": [
+          "work_rules.notice"
+        ],
+        "outcome": "confirmed",
+        "sources": [
+          {
+            "url": "https://ance.it/wp-content/uploads/allegati/TESTO_COORDINATO_CCNL_2025.pdf",
+            "sha256": "22363708bbe4eec342bc220466f25fdb58a62564d52349e5f8addc05ffd55f08"
+          }
+        ],
+        "findings": [
+          "Same base: minimo, ex contingenza, EDR and the indennità territoriale di settore, for 7 or 10 working days, the rows b) and c) included. The row b) over 208 hours: 550.99 for seven days of a month of 22, as recorded; 547.70 if the EDR were out, a reading it finds weaker.",
+          "Mensa and trasporto: in when they are paid without a break for the hours, out when they refund an expense or follow the presence alone. It leans to have them in and does not hold the text settled; the file keeps them in, the reading in favour of the worker.",
+          "Its total for level 3 at Napoli with both was 724.08 and ours is 716.23: it wrote 78.86 for 1.29 x 1,211 / 22, which is 71.01. With that product its own steps give 716.23."
+        ]
+      },
+      {
+        "id": "2026-12-24-gpt-edilizia-ance-tfr-recheck",
+        "date": "2026-12-24",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "scope": "Blind recheck by a separate model, given the pages of the coordinated text of 2025 and the data of the worker, without our values or readings: TFR base of the caposquadra (Art. 33, Art. 24, Art. 18, Art. 5-bis).",
+        "independence": "separate_model",
+        "checked": [
+          "work_rules.supplement_tfr",
+          "levels[*].fixed_allowances[CAPOSQUADRA]"
+        ],
+        "outcome": "confirmed",
+        "sources": [
+          {
+            "url": "https://ance.it/wp-content/uploads/allegati/TESTO_COORDINATO_CCNL_2025.pdf",
+            "sha256": "22363708bbe4eec342bc220466f25fdb58a62564d52349e5f8addc05ffd55f08"
+          }
+        ],
+        "findings": [
+          "Same list, closed: overtime, night and holiday premiums and the EDR are out; the 10% is out on its own and in through the 18.5% and the 4.95%, which Art. 5-bis refers to point 4 of Art. 24.",
+          "Level 4, 176 hours: 197.71 when the 10% is measured on the minimo and the ex contingenza, as recorded, and 196.78 on the minimo alone; the pages it had did not say which. Page 68 (Art. 77) does: 'sugli elementi della retribuzione di cui al punto 3) dell’art. 24'."
+        ]
+      },
+      {
+        "id": "2026-12-24-gpt-edilizia-ance-premium-recheck",
+        "date": "2026-12-24",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "scope": "Blind recheck by a separate model, given the pages of the coordinated text of 2025 and the data of the worker, without our values or readings: premium base of the overtime, night, holiday and Saturday work (Art. 19, Art. 24).",
+        "independence": "separate_model",
+        "checked": [
+          "work_rules.time_supplements.hourly_base_excluded",
+          "work_rules.time_supplements.hourly_base_elements"
+        ],
+        "outcome": "confirmed",
+        "sources": [
+          {
+            "url": "https://ance.it/wp-content/uploads/allegati/TESTO_COORDINATO_CCNL_2025.pdf",
+            "sha256": "22363708bbe4eec342bc220466f25fdb58a62564d52349e5f8addc05ffd55f08"
+          }
+        ],
+        "findings": [
+          "Same base and same amounts: 173.29 and 174.80 for ten hours of overtime of a caposquadra of level 4 (minimo, ex contingenza and indennità territoriale; the 10% paid with the hour and out of the 35%; EDR out)."
+        ]
+      },
+      {
+        "id": "2026-12-24-gpt-edilizia-ance-diaria-recheck",
+        "date": "2026-12-24",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "scope": "Blind recheck by a separate model, given the pages of the coordinated text of 2025 and the data of the worker, without our values or readings: diaria of the trasferta and hour of the guards (Art. 21, Art. 24, Art. 11).",
+        "independence": "separate_model",
+        "checked": [
+          "work_rules.travel_allowance.by_category.operaio"
+        ],
+        "outcome": "confirmed",
+        "sources": [
+          {
+            "url": "https://ance.it/wp-content/uploads/allegati/TESTO_COORDINATO_CCNL_2025.pdf",
+            "sha256": "22363708bbe4eec342bc220466f25fdb58a62564d52349e5f8addc05ffd55f08"
+          }
+        ],
+        "findings": [
+          "Same amounts for eight hours: 10.27, 9.64 and 6.62 for the row b); the last one it held conditional on a divisor of 208, which its pages lacked and page 15 states: 'a 1/208 dell’ex indennità di contingenza mensile'."
+        ]
+      },
+      {
+        "id": "2026-12-24-gpt-edilizia-ance-discontinuous-recheck",
+        "date": "2026-12-24",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "scope": "Blind recheck by a separate model, given the pages of the coordinated text of 2025 and the data of the worker, without our values or readings: sick and injury pay of the operai discontinui (Art. 26, Art. 27, Art. 6).",
+        "independence": "separate_model",
+        "checked": [
+          "work_rules.sickness_rules.hourly_employer_integration",
+          "work_rules.insured_absence.injury.hourly_integration",
+          "parameters.hourly_pay.weekly_hours_by_level"
+        ],
+        "outcome": "confirmed",
+        "sources": [
+          {
+            "url": "https://ance.it/wp-content/uploads/allegati/TESTO_COORDINATO_CCNL_2025.pdf",
+            "sha256": "22363708bbe4eec342bc220466f25fdb58a62564d52349e5f8addc05ffd55f08"
+          }
+        ],
+        "findings": [
+          "Same amounts of the row b): 109.14 and 150.75 for an illness of ten days, 288.05 for twenty days of injury; same cut for eight hours of unjustified absence, 8/208 for the rows b) and c) and 8/173 for the others (276.97 on the injury of the row b).",
+          "It holds the week of 48 hours to be the one in force where the worker is: the text writes a maximum. The file reads 48 for a run that states no other week."
+        ]
+      },
+      {
+        "id": "2026-12-24-gpt-edilizia-ance-new-clauses-recheck",
+        "date": "2026-12-24",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "scope": "Blind recheck by a separate model, given the pages of the coordinated text of 2025 and the data of the worker, without our values or readings: national adhesion quota (Art. 36), marriage leave (Art. 28), missed medical check (Art. 98), entry prize (Art. 39-bis).",
+        "independence": "separate_model",
+        "checked": [
+          "parameters.health_funds",
+          "work_rules.insured_absence.marriage_leave",
+          "work_rules.sickness_rules.owed"
+        ],
+        "outcome": "confirmed",
+        "sources": [
+          {
+            "url": "https://ance.it/wp-content/uploads/allegati/TESTO_COORDINATO_CCNL_2025.pdf",
+            "sha256": "22363708bbe4eec342bc220466f25fdb58a62564d52349e5f8addc05ffd55f08"
+          }
+        ],
+        "findings": [
+          "Quota: 5.02 at level 3 at Napoli for 176 hours, on the elements of point 3 raised by 18.5% and 4.95%, both on the same base; 5.06 if one were applied on the other, a reading it finds weaker. Due by the firm and by the worker as such: no mandate and no membership named.",
+          "Marriage leave: 104 hours of point 3, 1,185.31 at level 3, EDR out. Its answer does not treat the share of INPS.",
+          "Missed check: the pay of the firm and of the Cassa is lost whole for ten days and by half after; the part of INPS is not in the clause.",
+          "Entry prize: 100 euro once, at the end of twelve months, outside every other institute and the TFR."
         ]
       }
     ],
