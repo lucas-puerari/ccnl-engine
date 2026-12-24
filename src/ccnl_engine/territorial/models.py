@@ -20,6 +20,7 @@ from ccnl_engine.employment.category.models import WorkerCategory  # noqa: TC001
 from ccnl_engine.fund.health.floor.models import FundFloor  # noqa: TC001
 from ccnl_engine.provenance.source.models import SourceDocument  # noqa: TC001
 from ccnl_engine.provenance.source.rule.models import RuleProvenance  # noqa: TC001
+from ccnl_engine.territorial.percentage.models import CountedAllowance  # noqa: TC001
 
 __all__ = ["CallerStated", "ElementKind", "TerritorialElement", "TerritorialTable"]
 
@@ -190,6 +191,8 @@ class TerritorialTable(BaseModel):
         caller_stated: Elements of the province no signed document read
             states an amount of: the employer states them, and a run that
             does not is noticed.
+        counted_allowances: Fixed allowances of the CCNL the province counts in
+            its hourly percentages beyond those the CCNL names.
     """
 
     model_config = ConfigDict(extra="forbid", frozen=True)
@@ -201,6 +204,7 @@ class TerritorialTable(BaseModel):
     sources: tuple[SourceDocument, ...] = Field(min_length=1)
     elements: tuple[TerritorialElement, ...] = Field(min_length=1)
     caller_stated: tuple[CallerStated, ...] = ()
+    counted_allowances: tuple[CountedAllowance, ...] = ()
 
     @model_validator(mode="after")
     def _check_table(self) -> Self:

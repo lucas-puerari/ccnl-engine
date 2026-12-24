@@ -1188,5 +1188,40 @@
     {
       "code": "mensa"
     }
+  ],
+  "counted_allowances": [
+    {
+      "code": "EDR",
+      "percentages": [
+        "RIPOSI_ANNUI",
+        "CASSA_EDILE"
+      ],
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "cassa-edile-venezia-operai-2026-03",
+            "title": "Cassa Edile di Mutualità ed Assistenza di Venezia e provincia: tabella oraria delle retribuzioni operai (tab. A) in vigore dal 01 marzo 2026",
+            "kind": "tabella_retributiva",
+            "url": "https://www.cedileve.it/cassaedile/VE/salvadocumenti.asp?nomefile=Operai_retribuzioni_20260301.pdf",
+            "sha256": "a5a8c8524408c212939bc94458250a51ca8b71ef4d784537d703efc804466c33"
+          },
+          "page": "1",
+          "section": "Percentuali del 4,95% e del 18,50%",
+          "quote": "3° OP. SPECIALIZZATO €uro 8,40 1,50 3,00 0,06 12,96 0,64 2,40 1,84"
+        },
+        "transformation": "Art. 24 point 3 of the CCNL does not name the EDR, and its note keeps the 'eventuali specifiche discipline in atto a livello locale'. Here the total A is 1+2+3+4 with the E.D.R., and the 4.95%, the 18.50% and the 14.20% are on it.",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-24T19:00:52Z",
+          "effective_from": "2025-02-01",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-24T19:00:52Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-24-ai-edilizia-ance-edr-percentages"
+        }
+      }
+    }
   ]
 }

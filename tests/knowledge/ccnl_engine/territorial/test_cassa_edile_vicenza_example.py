@@ -19,23 +19,29 @@ Only what the engine computes on the same footing as the example is pinned:
   "(11,96 x 176 x 0,60%) x 10% 1,26";
 - p. 1, the rates of "riposi annui 11,96 x 176 x 4,95%", "accantonamento
   C.E. 11,96 x 176 x 18,50%" and "accantonamento netto Cassa Edile 14,20%",
-  each on the engine's Art. 24 point 3 elements.
+  each on the four elements, the EDR in.
 
-Not pinned, each a known difference of convention, not an engine defect:
+Every other printed total is compared in ``test_every_printed_total``, its
+difference explained to the cent.  One cause moves them all: the example
+rounds each hourly element to the cent (minimo 7,56, contingenza 2,99, EDR
+0,06), the engine takes the monthly national amounts over 173: 1,329.98 +
+525.39 + 10.51 against 1,330.56 + 526.24 + 10.56, that is 1.48 less.  The
+others are:
 
-- the example rounds each hourly element to the cent (minimo 7,56,
-  contingenza 2,99, EDR 0,06), the engine takes the monthly national
-  amounts over 173: 1,329.98 + 525.39 + 10.51 against 1,330.56 + 526.24 +
-  10.56;
-- the example computes the 4.95%, 18.5% and 14.2% on "i primi 4 elementi",
-  the EDR included; Art. 24 point 3 of the CCNL does not list the EDR and
-  the bundle leaves it out (``parameters.hourly_pay.percentages``);
-- the INPS base to the cent: the engine rounds it to the euro.  Both add
-  the 15% of L. 166/1991 on the same 6.285% of Cassa Edile rates (19.84 in
-  the example, 19.83 in the engine);
-- IRPEF: the example applies one month of the art. 13 deduction (163.06)
-  and no ulteriore detrazione of L. 207/2024 art. 1 c. 6, the engine
-  projects the year and grants it, so tax and net differ.
+- the INPS base: the engine rounds it to the euro.  Both add the 15% of
+  L. 166/1991 on the same 6.285% of Cassa Edile rates (19.84);
+- the national quota: 0,22% on four elements in the example, 0.2222% on the
+  elements of Art. 24 point 3, the EDR out, in the engine;
+- IRPEF: the example applies one month of the art. 11 brackets and of the
+  art. 13 deduction (163.06) and no ulteriore detrazione of L. 207/2024
+  art. 1 c. 6 (1,000 euro a year at this pay), which is owed; the engine
+  taxes the year to date and grants it.  Its tax is not compared: the net is,
+  with the tax of the example's method on the pay of the engine.
+
+The EDR in the 4.95%, 18.5% and 14.2% ("primi 4 elementi") is the practice
+of the province (``counted_allowances`` of the table): Art. 24 point 3 does
+not name it, and its note keeps the "specifiche discipline in atto a livello
+locale".  TFR and employer cost are not printed.
 
 The INPS base deducts the worker's 0.375% (7.89) before adding the 15%, as
 the example does: L. 153/1969 art. 12 c. 6 subjects the sums "a carico
@@ -60,6 +66,7 @@ from ccnl_engine import (
     PeriodInput,
     PeriodResult,
 )
+from ccnl_engine.events import BilateralFundEvent
 from ccnl_engine.inputs import ContributableHours, Permanent, WorkerCategory
 
 _D = Decimal
@@ -86,6 +93,15 @@ def result() -> PeriodResult:
             ),
             employer=EmployerProfile(headcount=Headcount(50)),
             facts=PeriodFacts(
+                events=(
+                    BilateralFundEvent(
+                        date(2026, 3, 31),
+                        employee_amount=_D("13.05"),
+                        employer_amount=_D("10.52"),
+                        in_cassa_edile_share=False,
+                        fund="quota_territoriale",
+                    ),
+                ),
                 ordinary_hours_worked=ContributableHours(_HOURS),
                 work_province="IT-VI",
             ),
@@ -150,11 +166,11 @@ def test_employee_inps_rate_is_the_printed_9_49(result: PeriodResult) -> None:
 def test_percentages_take_the_printed_rates(
     result: PeriodResult, item_id: str, rate: Decimal
 ) -> None:
-    """4.95%, 18.5% and 14.2% of minimo, contingenza and indennità territoriale."""
+    """4.95%, 18.5% and 14.2% of the four elements."""
     elements = _item(result, "base_salary_2026-03-regular") + sum(
         (
             _item(result, f"allowance_{code}_2026-03-regular")
-            for code in ("CONTINGENZA", "its")
+            for code in ("CONTINGENZA", "EDR", "its")
         ),
         _D(0),
     )
@@ -194,3 +210,51 @@ def test_inps_base_leaves_out_the_worker_cassa_contribution(
     }
 
     assert base == expected
+
+
+def _monthly_tax(taxable: Decimal) -> Decimal:
+    """Return the tax of the example: art. 11 and 13 TUIR on twelve equal months.
+
+    Returns:
+        23% to 28,000 and 33% above, less 1,910 x (50,000 - income) / 22,000
+        and the 65 euro above 25,000, over 12.
+    """
+    year = taxable * 12
+    gross = _cents((28_000 * _D("0.23") + (year - 28_000) * _D("0.33")) / 12)
+    return gross - _cents((1_910 * (50_000 - year) / 22_000 + 65) / 12)
+
+
+def test_every_printed_total(result: PeriodResult) -> None:
+    """Pages 1 and 2, total by total: printed, computed, and why."""
+    # minimo 0.58, contingenza 0.85 and EDR 0.05 of cents in the hourly elements
+    elements = _D("0.58") + _D("0.85") + _D("0.05")
+    riposi = _D("104.20") - _item(result, "riposi_annui_2026-03-regular")
+    cassa = _D("389.42") - _item(result, "cassa_edile_2026-03-regular")
+    assert (riposi, cassa) == (_D("0.08"), _D("0.28"))
+    gross = result.period_gross
+    assert _D("2598.58") - gross == elements + riposi + cassa
+
+    inps = _item(result, "inps_employee_2026-03-regular")
+    # 2,596.74 - 7.89 + 19.84 = 2,608.69, to 2,609 x 9.49%; printed on 2,610.53
+    assert inps == _D("247.59")
+    assert _D("247.74") - inps == _cents((_D("2610.53") - 2609) * _D("0.0949"))
+
+    accrual = _item(result, "cassa_edile_accrual_2026-03-regular")
+    assert _D("298.90") - accrual == _cents(elements * _D("0.142"))
+
+    quota = _item(result, "quota_nazionale_2026-03-regular_emp")
+    # 2,092.97 x 0.22221% against 2,104.96 x 0.22%
+    assert quota == _cents(_D("2092.97") * _D("0.0022221"))
+    assert quota - _D("4.63") == _D("0.02")
+
+    printed_tax = _monthly_tax(_D("2350.84"))
+    assert abs(printed_tax - _D("379.38")) <= _CENT
+    tax = _monthly_tax(gross - inps)
+    fixed = _D("7.89") + _D("13.05")
+    net = gross - inps - tax - accrual - quota - fixed
+    # 1.84 of gross, less 0.15 of INPS, 0.70 of IRPEF and 0.21 withheld for the
+    # Cassa, and 0.02 of the quota the other way
+    assert _D("1646.99") - net == _D("0.80")
+    # the net of the engine differs from it by the tax of the year to date alone
+    irpef = _item(result, "irpef_2026-03-regular")
+    assert result.period_net == net + tax - irpef

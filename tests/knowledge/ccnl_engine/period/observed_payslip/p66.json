@@ -64,7 +64,7 @@
   ],
   "replay": {
     "replayability": "partial",
-    "reason": "The request cannot state every element the payslip pays; only the axes listed are compared.",
+    "reason": "The payslip taxes the month alone; the TFR and the cost of the firm are not printed. Every printed total is compared in tests/knowledge/ccnl_engine/territorial/test_cassa_edile_vicenza_example.py.",
     "inputs": {
       "ccnl_id": "edilizia-ance",
       "level_code": "2",
@@ -72,58 +72,31 @@
       "month": 3,
       "headcount": 50,
       "contract_type": "permanent",
-      "category": "operaio"
+      "category": "operaio",
+      "ordinary_hours_worked": "176",
+      "work_province": "IT-VI",
+      "events": [
+        {
+          "type": "BilateralFundEvent",
+          "event_date": "2026-03-31",
+          "employee_amount": "13.05",
+          "employer_amount": "10.52",
+          "in_cassa_edile_share": false,
+          "fund": "quota_territoriale"
+        }
+      ]
     },
     "unknown_inputs": [
       {
-        "input": "the provincial indennità territoriale di settore of Vicenza (limitation territorial_sector_allowance)",
+        "input": "the pay and the tax of January and February: the example annualises March alone and grants no ulteriore detrazione of L. 207/2024",
         "affects": [
-          "gross",
-          "employee_contributions",
-          "employer_contributions",
           "tax",
           "net",
-          "tfr",
-          "employer_cost",
-          "fixed_allowances",
-          "contribution_base",
           "taxable_income",
           "gross_irpef",
           "tax_deductions",
           "tax_credits",
           "tax_surcharges"
-        ]
-      },
-      {
-        "input": "hours paid by the hour: the example rounds the hourly minimo to the cent",
-        "affects": [
-          "base_salary",
-          "gross",
-          "employee_contributions",
-          "employer_contributions",
-          "tax",
-          "net",
-          "tfr",
-          "employer_cost",
-          "fixed_allowances",
-          "contribution_base",
-          "taxable_income",
-          "gross_irpef",
-          "tax_deductions",
-          "tax_credits",
-          "tax_surcharges"
-        ]
-      },
-      {
-        "input": "the Cassa Edile contributions of the worker (limitation cassa_edile_contribution)",
-        "affects": [
-          "tax",
-          "net",
-          "employer_cost",
-          "taxable_income",
-          "gross_irpef",
-          "employee_funds",
-          "employer_funds"
         ]
       }
     ],
@@ -132,8 +105,31 @@
         "value": "0.0949",
         "tolerance": "0.00001",
         "printed": "B) ritenute previdenziali a carico dipendente, 9,49%"
+      },
+      "period_gross": {
+        "value": "2598.58",
+        "tolerance": "0.01",
+        "printed": "A) totale retribuzione lorda"
+      },
+      "employee_contributions": {
+        "value": "247.74",
+        "tolerance": "0.01",
+        "printed": "B) ritenute previdenziali a carico dipendente"
       }
     },
-    "known_differences": []
+    "known_differences": [
+      {
+        "key": "period_gross",
+        "reason": "1.84 less: the example rounds the hourly minimo, contingenza and EDR to the cent (0.58, 0.85 and 0.05 on 176 hours), and the 4.95% and the 18.5% on them are 0.08 and 0.28.",
+        "owner": "maintainer",
+        "accepted_until": "2027-12-31"
+      },
+      {
+        "key": "employee_contributions",
+        "reason": "0.15 less: 9.49% of 2,609, the base of the lower gross rounded to the euro, against 2,610.53.",
+        "owner": "maintainer",
+        "accepted_until": "2027-12-31"
+      }
+    ]
   }
 }

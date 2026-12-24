@@ -2101,5 +2101,40 @@
     {
       "code": "mensa"
     }
+  ],
+  "counted_allowances": [
+    {
+      "code": "EDR",
+      "percentages": [
+        "RIPOSI_ANNUI",
+        "CASSA_EDILE"
+      ],
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "cassa-edile-udine-retribuzioni-ance-2025-02",
+            "title": "Cassa Edile di Mutualità ed Assistenza di Udine: retribuzioni CCNL edilizia industria, provincia di Udine, in vigore dal 1° febbraio 2025",
+            "kind": "tabella_retributiva",
+            "url": "https://www.cassaedileud.it/mod/20250201retribuzioniAnce.pdf",
+            "sha256": "c385830dad848395f8f64994752dfac9b4b4c010a04e2fc2a2a4aa39b87f789e"
+          },
+          "page": "1",
+          "section": "Percentuali del 4,95% e del 18,50%",
+          "quote": "8,02 1,48 3,00 0,06 12,560 0,62172 2,32360"
+        },
+        "transformation": "Art. 24 point 3 of the CCNL does not name the EDR, and its note keeps the 'eventuali specifiche discipline in atto a livello locale'. Here 0.62172 and 2.32360 are the 4.95% and the 18.50% of 12.560, the total with the EDR.",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-24T19:00:52Z",
+          "effective_from": "2025-02-01",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-24T19:00:52Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-24-ai-edilizia-ance-edr-percentages"
+        }
+      }
+    }
   ]
 }

@@ -2557,7 +2557,7 @@
       "calculation": "",
       "state": "unverified",
       "scenarios": [],
-      "remediation": "Open. Art. 3 (PDF p. 10): the pay of the higher work for the time it lasts. A whole month is paid at the level stated; the days of a part of a month are refused, for a worker paid by the hour has one total of hours. Missing: the hours worked at each level.",
+      "remediation": "Open. Art. 3 (PDF p. 10): the pay of the higher work for the time it lasts. A whole month is paid at the level stated. A date alone (LevelPassage) does not settle a part of a month: a worker paid by the hour has one total of hours. Missing: the hours worked at each level. For 40 of 176 hours at level 4 instead of 3 the pay is 26.32 euro more, 32.49 with the 4.95% and the 18.5%; until the hours are an input, the caller states an individual element of that amount.",
       "origin": "text",
       "links": {
         "limitations": [],
@@ -5283,7 +5283,7 @@
       "calculation": "",
       "state": "unverified",
       "scenarios": [],
-      "remediation": "Open. Art. 8 (PDF p. 13): over two hours of stop in the day the firm pays the difference between the wage integration and the pay for the hours on the site, the first two included. Missing: a fact with the hours the operaio was kept on the site and the wage integration of INPS for them (D.Lgs. 148/2015), which the engine does not model.",
+      "remediation": "Open. Art. 8 (PDF p. 13): over two hours of stop in the day the firm pays the difference between the wage integration and the pay for the hours on the site, the first two included. For level 3 in Vicenza, March 2026, the hour is worth 15.98 euro with the 4.95% and the 18.5%, and the integration 9.71 (80% is 12.79, over the seasonal weather maximum of 1,708.44 a month, INPS circular 4/2026, on 176 hours): 6.28 an hour, 25.10 for a stop of four hours. Missing: the hours of the stop on the site, and the integration of INPS (D.Lgs. 148/2015), which the engine does not model.",
       "origin": "text",
       "links": {
         "limitations": [],
@@ -6228,7 +6228,7 @@
       "calculation": "",
       "state": "unverified",
       "scenarios": [],
-      "remediation": "Open. Art. 9 (PDF p. 13): the firm advances the integration of INPS with the month's pay, up to 150 hours not yet authorised for each operaio. Missing: the wage integration, which the engine does not model.",
+      "remediation": "Open. Art. 9 (PDF p. 13): the firm advances the integration of INPS with the month's pay, up to 150 hours not yet authorised for each operaio. For level 3 in Vicenza, March 2026, 9.71 euro an hour before the 5.84% (77.66 for a day of eight hours, 1,456.06 for 150 hours), an advance INPS gives back and no cost of the firm. Missing: the hours of integration, and its maximum and tax in the engine.",
       "origin": "text",
       "links": {
         "limitations": [],
