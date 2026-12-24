@@ -182,6 +182,10 @@
       {
         "kind": "info",
         "text": "Art. 143: extra remuneration months already received beyond the thirteenth at contract entry offset the fourteenth, up to its amount; merit bonuses are not absorbed. The worker states the full historical extra monthly amount (zero if none); absent facts block only workers hired at or before entry, or with an unknown start date."
+      },
+      {
+        "kind": "info",
+        "text": "SAFETY FUND, NOT IN THE COST OF THE RUN (annex E par. 7, text of April 2026, PDF p. 157): a firm where no RLS is elected owes the Fund of art. 52 D.Lgs. 81/2008 two hours of work a year for each worker, about EUR 20 a worker at level 3. It is a yearly payment of the firm, apart from the payslips: the employer cost the engine gives does not hold it, and the firm adds it."
       }
     ]
   },
@@ -2668,7 +2672,7 @@
     "effective_until": null,
     "source": "https://confprofessioni.eu/wp-content/uploads/2025/11/CCNL-Studi-2024-integrale-definitivo.pdf",
     "verification_status": "unverified",
-    "source_hash": "b43928e458caac43f6f5dde872f6276305438a07eb684f080cbb3dd86a5cba3d",
+    "source_hash": "093fe678984e39dea2310b4b062473dd2abcf5a95022ed04498a4b9ff58085a6",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -3653,28 +3657,32 @@
     "insured_absence": {
       "injury": {
         "integration_rate": "0.75",
+        "average_pay": true,
         "provenance": {
-          "status": "derived",
+          "status": "verified",
           "location": {
             "source_document": {
-              "document_id": "ccnl-studi-professionali-2024-02-16",
-              "title": "CCNL per i dipendenti degli studi e delle attività professionali, 16 febbraio 2024, testo integrale definitivo (Confprofessioni)",
+              "document_id": "ccnl-studi-professionali-2026-testo-ufficiale",
+              "title": "CCNL per i dipendenti degli studi e delle attività professionali, testo ufficiale aprile 2026 (Confprofessioni)",
               "kind": "associazione",
-              "url": "https://confprofessioni.eu/wp-content/uploads/2025/11/CCNL-Studi-2024-integrale-definitivo.pdf",
-              "published_on": "2024-02-16",
-              "sha256": "89c22bb20be410166e3538e3cdc14b011e712ce93d00ed94b54dfb67a4e8b544"
+              "url": "https://www.confprofessioni.eu/wp-content/uploads/2026/07/00274046_CCNL_Studi_Professionali_2026.04.10_completo.pdf",
+              "published_on": "2026-04-10",
+              "sha256": "35cc1ec44a282f39fa401949828f180897872a8c7907eb39d4f7a51420e04477"
             },
-            "page": "66",
+            "page": "118",
             "section": "Articolo 123 - Trattamento economico di infortunio",
             "quote": "il datore di lavoro è tenuto a corrispondere l'intera retribuzione per la giornata in cui avviene l'infortunio e una indennità pari al 60% (sessanta per cento) della normale retribuzione giornaliera per i tre giorni successivi (periodo di carenza). A decorrere dal primo giorno successivo al periodo di carenza [...] una integrazione dell'indennità corrisposta dall'INAIL, fino a raggiungere il 75% (settantacinque per cento) della retribuzione media giornaliera, calcolata con le modalità stabilite dallo stesso INAIL"
           },
-          "transformation": "The injury day in full and 60% for the three days of carenza, as art. 73 DPR 1124/1965 (carenza_rate left to the statute); from the fourth day the employer tops the INAIL indemnity up to 75%.",
+          "transformation": "Read on the page image. The injury day in full and 60% for the three days of carenza, as art. 73 D.P.R. 1124/1965 (carenza_rate left to the statute). From the fourth day the target is 75% of the average daily pay of INAIL (average_pay): the insurer's daily earnings on the calendar days it pays, not the contractual 26ths of the working days; art. 124 says the same of the daily quota ('applicando i criteri adottati dall'INPS e dall'INAIL'). The top-up is 15% of it while INAIL pays 60%; from the 91st day INAIL pays 75% itself and nothing is added. No top-up when INAIL pays nothing. The text of 2024 has the same article (p. 66).",
           "extraction": {
             "method": "ai",
-            "model": "claude-opus-5-5",
-            "extraction_timestamp": "2026-11-02T00:25:04Z",
-            "verification_status": "unverified",
-            "effective_from": "2024-02-16"
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-24T13:37:53Z",
+            "effective_from": "2024-02-16",
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-24T13:37:53Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-24-ai-studi-injury-average"
           }
         },
         "holiday": {
@@ -3712,27 +3720,27 @@
           "status": "verified",
           "location": {
             "source_document": {
-              "document_id": "confprofessioni-eu-wp-content-uploads-2025-11-ccnl-studi-2024-integrale-definiti",
-              "title": "https://confprofessioni.eu/wp-content/uploads/2025/11/CCNL-Studi-2024-integrale-definitivo.pdf",
-              "kind": "altro",
-              "url": "https://confprofessioni.eu/wp-content/uploads/2025/11/CCNL-Studi-2024-integrale-definitivo.pdf",
-              "pages": [],
-              "published_on": "2024-02-16",
-              "sha256": "89c22bb20be410166e3538e3cdc14b011e712ce93d00ed94b54dfb67a4e8b544"
+              "document_id": "ccnl-studi-professionali-2026-testo-ufficiale",
+              "title": "CCNL per i dipendenti degli studi e delle attività professionali, testo ufficiale con allegati (edizione aprile 2026, Confprofessioni)",
+              "kind": "associazione",
+              "url": "https://www.confprofessioni.eu/wp-content/uploads/2026/07/00274046_CCNL_Studi_Professionali_2026.04.10_completo.pdf",
+              "published_on": "2026-04-10",
+              "sha256": "35cc1ec44a282f39fa401949828f180897872a8c7907eb39d4f7a51420e04477"
             },
-            "page": "56",
-            "section": "Art. 110(8)",
-            "quote": "Per le festività cadenti nel periodo di assenza obbligatoria per maternità o paternità, la lavoratrice o il lavoratore padre hanno diritto ad una indennità integrativa, da corrispondersi a carico del datore di lavoro, in modo da raggiungere complessivamente il 100% (cento per cento) della retribuzione giornaliera, comprensiva degli eventuali superminimi, così come previsto dal presente contratto."
+            "page": "104-105",
+            "section": "Articolo 113, Congedo di maternità/paternità",
+            "quote": "Per gli eventi verificatisi a partire dal 1° gennaio 2025 l'indennità di maternità corrisposta dall'INPS per i periodi previsti dall'art. 16 d.lgs. n. 151/2001 verrà integrata dal datore di lavoro in modo da raggiungere il 90% della retribuzione mensile lorda cui la lavoratrice avrebbe avuto diritto in caso di normale svolgimento del rapporto, salvo che l'indennità economica dell'INPS non raggiunga un importo superiore."
           },
-          "transformation": "Top up weekday national holidays during compulsory maternity leave to 100% of daily pay, net of INPS and ordinary CCNL integration; no ordinary maternity integration is inferred. Paternity and optional leave are not handled by this rule.",
+          "transformation": "90% of the gross monthly pay for the whole compulsory leave, less the whole INPS indemnity of the month. The text does not say whether the ratei of the 13th and 14th inside the indemnity count: they do, a decision of the maintainer of 2026-12-24 for every CCNL that is silent. INPS so gives 93.3% of the pay in a month of 30 days (80% x 14/12) and nothing is due; the employer tops up the month of 28 days, or a base lowered by an incomplete month before the leave. The other reading, the ratei left out, would add 10% of the pay in a month of 30 days. The father in the place of the mother has 'le stesse modalità e integrazioni sopra previste per la madre'. The holiday of the leave is art. 110 c. 8.",
           "extraction": {
             "method": "ai",
-            "model": "claude-opus-5-5",
-            "extraction_timestamp": "2026-11-08T10:36:13Z",
-            "verified_at": "2026-11-08T10:36:13Z",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-24T14:40:00Z",
+            "effective_from": "2025-01-01",
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-24T14:40:00Z",
             "verification_status": "verified",
-            "review_id": "2026-11-08-ai-studi-professionali-confprofessioni-maternity-holiday",
-            "verified_by": "claude-opus-5-5"
+            "review_id": "2026-12-24-ai-studi-maternity-ninety"
           }
         },
         "holiday": {
@@ -3797,7 +3805,9 @@
             }
           },
           "includes_patron_saint": true
-        }
+        },
+        "integration_rate": "0.90",
+        "integration_whole_leave": true
       },
       "gender_violence": {
         "employer_days": 90,
@@ -5433,6 +5443,27 @@
         ]
       },
       {
+        "id": "2026-12-24-ai-studi-injury-average",
+        "date": "2026-12-24",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "The base of the work injury top-up (art. 123 with art. 124, PDF p. 118 of the April 2026 text).",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.insured_absence.injury"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.confprofessioni.eu/wp-content/uploads/2026/07/00274046_CCNL_Studi_Professionali_2026.04.10_completo.pdf",
+            "sha256": "35cc1ec44a282f39fa401949828f180897872a8c7907eb39d4f7a51420e04477"
+          }
+        ],
+        "findings": [
+          "The 75% was measured on the 26ths of the working days and compared with an INAIL indemnity of every calendar day: the top-up of a month was nearly nothing. It is 75% of the average daily pay of INAIL, on the days INAIL pays."
+        ]
+      },
+      {
         "id": "2026-12-24-ai-studi-testo-ufficiale-second-reading",
         "date": "2026-12-24",
         "reviewer": "claude-opus-5-6",
@@ -5469,8 +5500,7 @@
           "Paid before and not due: the holidays on a Sunday in a disciplinary suspension or an unjustified absence (art. 97 B); the top-up of an illness INPS denies (art. 121).",
           "Not posted before: the 24 EUR of the CADIPROF enrolment (art. 16), the interest on a late TFR (art. 149), the diaria of the dependent children in a transfer (art. 116), the notice of the passages of level of the health area (art. 24 D).",
           "Paid at 93% after the 30 or 36 months of the training: the pay of the level is due (arts. 28 and 30). Kept in the TFR base and not named by art. 148: the ferie and the permits left at the end.",
-          "The parental leave has the INPS indemnity alone (art. 113): the notice of a clause not modelled is gone.",
-          "The maternity top-up to 90% (art. 113) stays out: its reading is with the maintainer."
+          "The parental leave has the INPS indemnity alone (art. 113): the notice of a clause not modelled is gone."
         ]
       },
       {
@@ -5506,7 +5536,30 @@
         ],
         "findings": [
           "The minimi, the scatti, the days of notice, the funds, the divisors 26 and 170, the permits, the travel diaria and the bands of the sickness agree with the file.",
-          "Left as doubts of the text and read by us in the provenance of each rule: the 30% of the night (art. 95), the waiting days of an illness INPS denies (art. 121), the months of the ramp of the permits (art. 91), the pay of the maternity from January 2025 (art. 113), which stays open."
+          "Left as doubts of the text and read by us in the provenance of each rule: the 30% of the night (art. 95), the waiting days of an illness INPS denies (art. 121), the months of the ramp of the permits (art. 91) and the pay of the maternity from January 2025 (art. 113)."
+        ]
+      },
+      {
+        "id": "2026-12-24-ai-studi-maternity-ninety",
+        "date": "2026-12-24",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "The top-up of the compulsory maternity leave to 90% (art. 113, PDF pp. 104-105 of the April 2026 text), of the mother and of the father in her place.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.insured_absence.maternity"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.confprofessioni.eu/wp-content/uploads/2026/07/00274046_CCNL_Studi_Professionali_2026.04.10_completo.pdf",
+            "sha256": "35cc1ec44a282f39fa401949828f180897872a8c7907eb39d4f7a51420e04477"
+          }
+        ],
+        "findings": [
+          "Not modelled before: from 1 January 2025 the employer brings the INPS indemnity up to 90% of the gross monthly pay, unless INPS gives more.",
+          "The text does not say whether the ratei of the 13th and 14th inside the INPS indemnity count. Decision of the maintainer, 2026-12-24: where a CCNL is silent the whole indemnity is set against the top-up. INPS then gives 93.3% of the pay in a month of 30 days and nothing is due; a month of 28 days is topped up (50.56 EUR at level 3 with two scatti).",
+          "The other reading, the ratei left out, would add 10% of the pay in a month of 30 days without a holiday, 159.54 EUR at level 4, and 154.23 in June 2026, where 2 June has a top-up of its own."
         ]
       }
     ],

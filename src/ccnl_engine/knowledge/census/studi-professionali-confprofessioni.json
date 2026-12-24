@@ -1149,7 +1149,7 @@
       "state": "implemented",
       "scenarios": [
         "tests/knowledge/ccnl_engine/absence/test_studi_leaves_text.py::test_the_month_of_maternity[30-days-and-two-holidays]",
-        "tests/mutation/ccnl_engine/absence/insured/test_maternity_holidays.py::test_may_day_reaches_daily_pay[studi-professionali-confprofessioni]",
+        "tests/mutation/ccnl_engine/absence/insured/test_maternity_holidays.py::test_may_day_reaches_daily_pay[studi-professionali-confprofessioni-232.90]",
         "tests/mutation/ccnl_engine/absence/insured/test_maternity_holidays.py::test_studi_paternity_holiday_offsets_the_full_inps_share"
       ],
       "remediation": "Recheck art. 110 c. 8 (PDF p. 102) when the text changes."
@@ -1163,11 +1163,14 @@
         "section": "Articolo 113"
       },
       "discriminant": "paternal_substitute",
-      "rule": "ccnl/studi-professionali-confprofessioni:maternity",
+      "rule": "src/ccnl_engine/knowledge/agreement/studi-professionali-confprofessioni.json#work_rules.insured_absence.maternity",
       "calculation": "maternity",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Open: the leave of the father in the place of the mother is the same event and pays the 80% of INPS; its top-up follows that of the maternity, still open."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_studi_leaves_text.py::test_the_month_of_maternity[28-days]",
+        "tests/knowledge/ccnl_engine/absence/test_studi_leaves_text.py::test_the_month_of_maternity[31-days]"
+      ],
+      "remediation": "Recheck art. 113 (PDF p. 105) when the text changes: the father in the place of the mother has 'le stesse modalità e integrazioni sopra previste per la madre'. The leave is the same event."
     },
     {
       "id": "maternity_statutory_80_percent",
@@ -1185,7 +1188,7 @@
         "tests/knowledge/ccnl_engine/absence/test_studi_leaves_text.py::test_the_month_of_maternity[31-days]",
         "tests/knowledge/ccnl_engine/absence/test_studi_leaves_text.py::test_the_month_of_maternity[30-days-and-two-holidays]"
       ],
-      "remediation": "Recheck art. 113 (PDF pp. 104-106) when the text changes. The 80% of INPS alone: the 90% of the contract is a row of its own, still open."
+      "remediation": "Recheck art. 113 (PDF pp. 104-106) when the text changes. The top-up to 90% is a row of its own."
     },
     {
       "id": "maternity_top_up_90_percent_2025",
@@ -1196,11 +1199,15 @@
         "section": "Articolo 113"
       },
       "discriminant": "top_up_90_percent_2025",
-      "rule": "ccnl/studi-professionali-confprofessioni:maternity",
+      "rule": "src/ccnl_engine/knowledge/agreement/studi-professionali-confprofessioni.json#work_rules.insured_absence.maternity",
       "calculation": "maternity",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Open: art. 113 (PDF pp. 104-106), the top-up to 90% from January 2025: the choice between the readings of the base is with the maintainer. The run pays the 80% of INPS and says so."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_studi_leaves_text.py::test_the_month_of_maternity[28-days]",
+        "tests/knowledge/ccnl_engine/absence/test_studi_leaves_text.py::test_the_month_of_maternity[31-days]",
+        "tests/knowledge/ccnl_engine/absence/test_studi_leaves_text.py::test_the_month_of_maternity[30-days-and-two-holidays]"
+      ],
+      "remediation": "Recheck art. 113 (PDF pp. 104-105) when the text changes. DECLARED READING: the whole INPS indemnity, the ratei of the 13th and 14th included, is set against the 90% (decision of the maintainer of 2026-12-24 for the CCNLs that are silent)."
     },
     {
       "id": "night_work_regular_night_30",
@@ -1218,7 +1225,7 @@
         "tests/knowledge/ccnl_engine/working_time/test_studi_hours_text.py::test_two_hours_of_overtime[night-26.77-29.37]",
         "tests/knowledge/ccnl_engine/working_time/test_studi_hours_text.py::test_an_ordinary_shift_at_night_needs_the_amount_of_its_agreement"
       ],
-      "remediation": "Recheck arts. 93 and 95 (PDF pp. 92-93) when the text changes. The 30% from 22 to 6 is of the overtime: art. 95 is headed 'Maggiorazione del lavoro straordinario festivo e notturno', and art. 93 leaves the ordinary work at night to other agreements, which 'potranno disciplinare, con apposite norme, tematiche, quali' the 'Maggiorazione retributiva'. The bullet of the night does not repeat the word straordinario: DECLARED READING. The run refuses an ordinary shift at night without the amount of its agreement."
+      "remediation": "Recheck arts. 93 and 95 (PDF pp. 92-93) when the text changes. The 30% from 22 to 6 is of the overtime: art. 95 is headed 'Maggiorazione del lavoro straordinario festivo e notturno', and art. 93 leaves the ordinary work at night to other agreements, which 'potranno disciplinare, con apposite norme, tematiche, quali' the 'Maggiorazione retributiva'. 'Le ore di lavoro straordinario [...] verranno retribuite' opens the list of the four rates. The run refuses an ordinary shift at night without the amount of its agreement."
     },
     {
       "id": "nursing_break_father_two_hours_inps",
@@ -1656,7 +1663,7 @@
       "calculation": "safety_fund",
       "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Annex E par. 7 (PDF p. 157): 'nel cui ambito non è eletto l'RLS partecipano al Fondo': who owes an annual sum of the firm to a fund of the safety bodies, paid on the number of its workers and not with the payslip, out of the run."
+      "remediation": "Annex E par. 7 (PDF p. 157): 'nel cui ambito non è eletto l'RLS partecipano al Fondo': a firm with an elected RLS does not owe the two hours. The payment is a yearly one of the firm, apart from the payslips, so the run does not ask who owes it."
     },
     {
       "id": "safety_fund_rlst_2_work_hours_per_year",
@@ -1671,7 +1678,7 @@
       "calculation": "safety_fund",
       "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Annex E par. 7 (PDF p. 157): the Fund of art. 52 D.Lgs. 81/2008 'è finanziato da un contributo a carico dei datori di lavoro di cui all'articolo 48, terzo comma, del D.lgs. n. 81/2008 in misura pari a 2 ore lavorative annue per ogni lavoratore occupato': an annual sum of the firm to a fund of the safety bodies, paid on the number of its workers and not with the payslip. DECLARED: the employer cost of the run leaves it out (about 20 EUR a year at level 3)."
+      "remediation": "Annex E par. 7 (PDF p. 157): the Fund of art. 52 D.Lgs. 81/2008 'è finanziato da un contributo a carico dei datori di lavoro di cui all'articolo 48, terzo comma, del D.lgs. n. 81/2008 in misura pari a 2 ore lavorative annue per ogni lavoratore occupato'. It is due: a yearly payment of the firm for all its workers, apart from the payslips, about 20 EUR a worker at level 3. The cost the run gives for a month does not hold it, and the contract page says so."
     },
     {
       "id": "seniority_apprentice_start",
@@ -2198,11 +2205,15 @@
         "section": "Articolo 123"
       },
       "discriminant": "initial_60_then_75",
-      "rule": "ccnl/studi-professionali-confprofessioni:workplace_injury",
+      "rule": "src/ccnl_engine/knowledge/agreement/studi-professionali-confprofessioni.json#work_rules.insured_absence.injury",
       "calculation": "workplace_injury",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Verify the accident day at 100%, 60% for three days and the top-up to 75% of the INAIL base, once the rule of the average pay is on main."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_studi_injury_text.py::test_the_top_up_reaches_the_average_daily_pay_of_inail[march]",
+        "tests/knowledge/ccnl_engine/absence/test_studi_injury_text.py::test_the_top_up_reaches_the_average_daily_pay_of_inail[april-holidays]",
+        "tests/knowledge/ccnl_engine/absence/test_studi_injury_text.py::test_the_top_up_reaches_the_average_daily_pay_of_inail[june-past-day-90]"
+      ],
+      "remediation": "Recheck art. 123 (PDF p. 118) when the text changes. The day of the injury is paid with the month, whole."
     }
   ]
 }

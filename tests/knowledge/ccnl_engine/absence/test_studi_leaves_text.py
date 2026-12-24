@@ -191,13 +191,18 @@ def test_the_month_of_parental_leave(
 @pytest.mark.parametrize(
     ("last", "paid"),
     [
+        (date(2026, 2, 28), {"inps": "1524.77", "intg": "50.56"}),
         (date(2026, 3, 31), {"inps": "1688.13"}),
         (date(2026, 4, 30), {"inps": "1633.68", "intg": "25.72"}),
     ],
-    ids=["31-days", "30-days-and-two-holidays"],
+    ids=["28-days", "31-days", "30-days-and-two-holidays"],
 )
 def test_the_month_of_maternity(last: date, paid: dict[str, str]) -> None:
-    """80% of 68.0699 a day; on 6 and 25 April the rest of 67.32 (art. 110 c. 8)."""
+    """80% of 68.0699 a day, for the mother or the father in her place.
+
+    90% of the month is 1,575.33 (art. 113): INPS gives less in the 28 days of
+    February alone.  On 6 and 25 April the rest of 67.32 (art. 110 c. 8).
+    """
     result = _run(
         MaternityLeaveEvent(last.replace(day=1), last, _BASE), month=last.month
     )
