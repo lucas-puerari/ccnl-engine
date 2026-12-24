@@ -4831,7 +4831,7 @@
     "effective_until": null,
     "source": "https://www.uilmnazionale.it/wp-content/uploads/2026/06/20260604-CCNL-Unionmeccanica-Confapi-2025-2028.pdf",
     "verification_status": "unverified",
-    "source_hash": "8d9d7abf5ca3985e29659d9888ae89e60fe133466c03c316a8093a6c133c9e9b",
+    "source_hash": "a1ded7dabc99040281740dd8ad6bb0a93c0b1ee4127df6cab14e5fdce456c0a6",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -6484,7 +6484,7 @@
                   "section": "Art. 22 - Regime di fruizione dei PAR e Conto ore",
                   "quote": "A decorrere dal 1° gennaio 2029 le 4 ore di permesso annuo retribuito (PAR) di cui sopra, verranno riconosciute anche nelle aziende che occupano meno di 50 lavoratori. Tali permessi saranno computati in ragione di anno di servizio o frazione di esso. Tale permesso è assorbito dalle eventuali riduzioni definite negli accordi aziendali."
                 },
-                "transformation": "From January 2029 add 4 hours for every employer size; the 2027–28 unit-size condition and company offsets remain unmodelled.",
+                "transformation": "From January 2029 the 4 hours a year go to every worker, whatever the size of the unit; 2027 and 2028 are the entry before this one. The caller states a reduction of the firm that absorbs them.",
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
@@ -6886,7 +6886,7 @@
           "section": "Art. 55 - 2) Conservazione del posto (p. 136), 3) Trattamento economico (p. 138)",
           "quote": "a) 6 mesi, per anzianità di servizio fino a 3 anni compiuti; [...] per anzianità di servizio fino a 3 anni compiuti, intera retribuzione globale per i primi [...] 2 mesi e metà retribuzione globale per i 4 mesi successivi; [...] economico, si deve tenere conto dei periodi di assenza complessivamente verificatisi nei tre [...] gimento del normale trattamento economico complessivo netto che il lavoratore avrebbe"
         },
-        "transformation": "Full pay for 2, 3, 4 months and half pay for the next 4, 6, 8 months by seniority up to 3 years, 3 to 6, over 6 (bands from 0, 36 and 72 completed months, read at the start of the sickness); comporto breve 6, 9, 12 months; both counted over the sickness of the three years before each new episode (window_years 3, no reset). Months to days as months x 365/12 rounded half up: 61, 91, 122 full-pay days, 183, 274, 365 comporto days. The integration reaches the normal net pay (net_basis); no carenza reduction (carenza 1). 'Fino a 3 anni compiuti' and 'oltre i 3 e sino ai 6' are read as 36 and 72 completed months: the exact third and sixth anniversary days fall in the higher band. Probation: point 3 gives the treatment 'al lavoratore, non in prova' (p. 138), and art. 10 (p. 48) to the 'apprendista non in prova': in the probation the law alone is due (after_probation). owed: art. 54 (p. 135), the worker not found at the check without a reason 'perderà l’intero trattamento economico, parziale o totale a carico dell’azienda, sino a 10 giorni e nella misura della metà per i successivi giorni, nei limiti previsti dal contratto, esclusi quelli di ricovero ospedaliero o già accertati da precedenti visite di controllo' (SicknessEpisode.missed_check_on).",
+        "transformation": "Full pay for 2, 3, 4 months and half pay for the next 4, 6, 8 months by seniority up to 3 years, 3 to 6, over 6 (bands from 0, 36 and 72 completed months, read at the start of the sickness); comporto breve 6, 9, 12 months; both counted over the sickness of the three years before each new episode (window_years 3, no reset). Months to days as months x 365/12 rounded half up: 61, 91, 122 full-pay days, 183, 274, 365 comporto days. The integration reaches the normal net pay (net_basis); no carenza reduction (carenza 1). 'Fino a 3 anni compiuti' and 'oltre i 3 e sino ai 6' are read as 36 and 72 completed months: the exact third and sixth anniversary days fall in the higher band. Probation: point 3 gives the treatment 'al lavoratore, non in prova' (p. 138), and art. 10 (p. 48) to the 'apprendista non in prova': in the probation the law alone is due (after_probation). owed: art. 54 (p. 135), the worker not found at the check without a reason 'perderà l’intero trattamento economico, parziale o totale a carico dell’azienda, sino a 10 giorni e nella misura della metà per i successivi giorni, nei limiti previsti dal contratto, esclusi quelli di ricovero ospedaliero o già accertati da precedenti visite di controllo' (SicknessEpisode.missed_check_on). wage_guarantee: art. 25 (p. 96, page image), who falls ill 'durante un periodo di sospensione o riduzione di orario di lavoro con ricorso alla cassa integrazione guadagni ordinaria o straordinaria o di contratto di solidarietà' has a pay 'ad integrazione dell’eventuale trattamento di malattia a carico dell’INPS [...] fino a raggiungere il medesimo trattamento globale netto' of the workers in the cassa integrazione: the employer adds what is missing to the net pay the caller states (SicknessEpisode.wage_guarantee_net), grossed up by the worker's rate. In a suspension at zero hours the integrazione salariale 'sostituisce in caso di malattia l'indennità giornaliera di malattia, nonché la eventuale integrazione contrattualmente prevista' (D.Lgs. 148/2015 art. 3 c. 7) and no episode is stated; with reduced hours INPS pays the sickness (circ. 197/2015 par. 1.8, quoted by the message 1822 of 30 April 2020). DECLARED READING: 'globale netto' is net of the contributions, before the income tax, as the net pay of art. 55. DECLARED READING: 'Fermi restando i limiti di trattamento economico di malattia' are the months of the sick pay, as art. 55 uses the words (p. 138: 'ai fini del calcolo dei limiti di trattamento economico', 'nel computo dei limiti di trattamento economico'): nothing is due past them, and in the months at half pay the net to reach is still that of the cassa integrazione. The other reading, the amount of the sick pay as a ceiling, gives a level 5 at half pay for the whole of September 2026, for a net of 1,700, 0.00 and not 194.74 to an operaio, 1,142.92 and not 1,878.25 to an impiegato; the reading more favourable to the worker is taken (general criterion).",
         "note": "Not amended by the ipotesi of 26 May 2021 (p. 13: '3) TRATTAMENTO ECONOMICO OMISSIS'); the renewal of 4 June 2026 (pp. 25-28) adds the disability extension only. The integration is due only when INPS recognises the sickness. Comporto prolungato (renewal of 4 June 2026, art. 55 point 2, PDF pp. 25-26; CCNL 2017 pp. 136 and 138): 9, 13.5 and 18 months (270, 405, 540 days, months of 30 days as the bands) when the comporto breve is passed by one continuous illness, interrupted at most by one return of no more than two months (60 days), when two illnesses of the window lasted three months (90 days) or more, or when an illness of three months or more is running ('prognosi pari o superiore a tre mesi', read on the days of the running illness); its pay is in full for 3, 4.5 and 6 months (90, 135, 180 days) and half after when the illness passes the comporto breve ('Nell'ipotesi in cui il superamento dei suddetti periodi [...] fosse determinato', p. 136; 'Nell'ipotesi di cui ai commi terzo e quarto', p. 138): read on the stated last day of the episode, as the conguaglio 'al termine del periodo di trattamento contrattuale'; an illness that ends within the breve keeps 60, 90 or 120 full-pay days. Pay count (p. 138-139): the eighth and later absences of at most 5 days of the window count twice, an absence with a hospital stay apart (the absences before 13 September 1994 are outside every supported window); the days of hospital stays over 10 consecutive days and of illnesses over 21 days are left out of the pay count and paid in full, up to 60, 75 or 90 days of each kind and 120 in all, and still count for the comporto. Disability (renewal of 4 June 2026, art. 55 point 3, PDF pp. 27-28): from 4 June 2026 the comporto breve or prolungato of a worker with a certified disability (Employment.roles certified_disability) is extended by 1, 1.5 or 2 months (30, 45, 60 days) of the seniority on the day it was passed (a comporto passed from 4 June 2026), with an integration up to 50% of the normal pay; the text says 'verrà prolungato' after 'l'azienda può riconoscere': the extension is applied (general criterion 1).",
         "extraction": {
           "method": "ai",
@@ -6906,7 +6906,8 @@
         "excluded": [
           "LINEE_ITINERANTI"
         ],
-        "excluded_after_days": 10
+        "excluded_after_days": 10,
+        "wage_guarantee": true
       }
     },
     "notice": {
@@ -9894,7 +9895,7 @@
   },
   "verification": {
     "confidence": "verified",
-    "readiness": "reviewed",
+    "readiness": "production",
     "verified_cases": 0,
     "reviews": [
       {
@@ -11134,10 +11135,140 @@
           "The 30% of the line workers was a notice alone, for want of the former contingenza: 517.51 a month at level 5.",
           "The 200 of welfare for 2025 is in the common declaration of 17 January 2025, printed by a union flyer."
         ]
+      },
+      {
+        "id": "2026-12-24-ai-metalmeccanico-confapi-sickness-cig",
+        "date": "2026-12-24",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "The sick pay while a cassa integrazione or a contratto di solidarietà reduces the hours: art. 25 of the CCNL of 3 July 2017, on the image of p. 96, with D.Lgs. 148/2015 art. 3 c. 7 and the INPS message 1822 of 30 April 2020. Recorded at 2026-12-24T18:27:06Z.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.sickness_rules.owed"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.fim-cisl.it/wp-content/uploads/2021/03/CCNL-Unionmeccanica.pdf",
+            "sha256": "c3e694dc561879c0b5ef510d0e931a16e3562f073a88e8a06a210fbf00451fad"
+          },
+          {
+            "url": "https://servizi2.inps.it/MessaggiZIP/Messaggio%20numero%201822%20del%2030-04-2020.pdf",
+            "sha256": "c77a1b5c1cc1d0127305df83784e83f1ff84e73055ee4a5aafe1d0874d6af52c"
+          }
+        ],
+        "findings": [
+          "The clause was in no field: an illness in a period of reduced hours had the whole sick pay of art. 55, above the net pay of the colleagues in the cassa integrazione.",
+          "The engine cannot know of a cassa integrazione: the net pay of the days is an optional input, and without it the ordinary sick pay stands."
+        ]
+      },
+      {
+        "id": "2026-12-24-gpt-metalmeccanico-confapi-contingenza-table",
+        "date": "2026-12-24",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "scope": "Blind reading, from 18:10:59 UTC, of the image of the table of the former contingenza annexed to the ipotesi of 25 January 2008, cropped to the table, without the data.",
+        "independence": "separate_model",
+        "checked": [
+          "levels.fixed_allowances"
+        ],
+        "outcome": "confirmed",
+        "sources": [
+          {
+            "url": "http://www.uilmnazionale.it/wp-content/uploads/contenuti/152/080125UnionmeccanicaAccordoTesto.pdf",
+            "sha256": "31490d3ca65db192b193450b9694b9e191c47349966b07f1d277bf77675d76f2"
+          }
+        ],
+        "findings": [
+          "The nine monthly amounts are those of the file: 511.10, 513.84, 515.86, 517.61, 520.83, 523.18, 526.69, 530.58 and 535.38, 'conglobati nei minimi contrattuali dal 1° luglio 1999'."
+        ]
+      },
+      {
+        "id": "2026-12-24-gpt-metalmeccanico-confapi-second-recheck",
+        "date": "2026-12-24",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "scope": "42 blind questions, from 18:18 UTC, on the text layer of the CCNL of 3 July 2017 (pp. 24-260, but the pages that are images), of the renewals of 26 May 2021 and 4 June 2026 and of the accords on the minimi, without the data nor our answers.",
+        "independence": "separate_model",
+        "checked": [
+          "work_rules.time_supplements.overtime_bands[OT_NOTTURNO_TURNI_EXTRA]",
+          "work_rules.sunday_holidays",
+          "work_rules.insured_absence.maternity",
+          "levels",
+          "work_rules.sickness_rules.holiday",
+          "work_rules.time_supplements.overtime_bands",
+          "work_rules.time_supplements.supplement_bands",
+          "levels[8].fixed_allowances[IND_FUNZIONE_QUADRO]",
+          "work_rules.insured_absence.injury",
+          "work_rules.sickness_rules.after_probation",
+          "work_rules.time_supplements.week_divisors",
+          "work_rules.notice",
+          "work_rules.leave_rules.permits",
+          "work_rules.travel_allowance",
+          "work_rules.standby_rules",
+          "work_rules.union_dues",
+          "parameters.renewals",
+          "work_rules.fine_caps",
+          "work_rules.supplement_tfr",
+          "work_rules.time_supplements",
+          "work_rules.piecework",
+          "work_rules.insured_absence",
+          "dual_apprenticeship",
+          "work_rules.leave_rules",
+          "parameters.health_funds",
+          "work_rules.sickness_rules.owed",
+          "work_rules.insured_absence.parental_none",
+          "work_rules.parental_hourly",
+          "parameters.seniority_increments.frozen_cohort",
+          "levels.fixed_allowances",
+          "work_rules.travel_allowance.replaced"
+        ],
+        "outcome": "corrected",
+        "rechecks": [
+          "2026-12-22-ai-metalmeccanico-confapi-daily-overtime",
+          "2026-12-23-ai-patron-saint-holiday",
+          "2026-12-23-ai-metalmeccanico-confapi-maternity-length",
+          "2026-12-23-ai-metalmeccanico-confapi-level-passages",
+          "2026-12-23-ai-metalmeccanico-confapi-sickness-holiday-gross",
+          "2026-12-23-ai-metalmeccanico-confapi-sunday-rest",
+          "2026-12-24-ai-metalmeccanico-confapi-quadri",
+          "2026-12-24-ai-metalmeccanico-confapi-absence-week-notice-travel",
+          "2026-12-24-ai-metalmeccanico-confapi-hours-piecework-leave",
+          "2026-12-24-ai-metalmeccanico-confapi-dual-apprentices-welfare-steel",
+          "2026-12-24-ai-metalmeccanico-confapi-line-workers",
+          "2026-12-24-ai-metalmeccanico-confapi-sickness-cig"
+        ],
+        "sources": [
+          {
+            "url": "https://www.fim-cisl.it/wp-content/uploads/2021/03/CCNL-Unionmeccanica.pdf",
+            "sha256": "c3e694dc561879c0b5ef510d0e931a16e3562f073a88e8a06a210fbf00451fad"
+          },
+          {
+            "url": "https://www.fim-cisl.it/wp-content/uploads/2021/03/Ipotesi-CCNL-TESTO-firme-accordo-26-maggio-2021.pdf",
+            "sha256": "01ce99791070d03e4c00e9c4dfd498c8036ad6f3555b8a32aaeab71574805a8a"
+          },
+          {
+            "url": "https://www.uilmnazionale.it/wp-content/uploads/2026/06/20260604-CCNL-Unionmeccanica-Confapi-2025-2028.pdf",
+            "sha256": "ae59a64f408072c1438892143e2146eea350d7e2c3e5883fb8538f86ffc47f53"
+          },
+          {
+            "url": "https://www.uilmnazionale.it/wp-content/uploads/2026/06/20260617-Unionmeccanica-Confapi-Verbale-accordo-minimi-1-giugno-2026-IPCA-signed.pdf",
+            "sha256": "61857a25fcb618e5df4353ee564a718c7b549919b37bf60734a722c2a69756f5"
+          }
+        ],
+        "findings": [
+          "The same: the minimi of the four dates, the increments, the divisors 26 and 173, every rate of overtime, shift, night and holiday work with and without a rest, the flexible hours, the part time, the holidays on a Sunday with the patron saint and 4 October, the function allowances, the passages, the 6% of the cash handling, the standby and the trasferta of June 2026, the piecework, the fine, the union dues and the quota of December, the welfare of 2022-2024 and of 2028, the health fund, the sickness and its missed check, the injury, the maternity, the six months for gender violence, the marriage leave, the ten hours of 2026, the ferie, the permits, the notice, the apprentices of the three kinds, the perequativo and the pension fund.",
+          "The illness in a cassa integrazione: 615.55 and 173.61 gross for a net of 1,700 and of 1,300 with 1,142.87 of INPS, and nothing for 1,100, as the engine. It finds two readings of 'fermi restando i limiti di trattamento economico', the amount of the sick pay or its months: the file took the amount as a ceiling and now takes the months, the reading more favourable to the worker.",
+          "The function allowance of a quadro B of the oreficeria: it reads 32.75 on top of 49.06, 81.81 a month, where the file pays 32.75 in its place. Art. 98 (p. 182) gives the amount of the quadri B and then 'la somma di euro 32,75' to those of the oreficeria, without 'in aggiunta': the file stays, a declared reading that pays 49.06 a month less.",
+          "Silent or ambiguous for it, and declared readings of the file: the welfare of 2025-2027, the regular premiums, the EDR and the cash handling in the TFR, the 48 hours of the steel sector on top of the other permits, the full or half pay of an injury past the first months, the days of a late birth.",
+          "The table of the former contingenza, which these pages do not hold, was read blind apart (2026-12-24-gpt-metalmeccanico-confapi-contingenza-table).",
+          "The minimo of level 3 of June 2026 is again 2,009.18 on its OCR of the minutes of 17 June 2026: the image prints 2,009.48."
+        ]
       }
     ],
     "owner": "maintainer",
-    "review_due": "2027-05-01"
+    "review_due": "2027-05-01",
+    "generated_cases": 1
   },
   "dual_apprenticeship": [
     {

@@ -2062,11 +2062,20 @@
         "section": "Art. 25, p. 96"
       },
       "discriminant": "during_cig",
-      "rule": "ccnl/metalmeccanico-confapi:sickness",
+      "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanico-confapi.json#work_rules.sickness_rules.owed",
       "calculation": "sickness",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "An illness in a CIG or in a solidarity contract is topped up to 'il medesimo trattamento globale netto' of the CIG. The engine computes no CIG pay, so the net to reach is not known: it needs the CIG pay as an input or as an institute of its own."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/sickness/test_confapi_sick_pay_text.py::test_an_illness_in_a_reduction_of_the_hours[no-cig]",
+        "tests/knowledge/ccnl_engine/sickness/test_confapi_sick_pay_text.py::test_an_illness_in_a_reduction_of_the_hours[operaio]",
+        "tests/knowledge/ccnl_engine/sickness/test_confapi_sick_pay_text.py::test_an_illness_in_a_reduction_of_the_hours[the-waiting-days]",
+        "tests/knowledge/ccnl_engine/sickness/test_confapi_sick_pay_text.py::test_an_illness_in_a_reduction_of_the_hours[inps-gives-more]",
+        "tests/knowledge/ccnl_engine/sickness/test_confapi_sick_pay_text.py::test_an_illness_in_a_reduction_of_the_hours[the-ordinary-pay-at-most]",
+        "tests/knowledge/ccnl_engine/sickness/test_confapi_sick_pay_text.py::test_an_illness_in_a_reduction_of_the_hours[impiegato]",
+        "tests/knowledge/ccnl_engine/sickness/test_confapi_sick_pay_text.py::test_an_illness_in_a_reduction_of_the_hours[operaio-at-half-pay]",
+        "tests/knowledge/ccnl_engine/sickness/test_confapi_sick_pay_text.py::test_an_illness_in_a_reduction_of_the_hours[impiegato-at-half-pay]"
+      ],
+      "remediation": "Recheck art. 25 (p. 96) at the next renewal. The caller states the net pay of the days with the hours worked and the CIG (SicknessEpisode.wage_guarantee_net), which the engine does not compute."
     },
     {
       "id": "sickness_frequent_short_events",

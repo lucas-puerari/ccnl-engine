@@ -43,6 +43,10 @@ if TYPE_CHECKING:
 pytestmark = pytest.mark.census("metalmeccanico-confapi")
 
 
+_SEPT = date(2026, 9, 1)
+_HALF = date(2026, 4, 4)
+
+
 def _ill(first: date, days: int) -> SicknessEpisode:
     last = first + timedelta(days=days - 1)
     return SicknessEpisode(f"ill-{first}", first, last)
@@ -220,3 +224,51 @@ def test_the_raise_of_the_line_workers_in_an_illness(days: int, lost: str) -> No
     kept = paid(result, "_crnz") + paid(result, "_intg")
 
     assert paid(result, "_abs") - kept == Decimal(lost)
+
+
+@pytest.mark.parametrize(
+    ("category", "since", "net", "integration", "waiting"),
+    [
+        pytest.param(OPERAIO, _SEPT, None, "759.39", "263.75", id="no-cig"),
+        pytest.param(OPERAIO, _SEPT, "1700", "351.80", "263.75", id="operaio"),
+        pytest.param(OPERAIO, _SEPT, "1300", "0", "173.61", id="the-waiting-days"),
+        pytest.param(OPERAIO, _SEPT, "1100", "0", "0", id="inps-gives-more"),
+        pytest.param(
+            OPERAIO, _SEPT, "5000", "759.39", "263.75", id="the-ordinary-pay-at-most"
+        ),
+        pytest.param(IMPIEGATO, _SEPT, "1700", "1614.50", "263.75", id="impiegato"),
+        pytest.param(OPERAIO, _HALF, "1700", "194.74", "0", id="operaio-at-half-pay"),
+        pytest.param(
+            IMPIEGATO, _HALF, "1700", "1878.25", "0", id="impiegato-at-half-pay"
+        ),
+    ],
+)
+def test_an_illness_in_a_reduction_of_the_hours(
+    category: WorkerCategory,
+    since: date,
+    net: str | None,
+    integration: str,
+    waiting: str,
+) -> None:
+    """Art. 25 (p. 96): topped up to "il medesimo trattamento globale netto".
+
+    Ill for the whole of September: INPS gives an operaio 14 days at 50% and 9
+    at 66.66%, 615.42 + 527.45 = 1,142.87, and an impiegato nothing.  The
+    employer adds, before the 9.49% of the worker, (1,700 - 1,142.87) / 0.9051
+    = 615.55, (1,300 - 1,142.87) / 0.9051 = 173.61, or 1,700 / 0.9051 =
+    1,878.25; never more than the pay of the days not ill.
+
+    Ill since 4 April the month is at half pay, 1,142.92, and the net to reach
+    is the same: INPS gives 26 days at 66.66%, 1,523.74, and the employer
+    (1,700 - 1,523.74) / 0.9051 = 194.74, or the whole 1,878.25.
+    """
+    episode = SicknessEpisode(
+        "cig",
+        since,
+        date(2026, 9, 30),
+        wage_guarantee_net=None if net is None else Decimal(net),
+    )
+    result = run(9, episode, category=category)
+
+    assert paid(result, "_intg") == Decimal(integration)
+    assert paid(result, "_crnz") == Decimal(waiting)
