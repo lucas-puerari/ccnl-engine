@@ -360,7 +360,7 @@
             "extraction_timestamp": "2026-11-09T23:05:30Z",
             "effective_from": "2025-01-01",
             "verified_by": "claude-opus-5-6",
-            "verified_at": "2026-12-23T15:43:46Z",
+            "verified_at": "2026-12-23T16:34:13Z",
             "verification_status": "verified",
             "review_id": "2026-12-23-ai-aziende-termali-federterme-recheck-corrections"
           }
@@ -4441,7 +4441,7 @@
     "effective_from": "2024-10-01",
     "source": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/AziendeTermali_CCNL_2024_2027_08102024.pdf",
     "verification_status": "unverified",
-    "source_hash": "08a419ab8d747c2a072faeec7fc092204b21e5e69ebe2a1d97c86b28b95db25e",
+    "source_hash": "e60e6aa5c881c773656f9ff034ef7713001dcc2413be635b90b1289a7c40c4a1",
     "published_at": "2026-09-12",
     "source_type": "commercial_secondary"
   },
