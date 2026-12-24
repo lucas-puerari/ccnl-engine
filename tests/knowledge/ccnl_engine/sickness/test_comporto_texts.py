@@ -12,7 +12,8 @@
   consecutivi"; Cooperative sociali (p. 104): "12 mesi nell'arco
   dell'ultimo triennio"; 360 days of 30-day months.
 - Laterizi (p. 9): "425 giorni (14 mesi) di calendario su 912 (30 mesi)".
-- Agenzie di viaggio (p. 67) and Industria turistica (p. 130): "centottanta
+- Agenzie di viaggio (p. 67), Industria turistica (p. 130) and Turismo
+  Confesercenti (art. 177, p. 129): "centottanta
   giorni per anno, intendendosi per tale il periodo compreso tra il 1°
   gennaio e il 31 dicembre"; Fiori recisi (p. 33): "180 giorni in un anno
   solare".
@@ -63,6 +64,7 @@ def _sickness(ccnl_id: str) -> SicknessRules:
         "agenzie-viaggio-fiavet",
         "industria-turistica-federturismo",
         "fiori-recisi-ancef",
+        "turismo-confesercenti",
     ],
 )
 def test_the_comporto_of_the_calendar_year(ccnl_id: str) -> None:

@@ -286,7 +286,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/aziende-termali-federterme",
       "ruleset_version": "2024.1",
-      "source_hash": "651a10bc75c4d4f23cae01115da51258b7c9635f4cde3e3640a6bc7ad9a3e616",
+      "source_hash": "eec8411e889388d89539d7aa9b325618df159605f67815d75dd4b57c9142f4e5",
       "source_type": "commercial_secondary",
       "owner": "maintainer",
       "wheel_resource": "agreement/aziende-termali-federterme.json.gz"
@@ -1190,7 +1190,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/industria-turistica-federturismo",
       "ruleset_version": "2026.2",
-      "source_hash": "76d8849c8d93a8a56bb549b2ed850d769f621cd92718de6b6063036e58e13469",
+      "source_hash": "f12e492a3d3d41b9c9feda0403f68fcb895d86723ee91acbb712809a089edfce",
       "source_type": "contracting_party",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/industria-turistica-federturismo.json.gz"
@@ -2193,7 +2193,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/turismo-confesercenti",
       "ruleset_version": "2026.2",
-      "source_hash": "44ce868fdef639da39d8431a367b63be217487c8597fc96d51229b3dbf894e75",
+      "source_hash": "5dac6f4a618343b4afe39d2f94ae181e1236528444ab4e98e712d8723ab387f8",
       "source_type": "commercial_secondary",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/turismo-confesercenti.json.gz"
@@ -2210,7 +2210,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/turismo-federalberghi-alberghi-minori",
       "ruleset_version": "2026.2",
-      "source_hash": "44164538aa699c7b989f13d8e76fc095b9bbf2b8cdbf6461a5585e25d3076d95",
+      "source_hash": "c269a277962570318b4514408abc0f22228e5031c033221560d8eb7bfcfb81c4",
       "source_type": "contracting_party",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/turismo-federalberghi-alberghi-minori.json.gz"
@@ -2227,7 +2227,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/turismo-federalberghi",
       "ruleset_version": "2026.2",
-      "source_hash": "4e39d9a13dd7ac3b25c2ce6993f90c886d510eb486910326a5b897b5c8b50aae",
+      "source_hash": "488943f2d04dfc50f348d3118b3291805f9bf6564e51d8960b0131bc339c7af4",
       "source_type": "contracting_party",
       "owner": "maintainer",
       "wheel_resource": "agreement/turismo-federalberghi.json.gz"
@@ -3798,7 +3798,7 @@
       "valid_to": null,
       "ruleset_id": null,
       "ruleset_version": null,
-      "source_hash": "0f6369576b7dd58bec6efcf41af5712fbc6917c0875cf7356974ee2e5b226848",
+      "source_hash": "91ab4b85fe7094d5008be5ea4a8a8170a4ba749e8178a71836c41b761f693327",
       "source_type": null,
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "census/industria-turistica-federturismo.json.gz",
@@ -4978,7 +4978,7 @@
       "valid_to": null,
       "ruleset_id": null,
       "ruleset_version": null,
-      "source_hash": "60d0879ee7d6797a2be811895f6d06652ab2499641eca68dd710dbb8c7da8902",
+      "source_hash": "c07701becaef963f7e57845ee1d90f9537f27c1684af04419fc3b0806a63ba8f",
       "source_type": null,
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "census/turismo-confesercenti.json.gz",

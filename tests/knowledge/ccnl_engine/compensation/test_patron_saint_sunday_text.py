@@ -109,6 +109,7 @@ _OCTOBER = [
         "metalmeccanico-confapi",
         "alimentari-pmi-unionalimentari",
         "cinema-audiovisivi-industria",
+        "turismo-confesercenti",
         "terziario-confesercenti",
         "farmacie-municipalizzate-assofarm",
         "consorzi-agrari-assocap",

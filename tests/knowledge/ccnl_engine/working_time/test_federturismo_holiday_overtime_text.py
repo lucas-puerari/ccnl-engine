@@ -7,7 +7,9 @@ both: 50% and 80%.  The rest day takes 30%.  Travel agencies, art. 193 (p. 173):
 30%, 40% "nei giorni festivi", 50% at night, "non sono cumulabili fra loro".
 
 Level C2, ten hours, 1,706.59 / 172 = 9.922035 an hour: x 1.30 = 128.99, x 1.40 =
-138.91, x 1.50 = 148.83, x 1.60 = 158.75, x 1.80 = 178.60.
+138.91, x 1.50 = 148.83, x 1.60 = 158.75, x 1.80 = 178.60.  The travel agencies
+have their own table, 1,656.59 in August 2026: 9.631337 an hour, 125.21, 134.84
+and 144.47.
 """
 
 from __future__ import annotations
@@ -31,11 +33,11 @@ pytestmark = pytest.mark.census("industria-turistica-federturismo")
         (None, OvertimeKind.HOLIDAY, "148.83"),
         (None, OvertimeKind.NIGHT_HOLIDAY, "178.60"),
         (None, OvertimeKind.REST_DAY, "128.99"),
-        ("imprese_viaggi_turismo", OvertimeKind.WEEKDAY, "128.99"),
-        ("imprese_viaggi_turismo", OvertimeKind.NIGHT, "148.83"),
-        ("imprese_viaggi_turismo", OvertimeKind.HOLIDAY, "138.91"),
-        ("imprese_viaggi_turismo", OvertimeKind.NIGHT_HOLIDAY, "148.83"),
-        ("imprese_viaggi_turismo", OvertimeKind.REST_DAY, "138.91"),
+        ("imprese_viaggi_turismo", OvertimeKind.WEEKDAY, "125.21"),
+        ("imprese_viaggi_turismo", OvertimeKind.NIGHT, "144.47"),
+        ("imprese_viaggi_turismo", OvertimeKind.HOLIDAY, "134.84"),
+        ("imprese_viaggi_turismo", OvertimeKind.NIGHT_HOLIDAY, "144.47"),
+        ("imprese_viaggi_turismo", OvertimeKind.REST_DAY, "134.84"),
     ],
     ids=[
         "day",

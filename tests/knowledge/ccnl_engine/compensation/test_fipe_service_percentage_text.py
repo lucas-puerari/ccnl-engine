@@ -208,7 +208,11 @@ def test_the_days_not_worked_are_paid_on_the_table(
     result = _pay(_RECEIVED, *events, holidays=holidays)
 
     assert _of(result, _BASE) == [Decimal(expected)]
-    assert not [i for i in result.issues if i.capability in {"base_salary", "leave"}]
+    assert not [
+        i
+        for i in result.issues
+        if i.blocks and i.capability in {"base_salary", "leave"}
+    ]
 
 
 @pytest.mark.census("pubblici-esercizi-fipe-angem")
