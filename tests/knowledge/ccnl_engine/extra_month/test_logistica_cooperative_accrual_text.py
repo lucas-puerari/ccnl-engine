@@ -114,9 +114,17 @@ def test_a_longer_fraction_is_no_longer_a_whole_month() -> None:
     }
 
 
-@pytest.mark.parametrize(("suspends", "ferie"), [(False, "22.00"), (True, "11.00")])
-def test_only_an_hour_not_justified_matures_nothing(suspends: bool, ferie: str) -> None:
-    """The absence of 1 to 15 June takes 11 of the 22 days, if it is not justified."""
+@pytest.mark.parametrize(
+    ("suspends", "ferie", "rol"),
+    [(False, "22.00", "40.00"), (True, "11.00", "20.00")],
+)
+def test_only_an_hour_not_justified_matures_nothing(
+    suspends: bool, ferie: str, rol: str
+) -> None:
+    """The absence of 1 to 15 June takes 11 of the 22 days, if it is not justified.
+
+    Without pay but justified, it matures the ROL too, against art. 9 c. 14.
+    """
     result = calculate(
         employment(STAFF),
         _COOPERATIVE,
@@ -128,10 +136,9 @@ def test_only_an_hour_not_justified_matures_nothing(suspends: bool, ferie: str) 
             suspends_accrual=suspends,
         ),
     )
-    (balance,) = [
-        b
+    found = {
+        b.bucket.value: b.accrued_twelfths.quantize(_CENT)
         for b in result.closing_state.accrual.leave.balances
-        if b.bucket.value == "ferie"
-    ]
+    }
 
-    assert balance.accrued_twelfths.quantize(_CENT) == Decimal(ferie)
+    assert (found["ferie"], found["rol"]) == (Decimal(ferie), Decimal(rol))

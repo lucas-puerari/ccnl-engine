@@ -638,6 +638,17 @@
       ]
     },
     {
+      "id": "paid_leave",
+      "variant": "unpaid_absence",
+      "clause": "Articolo 114 comma 14",
+      "requirement_ids": [
+        "paid_leave_unpaid_absence"
+      ],
+      "text": 0,
+      "page": 95,
+      "quote": "non maturano per i periodi di assenza del lavoratore senza diritto alla"
+    },
+    {
       "id": "parental_leave",
       "variant": "hourly_and_nursing",
       "clause": "Articolo 201 commi 2-3",

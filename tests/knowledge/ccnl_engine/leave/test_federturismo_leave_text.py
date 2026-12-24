@@ -22,9 +22,11 @@ Hired on 1 January 2026, six months: ferie 13 days, permits 52, 54, 58, 64 and
 60 hours.  Hired on 16 June 2026: thirteen days of twenty-six, 26 / 12 x 13 / 26
 = 1.0833 days.  Left on 31 October 2026: 104 x 10 / 12 = 86.6667 hours at
 1,706.59 / 172, 859.91; 21.6667 days at 1,706.59 / 26, 1,422.16.  Ten hours of
-2025 left in June 2026 by who carries them, 99.22.  April 2026 has twenty-one
-working days, Easter Monday left out: 104 / 12 = 8.6667 hours; five days without
-pay leave 8.6667 x 16 / 21 = 6.6032, the whole month none.
+2025 left in June 2026 by who carries them, 99.22.  April 2026:
+104 / 12 = 8.6667 hours.  Each day without pay takes a twenty-sixth, the measure
+of p. 98 for a month worked in part, "un ugual numero di 26mi di un rateo di
+permessi": one day leaves 8.6667 x 25 / 26 = 8.3333, five days 8.6667 x 21 / 26 =
+7.0000, the whole month none.
 """
 
 from __future__ import annotations
@@ -170,7 +172,13 @@ _APRIL = (date(2026, 4, 1), date(2026, 4, 30))
                 working_days=5,
                 suspends_accrual=False,
             ),
-            "6.6032",
+            "7.0000",
+        ),
+        (
+            AbsenceEvent(
+                date(2026, 4, 8), Decimal(8), working_days=1, suspends_accrual=False
+            ),
+            "8.3333",
         ),
         (
             AbsenceEvent(
@@ -187,7 +195,7 @@ _APRIL = (date(2026, 4, 1), date(2026, 4, 30))
             "8.6667",
         ),
     ],
-    ids=["five-days", "whole-month", "parental"],
+    ids=["five-days", "one-day", "whole-month", "parental"],
 )
 def test_no_permit_matures_without_a_right_to_the_pay(
     event: WorkEvent, hours: str
