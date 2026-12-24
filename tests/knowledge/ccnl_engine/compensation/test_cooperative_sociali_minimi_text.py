@@ -3,7 +3,9 @@
 CCNL 2023-2025, Legacoopsociali edition (sha256
 3ed1d09098959f8b7fb50da86d4f6f1bf3a22023bf1d8852614899ed88919440).
 
-- Art. 76 (PDF p. 106): the minimi from 02/2024, 10/2024 and 10/2025.
+- Art. 76 (PDF p. 106): the minimi from 02/2024, 10/2024 and 10/2025, the same
+  as the tables signed on 5 March 2024 (CNEL T151 183378, pp. 2, 3, 6 and 7,
+  sha256 0f2a3a4135ea), which print three scatti of C3 at 61,98.
 - Art. 80 (pp. 110-111): "per ogni biennio" one scatto, "per un massimo di 5",
   from the first day of the month after the biennio.  C3 is printed 20,63; it
   is paid as D1, 20.66: "Le posizioni C3 e D1 hanno uguale parametro e
