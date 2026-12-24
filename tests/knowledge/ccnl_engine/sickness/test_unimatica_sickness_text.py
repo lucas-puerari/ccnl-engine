@@ -20,6 +20,12 @@ illness of Monday 8 June 2026 to Tuesday 30 has 23 days, 17 of work:
   in eight absences of 25 count all: half, 145.77 + 680.23; in hospital none: whole;
 - a fixed term of 12 months keeps the job 90 days: after 80, ten more, 8 of
   work: 291.53 + 485.88 = 777.41.  The waiting days are a line of their own.
+
+Renewal of 8 April 2025, p. 7: for a certified disability the comporto "è aumentato
+di 90 giorni.  Durante tale ulteriore periodo [...] non decorrerà la retribuzione e
+l'anzianità".  After 364 days in thirteen illnesses of 28 the first of the 23 is the
+last of the twelve months, at half pay: 48.59.  The others are unpaid either way,
+beyond the comporto for the one and within the added days for the other.
 """
 
 from __future__ import annotations
@@ -125,3 +131,36 @@ def test_an_apprentice_has_fifteen_months() -> None:
     assert [b.comporto_days for b in own.cumulation.bands] == [456]
     assert [b.comporto_days for b in general.cumulation.bands] == [365]
     assert own.cumulation.short_doubled == general.cumulation.short_doubled
+
+
+@pytest.mark.parametrize(
+    ("roles", "issue"),
+    [
+        (frozenset[str](), "sickness_beyond_comporto"),
+        (
+            frozenset({"certified_disability"}),
+            "sickness_disability_accrual_not_stopped",
+        ),
+    ],
+    ids=["past-the-comporto", "disability"],
+)
+def test_the_90_days_of_a_disability(roles: frozenset[str], issue: str) -> None:
+    """No pay in both cases; the job is kept only with the disability."""
+    result = run(
+        6,
+        _episode(date(2026, 6, 8), 23),
+        ccnl=_ID,
+        level="5",
+        category=IMPIEGATO,
+        hired=date(2020, 1, 1),
+        week=_FULL,
+        roles=roles,
+        earlier=_earlier(*[28] * 13),
+    )
+    paid = [
+        i.amount for i in result.pay_items if i.item_id.endswith(("_crnz", "_intg"))
+    ]
+    assert paid == [Decimal("48.59")]
+    found = {i.code for i in result.issues}
+    assert issue in found
+    assert len(found & {"sickness_beyond_comporto", issue}) == 1

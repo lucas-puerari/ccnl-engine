@@ -397,6 +397,48 @@
           "An apprentice had 12 months of comporto: art. 30 gives 15.",
           "The rules cited the printed edition of 2021: they now cite the signed text, which has the same words."
         ]
+      },
+      {
+        "id": "2026-12-24-ai-unimatica-funds",
+        "date": "2026-12-24",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Funds and cash allowance of the printed edition of 2021 (arts. 7, 59 and 83), the 90 days of the disabled workers of the renewal of 2025 and the contribution base in the note of Fondapi.",
+        "independence": "same_process",
+        "checked": [
+          "parameters.health_funds",
+          "parameters.employer_funds",
+          "levels[].fixed_allowances[MANEGGIO_DENARO]",
+          "work_rules.sickness_rules.cumulation.disability"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/90438",
+            "sha256": "10335cae1af07ac048cc8bdf5c1db86f84b5053364031b6b5f64b0fe3ac7e0c5"
+          },
+          {
+            "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/133946",
+            "sha256": "62a5d6b70f731132ba9340f058e0f23c52dd027103b30702b815eadeb825b85b"
+          },
+          {
+            "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/216350",
+            "sha256": "e32edc8edbce7451657dddb85b01ff15b35e5569961a16acc85c98486ea2d83d"
+          },
+          {
+            "url": "https://www.slc-cgil.it/images/20210309-CCNL_CONFAPI_UNIGEC_UNIMATICA.pdf",
+            "sha256": "6bbe76bde0c25e44094fcc648466fa38812a877349d9a9115aff15ba35e01d21"
+          },
+          {
+            "url": "https://www.fondapi.it/documenti/i-destinatari-e-i-contributi",
+            "sha256": "9ebe01690c2934a5d60a456bd9f82d8577046fff9225804d37697029c6e5cf27"
+          }
+        ],
+        "findings": [
+          "ENFEA Salute, 10.00 a month, and the bilateral contributions, 72 or 60 a year, were missing, and with them the 25.00 a month of the firm that does not pay them.",
+          "Fondapi: 1.2% each, on the pay of the TFR by the fund's own note; the CCNL prints no base.",
+          "The cash allowance of 7% and the 90 days more of comporto of a disabled worker were missing."
+        ]
       }
     ]
   },
@@ -685,6 +727,243 @@
             "review_id": "2026-12-24-ai-unimatica-pay-clauses"
           }
         }
+      },
+      {
+        "code": "enfea_salute",
+        "description": "ENFEA Salute, health fund, art. 7",
+        "employer": {
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2019-01-01",
+                "valid_until": null,
+                "value": "10.00"
+              }
+            ]
+          }
+        },
+        "solidarity_rate": "0.1",
+        "excludes_probation": true,
+        "minimum_fixed_term_months": 6,
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "informatica-pmi-unimatica-ccnl-testo",
+              "title": "Contratto Collettivo Nazionale di Lavoro 9 marzo 2021 per i dipendenti della piccola e media impresa della comunicazione, dell'informatica, dei servizi innovativi e della microimpresa (codice contratto G029)",
+              "kind": "associazione",
+              "url": "https://www.slc-cgil.it/images/20210309-CCNL_CONFAPI_UNIGEC_UNIMATICA.pdf",
+              "published_on": "2021-03-09",
+              "sha256": "6bbe76bde0c25e44094fcc648466fa38812a877349d9a9115aff15ba35e01d21"
+            },
+            "page": "23",
+            "section": "Art. 7 - Sanità integrativa",
+            "quote": "La contribuzione annua dovuta ad Enfea Salute è fissata in euro 120,00 anno (euro 10,00 mese) per ciascun lavoratore a carico dell'azienda. [...] Sono iscritti ad Enfea Salute i lavoratori dipendenti – superato il periodo di prova – rientranti nelle seguenti tipologie contrattuali: • contratti a tempo indeterminato [...] • contratti a tempo determinato di durata non inferiore a 6 mesi a decorrere dalla data di assunzione; • apprendistato."
+          },
+          "transformation": "10.00 a month of the employer from 1 January 2019, whole for a part-timer, with the INPS solidarity contribution of 10% (L. 166/1991 art. 9-bis). A month that starts in the periodo di prova owes nothing. The clause names no element for the firm that does not pay.",
+          "note": "Printed edition published by the signatory union: the signed deposits of 2018, 2021 and 2025 hold only the articles they change, and not this one.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-24T22:35:15Z",
+            "effective_from": "2019-01-01",
+            "verification_status": "verified",
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-24T22:35:15Z",
+            "review_id": "2026-12-24-ai-unimatica-funds"
+          }
+        }
+      },
+      {
+        "code": "bilateralita_confapi",
+        "description": "Bilateral funds of the Confapi system, art. 7 (firm without its own RLS)",
+        "group": "bilateralita_confapi",
+        "employer": {
+          "annual": {
+            "periods": [
+              {
+                "valid_from": "2013-07-29",
+                "valid_until": null,
+                "value": "72.00"
+              }
+            ]
+          }
+        },
+        "reduced_employer": {
+          "annual": {
+            "periods": [
+              {
+                "valid_from": "2013-07-29",
+                "valid_until": null,
+                "value": "69.00"
+              }
+            ]
+          }
+        },
+        "reduced_up_to_weekly_hours": "20",
+        "alternative": {
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2013-07-29",
+                "valid_until": null,
+                "value": "25.00"
+              }
+            ]
+          }
+        },
+        "alternative_extra_months": true,
+        "alternative_in_pay": true,
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "informatica-pmi-unimatica-ccnl-testo",
+              "title": "Contratto Collettivo Nazionale di Lavoro 9 marzo 2021 per i dipendenti della piccola e media impresa della comunicazione, dell'informatica, dei servizi innovativi e della microimpresa (codice contratto G029)",
+              "kind": "associazione",
+              "url": "https://www.slc-cgil.it/images/20210309-CCNL_CONFAPI_UNIGEC_UNIMATICA.pdf",
+              "published_on": "2021-03-09",
+              "sha256": "6bbe76bde0c25e44094fcc648466fa38812a877349d9a9115aff15ba35e01d21"
+            },
+            "page": "21-23",
+            "section": "Art. 7 - Diritto alle prestazioni della Bilateralità, points 3 to 5",
+            "quote": "18,00 euro annui (1,50 euro mensili per 12 mensilità) per ciascun lavoratore dovuto dalle aziende prive del Rappresentante dei Lavoratori per la Sicurezza Territoriale; - 6,00 euro annui (0,50 euro mensili per 12 mensilità) per ciascun lavoratore dovuto dalle aziende con il RLS b) [...] 6,00 euro annui [...] per ciascun lavoratore a tempo pieno [...] 3,00 euro annui (0,25 euro mensili per 12 mensilità) per ciascun lavoratore part-time fino a 20 ore c) [...] 28,00 euro annui [...] d) [...] 8,00 euro annui [...] 12,00 euro annui"
+          },
+          "transformation": "Point 5: 18 + 6 + 28 + 8 + 12 = 72 euro a year without an RLS, 6 + 6 + 28 + 8 + 12 = 60 with one, 3 less for a part-timer up to 20 hours; a twelfth a month (the monthly amounts printed, 5.99 and 4.99, are rounded). The employer names `bilateralita_confapi_rls` when the firm has its own RLS, `bilateralita_confapi` otherwise. Points 3 and 4: the firm that names neither pays 25.00 a month for thirteen months, 'incide su tutti gli istituti retributivi di legge e contrattuali, compresi quelli indiretti o differiti, escluso il TFR': pay of the worker like the minimo, in proportion to the hours and to the percentage of an apprentice, out of the TFR.",
+          "note": "Printed edition published by the signatory union: the signed deposits of 2018, 2021 and 2025 hold only the articles they change, and not this one.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-24T22:35:15Z",
+            "effective_from": "2013-07-29",
+            "verification_status": "verified",
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-24T22:35:15Z",
+            "review_id": "2026-12-24-ai-unimatica-funds"
+          }
+        }
+      },
+      {
+        "code": "bilateralita_confapi_rls",
+        "description": "Bilateral funds of the Confapi system, art. 7 (firm with its own RLS)",
+        "group": "bilateralita_confapi",
+        "employer": {
+          "annual": {
+            "periods": [
+              {
+                "valid_from": "2013-07-29",
+                "valid_until": null,
+                "value": "60.00"
+              }
+            ]
+          }
+        },
+        "reduced_employer": {
+          "annual": {
+            "periods": [
+              {
+                "valid_from": "2013-07-29",
+                "valid_until": null,
+                "value": "57.00"
+              }
+            ]
+          }
+        },
+        "reduced_up_to_weekly_hours": "20",
+        "alternative": {
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2013-07-29",
+                "valid_until": null,
+                "value": "25.00"
+              }
+            ]
+          }
+        },
+        "alternative_extra_months": true,
+        "alternative_in_pay": true,
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "informatica-pmi-unimatica-ccnl-testo",
+              "title": "Contratto Collettivo Nazionale di Lavoro 9 marzo 2021 per i dipendenti della piccola e media impresa della comunicazione, dell'informatica, dei servizi innovativi e della microimpresa (codice contratto G029)",
+              "kind": "associazione",
+              "url": "https://www.slc-cgil.it/images/20210309-CCNL_CONFAPI_UNIGEC_UNIMATICA.pdf",
+              "published_on": "2021-03-09",
+              "sha256": "6bbe76bde0c25e44094fcc648466fa38812a877349d9a9115aff15ba35e01d21"
+            },
+            "page": "21-23",
+            "section": "Art. 7 - Diritto alle prestazioni della Bilateralità, points 3 to 5",
+            "quote": "18,00 euro annui (1,50 euro mensili per 12 mensilità) per ciascun lavoratore dovuto dalle aziende prive del Rappresentante dei Lavoratori per la Sicurezza Territoriale; - 6,00 euro annui (0,50 euro mensili per 12 mensilità) per ciascun lavoratore dovuto dalle aziende con il RLS b) [...] 6,00 euro annui [...] per ciascun lavoratore a tempo pieno [...] 3,00 euro annui (0,25 euro mensili per 12 mensilità) per ciascun lavoratore part-time fino a 20 ore c) [...] 28,00 euro annui [...] d) [...] 8,00 euro annui [...] 12,00 euro annui"
+          },
+          "transformation": "Point 5: 18 + 6 + 28 + 8 + 12 = 72 euro a year without an RLS, 6 + 6 + 28 + 8 + 12 = 60 with one, 3 less for a part-timer up to 20 hours; a twelfth a month (the monthly amounts printed, 5.99 and 4.99, are rounded). The employer names `bilateralita_confapi_rls` when the firm has its own RLS, `bilateralita_confapi` otherwise. Points 3 and 4: the firm that names neither pays 25.00 a month for thirteen months, 'incide su tutti gli istituti retributivi di legge e contrattuali, compresi quelli indiretti o differiti, escluso il TFR': pay of the worker like the minimo, in proportion to the hours and to the percentage of an apprentice, out of the TFR.",
+          "note": "Printed edition published by the signatory union: the signed deposits of 2018, 2021 and 2025 hold only the articles they change, and not this one.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-24T22:35:15Z",
+            "effective_from": "2013-07-29",
+            "verification_status": "verified",
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-24T22:35:15Z",
+            "review_id": "2026-12-24-ai-unimatica-funds"
+          }
+        }
+      }
+    ],
+    "employer_funds": [
+      {
+        "code": "FONDAPI",
+        "description": "Fondapi - Fondo pensione complementare per i lavoratori delle piccole e medie imprese",
+        "rate": {
+          "periods": [
+            {
+              "valid_from": "2011-01-01",
+              "valid_until": null,
+              "value": "0.0120"
+            }
+          ]
+        },
+        "employee_min_rate": {
+          "periods": [
+            {
+              "valid_from": "2011-01-01",
+              "valid_until": null,
+              "value": "0.0120"
+            }
+          ]
+        },
+        "contribution_base": "tfr_base",
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "informatica-pmi-unimatica-ccnl-testo",
+              "title": "Contratto Collettivo Nazionale di Lavoro 9 marzo 2021 per i dipendenti della piccola e media impresa della comunicazione, dell'informatica, dei servizi innovativi e della microimpresa (codice contratto G029)",
+              "kind": "associazione",
+              "url": "https://www.slc-cgil.it/images/20210309-CCNL_CONFAPI_UNIGEC_UNIMATICA.pdf",
+              "published_on": "2021-03-09",
+              "sha256": "6bbe76bde0c25e44094fcc648466fa38812a877349d9a9115aff15ba35e01d21"
+            },
+            "page": "103",
+            "section": "Art. 59 - Previdenza complementare, Contribuzione",
+            "quote": "In via paritetica, il contributo a FONDAPI viene elevato, con decorrenza dall'01.01.2011, dall'1% all'1.2%."
+          },
+          "transformation": "1.2% of the employer and 1.2% at least of the worker who enrols. The base is the pay of the TFR: the article does not name it, the fund does: 'Aliquota stabilita dal CCNL [...] calcolata su \"Retribuzione TFR\"', 1.20% each, for this CCNL (Fondapi, Nota informativa, 'I destinatari e i contributi', p. 5, deposited at COVIP on 30 October 2026, https://www.fondapi.it/documenti/i-destinatari-e-i-contributi, sha256 9ebe01690c2934a5d60a456bd9f82d8577046fff9225804d37697029c6e5cf27). The enrolment fee of 11.36, half each, is not posted.",
+          "note": "Printed edition published by the signatory union: the signed deposits of 2018, 2021 and 2025 hold only the articles they change, and not this one.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-24T22:35:15Z",
+            "effective_from": "2011-01-01",
+            "verification_status": "verified",
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-24T22:35:15Z",
+            "review_id": "2026-12-24-ai-unimatica-funds"
+          }
+        }
       }
     ]
   },
@@ -793,7 +1072,55 @@
           }
         ]
       },
-      "fixed_allowances": [],
+      "fixed_allowances": [
+        {
+          "code": "MANEGGIO_DENARO",
+          "description": "Indennità di cassa, 7% dello stipendio contrattuale (art. 83)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2025-01-01",
+                "valid_until": null,
+                "value": "0"
+              }
+            ]
+          },
+          "role": "maneggio_denaro",
+          "uncommon_role": true,
+          "apprenticeship_pct_relevant": false,
+          "percentage_rate": "0.07",
+          "percentage_include_individual": false,
+          "percentage_leaves_out": "10.33",
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "informatica-pmi-unimatica-ccnl-testo",
+                "title": "Contratto Collettivo Nazionale di Lavoro 9 marzo 2021 per i dipendenti della piccola e media impresa della comunicazione, dell'informatica, dei servizi innovativi e della microimpresa (codice contratto G029)",
+                "kind": "associazione",
+                "url": "https://www.slc-cgil.it/images/20210309-CCNL_CONFAPI_UNIGEC_UNIMATICA.pdf",
+                "published_on": "2021-03-09",
+                "sha256": "6bbe76bde0c25e44094fcc648466fa38812a877349d9a9115aff15ba35e01d21"
+              },
+              "page": "125-126",
+              "section": "Art. 83 - Indennità di cassa",
+              "quote": "All'impiegato, la cui mansione preveda normalmente maneggio di denaro con oneri per errori, verrà corrisposta un'indennità pari al 7% dello stipendio contrattuale (valore base e indennità di contingenza) della sua categoria di appartenenza."
+            },
+            "transformation": "7% of the minimo and the contingenza, the EDR of 10.33 left out, for the role maneggio_denaro of Employment.roles: 143.84 at level 5 in 2026. The clause names the impiegati: do not state the role for an operaio. It takes the allowance out of no institute: it enters the thirteenth and the TFR. The article prints no start date (1 July 2002 is of the paper sector alone): the period starts with the tables of the file.",
+            "note": "Printed edition published by the signatory union: the signed deposits of 2018, 2021 and 2025 hold only the articles they change, and not this one.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-24T22:35:15Z",
+              "effective_from": "2025-01-01",
+              "verification_status": "verified",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-24T22:35:15Z",
+              "review_id": "2026-12-24-ai-unimatica-funds"
+            }
+          }
+        }
+      ],
       "provenance": {
         "status": "derived",
         "location": {
@@ -917,7 +1244,55 @@
           }
         ]
       },
-      "fixed_allowances": [],
+      "fixed_allowances": [
+        {
+          "code": "MANEGGIO_DENARO",
+          "description": "Indennità di cassa, 7% dello stipendio contrattuale (art. 83)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2025-01-01",
+                "valid_until": null,
+                "value": "0"
+              }
+            ]
+          },
+          "role": "maneggio_denaro",
+          "uncommon_role": true,
+          "apprenticeship_pct_relevant": false,
+          "percentage_rate": "0.07",
+          "percentage_include_individual": false,
+          "percentage_leaves_out": "10.33",
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "informatica-pmi-unimatica-ccnl-testo",
+                "title": "Contratto Collettivo Nazionale di Lavoro 9 marzo 2021 per i dipendenti della piccola e media impresa della comunicazione, dell'informatica, dei servizi innovativi e della microimpresa (codice contratto G029)",
+                "kind": "associazione",
+                "url": "https://www.slc-cgil.it/images/20210309-CCNL_CONFAPI_UNIGEC_UNIMATICA.pdf",
+                "published_on": "2021-03-09",
+                "sha256": "6bbe76bde0c25e44094fcc648466fa38812a877349d9a9115aff15ba35e01d21"
+              },
+              "page": "125-126",
+              "section": "Art. 83 - Indennità di cassa",
+              "quote": "All'impiegato, la cui mansione preveda normalmente maneggio di denaro con oneri per errori, verrà corrisposta un'indennità pari al 7% dello stipendio contrattuale (valore base e indennità di contingenza) della sua categoria di appartenenza."
+            },
+            "transformation": "7% of the minimo and the contingenza, the EDR of 10.33 left out, for the role maneggio_denaro of Employment.roles: 143.84 at level 5 in 2026. The clause names the impiegati: do not state the role for an operaio. It takes the allowance out of no institute: it enters the thirteenth and the TFR. The article prints no start date (1 July 2002 is of the paper sector alone): the period starts with the tables of the file.",
+            "note": "Printed edition published by the signatory union: the signed deposits of 2018, 2021 and 2025 hold only the articles they change, and not this one.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-24T22:35:15Z",
+              "effective_from": "2025-01-01",
+              "verification_status": "verified",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-24T22:35:15Z",
+              "review_id": "2026-12-24-ai-unimatica-funds"
+            }
+          }
+        }
+      ],
       "provenance": {
         "status": "derived",
         "location": {
@@ -1041,7 +1416,55 @@
           }
         ]
       },
-      "fixed_allowances": [],
+      "fixed_allowances": [
+        {
+          "code": "MANEGGIO_DENARO",
+          "description": "Indennità di cassa, 7% dello stipendio contrattuale (art. 83)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2025-01-01",
+                "valid_until": null,
+                "value": "0"
+              }
+            ]
+          },
+          "role": "maneggio_denaro",
+          "uncommon_role": true,
+          "apprenticeship_pct_relevant": false,
+          "percentage_rate": "0.07",
+          "percentage_include_individual": false,
+          "percentage_leaves_out": "10.33",
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "informatica-pmi-unimatica-ccnl-testo",
+                "title": "Contratto Collettivo Nazionale di Lavoro 9 marzo 2021 per i dipendenti della piccola e media impresa della comunicazione, dell'informatica, dei servizi innovativi e della microimpresa (codice contratto G029)",
+                "kind": "associazione",
+                "url": "https://www.slc-cgil.it/images/20210309-CCNL_CONFAPI_UNIGEC_UNIMATICA.pdf",
+                "published_on": "2021-03-09",
+                "sha256": "6bbe76bde0c25e44094fcc648466fa38812a877349d9a9115aff15ba35e01d21"
+              },
+              "page": "125-126",
+              "section": "Art. 83 - Indennità di cassa",
+              "quote": "All'impiegato, la cui mansione preveda normalmente maneggio di denaro con oneri per errori, verrà corrisposta un'indennità pari al 7% dello stipendio contrattuale (valore base e indennità di contingenza) della sua categoria di appartenenza."
+            },
+            "transformation": "7% of the minimo and the contingenza, the EDR of 10.33 left out, for the role maneggio_denaro of Employment.roles: 143.84 at level 5 in 2026. The clause names the impiegati: do not state the role for an operaio. It takes the allowance out of no institute: it enters the thirteenth and the TFR. The article prints no start date (1 July 2002 is of the paper sector alone): the period starts with the tables of the file.",
+            "note": "Printed edition published by the signatory union: the signed deposits of 2018, 2021 and 2025 hold only the articles they change, and not this one.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-24T22:35:15Z",
+              "effective_from": "2025-01-01",
+              "verification_status": "verified",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-24T22:35:15Z",
+              "review_id": "2026-12-24-ai-unimatica-funds"
+            }
+          }
+        }
+      ],
       "provenance": {
         "status": "derived",
         "location": {
@@ -1165,7 +1588,55 @@
           }
         ]
       },
-      "fixed_allowances": [],
+      "fixed_allowances": [
+        {
+          "code": "MANEGGIO_DENARO",
+          "description": "Indennità di cassa, 7% dello stipendio contrattuale (art. 83)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2025-01-01",
+                "valid_until": null,
+                "value": "0"
+              }
+            ]
+          },
+          "role": "maneggio_denaro",
+          "uncommon_role": true,
+          "apprenticeship_pct_relevant": false,
+          "percentage_rate": "0.07",
+          "percentage_include_individual": false,
+          "percentage_leaves_out": "10.33",
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "informatica-pmi-unimatica-ccnl-testo",
+                "title": "Contratto Collettivo Nazionale di Lavoro 9 marzo 2021 per i dipendenti della piccola e media impresa della comunicazione, dell'informatica, dei servizi innovativi e della microimpresa (codice contratto G029)",
+                "kind": "associazione",
+                "url": "https://www.slc-cgil.it/images/20210309-CCNL_CONFAPI_UNIGEC_UNIMATICA.pdf",
+                "published_on": "2021-03-09",
+                "sha256": "6bbe76bde0c25e44094fcc648466fa38812a877349d9a9115aff15ba35e01d21"
+              },
+              "page": "125-126",
+              "section": "Art. 83 - Indennità di cassa",
+              "quote": "All'impiegato, la cui mansione preveda normalmente maneggio di denaro con oneri per errori, verrà corrisposta un'indennità pari al 7% dello stipendio contrattuale (valore base e indennità di contingenza) della sua categoria di appartenenza."
+            },
+            "transformation": "7% of the minimo and the contingenza, the EDR of 10.33 left out, for the role maneggio_denaro of Employment.roles: 143.84 at level 5 in 2026. The clause names the impiegati: do not state the role for an operaio. It takes the allowance out of no institute: it enters the thirteenth and the TFR. The article prints no start date (1 July 2002 is of the paper sector alone): the period starts with the tables of the file.",
+            "note": "Printed edition published by the signatory union: the signed deposits of 2018, 2021 and 2025 hold only the articles they change, and not this one.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-24T22:35:15Z",
+              "effective_from": "2025-01-01",
+              "verification_status": "verified",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-24T22:35:15Z",
+              "review_id": "2026-12-24-ai-unimatica-funds"
+            }
+          }
+        }
+      ],
       "provenance": {
         "status": "derived",
         "location": {
@@ -1289,7 +1760,55 @@
           }
         ]
       },
-      "fixed_allowances": [],
+      "fixed_allowances": [
+        {
+          "code": "MANEGGIO_DENARO",
+          "description": "Indennità di cassa, 7% dello stipendio contrattuale (art. 83)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2025-01-01",
+                "valid_until": null,
+                "value": "0"
+              }
+            ]
+          },
+          "role": "maneggio_denaro",
+          "uncommon_role": true,
+          "apprenticeship_pct_relevant": false,
+          "percentage_rate": "0.07",
+          "percentage_include_individual": false,
+          "percentage_leaves_out": "10.33",
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "informatica-pmi-unimatica-ccnl-testo",
+                "title": "Contratto Collettivo Nazionale di Lavoro 9 marzo 2021 per i dipendenti della piccola e media impresa della comunicazione, dell'informatica, dei servizi innovativi e della microimpresa (codice contratto G029)",
+                "kind": "associazione",
+                "url": "https://www.slc-cgil.it/images/20210309-CCNL_CONFAPI_UNIGEC_UNIMATICA.pdf",
+                "published_on": "2021-03-09",
+                "sha256": "6bbe76bde0c25e44094fcc648466fa38812a877349d9a9115aff15ba35e01d21"
+              },
+              "page": "125-126",
+              "section": "Art. 83 - Indennità di cassa",
+              "quote": "All'impiegato, la cui mansione preveda normalmente maneggio di denaro con oneri per errori, verrà corrisposta un'indennità pari al 7% dello stipendio contrattuale (valore base e indennità di contingenza) della sua categoria di appartenenza."
+            },
+            "transformation": "7% of the minimo and the contingenza, the EDR of 10.33 left out, for the role maneggio_denaro of Employment.roles: 143.84 at level 5 in 2026. The clause names the impiegati: do not state the role for an operaio. It takes the allowance out of no institute: it enters the thirteenth and the TFR. The article prints no start date (1 July 2002 is of the paper sector alone): the period starts with the tables of the file.",
+            "note": "Printed edition published by the signatory union: the signed deposits of 2018, 2021 and 2025 hold only the articles they change, and not this one.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-24T22:35:15Z",
+              "effective_from": "2025-01-01",
+              "verification_status": "verified",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-24T22:35:15Z",
+              "review_id": "2026-12-24-ai-unimatica-funds"
+            }
+          }
+        }
+      ],
       "provenance": {
         "status": "derived",
         "location": {
@@ -1413,7 +1932,55 @@
           }
         ]
       },
-      "fixed_allowances": [],
+      "fixed_allowances": [
+        {
+          "code": "MANEGGIO_DENARO",
+          "description": "Indennità di cassa, 7% dello stipendio contrattuale (art. 83)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2025-01-01",
+                "valid_until": null,
+                "value": "0"
+              }
+            ]
+          },
+          "role": "maneggio_denaro",
+          "uncommon_role": true,
+          "apprenticeship_pct_relevant": false,
+          "percentage_rate": "0.07",
+          "percentage_include_individual": false,
+          "percentage_leaves_out": "10.33",
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "informatica-pmi-unimatica-ccnl-testo",
+                "title": "Contratto Collettivo Nazionale di Lavoro 9 marzo 2021 per i dipendenti della piccola e media impresa della comunicazione, dell'informatica, dei servizi innovativi e della microimpresa (codice contratto G029)",
+                "kind": "associazione",
+                "url": "https://www.slc-cgil.it/images/20210309-CCNL_CONFAPI_UNIGEC_UNIMATICA.pdf",
+                "published_on": "2021-03-09",
+                "sha256": "6bbe76bde0c25e44094fcc648466fa38812a877349d9a9115aff15ba35e01d21"
+              },
+              "page": "125-126",
+              "section": "Art. 83 - Indennità di cassa",
+              "quote": "All'impiegato, la cui mansione preveda normalmente maneggio di denaro con oneri per errori, verrà corrisposta un'indennità pari al 7% dello stipendio contrattuale (valore base e indennità di contingenza) della sua categoria di appartenenza."
+            },
+            "transformation": "7% of the minimo and the contingenza, the EDR of 10.33 left out, for the role maneggio_denaro of Employment.roles: 143.84 at level 5 in 2026. The clause names the impiegati: do not state the role for an operaio. It takes the allowance out of no institute: it enters the thirteenth and the TFR. The article prints no start date (1 July 2002 is of the paper sector alone): the period starts with the tables of the file.",
+            "note": "Printed edition published by the signatory union: the signed deposits of 2018, 2021 and 2025 hold only the articles they change, and not this one.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-24T22:35:15Z",
+              "effective_from": "2025-01-01",
+              "verification_status": "verified",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-24T22:35:15Z",
+              "review_id": "2026-12-24-ai-unimatica-funds"
+            }
+          }
+        }
+      ],
       "provenance": {
         "status": "derived",
         "location": {
@@ -1537,7 +2104,55 @@
           }
         ]
       },
-      "fixed_allowances": [],
+      "fixed_allowances": [
+        {
+          "code": "MANEGGIO_DENARO",
+          "description": "Indennità di cassa, 7% dello stipendio contrattuale (art. 83)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2025-01-01",
+                "valid_until": null,
+                "value": "0"
+              }
+            ]
+          },
+          "role": "maneggio_denaro",
+          "uncommon_role": true,
+          "apprenticeship_pct_relevant": false,
+          "percentage_rate": "0.07",
+          "percentage_include_individual": false,
+          "percentage_leaves_out": "10.33",
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "informatica-pmi-unimatica-ccnl-testo",
+                "title": "Contratto Collettivo Nazionale di Lavoro 9 marzo 2021 per i dipendenti della piccola e media impresa della comunicazione, dell'informatica, dei servizi innovativi e della microimpresa (codice contratto G029)",
+                "kind": "associazione",
+                "url": "https://www.slc-cgil.it/images/20210309-CCNL_CONFAPI_UNIGEC_UNIMATICA.pdf",
+                "published_on": "2021-03-09",
+                "sha256": "6bbe76bde0c25e44094fcc648466fa38812a877349d9a9115aff15ba35e01d21"
+              },
+              "page": "125-126",
+              "section": "Art. 83 - Indennità di cassa",
+              "quote": "All'impiegato, la cui mansione preveda normalmente maneggio di denaro con oneri per errori, verrà corrisposta un'indennità pari al 7% dello stipendio contrattuale (valore base e indennità di contingenza) della sua categoria di appartenenza."
+            },
+            "transformation": "7% of the minimo and the contingenza, the EDR of 10.33 left out, for the role maneggio_denaro of Employment.roles: 143.84 at level 5 in 2026. The clause names the impiegati: do not state the role for an operaio. It takes the allowance out of no institute: it enters the thirteenth and the TFR. The article prints no start date (1 July 2002 is of the paper sector alone): the period starts with the tables of the file.",
+            "note": "Printed edition published by the signatory union: the signed deposits of 2018, 2021 and 2025 hold only the articles they change, and not this one.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-24T22:35:15Z",
+              "effective_from": "2025-01-01",
+              "verification_status": "verified",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-24T22:35:15Z",
+              "review_id": "2026-12-24-ai-unimatica-funds"
+            }
+          }
+        }
+      ],
       "provenance": {
         "status": "derived",
         "location": {
@@ -1661,7 +2276,55 @@
           }
         ]
       },
-      "fixed_allowances": [],
+      "fixed_allowances": [
+        {
+          "code": "MANEGGIO_DENARO",
+          "description": "Indennità di cassa, 7% dello stipendio contrattuale (art. 83)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2025-01-01",
+                "valid_until": null,
+                "value": "0"
+              }
+            ]
+          },
+          "role": "maneggio_denaro",
+          "uncommon_role": true,
+          "apprenticeship_pct_relevant": false,
+          "percentage_rate": "0.07",
+          "percentage_include_individual": false,
+          "percentage_leaves_out": "10.33",
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "informatica-pmi-unimatica-ccnl-testo",
+                "title": "Contratto Collettivo Nazionale di Lavoro 9 marzo 2021 per i dipendenti della piccola e media impresa della comunicazione, dell'informatica, dei servizi innovativi e della microimpresa (codice contratto G029)",
+                "kind": "associazione",
+                "url": "https://www.slc-cgil.it/images/20210309-CCNL_CONFAPI_UNIGEC_UNIMATICA.pdf",
+                "published_on": "2021-03-09",
+                "sha256": "6bbe76bde0c25e44094fcc648466fa38812a877349d9a9115aff15ba35e01d21"
+              },
+              "page": "125-126",
+              "section": "Art. 83 - Indennità di cassa",
+              "quote": "All'impiegato, la cui mansione preveda normalmente maneggio di denaro con oneri per errori, verrà corrisposta un'indennità pari al 7% dello stipendio contrattuale (valore base e indennità di contingenza) della sua categoria di appartenenza."
+            },
+            "transformation": "7% of the minimo and the contingenza, the EDR of 10.33 left out, for the role maneggio_denaro of Employment.roles: 143.84 at level 5 in 2026. The clause names the impiegati: do not state the role for an operaio. It takes the allowance out of no institute: it enters the thirteenth and the TFR. The article prints no start date (1 July 2002 is of the paper sector alone): the period starts with the tables of the file.",
+            "note": "Printed edition published by the signatory union: the signed deposits of 2018, 2021 and 2025 hold only the articles they change, and not this one.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-24T22:35:15Z",
+              "effective_from": "2025-01-01",
+              "verification_status": "verified",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-24T22:35:15Z",
+              "review_id": "2026-12-24-ai-unimatica-funds"
+            }
+          }
+        }
+      ],
       "provenance": {
         "status": "derived",
         "location": {
@@ -1785,7 +2448,55 @@
           }
         ]
       },
-      "fixed_allowances": [],
+      "fixed_allowances": [
+        {
+          "code": "MANEGGIO_DENARO",
+          "description": "Indennità di cassa, 7% dello stipendio contrattuale (art. 83)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2025-01-01",
+                "valid_until": null,
+                "value": "0"
+              }
+            ]
+          },
+          "role": "maneggio_denaro",
+          "uncommon_role": true,
+          "apprenticeship_pct_relevant": false,
+          "percentage_rate": "0.07",
+          "percentage_include_individual": false,
+          "percentage_leaves_out": "10.33",
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "informatica-pmi-unimatica-ccnl-testo",
+                "title": "Contratto Collettivo Nazionale di Lavoro 9 marzo 2021 per i dipendenti della piccola e media impresa della comunicazione, dell'informatica, dei servizi innovativi e della microimpresa (codice contratto G029)",
+                "kind": "associazione",
+                "url": "https://www.slc-cgil.it/images/20210309-CCNL_CONFAPI_UNIGEC_UNIMATICA.pdf",
+                "published_on": "2021-03-09",
+                "sha256": "6bbe76bde0c25e44094fcc648466fa38812a877349d9a9115aff15ba35e01d21"
+              },
+              "page": "125-126",
+              "section": "Art. 83 - Indennità di cassa",
+              "quote": "All'impiegato, la cui mansione preveda normalmente maneggio di denaro con oneri per errori, verrà corrisposta un'indennità pari al 7% dello stipendio contrattuale (valore base e indennità di contingenza) della sua categoria di appartenenza."
+            },
+            "transformation": "7% of the minimo and the contingenza, the EDR of 10.33 left out, for the role maneggio_denaro of Employment.roles: 143.84 at level 5 in 2026. The clause names the impiegati: do not state the role for an operaio. It takes the allowance out of no institute: it enters the thirteenth and the TFR. The article prints no start date (1 July 2002 is of the paper sector alone): the period starts with the tables of the file.",
+            "note": "Printed edition published by the signatory union: the signed deposits of 2018, 2021 and 2025 hold only the articles they change, and not this one.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-24T22:35:15Z",
+              "effective_from": "2025-01-01",
+              "verification_status": "verified",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-24T22:35:15Z",
+              "review_id": "2026-12-24-ai-unimatica-funds"
+            }
+          }
+        }
+      ],
       "provenance": {
         "status": "derived",
         "location": {
@@ -1909,7 +2620,55 @@
           }
         ]
       },
-      "fixed_allowances": [],
+      "fixed_allowances": [
+        {
+          "code": "MANEGGIO_DENARO",
+          "description": "Indennità di cassa, 7% dello stipendio contrattuale (art. 83)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2025-01-01",
+                "valid_until": null,
+                "value": "0"
+              }
+            ]
+          },
+          "role": "maneggio_denaro",
+          "uncommon_role": true,
+          "apprenticeship_pct_relevant": false,
+          "percentage_rate": "0.07",
+          "percentage_include_individual": false,
+          "percentage_leaves_out": "10.33",
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "informatica-pmi-unimatica-ccnl-testo",
+                "title": "Contratto Collettivo Nazionale di Lavoro 9 marzo 2021 per i dipendenti della piccola e media impresa della comunicazione, dell'informatica, dei servizi innovativi e della microimpresa (codice contratto G029)",
+                "kind": "associazione",
+                "url": "https://www.slc-cgil.it/images/20210309-CCNL_CONFAPI_UNIGEC_UNIMATICA.pdf",
+                "published_on": "2021-03-09",
+                "sha256": "6bbe76bde0c25e44094fcc648466fa38812a877349d9a9115aff15ba35e01d21"
+              },
+              "page": "125-126",
+              "section": "Art. 83 - Indennità di cassa",
+              "quote": "All'impiegato, la cui mansione preveda normalmente maneggio di denaro con oneri per errori, verrà corrisposta un'indennità pari al 7% dello stipendio contrattuale (valore base e indennità di contingenza) della sua categoria di appartenenza."
+            },
+            "transformation": "7% of the minimo and the contingenza, the EDR of 10.33 left out, for the role maneggio_denaro of Employment.roles: 143.84 at level 5 in 2026. The clause names the impiegati: do not state the role for an operaio. It takes the allowance out of no institute: it enters the thirteenth and the TFR. The article prints no start date (1 July 2002 is of the paper sector alone): the period starts with the tables of the file.",
+            "note": "Printed edition published by the signatory union: the signed deposits of 2018, 2021 and 2025 hold only the articles they change, and not this one.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-24T22:35:15Z",
+              "effective_from": "2025-01-01",
+              "verification_status": "verified",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-24T22:35:15Z",
+              "review_id": "2026-12-24-ai-unimatica-funds"
+            }
+          }
+        }
+      ],
       "provenance": {
         "status": "derived",
         "location": {
@@ -2033,7 +2792,55 @@
           }
         ]
       },
-      "fixed_allowances": [],
+      "fixed_allowances": [
+        {
+          "code": "MANEGGIO_DENARO",
+          "description": "Indennità di cassa, 7% dello stipendio contrattuale (art. 83)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2025-01-01",
+                "valid_until": null,
+                "value": "0"
+              }
+            ]
+          },
+          "role": "maneggio_denaro",
+          "uncommon_role": true,
+          "apprenticeship_pct_relevant": false,
+          "percentage_rate": "0.07",
+          "percentage_include_individual": false,
+          "percentage_leaves_out": "10.33",
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "informatica-pmi-unimatica-ccnl-testo",
+                "title": "Contratto Collettivo Nazionale di Lavoro 9 marzo 2021 per i dipendenti della piccola e media impresa della comunicazione, dell'informatica, dei servizi innovativi e della microimpresa (codice contratto G029)",
+                "kind": "associazione",
+                "url": "https://www.slc-cgil.it/images/20210309-CCNL_CONFAPI_UNIGEC_UNIMATICA.pdf",
+                "published_on": "2021-03-09",
+                "sha256": "6bbe76bde0c25e44094fcc648466fa38812a877349d9a9115aff15ba35e01d21"
+              },
+              "page": "125-126",
+              "section": "Art. 83 - Indennità di cassa",
+              "quote": "All'impiegato, la cui mansione preveda normalmente maneggio di denaro con oneri per errori, verrà corrisposta un'indennità pari al 7% dello stipendio contrattuale (valore base e indennità di contingenza) della sua categoria di appartenenza."
+            },
+            "transformation": "7% of the minimo and the contingenza, the EDR of 10.33 left out, for the role maneggio_denaro of Employment.roles: 143.84 at level 5 in 2026. The clause names the impiegati: do not state the role for an operaio. It takes the allowance out of no institute: it enters the thirteenth and the TFR. The article prints no start date (1 July 2002 is of the paper sector alone): the period starts with the tables of the file.",
+            "note": "Printed edition published by the signatory union: the signed deposits of 2018, 2021 and 2025 hold only the articles they change, and not this one.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-24T22:35:15Z",
+              "effective_from": "2025-01-01",
+              "verification_status": "verified",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-24T22:35:15Z",
+              "review_id": "2026-12-24-ai-unimatica-funds"
+            }
+          }
+        }
+      ],
       "provenance": {
         "status": "derived",
         "location": {
@@ -2173,7 +2980,7 @@
     "effective_until": null,
     "source": "https://www.cdltorino.it/ccnl-informatica-piccola-industria-rettifica-tabelle-retributive/",
     "verification_status": "unverified",
-    "source_hash": "116b051b2b3196045ed47930d80e04e992c8fdaf8b7a04d4655fe9c6801bfa11",
+    "source_hash": "99932ee2ebb53bc8ab4106f5cdf8d4a7fe8045ef809ed7df9e8bffaba928a8d3",
     "published_at": "2026-09-07",
     "source_type": "commercial_secondary"
   },
@@ -3075,7 +3882,7 @@
               "section": "Malattia e infortunio non sul lavoro - Trattamento economico",
               "quote": "Nel computo dei limiti della conservazione del posto e del trattamento economico come sopra definiti non saranno conteggiate: - le assenze dovute a ricovero ospedaliero, compreso il day hospital; - le terapie salvavita; - i periodi di assenza continuativa superiori ad un mese, entro il limite complessivo di 90 giorni."
             },
-            "transformation": "Both counts leave out the hospital stays, the stated therapy days and the first 90 days, over the window, of the absences longer than 30 days, whatever the illness: the clause does not ask for a serious one. A single illness has so the whole pay for 270 days and the job for 455.",
+            "transformation": "Both counts leave out the hospital stays, the stated therapy days and the first 90 days, over the window, of the absences longer than 30 days, whatever the illness: the clause does not ask for a serious one. A reading of the words alone, 'i periodi di assenza continuativa superiori ad un mese': a single illness has the whole pay for 270 days and keeps the job for 455. If a serious illness were needed, as the cinemas' agreement says, an ordinary one would have 180 and 365.",
             "note": "Read on the page image; the CNEL endpoint returns the PDF base64-encoded in model.fileContent, and the sha256 is of the decoded PDF.",
             "extraction": {
               "method": "ai",
@@ -3106,7 +3913,7 @@
               "section": "Malattia e infortunio non sul lavoro - Trattamento economico",
               "quote": "I periodi di assenza non superiori a 3 giorni vengono computati in misura doppia ai fini del raggiungimento dei limiti del periodo di comporto e del trattamento economico. Sono fatti salvi i primi 4 eventi nell'ambito del periodo di comporto. Ai fini di cui sopra non vengono considerate le assenze dovute a ricovero ospedaliero, compreso il day hospital e a trattamenti terapeutici ricorrenti connessi a gravi documentate malattie."
             },
-            "transformation": "The days of an absence of at most 3 calendar days count twice from the fifth such absence of the 36 months. A reading: the four events are the first four short absences, the subject of the sentence before; if they were the first four illnesses of any length, a worker with four longer ones before would have every short absence counted twice.",
+            "transformation": "The days of an absence of at most 3 calendar days count twice from the fifth such absence of the 36 months. A reading: the four events are the first four short absences, the subject of the sentence before; if they were the first four illnesses of any length, a worker with four longer ones before would have every short absence counted twice. At level 5, sick the whole June 2026 after four absences of 20 days, six of 3 and two of 25, the firm would pay an impiegato 1,538.62 and not 2,024.49, an operaio 595.98 and not 941.48 beside INPS.",
             "note": "Read on the page image; the CNEL endpoint returns the PDF base64-encoded in model.fileContent, and the sha256 is of the decoded PDF.",
             "extraction": {
               "method": "ai",
@@ -3150,6 +3957,16 @@
               "review_id": "2026-12-24-ai-unimatica-sickness"
             }
           }
+        },
+        "disability": {
+          "valid_from": "2025-01-01",
+          "bands": [
+            {
+              "seniority_months_from": 0,
+              "extra_days": 90
+            }
+          ],
+          "rate": "0"
         }
       },
       "provenance": {
@@ -3166,7 +3983,7 @@
           "section": "Malattia e infortunio non sul lavoro - Conservazione del posto; Trattamento economico",
           "quote": "Conservazione del posto, senza interruzione di anzianità per tutta la durata della malattia fino ad un massimo di 12 mesi; [...] Corresponsione da parte dell'azienda a partire dal 1° giorno e fino al 180° giorno, di una integrazione di quanto il lavoratore percepisce, in forza di disposizioni di legge e/o di altre norme, fino a raggiungere il 100% della normale retribuzione giornaliera di fatto netta (escluso l'eventuale compenso per lavoro straordinario); Per i successivi 6 mesi corresponsione del 50% della normale retribuzione di fatto netta come sopra definita. Tale trattamento aggiuntivo non può sommarsi all'indennità INPS e pertanto opererà esclusivamente per i periodi, all'interno dei 6 mesi successivi al primo semestre, non coperti dall'intervento economico dell'INPS. In caso di più assenze il periodo di conservazione del posto e il trattamento economico si intendono riferiti ad un arco temporale di 36 mesi precedente ciascun giorno di assenza per malattia od infortunio non sul lavoro."
         },
-        "transformation": "One rule for every category: the sick days of the 36 months before each day are summed, for the comporto and the pay alike; the job is kept 12 months (365 days); the net pay is brought to 100% from day 1 to day 180 and to 50% for the next 6 months, on the days INPS does not pay alone. A cumulation of one band over a three-year window (1095 or 1096 days; the text says 1095).",
+        "transformation": "One rule for every category: the sick days of the 36 months before each day are summed, for the comporto and the pay alike; the job is kept 12 months (365 days); the net pay is brought to 100% from day 1 to day 180 and to 50% for the next 6 months, on the days INPS does not pay alone. A cumulation of one band over a three-year window (1095 or 1096 days; the text says 1095). From 2025 (renewal of 8 April 2025, CNEL 216350 p. 7) a worker with a disability certified under L. 68/1999 keeps the job 90 days more, without pay: 'il periodo di conservazione del posto di lavoro, è aumentato di 90 giorni. Durante tale ulteriore periodo [...] non decorrerà la retribuzione e l'anzianità'.",
         "note": "Read on the page image; the CNEL endpoint returns the PDF base64-encoded in model.fileContent, and the sha256 is of the decoded PDF.",
         "extraction": {
           "method": "ai",
@@ -3693,7 +4510,7 @@
               "section": "Malattia e infortunio non sul lavoro - Trattamento economico",
               "quote": "Nel computo dei limiti della conservazione del posto e del trattamento economico come sopra definiti non saranno conteggiate: - le assenze dovute a ricovero ospedaliero, compreso il day hospital; - le terapie salvavita; - i periodi di assenza continuativa superiori ad un mese, entro il limite complessivo di 90 giorni."
             },
-            "transformation": "Both counts leave out the hospital stays, the stated therapy days and the first 90 days, over the window, of the absences longer than 30 days, whatever the illness: the clause does not ask for a serious one. A single illness has so the whole pay for 270 days and the job for 455.",
+            "transformation": "Both counts leave out the hospital stays, the stated therapy days and the first 90 days, over the window, of the absences longer than 30 days, whatever the illness: the clause does not ask for a serious one. A reading of the words alone, 'i periodi di assenza continuativa superiori ad un mese': a single illness has the whole pay for 270 days and keeps the job for 455. If a serious illness were needed, as the cinemas' agreement says, an ordinary one would have 180 and 365.",
             "note": "Read on the page image; the CNEL endpoint returns the PDF base64-encoded in model.fileContent, and the sha256 is of the decoded PDF.",
             "extraction": {
               "method": "ai",
@@ -3724,7 +4541,7 @@
               "section": "Malattia e infortunio non sul lavoro - Trattamento economico",
               "quote": "I periodi di assenza non superiori a 3 giorni vengono computati in misura doppia ai fini del raggiungimento dei limiti del periodo di comporto e del trattamento economico. Sono fatti salvi i primi 4 eventi nell'ambito del periodo di comporto. Ai fini di cui sopra non vengono considerate le assenze dovute a ricovero ospedaliero, compreso il day hospital e a trattamenti terapeutici ricorrenti connessi a gravi documentate malattie."
             },
-            "transformation": "The days of an absence of at most 3 calendar days count twice from the fifth such absence of the 36 months. A reading: the four events are the first four short absences, the subject of the sentence before; if they were the first four illnesses of any length, a worker with four longer ones before would have every short absence counted twice.",
+            "transformation": "The days of an absence of at most 3 calendar days count twice from the fifth such absence of the 36 months. A reading: the four events are the first four short absences, the subject of the sentence before; if they were the first four illnesses of any length, a worker with four longer ones before would have every short absence counted twice. At level 5, sick the whole June 2026 after four absences of 20 days, six of 3 and two of 25, the firm would pay an impiegato 1,538.62 and not 2,024.49, an operaio 595.98 and not 941.48 beside INPS.",
             "note": "Read on the page image; the CNEL endpoint returns the PDF base64-encoded in model.fileContent, and the sha256 is of the decoded PDF.",
             "extraction": {
               "method": "ai",
@@ -3737,6 +4554,16 @@
               "review_id": "2026-12-24-ai-unimatica-sickness"
             }
           }
+        },
+        "disability": {
+          "valid_from": "2025-01-01",
+          "bands": [
+            {
+              "seniority_months_from": 0,
+              "extra_days": 90
+            }
+          ],
+          "rate": "0"
         }
       },
       "provenance": {
@@ -3753,7 +4580,7 @@
           "section": "Art. 30 - Apprendistato, Malattia - Apprendisti settori grafico-editoriale, informatico-servizi innovativi",
           "quote": "L'apprendista non in prova assente dal lavoro per malattia ha diritto alla conservazione del posto, senza interruzione di anzianità, per tutta la durata della malattia, sino ad un massimo di 15 mesi [...] L'obbligo di conservazione del posto cesserà ove nell'arco di 36 mesi (pari a 1095 gg di calendario) si raggiungano i limiti precedenti anche con più malattie. [...] il trattamento economico dovuto all'apprendista assente per malattia, corrisposto da parte dell'azienda, nell'ambito del periodo contrattuale di conservazione al posto di cui al precedente comma, a partire dal primo fino al 180° giorno [...] A decorrere dall'01.07.2013 il suddetto trattamento verrà elevato al 100%."
         },
-        "transformation": "The apprentice keeps the job 15 months, 456 days (365 x 15 / 12), and has 100% to day 180 like the others. The counts, the 50% of the 6 months after and the net pay are those of the qualified workers: the article refers to their rules 'per tutto quanto non previsto'.",
+        "transformation": "The apprentice keeps the job 15 months, 456 days (365 x 15 / 12), and has 100% to day 180 like the others. The counts, the 50% of the 6 months after and the net pay are those of the qualified workers: the article refers to their rules 'per tutto quanto non previsto'. From 2025 (renewal of 8 April 2025, CNEL 216350 p. 7) a worker with a disability certified under L. 68/1999 keeps the job 90 days more, without pay: 'il periodo di conservazione del posto di lavoro, è aumentato di 90 giorni. Durante tale ulteriore periodo [...] non decorrerà la retribuzione e l'anzianità'.",
         "note": "Read on the page image; the CNEL endpoint returns the PDF base64-encoded in model.fileContent, and the sha256 is of the decoded PDF.",
         "extraction": {
           "method": "ai",
