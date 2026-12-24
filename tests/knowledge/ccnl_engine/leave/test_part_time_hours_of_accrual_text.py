@@ -136,3 +136,31 @@ def test_the_clause_of_the_six_agreements(ccnl_id: str, article: str) -> None:
     assert "periodo di maturazione delle ferie" in (
         clause.provenance.location.quote or ""
     )
+
+
+@pytest.mark.parametrize(
+    "ccnl_id", ["commercio-confcommercio", "terziario-confesercenti"]
+)
+@pytest.mark.parametrize("level", ["OV1", "OV2"])
+def test_the_sales_operators_follow_the_same_clause(ccnl_id: str, level: str) -> None:
+    """Art. 8 of their protocol: "La disciplina sul part-time si applica".
+
+    Commercio 2026, PDF p. 495; Confesercenti 2019, p. 354.
+    """
+    work = load_ccnl(ccnl_id).work_rules
+    assert work is not None
+    clause = work.leave_rules_by_level[level].period_hours
+
+    assert clause is not None
+    assert clause.part_time_only
+
+
+def test_ten_days_of_a_sales_operator() -> None:
+    """OV2 of Commercio, days of 2025 matured at 40 hours and taken at 20.
+
+    1,022.70 + 526.11 + 2.07 = 1,550.88, / 26 = 59.65: ten days at half the
+    hours leave out five full-time ones, 298.25.
+    """
+    added = _november("commercio-confcommercio", "OV2", 40, 20, 2025)
+
+    assert added == Decimal("298.25")
