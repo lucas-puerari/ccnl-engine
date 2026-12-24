@@ -67,13 +67,13 @@
       },
       {
         "kind": "simplification",
-        "text": "SALARY MODEL: the contractual pay structure provides for a separate national base pay and contingenza. For engine purposes they are consolidated into base_salary (monthly total per tranche). The totals are read in the accordo integrativo of 26 June 2024 (pp. 1-2), the same as the FIPE pay tables. fixed_allowances models the function allowance for quadri: Qa=75 EUR and Qb=70 EUR, from Art. 154 of the CCNL of 8 February 2018 (CCNL 2024-2027).",
+        "text": "SALARY MODEL: the contractual pay structure provides for a separate national base pay and contingenza. For engine purposes they are consolidated into base_salary (monthly total per tranche). The totals are read in the accordo integrativo of 26 June 2024 (pp. 3-4, the tables of the collective catering), the same as the FIPE pay tables. fixed_allowances models the function allowance for quadri: Qa=75 EUR and Qb=70 EUR, from Art. 154 of the CCNL of 8 February 2018 (CCNL 2024-2027).",
         "capability": "base_salary",
         "monetary_impact": "no"
       },
       {
         "kind": "simplification",
-        "text": "APPRENTICESHIP (CCNL 8 February 2018, arts. 68 and 72, PDF pp. 74-75, read on the signed scan): the professionalizzante apprentice is paid 80%, 85% and 90% of the qualified pay of the level in the first three years (art. 68 c. 1). Durations (art. 72 c. 1): 36 months for levels 2, 3, 4, 5 and 6s, 24 months for level 6. Level 1, level 7 and the quadri are not destinations of the professionalizzante; the quadri and level 1 are destinations of the alta formazione only (art. 75 c. 4). Art. 75 (PDF p. 77): the first-level apprentice (qualifica, diploma) is paid 50%, 50%, 65% and 70% of the qualified pay on the work hours beyond the training plan, 10% of the qualified pay on the training at the employer (worker-favourable reading of 'di quella che gli sarebbe dovuta', D.Lgs. 81/2015 art. 43 c. 7), nothing on the school hours (dual_apprenticeship primo_livello); the third-level apprentice takes the percentages of art. 68 on the work hours (alta_formazione_ricerca). Art. 74 (PDF p. 76): a seasonal path is paid by the year of the path from the first hire, 95% in the fourth annualità (track professionalizzante_stagionale).",
+        "text": "APPRENTICESHIP (CCNL 8 February 2018, arts. 68 and 72, PDF pp. 74-75, read on the signed scan): the professionalizzante apprentice is paid 80%, 85% and 90% of the qualified pay of the level in the first three years (art. 68 c. 1). Durations (art. 72 c. 1): 36 months for levels 2, 3, 4, 5 and 6s, 24 months for level 6. Level 1, level 7 and the quadri are not destinations of the professionalizzante; the quadri and level 1 are destinations of the alta formazione only (art. 75 c. 4). Art. 75 (PDF p. 77): the first-level apprentice (qualifica, diploma) is paid 50%, 50%, 65% and 70% of the qualified pay on the work hours beyond the training plan, 10% of the qualified pay on the training at the employer (worker-favourable reading of 'di quella che gli sarebbe dovuta', D.Lgs. 81/2015 art. 43 c. 7), nothing on the school hours (dual_apprenticeship primo_livello); the third-level apprentice takes the percentages of art. 68 on the work hours (alta_formazione_ricerca). Art. 74 (PDF p. 76): a seasonal path is paid by the year of the path from the first hire, 95% in the fourth annualità (track professionalizzante_stagionale). Art. 68 c. 4 caps the net pay of the apprentice at that of the qualified worker 'per effetto delle minori trattenute contributive': never reached, since the highest share, 95%, less the 5.84% of the apprentice is 89.45% of the qualified gross, against 90.24% left to the qualified worker after 9.75667%.",
         "capability": "base_salary",
         "monetary_impact": "no"
       },
@@ -4321,7 +4321,7 @@
     "effective_until": null,
     "source": "https://www.fipe.it/wp-content/uploads/2025/02/Tabelle-retributive-2024.pdf",
     "verification_status": "unverified",
-    "source_hash": "2a5f3ae6880aae369e48eb112b4926635e5940865f77796ac1b2d7ef83c1fa63",
+    "source_hash": "81cf76a9dbcd249fb2b4e6888e3084c5f769da6bd0baa967c0229c05f6d5d05d",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -5633,7 +5633,7 @@
           "quote": "(4) A tutto il personale assente nelle giornate di festività, per riposo settimanale, per malattia, infortunio, dovrà essere corrisposta una giornata di retribuzione contrattuale senza alcuna maggiorazione. (6) Il trattamento di cui al presente articolo non è dovuto nei casi di coincidenza delle festività sopra elencate con uno dei giorni di sospensione dal servizio o dalla retribuzione per provvedimenti disciplinari. [Art. 133] (4) Al lavoratore assente nella stessa giornata per riposo settimanale dovrà essere corrisposta una giornata di retribuzione contrattuale senza alcuna maggiorazione. [Art. 159] La retribuzione giornaliera si ottiene dividendo la retribuzione mensile per ventisei."
         },
         "transformation": "The national and weekday holidays of art. 131 c.1 and 4 November (art. 133) falling on the worker's weekly rest day (Employment.weekly_rest_day): one day of the monthly pay of the chain over 26 (art. 159). The statutory holidays on a Sunday stay paid by L. 260/1949 art. 5 when the rest day is another day. The Patrono della Città is EmployerProfile.patron_saint_day: on the rest day it pays the same day. On a day of an AbsenceEvent with the reason disciplinary_suspension the holidays of art. 131 owe nothing (c. 6, 'il trattamento di cui al presente articolo': unpaid_in_suspension); 4 November stands in art. 133, which has no such clause, and stays owed. An absence without a reason keeps the day and gives a notice.",
-        "note": "OCR (tesseract) of the 2018 signed scan; the 2024 renewal of 5 June 2024 amends arts. 114, 135, 161, 183-184 and 199-202, not arts. 131-133. 4 October, a holiday from 2026 (L. 151/2025), is not in the list: its rest day stays open. A rotating rest day is not modelled. The staff paid on the percentuale di servizio take the day on the art. 179 pay (art. 132 c.2), not modelled. The absence for sickness or injury on a holiday (same comma) is in the holiday target of the sickness and of the work injury. L. 260/1949 art. 5 (as replaced by L. 90/1954) owes the Sunday holiday without naming a suspension, and L. 90/1954 art. 2 keeps the holiday pay in a suspension 'indipendente dalla volontà del lavoratore': one that the worker's own conduct brings about is hardly that, but the law does not say it. The CCNL is followed (art. 131 c. 6). The reading not taken, the law owing the day all the same, pays 65.10 EUR more to a level 4 suspended on 1 November 2026.",
+        "note": "OCR (tesseract) of the 2018 signed scan; the 2024 renewal of 5 June 2024 amends arts. 114, 135, 161, 183-184 and 199-202, not arts. 131-133. 4 October, a holiday from 2026, is not in the list, which is closed ('sono le seguenti'): a 4 October on the weekly rest day pays no extra day, 65.10 EUR for a level 4 on Sunday 4 October 2026. The law does not owe it either: L. 151/2025 art. 1 c. 2 adds the day to art. 2 of L. 260/1949, while art. 5 pays the Sunday for its own four days (2 June, 25 April, 1 May, 4 November), and L. 90/1954 art. 3 extends art. 5 to the other holidays only for workers 'retribuiti non in misura fissa'. A rotating rest day is not modelled. The staff paid on the percentuale di servizio take the day on the art. 179 pay (art. 132 c.2), not modelled. The absence for sickness or injury on a holiday (same comma) is in the holiday target of the sickness and of the work injury. L. 260/1949 art. 5 (as replaced by L. 90/1954) owes the Sunday holiday without naming a suspension, and L. 90/1954 art. 2 keeps the holiday pay in a suspension 'indipendente dalla volontà del lavoratore': one that the worker's own conduct brings about is hardly that, but the law does not say it. The CCNL is followed (art. 131 c. 6). The reading not taken, the law owing the day all the same, pays 65.10 EUR more to a level 4 suspended on 1 November 2026.",
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-6",
@@ -7071,6 +7071,128 @@
         ],
         "findings": [
           "The notice of a worker taken over by a new contractor counted the service with the outgoing one. Level 4 hired on 1 September 2025, in service from 1 September 2012, dismissed on 31 August 2026: 3,053.33 before, 45 days, and 1,357.03 now, 20 days."
+        ]
+      },
+      {
+        "id": "2026-12-24-gpt-pubblici-esercizi-fipe-angem-ristorazione-collettiva-recheck",
+        "date": "2026-12-24",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "scope": "Recheck by a separate model in six parts, with 71 open questions on the page images and on the text of the fund, INPS and law documents. It had neither the file nor our answers; signatures were masked. Part 1: arts. 11 to 144 of the CCNL of 8 February 2018 (24 pages). Part 2: arts. 111 to 217 and the renewal of 5 June 2024 (25 pages). Part 3: art. 1, title X (change of contractor), arts. 53, 65-76, 124-134 and 182, Allegati C and F, the pay tables of 26 June 2024, the regulation of Fondo Est, the instructions of Fon.Te. and INPS circ. 71/1985 and 235/1992. Part 4: arts. 13, 111, 114 and 153. Part 5: 4 October in L. 260/1949, L. 90/1954 and L. 151/2025. Part 6: the pay before the renewal, arts. 157-160, 207-210 and 217. Each answer was compared with the file by the process that keeps this file.",
+        "independence": "separate_model",
+        "checked": [
+          "apprenticeship",
+          "dual_apprenticeship",
+          "parameters.employer_funds",
+          "parameters.employer_options",
+          "parameters.employer_options.seasonal_business",
+          "parameters.equalisation_element",
+          "parameters.health_funds",
+          "parameters.health_funds fondo_est",
+          "parameters.hourly_pay",
+          "parameters.renewals",
+          "parameters.seasonal_supplement",
+          "parameters.seniority_increments",
+          "work_rules.absence_fine_cap",
+          "work_rules.absence_rules",
+          "work_rules.board_prices",
+          "work_rules.fine_caps",
+          "work_rules.insured_absence",
+          "work_rules.insured_absence.gender_violence",
+          "work_rules.insured_absence.injury",
+          "work_rules.leave_rules.permit_deadline",
+          "work_rules.notice",
+          "work_rules.notice.fixed_term_end",
+          "work_rules.paid_training",
+          "work_rules.sickness_rules",
+          "work_rules.sickness_rules.holiday",
+          "work_rules.sunday_holidays",
+          "work_rules.supplement_tfr",
+          "work_rules.time_supplements",
+          "work_rules.time_supplements.individual_elements",
+          "work_rules.time_supplements.overtime_bands",
+          "work_rules.union_dues"
+        ],
+        "outcome": "confirmed",
+        "rechecks": [
+          "2026-12-22-ai-pubblici-esercizi-fipe-angem-ristorazione-collettiva-fonte-enrolment-fee",
+          "2026-12-22-ai-pubblici-esercizi-fipe-angem-ristorazione-collettiva-notice-extra-months",
+          "2026-12-23-ai-patron-saint-holiday",
+          "2026-12-23-ai-pubblici-esercizi-fipe-angem-ristorazione-collettiva-absences-fines-notice",
+          "2026-12-23-ai-pubblici-esercizi-fipe-angem-ristorazione-collettiva-supplement-tfr",
+          "2026-12-23-ai-pubblici-esercizi-fipe-angem-ristorazione-collettiva-absence-fine-cap",
+          "2026-12-23-ai-pubblici-esercizi-fipe-angem-ristorazione-collettiva-fondo-est-unpaid-leave",
+          "2026-12-23-ai-pubblici-esercizi-fipe-angem-ristorazione-collettiva-quota-per-absent-day",
+          "2026-12-23-ai-pubblici-esercizi-fipe-angem-ristorazione-collettiva-holiday-denied-sickness",
+          "2026-12-23-ai-pubblici-esercizi-fipe-angem-ristorazione-collettiva-superminimo",
+          "2026-12-23-ai-pubblici-esercizi-fipe-angem-ristorazione-collettiva-holiday-overtime",
+          "2026-12-24-ai-pubblici-esercizi-fipe-angem-ristorazione-collettiva-omitted-fund-in-pay",
+          "2026-12-24-ai-pubblici-esercizi-fipe-angem-ristorazione-collettiva-shared-pay-rules",
+          "2026-12-24-ai-pubblici-esercizi-fipe-angem-ristorazione-collettiva-change-of-contractor"
+        ],
+        "sources": [
+          {
+            "url": "https://fondofonte.it/wp-content/uploads/2025/11/11_2025_ISTRUZIONI-OPERATIVE-PER-LE-AZIENDE_28.11.25.pdf",
+            "sha256": "96d5275f584b7f52ffdcd4dcb883370e51cb1886657789cb584564ac6c54916a"
+          },
+          {
+            "url": "https://www.confcommerciomilano.it/export/sites/unione/doc/contratti_lavoro/contrattazione_collettiva/ccnl_ristorazione_2018.pdf",
+            "sha256": "32a2831b6ff1965adf82da1714f46ac6dc46102971012d6f646368837f72cf85"
+          },
+          {
+            "url": "https://www.fipe.it/wp-content/uploads/2024/06/Contratto-CCNL-05_06_24.pdf",
+            "sha256": "b133dcca1351c72309389e53eeea21cb9b0459c82736423749206d6f11235c43"
+          },
+          {
+            "url": "https://www.fondoest.it/public/uploads/2026-11-26/Regolamento-delle-attivit%C3%A0-2027.pdf",
+            "sha256": "813e3b864457858332fa60489b58e3e67d85f7fd5937eca2ce322d7871033e6a"
+          },
+          {
+            "url": "https://www.fondoest.it/public/uploads/2023-06-21/Circ-3-23-Modifiche-Regolamento-Attivit%C3%A0.pdf",
+            "sha256": "84653f4cc7f0b2ee97f6c4b1fd4f4f600793af808bca9ca85cd6efda9b9c28fb"
+          },
+          {
+            "url": "https://www.fondoest.it/public/uploads/files/circolare%202.16%20mod.%20Regolamento%20+%20all..pdf",
+            "sha256": "58d46b88bb99079e1d0bfd7b5c28beda31a75f6845e7040cd77aebe6bd0b5d96"
+          },
+          {
+            "url": "https://www.fondoest.it/public/uploads/files/CIRCOLARE_2_2010%20-%20Versamento%20volontario.pdf",
+            "sha256": "d309e2e86a79c14dce16c49a25df3e3f1e27fce74316fc8879368b822d0858fa"
+          },
+          {
+            "url": "https://www.confcommerciomilano.it/export/sites/unione/doc/contratti_lavoro/contrattazione_collettiva/ACCORDO-INTEGRATIVO_Tabelle-Retributive_CCNL_P_E_Risto_Collettiva_Commerciale_Turismo.pdf",
+            "sha256": "0e6cb39be926cbf8f461e01a2a841e7141c2d0350b5714feb96176821aedc922"
+          },
+          {
+            "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:legge:1949-05-27;260~art5!vig=2026-12-24",
+            "sha256": "1d2e95884bc3412aced258f00a17220d61c54db8dc53a358ec6f2aaf22b7466e"
+          },
+          {
+            "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:legge:2025-10-08;151~art1!vig=2026-12-24",
+            "sha256": "957795878a3ebfe41dcc4408229acf65517955de654c2492272ec778ef2d67da"
+          },
+          {
+            "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:legge:1954-03-31;90~art3!vig=2026-12-24",
+            "sha256": "5dd9af8e0d85a94c04e8f88050f9696ce91def5a6fb90f9aa7eaf3ffc107a489"
+          },
+          {
+            "url": "https://servizi2.inps.it/servizi/Bussola/VisualizzaDoc.aspx?sVirtualURL=%2FCircolari%2FCircolare+numero+71+del+21-3-1985.htm",
+            "sha256": "c458734062b4f2184933f3afaebd7d14fd81a4a82ec489c33ac1c411f87c9cad"
+          },
+          {
+            "url": "https://servizi2.inps.it/servizi/Bussola/visualizzadoc.aspx?sVirtuAlURL=%2FCircolari%2Fcircolare+numero+235+del+10-10-1992.htm",
+            "sha256": "c61caca9179695dba46999d2754074d59154c9fe6f5f1fd52bf93116e9af9686"
+          }
+        ],
+        "findings": [
+          "MATCH: no value of the file is contradicted. The totals of the ten levels at the five dates of the table of the collective catering, the pay before the renewal, the hourly pay of the extra staff, the increments, the notice, the funds, the union dues and the meals are the same.",
+          "INPS circ. 71/1985 names the 'mense aziendali' among the firms that owe the additional 0.77% when the contract of the pubblici esercizi includes them: the sickness regime of the file.",
+          "SILENT, declared in the file: the length of the notice after a change of contractor (arts. 208, 229 and 230): the reader finds the count of the new employment alone in line with 'ex novo' and the other in need of a rule the pages do not have; the premium of the overtime done on a holiday or on the weekly rest day (arts. 126-132); regular overtime in the TFR base (art. 217, which sends to L. 297/1982).",
+          "AMBIGUOUS, declared in the file: the superminimo in the hourly pay (arts. 157, 159 and 160); 'sola maggiorazione' for the hours added under an elastic clause (art. 82); the enrolment fee of Fondo Est for a full-time fixed term.",
+          "It read as struck out some lines crossed by the scanner's line, the same on every page (arts. 114 c. 1, 164 and 194): they are in force.",
+          "4 October 2026 on a Sunday: neither the agreement nor the three laws give the extra day to a worker paid by the month. The note of the holidays, which left it open, says so now.",
+          "Added to the note on the apprentices, no value moved: the cap of art. 68 c. 4 on their net pay is never reached.",
+          "Not read by it: whether the collective catering is among 'il personale dei Pubblici Esercizi' of art. 95, a declared reading of this file; it reports the words alone. Art. 2120 c.c., to which art. 217 sends."
         ]
       }
     ],
