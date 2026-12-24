@@ -3,7 +3,7 @@
 Minimi: verbale of 11 June 2024 (from 1 June 2024), accord of 24 July 2025
 (from 1 June 2025, 1 September 2025 and 1 June 2026), renewal of 4 June 2026,
 p. 5 (from 1 June 2027 and 1 June 2028).  Scatti: CCNL of 3 July 2017, p. 116.
-Standby and travel: verbali of 19 June 2025 and 17 June 2026.
+Standby and travel: verbali of 11 June 2024, 19 June 2025 and 17 June 2026.
 Quadri: CCNL of 2017, art. 98 (p. 182).  EDR: 10.33 (Protocollo of 31 July
 1992).
 
@@ -135,6 +135,41 @@ def test_the_standby_table(month: int, level: str, amounts: str) -> None:
         event = StandbyEvent(date(2026, month, 8), StandbyKind[kind], Decimal(1))
         result = run(month, event, level=level, category=_category(level))
         assert paid(result, "_evt0") == Decimal(amount), kind
+
+
+@pytest.mark.parametrize(
+    ("group", "amounts"),
+    [
+        pytest.param(0, "5.69 8.56 9.24 37.00 37.68 40.56", id="1-to-3"),
+        pytest.param(1, "6.78 10.63 11.41 44.52 45.29 49.15", id="4-and-5"),
+        pytest.param(2, "7.79 12.81 13.48 51.77 52.44 57.46", id="6-to-9"),
+    ],
+)
+def test_the_standby_table_of_2024(group: int, amounts: str) -> None:
+    """Verbale of 11 June 2024, p. 2: read from the table, no run has 2024."""
+    work = bundled_repository().load_ccnl("metalmeccanico-confapi").work_rules
+    assert work is not None
+    assert work.standby_rules is not None
+    rates = work.standby_rules.bands[group].rates
+    for kind, amount in zip(_KINDS, amounts.split(), strict=True):
+        found = getattr(rates, kind.lower()).value_at(date(2024, 6, 1))
+        assert found == Decimal(amount), kind
+
+
+def test_the_travel_table_of_2024() -> None:
+    """Verbale of 11 June 2024, p. 2: 49.68, 12.90 and 24.83."""
+    work = bundled_repository().load_ccnl("metalmeccanico-confapi").work_rules
+    assert work is not None
+    assert work.travel_allowance is not None
+    quotas = work.travel_allowance.quotas
+    assert quotas is not None
+    for series, amount in (
+        (quotas.whole, "49.68"),
+        (quotas.meal, "12.90"),
+        (quotas.overnight, "24.83"),
+    ):
+        assert series is not None
+        assert series.value_at(date(2024, 6, 1)) == Decimal(amount)
 
 
 def test_an_hour_and_a_call_of_the_standby() -> None:

@@ -92,7 +92,7 @@
       },
       {
         "kind": "info",
-        "text": "TRANCHES: June 2024 from the signed verbale of 11 June 2024; June 2025 from the verbale of 19 June 2025; September 2025 from the printed minimi of the accordo of 24 July 2025; June 2026 from the verbale of 17 June 2026 (IPCA 2025 absorbed); June 2027 and June 2028 from the renewal of 4 June 2026 (p. 5, ratified 23 July 2026), raised in those Junes only for the IPCA above 2.653% and 2.729%. The accordo of 24 July 2025 and the renewal restate the minimo at 31 December 2024 of level 1 as 1566.94 (verbale 1566.89) and the June 2025 minimi of levels 1, 2, 4, 5, 9 one to five cents apart from the verbale of 19 June 2025: the verbale values are kept, as derived."
+        "text": "TRANCHES: June 2024 from the signed verbale of 11 June 2024; June 2025 from the verbale of 19 June 2025; September 2025 from the printed minimi of the accordo of 24 July 2025; June 2026 from the verbale of 17 June 2026 (IPCA 2025 absorbed); June 2027 and June 2028 from the renewal of 4 June 2026 (p. 5, ratified 23 July 2026), raised in those Junes only for the IPCA above 2.653% and 2.729%. The accordo of 24 July 2025 and the renewal restate the minimo at 31 December 2024 of level 1 as 1566.94: the 1566.89 of the verbale stands for its own year. For June 2025 they restate levels 1, 2, 4, 5 and 9 one to five cents apart from the verbale of 19 June 2025: the accordo, the later text, is taken."
       },
       {
         "kind": "info",
@@ -566,7 +566,7 @@
           "section": "Art. 41 - Aumenti periodici di anzianità; Art. 10 (p. 49)",
           "quote": "Il lavoratore per ogni biennio di anzianità di servizio prestato [...] in vigore dal 1° gennaio 2001 [...] Il numero massimo degli aumenti periodici maturabili è pari a 5. | Ai fini della maturazione degli aumenti periodici di anzianità, a decorrere dal 1° novembre 2018, il periodo di apprendistato sarà computato nella misura del 65%."
         },
-        "transformation": "Five biennial increments, amounts of the column 'in vigore dal 1° gennaio 2001', from the first day of the month after the biennio (p. 116). Apprentices accrue none during the apprenticeship (apprentice_amount 0): Art. 10 p. 49 counts the period, at 65% from 1 November 2018, only for the worker kept on ('Al lavoratore che venga mantenuto in servizio'). apprenticeship_credit_share 0.65 credits 65% of the completed apprenticeship (SeniorityFact.apprenticeship_months) towards the increments of the worker kept on; the credited months are not rounded, as the text is silent.",
+        "transformation": "Five biennial increments, amounts of the column 'in vigore dal 1° gennaio 2001', from the first day of the month after the biennio (p. 116). Apprentices accrue none during the apprenticeship (apprentice_amount 0): Art. 10 p. 49 counts the period, at 65% from 1 November 2018, only for the worker kept on ('Al lavoratore che venga mantenuto in servizio'). apprenticeship_credit_share 0.65 credits 65% of the completed apprenticeship (SeniorityFact.apprenticeship_months) towards the increments of the worker kept on; the credited months are not rounded, as the text is silent. Norme transitorie (pp. 116-118): the workers 'in forza alla data del 17 luglio 1979' keep the amounts matured to 31 December 1979 and, those of the former Parte terza, go on to twelve increments: both are on the payslip and not in the text, so the run asks for them (SeniorityFact.earned).",
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-5",
@@ -585,6 +585,14 @@
             "valid_until": null,
             "value": "0"
           }
+        ]
+      },
+      "frozen_cohort": {
+        "in_service_on": "1979-07-17",
+        "categories": [
+          "operaio",
+          "impiegato",
+          "quadro"
         ]
       }
     },
@@ -4374,7 +4382,7 @@
     "effective_until": null,
     "source": "https://www.uilmnazionale.it/wp-content/uploads/2026/06/20260604-CCNL-Unionmeccanica-Confapi-2025-2028.pdf",
     "verification_status": "unverified",
-    "source_hash": "6d9851a598142871abc06320a96192cfa78372e3a0281eeb09231cf3434452a6",
+    "source_hash": "88dcc62c94e722ec5d523256e9d2aea196d917acd96d8a3e4489da6e64bd6da6",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -10560,7 +10568,8 @@
           "parameters.health_funds",
           "work_rules.sickness_rules.owed",
           "work_rules.insured_absence.parental_none",
-          "work_rules.parental_hourly"
+          "work_rules.parental_hourly",
+          "parameters.seniority_increments.frozen_cohort"
         ],
         "outcome": "corrected",
         "sources": [
@@ -10583,7 +10592,8 @@
           "The extraordinary quota of December was missing.",
           "The six groups of 8 hours of the steel sector were missing.",
           "A missed medical check did not take the employer's sick pay away.",
-          "The silence on the pay of the parental leave was not recorded."
+          "The silence on the pay of the parental leave was not recorded.",
+          "The staff in service on 17 July 1979 had the five increments of the table and no question."
         ]
       }
     ],

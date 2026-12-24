@@ -25,11 +25,17 @@ from typing import TYPE_CHECKING
 import pytest
 
 from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.inputs import PensionFundEnrolment, SeniorityFact, SenioritySource
+from ccnl_engine.inputs import (
+    EarnedIncrements,
+    PensionFundEnrolment,
+    SeniorityFact,
+    SenioritySource,
+)
 from tests.knowledge.ccnl_engine.confapi_cases import run
 from tests.knowledge.ccnl_engine.federmeccanica_cases import paid
 
 if TYPE_CHECKING:
+    from ccnl_engine import PeriodResult
     from ccnl_engine.fund.health.models import ContractualFund
 
 pytestmark = pytest.mark.census("metalmeccanico-confapi")
@@ -159,3 +165,26 @@ def test_the_earlier_fixed_terms_in_the_scatti(earlier: int, scatto: str) -> Non
     )
     result = run(9, hired=date(2026, 1, 1), seniority=fact)
     assert paid(result, "seniority_2026-09-regular") == Decimal(scatto)
+
+
+def test_the_increments_of_the_staff_of_1979() -> None:
+    """Pp. 116-118: on the payslip of who was in service on 17 July 1979.
+
+    Hired a day later, the five of the table: 5 x 29.64 = 148.20.
+    """
+
+    def _of(hired: date, earned: EarnedIncrements | None) -> PeriodResult:
+        fact = SeniorityFact(
+            560, date(2026, 9, 1), SenioritySource.PAYSLIP, earned=earned
+        )
+        return run(9, hired=hired, seniority=fact)
+
+    old = date(1979, 7, 17)
+    asked = {i.code for i in _of(old, None).issues}
+    stated = _of(old, EarnedIncrements(12, Decimal("250.00")))
+    later = _of(date(1979, 7, 18), None)
+
+    assert "frozen_increments_unknown" in asked
+    assert paid(stated, "seniority_2026-09-regular") == Decimal("250.00")
+    assert paid(later, "seniority_2026-09-regular") == Decimal("148.20")
+    assert "frozen_increments_unknown" not in {i.code for i in later.issues}

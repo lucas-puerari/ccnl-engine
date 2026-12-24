@@ -49,6 +49,7 @@ def test_the_subsector_of_a_reduced_share_is_accepted() -> None:
     assert subsectors_of(canteens) == {"ristorazione_scolastica"}
 
 
+@pytest.mark.census("metalmeccanico-confapi")
 def test_the_subsectors_of_the_extra_permits_are_accepted() -> None:
     """Confapi art. 21 gives 8 hours to ten sub-sectors; art. 24 is the steel."""
     confapi = load_ccnl("metalmeccanico-confapi")
