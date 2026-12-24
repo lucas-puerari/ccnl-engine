@@ -1451,11 +1451,13 @@
         "section": "Art. 99"
       },
       "discriminant": "missed_control_deduction",
-      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-pmi-confapi-aniem.json",
-      "calculation": "sickness",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Deduct all sick pay first 10 days, half thereafter for unjustified missed control; exclude hospitalization."
+      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-pmi-confapi-aniem.json#work_rules.sickness_rules.owed",
+      "calculation": "src/ccnl_engine/sickness/owed/rules.py",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_building_clerks_injury_text.py::test_a_missed_check_takes_the_pay_away[confapi]"
+      ],
+      "remediation": "Impiegati and quadri. OPEN for the operai: the loss of art. 99 is not computed on their hourly coefficients, and a missed check stops their run."
     },
     {
       "id": "sickness_operai_apprentice",
@@ -1891,11 +1893,14 @@
         "section": "Art. 67"
       },
       "discriminant": "impiegati",
-      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-pmi-confapi-aniem.json",
-      "calculation": "workplace_injury",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Verify offset of INAIL benefit, excess-duration 50% and sickness-based rates; collect test."
+      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-pmi-confapi-aniem.json#work_rules.injury_rules_by_category.impiegato",
+      "calculation": "src/ccnl_engine: workplace_injury",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_building_clerks_injury_text.py::test_the_injury_is_paid_whole[confapi]",
+        "tests/knowledge/ccnl_engine/absence/test_building_clerks_injury_text.py::test_past_six_months_the_rate_goes_down[confapi]"
+      ],
+      "remediation": "Recheck arts. 66 and 67 at the next renewal."
     },
     {
       "id": "workplace_injury_operai",
