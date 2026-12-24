@@ -18,6 +18,10 @@ month the ente withholds 8.85% for the pension, 0.35% for the credit fund and,
 in the TFS, 2.50% on 80%; it pays 23.80% and, in the TFS, 3.60% on 80%.  A leave
 paid whole changes none of them: 203.39 + 8.04 + 45.96 = 257.39.
 
+The daily rests of the first year are hours of work for the pay (D.Lgs. 151/2001
+art. 39 c. 2).  The last pay of the extraordinary leave holds the rateo of the
+thirteenth (INPS messaggio 30/2024, on the view of the Ministry of Economy).
+
 After the thirty days art. 34 D.Lgs. 151/2001 gives 80% for two months and 30%
 for the others.  The pension follows the pay, the TFS stays on the whole pay
 (INPS messaggio 2968/2020), the credit fund too (circ. 81/2015 par. 1.1).
@@ -25,6 +29,7 @@ for the others.  The pension follows the pay, the TFS stays on the whole pay
 
 from __future__ import annotations
 
+from dataclasses import replace
 from datetime import date
 from decimal import Decimal
 from typing import TYPE_CHECKING
@@ -38,8 +43,10 @@ from ccnl_engine.events import (
     ExtraordinaryLeaveEvent,
     GenderViolenceLeaveEvent,
     HourlyParentalLeaveEvent,
+    InpsSicknessBase,
     LeaveHours,
     MaternityLeaveEvent,
+    NursingRestEvent,
     ParentalLeaveEvent,
     ParentalLeaveTaken,
     PaternityLeaveEvent,
@@ -160,6 +167,9 @@ _WHOLE = {
     "parental-first-days": _parental(0, (0, 0, 0)),
     "parental-to-the-thirtieth-day": _parental(25, (25, 25, 0)),
     "parental-by-the-hour": _by_the_hour("0", 0),
+    "nursing-rests": NursingRestEvent(
+        tuple(LeaveHours(day, Decimal(2)) for day in _WEEK), _BORN
+    ),
     "violence": GenderViolenceLeaveEvent(days=_WEEK),
     "violence-half-day": GenderViolenceLeaveEvent(
         days=(), hours=(LeaveHours(_WEEK[0], Decimal("3.6")),)
@@ -232,6 +242,34 @@ def test_the_later_days_of_parental_leave(
     assert result.period_employer_cost == (
         _MONTHLY - Decimal(lost) + Decimal(ente) + Decimal("66.19")
     )
+
+
+@pytest.mark.parametrize(
+    ("before", "paid_whole", "more"),
+    [
+        # 353.56 x 252.80 / 2,298.21 = 38.89 on 252.80 of shift pay.
+        ("2551.01", 30, "38.89"),
+        # Three days of five: 212.14 of them, 23.34 more.
+        ("2551.01", 28, "23.34"),
+        ("2551.01", 0, None),
+        ("2298.21", 30, None),
+        (None, 30, None),
+    ],
+    ids=["shifts", "three-days", "first-days", "no-shift", "not-stated"],
+)
+def test_shift_pay_the_reduced_days_may_be_owed(
+    before: str | None, paid_whole: int, more: str | None
+) -> None:
+    """Art. 2 c. 2 D.Lgs. 151/2001 may ask more: a notice, not a blocker."""
+    base = None if before is None else InpsSicknessBase(Decimal(before), Decimal(0))
+    taken = (paid_whole, paid_whole, 0)
+
+    result = run(replace(_parental(paid_whole, taken), parental_base_pay=base))
+
+    found = [i for i in result.issues if i.code == "public_leave_statutory_floor"]
+    assert [f"up to {more} more" in i.message for i in found] == [True] * bool(more)
+    assert result.period_net == run(_parental(paid_whole, taken)).period_net
+    assert _blockers(result) == set()
 
 
 @pytest.mark.parametrize(

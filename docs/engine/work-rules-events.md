@@ -208,7 +208,8 @@ A public administration pays these leaves itself, with ordinary pay (D.Lgs.
 151/2001 art. 2 c. 2): no INPS indemnity and no base of the month before. The
 days are deducted and the share the agreement or the law gives is paid back.
 `work_rules.insured_absence.employer_paid` holds one clause for each leave:
-maternity, paternity, parental, sickness of a child, violence, L. 104/1992.
+maternity, paternity, parental, sickness of a child, violence, L. 104/1992. The
+daily rests of the first year are hours of work for the pay (art. 39 c. 2).
 
 | Leave | Paid | Pension | TFS or TFR | Credit fund and life insurance |
 |---|---|---|---|---|
@@ -219,11 +220,13 @@ maternity, paternity, parental, sickness of a child, violence, L. 104/1992.
 
 The first days of parental leave are days of the statutory leave, so they use
 up the months at 80%. The extraordinary leave is set by the law and needs no
-clause; the ceiling is the yearly total less the pension contributions of the
+clause; its last pay holds the rateo of the 13th, and the ceiling is the yearly total less the pension contributions of the
 administration (`extraordinary_leave.yearly_totals`). For the sickness of a
 child the `AbsenceEvent` of reason `child_sickness` states `child_born_on` and
 `child_paid_days_before`; each is a `missing_fact` when absent, and a leave paid
-only in part is refused. A leave without a clause in the bundle posts nothing
+only in part is refused. The days at 80% or 30% are paid on the fixed pay: where
+`parental_base_pay` states more, the notice `public_leave_statutory_floor` names
+what the indemnity of the law could add for shifts and variable pay. A leave without a clause in the bundle posts nothing
 and is `incomplete` (`public_leave_clause_unread`).
 
 ### Notice of termination

@@ -42,7 +42,8 @@ from ccnl_engine.absence.insured.public.services import (
     clause_unread,
     post_public_leave,
 )
-from ccnl_engine.decision.models import CalculationIssue
+from ccnl_engine.decision.models import CalculationIssue, CalculationStatus, IssueCause
+from ccnl_engine.pay_item.rounding.policies import money
 
 if TYPE_CHECKING:
     from collections.abc import Mapping
@@ -52,11 +53,21 @@ if TYPE_CHECKING:
         HourlyParentalLeaveEvent,
     )
     from ccnl_engine.absence.insured.parental.inputs import ParentalLeaveEvent
+    from ccnl_engine.absence.insured.public.models import EmployerPaidLeave
     from ccnl_engine.absence.insured.public.rules import PublicPayer
+    from ccnl_engine.absence.insured.rules import MonthPay
     from ccnl_engine.absence.insured.services import InsuredTerms
     from ccnl_engine.event.handlers import EventEffect, _EventHandlerCtx
+    from ccnl_engine.sickness.base.inputs import InpsSicknessBase
 
-__all__ = ["handle_public_parental", "handle_public_parental_hours"]
+__all__ = [
+    "STATUTORY_FLOOR",
+    "handle_public_parental",
+    "handle_public_parental_hours",
+]
+
+#: The indemnity of the law, on a month with variable pay, could be more.
+STATUTORY_FLOOR = "public_leave_statutory_floor"
 
 _ZERO = Decimal(0)
 _ONE = Decimal(1)
@@ -87,6 +98,58 @@ def _public_pay(
         outside_tfs=paid_back(deduction, unpaid, units),
         figurative=deduction - paid,
     )
+
+
+def _floor_notice(
+    before: InpsSicknessBase | None,
+    pay: MonthPay,
+    paid: Decimal,
+) -> list[CalculationIssue]:
+    """Say what the variable pay of the month before could add to the leave.
+
+    The pay of an administration "non può essere inferiore" to the indemnity
+    (art. 2 c. 2 D.Lgs. 151/2001), which art. 23 computes on the shift
+    allowances too; INPS messaggio 2968/2020 leaves the pay tied to the
+    presence out of the pay of these days.  The run follows the second.
+
+    Args:
+        before: The pay of the month before the leave, when stated.
+        pay: The pay of the month.
+        paid: What the leave is paid at the share of the law.
+
+    Returns:
+        A notice that names the difference, none without variable pay.
+    """
+    if not paid or before is None or before.theoretical_pay <= pay.monthly:
+        return []
+    more = money(paid * (before.theoretical_pay / pay.monthly - _ONE))
+    return [
+        CalculationIssue(
+            code=STATUTORY_FLOOR,
+            message=(
+                f"the month before the leave has {before.theoretical_pay} of pay, "
+                f"more than the {pay.monthly} of fixed pay the days are paid on: if "
+                "the indemnity of the law, which holds the shift and variable pay, "
+                "is the least due (art. 2 c. 2 D.Lgs. 151/2001), the days after the "
+                f"first ones are owed up to {more} more"
+            ),
+            status=CalculationStatus.PROVISIONAL,
+            capability=PARENTAL,
+            cause=IssueCause.CONDITION,
+            blocks=False,
+        )
+    ]
+
+
+def _reduced(
+    shares: dict[date, Decimal], clause: EmployerPaidLeave
+) -> dict[date, Decimal]:
+    """Return the shares of the days after those the clause pays.
+
+    Returns:
+        The share of each day, zero for a day at the share of the clause.
+    """
+    return {d: s if s < clause.share else _ZERO for d, s in shares.items()}
 
 
 def handle_public_parental(
@@ -125,6 +188,11 @@ def handle_public_parental(
             before is None, missing_sixth_end=False, cohort_unknown=days.cohort_unknown
         ),
         *income,
+        *_floor_notice(
+            event.parental_base_pay,
+            terms.pay,
+            paid_back(pay.deduction, _reduced(in_span, clause), units),
+        ),
     ]
     return effect
 
@@ -174,6 +242,14 @@ def handle_public_parental_hours(
         days.rates(), [*in_span], event.individual_income, PARENTAL
     )
     local = agreement_issue(event.local_hourly_agreement, PARENTAL)
-    effect.issues = [*issues, *(i for i in (income, local) if i is not None)]
+    effect.issues = [
+        *issues,
+        *(i for i in (income, local) if i is not None),
+        *_floor_notice(
+            event.parental_base_pay,
+            terms.pay,
+            paid_back(deduction, _reduced(in_span, clause), taken),
+        ),
+    ]
     effect.limitations = _limitations((), rule, unpublished=unpublished)
     return effect

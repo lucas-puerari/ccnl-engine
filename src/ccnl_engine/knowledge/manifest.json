@@ -13,7 +13,7 @@
       "valid_to": null,
       "ruleset_id": "law/insured-absence-rates",
       "ruleset_version": "1.0",
-      "source_hash": "bd5297f67ae9d1d956f040405e2b84681a997a9dc591cc86d9cf4c1b2ffb3cea",
+      "source_hash": "ab52980c7af3ed496c727c4eb77b81d9fdfc87e820991fb310b9e09cdf26b50e",
       "source_type": "official_primary",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "absence/insured/rates.json.gz",
