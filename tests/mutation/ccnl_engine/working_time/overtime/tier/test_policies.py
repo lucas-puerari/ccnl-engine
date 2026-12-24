@@ -65,6 +65,28 @@ def test_no_notice_without_the_tier() -> None:
     assert _notices(replace(_EVENT, multiplier=Decimal("1.30"))) == ()
 
 
+_AGIDAE = CCNLOvertimeBands.of(load_ccnl("scuole-private-agidae"), 2026)
+
+
+def test_a_band_without_tiers_names_the_case_left_out() -> None:
+    """AGIDAE art. 52 c. 7: three hours at 35%, not those of a teacher."""
+    event = replace(_EVENT, kind=OvertimeKind.WEEKDAY)
+    (notice,) = _notices(event, _AGIDAE)
+    assert notice.message == (
+        "overtime on 2026-03-07: 3h paid at 1.35 (OT_DIURNO), which the clause "
+        "does not pay to: a docente, whose extra hours follow art. 49; pass an "
+        "explicit multiplier in that case"
+    )
+    assert _notices(replace(event, multiplier=Decimal("1.35")), _AGIDAE) == ()
+
+
+def test_a_band_in_eur_per_hour_has_no_premium_to_name() -> None:
+    """Without a percentage there is no rate to except from."""
+    event = replace(_EVENT, kind=OvertimeKind.WEEKDAY)
+    rate = replace(resolve_overtime_rate(event, _AGIDAE), supplement=None)
+    assert exception_notices(event, rate, _AGIDAE) == ()
+
+
 def test_the_notice_does_not_block_the_run() -> None:
     """3 h x 10: 2 x 12.50 + 15.00 = 40.00, the overtime not blocked."""
     result = _run(_EVENT)

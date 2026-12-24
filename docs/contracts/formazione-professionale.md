@@ -46,7 +46,7 @@ Derived from the capability registry. The scenario features and the ones outside
 |---|---|---|
 | **Extraction method** | 🤖 AI-assisted | How the values were read from the sources |
 | **Extraction review** | 🟢 Verified | Whether a person checked the extracted file against its sources |
-| **Rule provenance** | 3 verified / 36 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md#provenance-status)) |
+| **Rule provenance** | 7 verified / 33 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md#provenance-status)) |
 | **Ruleset confidence** | 🔴 Unverified | The confidence the ruleset declares as a whole |
 | **Readiness** | 🧪 Exploratory | Whether runs of this contract can be paid in `operational` mode ([tiers](../trust/what-is-verified.md#the-three-tiers)) |
 
@@ -70,6 +70,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-12-05 | claude-opus-5-5 (ai) | Residuals the signed texts leave open, settled by the maintainer decisions of 2026-12-05: accrual_fraction_silent. | corrected | A fraction of a month of more than 15 days counts as a whole month for the extra-month ratei, the rule of the CCNLs that state one, where the texts read are silent (maintainer decision of 2026-12-05, parameters.accrual_rule). |
 | 2026-12-22 | claude-opus-5-6 (ai) | Arts. 57, 60 and 61 (PDF pp. 40 and 42): the pay of the indemnity in lieu of notice and its place in the TFR, against arts. 2118 and 2121 c.c. (Normattiva). | corrected | The provenance said that the ratei of the extra months are set only where the text states them, while the run always pays them. The clause makes the indemnity of every continuous element, the 13th among them. The amount does not change.<br>The indemnity was out of the TFR base while the text counts the notice there: it is now in it. |
 | 2026-12-23 | gpt-6-sol (ai) | Blind reading by a separate model of the text named in the sources alone: on which pay the notice not given is owed by the employer and by the worker, and whether the indemnity is in the TFR. The model was asked what the clauses say and leave open, without the reading of this file; its quotes were then looked up in the text. | flagged | The 13th is not named: it enters if it is an element paid 'con carattere continuativo' (art. 60 c. 2). Not confirmed by the text, nor denied.<br>Open: art. 57 c. 3 makes the notice paid in lieu 'utile a tutti gli effetti contrattuali', art. 60 c. 3 takes away the rights that would mature in it. The file records both readings for the TFR.<br>The text sets no debt of the worker and no withholding. |
+| 2026-12-23 | claude-opus-5-6 (ai) | Overtime: art. 38, PDF p. 48 and 49 (page images); law 260/1949 art. 2 (Normattiva). | corrected | Overtime on a holiday at night had no rate and was refused: 50%.<br>Overtime on a Sunday with the rest on another day stays that of a working day: open question.<br>15% and 30% match. |
 
 ## Salary table
 
