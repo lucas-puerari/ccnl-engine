@@ -418,22 +418,6 @@
       "remediation": "Art. 110 c. 1 (PDF p. 153), 'competono 15 giorni consecutivi di riposo biologico da fruirsi entro l’anno solare di riferimento in una unica soluzione': fifteen days of rest: a paid absence of a monthly-paid worker: the month's pay runs on unchanged and the tredicesima and the ferie accrue, so the run needs no event and computes nothing of its own."
     },
     {
-      "id": "child_sickness_deducted",
-      "institute": "absence",
-      "variant": "all",
-      "discriminant": "applies_when.trigger = path",
-      "rule": "SICKNESS OF A CHILD. Thirty days a year up to the third year of the child have the whole pay (CCNL 27.10.2025 art. 44 c. 4, PDF p. 64). An AbsenceEvent of reason child_sickness is deducted as an unpaid absence: a week of a nurse loses 399.34 that is due. Without the reason the run cannot tell it from an unpaid absence.",
-      "calculation": "ccnl/sanita-aran:coverage.notes",
-      "state": "absent",
-      "remediation": "Allow an absence reason the employer pays in full, and list child_sickness with it.",
-      "origin": "seeded",
-      "links": {
-        "limitations": [
-          "sanita-aran/child_sickness_deducted"
-        ]
-      }
-    },
-    {
       "id": "collaboration_pay_direct_intramural",
       "institute": "collaboration_pay",
       "variant": "direct_intramural",
@@ -477,22 +461,6 @@
       "state": "absent",
       "scenarios": [],
       "remediation": "The ente pays the leave as ordinary pay; the engine pays the INPS indemnity instead, free of contributions. A run that states the leave is blocked. Needs a rule for the leaves a public employer pays: the gross is right, the three days of a nurse are 265.19 without contributions, 18.59 of net too much."
-    },
-    {
-      "id": "disability_permits_paid_by_ente",
-      "institute": "disability_permits",
-      "variant": "all",
-      "discriminant": "applies_when.trigger = run",
-      "rule": "PERMITS OF L. 104/1992. The three days a month are paid by the ente (CCNL 27.10.2025 art. 39 c. 1, PDF p. 57), with every contribution. The run pays them as an INPS indemnity: the gross is right, but no contribution is withheld, and three days of a nurse have 18.59 of net too much.",
-      "calculation": "ccnl/sanita-aran:coverage.notes",
-      "state": "absent",
-      "remediation": "Pay the leave as ordinary pay of the ente, with every contribution, in place of the INPS indemnity of the private sector.",
-      "origin": "seeded",
-      "links": {
-        "limitations": [
-          "sanita-aran/disability_permits_paid_by_ente"
-        ]
-      }
     },
     {
       "id": "disciplinary_deduction_four_hours_max",
@@ -619,22 +587,6 @@
       "links": {
         "limitations": [
           "sanita-aran/life_saving_therapy_counted"
-        ]
-      }
-    },
-    {
-      "id": "maternity_paid_by_ente",
-      "institute": "maternity_leave",
-      "variant": "all",
-      "discriminant": "applies_when.trigger = run",
-      "rule": "MATERNITY LEAVE. The ente pays the whole pay with every contribution (CCNL 27.10.2025 art. 44 c. 2, PDF p. 64). The run pays the INPS indemnity of the private sector, free of contributions: a nurse on leave for the whole of March 2026 has 2,070.18 in place of 2,298.21.",
-      "calculation": "ccnl/sanita-aran:coverage.notes",
-      "state": "absent",
-      "remediation": "Pay the leave as ordinary pay of the ente, with every contribution, in place of the INPS indemnity of the private sector.",
-      "origin": "seeded",
-      "links": {
-        "limitations": [
-          "sanita-aran/maternity_paid_by_ente"
         ]
       }
     },
@@ -935,22 +887,6 @@
       "remediation": "The ente pays the leave as ordinary pay; the engine pays the INPS indemnity instead, free of contributions. A run that states the leave is blocked. Needs a rule for the leaves a public employer pays: a nurse in March 2026 has 2,070.18 in place of 2,298.21, and for five days of paternity leave 417.38 in place of 441.95."
     },
     {
-      "id": "parental_paid_by_ente",
-      "institute": "parental_leave",
-      "variant": "all",
-      "discriminant": "applies_when.trigger = run",
-      "rule": "PARENTAL LEAVE. The first thirty days have the whole pay (CCNL 27.10.2025 art. 44 c. 3, PDF p. 64), paid by the ente with every contribution. The run pays the INPS indemnity, free of contributions: the first week of a nurse has 333.90 in place of 441.95. The later days are paid as an INPS indemnity too.",
-      "calculation": "ccnl/sanita-aran:coverage.notes",
-      "state": "absent",
-      "remediation": "Pay the leave as ordinary pay of the ente, with every contribution, in place of the INPS indemnity of the private sector.",
-      "origin": "seeded",
-      "links": {
-        "limitations": [
-          "sanita-aran/parental_paid_by_ente"
-        ]
-      }
-    },
-    {
       "id": "part_time_fixed_periodic_pay",
       "institute": "part_time",
       "variant": "fixed_periodic_pay",
@@ -1026,22 +962,6 @@
       "state": "not_applicable",
       "scenarios": [],
       "remediation": "Art. 75 c. 11 (PDF p. 113), 'sono applicati ai dipendenti a tempo parziale anche in misura non frazionata o non': The amount is set by the ente or by its own agreement, none in the national text: the caller states it as a productivity bonus, whole or in proportion as the agreement says."
-    },
-    {
-      "id": "paternity_paid_by_ente",
-      "institute": "paternity_leave",
-      "variant": "all",
-      "discriminant": "applies_when.trigger = run",
-      "rule": "PATERNITY LEAVE. The ente pays the whole pay with every contribution (CCNL 27.10.2025 art. 44 c. 2, PDF p. 64). The run pays the INPS indemnity, free of contributions: five days of a nurse have 417.38 in place of 441.95.",
-      "calculation": "ccnl/sanita-aran:coverage.notes",
-      "state": "absent",
-      "remediation": "Pay the leave as ordinary pay of the ente, with every contribution, in place of the INPS indemnity of the private sector.",
-      "origin": "seeded",
-      "links": {
-        "limitations": [
-          "sanita-aran/paternity_paid_by_ente"
-        ]
-      }
     },
     {
       "id": "patient_care_allowance_eligible_profiles",
@@ -2192,22 +2112,6 @@
       "state": "absent",
       "scenarios": [],
       "remediation": "The ente pays the leave as ordinary pay; the engine pays the INPS indemnity instead, free of contributions. A run that states the leave is blocked. Needs a rule for the leaves a public employer pays: a week of a nurse has 417.38 in place of 441.95."
-    },
-    {
-      "id": "violence_leave_paid_by_ente",
-      "institute": "gender_violence_leave",
-      "variant": "all",
-      "discriminant": "applies_when.trigger = run",
-      "rule": "LEAVE OF THE VICTIMS OF VIOLENCE. The pay is that of the maternity leave (CCNL 2.11.2022 art. 53 c. 3, PDF p. 77), paid by the ente with every contribution. The run pays the INPS indemnity, free of contributions: five days of a nurse have 417.38 in place of 441.95.",
-      "calculation": "ccnl/sanita-aran:coverage.notes",
-      "state": "absent",
-      "remediation": "Pay the leave as ordinary pay of the ente, with every contribution, in place of the INPS indemnity of the private sector.",
-      "origin": "seeded",
-      "links": {
-        "limitations": [
-          "sanita-aran/violence_leave_paid_by_ente"
-        ]
-      }
     },
     {
       "id": "working_time_dressing_time",

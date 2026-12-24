@@ -5,7 +5,8 @@ The fields of :class:`~ccnl_engine.events.PaternityLeaveEvent`,
 :class:`~ccnl_engine.events.FlexibilityWeekEvent`,
 :class:`~ccnl_engine.events.MilitaryRecallEvent`,
 :class:`~ccnl_engine.events.PollingDutyEvent` and
-:class:`~ccnl_engine.events.StudyPermitEvent`.
+:class:`~ccnl_engine.events.StudyPermitEvent`, and the two of
+:class:`~ccnl_engine.events.AbsenceEvent` on the sickness of a child.
 """
 
 from __future__ import annotations
@@ -23,6 +24,20 @@ __all__ = ["LEAVE_DEFAULTS"]
 
 #: Classification of each defaulted field of these events.
 LEAVE_DEFAULTS: Mapping[str, FieldDefault] = {
+    "AbsenceEvent.child_born_on": requires_fact(
+        "absence",
+        "event.child_born_on",
+        FactEnforcement.REPORTED,
+        "the sickness of the child of a public employee, which the agreement "
+        "pays up to a birthday; any other absence does not read it",
+    ),
+    "AbsenceEvent.child_paid_days_before": requires_fact(
+        "absence",
+        "event.child_paid_days_before",
+        FactEnforcement.REPORTED,
+        "the days of the year already paid for that child; any other absence "
+        "does not read them",
+    ),
     "PaternityLeaveEvent.paternity_base_pay": requires_fact(
         "paternity_leave",
         "event.paternity_base_pay",

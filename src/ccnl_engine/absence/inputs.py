@@ -108,6 +108,12 @@ class AbsenceEvent:
             :data:`UNJUSTIFIED_ABSENCE` and :data:`IMPUTABLE_ABSENCE`: a CCNL
             may owe no holiday pay in them.  ``None`` for an unpaid absence of
             a reason not stated.
+        child_born_on: Birth of the sick child, for a public employee: the
+            agreements pay the leave up to a birthday.  ``None`` for any other
+            absence, not known for the sickness of a child.
+        child_paid_days_before: Calendar days of the year of that child the
+            administrations of the two parents already paid for its sickness,
+            read with ``child_born_on``.
     """
 
     event_date: date
@@ -118,6 +124,8 @@ class AbsenceEvent:
     no_pay_due: bool | None = None
     working_days: int | None = None
     reason: str | None = None
+    child_born_on: date | None = None
+    child_paid_days_before: int | None = None
 
     def __post_init__(self) -> None:  # noqa: D105
         feature = "absence"
@@ -136,6 +144,7 @@ class AbsenceEvent:
         require_date(
             self.end_date, "AbsenceEvent.end_date", feature=feature, optional=True
         )
+        self._check_child(feature)
         for name in ("suspends_accrual", "no_pay_due"):
             if getattr(self, name) is not None:
                 require_bool(
@@ -155,6 +164,16 @@ class AbsenceEvent:
                 minimum=1,
                 maximum=len(self.days),
             )
+
+    def _check_child(self, feature: str) -> None:
+        name = "AbsenceEvent.child_born_on"
+        require_date(self.child_born_on, name, feature=feature, optional=True)
+        if self.child_born_on is not None and self.child_born_on > self.event_date:
+            msg = f"{name} must not follow event_date"
+            raise InvalidInputError(msg, field=name, feature=feature)
+        if self.child_paid_days_before is not None:
+            name = "AbsenceEvent.child_paid_days_before"
+            require_int(self.child_paid_days_before, name, feature=feature, minimum=0)
 
     @property
     def days(self) -> tuple[date, ...]:

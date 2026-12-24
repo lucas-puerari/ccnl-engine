@@ -181,6 +181,12 @@
         "amount": "119.14"
       }
     ],
+    "yearly_totals": [
+      {
+        "year": 2026,
+        "amount": "57836.96"
+      }
+    ],
     "provenance": {
       "status": "derived",
       "location": {
@@ -195,7 +201,7 @@
         "quote": "2026 57.836,96 43.486,00 119,14 43.486,00 836,27 119,14"
       },
       "transformation": "The indemnity of each calendar day of leave is the last monthly pay of fixed and continuous items times the monthly payments of a year over 365, at most the daily maximum of the year of the day (2026: 119.14 = 43,486.00 / 365).",
-      "note": "D.Lgs. 151/2001 art. 42 (Normattiva, text in force on 2026-10-30, page sha256 ad8aa2d80253c1a760b5e39ac829afa76dc0156f73a1f115150cd2165306a87f), c. 5-ter: 'un'indennità corrispondente all'ultima retribuzione, con riferimento alle voci fisse e continuative del trattamento, e il periodo medesimo è coperto da contribuzione figurativa; l'indennità e la contribuzione figurativa spettano fino a un importo complessivo massimo [...] rivalutato annualmente'; c. 5-quinquies: 'Il periodo di cui al comma 5 non rileva ai fini della maturazione delle ferie, della tredicesima mensilità e del trattamento di fine rapporto.' INPS messaggio 4 gennaio 2024 n. 30 (news page sha256 a2daca1fefc9079e115d5816e5c0f9436d4de5d77195e8576be684b52a17e624): the indemnity includes the rateo of the 13th and of the other extra months, not the variable pay. The daily divisor of the worker's own pay is not stated by a source: open engine limitation extraordinary_leave_daily_base. The ceiling of a year not listed is not known."
+      "note": "D.Lgs. 151/2001 art. 42 (Normattiva, text in force on 2026-10-30, page sha256 ad8aa2d80253c1a760b5e39ac829afa76dc0156f73a1f115150cd2165306a87f), c. 5-ter: 'un'indennità corrispondente all'ultima retribuzione, con riferimento alle voci fisse e continuative del trattamento, e il periodo medesimo è coperto da contribuzione figurativa; l'indennità e la contribuzione figurativa spettano fino a un importo complessivo massimo [...] rivalutato annualmente'; c. 5-quinquies: 'Il periodo di cui al comma 5 non rileva ai fini della maturazione delle ferie, della tredicesima mensilità e del trattamento di fine rapporto.' INPS messaggio 4 gennaio 2024 n. 30 (news page sha256 a2daca1fefc9079e115d5816e5c0f9436d4de5d77195e8576be684b52a17e624): the indemnity includes the rateo of the 13th and of the other extra months, not the variable pay. The daily divisor of the worker's own pay is not stated by a source: open engine limitation extraordinary_leave_daily_base. The ceiling of a year not listed is not known. The yearly total of 2026 (57,836.96, the first figure of the row) holds the indemnity and the contributions; 43,486.00 is it over 1.33. A public administration pays within the total less its own pension contributions (Dipartimento della funzione pubblica circ. 1/2012 par. 3 d, Gazzetta Ufficiale 11 May 2012, 12A05238, 'L'importo si intende al lordo della contribuzione'; INPS circ. 28/2012 Tabella 1: 45,472.00 for 2012 gives 36,730.21 to the CPDEL at 23.80% and 36,611.92 to the CTPS at 24.20%)."
     }
   },
   "injury": {
@@ -247,7 +253,7 @@
     "published_at": "2026-10-20",
     "source": "D.Lgs. 151/2001 artt. 22-23 (maternity), 27-bis and 29 (paternity), D.Lgs. 80/2015 art. 24 (gender-violence leave), 34 (parental leave), 43-44 and L. 104/1992 art. 33 (disability permits), 42 c. 5 (extraordinary leave); D.P.R. 1124/1965 artt. 68, 73, 116-117 (work injury), Normattiva, texts in force read on 2026-10-20 and 2026-10-30; L. 653/1940 art. 1 (recall to arms); L. 106/2025 art. 2 (medical permits); INPS msg. 2951/2023 (marriage leave).",
     "verification_status": "verified",
-    "source_hash": "5b1c73884ee21a498625c36edd408a201a9f9a739b045c7f50dc53fc9563888b",
+    "source_hash": "bd5297f67ae9d1d956f040405e2b84681a997a9dc591cc86d9cf4c1b2ffb3cea",
     "source_type": "official_primary",
     "verified_by": "claude-opus-5-5",
     "verified_at": "2026-10-20"

@@ -1,0 +1,176 @@
+"""Handlers of the parental leave of a public employee, by the day or the hour.
+
+The first days of the clause are paid whole; those after them the share art.
+34 D.Lgs. 151/2001 gives each day, of the pay lost.  The TFS and TFR base
+keeps the whole pay of the days paid in part (INPS messaggio 2968/2020), and
+the credit and life insurance contributions are due on the lost pay of all
+(circ. 81/2015 par. 1.1).  A day without any pay leaves the TFS and TFR base:
+the messaggio speaks of "retribuzione ridotta" only.
+"""
+
+from __future__ import annotations
+
+from decimal import Decimal
+from typing import TYPE_CHECKING
+
+from ccnl_engine.absence.insured.handlers import _span
+from ccnl_engine.absence.insured.issue.rules import no_quota
+from ccnl_engine.absence.insured.parental.handlers import (
+    PARENTAL,
+    _fact_issues,
+    _parental_limitations,
+)
+from ccnl_engine.absence.insured.parental.hourly.agreement import agreement_issue
+from ccnl_engine.absence.insured.parental.hourly.handlers import (
+    _day_hours,
+    _deduction,
+    _limitations,
+)
+from ccnl_engine.absence.insured.parental.hourly.rules import allocate_hours
+from ccnl_engine.absence.insured.parental.income import income_check
+from ccnl_engine.absence.insured.parental.rules import allocate
+from ccnl_engine.absence.insured.public.models import PublicLeave
+from ccnl_engine.absence.insured.public.rules import (
+    PublicPay,
+    day_units,
+    paid_back,
+    parental_shares,
+    part_shares,
+)
+from ccnl_engine.absence.insured.public.services import (
+    clause_unread,
+    post_public_leave,
+)
+from ccnl_engine.decision.models import CalculationIssue
+
+if TYPE_CHECKING:
+    from collections.abc import Mapping
+    from datetime import date
+
+    from ccnl_engine.absence.insured.parental.hourly.inputs import (
+        HourlyParentalLeaveEvent,
+    )
+    from ccnl_engine.absence.insured.parental.inputs import ParentalLeaveEvent
+    from ccnl_engine.absence.insured.public.rules import PublicPayer
+    from ccnl_engine.absence.insured.services import InsuredTerms
+    from ccnl_engine.event.handlers import EventEffect, _EventHandlerCtx
+
+__all__ = ["handle_public_parental", "handle_public_parental_hours"]
+
+_ZERO = Decimal(0)
+_ONE = Decimal(1)
+
+
+def _public_pay(
+    taken: tuple[Decimal, Decimal],
+    shares: dict[date, Decimal],
+    units: Mapping[date, Decimal],
+) -> PublicPay:
+    """Return the pay of the days or hours of ``shares``.
+
+    Args:
+        taken: The units deducted and their pay.
+        shares: Share of its pay each day keeps.
+        units: Payable units, or hours, of each day.
+
+    Returns:
+        What is deducted and paid, and the parts that leave each base.
+    """
+    deduction = taken[1]
+    paid = paid_back(deduction, shares, units)
+    unpaid = {day: _ZERO if share else _ONE for day, share in shares.items()}
+    return PublicPay(
+        *taken,
+        paid,
+        Decimal(len(shares)),
+        outside_tfs=paid_back(deduction, unpaid, units),
+        figurative=deduction - paid,
+    )
+
+
+def handle_public_parental(
+    event: ParentalLeaveEvent,
+    ctx: _EventHandlerCtx,
+    terms: InsuredTerms,
+    payer: PublicPayer,
+) -> EventEffect:
+    """Pay the days of the parental leave in the month.
+
+    Returns:
+        The effect of the leave; without the days already paid whole for the
+        child, none is and the run says which fact it misses.
+    """
+    clause = payer.clause(PublicLeave.PARENTAL)
+    span = _span(event, terms, PARENTAL)
+    if clause is None:
+        return clause_unread(PARENTAL)
+    if terms.pay is None:
+        return no_quota(PARENTAL)
+    days = allocate(event, terms.rates.parental)
+    # The prolongation of art. 33 is not the leave of art. 32 of the clause.
+    before = clause.max_days if event.prolonged else event.topped_up_days_before
+    shares = parental_shares(
+        days.rates, clause, (clause.max_days or 0) if before is None else before
+    )
+    in_span = {d: share for d, share in shares.items() if span[0] <= d <= span[1]}
+    units = day_units(terms.pay, in_span)
+    pay = _public_pay(terms.pay.taken(*span), in_span, units)
+    effect = post_public_leave(
+        PARENTAL, pay, span, clause.provenance.location, terms, ctx
+    )
+    effect.limitations, income = _parental_limitations((), days, [*in_span], event)
+    effect.issues = [
+        *_fact_issues(
+            before is None, missing_sixth_end=False, cohort_unknown=days.cohort_unknown
+        ),
+        *income,
+    ]
+    return effect
+
+
+def handle_public_parental_hours(
+    event: HourlyParentalLeaveEvent,
+    ctx: _EventHandlerCtx,
+    terms: InsuredTerms,
+    payer: PublicPayer,
+) -> EventEffect:
+    """Pay the hours of parental leave in the month.
+
+    Returns:
+        The effect of the leave.
+    """
+    clause = payer.clause(PublicLeave.PARENTAL)
+    span = _span(event, terms, PARENTAL)
+    if clause is None:
+        return clause_unread(PARENTAL)
+    if terms.pay is None:
+        return no_quota(PARENTAL)
+    rule = terms.hourly_clause
+    whole = rule is None or rule.month_hours is None
+    days, unknown = allocate_hours(
+        event, terms.rates.parental, _day_hours(event, terms), whole=whole
+    )
+    before = event.topped_up_days_before
+    issues = _fact_issues(
+        before is None, missing_sixth_end=False, cohort_unknown=unknown
+    )
+    deduction = _deduction(event, span, terms, ctx)
+    hours = event.hours_within(*span)
+    if isinstance(deduction, CalculationIssue):
+        issues.append(deduction)
+        hours, deduction = _ZERO, _ZERO
+    limit = Decimal(clause.max_days or 0)
+    shares = part_shares(days.pieces, clause, limit if before is None else before)
+    in_span = {d: share for d, share in shares.items() if span[0] <= d <= span[1]}
+    taken = {item.day: item.hours for item in event.hours}
+    pay = _public_pay((hours, deduction), in_span, taken)
+    effect = post_public_leave(
+        PARENTAL, pay, span, clause.provenance.location, terms, ctx
+    )
+    income, unpublished = income_check(
+        days.rates(), [*in_span], event.individual_income, PARENTAL
+    )
+    local = agreement_issue(event.local_hourly_agreement, PARENTAL)
+    effect.issues = [*issues, *(i for i in (income, local) if i is not None)]
+    effect.limitations = _limitations((), rule, unpublished=unpublished)
+    return effect

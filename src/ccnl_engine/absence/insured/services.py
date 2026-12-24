@@ -6,6 +6,7 @@ from dataclasses import dataclass
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
+from ccnl_engine.absence.insured.public.rules import public_payer
 from ccnl_engine.absence.insured.rules import MonthPay
 from ccnl_engine.compensation.hourly.absence.rules import absence_terms, contract_week
 from ccnl_engine.compensation.sunday_holiday.absence.rules import worked_sundays
@@ -24,6 +25,7 @@ if TYPE_CHECKING:
     from ccnl_engine.absence.insured.parental.hourly.models import (
         ParentalHourlyClause,
     )
+    from ccnl_engine.absence.insured.public.rules import PublicPayer
     from ccnl_engine.agreement.coverage.models import CCNLWorkRules
     from ccnl_engine.agreement.types import TaxSector
     from ccnl_engine.agreement.validity.rules import TimeSeries
@@ -88,6 +90,7 @@ class InsuredTerms:
             worker who rests on another day (:func:`worked_sundays`).
         injury_by_category: Whether the CCNL pays an injury by category.
         sector: INPS sector the run reads for the employer.
+        public: A public administration, which pays the leaves itself.
     """
 
     employed: tuple[date, date] | None
@@ -119,6 +122,7 @@ class InsuredTerms:
     sunday_holidays: frozenset[date] = frozenset()
     injury_by_category: bool = False
     sector: TaxSector | None = None
+    public: PublicPayer | None = None
 
     @property
     def inps_advanced(self) -> bool:
@@ -275,6 +279,7 @@ def insured_terms(ctx: RunContext) -> InsuredTerms:
         category=sick.category,
         injury_by_category=_injury_by_category(work),
         sector=ccnl.meta.tax_sector,
+        public=public_payer(ctx),
         monthly_payments=sick.monthly_payments,
         vertical=ctx.request.work_pattern is not None,
         employer=ctx.request.employer,

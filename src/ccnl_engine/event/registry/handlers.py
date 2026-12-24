@@ -22,6 +22,20 @@ from ccnl_engine.absence.insured.parental.hourly.handlers import (
 )
 from ccnl_engine.absence.insured.paternity.handlers import _handle_paternity_leave
 from ccnl_engine.absence.insured.permit.handlers import _handle_disability_permit
+from ccnl_engine.absence.insured.public.child.handlers import handle_public_absence
+from ccnl_engine.absence.insured.public.extraordinary.handlers import (
+    handle_public_extraordinary,
+)
+from ccnl_engine.absence.insured.public.handlers import (
+    by_payer,
+    handle_public_permit,
+    handle_public_span,
+    handle_public_violence,
+)
+from ccnl_engine.absence.insured.public.parental.handlers import (
+    handle_public_parental,
+    handle_public_parental_hours,
+)
 from ccnl_engine.absence.insured.recall.handlers import _handle_military_recall
 from ccnl_engine.absence.insured.rest.handlers import _handle_nursing_rest
 from ccnl_engine.absence.insured.violence.handlers import (
@@ -122,7 +136,7 @@ _HANDLER_REGISTRY: dict[type, _EventHandlerFn] = {
     StandbyEvent: _handle_standby,
     IntermittentAvailabilityEvent: _handle_availability,
     PresenceWorkEvent: _handle_presence_work,
-    AbsenceEvent: _handle_absence,
+    AbsenceEvent: by_payer(_handle_absence, handle_public_absence),
     SickLeaveEvent: _handle_standard,
     BonusEvent: _handle_standard,
     WelfareEvent: _handle_welfare,
@@ -135,16 +149,22 @@ _HANDLER_REGISTRY: dict[type, _EventHandlerFn] = {
     SicknessEpisode: _handle_sickness_episode,
     LeaveTakenEvent: _handle_leave_taken,
     FlexibilityWeekEvent: _handle_flexibility_week,
-    MaternityLeaveEvent: _handle_maternity_leave,
-    PaternityLeaveEvent: _handle_paternity_leave,
-    GenderViolenceLeaveEvent: _handle_gender_violence_leave,
+    MaternityLeaveEvent: by_payer(_handle_maternity_leave, handle_public_span),
+    PaternityLeaveEvent: by_payer(_handle_paternity_leave, handle_public_span),
+    GenderViolenceLeaveEvent: by_payer(
+        _handle_gender_violence_leave, handle_public_violence
+    ),
     MilitaryRecallEvent: _handle_military_recall,
-    ParentalLeaveEvent: _handle_parental_leave,
-    DisabilityPermitEvent: _handle_disability_permit,
+    ParentalLeaveEvent: by_payer(_handle_parental_leave, handle_public_parental),
+    DisabilityPermitEvent: by_payer(_handle_disability_permit, handle_public_permit),
     NursingRestEvent: _handle_nursing_rest,
-    HourlyParentalLeaveEvent: _handle_hourly_parental,
+    HourlyParentalLeaveEvent: by_payer(
+        _handle_hourly_parental, handle_public_parental_hours
+    ),
     NoticeIndemnityEvent: _handle_notice_indemnity,
-    ExtraordinaryLeaveEvent: _handle_extraordinary_leave,
+    ExtraordinaryLeaveEvent: by_payer(
+        _handle_extraordinary_leave, handle_public_extraordinary
+    ),
     WorkInjuryEvent: _handle_work_injury,
     BoardLodgingEvent: _handle_board_lodging,
     BoardTakenEvent: _handle_board_taken,

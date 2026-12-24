@@ -36,9 +36,9 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Core payroll path** | ⚠️ |
-| **Limits of this contract** | absence, base_salary, disability_permits, gender_violence_leave, maternity_leave, parental_leave, paternity_leave, sickness |
+| **Limits of this contract** | base_salary, sickness |
 
-8 documented simplification(s) and 0 missing feature(s): see [Known simplifications](#known-simplifications).
+2 documented simplification(s) and 0 missing feature(s): see [Known simplifications](#known-simplifications).
 
 ## Assurance
 
@@ -98,48 +98,6 @@ Each simplification below is a model limitation of the registry. An open limitat
     **Applies when:** `base_salary` applies; from 2025-01-01.
 
     **Remediation:** Model the 2025-2027 increases once the ipotesi is certified and signed.
-
-!!! warning "sanita-aran/maternity_paid_by_ente · maternity_leave · impact yes · open"
-    MATERNITY LEAVE. The ente pays the whole pay with every contribution (CCNL 27.10.2025 art. 44 c. 2, PDF p. 64). The run pays the INPS indemnity of the private sector, free of contributions: a nurse on leave for the whole of March 2026 has 2,070.18 in place of 2,298.21.
-
-    **Applies when:** `maternity_leave` applies.
-
-    **Remediation:** Pay the leave as ordinary pay of the ente, with every contribution, in place of the INPS indemnity of the private sector.
-
-!!! warning "sanita-aran/paternity_paid_by_ente · paternity_leave · impact yes · open"
-    PATERNITY LEAVE. The ente pays the whole pay with every contribution (CCNL 27.10.2025 art. 44 c. 2, PDF p. 64). The run pays the INPS indemnity, free of contributions: five days of a nurse have 417.38 in place of 441.95.
-
-    **Applies when:** `paternity_leave` applies.
-
-    **Remediation:** Pay the leave as ordinary pay of the ente, with every contribution, in place of the INPS indemnity of the private sector.
-
-!!! warning "sanita-aran/parental_paid_by_ente · parental_leave · impact yes · open"
-    PARENTAL LEAVE. The first thirty days have the whole pay (CCNL 27.10.2025 art. 44 c. 3, PDF p. 64), paid by the ente with every contribution. The run pays the INPS indemnity, free of contributions: the first week of a nurse has 333.90 in place of 441.95. The later days are paid as an INPS indemnity too.
-
-    **Applies when:** `parental_leave` applies.
-
-    **Remediation:** Pay the leave as ordinary pay of the ente, with every contribution, in place of the INPS indemnity of the private sector.
-
-!!! warning "sanita-aran/violence_leave_paid_by_ente · gender_violence_leave · impact yes · open"
-    LEAVE OF THE VICTIMS OF VIOLENCE. The pay is that of the maternity leave (CCNL 2.11.2022 art. 53 c. 3, PDF p. 77), paid by the ente with every contribution. The run pays the INPS indemnity, free of contributions: five days of a nurse have 417.38 in place of 441.95.
-
-    **Applies when:** `gender_violence_leave` applies.
-
-    **Remediation:** Pay the leave as ordinary pay of the ente, with every contribution, in place of the INPS indemnity of the private sector.
-
-!!! warning "sanita-aran/disability_permits_paid_by_ente · disability_permits · impact yes · open"
-    PERMITS OF L. 104/1992. The three days a month are paid by the ente (CCNL 27.10.2025 art. 39 c. 1, PDF p. 57), with every contribution. The run pays them as an INPS indemnity: the gross is right, but no contribution is withheld, and three days of a nurse have 18.59 of net too much.
-
-    **Applies when:** `disability_permits` applies.
-
-    **Remediation:** Pay the leave as ordinary pay of the ente, with every contribution, in place of the INPS indemnity of the private sector.
-
-!!! warning "sanita-aran/child_sickness_deducted · absence · impact yes · open"
-    SICKNESS OF A CHILD. Thirty days a year up to the third year of the child have the whole pay (CCNL 27.10.2025 art. 44 c. 4, PDF p. 64). An AbsenceEvent of reason child_sickness is deducted as an unpaid absence: a week of a nurse loses 399.34 that is due. Without the reason the run cannot tell it from an unpaid absence.
-
-    **Applies when:** `absence` applies; the run takes the engine code path.
-
-    **Remediation:** Allow an absence reason the employer pays in full, and list child_sickness with it.
 
 !!! warning "sanita-aran/life_saving_therapy_counted · sickness · impact yes · open"
     LIFE-SAVING THERAPY. The days of the therapies, of the hospital stays and of their side effects are out of the comporto and have the whole pay (CCNL 27.10.2025 art. 41 cc. 1 and 3, PDF pp. 61-62). The run counts them as sickness: past the ninth month a nurse has 229.82 a month less, past the twelfth 1,149.10 less. In the first nine months, when every day is paid in full, the pay is right.
