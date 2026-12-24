@@ -157,7 +157,7 @@ def test_a_terziario_apprentice_takes_the_sixty_percent(slug: str) -> None:
     assert not rules.net_basis
     assert not rules.apprentices_excluded
     assert [w.window_days for w in rules.comporto_windows] == (
-        [365] if slug == "commercio-confcommercio" else []
+        [] if slug == "dmo-federdistribuzione" else [365]
     )
     assert rules.comporto_calendar_year is not bool(rules.comporto_windows)
     assert rules.max_duration_days == 180
