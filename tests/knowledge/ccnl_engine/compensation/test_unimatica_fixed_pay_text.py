@@ -10,7 +10,8 @@ minimi of each level from 1 January 2025, 2026 and 2027.  Contingenza of annex
   the quadri of that sector "in forza al 16 marzo 1993".
 
 Art. 69 (agreement of 9 July 2018, p. 80): 175 hours and 30 minutes of ferie a
-year, 175.5 / 169 = 27 / 26 of a month.
+year; "La giornata è pari ad un quinto dell'orario medio settimanale", 7.8 hours:
+22.5 days, 175.5 / 169 of a month.
 Art. 10 bis (renewal of 2025, p. 5): flex benefits of 258 "a partire dal mese
 di febbraio di ogni singolo anno", 300 for 2025, 2026 and 2027, "superato il
 periodo di prova", "non riproporzionabili per i lavoratori part time".
@@ -25,7 +26,10 @@ import pytest
 
 from ccnl_engine.catalog.loaders import load_ccnl
 from ccnl_engine.inputs import EmploymentPeriod, WeeklyHours, WorkerCategory
+from ccnl_engine.leave.balance.models import LeaveBalance
+from ccnl_engine.leave.types import LeaveBucket
 from tests.knowledge.ccnl_engine.employment.builders import commercio_run
+from tests.knowledge.ccnl_engine.federmeccanica_cases import run
 
 _ID = "informatica-pmi-unimatica"
 
@@ -69,14 +73,30 @@ def test_a_quadro_has_no_allowance_of_the_graphic_sector() -> None:
     assert amounts["base_salary_2026-03-regular"] == Decimal("2794.24")
 
 
-def test_the_ferie_are_four_weeks_and_a_half() -> None:
-    """175.5 hours of 169: 27 days of the 26 of a month."""
-    work = load_ccnl(_ID).work_rules
-    assert work is not None
-    assert work.leave_rules is not None
+@pytest.mark.parametrize(
+    ("taken", "expected"),
+    [
+        pytest.param("0", "2186.45", id="whole-year"),
+        pytest.param("5", "1700.57", id="a-week-taken"),
+    ],
+)
+def test_the_ferie_left_at_the_end_of_the_year(taken: str, expected: str) -> None:
+    """2,105.47 x 175.5 / 169, then less 39 hours for a week of five days."""
+    before = LeaveBalance(
+        LeaveBucket.FERIE, 2026, Decimal("22.5") * 11, 12 * Decimal(taken)
+    )
+    result = run(
+        12,
+        ccnl=_ID,
+        level="5",
+        category=WorkerCategory.IMPIEGATO,
+        hired=date(2020, 1, 1),
+        ended=date(2026, 12, 31),
+        leave=(before,),
+    )
 
-    assert work.leave_rules.default_annual_days == Decimal(27)
-    assert Decimal("175.5") / 169 == Decimal(27) / 26
+    (paid,) = (i.amount for i in result.pay_items if "ferie" in i.item_id)
+    assert paid == Decimal(expected)
 
 
 @pytest.mark.parametrize(

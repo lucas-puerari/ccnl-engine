@@ -30,9 +30,10 @@
       "calculation": "annual_leave",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_unimatica_fixed_pay_text.py::test_the_ferie_are_four_weeks_and_a_half"
+        "tests/knowledge/ccnl_engine/compensation/test_unimatica_fixed_pay_text.py::test_the_ferie_left_at_the_end_of_the_year[a-week-taken]",
+        "tests/knowledge/ccnl_engine/compensation/test_unimatica_fixed_pay_text.py::test_the_ferie_left_at_the_end_of_the_year[whole-year]"
       ],
-      "remediation": "Recheck 27 days in 26ths of the month for 175 hours and 30 minutes of 169; the operai have the same four weeks and a half (print, art. 68)."
+      "remediation": "Recheck 22.5 working days of a five-day week, 27 on six, for 175 hours and 30 minutes; the operai have the same four weeks and a half (print, art. 68)."
     },
     {
       "id": "annual_leave_payout",
@@ -43,11 +44,14 @@
         "section": "Art. 69"
       },
       "discriminant": "payout",
-      "rule": "repo/src/ccnl_engine/knowledge/agreement/informatica-pmi-unimatica.json#work_rules.leave_rules.default_annual_days (repo/src/ccnl_engine/leave/settlement/decision.py)",
+      "rule": "work_rules.leave_rules.termination",
       "calculation": "annual_leave",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle work_rules.leave_rules.default_annual_days: 26-day annual leave is configured, but no work_rules.leave_rules.termination payout term is set. Add termination settlement configuration and a CCNL-specific accrued-unused-leave payout test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_unimatica_fixed_pay_text.py::test_the_ferie_left_at_the_end_of_the_year[a-week-taken]",
+        "tests/knowledge/ccnl_engine/compensation/test_unimatica_fixed_pay_text.py::test_the_ferie_left_at_the_end_of_the_year[whole-year]"
+      ],
+      "remediation": "Recheck 22.5 days left at the month over 21.67, 175.5 / 169 of a month."
     },
     {
       "id": "annual_leave_rol_16_hours",
@@ -904,7 +908,7 @@
         "tests/knowledge/ccnl_engine/termination/test_unimatica_notice_text.py::test_the_notice_of_the_impiegati[group-c-dismissal]",
         "tests/knowledge/ccnl_engine/termination/test_unimatica_notice_text.py::test_the_notice_of_the_impiegati[group-c-resignation]"
       ],
-      "remediation": "Recheck the three groups by service, from the 1st or the 15th. The text lists the third group as 5-6-7-9: 8 and 10 are in it as a reading."
+      "remediation": "Recheck the three groups by service, from the 1st or the 15th. The third group is 5-6-7-9: an impiegato at 8 or 10, levels of operai in the classification, has its terms as a reading."
     },
     {
       "id": "termination_notice_it_technical",
