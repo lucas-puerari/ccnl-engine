@@ -213,8 +213,28 @@ def test_a_balance_without_its_hours_takes_the_pay_in_force() -> None:
         ),
     )
     run = PayrollRun(run_kind=RunKind.TERMINATION, month=12, year=2026)
+    result = _run(run, ended, state)
 
-    assert _paid(_run(run, ended, state), "leave_ferie") == [Decimal("973.42")]
+    assert _paid(result, "leave_ferie") == [Decimal("973.42")]
+    (notice,) = (i for i in result.issues if i.code == "leave_hours_unstated")
+    assert notice.blocks is False
+
+
+def test_no_notice_for_a_worker_always_at_full_time() -> None:
+    """The same import, five days taken by who never changed hours."""
+    balance = LeaveBalance(_FERIE, 2025, Decimal(264), Decimal(0))
+    taken = LeaveTakenEvent(date(2026, 11, 10), _FERIE, Decimal(5))
+
+    def codes(first: int, then: int) -> set[str]:
+        state = _state(_STAFF, 10, first, then)
+        account = state.accrual.leave.with_balances(balance)
+        state = replace(state, accrual=replace(state.accrual, leave=account))
+        run = PayrollRun.regular(2026, 11)
+        return {i.code for i in _run(run, _worker(_STAFF, then), state, taken).issues}
+
+    assert "leave_hours_unstated" not in codes(40, 40)
+    assert "leave_hours_unstated" in codes(20, 40)
+    assert "leave_hours_unstated" in codes(20, 20)
 
 
 def test_an_imported_year_beside_one_that_keeps_its_hours() -> None:

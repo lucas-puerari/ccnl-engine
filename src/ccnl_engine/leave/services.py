@@ -37,6 +37,7 @@ from ccnl_engine.leave.flexibility.services import (
 )
 from ccnl_engine.leave.handlers import LeaveTerms
 from ccnl_engine.leave.hours.services import day_ratio, hours_shares, taken_difference
+from ccnl_engine.leave.hours.unstated.rules import hours_notice
 from ccnl_engine.leave.inputs import LeaveTakenEvent
 from ccnl_engine.leave.run.models import RunLeave
 from ccnl_engine.leave.settlement.models import (
@@ -159,8 +160,23 @@ def run_leave(ctx: RunContext, bank_pay_change: Decimal) -> RunLeave:
     month = ctx.request.employer.flexibility_programme_month
     if rules is not None and rules.flexibility is not None:
         account = accrue_weeks(account, rules.flexibility, ctx.request.events, month)
+    run = _paid(ctx, account, terms, bank_pay_change)
+    if rules is None or rules.period_hours is None:
+        return run
+    return replace(run, issues=hours_notice(ctx.request, account, run.account))
+
+
+def _paid(
+    ctx: RunContext, account: LeaveAccount, terms: LeaveTerms, bank_pay_change: Decimal
+) -> RunLeave:
+    """Take the leave of the run and pay what lapses or is left.
+
+    Returns:
+        The account after the run with its payments.
+    """
     account, hours = _taken(ctx, account, terms)
     if not ctx.closes_employment:
+        month = ctx.request.employer.flexibility_programme_month
         flex = _flexibility_payout(ctx, account, terms, month)
         account = account if flex is None else flex.account
         deadline = _deadline_payout(ctx, account, terms)
@@ -168,7 +184,7 @@ def run_leave(ctx: RunContext, bank_pay_change: Decimal) -> RunLeave:
         bank = _bank_payout(ctx, account, terms, bank_pay_change)
         return RunLeave(bank.account if bank else account, deadline, flex, bank, hours)
     pay = _settlement_terms(ctx, terms, account)
-    settlement = settle_leave(rounded_ferie(account, rules), pay)
+    settlement = settle_leave(rounded_ferie(account, terms.rules), pay)
     return RunLeave(settlement.account, settlement, hours=hours)
 
 

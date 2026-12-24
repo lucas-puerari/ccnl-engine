@@ -6,6 +6,7 @@ from dataclasses import dataclass, replace
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
+    from ccnl_engine.decision.models import CalculationIssue
     from ccnl_engine.event.total.handlers import _EventTotals
     from ccnl_engine.leave.balance.models import LeaveAccount
     from ccnl_engine.leave.settlement.models import LeaveSettlement
@@ -29,6 +30,7 @@ class RunLeave:
         bank: Payment of the banked overtime hours left, ``None`` without any.
         hours: Difference of the days taken that matured at other hours,
             ``None`` without any.
+        issues: Notices on the account, beside those of the payments.
     """
 
     account: LeaveAccount
@@ -36,6 +38,7 @@ class RunLeave:
     flexibility: LeaveSettlement | None = None
     bank: LeaveSettlement | None = None
     hours: LeaveSettlement | None = None
+    issues: tuple[CalculationIssue, ...] = ()
 
     @property
     def _paid(self) -> tuple[LeaveSettlement, ...]:
@@ -68,4 +71,4 @@ class RunLeave:
                 decisions=(*totals.decisions, settlement.decision),
                 issues=totals.issues + settlement.issues,
             )
-        return replace(totals, leave=self.account)
+        return replace(totals, leave=self.account, issues=totals.issues + self.issues)
