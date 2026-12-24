@@ -164,3 +164,14 @@ def test_the_profit_of_the_piecework(
     assert paid["riposi_annui"] == Decimal(leave)
     assert paid["cassa_edile"] == Decimal(cassa)
     assert paid["2026-03-regular_evt0"] == Decimal(overtime)
+
+
+def test_the_percentages_of_a_half_time() -> None:
+    """Art. 78 (p. 69): 88 hours of 20 a week, half of the 176 of 40.
+
+    11.397225 x 88 = 1,002.96: 4.95% is 49.65 and 18.5% is 185.55.
+    """
+    result = building_payslip("edilizia-ance 3 operaio", hours=88, weekly=20)
+    paid = {i.item_id.split("_2026")[0]: i.amount for i in result.pay_items}
+    assert paid["riposi_annui"] == Decimal("49.65")
+    assert paid["cassa_edile"] == Decimal("185.55")

@@ -3633,10 +3633,11 @@
         "section": "Art. 78 lavoro a tempo parziale"
       },
       "discriminant": "worker category, role, date and territorial facts as applicable",
-      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-ance.json#work_rules.insured_absence.marriage_leave",
-      "calculation": "src/ccnl_engine: absence.insured.permit",
+      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-ance.json#parameters.hourly_pay.percentages",
+      "calculation": "src/ccnl_engine: compensation.hourly",
       "state": "implemented",
       "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_ance_operai_occasional_pay_text.py::test_the_percentages_of_a_half_time",
         "tests/knowledge/ccnl_engine/absence/test_ance_operai_marriage_leave_text.py::test_the_hours_of_the_leave[half_time]"
       ],
       "remediation": "Recheck the linked tests against Art. 78 (PDF p. 69) when the text changes. The leaves paid with the 4.95% and the 18.5% follow the hours by themselves.",
@@ -3851,7 +3852,7 @@
         "tests/knowledge/ccnl_engine/compensation/test_ance_operai_occasional_pay_text.py::test_the_profit_of_the_piecework[piece_worker_8]",
         "tests/knowledge/ccnl_engine/compensation/test_ance_operai_occasional_pay_text.py::test_the_profit_of_the_piecework[helper_5]"
       ],
-      "remediation": "Recheck the linked tests against Art. 13 (PDF pp. 15-16) and Art. 18 (p. 19) when the text changes. The caller states the profit as an individual element; the run does not check that it reaches 8% of the minimo, or 5% for a concottimista.",
+      "remediation": "Recheck the linked tests against Art. 13 (PDF pp. 15-16) and Art. 18 (p. 19) when the text changes. The caller states the profit as an individual element; the run does not check that it reaches 8% of the minimo, or 5% for a concottimista. The contributions to the Cassa Edile and its funds, the national quota included, leave the profit out, as they do a superminimo.",
       "origin": "text",
       "links": {
         "limitations": [],
@@ -4117,7 +4118,7 @@
       "calculation": "No amount passes through the payslip",
       "state": "not_applicable",
       "scenarios": [],
-      "remediation": "The fee a worker pays once on joining the fund is decided by its board (PDF p. 160: 'quota una tantum di iscrizione per l’anno di riferimento'): the text sets no amount. The caller states it as a deduction when the fund asks the firm to withhold it.",
+      "remediation": "The fee a worker pays once on joining the fund is decided by its board (PDF p. 160: 'quota una tantum di iscrizione per l’anno di riferimento'): the text sets no amount. No input of the run holds it: a firm the fund asks to withhold it takes it off the net pay outside the run.",
       "origin": "text",
       "links": {
         "limitations": [],
