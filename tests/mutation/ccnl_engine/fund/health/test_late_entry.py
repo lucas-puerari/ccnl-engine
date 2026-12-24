@@ -34,9 +34,14 @@ def _charged(month: int) -> TimeSeries:
     return TimeSeries(periods=(period,))
 
 
-def _share(fund: ContractualFund, period: EmploymentPeriod, day: date) -> Decimal:
+def _share(
+    fund: ContractualFund,
+    period: EmploymentPeriod,
+    day: date,
+    paid: frozenset[str] | None = None,
+) -> Decimal:
     ctx = SimpleNamespace(
-        request=SimpleNamespace(employment_period=period),
+        request=SimpleNamespace(employment_period=period, funds_paid_this_year=paid),
         contract=SimpleNamespace(tctx=SimpleNamespace(competence=day)),
     )
     share = yearly_share(fund, ctx)  # type: ignore[arg-type]
@@ -83,6 +88,19 @@ def test_what_the_rule_reads(update: dict[str, object], months: list[int]) -> No
     period = EmploymentPeriod(date(2026, 4, 14), probation_until=date(2026, 6, 30))
     fund = _fund(**update)
     assert [m for m in range(1, 13) if _share(fund, period, date(2026, m, 1))] == months
+
+
+@pytest.mark.parametrize(
+    ("paid", "share"),
+    [(None, 1), (frozenset({"QUAS"}), 1), (frozenset({"flexible_benefits"}), 0)],
+    ids=["unstated", "another-fund", "paid"],
+)
+def test_a_worker_hired_again_in_the_year(
+    paid: frozenset[str] | None, share: int
+) -> None:
+    """Once a year for who the same firm hires again (art. 10 bis)."""
+    period = EmploymentPeriod(date(2026, 9, 7))
+    assert _share(_fund(), period, date(2026, 9, 1), paid) == share
 
 
 def test_nothing_before_the_first_year_of_the_series() -> None:

@@ -433,11 +433,9 @@
       "discriminant": "temporary",
       "rule": "period.month_segments",
       "calculation": "higher_duties",
-      "state": "implemented",
-      "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_higher_duties_stretch_text.py::test_the_month_pays_the_higher_level_for_its_days[informatica-pmi-unimatica]"
-      ],
-      "remediation": "Recheck the difference between the two levels for the days of the duties, 49.31 of 120.54 for nine weekdays of 22. The clause measures it from the 'retribuzione di fatto percepita' to the minimum of the higher level: who has scatti or a superminimo is owed that much less, and the caller states the difference as an individual element in place of the stretch."
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "The clause pays the difference between the 'retribuzione di fatto percepita' and the minimum of the higher level (art. 37). The stretch of the month pays the difference of the two levels, right for who has the minimo alone (50.79 for nine weekdays of 22, level 6 to 5 in March 2026) and more than owed for who has scatti or a superminimo: with three scatti 51.11 for 34.62."
     },
     {
       "id": "homework_percentages",
@@ -972,7 +970,7 @@
       "calculation": "shift_work",
       "state": "absent",
       "scenarios": [],
-      "remediation": "The premiums of the shifts not occasional count in the thirteenth by their average of the year: eight night shifts a month are 187.68 at level 5. The engine has no input for the average. In the ferie they are paid as if at work: the caller states the shift hours of those days."
+      "remediation": "The premiums of the shifts not occasional count in the thirteenth by their average of the year: eight night shifts a month are 191.36 at level 5. The engine has no input for the average. In the ferie they are paid as if at work: the caller states the shift hours of those days."
     },
     {
       "id": "shift_work_day_night",
@@ -990,7 +988,7 @@
         "tests/knowledge/ccnl_engine/working_time/test_unimatica_hours_text.py::test_the_premiums_of_the_table[day-shift-6]",
         "tests/knowledge/ccnl_engine/working_time/test_unimatica_hours_text.py::test_the_premiums_of_the_table[night-shift-24]"
       ],
-      "remediation": "Recheck 6% by day and 24% at night on the minimo and the contingenza."
+      "remediation": "Recheck 6% by day and 24% at night on the hour of the month (READING: the base of the minimo and the contingenza is printed for the graphic sector alone)."
     },
     {
       "id": "shift_work_renewed_6_24",
@@ -1008,7 +1006,7 @@
         "tests/knowledge/ccnl_engine/working_time/test_unimatica_hours_text.py::test_the_premiums_of_the_table[day-shift-6]",
         "tests/knowledge/ccnl_engine/working_time/test_unimatica_hours_text.py::test_the_premiums_of_the_table[night-shift-24]"
       ],
-      "remediation": "Recheck 6% by day and 24% at night on the minimo and the contingenza."
+      "remediation": "Recheck 6% by day and 24% at night on the hour of the month (READING: the base of the minimo and the contingenza is printed for the graphic sector alone)."
     },
     {
       "id": "sickness_apprentice_it",
@@ -1071,11 +1069,11 @@
         "section": "Malattia e infortunio"
       },
       "discriminant": "during_notice",
-      "rule": "ccnl/informatica-pmi-unimatica:sickness",
+      "rule": "work_rules.sickness_rules",
       "calculation": "sickness",
-      "state": "not_applicable",
+      "state": "absent",
       "scenarios": [],
-      "remediation": "The notice worked is paid whole for the hours lost to sickness, less what INPS pays: within the 180 days it is the pay of the sickness itself. Past them the clause pays the whole in place of a half: the caller states the rest as an individual element."
+      "remediation": "The notice worked is paid whole for the hours lost to sickness, less what INPS pays. Within the 180 days it is the pay of the sickness itself; past them the clause pays the whole and the engine a half."
     },
     {
       "id": "sickness_excluded_episodes",

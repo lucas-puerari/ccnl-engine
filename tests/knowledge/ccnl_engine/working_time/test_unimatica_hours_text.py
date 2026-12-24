@@ -18,7 +18,8 @@ Standby, art. 98 (p. 165): "un compenso specifico pari al 7% se feriale e al 10
 30, 54 and 60% on site, "ad ogni effetto onnicomprensivi".
 
 Impiegato of level 5 hired in 2020, September 2026: 2,065.18 + 40.29 = 2,105.47,
-an hour of 169 12.4584; the hour of the minimo 2,065.18 / 169 = 12.22.
+an hour of 169 12.4584; the hour of the minimo 2,065.18 / 169 = 12.22.  The table
+names no base for the shifts of the sector: the hour of the month too.
 """
 
 from __future__ import annotations
@@ -131,12 +132,12 @@ def test_the_supplementary_hours_of_a_part_time(before: int, amount: str) -> Non
         ),
         pytest.param(
             ShiftWorkEvent(_DAY, hours=Decimal(8), kind=ShiftKind.DAY),
-            "5.87",
+            "5.98",
             id="day-shift-6",
         ),
         pytest.param(
             ShiftWorkEvent(_DAY, hours=Decimal(8), kind=ShiftKind.NIGHT),
-            "23.46",
+            "23.92",
             id="night-shift-24",
         ),
         pytest.param(
@@ -156,7 +157,7 @@ def test_the_supplementary_hours_of_a_part_time(before: int, amount: str) -> Non
     ],
 )
 def test_the_premiums_of_the_table(event: WorkEvent, amount: str) -> None:
-    """The shifts on the 97.76 of the minimo, the others on the whole hour."""
+    """All on the hour of the month, 12.4584 with three scatti."""
     assert _paid(_run(event)) == Decimal(amount)
 
 
@@ -220,7 +221,7 @@ def test_the_calls_and_the_standby_stay_out_of_the_tfr() -> None:
     [
         pytest.param(
             ShiftWorkEvent(_DAY, hours=Decimal(8), kind=ShiftKind.NIGHT),
-            "147.05",
+            "147.08",
             id="shift",
         ),
         pytest.param(
