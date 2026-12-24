@@ -153,6 +153,7 @@ PUBLIC_FACTS: Mapping[str, str] = MappingProxyType({
     "prior_extra_month_amount": "Employment.prior_extra_month_amount",
     "holiday_company_offset": "Employment.holiday_company_offset",
     "una_tantum_reduced_months": "Employment.una_tantum_reduced_months",
+    "union_dues_amount": "Employment.union_dues_amount",
     "leave_balances": "OpeningBalances.leave_balances",
     "conventional_base": "PensionFundEnrolment.conventional_base",
     "public_end_of_service": "Employment.public_end_of_service",

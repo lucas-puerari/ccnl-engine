@@ -44,6 +44,8 @@
         "tests/knowledge/ccnl_engine/absence/test_commercio_sales_operators_absence_text.py::test_the_days_of_absence_and_suspension[OV1-10-661.20]",
         "tests/knowledge/ccnl_engine/absence/test_commercio_sales_operators_absence_text.py::test_the_days_of_absence_and_suspension[OV2-1-58.58]",
         "tests/knowledge/ccnl_engine/absence/test_commercio_sales_operators_absence_text.py::test_the_days_of_absence_and_suspension[OV2-10-585.82]",
+        "tests/knowledge/ccnl_engine/personal_withholding/test_commercio_sales_operators_fine_text.py::test_the_day_of_pay_holds_the_commissions[absence]",
+        "tests/knowledge/ccnl_engine/personal_withholding/test_commercio_sales_operators_fine_text.py::test_the_day_of_pay_holds_the_commissions[other]",
         "tests/knowledge/ccnl_engine/personal_withholding/test_commercio_sales_operators_fine_text.py::test_the_fine_stops_at_the_cap_of_the_protocol[OV1-False-33.06-40.93]",
         "tests/knowledge/ccnl_engine/personal_withholding/test_commercio_sales_operators_fine_text.py::test_the_fine_stops_at_the_cap_of_the_protocol[OV1-True-6.61-40.93]",
         "tests/knowledge/ccnl_engine/personal_withholding/test_commercio_sales_operators_fine_text.py::test_the_fine_stops_at_the_cap_of_the_protocol[OV2-False-29.29-36.27]",
@@ -1002,6 +1004,30 @@
       "state": "not_applicable",
       "scenarios": [],
       "remediation": "Appendice 9 art. 3 c. 4: 'durante le giornate in cui la prestazione lavorativa viene svolta in modalità agile non possono essere di norma previste e autorizzate prestazioni di lavoro straordinario', unless a collective agreement says otherwise; overtime authorised by such an agreement is paid as any overtime"
+    },
+    {
+      "id": "overtime_managers",
+      "institute": "overtime",
+      "variant": "managers",
+      "source": {
+        "document_id": "confcommercio-tds-2026",
+        "section": "Art. 149; Art. 115 (PDF pp. 110-111, 179)"
+      },
+      "discriminant": "Employment.roles preposto_direzione",
+      "rule": "ccnl/commercio-confcommercio:work_rules.time_supplements.overtime_bands[OT_DIURNO_PREPOSTI]",
+      "calculation": "overtime",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_terziario_managers_overtime_text.py::test_the_duties_not_stated[past-48-commercio]",
+        "tests/knowledge/ccnl_engine/working_time/test_terziario_managers_overtime_text.py::test_the_duties_not_stated[saturday-commercio]",
+        "tests/knowledge/ccnl_engine/working_time/test_terziario_managers_overtime_text.py::test_the_duties_not_stated[sunday-commercio]",
+        "tests/knowledge/ccnl_engine/working_time/test_terziario_managers_overtime_text.py::test_the_duties_not_stated[weekday-commercio]",
+        "tests/knowledge/ccnl_engine/working_time/test_terziario_managers_overtime_text.py::test_the_manager_of_an_estate_agent",
+        "tests/knowledge/ccnl_engine/working_time/test_terziario_managers_overtime_text.py::test_the_overtime_of_a_manager[commercio-1]",
+        "tests/knowledge/ccnl_engine/working_time/test_terziario_managers_overtime_text.py::test_the_overtime_of_a_manager[commercio-2]",
+        "tests/knowledge/ccnl_engine/working_time/test_terziario_managers_overtime_text.py::test_the_third_level_has_no_manager[commercio]"
+      ],
+      "remediation": "Recheck the linked tests against arts. 115 and 149 when the text changes. The bands are at the levels where the classification places the gerenti, the capi ufficio and the capi reparto; at a lower level a manager keeps the ordinary overtime."
     },
     {
       "id": "overtime_part_time",
@@ -2114,6 +2140,24 @@
         "tests/knowledge/ccnl_engine/compensation/test_commercio_una_tantum_text.py::test_the_fifteen_quotas[months-lost]"
       ],
       "remediation": "Recheck the linked tests against art. 217 and its table when the text changes; the apprentice share follows the level the apprenticeship pays in the run (apprentice_pay_level), as for Terziario Confesercenti"
+    },
+    {
+      "id": "union_dues_delegated",
+      "institute": "union_dues",
+      "variant": "delegated",
+      "source": {
+        "document_id": "confcommercio-tds-2026",
+        "section": "Art. 35 (PDF p. 57)"
+      },
+      "discriminant": "Employment.union_dues_from, union_dues_amount",
+      "rule": "ccnl/commercio-confcommercio:work_rules.union_dues",
+      "calculation": "union_dues",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/personal_withholding/test_delegated_union_dues_text.py::test_the_amount_not_stated[commercio]",
+        "tests/knowledge/ccnl_engine/personal_withholding/test_delegated_union_dues_text.py::test_the_amount_of_the_delegation[commercio]"
+      ],
+      "remediation": "Recheck the linked tests when the text changes. The clause does not say on how many payments: the twelve monthly payslips are a declared reading."
     },
     {
       "id": "union_leave_operatori_vendita",
