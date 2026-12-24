@@ -15,6 +15,7 @@ from ccnl_engine.pay_item.facade import TravelAllowanceItem
 from ccnl_engine.pay_item.rounding.policies import money
 from ccnl_engine.pay_item.services import _ZERO, _require_resolution
 from ccnl_engine.variable_pay.travel.agreed.rules import paid_share
+from ccnl_engine.variable_pay.travel.host.rules import host_supplement
 from ccnl_engine.variable_pay.travel.hours.rules import (
     travel_hours_pay,
     travel_wage,
@@ -255,6 +256,7 @@ def _handle_travel_allowance(
     tfr_base, tfr = tfr_part(event, ctx.ccnl_travel, gross, taxable)
     night = _ZERO if ctx.ccnl_travel is None else ctx.ccnl_travel.night(event)
     wage += trip_overtime(event, ctx.ccnl_travel, gross)
+    wage += host_supplement(event, ctx.ccnl_travel, daily)
     gross, taxable = gross + night + wage, taxable + night + wage
     resolution = _require_resolution(ctx.resolver, _KIND, ctx.context)
     item = TravelAllowanceItem(

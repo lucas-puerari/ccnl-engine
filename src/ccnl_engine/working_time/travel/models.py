@@ -168,6 +168,9 @@ class CcnlTravelAllowance(BaseModel):
         relocation_share: The diaria of a transfer as a share of the pay.
         relocation_months: Months of pay of a transfer, in place of a diaria.
         replaced: The workers paid something else in its place.
+        host_element: The hourly element of the provincial tables the pay of a
+            trasferta is kept up to, less the diaria, in the province of the
+            work (Edilizia ANCE art. 21 A: "indennità territoriale temporanea").
         provenance: Source and status of the amounts.
     """
 
@@ -221,6 +224,7 @@ class CcnlTravelAllowance(BaseModel):
     relocation_days: RelocationDays | None = None
     relocation_share: RelocationShare | None = None
     relocation_months: RelocationMonths | None = None
+    host_element: str | None = None
     provenance: RuleProvenance | None = None
 
     @model_validator(mode="after")
