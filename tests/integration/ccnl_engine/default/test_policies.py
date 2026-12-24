@@ -200,6 +200,11 @@ _NOT_EXERCISED: dict[str, str] = {
         "Autoscuole), which the cases do not run; tests/knowledge/ccnl_engine/"
         "fund/test_first_enrolment_fees_text.py compares stated and unknown days"
     ),
+    "EmployerProfile.fund_rates": (
+        "read only for a fund the employer names and the CCNL prints no rate of "
+        "(Commercio art. 259), which the cases do not run; tests/mutation/"
+        "ccnl_engine/fund/health/test_on_statement.py compares both"
+    ),
     "EmployerProfile.territorial_shares": (
         "read only on a run of an edilizia-industria province whose CCNL "
         "declares territorial_conditions, which the cases do not run; "
@@ -375,6 +380,10 @@ _NAMES_NOT_SHOWN: dict[str, str] = {
     ),
     "DisciplinaryFineEvent.absence_days": (
         "honoured by the same notice, not a blocker; test_turismo_fine_text shows it"
+    ),
+    "TerminationTFREvent.official_rate": (
+        "honoured by the non-blocking tfr_late_interest_rate_unstated notice, "
+        "not a blocker; the late TFR interest tests show the notice"
     ),
     "PeriodFacts.agreed_diaria_average": (
         "honoured by the non-blocking agreed_diaria_average_unknown notice, not "

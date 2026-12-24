@@ -15,6 +15,7 @@ from ccnl_engine.contribution.inail.types import InailCoverage
 from ccnl_engine.contribution.zone.models import AgriculturalZone
 from ccnl_engine.employer.headcount import Headcount
 from ccnl_engine.employer.validation import normalised_fields
+from ccnl_engine.fund.health.stated.inputs import FundRate
 from ccnl_engine.regime.models import EmployerActivity
 from ccnl_engine.types import FrozenDict
 from ccnl_engine.working_time.supplement.employer.inputs import (
@@ -142,6 +143,10 @@ class EmployerProfile:
             for it, by fund code (Fondo Est in Commercio: 30 EUR for each worker
             in force that month).  A fund not named gives a non-blocking notice
             in the month of a hiring, and no fee.
+        fund_rates: Rate of each fund the CCNL prints none of, by fund code
+            (:class:`FundRate`), as the agreement the employer applies sets it
+            (Commercio art. 259, ``"ascom_covelco"``).  A fund named in
+            ``contractual_funds`` without its rate is not posted, with a notice.
         patron_saint_day: Local patron saint holiday as ``MM-DD``. ``None``
             means not stated; a clause that covers it then does not apply
             to that day, and one that pays it on a Sunday gives a notice.
@@ -230,6 +235,9 @@ class EmployerProfile:
     inps_sector: TaxSector | None = None
     contractual_funds: frozenset[str] | None = None
     funds_joined_on: Mapping[str, date] = field(default_factory=FrozenDict[str, date])
+    fund_rates: Mapping[str, FundRate] = field(
+        default_factory=FrozenDict[str, FundRate]
+    )
     solidarity_fund_covered: bool | None = None
     extra_legem_fund_member: bool | None = None
     sickness_window_counting: bool = False

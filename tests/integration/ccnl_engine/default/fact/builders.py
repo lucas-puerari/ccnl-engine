@@ -39,6 +39,7 @@ from ccnl_engine.events import (
     SicknessEpisode,
     StandbyEvent,
     StandbyKind,
+    TerminationTFREvent,
 )
 from ccnl_engine.inputs import (
     CommissionFacts,
@@ -961,6 +962,36 @@ def _notice(
     return replace(run, employment=employment, facts=PeriodFacts(events=(act,)))
 
 
+def _late_tfr(rate: str | None) -> PeriodInput:
+    """Return the March run of a Commercio level 4 paying the TFR in June.
+
+    Returns:
+        The run, with the official rate of the interest given.
+    """
+    run = _march(PeriodState.zero())
+    period = EmploymentPeriod(date(2025, 1, 1), date(2026, 3, 31))
+    employment = replace(
+        _EMPLOYMENT,
+        ccnl_id="commercio-confcommercio",
+        level_code="4",
+        category=None,
+        roles=frozenset(),
+        employment_period=period,
+    )
+    paid = TerminationTFREvent(
+        date(2026, 3, 31),
+        amount=Decimal(1500),
+        separate_tax_rate=Decimal("0.23"),
+        official_rate=None if rate is None else Decimal(rate),
+    )
+    return replace(
+        run,
+        payment_date=date(2026, 6, 14),
+        employment=employment,
+        facts=PeriodFacts(events=(paid,)),
+    )
+
+
 def _live_in(charged: bool | None) -> PeriodInput:
     """Return the March run of a Commercio level 4 lodged by the employer.
 
@@ -1457,6 +1488,9 @@ def sickness_cases[C](
                 _notice(None, None),
                 "ended_by",
             ),
+        ),
+        "TerminationTFREvent.official_rate": (
+            case(_late_tfr("0.02"), _late_tfr(None)),
         ),
         "NoticeIndemnityEvent.withheld_from_worker": (
             case(
