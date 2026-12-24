@@ -163,8 +163,8 @@ def _handle_standard(
         resolved = resolve_worked_event(event, ctx.overtime_bands, ctx.hourly)
         decisions.extend(resolved.decisions)
         issues.extend(resolved.issues)
-        limitations = resolved.limitations
-        apart = resolved.apart
+        limitations, apart = resolved.limitations, resolved.apart
+        ctx = replace(ctx, work_time_regime=None) if resolved.ordinary_tax else ctx
         share = TfrShare() if ctx.hourly.tfs else resolved.tfr
         if isinstance(event, AbsenceEvent) and isinstance(resolved.event, AbsenceEvent):
             beside = tfr_beside_deduction(event, resolved.event, ctx.hourly)

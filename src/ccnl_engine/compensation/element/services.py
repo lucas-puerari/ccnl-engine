@@ -271,10 +271,12 @@ def _contract_chain(
             )
             chain = replace(chain, allowances=own)
     else:
-        chosen = isinstance(contract_type, Permanent) and contract_type.entry_pay
+        permanent = contract_type if isinstance(contract_type, Permanent) else None
+        chosen = permanent is not None and permanent.entry_pay
+        clause = None if permanent is None else permanent.entry_pay_clause
         chain = _level_chain(
             ccnl,
-            entry_level(ccnl, level, chosen, hired_on, as_of),
+            entry_level(ccnl, level, chosen, hired_on, as_of, clause),
             count,
             roles,
             as_of,

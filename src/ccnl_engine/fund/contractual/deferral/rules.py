@@ -29,7 +29,7 @@ from ccnl_engine.extra_month.qualification.services import worker_accrual_rule
 
 if TYPE_CHECKING:
     from ccnl_engine.employment.period.inputs import EmploymentPeriod
-    from ccnl_engine.fund.models import ContributionDeferral
+    from ccnl_engine.fund.contractual.deferral.models import ContributionDeferral
     from ccnl_engine.period.context.services import RunContext
 
 __all__ = [

@@ -426,9 +426,22 @@
           "verified_at": "2026-10-12T11:23:51Z",
           "review_id": "2026-10-12-ai-travelling"
         },
-        "transformation": "Art. 17 c. 2, right column (personale viaggiante): C3, B3, A3 24.79; F2, E2, D2 24.27; H1 23.24; G1 23.14; I 22.18; L 21.62. Same biennial cadence and 5 bienni as the non-travelling staff (c. 1). Norme transitorie, 'Ex CCNL autotrasporto, spedizione merci e logistica' (p. 41): 'Per i lavoratori assunti prima dell’1 giugno 2000 il numero di scatti è pari a 8': the staff in service on 31 May 2000 has a maximum of 8, except at the firms of Sezione seconda (EmployerProfile.legacy_section_applicable true), whose own transitional rule freezes the increments matured by 30 December 1983 and is not modelled."
+        "transformation": "Art. 17 c. 2, right column (personale viaggiante): C3, B3, A3 24.79; F2, E2, D2 24.27; H1 23.24; G1 23.14; I 22.18; L 21.62. Same biennial cadence and 5 bienni as the non-travelling staff (c. 1). Norme transitorie, 'Ex CCNL autotrasporto, spedizione merci e logistica' (p. 41): 'Per i lavoratori assunti prima dell’1 giugno 2000 il numero di scatti è pari a 8': the staff in service on 31 May 2000 has a maximum of 8, except at the firms of Sezione seconda (EmployerProfile.legacy_section_applicable true), whose own transitional rule freezes the increments matured by 30 December 1983 (frozen_cohort): the worker states them (SeniorityFact.earned). Art. 4 bis c. 3 (p. 16), the hires of a plan agreed with the unions: 'I trattamenti relativi a quanto stabilito dall'art. 17 troveranno applicazione e conseguente maturazione a decorrere dal 4° anno di assunzione', from the third with public incentives (counted_after, 36 and 24 months, by the roles piano_assunzioni and piano_assunzioni_incentivato). The biennia start with the fourth year, 'conseguente maturazione a decorrere': the other reading, the whole service counted once the fourth year begins, gives a hire of 1 January 2019 74.37 instead of 49.58 at C3 in June 2026."
       },
-      "apprentice_level_amount": true
+      "apprentice_level_amount": true,
+      "counted_after": {
+        "piano_assunzioni": 36,
+        "piano_assunzioni_incentivato": 24
+      },
+      "frozen_cohort": {
+        "in_service_on": "1983-12-30",
+        "categories": [
+          "operaio",
+          "impiegato",
+          "quadro"
+        ],
+        "legacy_section": true
+      }
     },
     "accrual_rule": {
       "min_days": 15,
@@ -509,10 +522,12 @@
             "verification_status": "verified",
             "review_id": "2026-12-22-ai-logistica-trasporto-confetra-viaggiante-priamo-fund"
           },
-          "transformation": "1% of the employer and 1% of the worker on the monthly pay of minimo conglobato, EPA, scatti, superminimi, terzo elemento, indennità di mensa and indennità di funzione, for the workers not paying the FASC. The engine sums the elements the clause lists: the base salary (the minimo), the allowance EPA, the seniority increments and the individual elements of the worker (superminimi); the EDRs of 2011 and 2021, not listed, stay out. No contribution on the tredicesima and the quattordicesima, which are not part of the 'retribuzione mensile'. The terzo elemento (workers with seniority up to 30.9.1981) and the indennità di mensa are not modelled: a worker who has them is short of their 1%."
+          "transformation": "1% of the employer and 1% of the worker on the monthly pay of minimo conglobato, EPA, scatti, superminimi, terzo elemento, indennità di mensa and indennità di funzione, for the workers not paying the FASC. The engine sums the elements the clause lists: the base salary (the minimo), the allowance EPA, the seniority increments and the individual elements of the worker (superminimi); the EDRs of 2011 and 2021, not listed, stay out. No contribution on the tredicesima and the quattordicesima, which are not part of the 'retribuzione mensile'. The terzo elemento (workers with seniority up to 30.9.1981) is an individual element of the worker (Employment.individual_elements) and is counted. The indennità di mensa is counted too, 'nelle località ove esiste': that of art. 75, and one of a company or territorial agreement stated with the code 'indennita_mensa'."
         },
         "minimum_allowances": [
-          "EPA"
+          "EPA",
+          "INDENNITA_MENSA_SEZIONE_SECONDA",
+          "indennita_mensa"
         ],
         "minimum_seniority": true,
         "minimum_individual": true,
@@ -602,7 +617,7 @@
             "section": "Parte speciale, Sezione terza (Cooperazione), Art. 50 - Previdenza complementare personale viaggiante",
             "quote": "il contributo a carico del datore di lavoro è aumentato di 0,5% rispetto a quanto previsto all’art.50 della parte generale del presente CCNL."
           },
-          "transformation": "1% of art. 50 c. 2 of the common part (pp. 63-64) plus 0.5% for the travelling staff enrolled in Previdenza Cooperativa: 1.5% of the employer, 1% of the worker, on the same base. The worker who joins after 1 January 2025 before turning 35 has 'un ulteriore 0,2%', 1.7%: PensionFundEnrolment.young_member. The article is of the travelling staff by its title, so the 0.2% is read as theirs alone. The employer enrols the worker in the fund of its section.",
+          "transformation": "1% of art. 50 c. 2 of the common part (pp. 63-64) plus 0.5% for the travelling staff enrolled in Previdenza Cooperativa: 1.5% of the employer, 1% of the worker, on the same base. The worker who joins after 1 January 2025 before turning 35 has 'un ulteriore 0,2%', 1.7%: PensionFundEnrolment.young_member. The article is of the travelling staff by its title, so the 0.2% is read as theirs alone. The employer enrols the worker in the fund of its section. The indennità di mensa is counted too, as in Priamo: that of art. 75 and one of a company agreement with the code 'indennita_mensa'.",
           "extraction": {
             "method": "ai",
             "model": "claude-opus-5-6",
@@ -615,7 +630,9 @@
           }
         },
         "minimum_allowances": [
-          "EPA"
+          "EPA",
+          "INDENNITA_MENSA_SEZIONE_SECONDA",
+          "indennita_mensa"
         ],
         "minimum_seniority": true,
         "minimum_individual": true,
@@ -790,7 +807,7 @@
             "section": "Sezione quarta - Artigiana, art. 1 e accordo interconfederale 17 dicembre 2021",
             "quote": "la quota di contribuzione mensile alla Bilateralità viene stabilita in cifra fissa pari ad euro 11,65 mensili per dodici mensilità (dovuta per intero anche per i lavoratori con contratto part-time e con contratto di apprendistato) [...] le imprese non aderenti alla Bilateralità e che non versano il relativo contributo, dovranno erogare a ciascun lavoratore un importo forfetario pari a € 30 lordi mensili per 13 mensilità"
           },
-          "transformation": "EUR 11.65 a month on 12 months from an employer of the artisan section (EmployerProfile.subsector artigianato), in full for part-time workers and apprentices, in place of the Ebilog. An employer outside the bilateralità owes EUR 30 on 13 payments: EUR 390 a year, a twelfth (32.50) with each monthly pay, since the CCNL pays 14 months. The EUR 30 on 13 replace the EUR 25 on 14 of art. 1 point 4 (p. 103), which the 2021 agreement, 'parte integrante' from 1 January 2022, updates. Out of the TFR and in proportion to the hours of a part-timer and to the percentage of an apprentice (art. 1 point 4). The FSBA (0.45% + 0.15% of the INPS base) is not modelled. The section applies 'a tutte le imprese artigiane' (p. 103) without distinction of staff, and its arts. 3, 7 and 10 speak of drivers: it covers the travelling staff.",
+          "transformation": "EUR 11.65 a month on 12 months from an employer of the artisan section (EmployerProfile.subsector artigianato), in full for part-time workers and apprentices, in place of the Ebilog. An employer outside the bilateralità owes EUR 30 on 13 payments: EUR 390 a year, a twelfth (32.50) with each monthly pay, since the CCNL pays 14 months. The EUR 30 on 13 replace the EUR 25 on 14 of art. 1 point 4 (p. 103), which the 2021 agreement, 'parte integrante' from 1 January 2022, updates. Out of the TFR and in proportion to the hours of a part-timer and to the percentage of an apprentice (art. 1 point 4). The FSBA is charged apart, by the solidarity fund FSBA. The section applies 'a tutte le imprese artigiane' (p. 103) without distinction of staff, and its arts. 3, 7 and 10 speak of drivers: it covers the travelling staff.",
           "extraction": {
             "method": "ai",
             "model": "claude-opus-5-6",
@@ -1554,6 +1571,97 @@
               "review_id": "2026-12-23-ai-logistica-viaggiante-cash-handling"
             }
           }
+        },
+        {
+          "code": "INDENNITA_MENSA_SEZIONE_SECONDA",
+          "description": "Indennità sostitutiva di mensa, 0,06 al giorno (art. 75) (Sezione seconda)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2025-01-01",
+                "valid_until": null,
+                "value": "1.56"
+              }
+            ]
+          },
+          "role": "senza_mensa",
+          "tfr_relevant": true,
+          "apprenticeship_pct_relevant": false,
+          "part_time_proportionable": false,
+          "legacy_section": true,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-logistica-testo-unico-2025",
+                "title": "CCNL Logistica, Trasporto Merci e Spedizione 6 dicembre 2024, testo unico (Verbale di accordo 25 settembre 2025)",
+                "kind": "associazione",
+                "url": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
+                "published_on": "2025-09-25",
+                "sha256": "99d743d0924958c9cea8e80ec97377763090ad2b3b84d1a4bb8aa5900f0d6e24"
+              },
+              "page": "94",
+              "section": "Art. 75, Mense aziendali/Indennità di mensa (Sezione seconda)",
+              "quote": "Qualora non esista una mensa aziendale, verrà corrisposta ai lavoratori un'indennità sostitutiva di € 0,06 giornaliere per i giorni di effettiva prestazione di lavoro. [...] L'indennità sostitutiva di mensa va considerata come elemento utile per il calcolo dell'indennità sostitutiva del preavviso, del trattamento di fine rapporto, del trattamento di festività e di ferie, della tredicesima e della erogazione annuale."
+            },
+            "transformation": "Role 'senza_mensa' of Employment.roles: a worker of the Sezione seconda (EmployerProfile.legacy_section_applicable true) whose workplace has no canteen; a worker who chooses not to use an existing one is not owed it (c. 3). 0.06 a day over the 26 daily quotas of the month (art. 73 c. 5: 'quella giornaliera è fissata nella misura di 1/26') is 1.56 a month: a day of unpaid absence takes off 0.06, and the ferie, the holidays, the 13th, the 14th, the notice indemnity and the TFR count it, as c. 4 says. The other reading counts the days worked one by one: on a five-day week, 22 days are 1.32, 0.24 a month less. Whole for a part-timer, since the amount is for the day and not for the hours, and for an apprentice, whose percentage is of the minimo.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-24T01:56:12Z",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-24T01:56:12Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-24-ai-logistica-trasporto-confetra-viaggiante-counted-amounts"
+            }
+          }
+        },
+        {
+          "code": "REPERIBILITA_SEZIONE_SECONDA",
+          "description": "Indennità di reperibilità, 25,82 al mese (art. 76) (Sezione seconda)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2025-01-01",
+                "valid_until": null,
+                "value": "25.82"
+              }
+            ]
+          },
+          "role": "reperibile",
+          "months_per_year": 12,
+          "tfr_relevant": false,
+          "absence_relevant": false,
+          "indemnity_relevant": false,
+          "apprenticeship_pct_relevant": false,
+          "part_time_proportionable": false,
+          "legacy_section": true,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-logistica-testo-unico-2025",
+                "title": "CCNL Logistica, Trasporto Merci e Spedizione 6 dicembre 2024, testo unico (Verbale di accordo 25 settembre 2025)",
+                "kind": "associazione",
+                "url": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
+                "published_on": "2025-09-25",
+                "sha256": "99d743d0924958c9cea8e80ec97377763090ad2b3b84d1a4bb8aa5900f0d6e24"
+              },
+              "page": "95",
+              "section": "Art. 76 cc. 1-2, Indennità di reperibilità (Sezione seconda)",
+              "quote": "l'azienda corrisponderà un'indennità minima di reperibilità di € 25,82 lorde mensili, per dodici mensilità. Tale indennità non ha alcuna incidenza sulla retribuzione da corrispondere per lavoro straordinario, notturno e festivo e relative maggiorazioni."
+            },
+            "transformation": "Role 'reperibile' of Employment.roles, an employer of the Sezione seconda (EmployerProfile.legacy_section_applicable true). Out of the hour (c. 2) and of the TFR, whose list in art. 37 c. 2 is closed; whole for a part-time worker, the sum paying the duty to be found and not the hours worked.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-24T03:03:46Z",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-24T03:03:46Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-24-ai-logistica-trasporto-confetra-viaggiante-plan-hires-and-calls"
+            }
+          }
         }
       ],
       "provenance": {
@@ -2152,6 +2260,97 @@
               "review_id": "2026-12-23-ai-logistica-viaggiante-cash-handling"
             }
           }
+        },
+        {
+          "code": "INDENNITA_MENSA_SEZIONE_SECONDA",
+          "description": "Indennità sostitutiva di mensa, 0,06 al giorno (art. 75) (Sezione seconda)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2025-01-01",
+                "valid_until": null,
+                "value": "1.56"
+              }
+            ]
+          },
+          "role": "senza_mensa",
+          "tfr_relevant": true,
+          "apprenticeship_pct_relevant": false,
+          "part_time_proportionable": false,
+          "legacy_section": true,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-logistica-testo-unico-2025",
+                "title": "CCNL Logistica, Trasporto Merci e Spedizione 6 dicembre 2024, testo unico (Verbale di accordo 25 settembre 2025)",
+                "kind": "associazione",
+                "url": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
+                "published_on": "2025-09-25",
+                "sha256": "99d743d0924958c9cea8e80ec97377763090ad2b3b84d1a4bb8aa5900f0d6e24"
+              },
+              "page": "94",
+              "section": "Art. 75, Mense aziendali/Indennità di mensa (Sezione seconda)",
+              "quote": "Qualora non esista una mensa aziendale, verrà corrisposta ai lavoratori un'indennità sostitutiva di € 0,06 giornaliere per i giorni di effettiva prestazione di lavoro. [...] L'indennità sostitutiva di mensa va considerata come elemento utile per il calcolo dell'indennità sostitutiva del preavviso, del trattamento di fine rapporto, del trattamento di festività e di ferie, della tredicesima e della erogazione annuale."
+            },
+            "transformation": "Role 'senza_mensa' of Employment.roles: a worker of the Sezione seconda (EmployerProfile.legacy_section_applicable true) whose workplace has no canteen; a worker who chooses not to use an existing one is not owed it (c. 3). 0.06 a day over the 26 daily quotas of the month (art. 73 c. 5: 'quella giornaliera è fissata nella misura di 1/26') is 1.56 a month: a day of unpaid absence takes off 0.06, and the ferie, the holidays, the 13th, the 14th, the notice indemnity and the TFR count it, as c. 4 says. The other reading counts the days worked one by one: on a five-day week, 22 days are 1.32, 0.24 a month less. Whole for a part-timer, since the amount is for the day and not for the hours, and for an apprentice, whose percentage is of the minimo.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-24T01:56:12Z",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-24T01:56:12Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-24-ai-logistica-trasporto-confetra-viaggiante-counted-amounts"
+            }
+          }
+        },
+        {
+          "code": "REPERIBILITA_SEZIONE_SECONDA",
+          "description": "Indennità di reperibilità, 25,82 al mese (art. 76) (Sezione seconda)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2025-01-01",
+                "valid_until": null,
+                "value": "25.82"
+              }
+            ]
+          },
+          "role": "reperibile",
+          "months_per_year": 12,
+          "tfr_relevant": false,
+          "absence_relevant": false,
+          "indemnity_relevant": false,
+          "apprenticeship_pct_relevant": false,
+          "part_time_proportionable": false,
+          "legacy_section": true,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-logistica-testo-unico-2025",
+                "title": "CCNL Logistica, Trasporto Merci e Spedizione 6 dicembre 2024, testo unico (Verbale di accordo 25 settembre 2025)",
+                "kind": "associazione",
+                "url": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
+                "published_on": "2025-09-25",
+                "sha256": "99d743d0924958c9cea8e80ec97377763090ad2b3b84d1a4bb8aa5900f0d6e24"
+              },
+              "page": "95",
+              "section": "Art. 76 cc. 1-2, Indennità di reperibilità (Sezione seconda)",
+              "quote": "l'azienda corrisponderà un'indennità minima di reperibilità di € 25,82 lorde mensili, per dodici mensilità. Tale indennità non ha alcuna incidenza sulla retribuzione da corrispondere per lavoro straordinario, notturno e festivo e relative maggiorazioni."
+            },
+            "transformation": "Role 'reperibile' of Employment.roles, an employer of the Sezione seconda (EmployerProfile.legacy_section_applicable true). Out of the hour (c. 2) and of the TFR, whose list in art. 37 c. 2 is closed; whole for a part-time worker, the sum paying the duty to be found and not the hours worked.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-24T03:03:46Z",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-24T03:03:46Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-24-ai-logistica-trasporto-confetra-viaggiante-plan-hires-and-calls"
+            }
+          }
         }
       ],
       "provenance": {
@@ -2745,6 +2944,97 @@
               "verified_by": "claude-opus-5-6",
               "verified_at": "2026-12-23T01:36:02Z",
               "review_id": "2026-12-23-ai-logistica-viaggiante-cash-handling"
+            }
+          }
+        },
+        {
+          "code": "INDENNITA_MENSA_SEZIONE_SECONDA",
+          "description": "Indennità sostitutiva di mensa, 0,06 al giorno (art. 75) (Sezione seconda)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2025-01-01",
+                "valid_until": null,
+                "value": "1.56"
+              }
+            ]
+          },
+          "role": "senza_mensa",
+          "tfr_relevant": true,
+          "apprenticeship_pct_relevant": false,
+          "part_time_proportionable": false,
+          "legacy_section": true,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-logistica-testo-unico-2025",
+                "title": "CCNL Logistica, Trasporto Merci e Spedizione 6 dicembre 2024, testo unico (Verbale di accordo 25 settembre 2025)",
+                "kind": "associazione",
+                "url": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
+                "published_on": "2025-09-25",
+                "sha256": "99d743d0924958c9cea8e80ec97377763090ad2b3b84d1a4bb8aa5900f0d6e24"
+              },
+              "page": "94",
+              "section": "Art. 75, Mense aziendali/Indennità di mensa (Sezione seconda)",
+              "quote": "Qualora non esista una mensa aziendale, verrà corrisposta ai lavoratori un'indennità sostitutiva di € 0,06 giornaliere per i giorni di effettiva prestazione di lavoro. [...] L'indennità sostitutiva di mensa va considerata come elemento utile per il calcolo dell'indennità sostitutiva del preavviso, del trattamento di fine rapporto, del trattamento di festività e di ferie, della tredicesima e della erogazione annuale."
+            },
+            "transformation": "Role 'senza_mensa' of Employment.roles: a worker of the Sezione seconda (EmployerProfile.legacy_section_applicable true) whose workplace has no canteen; a worker who chooses not to use an existing one is not owed it (c. 3). 0.06 a day over the 26 daily quotas of the month (art. 73 c. 5: 'quella giornaliera è fissata nella misura di 1/26') is 1.56 a month: a day of unpaid absence takes off 0.06, and the ferie, the holidays, the 13th, the 14th, the notice indemnity and the TFR count it, as c. 4 says. The other reading counts the days worked one by one: on a five-day week, 22 days are 1.32, 0.24 a month less. Whole for a part-timer, since the amount is for the day and not for the hours, and for an apprentice, whose percentage is of the minimo.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-24T01:56:12Z",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-24T01:56:12Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-24-ai-logistica-trasporto-confetra-viaggiante-counted-amounts"
+            }
+          }
+        },
+        {
+          "code": "REPERIBILITA_SEZIONE_SECONDA",
+          "description": "Indennità di reperibilità, 25,82 al mese (art. 76) (Sezione seconda)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2025-01-01",
+                "valid_until": null,
+                "value": "25.82"
+              }
+            ]
+          },
+          "role": "reperibile",
+          "months_per_year": 12,
+          "tfr_relevant": false,
+          "absence_relevant": false,
+          "indemnity_relevant": false,
+          "apprenticeship_pct_relevant": false,
+          "part_time_proportionable": false,
+          "legacy_section": true,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-logistica-testo-unico-2025",
+                "title": "CCNL Logistica, Trasporto Merci e Spedizione 6 dicembre 2024, testo unico (Verbale di accordo 25 settembre 2025)",
+                "kind": "associazione",
+                "url": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
+                "published_on": "2025-09-25",
+                "sha256": "99d743d0924958c9cea8e80ec97377763090ad2b3b84d1a4bb8aa5900f0d6e24"
+              },
+              "page": "95",
+              "section": "Art. 76 cc. 1-2, Indennità di reperibilità (Sezione seconda)",
+              "quote": "l'azienda corrisponderà un'indennità minima di reperibilità di € 25,82 lorde mensili, per dodici mensilità. Tale indennità non ha alcuna incidenza sulla retribuzione da corrispondere per lavoro straordinario, notturno e festivo e relative maggiorazioni."
+            },
+            "transformation": "Role 'reperibile' of Employment.roles, an employer of the Sezione seconda (EmployerProfile.legacy_section_applicable true). Out of the hour (c. 2) and of the TFR, whose list in art. 37 c. 2 is closed; whole for a part-time worker, the sum paying the duty to be found and not the hours worked.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-24T03:03:46Z",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-24T03:03:46Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-24-ai-logistica-trasporto-confetra-viaggiante-plan-hires-and-calls"
             }
           }
         }
@@ -3345,6 +3635,97 @@
               "review_id": "2026-12-23-ai-logistica-viaggiante-cash-handling"
             }
           }
+        },
+        {
+          "code": "INDENNITA_MENSA_SEZIONE_SECONDA",
+          "description": "Indennità sostitutiva di mensa, 0,06 al giorno (art. 75) (Sezione seconda)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2025-01-01",
+                "valid_until": null,
+                "value": "1.56"
+              }
+            ]
+          },
+          "role": "senza_mensa",
+          "tfr_relevant": true,
+          "apprenticeship_pct_relevant": false,
+          "part_time_proportionable": false,
+          "legacy_section": true,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-logistica-testo-unico-2025",
+                "title": "CCNL Logistica, Trasporto Merci e Spedizione 6 dicembre 2024, testo unico (Verbale di accordo 25 settembre 2025)",
+                "kind": "associazione",
+                "url": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
+                "published_on": "2025-09-25",
+                "sha256": "99d743d0924958c9cea8e80ec97377763090ad2b3b84d1a4bb8aa5900f0d6e24"
+              },
+              "page": "94",
+              "section": "Art. 75, Mense aziendali/Indennità di mensa (Sezione seconda)",
+              "quote": "Qualora non esista una mensa aziendale, verrà corrisposta ai lavoratori un'indennità sostitutiva di € 0,06 giornaliere per i giorni di effettiva prestazione di lavoro. [...] L'indennità sostitutiva di mensa va considerata come elemento utile per il calcolo dell'indennità sostitutiva del preavviso, del trattamento di fine rapporto, del trattamento di festività e di ferie, della tredicesima e della erogazione annuale."
+            },
+            "transformation": "Role 'senza_mensa' of Employment.roles: a worker of the Sezione seconda (EmployerProfile.legacy_section_applicable true) whose workplace has no canteen; a worker who chooses not to use an existing one is not owed it (c. 3). 0.06 a day over the 26 daily quotas of the month (art. 73 c. 5: 'quella giornaliera è fissata nella misura di 1/26') is 1.56 a month: a day of unpaid absence takes off 0.06, and the ferie, the holidays, the 13th, the 14th, the notice indemnity and the TFR count it, as c. 4 says. The other reading counts the days worked one by one: on a five-day week, 22 days are 1.32, 0.24 a month less. Whole for a part-timer, since the amount is for the day and not for the hours, and for an apprentice, whose percentage is of the minimo.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-24T01:56:12Z",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-24T01:56:12Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-24-ai-logistica-trasporto-confetra-viaggiante-counted-amounts"
+            }
+          }
+        },
+        {
+          "code": "REPERIBILITA_SEZIONE_SECONDA",
+          "description": "Indennità di reperibilità, 25,82 al mese (art. 76) (Sezione seconda)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2025-01-01",
+                "valid_until": null,
+                "value": "25.82"
+              }
+            ]
+          },
+          "role": "reperibile",
+          "months_per_year": 12,
+          "tfr_relevant": false,
+          "absence_relevant": false,
+          "indemnity_relevant": false,
+          "apprenticeship_pct_relevant": false,
+          "part_time_proportionable": false,
+          "legacy_section": true,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-logistica-testo-unico-2025",
+                "title": "CCNL Logistica, Trasporto Merci e Spedizione 6 dicembre 2024, testo unico (Verbale di accordo 25 settembre 2025)",
+                "kind": "associazione",
+                "url": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
+                "published_on": "2025-09-25",
+                "sha256": "99d743d0924958c9cea8e80ec97377763090ad2b3b84d1a4bb8aa5900f0d6e24"
+              },
+              "page": "95",
+              "section": "Art. 76 cc. 1-2, Indennità di reperibilità (Sezione seconda)",
+              "quote": "l'azienda corrisponderà un'indennità minima di reperibilità di € 25,82 lorde mensili, per dodici mensilità. Tale indennità non ha alcuna incidenza sulla retribuzione da corrispondere per lavoro straordinario, notturno e festivo e relative maggiorazioni."
+            },
+            "transformation": "Role 'reperibile' of Employment.roles, an employer of the Sezione seconda (EmployerProfile.legacy_section_applicable true). Out of the hour (c. 2) and of the TFR, whose list in art. 37 c. 2 is closed; whole for a part-time worker, the sum paying the duty to be found and not the hours worked.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-24T03:03:46Z",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-24T03:03:46Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-24-ai-logistica-trasporto-confetra-viaggiante-plan-hires-and-calls"
+            }
+          }
         }
       ],
       "provenance": {
@@ -3938,6 +4319,97 @@
               "verified_by": "claude-opus-5-6",
               "verified_at": "2026-12-23T01:36:02Z",
               "review_id": "2026-12-23-ai-logistica-viaggiante-cash-handling"
+            }
+          }
+        },
+        {
+          "code": "INDENNITA_MENSA_SEZIONE_SECONDA",
+          "description": "Indennità sostitutiva di mensa, 0,06 al giorno (art. 75) (Sezione seconda)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2025-01-01",
+                "valid_until": null,
+                "value": "1.56"
+              }
+            ]
+          },
+          "role": "senza_mensa",
+          "tfr_relevant": true,
+          "apprenticeship_pct_relevant": false,
+          "part_time_proportionable": false,
+          "legacy_section": true,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-logistica-testo-unico-2025",
+                "title": "CCNL Logistica, Trasporto Merci e Spedizione 6 dicembre 2024, testo unico (Verbale di accordo 25 settembre 2025)",
+                "kind": "associazione",
+                "url": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
+                "published_on": "2025-09-25",
+                "sha256": "99d743d0924958c9cea8e80ec97377763090ad2b3b84d1a4bb8aa5900f0d6e24"
+              },
+              "page": "94",
+              "section": "Art. 75, Mense aziendali/Indennità di mensa (Sezione seconda)",
+              "quote": "Qualora non esista una mensa aziendale, verrà corrisposta ai lavoratori un'indennità sostitutiva di € 0,06 giornaliere per i giorni di effettiva prestazione di lavoro. [...] L'indennità sostitutiva di mensa va considerata come elemento utile per il calcolo dell'indennità sostitutiva del preavviso, del trattamento di fine rapporto, del trattamento di festività e di ferie, della tredicesima e della erogazione annuale."
+            },
+            "transformation": "Role 'senza_mensa' of Employment.roles: a worker of the Sezione seconda (EmployerProfile.legacy_section_applicable true) whose workplace has no canteen; a worker who chooses not to use an existing one is not owed it (c. 3). 0.06 a day over the 26 daily quotas of the month (art. 73 c. 5: 'quella giornaliera è fissata nella misura di 1/26') is 1.56 a month: a day of unpaid absence takes off 0.06, and the ferie, the holidays, the 13th, the 14th, the notice indemnity and the TFR count it, as c. 4 says. The other reading counts the days worked one by one: on a five-day week, 22 days are 1.32, 0.24 a month less. Whole for a part-timer, since the amount is for the day and not for the hours, and for an apprentice, whose percentage is of the minimo.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-24T01:56:12Z",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-24T01:56:12Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-24-ai-logistica-trasporto-confetra-viaggiante-counted-amounts"
+            }
+          }
+        },
+        {
+          "code": "REPERIBILITA_SEZIONE_SECONDA",
+          "description": "Indennità di reperibilità, 25,82 al mese (art. 76) (Sezione seconda)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2025-01-01",
+                "valid_until": null,
+                "value": "25.82"
+              }
+            ]
+          },
+          "role": "reperibile",
+          "months_per_year": 12,
+          "tfr_relevant": false,
+          "absence_relevant": false,
+          "indemnity_relevant": false,
+          "apprenticeship_pct_relevant": false,
+          "part_time_proportionable": false,
+          "legacy_section": true,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-logistica-testo-unico-2025",
+                "title": "CCNL Logistica, Trasporto Merci e Spedizione 6 dicembre 2024, testo unico (Verbale di accordo 25 settembre 2025)",
+                "kind": "associazione",
+                "url": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
+                "published_on": "2025-09-25",
+                "sha256": "99d743d0924958c9cea8e80ec97377763090ad2b3b84d1a4bb8aa5900f0d6e24"
+              },
+              "page": "95",
+              "section": "Art. 76 cc. 1-2, Indennità di reperibilità (Sezione seconda)",
+              "quote": "l'azienda corrisponderà un'indennità minima di reperibilità di € 25,82 lorde mensili, per dodici mensilità. Tale indennità non ha alcuna incidenza sulla retribuzione da corrispondere per lavoro straordinario, notturno e festivo e relative maggiorazioni."
+            },
+            "transformation": "Role 'reperibile' of Employment.roles, an employer of the Sezione seconda (EmployerProfile.legacy_section_applicable true). Out of the hour (c. 2) and of the TFR, whose list in art. 37 c. 2 is closed; whole for a part-time worker, the sum paying the duty to be found and not the hours worked.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-24T03:03:46Z",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-24T03:03:46Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-24-ai-logistica-trasporto-confetra-viaggiante-plan-hires-and-calls"
             }
           }
         }
@@ -4620,6 +5092,97 @@
               "review_id": "2026-12-23-ai-logistica-viaggiante-cash-handling"
             }
           }
+        },
+        {
+          "code": "INDENNITA_MENSA_SEZIONE_SECONDA",
+          "description": "Indennità sostitutiva di mensa, 0,06 al giorno (art. 75) (Sezione seconda)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2025-01-01",
+                "valid_until": null,
+                "value": "1.56"
+              }
+            ]
+          },
+          "role": "senza_mensa",
+          "tfr_relevant": true,
+          "apprenticeship_pct_relevant": false,
+          "part_time_proportionable": false,
+          "legacy_section": true,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-logistica-testo-unico-2025",
+                "title": "CCNL Logistica, Trasporto Merci e Spedizione 6 dicembre 2024, testo unico (Verbale di accordo 25 settembre 2025)",
+                "kind": "associazione",
+                "url": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
+                "published_on": "2025-09-25",
+                "sha256": "99d743d0924958c9cea8e80ec97377763090ad2b3b84d1a4bb8aa5900f0d6e24"
+              },
+              "page": "94",
+              "section": "Art. 75, Mense aziendali/Indennità di mensa (Sezione seconda)",
+              "quote": "Qualora non esista una mensa aziendale, verrà corrisposta ai lavoratori un'indennità sostitutiva di € 0,06 giornaliere per i giorni di effettiva prestazione di lavoro. [...] L'indennità sostitutiva di mensa va considerata come elemento utile per il calcolo dell'indennità sostitutiva del preavviso, del trattamento di fine rapporto, del trattamento di festività e di ferie, della tredicesima e della erogazione annuale."
+            },
+            "transformation": "Role 'senza_mensa' of Employment.roles: a worker of the Sezione seconda (EmployerProfile.legacy_section_applicable true) whose workplace has no canteen; a worker who chooses not to use an existing one is not owed it (c. 3). 0.06 a day over the 26 daily quotas of the month (art. 73 c. 5: 'quella giornaliera è fissata nella misura di 1/26') is 1.56 a month: a day of unpaid absence takes off 0.06, and the ferie, the holidays, the 13th, the 14th, the notice indemnity and the TFR count it, as c. 4 says. The other reading counts the days worked one by one: on a five-day week, 22 days are 1.32, 0.24 a month less. Whole for a part-timer, since the amount is for the day and not for the hours, and for an apprentice, whose percentage is of the minimo.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-24T01:56:12Z",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-24T01:56:12Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-24-ai-logistica-trasporto-confetra-viaggiante-counted-amounts"
+            }
+          }
+        },
+        {
+          "code": "REPERIBILITA_SEZIONE_SECONDA",
+          "description": "Indennità di reperibilità, 25,82 al mese (art. 76) (Sezione seconda)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2025-01-01",
+                "valid_until": null,
+                "value": "25.82"
+              }
+            ]
+          },
+          "role": "reperibile",
+          "months_per_year": 12,
+          "tfr_relevant": false,
+          "absence_relevant": false,
+          "indemnity_relevant": false,
+          "apprenticeship_pct_relevant": false,
+          "part_time_proportionable": false,
+          "legacy_section": true,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-logistica-testo-unico-2025",
+                "title": "CCNL Logistica, Trasporto Merci e Spedizione 6 dicembre 2024, testo unico (Verbale di accordo 25 settembre 2025)",
+                "kind": "associazione",
+                "url": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
+                "published_on": "2025-09-25",
+                "sha256": "99d743d0924958c9cea8e80ec97377763090ad2b3b84d1a4bb8aa5900f0d6e24"
+              },
+              "page": "95",
+              "section": "Art. 76 cc. 1-2, Indennità di reperibilità (Sezione seconda)",
+              "quote": "l'azienda corrisponderà un'indennità minima di reperibilità di € 25,82 lorde mensili, per dodici mensilità. Tale indennità non ha alcuna incidenza sulla retribuzione da corrispondere per lavoro straordinario, notturno e festivo e relative maggiorazioni."
+            },
+            "transformation": "Role 'reperibile' of Employment.roles, an employer of the Sezione seconda (EmployerProfile.legacy_section_applicable true). Out of the hour (c. 2) and of the TFR, whose list in art. 37 c. 2 is closed; whole for a part-time worker, the sum paying the duty to be found and not the hours worked.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-24T03:03:46Z",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-24T03:03:46Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-24-ai-logistica-trasporto-confetra-viaggiante-plan-hires-and-calls"
+            }
+          }
         }
       ],
       "provenance": {
@@ -5298,6 +5861,97 @@
               "verified_by": "claude-opus-5-6",
               "verified_at": "2026-12-23T01:36:02Z",
               "review_id": "2026-12-23-ai-logistica-viaggiante-cash-handling"
+            }
+          }
+        },
+        {
+          "code": "INDENNITA_MENSA_SEZIONE_SECONDA",
+          "description": "Indennità sostitutiva di mensa, 0,06 al giorno (art. 75) (Sezione seconda)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2025-01-01",
+                "valid_until": null,
+                "value": "1.56"
+              }
+            ]
+          },
+          "role": "senza_mensa",
+          "tfr_relevant": true,
+          "apprenticeship_pct_relevant": false,
+          "part_time_proportionable": false,
+          "legacy_section": true,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-logistica-testo-unico-2025",
+                "title": "CCNL Logistica, Trasporto Merci e Spedizione 6 dicembre 2024, testo unico (Verbale di accordo 25 settembre 2025)",
+                "kind": "associazione",
+                "url": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
+                "published_on": "2025-09-25",
+                "sha256": "99d743d0924958c9cea8e80ec97377763090ad2b3b84d1a4bb8aa5900f0d6e24"
+              },
+              "page": "94",
+              "section": "Art. 75, Mense aziendali/Indennità di mensa (Sezione seconda)",
+              "quote": "Qualora non esista una mensa aziendale, verrà corrisposta ai lavoratori un'indennità sostitutiva di € 0,06 giornaliere per i giorni di effettiva prestazione di lavoro. [...] L'indennità sostitutiva di mensa va considerata come elemento utile per il calcolo dell'indennità sostitutiva del preavviso, del trattamento di fine rapporto, del trattamento di festività e di ferie, della tredicesima e della erogazione annuale."
+            },
+            "transformation": "Role 'senza_mensa' of Employment.roles: a worker of the Sezione seconda (EmployerProfile.legacy_section_applicable true) whose workplace has no canteen; a worker who chooses not to use an existing one is not owed it (c. 3). 0.06 a day over the 26 daily quotas of the month (art. 73 c. 5: 'quella giornaliera è fissata nella misura di 1/26') is 1.56 a month: a day of unpaid absence takes off 0.06, and the ferie, the holidays, the 13th, the 14th, the notice indemnity and the TFR count it, as c. 4 says. The other reading counts the days worked one by one: on a five-day week, 22 days are 1.32, 0.24 a month less. Whole for a part-timer, since the amount is for the day and not for the hours, and for an apprentice, whose percentage is of the minimo.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-24T01:56:12Z",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-24T01:56:12Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-24-ai-logistica-trasporto-confetra-viaggiante-counted-amounts"
+            }
+          }
+        },
+        {
+          "code": "REPERIBILITA_SEZIONE_SECONDA",
+          "description": "Indennità di reperibilità, 25,82 al mese (art. 76) (Sezione seconda)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2025-01-01",
+                "valid_until": null,
+                "value": "25.82"
+              }
+            ]
+          },
+          "role": "reperibile",
+          "months_per_year": 12,
+          "tfr_relevant": false,
+          "absence_relevant": false,
+          "indemnity_relevant": false,
+          "apprenticeship_pct_relevant": false,
+          "part_time_proportionable": false,
+          "legacy_section": true,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-logistica-testo-unico-2025",
+                "title": "CCNL Logistica, Trasporto Merci e Spedizione 6 dicembre 2024, testo unico (Verbale di accordo 25 settembre 2025)",
+                "kind": "associazione",
+                "url": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
+                "published_on": "2025-09-25",
+                "sha256": "99d743d0924958c9cea8e80ec97377763090ad2b3b84d1a4bb8aa5900f0d6e24"
+              },
+              "page": "95",
+              "section": "Art. 76 cc. 1-2, Indennità di reperibilità (Sezione seconda)",
+              "quote": "l'azienda corrisponderà un'indennità minima di reperibilità di € 25,82 lorde mensili, per dodici mensilità. Tale indennità non ha alcuna incidenza sulla retribuzione da corrispondere per lavoro straordinario, notturno e festivo e relative maggiorazioni."
+            },
+            "transformation": "Role 'reperibile' of Employment.roles, an employer of the Sezione seconda (EmployerProfile.legacy_section_applicable true). Out of the hour (c. 2) and of the TFR, whose list in art. 37 c. 2 is closed; whole for a part-time worker, the sum paying the duty to be found and not the hours worked.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-24T03:03:46Z",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-24T03:03:46Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-24-ai-logistica-trasporto-confetra-viaggiante-plan-hires-and-calls"
             }
           }
         }
@@ -5980,6 +6634,97 @@
               "review_id": "2026-12-23-ai-logistica-viaggiante-cash-handling"
             }
           }
+        },
+        {
+          "code": "INDENNITA_MENSA_SEZIONE_SECONDA",
+          "description": "Indennità sostitutiva di mensa, 0,06 al giorno (art. 75) (Sezione seconda)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2025-01-01",
+                "valid_until": null,
+                "value": "1.56"
+              }
+            ]
+          },
+          "role": "senza_mensa",
+          "tfr_relevant": true,
+          "apprenticeship_pct_relevant": false,
+          "part_time_proportionable": false,
+          "legacy_section": true,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-logistica-testo-unico-2025",
+                "title": "CCNL Logistica, Trasporto Merci e Spedizione 6 dicembre 2024, testo unico (Verbale di accordo 25 settembre 2025)",
+                "kind": "associazione",
+                "url": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
+                "published_on": "2025-09-25",
+                "sha256": "99d743d0924958c9cea8e80ec97377763090ad2b3b84d1a4bb8aa5900f0d6e24"
+              },
+              "page": "94",
+              "section": "Art. 75, Mense aziendali/Indennità di mensa (Sezione seconda)",
+              "quote": "Qualora non esista una mensa aziendale, verrà corrisposta ai lavoratori un'indennità sostitutiva di € 0,06 giornaliere per i giorni di effettiva prestazione di lavoro. [...] L'indennità sostitutiva di mensa va considerata come elemento utile per il calcolo dell'indennità sostitutiva del preavviso, del trattamento di fine rapporto, del trattamento di festività e di ferie, della tredicesima e della erogazione annuale."
+            },
+            "transformation": "Role 'senza_mensa' of Employment.roles: a worker of the Sezione seconda (EmployerProfile.legacy_section_applicable true) whose workplace has no canteen; a worker who chooses not to use an existing one is not owed it (c. 3). 0.06 a day over the 26 daily quotas of the month (art. 73 c. 5: 'quella giornaliera è fissata nella misura di 1/26') is 1.56 a month: a day of unpaid absence takes off 0.06, and the ferie, the holidays, the 13th, the 14th, the notice indemnity and the TFR count it, as c. 4 says. The other reading counts the days worked one by one: on a five-day week, 22 days are 1.32, 0.24 a month less. Whole for a part-timer, since the amount is for the day and not for the hours, and for an apprentice, whose percentage is of the minimo.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-24T01:56:12Z",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-24T01:56:12Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-24-ai-logistica-trasporto-confetra-viaggiante-counted-amounts"
+            }
+          }
+        },
+        {
+          "code": "REPERIBILITA_SEZIONE_SECONDA",
+          "description": "Indennità di reperibilità, 25,82 al mese (art. 76) (Sezione seconda)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2025-01-01",
+                "valid_until": null,
+                "value": "25.82"
+              }
+            ]
+          },
+          "role": "reperibile",
+          "months_per_year": 12,
+          "tfr_relevant": false,
+          "absence_relevant": false,
+          "indemnity_relevant": false,
+          "apprenticeship_pct_relevant": false,
+          "part_time_proportionable": false,
+          "legacy_section": true,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-logistica-testo-unico-2025",
+                "title": "CCNL Logistica, Trasporto Merci e Spedizione 6 dicembre 2024, testo unico (Verbale di accordo 25 settembre 2025)",
+                "kind": "associazione",
+                "url": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
+                "published_on": "2025-09-25",
+                "sha256": "99d743d0924958c9cea8e80ec97377763090ad2b3b84d1a4bb8aa5900f0d6e24"
+              },
+              "page": "95",
+              "section": "Art. 76 cc. 1-2, Indennità di reperibilità (Sezione seconda)",
+              "quote": "l'azienda corrisponderà un'indennità minima di reperibilità di € 25,82 lorde mensili, per dodici mensilità. Tale indennità non ha alcuna incidenza sulla retribuzione da corrispondere per lavoro straordinario, notturno e festivo e relative maggiorazioni."
+            },
+            "transformation": "Role 'reperibile' of Employment.roles, an employer of the Sezione seconda (EmployerProfile.legacy_section_applicable true). Out of the hour (c. 2) and of the TFR, whose list in art. 37 c. 2 is closed; whole for a part-time worker, the sum paying the duty to be found and not the hours worked.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-24T03:03:46Z",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-24T03:03:46Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-24-ai-logistica-trasporto-confetra-viaggiante-plan-hires-and-calls"
+            }
+          }
         }
       ],
       "provenance": {
@@ -6660,6 +7405,97 @@
               "review_id": "2026-12-23-ai-logistica-viaggiante-cash-handling"
             }
           }
+        },
+        {
+          "code": "INDENNITA_MENSA_SEZIONE_SECONDA",
+          "description": "Indennità sostitutiva di mensa, 0,06 al giorno (art. 75) (Sezione seconda)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2025-01-01",
+                "valid_until": null,
+                "value": "1.56"
+              }
+            ]
+          },
+          "role": "senza_mensa",
+          "tfr_relevant": true,
+          "apprenticeship_pct_relevant": false,
+          "part_time_proportionable": false,
+          "legacy_section": true,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-logistica-testo-unico-2025",
+                "title": "CCNL Logistica, Trasporto Merci e Spedizione 6 dicembre 2024, testo unico (Verbale di accordo 25 settembre 2025)",
+                "kind": "associazione",
+                "url": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
+                "published_on": "2025-09-25",
+                "sha256": "99d743d0924958c9cea8e80ec97377763090ad2b3b84d1a4bb8aa5900f0d6e24"
+              },
+              "page": "94",
+              "section": "Art. 75, Mense aziendali/Indennità di mensa (Sezione seconda)",
+              "quote": "Qualora non esista una mensa aziendale, verrà corrisposta ai lavoratori un'indennità sostitutiva di € 0,06 giornaliere per i giorni di effettiva prestazione di lavoro. [...] L'indennità sostitutiva di mensa va considerata come elemento utile per il calcolo dell'indennità sostitutiva del preavviso, del trattamento di fine rapporto, del trattamento di festività e di ferie, della tredicesima e della erogazione annuale."
+            },
+            "transformation": "Role 'senza_mensa' of Employment.roles: a worker of the Sezione seconda (EmployerProfile.legacy_section_applicable true) whose workplace has no canteen; a worker who chooses not to use an existing one is not owed it (c. 3). 0.06 a day over the 26 daily quotas of the month (art. 73 c. 5: 'quella giornaliera è fissata nella misura di 1/26') is 1.56 a month: a day of unpaid absence takes off 0.06, and the ferie, the holidays, the 13th, the 14th, the notice indemnity and the TFR count it, as c. 4 says. The other reading counts the days worked one by one: on a five-day week, 22 days are 1.32, 0.24 a month less. Whole for a part-timer, since the amount is for the day and not for the hours, and for an apprentice, whose percentage is of the minimo.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-24T01:56:12Z",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-24T01:56:12Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-24-ai-logistica-trasporto-confetra-viaggiante-counted-amounts"
+            }
+          }
+        },
+        {
+          "code": "REPERIBILITA_SEZIONE_SECONDA",
+          "description": "Indennità di reperibilità, 25,82 al mese (art. 76) (Sezione seconda)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2025-01-01",
+                "valid_until": null,
+                "value": "25.82"
+              }
+            ]
+          },
+          "role": "reperibile",
+          "months_per_year": 12,
+          "tfr_relevant": false,
+          "absence_relevant": false,
+          "indemnity_relevant": false,
+          "apprenticeship_pct_relevant": false,
+          "part_time_proportionable": false,
+          "legacy_section": true,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-logistica-testo-unico-2025",
+                "title": "CCNL Logistica, Trasporto Merci e Spedizione 6 dicembre 2024, testo unico (Verbale di accordo 25 settembre 2025)",
+                "kind": "associazione",
+                "url": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
+                "published_on": "2025-09-25",
+                "sha256": "99d743d0924958c9cea8e80ec97377763090ad2b3b84d1a4bb8aa5900f0d6e24"
+              },
+              "page": "95",
+              "section": "Art. 76 cc. 1-2, Indennità di reperibilità (Sezione seconda)",
+              "quote": "l'azienda corrisponderà un'indennità minima di reperibilità di € 25,82 lorde mensili, per dodici mensilità. Tale indennità non ha alcuna incidenza sulla retribuzione da corrispondere per lavoro straordinario, notturno e festivo e relative maggiorazioni."
+            },
+            "transformation": "Role 'reperibile' of Employment.roles, an employer of the Sezione seconda (EmployerProfile.legacy_section_applicable true). Out of the hour (c. 2) and of the TFR, whose list in art. 37 c. 2 is closed; whole for a part-time worker, the sum paying the duty to be found and not the hours worked.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-24T03:03:46Z",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-24T03:03:46Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-24-ai-logistica-trasporto-confetra-viaggiante-plan-hires-and-calls"
+            }
+          }
         }
       ],
       "provenance": {
@@ -7325,6 +8161,97 @@
               "verified_by": "claude-opus-5-6",
               "verified_at": "2026-12-23T01:36:02Z",
               "review_id": "2026-12-23-ai-logistica-viaggiante-cash-handling"
+            }
+          }
+        },
+        {
+          "code": "INDENNITA_MENSA_SEZIONE_SECONDA",
+          "description": "Indennità sostitutiva di mensa, 0,06 al giorno (art. 75) (Sezione seconda)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2025-01-01",
+                "valid_until": null,
+                "value": "1.56"
+              }
+            ]
+          },
+          "role": "senza_mensa",
+          "tfr_relevant": true,
+          "apprenticeship_pct_relevant": false,
+          "part_time_proportionable": false,
+          "legacy_section": true,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-logistica-testo-unico-2025",
+                "title": "CCNL Logistica, Trasporto Merci e Spedizione 6 dicembre 2024, testo unico (Verbale di accordo 25 settembre 2025)",
+                "kind": "associazione",
+                "url": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
+                "published_on": "2025-09-25",
+                "sha256": "99d743d0924958c9cea8e80ec97377763090ad2b3b84d1a4bb8aa5900f0d6e24"
+              },
+              "page": "94",
+              "section": "Art. 75, Mense aziendali/Indennità di mensa (Sezione seconda)",
+              "quote": "Qualora non esista una mensa aziendale, verrà corrisposta ai lavoratori un'indennità sostitutiva di € 0,06 giornaliere per i giorni di effettiva prestazione di lavoro. [...] L'indennità sostitutiva di mensa va considerata come elemento utile per il calcolo dell'indennità sostitutiva del preavviso, del trattamento di fine rapporto, del trattamento di festività e di ferie, della tredicesima e della erogazione annuale."
+            },
+            "transformation": "Role 'senza_mensa' of Employment.roles: a worker of the Sezione seconda (EmployerProfile.legacy_section_applicable true) whose workplace has no canteen; a worker who chooses not to use an existing one is not owed it (c. 3). 0.06 a day over the 26 daily quotas of the month (art. 73 c. 5: 'quella giornaliera è fissata nella misura di 1/26') is 1.56 a month: a day of unpaid absence takes off 0.06, and the ferie, the holidays, the 13th, the 14th, the notice indemnity and the TFR count it, as c. 4 says. The other reading counts the days worked one by one: on a five-day week, 22 days are 1.32, 0.24 a month less. Whole for a part-timer, since the amount is for the day and not for the hours, and for an apprentice, whose percentage is of the minimo.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-24T01:56:12Z",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-24T01:56:12Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-24-ai-logistica-trasporto-confetra-viaggiante-counted-amounts"
+            }
+          }
+        },
+        {
+          "code": "REPERIBILITA_SEZIONE_SECONDA",
+          "description": "Indennità di reperibilità, 25,82 al mese (art. 76) (Sezione seconda)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2025-01-01",
+                "valid_until": null,
+                "value": "25.82"
+              }
+            ]
+          },
+          "role": "reperibile",
+          "months_per_year": 12,
+          "tfr_relevant": false,
+          "absence_relevant": false,
+          "indemnity_relevant": false,
+          "apprenticeship_pct_relevant": false,
+          "part_time_proportionable": false,
+          "legacy_section": true,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-logistica-testo-unico-2025",
+                "title": "CCNL Logistica, Trasporto Merci e Spedizione 6 dicembre 2024, testo unico (Verbale di accordo 25 settembre 2025)",
+                "kind": "associazione",
+                "url": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
+                "published_on": "2025-09-25",
+                "sha256": "99d743d0924958c9cea8e80ec97377763090ad2b3b84d1a4bb8aa5900f0d6e24"
+              },
+              "page": "95",
+              "section": "Art. 76 cc. 1-2, Indennità di reperibilità (Sezione seconda)",
+              "quote": "l'azienda corrisponderà un'indennità minima di reperibilità di € 25,82 lorde mensili, per dodici mensilità. Tale indennità non ha alcuna incidenza sulla retribuzione da corrispondere per lavoro straordinario, notturno e festivo e relative maggiorazioni."
+            },
+            "transformation": "Role 'reperibile' of Employment.roles, an employer of the Sezione seconda (EmployerProfile.legacy_section_applicable true). Out of the hour (c. 2) and of the TFR, whose list in art. 37 c. 2 is closed; whole for a part-time worker, the sum paying the duty to be found and not the hours worked.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-24T03:03:46Z",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-24T03:03:46Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-24-ai-logistica-trasporto-confetra-viaggiante-plan-hires-and-calls"
             }
           }
         }
@@ -8007,6 +8934,97 @@
               "review_id": "2026-12-23-ai-logistica-viaggiante-cash-handling"
             }
           }
+        },
+        {
+          "code": "INDENNITA_MENSA_SEZIONE_SECONDA",
+          "description": "Indennità sostitutiva di mensa, 0,06 al giorno (art. 75) (Sezione seconda)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2025-01-01",
+                "valid_until": null,
+                "value": "1.56"
+              }
+            ]
+          },
+          "role": "senza_mensa",
+          "tfr_relevant": true,
+          "apprenticeship_pct_relevant": false,
+          "part_time_proportionable": false,
+          "legacy_section": true,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-logistica-testo-unico-2025",
+                "title": "CCNL Logistica, Trasporto Merci e Spedizione 6 dicembre 2024, testo unico (Verbale di accordo 25 settembre 2025)",
+                "kind": "associazione",
+                "url": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
+                "published_on": "2025-09-25",
+                "sha256": "99d743d0924958c9cea8e80ec97377763090ad2b3b84d1a4bb8aa5900f0d6e24"
+              },
+              "page": "94",
+              "section": "Art. 75, Mense aziendali/Indennità di mensa (Sezione seconda)",
+              "quote": "Qualora non esista una mensa aziendale, verrà corrisposta ai lavoratori un'indennità sostitutiva di € 0,06 giornaliere per i giorni di effettiva prestazione di lavoro. [...] L'indennità sostitutiva di mensa va considerata come elemento utile per il calcolo dell'indennità sostitutiva del preavviso, del trattamento di fine rapporto, del trattamento di festività e di ferie, della tredicesima e della erogazione annuale."
+            },
+            "transformation": "Role 'senza_mensa' of Employment.roles: a worker of the Sezione seconda (EmployerProfile.legacy_section_applicable true) whose workplace has no canteen; a worker who chooses not to use an existing one is not owed it (c. 3). 0.06 a day over the 26 daily quotas of the month (art. 73 c. 5: 'quella giornaliera è fissata nella misura di 1/26') is 1.56 a month: a day of unpaid absence takes off 0.06, and the ferie, the holidays, the 13th, the 14th, the notice indemnity and the TFR count it, as c. 4 says. The other reading counts the days worked one by one: on a five-day week, 22 days are 1.32, 0.24 a month less. Whole for a part-timer, since the amount is for the day and not for the hours, and for an apprentice, whose percentage is of the minimo.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-24T01:56:12Z",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-24T01:56:12Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-24-ai-logistica-trasporto-confetra-viaggiante-counted-amounts"
+            }
+          }
+        },
+        {
+          "code": "REPERIBILITA_SEZIONE_SECONDA",
+          "description": "Indennità di reperibilità, 25,82 al mese (art. 76) (Sezione seconda)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2025-01-01",
+                "valid_until": null,
+                "value": "25.82"
+              }
+            ]
+          },
+          "role": "reperibile",
+          "months_per_year": 12,
+          "tfr_relevant": false,
+          "absence_relevant": false,
+          "indemnity_relevant": false,
+          "apprenticeship_pct_relevant": false,
+          "part_time_proportionable": false,
+          "legacy_section": true,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-logistica-testo-unico-2025",
+                "title": "CCNL Logistica, Trasporto Merci e Spedizione 6 dicembre 2024, testo unico (Verbale di accordo 25 settembre 2025)",
+                "kind": "associazione",
+                "url": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
+                "published_on": "2025-09-25",
+                "sha256": "99d743d0924958c9cea8e80ec97377763090ad2b3b84d1a4bb8aa5900f0d6e24"
+              },
+              "page": "95",
+              "section": "Art. 76 cc. 1-2, Indennità di reperibilità (Sezione seconda)",
+              "quote": "l'azienda corrisponderà un'indennità minima di reperibilità di € 25,82 lorde mensili, per dodici mensilità. Tale indennità non ha alcuna incidenza sulla retribuzione da corrispondere per lavoro straordinario, notturno e festivo e relative maggiorazioni."
+            },
+            "transformation": "Role 'reperibile' of Employment.roles, an employer of the Sezione seconda (EmployerProfile.legacy_section_applicable true). Out of the hour (c. 2) and of the TFR, whose list in art. 37 c. 2 is closed; whole for a part-time worker, the sum paying the duty to be found and not the hours worked.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-24T03:03:46Z",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-24T03:03:46Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-24-ai-logistica-trasporto-confetra-viaggiante-plan-hires-and-calls"
+            }
+          }
         }
       ],
       "provenance": {
@@ -8685,6 +9703,97 @@
               "verified_by": "claude-opus-5-6",
               "verified_at": "2026-12-23T01:36:02Z",
               "review_id": "2026-12-23-ai-logistica-viaggiante-cash-handling"
+            }
+          }
+        },
+        {
+          "code": "INDENNITA_MENSA_SEZIONE_SECONDA",
+          "description": "Indennità sostitutiva di mensa, 0,06 al giorno (art. 75) (Sezione seconda)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2025-01-01",
+                "valid_until": null,
+                "value": "1.56"
+              }
+            ]
+          },
+          "role": "senza_mensa",
+          "tfr_relevant": true,
+          "apprenticeship_pct_relevant": false,
+          "part_time_proportionable": false,
+          "legacy_section": true,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-logistica-testo-unico-2025",
+                "title": "CCNL Logistica, Trasporto Merci e Spedizione 6 dicembre 2024, testo unico (Verbale di accordo 25 settembre 2025)",
+                "kind": "associazione",
+                "url": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
+                "published_on": "2025-09-25",
+                "sha256": "99d743d0924958c9cea8e80ec97377763090ad2b3b84d1a4bb8aa5900f0d6e24"
+              },
+              "page": "94",
+              "section": "Art. 75, Mense aziendali/Indennità di mensa (Sezione seconda)",
+              "quote": "Qualora non esista una mensa aziendale, verrà corrisposta ai lavoratori un'indennità sostitutiva di € 0,06 giornaliere per i giorni di effettiva prestazione di lavoro. [...] L'indennità sostitutiva di mensa va considerata come elemento utile per il calcolo dell'indennità sostitutiva del preavviso, del trattamento di fine rapporto, del trattamento di festività e di ferie, della tredicesima e della erogazione annuale."
+            },
+            "transformation": "Role 'senza_mensa' of Employment.roles: a worker of the Sezione seconda (EmployerProfile.legacy_section_applicable true) whose workplace has no canteen; a worker who chooses not to use an existing one is not owed it (c. 3). 0.06 a day over the 26 daily quotas of the month (art. 73 c. 5: 'quella giornaliera è fissata nella misura di 1/26') is 1.56 a month: a day of unpaid absence takes off 0.06, and the ferie, the holidays, the 13th, the 14th, the notice indemnity and the TFR count it, as c. 4 says. The other reading counts the days worked one by one: on a five-day week, 22 days are 1.32, 0.24 a month less. Whole for a part-timer, since the amount is for the day and not for the hours, and for an apprentice, whose percentage is of the minimo.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-24T01:56:12Z",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-24T01:56:12Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-24-ai-logistica-trasporto-confetra-viaggiante-counted-amounts"
+            }
+          }
+        },
+        {
+          "code": "REPERIBILITA_SEZIONE_SECONDA",
+          "description": "Indennità di reperibilità, 25,82 al mese (art. 76) (Sezione seconda)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2025-01-01",
+                "valid_until": null,
+                "value": "25.82"
+              }
+            ]
+          },
+          "role": "reperibile",
+          "months_per_year": 12,
+          "tfr_relevant": false,
+          "absence_relevant": false,
+          "indemnity_relevant": false,
+          "apprenticeship_pct_relevant": false,
+          "part_time_proportionable": false,
+          "legacy_section": true,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-logistica-testo-unico-2025",
+                "title": "CCNL Logistica, Trasporto Merci e Spedizione 6 dicembre 2024, testo unico (Verbale di accordo 25 settembre 2025)",
+                "kind": "associazione",
+                "url": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
+                "published_on": "2025-09-25",
+                "sha256": "99d743d0924958c9cea8e80ec97377763090ad2b3b84d1a4bb8aa5900f0d6e24"
+              },
+              "page": "95",
+              "section": "Art. 76 cc. 1-2, Indennità di reperibilità (Sezione seconda)",
+              "quote": "l'azienda corrisponderà un'indennità minima di reperibilità di € 25,82 lorde mensili, per dodici mensilità. Tale indennità non ha alcuna incidenza sulla retribuzione da corrispondere per lavoro straordinario, notturno e festivo e relative maggiorazioni."
+            },
+            "transformation": "Role 'reperibile' of Employment.roles, an employer of the Sezione seconda (EmployerProfile.legacy_section_applicable true). Out of the hour (c. 2) and of the TFR, whose list in art. 37 c. 2 is closed; whole for a part-time worker, the sum paying the duty to be found and not the hours worked.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-24T03:03:46Z",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-24T03:03:46Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-24-ai-logistica-trasporto-confetra-viaggiante-plan-hires-and-calls"
             }
           }
         }
@@ -9367,6 +10476,97 @@
               "review_id": "2026-12-23-ai-logistica-viaggiante-cash-handling"
             }
           }
+        },
+        {
+          "code": "INDENNITA_MENSA_SEZIONE_SECONDA",
+          "description": "Indennità sostitutiva di mensa, 0,06 al giorno (art. 75) (Sezione seconda)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2025-01-01",
+                "valid_until": null,
+                "value": "1.56"
+              }
+            ]
+          },
+          "role": "senza_mensa",
+          "tfr_relevant": true,
+          "apprenticeship_pct_relevant": false,
+          "part_time_proportionable": false,
+          "legacy_section": true,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-logistica-testo-unico-2025",
+                "title": "CCNL Logistica, Trasporto Merci e Spedizione 6 dicembre 2024, testo unico (Verbale di accordo 25 settembre 2025)",
+                "kind": "associazione",
+                "url": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
+                "published_on": "2025-09-25",
+                "sha256": "99d743d0924958c9cea8e80ec97377763090ad2b3b84d1a4bb8aa5900f0d6e24"
+              },
+              "page": "94",
+              "section": "Art. 75, Mense aziendali/Indennità di mensa (Sezione seconda)",
+              "quote": "Qualora non esista una mensa aziendale, verrà corrisposta ai lavoratori un'indennità sostitutiva di € 0,06 giornaliere per i giorni di effettiva prestazione di lavoro. [...] L'indennità sostitutiva di mensa va considerata come elemento utile per il calcolo dell'indennità sostitutiva del preavviso, del trattamento di fine rapporto, del trattamento di festività e di ferie, della tredicesima e della erogazione annuale."
+            },
+            "transformation": "Role 'senza_mensa' of Employment.roles: a worker of the Sezione seconda (EmployerProfile.legacy_section_applicable true) whose workplace has no canteen; a worker who chooses not to use an existing one is not owed it (c. 3). 0.06 a day over the 26 daily quotas of the month (art. 73 c. 5: 'quella giornaliera è fissata nella misura di 1/26') is 1.56 a month: a day of unpaid absence takes off 0.06, and the ferie, the holidays, the 13th, the 14th, the notice indemnity and the TFR count it, as c. 4 says. The other reading counts the days worked one by one: on a five-day week, 22 days are 1.32, 0.24 a month less. Whole for a part-timer, since the amount is for the day and not for the hours, and for an apprentice, whose percentage is of the minimo.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-24T01:56:12Z",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-24T01:56:12Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-24-ai-logistica-trasporto-confetra-viaggiante-counted-amounts"
+            }
+          }
+        },
+        {
+          "code": "REPERIBILITA_SEZIONE_SECONDA",
+          "description": "Indennità di reperibilità, 25,82 al mese (art. 76) (Sezione seconda)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2025-01-01",
+                "valid_until": null,
+                "value": "25.82"
+              }
+            ]
+          },
+          "role": "reperibile",
+          "months_per_year": 12,
+          "tfr_relevant": false,
+          "absence_relevant": false,
+          "indemnity_relevant": false,
+          "apprenticeship_pct_relevant": false,
+          "part_time_proportionable": false,
+          "legacy_section": true,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-logistica-testo-unico-2025",
+                "title": "CCNL Logistica, Trasporto Merci e Spedizione 6 dicembre 2024, testo unico (Verbale di accordo 25 settembre 2025)",
+                "kind": "associazione",
+                "url": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
+                "published_on": "2025-09-25",
+                "sha256": "99d743d0924958c9cea8e80ec97377763090ad2b3b84d1a4bb8aa5900f0d6e24"
+              },
+              "page": "95",
+              "section": "Art. 76 cc. 1-2, Indennità di reperibilità (Sezione seconda)",
+              "quote": "l'azienda corrisponderà un'indennità minima di reperibilità di € 25,82 lorde mensili, per dodici mensilità. Tale indennità non ha alcuna incidenza sulla retribuzione da corrispondere per lavoro straordinario, notturno e festivo e relative maggiorazioni."
+            },
+            "transformation": "Role 'reperibile' of Employment.roles, an employer of the Sezione seconda (EmployerProfile.legacy_section_applicable true). Out of the hour (c. 2) and of the TFR, whose list in art. 37 c. 2 is closed; whole for a part-time worker, the sum paying the duty to be found and not the hours worked.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-24T03:03:46Z",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-24T03:03:46Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-24-ai-logistica-trasporto-confetra-viaggiante-plan-hires-and-calls"
+            }
+          }
         }
       ],
       "provenance": {
@@ -9475,7 +10675,7 @@
     "effective_until": null,
     "source": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
     "verification_status": "unverified",
-    "source_hash": "c27d866de98cf6ee379dc92b57f315ea1051480b0ca5c29b1446709127228e08",
+    "source_hash": "b534434681e86d2ec0f93d54d6cc8b5d8fe60839436dc66bfe3189bd3f338f06",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -9541,7 +10741,8 @@
       },
       "hourly_base_excluded": [
         "EDR_2021",
-        "MANEGGIO_DENARO"
+        "MANEGGIO_DENARO",
+        "REPERIBILITA_SEZIONE_SECONDA"
       ],
       "overtime_bands": [
         {
@@ -9901,6 +11102,92 @@
               "review_id": "2026-12-18-ai-logistica-part-time"
             }
           }
+        },
+        {
+          "code": "OT_ASSEMBLEA",
+          "description": "Assemblea fuori dell'orario di lavoro, unità fino a quindici dipendenti: ore retribuite senza maggiorazione",
+          "kind": "percentage",
+          "applies_to_kinds": [
+            "assemblea"
+          ],
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2025-01-01",
+                "valid_until": null,
+                "value": "0"
+              }
+            ]
+          },
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-logistica-testo-unico-2025",
+                "title": "CCNL Logistica, Trasporto Merci e Spedizione 6 dicembre 2024, testo unico (Verbale di accordo 25 settembre 2025)",
+                "kind": "associazione",
+                "url": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
+                "published_on": "2025-09-25",
+                "sha256": "99d743d0924958c9cea8e80ec97377763090ad2b3b84d1a4bb8aa5900f0d6e24"
+              },
+              "page": "58",
+              "section": "Art. 41, parte II, Assemblea e delegato di impresa c. 1",
+              "quote": "Nelle unità produttive che occupano fino a quindici dipendenti saranno concesse a ciascun dipendente otto ore annue retribuite per assemblee da tenersi fuori dell'orario di lavoro per le quali le imprese forniranno l'uso dei locali, compatibilmente con le disponibilità aziendali."
+            },
+            "transformation": "Paid hours outside the working hours: the hourly quota on top of the month, without a premium, which the clause does not name. The caller states the hours owed: the run counts neither the eight of the year nor the employees of the unit. The eight hours are not of the craft firms ('Per l’artigianato vedi l’apposita sezione', p. 58), whose section leaves the union rights to the interconfederal agreements of the craft sector (p. 103), nor of the cooperatives, whose art. 41 (p. 99) refers to a negotiation of the confederations: the caller states the hours those agreements give.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-24T01:37:24Z",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-24T01:37:24Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-24-ai-logistica-trasporto-confetra-viaggiante-minor-clauses"
+            }
+          }
+        },
+        {
+          "code": "OT_FLESSIBILITA",
+          "description": "Ore in regime di flessibilità annuale (art. 59 c. 4), quota del 17%",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2025-01-01",
+                "valid_until": null,
+                "value": "0.17"
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "plurisettimanale"
+          ],
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-logistica-testo-unico-2025",
+                "title": "CCNL Logistica, Trasporto Merci e Spedizione 6 dicembre 2024, testo unico (Verbale di accordo 25 settembre 2025)",
+                "kind": "associazione",
+                "url": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
+                "published_on": "2025-09-25",
+                "sha256": "99d743d0924958c9cea8e80ec97377763090ad2b3b84d1a4bb8aa5900f0d6e24"
+              },
+              "page": "84",
+              "section": "Art. 59 c. 4",
+              "quote": "In regime di flessibilità, per ogni ora prestata oltre il normale orario, ferma restando la compensazione di cui al precedente comma, verrà corrisposta una quota pari al 17% della paga oraria globale, con la retribuzione dello stesso mese in cui è avvenuta la maggiore prestazione."
+            },
+            "transformation": "The premium alone (OvertimeKind.MULTIWEEK): the hour is rested within 180 days. The regime needs an agreement with the RSU or the territorial unions. Arts. 9 and 69 are of the other staff: a driver has no other flexible regime.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-24T03:03:46Z",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-24T03:03:46Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-24-ai-logistica-trasporto-confetra-viaggiante-plan-hires-and-calls"
+            }
+          }
         }
       ],
       "supplement_bands": [
@@ -10076,6 +11363,267 @@
               "verified_at": "2026-12-23T09:15:49Z",
               "verification_status": "verified",
               "review_id": "2026-12-23-ai-logistica-viaggiante-common-part"
+            }
+          }
+        },
+        {
+          "code": "FLESSIBILITA_NON_RECUPERATA",
+          "description": "Ore di flessibilità non recuperate alla fine del rapporto (art. 59 c. 6)",
+          "work": "day_shift",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2025-01-01",
+                "valid_until": null,
+                "value": "0.13"
+              }
+            ]
+          },
+          "service": "flessibilita_non_recuperate",
+          "hours_paid_apart": true,
+          "ordinary_tax": true,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-logistica-testo-unico-2025",
+                "title": "CCNL Logistica, Trasporto Merci e Spedizione 6 dicembre 2024, testo unico (Verbale di accordo 25 settembre 2025)",
+                "kind": "associazione",
+                "url": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
+                "published_on": "2025-09-25",
+                "sha256": "99d743d0924958c9cea8e80ec97377763090ad2b3b84d1a4bb8aa5900f0d6e24"
+              },
+              "page": "84",
+              "section": "Art. 59 c. 6",
+              "quote": "Al lavoratore che non abbia potuto godere dei permessi compensativi a causa della risoluzione del rapporto spetterà la retribuzione relativa alle ore prestate in regime di flessibilità oltre l'orario normale di lavoro maggiorate di una percentuale pari alla differenza intercorrente tra la percentuale di maggiorazione prevista per il lavoro straordinario che sarebbe spettata ed il 17% già erogato"
+            },
+            "transformation": "ShiftWorkEvent in the last run, its hours those not made up by the end: the hour, unpaid until then, and 30% of art. 13 less the 17% paid in the month of the work. Ordinary tax: L. 199/2025 art. 1 c. 10 does not reach overtime pay.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-24T03:03:46Z",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-24T03:03:46Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-24-ai-logistica-trasporto-confetra-viaggiante-plan-hires-and-calls"
+            }
+          }
+        },
+        {
+          "code": "FLESSIBILITA_NON_RECUPERATA_NOTTURNE",
+          "description": "Ore di flessibilità non recuperate alla fine del rapporto (art. 59 c. 6)",
+          "work": "night_shift",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2025-01-01",
+                "valid_until": null,
+                "value": "0.33"
+              }
+            ]
+          },
+          "service": "flessibilita_non_recuperate_notturne",
+          "hours_paid_apart": true,
+          "ordinary_tax": true,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-logistica-testo-unico-2025",
+                "title": "CCNL Logistica, Trasporto Merci e Spedizione 6 dicembre 2024, testo unico (Verbale di accordo 25 settembre 2025)",
+                "kind": "associazione",
+                "url": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
+                "published_on": "2025-09-25",
+                "sha256": "99d743d0924958c9cea8e80ec97377763090ad2b3b84d1a4bb8aa5900f0d6e24"
+              },
+              "page": "84",
+              "section": "Art. 59 c. 6",
+              "quote": "Al lavoratore che non abbia potuto godere dei permessi compensativi a causa della risoluzione del rapporto spetterà la retribuzione relativa alle ore prestate in regime di flessibilità oltre l'orario normale di lavoro maggiorate di una percentuale pari alla differenza intercorrente tra la percentuale di maggiorazione prevista per il lavoro straordinario che sarebbe spettata ed il 17% già erogato"
+            },
+            "transformation": "ShiftWorkEvent in the last run, its hours those not made up by the end: the hour, unpaid until then, and 50% of art. 13 less the 17% paid in the month of the work. Ordinary tax: L. 199/2025 art. 1 c. 10 does not reach overtime pay.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-24T03:03:46Z",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-24T03:03:46Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-24-ai-logistica-trasporto-confetra-viaggiante-plan-hires-and-calls"
+            }
+          }
+        },
+        {
+          "code": "FLESSIBILITA_NON_RECUPERATA_FESTIVE",
+          "description": "Ore di flessibilità non recuperate alla fine del rapporto (art. 59 c. 6)",
+          "work": "day_shift",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2025-01-01",
+                "valid_until": null,
+                "value": "0.48"
+              }
+            ]
+          },
+          "service": "flessibilita_non_recuperate_festive",
+          "hours_paid_apart": true,
+          "ordinary_tax": true,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-logistica-testo-unico-2025",
+                "title": "CCNL Logistica, Trasporto Merci e Spedizione 6 dicembre 2024, testo unico (Verbale di accordo 25 settembre 2025)",
+                "kind": "associazione",
+                "url": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
+                "published_on": "2025-09-25",
+                "sha256": "99d743d0924958c9cea8e80ec97377763090ad2b3b84d1a4bb8aa5900f0d6e24"
+              },
+              "page": "84",
+              "section": "Art. 59 c. 6",
+              "quote": "Al lavoratore che non abbia potuto godere dei permessi compensativi a causa della risoluzione del rapporto spetterà la retribuzione relativa alle ore prestate in regime di flessibilità oltre l'orario normale di lavoro maggiorate di una percentuale pari alla differenza intercorrente tra la percentuale di maggiorazione prevista per il lavoro straordinario che sarebbe spettata ed il 17% già erogato"
+            },
+            "transformation": "ShiftWorkEvent in the last run, its hours those not made up by the end: the hour, unpaid until then, and 65% of art. 13 less the 17% paid in the month of the work. Ordinary tax: L. 199/2025 art. 1 c. 10 does not reach overtime pay.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-24T03:03:46Z",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-24T03:03:46Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-24-ai-logistica-trasporto-confetra-viaggiante-plan-hires-and-calls"
+            }
+          }
+        },
+        {
+          "code": "FLESSIBILITA_NON_RECUPERATA_NOTTURNE_FESTIVE",
+          "description": "Ore di flessibilità non recuperate alla fine del rapporto (art. 59 c. 6)",
+          "work": "night_shift",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2025-01-01",
+                "valid_until": null,
+                "value": "0.58"
+              }
+            ]
+          },
+          "service": "flessibilita_non_recuperate_notturne_festive",
+          "hours_paid_apart": true,
+          "ordinary_tax": true,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-logistica-testo-unico-2025",
+                "title": "CCNL Logistica, Trasporto Merci e Spedizione 6 dicembre 2024, testo unico (Verbale di accordo 25 settembre 2025)",
+                "kind": "associazione",
+                "url": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
+                "published_on": "2025-09-25",
+                "sha256": "99d743d0924958c9cea8e80ec97377763090ad2b3b84d1a4bb8aa5900f0d6e24"
+              },
+              "page": "84",
+              "section": "Art. 59 c. 6",
+              "quote": "Al lavoratore che non abbia potuto godere dei permessi compensativi a causa della risoluzione del rapporto spetterà la retribuzione relativa alle ore prestate in regime di flessibilità oltre l'orario normale di lavoro maggiorate di una percentuale pari alla differenza intercorrente tra la percentuale di maggiorazione prevista per il lavoro straordinario che sarebbe spettata ed il 17% già erogato"
+            },
+            "transformation": "ShiftWorkEvent in the last run, its hours those not made up by the end: the hour, unpaid until then, and 75% of art. 13 less the 17% paid in the month of the work. Ordinary tax: L. 199/2025 art. 1 c. 10 does not reach overtime pay.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-24T03:03:46Z",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-24T03:03:46Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-24-ai-logistica-trasporto-confetra-viaggiante-plan-hires-and-calls"
+            }
+          }
+        },
+        {
+          "code": "CHIAMATA_SENZA_LAVORO",
+          "description": "Operaio chiamato in un giorno lavorativo senza prestazione, 2 ore (art. 76 c. 7) (Sezione seconda)",
+          "work": "day_shift",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2025-01-01",
+                "valid_until": null,
+                "value": "1"
+              }
+            ]
+          },
+          "hours_paid_apart": false,
+          "service": "chiamata_senza_lavoro",
+          "categories": [
+            "operaio"
+          ],
+          "ordinary_tax": true,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-logistica-testo-unico-2025",
+                "title": "CCNL Logistica, Trasporto Merci e Spedizione 6 dicembre 2024, testo unico (Verbale di accordo 25 settembre 2025)",
+                "kind": "associazione",
+                "url": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
+                "published_on": "2025-09-25",
+                "sha256": "99d743d0924958c9cea8e80ec97377763090ad2b3b84d1a4bb8aa5900f0d6e24"
+              },
+              "page": "95",
+              "section": "Art. 76 c. 7 (Sezione seconda)",
+              "quote": "Qualora l'operaio, chiamato a prestare servizio in giorni lavorativi, per motivi non a lui imputabili, non effettui alcuna prestazione d'opera, sarà corrisposta un'indennità non inferiore a 2 ore di retribuzione di fatto."
+            },
+            "transformation": "ShiftWorkEvent of kind day with 2 hours, or more where the firm pays more: the hour alone, no premium. The service code selects the band, which is of the Sezione seconda. The hour and the day hold the EPA: art. 74 names it apart and does not say which pay it enters, and counting it is better for the worker. Without it a C3 has 23.47, not 24.07, in June 2026.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-24T03:03:46Z",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-24T03:03:46Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-24-ai-logistica-trasporto-confetra-viaggiante-plan-hires-and-calls"
+            }
+          }
+        },
+        {
+          "code": "DISPONIBILITA_VIAGGIO",
+          "description": "Tempo di viaggio o di attesa del turno di guida oltre l'orario ordinario, 50% (art. 11 c. 3)",
+          "work": "day_shift",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2025-01-01",
+                "valid_until": null,
+                "value": "0.50"
+              }
+            ]
+          },
+          "hours_paid_apart": false,
+          "service": "disponibilita_viaggio",
+          "ordinary_tax": true,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-logistica-testo-unico-2025",
+                "title": "CCNL Logistica, Trasporto Merci e Spedizione 6 dicembre 2024, testo unico (Verbale di accordo 25 settembre 2025)",
+                "kind": "associazione",
+                "url": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
+                "published_on": "2025-09-25",
+                "sha256": "99d743d0924958c9cea8e80ec97377763090ad2b3b84d1a4bb8aa5900f0d6e24"
+              },
+              "page": "31",
+              "section": "Art. 11 c. 3",
+              "quote": "I seguenti periodi si calcolano, ai soli fini retributivi, in ragione del 50% della loro durata per la sola parte che eccede il limite dell'orario ordinario e non concorrono al computo del lavoro straordinario: a) tempo trascorso in viaggio, per treno, per nave, aereo od altri mezzi di trasporto per la esecuzione dei servizi affidati al lavoratore; b) tempo di attesa del proprio turno di guida nella cabina dell'autotreno guidato da due conducenti"
+            },
+            "transformation": "ShiftWorkEvent of kind day, its hours those of travel or of waiting past the ordinary hours of the week: half of the hour, no overtime premium. The hours inside the ordinary time are in the monthly pay. An agreement on flat pay (c. 8) replaces it.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-24T03:03:46Z",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-24T03:03:46Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-24-ai-logistica-trasporto-confetra-viaggiante-plan-hires-and-calls"
             }
           }
         }
@@ -10317,6 +11865,53 @@
               "verified_by": "claude-opus-5-5",
               "review_id": "2026-12-06-ai-logistica-trasporto-confetra-viaggiante-leave-ledger"
             }
+          },
+          "ramp": {
+            "hired_after": "2000-01-01",
+            "steps": [
+              {
+                "service_months_min": 0,
+                "share": "0.25"
+              },
+              {
+                "service_months_min": 12,
+                "share": "0.625"
+              },
+              {
+                "service_months_min": 24,
+                "share": "0.875"
+              }
+            ],
+            "whole_from": {
+              "piano_assunzioni": 36,
+              "piano_assunzioni_incentivato": 24
+            },
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "ccnl-logistica-testo-unico-2025",
+                  "title": "CCNL Logistica, Trasporto Merci e Spedizione 6 dicembre 2024, testo unico (Verbale di accordo 25 settembre 2025)",
+                  "kind": "associazione",
+                  "url": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
+                  "published_on": "2025-09-25",
+                  "sha256": "99d743d0924958c9cea8e80ec97377763090ad2b3b84d1a4bb8aa5900f0d6e24"
+                },
+                "page": "16",
+                "section": "Art. 4 bis c. 3",
+                "quote": "durante il primo anno di assunzione sarà riconosciuta una maturazione del 30% pari a 12 ore di ROL ed ex festività pari ad 1 giornata e di 1,5 giornate di permessi per il personale viaggiante; Il secondo anno sarà riconosciuta una maturazione del 60% pari a 24 ore di ROL ed ex festività pari a 2,5 giornate e di 2,5 giornate di permessi per il personale viaggiante; Il terzo anno sarà riconosciuta una maturazione del 90% pari a 36 ore di ROL ed ex festività pari a 3,5 giornate e di 4 giornate di permessi per il personale viaggiante"
+              },
+              "transformation": "Roles of Employment.roles: 'piano_assunzioni' for a hire of the plan agreed with the unions (art. 4 bis cc. 1-2), 'piano_assunzioni_incentivato' when the firm has public incentives for it, whole from the third year. The treatment is given once in the working life: a worker who had it with another firm holds neither role, and a worker without the role is hired outside a plan. 1, 2.5 and 3.5 of the 4 days: the days the clause prints, not 30%, 60% and 90% of 4. The role alone selects the worker: the date of hired_after leaves nobody out.",
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2026-12-24T03:03:46Z",
+                "verified_by": "claude-opus-5-6",
+                "verified_at": "2026-12-24T03:03:46Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-24-ai-logistica-trasporto-confetra-viaggiante-plan-hires-and-calls"
+              }
+            }
           }
         },
         {
@@ -10351,6 +11946,53 @@
               "verification_status": "verified",
               "verified_by": "claude-opus-5-5",
               "review_id": "2026-12-06-ai-logistica-trasporto-confetra-viaggiante-leave-ledger"
+            }
+          },
+          "ramp": {
+            "hired_after": "2000-01-01",
+            "steps": [
+              {
+                "service_months_min": 0,
+                "share": "0.3333333333333333333333333333"
+              },
+              {
+                "service_months_min": 12,
+                "share": "0.5555555555555555555555555556"
+              },
+              {
+                "service_months_min": 24,
+                "share": "0.8888888888888888888888888889"
+              }
+            ],
+            "whole_from": {
+              "piano_assunzioni": 36,
+              "piano_assunzioni_incentivato": 24
+            },
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "ccnl-logistica-testo-unico-2025",
+                  "title": "CCNL Logistica, Trasporto Merci e Spedizione 6 dicembre 2024, testo unico (Verbale di accordo 25 settembre 2025)",
+                  "kind": "associazione",
+                  "url": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
+                  "published_on": "2025-09-25",
+                  "sha256": "99d743d0924958c9cea8e80ec97377763090ad2b3b84d1a4bb8aa5900f0d6e24"
+                },
+                "page": "16",
+                "section": "Art. 4 bis c. 3",
+                "quote": "durante il primo anno di assunzione sarà riconosciuta una maturazione del 30% pari a 12 ore di ROL ed ex festività pari ad 1 giornata e di 1,5 giornate di permessi per il personale viaggiante; Il secondo anno sarà riconosciuta una maturazione del 60% pari a 24 ore di ROL ed ex festività pari a 2,5 giornate e di 2,5 giornate di permessi per il personale viaggiante; Il terzo anno sarà riconosciuta una maturazione del 90% pari a 36 ore di ROL ed ex festività pari a 3,5 giornate e di 4 giornate di permessi per il personale viaggiante"
+              },
+              "transformation": "Roles of Employment.roles: 'piano_assunzioni' for a hire of the plan agreed with the unions (art. 4 bis cc. 1-2), 'piano_assunzioni_incentivato' when the firm has public incentives for it, whole from the third year. The treatment is given once in the working life: a worker who had it with another firm holds neither role, and a worker without the role is hired outside a plan. 1.5, 2.5 and 4 of the 4.5 days: the days the clause prints, not 30%, 60% and 90% of 4.5. The incentives bring forward the ROL and the ex festività; the 4.5 days follow them, the reading better for the worker (the other one gives 4 days in the third year). The role alone selects the worker: the date of hired_after leaves nobody out.",
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2026-12-24T03:03:46Z",
+                "verified_by": "claude-opus-5-6",
+                "verified_at": "2026-12-24T03:03:46Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-24-ai-logistica-trasporto-confetra-viaggiante-plan-hires-and-calls"
+              }
             }
           }
         },
@@ -10528,6 +12170,43 @@
         "serious_illness": {
           "full_pay_days": 540,
           "outside_comporto": true
+        },
+        "short_absences": {
+          "max_days": 366,
+          "from_event": 4,
+          "first_days": 3,
+          "rates": [
+            "0.75",
+            "0.50",
+            "0.25",
+            "0"
+          ]
+        },
+        "fixed_term_whole": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "ccnl-logistica-testo-unico-2025",
+              "title": "CCNL Logistica, Trasporto Merci e Spedizione 6 dicembre 2024, testo unico (Verbale di accordo 25 settembre 2025)",
+              "kind": "associazione",
+              "url": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
+              "published_on": "2025-09-25",
+              "sha256": "99d743d0924958c9cea8e80ec97377763090ad2b3b84d1a4bb8aa5900f0d6e24"
+            },
+            "page": "69",
+            "section": "Art. 55 c. 15",
+            "quote": "Al lavoratore assunto con contratto a tempo determinato viene garantito un trattamento di malattia o infortunio pari a quello spettante al personale a tempo indeterminato, rapportato in funzione della durata del rapporto di lavoro."
+          },
+          "transformation": "The clause prints no scale: neither the length at which the periods are whole nor what is reduced. The treatment of a permanent worker of the same seniority is paid while the contract lasts, the reading better for the worker. The other reading, the periods in proportion to 24 months as in other CCNLs that print the scale, ends the full pay of a contract of six months after 23 of the 90 days: a C3 ill for the whole of June 2026, a top-up of 546.41 instead of 670.77.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-24T03:03:46Z",
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-24T03:03:46Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-24-ai-logistica-trasporto-confetra-viaggiante-plan-hires-and-calls"
+          }
         }
       },
       "provenance": {
@@ -10541,21 +12220,21 @@
             "published_on": "2025-09-25",
             "sha256": "99d743d0924958c9cea8e80ec97377763090ad2b3b84d1a4bb8aa5900f0d6e24"
           },
-          "page": "88",
-          "section": "Art. 63 A) c. 7, 8, 12 (Sezione prima)",
-          "quote": "corresponsione dell'intera retribuzione globale mensile per 3 mesi e della metà di essa per altri 5 mesi, se aventi anzianità di servizio non superiore a 5 anni"
+          "page": "66, 88",
+          "section": "Art. 63 A) c. 7, 8, 12 (Sezione prima); Art. 54 bis c. 4",
+          "quote": "corresponsione dell'intera retribuzione globale mensile per 3 mesi e della metà di essa per altri 5 mesi, se aventi anzianità di servizio non superiore a 5 anni [...] per il quarto evento di malattia che inizia il giorno precedente o successivo a giornate non lavorative, l’integrazione a carico dell’azienda sarà del 75%; - per il quinto evento [...] del 50%; - per il sesto evento [...] del 25%; - dal settimo evento l’azienda non sarà tenuta ad alcuna integrazione."
         },
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-6",
-          "extraction_timestamp": "2026-12-22T22:17:43Z",
+          "extraction_timestamp": "2026-12-24T01:37:24Z",
           "verification_status": "verified",
           "effective_from": "2023-05-01",
-          "verified_at": "2026-12-22T22:17:43Z",
-          "review_id": "2026-12-22-ai-logistica-viaggiante-indemnity-share",
+          "verified_at": "2026-12-24T01:37:24Z",
+          "review_id": "2026-12-24-ai-logistica-trasporto-confetra-viaggiante-minor-clauses",
           "verified_by": "claude-opus-5-6"
         },
-        "transformation": "Up to 5 years of seniority: job kept 245 days (c. 7), counted over the 24 months before the day (c. 8), 3 months in full and 5 at half (c. 12): 90 days at 100%, days 91-240 at 50%, then unpaid. Above 5 years: 365 days over 30 months, 5 months in full and 7 at half: 150 days at 100%, days 151-360 at 50%. Months of 30 days; the band from 60 months reads 'superiore ai 5 anni' as five completed years and any further day. The CCNL treatment tops up the INPS indemnity to these shares of the retribuzione globale (c. 13). Art. 63 A c. 14 (p. 88) sets against the top-up 'unicamente la parte di indennità afferente la normale retribuzione globale mensile di cui all'art.61 del CCNL comma 1 punti 1, 2, 3, 4 e 6 aumentata figurativamente dell'incidenza contributiva a carico del dipendente': a gross target, with that part of the indemnity divided by one less the worker's INPS rate, IRPEF left out. The ratei of the extra months in the INPS daily base and the shares of the elements of points 5 and 7 to 10 (second level, mensa, function allowance, EDR of 2011, EPA) stay with the worker: letter A has no clause that withholds them, and only letter B c. 8 withholds the ratei of an injury.",
+        "transformation": "Up to 5 years of seniority: job kept 245 days (c. 7), counted over the 24 months before the day (c. 8), 3 months in full and 5 at half (c. 12): 90 days at 100%, days 91-240 at 50%, then unpaid. Above 5 years: 365 days over 30 months, 5 months in full and 7 at half: 150 days at 100%, days 151-360 at 50%. Months of 30 days; the band from 60 months reads 'superiore ai 5 anni' as five completed years and any further day. The CCNL treatment tops up the INPS indemnity to these shares of the retribuzione globale (c. 13). Art. 63 A c. 14 (p. 88) sets against the top-up 'unicamente la parte di indennità afferente la normale retribuzione globale mensile di cui all'art.61 del CCNL comma 1 punti 1, 2, 3, 4 e 6 aumentata figurativamente dell'incidenza contributiva a carico del dipendente': a gross target, with that part of the indemnity divided by one less the worker's INPS rate, IRPEF left out. The ratei of the extra months in the INPS daily base and the shares of the elements of points 5 and 7 to 10 (second level, mensa, function allowance, EDR of 2011, EPA) stay with the worker: letter A has no clause that withholds them, and only letter B c. 8 withholds the ratei of an injury. C. 13 compares the treatment with the INPS indemnity 'nell'ambito dei singoli periodi di retribuzione mensile'. Two readings, which part only in the month in which the full pay becomes half pay. (1) The days in full and the days at half are each compared with their own indemnity: applied, the more favourable to the worker, as for the injury. (2) The whole month is one comparison, and the indemnity above the half takes off the top-up of the days in full. Level C3, up to five years of service, ill from 18 March 2026, in June (15 days in full, 15 at half): a top-up of 284.77 EUR on the first, 3.63 on the second. Art. 54 bis c. 4 (p. 66): from the fourth sickness of a calendar year that starts on the day before or after a non-working day, the first three days are paid at 75%, then 50%, 25% and nothing from the seventh (cumulation.short_absences). The measure needs a check with the unions in the company (c. 3), and covers the drivers, the staff who move the goods and the workshops (c. 1). It leaves out the hospital stays, the diseases of INPS circular 95/2016 and the first prognosis of at least 7 days. The caller states whether an event is out, for any of these reasons, with SicknessEpisode.short_absence_exempt: true where the company has made no check. Not stated, the event is paid whole with a missing-fact notice, only when three others of the year are not known to be out. No length sets an event apart (max_days is the whole year): the text looks at the first prognosis, not at the days in the end.",
         "note": "Malattie particolarmente gravi (INPS circ. 95/2016): left out of the comporto count (c. 8: 'ad esclusione di quelli per malattie particolarmente gravi') and paid 'con la corresponsione dell'intera retribuzione globale mensile per 18 mesi' (c. 12): 540 days of 30-day months from the first day of the episode, stated by SicknessEpisode.serious_illness."
       },
       "net_basis": true,
@@ -10629,7 +12308,8 @@
         "divisor": "26",
         "excluded": [
           "EDR_2021",
-          "MANEGGIO_DENARO_SEZIONE_SECONDA"
+          "MANEGGIO_DENARO_SEZIONE_SECONDA",
+          "INDENNITA_MENSA_SEZIONE_SECONDA"
         ],
         "provenance": {
           "status": "verified",
@@ -10780,20 +12460,22 @@
               "sha256": "99d743d0924958c9cea8e80ec97377763090ad2b3b84d1a4bb8aa5900f0d6e24"
             },
             "page": "88-89",
-            "section": "Parte speciale, Sezione prima, Art. 63 lettera B c. 5 bis and lettera A c. 12",
-            "quote": "Durante il periodo di infortunio o malattia professionale l’Azienda riconoscerà al lavoratore il trattamento complessivo di cui comma 12 della precedente lettera A). [...] 1) corresponsione dell'intera retribuzione globale mensile per 3 mesi e della metà di essa per altri 5 mesi, se aventi anzianità di servizio non superiore a 5 anni; 2) corresponsione dell'intera retribuzione globale mensile per 5 mesi e della metà di essa per altri 7, se aventi anzianità di servizio superiore a 5 anni."
+            "section": "Parte speciale, Sezione prima, Art. 63 lettera B c. 5 bis and lettera A c. 12; lettera B cc. 8-10",
+            "quote": "Durante il periodo di infortunio o malattia professionale l’Azienda riconoscerà al lavoratore il trattamento complessivo di cui comma 12 della precedente lettera A). [...] 1) corresponsione dell'intera retribuzione globale mensile per 3 mesi e della metà di essa per altri 5 mesi, se aventi anzianità di servizio non superiore a 5 anni; 2) corresponsione dell'intera retribuzione globale mensile per 5 mesi e della metà di essa per altri 7, se aventi anzianità di servizio superiore a 5 anni. [...] La parte di indennità afferente i ratei di 13a e 14a mensilità, anche quella afferente le ferie e i riposi compensativi, sarà trattenuta dall'azienda in quanto poi tali Istituti non potranno subire in nessun caso alcuna decurtazione all'atto del loro pagamento e/o fruizione. [...] qualora la parte d'indennità dovuta dall'INAIL utilizzata per determinare le quote d'integrazione sia maggiore del trattamento previsto dal presente articolo e anticipato dall’Azienda, l’intera indennità risulterà acquisita dal lavoratore e da parte dell’azienda non si farà luogo a ritenute. [...] è data facoltà di recuperare l’anticipazione corrisposta, in occasione del secondo periodo di retribuzione mensile successivo a quello in cui la medesima è avvenuta"
           },
-          "transformation": "The travelling staff of section one: the total treatment of the sickness, INAIL included, on the gross retribuzione globale: 100% for 3 months (90 days) then 50% for 5 (to day 240), 5 and 7 months (150 and 360 days) beyond 5 years of service, the month as 30 days as in the sickness rules; the waiting days in full. Section two keeps art. 77 (legacy_section_injury); an employer that does not state its section is paid section one with a missing-fact issue, neither treatment being the more favourable in every month. Two readings of the INAIL share set against the top-up. (1) The whole indemnity: B c. 5 bis recalls only 'il trattamento complessivo di cui comma 12' and letter B has its own rules on the indemnity (cc. 8 and 9). (2) Only the part of A c. 14, grossed up by the worker's contributions: B c. 9 speaks of 'la parte d'indennità dovuta dall'INAIL utilizzata per determinare le quote d'integrazione', without naming the contribution increase. The text is ambiguous: reading (1) is applied, the more favourable to the worker (general criterion of 2026-12-06). Top-up of a full month, level C3 in March 2026, INAIL 1492.14: 529.47 on the whole indemnity, 413.79 under c. 14.",
+          "transformation": "The travelling staff of section one: the total treatment of the sickness, INAIL included, on the gross retribuzione globale: 100% for 3 months (90 days) then 50% for 5 (to day 240), 5 and 7 months (150 and 360 days) beyond 5 years of service, the month as 30 days as in the sickness rules; the waiting days in full. Section two keeps art. 77 (legacy_section_injury); an employer that does not state its section is paid section one with a missing-fact issue, neither treatment being the more favourable in every month. Two readings of the INAIL share set against the top-up. (1) The whole indemnity: B c. 5 bis recalls only 'il trattamento complessivo di cui comma 12' and letter B has its own rules on the indemnity (cc. 8 and 9). (2) Only the part of A c. 14, grossed up by the worker's contributions: B c. 9 speaks of 'la parte d'indennità dovuta dall'INAIL utilizzata per determinare le quote d'integrazione', without naming the contribution increase. The text is ambiguous: reading (1) is applied, the more favourable to the worker (general criterion of 2026-12-06). Top-up of a full month, level C3 in March 2026, INAIL 1454.84: 566.77 on the whole indemnity, 453.99 under c. 14. C. 8, the parts of the indemnity for the 13th, the 14th, the ferie and the rests: the employer keeps them, 'in quanto poi tali Istituti non potranno subire in nessun caso alcuna decurtazione all'atto del loro pagamento'. They are not paid on the days the treatment is above INAIL, and nothing is withheld later. C. 9 leaves the whole indemnity to the worker where it is above the treatment: on the half-pay days, at 60% or 75%, INAIL is always above the half, and those parts are paid with it (whole_indemnity_kept), on the daily amounts the employer entered in the claim (WorkInjuryEvent.inail_extra_months_pay and inail_ferie_pay, the second with the festività and the rests). The comparison is by the band of the day, as for the top-up. Cc. 9 and 10 speak of the treatment 'anticipato dall'Azienda' and of 'l'anticipazione corrisposta': the employer advances the INAIL indemnity on the payslip and gets it back.",
           "extraction": {
             "method": "ai",
             "model": "claude-opus-5-6",
-            "extraction_timestamp": "2026-12-22T23:02:00Z",
-            "verified_at": "2026-12-22T23:02:00Z",
+            "extraction_timestamp": "2026-12-24T01:37:24Z",
+            "verified_at": "2026-12-24T01:37:24Z",
             "verification_status": "verified",
             "verified_by": "claude-opus-5-6",
-            "review_id": "2026-12-23-ai-logistica-viaggiante-injury-indemnity"
+            "review_id": "2026-12-24-ai-logistica-trasporto-confetra-viaggiante-minor-clauses"
           }
-        }
+        },
+        "whole_indemnity_kept": true,
+        "advanced": true
       },
       "legacy_section_injury": {
         "advanced": true,
@@ -10888,6 +12570,35 @@
             "verified_at": "2026-12-23T09:15:49Z",
             "verification_status": "verified",
             "review_id": "2026-12-23-ai-logistica-viaggiante-common-part"
+          }
+        }
+      },
+      "marriage_leave": {
+        "net_basis": false,
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "ccnl-logistica-testo-unico-2025",
+              "title": "CCNL Logistica, Trasporto Merci e Spedizione 6 dicembre 2024, testo unico (Verbale di accordo 25 settembre 2025)",
+              "kind": "associazione",
+              "url": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
+              "published_on": "2025-09-25",
+              "sha256": "99d743d0924958c9cea8e80ec97377763090ad2b3b84d1a4bb8aa5900f0d6e24"
+            },
+            "page": "43",
+            "section": "Art. 20 c. 8",
+            "quote": "Ai lavoratori sarà concesso un permesso di giorni 15 di calendario, con decorrenza della retribuzione, per contrarre matrimonio. Tale permesso non sarà computato nel periodo delle ferie annuali, salvo migliori condizioni definite a livello aziendale"
+          },
+          "transformation": "The pay runs on for the fifteen days: the month is whole. For an operaio of an employer INPS classifies in industry or craft, INPS owes seven days of it (INPS msg. 2951/2023), which the employer advances and offsets; an employer of the terziario pays all of them. The clause does not name the allowance: it stands for an equal part of the gross pay, the reading better for the worker, and being free of contributions it leaves the net pay higher. On the net pay, the other reading, the 544.28 of a C3 in June 2026 would stand for 601.35 of gross pay, 57.07 less for the worker.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-24T02:28:34Z",
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-24T02:28:34Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-24-ai-logistica-trasporto-confetra-viaggiante-craft-notice-marriage"
           }
         }
       }
@@ -11317,6 +13028,310 @@
           "verified_at": "2026-12-23T07:09:02Z",
           "verification_status": "verified",
           "review_id": "2026-12-23-ai-logistica-trasporto-confetra-viaggiante-supplement-tfr"
+        }
+      }
+    },
+    "subsector_rules": {
+      "artigianato": {
+        "other_entry_pay": {
+          "periods": [
+            {
+              "months_from": 0,
+              "months_until": 12,
+              "levels_below": 0,
+              "percentage": "0.85"
+            },
+            {
+              "months_from": 12,
+              "months_until": 36,
+              "levels_below": 0,
+              "percentage": "0.90"
+            },
+            {
+              "months_from": 36,
+              "months_until": 60,
+              "levels_below": 0,
+              "percentage": "0.95"
+            }
+          ],
+          "suspended_from": "2023-08-01",
+          "suspended_until": "2024-03-31",
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-logistica-testo-unico-2025",
+                "title": "CCNL Logistica, Trasporto Merci e Spedizione 6 dicembre 2024, testo unico (Verbale di accordo 25 settembre 2025)",
+                "kind": "associazione",
+                "url": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
+                "published_on": "2025-09-25",
+                "sha256": "99d743d0924958c9cea8e80ec97377763090ad2b3b84d1a4bb8aa5900f0d6e24"
+              },
+              "page": "108",
+              "section": "Sezione artigiana, Articolo 5 - Occupazione e reinserimento al lavoro",
+              "quote": "i lavoratori che abbiano più di 29 anni di età potranno essere assunti con il contratto di lavoro a tempo indeterminato di seguito disciplinato. Nei primi 5 anni di rapporto la retribuzione sarà calcolata applicando le seguenti percentuali riferite al livello di inquadramento: 1° anno 85% 2° anno 90% 3° anno 90% 4° anno 95% 5° anno 95% [...] L'efficacia del presente articolo è temporaneamente sospesa per i contratti stipulati a far data dal 1° agosto 2023 e sino alla data di scadenza del CCNL fissata al 31 marzo 2024 e riprenderà gli effetti dal 1° aprile 2024."
+            },
+            "transformation": "The share is of the minimo of the level alone, the EPA, the EDR and the scatti whole: the clause does not say which elements the 'retribuzione' holds, and this is the reading better for the worker. On the minimo and the EPA, the other reading, a C3 of the first year would lose 7.50 a month more. The caller states with Permanent.entry_pay that the worker is over 29, hired in writing a tempo indeterminato, has not worked over five years in the same professionalism nor in the same activity at the company, and that the unit had no collective dismissal in the last six months nor a suspension or reduction of hours for the same tasks. The hire day stands for the day of the contract. A driver may meet art. 11 ter too: the caller names the clause (Permanent.entry_pay_clause), and art. 11 ter, whose share is never the lower one, is paid when none is named.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-24T02:28:34Z",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-24T02:28:34Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-24-ai-logistica-trasporto-confetra-viaggiante-craft-notice-marriage"
+            }
+          },
+          "clause": "craft_art_5"
+        },
+        "notice": {
+          "bands": [
+            {
+              "levels": [
+                "A3",
+                "B3",
+                "C3"
+              ],
+              "causes": [
+                "dismissal",
+                "resignation"
+              ],
+              "days": 20,
+              "categories": [
+                "operaio"
+              ]
+            },
+            {
+              "levels": [
+                "D2",
+                "E2",
+                "F2"
+              ],
+              "causes": [
+                "dismissal",
+                "resignation"
+              ],
+              "days": 15,
+              "categories": [
+                "operaio"
+              ]
+            },
+            {
+              "levels": [
+                "G1",
+                "H1",
+                "I110",
+                "I116",
+                "L110",
+                "L116",
+                "L119"
+              ],
+              "causes": [
+                "dismissal",
+                "resignation"
+              ],
+              "days": 6,
+              "working_days": true,
+              "categories": [
+                "operaio"
+              ]
+            }
+          ],
+          "starts": "day_after",
+          "tfr_base": true,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "confetra-testo-unico-logistica-2025",
+                "title": "CCNL logistica, trasporto merci e spedizione, testo unico firmato 25 settembre 2025 (Confetra)",
+                "kind": "associazione",
+                "url": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
+                "sha256": "99d743d0924958c9cea8e80ec97377763090ad2b3b84d1a4bb8aa5900f0d6e24",
+                "published_on": "2025-09-25"
+              },
+              "page": "53-54",
+              "section": "Art. 36 (preavviso di licenziamento e di dimissioni)",
+              "quote": "d) Per gli operai non in prova, sei giorni lavorativi, decorrenti da qualsiasi giorno della settimana. e) Per il personale viaggiante non in prova inquadrato alla qualifica 3 parametri A, B, C, venti giorni di calendario decorrenti da qualsiasi giorno della settimana, e per il personale viaggiante non in prova inquadrato alla qualifica 2 parametri D, E, F quindici giorni di calendario"
+            },
+            "transformation": "Art. 36 c. 1 (e): travelling staff of qualifica 3 (A, B, C) 20 calendar days, of qualifica 2 (D, E, F) 15 calendar days; c. 1 (d): the other operai, qualifica 1 (G, H) and the riders (I, L, every parameter), six working days. From any day of the week (the day after the act), the same for dismissal and resignation: the halving and the 1st/16th start are for the impiegati only. Art. 36 c. 4 counts the notice, even when paid in lieu, for the TFR. The renewal of 6 December 2024 does not change art. 36.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-16T10:00:00Z",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-16T16:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-16-ai-logistica-viaggiante-notice",
+              "effective_from": "2025-09-25"
+            },
+            "note": "Not modelled: the receiving party may end the employment at once (c. 5); job-search permits during the notice (c. 6)."
+          },
+          "fixed_term_resignation": {
+            "bands": [
+              {
+                "levels": [
+                  "I110",
+                  "L110",
+                  "I116",
+                  "L116",
+                  "L119",
+                  "G1",
+                  "H1",
+                  "D2",
+                  "E2",
+                  "F2",
+                  "A3",
+                  "B3",
+                  "C3"
+                ],
+                "causes": [
+                  "resignation"
+                ],
+                "days": 20
+              }
+            ],
+            "within_term": true,
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "ccnl-logistica-testo-unico-2025",
+                  "title": "CCNL Logistica, Trasporto Merci e Spedizione 6 dicembre 2024, testo unico (Verbale di accordo 25 settembre 2025)",
+                  "kind": "associazione",
+                  "url": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
+                  "published_on": "2025-09-25",
+                  "sha256": "99d743d0924958c9cea8e80ec97377763090ad2b3b84d1a4bb8aa5900f0d6e24"
+                },
+                "page": "110",
+                "section": "Sezione artigiana, Articolo 6, F) Recesso",
+                "quote": "In caso di recesso non sorretto da giusta causa il lavoratore con contratto di lavoro a tempo determinato dovrà rispettare un preavviso di 20 giorni di calendario, 6 giorni per il personale operaio non viaggiante, in assenza dei quali il datore di lavoro può trattenere il corrispondente importo della retribuzione per i giorni di mancato preavviso. Sono fatti salvi diversi accordi individuali."
+              },
+              "transformation": "Twenty calendar days for every worker of this file: the six are of the operai who do not travel. Silent on a term nearer than the notice: the notice never runs past it, because no pay is due after the end of the contract; the other reading would withhold the whole notice. The notice runs from the day after the act. An individual agreement on another notice is the caller's fact.",
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2026-12-24T02:28:34Z",
+                "verified_by": "claude-opus-5-6",
+                "verified_at": "2026-12-24T02:28:34Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-24-ai-logistica-trasporto-confetra-viaggiante-craft-notice-marriage"
+              }
+            }
+          }
+        }
+      },
+      "cooperazione_soci": {
+        "sickness_rules": {
+          "carenza_integration_rate": "1",
+          "full_pay_integration_rate": "1",
+          "max_duration_days": 913,
+          "comporto_windows": [
+            {
+              "seniority_months_from": 0,
+              "comporto_days": 365,
+              "window_months": 30,
+              "cases_left_out": {
+                "convalescence_max_days": 7
+              }
+            }
+          ],
+          "event_pay": {
+            "events": [
+              {
+                "rate": "1",
+                "from_day": 1
+              },
+              {
+                "rate": "0.90",
+                "from_day": 2
+              },
+              {
+                "rate": "0.80",
+                "from_day": 3
+              },
+              {
+                "rate": "0.70",
+                "from_day": 4
+              }
+            ],
+            "year_days": 180,
+            "exempt_days": 240,
+            "normal_pay": true
+          },
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-logistica-testo-unico-2025",
+                "title": "CCNL Logistica, Trasporto Merci e Spedizione 6 dicembre 2024, testo unico (Verbale di accordo 25 settembre 2025)",
+                "kind": "associazione",
+                "url": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
+                "published_on": "2025-09-25",
+                "sha256": "99d743d0924958c9cea8e80ec97377763090ad2b3b84d1a4bb8aa5900f0d6e24"
+              },
+              "page": "100-101",
+              "section": "Sezione terza, Cooperazione, Art. 63 A cc. 11-15",
+              "quote": "per il primo evento un’integrazione dell’indennità a carico di INPS del 100% della retribuzione giornaliera di cui all’art.61 del CCNL comma 1 punti 1, 2, 3, 4 e 6, a partire dal primo giorno di malattia; per il secondo evento un’integrazione dell’indennità a carico di INPS del 90% [...] a partire dal secondo giorno di malattia; per il terzo evento [...] del 80% [...] a partire dal terzo giorno di malattia; a partire dal quarto evento [...] del 70% [...] a partire dal 4 giorno"
+            },
+            "transformation": "The section replaces art. 63 for the 'socio lavoratore' alone: the sub-sector cooperazione_soci states a member of a cooperative, whose other employees keep art. 63. The points 1, 2, 3, 4 and 6 of art. 61 c. 1 are the minimo, the scatti and the individual increases: the EPA and the EDR are not in the pay reached. Each rate is the pay the indemnity is brought up to, not a share added to it: added, the INPS share and 100% would pass the whole pay. The days before the first paid one are unpaid, INPS paying none of the first three. The whole INPS indemnity is set against the pay reached, as the text brings 'l'indennità' up to it; counted only for its part of the minimo and the scatti, as art. 63 A c. 14 does for the other employees, the reading better for the worker, would top a C3 ill for ten days from Monday 5 October 2026, on the first event, up by 220.61 in place of 174.40. The cases of c. 15 (hospital, day hospital, dialysis, the diseases of INPS circular 95/2016) are in full for 240 days and are neither an event of the year nor a day of the 180: 'il precedente comma non trova applicazione'. An illness over the new year keeps the number of the event it started as. The comporto leaves out the same diseases, the hospital stays, seven days of each convalescence and the days of a certified disability the caller states (cc. 12-13).",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-24T02:43:53Z",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-24T02:43:53Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-24-ai-logistica-trasporto-confetra-viaggiante-cooperative-members"
+            }
+          }
+        },
+        "injury_rules": {
+          "waiting_shares": [
+            "1",
+            "0.90",
+            "0.90"
+          ],
+          "normal_pay": true,
+          "integration_bands": [
+            {
+              "day_from": 1,
+              "rate": "0.90"
+            },
+            {
+              "day_from": 5,
+              "rate": "1"
+            }
+          ],
+          "net_basis": false,
+          "advanced": true,
+          "whole_indemnity_kept": true,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-logistica-testo-unico-2025",
+                "title": "CCNL Logistica, Trasporto Merci e Spedizione 6 dicembre 2024, testo unico (Verbale di accordo 25 settembre 2025)",
+                "kind": "associazione",
+                "url": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
+                "published_on": "2025-09-25",
+                "sha256": "99d743d0924958c9cea8e80ec97377763090ad2b3b84d1a4bb8aa5900f0d6e24"
+              },
+              "page": "101",
+              "section": "Sezione terza, Cooperazione, Art. 63 B cc. 4-6",
+              "quote": "la Cooperativa anticipa al socio lavoratore assente per inabilità temporanea assoluta derivante da infortunio sul lavoro le indennità di infortunio a carico dell’INAIL e le integrerà, compresa la carenza, fino a raggiungere: per il primo giorno successivo a quello dell’infortunio, il 100 % della retribuzione giornaliera [...]; dal 2 al 4 giorno successivi a quello dell’infortunio; il 90% [...]; dal 5° giorno successivo a quello dell’infortunio alla fine dell’evento il 100%"
+            },
+            "transformation": "The section replaces art. 63 for the 'socio lavoratore' alone: the sub-sector cooperazione_soci states a member of a cooperative, whose other employees keep art. 63. The points 1, 2, 3, 4 and 6 of art. 61 c. 1 are the minimo, the scatti and the individual increases: the EPA and the EDR are not in the pay reached. The day of the injury is whole by the law (DPR 1124/1965 art. 73), the EPA with it. The INAIL indemnity of the days it pays in the month is set against the sum of the pay reached on them, as in art. 63 B; what INAIL pays above it stays with the worker (c. 6).",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-24T02:43:53Z",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-24T02:43:53Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-24-ai-logistica-trasporto-confetra-viaggiante-cooperative-members"
+            }
+          }
         }
       }
     }
@@ -12615,8 +14630,210 @@
         "findings": [
           "The INAIL daily base of a run that states no week took 40 hours over the divisor of a shorter week: 39 hours."
         ]
+      },
+      {
+        "id": "2026-12-24-ai-logistica-trasporto-confetra-viaggiante-minor-clauses",
+        "date": "2026-12-24",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Arts. 41, 54 bis and 63 A cc. 12-14 and B cc. 8-10 and 11 ter, PDF pages 58, 66, 88 and 89 and 34, on the page images.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.sickness_rules",
+          "work_rules.insured_absence.injury",
+          "work_rules.time_supplements.overtime_bands",
+          "entry_pay"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
+            "sha256": "99d743d0924958c9cea8e80ec97377763090ad2b3b84d1a4bb8aa5900f0d6e24"
+          }
+        ],
+        "findings": [
+          "Art. 63 B c. 9: on the half-pay days the worker keeps the whole INAIL indemnity, the parts for the extra months and the ferie included: they were not computed.",
+          "Art. 63 B cc. 9-10: the employer advances the INAIL indemnity. The payslip left it out, while the staff file, on the same clause, had it.",
+          "Art. 63 A c. 13 can be read by the days or by the whole month: the amounts stay on the days, the reading more favourable to the worker, and the other one is declared with its amount.",
+          "Art. 54 bis c. 4: the first three days of the fourth and later sickness next to a rest day were paid whole.",
+          "Art. 41: the paid hours of a meeting outside the working hours, in a unit of up to fifteen, had no rule.",
+          "Art. 11 ter: the entry pay of the new drivers had no rule."
+        ]
+      },
+      {
+        "id": "2026-12-24-ai-logistica-trasporto-confetra-viaggiante-counted-amounts",
+        "date": "2026-12-24",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Arts. 23, 41, 50 c. 2, 75, 11 quinquies c. 7 and 11 sexies c. 4, PDF pages 36, 37, 45, 58, 63, 64, 94, 99 and 103.",
+        "independence": "same_process",
+        "checked": [
+          "levels[*].fixed_allowances[INDENNITA_MENSA_SEZIONE_SECONDA]",
+          "parameters.employer_funds",
+          "work_rules.sunday_holidays.legacy_section.excluded",
+          "work_rules.time_supplements.overtime_bands"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
+            "sha256": "99d743d0924958c9cea8e80ec97377763090ad2b3b84d1a4bb8aa5900f0d6e24"
+          }
+        ],
+        "findings": [
+          "Art. 75: the 0.06 a day of a workplace without a canteen, in the Sezione seconda, had no rule.",
+          "Art. 50 c. 2: the canteen allowance was left out of the base of the pension fund.",
+          "Art. 23: the interrupted hours are paid with the events of the engine; nothing changed in the data.",
+          "Art. 41: the craft and the cooperative sections do not take the eight hours of c. 1; the note says so.",
+          "Art. 11 quinquies c. 7: the 13 euro and the 8 euro of level G are minimums of a company agreement, stated by the caller.",
+          "Art. 11 sexies c. 4: the two hours of a day bind the hours the caller states."
+        ]
+      },
+      {
+        "id": "2026-12-24-ai-logistica-trasporto-confetra-viaggiante-blind-comparison",
+        "date": "2026-12-24",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Craft section, art. 1, PDF pages 103-107.",
+        "independence": "same_process",
+        "checked": [
+          "parameters.health_funds.ebna"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
+            "sha256": "99d743d0924958c9cea8e80ec97377763090ad2b3b84d1a4bb8aa5900f0d6e24"
+          }
+        ],
+        "findings": [
+          "The note of the EBNA said that the FSBA is not modelled: it is, as a solidarity fund."
+        ]
+      },
+      {
+        "id": "2026-12-24-ai-logistica-trasporto-confetra-viaggiante-craft-notice-marriage",
+        "date": "2026-12-24",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Craft section arts. 5 and 6 F and art. 20 cc. 7-8, PDF pages 43, 108 and 110.",
+        "independence": "same_process",
+        "checked": [
+          "entry_pay",
+          "work_rules.subsector_rules.artigianato.other_entry_pay",
+          "work_rules.subsector_rules.artigianato.notice",
+          "work_rules.insured_absence.marriage_leave"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
+            "sha256": "99d743d0924958c9cea8e80ec97377763090ad2b3b84d1a4bb8aa5900f0d6e24"
+          }
+        ],
+        "findings": [
+          "The reduced pay of a driver over 29 hired by a craft firm had no rule beside art. 11 ter.",
+          "The notice a fixed-term worker of a craft firm owes had no rule: six days for an operaio who does not travel, twenty for the others.",
+          "The seven days INPS owes on the marriage leave of an operaio were not offset: the employer bore the contributions of the whole month."
+        ]
+      },
+      {
+        "id": "2026-12-24-ai-logistica-trasporto-confetra-viaggiante-cooperative-members",
+        "date": "2026-12-24",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Cooperative section arts. 9, 11 and 63, PDF pages 97 to 101.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.subsector_rules.cooperazione_soci.sickness_rules",
+          "work_rules.subsector_rules.cooperazione_soci.injury_rules"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
+            "sha256": "99d743d0924958c9cea8e80ec97377763090ad2b3b84d1a4bb8aa5900f0d6e24"
+          }
+        ],
+        "findings": [
+          "The sickness of a member of a cooperative was paid by art. 63: since 1 January 2025 it follows the number of the event in the calendar year.",
+          "The work injury of a member was paid by art. 63 B: the second, third and fourth day after it reach 90%."
+        ]
+      },
+      {
+        "id": "2026-12-24-ai-logistica-trasporto-confetra-viaggiante-plan-hires-and-calls",
+        "date": "2026-12-24",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Arts. 4 bis, 11, 17, 24, 55, 56, 57, 59 and 76, PDF pages 16, 31, 33, 36, 41, 45, 46, 60, 68, 69, 71 to 73, 84 and 95.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.sickness_rules.cumulation.fixed_term_whole",
+          "work_rules.leave_rules.permits",
+          "parameters.seniority_increments.counted_after",
+          "work_rules.time_supplements.supplement_bands",
+          "work_rules.time_supplements.overtime_bands",
+          "parameters.seniority_increments.frozen_cohort",
+          "work_rules.insured_absence.injury"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
+            "sha256": "99d743d0924958c9cea8e80ec97377763090ad2b3b84d1a4bb8aa5900f0d6e24"
+          }
+        ],
+        "findings": [
+          "The hires of a plan agreed with the unions matured whole ROL, ex festività and days of permit and counted the increments from the hire: art. 4 bis c. 3 reduces them for three years.",
+          "The flexible hours not recovered at the end of the employment, the on-call allowance and the minimum of a call of the Sezione seconda had no pay.",
+          "The example in the note of the work injury was on the week of 40 hours: the figures are now those of 39.",
+          "The travel and the waiting of a second driver past the ordinary hours had no pay at 50%, nor the 17% of the flexible hours.",
+          "The staff of the general warehouses in service on 30 December 1983 was paid the increments of the table instead of its frozen ones."
+        ]
       }
     ],
     "review_due": "2027-06-01"
+  },
+  "entry_pay": {
+    "periods": [
+      {
+        "months_from": 0,
+        "months_until": 24,
+        "levels_below": 0,
+        "percentage": "0.90"
+      },
+      {
+        "months_from": 24,
+        "months_until": 36,
+        "levels_below": 0,
+        "percentage": "0.95"
+      }
+    ],
+    "provenance": {
+      "status": "verified",
+      "location": {
+        "source_document": {
+          "document_id": "ccnl-logistica-testo-unico-2025",
+          "title": "CCNL Logistica, Trasporto Merci e Spedizione 6 dicembre 2024, testo unico (Verbale di accordo 25 settembre 2025)",
+          "kind": "associazione",
+          "url": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
+          "published_on": "2025-09-25",
+          "sha256": "99d743d0924958c9cea8e80ec97377763090ad2b3b84d1a4bb8aa5900f0d6e24"
+        },
+        "page": "34",
+        "section": "Art. 11 ter - Nuove assunzioni di personale viaggiante",
+        "quote": "Ai lavoratori neopatentati, titolari di patente di guida da meno di tre anni, assunti con contratto di lavoro a tempo indeterminato sarà applicato il seguente trattamento economico: 90% della retribuzione tabellare per il primo anno, 90% della retribuzione tabellare per il secondo anno, 95% della retribuzione tabellare per il terzo anno, 100% della retribuzione tabellare dal quarto anno"
+      },
+      "transformation": "The share is of the minimo tabellare alone: art. 61 c. 1 names the EPA, the scatti and the other elements apart, and they are paid whole. On the minimo and the EPA, the other reading, a C3 would lose 5.00 a month more. The caller states with Permanent.entry_pay that the worker is a neopatentato hired a tempo indeterminato and that the company meets the conditions: no reduction of staff in the last year and the check with the unions. The clause names no level it leaves out. At a craft firm art. 5 of its section may apply in its place: the caller names the clause.",
+      "extraction": {
+        "method": "ai",
+        "model": "claude-opus-5-6",
+        "extraction_timestamp": "2026-12-24T01:37:24Z",
+        "verified_by": "claude-opus-5-6",
+        "verified_at": "2026-12-24T01:37:24Z",
+        "verification_status": "verified",
+        "review_id": "2026-12-24-ai-logistica-trasporto-confetra-viaggiante-minor-clauses"
+      }
+    },
+    "clause": "art_11_ter"
   }
 }

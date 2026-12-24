@@ -53,6 +53,11 @@ _NOT_EXERCISED: dict[str, str] = {
         "at the end; tests/knowledge/ccnl_engine/fund/"
         "test_prevedi_new_hires_text.py exercises the missing fact and the hours"
     ),
+    "Permanent.entry_pay_clause": (
+        "honoured by the non-blocking entry_pay_clause_unstated notice; "
+        "tests/knowledge/ccnl_engine/compensation/"
+        "test_logistica_craft_drivers_text.py shows it"
+    ),
     "WorkInjuryEvent.inail_extra_months_pay": (
         "honoured by a non-blocking missing_fact notice; tests/mutation/"
         "ccnl_engine/absence/insured/ratei/test_handlers.py shows it"

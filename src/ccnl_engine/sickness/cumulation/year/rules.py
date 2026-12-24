@@ -34,6 +34,7 @@ from ccnl_engine.sickness.day.episode_extension import (
     disability_window,
 )
 from ccnl_engine.sickness.diagnosis import SeriousIllnessKind
+from ccnl_engine.sickness.event.rules import event_rate, event_unsure
 from ccnl_engine.sickness.history import relapse_chain
 from ccnl_engine.sickness.short.rules import doubled_days
 
@@ -230,6 +231,8 @@ class YearTreatment:
     def exemption_reach(self) -> bool:
         """Whether an unstated exemption could lower the carenza paid."""
         low, high = self.ranks
+        if self.rules.event_pay is not None:
+            return event_unsure(self, self.rules.event_pay)
         events = self.rules.carenza_by_event
         exempt = self.episode.short_absence_exempt is True
         if exempt or not events or not events.exemptions:
@@ -272,7 +275,8 @@ class YearTreatment:
             # job, not the relapses of an illness spread over a longer time.
             alone = window.window_days is not None and most == self.limit
             beyond = summed or (beyond and not alone)
-        serious = serious_rate(self, day, count)
+        serious = event_rate(self, index, day)
+        serious = serious_rate(self, day, count) if serious is None else serious
         vertical = vertical_beyond(self, day)
         treatment = CcnlDay(
             beyond_comporto=beyond if vertical is None else vertical,
