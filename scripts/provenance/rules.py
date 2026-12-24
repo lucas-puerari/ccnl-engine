@@ -281,6 +281,7 @@ def ccnl_rules(file: str, data: Mapping[str, object]) -> Iterator[PayableRule]:
     yield from _percentage_rules(file, params.get("service_percentage"))
     yield from _work_rules(file, data.get("work_rules"))
     yield from _leave_rules(file, data.get("work_rules"))
+    yield from _subsector_rules(file, data.get("work_rules"))
     yield from _overtime_rules(file, data.get("work_rules"))
     yield from _supplement_rules(file, data.get("work_rules"))
     yield from _fund_rules(file, params.get("employer_funds"))
@@ -346,7 +347,29 @@ def _work_rules(file: str, work_rules: object) -> Iterator[PayableRule]:
             yield _rule(file, path, capabilities, block.get("provenance"))
 
 
-def _leave_rules(file: str, work_rules: object) -> Iterator[PayableRule]:
+def _subsector_rules(file: str, work_rules: object) -> Iterator[PayableRule]:
+    """Yield the allowances, the yearly bonus and the leave of each sub-sector.
+
+    Yields:
+        One ``base_salary`` rule per allowance of a level and for the bonus,
+        and the leave rules as for the CCNL (:func:`_leave_rules`).
+    """
+    rules = work_rules if isinstance(work_rules, dict) else {}
+    for code, own in (rules.get("subsector_rules") or {}).items():
+        prefix = f"work_rules.subsector_rules[{code}]"
+        for level, allowances in (own.get("allowances_by_level") or {}).items():
+            for allowance in allowances:
+                path = f"{prefix}.allowances[{level}][{allowance.get('code')}]"
+                yield _rule(file, path, ("base_salary",), allowance.get("provenance"))
+        if isinstance(bonus := own.get("holiday_bonus"), dict):
+            path = f"{prefix}.holiday_bonus"
+            yield _rule(file, path, ("base_salary",), bonus.get("provenance"))
+        yield from _leave_rules(file, own, f"{prefix}.leave_rules")
+
+
+def _leave_rules(
+    file: str, work_rules: object, prefix: str = "work_rules.leave_rules"
+) -> Iterator[PayableRule]:
     """Yield the leave accrual rules and the residual basis of a CCNL.
 
     The yearly ferie days alone pay nothing: only a CCNL that states how
@@ -361,7 +384,6 @@ def _leave_rules(file: str, work_rules: object) -> Iterator[PayableRule]:
     rules = work_rules if isinstance(work_rules, dict) else {}
     leave = rules.get("leave_rules")
     leave = leave if isinstance(leave, dict) else {}
-    prefix = "work_rules.leave_rules"
     accrual = leave.get("ferie_accrual")
     if isinstance(accrual, dict):
         record = accrual.get("provenance")
