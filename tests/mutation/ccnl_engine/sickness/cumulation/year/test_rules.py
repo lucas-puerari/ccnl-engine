@@ -481,3 +481,31 @@ def test_a_band_states_days_or_months(days: int | None, months: int | None) -> N
         ComportoBand(
             seniority_months_from=0, comporto_days=days, comporto_months=months
         )
+
+
+@pytest.mark.parametrize(
+    ("comporto_days", "window_days", "beyond"),
+    [(180, 365, False), (180, None, True), (190, 365, True)],
+    ids=["one-number-in-days", "months", "two-numbers"],
+)
+def test_one_number_over_days_counted_back_is_the_only_test(
+    comporto_days: int, window_days: int | None, *, beyond: bool
+) -> None:
+    """The 181st day of an illness whose window holds one day.
+
+    A CCNL of one number over days counted back (Commercio art. 190) has no
+    second limit for the illness alone; one of two numbers keeps both.
+    """
+    window = ComportoWindow(
+        seniority_months_from=0,
+        window_months=12,
+        comporto_days=comporto_days,
+        window_days=window_days,
+    )
+    rules = _ANCE.model_copy(
+        update={"max_duration_days": 180, "comporto_windows": (window,)}
+    )
+    day = date(2026, 6, 1)
+    year = _year(_episode("now", day, 1), rules=rules, offset=180)
+
+    assert year.day(181, day).beyond_comporto is beyond

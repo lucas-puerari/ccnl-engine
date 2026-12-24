@@ -5204,7 +5204,7 @@
     "effective_until": null,
     "source": "https://uiltucs.it/wp-content/uploads/2022/02/testo-unico-CCNL-TDS-Confcommercio-2019.pdf",
     "verification_status": "unverified",
-    "source_hash": "61986f588c37c7e596a300df708ace56f7ff982d2528730bf0aed3df13e551bc",
+    "source_hash": "a5ec8d19c58aa011435fc1b5680e4e27ebd2f350d72e32e32aa5734da8e804a6",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -7357,11 +7357,11 @@
           "verification_status": "verified",
           "effective_from": "1993-11-01",
           "verified_by": "claude-opus-5-6",
-          "verified_at": "2026-12-24T09:00:00Z",
-          "review_id": "2026-12-24-ai-commercio-denied-sickness-suspension"
+          "verified_at": "2026-12-24T03:00:00Z",
+          "review_id": "2026-12-24-ai-commercio-rolling-year"
         },
-        "transformation": "Art. 187 b): 100% for the three days of carenza, 75% for days 4-20 and 100% from day 21, stored as day_bands of the episode; the carenza at 66%, 50% and 0% from the third event of the calendar year as carenza_by_event; comporto of 180 days in the calendar year (Art. 186) as max_duration_days counted over the year. The measures are of the 'retribuzione giornaliera netta' (net_basis): the INPS share, free of contributions, is grossed up by the worker's INPS rate before the company tops it up to the measure, so that the worker's pay net of contributions reaches it; the company owes apprentices no integration and no carenza (apprentices_excluded). Arts. 196-197 of the 2026 text (PDF pp. 210-211): a worker with a 'patologia grave e continuativa che comporti terapie salvavita' may extend the 180 days with an aspettativa, whose first 60 days are paid as art. 191 n. 3 lett. b (100% of the net pay): an episode with serious_illness keeps its job and is paid days 181-240 at 100% (comporto_bands serious_comporto_days 240, serious_day_bands); the rest of the aspettativa, up to 12 months, is unpaid. The 180 days stay those of the calendar year (comporto_calendar_year), now as the band's comporto_days. Art. 89 c. 3 (2026 text, PDF p. 95): in a vertical or mixed part time the job is kept for 'la metà delle giornate lavorative concordate fra le parti in un anno solare' (vertical_agreed_share 0.5): with a work pattern the comporto counts the sick days that fall on the agreed working days of the calendar year (a weekday with hours in a month worked, national holidays left out) against half of those of the whole year; a sick day the pattern does not work moves nothing. The aspettativa of a serious illness (arts. 196-197) stays counted in calendar days. Art. 191 (2026 text, PDF p. 210): 'Le indennità a carico del datore di lavoro non sono dovute se l'INPS non corrisponde per qualsiasi motivo l'indennità di cui alla lettera a) del presente articolo; se l'indennità stessa è corrisposta dall'INPS in misura ridotta, il datore di lavoro non è tenuto ad integrare la parte di indennità non corrisposta dall'istituto' (integration_follows_indemnity): an illness INPS denies has no top-up from the fourth day, and the part INPS does not pay in a hospital stay of a worker without dependants is not made up.",
-        "note": "Net basis, p. 177: '100% (cento per cento) per i giorni dal 21° in poi della retribuzione giornaliera netta cui il lavoratore avrebbe avuto diritto in caso di normale svolgimento del rapporto. Per retribuzione giornaliera si intende la quota giornaliera della retribuzione di fatto di cui all'art.208.' Apprentices, p. 178: 'Le indennità a carico del datore di lavoro non sono dovute nei casi di cui ai successivi artt. 189 e 195 né agli apprendisti.' The CCNL does not say how the net pay is computed: the gross-up of the INPS indemnity by the worker's contributions ('lordizzazione') is the payroll practice described by the Ordine dei Consulenti del Lavoro di Salerno (https://www.ordineconsulentilavorosalerno.it/files/2021/06/slides_zinno.pdf, 'la somma a carico dell'INAIL dev'essere aumentata dei contributi INPS'), not a norm; the maintainer decision of 2026-12-05 adopts it, IRPEF left out (note SICKNESS, Art. 187). Quotes read on 2026-10-10. DECLARED READINGS of the illness INPS denies, at level 4, 1,823.00 a month, 70.12 a day. (1) The first three days: taken, they stay due at 100%, the worker-favourable side (general criterion of 2026-12-06). INPS pays nothing on them in a recognised illness either, so its refusal takes no indemnity away. The other reading takes them off too, because art. 191 lists them among the measures of the 'integrazione dell'indennità a carico dell'INPS' (letter b, point 1) and the next sentence, with the same subject, takes them off for the apprentices: ill from 2 to 13 March 2026, 210.35 less. (2) A holiday in that illness: taken, the employer owes the whole day, because it rests on art. 195 (PDF p. 212) and the exclusion is of 'il presente articolo'. The other reading owes nothing, because art. 195 too names 'un'indennità integrativa di quella a carico' of INPS: ill from 3 to 8 April 2026, Easter Monday, 70.12 less. DECLARED READINGS of the comporto. (3) 'In un anno solare' (arts. 89 and 190): taken, the calendar year, the worker-favourable side, the days starting again on 1 January. The other reading is any 365 days in a row; it has the text on its side, since art. 191 writes 'anno di calendario (1 gennaio - 31 dicembre)' where it means that year. Ill without a break from 1 September 2025: the 180 days end on 29 June 2026 and not on 27 February, 1,907.51 of top-up from March to June 2026. The case law is against the reading taken: Cass. 20 February 2023 n. 5288, point 29, on art. 175 of the text of 2008, the same words as art. 190, quotes Cass. 1973/1984: 'l'anno solare (trecentosessantacinque giorni) - il cui inizio deve farsi coincidere con il giorno in cui si sia verificata una qualsiasi assenza per malattia'. The question decided there was whether several illnesses add up, not where the year begins. (4) Art. 89 c. 3, vertical and mixed part time, 24 hours of 40 on Monday, Wednesday and Friday, 1,093.80 a month, 84.14 an agreed day: half of the agreed days of the whole year is taken for a worker hired during it too, as the 180 days are not reduced; on the days of the months served, a worker hired on 1 July 2026 and ill from 6 July would lose the top-up from 5 October, at most 847.19 to December. (5) National holidays are no 'giornate lavorative' and are left out of both counts; counted in, up to two agreed days more, 168.28. (6) The extension of a serious illness is counted in calendar days, as art. 197 writes it: 'indipendentemente dalla durata giornaliera' changes the measure of the 180 days alone. The CCNL may go to production with a reading declared here (maintainer decision of 2026-12-23, which does not choose the reading)."
+        "transformation": "Art. 187 b): 100% for the three days of carenza, 75% for days 4-20 and 100% from day 21, stored as day_bands of the episode; the carenza at 66%, 50% and 0% from the third event of the calendar year as carenza_by_event; comporto of 180 days in the 365 days that end on the sick day (art. 190 of the 2026 text, art. 186 before) as comporto_windows with window_days 365. The measures are of the 'retribuzione giornaliera netta' (net_basis): the INPS share, free of contributions, is grossed up by the worker's INPS rate before the company tops it up to the measure, so that the worker's pay net of contributions reaches it; the company owes apprentices no integration and no carenza (apprentices_excluded). Arts. 196-197 of the 2026 text (PDF pp. 210-211): a worker with a 'patologia grave e continuativa che comporti terapie salvavita' may extend the 180 days with an aspettativa, whose first 60 days are paid as art. 191 n. 3 lett. b (100% of the net pay): an episode with serious_illness keeps its job and is paid days 181-240 at 100% (comporto_bands serious_comporto_days 240, serious_day_bands); the rest of the aspettativa, up to 12 months, is unpaid. The 180 and the 240 days are counted over the same 365 days. Art. 89 c. 3 (2026 text, PDF p. 95): in a vertical or mixed part time the job is kept for 'la metà delle giornate lavorative concordate fra le parti in un anno solare' (vertical_agreed_share 0.5): with a work pattern the comporto counts the sick days that fall on the agreed working days of the 365 days that end on the sick day (a weekday with hours in a month worked, national holidays left out) against half of all those of the 365; a sick day the pattern does not work moves nothing. The aspettativa of a serious illness (arts. 196-197) stays counted in calendar days. Art. 191 (2026 text, PDF p. 210): 'Le indennità a carico del datore di lavoro non sono dovute se l'INPS non corrisponde per qualsiasi motivo l'indennità di cui alla lettera a) del presente articolo; se l'indennità stessa è corrisposta dall'INPS in misura ridotta, il datore di lavoro non è tenuto ad integrare la parte di indennità non corrisposta dall'istituto' (integration_follows_indemnity): an illness INPS denies has no top-up from the fourth day, and the part INPS does not pay in a hospital stay of a worker without dependants is not made up.",
+        "note": "Net basis, p. 177: '100% (cento per cento) per i giorni dal 21° in poi della retribuzione giornaliera netta cui il lavoratore avrebbe avuto diritto in caso di normale svolgimento del rapporto. Per retribuzione giornaliera si intende la quota giornaliera della retribuzione di fatto di cui all'art.208.' Apprentices, p. 178: 'Le indennità a carico del datore di lavoro non sono dovute nei casi di cui ai successivi artt. 189 e 195 né agli apprendisti.' The CCNL does not say how the net pay is computed: the gross-up of the INPS indemnity by the worker's contributions ('lordizzazione') is the payroll practice described by the Ordine dei Consulenti del Lavoro di Salerno (https://www.ordineconsulentilavorosalerno.it/files/2021/06/slides_zinno.pdf, 'la somma a carico dell'INAIL dev'essere aumentata dei contributi INPS'), not a norm; the maintainer decision of 2026-12-05 adopts it, IRPEF left out (note SICKNESS, Art. 187). Quotes read on 2026-10-10. DECLARED READINGS of the illness INPS denies, at level 4, 1,823.00 a month, 70.12 a day. (1) The first three days: taken, they stay due at 100%, the worker-favourable side (general criterion of 2026-12-06). INPS pays nothing on them in a recognised illness either, so its refusal takes no indemnity away. The other reading takes them off too, because art. 191 lists them among the measures of the 'integrazione dell'indennità a carico dell'INPS' (letter b, point 1) and the next sentence, with the same subject, takes them off for the apprentices: ill from 2 to 13 March 2026, 210.35 less. (2) A holiday in that illness: taken, the employer owes the whole day, because it rests on art. 195 (PDF p. 212) and the exclusion is of 'il presente articolo'. The other reading owes nothing, because art. 195 too names 'un'indennità integrativa di quella a carico' of INPS: ill from 3 to 8 April 2026, Easter Monday, 70.12 less. DECLARED READINGS of the comporto. (3) 'In un anno solare' (art. 190) is 365 days and not the year from 1 January: Cass. 20 February 2023 n. 5288, point 29 (https://www.bollettinoadapt.it/wp-content/uploads/2023/03/Cass.-sent.-n.-5288-2023.pdf, sha256 e1a4f38f2eb107378d0e849f3fb7a9efd4716f6a0227be50eeee0be0d822155d), on art. 175 of the text of 2008, the same words as art. 190, takes from Cass. 1973/1984 'l'anno solare (trecentosessantacinque giorni) - il cui inizio deve farsi coincidere con il giorno in cui si sia verificata una qualsiasi assenza per malattia'. Any absence ('una qualsiasi') may open the 365 days, so taken: a day is past the comporto when the 365 days that end on it hold more than 180 days of illness; the ruling itself reports a count 'a ritroso dall'ultimo episodio morboso' (Cass. 23596/2018). The other reading opens a new year only when the one before has ended: ill on 1 March 2025 and again without a break from 1 November 2025, the top-up would go on after 29 April 2026, 962.92 more to 29 June, when the INPS days end. Art. 89 has the same words, the ruling does not speak of it: taken, the same 365 days; from 1 January a vertical part time of 24 hours ill from 1 September 2025 keeps 1,208.57 more to June 2026. 365 days and not twelve months: over a 29 February the two differ by a day. Art. 191 writes 'anno di calendario (1 gennaio - 31 dicembre)' for the first three days, which start again on 1 January, and so do the 180 days INPS pays, a rule of its own. Sickness and injury are two counts ('i periodi di comporto per malattia e per infortunio agli effetti del raggiungimento del termine massimo di conservazione del posto sono tra loro distinti', point 23). (4) DECLARED READINGS of the comporto. (4) Art. 89 c. 3, vertical and mixed part time, 24 hours of 40 on Monday, Wednesday and Friday, 1,093.80 a month, 84.14 an agreed day: half of the agreed days of all the 365 days is taken for a worker hired during them too, as the 180 days are not reduced. On the agreed days since the hire alone, a worker hired on 1 July 2026 and ill from 6 July would lose the top-up from 10 July, 1,575.40 to December. (5) (5) National holidays are no 'giornate lavorative' and are left out of both counts. Counted in, the 365 days to 8 July 2026 hold 157 agreed days and not 152, half of them two more, 168.28. (6) The extension of a serious illness is counted in calendar days, as art. 197 writes it: 'indipendentemente dalla durata giornaliera' changes the measure of the 180 days alone. The CCNL may go to production with a reading declared here (maintainer decision of 2026-12-23, which does not choose the reading)."
       },
       "day_bands": [
         {
@@ -7375,7 +7375,15 @@
           "integration_rate": "1"
         }
       ],
-      "comporto_calendar_year": true,
+      "comporto_windows": [
+        {
+          "seniority_months_from": 0,
+          "window_months": 12,
+          "comporto_days": 180,
+          "serious_comporto_days": 240,
+          "window_days": 365
+        }
+      ],
       "comporto_bands": [
         {
           "seniority_months_from": 0,
@@ -7435,7 +7443,14 @@
       "full_pay_integration_rate": "0",
       "max_duration_days": 180,
       "net_basis": false,
-      "comporto_calendar_year": true,
+      "comporto_windows": [
+        {
+          "seniority_months_from": 0,
+          "window_months": 12,
+          "comporto_days": 180,
+          "window_days": 365
+        }
+      ],
       "carenza_by_event": {
         "from_event": 7,
         "rates": [
@@ -7460,15 +7475,15 @@
           "section": "Art. 54 - Malattia",
           "quote": "Durante il periodo di malattia l’apprendista avrà diritto, oltre a quanto previsto dalla legislazione vigente: a) per i primi tre giorni di malattia, limitatamente a sei eventi morbosi in ragione d’anno, ad un’indennità pari al 60% della retribuzione lorda cui avrebbe avuto diritto in caso di normale svolgimento del rapporto; b) in caso di ricovero ospedaliero e per tutta la durata dello stesso, entro i limiti di cui all’art. 186 della disciplina contrattuale nazionale del Terziario, ad un’indennità a carico del datore di lavoro, pari al 60% della retribuzione lorda cui avrebbe avuto diritto in caso di normale svolgimento del rapporto. Le disposizioni di cui alle lettere a) e b) si applicano a decorrere dal superamento del periodo di prova."
         },
-        "transformation": "The apprentice sickness rules replace the general ones for an apprentice. a) The three days of carenza paid at 60% of the gross daily pay for the first six events of the calendar year ('in ragione d'anno' read as the calendar year, the year of the comporto), none from the seventh: carenza_integration_rate 0.6 with carenza_by_event from the 7th event at 0, every event counted (the exemptions of the general sickness article do not apply to this clause). b) On each day of a hospital stay within the comporto the employer pays 60% of the gross daily pay: on top of the INPS share of an indemnified day ('oltre a quanto previsto dalla legislazione vigente'), and 60% on a waiting day whatever the event (hospital_employer_share 0.6). No other integration (full_pay_integration_rate 0), gross basis, comporto of 180 days in the calendar year of art. 186. Both from the end of the probation (after_probation). Holidays in the sickness are not topped up for an apprentice: the general holiday clause is read as part of the treatment apprentices are excluded from.",
+        "transformation": "The apprentice sickness rules replace the general ones for an apprentice. a) The three days of carenza paid at 60% of the gross daily pay for the first six events of the calendar year ('in ragione d'anno' read as the calendar year, as art. 191 writes for the qualified), none from the seventh: carenza_integration_rate 0.6 with carenza_by_event from the 7th event at 0, every event counted (the exemptions of the general sickness article do not apply to this clause). b) On each day of a hospital stay within the comporto the employer pays 60% of the gross daily pay: on top of the INPS share of an indemnified day ('oltre a quanto previsto dalla legislazione vigente'), and 60% on a waiting day whatever the event (hospital_employer_share 0.6). No other integration (full_pay_integration_rate 0), gross basis, comporto of 180 days in the 365 days that end on the sick day (art. 190 of the 2026 text). Both from the end of the probation (after_probation). Holidays in the sickness are not topped up for an apprentice: the general holiday clause is read as part of the treatment apprentices are excluded from.",
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-5",
           "extraction_timestamp": "2026-11-13T10:00:00Z",
-          "verified_by": "claude-opus-5-5",
-          "verified_at": "2026-11-13T10:00:00Z",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-24T03:00:00Z",
           "verification_status": "verified",
-          "review_id": "2026-11-13-gpt-commercio-confcommercio-apprentice-sickness"
+          "review_id": "2026-12-24-ai-commercio-rolling-year"
         }
       }
     },
@@ -9151,18 +9166,18 @@
               "section": "Allegato 4 - Trattamento di malattia nelle province di Trieste e Gorizia, punti 2 e 3",
               "quote": "per i dipendenti da aziende commerciali operanti nella provincia di Trieste con anzianità di lavoro superiore a 10 anni alla data del 1° ottobre 1976, i datori di lavoro si impegnano al mantenimento del miglior trattamento in atto (50% della retribuzione dal 181° al 270° giorno di malattia)."
             },
-            "transformation": "Point 2 tops the INPS indemnity up to 100% of the gross pay on every sick day up to the comporto of art. 186 (180 days in the calendar year), the carenza included and with no reduction from the third event. Point 3, for a worker in the province of Trieste with more than ten years of service on 1 October 1976 (hired by 30 September 1966): 50% of the pay from the 181st to the 270th day, which the employer pays alone past the INPS days, the job kept for those days (comporto 270). A documented serious illness keeps the 100% of days 181 to 240 of art. 197 (serious_day_bands), then 50% to day 270: point 3 keeps a better treatment, never a worse one. The days are those of the illness (day_bands of the episode), so a later illness of the same year starts again at 100%: the worker-favourable side of the count of art. 186. 'Dipendenti da aziende commerciali' is read as the workers of the CCNL, as in Allegato 5 (PDF p. 290), whose priorities for the TFR advances of every worker use the same words.",
+            "transformation": "Point 2 tops the INPS indemnity up to 100% of the gross pay on every sick day up to the comporto of art. 190 (180 days in the 365 days that end on the sick day), the carenza included and with no reduction from the third event. Point 3, for a worker in the province of Trieste with more than ten years of service on 1 October 1976 (hired by 30 September 1966): 50% of the pay from the 181st to the 270th day, which the employer pays alone past the INPS days, the job kept for those days (comporto 270). A documented serious illness keeps the 100% of days 181 to 240 of art. 197 (serious_day_bands), then 50% to day 270: point 3 keeps a better treatment, never a worse one. The days are those of the illness (day_bands of the episode), so a later illness of the same 365 days starts again at 100%: the worker-favourable side of the count of art. 190. 'Dipendenti da aziende commerciali' is read as the workers of the CCNL, as in Allegato 5 (PDF p. 290), whose priorities for the TFR advances of every worker use the same words.",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
               "extraction_timestamp": "2026-12-19T09:00:00Z",
               "effective_from": "2026-01-01",
-              "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-12-19T09:00:00Z",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-24T03:00:00Z",
               "verification_status": "verified",
-              "review_id": "2026-12-19-ai-commercio-confcommercio-trieste-gorizia"
+              "review_id": "2026-12-24-ai-commercio-rolling-year"
             },
-            "note": "DECLARED READINGS, Allegato 4 (PDF p. 289), where the text is silent. (1) '100% della retribuzione' does not say gross or net: taken, the gross pay, the worker-favourable side (general criterion of 2026-12-06). The other reading tops up to the net, as art. 191 does: for a worker of level 4 with ten increments, ill for the whole of March 2026 after the twentieth day, 1,988.28 of pay and 1,325.39 of INPS, the employer pays 519.60 and not 662.89, 143.29 less. (2) Point 3 does not say how the days from the 181st to the 270th add up over several illnesses: taken, they are the days of one illness, the worker-favourable side, so a later illness of the same year starts again at 100%. The other reading counts the days of the calendar year: past the 180th the day is paid at 50%, 34.26 and not 68.53 a working day at level 4. The CCNL may go to production with a reading declared here (maintainer decision of 2026-12-23, which does not choose the reading)."
+            "note": "DECLARED READINGS, Allegato 4 (PDF p. 289), where the text is silent. (1) '100% della retribuzione' does not say gross or net: taken, the gross pay, the worker-favourable side (general criterion of 2026-12-06). The other reading tops up to the net, as art. 191 does: for a worker of level 4 with ten increments, ill for the whole of March 2026 after the twentieth day, 1,988.28 of pay and 1,325.39 of INPS, the employer pays 519.60 and not 662.89, 143.29 less. (2) Point 3 does not say how the days from the 181st to the 270th add up over several illnesses: taken, they are the days of one illness, the worker-favourable side, so a later illness of the same 365 days starts again at 100%. The other reading counts the days of the 365 days: past the 180th the day is paid at 50%, 34.26 and not 68.53 a working day at level 4. The CCNL may go to production with a reading declared here (maintainer decision of 2026-12-23, which does not choose the reading)."
           },
           "day_bands": [
             {
@@ -9183,7 +9198,15 @@
               "integration_rate": "1"
             }
           ],
-          "comporto_calendar_year": true,
+          "comporto_windows": [
+            {
+              "seniority_months_from": 0,
+              "window_months": 12,
+              "comporto_days": 270,
+              "serious_comporto_days": 270,
+              "window_days": 365
+            }
+          ],
           "comporto_bands": [
             {
               "seniority_months_from": 0,
@@ -9274,20 +9297,28 @@
               "section": "Allegato 4 - Trattamento di malattia nelle province di Trieste e Gorizia, punto 2",
               "quote": "i datori di lavoro integreranno, per i lavoratori in servizio alla data del 1° ottobre 1976, l’indennità economica corrisposta dall’INPS, fino a raggiungere il 100% della retribuzione."
             },
-            "transformation": "Every sick day up to the comporto of art. 186 (180 days in the calendar year, 240 for a documented serious illness) is topped up to 100% of the pay, in place of the bands of art. 187: the carenza included and with no reduction from the third event. '100% della retribuzione' with no word of net: the gross pay (net_basis false), the worker-favourable reading against the net of art. 187.",
+            "transformation": "Every sick day up to the comporto of art. 190 (180 days in the 365 days that end on the sick day, 240 for a documented serious illness) is topped up to 100% of the pay, in place of the bands of art. 187: the carenza included and with no reduction from the third event. '100% della retribuzione' with no word of net: the gross pay (net_basis false), the worker-favourable reading against the net of art. 187.",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
               "extraction_timestamp": "2026-12-19T09:00:00Z",
               "effective_from": "2026-01-01",
-              "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-12-19T09:00:00Z",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-24T03:00:00Z",
               "verification_status": "verified",
-              "review_id": "2026-12-19-ai-commercio-confcommercio-trieste-gorizia"
+              "review_id": "2026-12-24-ai-commercio-rolling-year"
             },
             "note": "DECLARED READING, Allegato 4 (PDF p. 289), where the text is silent. '100% della retribuzione' does not say gross or net: taken, the gross pay, the worker-favourable side (general criterion of 2026-12-06). The other reading tops up to the net, as art. 191 does: for a worker of level 4 with ten increments, ill for the whole of March 2026 after the twentieth day, 1,988.28 of pay and 1,325.39 of INPS, the employer pays 519.60 and not 662.89, 143.29 less. The CCNL may go to production with a reading declared here (maintainer decision of 2026-12-23, which does not choose the reading)."
           },
-          "comporto_calendar_year": true,
+          "comporto_windows": [
+            {
+              "seniority_months_from": 0,
+              "window_months": 12,
+              "comporto_days": 180,
+              "serious_comporto_days": 240,
+              "window_days": 365
+            }
+          ],
           "comporto_bands": [
             {
               "seniority_months_from": 0,
@@ -11917,7 +11948,7 @@
           "Declared with amounts: the first three days and the holiday of an illness INPS denies, the 'anno solare' of the comporto, the vertical part time, the sickness and the injury of the operatori di vendita.",
           "OPEN: the holiday in an unjustified absence, or in another absence imputable to the worker, is paid; AbsenceEvent.reason has no value for them.",
           "Art. 193, last comma: an injury INAIL denies is stated as an illness or as an unpaid absence; tested, no value changes.",
-          "OPEN: Cass. 5288/2023, point 29, begins the 'anno solare' of the same words at the first absence for illness, 365 days, and not on 1 January; the file keeps the calendar year, the reading more favourable to the worker."
+          "Closed by the entry on the 365 days of the same date: Cass. 5288/2023, point 29, does not begin the 'anno solare' of the same words on 1 January."
         ]
       },
       {
@@ -11945,6 +11976,37 @@
           "Betting agencies, all as printed: hired before 1 January 2000; six biennial increments of 30.99, 33.57, 35.12, 38.73 and 43.90 matured 'dopo il 1° ottobre 1998', not recomputed on a promotion; thirty days of ferie for those who already had them; ten months at full pay, the indemnity topped up to 100% of the 'retribuzione giornaliera netta'.",
           "Trieste and Gorizia, all as printed: in service on 1 October 1976, topped up to 100% 'della retribuzione', with no word of net; in Trieste, over ten years of service on that day (hired by 30 September 1966), 50% from day 181 to day 270.",
           "Not covered by this entry, being the work of the same model: the choice between the two readings of each silent point, declared in the notes on 23 December 2026 (the ten months of each illness, the days back at work, gross or net, the count of days 181-270). The text leaves them open."
+        ]
+      },
+      {
+        "id": "2026-12-24-ai-commercio-rolling-year",
+        "date": "2026-12-24",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "The 'anno solare' of arts. 89 and 190 of the 2026 text (PDF pp. 95 and 208) against Cass. 20 February 2023 n. 5288, points 23 to 31, read in full. No joint interpretation of the signatories was found in two searches.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.sickness_rules",
+          "work_rules.apprentice_sickness_rules",
+          "work_rules.hire_cohorts"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.confcommercio.it/documents/20126/64376/CCNL_dipendenti-terziario-distribuzione-servizi_2026.pdf/f0e7f8ce-b355-e3bf-fe51-6200636391a8?version=1.0&t=1",
+            "sha256": "5701a97dd70639aa718f949c7899aff33d313cb04e18b073649399a46dc6eb51"
+          },
+          {
+            "url": "https://www.bollettinoadapt.it/wp-content/uploads/2023/03/Cass.-sent.-n.-5288-2023.pdf",
+            "sha256": "e1a4f38f2eb107378d0e849f3fb7a9efd4716f6a0227be50eeee0be0d822155d"
+          }
+        ],
+        "findings": [
+          "Wrong: the 180 days started again on 1 January. Point 29 begins the 365 days on any absence for illness, so they are the 365 days that end on the sick day.",
+          "It lowers the pay. Level 4, ill without a break from 1 September 2025: the post is kept and the top-up paid to 27 February 2026 and no longer to 29 June, 18.32 less on 28 February and 1,907.51 from March to June. A vertical part time of 24 hours on three days: to 26 February, 1,208.57 less. An illness that does not cross 1 January, and has none in the 365 days before, does not change.",
+          "Applied to the qualified, the apprentices, Trieste and Gorizia, and to the vertical part time of art. 89, which has the same words. Not to the betting agencies, whose ten months are of each illness, except in a vertical part time.",
+          "Unchanged: the first three days by calendar year (art. 191), the 180 days of INPS, and the injury, a count of its own (point 23).",
+          "Declared with amounts: a new year only after the end of the one before (962.92), and the calendar year for the vertical part time, which the ruling does not name (1,208.57)."
         ]
       }
     ],
