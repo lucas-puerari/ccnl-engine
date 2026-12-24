@@ -39,20 +39,19 @@ def handle_public_rest(
     """Pay the hours of rest in the month as hours of work.
 
     Returns:
-        The effect of the rests; no item and an ``incomplete`` issue where the
-        hourly pay cannot be derived.
+        The effect of the rests; no item where the hourly pay cannot be derived,
+        which hours paid whole do not need.
     """
     span = _span(event, terms, RESTS)
     if terms.pay is None:
         return no_quota(RESTS)
     hours = event.hours_within(*span)
     pay = hours_pay(event.hours, span, ctx.hourly, RESTS, RESTS_UNDERIVED, whole=True)
-    issues = []
     if isinstance(pay, CalculationIssue):
-        issues, hours, pay = [pay], Decimal(0), Decimal(0)
+        pay = Decimal(0)
     days = Decimal(sum(span[0] <= item.day <= span[1] for item in event.hours))
     source = terms.rates.nursing_rest.provenance.location
-    effect = post_public_leave(
+    return post_public_leave(
         RESTS,
         PublicPay(hours, pay, pay, days),
         span,
@@ -61,5 +60,3 @@ def handle_public_rest(
         ctx,
         path="insured_absence",
     )
-    effect.issues = [*issues]
-    return effect

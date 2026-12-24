@@ -29,6 +29,7 @@ from ccnl_engine.absence.insured.public.rules import PublicPay
 from ccnl_engine.absence.insured.public.services import (
     clause_unread,
     post_public_leave,
+    unpriced,
 )
 from ccnl_engine.absence.insured.violence.handlers import VIOLENCE_HOURS_UNDERIVED
 from ccnl_engine.absence.insured.violence.inputs import (
@@ -131,13 +132,19 @@ def _hours(
 
     Returns:
         The hours, the deduction, the pay and no issue; or nothing and the
-        issue of an hourly base that cannot be derived.
+        issue of an hourly base that cannot be derived, which hours paid
+        whole do not need.
     """
     taken = tuple(item for item in hours if span[0] <= item.day <= span[1])
     deduction = hours_pay(taken, span, ctx.hourly, *where, whole=True)
-    if isinstance(deduction, CalculationIssue):
-        return _ZERO, _ZERO, _ZERO, [deduction]
     count = sum((item.hours for item in taken), _ZERO)
+    if isinstance(deduction, CalculationIssue):
+        return (
+            (count if share == 1 else _ZERO),
+            _ZERO,
+            _ZERO,
+            unpriced(deduction, share),
+        )
     return count, deduction, money(deduction * share), []
 
 

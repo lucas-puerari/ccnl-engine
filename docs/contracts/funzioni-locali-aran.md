@@ -50,7 +50,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Last renewal** | 2026-02-23 |
-| **Last review** | 2026-12-23 |
+| **Last review** | 2026-12-24 |
 | **Latest salary tranche** | 2027-01-01 |
 
 ## Review history
@@ -66,6 +66,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-12-13 | gpt-6-sol (ai) | Independent recheck, by a separate model, of the values the same-process reviews from 24 October 2026 checked: CCNL Funzioni locali 2025-2027 of 28 October 2026: artt. 35, 36, 36-bis and Tabelle A-C (pp. 47-48, 55-56, text layer). | confirmed | R1 `levels.base_salary`: **MATCH** — 12 reviewed monthly amounts across four levels, PDF pp. 48, 55, art. 35 and Tabelle A–B (art. 36 effects confirmed on p. 48). R1 `levels.fixed_allowances`: **MATCH** — four reviewed July 2027 amounts, plus four 2026 starting amounts checked for context, PDF pp. 49, 56, art. 36-bis and Tabella C. |
 | 2026-12-22 | claude-opus-5-6 (ai) | Art. 39 cc. 4, 7 and 9 (PDF p. 56): the pay of the indemnity in lieu of notice and its place in the TFR, against arts. 2118 and 2121 c.c. (Normattiva). | corrected | The provenance said that the ratei of the extra months are set only where the text states them, while the run always pays them. The clause names the rateo of the 13th. The amount does not change. |
 | 2026-12-23 | gpt-6-sol (ai) | Blind reading by a separate model of the text named in the sources alone: on which pay the notice not given is owed by the employer and by the worker, and whether the indemnity is in the TFR. The model was asked what the clauses say and leave open, without the reading of this file; its quotes were then looked up in the text. | flagged | Confirmed: art. 39 c. 9 names 'il rateo della tredicesima mensilità maturato'.<br>Not verifiable on this text: the monthly pay of art. 74 of the CCNL of 2022 and the TFR items the clause sends to. Silent on the indemnity in the TFR base: out of it, as the file has it by default. |
+| 2026-12-24 | claude-opus-5-6 (ai) | Leaves the administration pays itself: CCNL Comparto Funzioni Locali 2025-2027, 28 ottobre 2026, Art. 29 c. 2 (congedi dei genitori); CCNL Comparto Funzioni Locali 2025-2027, 28 ottobre 2026, Art. 29 c. 2 (congedi dei genitori); CCNL Comparto Funzioni Locali 2025-2027, 28 ottobre 2026, Art. 29 c. 3 (congedi dei genitori); CCNL Comparto Funzioni Locali 2025-2027, 28 ottobre 2026, Art. 29 c. 4 (congedi dei genitori); CCNL Comparto Funzioni Locali 2019-2021, 16 novembre 2022, Art. 43 c. 3 (congedi per le donne vittime di violenza); L. 5 febbraio 1992 n. 104, art. 33 (Normattiva, testo vigente al 24/12/2026), Art. 33 c. 3 L. 104/1992. | corrected | The leaves had the INPS indemnity of the private sector, free of contributions, in place of the pay of the administration; the sickness of a child was deducted. |
 
 ## Salary table
 

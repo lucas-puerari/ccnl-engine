@@ -41,6 +41,7 @@ from ccnl_engine.absence.insured.public.rules import (
 from ccnl_engine.absence.insured.public.services import (
     clause_unread,
     post_public_leave,
+    unpriced,
 )
 from ccnl_engine.decision.models import CalculationIssue, CalculationStatus, IssueCause
 from ccnl_engine.pay_item.rounding.policies import money
@@ -223,16 +224,16 @@ def handle_public_parental_hours(
     issues = _fact_issues(
         before is None, missing_sixth_end=False, cohort_unknown=unknown
     )
+    limit = Decimal(clause.max_days or 0)
+    shares = part_shares(days.pieces, clause, limit if before is None else before)
+    in_span = {d: share for d, share in shares.items() if span[0] <= d <= span[1]}
     deduction = hours_pay(
         event.hours, span, ctx.hourly, PARENTAL, HOURS_UNDERIVED, whole=True
     )
     hours = event.hours_within(*span)
     if isinstance(deduction, CalculationIssue):
-        issues.append(deduction)
+        issues += unpriced(deduction, min(in_span.values(), default=_ZERO))
         hours, deduction = _ZERO, _ZERO
-    limit = Decimal(clause.max_days or 0)
-    shares = part_shares(days.pieces, clause, limit if before is None else before)
-    in_span = {d: share for d, share in shares.items() if span[0] <= d <= span[1]}
     taken = {item.day: item.hours for item in event.hours}
     pay = _public_pay((hours, deduction), in_span, taken)
     effect = post_public_leave(

@@ -29,6 +29,7 @@ __all__ = [
     "UNPAID",
     "clause_unread",
     "post_public_leave",
+    "unpriced",
 ]
 
 #: Issue of a leave no clause of the agreement of the administration is read for.
@@ -58,6 +59,20 @@ def clause_unread(capability: str) -> EventEffect:
         cause=IssueCause.RULE,
     )
     return EventEffect(issues=[issue])
+
+
+def unpriced(issue: CalculationIssue, share: Decimal) -> list[CalculationIssue]:
+    """Return the issues of hours of leave whose hourly pay cannot be derived.
+
+    Args:
+        issue: Why it cannot.
+        share: Share of the pay the administration pays for the hours.
+
+    Returns:
+        ``issue``; nothing for hours paid whole, which take nothing off the
+        month whatever they are worth.
+    """
+    return [] if share == 1 else [issue]
 
 
 def post_public_leave(
@@ -101,7 +116,7 @@ def post_public_leave(
         CalculationDecision(
             capability=capability,
             status=CalculationStatus.FINAL,
-            reason_code=EMPLOYER_PAYS if pay.paid else UNPAID,
+            reason_code=UNPAID if pay.deduction and not pay.paid else EMPLOYER_PAYS,
             rule=terms.rule.replace("insured_absence", path),
             rule_version=terms.rule_version,
             inputs={

@@ -12,6 +12,7 @@ from decimal import Decimal
 from typing import TYPE_CHECKING
 
 from ccnl_engine.absence.inputs import AbsenceEvent
+from ccnl_engine.absence.insured.public.child.rules import other_absence
 from ccnl_engine.absence.models import DailyDivisorMethod
 from ccnl_engine.absence.month.limit.rules import MonthLimit, hours_deducted, touched
 from ccnl_engine.absence.month.models import MonthDeduction
@@ -195,7 +196,7 @@ def month_deductions(
         By position in ``events``, the deductions of a month without any work
         or pay, those the pay limits, and the notice on a week of five days.
     """
-    absences = {i: e for i, e in enumerate(events) if isinstance(e, AbsenceEvent)}
+    absences = {i: e for i, e in enumerate(events) if other_absence(e, terms.ccnl)}
     derived = {i: e for i, e in absences.items() if e.hourly_rate is None}
     pay = month_pay(terms)
     if not derived or terms.employed is None or pay <= _ZERO:

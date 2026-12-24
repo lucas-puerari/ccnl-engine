@@ -1359,7 +1359,7 @@
     "effective_until": "2024-12-31",
     "source": "https://www.aranagenzia.it/wp-content/uploads/2026/02/CCNL-Comparto-2022-2024-23-02-26.pdf",
     "verification_status": "unverified",
-    "source_hash": "54a40ec4221370eee5d2de344f4037a425b698579792e7fba4d07b652f6a772d",
+    "source_hash": "ebaca436722bbe3ebb1d3cb44e5a4bdcce0b18dfca7800f046880eab582da0ff",
     "published_at": "2026-09-07",
     "source_type": "institutional_secondary"
   },
@@ -2127,6 +2127,198 @@
           }
         }
       }
+    },
+    "insured_absence": {
+      "employer_paid": [
+        {
+          "leave": "maternity_leave",
+          "share": "1",
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "aran-fl-2025-2027",
+                "title": "CCNL Comparto Funzioni Locali 2025-2027, 28 ottobre 2026",
+                "kind": "amministrazione",
+                "url": "https://www.aranagenzia.it/wp-content/uploads/2026/10/CCNL-comparto-FL-25-27-_-firmato-2.pdf",
+                "published_on": "2026-10-28",
+                "sha256": "145dca441a06b77763fa7fe5915113bd71c0105b296ccae22a87a502b0db189e"
+              },
+              "page": "37",
+              "section": "Art. 29 c. 2 (congedi dei genitori)",
+              "quote": "Nel periodo di congedo per maternità e per paternità di cui agli artt. 16, 17, 27 bis e 28 del D.Lgs. n. 151/2001, alla lavoratrice o al lavoratore spettano l’intera retribuzione fissa mensile, inclusi i ratei di tredicesima ove maturati, le voci del trattamento accessorio fisse e ricorrenti"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-24T21:00:51Z",
+              "verification_status": "verified",
+              "effective_from": "2026-10-29",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-24T21:00:51Z",
+              "review_id": "2026-12-24-ai-funzioni-locali-aran-employer-paid-leaves"
+            },
+            "transformation": "The pay of the days stays as it is, with every contribution: the administration pays it, not INPS (D.Lgs. 151/2001 art. 2 c. 2). The pay tied to the presence is not in it, and the performance premium follows the local agreement. The CCNL of 23 February 2026 had the same clause (art. 35 c. 2)."
+          }
+        },
+        {
+          "leave": "paternity_leave",
+          "share": "1",
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "aran-fl-2025-2027",
+                "title": "CCNL Comparto Funzioni Locali 2025-2027, 28 ottobre 2026",
+                "kind": "amministrazione",
+                "url": "https://www.aranagenzia.it/wp-content/uploads/2026/10/CCNL-comparto-FL-25-27-_-firmato-2.pdf",
+                "published_on": "2026-10-28",
+                "sha256": "145dca441a06b77763fa7fe5915113bd71c0105b296ccae22a87a502b0db189e"
+              },
+              "page": "37",
+              "section": "Art. 29 c. 2 (congedi dei genitori)",
+              "quote": "Nel periodo di congedo per maternità e per paternità di cui agli artt. 16, 17, 27 bis e 28 del D.Lgs. n. 151/2001, alla lavoratrice o al lavoratore spettano l’intera retribuzione fissa mensile, inclusi i ratei di tredicesima ove maturati, le voci del trattamento accessorio fisse e ricorrenti"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-24T21:00:51Z",
+              "verification_status": "verified",
+              "effective_from": "2026-10-29",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-24T21:00:51Z",
+              "review_id": "2026-12-24-ai-funzioni-locali-aran-employer-paid-leaves"
+            },
+            "transformation": "The days of the leave of the father are paid as they are; the leave of art. 28 D.Lgs. 151/2001 is a maternity leave of the father. The CCNL of 23 February 2026 had the same clause (art. 35 c. 2)."
+          }
+        },
+        {
+          "leave": "parental_leave",
+          "share": "1",
+          "max_days": 30,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "aran-fl-2025-2027",
+                "title": "CCNL Comparto Funzioni Locali 2025-2027, 28 ottobre 2026",
+                "kind": "amministrazione",
+                "url": "https://www.aranagenzia.it/wp-content/uploads/2026/10/CCNL-comparto-FL-25-27-_-firmato-2.pdf",
+                "published_on": "2026-10-28",
+                "sha256": "145dca441a06b77763fa7fe5915113bd71c0105b296ccae22a87a502b0db189e"
+              },
+              "page": "38",
+              "section": "Art. 29 c. 3 (congedi dei genitori)",
+              "quote": "Nell’ambito del congedo parentale previsto per ciascun figlio dall’art. 32, comma 1 del D.Lgs. n. 151 del 2001 e ss.mm.ii, per le lavoratrici madri o in alternativa per i lavoratori padri, i primi trenta giorni, computati complessivamente per entrambi i genitori, sono fruibili anche frazionatamente e sono retribuiti per intero secondo quanto previsto dal comma 2."
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-24T21:00:51Z",
+              "verification_status": "verified",
+              "effective_from": "2026-10-29",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-24T21:00:51Z",
+              "review_id": "2026-12-24-ai-funzioni-locali-aran-employer-paid-leaves"
+            },
+            "transformation": "Thirty calendar days for each child, of the two parents together (ParentalLeaveEvent.topped_up_days_before holds those already paid). They are days of the leave of art. 32, so they take the place of the first month the law pays at 80% and do not add to it. The later days have the share of art. 34 D.Lgs. 151/2001 of the pay they lose, which the administration pays (INPS circ. 40/2016 par. 1). The holidays and the days off within a leave count; of more weekends between two periods only one counts. An hour of leave counts for its part of a day (c. 7)."
+          }
+        },
+        {
+          "leave": "child_sickness",
+          "share": "1",
+          "max_days": 30,
+          "child_age_years": 3,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "aran-fl-2025-2027",
+                "title": "CCNL Comparto Funzioni Locali 2025-2027, 28 ottobre 2026",
+                "kind": "amministrazione",
+                "url": "https://www.aranagenzia.it/wp-content/uploads/2026/10/CCNL-comparto-FL-25-27-_-firmato-2.pdf",
+                "published_on": "2026-10-28",
+                "sha256": "145dca441a06b77763fa7fe5915113bd71c0105b296ccae22a87a502b0db189e"
+              },
+              "page": "38",
+              "section": "Art. 29 c. 4 (congedi dei genitori)",
+              "quote": "Successivamente al congedo per maternità o di paternità, di cui al comma 2 e fino al terzo anno di vita di ciascun bambino, nei casi di congedo per la malattia del figlio, previsti dall’art. 47 del D.Lgs. n. 151/2001, alle lavoratrici madri ed ai lavoratori padri sono riconosciuti trenta giorni per ciascun anno, computati complessivamente per entrambi i genitori, di assenza retribuita secondo le modalità di cui al comma 3."
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-24T21:00:51Z",
+              "verification_status": "verified",
+              "effective_from": "2026-10-29",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-24T21:00:51Z",
+              "review_id": "2026-12-24-ai-funzioni-locali-aran-employer-paid-leaves"
+            },
+            "transformation": "An AbsenceEvent of reason child_sickness before the third birthday of the child, within the thirty calendar days of the year of the two parents together, takes nothing off the month. The days past them, and those of an older child, have no pay (D.Lgs. 151/2001 artt. 47 and 48)."
+          }
+        },
+        {
+          "leave": "gender_violence_leave",
+          "share": "1",
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-funzioni-locali-2019-2021",
+                "title": "CCNL Comparto Funzioni Locali 2019-2021, 16 novembre 2022",
+                "kind": "amministrazione",
+                "url": "https://www.aranagenzia.it/wp-content/uploads/2022/11/2022_11_16_COMP-FL_2019-2021.pdf",
+                "published_on": "2022-11-16",
+                "sha256": "8cea8d673cf66299d55169c60b1624417c804cf294b0045b234e35a2e76b764d"
+              },
+              "page": "52",
+              "section": "Art. 43 c. 3 (congedi per le donne vittime di violenza)",
+              "quote": "Il trattamento economico spettante alla lavoratrice è quello previsto, per il congedo di maternità, dall’art. 45 (Congedi dei genitori)"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-24T21:00:51Z",
+              "verification_status": "verified",
+              "effective_from": "2022-11-17",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-24T21:00:51Z",
+              "review_id": "2026-12-24-ai-funzioni-locali-aran-employer-paid-leaves"
+            },
+            "transformation": "The days, or their halves by the hour, are paid as the maternity leave: the whole pay with every contribution. Ninety working days (c. 1), the length of the law."
+          }
+        },
+        {
+          "leave": "disability_permits",
+          "share": "1",
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "legge-104-1992-art33",
+                "title": "L. 5 febbraio 1992 n. 104, art. 33 (Normattiva, testo vigente al 24/12/2026)",
+                "kind": "legge",
+                "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:legge:1992-02-05;104~art33",
+                "sha256": "6bd752dc31395051445668f14afa7712087cdd00a2972fa64259f8ef5574db40"
+              },
+              "page": "art. 33",
+              "section": "Art. 33 c. 3 L. 104/1992",
+              "quote": "ha diritto a fruire di tre giorni di permesso mensile retribuito coperto da contribuzione figurativa, anche in maniera continuativa"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-24T21:00:51Z",
+              "verification_status": "verified",
+              "effective_from": "2022-08-13",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-24T21:00:51Z",
+              "review_id": "2026-12-24-ai-funzioni-locali-aran-employer-paid-leaves"
+            },
+            "transformation": "The three days, or their hours, are paid as they are (L. 104/1992 art. 33 c. 3, \"permesso mensile retribuito\"), with every contribution. The article of the CCNL 21 May 2018 on these permits is not read: the law alone gives the pay."
+          }
+        }
+      ]
     }
   },
   "verification": {
@@ -2332,6 +2524,35 @@
         "findings": [
           "Confirmed: art. 39 c. 9 names 'il rateo della tredicesima mensilità maturato'.",
           "Not verifiable on this text: the monthly pay of art. 74 of the CCNL of 2022 and the TFR items the clause sends to. Silent on the indemnity in the TFR base: out of it, as the file has it by default."
+        ]
+      },
+      {
+        "id": "2026-12-24-ai-funzioni-locali-aran-employer-paid-leaves",
+        "date": "2026-12-24",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Leaves the administration pays itself: CCNL Comparto Funzioni Locali 2025-2027, 28 ottobre 2026, Art. 29 c. 2 (congedi dei genitori); CCNL Comparto Funzioni Locali 2025-2027, 28 ottobre 2026, Art. 29 c. 2 (congedi dei genitori); CCNL Comparto Funzioni Locali 2025-2027, 28 ottobre 2026, Art. 29 c. 3 (congedi dei genitori); CCNL Comparto Funzioni Locali 2025-2027, 28 ottobre 2026, Art. 29 c. 4 (congedi dei genitori); CCNL Comparto Funzioni Locali 2019-2021, 16 novembre 2022, Art. 43 c. 3 (congedi per le donne vittime di violenza); L. 5 febbraio 1992 n. 104, art. 33 (Normattiva, testo vigente al 24/12/2026), Art. 33 c. 3 L. 104/1992.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.insured_absence"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.aranagenzia.it/wp-content/uploads/2026/10/CCNL-comparto-FL-25-27-_-firmato-2.pdf",
+            "sha256": "145dca441a06b77763fa7fe5915113bd71c0105b296ccae22a87a502b0db189e"
+          },
+          {
+            "url": "https://www.aranagenzia.it/wp-content/uploads/2022/11/2022_11_16_COMP-FL_2019-2021.pdf",
+            "sha256": "8cea8d673cf66299d55169c60b1624417c804cf294b0045b234e35a2e76b764d"
+          },
+          {
+            "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:legge:1992-02-05;104~art33",
+            "sha256": "6bd752dc31395051445668f14afa7712087cdd00a2972fa64259f8ef5574db40"
+          }
+        ],
+        "findings": [
+          "The leaves had the INPS indemnity of the private sector, free of contributions, in place of the pay of the administration; the sickness of a child was deducted."
         ]
       }
     ],

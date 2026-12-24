@@ -246,11 +246,14 @@
         "section": "Art. 12 c. 4"
       },
       "discriminant": "thirty_days",
-      "rule": "ccnl/dirigenza-funzioni-locali-aran:child_sickness",
+      "rule": "src/ccnl_engine/knowledge/agreement/dirigenza-funzioni-locali-aran.json#work_rules.insured_absence.employer_paid",
       "calculation": "child_sickness",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Pay 30 days per child-year to age three, shared across parents."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_public_paid_leaves_text.py::test_a_leave_paid_whole_leaves_the_month_as_it_was[dirigenza-funzioni-locali-aran-child-sickness]",
+        "tests/knowledge/ccnl_engine/absence/test_public_paid_leaves_text.py::test_the_thirty_first_day_of_the_sickness_of_the_child[dirigenza-funzioni-locali-aran]"
+      ],
+      "remediation": "Recheck Art. 12 c. 4 (congedi dei genitori), CCNL dell'Area Funzioni Locali, triennio 2022-2024, 23 febbraio 2026 (ARAN) (PDF p. 23)."
     },
     {
       "id": "complex_structure_allowance_pta",
@@ -726,11 +729,14 @@
         "section": "Art. 12 c. 2"
       },
       "discriminant": "full_pay",
-      "rule": "ccnl/dirigenza-funzioni-locali-aran:maternity_leave",
+      "rule": "src/ccnl_engine/knowledge/agreement/dirigenza-funzioni-locali-aran.json#work_rules.insured_absence.employer_paid",
       "calculation": "maternity_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Pay full fixed salary, thirteenth accrual and position; result if performance measurable."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_public_paid_leaves_text.py::test_a_leave_paid_whole_leaves_the_month_as_it_was[dirigenza-funzioni-locali-aran-maternity]",
+        "tests/knowledge/ccnl_engine/absence/test_public_paid_leaves_text.py::test_a_leave_paid_whole_leaves_the_month_as_it_was[dirigenza-funzioni-locali-aran-paternity]"
+      ],
+      "remediation": "Recheck Art. 12 c. 2 (congedi dei genitori), CCNL dell'Area Funzioni Locali, triennio 2022-2024, 23 febbraio 2026 (ARAN) (PDF p. 22)."
     },
     {
       "id": "military_leave_difference",
@@ -831,11 +837,14 @@
         "section": "Art. 27 c. 1"
       },
       "discriminant": "disability_care",
-      "rule": "ccnl/dirigenza-funzioni-locali-aran:paid_absence",
+      "rule": "src/ccnl_engine/knowledge/agreement/dirigenza-funzioni-locali-aran.json#work_rules.insured_absence.employer_paid",
       "calculation": "paid_absence",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Maintain paid three-day Law 104 absence and thirteenth/leave accrual."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_public_paid_leaves_text.py::test_a_leave_paid_whole_leaves_the_month_as_it_was[dirigenza-funzioni-locali-aran-law-104]",
+        "tests/knowledge/ccnl_engine/absence/test_public_paid_leaves_text.py::test_a_leave_paid_whole_leaves_the_month_as_it_was[dirigenza-funzioni-locali-aran-law-104-by-the-hour]"
+      ],
+      "remediation": "Recheck Art. 33 c. 3 L. 104/1992, L. 5 febbraio 1992 n. 104, art. 33 (Normattiva, testo vigente al 24/12/2026)."
     },
     {
       "id": "paid_absence_events",
@@ -891,11 +900,14 @@
         "section": "Art. 12 c. 3"
       },
       "discriminant": "thirty_days",
-      "rule": "ccnl/dirigenza-funzioni-locali-aran:parental_leave",
+      "rule": "src/ccnl_engine/knowledge/agreement/dirigenza-funzioni-locali-aran.json#work_rules.insured_absence.employer_paid",
       "calculation": "parental_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Pay first 30 days fully and preserve leave and seniority."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_public_paid_leaves_text.py::test_a_leave_paid_whole_leaves_the_month_as_it_was[dirigenza-funzioni-locali-aran-parental]",
+        "tests/knowledge/ccnl_engine/absence/test_public_paid_leaves_text.py::test_the_thirty_first_day_of_parental_leave[dirigenza-funzioni-locali-aran]"
+      ],
+      "remediation": "Recheck Art. 12 c. 3 (congedi dei genitori), CCNL dell'Area Funzioni Locali, triennio 2022-2024, 23 febbraio 2026 (ARAN) (PDF p. 23)."
     },
     {
       "id": "part_time_pta_pre_2020",
@@ -2084,11 +2096,14 @@
         "section": "Art. 14 cc. 1-3"
       },
       "discriminant": "paid",
-      "rule": "ccnl/dirigenza-funzioni-locali-aran:violence_leave",
+      "rule": "src/ccnl_engine/knowledge/agreement/dirigenza-funzioni-locali-aran.json#work_rules.insured_absence.employer_paid",
       "calculation": "violence_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement up to 90 paid working days in three years at maternity leave remuneration."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_public_paid_leaves_text.py::test_a_leave_paid_whole_leaves_the_month_as_it_was[dirigenza-funzioni-locali-aran-violence]",
+        "tests/knowledge/ccnl_engine/absence/test_public_paid_leaves_text.py::test_the_violence_leave_lasts_the_days_of_the_agreement[dirigenza-funzioni-locali-aran]"
+      ],
+      "remediation": "Recheck Art. 18 c. 3 (congedi per donne vittime di violenza), CCNL Area Funzioni Locali 2019-2021, 16 luglio 2024 (PDF p. 26)."
     },
     {
       "id": "welfare_integrativo_company",

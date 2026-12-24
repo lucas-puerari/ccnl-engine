@@ -218,16 +218,24 @@ daily rests of the first year are hours of work for the pay (art. 39 c. 2).
 | Parental or sickness of a child, no pay | nothing | none | none | on the whole pay |
 | Extraordinary (art. 42 c. 5) | the last fixed pay, within the ceiling | on what is paid | none | on what is paid |
 
+A day without any pay leaves the TFS and TFR base: INPS messaggio 2968/2020 keeps
+only the days at a reduced pay in it, and the rest is our reading.
+
 The first days of parental leave are days of the statutory leave, so they use
 up the months at 80%. The extraordinary leave is set by the law and needs no
-clause; its last pay holds the rateo of the 13th, and the ceiling is the yearly total less the pension contributions of the
-administration (`extraordinary_leave.yearly_totals`). For the sickness of a
-child the `AbsenceEvent` of reason `child_sickness` states `child_born_on` and
+clause; its last pay holds the rateo of the 13th, and the ceiling is the yearly
+total less the pension contributions of the administration
+(`extraordinary_leave.yearly_totals`). For the sickness of a child the
+`AbsenceEvent` of reason `child_sickness` states `child_born_on` and
 `child_paid_days_before`; each is a `missing_fact` when absent, and a leave paid
-only in part is refused. The days at 80% or 30% are paid on the fixed pay: where
-`parental_base_pay` states more, the notice `public_leave_statutory_floor` names
-what the indemnity of the law could add for shifts and variable pay. A leave without a clause in the bundle posts nothing
-and is `incomplete` (`public_leave_clause_unread`).
+only in part is refused. The violence leave lasts 90 working days, or the
+`max_days` of the clause (120 in Istruzione e Ricerca). The days at 80% or 30%
+are paid on the fixed pay: where `parental_base_pay` states more, the notice
+`public_leave_statutory_floor` names what the indemnity of the law could add for
+shifts and variable pay. A leave without a clause in the bundle posts nothing and
+is `incomplete` (`public_leave_clause_unread`): the permits of L. 106/2025 and
+the marriage leave everywhere, the parental leave and the sickness of a child in
+the Forze di polizia.
 
 ### Notice of termination
 

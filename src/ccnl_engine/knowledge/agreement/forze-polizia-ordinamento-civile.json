@@ -7035,7 +7035,7 @@
     "effective_until": null,
     "source": "https://www.normattiva.it/atto/caricaDettaglioAtto?atto.dataPubblicazioneGazzetta=2025-04-18&atto.codiceRedazionale=25G00046&atto.articolo.numero=0&atto.articolo.sottoArticolo=1&atto.articolo.sottoArticolo1=0&qId=1ede7c71-4666-4c74-b496-2391fce88e7f",
     "verification_status": "unverified",
-    "source_hash": "80a61c0db9223015ad89359655a4c167a1afa926d9d0a6b4161dc1fdc3e0f967",
+    "source_hash": "a443f7361ca55436dea1a2dd278e216a14908d4123c7b1f3e24ee834d3121119",
     "published_at": "2026-09-07",
     "source_type": "official_primary"
   },
@@ -16369,6 +16369,131 @@
           "review_id": "2026-12-05-ai-forze-polizia-ordinamento-civile-travel"
         }
       }
+    },
+    "insured_absence": {
+      "employer_paid": [
+        {
+          "leave": "maternity_leave",
+          "share": "1",
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "dpr-39-2018-art8",
+                "title": "D.P.R. 15 marzo 2018 n. 39, art. 8 (Normattiva, testo vigente al 24/12/2026)",
+                "kind": "dpr",
+                "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:presidente.repubblica:decreto:2018-03-15;39~art8",
+                "sha256": "7ab1987ce587aa7a5647f0b39ef4f08c5b91a2bd888a5291841f3565d12d084e"
+              },
+              "page": "art. 8",
+              "section": "Art. 8 c. 7 (congedo parentale)",
+              "quote": "Al personale collocato in congedo di maternità o di paternità è attribuito il trattamento economico ordinario nella misura intera."
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-24T21:00:51Z",
+              "verification_status": "verified",
+              "effective_from": "2018-05-03",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-24T21:00:51Z",
+              "review_id": "2026-12-24-ai-forze-polizia-ordinamento-civile-employer-paid-leaves"
+            },
+            "transformation": "The pay of the days stays as it is, with every contribution: the administration pays it, not INPS (D.Lgs. 151/2001 art. 2 c. 2). The pay tied to the presence is not in it, and the performance premium follows the local agreement."
+          }
+        },
+        {
+          "leave": "paternity_leave",
+          "share": "1",
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "dpr-39-2018-art8",
+                "title": "D.P.R. 15 marzo 2018 n. 39, art. 8 (Normattiva, testo vigente al 24/12/2026)",
+                "kind": "dpr",
+                "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:presidente.repubblica:decreto:2018-03-15;39~art8",
+                "sha256": "7ab1987ce587aa7a5647f0b39ef4f08c5b91a2bd888a5291841f3565d12d084e"
+              },
+              "page": "art. 8",
+              "section": "Art. 8 c. 7 (congedo parentale)",
+              "quote": "Al personale collocato in congedo di maternità o di paternità è attribuito il trattamento economico ordinario nella misura intera."
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-24T21:00:51Z",
+              "verification_status": "verified",
+              "effective_from": "2018-05-03",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-24T21:00:51Z",
+              "review_id": "2026-12-24-ai-forze-polizia-ordinamento-civile-employer-paid-leaves"
+            },
+            "transformation": "The days of the leave of the father are paid as they are; the leave of art. 28 D.Lgs. 151/2001 is a maternity leave of the father."
+          }
+        },
+        {
+          "leave": "gender_violence_leave",
+          "share": "1",
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "dpr-57-2022-gu",
+                "title": "D.P.R. 20 aprile 2022 n. 57 (GU S.O. 21 del 31/05/2022)",
+                "kind": "dpr",
+                "url": "https://www.gazzettaufficiale.it/eli/gu/2022/05/31/126/so/21/sg/pdf",
+                "published_on": "2022-05-31",
+                "sha256": "fca529b223d710a51d410f2a2f9617753d58bfc149e9b66ec06c9896ad27af03"
+              },
+              "page": "43",
+              "section": "Art. 25 c. 3 (congedo straordinario per donne vittime di violenza di genere)",
+              "quote": "Durante il periodo di congedo, alla dipendente è attribuito il trattamento economico fisso e continuativo nella misura intera."
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-24T21:00:51Z",
+              "verification_status": "verified",
+              "effective_from": "2022-06-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-24T21:00:51Z",
+              "review_id": "2026-12-24-ai-forze-polizia-ordinamento-civile-employer-paid-leaves"
+            },
+            "transformation": "The days, or their halves by the hour, are paid as the maternity leave: the whole pay with every contribution. Ninety days (c. 1); the engine counts the working days of the law."
+          }
+        },
+        {
+          "leave": "disability_permits",
+          "share": "1",
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "legge-104-1992-art33",
+                "title": "L. 5 febbraio 1992 n. 104, art. 33 (Normattiva, testo vigente al 24/12/2026)",
+                "kind": "legge",
+                "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:legge:1992-02-05;104~art33",
+                "sha256": "6bd752dc31395051445668f14afa7712087cdd00a2972fa64259f8ef5574db40"
+              },
+              "page": "art. 33",
+              "section": "Art. 33 c. 3 L. 104/1992",
+              "quote": "ha diritto a fruire di tre giorni di permesso mensile retribuito coperto da contribuzione figurativa, anche in maniera continuativa"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-24T21:00:51Z",
+              "verification_status": "verified",
+              "effective_from": "2022-08-13",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-24T21:00:51Z",
+              "review_id": "2026-12-24-ai-forze-polizia-ordinamento-civile-employer-paid-leaves"
+            },
+            "transformation": "The three days, or their hours, are paid as they are (L. 104/1992 art. 33 c. 3, \"permesso mensile retribuito\"), with every contribution. The law speaks of the employee \"pubblico o privato\"."
+          }
+        }
+      ]
     }
   },
   "verification": {
@@ -16532,6 +16657,35 @@
           "work_rules.time_supplements",
           "work_rules.sickness_rules",
           "coverage.notes"
+        ]
+      },
+      {
+        "id": "2026-12-24-ai-forze-polizia-ordinamento-civile-employer-paid-leaves",
+        "date": "2026-12-24",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Leaves the administration pays itself: D.P.R. 15 marzo 2018 n. 39, art. 8 (Normattiva, testo vigente al 24/12/2026), Art. 8 c. 7 (congedo parentale); D.P.R. 15 marzo 2018 n. 39, art. 8 (Normattiva, testo vigente al 24/12/2026), Art. 8 c. 7 (congedo parentale); D.P.R. 20 aprile 2022 n. 57 (GU S.O. 21 del 31/05/2022), Art. 25 c. 3 (congedo straordinario per donne vittime di violenza di genere); L. 5 febbraio 1992 n. 104, art. 33 (Normattiva, testo vigente al 24/12/2026), Art. 33 c. 3 L. 104/1992.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.insured_absence"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:presidente.repubblica:decreto:2018-03-15;39~art8",
+            "sha256": "7ab1987ce587aa7a5647f0b39ef4f08c5b91a2bd888a5291841f3565d12d084e"
+          },
+          {
+            "url": "https://www.gazzettaufficiale.it/eli/gu/2022/05/31/126/so/21/sg/pdf",
+            "sha256": "fca529b223d710a51d410f2a2f9617753d58bfc149e9b66ec06c9896ad27af03"
+          },
+          {
+            "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:legge:1992-02-05;104~art33",
+            "sha256": "6bd752dc31395051445668f14afa7712087cdd00a2972fa64259f8ef5574db40"
+          }
+        ],
+        "findings": [
+          "The leaves had the INPS indemnity of the private sector, free of contributions, in place of the pay of the administration; the sickness of a child was deducted."
         ]
       }
     ]
