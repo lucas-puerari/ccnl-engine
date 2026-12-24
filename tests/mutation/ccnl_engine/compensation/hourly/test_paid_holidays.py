@@ -60,7 +60,8 @@ def test_one_weekday_holiday_is_paid_in_addition_to_worked_hours() -> None:
     """160 worked + one January holiday x 8 = 168 paid: 1,904.44 gross.
 
     Base 1,036.51, contingenza 498.05, EDR 10.03; 4.95% of 1,534.56
-    is 75.96 and 18.5% is 283.89, with 217.91 remitted net.
+    is 75.96 and 18.5% is 283.89, with 217.91 remitted net and the
+    quota nazionale of 0.22221%, 3.41: 221.32.
     The holiday adds 90.70 gross over 160 worked hours without a holiday.
     """
     result = _run(1)
@@ -79,7 +80,7 @@ def test_one_weekday_holiday_is_paid_in_addition_to_worked_hours() -> None:
             if e.account == "bilateral_fund_employee"
         ),
         Decimal(0),
-    ) == Decimal("217.91")
+    ) == Decimal("221.32")
     assert any(
         d.inputs.get("paid_holiday_hours") == Decimal(8) for d in result.decisions
     )
@@ -97,7 +98,7 @@ def test_month_without_eligible_holidays_pays_worked_hours_only() -> None:
     """160 worked + zero holidays: base 987.15 and gross 1,813.74.
 
     Base of both percentages: 987.15 + 474.33 = 1,461.48;
-    riposi 72.34, Cassa Edile 270.37, net accrual 207.53.
+    riposi 72.34, Cassa Edile 270.37, net accrual 207.53, quota nazionale 3.25.
     """
     result = _run(0)
     assert result.period_gross == Decimal("1813.74")
@@ -112,7 +113,7 @@ def test_month_without_eligible_holidays_pays_worked_hours_only() -> None:
             if e.account == "bilateral_fund_employee"
         ),
         Decimal(0),
-    ) == Decimal("207.53")
+    ) == Decimal("210.78")
     assert any(
         d.inputs.get("paid_holiday_hours") == Decimal(0) for d in result.decisions
     )

@@ -206,7 +206,8 @@ class Pay:
         solidarity: The 10% solidarity contribution the employer pays to
             INPS on ``fund``: an employer contribution.
         cassa_net: Accrual paid through the Cassa Edile, net of the
-            withholding the Cassa makes: in the gross, not in the cash.
+            withholding the Cassa makes, and the quota nazionale of the
+            worker: in the gross, not in the cash.
         absence: Pay deducted for days of absence, which the run posts
             apart from the gross (the sick pay that replaces it is in the
             gross).
@@ -1642,6 +1643,10 @@ _PREVEDI_SOLIDARITY = _cents(_PREVEDI / 10)
 #: hours (no indennità territoriale in Sassari), all employer, with the 10%
 #: solidarity (verbale 18 July 2018, Allegato 1, p. 10).
 _SANEDIL = Decimal("0.0060")
+#: Quota nazionale di adesione contrattuale, of the firm and of the operaio
+#: alike: 0.18% of minimo and contingenza raised by 18.5% and 4.95% (testo
+#: coordinato 2025, Art. 36 c, PDF p. 37), with no solidarity contribution.
+_QUOTA = Decimal("0.0018") * Decimal("1.2345")
 #: Edilizia operaio, 16 to 50 employees: Assimpredil ANCE table 1/2026
 #: (sha256 83508e4e61d305be578ecb224a00bdf4f7628214578999a02d4763d93f58756f):
 #: employer 34.28, of which IVS 23.81; worker IVS 9.19 and CIGS 0.30.
@@ -1664,9 +1669,9 @@ def _operaio(month: int) -> Pay:
         _run(month),
         gross,
         gross - _EDR,
-        fund=_PREVEDI + sanedil,
+        fund=_PREVEDI + sanedil + _cents(base * _QUOTA),
         solidarity=_PREVEDI_SOLIDARITY + _cents(sanedil / 10),
-        cassa_net=_cents(base * _CASSA_NET),
+        cassa_net=_cents(base * _CASSA_NET) + _cents(base * _QUOTA),
     )
 
 

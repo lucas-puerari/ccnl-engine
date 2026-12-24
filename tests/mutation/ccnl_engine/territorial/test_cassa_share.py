@@ -64,7 +64,9 @@ def test_a_ccnl_without_a_share_puts_none_in_the_base() -> None:
 
 
 def test_the_ccnl_funds_keep_no_share() -> None:
-    """Sanedil, a fund of the agreement, is not a Cassa Edile sum."""
-    (sanedil,) = _ccnl(share=True).parameters.health_funds
-    assert sanedil.code == "sanedil"
-    assert sanedil.inps_base_share == 0
+    """Sanedil and the quota nazionale are not of the 15% of L. 166/1991."""
+    funds = _ccnl(share=True).parameters.health_funds
+    assert {f.code: f.inps_base_share for f in funds} == {
+        "sanedil": 0,
+        "quota_nazionale": 0,
+    }

@@ -11,7 +11,8 @@ and the ex contingenza (Art. 24 point 3-4), and in the TFR base (Art. 33).
 Operaio comune, level 1, January 2026: minimo 1,067.36, contingenza 512.87,
 EDR 10.33.  A full month of 173 hours pays them in full; the base of the
 percentages is 1,067.36 + 512.87 = 1,580.23: riposi 78.22, Cassa Edile
-292.34, accrual 224.39.
+292.34, accrual 224.39.  The quota nazionale of the worker (Art. 36 c) is
+0.22221% of the same base, 3.51, and of the employer as much.
 """
 
 from __future__ import annotations
@@ -102,7 +103,7 @@ def test_full_month_pays_the_monthly_elements_and_both_percentages() -> None:
 def test_cassa_edile_is_withheld_net_of_contributions_and_taxes() -> None:
     """Allegato D: net = gross - contributions - taxes - 14.2% accrual."""
     result = _january(Decimal(173))
-    accrual = _account(result, "bilateral_fund_employee")
+    withheld = _account(result, "bilateral_fund_employee")
     taxes = (
         _account(result, "ordinary_tax")
         + _account(result, "surtax")
@@ -110,28 +111,28 @@ def test_cassa_edile_is_withheld_net_of_contributions_and_taxes() -> None:
         - _account(result, "credits")
     )
 
-    assert accrual == Decimal("224.39")
-    assert _item(result, "cassa_edile_accrual_") == accrual
+    assert _item(result, "cassa_edile_accrual_") == Decimal("224.39")
+    assert withheld == Decimal("224.39") + Decimal("3.51")
     assert result.period_net == (
         result.period_gross
         - _account(result, "employee_contributions")
         - taxes
-        - accrual
+        - withheld
     )
     # Of the 18.5% the pay keeps only the 4.3% that covers its withholdings.
-    assert _item(result, "cassa_edile_2") - accrual == Decimal("67.95")
+    assert _item(result, "cassa_edile_2") - Decimal("224.39") == Decimal("67.95")
 
 
 def test_employer_cost_keeps_the_accrual() -> None:
     """The employer pays the 18.5% to the worker's account at the Cassa.
 
     Beside the gross: INPS, TFR, the Prevedi 0.0685 x 173 -> 12 and
-    Sanedil, 0.60% of (1,067.36 + 512.87 + 10.33) = 9.54.
+    Sanedil, 0.60% of (1,067.36 + 512.87 + 10.33) = 9.54, with the quota nazionale 3.51.
     """
     result = _january(Decimal(173))
 
     assert _account(result, "pension_fund_employer") == Decimal(12)
-    assert _account(result, "bilateral_fund_employer") == Decimal("9.54")
+    assert _account(result, "bilateral_fund_employer") == Decimal("13.05")
     assert result.period_employer_cost == (
         result.period_gross
         + _account(result, "employer_contributions")
