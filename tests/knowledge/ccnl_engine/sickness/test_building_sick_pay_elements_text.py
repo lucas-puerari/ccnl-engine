@@ -25,7 +25,11 @@ from ccnl_engine.compensation.second_level.inputs import (
 from ccnl_engine.events import SicknessEpisode
 from tests.knowledge.ccnl_engine.compensation.building_payslips import building_payslip
 
-pytestmark = pytest.mark.legal_scenario
+pytestmark = pytest.mark.census(
+    "edilizia-artigianato-cna",
+    "edilizia-pmi-confapi-aniem",
+    "edilizia-cooperative-ancpl",
+)
 
 _MAY = SicknessEpisode("may", date(2026, 5, 1), date(2026, 5, 31))
 
