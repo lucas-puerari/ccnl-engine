@@ -83,7 +83,7 @@ class MaternityVariablePay:
 
 @dataclass(frozen=True, slots=True)
 class MaternityLeaveEvent:
-    """A compulsory maternity leave (congedo di maternità).
+    """A compulsory maternity leave, or the father's in its place (art. 28).
 
     Attributes:
         started_on: First day of the leave.

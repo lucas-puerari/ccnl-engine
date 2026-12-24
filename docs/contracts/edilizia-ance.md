@@ -119,6 +119,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-12-22 | claude-opus-5-6 (ai) | The apprenticeship annex of the coordinated text of the CCNL of 21 February 2025 (PDF p. 84, page image) with art. 32 (p. 35): the withdrawal of an operaio at the end of the training. | corrected | The annex starts the seven or ten working days of art. 32 from the end of the training; the run started them from the act. |
 | 2026-12-23 | claude-opus-5-6 (ai) | The holidays paid on a Sunday: Art. 17 Festività (operai), PDF p. 18-19. | corrected | Art. 17 point 3) lists '4 ottobre – S. Francesco (dall’anno 2026)', owed as 8 hours on a Saturday or Sunday too: the hours stay a fact of the caller, no amount of the engine changes. |
 | 2026-12-23 | claude-opus-5-6 (ai) | How long the maternity top-up lasts: Art. 81 — Occupazione femminile e tutela della maternità, PDF p. 70 (page image). | corrected | The file counted 150 days of leave, which the clause does not say: The clause names the leave of art. 22 c. 1, with no length of its own.<br>The compulsory leave is longer than 150 days: the last days, and those of a late birth, had the indemnity of the INPS alone. |
+| 2026-12-23 | claude-opus-5-6 (ai) | The paternity leave in the maternity clause: Art. 81, PDF p. 70. | corrected | The note said the paternity leave was not modelled. The father in place of the mother is stated with the maternity event and is already topped up; the ten days of art. 27-bis are at 100% by the law. |
 
 ## Salary table
 

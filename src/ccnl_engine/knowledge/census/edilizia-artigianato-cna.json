@@ -1121,11 +1121,14 @@
         "section": "Art. 81"
       },
       "discriminant": "full_pay",
-      "rule": "No encoded Art. 81 rule/value in src/ccnl_engine/knowledge/agreement/edilizia-artigianato-cna.json#work_rules or parameters; no corresponding CCNL engine computation.",
-      "calculation": "src/ccnl_engine: maternity",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement 100% maternity pay including statutory offset. Encode the clause-specific values/conditions in the bundle, implement their engine computation and add an exact-CCNL test."
+      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-artigianato-cna.json#work_rules.insured_absence.maternity",
+      "calculation": "maternity",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_building_maternity_text.py::test_a_month_of_leave_is_topped_up_to_the_whole_pay[edilizia-artigianato-cna-impiegato]",
+        "tests/knowledge/ccnl_engine/absence/test_building_maternity_text.py::test_a_month_of_leave_is_topped_up_to_the_whole_pay[edilizia-artigianato-cna-operaio]"
+      ],
+      "remediation": "100% for the whole leave. A father in place of the mother is stated with the same event."
     },
     {
       "id": "night_work_impiegati",

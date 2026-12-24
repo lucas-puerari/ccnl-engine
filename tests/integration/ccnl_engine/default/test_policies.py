@@ -289,6 +289,13 @@ _NOT_EXERCISED: dict[str, str] = {
         "tests/mutation/ccnl_engine/apprenticeship/test_benefit.py shows its "
         "blocker and both stated hires"
     ),
+    "Apprentice.valuation_passed": (
+        "read only by a track with a valuation (Lavanderie industriali to A2), "
+        "which the cases do not run; "
+        "tests/knowledge/ccnl_engine/apprenticeship/"
+        "test_lavanderie_apprentice_valuation_text.py shows its notice and "
+        "both outcomes"
+    ),
     "Apprentice.objective_one_area": (
         "a CCNL paying the apprentices of the Objective 1 areas apart raises "
         "MissingRequiredFactError without it: no result to compare; "
