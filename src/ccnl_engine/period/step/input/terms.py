@@ -97,12 +97,14 @@ def availability_terms(ctx: RunContext) -> AvailabilityTerms:
     ccnl = ctx.contract.ccnl
     work = ccnl.work_rules
     bands = CCNLOvertimeBands.of(ccnl, ctx.contract.tctx.competence.year)
+    rule = None if work is None else work.intermittent_availability
+    own = None if rule is None else rule.monthly_payments
     return AvailabilityTerms(
-        None if work is None else work.intermittent_availability,
+        rule,
         bands.ruleset,
         bands.version,
         cash_pay(ctx.regular_chain),
-        ccnl.parameters.additional_months,
+        own or ccnl.parameters.additional_months,
     )
 
 

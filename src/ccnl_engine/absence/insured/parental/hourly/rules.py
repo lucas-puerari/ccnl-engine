@@ -103,7 +103,7 @@ def _decimal(value: Fraction) -> Decimal:
 
 
 def _shares(
-    event: HourlyParentalLeaveEvent, day_hours: Decimal | None
+    event: HourlyParentalLeaveEvent, day_hours: Decimal | None, *, whole: bool
 ) -> list[tuple[date, Fraction]]:
     """Return the part of a day of leave each day of ``event`` takes.
 
@@ -114,7 +114,7 @@ def _shares(
     Raises:
         InvalidInputError: Under the general criterion, when a day is not
             half the average daily hours or the days are odd in number;
-            with the CCNL hours, when the hours do not make whole days.
+            with the CCNL hours, when the hours do not make ``whole`` days.
     """
     if day_hours is None:
         half = event.average_daily_hours / 2
@@ -131,7 +131,7 @@ def _shares(
     unit = Fraction(day_hours)
     shares = [(item.day, Fraction(item.hours) / unit) for item in event.hours]
     total = Fraction(sum(share for _, share in shares))
-    if total.denominator != 1:
+    if whole and total.denominator != 1:
         msg = (
             f"{_FIELD} must make whole days of leave of {day_hours} hours, the "
             "CCNL equivalence (INPS circ. 152/2015 par. 2.2)"
@@ -144,6 +144,8 @@ def allocate_hours(
     event: HourlyParentalLeaveEvent,
     rates: ParentalRates,
     day_hours: Decimal | None = None,
+    *,
+    whole: bool = True,
 ) -> tuple[HourlyDays, bool]:
     """Return the days of leave each day of ``event`` takes, with their rates.
 
@@ -152,6 +154,8 @@ def allocate_hours(
         rates: The statutory rates and counters.
         day_hours: Hours of a day of leave the CCNL sets; ``None`` for the
             general criterion.
+        whole: Whether the hours must make whole days of leave; ``False``
+            for a CCNL that pays each hour on those of a month.
 
     Returns:
         Each day's parts of a day of leave and their rates (``None``
@@ -171,7 +175,7 @@ def allocate_hours(
     taken: list[Decimal | None] = []
     position = Fraction(0)
     pieces: dict[date, tuple[Piece, ...]] = {}
-    for day, share in _shares(event, day_hours):
+    for day, share in _shares(event, day_hours, whole=whole):
         parts: list[Piece] = []
         left = share
         while left > 0:
