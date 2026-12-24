@@ -1,4 +1,4 @@
-"""Passages of level of the metalworking cooperatives and of the goldsmiths.
+"""Passages of level of four CCNLs of the metalworkers and of the goldsmiths.
 
 Cooperatives, CCNL of 22 July 2025, Title II art. 1 point 1.2 (p. 51): "i
 lavoratori inquadrati nel livello D1 dopo 18 mesi di ininterrotta permanenza
@@ -12,6 +12,12 @@ the third category after "30 mesi nell'espletamento delle funzioni" in the
 production cycle (II c), after "18 mesi di ininterrotta permanenza" for the
 administrative work (III c).  Minimi from October 2026: 1,617.24 and
 1,781.80; 164.56 more a month.
+
+Confapi, CCNL of 3 July 2017, art. 11 C (p. 83), and Confimi, CCNL of 7 June
+2021, art. 10 B (PDF p. 112): from the second to the third category "dopo 36
+mesi di prestazione in linee di montaggio", and "dopo 18 mesi di ininterrotta
+permanenza" for the administrative work.  Minimi from June 2026: Confapi
+1,811.11 and 2,009.48, 198.37 more; Confimi 1,816.13 and 2,013.98, 197.85.
 
 November 2026: hired on 31 May 2025, 18 months end on 30 November 2026; on 30
 November 2024, 24; on 31 May 2024, 30; on 30 November 2023, 36.  Hired a day
@@ -46,6 +52,8 @@ if TYPE_CHECKING:
     from ccnl_engine import PeriodResult
 
 _COOPERATIVES = "metalmeccanica-cooperative"
+_CONFAPI = "metalmeccanico-confapi"
+_CONFIMI = "metalmeccanico-confimi-pmi"
 _GOLDSMITHS = "orafi-argentieri-industria-federorafi"
 _IMPIEGATO = WorkerCategory.IMPIEGATO
 _OPERAIO = WorkerCategory.OPERAIO
@@ -146,6 +154,52 @@ def test_the_goldsmiths(
 ) -> None:
     """The notice from the month the months end in, the pay of the level kept."""
     _reached(_GOLDSMITHS, "2", category, hired, words)
+
+
+@pytest.mark.census("metalmeccanico-confapi")
+@pytest.mark.parametrize(
+    ("category", "hired", "words"),
+    [
+        pytest.param(
+            _IMPIEGATO,
+            date(2025, 5, 31),
+            ("from level 2 to level 3 after 18 months", "administrative", "198.37"),
+            id="impiegato-2",
+        ),
+        pytest.param(
+            _OPERAIO,
+            date(2023, 11, 30),
+            ("from level 2 to level 3 after 36 months", "assembly lines", "198.37"),
+            id="operaio-2",
+        ),
+    ],
+)
+def test_confapi(category: WorkerCategory, hired: date, words: tuple[str, ...]) -> None:
+    """The notice from the month the months end in, the pay of the level kept."""
+    _reached(_CONFAPI, "2", category, hired, words)
+
+
+@pytest.mark.census("metalmeccanico-confimi-pmi")
+@pytest.mark.parametrize(
+    ("category", "hired", "words"),
+    [
+        pytest.param(
+            _IMPIEGATO,
+            date(2025, 5, 31),
+            ("from level 2 to level 3 after 18 months", "administrative", "197.85"),
+            id="impiegato-2",
+        ),
+        pytest.param(
+            _OPERAIO,
+            date(2023, 11, 30),
+            ("from level 2 to level 3 after 36 months", "assembly lines", "197.85"),
+            id="operaio-2",
+        ),
+    ],
+)
+def test_confimi(category: WorkerCategory, hired: date, words: tuple[str, ...]) -> None:
+    """The notice from the month the months end in, the pay of the level kept."""
+    _reached(_CONFIMI, "2", category, hired, words)
 
 
 @pytest.mark.parametrize(

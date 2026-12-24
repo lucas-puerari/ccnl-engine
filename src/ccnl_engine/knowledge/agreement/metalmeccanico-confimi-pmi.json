@@ -370,6 +370,31 @@
         ]
       },
       {
+        "id": "2026-12-23-ai-metalmeccanico-confimi-pmi-level-passages",
+        "date": "2026-12-23",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "The passages from the second to the third category by the months at it (art. 10 B, points II and III, PDF p. 112), and the agreement of 6 August 2026 for a change of them.",
+        "independence": "same_process",
+        "checked": [
+          "levels"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.confimimeccanica.it/files/circolari_doc_sindacali/CCNL%202021%201.pdf",
+            "sha256": "53af5610412d7b423c2083a6f09f866a471e73fb6272b7dd00e3f3d14ec2fc1d"
+          },
+          {
+            "url": "https://www.confimimeccanica.it/images/CCNL%202026/Ipotesi_di_rinnovo_CIM_FIM_060826-.pdf",
+            "sha256": "535d20c7d4793628a536f87664e3f5805e6b7c0ad31ae23bfe3242a87d4c8ab6"
+          }
+        ],
+        "findings": [
+          "A worker past the months of a passage was paid at the level before with no word on it."
+        ]
+      },
+      {
         "id": "2026-12-23-ai-metalmeccanico-confimi-pmi-sunday-rest",
         "date": "2026-12-23",
         "reviewer": "claude-opus-5-6",
@@ -764,7 +789,73 @@
           }
         ]
       },
-      "fixed_allowances": []
+      "fixed_allowances": [],
+      "passages": [
+        {
+          "to": "3",
+          "category": "operaio",
+          "after_months": 36,
+          "condition": "of the assembly lines for all of those months, who did the whole of the tasks given to them with normal skill",
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-confimi-meccanica-2021",
+                "title": "CCNL Confimi Impresa Meccanica 7 giugno 2021",
+                "kind": "associazione",
+                "url": "https://www.confimimeccanica.it/files/circolari_doc_sindacali/CCNL%202021%201.pdf",
+                "sha256": "53af5610412d7b423c2083a6f09f866a471e73fb6272b7dd00e3f3d14ec2fc1d"
+              },
+              "page": "112",
+              "section": "Art. 10, lettera B, punto II",
+              "quote": "si darà luogo al passaggio alla categoria superiore dopo 36 mesi di prestazione in linee di montaggio"
+            },
+            "transformation": "Read on the page image. The work on the lines is a fact the run does not know, so it gives a notice and the level stays the caller's fact. The months of 'prestazione in linee di montaggio' are counted by the calendar: an absence may move the day on. The other passages of an operaio have no notice: 3 months from the hire with the certificate of a vocational school, 18 or 9 after vocational courses, 20 for the jobs over more levels and 36 for the others, these two after a month of trial, the last one with a check and a year more: facts the run does not know, and no right by the months alone. The agreement of 6 August 2026 (PDF pp. 14 and 59-62), signed under reserve of the vote of the workers, has a new classification with 42 and 24 months from 1 January 2029 only.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-23T17:51:48Z",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T17:51:48Z",
+              "verification_status": "verified",
+              "effective_from": "2021-06-07",
+              "review_id": "2026-12-23-ai-metalmeccanico-confimi-pmi-level-passages"
+            }
+          }
+        },
+        {
+          "to": "3",
+          "category": "impiegato",
+          "after_months": 18,
+          "condition": "of the second paragraph of the declaration of the category, the administrative work",
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-confimi-meccanica-2021",
+                "title": "CCNL Confimi Impresa Meccanica 7 giugno 2021",
+                "kind": "associazione",
+                "url": "https://www.confimimeccanica.it/files/circolari_doc_sindacali/CCNL%202021%201.pdf",
+                "sha256": "53af5610412d7b423c2083a6f09f866a471e73fb6272b7dd00e3f3d14ec2fc1d"
+              },
+              "page": "112",
+              "section": "Art. 10, lettera B, punto III c)",
+              "quote": "i lavoratori inquadrati nella 2ª categoria di cui al 2° alinea della relativa declaratoria dopo 18 mesi di ininterrotta permanenza passeranno alla 3ª categoria."
+            },
+            "transformation": "Read on the page image. The second paragraph of the declaration (PDF p. 86) is 'attività amministrative'; the run does not know the paragraph the worker is in, so it gives a notice and the level stays the caller's fact. The text names no category: administrative work is read as that of an impiegato. The agreement of 6 August 2026 (PDF pp. 14 and 59-62), signed under reserve of the vote of the workers, has a new classification with 42 and 24 months from 1 January 2029 only.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-23T17:51:48Z",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T17:51:48Z",
+              "verification_status": "verified",
+              "effective_from": "2021-06-07",
+              "review_id": "2026-12-23-ai-metalmeccanico-confimi-pmi-level-passages"
+            }
+          }
+        }
+      ]
     },
     {
       "code": "3",
