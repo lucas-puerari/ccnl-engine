@@ -11700,7 +11700,7 @@
           "verified_at": "2026-10-11T19:57:35Z",
           "review_id": "2026-10-11-ai"
         },
-        "transformation": "An absence of hours, such as those of art. 20 c. 3 (p. 42) that are not paid or the job search of a resignation (art. 36 c. 6, p. 54), is deducted at the retribuzione oraria: 'dividendo la retribuzione mensile per 168' (art. 61 c. 3, p. 86). An absence of whole days states working_days and keeps the daily quota. The hours come off up to the pay of the month, less one quota for each working day no absence touches, so that a day worked is always paid. The other reading deducts each hour: 176 hours from 1 to 30 July 2026 would leave nothing for the work of the 31st."
+        "transformation": "An absence of hours, such as those of art. 20 c. 3 (p. 42) that are not paid or the job search of a resignation (art. 36 c. 6, p. 54), is deducted at the retribuzione oraria: 'dividendo la retribuzione mensile per 168' (art. 61 c. 3, p. 86). An absence of whole days states working_days and keeps the daily quota. The hours come off up to the pay of the month, less one quota for each working day no absence touches, so that a day worked is always paid. The other reading deducts each hour: 176 hours from 1 to 30 July 2026 would leave nothing for the work of the 31st. Hours that the dates stated cannot hold, more than 12 for each, have only the pay as a limit."
       },
       "week_days_methods": [
         {
@@ -11786,7 +11786,7 @@
               "section": "Art. 63 A c. 11",
               "quote": "Ove ciò non avvenga e l'azienda non proceda al licenziamento, il rapporto, per il periodo successivo all'aspettativa, rimane sospeso, salvo la decorrenza dell'anzianità agli effetti del preavviso e del T.F.R.."
             },
-            "transformation": "When nobody ends the employment. The clause does not say on which pay the TFR accrues: the full monthly pay, the reading more favourable to the worker; the other reading, no pay and so no TFR (art. 2120 c. 2 c.c.), gives nothing. Same words and same reading as Autoscuole. The text does not name the holidays: a holiday in the suspension stays paid.",
+            "transformation": "When nobody ends the employment. The clause does not say on which pay the TFR accrues: the full monthly pay, the reading more favourable to the worker, 144.93 a month at level 3 in 2026 (section one, hired in 2025); the other reading, no pay and so no TFR (art. 2120 c. 2 c.c.), gives nothing. Same words and same reading as Autoscuole. The text does not name the holidays: a holiday in the suspension stays paid.",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
@@ -11945,7 +11945,7 @@
               "section": "Art. 77 c. 10 (Sezione seconda)",
               "quote": "Ove ciò non avvenga e l’azienda non proceda al licenziamento, il rapporto rimane sospeso, con maturazione dell’anzianità agli effetti del preavviso e del trattamento di fine rapporto."
             },
-            "transformation": "When nobody ends the employment. The clause does not say on which pay the TFR accrues: the full monthly pay, the reading more favourable to the worker; the other reading, no pay and so no TFR (art. 2120 c. 2 c.c.), gives nothing. Same words and same reading as Autoscuole. The text does not name the holidays: a holiday in the suspension stays paid.",
+            "transformation": "When nobody ends the employment. The clause does not say on which pay the TFR accrues: the full monthly pay, the reading more favourable to the worker, 144.93 a month at level 3 in 2026 (section one, hired in 2025); the other reading, no pay and so no TFR (art. 2120 c. 2 c.c.), gives nothing. Same words and same reading as Autoscuole. The text does not name the holidays: a holiday in the suspension stays paid.",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
@@ -17009,7 +17009,7 @@
         "date": "2026-12-24",
         "reviewer": "claude-opus-5-6",
         "reviewer_kind": "ai",
-        "scope": "Months of a sickness (art. 63 A), holidays in an unpaid leave (arts. 20, 21, 26, 54, 60, 63 A, 71, 77, 78) and the share of the FASC of the FAI members (art. 66), on the signed text.",
+        "scope": "Months of a sickness (art. 63 A), unpaid hours (art. 61 c. 3), holidays in an unpaid leave (arts. 20, 21, 26, 54, 60, 63 A, 71, 77, 78) and the share of the FASC of the FAI members (art. 66), on the signed text.",
         "independence": "same_process",
         "checked": [
           "work_rules.sickness_rules",
@@ -17030,7 +17030,9 @@
         "findings": [
           "Sickness: 'per 3 mesi [...] per altri 5 mesi' were always months of 30 days. One unbroken sickness counts them on the calendar now; c. 8 adds up the separate absences, which keep 30 days.",
           "A holiday on a day off was paid in the leaves of arts. 26, 54, 63 A c. 9 and 78, which owe no pay.",
-          "FASC: the firms that are members of the FAI were charged 3.1%; the nota a verbale takes 0.6 off."
+          "FASC: the firms that are members of the FAI were charged 3.1%; the nota a verbale takes 0.6 off.",
+          "Unpaid hours: 176 hours of a month with one day worked took its pay too. The day keeps its quota; the other reading is declared.",
+          "The leave and the suspension after the comporto (art. 63 A cc. 9 and 11, arts. 77 c. 10 and 78 c. 1) were not in the file: added, with the TFR of the suspension on the full pay."
         ]
       },
       {
