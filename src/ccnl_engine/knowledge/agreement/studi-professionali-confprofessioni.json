@@ -133,7 +133,7 @@
       },
       {
         "kind": "info",
-        "text": "HOURLY RATE AND SUPPLEMENTS (artt. 93-97, 135, 137 of the CCNL of 16 February 2024): without a caller value the engine derives the hourly base (the art. 135 normale retribuzione over 170) and the 30% on festività hours paid as straordinario festivo (art. 97 lett. E with art. 95); art. 97 also pays the hours themselves, which the engine does not post: the run is provisional. Not derived, the caller states the amount: ordinary night work, which art. 93 leaves to the Area Professionale or second-level bargaining (the 30% of art. 95 is a night overtime rate); work on the weekly rest day ('la relativa sola maggiorazione', art. 97 lett. F, names no percentage)."
+        "text": "HOURLY RATE AND SUPPLEMENTS (artt. 93-97, 135, 137): without a caller value the engine derives the hourly base, the normale retribuzione of art. 135 over 170. The hours worked on a holiday are paid with the 30% of the straordinario festivo (art. 97 lett. E with art. 95). Those on the weekly rest day take 'la relativa sola maggiorazione' (art. 97 lett. F), which names no percentage: the 30% of the holiday overtime is a declared reading, the more favourable to the worker. Ordinary night work is not derived: art. 93 leaves it to the Area Professionale or the second-level bargaining (the 30% of art. 95 is a rate of night overtime), and the caller states the amount."
       },
       {
         "kind": "simplification",
@@ -190,6 +190,10 @@
       {
         "kind": "info",
         "text": "INTERMITTENT WORK (art. 58, text of April 2026, PDF pp. 80-81): state the role lavoro_intermittente and PeriodFacts.ordinary_hours_worked. A call revoked less than two hours before is paid as agreed, for a working day at least: the hours of that day, never less than 8, are stated among the hours worked. The run does not know of the revocation."
+      },
+      {
+        "kind": "info",
+        "text": "TFR ADVANCE (art. 150, PDF p. 131: 70% after eight years, once in the employment): paid out of the run. A TfrAdvanceEvent is refused for an employer that withholds tax, as in every other file of such an employer: the separate taxation of the advance is not modelled. The caller states the amount paid, its taxable and its tax in TfrFundBalance; the end of the employment takes the advance off the TFR and settles the tax (art. 19 c. 4 TUIR). An advance paid in the year the employment ends has no place there: the TFR is right when the state of the year records it, and its tax stays not computed."
       }
     ]
   },
@@ -2707,7 +2711,7 @@
     "effective_until": null,
     "source": "https://confprofessioni.eu/wp-content/uploads/2025/11/CCNL-Studi-2024-integrale-definitivo.pdf",
     "verification_status": "unverified",
-    "source_hash": "51c8f219cc121f6089128bc45291ecc354a9ffc8523a630e9342b6b451aa0899",
+    "source_hash": "f92c9ffb62f43b33977d129e33eed24ced139b04a53e834c61d162c97a749f86",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -3388,7 +3392,7 @@
               "verification_status": "verified",
               "review_id": "2026-10-31-ai-leave-accrual"
             },
-            "transformation": "40 hours: the reduction of the week of five days (lett. A, Monday to Friday), the schedule the file assumes for the 22 days of ferie (Art. 99); the six-day week of lett. B has 66 hours, not modelled. A fraction of month of 15 days or more counts as a whole month (half_or_more): Art. 130 (PDF p. 68): 'le frazioni di anno saranno computate, a tutti gli effetti contrattuali, per dodicesimi, computandosi come mese intero le frazioni di mese superiore o uguali a 15 (quindici) giorni.' The clause of the permits (art. 91 c. 6, PDF p. 47) gives 'un dodicesimo dei permessi [...] per ogni mese intero di servizio prestato, non computandosi a tal fine i periodi in cui non è dovuta, a carico del datore di lavoro, retribuzione': the days without pay are not served, and the 15 days are counted without them. In support, the text of 10 April 2026 (PDF pp. 90 and 120, sha256 35cc1ec4...) has the same two clauses. The other reading, only a month served whole counts ('per ogni mese intero'), would lose the twelfth for one day without pay: the general clause, written for every contractual effect, and the reading that favours the worker (general criterion) are taken."
+            "transformation": "40 hours: the reduction of the week of five days (lett. A, Monday to Friday), the schedule the file assumes for the 22 days of ferie (Art. 99); the six-day week of lett. B has 66 hours (week_days_annual_days). A fraction of month of 15 days or more counts as a whole month (half_or_more): Art. 130 (PDF p. 68): 'le frazioni di anno saranno computate, a tutti gli effetti contrattuali, per dodicesimi, computandosi come mese intero le frazioni di mese superiore o uguali a 15 (quindici) giorni.' The clause of the permits (art. 91 c. 6, PDF p. 47) gives 'un dodicesimo dei permessi [...] per ogni mese intero di servizio prestato, non computandosi a tal fine i periodi in cui non è dovuta, a carico del datore di lavoro, retribuzione': the days without pay are not served, and the 15 days are counted without them. In support, the text of 10 April 2026 (PDF pp. 90 and 120, sha256 35cc1ec4...) has the same two clauses. The other reading, only a month served whole counts ('per ogni mese intero'), would lose the twelfth for one day without pay: the general clause, written for every contractual effect, and the reading that favours the worker (general criterion) are taken."
           },
           "entry_ramp": [
             {
@@ -3637,7 +3641,7 @@
           "section": "Art. 120 - Periodo di comporto per malattia; Art. 121 - Trattamento economico di malattia",
           "quote": "Nei casi di assenze dovute a patologie oncologiche di rilevante gravità, ictus o sclerosi multipla gravemente invalidanti, distrofia muscolare, morbo di Cooley ovvero periodi di degenza ospedaliera determinati da trapianti chirurgici di organi vitali, il periodo di comporto di cui al precedente capoverso sarà elevato di ulteriori 90 (novanta) giorni."
         },
-        "transformation": "Ordinary rates: 100% days 1-3, 75% days 4-20, 100% from day 21; 180 days of comporto. For the documented enumerated illnesses or hospital admission due to vital organ transplant (episode serious_illness), both the episode and 12-month window limits increase to 270 days. Days 181-240 are paid at 100%, days 241-270 at 70%. Dates stated as day hospital or life-saving therapy (excluded_comporto_days) do not count toward either comporto but still receive their ordinary day rate. The 12 calendar months are an approximation of the source's exact 365-day lookback; see the narrowed limitation. Verified against signed PDF pp. 65-66 on 2026-11-08. Text of 10 April 2026, art. 121 last paragraph (PDF p. 117): 'Le indennità a carico del datore di lavoro nei primi 180 (centottanta) giorni non sono dovute se l'INPS non corrisponde per qualsiasi motivo l'indennità a carico dell'Istituto; se l'indennità stessa è corrisposta dall'INPS in misura ridotta il datore di lavoro non è tenuto a integrare la parte di indennità non corrisposta dall'Istituto' (integration_follows_indemnity): an illness INPS denies has no top-up from the fourth day, and the part INPS does not pay in a hospital stay of a worker without dependants is not made up. DECLARED READING: the three waiting days, which INPS never pays, stay due by the employer.",
+        "transformation": "Ordinary rates: 100% days 1-3, 75% days 4-20, 100% from day 21; 180 days of comporto. For the documented enumerated illnesses or hospital admission due to vital organ transplant (episode serious_illness), both the episode and 12-month window limits increase to 270 days. Days 181-240 are paid at 100%, days 241-270 at 70%. Dates stated as day hospital or life-saving therapy (excluded_comporto_days) do not count toward either comporto but still receive their ordinary day rate. The lookback is the 365 days of art. 120 (comporto_windows). Verified against signed PDF pp. 65-66 on 2026-11-08. Text of 10 April 2026, art. 121 last paragraph (PDF p. 117): 'Le indennità a carico del datore di lavoro nei primi 180 (centottanta) giorni non sono dovute se l'INPS non corrisponde per qualsiasi motivo l'indennità a carico dell'Istituto; se l'indennità stessa è corrisposta dall'INPS in misura ridotta il datore di lavoro non è tenuto a integrare la parte di indennità non corrisposta dall'Istituto' (integration_follows_indemnity): an illness INPS denies has no top-up from the fourth day, and the part INPS does not pay in a hospital stay of a worker without dependants is not made up. DECLARED READING: the three waiting days, which INPS never pays, stay due by the employer.",
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-5",
@@ -4568,7 +4572,7 @@
             "section": "Art. 109 - Diritto allo studio",
             "quote": "concedere permessi retribuiti nella misura massima individuale pari a 40 (quaranta) ore annue. Questi permessi sono aggiuntivi rispetto a quanto previsto dal punto c"
           },
-          "transformation": "40 paid hours a calendar year for each worker who studies, on top of the days of the exams and of the two working days before the session (lett. c), which are paid days with no number of hours: they run in the pay of the month. DECLARED READING: the article has no proportion for a part-time worker, who keeps the 40 hours, the reading more favourable to the worker. The probation, the certificates and the one worker at a time (lett. e) are the employer's checks. The 40 hours of the E.C.M. (point 3) are another allowance.",
+          "transformation": "40 paid hours a calendar year for each worker who studies, on top of the days of the exams and of the two working days before the session (lett. c), which are paid days with no number of hours: they run in the pay of the month. A part-time worker keeps the 40 hours: art. 43 (PDF p. 74) proportions the treatment, but art. 48 (p. 75) says 'Resta salvo, per i lavoratori a tempo parziale, quanto previsto al Titolo XIX (Permessi – Congedi – Aspettative – Assenze)', the title of this article. The probation, the certificates and the one worker at a time (lett. e) are the employer's checks. The 40 hours of the E.C.M. (point 3) are another allowance.",
           "extraction": {
             "method": "ai",
             "model": "claude-opus-5-6",
@@ -4646,7 +4650,7 @@
   },
   "verification": {
     "confidence": "verified",
-    "readiness": "reviewed",
+    "readiness": "production",
     "verified_cases": 0,
     "reviews": [
       {
@@ -5630,10 +5634,71 @@
           "Not modelled before: the intermittent worker was paid the whole month. The run now pays the hours worked and, with them, the shares of the 13th and 14th, of the ferie and of the permits.",
           "A month of parental leave by the hour is 174 hours: the file took the average day of 8 hours, and hours that made no whole day of 8 stopped the run."
         ]
+      },
+      {
+        "id": "2026-12-24-gpt-studi-professionali-confprofessioni-second-recheck",
+        "date": "2026-12-24",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "scope": "28 blind questions on the text layer of arts. 8 to 150 and of Annex B (PDF pp. 28-133, 143 and 144, no page with names) and on p. 11 of the instructions of Fon.Te., without the data nor our answers.",
+        "independence": "separate_model",
+        "checked": [
+          "parameters.employer_funds",
+          "work_rules.leave_rules.ferie_accrual.month_credit",
+          "work_rules.leave_rules.permits.ex_festivita.month_credit",
+          "work_rules.leave_rules.permits.rol.month_credit",
+          "work_rules.insured_absence.injury",
+          "work_rules.supplement_tfr",
+          "work_rules.leave_rules.termination",
+          "work_rules.time_supplements.overtime_bands",
+          "work_rules.sunday_holidays",
+          "work_rules.insured_absence.gender_violence",
+          "work_rules.absence_rules",
+          "work_rules.study_permits",
+          "work_rules.union_dues",
+          "work_rules.late_tfr_interest",
+          "work_rules.travel_allowance",
+          "work_rules.notice",
+          "work_rules.sickness_rules",
+          "apprenticeship",
+          "parameters.fourteenth_payment_day",
+          "parameters.health_funds",
+          "levels[4,4S].passages",
+          "work_rules.insured_absence.maternity",
+          "parameters.intermittent_pay",
+          "work_rules.parental_hourly"
+        ],
+        "outcome": "corrected",
+        "rechecks": [
+          "2026-12-22-ai-studi-professionali-confprofessioni-fonte-enrolment-fee",
+          "2026-12-23-ai-month-of-leave",
+          "2026-12-24-ai-studi-injury-average",
+          "2026-12-24-ai-studi-testo-ufficiale-second-reading",
+          "2026-12-24-ai-studi-maternity-ninety",
+          "2026-12-24-ai-studi-pay-by-the-hour"
+        ],
+        "sources": [
+          {
+            "url": "https://www.confprofessioni.eu/wp-content/uploads/2026/07/00274046_CCNL_Studi_Professionali_2026.04.10_completo.pdf",
+            "sha256": "35cc1ec44a282f39fa401949828f180897872a8c7907eb39d4f7a51420e04477"
+          },
+          {
+            "url": "https://fondofonte.it/wp-content/uploads/2025/11/11_2025_ISTRUZIONI-OPERATIVE-PER-LE-AZIENDE_28.11.25.pdf",
+            "sha256": "96d5275f584b7f52ffdcd4dcb883370e51cb1886657789cb584564ac6c54916a"
+          }
+        ],
+        "findings": [
+          "The same: the minimi of the two dates of 2026, the divisors 26 and 170, every rate of overtime, holiday, supplementary hours and elastic clauses, the funds with the 24.00 of CADIPROF and the 11.88 and 3.62 of Fon.Te., the element of 43.00 on 14 months whole for a part time, sickness and accident, 90% in maternity, 174 hours of parental leave, the apprentices, the notice, the 30 days and the two points of the TFR, the diarie, the passages of level, ferie, permits and the holidays on a Sunday.",
+          "The study hours of a part-time worker: it proportions them by arts. 36 and 43. Art. 48 keeps the permits of Titolo XIX whole, art. 109 among them: the file stays at 40 hours and now cites the clause.",
+          "Silent or ambiguous for it, and declared readings of the file: the premium of the work on the weekly rest day (30%, art. 97 F), the ratei inside the INPS indemnity of maternity (art. 113), the payslips that withhold the union dues (art. 10), the scatti in the hour of the intermittent worker (art. 58), a month of permits served in part (arts. 91 and 130), the day the ramp of the permits moves (art. 91).",
+          "It finds no allowance for who handles cash: the CCNL has none.",
+          "The printed totals for the staff of Confedertecnica are above the sum of their parts by 0.06 at level 2 and 0.10 at level 3S from March 2024 to November 2026, and equal to it from December 2026: the file pays the parts."
+        ]
       }
     ],
     "owner": "maintainer",
-    "review_due": "2027-04-30"
+    "review_due": "2027-04-30",
+    "generated_cases": 1
   },
   "entry_pay": {
     "periods": [

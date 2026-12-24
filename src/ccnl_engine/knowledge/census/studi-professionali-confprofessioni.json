@@ -2056,11 +2056,18 @@
         "section": "Articoli 149-150"
       },
       "discriminant": "payment_deadline_interest_and_advance",
-      "rule": "ccnl/studi-professionali-confprofessioni:termination_tfr",
+      "rule": "src/ccnl_engine/knowledge/agreement/studi-professionali-confprofessioni.json#work_rules.late_tfr_interest",
       "calculation": "termination_tfr",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Open for the advance of art. 150 (PDF p. 131), 70% after eight years: a TfrAdvanceEvent is refused for an employer that withholds tax, its separate taxation (arts. 17 and 19 c. 4 TUIR) being not modelled in any CCNL. The term of 30 days and the interest of art. 149 are done and tested (test_studi_end_text.py)."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/termination/test_studi_end_text.py::test_the_interest_of_a_tfr_paid_late[thirtieth-day]",
+        "tests/knowledge/ccnl_engine/termination/test_studi_end_text.py::test_the_interest_of_a_tfr_paid_late[thirty-days-late]",
+        "tests/knowledge/ccnl_engine/termination/test_studi_end_text.py::test_the_term_of_the_tfr",
+        "tests/knowledge/ccnl_engine/termination/test_studi_tfr_advance_text.py::test_the_advance_comes_off_the_tfr[seventy-per-cent]",
+        "tests/knowledge/ccnl_engine/termination/test_studi_tfr_advance_text.py::test_the_advance_comes_off_the_tfr[none]",
+        "tests/knowledge/ccnl_engine/termination/test_studi_tfr_advance_text.py::test_the_advance_is_not_paid_in_the_run"
+      ],
+      "remediation": "Recheck arts. 149 and 150 (PDF p. 131) when the text changes. The caller states the official rate of the interest. The advance of art. 150 is paid out of the run, as for every employer that withholds tax: its own separate taxation (arts. 17 and 19 c. 4 TUIR) is not modelled, and the eight years, the 70%, the 10% of the staff and the once for ever bind the right to ask, not an amount of the run. The caller states what was paid in TfrFundBalance (advances, advances_taxable, advances_tax): the end of the employment takes it off the TFR and settles the tax."
     },
     {
       "id": "termination_tfr_probation_accrual",
