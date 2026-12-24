@@ -22,17 +22,23 @@ from typing import TYPE_CHECKING
 
 from ccnl_engine.employment.period.inputs import TerminationCause
 from ccnl_engine.errors import InvalidInputError
+from ccnl_engine.seniority.inputs import SeniorityFact
 from ccnl_engine.termination.notice.rules import add_months
 from ccnl_engine.termination.notice.training.rules import extended, extension
 
 if TYPE_CHECKING:
     from ccnl_engine.employment.period.inputs import DismissalGround
-    from ccnl_engine.seniority.inputs import SeniorityFact
     from ccnl_engine.termination.notice.band.models import NoticeBand
     from ccnl_engine.termination.notice.models import NoticeRules
     from ccnl_engine.termination.notice.services import NoticeTerms
 
-__all__ = ["conventional_months", "counted_service", "per_year", "service_band"]
+__all__ = [
+    "conventional_months",
+    "counted_service",
+    "own_service",
+    "per_year",
+    "service_band",
+]
 
 #: Days of a month in the minimum and the maximum of a per-year notice.
 _MONTH_DAYS = 30
@@ -57,6 +63,27 @@ def counted_service(
     if (day - anniversary).days >= least:
         return months + 1, False
     return months, False
+
+
+def own_service(
+    rules: NoticeRules, seniority: SeniorityFact, hired_on: date | None, day: date
+) -> SeniorityFact:
+    """Return the seniority the notice counts under ``service_from_hire``.
+
+    Ristorazione collettiva art. 229 c. 1: the employment with the new
+    contractor starts "ex novo", and art. 230 c. 2 counts the service with the
+    outgoing one "ai soli fini del computo di cui all'articolo 182", the
+    increments.  The recognised seniority holds that service too, so the
+    notice counts from the hire.
+
+    Returns:
+        The service from ``hired_on`` when the CCNL counts it alone and it is
+        shorter than the recognised one on ``day``; else ``seniority``.
+    """
+    if not rules.service_from_hire or hired_on is None:
+        return seniority
+    own = SeniorityFact.since(hired_on, seniority.source)
+    return min(seniority, own, key=lambda fact: fact.months_at(day))
 
 
 def conventional_months(rules: NoticeRules, stated: int | None) -> int:
@@ -124,7 +151,8 @@ def service_band(
     rules, seniority = terms.rules, terms.seniority
     assert rules is not None
     assert seniority is not None
-    months, part = counted_service(rules, seniority, day)
+    own = own_service(rules, seniority, terms.hired_on, day)
+    months, part = counted_service(rules, own, day)
     months += conventional_months(rules, conventional)
     band = rules.band(
         terms.level,
