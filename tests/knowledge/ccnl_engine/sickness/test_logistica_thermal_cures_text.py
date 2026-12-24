@@ -50,7 +50,9 @@ _STAFF = "logistica-trasporto-confetra"
 _DRIVER = "logistica-trasporto-confetra-viaggiante"
 
 
-def _run(ccnl_id: str, **facts: bool) -> PeriodResult:
+def _run(
+    ccnl_id: str, *, thermal_cure: bool = False, inps_recognized: bool = True
+) -> PeriodResult:
     """Run June 2026 with an absence from Monday 8 to Sunday 21.
 
     Returns:
@@ -67,7 +69,8 @@ def _run(ccnl_id: str, **facts: bool) -> PeriodResult:
         convalescence=(),
         serious_illness=False,
         short_absence_exempt=False,
-        **facts,
+        thermal_cure=thermal_cure,
+        inps_recognized=inps_recognized,
     )
     return PayrollEngine.bundled().calculate_period(
         PeriodInput(
@@ -93,7 +96,9 @@ def _run(ccnl_id: str, **facts: bool) -> PeriodResult:
     )
 
 
-def _paid(ccnl_id: str, **facts: bool) -> tuple[str, str]:
+def _paid(
+    ccnl_id: str, *, thermal_cure: bool = False, inps_recognized: bool = True
+) -> tuple[str, str]:
     """Return what the employer pays of the absence.
 
     Returns:
@@ -101,7 +106,9 @@ def _paid(ccnl_id: str, **facts: bool) -> tuple[str, str]:
     """
     items = {
         i.item_id.rsplit("_", 1)[1]: str(i.amount)
-        for i in _run(ccnl_id, **facts).pay_items
+        for i in _run(
+            ccnl_id, thermal_cure=thermal_cure, inps_recognized=inps_recognized
+        ).pay_items
     }
     return items["crnz"], items["intg"]
 
@@ -126,7 +133,7 @@ def test_the_cure_of_the_driver() -> None:
 def test_the_cure_is_no_illness_of_the_counts() -> None:
     """The closing state records the illness, not the cure."""
     recorded = [
-        len(_run(_STAFF, **facts).closing_state.accrual.sickness_episodes)
-        for facts in ({}, {"thermal_cure": True})
+        len(_run(_STAFF, thermal_cure=cure).closing_state.accrual.sickness_episodes)
+        for cure in (False, True)
     ]
     assert recorded == [1, 0]

@@ -34,7 +34,7 @@ def _request(
     segments: tuple[MonthSegment, ...] = (),
     ratei: tuple[str | None, str, str] | None = None,
 ) -> PeriodCalculationRequest:
-    windows = ()
+    windows: tuple[SimpleNamespace, ...] = ()
     if ratei is not None:
         weighted, matured, unweighted = ratei
         windows = (

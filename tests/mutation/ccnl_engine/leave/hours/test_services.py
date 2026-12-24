@@ -169,12 +169,13 @@ def test_the_item_of_the_days_taken() -> None:
     assert paid is not None
     (item,), (entry,) = paid.items, paid.entries
     assert (item.item_id, item.amount) == ("leave_hours_run-x", _D(100))
-    assert (item.kind, item.quantity) == ("fixed_allowance_earning", 1)
+    assert item.kind == "fixed_allowance_earning"
+    assert item.quantity == _D(1)
     assert item.source == "leave taken, at the hours of the months it matured in"
     assert item.competence_period == CompetencePeriod(year=2026, month=7)
     assert item.payment_date == date(2026, 7, 31)
     assert (entry.amount, entry.account) == (_D(100), AccountKind.CASH_EARNINGS)
-    assert (paid.inps_base, paid.tfr_base, paid.irpef_base) == (100, 100, 100)
+    assert {paid.inps_base, paid.tfr_base, paid.irpef_base} == {_D(100)}
     assert paid.account.balances[0].taken == 4
 
 

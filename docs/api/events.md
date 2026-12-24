@@ -33,6 +33,8 @@ gross, net and employer cost according to its treatment; see
 
 ::: ccnl_engine.events.MaternityVariablePay
 
+::: ccnl_engine.events.MonthlyRateiEvent
+
 ::: ccnl_engine.events.NoticeIndemnityEvent
 
 ::: ccnl_engine.events.NursingRestEvent

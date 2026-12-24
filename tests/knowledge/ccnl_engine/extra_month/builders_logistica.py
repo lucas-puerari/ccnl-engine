@@ -27,9 +27,8 @@ from tests.knowledge.ccnl_engine.balance.builders import fresh_tax_year
 if TYPE_CHECKING:
     from decimal import Decimal
 
-    from ccnl_engine.state.models import PeriodState
-
     from ccnl_engine import PeriodResult
+    from ccnl_engine.balance.models import PeriodState
     from ccnl_engine.events import WorkEvent
     from ccnl_engine.run.models import PayrollRun
 
