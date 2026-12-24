@@ -3347,12 +3347,15 @@
         "document_id": "242519",
         "section": "Art. 1.2 B"
       },
-      "discriminant": "progressione_impiegati",
-      "rule": "ccnl/metalmeccanica-cooperative:worker_category",
-      "calculation": "worker_category",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement worker_category/progressione_impiegati from Art. 1.2 B with applicable inputs and collect a variant-specific test."
+      "discriminant": "Employment.level_code, category, level_started_on and employment_period",
+      "rule": "levels[*].passages",
+      "calculation": "base_salary",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_metal_level_passages_text.py::test_the_cooperatives[impiegato-C2]",
+        "tests/knowledge/ccnl_engine/compensation/test_metal_level_passages_text.py::test_the_cooperatives[impiegato-D1]"
+      ],
+      "remediation": "Recheck the two notices (18 months at D1, 24 at C2) and their amounts, 194.89 and 146.88 a month from June 2026. The caller states the level."
     },
     {
       "id": "worker_category_progressione_operai_d2",
@@ -3362,12 +3365,14 @@
         "document_id": "242519",
         "section": "Art. 1.2 A"
       },
-      "discriminant": "progressione_operai_d2",
-      "rule": "ccnl/metalmeccanica-cooperative:worker_category",
-      "calculation": "worker_category",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement worker_category/progressione_operai_d2 from Art. 1.2 A with applicable inputs and collect a variant-specific test."
+      "discriminant": "Employment.level_code, category, level_started_on and employment_period",
+      "rule": "levels[*].passages",
+      "calculation": "base_salary",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_metal_level_passages_text.py::test_the_cooperatives[operaio-D1]"
+      ],
+      "remediation": "Recheck the notice after 36 months and its amount, 194.89 a month from June 2026. The caller states the level. The shorter passages rest on facts the run does not know and have no notice of their own: 3 months from the hire with the diploma of a vocational school (point a), 18 months for the jobs over more levels and 9 after vocational courses (point b)."
     },
     {
       "id": "worker_category_quadro_a1",

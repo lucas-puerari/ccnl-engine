@@ -493,6 +493,27 @@
         ]
       },
       {
+        "id": "2026-12-23-ai-metalmeccanica-cooperative-level-passages",
+        "date": "2026-12-23",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "The passages of level by the months at it (Section four, Title II art. 1 point 1.2, p. 51).",
+        "independence": "same_process",
+        "checked": [
+          "levels"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/242519",
+            "sha256": "bde3a8cd131000a533e4457dad53ee9ce94d6d17f67e26e1f7cffb32eb07081b"
+          }
+        ],
+        "findings": [
+          "A worker past the months of a passage was paid at the level before with no word on it."
+        ]
+      },
+      {
         "id": "2026-12-23-ai-metalmeccanica-cooperative-sunday-rest",
         "date": "2026-12-23",
         "reviewer": "claude-opus-5-6",
@@ -1076,7 +1097,73 @@
           "verification_status": "unverified",
           "effective_from": "2020-01-01"
         }
-      }
+      },
+      "passages": [
+        {
+          "to": "D2",
+          "category": "operaio",
+          "after_months": 36,
+          "condition": "of the production cycle whose growth depends on changes of the organisation or of the technology, or who worked on the assembly lines for all of those months, without a company agreement that says otherwise",
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "242519",
+                "title": "CCNL cooperative metalmeccaniche, testo sottoscritto il 22 luglio 2025",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/242519",
+                "sha256": "bde3a8cd131000a533e4457dad53ee9ce94d6d17f67e26e1f7cffb32eb07081b"
+              },
+              "page": "51",
+              "section": "Sez. Quarta, Titolo II, Art. 1, punto 1.2, lettera A) c) e d)",
+              "quote": "il passaggio al livello D2 avverrà comunque entro il termine di 36 mesi di svolgimento della prestazione"
+            },
+            "transformation": "Read on the page image. The article opens with 'Fatti salvi gli accordi aziendali in materia', for the whole of letters A) and B), so the run gives a notice and the level stays the caller's fact. Points a) and b) are shorter and rest on facts the run does not know: 3 months from the hire with the diploma of a vocational school (level 4 QEQ) and no practice, 18 months for the 'figure professionali articolate su più livelli', 9 after vocational courses of level 3 QEQ. The months of 'svolgimento della prestazione' are counted by the calendar: an absence may move the day on.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-23T16:58:54Z",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T16:58:54Z",
+              "verification_status": "verified",
+              "effective_from": "2025-07-22",
+              "review_id": "2026-12-23-ai-metalmeccanica-cooperative-level-passages"
+            }
+          }
+        },
+        {
+          "to": "D2",
+          "category": "impiegato",
+          "after_months": 18,
+          "condition": "without a company agreement that says otherwise",
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "242519",
+                "title": "CCNL cooperative metalmeccaniche, testo sottoscritto il 22 luglio 2025",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/242519",
+                "sha256": "bde3a8cd131000a533e4457dad53ee9ce94d6d17f67e26e1f7cffb32eb07081b"
+              },
+              "page": "51",
+              "section": "Sez. Quarta, Titolo II, Art. 1, punto 1.2, lettera B) c)",
+              "quote": "i lavoratori inquadrati nel livello D1 dopo 18 mesi di ininterrotta permanenza passeranno al livello D2"
+            },
+            "transformation": "Read on the page image. The article opens with 'Fatti salvi gli accordi aziendali in materia', for the whole of letters A) and B), so the run gives a notice and the level stays the caller's fact.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-23T16:58:54Z",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T16:58:54Z",
+              "verification_status": "verified",
+              "effective_from": "2025-07-22",
+              "review_id": "2026-12-23-ai-metalmeccanica-cooperative-level-passages"
+            }
+          }
+        }
+      ]
     },
     {
       "code": "D2",
@@ -1520,7 +1607,41 @@
           "verification_status": "unverified",
           "effective_from": "2020-01-01"
         }
-      }
+      },
+      "passages": [
+        {
+          "to": "C3",
+          "category": "impiegato",
+          "after_months": 24,
+          "condition": "hired with a five-year secondary diploma (level 4 QEQ), who spent all of those months in work of that diploma, without a company agreement that says otherwise",
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "242519",
+                "title": "CCNL cooperative metalmeccaniche, testo sottoscritto il 22 luglio 2025",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/242519",
+                "sha256": "bde3a8cd131000a533e4457dad53ee9ce94d6d17f67e26e1f7cffb32eb07081b"
+              },
+              "page": "51",
+              "section": "Sez. Quarta, Titolo II, Art. 1, punto 1.2, lettera B) b)",
+              "quote": "Tali lavoratori passeranno in ogni caso al livello C3 dopo 24 mesi di ininterrotta permanenza in attività inerenti al diploma conseguito"
+            },
+            "transformation": "Read on the page image. The article opens with 'Fatti salvi gli accordi aziendali in materia', for the whole of letters A) and B), so the run gives a notice and the level stays the caller's fact. The diploma and the work it is of are facts the run does not know either. The words 'in ogni caso' may keep company agreements out of this point; the opening names the whole letter B), so the condition names them.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-23T16:58:54Z",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T16:58:54Z",
+              "verification_status": "verified",
+              "effective_from": "2025-07-22",
+              "review_id": "2026-12-23-ai-metalmeccanica-cooperative-level-passages"
+            }
+          }
+        }
+      ]
     },
     {
       "code": "C3",
