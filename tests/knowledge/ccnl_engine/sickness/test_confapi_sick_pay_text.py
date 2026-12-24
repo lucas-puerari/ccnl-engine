@@ -22,7 +22,11 @@ June, 87.917.
   17 at half = 13.5 x 85.994 = 1,160.92; the INPS share is not touched;
 - a stay in hospital of more than ten days (p. 139) does not use the days at
   full pay: September in hospital after 150 days of illness is 2,285.84, at
-  home the half, 1,142.92.
+  home the half, 1,142.92;
+- an illness of more than 21 days (p. 139, letter b) leaves out 60 days too: at
+  home since 4 April the whole pay lasts 120 days, to 1 August.  July is
+  2,285.84; August has the 1st and the holiday of the 15th whole and 24 days
+  half, 14 x 87.917 = 1,230.84, a cent more in the two roundings.
 """
 
 from __future__ import annotations
@@ -41,6 +45,10 @@ if TYPE_CHECKING:
     from ccnl_engine.inputs import WorkerCategory
 
 pytestmark = pytest.mark.census("metalmeccanico-confapi")
+
+
+_SEPT = date(2026, 9, 1)
+_HALF = date(2026, 4, 4)
 
 
 def _ill(first: date, days: int) -> SicknessEpisode:
@@ -220,3 +228,85 @@ def test_the_raise_of_the_line_workers_in_an_illness(days: int, lost: str) -> No
     kept = paid(result, "_crnz") + paid(result, "_intg")
 
     assert paid(result, "_abs") - kept == Decimal(lost)
+
+
+@pytest.mark.parametrize(
+    ("category", "since", "net", "integration", "waiting"),
+    [
+        pytest.param(OPERAIO, _SEPT, None, "759.39", "263.75", id="no-cig"),
+        pytest.param(OPERAIO, _SEPT, "1700", "351.80", "263.75", id="operaio"),
+        pytest.param(OPERAIO, _SEPT, "1300", "0", "173.61", id="the-waiting-days"),
+        pytest.param(OPERAIO, _SEPT, "1100", "0", "0", id="inps-gives-more"),
+        pytest.param(
+            OPERAIO, _SEPT, "5000", "759.39", "263.75", id="the-ordinary-pay-at-most"
+        ),
+        pytest.param(IMPIEGATO, _SEPT, "1700", "1614.50", "263.75", id="impiegato"),
+        pytest.param(OPERAIO, _HALF, "1700", "194.74", "0", id="operaio-at-half-pay"),
+        pytest.param(
+            IMPIEGATO, _HALF, "1700", "1878.25", "0", id="impiegato-at-half-pay"
+        ),
+    ],
+)
+def test_an_illness_in_a_reduction_of_the_hours(
+    category: WorkerCategory,
+    since: date,
+    net: str | None,
+    integration: str,
+    waiting: str,
+) -> None:
+    """Art. 25 (p. 96): topped up to "il medesimo trattamento globale netto".
+
+    Ill for the whole of September: INPS gives an operaio 14 days at 50% and 9
+    at 66.66%, 615.42 + 527.45 = 1,142.87, and an impiegato nothing.  The
+    employer adds, before the 9.49% of the worker, (1,700 - 1,142.87) / 0.9051
+    = 615.55, (1,300 - 1,142.87) / 0.9051 = 173.61, or 1,700 / 0.9051 =
+    1,878.25; never more than the pay of the days not ill.
+
+    Ill since 4 April the month is at half pay, 1,142.92, and the net to reach
+    is the same: INPS gives 26 days at 66.66%, 1,523.74, and the employer
+    (1,700 - 1,523.74) / 0.9051 = 194.74, or the whole 1,878.25.
+    """
+    episode = SicknessEpisode(
+        "cig",
+        since,
+        date(2026, 9, 30),
+        wage_guarantee_net=None if net is None else Decimal(net),
+    )
+    result = run(9, episode, category=category)
+
+    assert paid(result, "_intg") == Decimal(integration)
+    assert paid(result, "_crnz") == Decimal(waiting)
+
+
+@pytest.mark.parametrize(
+    ("month", "integration"),
+    [pytest.param(7, "2285.84", id="july"), pytest.param(8, "1230.85", id="august")],
+)
+def test_a_long_illness_is_paid_whole_for_sixty_days_more(
+    month: int, integration: str
+) -> None:
+    """The hundred and twentieth day of an illness of 4 April is 1 August."""
+    result = run(month, _ill(_HALF, 150), category=IMPIEGATO)
+
+    assert paid(result, "_intg") == Decimal(integration)
+
+
+def test_each_month_has_its_own_net_pay_of_the_reduced_hours() -> None:
+    """August (700 - 307.71) / 0.9051 = 433.42, 263.75 on the waiting days.
+
+    September, on the episode the August run recorded: INPS gives 7 days at
+    50% and 19 at 66.66%, 1,421.21; (1,700 - 1,421.21) / 0.9051 = 308.02.
+    """
+    start, end = date(2026, 8, 20), date(2026, 9, 30)
+    august = SicknessEpisode("cig", start, end, wage_guarantee_net=Decimal(700))
+    first = run(8, august, category=OPERAIO)
+    september = SicknessEpisode("cig", start, end, wage_guarantee_net=Decimal(1700))
+    second = run(
+        9,
+        september,
+        category=OPERAIO,
+        earlier=first.closing_state.accrual.sickness_episodes,
+    )
+
+    assert paid(first, "_crnz") + paid(first, "_intg") == Decimal("433.42")
+    assert paid(second, "_intg") == Decimal("308.02")

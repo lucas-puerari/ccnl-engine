@@ -476,6 +476,40 @@
       ],
       "uncovered": []
     },
+    "metalmeccanico-confapi": {
+      "scenarios": [
+        {
+          "scenario": "ordinary_month",
+          "level": "5",
+          "period": "2026-03",
+          "provider": "PagheOpen 02.80.34, tables of 2026-10-15",
+          "matched": [
+            "base_salary"
+          ],
+          "explained": [
+            "gross",
+            "employee_contributions",
+            "employer_contributions",
+            "tax",
+            "net",
+            "tfr",
+            "employer_cost"
+          ],
+          "not_compared": []
+        }
+      ],
+      "covered": [
+        "base_salary",
+        "gross",
+        "employee_contributions",
+        "employer_contributions",
+        "tax",
+        "net",
+        "tfr",
+        "employer_cost"
+      ],
+      "uncovered": []
+    },
     "metalmeccanico-federmeccanica": {
       "scenarios": [
         {
@@ -622,6 +656,40 @@
             "tax",
             "net"
           ]
+        }
+      ],
+      "covered": [
+        "base_salary",
+        "gross",
+        "employee_contributions",
+        "employer_contributions",
+        "tax",
+        "net",
+        "tfr",
+        "employer_cost"
+      ],
+      "uncovered": []
+    },
+    "studi-professionali-confprofessioni": {
+      "scenarios": [
+        {
+          "scenario": "ordinary_month",
+          "level": "3",
+          "period": "2026-03",
+          "provider": "PagheOpen 02.80.34, tables of 2026-10-15",
+          "matched": [
+            "base_salary",
+            "gross",
+            "tfr"
+          ],
+          "explained": [
+            "employee_contributions",
+            "employer_contributions",
+            "tax",
+            "net",
+            "employer_cost"
+          ],
+          "not_compared": []
         }
       ],
       "covered": [

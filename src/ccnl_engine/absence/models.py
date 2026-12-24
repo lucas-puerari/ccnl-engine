@@ -94,7 +94,11 @@ class AbsenceRules(BaseModel):
     worked, as an unpaid absence of the same days (Chimica art. 16 point 1 b:
     "Ai lavoratori che abbiano prestato la loro opera per un periodo
     inferiore ad un mese [...] verrà detratta la retribuzione afferente le
-    ore non lavorate"), in place of the hours worked.
+    ore non lavorate"), in place of the hours worked;
+    ``base_excluded`` the pay an absence divides, when its clause names other
+    elements than the overtime hour (Alimentari art. 51: "la retribuzione
+    mensile"): every monthly element but the allowances listed, ``None`` for
+    the hourly base of the CCNL.
     """
 
     model_config = ConfigDict(extra="forbid", frozen=True)
@@ -108,6 +112,7 @@ class AbsenceRules(BaseModel):
     hours_at_hourly_quota: bool = False
     quota_per_absent_day: bool = False
     part_month_less_hours: bool = False
+    base_excluded: tuple[str, ...] | None = None
 
     @model_validator(mode="after")
     def _less_hours_by_the_hour(self) -> Self:

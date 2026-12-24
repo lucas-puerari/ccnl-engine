@@ -116,7 +116,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/alimentari-federalimentare",
       "ruleset_version": "2026.2",
-      "source_hash": "73af9f67a3d53dc54c5c2d3fd782ea9b24dcce0306ba875581f2d4138a6a265e",
+      "source_hash": "25365b4bde8088084d763713cb294bb2b267dc3e48a366b4803660b55b12c900",
       "source_type": "contracting_party",
       "owner": "maintainer",
       "wheel_resource": "agreement/alimentari-federalimentare.json.gz"
@@ -626,7 +626,7 @@
       "valid_to": "2024-12-31",
       "ruleset_id": "ccnl/dirigenza-funzioni-centrali-aran",
       "ruleset_version": "2026.2",
-      "source_hash": "3a617f75cdaeb8d68865d084c16469dad6d83161d064b3668054f2812994270f",
+      "source_hash": "9e01f0f9b42408badf52b5bcd6ffc8ee3b27654d83aa2420608f99a92f49ac07",
       "source_type": "official_primary",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/dirigenza-funzioni-centrali-aran.json.gz"
@@ -643,7 +643,7 @@
       "valid_to": "2024-12-31",
       "ruleset_id": "ccnl/dirigenza-funzioni-locali-aran",
       "ruleset_version": "2026.2",
-      "source_hash": "bc421440fc608966a954b269d5046ab29a286429f99878570c9a009bb1114b8c",
+      "source_hash": "b856f6426d55401330b93839a90f7cc7268a9268dd81c8d55806ae7e162f89ca",
       "source_type": "commercial_secondary",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/dirigenza-funzioni-locali-aran.json.gz"
@@ -660,7 +660,7 @@
       "valid_to": "2024-12-31",
       "ruleset_id": "ccnl/dirigenza-istruzione-ricerca-aran",
       "ruleset_version": "2026.2",
-      "source_hash": "1b7c15af7bc5448d1e9bbf71ced73e3bfc958221b9462c59dc4e9a2db8a2d2af",
+      "source_hash": "8bdbb60dad71fe3e9cb59180a1c4818e4703108e07467b16d4cf33b91ea9c22d",
       "source_type": "commercial_secondary",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/dirigenza-istruzione-ricerca-aran.json.gz"
@@ -677,7 +677,7 @@
       "valid_to": "2024-12-31",
       "ruleset_id": "ccnl/dirigenza-sanitaria-area-sanita-aran",
       "ruleset_version": "2026.2",
-      "source_hash": "27a292679e7adafbbad9adf022792316d346311e3c197a7b8b173c086166eb0a",
+      "source_hash": "005cb6600b89f5ab759b125ca53d65ced46ee384b3746a8dabf3b54e3199a2cb",
       "source_type": "institutional_secondary",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/dirigenza-sanitaria-area-sanita-aran.json.gz"
@@ -694,7 +694,7 @@
       "valid_to": "2024-12-31",
       "ruleset_id": "ccnl/dirigenza-sanitaria-medico-veterinaria-aran",
       "ruleset_version": "2026.2",
-      "source_hash": "a534d540ff721e70755af8086bdaf249d85b26f3e32250e5c07a2a15496fd285",
+      "source_hash": "10142eeb40b1a11c8aa46f21df0e5555307eaaa87f3502c95a9d38b79d8d08b8",
       "source_type": "institutional_secondary",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/dirigenza-sanitaria-medico-veterinaria-aran.json.gz"
@@ -728,7 +728,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/dmo-federdistribuzione",
       "ruleset_version": "2026.2",
-      "source_hash": "2a3477aad9288fad845445f15b8e6f1f107c8f7ed0d7c0018a95ba297b73c9e2",
+      "source_hash": "0edf1baab07103ce41ad78e7066b08a19c085d93bf1d80c36b0f1536f72dfe94",
       "source_type": "contracting_party",
       "owner": "maintainer",
       "wheel_resource": "agreement/dmo-federdistribuzione.json.gz"
@@ -745,7 +745,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/edilizia-ance-impiegati",
       "ruleset_version": "2026.2",
-      "source_hash": "0e1faadf241823706b61f3803765615c6875f705c227d7adec967544e668e414",
+      "source_hash": "823d4ecd7068c9c476a0e933125988ba92f19ab6ecf210ef5fc7040cc54dabbf",
       "source_type": "contracting_party",
       "owner": "maintainer",
       "wheel_resource": "agreement/edilizia-ance-impiegati.json.gz"
@@ -779,7 +779,7 @@
       "valid_to": "2028-09-30",
       "ruleset_id": "ccnl/edilizia-artigianato-cna",
       "ruleset_version": "2026.2",
-      "source_hash": "481af73cd75ee75000b86f851b0c7925e7056c1593af750b86b43f09a8e8958d",
+      "source_hash": "945f3676848d2d3c4ecbd1fc626b778ce4d89cf8814ec03072a4e87578c2ba3f",
       "source_type": "commercial_secondary",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/edilizia-artigianato-cna.json.gz"
@@ -1445,7 +1445,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/materiali-costruzione-lapidei-confapi",
       "ruleset_version": "2026.2",
-      "source_hash": "a9fda6a0d93a5a06c3c54b48776d81afe156738702781e0b383312f2cc7827ef",
+      "source_hash": "18f3ce4d5f866fd6f3687a5615408e450fdf209e04cc73cb662398e062c5271f",
       "source_type": "contracting_party",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/materiali-costruzione-lapidei-confapi.json.gz"
@@ -1496,7 +1496,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/metalmeccanico-confapi",
       "ruleset_version": "2026.2",
-      "source_hash": "8d9d7abf5ca3985e29659d9888ae89e60fe133466c03c316a8093a6c133c9e9b",
+      "source_hash": "9c233c0a2c7cf60bf8479072809f08edf8cad640207fcad6746e4fb87ba61c85",
       "source_type": "contracting_party",
       "owner": "maintainer",
       "wheel_resource": "agreement/metalmeccanico-confapi.json.gz"
@@ -1581,7 +1581,7 @@
       "valid_to": "2026-12-31",
       "ruleset_id": "ccnl/noleggio-autobus-conducente-anav",
       "ruleset_version": "1.0.0",
-      "source_hash": "ae9a7e5af0511f3aaa3e254cd4419b9c3fb8426a91b53e5b913f20f22357e950",
+      "source_hash": "c5904a2a8f11cb390d02dc9850271a0b20cc444c7f83ae0fc885eda8150bb53d",
       "source_type": "contracting_party",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/noleggio-autobus-conducente-anav.json.gz"
@@ -1632,7 +1632,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/operai-agricoli-florovivaisti",
       "ruleset_version": "2026.2",
-      "source_hash": "e1924291f80e42b15716f37f1c3ca4e07f23166babdd0e7c9af3d6dd60ccb2d2",
+      "source_hash": "e969dd197e247e4a1b281c5fdf32e79d4440ed00292dc7609ae84e25130905ba",
       "source_type": "contracting_party",
       "owner": "maintainer",
       "wheel_resource": "agreement/operai-agricoli-florovivaisti.json.gz"
@@ -1683,7 +1683,7 @@
       "valid_to": "2027-12-31",
       "ruleset_id": "ccnl/ortofrutticoli-agrumari",
       "ruleset_version": "2024.1",
-      "source_hash": "b440f71f827b8a3ae5ccd409fbb6dfbad504152496ac1fb1a89d71b07ce47087",
+      "source_hash": "d4bcf36fc9f4971a6d452eff2fd9151c7b4f637ebf9572c31c7c1da9433b7b09",
       "source_type": "contracting_party",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/ortofrutticoli-agrumari.json.gz"
@@ -1904,7 +1904,7 @@
       "valid_to": "2024-12-31",
       "ruleset_id": "ccnl/sanita-aran",
       "ruleset_version": "2026.2",
-      "source_hash": "cb25b23b87a2f885320e60426a5a8bd168b4ab187abf2689977674e94111e0c2",
+      "source_hash": "ba74142e85d4723ff41687c7bce858ec02887e2f16356120a014db7f56bfe668",
       "source_type": "commercial_secondary",
       "owner": "maintainer",
       "wheel_resource": "agreement/sanita-aran.json.gz"
@@ -2040,7 +2040,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/studi-professionali-confprofessioni",
       "ruleset_version": "2026.2",
-      "source_hash": "33ab9b6713a4a23ed7658248f679fa26c29d5cbd510dd3212612004cf391a752",
+      "source_hash": "9f72362b83129f33365b2c5a3dc4371df7023cc770ee0d99e6bd743e9bd6d2dc",
       "source_type": "contracting_party",
       "owner": "maintainer",
       "wheel_resource": "agreement/studi-professionali-confprofessioni.json.gz"
@@ -3278,7 +3278,7 @@
       "valid_to": null,
       "ruleset_id": null,
       "ruleset_version": null,
-      "source_hash": "545324a3897125908f736e278ec79b36a0ac4749011d1c5c133e23eba41a97fb",
+      "source_hash": "f0b6f70da91d3c9135c1609d3d63a1d36d582638575835bf181baa3be60c2c56",
       "source_type": null,
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "census/dmo-federdistribuzione.json.gz",
@@ -4158,7 +4158,7 @@
       "valid_to": null,
       "ruleset_id": null,
       "ruleset_version": null,
-      "source_hash": "0a442c1087a87de86fd49ba336c03f2db9b46a1cf0f2ae62c2ecfc69acf1987f",
+      "source_hash": "efd3594a3112df6596ca687e780a404ba8d2db80ea612f362c60b2bfb9467655",
       "source_type": null,
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "census/metalmeccanico-confapi.json.gz",
@@ -4638,7 +4638,7 @@
       "valid_to": null,
       "ruleset_id": null,
       "ruleset_version": null,
-      "source_hash": "6854629c76a25121e723dc51243921543bc12a5f8409e5464b292219d9cda085",
+      "source_hash": "a52758472c75e61941e73c87e52bf33f2cef1e8ab7c6ecb36d09f990472ae146",
       "source_type": null,
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "census/sanita-aran.json.gz",
@@ -4798,7 +4798,7 @@
       "valid_to": null,
       "ruleset_id": null,
       "ruleset_version": null,
-      "source_hash": "882e8a90aba37dea6af6243e15f5e4dca3c96a8630976a2d09ce585b69331c8c",
+      "source_hash": "1ecc08450ba1b15a7b9dbe920a4281686b61db694ae75ea14ce6a04aaada644c",
       "source_type": null,
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "census/studi-professionali-confprofessioni.json.gz",

@@ -124,6 +124,18 @@ class SicknessEpisode:
             another.  The pay of the days of an earlier run is not taken back.
         checked_until: Last day of the illness an earlier check confirmed,
             whose pay is kept; read with ``missed_check_on``.
+        wage_guarantee_net: Pay the worker would have had, not ill, for the
+            sick days of the month of the run the CCNL pays, while a cassa
+            integrazione or a contratto di solidarietà reduced the hours: the
+            hours to work and the integrazione salariale, net of the
+            contributions of the worker and before the income tax.  The
+            engine cannot know of a cassa integrazione by itself: ``None``
+            means there was none, and the ordinary sick pay is due.  It is an
+            amount of one run: state it anew in each month of the illness.
+            Not for a suspension at zero hours, whose integrazione salariale
+            takes the place of the INPS indemnity and of the top-up (D.Lgs.
+            148/2015 art. 3 c. 7): those days are no episode of the run.  An
+            error for a CCNL without such a clause.
 
     Raises:
         InvalidInputError: When the identifier is blank, a day is not a
@@ -133,7 +145,8 @@ class SicknessEpisode:
             :class:`SpettacoloSicknessBase`, ``agricultural_days`` is not an
             :class:`AgriculturalDays`,
             ``unjustified_absence_hours_before`` is not a non-negative
-            :class:`~decimal.Decimal`, ``certified_until`` is not a date or
+            :class:`~decimal.Decimal`, nor ``wage_guarantee_net``,
+            ``certified_until`` is not a date or
             precedes ``ended_on``, the episode ends before it starts or
             continues itself.
     """
@@ -161,6 +174,7 @@ class SicknessEpisode:
     thermal_cure: bool = False
     missed_check_on: date | None = None
     checked_until: date | None = None
+    wage_guarantee_net: Decimal | None = None
 
     def __post_init__(self) -> None:  # noqa: D105
         validate_episode(self)
