@@ -151,6 +151,7 @@ minimo contrattuale.
 | 2026-12-24 | claude-opus-5-6 (ai) | Arts. 50, 61 and 66, PDF pages 63, 83, 86, 90 and 91, and the pages of the fund for the employers. | corrected | The FASC of the impiegati and the quadri of the firms in terziario had no rule: 2.5% of the worker and 3.1% of the firm were missing from every payslip.<br>The staff the FASC covers was paid the 1% of the firm to Priamo, which art. 50 c. 2 keeps for the others. |
 | 2026-12-24 | claude-opus-5-6 (ai) | Art. 32 B cc. 2 and 13, PDF pages 50 and 51, on the page images. | corrected | The file had no measure of the damages charged to the worker: the caller stated the sum and the instalment, and nothing kept them within the clause. |
 | 2026-12-24 | claude-opus-5-6 (ai) | Art. 13 (Lavoro straordinario cc. 1 bis and 1 ter, Banca ore) and art. 63 E, PDF pages 38 to 40 and 89, on the page images. | corrected | The file had no rule on the banked overtime: a run with it was refused.<br>The file had no rule on the thermal cures: stated as an illness they were paid the percentages of the illness. |
+| 2026-12-24 | claude-opus-5-6 (ai) | Art. 37 c. 2 and art. 38 on the second-level bonus, PDF page 54 on the page image, 55 and 56 on the text layer. | corrected | The productivity bonus never entered the TFR base, against the sixth item of the list. |
 
 ## Salary table
 

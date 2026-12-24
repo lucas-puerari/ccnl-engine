@@ -1575,11 +1575,13 @@
         "section": "Art. 37"
       },
       "discriminant": "included_elements",
-      "rule": "ccnl/logistica-trasporto-confetra:termination_tfr",
-      "calculation": "termination_tfr",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Art. 37 c. 2 (p. 54): the monthly elements, the 13th and the 14th are in the TFR and the overtime is out, tested. Open: 'erogazioni di cui all'art. 38, salvo che l'esclusione dal T.F.R. sia prevista dagli accordi di secondo livello', while a BonusEvent of kind productivity_bonus never enters the TFR"
+      "rule": "src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra.json#work_rules.supplement_tfr",
+      "calculation": "src/ccnl_engine: variable_pay.tfr",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/termination/test_logistica_bonus_tfr_text.py::test_the_bonus_of_the_staff"
+      ],
+      "remediation": "Recheck art. 37 at the next renewal"
     },
     {
       "id": "termination_tfr_late_interest",

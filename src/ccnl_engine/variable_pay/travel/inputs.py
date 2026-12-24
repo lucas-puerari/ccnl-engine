@@ -43,6 +43,19 @@ _MEALS_LODGING = ("none", "one", "both")
 _TFR_BASES = ("none", "whole", "above_exempt")
 
 
+def _check_trips(event: TravelAllowanceEvent) -> None:
+    """Reject an agreed pay of the trips without the trasferta it holds.
+
+    Raises:
+        InvalidInputError: When ``daily_amount`` is missing.
+    """
+    if event.trip_pay is not None and event.daily_amount is None:
+        msg = "the agreed pay of the trips needs the flat trasferta it holds"
+        raise InvalidInputError(
+            msg, field="TravelAllowanceEvent.daily_amount", feature="travel_allowance"
+        )
+
+
 @dataclass(frozen=True)
 class TravelAllowanceEvent:
     """Daily travel allowance (indennità di trasferta) of a block of days.
@@ -140,6 +153,10 @@ class TravelAllowanceEvent:
             each paid the diaria of a transfer.
         dependent_children: Dependent children moving with the worker, each
             paid the CCNL share of it.
+        trip_pay: Pay of the trips of the block agreed under a CCNL that lets
+            the parties pay by the trip (Logistica, linee guida A): it holds
+            the overtime and the flat trasferta, stated in ``daily_amount``
+            and never paid less.  The days then have no overtime of their own.
         relocation_exempt_used: Part of the allowances of the same transfer
             already left out of the income in earlier runs of the tax year.
 
@@ -184,6 +201,7 @@ class TravelAllowanceEvent:
     harsh_site: bool = False
     sick_days: int = 0
     sick_days_before: int = 0
+    trip_pay: Decimal | None = None
 
     def __post_init__(self) -> None:  # noqa: D105
         feature = "travel_allowance"
@@ -200,6 +218,14 @@ class TravelAllowanceEvent:
             positive=True,
             optional=True,
         )
+        require_decimal(
+            self.trip_pay,
+            f"{name}.trip_pay",
+            feature=feature,
+            positive=True,
+            optional=True,
+        )
+        _check_trips(self)
         for hours, most in _TRAVEL_SPANS:
             require_decimal(
                 getattr(self, hours),

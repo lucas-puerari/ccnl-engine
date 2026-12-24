@@ -10675,7 +10675,7 @@
     "effective_until": null,
     "source": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
     "verification_status": "unverified",
-    "source_hash": "25e2c85fbed26626ccd1cf12785985676aaaffd4c7cda072c7fa6d3e6b4eaf1f",
+    "source_hash": "0c11151863fad38c249be08ff3141918da8b4ab26d052f238e13e2b6eab0047b",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -12816,7 +12816,33 @@
         "L110",
         "L116",
         "L119"
-      ]
+      ],
+      "trip_agreement": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "ccnl-logistica-testo-unico-2025",
+            "title": "CCNL Logistica, Trasporto Merci e Spedizione 6 dicembre 2024, testo unico (Verbale di accordo 25 settembre 2025)",
+            "kind": "associazione",
+            "url": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
+            "published_on": "2025-09-25",
+            "sha256": "99d743d0924958c9cea8e80ec97377763090ad2b3b84d1a4bb8aa5900f0d6e24"
+          },
+          "page": "116-117",
+          "section": "Linee guida per forfettizzazione, A",
+          "quote": "assicura al lavoratore, anche nel caso in cui il totale dei compensi per viaggio, diviso per le giornate di attività in trasferta, dia un importo giornaliero inferiore a quello dell’indennità forfettizzata di trasferta, il pagamento di tale indennità forfettizzata, che costituisce, il valore giornaliero minimo irriducibile"
+        },
+        "transformation": "The caller states the agreed pay of the trips of the block and the flat trasferta of a day; what is above the flat trasferta is overtime, wholly taxable and out of the TFR. The division is on the days of the event: one event for the month reads the clause as the text does. 'In questo modo [...] il lavoratore riceve un compenso non inferiore al 75 per cento circa del compenso che riceverebbe per l’attività prestata nella misura massima consentita' is read as the effect of the method, not as a second floor: 'circa', and no text fixes the hours of the largest activity.",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-24T04:01:30Z",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-24T04:01:30Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-24-ai-logistica-trasporto-confetra-viaggiante-trips"
+        }
+      }
     },
     "parental_hourly": {
       "provenance": {
@@ -13062,6 +13088,7 @@
     "supplement_tfr": {
       "overtime": "excluded",
       "premiums": "excluded",
+      "second_level_bonus": "included",
       "provenance": {
         "status": "verified",
         "location": {
@@ -13077,7 +13104,7 @@
           "section": "Art. 37 c. 2 - Trattamento di fine rapporto",
           "quote": "La retribuzione annua da prendere in considerazione agli effetti del T.F.R. è quella composta tassativamente dai seguenti elementi"
         },
-        "transformation": "Art. 37 c. 2 is a closed list ('tassativamente') and names neither the overtime nor the premiums of arts. 9, 10, 12, 13 and 56: all out, regular or not. The 'indennità di lavoro notturno a norma del precedente art. 16' of the list is the 0.93 of the travelling staff (p. 40), paid and counted by TravelAllowanceEvent, not the night premium of art. 12.",
+        "transformation": "Art. 37 c. 2 is a closed list ('tassativamente') and names neither the overtime nor the premiums of arts. 9, 10, 12, 13 and 56: all out, regular or not. The 'indennità di lavoro notturno a norma del precedente art. 16' of the list is the 0.93 of the travelling staff (p. 40), paid and counted by TravelAllowanceEvent, not the night premium of art. 12. 'Erogazioni di cui all'art. 38, salvo che l'esclusione dal T.F.R. sia prevista dagli accordi di secondo livello': the productivity bonus is in, and the caller states an agreement that leaves it out.",
         "note": "Read on the text layer. Cass. order 30331 of 17 November 2025 (read in full in a republication) holds that a list of some pays does not by itself leave the others out: it needs an express will. Taken: 'composta tassativamente' is that will. The other reading, a list that is only an example, would put the regular premiums in. Eight regular hours of holiday work of an I110 (123.47) would then add 9.15 to the 128.68 of the month; the night premium of art. 12 is 0% for the travelling staff.",
         "extraction": {
           "method": "ai",
@@ -14968,6 +14995,48 @@
         "findings": [
           "The file had no rule on the banked overtime: a run with it was refused.",
           "The file had no rule on the thermal cures: stated as an illness they were paid the percentages of the illness."
+        ]
+      },
+      {
+        "id": "2026-12-24-ai-logistica-trasporto-confetra-viaggiante-bonus-tfr",
+        "date": "2026-12-24",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Art. 37 c. 2 and art. 38 on the second-level bonus, PDF page 54 on the page image, 55 and 56 on the text layer.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.supplement_tfr.second_level_bonus"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
+            "sha256": "99d743d0924958c9cea8e80ec97377763090ad2b3b84d1a4bb8aa5900f0d6e24"
+          }
+        ],
+        "findings": [
+          "The productivity bonus never entered the TFR base, against the sixth item of the list."
+        ]
+      },
+      {
+        "id": "2026-12-24-ai-logistica-trasporto-confetra-viaggiante-trips",
+        "date": "2026-12-24",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Linee guida per forfettizzazione, letter A, PDF pages 116 and 117, on the page images.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.travel_allowance.trip_agreement"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
+            "sha256": "99d743d0924958c9cea8e80ec97377763090ad2b3b84d1a4bb8aa5900f0d6e24"
+          }
+        ],
+        "findings": [
+          "No input stated the agreed pay of the trips: nothing kept it above the flat trasferta of the days."
         ]
       }
     ],

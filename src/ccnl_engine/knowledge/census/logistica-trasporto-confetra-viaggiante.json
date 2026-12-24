@@ -903,11 +903,13 @@
         "section": "Allegato linee guida A"
       },
       "discriminant": "flat_trip (contract worker facts)",
-      "rule": "",
-      "calculation": "",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Linee guida per forfettizzazione, A (pp. 116-117): 'stabiliscono il numero delle ore di lavoro straordinario che, durante il mese si rendono necessarie', with 'un compenso non inferiore al 75 per cento circa del compenso che riceverebbe per l'attività prestata nella misura massima consentita'. Open: that floor, because no input states the agreed pay of the trips. Without an agreement the hours and the trasferta are paid as worked (art. 11 c. 8 a)"
+      "rule": "src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra-viaggiante.json#work_rules.travel_allowance.trip_agreement",
+      "calculation": "src/ccnl_engine: variable_pay.travel.trip",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_logistica_trips_text.py::test_the_overtime_the_trips_hold"
+      ],
+      "remediation": "Recheck the linee guida at the next renewal"
     },
     {
       "id": "overtime_night_holiday",
@@ -1893,7 +1895,8 @@
       "calculation": "src/ccnl_engine",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_logistica_travel_text.py::test_the_part_above_the_exemption_enters_the_tfr[logistica-trasporto-confetra-viaggiante]"
+        "tests/knowledge/ccnl_engine/working_time/test_logistica_travel_text.py::test_the_part_above_the_exemption_enters_the_tfr[logistica-trasporto-confetra-viaggiante]",
+        "tests/knowledge/ccnl_engine/termination/test_logistica_bonus_tfr_text.py::test_the_bonus_of_the_driver"
       ],
       "remediation": "Recheck arts. 16, 62 and 79 at the next renewal"
     },
@@ -2020,11 +2023,13 @@
         "section": "Allegato linee guida A"
       },
       "discriminant": "flat_trip (contract worker facts)",
-      "rule": "",
-      "calculation": "",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Linee guida per forfettizzazione, A (pp. 116-117): under an agreement that pays by the trip, a day away is never paid less than the flat trasferta, 'che costituisce, il valore giornaliero minimo irriducibile'. Open: that floor, because no input states the agreed pay of the trips and the flat trasferta. Without an agreement the hours and the trasferta are paid as worked (art. 11 c. 8 a)"
+      "rule": "src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra-viaggiante.json#work_rules.travel_allowance.trip_agreement",
+      "calculation": "src/ccnl_engine: variable_pay.travel.trip",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_logistica_trips_text.py::test_the_flat_trasferta_is_the_least"
+      ],
+      "remediation": "Recheck the linee guida at the next renewal"
     },
     {
       "id": "travel_allowance_foreign",
