@@ -41,7 +41,7 @@ Derived from the capability registry. The scenario features and the ones outside
 |---|---|---|
 | **Extraction method** | 🤖 AI-assisted | How the values were read from the sources |
 | **Extraction review** | 🔴 Unverified | Whether a person checked the extracted file against its sources |
-| **Rule provenance** | 62 verified / 97 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md#provenance-status)) |
+| **Rule provenance** | 66 verified / 93 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md#provenance-status)) |
 | **Ruleset confidence** | 🔴 Unverified | The confidence the ruleset declares as a whole |
 | **Readiness** | 🧪 Exploratory | Whether runs of this contract can be paid in `operational` mode ([tiers](../trust/what-is-verified.md#the-three-tiers)) |
 
@@ -77,6 +77,7 @@ gata con le seguenti modalità:
 | 2026-12-13 | claude-opus-5-5 (ai) | The notice, proposed by a separate model from the signed text in force in 2026 and checked on its pages. | corrected | Notice article read on PDF p. 64–65: every band of the table and the resignation rule checked against the proposal; 18 bands encoded. |
 | 2026-12-23 | claude-opus-5-6 (ai) | Signing date and first tranche of the renewal that set the minimo tabellare in force, read in the agreement. | corrected | The renewal is inside the signing window of L. 199/2025 art. 1 c. 7: the increment of the minimo is measured, and the 5% substitute tax applies to an eligible worker.<br>The tables of 2024 and 2025 are tranches of the CCNL of 18 July 2023, signed before the window: no 5% tax before August 2026. |
 | 2026-12-23 | claude-opus-5-6 (ai) | The una tantum of the renewal of 26 June 2026, pp. 49-50, read on the page images, and art. 10 of the stesura of 5 July 2024, pp. 20-21. | corrected | The one-off of July 2026 was missing: 700.00 at level C for the months from July 2025 to June 2026, 60 or 70% to a part time.<br>Not a share of the hours: a part time of 20 hours takes 70%, one of 10 hours 60%. |
+| 2026-12-23 | claude-opus-5-6 (ai) | Overtime: art. 35, PDF p. 63, and art. 68, p. 133 (page images); artt. 67, 74, 75, 77 and 78, p. 132 and 155 to 159 (text layer). | corrected | The overtime hour left out 1/12 of the 13th and of the premio annuo (art. 35 c. 2).<br>The hour held the E.D.R. of 1992 and the I.D.R., which art. 74 c. 1 and art. 75 leave out.<br>No rule said that the superminimo enters the hour, and a worker with one was refused.<br>30%, 50%, 65% and 85% match the text. |
 | 2026-12-24 | claude-opus-5-6 (ai) | The una tantum of 26 June 2026 of the five sezioni speciali, pp. 49-50, read on the page images, and the names of the sections, p. 3 of the stesura of 5 July 2024. | corrected | Every worker was paid the table of sezione 1: at level C 700.00 against 339.58 in sezione 2, 433.24 in sezione 3, 477.68 in sezione 4 and none in sezione 5.<br>Sections 2 to 5 have their own minimi and clauses too (pp. 23-24 and 47-48 of the renewal, pp. 178-197 of the stesura): not read into this file, so a run of those sections is not payable. |
 
 ## Salary table
