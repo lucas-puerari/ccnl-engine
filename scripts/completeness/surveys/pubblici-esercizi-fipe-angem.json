@@ -1579,6 +1579,17 @@
       "quote": "non maturano per i periodi di assenza del lavoratore senza diritto alla"
     },
     {
+      "id": "thirteenth_month",
+      "variant": "unpaid_periods",
+      "clause": "Articolo 183 comma 3; Articolo 184 comma 5",
+      "requirement_ids": [
+        "thirteenth_month_unpaid_periods"
+      ],
+      "text": 0,
+      "page": 128,
+      "quote": "saranno detratti i ratei relativi ai"
+    },
+    {
       "id": "termination_notice",
       "variant": "start_after_sickness_or_ferie",
       "clause": "Articolo 209 comma 4",

@@ -12,6 +12,7 @@ from ccnl_engine.apprenticeship.progress.rules import request_half
 from ccnl_engine.employment.apprentice.inputs import Apprentice, ApprenticeshipProgramme
 from ccnl_engine.employment.full_time.rules import part_time_ratio
 from ccnl_engine.employment.inputs import FixedTerm, Permanent
+from ccnl_engine.extra_month.injury.rules import late_injury_days
 from ccnl_engine.leave.accrual.abolished.rules import festivities_served
 from ccnl_engine.leave.accrual.absence.services import month_absences
 from ccnl_engine.leave.accrual.models import AccrualFacts
@@ -65,8 +66,16 @@ def accrual_facts(ctx: RunContext, rules: LeaveRules) -> AccrualFacts:
         ),
         unpaid_share=unpaid.share,
         parental_share=month_absences(ctx, suspended | parental).share,
+        # Commercio art. 193: past day 180 of an injury the permits stop too.
+        # Only the buckets with ``unpaid_days_unserved`` read the paid days.
         paid=month_service(
-            month.year, month.month, period, unpaid.whole | suspended, known=True
+            month.year,
+            month.month,
+            period,
+            unpaid.whole
+            | suspended
+            | late_injury_days(request.events, ctx.contract.ccnl, request.seniority),
+            known=True,
         ),
         festivities=festivities_served(competence, period, unpaid.whole | suspended),
         headcount=request.employer.headcount.value,

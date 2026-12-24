@@ -2,8 +2,9 @@
 
 Commercio level 4, hired 1 January 2026, absent for the whole of August
 2026.  The quattordicesima of June 2027 accrues from July 2026 to June 2027:
-passing the closing state of 2026 to the plan of 2027, a suspending August
-leaves eleven twelfths, an ordinary one twelve.
+passing the closing state of 2026 to the plan of 2027, August without pay leaves
+eleven twelfths: five of 2026 (July, September to December) and six of 2027
+(January to June), whatever the caller states of the suspension (art. 224).
 """
 
 from __future__ import annotations
@@ -36,10 +37,8 @@ def _august(*, suspends: bool) -> AbsenceEvent:
     )
 
 
-@pytest.mark.parametrize(("suspends", "months"), [(True, 11), (False, 12)])
-def test_the_next_year_counts_the_absence_of_the_year_before(
-    *, suspends: bool, months: int
-) -> None:
+@pytest.mark.parametrize("suspends", [True, False])
+def test_the_next_year_counts_the_absence_of_the_year_before(*, suspends: bool) -> None:
     """The 2026 state carries August into the 2027 quattordicesima."""
     engine = PayrollEngine.bundled()
     employment = commercio_l4()
@@ -57,10 +56,10 @@ def test_the_next_year_counts_the_absence_of_the_year_before(
         for w in state.accrual.extra_month_windows
         if w.kind is ExtraMonthKind.FOURTEENTH and w.payment_year == 2027
     )
-    # July to December 2026: six months, August out when it suspends.
-    assert window.matured == months - 6
+    # July to December 2026: six months, August out.
+    assert window.matured == 5
     assert window.liquidated == 0
-    assert (date(2026, 8, 15) in window.non_accruing_days) is suspends
+    assert date(2026, 8, 15) in window.non_accruing_days
 
     second = engine.calculate_competence_year(
         replace(
@@ -77,5 +76,5 @@ def test_the_next_year_counts_the_absence_of_the_year_before(
     (decision,) = [
         d for d in fourteenth.decisions if d.reason_code == "extra_month_ratei_counted"
     ]
-    assert decision.inputs["months"] == str(months)
+    assert decision.inputs["months"] == "11"
     assert decision.inputs["window_start"] == "2026-07-01"
