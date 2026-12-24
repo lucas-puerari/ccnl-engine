@@ -1647,6 +1647,7 @@
             ]
           },
           "role": "maneggio_denaro",
+          "uncommon_role": true,
           "percentage_include_individual": false,
           "percentage_rate": "0.07",
           "percentage_base_allowances": [
@@ -2027,6 +2028,7 @@
             ]
           },
           "role": "maneggio_denaro",
+          "uncommon_role": true,
           "percentage_include_individual": false,
           "percentage_rate": "0.07",
           "percentage_base_allowances": [
@@ -2407,6 +2409,7 @@
             ]
           },
           "role": "maneggio_denaro",
+          "uncommon_role": true,
           "percentage_include_individual": false,
           "percentage_rate": "0.07",
           "percentage_base_allowances": [
@@ -2787,6 +2790,7 @@
             ]
           },
           "role": "maneggio_denaro",
+          "uncommon_role": true,
           "percentage_include_individual": false,
           "percentage_rate": "0.07",
           "percentage_base_allowances": [
@@ -3167,6 +3171,7 @@
             ]
           },
           "role": "maneggio_denaro",
+          "uncommon_role": true,
           "percentage_include_individual": false,
           "percentage_rate": "0.07",
           "percentage_base_allowances": [
@@ -3547,6 +3552,7 @@
             ]
           },
           "role": "maneggio_denaro",
+          "uncommon_role": true,
           "percentage_include_individual": false,
           "percentage_rate": "0.07",
           "percentage_base_allowances": [
@@ -4463,7 +4469,7 @@
     "effective_from": "2024-10-01",
     "source": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/AziendeTermali_CCNL_2024_2027_08102024.pdf",
     "verification_status": "unverified",
-    "source_hash": "88e0791ccc606b4b9b92c6874bde466274d773ba9091cb5c51d6084d77e2422c",
+    "source_hash": "cab47e3028bfd749cfd92a9acbfb15ec1caf8037c93e20f04001fbf3a0b7c352",
     "published_at": "2026-09-12",
     "source_type": "commercial_secondary"
   },
@@ -8099,6 +8105,28 @@
         ]
       },
       {
+        "id": "2026-12-23-ai-aziende-termali-federterme-cash-role",
+        "date": "2026-12-23",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Whether the cash allowance belongs to a common job of the level.",
+        "independence": "same_process",
+        "checked": [
+          "levels[*].fixed_allowances[MANEGGIO_DENARO]"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/AziendeTermali_CCNL_2024_2027_08102024.pdf",
+            "sha256": "5032131e3e3742dabdea2ad11a074fb602c965cb9e0b34c77d73d04e9623c0a5"
+          }
+        ],
+        "findings": [
+          "Art. 49 (p. 58): the impiegato 'la cui normale mansione consiste nel maneggio di denaro'. The job lists (pp. 26-29) name no cashier and no job that takes money, at any level.",
+          "At the levels 5, 4, 4S, 3, 2, 1 a run without the roles has a notice in place of a block. No amount changes."
+        ]
+      },
+      {
         "id": "2026-12-24-ai-aziende-termali-federterme-rests-tfr",
         "date": "2026-12-24",
         "reviewer": "claude-opus-5-6",
@@ -8242,6 +8270,31 @@
         "findings": [
           "MATCH: minimo, contingenza, scatti and superminimo are in, the refund of the travel costs is out.",
           "Noted: art. 41 III does not list the elements; the list of art. 24 XII is given for the premiums of the overtime, which is the strongest argument against."
+        ]
+      },
+      {
+        "id": "2026-12-24-gpt-aziende-termali-federterme-cash-role-recheck",
+        "date": "2026-12-24",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "scope": "The jobs that handle money at each level, on the text of the pages alone, without the data nor our reading.",
+        "independence": "separate_model",
+        "checked": [
+          "levels[*].fixed_allowances[MANEGGIO_DENARO]"
+        ],
+        "rechecks": [
+          "2026-12-23-ai-aziende-termali-federterme-cash-role"
+        ],
+        "outcome": "confirmed",
+        "sources": [
+          {
+            "url": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/AziendeTermali_CCNL_2024_2027_08102024.pdf",
+            "sha256": "5032131e3e3742dabdea2ad11a074fb602c965cb9e0b34c77d73d04e9623c0a5"
+          }
+        ],
+        "findings": [
+          "MATCH: none at the levels 1 to 5. The jobs of invoicing, of the bar and of the reception do not say that the worker takes money.",
+          "Level 6 was not among the pages: it has no such mark in the file."
         ]
       }
     ],
