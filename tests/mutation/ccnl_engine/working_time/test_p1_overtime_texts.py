@@ -101,7 +101,7 @@ def test_artisan_saturday_overtime_doubles_after_three_hours() -> None:
     saturday = {
         b.hour_threshold_per_day: b.rate.periods[-1].value
         for b in rules.time_supplements.overtime_bands
-        if "saturday" in b.applies_to_kinds
+        if "saturday" in b.applies_to_kinds and "5" in b.levels
     }
 
     assert saturday == {None: Decimal("0.25"), 3: Decimal("0.50")}
