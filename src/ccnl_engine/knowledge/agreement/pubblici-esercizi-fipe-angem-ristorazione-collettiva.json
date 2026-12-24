@@ -4321,7 +4321,7 @@
     "effective_until": null,
     "source": "https://www.fipe.it/wp-content/uploads/2025/02/Tabelle-retributive-2024.pdf",
     "verification_status": "unverified",
-    "source_hash": "81cf76a9dbcd249fb2b4e6888e3084c5f769da6bd0baa967c0229c05f6d5d05d",
+    "source_hash": "a2f876125b3b02c96eee69674dafdb92fa7fbf3c08214896a0d3627d47cbd45a",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -5156,7 +5156,7 @@
               "verification_status": "unverified",
               "effective_from": "2018-02-08"
             },
-            "note": "The 32 hours of the abolished festivities, kept apart from the rest of the 104 hours because Art. 114 c.4 grants only them to the hires after 1 January 2018 for two years. Cumulated month fractions (c.13) not modelled."
+            "note": "The 32 hours of the abolished festivities, kept apart from the rest of the 104 hours because Art. 114 c.4 grants only them to the hires after 1 January 2018 for two years. The month fractions of c. 13 are cumulated (month_credit)."
           }
         },
         {
@@ -7078,7 +7078,7 @@
         "date": "2026-12-24",
         "reviewer": "gpt-6-sol",
         "reviewer_kind": "ai",
-        "scope": "Recheck by a separate model in six parts, with 71 open questions on the page images and on the text of the fund, INPS and law documents. It had neither the file nor our answers; signatures were masked. Part 1: arts. 11 to 144 of the CCNL of 8 February 2018 (24 pages). Part 2: arts. 111 to 217 and the renewal of 5 June 2024 (25 pages). Part 3: art. 1, title X (change of contractor), arts. 53, 65-76, 124-134 and 182, Allegati C and F, the pay tables of 26 June 2024, the regulation of Fondo Est, the instructions of Fon.Te. and INPS circ. 71/1985 and 235/1992. Part 4: arts. 13, 111, 114 and 153. Part 5: 4 October in L. 260/1949, L. 90/1954 and L. 151/2025. Part 6: the pay before the renewal, arts. 157-160, 207-210 and 217. Each answer was compared with the file by the process that keeps this file.",
+        "scope": "Recheck by a separate model in seven parts, with 72 open questions on the page images and on the text of the fund, INPS and law documents. It had neither the file nor our answers; signatures were masked. Part 1: arts. 11 to 144 of the CCNL of 8 February 2018 (24 pages). Part 2: arts. 144 to 217 and the renewal of 5 June 2024 (25 pages). Part 3: art. 1, title X (change of contractor), arts. 53, 65-76, 124-134 and 182, Allegati C and F, the pay tables of 26 June 2024, the regulation of Fondo Est, the instructions of Fon.Te. and INPS circ. 71/1985 and 235/1992. Part 4: arts. 13, 111, 114 and 153. Part 5: 4 October in L. 260/1949, L. 90/1954 and L. 151/2025. Part 6: the pay before the renewal, arts. 157-160, 207-210 and 217. Part 7: whether arts. 95-97 cover the collective catering. Each answer was compared with the file by the process that keeps this file.",
         "independence": "separate_model",
         "checked": [
           "apprenticeship",
@@ -7188,11 +7188,11 @@
           "MATCH: no value of the file is contradicted. The totals of the ten levels at the five dates of the table of the collective catering, the pay before the renewal, the hourly pay of the extra staff, the increments, the notice, the funds, the union dues and the meals are the same.",
           "INPS circ. 71/1985 names the 'mense aziendali' among the firms that owe the additional 0.77% when the contract of the pubblici esercizi includes them: the sickness regime of the file.",
           "SILENT, declared in the file: the length of the notice after a change of contractor (arts. 208, 229 and 230): the reader finds the count of the new employment alone in line with 'ex novo' and the other in need of a rule the pages do not have; the premium of the overtime done on a holiday or on the weekly rest day (arts. 126-132); regular overtime in the TFR base (art. 217, which sends to L. 297/1982).",
-          "AMBIGUOUS, declared in the file: the superminimo in the hourly pay (arts. 157, 159 and 160); 'sola maggiorazione' for the hours added under an elastic clause (art. 82); the enrolment fee of Fondo Est for a full-time fixed term.",
+          "AMBIGUOUS, declared in the file: the superminimo in the hourly pay (arts. 157, 159 and 160); 'sola maggiorazione' for the hours added under an elastic clause (art. 82); the enrolment fee of Fondo Est for a full-time fixed term; whether the collective catering is among 'il personale dei Pubblici Esercizi' of art. 95: art. 11 c. 6 and the headings are for it, the list of art. 1 against it, and the pages do not settle it.",
           "It read as struck out some lines crossed by the scanner's line, the same on every page (arts. 114 c. 1, 164 and 194): they are in force.",
-          "4 October 2026 on a Sunday: neither the agreement nor the three laws give the extra day to a worker paid by the month. The note of the holidays, which left it open, says so now.",
+          "4 October 2026 on a Sunday: on the agreement and on the three laws it finds 'no established extra day's pay' for a worker paid by the month. It calls the agreement silent on the day by name, and ambiguous on whether art. 131 could take in a later holiday in spite of its list; the file reads the list as closed. The note of the holidays, which left it open, says so now.",
           "Added to the note on the apprentices, no value moved: the cap of art. 68 c. 4 on their net pay is never reached.",
-          "Not read by it: whether the collective catering is among 'il personale dei Pubblici Esercizi' of art. 95, a declared reading of this file; it reports the words alone. Art. 2120 c.c., to which art. 217 sends."
+          "Not read by it: art. 2120 c.c., to which art. 217 sends, and the CCNL Turismo of 2010, a ground of the reading of art. 95."
         ]
       }
     ],
