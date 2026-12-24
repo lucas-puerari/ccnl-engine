@@ -371,6 +371,42 @@
       ],
       "uncovered": []
     },
+    "logistica-trasporto-confetra-viaggiante": {
+      "scenarios": [
+        {
+          "scenario": "ordinary_month",
+          "level": "C3",
+          "period": "2026-03",
+          "provider": "PagheOpen 02.80.34",
+          "matched": [
+            "gross",
+            "employee_contributions"
+          ],
+          "explained": [
+            "employer_contributions",
+            "tax",
+            "net",
+            "tfr",
+            "employer_cost"
+          ],
+          "not_compared": [
+            "base_salary"
+          ]
+        }
+      ],
+      "covered": [
+        "gross",
+        "employee_contributions",
+        "employer_contributions",
+        "tax",
+        "net",
+        "tfr",
+        "employer_cost"
+      ],
+      "uncovered": [
+        "base_salary"
+      ]
+    },
     "logistica-trasporto-confetra": {
       "scenarios": [
         {
