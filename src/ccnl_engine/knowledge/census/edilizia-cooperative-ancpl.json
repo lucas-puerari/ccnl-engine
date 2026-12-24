@@ -1320,11 +1320,13 @@
         "section": "Art. 36"
       },
       "discriminant": "impiegati_base",
-      "rule": "none (no clause-specific bundle value and no engine entitlement path)",
+      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-cooperative-ancpl.json#levels[*].fixed_allowances[EDR].tfr_relevant",
       "calculation": "termination_tfr",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement Art. 36 impiegati_base with the quoted eligibility and values in the ANCPL bundle and an engine calculation; collect a clause-specific ANCPL test."
+      "state": "unverified",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/severance/test_building_cooperative_tfr_text.py::test_the_month_has_no_edr[4]"
+      ],
+      "remediation": "The EDR, which the list does not name, is out. Test the other elements of the list: the special indemnity of art. 82, the mensa and the galleria."
     },
     {
       "id": "termination_tfr_operai_base",
@@ -1335,11 +1337,13 @@
         "section": "Art. 36"
       },
       "discriminant": "operai_base",
-      "rule": "none (no clause-specific bundle value and no engine entitlement path)",
+      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-cooperative-ancpl.json#levels[*].fixed_allowances[EDR].tfr_relevant",
       "calculation": "termination_tfr",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement Art. 36 operai_base with the quoted eligibility and values in the ANCPL bundle and an engine calculation; collect a clause-specific ANCPL test."
+      "state": "unverified",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/severance/test_building_cooperative_tfr_text.py::test_the_month_has_no_edr[op]"
+      ],
+      "remediation": "The EDR, which the list does not name, is out. Test the other elements of the list: the elements of the hourly pay."
     },
     {
       "id": "territorial_allowance_frozen",

@@ -1022,6 +1022,47 @@
           }
         }
       }
+    ],
+    "renewals": [
+      {
+        "signed_on": "2025-04-15",
+        "tables_from": "2025-04-01",
+        "source": {
+          "source_document": {
+            "document_id": "edilizia-pmi-confapi-aniem-ccnl-testo",
+            "title": "Contratto collettivo nazionale di lavoro lavoratori della piccola e media industria delle costruzioni edilizie e affini, 15 aprile 2025",
+            "kind": "associazione",
+            "url": "https://www.filleacgil.net/images/ORGANIZZAZIONE/CONTRATTI_E_TABELLE/EDILIZIA/CCNL%20_Aniem_Confapi%20Armonizzato_15042025.pdf",
+            "published_on": "2025-04-15",
+            "sha256": "25828567c377c4892c46d6e1c47734aef275933f4a3619ee74dc424fd080dcba"
+          },
+          "page": "188",
+          "section": "Allegato B, Aumenti and Nuovi minimi, column 01/04/2025",
+          "quote": "IV 140 Assistenti tecnici già inquadrati in 3° 245,00 140,00 105,00 1523,17 1628,17"
+        },
+        "minimum_before": {
+          "1": "987.99",
+          "2": "1155.94",
+          "3": "1284.38",
+          "4": "1383.17",
+          "5": "1481.98",
+          "6": "1778.36",
+          "7": "1975.96"
+        },
+        "minimum_before_source": {
+          "source_document": {
+            "document_id": "edilizia-pmi-confapi-aniem-ccnl-testo",
+            "title": "Contratto collettivo nazionale di lavoro lavoratori della piccola e media industria delle costruzioni edilizie e affini, 15 aprile 2025",
+            "kind": "associazione",
+            "url": "https://www.filleacgil.net/images/ORGANIZZAZIONE/CONTRATTI_E_TABELLE/EDILIZIA/CCNL%20_Aniem_Confapi%20Armonizzato_15042025.pdf",
+            "published_on": "2025-04-15",
+            "sha256": "25828567c377c4892c46d6e1c47734aef275933f4a3619ee74dc424fd080dcba"
+          },
+          "page": "188",
+          "section": "Allegato B, the Nuovi minimi of 01/04/2025 less the Aumenti of the same day (level 4: 1,523.17 - 140.00)",
+          "quote": "IV 140 Assistenti tecnici già inquadrati in 3° 245,00 140,00 105,00 1523,17 1628,17"
+        }
+      }
     ]
   },
   "apprenticeship": [
@@ -2401,6 +2442,49 @@
             }
           },
           "apprenticeship_pct_relevant": false
+        },
+        {
+          "code": "QUADRI_FUNZIONE",
+          "description": "Indennità di funzione dei quadri (art. 76)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2025-04-01",
+                "valid_until": null,
+                "value": "140.00"
+              }
+            ]
+          },
+          "role": "quadro",
+          "tfr_relevant": true,
+          "apprenticeship_pct_relevant": true,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "edilizia-pmi-confapi-aniem-ccnl-testo",
+                "title": "Contratto collettivo nazionale di lavoro lavoratori della piccola e media industria delle costruzioni edilizie e affini, 15 aprile 2025",
+                "kind": "associazione",
+                "url": "https://www.filleacgil.net/images/ORGANIZZAZIONE/CONTRATTI_E_TABELLE/EDILIZIA/CCNL%20_Aniem_Confapi%20Armonizzato_15042025.pdf",
+                "published_on": "2025-04-15",
+                "sha256": "25828567c377c4892c46d6e1c47734aef275933f4a3619ee74dc424fd080dcba"
+              },
+              "page": "102",
+              "section": "Art. 76 Regolamentazione speciale per i quadri, Indennità di funzione",
+              "quote": "A decorrere dal 1° giugno 2008 l’indennità di funzione è stabilita in un importo pari a 140 euro mensili. Tale indennità è utile ai fini degli artt. 52, 53, 57, 62, 63, 64, 65, 66, 67, 68, 71, 72 e 99."
+            },
+            "transformation": "EUR 140 a month to the quadri from 1 June 2008, paid to a worker holding the role 'quadro': level 7 is also the one of the impiegati di 1a super, who have no allowance. It counts for the 13th month (art. 63), the premio annuo (64), the premio di fedeltà (65), sickness (66), injury (67), maternity (68), notice (71) and the TFR (72). This text, unlike those of the ANCE and of the artisans, does not let an individual superminimo absorb it. Arts. 52 (caissons and tunnels) and 57 (transfer), where it also counts, are not computed for the impiegati of this CCNL.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-24T09:09:06Z",
+              "effective_from": "2025-04-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-24T09:09:06Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-24-ai-edilizia-pmi-confapi-aniem-quadri"
+            }
+          }
         }
       ],
       "provenance": {
@@ -2430,7 +2514,7 @@
     "effective_until": null,
     "source": "https://www.filleacgil.net/images/ORGANIZZAZIONE/CONTRATTI_E_TABELLE/EDILIZIA/CCNL%20_Aniem_Confapi%20Armonizzato_15042025.pdf",
     "verification_status": "verified",
-    "source_hash": "9e25b19c46cf478b193b1f9a864cd2d792b3a0b8cd47093bd02ec1d7161468e4",
+    "source_hash": "6331caf6491a838c0bb31250cb6f8348a3f8a58e4871d08cfda51c442161cf9f",
     "published_at": "2026-09-18",
     "source_type": "contracting_party"
   },
@@ -3429,17 +3513,23 @@
           "section": "Art. 66 Trattamento in caso di malattia (impiegati)",
           "quote": "1) per anzianità di servizio fino a 2 anni compiuti: conservazione del posto e corresponsione dell’intero trattamento economico per mesi 6; [...] 2) per anzianità di servizio da oltre 2 anni fino a 6 anni compiuti: conservazione del posto per mesi 9 e corresponsione dell’intero trattamento economico per i primi 6 mesi e del 50% per i restanti mesi; 3) per anzianità di servizio superiore a 6 anni compiuti: conservazione del posto per mesi 12 e corresponsione dell’intero trattamento economico per i primi 6 mesi, del 75% per i successivi 3 mesi e del 50% per i restanti mesi. Nel caso di più malattie o di ricadute nella stessa malattia non potranno essere superati i seguenti periodi massimi complessivi di conservazione del posto: a) mesi 9 in un periodo di 30 mesi per gli aventi anzianità di cui al punto 1); b) mesi 12 in un periodo di 30 mesi per gli aventi anzianità di cui al punto 2); c) mesi 15 in un periodo di 30 mesi per gli aventi anzianità di cui al punto 3). Per i 3 mesi aggiuntivi di cui alle lett. a), b), c) del comma precedente l’impiegato ha diritto alla corresponsione dell’intero trattamento economico per il 1° mese e del 50% per i mesi restanti."
         },
-        "transformation": "The employer pays the Art. 45 items 1-9 (the INPS pays no indemnity to the impiegati of the industry). One illness and its relapses (reset_after_days 1): up to two years of seniority 6 months (183 days) in full; from two to six years 9 months, 6 in full and 3 at 50%; above six years 12 months, 6 in full, 3 at 75% and 3 at 50%. Several illnesses or relapses: 9, 12 or 15 months in a window of 30 months (274, 365, 456 days). The three extra months: the first month 31 days of the count past the single comporto (184-214, 275-305, 366-396) in full, the rest to the aggregate at 50%, at the rate of the extra month, not the one of their illness. The first month is 31 days, the longest month: maintainer decision of 2026-12-07 (general criterion: worker-favourable reading). The bands of each illness restart with a new illness within the aggregate (reset_after_days 1), the extra months do not (q4 reading, worker-favourable). The quadri take the rules of the impiegati. 'Oltre N anni' starts at 12 x N completed months: with a recognised start date, the anniversary is the first day after N whole years (corrected on 2026-12-22 from 12 x N + 1, a month late).",
+        "transformation": "The employer pays the Art. 45 items 1-9 (the INPS pays no indemnity to the impiegati of the industry). One illness and its relapses (reset_after_days 1): up to two years of seniority 6 months (183 days) in full; from two to six years 9 months, 6 in full and 3 at 50%; above six years 12 months, 6 in full, 3 at 75% and 3 at 50%. Several illnesses or relapses: 9, 12 or 15 months in a window of 30 months (274, 365, 456 days). The three extra months: the first month 31 days of the count past the single comporto (184-214, 275-305, 366-396) in full, the rest to the aggregate at 50%, at the rate of the extra month, not the one of their illness. The first month is 31 days, the longest month: maintainer decision of 2026-12-07 (general criterion: worker-favourable reading). The bands of each illness restart with a new illness within the aggregate (reset_after_days 1), the extra months do not (q4 reading, worker-favourable). The quadri take the rules of the impiegati. 'Oltre N anni' starts at 12 x N completed months: with a recognised start date, the anniversary is the first day after N whole years (corrected on 2026-12-22 from 12 x N + 1, a month late). Art. 66 measures it on nn. 1 to 9 of art. 45: out of it are the indennità sostitutiva di mensa (n. 11) and the trasporto, one of the 'altre indennità aventi carattere specifico' (n. 15), when the employer states them as elements of a second-level agreement with the codes 'mensa' and 'trasporto' (PDF pp. 85-86, 96, read on the images). The EDR is in neither list and stays in the sick pay.",
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-5",
           "extraction_timestamp": "2026-12-07T21:00:00Z",
           "effective_from": "2025-04-01",
           "verified_by": "claude-opus-5-6",
-          "verified_at": "2026-12-22T20:00:12Z",
+          "verified_at": "2026-12-24T09:10:27Z",
           "verification_status": "verified",
-          "review_id": "2026-12-22-ai-edilizia-pmi-confapi-aniem-seniority-threshold"
+          "review_id": "2026-12-24-ai-edilizia-pmi-confapi-aniem-sick-pay-elements"
         }
+      },
+      "owed": {
+        "excluded": [
+          "mensa",
+          "trasporto"
+        ]
       }
     },
     "sickness_rules_by_category": {
@@ -3649,17 +3739,23 @@
             "section": "Art. 66 Trattamento in caso di malattia (impiegati)",
             "quote": "1) per anzianità di servizio fino a 2 anni compiuti: conservazione del posto e corresponsione dell’intero trattamento economico per mesi 6; [...] 2) per anzianità di servizio da oltre 2 anni fino a 6 anni compiuti: conservazione del posto per mesi 9 e corresponsione dell’intero trattamento economico per i primi 6 mesi e del 50% per i restanti mesi; 3) per anzianità di servizio superiore a 6 anni compiuti: conservazione del posto per mesi 12 e corresponsione dell’intero trattamento economico per i primi 6 mesi, del 75% per i successivi 3 mesi e del 50% per i restanti mesi. Nel caso di più malattie o di ricadute nella stessa malattia non potranno essere superati i seguenti periodi massimi complessivi di conservazione del posto: a) mesi 9 in un periodo di 30 mesi per gli aventi anzianità di cui al punto 1); b) mesi 12 in un periodo di 30 mesi per gli aventi anzianità di cui al punto 2); c) mesi 15 in un periodo di 30 mesi per gli aventi anzianità di cui al punto 3). Per i 3 mesi aggiuntivi di cui alle lett. a), b), c) del comma precedente l’impiegato ha diritto alla corresponsione dell’intero trattamento economico per il 1° mese e del 50% per i mesi restanti."
           },
-          "transformation": "The employer pays the Art. 45 items 1-9 (the INPS pays no indemnity to the impiegati of the industry). One illness and its relapses (reset_after_days 1): up to two years of seniority 6 months (183 days) in full; from two to six years 9 months, 6 in full and 3 at 50%; above six years 12 months, 6 in full, 3 at 75% and 3 at 50%. Several illnesses or relapses: 9, 12 or 15 months in a window of 30 months (274, 365, 456 days). The three extra months: the first month 31 days of the count past the single comporto (184-214, 275-305, 366-396) in full, the rest to the aggregate at 50%, at the rate of the extra month, not the one of their illness. The first month is 31 days, the longest month: maintainer decision of 2026-12-07 (general criterion: worker-favourable reading). The bands of each illness restart with a new illness within the aggregate (reset_after_days 1), the extra months do not (q4 reading, worker-favourable). The quadri take the rules of the impiegati. 'Oltre N anni' starts at 12 x N completed months: with a recognised start date, the anniversary is the first day after N whole years (corrected on 2026-12-22 from 12 x N + 1, a month late).",
+          "transformation": "The employer pays the Art. 45 items 1-9 (the INPS pays no indemnity to the impiegati of the industry). One illness and its relapses (reset_after_days 1): up to two years of seniority 6 months (183 days) in full; from two to six years 9 months, 6 in full and 3 at 50%; above six years 12 months, 6 in full, 3 at 75% and 3 at 50%. Several illnesses or relapses: 9, 12 or 15 months in a window of 30 months (274, 365, 456 days). The three extra months: the first month 31 days of the count past the single comporto (184-214, 275-305, 366-396) in full, the rest to the aggregate at 50%, at the rate of the extra month, not the one of their illness. The first month is 31 days, the longest month: maintainer decision of 2026-12-07 (general criterion: worker-favourable reading). The bands of each illness restart with a new illness within the aggregate (reset_after_days 1), the extra months do not (q4 reading, worker-favourable). The quadri take the rules of the impiegati. 'Oltre N anni' starts at 12 x N completed months: with a recognised start date, the anniversary is the first day after N whole years (corrected on 2026-12-22 from 12 x N + 1, a month late). Art. 66 measures it on nn. 1 to 9 of art. 45: out of it are the indennità sostitutiva di mensa (n. 11) and the trasporto, one of the 'altre indennità aventi carattere specifico' (n. 15), when the employer states them as elements of a second-level agreement with the codes 'mensa' and 'trasporto' (PDF pp. 85-86, 96, read on the images). The EDR is in neither list and stays in the sick pay.",
           "extraction": {
             "method": "ai",
             "model": "claude-opus-5-5",
             "extraction_timestamp": "2026-12-07T21:00:00Z",
             "effective_from": "2025-04-01",
             "verified_by": "claude-opus-5-6",
-            "verified_at": "2026-12-22T20:00:12Z",
+            "verified_at": "2026-12-24T09:10:27Z",
             "verification_status": "verified",
-            "review_id": "2026-12-22-ai-edilizia-pmi-confapi-aniem-seniority-threshold"
+            "review_id": "2026-12-24-ai-edilizia-pmi-confapi-aniem-sick-pay-elements"
           }
+        },
+        "owed": {
+          "excluded": [
+            "mensa",
+            "trasporto"
+          ]
         }
       },
       "quadro": {
@@ -3763,17 +3859,23 @@
             "section": "Art. 66 Trattamento in caso di malattia (impiegati)",
             "quote": "1) per anzianità di servizio fino a 2 anni compiuti: conservazione del posto e corresponsione dell’intero trattamento economico per mesi 6; [...] 2) per anzianità di servizio da oltre 2 anni fino a 6 anni compiuti: conservazione del posto per mesi 9 e corresponsione dell’intero trattamento economico per i primi 6 mesi e del 50% per i restanti mesi; 3) per anzianità di servizio superiore a 6 anni compiuti: conservazione del posto per mesi 12 e corresponsione dell’intero trattamento economico per i primi 6 mesi, del 75% per i successivi 3 mesi e del 50% per i restanti mesi. Nel caso di più malattie o di ricadute nella stessa malattia non potranno essere superati i seguenti periodi massimi complessivi di conservazione del posto: a) mesi 9 in un periodo di 30 mesi per gli aventi anzianità di cui al punto 1); b) mesi 12 in un periodo di 30 mesi per gli aventi anzianità di cui al punto 2); c) mesi 15 in un periodo di 30 mesi per gli aventi anzianità di cui al punto 3). Per i 3 mesi aggiuntivi di cui alle lett. a), b), c) del comma precedente l’impiegato ha diritto alla corresponsione dell’intero trattamento economico per il 1° mese e del 50% per i mesi restanti."
           },
-          "transformation": "The employer pays the Art. 45 items 1-9 (the INPS pays no indemnity to the impiegati of the industry). One illness and its relapses (reset_after_days 1): up to two years of seniority 6 months (183 days) in full; from two to six years 9 months, 6 in full and 3 at 50%; above six years 12 months, 6 in full, 3 at 75% and 3 at 50%. Several illnesses or relapses: 9, 12 or 15 months in a window of 30 months (274, 365, 456 days). The three extra months: the first month 31 days of the count past the single comporto (184-214, 275-305, 366-396) in full, the rest to the aggregate at 50%, at the rate of the extra month, not the one of their illness. The first month is 31 days, the longest month: maintainer decision of 2026-12-07 (general criterion: worker-favourable reading). The bands of each illness restart with a new illness within the aggregate (reset_after_days 1), the extra months do not (q4 reading, worker-favourable). The quadri take the rules of the impiegati. 'Oltre N anni' starts at 12 x N completed months: with a recognised start date, the anniversary is the first day after N whole years (corrected on 2026-12-22 from 12 x N + 1, a month late).",
+          "transformation": "The employer pays the Art. 45 items 1-9 (the INPS pays no indemnity to the impiegati of the industry). One illness and its relapses (reset_after_days 1): up to two years of seniority 6 months (183 days) in full; from two to six years 9 months, 6 in full and 3 at 50%; above six years 12 months, 6 in full, 3 at 75% and 3 at 50%. Several illnesses or relapses: 9, 12 or 15 months in a window of 30 months (274, 365, 456 days). The three extra months: the first month 31 days of the count past the single comporto (184-214, 275-305, 366-396) in full, the rest to the aggregate at 50%, at the rate of the extra month, not the one of their illness. The first month is 31 days, the longest month: maintainer decision of 2026-12-07 (general criterion: worker-favourable reading). The bands of each illness restart with a new illness within the aggregate (reset_after_days 1), the extra months do not (q4 reading, worker-favourable). The quadri take the rules of the impiegati. 'Oltre N anni' starts at 12 x N completed months: with a recognised start date, the anniversary is the first day after N whole years (corrected on 2026-12-22 from 12 x N + 1, a month late). Art. 66 measures it on nn. 1 to 9 of art. 45: out of it are the indennità sostitutiva di mensa (n. 11) and the trasporto, one of the 'altre indennità aventi carattere specifico' (n. 15), when the employer states them as elements of a second-level agreement with the codes 'mensa' and 'trasporto' (PDF pp. 85-86, 96, read on the images). The EDR is in neither list and stays in the sick pay.",
           "extraction": {
             "method": "ai",
             "model": "claude-opus-5-5",
             "extraction_timestamp": "2026-12-07T21:00:00Z",
             "effective_from": "2025-04-01",
             "verified_by": "claude-opus-5-6",
-            "verified_at": "2026-12-22T20:00:12Z",
+            "verified_at": "2026-12-24T09:10:27Z",
             "verification_status": "verified",
-            "review_id": "2026-12-22-ai-edilizia-pmi-confapi-aniem-seniority-threshold"
+            "review_id": "2026-12-24-ai-edilizia-pmi-confapi-aniem-sick-pay-elements"
           }
+        },
+        "owed": {
+          "excluded": [
+            "mensa",
+            "trasporto"
+          ]
         }
       }
     },
@@ -5375,6 +5477,76 @@
         ],
         "findings": [
           "The ferie and the 88 hours of permits of the impiegati were missing: what was left at the end, and the permits left on 30 June, was not paid."
+        ]
+      },
+      {
+        "id": "2026-12-24-ai-edilizia-pmi-confapi-aniem-quadri",
+        "date": "2026-12-24",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "The function allowance of the quadri, art. 76, read on the image of PDF p. 102.",
+        "independence": "same_process",
+        "checked": [
+          "levels[7].fixed_allowances[QUADRI_FUNZIONE]"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.filleacgil.net/images/ORGANIZZAZIONE/CONTRATTI_E_TABELLE/EDILIZIA/CCNL%20_Aniem_Confapi%20Armonizzato_15042025.pdf",
+            "sha256": "25828567c377c4892c46d6e1c47734aef275933f4a3619ee74dc424fd080dcba"
+          }
+        ],
+        "findings": [
+          "The 140.00 a month of the quadri were missing: a quadro was paid like an impiegato di 1a super, in the month, in the extra months and in the TFR."
+        ]
+      },
+      {
+        "id": "2026-12-24-ai-edilizia-pmi-confapi-aniem-renewal",
+        "date": "2026-12-24",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "The renewal of 15 April 2025 and the minimo before it, for the 5% of L. 199/2025 art. 1 c. 7, read on the image of PDF p. 188.",
+        "independence": "same_process",
+        "checked": [
+          "renewals"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.filleacgil.net/images/ORGANIZZAZIONE/CONTRATTI_E_TABELLE/EDILIZIA/CCNL%20_Aniem_Confapi%20Armonizzato_15042025.pdf",
+            "sha256": "25828567c377c4892c46d6e1c47734aef275933f4a3619ee74dc424fd080dcba"
+          }
+        ],
+        "findings": [
+          "The renewal was not listed: a worker with employment income of 2025 up to 33,000 had ordinary IRPEF on the whole minimo and a provisional result.",
+          "DERIVED: the minimo before is the new minimo of 1 April 2025 less the increase of the same day, both printed in Allegato B (level 4: 1,523.17 - 140.00 = 1,383.17). The table of the earlier agreement was not read. The row of 180 prints 'VII' for level VI: a misprint, the other rows run from I to VII.",
+          "The renewal does not touch the 140.00 of the quadri, in force since 2008.",
+          "DECLARED LIMIT: the 18.5% for ferie and gratifica natalizia and the 4.95% for the riposi, paid with the hourly pay of the operai, also rise with the minimo; the 5% is counted only on the increment in the minimo of the hours paid."
+        ]
+      },
+      {
+        "id": "2026-12-24-ai-edilizia-pmi-confapi-aniem-sick-pay-elements",
+        "date": "2026-12-24",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "The elements the sick pay of the impiegati and quadri is made of, read on the page images.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.sickness_rules",
+          "work_rules.sickness_rules_by_category.impiegato",
+          "work_rules.sickness_rules_by_category.quadro"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.filleacgil.net/images/ORGANIZZAZIONE/CONTRATTI_E_TABELLE/EDILIZIA/CCNL%20_Aniem_Confapi%20Armonizzato_15042025.pdf",
+            "sha256": "25828567c377c4892c46d6e1c47734aef275933f4a3619ee74dc424fd080dcba"
+          }
+        ],
+        "findings": [
+          "Art. 66 measures it on nn. 1 to 9 of art. 45: the sick pay also held the mensa and the trasporto of a second-level agreement, which the clause leaves out.",
+          "DECLARED READING: the EDR is not in the list of the elements of pay nor in the one of what is left out; the sick pay keeps it, as the clause owes the 'intero trattamento economico'. The other reading takes 10.33 a month away.",
+          "OPEN, not encoded: no sick pay in probation, and its loss after a missed medical check (whole for ten days, half after), which this text also provides."
         ]
       }
     ],

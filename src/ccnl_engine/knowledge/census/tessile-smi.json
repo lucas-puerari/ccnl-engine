@@ -720,11 +720,13 @@
         "section": "Art. 112"
       },
       "discriminant": "impiegati_100_net",
-      "rule": "ccnl/tessile-smi:maternity",
+      "rule": "src/ccnl_engine/knowledge/agreement/tessile-smi.json#work_rules.insured_absence.maternity",
       "calculation": "maternity",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement full net impiegati maternity first five months and collect a variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_five_months_maternity_text.py::test_the_fifth_month_is_topped_up_whole[tessile-smi]"
+      ],
+      "remediation": "100% for five months of the calendar from the first day of absence."
     },
     {
       "id": "maternity_impiegati_cohort_1995_27",
@@ -767,9 +769,11 @@
       "discriminant": "operai_100_net",
       "rule": "src/ccnl_engine/knowledge/agreement/tessile-smi.json#work_rules.insured_absence.maternity",
       "calculation": "maternity",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle models 100% net for 150 days; no collected test for this text."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_five_months_maternity_text.py::test_the_fifth_month_is_topped_up_whole[tessile-smi]"
+      ],
+      "remediation": "100% for five months of the calendar from the first day of absence."
     },
     {
       "id": "night_work_home_worker",
