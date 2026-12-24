@@ -595,6 +595,7 @@
       "calculation": "fixed_term",
       "state": "implemented",
       "scenarios": [
+        "tests/knowledge/ccnl_engine/termination/test_fixed_term_end_text.py::test_collective_catering_pays_the_season_left_with_its_supplement",
         "tests/knowledge/ccnl_engine/termination/test_fixed_term_end_text.py::test_collective_catering_pays_the_term_left"
       ],
       "remediation": "Recheck the linked test against art. 97 c. 1 (2018 text, p. 88) when the text changes. The indemnity is in the INPS base (maintainer decision, 2026-12-23)"
@@ -613,6 +614,42 @@
       "state": "unverified",
       "scenarios": [],
       "remediation": "Art. 85 c.5: ferie and both extra months accrue proportionally during fixed-term employment. The bundle contains their entitlements/accrual rules, and the leave/extra-month engines process employment periods; collect a contract-specific test of a short fixed term asserting all three balances/payments (none of the collected tests/integration/ccnl_engine/extra_month/test_fipe_fraction_paths.py nodes tests this CCNL with a fixed term)."
+    },
+    {
+      "id": "fixed_term_seasonal",
+      "institute": "fixed_term",
+      "variant": "seasonal",
+      "source": {
+        "document_id": "confcommerciomilano-it-export-sites-unione-doc-contratti_lavoro-contrattazione_c",
+        "section": "Articolo 95"
+      },
+      "discriminant": "seasonal",
+      "rule": "src/ccnl_engine/knowledge/agreement/pubblici-esercizi-fipe-angem-ristorazione-collettiva.json#parameters.seasonal_supplement",
+      "calculation": "fixed_term",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_ristorazione_collettiva_seasonal_text.py::test_the_seasonal_pay_is_raised_by_the_engagement[one-month]",
+        "tests/knowledge/ccnl_engine/compensation/test_ristorazione_collettiva_seasonal_text.py::test_the_seasonal_pay_is_raised_by_the_engagement[open-all-year]",
+        "tests/knowledge/ccnl_engine/compensation/test_ristorazione_collettiva_seasonal_text.py::test_the_seasonal_pay_is_raised_by_the_engagement[permanent]",
+        "tests/knowledge/ccnl_engine/compensation/test_ristorazione_collettiva_seasonal_text.py::test_the_seasonal_pay_is_raised_by_the_engagement[season]",
+        "tests/knowledge/ccnl_engine/compensation/test_ristorazione_collettiva_seasonal_text.py::test_the_seasonal_pay_is_raised_by_the_engagement[two-months]"
+      ],
+      "remediation": "Recheck parameters.seasonal_supplement against art. 95 c. 1 (PDF p. 87) at the next renewal: that the collective catering is among 'il personale dei Pubblici Esercizi' is a declared reading, in the note of the block. The employer states the seasonal business (art. 89 c. 1) and the agreed term; a more favourable provincial agreement is EmployerProfile.seasonal_rate"
+    },
+    {
+      "id": "fixed_term_seasonal_caution_withholding",
+      "institute": "fixed_term",
+      "variant": "seasonal_caution_withholding",
+      "source": {
+        "document_id": "confcommerciomilano-it-export-sites-unione-doc-contratti_lavoro-contrattazione_c",
+        "section": "Articolo 97"
+      },
+      "discriminant": "seasonal_caution_withholding",
+      "rule": "src/ccnl_engine/knowledge/agreement/pubblici-esercizi-fipe-angem-ristorazione-collettiva.json#work_rules.notice",
+      "calculation": "fixed_term",
+      "state": "not_applicable",
+      "scenarios": [],
+      "remediation": "Art. 97 cc. 2-3 (PDF p. 88) allows the employer ('la facoltà') a withholding against an unjustified early resignation, repaid at the term, whose measure 'per i Pubblici Esercizi non potrà superare il 50 per cento della maggiorazione di cui all'articolo 95' and 'sarà determinata dai contratti integrativi territoriali': an amount set by territorial agreements, none in the national text, which owes nothing by itself"
     },
     {
       "id": "fourteenth_month_excludes_seniority",

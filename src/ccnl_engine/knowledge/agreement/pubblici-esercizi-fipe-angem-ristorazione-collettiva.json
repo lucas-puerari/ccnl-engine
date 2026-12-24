@@ -130,10 +130,6 @@
       {
         "kind": "source",
         "text": "EXTRA AND SURROGA (arts. 104 and 164 of the CCNL of 8 February 2018, PDF pp. 90 and 119-120; table of the accordo integrativo of 26 June 2024, PDF p. 7): the caller states the role extra, the level (4 to 7) and the hours of each service, each paid at least four hours, at an all-inclusive rate: no extra month, no leave, no paid holiday and no TFR. A territorial or better rate is a fact of the employer (PeriodFacts.hourly_pay_elements)."
-      },
-      {
-        "kind": "source",
-        "text": "SEASONAL SUPPLEMENT (art. 95 c. 1, PDF p. 87): 20%, 15% or 8% on the fixed terms of a seasonal business for 'il personale dei Pubblici Esercizi'. Not paid by this file: art. 1 c. 1 lists the 'aziende pubblici esercizi' (par. I) apart from the 'aziende della ristorazione collettiva' (par. II). Art. 11 c. 6 (p. 27) keeps art. 95 for the 'aziende stagionali' without distinction, so the reading is open: an employer that pays it states it as an individual element."
       }
     ]
   },
@@ -355,10 +351,10 @@
           "extraction": {
             "method": "ai",
             "model": "claude-opus-5-6",
-            "extraction_timestamp": "2026-12-24T11:04:00Z",
+            "extraction_timestamp": "2026-12-24T11:11:00Z",
             "effective_from": "2020-01-01",
             "verified_by": "claude-opus-5-6",
-            "verified_at": "2026-12-24T11:04:00Z",
+            "verified_at": "2026-12-24T11:11:00Z",
             "verification_status": "verified",
             "review_id": "2026-12-24-ai-pubblici-esercizi-fipe-angem-ristorazione-collettiva-shared-pay-rules"
           }
@@ -590,10 +586,10 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
-              "extraction_timestamp": "2026-12-24T11:04:00Z",
+              "extraction_timestamp": "2026-12-24T11:11:00Z",
               "effective_from": "2024-06-05",
               "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-24T11:04:00Z",
+              "verified_at": "2026-12-24T11:11:00Z",
               "verification_status": "verified",
               "review_id": "2026-12-24-ai-pubblici-esercizi-fipe-angem-ristorazione-collettiva-shared-pay-rules"
             }
@@ -818,13 +814,57 @@
           "extraction": {
             "method": "ai",
             "model": "claude-opus-5-6",
-            "extraction_timestamp": "2026-12-24T11:04:00Z",
+            "extraction_timestamp": "2026-12-24T11:11:00Z",
             "effective_from": "2024-06-01",
             "verified_by": "claude-opus-5-6",
-            "verified_at": "2026-12-24T11:04:00Z",
+            "verified_at": "2026-12-24T11:11:00Z",
             "verification_status": "verified",
             "review_id": "2026-12-24-ai-pubblici-esercizi-fipe-angem-ristorazione-collettiva-shared-pay-rules"
           }
+        }
+      }
+    ],
+    "renewals": [
+      {
+        "signed_on": "2024-06-05",
+        "tables_from": "2024-06-01",
+        "source": {
+          "source_document": {
+            "document_id": "fipe-accordo-integrativo-2024-06-26",
+            "title": "Accordo integrativo all'ipotesi d'accordo di rinnovo del CCNL Pubblici Esercizi, Ristorazione Collettiva e Commerciale e Turismo del 5 giugno 2024 (26 giugno 2024)",
+            "kind": "associazione",
+            "url": "https://www.confcommerciomilano.it/export/sites/unione/doc/contratti_lavoro/contrattazione_collettiva/ACCORDO-INTEGRATIVO_Tabelle-Retributive_CCNL_P_E_Risto_Collettiva_Commerciale_Turismo.pdf",
+            "published_on": "2024-06-26",
+            "sha256": "0e6cb39be926cbf8f461e01a2a841e7141c2d0350b5714feb96176821aedc922"
+          },
+          "page": "1",
+          "section": "Articolo 161 - Paga base nazionale, tabella 'Totale giu-24'",
+          "quote": "7 518,45 € 812,03 € 1.330,48 €"
+        },
+        "minimum_before": {
+          "Qa": "2249.19",
+          "Qb": "2078.57",
+          "1": "1932.79",
+          "2": "1762.19",
+          "3": "1659.07",
+          "4": "1562.69",
+          "5": "1462.34",
+          "6s": "1404.15",
+          "6": "1383.47",
+          "7": "1293.15"
+        },
+        "minimum_before_source": {
+          "source_document": {
+            "document_id": "fipe-accordo-integrativo-2024-06-26",
+            "title": "Accordo integrativo all'ipotesi d'accordo di rinnovo del CCNL Pubblici Esercizi, Ristorazione Collettiva e Commerciale e Turismo del 5 giugno 2024 (26 giugno 2024)",
+            "kind": "associazione",
+            "url": "https://www.confcommerciomilano.it/export/sites/unione/doc/contratti_lavoro/contrattazione_collettiva/ACCORDO-INTEGRATIVO_Tabelle-Retributive_CCNL_P_E_Risto_Collettiva_Commerciale_Turismo.pdf",
+            "published_on": "2024-06-26",
+            "sha256": "0e6cb39be926cbf8f461e01a2a841e7141c2d0350b5714feb96176821aedc922"
+          },
+          "page": "1",
+          "section": "Articolo 161 - Paga base nazionale, column 'paga base' (before June 2024) and the table 'Contingenza'",
+          "quote": "3        1.130,81 €            54,48             43,59              43,59             32,69            43,59       217,93        1.348,74"
         }
       }
     ],
@@ -867,9 +907,9 @@
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-6",
-          "extraction_timestamp": "2026-12-24T11:04:00Z",
+          "extraction_timestamp": "2026-12-24T11:11:00Z",
           "verified_by": "claude-opus-5-6",
-          "verified_at": "2026-12-24T11:04:00Z",
+          "verified_at": "2026-12-24T11:11:00Z",
           "verification_status": "verified",
           "review_id": "2026-12-24-ai-pubblici-esercizi-fipe-angem-ristorazione-collettiva-shared-pay-rules"
         }
@@ -938,6 +978,49 @@
         }
       }
     },
+    "seasonal_supplement": {
+      "bands": [
+        {
+          "up_to_months": 1,
+          "rate": "0.20"
+        },
+        {
+          "up_to_months": 2,
+          "rate": "0.15"
+        },
+        {
+          "up_to_months": null,
+          "rate": "0.08"
+        }
+      ],
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "fipe-ccnl-2018-02-08",
+            "title": "CCNL per i dipendenti da aziende dei settori Pubblici Esercizi, Ristorazione Collettiva e Commerciale e Turismo, 8 febbraio 2018 (scansione firmata)",
+            "kind": "associazione",
+            "url": "https://www.confcommerciomilano.it/export/sites/unione/doc/contratti_lavoro/contrattazione_collettiva/ccnl_ristorazione_2018.pdf",
+            "published_on": "2018-02-08",
+            "sha256": "32a2831b6ff1965adf82da1714f46ac6dc46102971012d6f646368837f72cf85"
+          },
+          "page": "87",
+          "section": "Titolo IV, Capo IV, Art. 95 c. 1 - Maggiorazione contratti a termine in aziende di stagione",
+          "quote": "(1) Ferme restando le condizioni di miglior favore in atto per effetto degli Accordi Integrativi provinciali, il personale dei Pubblici Esercizi avrà diritto alla retribuzione maggiorata del: - 20 per cento per ingaggio fino ad un mese; - 15 per cento per ingaggio fino a due mesi; - 8 per cento per ingaggio oltre i due mesi fino alla fine della stagione."
+        },
+        "transformation": "A fixed-term worker of a seasonal business (option seasonal_business 'seasonal', art. 89 c. 1) is paid the monthly pay raised by 20% for an engagement up to one month, 15% up to two months, 8% beyond: the engagement runs from the hire to the agreed term (FixedTerm.term_ends_on), in calendar months, a part of a month in the next band. The share is taken on base, seniority and allowances and joins the pay as one element: a raised retribuzione, it is paid with the 13th and 14th and counts in the INPS and TFR bases. The national rates are a floor: a more favourable provincial rate (EmployerProfile.seasonal_rate) takes the place of a lower band.",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-24T11:11:00Z",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-24T11:11:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-24-ai-pubblici-esercizi-fipe-angem-ristorazione-collettiva-shared-pay-rules"
+        },
+        "note": "DECLARED READING: due to the collective catering too. The clause says 'il personale dei Pubblici Esercizi' and the text does not settle whether these companies are among them, so the reading more favourable to the worker is taken (general criterion). Grounds: the clause stands in the same words in art. 293 of the CCNL Turismo of 20 February 2010 (http://www.uiltucs.it/pdf/turismo/CCNL_Turismo_Confcommercio_2010.pdf, sha256 efa7c43d517ca4be8d13c5ec48cd48cb4106a88262231dbabdd92cc54adfb0a5), signed by FIPE, PDF p. 218, whose art. 1 c. 1 lists under 'III) AZIENDE PUBBLICI ESERCIZI' the 'aziende per la ristorazione collettiva in appalto (mense aziendali e simili)' (PDF p. 44) and whose art. 295 c. 2 already said 'per i Pubblici Esercizi'; art. 11 c. 6 of the 2018 text (PDF p. 27) keeps art. 95 for 'le aziende stagionali' without distinction, in place of the premio di risultato, and on that clause this file does not pay a seasonal business the guarantee element. The reading not taken: art. 1 c. 1 of the 2018 text lists the 'aziende pubblici esercizi' (par. I) apart from the 'aziende della ristorazione collettiva' (par. II) and art. 97 c. 2 says 'per i Pubblici Esercizi': nothing due, in place of 338.54, 253.90 or 135.42 EUR a month for a level 4 from September 2026."
+      }
+    },
     "employer_options": {
       "seasonal_business": {
         "choices": [
@@ -960,7 +1043,7 @@
             "section": "Titolo IV, Capo IV, Art. 89 c. 1 - Stagionalità",
             "quote": "(1) Si considerano aziende di stagione quelle che osservano, nel corso dell'anno, uno o più periodi di chiusura al pubblico, nel rispetto delle vigenti disposizioni in materia."
           },
-          "transformation": "A business with one or more periods of closing to the public in the year is a seasonal business ('seasonal'): the half pay left of art. 96 c. 1 is owed only by it. The ordinary business is the default, with a notice when the option is not stated. The option does not change the notice of art. 208, and the supplement of art. 95 is of 'il personale dei Pubblici Esercizi' alone.",
+          "transformation": "A business with one or more periods of closing to the public in the year is a seasonal business ('seasonal'): the half pay left of art. 96 c. 1 is owed only by it. The ordinary business is the default, with a notice when the option is not stated. The option does not change the notice of art. 208. It also selects the supplement of art. 95 and, for a seasonal fixed term, the rest of art. 127.",
           "extraction": {
             "method": "ai",
             "model": "claude-opus-5-6",
@@ -1027,10 +1110,10 @@
                   "extraction": {
                     "method": "ai",
                     "model": "claude-opus-5-6",
-                    "extraction_timestamp": "2026-12-24T11:04:00Z",
+                    "extraction_timestamp": "2026-12-24T11:11:00Z",
                     "effective_from": "2024-06-01",
                     "verified_by": "claude-opus-5-6",
-                    "verified_at": "2026-12-24T11:04:00Z",
+                    "verified_at": "2026-12-24T11:11:00Z",
                     "verification_status": "verified",
                     "review_id": "2026-12-24-ai-pubblici-esercizi-fipe-angem-ristorazione-collettiva-shared-pay-rules"
                   }
@@ -1059,10 +1142,10 @@
                   "extraction": {
                     "method": "ai",
                     "model": "claude-opus-5-6",
-                    "extraction_timestamp": "2026-12-24T11:04:00Z",
+                    "extraction_timestamp": "2026-12-24T11:11:00Z",
                     "effective_from": "2025-06-01",
                     "verified_by": "claude-opus-5-6",
-                    "verified_at": "2026-12-24T11:04:00Z",
+                    "verified_at": "2026-12-24T11:11:00Z",
                     "verification_status": "verified",
                     "review_id": "2026-12-24-ai-pubblici-esercizi-fipe-angem-ristorazione-collettiva-shared-pay-rules"
                   }
@@ -1091,10 +1174,10 @@
                   "extraction": {
                     "method": "ai",
                     "model": "claude-opus-5-6",
-                    "extraction_timestamp": "2026-12-24T11:04:00Z",
+                    "extraction_timestamp": "2026-12-24T11:11:00Z",
                     "effective_from": "2026-06-01",
                     "verified_by": "claude-opus-5-6",
-                    "verified_at": "2026-12-24T11:04:00Z",
+                    "verified_at": "2026-12-24T11:11:00Z",
                     "verification_status": "verified",
                     "review_id": "2026-12-24-ai-pubblici-esercizi-fipe-angem-ristorazione-collettiva-shared-pay-rules"
                   }
@@ -1123,10 +1206,10 @@
                   "extraction": {
                     "method": "ai",
                     "model": "claude-opus-5-6",
-                    "extraction_timestamp": "2026-12-24T11:04:00Z",
+                    "extraction_timestamp": "2026-12-24T11:11:00Z",
                     "effective_from": "2027-06-01",
                     "verified_by": "claude-opus-5-6",
-                    "verified_at": "2026-12-24T11:04:00Z",
+                    "verified_at": "2026-12-24T11:11:00Z",
                     "verification_status": "verified",
                     "review_id": "2026-12-24-ai-pubblici-esercizi-fipe-angem-ristorazione-collettiva-shared-pay-rules"
                   }
@@ -1155,10 +1238,10 @@
                   "extraction": {
                     "method": "ai",
                     "model": "claude-opus-5-6",
-                    "extraction_timestamp": "2026-12-24T11:04:00Z",
+                    "extraction_timestamp": "2026-12-24T11:11:00Z",
                     "effective_from": "2027-12-01",
                     "verified_by": "claude-opus-5-6",
-                    "verified_at": "2026-12-24T11:04:00Z",
+                    "verified_at": "2026-12-24T11:11:00Z",
                     "verification_status": "verified",
                     "review_id": "2026-12-24-ai-pubblici-esercizi-fipe-angem-ristorazione-collettiva-shared-pay-rules"
                   }
@@ -1195,10 +1278,10 @@
                   "extraction": {
                     "method": "ai",
                     "model": "claude-opus-5-6",
-                    "extraction_timestamp": "2026-12-24T11:04:00Z",
+                    "extraction_timestamp": "2026-12-24T11:11:00Z",
                     "effective_from": "2024-06-01",
                     "verified_by": "claude-opus-5-6",
-                    "verified_at": "2026-12-24T11:04:00Z",
+                    "verified_at": "2026-12-24T11:11:00Z",
                     "verification_status": "verified",
                     "review_id": "2026-12-24-ai-pubblici-esercizi-fipe-angem-ristorazione-collettiva-shared-pay-rules"
                   }
@@ -1227,10 +1310,10 @@
                   "extraction": {
                     "method": "ai",
                     "model": "claude-opus-5-6",
-                    "extraction_timestamp": "2026-12-24T11:04:00Z",
+                    "extraction_timestamp": "2026-12-24T11:11:00Z",
                     "effective_from": "2025-06-01",
                     "verified_by": "claude-opus-5-6",
-                    "verified_at": "2026-12-24T11:04:00Z",
+                    "verified_at": "2026-12-24T11:11:00Z",
                     "verification_status": "verified",
                     "review_id": "2026-12-24-ai-pubblici-esercizi-fipe-angem-ristorazione-collettiva-shared-pay-rules"
                   }
@@ -1259,10 +1342,10 @@
                   "extraction": {
                     "method": "ai",
                     "model": "claude-opus-5-6",
-                    "extraction_timestamp": "2026-12-24T11:04:00Z",
+                    "extraction_timestamp": "2026-12-24T11:11:00Z",
                     "effective_from": "2026-06-01",
                     "verified_by": "claude-opus-5-6",
-                    "verified_at": "2026-12-24T11:04:00Z",
+                    "verified_at": "2026-12-24T11:11:00Z",
                     "verification_status": "verified",
                     "review_id": "2026-12-24-ai-pubblici-esercizi-fipe-angem-ristorazione-collettiva-shared-pay-rules"
                   }
@@ -1291,10 +1374,10 @@
                   "extraction": {
                     "method": "ai",
                     "model": "claude-opus-5-6",
-                    "extraction_timestamp": "2026-12-24T11:04:00Z",
+                    "extraction_timestamp": "2026-12-24T11:11:00Z",
                     "effective_from": "2027-06-01",
                     "verified_by": "claude-opus-5-6",
-                    "verified_at": "2026-12-24T11:04:00Z",
+                    "verified_at": "2026-12-24T11:11:00Z",
                     "verification_status": "verified",
                     "review_id": "2026-12-24-ai-pubblici-esercizi-fipe-angem-ristorazione-collettiva-shared-pay-rules"
                   }
@@ -1323,10 +1406,10 @@
                   "extraction": {
                     "method": "ai",
                     "model": "claude-opus-5-6",
-                    "extraction_timestamp": "2026-12-24T11:04:00Z",
+                    "extraction_timestamp": "2026-12-24T11:11:00Z",
                     "effective_from": "2027-12-01",
                     "verified_by": "claude-opus-5-6",
-                    "verified_at": "2026-12-24T11:04:00Z",
+                    "verified_at": "2026-12-24T11:11:00Z",
                     "verification_status": "verified",
                     "review_id": "2026-12-24-ai-pubblici-esercizi-fipe-angem-ristorazione-collettiva-shared-pay-rules"
                   }
@@ -1363,10 +1446,10 @@
                   "extraction": {
                     "method": "ai",
                     "model": "claude-opus-5-6",
-                    "extraction_timestamp": "2026-12-24T11:04:00Z",
+                    "extraction_timestamp": "2026-12-24T11:11:00Z",
                     "effective_from": "2024-06-01",
                     "verified_by": "claude-opus-5-6",
-                    "verified_at": "2026-12-24T11:04:00Z",
+                    "verified_at": "2026-12-24T11:11:00Z",
                     "verification_status": "verified",
                     "review_id": "2026-12-24-ai-pubblici-esercizi-fipe-angem-ristorazione-collettiva-shared-pay-rules"
                   }
@@ -1395,10 +1478,10 @@
                   "extraction": {
                     "method": "ai",
                     "model": "claude-opus-5-6",
-                    "extraction_timestamp": "2026-12-24T11:04:00Z",
+                    "extraction_timestamp": "2026-12-24T11:11:00Z",
                     "effective_from": "2025-06-01",
                     "verified_by": "claude-opus-5-6",
-                    "verified_at": "2026-12-24T11:04:00Z",
+                    "verified_at": "2026-12-24T11:11:00Z",
                     "verification_status": "verified",
                     "review_id": "2026-12-24-ai-pubblici-esercizi-fipe-angem-ristorazione-collettiva-shared-pay-rules"
                   }
@@ -1427,10 +1510,10 @@
                   "extraction": {
                     "method": "ai",
                     "model": "claude-opus-5-6",
-                    "extraction_timestamp": "2026-12-24T11:04:00Z",
+                    "extraction_timestamp": "2026-12-24T11:11:00Z",
                     "effective_from": "2026-06-01",
                     "verified_by": "claude-opus-5-6",
-                    "verified_at": "2026-12-24T11:04:00Z",
+                    "verified_at": "2026-12-24T11:11:00Z",
                     "verification_status": "verified",
                     "review_id": "2026-12-24-ai-pubblici-esercizi-fipe-angem-ristorazione-collettiva-shared-pay-rules"
                   }
@@ -1459,10 +1542,10 @@
                   "extraction": {
                     "method": "ai",
                     "model": "claude-opus-5-6",
-                    "extraction_timestamp": "2026-12-24T11:04:00Z",
+                    "extraction_timestamp": "2026-12-24T11:11:00Z",
                     "effective_from": "2027-06-01",
                     "verified_by": "claude-opus-5-6",
-                    "verified_at": "2026-12-24T11:04:00Z",
+                    "verified_at": "2026-12-24T11:11:00Z",
                     "verification_status": "verified",
                     "review_id": "2026-12-24-ai-pubblici-esercizi-fipe-angem-ristorazione-collettiva-shared-pay-rules"
                   }
@@ -1491,10 +1574,10 @@
                   "extraction": {
                     "method": "ai",
                     "model": "claude-opus-5-6",
-                    "extraction_timestamp": "2026-12-24T11:04:00Z",
+                    "extraction_timestamp": "2026-12-24T11:11:00Z",
                     "effective_from": "2027-12-01",
                     "verified_by": "claude-opus-5-6",
-                    "verified_at": "2026-12-24T11:04:00Z",
+                    "verified_at": "2026-12-24T11:11:00Z",
                     "verification_status": "verified",
                     "review_id": "2026-12-24-ai-pubblici-esercizi-fipe-angem-ristorazione-collettiva-shared-pay-rules"
                   }
@@ -1531,10 +1614,10 @@
                   "extraction": {
                     "method": "ai",
                     "model": "claude-opus-5-6",
-                    "extraction_timestamp": "2026-12-24T11:04:00Z",
+                    "extraction_timestamp": "2026-12-24T11:11:00Z",
                     "effective_from": "2024-06-01",
                     "verified_by": "claude-opus-5-6",
-                    "verified_at": "2026-12-24T11:04:00Z",
+                    "verified_at": "2026-12-24T11:11:00Z",
                     "verification_status": "verified",
                     "review_id": "2026-12-24-ai-pubblici-esercizi-fipe-angem-ristorazione-collettiva-shared-pay-rules"
                   }
@@ -1563,10 +1646,10 @@
                   "extraction": {
                     "method": "ai",
                     "model": "claude-opus-5-6",
-                    "extraction_timestamp": "2026-12-24T11:04:00Z",
+                    "extraction_timestamp": "2026-12-24T11:11:00Z",
                     "effective_from": "2025-06-01",
                     "verified_by": "claude-opus-5-6",
-                    "verified_at": "2026-12-24T11:04:00Z",
+                    "verified_at": "2026-12-24T11:11:00Z",
                     "verification_status": "verified",
                     "review_id": "2026-12-24-ai-pubblici-esercizi-fipe-angem-ristorazione-collettiva-shared-pay-rules"
                   }
@@ -1595,10 +1678,10 @@
                   "extraction": {
                     "method": "ai",
                     "model": "claude-opus-5-6",
-                    "extraction_timestamp": "2026-12-24T11:04:00Z",
+                    "extraction_timestamp": "2026-12-24T11:11:00Z",
                     "effective_from": "2026-06-01",
                     "verified_by": "claude-opus-5-6",
-                    "verified_at": "2026-12-24T11:04:00Z",
+                    "verified_at": "2026-12-24T11:11:00Z",
                     "verification_status": "verified",
                     "review_id": "2026-12-24-ai-pubblici-esercizi-fipe-angem-ristorazione-collettiva-shared-pay-rules"
                   }
@@ -1627,10 +1710,10 @@
                   "extraction": {
                     "method": "ai",
                     "model": "claude-opus-5-6",
-                    "extraction_timestamp": "2026-12-24T11:04:00Z",
+                    "extraction_timestamp": "2026-12-24T11:11:00Z",
                     "effective_from": "2027-06-01",
                     "verified_by": "claude-opus-5-6",
-                    "verified_at": "2026-12-24T11:04:00Z",
+                    "verified_at": "2026-12-24T11:11:00Z",
                     "verification_status": "verified",
                     "review_id": "2026-12-24-ai-pubblici-esercizi-fipe-angem-ristorazione-collettiva-shared-pay-rules"
                   }
@@ -1659,10 +1742,10 @@
                   "extraction": {
                     "method": "ai",
                     "model": "claude-opus-5-6",
-                    "extraction_timestamp": "2026-12-24T11:04:00Z",
+                    "extraction_timestamp": "2026-12-24T11:11:00Z",
                     "effective_from": "2027-12-01",
                     "verified_by": "claude-opus-5-6",
-                    "verified_at": "2026-12-24T11:04:00Z",
+                    "verified_at": "2026-12-24T11:11:00Z",
                     "verification_status": "verified",
                     "review_id": "2026-12-24-ai-pubblici-esercizi-fipe-angem-ristorazione-collettiva-shared-pay-rules"
                   }
@@ -1699,10 +1782,10 @@
                   "extraction": {
                     "method": "ai",
                     "model": "claude-opus-5-6",
-                    "extraction_timestamp": "2026-12-24T11:04:00Z",
+                    "extraction_timestamp": "2026-12-24T11:11:00Z",
                     "effective_from": "2024-06-01",
                     "verified_by": "claude-opus-5-6",
-                    "verified_at": "2026-12-24T11:04:00Z",
+                    "verified_at": "2026-12-24T11:11:00Z",
                     "verification_status": "verified",
                     "review_id": "2026-12-24-ai-pubblici-esercizi-fipe-angem-ristorazione-collettiva-shared-pay-rules"
                   }
@@ -1731,10 +1814,10 @@
                   "extraction": {
                     "method": "ai",
                     "model": "claude-opus-5-6",
-                    "extraction_timestamp": "2026-12-24T11:04:00Z",
+                    "extraction_timestamp": "2026-12-24T11:11:00Z",
                     "effective_from": "2025-06-01",
                     "verified_by": "claude-opus-5-6",
-                    "verified_at": "2026-12-24T11:04:00Z",
+                    "verified_at": "2026-12-24T11:11:00Z",
                     "verification_status": "verified",
                     "review_id": "2026-12-24-ai-pubblici-esercizi-fipe-angem-ristorazione-collettiva-shared-pay-rules"
                   }
@@ -1763,10 +1846,10 @@
                   "extraction": {
                     "method": "ai",
                     "model": "claude-opus-5-6",
-                    "extraction_timestamp": "2026-12-24T11:04:00Z",
+                    "extraction_timestamp": "2026-12-24T11:11:00Z",
                     "effective_from": "2026-06-01",
                     "verified_by": "claude-opus-5-6",
-                    "verified_at": "2026-12-24T11:04:00Z",
+                    "verified_at": "2026-12-24T11:11:00Z",
                     "verification_status": "verified",
                     "review_id": "2026-12-24-ai-pubblici-esercizi-fipe-angem-ristorazione-collettiva-shared-pay-rules"
                   }
@@ -1795,10 +1878,10 @@
                   "extraction": {
                     "method": "ai",
                     "model": "claude-opus-5-6",
-                    "extraction_timestamp": "2026-12-24T11:04:00Z",
+                    "extraction_timestamp": "2026-12-24T11:11:00Z",
                     "effective_from": "2027-06-01",
                     "verified_by": "claude-opus-5-6",
-                    "verified_at": "2026-12-24T11:04:00Z",
+                    "verified_at": "2026-12-24T11:11:00Z",
                     "verification_status": "verified",
                     "review_id": "2026-12-24-ai-pubblici-esercizi-fipe-angem-ristorazione-collettiva-shared-pay-rules"
                   }
@@ -1827,10 +1910,10 @@
                   "extraction": {
                     "method": "ai",
                     "model": "claude-opus-5-6",
-                    "extraction_timestamp": "2026-12-24T11:04:00Z",
+                    "extraction_timestamp": "2026-12-24T11:11:00Z",
                     "effective_from": "2027-12-01",
                     "verified_by": "claude-opus-5-6",
-                    "verified_at": "2026-12-24T11:04:00Z",
+                    "verified_at": "2026-12-24T11:11:00Z",
                     "verification_status": "verified",
                     "review_id": "2026-12-24-ai-pubblici-esercizi-fipe-angem-ristorazione-collettiva-shared-pay-rules"
                   }
@@ -1860,9 +1943,9 @@
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-6",
-          "extraction_timestamp": "2026-12-24T11:04:00Z",
+          "extraction_timestamp": "2026-12-24T11:11:00Z",
           "verified_by": "claude-opus-5-6",
-          "verified_at": "2026-12-24T11:04:00Z",
+          "verified_at": "2026-12-24T11:11:00Z",
           "verification_status": "verified",
           "review_id": "2026-12-24-ai-pubblici-esercizi-fipe-angem-ristorazione-collettiva-shared-pay-rules"
         }
@@ -1886,58 +1969,14 @@
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-6",
-          "extraction_timestamp": "2026-12-24T11:04:00Z",
+          "extraction_timestamp": "2026-12-24T11:11:00Z",
           "verified_by": "claude-opus-5-6",
-          "verified_at": "2026-12-24T11:04:00Z",
+          "verified_at": "2026-12-24T11:11:00Z",
           "verification_status": "verified",
           "review_id": "2026-12-24-ai-pubblici-esercizi-fipe-angem-ristorazione-collettiva-shared-pay-rules"
         }
       }
-    },
-    "renewals": [
-      {
-        "signed_on": "2024-06-05",
-        "tables_from": "2024-06-01",
-        "source": {
-          "source_document": {
-            "document_id": "fipe-accordo-integrativo-2024-06-26",
-            "title": "Accordo integrativo all'ipotesi d'accordo di rinnovo del CCNL Pubblici Esercizi, Ristorazione Collettiva e Commerciale e Turismo del 5 giugno 2024 (26 giugno 2024)",
-            "kind": "associazione",
-            "url": "https://www.confcommerciomilano.it/export/sites/unione/doc/contratti_lavoro/contrattazione_collettiva/ACCORDO-INTEGRATIVO_Tabelle-Retributive_CCNL_P_E_Risto_Collettiva_Commerciale_Turismo.pdf",
-            "published_on": "2024-06-26",
-            "sha256": "0e6cb39be926cbf8f461e01a2a841e7141c2d0350b5714feb96176821aedc922"
-          },
-          "page": "1",
-          "section": "Articolo 161 - Paga base nazionale, tabella 'Totale giu-24'",
-          "quote": "7 518,45 € 812,03 € 1.330,48 €"
-        },
-        "minimum_before": {
-          "Qa": "2249.19",
-          "Qb": "2078.57",
-          "1": "1932.79",
-          "2": "1762.19",
-          "3": "1659.07",
-          "4": "1562.69",
-          "5": "1462.34",
-          "6s": "1404.15",
-          "6": "1383.47",
-          "7": "1293.15"
-        },
-        "minimum_before_source": {
-          "source_document": {
-            "document_id": "fipe-accordo-integrativo-2024-06-26",
-            "title": "Accordo integrativo all'ipotesi d'accordo di rinnovo del CCNL Pubblici Esercizi, Ristorazione Collettiva e Commerciale e Turismo del 5 giugno 2024 (26 giugno 2024)",
-            "kind": "associazione",
-            "url": "https://www.confcommerciomilano.it/export/sites/unione/doc/contratti_lavoro/contrattazione_collettiva/ACCORDO-INTEGRATIVO_Tabelle-Retributive_CCNL_P_E_Risto_Collettiva_Commerciale_Turismo.pdf",
-            "published_on": "2024-06-26",
-            "sha256": "0e6cb39be926cbf8f461e01a2a841e7141c2d0350b5714feb96176821aedc922"
-          },
-          "page": "1",
-          "section": "Articolo 161 - Paga base nazionale, column 'paga base' (before June 2024) and the table 'Contingenza'",
-          "quote": "3        1.130,81 €            54,48             43,59              43,59             32,69            43,59       217,93        1.348,74"
-        }
-      }
-    ]
+    }
   },
   "levels": [
     {
@@ -4138,10 +4177,10 @@
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-6",
-          "extraction_timestamp": "2026-12-24T11:04:00Z",
+          "extraction_timestamp": "2026-12-24T11:11:00Z",
           "effective_from": "2018-02-08",
           "verified_by": "claude-opus-5-6",
-          "verified_at": "2026-12-24T11:04:00Z",
+          "verified_at": "2026-12-24T11:11:00Z",
           "verification_status": "verified",
           "review_id": "2026-12-24-ai-pubblici-esercizi-fipe-angem-ristorazione-collettiva-shared-pay-rules"
         }
@@ -4201,10 +4240,10 @@
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-6",
-          "extraction_timestamp": "2026-12-24T11:04:00Z",
+          "extraction_timestamp": "2026-12-24T11:11:00Z",
           "effective_from": "2018-02-08",
           "verified_by": "claude-opus-5-6",
-          "verified_at": "2026-12-24T11:04:00Z",
+          "verified_at": "2026-12-24T11:11:00Z",
           "verification_status": "verified",
           "review_id": "2026-12-24-ai-pubblici-esercizi-fipe-angem-ristorazione-collettiva-shared-pay-rules"
         }
@@ -4265,10 +4304,10 @@
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-6",
-          "extraction_timestamp": "2026-12-24T11:04:00Z",
+          "extraction_timestamp": "2026-12-24T11:11:00Z",
           "effective_from": "2018-02-08",
           "verified_by": "claude-opus-5-6",
-          "verified_at": "2026-12-24T11:04:00Z",
+          "verified_at": "2026-12-24T11:11:00Z",
           "verification_status": "verified",
           "review_id": "2026-12-24-ai-pubblici-esercizi-fipe-angem-ristorazione-collettiva-shared-pay-rules"
         }
@@ -4282,7 +4321,7 @@
     "effective_until": null,
     "source": "https://www.fipe.it/wp-content/uploads/2025/02/Tabelle-retributive-2024.pdf",
     "verification_status": "unverified",
-    "source_hash": "920678811d2c3c0646da197065deaf6533444b5ffb1e369c7bb9fd59647b5215",
+    "source_hash": "ecc9c4a24ede3e23513f535d25692d48ee3ccac9180481bed130736cec78f806",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -4646,10 +4685,10 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
-              "extraction_timestamp": "2026-12-24T11:04:00Z",
+              "extraction_timestamp": "2026-12-24T11:11:00Z",
               "effective_from": "2018-02-08",
               "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-24T11:04:00Z",
+              "verified_at": "2026-12-24T11:11:00Z",
               "verification_status": "verified",
               "review_id": "2026-12-24-ai-pubblici-esercizi-fipe-angem-ristorazione-collettiva-shared-pay-rules"
             }
@@ -4835,11 +4874,11 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
-              "extraction_timestamp": "2026-12-24T11:04:00Z",
+              "extraction_timestamp": "2026-12-24T11:11:00Z",
               "verification_status": "verified",
               "effective_from": "2024-06-01",
               "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-24T11:04:00Z",
+              "verified_at": "2026-12-24T11:11:00Z",
               "review_id": "2026-12-24-ai-pubblici-esercizi-fipe-angem-ristorazione-collettiva-shared-pay-rules"
             }
           }
@@ -4901,10 +4940,10 @@
           "extraction": {
             "method": "ai",
             "model": "claude-opus-5-6",
-            "extraction_timestamp": "2026-12-24T11:04:00Z",
+            "extraction_timestamp": "2026-12-24T11:11:00Z",
             "effective_from": "2018-02-08",
             "verified_by": "claude-opus-5-6",
-            "verified_at": "2026-12-24T11:04:00Z",
+            "verified_at": "2026-12-24T11:11:00Z",
             "review_id": "2026-12-24-ai-pubblici-esercizi-fipe-angem-ristorazione-collettiva-shared-pay-rules"
           }
         }
@@ -4928,9 +4967,9 @@
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-6",
-          "extraction_timestamp": "2026-12-24T11:04:00Z",
+          "extraction_timestamp": "2026-12-24T11:11:00Z",
           "verified_by": "claude-opus-5-6",
-          "verified_at": "2026-12-24T11:04:00Z",
+          "verified_at": "2026-12-24T11:11:00Z",
           "verification_status": "verified",
           "review_id": "2026-12-24-ai-pubblici-esercizi-fipe-angem-ristorazione-collettiva-shared-pay-rules"
         }
@@ -4954,9 +4993,9 @@
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-6",
-          "extraction_timestamp": "2026-12-24T11:04:00Z",
+          "extraction_timestamp": "2026-12-24T11:11:00Z",
           "verified_by": "claude-opus-5-6",
-          "verified_at": "2026-12-24T11:04:00Z",
+          "verified_at": "2026-12-24T11:11:00Z",
           "verification_status": "verified",
           "review_id": "2026-12-24-ai-pubblici-esercizi-fipe-angem-ristorazione-collettiva-shared-pay-rules"
         }
@@ -5516,9 +5555,9 @@
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-6",
-          "extraction_timestamp": "2026-12-24T11:04:00Z",
+          "extraction_timestamp": "2026-12-24T11:11:00Z",
           "verified_by": "claude-opus-5-6",
-          "verified_at": "2026-12-24T11:04:00Z",
+          "verified_at": "2026-12-24T11:11:00Z",
           "verification_status": "verified",
           "review_id": "2026-12-24-ai-pubblici-esercizi-fipe-angem-ristorazione-collettiva-shared-pay-rules",
           "effective_from": "2018-02-08"
@@ -5941,10 +5980,10 @@
           "extraction": {
             "method": "ai",
             "model": "claude-opus-5-6",
-            "extraction_timestamp": "2026-12-24T11:04:00Z",
+            "extraction_timestamp": "2026-12-24T11:11:00Z",
             "effective_from": null,
             "verified_by": "claude-opus-5-6",
-            "verified_at": "2026-12-24T11:04:00Z",
+            "verified_at": "2026-12-24T11:11:00Z",
             "verification_status": "verified",
             "review_id": "2026-12-24-ai-pubblici-esercizi-fipe-angem-ristorazione-collettiva-shared-pay-rules"
           }
@@ -5968,10 +6007,10 @@
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-6",
-          "extraction_timestamp": "2026-12-24T11:04:00Z",
+          "extraction_timestamp": "2026-12-24T11:11:00Z",
           "effective_from": "2024-06-05",
           "verified_by": "claude-opus-5-6",
-          "verified_at": "2026-12-24T11:04:00Z",
+          "verified_at": "2026-12-24T11:11:00Z",
           "verification_status": "verified",
           "review_id": "2026-12-24-ai-pubblici-esercizi-fipe-angem-ristorazione-collettiva-shared-pay-rules"
         }
@@ -6004,10 +6043,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-6",
-                "extraction_timestamp": "2026-12-24T11:04:00Z",
+                "extraction_timestamp": "2026-12-24T11:11:00Z",
                 "effective_from": "2018-01-01",
                 "verified_by": "claude-opus-5-6",
-                "verified_at": "2026-12-24T11:04:00Z",
+                "verified_at": "2026-12-24T11:11:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-12-24-ai-pubblici-esercizi-fipe-angem-ristorazione-collettiva-shared-pay-rules"
               }
@@ -6037,10 +6076,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-6",
-                "extraction_timestamp": "2026-12-24T11:04:00Z",
+                "extraction_timestamp": "2026-12-24T11:11:00Z",
                 "effective_from": "2019-01-01",
                 "verified_by": "claude-opus-5-6",
-                "verified_at": "2026-12-24T11:04:00Z",
+                "verified_at": "2026-12-24T11:11:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-12-24-ai-pubblici-esercizi-fipe-angem-ristorazione-collettiva-shared-pay-rules"
               }
@@ -6070,10 +6109,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-6",
-                "extraction_timestamp": "2026-12-24T11:04:00Z",
+                "extraction_timestamp": "2026-12-24T11:11:00Z",
                 "effective_from": "2020-01-01",
                 "verified_by": "claude-opus-5-6",
-                "verified_at": "2026-12-24T11:04:00Z",
+                "verified_at": "2026-12-24T11:11:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-12-24-ai-pubblici-esercizi-fipe-angem-ristorazione-collettiva-shared-pay-rules"
               }
@@ -6103,10 +6142,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-6",
-                "extraction_timestamp": "2026-12-24T11:04:00Z",
+                "extraction_timestamp": "2026-12-24T11:11:00Z",
                 "effective_from": "2021-01-01",
                 "verified_by": "claude-opus-5-6",
-                "verified_at": "2026-12-24T11:04:00Z",
+                "verified_at": "2026-12-24T11:11:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-12-24-ai-pubblici-esercizi-fipe-angem-ristorazione-collettiva-shared-pay-rules"
               }
@@ -6136,10 +6175,10 @@
         "note": "Quote read on the OCR of the scan ('tumo' for 'turno').",
         "extraction": {
           "method": "ai",
-          "extraction_timestamp": "2026-12-24T11:04:00Z",
+          "extraction_timestamp": "2026-12-24T11:11:00Z",
           "effective_from": "2018-02-08",
           "verified_by": "claude-opus-5-6",
-          "verified_at": "2026-12-24T11:04:00Z",
+          "verified_at": "2026-12-24T11:11:00Z",
           "verification_status": "verified",
           "review_id": "2026-12-24-ai-pubblici-esercizi-fipe-angem-ristorazione-collettiva-shared-pay-rules",
           "model": "claude-opus-5-6"
@@ -6172,10 +6211,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-6",
-                "extraction_timestamp": "2026-12-24T11:04:00Z",
+                "extraction_timestamp": "2026-12-24T11:11:00Z",
                 "effective_from": "2018-02-08",
                 "verified_by": "claude-opus-5-6",
-                "verified_at": "2026-12-24T11:04:00Z",
+                "verified_at": "2026-12-24T11:11:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-12-24-ai-pubblici-esercizi-fipe-angem-ristorazione-collettiva-shared-pay-rules"
               }
@@ -6969,6 +7008,7 @@
           "parameters.health_funds",
           "parameters.hourly_pay",
           "parameters.renewals",
+          "parameters.seasonal_supplement",
           "parameters.seniority_increments",
           "work_rules.board_prices",
           "work_rules.insured_absence",
@@ -7007,7 +7047,7 @@
           "Missing: the price of a meal (allegato C, 1.65 from 2021): 44 meals were refused without a stated price, now 72.60 off the net.",
           "Fondo Est from 2027 in the school canteens: the vertical and mixed part time keep 12 euro until the end of 2028 (regulation of the fund, par. 4.1.2). The file had 15 for all; now the employer states the sub-sector ristorazione_scolastica.",
           "Missing, now as in the Pubblici esercizi file: apprentices of arts. 74 and 75, the paid training of art. 65, the thirty days of notice of art. 60 c. 4, the allowance of art. 83 c. 2, the multi-period schedule of art. 117, the seasonal rest of art. 127, the union dues of art. 53, the welfare and the exemptions of the guarantee element (art. 13 cc. 11-13), the days worked in its proportion (c. 5) and the scatto after a promotion (art. 182 c. 5).",
-          "Not brought here: art. 95 c. 1 ('il personale dei Pubblici Esercizi avrà diritto alla retribuzione maggiorata') on the seasonal fixed terms. Art. 1 lists the 'aziende pubblici esercizi' (par. I) apart from the 'aziende della ristorazione collettiva' (par. II), but art. 11 c. 6 has the 'aziende stagionali' without distinction go on with art. 95 in place of the premio di risultato: the reading is open."
+          "Missing: art. 95 c. 1, 20%, 15% or 8% on the fixed terms of a seasonal business. Level 4 from September 2026: nothing before, now 338.54 up to one month, 253.90 up to two, 135.42 beyond. The clause names 'il personale dei Pubblici Esercizi': the declared reading and the one not taken are in the note of the block."
         ]
       }
     ],
