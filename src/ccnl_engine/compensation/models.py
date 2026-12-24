@@ -19,6 +19,7 @@ from ccnl_engine.compensation.equalisation.models import EqualisationElement
 from ccnl_engine.compensation.fixed_term.models import FixedTermPay
 from ccnl_engine.compensation.holiday_bonus.models import HolidayBonus
 from ccnl_engine.compensation.hourly.models import HourlyPay
+from ccnl_engine.compensation.intermittent.models import IntermittentPay
 from ccnl_engine.compensation.loyalty.models import LoyaltyPremium
 from ccnl_engine.compensation.payment_day.models import PaymentDay
 from ccnl_engine.compensation.presence.models import DailyPresenceAllowance
@@ -73,11 +74,10 @@ class CCNLParameters(BaseModel):
     funds by INPS sector and date the run selects it from; ``raccordo_element``: ERC;
     ``holiday_bonus``: a yearly share of the minimo (Ceramica gratifica feriale);
     ``season_end_bonus``: an amount by month of a season (Terme art. 38);
-    ``enam_levels``: ex ENAM; ``enam_iis_monthly``: the IIS conglobata in the
-    tabellare of a level, which the ENAM stipendio leaves out; ``renewals``:
-    raising the minimo (L. 199/2025);
-    ``health_funds``, with their elemento distinto; ``hourly_pay``,
-    ``fixed_term_pay`` (operai edilizia, OTD); ``loyalty_premium`` (fedeltà);
+    ``enam_levels``: ex ENAM; ``enam_iis_monthly``: the IIS conglobata in the tabellare
+    of a level, which the ENAM stipendio leaves out; ``renewals``: L. 199/2025;
+    ``health_funds``, with their elemento distinto; ``hourly_pay``, ``fixed_term_pay``
+    (operai edilizia, OTD); ``intermittent_pay``; ``loyalty_premium`` (fedeltà);
     ``seasonal_supplement`` (seasonal fixed terms, Pubblici esercizi art. 95).
     ``fpls_discontinuity``: the workers whose fixed term owes the FPLS
     discontinuity regime (D.Lgs. 175/2023 art. 7); ``special_pension_fund``:
@@ -101,9 +101,8 @@ class CCNLParameters(BaseModel):
     only from a day (Turismo art. 161 c. 6).
     ``territorial_conditions``: the conditions of the employer a provincial
     element is owed on, noticed when the employer states no share of it.
-    ``site_meal_codes``: the allowances that are the indennità sostitutiva
-    di mensa of a site worker, exempt up to a daily cap (TUIR art. 51 c. 2
-    lett. c).
+    ``site_meal_codes``: the allowances that are the indennità sostitutiva di
+    mensa of a site worker, exempt up to a daily cap (TUIR art. 51 c. 2 lett. c).
     ``cassa_edile_inps_base_share``: the share of the sums paid to the Cassa
     Edile other than the accrual that enters the INPS base (L. 153/1969
     art. 12 c. 6: 15%), on the provincial fund rates and the caller's
@@ -150,6 +149,7 @@ class CCNLParameters(BaseModel):
     hourly_pay: HourlyPay | None = None
     service_percentage: ServicePercentage | None = None
     fixed_term_pay: FixedTermPay | None = None
+    intermittent_pay: IntermittentPay | None = None
     seasonal_supplement: SeasonalSupplement | None = None
     fpls_discontinuity: FplsDiscontinuousWorkers | None = None
     special_pension_fund: SpecialPensionFund | None = None

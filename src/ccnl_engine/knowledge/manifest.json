@@ -1785,7 +1785,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/pubblici-esercizi-fipe-angem-ristorazione-collettiva",
       "ruleset_version": "2026.2",
-      "source_hash": "2a5f3ae6880aae369e48eb112b4926635e5940865f77796ac1b2d7ef83c1fa63",
+      "source_hash": "4ccf9466b20c20285c81484d829d44feb1bfd020e81e7d1c491c513344f12cc1",
       "source_type": "contracting_party",
       "owner": "maintainer",
       "wheel_resource": "agreement/pubblici-esercizi-fipe-angem-ristorazione-collettiva.json.gz"
@@ -1802,7 +1802,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/pubblici-esercizi-fipe-angem",
       "ruleset_version": "2026.2",
-      "source_hash": "3e07b0303cfd74d0df60571f7b84328622590ef2f584dbc627c042153cf66935",
+      "source_hash": "1be0194c67f10fd98304ca29f6eeab646ec00432bcba31182e7f3a833ced47fd",
       "source_type": "contracting_party",
       "owner": "maintainer",
       "wheel_resource": "agreement/pubblici-esercizi-fipe-angem.json.gz"
@@ -2040,7 +2040,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/studi-professionali-confprofessioni",
       "ruleset_version": "2026.2",
-      "source_hash": "093fe678984e39dea2310b4b062473dd2abcf5a95022ed04498a4b9ff58085a6",
+      "source_hash": "51c8f219cc121f6089128bc45291ecc354a9ffc8523a630e9342b6b451aa0899",
       "source_type": "contracting_party",
       "owner": "maintainer",
       "wheel_resource": "agreement/studi-professionali-confprofessioni.json.gz"
@@ -4798,7 +4798,7 @@
       "valid_to": null,
       "ruleset_id": null,
       "ruleset_version": null,
-      "source_hash": "8ace209d120255d87a3c28b1f18078fd6cc6fec016e29d28ad176f1fa23f5c36",
+      "source_hash": "6134e32602567019ba9c2d16dc497d08b3050d954a5bb3a83dd8db729bc078f1",
       "source_type": null,
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "census/studi-professionali-confprofessioni.json.gz",

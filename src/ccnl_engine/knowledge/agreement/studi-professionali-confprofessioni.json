@@ -186,6 +186,10 @@
       {
         "kind": "info",
         "text": "SAFETY FUND, NOT IN THE COST OF THE RUN (annex E par. 7, text of April 2026, PDF p. 157): a firm where no RLS is elected owes the Fund of art. 52 D.Lgs. 81/2008 two hours of work a year for each worker, about EUR 20 a worker at level 3. It is a yearly payment of the firm, apart from the payslips: the employer cost the engine gives does not hold it, and the firm adds it."
+      },
+      {
+        "kind": "info",
+        "text": "INTERMITTENT WORK (art. 58, text of April 2026, PDF pp. 80-81): state the role lavoro_intermittente and PeriodFacts.ordinary_hours_worked. A call revoked less than two hours before is paid as agreed, for a working day at least: the hours of that day, never less than 8, are stated among the hours worked. The run does not know of the revocation."
       }
     ]
   },
@@ -860,6 +864,37 @@
           "verified_at": "2026-12-24T14:05:47Z",
           "verification_status": "verified",
           "review_id": "2026-12-24-ai-studi-testo-ufficiale-second-reading"
+        }
+      }
+    },
+    "intermittent_pay": {
+      "role": "lavoro_intermittente",
+      "ferie_months": "1",
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "ccnl-studi-professionali-2026-testo-ufficiale",
+            "title": "CCNL per i dipendenti degli studi e delle attività professionali, testo ufficiale con allegati (edizione aprile 2026, Confprofessioni)",
+            "kind": "associazione",
+            "url": "https://www.confprofessioni.eu/wp-content/uploads/2026/07/00274046_CCNL_Studi_Professionali_2026.04.10_completo.pdf",
+            "published_on": "2026-04-10",
+            "sha256": "35cc1ec44a282f39fa401949828f180897872a8c7907eb39d4f7a51420e04477"
+          },
+          "page": "80-81",
+          "section": "Art. 58 - Lavoro intermittente, a)",
+          "quote": "La retribuzione corrisposta al lavoratore intermittente per la prestazione effettuata è su base oraria e si ottiene dividendo per 170 la retribuzione base di cui al Titolo XXVIII del presente CCNL. [...] Alla retribuzione oraria possono essere aggiunti e pagati direttamente nel mese di effettuazione della prestazione lavorativa, in proporzione, i ratei delle mensilità aggiuntive, le ferie e i permessi retribuiti. Il trattamento di fine rapporto segue la disciplina di cui agli artt. 148, 149 e 150 del CCNL Studi professionali."
+        },
+        "transformation": "The normale retribuzione of art. 135 over 170 for each hour worked. DECLARED READING of 'possono essere aggiunti e pagati direttamente': the run pays the ratei, the ferie and the permits with the hours of the month, the one way the text describes, and accrues none. The text prints no share: each is what the contract gives to a whole month. 13th and 14th 2/12 (arts. 142 and 143); ferie one monthly pay a year (22 or 26 working days, art. 98), 1/12; permits the yearly hours of art. 91 and of the abolished festivities over 12 x 170 hours, those of art. 91 at the share the seniority of the worker gives. All of it is in the TFR base as pay erogated with continuity (art. 148), the reading more favourable to the worker. The festività on a day not worked are not in the list and are not paid. The caller states the role lavoro_intermittente and the hours.",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-24T15:10:33Z",
+          "effective_from": "2024-02-16",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-24T15:10:33Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-24-ai-studi-pay-by-the-hour"
         }
       }
     }
@@ -2672,7 +2707,7 @@
     "effective_until": null,
     "source": "https://confprofessioni.eu/wp-content/uploads/2025/11/CCNL-Studi-2024-integrale-definitivo.pdf",
     "verification_status": "unverified",
-    "source_hash": "093fe678984e39dea2310b4b062473dd2abcf5a95022ed04498a4b9ff58085a6",
+    "source_hash": "51c8f219cc121f6089128bc45291ecc354a9ffc8523a630e9342b6b451aa0899",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -4363,23 +4398,34 @@
       }
     },
     "parental_hourly": {
-      "regulated": true,
       "provenance": {
-        "status": "derived",
+        "status": "verified",
         "location": {
           "source_document": {
-            "document_id": "ccnl-2024.pdf",
-            "title": "CCNL per i dipendenti degli studi e delle attività professionali (16 febbraio 2024)",
+            "document_id": "ccnl-studi-professionali-2026-testo-ufficiale",
+            "title": "CCNL per i dipendenti degli studi e delle attività professionali, testo ufficiale con allegati (edizione aprile 2026, Confprofessioni)",
             "kind": "associazione",
-            "url": "https://confprofessioni.eu/wp-content/uploads/2025/11/CCNL-Studi-2024-integrale-definitivo.pdf",
-            "sha256": "89c22bb20be410166e3538e3cdc14b011e712ce93d00ed94b54dfb67a4e8b544"
+            "url": "https://www.confprofessioni.eu/wp-content/uploads/2026/07/00274046_CCNL_Studi_Professionali_2026.04.10_completo.pdf",
+            "published_on": "2026-04-10",
+            "sha256": "35cc1ec44a282f39fa401949828f180897872a8c7907eb39d4f7a51420e04477"
           },
-          "page": "63",
+          "page": "112",
           "section": "Articolo 114 - Congedo parentale a ore",
-          "quote": "Articolo 114 - Congedo parentale a ore\nAi fini di conciliare i tempi di lavoro e quelli famigliari, le parti - con il presente articolo - intendono dare\nattuazione alla disposizione di cui al D.lgs. 151/2001 per definire la modalità di fruizione del congedo\nparentale disciplinato dall'articolo 113 in modalità a ore, indistintamente per i lavoratori a tempo pieno\no parziale.\nIn particolare:\n- la volontà di avvalersi del congedo in ossequio alla predetta articolazione dovrà essere comunicata al\ndatore di lavoro con almeno 5 giorni di preavviso, indicando il numero di mesi di congedo parentale\n(spettante ai sensi del D.lgs. 151/2001) che intende usufruire, l'arco temporale entro il quale le ore di\ncongedo saranno fruite (inizio e fine), la programmazione mensile delle ore di congedo.\nQuest'ultima dovrà essere concordata con il datore di lavoro, compatibilmente con le esigenze\norganizzative;\n- non sono comunque ammissibili richieste che prevedano l’effettuazione di prestazioni lavorative\ninferiori alla metà dell’orario giornaliero previsto dal contratto individuale.\n- per ogni mese di congedo parentale, al genitore lavoratore saranno riconosciute, a richiesta, 174 ore di\ncongedo;\n- il calcolo dell'indennità economica prevista dalla legge e da erogare per ogni ora di congedo viene\neffettuato prendendo come base di computo il monte ore di cui al punto precedente;\n- la possibilità di convertire uno o più mesi di congedo parentale a ore è ammessa anche a più riprese,\nfino ad esaurimento del periodo massimo riconosciuto dalla legge;\n- il congedo a ore di cui al presente articolo è cumulabile, anche nell'ambito della stessa giornata, con\naltri riposi e permessi previsti dalla legge o dal CCNL.\n- sono fatti salvi gli obblighi di legge a carico del lavoratore con riferimento all'apposita istanza di\ncongedo parentale che lo stesso deve presentare all'Inps.\nSono fatte salve eventuali intese stipulate a livello territoriale o con accordo aziendale.\nPer tutto quanto non previsto al presente titolo si fa riferimento alle norme di legge vigenti."
+          "quote": "per ogni mese di congedo parentale, al genitore lavoratore saranno riconosciute, a richiesta, 174 ore di congedo; - il calcolo dell'indennità economica prevista dalla legge e da erogare per ogni ora di congedo viene effettuato prendendo come base di computo il monte ore di cui al punto precedente"
         },
-        "transformation": "L'articolo attribuisce 174 ore per mese di congedo, ma non stabilisce quante ore equivalgano a una giornata: day_hours = null. La fruizione vale per tempo pieno e parziale senza prevedere un riproporzionamento espresso delle ore: part_time_scaled = false. Nessuna decorrenza specifica è indicata nell'articolo: effective_from = null."
-      }
+        "transformation": "174 hours are a month of leave, the thirty days INPS counts: 5.8 hours a day, and each hour is paid the monthly indemnity over 174, whether or not the hours make whole days. 'Indistintamente per i lavoratori a tempo pieno o parziale': the 174 hours are not reduced for a part-time worker. The hours are deducted at the hourly pay of art. 137, over 170.",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-24T15:10:33Z",
+          "effective_from": "2024-02-16",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-24T15:10:33Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-24-ai-studi-pay-by-the-hour"
+        }
+      },
+      "month_hours": "174"
     },
     "capability_basis": {
       "night_work": {
@@ -5560,6 +5606,29 @@
           "Not modelled before: from 1 January 2025 the employer brings the INPS indemnity up to 90% of the gross monthly pay, unless INPS gives more.",
           "The text does not say whether the ratei of the 13th and 14th inside the INPS indemnity count. Decision of the maintainer, 2026-12-24: where a CCNL is silent the whole indemnity is set against the top-up. INPS then gives 93.3% of the pay in a month of 30 days and nothing is due; a month of 28 days is topped up (50.56 EUR at level 3 with two scatti).",
           "The other reading, the ratei left out, would add 10% of the pay in a month of 30 days without a holiday, 159.54 EUR at level 4, and 154.23 in June 2026, where 2 June has a top-up of its own."
+        ]
+      },
+      {
+        "id": "2026-12-24-ai-studi-pay-by-the-hour",
+        "date": "2026-12-24",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "The pay of the lavoro intermittente (art. 58, PDF pp. 80-81) and the parental leave by the hour (art. 114, PDF pp. 112-113), read on the page images of the April 2026 text.",
+        "independence": "same_process",
+        "checked": [
+          "parameters.intermittent_pay",
+          "work_rules.parental_hourly"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.confprofessioni.eu/wp-content/uploads/2026/07/00274046_CCNL_Studi_Professionali_2026.04.10_completo.pdf",
+            "sha256": "35cc1ec44a282f39fa401949828f180897872a8c7907eb39d4f7a51420e04477"
+          }
+        ],
+        "findings": [
+          "Not modelled before: the intermittent worker was paid the whole month. The run now pays the hours worked and, with them, the shares of the 13th and 14th, of the ferie and of the permits.",
+          "A month of parental leave by the hour is 174 hours: the file took the average day of 8 hours, and hours that made no whole day of 8 stopped the run."
         ]
       }
     ],

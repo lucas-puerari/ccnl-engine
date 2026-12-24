@@ -530,11 +530,48 @@
       "uncovered": []
     },
     "pubblici-esercizi-fipe-angem-ristorazione-collettiva": {
-      "scenarios": [],
-      "covered": [
-        "base_salary"
+      "scenarios": [
+        {
+          "scenario": "ordinary_month",
+          "level": "4",
+          "period": "2026-03",
+          "provider": "PagheOpen 02.80.34, tables of 2026-10-15",
+          "matched": [
+            "base_salary",
+            "gross",
+            "tfr"
+          ],
+          "explained": [
+            "employee_contributions",
+            "employer_contributions",
+            "tax",
+            "net",
+            "employer_cost"
+          ],
+          "not_compared": []
+        },
+        {
+          "scenario": "ordinary_month",
+          "level": "4",
+          "period": "2026-10",
+          "provider": "PagheOpen 02.80.34, tables of 2026-10-15",
+          "matched": [
+            "base_salary"
+          ],
+          "explained": [
+            "gross",
+            "employee_contributions",
+            "employer_contributions",
+            "tax",
+            "net",
+            "tfr",
+            "employer_cost"
+          ],
+          "not_compared": []
+        }
       ],
-      "uncovered": [
+      "covered": [
+        "base_salary",
         "gross",
         "employee_contributions",
         "employer_contributions",
@@ -542,7 +579,8 @@
         "net",
         "tfr",
         "employer_cost"
-      ]
+      ],
+      "uncovered": []
     },
     "pubblici-esercizi-fipe-angem": {
       "scenarios": [
