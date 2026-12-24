@@ -30,10 +30,10 @@ Derived from the capability registry. The scenario features and the ones outside
 
 | | |
 |---|---|
-| **Core payroll path** | ✅ |
-| **Limits of this contract** | — |
+| **Core payroll path** | ⚠️ |
+| **Limits of this contract** | base_salary |
 
-2 documented simplification(s) and 0 missing feature(s): see [Known simplifications](#known-simplifications).
+3 documented simplification(s) and 0 missing feature(s): see [Known simplifications](#known-simplifications).
 
 ## Assurance
 
@@ -50,7 +50,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Last renewal** | 2025-09-29 |
-| **Last review** | 2026-12-23 |
+| **Last review** | 2026-12-24 |
 | **Latest salary tranche** | 2027-02-01 |
 
 ## Review history
@@ -95,6 +95,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-12-23 | claude-opus-5-6 (ai) | The overtime of the managers below quadro: arts. 99 and 129 (p. 33-34, 42). | corrected | The gerenti, capi ufficio and capi reparto of levels I and II had the weekday overtime and the Sunday hour the clause does not owe them. |
 | 2026-12-23 | claude-opus-5-6 (ai) | The union dues: Art. 31 - Trattenuta contributo sindacale (p. 19). | corrected | A signed delegation withheld nothing and the run did not say so. |
 | 2026-12-23 | claude-opus-5-6 (ai) | The interest of a TFR paid late. | corrected | Added: the interest of art. 235 on a TFR paid after 45 days, at the official rate the caller states plus two points.<br>OPEN: the text names the 'tasso ufficiale di sconto', abolished; D.Lgs. 213/1998 art. 2 covers five years from 1999 and the act after it was not read. |
+| 2026-12-24 | claude-opus-5-6 (ai) | Arts. 4, 169, 180 and 240 of the Testo Unico of 29 September 2025, on the page images (PDF pp. 11, 51 and 54; art. 240 on the text layer). | corrected | The comporto started again on 1 January: an illness across two years was topped up for more than 180 days in 365.<br>The maternity top-up stopped at 150 days: art. 180 covers the five months of the leave.<br>The runs from October 2027 did not say that the indennità di vacanza contrattuale of art. 4 may be due.<br>OPEN, read and not in the data: art. 170 for an illness INPS denies, art. 174 for the holidays in an illness, art. 176 for the 60 paid days of a serious illness past the 180. |
 
 ## Salary table
 
@@ -162,6 +163,13 @@ Each simplification below is a model limitation of the registry. An open limitat
     **Applies when:** `bilateral_funds` applies.
 
     **Remediation:** Resolved: parameters.health_funds ebidim, fondo_est and quas, read on 2026-11-05.
+
+!!! warning "dmo-federdistribuzione/vacancy_allowance_2027 · base_salary · impact yes · awaiting_publication"
+    INDENNITÀ DI VACANZA CONTRATTUALE (art. 4 cc. 6-9, PDF p. 11): the CCNL expires on 31 March 2027 (art. 240). Without a renewal, 'dopo un periodo di sei mesi dalla data di scadenza del CCNL', or from the platform when later, the worker is owed 'un elemento provvisorio della retribuzione (c.d. indennità di vacanza contrattuale), per quattordici mensilità', 30% of the forecast IPCA net of imported energy of the year on the minimi and the ex contingenza. The forecast of 2027 is not published and the renewal is not known: the runs from 1 October 2027 do not hold it.
+
+    **Applies when:** `base_salary` applies; from 2027-10-01.
+
+    **Remediation:** Renewed by 30 September 2027: resolve it on the new text. Otherwise add the element of art. 4 from 1 October 2027 at 30% of the 2027 forecast.
 
 !!! note "apprentice_seniority_simplified · seniority · impact unknown · resolved"
     Apprentices accrue only the CCNL apprentice-specific seniority increment, paid in full: the apprenticeship percentage no longer reduces it a second time. A CCNL that declares no apprentice amount pays none and carries its own open limitation <ccnl_id>/apprentice_seniority, recorded when the level pays matured increments.

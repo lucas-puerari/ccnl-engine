@@ -287,4 +287,4 @@ never grow.
 | 134 | [CCNL per i lavoratori dipendenti delle aziende termali](aziende-termali-federterme.md) | ✅ | — | 106 / 0 / 0 / 0 |
 | 135 | [CCNL per il personale dipendente non dirigente delle imprese di assicurazione (ANIA)](assicurazioni-ania.md) | ✅ | — | 63 / 10 / 0 / 0 |
 | 136 | [DPR 24 marzo 2025, n. 53 — Forze di Polizia ad ordinamento civile (Triennio 2022-2024)](forze-polizia-ordinamento-civile.md) | ✅ | termination_notice | 73 / 130 / 0 / 0 |
-| 137 | [Distribuzione Moderna Organizzata — Federdistribuzione](dmo-federdistribuzione.md) | ✅ | — | 110 / 7 / 0 / 0 |
+| 137 | [Distribuzione Moderna Organizzata — Federdistribuzione](dmo-federdistribuzione.md) | ⚠️ | base_salary | 110 / 7 / 0 / 0 |
