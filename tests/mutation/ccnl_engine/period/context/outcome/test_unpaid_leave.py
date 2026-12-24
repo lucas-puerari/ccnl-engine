@@ -24,7 +24,11 @@ from ccnl_engine import (
     PeriodInput,
     PeriodResult,
 )
-from ccnl_engine.absence.inputs import DISCIPLINARY_SUSPENSION
+from ccnl_engine.absence.inputs import (
+    DISCIPLINARY_SUSPENSION,
+    IMPUTABLE_ABSENCE,
+    UNJUSTIFIED_ABSENCE,
+)
 from ccnl_engine.events import (
     AbsenceEvent,
     BonusEvent,
@@ -153,6 +157,8 @@ _NOT_WITHHELD = (_D("13.00"), _D(0), False)
     [
         ((_absence(),), 7, _SUSPENDED),
         ((_absence(reason=DISCIPLINARY_SUSPENSION),), 7, _NOT_WITHHELD),
+        ((_absence(reason=UNJUSTIFIED_ABSENCE),), 7, _NOT_WITHHELD),
+        ((_absence(reason=IMPUTABLE_ABSENCE),), 7, _NOT_WITHHELD),
         ((_parental(),), 7, _SUSPENDED),
         ((_parental(date(2026, 6, 15), date(2026, 8, 15)),), 7, _SUSPENDED),
         ((_parental(date(2026, 7, 2)),), 7, _OWED),
