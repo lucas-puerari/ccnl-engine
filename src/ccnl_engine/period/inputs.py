@@ -200,6 +200,7 @@ class PeriodInput:
             roles=employment.roles,
             fund_opt_ins=employment.fund_opt_ins,
             funds_joined_before=employment.funds_joined_before,
+            funds_paid_this_year=employment.funds_paid_this_year,
             paid_into_fund_before=employment.paid_into_fund_before,
             presence_days=facts.presence_days,
             site_presence_days=facts.site_presence_days,

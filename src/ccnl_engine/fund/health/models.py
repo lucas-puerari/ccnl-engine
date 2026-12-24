@@ -104,8 +104,7 @@ class ContractualFund(FundScope):
         group: Funds that are alternative ways to meet one obligation (the
             EBM contribution of a firm with or without an internal RLS): the
             employer names the one it pays; none owes the first's element.
-        rate_allowances: Codes of the fixed allowances a rate reads besides the
-            base salary (Commercio Art. 23, "paga base e contingenza").
+        rate_allowances: Codes of the allowances a rate reads besides the base.
         rate_base: ``minimum`` for the base salary and the
             ``rate_allowances``, ``monthly_pay``, ``listed_pay`` (rules).
         employer: Employer share a month; ``None`` when the CCNL prints none.
@@ -120,38 +119,34 @@ class ContractualFund(FundScope):
             the worker (a Cassa Edile fund, L. 153/1969 art. 12 c. 6: 15%),
             the worker share leaving the base in full
             (:func:`.rules.cassa_edile_inps_delta`).
-        solidarity_rate: INPS solidarity contribution the employer owes on
-            its share (10% for a health fund, L. 166/1991 art. 9-bis).
+        solidarity_rate: INPS solidarity contribution on the employer share (10%
+            for a health fund, L. 166/1991 art. 9-bis).
         default_paid: Whether the fund is paid when the employer states no
             funds, with a notice, and only when named once it states them
             (Sanedil: unless the employer's Cassa Edile collects it).
         on_statement: Whether the fund is posted only when the employer names
             it (Commercio art. 259).
         minimum_hours: Hours a month a rate is read on at least, for a
-            worker paid by the hour: the full-time hourly base of the named
-            elements times the paid hours or this floor (Sanedil: "da
-            versare su un minimo di 120 ore"); ``None`` for no floor.
+            worker paid by the hour, on the full-time hourly base of the named
+            elements (Sanedil: "un minimo di 120 ore"); ``None`` for no floor.
         alternative: Elemento distinto the worker is owed when the employer
             does not pay the fund, ``None`` when the CCNL grants none.
-        alternative_in: Code of the fund, or name of the group, whose element
-            also stands for this one, when the CCNL owes a single element for
-            several funds (Studi professionali Art. 13: 43 EUR for CADIPROF
-            and EBIPRO); owed once when either is not paid.
+        alternative_in: Code of the fund, or name of the group, whose single
+            element also stands for this one (Studi professionali Art. 13: 43
+            EUR for CADIPROF and EBIPRO); owed once when either is not paid.
         alternative_extra_months: Whether the extra months pay the element.
         alternative_extra_payments: Payments a year the element is owed on
             beyond the monthly payments of the CCNL, each regular run paying
             a twelfth of them (Vigilanza FEDERDAT servizi fiduciari arts. 21
             and 64: "per 14 mensilità" in a section with a tredicesima only).
         alternative_tfr: Whether the element enters the TFR base.
-        alternative_scaled: Whether the element follows the minimo of the
-            run (part time, partial month) like the pay it belongs to;
-            false when the CCNL owes it in full ("non riproporzionato").
+        alternative_scaled: Whether the element follows the minimo of the run
+            (part time, partial month); false when owed in full.
         alternative_in_pay: Whether the element is of the retribuzione di fatto
             (Commercio art. 106), in the overtime too (Terme art. 77 VIII).
         charged_in_month: Month (1-12, by year; 0: none) the yearly amounts
             are charged whole; ``None`` for a twelfth a month.
-        charged_in_months: Months of their equal instalments (FIA, impiegati
-            agricoli art. 42: January and June); empty: ``charged_in_month``.
+        charged_in_months: Months of their equal instalments (FIA: January, June).
         prior_year_staff: Whether a worker hired in the year is left out.
         enrolment_twelfths: For a fund with ``charged_in_months``: a worker
             hired after 10 January owes, in the month of hiring, as many
@@ -159,13 +154,14 @@ class ContractualFund(FundScope):
             year, and one dismissed owes in the month of leaving the
             instalments not yet charged (FIA regulation 2025 arts. 6, 11, 15).
         enrolment_fee: Quota una tantum at the enrolment (``enrolment.rules``).
+        first_year_whole_from: Day from which an enrolment is charged the year at
+            once, the worker's share whole (``first_year.rules``); ``None``: never.
         welfare: Whether the employer amount is a welfare benefit (goods and
             services, outside the pay), not a contribution to a fund.
-        opt_in_from: Day from which the fund covers only the worker who
-            chose to pay its worker share (``Employment.fund_opt_ins``), the
-            employer share with it (Alimentari art. 74 quater, FASA from 1
-            June 2029); also a fund joined unless waived in writing (FIA,
-            impiegati agricoli art. 42): who has not waived it is named.
+        opt_in_from: Day from which the fund covers only the worker who chose
+            to pay its worker share (``Employment.fund_opt_ins``; Alimentari art.
+            74 quater, FASA from 1 June 2029); also a fund joined unless waived in
+            writing (FIA, art. 42): who has not waived it is named.
         suspended_in_unpaid_leave: Whether a month of unpaid leave owes it none.
         provenance: Source of the clause.
     """
@@ -213,6 +209,7 @@ class ContractualFund(FundScope):
     prior_year_staff: bool = False
     enrolment_twelfths: bool = False
     enrolment_fee: EnrolmentFee | None = None
+    first_year_whole_from: date | None = None
     welfare: bool = False
     opt_in_from: date | None = None
     suspended_in_unpaid_leave: bool = False
@@ -232,6 +229,9 @@ class ContractualFund(FundScope):
             raise ValueError(msg)
         if self.prior_year_staff and not self.charged_yearly:
             msg = f"{self.code}: prior_year_staff needs a fund charged yearly"
+            raise ValueError(msg)
+        if self.first_year_whole_from is not None and self.charged_yearly:
+            msg = f"{self.code}: first_year_whole_from is of a fund charged monthly"
             raise ValueError(msg)
         if self.enrolment_twelfths and not self.charged_in_months:
             msg = f"{self.code}: enrolment_twelfths needs charged_in_months"

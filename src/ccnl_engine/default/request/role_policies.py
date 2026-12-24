@@ -103,6 +103,15 @@ ROLE_DEFAULTS: Mapping[str, FieldDefault] = {
         "hiring with a non-blocking fund_first_enrolment_unknown notice; an "
         "empty set states that the worker was in none",
     ),
+    "Employment.funds_paid_this_year": requires_fact(
+        "contractual_funds",
+        "employment.funds_paid_this_year",
+        FactEnforcement.REPORTED,
+        "unknown whether an earlier employer paid the year of a fund the first "
+        "employer of the year pays whole (QuAS regulation art. 3): the year is "
+        "charged in the month of hiring with a non-blocking "
+        "fund_year_paid_before_unknown notice; an empty set states that none did",
+    ),
     "Employment.paid_into_fund_before": requires_fact(
         "pension_fund_contribution",
         "employment.paid_into_fund_before",

@@ -988,7 +988,7 @@
             "quote": "Ccnl Terziario, Distribuzione e Servizi – codice Cnel H011 dal 01.04.2025 Fondo Est Sanimpresa Totale € 13 a carico dell'azienda e € 2 euro a carico del lavoratore (part time e full time) € 14 € € 29"
           },
           "transformation": "The Lazio integrativo of 9 December 2024 (art. 1: the firms with 'sede legale od operativa nel territorio della Regione Lazio'; art. 4: the payment to Sanimpresa 'per ogni lavoratore dipendente' raised by 3 euro a month from 1 January 2025) and the circular, which collects the Sanimpresa quota with Fondo Est: 14 euro a month of the employer from 1 January 2025 ('l'aumento della quota mensile Sanimpresa dagli attuali 11 euro a 14 euro a dipendente'), on top of the Fondo Est shares, full and part time alike. The workers are those of Fondo Est, with whom it is collected: levels 1 to 7 and the operatori di vendita, permanent and apprentices. The work province stands for the seat of the firm: a run in a province of Lazio. Art. 108 of the 2026 text (PDF p. 105): the employer that omits it pays 'un elemento distinto della retribuzione non assorbibile di importo pari ad un dodicesimo della quota annua dovuta dall'azienda a Sanimpresa incrementato di euro 5,00 da corrispondere per quattordici mensilità, che rientra nella retribuzione di fatto': 14 * 12 / 12 + 5 = 19.00 for 14 months, in the TFR base. 10% INPS solidarity contribution on the employer share, as for Fondo Est.",
-          "note": "Not modelled: a first enrolment fee of Sanimpresa, not found. Earlier shares (11 euro to 31 December 2024) lie before the declared window.",
+          "note": "Not modelled: a first enrolment fee of Sanimpresa, not found. Earlier shares (11 euro to 31 December 2024) lie before the declared window. DECLARED READING of the element: the clause measures it on the quota 'dovuta dall'azienda a Sanimpresa', 14.00 a month, so 14.00 + 5.00 = 19.00. The site of Sanimpresa prints 24.00 + 5.00 = 29.00, on the old total of 10.00 of Fondo Est and 14.00 of Sanimpresa. A firm that omits both funds also owes the 16.00 of Fondo Est (art. 106): 35.00 a month in all, so the worker is not short of the 29.00.",
           "extraction": {
             "method": "ai",
             "model": "gpt-6-sol",
@@ -1055,21 +1055,6 @@
         "alternative_extra_months": true,
         "alternative_tfr": true,
         "alternative_in_pay": true,
-        "provenance": {
-          "status": "derived",
-          "location": {
-            "source_document": {
-              "document_id": "uiltucs-tds",
-              "title": "CCNL Terziario Distribuzione e Servizi, Ipotesi di accordo 22 marzo 2024 e Accordo integrativo 28 marzo 2024 (scansione firmata)",
-              "kind": "associazione",
-              "url": "https://uiltucs.it/wp-content/uploads/2024/07/Ccnl_Tds_Confcommercio_2023-2027_e_accordo_integrativo.pdf",
-              "sha256": "980356a766c5fad7450dd234052a9f311a2b66d732cb72b6632b354ffaf18001"
-            },
-            "page": "18",
-            "quote": "A decorrere dal 1° giugno 2011 il contributo obbligatorio annuo a favore della Cassa è pari a euro 350,00 a carico del datore di lavoro e di euro 56,00 a carico del lavoratore appartenente alla categoria dei Quadri. A decorrere dal 1° gennaio 2025 il contributo obbligatorio annuo a favore della Cassa è incrementato di euro 20,00 a carico del datore di lavoro a favore della categoria dei Quadri. A decorrere dal 1° gennaio 2026 il contributo obbligatorio annuo a favore della Cassa è incrementato di euro 20,00 a carico del datore di lavoro a favore della categoria dei Quadri. [...] L'azienda che ometta il versamento dei suddetti contributi obbligatori è tenuta ad erogare al lavoratore un elemento distinto della retribuzione non assorbibile di importo pari ad euro 37,00 lordi, da corrispondere per 14 mensilità e che rientra nella retribuzione di fatto, di cui all'art. 208."
-          },
-          "note": "Annual amounts charged a twelfth a month; the payment schedule of the Cassa regulation was not read. Art. 107 of the 2026 text (PDF p. 103): 'un contributo di euro 247,90 da corrispondere una sola volta all'atto dell'iscrizione' from 1989, 'A decorrere dal 1° gennaio 2009 il contributo obbligatorio da corrispondere una sola volta all'atto dell'iscrizione ed il contributo annuo a favore della Cassa sono incrementati ciascuno di euro 38,00': enrolment_fee 285.90, charged in the month of hiring. The 30 EUR una tantum of the Fondo EST (art. 106) are in its own entry."
-        },
         "enrolment_fee": {
           "employer": {
             "periods": [
@@ -1085,6 +1070,23 @@
               }
             ]
           }
+        },
+        "first_year_whole_from": "2025-01-01",
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "uiltucs-tds",
+              "title": "CCNL Terziario Distribuzione e Servizi, Ipotesi di accordo 22 marzo 2024 e Accordo integrativo 28 marzo 2024 (scansione firmata)",
+              "kind": "associazione",
+              "url": "https://uiltucs.it/wp-content/uploads/2024/07/Ccnl_Tds_Confcommercio_2023-2027_e_accordo_integrativo.pdf",
+              "sha256": "980356a766c5fad7450dd234052a9f311a2b66d732cb72b6632b354ffaf18001"
+            },
+            "page": "18",
+            "quote": "A decorrere dal 1° giugno 2011 il contributo obbligatorio annuo a favore della Cassa è pari a euro 350,00 a carico del datore di lavoro e di euro 56,00 a carico del lavoratore appartenente alla categoria dei Quadri. A decorrere dal 1° gennaio 2025 il contributo obbligatorio annuo a favore della Cassa è incrementato di euro 20,00 a carico del datore di lavoro a favore della categoria dei Quadri. A decorrere dal 1° gennaio 2026 il contributo obbligatorio annuo a favore della Cassa è incrementato di euro 20,00 a carico del datore di lavoro a favore della categoria dei Quadri. [...] L'azienda che ometta il versamento dei suddetti contributi obbligatori è tenuta ad erogare al lavoratore un elemento distinto della retribuzione non assorbibile di importo pari ad euro 37,00 lordi, da corrispondere per 14 mensilità e che rientra nella retribuzione di fatto, di cui all'art. 208."
+          },
+          "note": "Annual amounts charged a twelfth a month after the year of the enrolment. Art. 107 of the 2026 text (PDF p. 103): 'un contributo di euro 247,90 da corrispondere una sola volta all'atto dell'iscrizione' from 1989, 'A decorrere dal 1° gennaio 2009 il contributo obbligatorio da corrispondere una sola volta all'atto dell'iscrizione ed il contributo annuo a favore della Cassa sono incrementati ciascuno di euro 38,00': enrolment_fee 285.90, charged in the month of hiring. The 30 EUR una tantum of the Fondo EST (art. 106) are in its own entry.",
+          "transformation": "Year of the enrolment (first_year_whole_from). QuAS regulation 2026, art. 3 (printed p. 8, PDF p. 2, https://www.quas.it/wp-content/uploads/2026/01/Regolamento2026_GestioneOrdinaria.pdf, sha256 8882a8afb69a3f4bfebdf9bb5bcb51e050783ecd5fd28dbdf6c7d4b59075023d): 'Limitatamente al primo anno di iscrizione a QuAS, il contributo annuale deve essere versato interamente per la parte di competenza del Quadro (€ 56,00), mentre è frazionabile quella a carico dell'Azienda (€ 390,00) come descritto nella tabella in calce'. The table (printed p. 13) counts the months from the one of the appointment up to its 15th day and from the next one after it: 12 months 390.00, 11 months 357.00, 10 months 325.00, 4 months 130.00, none from 16 December, the quadro always 56.00. The regulation of 2025 has the same rule (p. 8, table p. 12); those before it were not read, so the rule starts on 1 January 2025. Art. 107 of the 2026 text (printed p. 104) leaves the rest to the fund: 'La Cassa di Assistenza Sanitaria per i Quadri è disciplinata da apposito regolamento concordato fra le Parti'. Charged in the month of the hiring, or of the passage to quadro stated in SeniorityFact.promotion: the worker's 56.00 whole and the months left of the employer's share, by exact twelfths (the table rounds them to the euro, by 0.67 at most); nothing in the other months of that year, a twelfth a month from the 1 January after it. DECLARED READING: no text names the payslip of the withholding; the firm pays the year in one sum within 30 days of the communication of the enrolment, itself due within 30 days of the hiring, or by the 16th of the month after it (artt. 2.4 and 3.1), so the share is withheld in the payslip of the enrolment. In the other reading the same 56.00 is spread over the payslips left in the year. The year is not given back when the employment ends (art. 3.1; operating guide of November 2026, p. 17: 'non frazionabile né rimborsabile'), and the first employer of the year pays it (guide, p. 22: 'a carico del primo datore di lavoro presso cui i Quadri hanno prestato attività lavorativa nell'anno'): a later one owes nothing (Employment.funds_paid_this_year). DECLARED READING: for a quadro enrolled in an earlier year whom a new firm hires during the year the months are counted too, as the guide has it for every 'iscrizioni che decorrono in corso d'anno' (p. 19). In the other reading the table is only for the first year in QuAS ever and the new firm owes the whole 390.00; the 56.00 of the worker do not change. LIMIT: a quadro enrolled in an earlier year who leaves during the year is charged a twelfth for each month worked, while the fund is owed the whole year."
         }
       },
       {
@@ -5114,7 +5116,7 @@
     "effective_until": null,
     "source": "https://uiltucs.it/wp-content/uploads/2022/02/testo-unico-CCNL-TDS-Confcommercio-2019.pdf",
     "verification_status": "unverified",
-    "source_hash": "c1b81d02872f93896618388e059d8358ddf1b6d6de8c76dd1c30a3fb3a65ffd7",
+    "source_hash": "43b2d38f26bbb9f201e1b2b4e0e3c13b01fa26ddfeec6a976fa8109c57f357f2",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -12736,6 +12738,76 @@
           "The text sets no limit to the current year and does not speak of permits nor of the indemnity at the end.",
           "AMBIGUOUS in the text: whether a worker who was, or is now, at full time is covered. The file keeps the reading that pays more in both cases, declared in the rule.",
           "MATCH, asked apart on art. 8 of the protocol: the rule holds for a part-time sales operator, and nothing in their weekly work is against it."
+        ]
+      },
+      {
+        "id": "2026-12-24-ai-commercio-confcommercio-quas-first-year",
+        "date": "2026-12-24",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "What QuAS charges in the year a quadro is enrolled: the regulations of 2026 and 2025 on the page images (art. 3 and the tables), the guide for the firms of November 2026 (pp. 13, 17, 19, 22), the FAQ of the fund and the article of the agreement.",
+        "independence": "same_process",
+        "checked": [
+          "parameters.health_funds[quas]"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.quas.it/wp-content/uploads/2026/01/Regolamento2026_GestioneOrdinaria.pdf",
+            "sha256": "8882a8afb69a3f4bfebdf9bb5bcb51e050783ecd5fd28dbdf6c7d4b59075023d"
+          },
+          {
+            "url": "https://www.quas.it/wp-content/uploads/2025/10/0_Nomenclatore2025_autocopertinato_v3.pdf",
+            "sha256": "f5d38d4833092541f78451f39b48b040428103de47b5e374abff2106d9339182"
+          },
+          {
+            "url": "https://www.quas.it/wp-content/uploads/2026/11/Miniguida_Aziende_V3.pdf",
+            "sha256": "94bd94469183e0e87fc37bf245bb1178008160949b548e5b924fd525eca85841"
+          }
+        ],
+        "findings": [
+          "The worker's yearly 56.00 is due whole in the year of the enrolment, not a twelfth a month: a quadro hired on 10 March 2026 bore 46.67 and bears 56.00, all in the payslip of March.",
+          "The employer's share follows the table of the regulation, by months left with the 15th as the last day: hired on 10 March 2026, 10 months, 325.00, charged in March; hired on 20 March, 9 months, 292.50, where the file charged 10.",
+          "A quadro enrolled in an earlier year is charged as before, a twelfth a month.",
+          "Sanimpresa, no change of the amount: the note now says why the element is 19.00 and not the 29.00 of the site of the fund."
+        ]
+      },
+      {
+        "id": "2026-12-24-gpt-commercio-confcommercio-quas-first-year-recheck",
+        "date": "2026-12-24",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "scope": "Blind reading of the first year in QuAS by a separate model, on the pages alone: regulations of 2026 and 2025 with the images of the tables, guide for the firms, FAQ and the article of the agreement. It saw neither our data nor our reading.",
+        "independence": "separate_model",
+        "checked": [
+          "parameters.health_funds[quas]"
+        ],
+        "rechecks": [
+          "2026-12-24-ai-commercio-confcommercio-quas-first-year"
+        ],
+        "outcome": "confirmed",
+        "sources": [
+          {
+            "url": "https://www.quas.it/wp-content/uploads/2026/01/Regolamento2026_GestioneOrdinaria.pdf",
+            "sha256": "8882a8afb69a3f4bfebdf9bb5bcb51e050783ecd5fd28dbdf6c7d4b59075023d"
+          },
+          {
+            "url": "https://www.quas.it/wp-content/uploads/2025/10/0_Nomenclatore2025_autocopertinato_v3.pdf",
+            "sha256": "f5d38d4833092541f78451f39b48b040428103de47b5e374abff2106d9339182"
+          },
+          {
+            "url": "https://www.quas.it/wp-content/uploads/2026/11/Miniguida_Aziende_V3.pdf",
+            "sha256": "94bd94469183e0e87fc37bf245bb1178008160949b548e5b924fd525eca85841"
+          }
+        ],
+        "findings": [
+          "MATCH: the worker's share of the first year is whole, 56.00, and the firm's is divided by the table: 10 months, 325.00, for 10 March, 9 for 20 March, 11 for 16 January, none from 16 December. It read the same rule in the regulation of 2025.",
+          "MATCH: nothing more and nothing back for who leaves in the year; part-timers, fixed terms and the trial period owe the same; a passage to quadro counts from its own day; the first employer of the year pays the year and a second one owes and withholds nothing.",
+          "MATCH: art. 107 of the text of 2026: silent on the first year; it refers to the 'apposito regolamento'.",
+          "NOT SETTLED for it: the payslip of the withholding. No text names it; it is sure only that the whole 56.00 is of the worker and that the firm pays it at once. The payslip of the enrolment stays a declared reading.",
+          "DIFFERENT, only on the cost of the firm: for a quadro enrolled in an earlier year whom a new firm hires on 15 June 2026 it prefers the whole 390.00 to the 228.00 of the table, on the words 'primo anno di iscrizione a QuAS', and calls the texts ambiguous. Kept on the table, as the guide counts every enrolment begun during the year (p. 19).",
+          "OPEN: a quadro of an earlier year who leaves in March still owes the fund the whole 56.00; no text says who bears the part not yet withheld. The run withholds a twelfth a month, as before.",
+          "DIFFERENT, left as it was: the fee of the enrolment is 285.90 by the sums of art. 107 and 340.00 by the regulation, only for a quadro never enrolled before. A cost of the firm, not touched here."
         ]
       }
     ],

@@ -42,6 +42,7 @@ def _ctx(
     kind: RunKind = RunKind.REGULAR,
     weekly: str | None = None,
     joined: frozenset[str] | None = None,
+    paid: frozenset[str] | None = None,
     firm: dict[str, date] | None = None,
     pays: frozenset[str] | None = frozenset(),
 ) -> RunContext:
@@ -51,6 +52,7 @@ def _ctx(
         employment_period=period,
         weekly_hours=hours,
         funds_joined_before=joined,
+        funds_paid_this_year=paid,
         full_time_weekly_hours=WeeklyHours(Decimal(40)),
         employer=SimpleNamespace(funds_joined_on=firm or {}, contractual_funds=pays),
     )
@@ -133,6 +135,16 @@ def test_a_first_enrolment_fee_is_owed_once_in_a_life(
 ) -> None:
     """A worker an earlier employer enrolled owes none, if the fee says so."""
     assert enrolment_fee(_fund(fee), _ctx(joined=joined)) == Decimal(due)
+
+
+def test_the_year_paid_by_an_earlier_employer_is_an_enrolment() -> None:
+    """Who paid the year enrolled the worker: no fee, whatever else is stated."""
+    paid, other = frozenset({"quas"}), frozenset({"est"})
+
+    assert enrolment_fee(_fund(_FIRST), _ctx(paid=paid)) == 0
+    assert enrolment_fee(_fund(_FIRST), _ctx(joined=other, paid=paid)) == 0
+    assert enrolment_fee(_fund(_FIRST), _ctx(joined=paid, paid=other)) == 0
+    assert enrolment_fee(_fund(_FIRST), _ctx(paid=other)) == 340
 
 
 def test_the_unstated_enrolment_has_a_notice() -> None:
