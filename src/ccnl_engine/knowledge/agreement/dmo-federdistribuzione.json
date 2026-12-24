@@ -130,13 +130,13 @@
       },
       {
         "kind": "info",
-        "text": "LEAVE, DEADLINE (Art. 141 c. 6, TU 2025 p. 85): the permits not taken within the year are paid with the retribuzione di fatto of art. 191 at the deadline, or taken by 30 June of the next year, as the employer states (EmployerProfile.permit_carryover).",
+        "text": "LEAVE, DEADLINE (Art. 141 c. 6, PDF p. 44): the permits not taken within the year are paid with the retribuzione di fatto of art. 191 at the deadline, or taken by 30 June of the next year, as the employer states (EmployerProfile.permit_carryover).",
         "capability": "leave"
       },
       {
         "kind": "info",
         "capability": "termination_tfr",
-        "text": "TFR PAID LATE (art. 235, p. 126): past 45 days from the end of the employment a run that pays the TFR has a notice that does not block, tfr_late_interest_rate_unstated, and posts the interest when the caller states TerminationTFREvent.official_rate; the caller leaves it out for a delay of the worker. The text leaves open the rate that stands for the tasso ufficiale di sconto today and the year of the count (365 days are taken)."
+        "text": "TFR PAID LATE (art. 235, PDF p. 65): past 45 days from the end of the employment a run that pays the TFR has a notice that does not block, tfr_late_interest_rate_unstated, and posts the interest when the caller states TerminationTFREvent.official_rate; the caller leaves it out for a delay of the worker. The text leaves open the rate that stands for the tasso ufficiale di sconto today and the year of the count (365 days are taken)."
       },
       {
         "kind": "simplification",
@@ -809,7 +809,7 @@
             },
             "page": "16",
             "section": "Art. 19 cc. 2-4, 7 - Fondo EST",
-            "quote": "assunti a tempo indeterminato con contratto a tempo pieno e a tempo parziale, ad esclusione dei Quadri [...] a) Un contributo obbligatorio a carico dell’azienda pari a 10,00 euro mensili, sia per il personale assunto a tempo pieno sia per quello assunto a tempo parziale; b) Un contributo obbligatorio a carico del lavoratore pari a 2,00 euro mensili. [...] A decorrere dal 1° aprile 2025 [...] incrementato di euro 3,00 mensili, a carico del datore di lavoro. [...] assorbibile di importo pari ad euro 16,00 lordi, da corrispondere per 14 mensilità e che rientra nella retribuzione di fatto, di cui all’art. 191 del CCNL."
+            "quote": "assunti a tempo indeterminato con contratto a tempo pieno e a tempo parziale, ad esclusione dei Quadri [...] a) Un contributo obbligatorio a carico dell’azienda pari a 10,00 euro mensili, sia per il personale assunto a tempo pieno sia per quello assunto a tempo parziale, per ciascun iscritto; b) Un contributo obbligatorio a carico del lavoratore pari a 2,00 euro mensili. [...] A decorrere dal 1° aprile 2025 [...] incrementato di euro 3,00 mensili, a carico del datore di lavoro. [...] assorbibile di importo pari ad euro 16,00 lordi, da corrispondere per 14 mensilità e che rientra nella retribuzione di fatto, di cui all’art. 191 del CCNL."
           },
           "transformation": "Permanent workers of levels I-VII, full or part time: EUR 10 a month from the employer (13 from 1 April 2025) and 2 from the worker, the 10% INPS solidarity contribution on the employer share; an employer that does not pay owes an element of EUR 16 on 14 months. suspended_in_unpaid_leave: Regolamento delle attività of the fund, art. 3, in the same words in the texts of 2016, of 5 June 2023 and of 26 November 2026: 'Di norma nei periodi di aspettativa non retribuita o di applicazione degli ammortizzatori sociali l'Azienda non ha l'obbligo della contribuzione al Fondo Est, salvo che l'azienda medesima, per accordo sindacale o per sua scelta, non prosegua i versamenti [...] facendosi carico del relativo onere'. A month wholly in an unpaid leave posts no share and the share of the worker with it (FAQ of the fund: 'va sospeso sia il contributo ordinario che quello a carico dipendente'); an employer that goes on paying bears it. The circular 2/2010 of the fund lists these leaves, the parental leave and the unpaid leave for sickness among them. Art. 19 c. 2 leaves out the quadri alone ('ad esclusione dei Quadri'): the operatori di vendita are enrolled, and the apprentices with them (art. 49 c. 1, PDF p. 24: 'gli apprendisti rispondono ai requisiti di iscrivibilità al Fondo'). The element of an employer that does not pay is of the retribuzione di fatto of art. 191 by the words of the clause: it is an element of the monthly pay (alternative_in_pay), so the daily and hourly quotas, the notice, the extra months and the residual leave hold it. The 13.00 from 1 April 2025 is also in the regulation of the fund in force from 26 November 2026, par. 4.1.9 (PDF p. 7): 'In applicazione del CCNL sottoscritto il 23 aprile 2024, a far data dal 1° aprile 2025'.",
           "note": "From the first period of the file (1 April 2023); the TFR relevance of the elements is art. 191 (retribuzione di fatto) with art. 233 c. 3, which leaves out only the contributions of artt. 19, 20 and 95.",
@@ -1018,7 +1018,7 @@
             "verification_status": "verified",
             "review_id": "2026-12-24-ai-dmo-federdistribuzione-census"
           },
-          "note": "DECLARED READINGS: the circular names Pubblici Esercizi and Viaggi among 'tutti gli altri CCNL' and not H008, which its annex on Sanimpresa does not list; the workers are those of Fondo EST, with whom the quota is collected; the work province stands for the seat of the firm. A firm that gives the same cover names the fund as paid."
+          "note": "DECLARED READINGS: the circular names Pubblici Esercizi and Viaggi among 'tutti gli altri CCNL' and not H008, which its annex on Sanimpresa does not list; the workers are those of Fondo EST, with whom the quota is collected; the work province stands for the seat of the firm. A firm that gives the same cover names the fund as paid. The other reading measures the element on the whole quota of a year, the part of the national fund included: the site of the fund computes 24.00 + 5.00 = 29.00 for the Terziario, and on the 252.00 its regulation of December 2024 (art. 5) sets for the Turismo it would be 21.00 + 5.00 = 26.00 here, 10.00 a month more for 14 months. Kept on the part of Sanimpresa alone: the agreement of 15 June 2007 absorbs the quota in the one of Fondo EST and leaves the excess to Sanimpresa. The regulation names no quota for this agreement. NOT CONFIRMED by the independent reading of 24 December 2026: for it the text does not give the 11.00 nor say that every firm in Rome owes it."
         }
       },
       {
@@ -5287,7 +5287,7 @@
     "effective_until": null,
     "source": "https://www.federdistribuzione.it/app/uploads/2026/04/Testo-Unico-CCNL-DMO.pdf",
     "verification_status": "unverified",
-    "source_hash": "cb63a26410ce6d907aa1d736b4f4405839dfaac5d90653315e75bb67bad185a1",
+    "source_hash": "4f53f6d316ca696e343c8214d6900905cbba558dde07ae48475ad0a7518293ab",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -5319,7 +5319,8 @@
           "verified_by": "claude-opus-5-5",
           "verified_at": "2026-11-02T15:24:11Z",
           "review_id": "2026-11-02-ai-ordinary-premiums"
-        }
+        },
+        "note": "DECLARED READING: the function allowance of the quadri (art. 113) is in the normale retribuzione as one of the 'altri elementi derivanti dalla contrattazione collettiva' of art. 189 c. 1 e), which does not name it: the 30% of a Sunday hour is 5.33 on 2,986.29 a month, and 4.87 without the allowance."
       },
       "individual_elements": {
         "in_hourly_base": "hour_only",
@@ -7095,7 +7096,7 @@
             "published_on": "2025-09-29",
             "sha256": "9bb56adb31c2f6aa2c65c48dbe60774701367658177dd544391ccf2da70fbbaf"
           },
-          "page": "45",
+          "page": "24",
           "section": "Art. 47 - Malattia",
           "quote": "1. Durante il periodo di malattia l’apprendista avrà diritto, oltre a quanto previsto dalla legislazione vigente: a) Per i primi tre giorni di malattia, limitatamente a sei eventi morbosi in ragione d’anno, ad una indennità pari al 60% della retribuzione lorda cui avrebbe avuto diritto in caso di normale svolgimento del rapporto; b) In caso di ricovero ospedaliero e per tutta la durata dello stesso, entro i limiti di cui all’art. 169 del presente CCNL, ad una indennità a carico del datore di lavoro, pari al 60% della retribuzione lorda cui avrebbe avuto diritto in caso di normale svolgimento del rapporto. c) Le disposizioni di cui alle lettere a) e b) si applicano a decorrere dal superamento del periodo di prova."
         },
@@ -7434,7 +7435,8 @@
           "verified_at": "2026-11-01T11:59:12Z",
           "verification_status": "verified",
           "review_id": "2026-11-01-ai-notice"
-        }
+        },
+        "note": "DECLARED READING: art. 192 refers the monthly pay to all the days of the calendar month and art. 193 sets the daily quota at 1/26 'in tutti i casi'; which of the two measures the 'giorni di calendario' of the notice is not stated. A day is paid at a thirtieth of the monthly pay (maintainer decision of 2026-11-15): at level IV, 1,783.75 a month, 20 days with the ratei are 1,387.36, and 1,600.80 at 1/26."
       }
     },
     "sunday_holidays": {
@@ -7492,7 +7494,7 @@
           "quote": "4. In caso di coincidenza di una delle festività sopra elencate con una domenica, in aggiunta alla retribuzione mensile sarà corrisposto ai lavoratori un ulteriore importo pari alla quota giornaliera della retribuzione di fatto di cui all'art. 191. 5. Per la festività civile del 4 novembre la cui celebrazione è stata spostata alla prima domenica del mese, ai sensi dell'art. 1, secondo comma, della Legge 5 marzo 1977, n. 54, il lavoratore beneficerà del trattamento previsto per le festività che coincidono con la domenica. [Dichiarazione a verbale] Le Parti si danno atto che, in caso di entrata in vigore della Legge istitutiva della festività del 4 ottobre - Festa Nazionale di San Francesco d'Assisi Patrono d'Italia, quest'ultima si intende automaticamente recepita quale festività retribuita. [Art. 193] La quota giornaliera della retribuzione, sia normale che di fatto, si ottiene, in tutti i casi, dividendo l'importo mensile per il divisore convenzionale 26"
         },
         "transformation": "The holidays of art. 137, 4 October once in force (L. 151/2025, from 2026) by the dichiarazione a verbale, on a Sunday, and 4 November on the first Sunday of November: the retribuzione di fatto of art. 191 (every continuing element of the chain) over 26 (art. 193). The patron saint day of the place of work (item 9) is EmployerProfile.patron_saint_day: on a Sunday it pays the same quota. C. 3 of the same article (PDF p. 44): 'Nulla è dovuto ad alcun titolo al prestatore d’opera [...] nel caso che la festività ricorra in un periodo di sospensione dalla retribuzione e dal servizio in conseguenza di provvedimenti disciplinari o di assenza ingiustificata e comunque derivante da ogni altra causa imputabile al lavoratore stesso' (unpaid_in_suspension, unpaid_reasons: AbsenceEvent.reason disciplinary_suspension, unjustified_absence, imputable_to_worker). It denies any title and reads on 'la festività' without a limit, so it reaches the holiday on a Sunday (c. 4) and the 4 November (c. 5). An absence with another reason, or with none stated, keeps its holiday, and the run says so in a notice.",
-        "note": "A patron saint of 4 October on a Sunday is two festività of the list and pays two quotas (general criterion, the worker-favourable reading; one quota, for the single day, is the other reading).",
+        "note": "A patron saint of 4 October on a Sunday is two festività of the list and pays two quotas (general criterion, the worker-favourable reading; one quota, for the single day, is the other reading). The same reading holds for a year in which the 1 November is the first Sunday of the month, as in 2026, with the 4 November of c. 5: two quotas, 137.21 at 1,783.75 a month, and 68.61 in the other reading.",
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-6",
@@ -7968,7 +7970,8 @@
           "verified_at": "2026-11-15T00:00:00Z",
           "verification_status": "verified",
           "review_id": "2026-11-15-ai-dmo-federdistribuzione-travel"
-        }
+        },
+        "note": "DECLARED READING: on a mission over a month without a night away the 10% is taken on the diaria already reduced by a third, for the whole mission: 82.33 a day at 1,783.75 a month. Both reductions on the full diaria would give 77.75; the text does not say whether the 10% starts with the second month."
       }
     },
     "capability_basis": {
@@ -8041,7 +8044,7 @@
             "published_on": "2025-09-29",
             "sha256": "9bb56adb31c2f6aa2c65c48dbe60774701367658177dd544391ccf2da70fbbaf"
           },
-          "page": "126",
+          "page": "65",
           "section": "Art. 235 - Corresponsione del trattamento di fine rapporto",
           "quote": "In caso di ritardo dovuto a cause non imputabili al lavoratore, sarà corrisposto dalla scadenza di cui al precedente comma un interesse del 2% superiore al tasso ufficiale di sconto."
         },
@@ -10419,6 +10422,115 @@
           "The una tantum of art. 197, 303.81 to 121.53 in July 2024 and again in July 2025, was missing.",
           "The date of the 13.00 of the Fondo EST, 1 April 2025, is confirmed by the regulation of the fund and by its circular 1/25.",
           "Readings carried over from the Commercio agreement, where the words are the same, are marked as declared readings in each rule; the amounts are those of this text."
+        ]
+      },
+      {
+        "id": "2026-12-24-gpt-dmo-federdistribuzione-clauses-recheck",
+        "date": "2026-12-24",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "scope": "The clauses of the reviews from 22 to 24 December 2026, read by a separate model on the pages of the Testo Unico and the documents of the funds in six groups of questions (absences, sales operators, pay, working time, end of the employment, funds) and a seventh on the points left out or answered without the page that settles them, without the data nor our reading. Its answers were compared with the data by claude-opus-5-6 and each difference settled on the text. The two documents of Sanimpresa were read by claude-opus-5-6 alone.",
+        "independence": "separate_model",
+        "checked": [
+          "parameters.employer_funds",
+          "work_rules.sunday_holidays",
+          "work_rules.leave_rules.permits.ex_festivita.month_credit",
+          "work_rules.leave_rules.permits.rol.month_credit",
+          "work_rules.time_supplements.overtime_bands",
+          "work_rules.time_supplements",
+          "work_rules.absence_rules",
+          "parameters.health_funds fondo_est",
+          "renewals",
+          "work_rules.union_dues",
+          "work_rules.late_tfr_interest",
+          "levels[*].fixed_allowances[IND_CASSA]",
+          "work_rules.sickness_rules",
+          "work_rules.apprentice_sickness_rules",
+          "work_rules.insured_absence",
+          "coverage.notes",
+          "work_rules.leave_rules",
+          "work_rules.supplement_tfr",
+          "apprenticeship",
+          "parameters.health_funds",
+          "work_rules.sickness_rules_by_level",
+          "work_rules.injury_rules_by_level",
+          "work_rules.leave_rules_by_level",
+          "work_rules.notice",
+          "work_rules.fine_caps",
+          "work_rules.study_permits",
+          "work_rules.live_in_board",
+          "work_rules.commission_pay",
+          "work_rules.travel_allowance",
+          "parameters.una_tantum",
+          "parameters.fourteenth_prior_extra_offset",
+          "parameters.seniority_increments",
+          "dual_apprenticeship"
+        ],
+        "rechecks": [
+          "2026-12-22-ai-dmo-federdistribuzione-fonte-enrolment-fee",
+          "2026-12-23-ai-patron-saint-holiday",
+          "2026-12-23-ai-month-of-leave",
+          "2026-12-23-ai-quadri-overtime",
+          "2026-12-23-ai-dmo-federdistribuzione-reduced-week",
+          "2026-12-23-ai-dmo-federdistribuzione-fondo-est-unpaid-leave",
+          "2026-12-23-ai-dmo-federdistribuzione-renewal-increase",
+          "2026-12-23-ai-dmo-federdistribuzione-managers-overtime",
+          "2026-12-23-ai-dmo-federdistribuzione-union-dues",
+          "2026-12-23-ai-dmo-federdistribuzione-end-of-employment",
+          "2026-12-23-ai-dmo-federdistribuzione-cash-role",
+          "2026-12-24-ai-dmo-federdistribuzione-sickness-year",
+          "2026-12-24-ai-dmo-federdistribuzione-absences-apprentices",
+          "2026-12-24-ai-dmo-federdistribuzione-census"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.federdistribuzione.it/app/uploads/2026/04/Testo-Unico-CCNL-DMO.pdf",
+            "sha256": "9bb56adb31c2f6aa2c65c48dbe60774701367658177dd544391ccf2da70fbbaf"
+          },
+          {
+            "url": "https://www.fondoest.it/public/uploads/2025-04-10/Circolare%20n.%201-25.pdf",
+            "sha256": "cb3ecdc5d8254b24a2d8e853b7a015389fc69d2cbc4faa37a0de98faa6a94f45"
+          },
+          {
+            "url": "https://www.fondoest.it/public/uploads/2026-11-26/Regolamento-delle-attivit%C3%A0-2027.pdf",
+            "sha256": "813e3b864457858332fa60489b58e3e67d85f7fd5937eca2ce322d7871033e6a"
+          },
+          {
+            "url": "https://www.quas.it/wp-content/uploads/2026/01/Regolamento2026_GestioneOrdinaria.pdf",
+            "sha256": "8882a8afb69a3f4bfebdf9bb5bcb51e050783ecd5fd28dbdf6c7d4b59075023d"
+          },
+          {
+            "url": "https://fondofonte.it/wp-content/uploads/2025/11/11_2025_ISTRUZIONI-OPERATIVE-PER-LE-AZIENDE_28.11.25.pdf",
+            "sha256": "96d5275f584b7f52ffdcd4dcb883370e51cb1886657789cb584564ac6c54916a"
+          },
+          {
+            "url": "https://www.sanimpresa.it/wp-content/uploads/2024/12/Regolamento-Sanimpresa-dicembre-2024.pdf",
+            "sha256": "0c4716458228c7b7a6eec29464bd7de6b0e502effa5b7ed968d64b23e4f34a72"
+          },
+          {
+            "url": "https://www.sanimpresa.it/wp-content/uploads/2026/03/Normativa-contrattuale_Sanimpresa.pdf",
+            "sha256": "d0333dce5807e5a3c11b0c40698d41957b2d10aa2ba3a44a8f715e970aae06fb"
+          }
+        ],
+        "findings": [
+          "MATCH, sickness and injury (arts. 47, 169-176): 100/75/100% of the net pay with 66, 50 and 0% of the waiting days by event, nothing on the days INPS denies, 60 more days at 100% after the 180, holidays at 100% of the gross, the injury at 90% to the 20th day and 100% after, apprentices at 60, 80 and 90%, no 13th and 14th past the 180th day.",
+          "MATCH, maternity, gender violence, absences (arts. 142-144, 149, 154, 180-183, 193, 222): the five months topped up, an unpaid day at 1/26 and an hour at 1/168, study permits, the fine of four hours.",
+          "MATCH, permits (arts. 45, 141, 187): 32, 56 and 72 hours, 0/50/100% by service, a month of 15 days or more counted whole, also for the operatori di vendita. First asked without art. 187 the reader wanted a whole month; with it, a hire of 10 March has 10 twelfths and one of 20 March 9, as in the file.",
+          "MATCH, protocol of the operatori di vendita (Allegato 3): 8/5/3 and 12/8/4 months of sickness, 13 days of permits, notice of 30, 45 and 60 days, half-day and 10% fines, diaria and transfer, increments of 15.50 and 14.46.",
+          "MATCH, pay (arts. 46, 61 bis, 113, 188, 196-197, 201-202, 204-205, 213): minimi and increments of the ten levels, apprentices to level VI, function allowance, increments on a promotion, the offset of the extra months, una tantum, the guarantee of 105%, board and lodging, dual apprenticeship at 50/65/70%, cash allowance only for who has the 'completa responsabilità della gestione di cassa'.",
+          "DIFFERENT, settled on the text: the renewal is of 23 April 2024 for both, and the reader starts its increases on 1 April 2023. The 30.00 of that date were already due under the protocol of 12 December 2022 (Allegato 10, PDF p. 97), so the file starts them on 1 April 2024.",
+          "MATCH, working time (arts. 85-86, 115-120, 129-140, 194): 15, 20, 30 and 50%, no weekday overtime for the quadri and the managers of art. 129, 35, 1.5 and 36.5% of the part-time, the 155.00 a year, divisors 168, 182 and 195, 168 also at 38 and 39 hours, 24 hours absorbed and 10% on motorways, one quota for a holiday or a patron saint on a Sunday.",
+          "MATCH, commissions (arts. 132, 144, 201, 204-205): the half-year for the overtime, the colleagues or the twelve months for the ferie, the current year for the 13th, the twelve months before for the 14th. NOT ANSWERED: the three years for the notice (art. 2121 c.c.) and the twelve months of the other institutes, for which the text names no period.",
+          "MATCH, travel (arts. 162-165): twice the daily quota, a third less without a night away, 10% less past a month or for habitual travel, 50, 80 and 120% for the drivers by hours, 70% for the furniture, the diaria of a transfer.",
+          "MATCH, art. 4: the indennità di vacanza contrattuale six months after the end of the agreement, for 14 months, 30% of the forecast IPCA (note of the coverage).",
+          "MATCH, end of the employment (arts. 231-236): notice by level, overtime, holiday work, ferie and notice out of the TFR base, interest from the 46th day at two points over the official rate, which the text does not identify today.",
+          "MATCH, funds (arts. 18-20, 95, 114): Fondo EST 13.00 from 1 April 2025, nothing due in an unpaid leave, 30.00 for a firm that joins; QuAS 390.00 + 56.00 and 340.00; E.Bi.Di.M.; Quadrifor on a voluntary adhesion; Fon.Te. with 11.88 + 3.62; the elements of an omitted payment for 14 months.",
+          "CORRECTED: the late interest cited p. 126 and the sickness of the apprentices p. 45, printed numbers of a PDF of 99 pages: they are PDF pp. 65 and 24. The quote of the Fondo EST left out three words without a mark. Three readings were not declared in the file and now are: the day of notice, the base of the premiums of the quadri, the long mission without a night away. No amount changes.",
+          "DIFFERENT, kept: the 'anno solare' of art. 169 is the calendar year for the reader and 365 rolling days in the file (Cass. 5288/2023); a patron saint of 4 October on a Sunday is better read as one quota for the reader, 68.61 at level IV, and is two in the file, 137.21 (general criterion, note of the rule).",
+          "AMBIGUOUS in the text, our reading declared in each rule: Sunday 1 November 2026 with the 4 November, two quotas (137.21, the reading the first answer preferred) or one (68.61); the premiums of ordinary night and Sunday work in the TFR when regular, which art. 233 does not name; a day of notice at 1/30 or 1/26 (1,387.36 or 1,600.80 for 20 days at level IV); the function allowance in the base of the premiums of the quadri (5.33 or 4.87 a Sunday hour: the first reading left it out, the second, asked on art. 189 item by item, preferred it in); union dues on 12 or 14 payments.",
+          "NOT CONFIRMED: the 11.00 a month of Sanimpresa, and that every firm in Rome owes it. The text and the circular do not state it for this agreement; it stays a declared reading.",
+          "OPEN: in the first year of a quadro the regulation of QuAS (art. 3 and its table) splits by month the employer's share alone, the 56.00 of the worker being due whole; the run takes a twelfth a month, 28.00 for a quadro named on 1 July."
         ]
       },
       {
