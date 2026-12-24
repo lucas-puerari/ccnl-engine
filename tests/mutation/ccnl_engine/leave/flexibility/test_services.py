@@ -184,3 +184,26 @@ def test_nothing_due_pays_nothing() -> None:
     assert flex is not None
     account = LeaveAccount((_OWED,))
     assert flexibility_payout(account, flex, None, 1, (2027, 5)) is None  # type: ignore[arg-type]
+
+
+def test_permits_of_the_calendar_year_need_no_programme_month() -> None:
+    """Commercio arts. 141-142: 70 minutes in March 2026, due in June 2027."""
+    work = load_ccnl("commercio-confcommercio").work_rules
+    assert work is not None
+    assert work.leave_rules is not None
+    flex = work.leave_rules.flexibility
+    assert flex is not None
+    week = FlexibilityWeekEvent(date(2026, 3, 9), Decimal(46), Decimal(48), 24)
+    for month in (None, 4):
+        (balance,) = accrue_weeks(LeaveAccount(()), flex, (week,), month).balances
+        assert (balance.year, balance.accrued_twelfths, balance.exact) == (
+            2026,
+            Decimal(70) / 60 * 12,
+            True,
+        )
+    assert [flex.programme_month(m) for m in (None, 4)] == [1, 1]
+    owed = LeaveAccount((_OWED,))
+    for period in ((2027, 5), (2027, 7)):
+        assert flexibility_payout(owed, flex, None, None, period) is None  # type: ignore[arg-type]
+    with pytest.raises(TypeError):
+        flexibility_payout(owed, flex, None, None, (2027, 6))  # type: ignore[arg-type]
