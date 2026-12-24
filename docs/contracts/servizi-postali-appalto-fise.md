@@ -67,6 +67,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-11-29 | claude-opus-5-5 (ai) | Hourly base, night, holiday and shift supplements, travel allowance: quotes located in the cited files by sha256, values read against the quotes. | corrected | Applied: hourly_base, bands[0:night], bands[1:night], bands[2:night_shift], bands[3:holiday], bands[4:rest_day], bands[5:sunday].<br>Left out: travel: kind bands applied by hand. |
 | 2026-12-22 | claude-opus-5-6 (ai) | Art. 42 of the CCNL of 21 December 2023 (PDF pp. 57-58) with the classification of art. 5 (pp. 16-19). | corrected | The clause is complete for the operai and for the impiegati of levels 1 to 4; the impiegati of level 5 have no term and are left without a band.<br>The start from the middle or the end of the month is a comma of its own after both categories, not a part of the impiegati paragraph. |
 | 2026-12-22 | claude-opus-5-6 (ai) | The classification of art. 5 (PDF p. 17, page image) against the bands of art. 42 (pp. 57-58) of the CCNL of 21 December 2023. | corrected | The 4 Super lists two profiles, both autisti: the bands of the impiegati no longer name it.<br>The provenance now says what the run does with the start 'in qualunque giorno' at the end of the appalto. |
+| 2026-12-23 | claude-opus-5-6 (ai) | Signing date and first tranche of the renewal that set the minimo tabellare in force, read in the agreement. | corrected | The renewal that set the tables in force was signed before the window of L. 199/2025 art. 1 c. 7: no 5% tax and no notice.<br>Signed before 1 January 2024: the tranches of 2024 and 2025 are taxed as usual. |
 | 2026-12-23 | claude-opus-5-6 (ai) | Overtime: art. 17, PDF p. 33, and art. 32, p. 50 (page images); art. 17 c. 10, p. 34, artt. 19 and 20, p. 35 and 36 (text layer). | corrected | Overtime on a holiday or a rest day was 50%: 65%.<br>Overtime on a holiday at night was 70%, which is not in the text: 65%.<br>Overtime of the impiegati on a Sunday with the rest on another day was 30%: 50%.<br>30% and 50% at night match.<br>The percentage of the impiegati was on the retribuzione base: on the retribuzione globale, with the scatti (art. 17 c. 10). |
 
 ## Salary table
@@ -118,7 +119,7 @@ Each simplification below is a model limitation of the registry. An open limitat
     **Remediation:** Resolved: the remaining CCNLs are tracked by their own apprentice_seniority limitation.
 
 !!! note "sickness_inps_daily_base · sickness · impact unknown · resolved"
-    The INPS share of a sick day is computed on the INPS daily base of the episode, on the days INPS pays (the weekdays of an operaio, every day but the national holidays on a Sunday of an impiegato, point 7.3 of INPS circ. 134368/1981): the retribuzione media globale giornaliera of the month before the illness (INPS circ. 134368/1981 point 11; circ. 55/2024 Allegato 1), whole or partial month, impiegato or operaio, or for the lavoratori dello spettacolo the average pay of the last 40 daily contributions, capped for a fixed-term worker (INPS circ. 132/2021 par. 2.4). The base is a fact of the payroll history the episode states (SicknessEpisode.inps_base).
+    The INPS share of a sick day is computed on the INPS daily base of the episode, on the days INPS pays (the weekdays of an operaio, every day but the national holidays on a Sunday of an impiegato, points 7.2.1 and 7.2.2 of INPS circ. 134368/1981): the retribuzione media globale giornaliera of the month before the illness (INPS circ. 134368/1981 point 11; circ. 55/2024 Allegato 1), whole or partial month, impiegato or operaio, or for the lavoratori dello spettacolo the average pay of the last 40 daily contributions, capped for a fixed-term worker (INPS circ. 132/2021 par. 2.4). The base is a fact of the payroll history the episode states (SicknessEpisode.inps_base).
 
     **Applies when:** `sickness` applies; the run takes the engine code path.
 
@@ -270,6 +271,13 @@ Each simplification below is a model limitation of the registry. An open limitat
     **Applies when:** `pension_fund_contribution` applies; the run takes the engine code path.
 
     **Remediation:** Resolved: the extra deduction is an input of the enrolment.
+
+!!! note "inps_minimum_extra_month · inps_employee · impact unknown · resolved"
+    A thirteenth or a fourteenth paid by a run of its own is contributed on its pay, and the ordinary run of the same month is still raised to the minimum daily pay of D.L. 463/1983 art. 7 c. 1 when it is below it. No source found says for every employee whether the extra month counts toward the minimum of the month it is paid in. Reading not taken: it counts, as INPS circ. 196/1995 says for the Fondo Volo, so all or part of the raise of the ordinary run is not due and the contributions shown are too high. The base of the run of the extra month is the same in both readings. Largest difference measured in 2026 (full time, no apprentices): sistemazioni-idraulico-forestali-impiegati level I1, June and December, 438 euros of base each, 38.72 for the worker and 112.26 for the employer.
+
+    **Applies when:** `inps_employee` applies; the run takes the engine code path.
+
+    **Remediation:** Closed as a declared reading, not by a source: general criterion for a silent text. The run of the extra month and the raised ordinary run carry the notice inps_minimum_base_extra_month, which does not block. An INPS text for every employee that counts the extra month in its month would lower the raise of the ordinary run. An adjustment and the ratei settled at termination stay blocked, since there the reading can move the base of the run.
 
 ### Without monetary impact
 

@@ -343,9 +343,11 @@
       "discriminant": "mandatory parental maternity/paternity absence",
       "rule": "src/ccnl_engine/knowledge/agreement/energia-petrolio-confindustria.json#work_rules.insured_absence.maternity",
       "calculation": "maternity",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Collect test proving 100% total of normal actual gross pay on mandatory absence."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_whole_leave_maternity_text.py::test_a_late_birth_is_topped_up_to_its_end[energia-petrolio-confindustria]"
+      ],
+      "remediation": "100% for the whole compulsory leave, a late birth included."
     },
     {
       "id": "night_work_non_shift_occasional",
@@ -1017,10 +1019,12 @@
       },
       "discriminant": "seniority, injury duration, INAIL coordination",
       "rule": "src/ccnl_engine/knowledge/agreement/energia-petrolio-confindustria.json#work_rules.insured_absence.injury",
-      "calculation": "workplace_injury",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Verify injury 100%/50% RGM seniority bands and INAIL offset, with collected tests."
+      "calculation": "src/ccnl_engine: workplace_injury",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_injury_sickness_measure_text.py::test_energia_petrolio"
+      ],
+      "remediation": "Recheck arts. 45-47 at the next renewal"
     },
     {
       "id": "workplace_injury_rescue_overtime_hours",

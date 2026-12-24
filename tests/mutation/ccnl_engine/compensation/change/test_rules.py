@@ -22,6 +22,7 @@ from ccnl_engine.compensation.change.rules import (
 from ccnl_engine.compensation.element.types import MonthlyPayChain
 from ccnl_engine.compensation.models import Allowance
 from ccnl_engine.employment.category.models import WorkerCategory
+from ccnl_engine.employment.rest_day.inputs import Weekday
 from ccnl_engine.errors import InvalidInputError
 from ccnl_engine.inputs import (
     SeniorityFact,
@@ -137,8 +138,16 @@ def test_the_stretches_keep_an_amount_equal_on_every_one() -> None:
     }
 
 
-def test_a_month_without_an_employment_period_is_the_calendar_month() -> None:
-    """March 2026: 26 Mondays to Saturdays, 14 from Monday 16."""
+@pytest.mark.parametrize(
+    ("rest", "after"), [(Weekday.SUNDAY, 14), (Weekday.MONDAY, 13)]
+)
+def test_a_month_without_an_employment_period_is_the_calendar_month(
+    rest: Weekday, after: int
+) -> None:
+    """March 2026: 26 Mondays to Saturdays, 14 from Monday 16.
+
+    With the rest on Monday, 26 Tuesdays to Sundays and 13 from the 16th.
+    """
     request = cast(
         "PeriodCalculationRequest",
         SimpleNamespace(
@@ -151,6 +160,7 @@ def test_a_month_without_an_employment_period_is_the_calendar_month() -> None:
             ),
             period_id=PeriodId(year=2026, month=3),
             employment_period=None,
+            weekly_rest_day=rest,
             level_code="4",
             roles=None,
             category=None,
@@ -160,7 +170,7 @@ def test_a_month_without_an_employment_period_is_the_calendar_month() -> None:
         request, load_ccnl("commercio-confcommercio"), RunKind.REGULAR
     )
     assert change is not None
-    assert change.share == Decimal(14) / Decimal(26)
+    assert change.share == Decimal(after) / Decimal(26)
     assert change.from_level == "5"
 
 
@@ -191,6 +201,7 @@ def test_the_rejection_names_the_promotion(ccnl: str, reason: str) -> None:
             ),
             period_id=PeriodId(year=2026, month=3),
             employment_period=None,
+            weekly_rest_day=Weekday.SUNDAY,
             level_code="4",
             roles=None,
             category=None,
@@ -245,6 +256,7 @@ def test_the_rejection_names_what_the_stretches_change(
             month_segments=stretches,
             period_id=PeriodId(year=2026, month=3),
             employment_period=None,
+            weekly_rest_day=Weekday.SUNDAY,
             roles=None,
             category=None,
         ),
@@ -280,3 +292,55 @@ def test_only_a_worker_paid_by_the_hour_keeps_one_monthly_total(
     )
 
     assert _by_the_hour(load_ccnl(ccnl), request, ("5", "4")) is hourly
+
+
+def _october(**facts: object) -> PeriodCalculationRequest:
+    """Return a worker who rests on Saturday, in October 2026.
+
+    Returns:
+        The facts of the request the split of a month reads.
+    """
+    stated: dict[str, object] = {
+        "month_segments": (),
+        "period_id": PeriodId(year=2026, month=10),
+        "employment_period": None,
+        "weekly_rest_day": Weekday.SATURDAY,
+        "level_code": "4",
+        "roles": None,
+        "category": None,
+    }
+    return cast("PeriodCalculationRequest", SimpleNamespace(**(stated | facts)))
+
+
+def test_the_whole_month_is_counted_without_the_rest_day_of_the_worker() -> None:
+    """October 2026 has five Saturdays and four Sundays: 26 days, not 27.
+
+    From Friday 16 there are 16 days with three Saturdays: 13.
+    """
+    seniority = SeniorityFact(
+        0,
+        date(2026, 1, 1),
+        SenioritySource.PAYSLIP,
+        promotion=SeniorityPromotion(date(2026, 10, 16), "5"),
+    )
+    change = month_change(
+        _october(seniority=seniority),
+        load_ccnl("commercio-confcommercio"),
+        RunKind.REGULAR,
+    )
+
+    assert change is not None
+    assert change.share == Decimal(13) / Decimal(26)
+
+
+def test_the_stretches_are_counted_without_the_rest_day_of_the_worker() -> None:
+    """13 of the 26 days to Thursday 15, with two Saturdays, and 13 after it."""
+    stretches = (
+        MonthSegment(date(2026, 10, 1), "4", None),
+        MonthSegment(date(2026, 10, 16), "5", None),
+    )
+    shares = segment_shares(
+        _october(month_segments=stretches), load_ccnl("commercio-confcommercio")
+    )
+
+    assert shares == (Decimal(13) / Decimal(26), Decimal(13) / Decimal(26))

@@ -522,6 +522,28 @@
         ]
       },
       {
+        "id": "2026-12-23-ai-esercizi-cinematografici-anec-renewal-increase",
+        "date": "2026-12-23",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Signing date and first tranche of the renewal that set the minimo tabellare in force, read in the agreement.",
+        "independence": "same_process",
+        "checked": [
+          "renewals"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.uilcom.it/wp-content/uploads/2025/05/Accordo-ANEC-OOSS-no-CGIL-rinnovo-CCNL-Esercizi-Cinematografici_firmato-4.pdf",
+            "sha256": "a23a9ed91d3c52db71e51c2423a3b97f239ff1b4aeb93fca2254a01097176b8d"
+          }
+        ],
+        "findings": [
+          "The renewal is inside the signing window of L. 199/2025 art. 1 c. 7: the increment of the minimo is measured, and the 5% substitute tax applies to an eligible worker.",
+          "Tranche 1 (EUR 35.00 at level 4) is 'già corrisposto a decorrere dal 01/01/2023' under the accord of 31 May 2023, signed before the window, and is left out of the increment. The other reading, the whole increase of the 2025 agreement, would tax EUR 35.00 a month more at 5% at level 4."
+        ]
+      },
+      {
         "id": "2026-12-23-ai-overtime-rates",
         "date": "2026-12-23",
         "reviewer": "claude-opus-5-6",
@@ -874,7 +896,26 @@
           "review_id": "2026-12-07-ai-esercizi-cinematografici-anec-fpls"
         }
       }
-    }
+    },
+    "renewals": [
+      {
+        "signed_on": "2025-01-23",
+        "tables_from": "2024-11-01",
+        "source": {
+          "source_document": {
+            "document_id": "uilcom-anec-accordo-2025-01-23",
+            "title": "Accordo di rinnovo del CCNL Esercizio Cinematografico e Cinema Teatrale 2023-2026, 23 gennaio 2025 (scansione firmata, UILCOM)",
+            "kind": "associazione",
+            "url": "https://www.uilcom.it/wp-content/uploads/2025/05/Accordo-ANEC-OOSS-no-CGIL-rinnovo-CCNL-Esercizi-Cinematografici_firmato-4.pdf",
+            "published_on": "2025-01-23",
+            "sha256": "a23a9ed91d3c52db71e51c2423a3b97f239ff1b4aeb93fca2254a01097176b8d"
+          },
+          "page": "2",
+          "section": "Parte economica, incremento salariale sui minimi, tranche 2; signed 'In data 23 Gennaio 2025' (p. 1)",
+          "quote": "2. quanto ad € 60,00 a decorrere dal 01/11/2024"
+        }
+      }
+    ]
   },
   "apprenticeship": [
     {
@@ -3169,7 +3210,7 @@
     "effective_until": null,
     "source": "https://www.fistelcisl.it/wp-content/uploads/2025/10/CCNL-Esercizi-cinematografici-2023-2026.pdf",
     "verification_status": "unverified",
-    "source_hash": "0981057dbdf3347a2e53a8535b3c007605a9d2345e1271224fc6e241b03a1783",
+    "source_hash": "6adde4d1ed96aacde75ed985f39e69870913e27c215df07d8aa6d94d51a774fd",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },

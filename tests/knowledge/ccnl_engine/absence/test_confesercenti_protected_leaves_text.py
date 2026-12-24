@@ -94,7 +94,7 @@ def test_a_day_past_the_hundred_and_eightieth_is_refused() -> None:
 
 @pytest.mark.census("terziario-confesercenti")
 def test_the_maternity_top_up_of_art_201() -> None:
-    """100% of the net pay for the 150 days of the compulsory leave."""
+    """100% of the net pay for the five months of the compulsory leave."""
     work = load_ccnl(_CCNL).work_rules
     assert work is not None
     assert work.insured_absence is not None
@@ -103,7 +103,27 @@ def test_the_maternity_top_up_of_art_201() -> None:
     assert maternity is not None
     assert maternity.integration_rate == Decimal(1)
     assert maternity.net_basis is True
-    assert maternity.integration_days == 150
+    assert maternity.integration_months == 5
+    assert maternity.integration_days is None
+
+
+@pytest.mark.census("terziario-confesercenti")
+def test_the_last_month_of_the_five() -> None:
+    """Leave from 10 January to 10 June 2026: nine paid days, 15.46.
+
+    The five calendar months end on 9 June; 150 days ended on 8 June and paid
+    15.20.
+    """
+    result = commercio_run(
+        MaternityLeaveEvent(date(2026, 1, 10), date(2026, 6, 10)),
+        month=6,
+        ccnl_id=_CCNL,
+        level_code="IV",
+        category=WorkerCategory.IMPIEGATO,
+    )
+    employer = [i.amount for i in result.pay_items if i.item_id.endswith("_intg")]
+
+    assert employer == [Decimal("15.46")]
 
 
 @pytest.mark.census("terziario-confesercenti")

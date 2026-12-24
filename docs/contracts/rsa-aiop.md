@@ -53,7 +53,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Last renewal** | 2012-03-22 |
-| **Last review** | 2026-12-16 |
+| **Last review** | 2026-12-24 |
 | **Latest salary tranche** | 2028-01-01 |
 
 ## Review history
@@ -76,6 +76,7 @@ base previsto per livello, secondo le percentuali della seguente tabella: |
 | 2026-12-16 | claude-opus-5-5 (ai) | The pronta disponibilità of art. 53 of 2012, the agreement of 22 October 2013 as AIOP's integrated text records it, and art. 58 of the CCNL of 10 December 2026. | corrected | The pronta disponibilità was not encoded: 12.00 euro per 12 hours from 2012 (p. 26), 15.00 from the agreement of 22 October 2013 (AIOP integrated text, p. 63, note 11), 17.00 from 11 December 2026 with a shorter turn paid pro rata plus 10% (p. 38).<br>The agreement of 22 October 2013 itself was not found; its amount rests on AIOP's integrated text. |
 | 2026-12-16 | claude-opus-5-5 (ai) | The residential standby of art. 55 of the CCNL of 2012 and art. 60 of the CCNL of 10 December 2026. | corrected | Art. 55 of 2012 (p. 27) and art. 60 of 2026 (p. 39): the residential standby was not encoded; 79.47 a month, 6.16 a day up to 10 days a month. |
 | 2026-12-16 | claude-opus-5-5 (ai) | The sickness and injury treatment of art. 39 of the CCNL of 2012 and art. 43 of the CCNL of 10 December 2026. | corrected | Art. 39 a of 2012: 100% of the net pay up to the 180th day, where the bundle had 50% and 75% from an unverified record.<br>Art. 43 of 2026: the net cap makes days 18-180 100% of the net pay; the 90% bands stay gross.<br>Arts. 39 b and 43: the injury top-up to 100% of the net pay up to the 180th day was not encoded. |
+| 2026-12-24 | claude-opus-5-6 (ai) | The working week and the hourly divisor, PDF pages 8 and 37, on the page images. | corrected | The INAIL daily base of a run that states no week took 40 hours over the divisor of a shorter week: 38 hours. |
 
 ## Salary table
 
@@ -145,7 +146,7 @@ Each simplification below is a model limitation of the registry. An open limitat
     **Remediation:** Resolved: the remaining CCNLs are tracked by their own apprentice_seniority limitation.
 
 !!! note "sickness_inps_daily_base · sickness · impact unknown · resolved"
-    The INPS share of a sick day is computed on the INPS daily base of the episode, on the days INPS pays (the weekdays of an operaio, every day but the national holidays on a Sunday of an impiegato, point 7.3 of INPS circ. 134368/1981): the retribuzione media globale giornaliera of the month before the illness (INPS circ. 134368/1981 point 11; circ. 55/2024 Allegato 1), whole or partial month, impiegato or operaio, or for the lavoratori dello spettacolo the average pay of the last 40 daily contributions, capped for a fixed-term worker (INPS circ. 132/2021 par. 2.4). The base is a fact of the payroll history the episode states (SicknessEpisode.inps_base).
+    The INPS share of a sick day is computed on the INPS daily base of the episode, on the days INPS pays (the weekdays of an operaio, every day but the national holidays on a Sunday of an impiegato, points 7.2.1 and 7.2.2 of INPS circ. 134368/1981): the retribuzione media globale giornaliera of the month before the illness (INPS circ. 134368/1981 point 11; circ. 55/2024 Allegato 1), whole or partial month, impiegato or operaio, or for the lavoratori dello spettacolo the average pay of the last 40 daily contributions, capped for a fixed-term worker (INPS circ. 132/2021 par. 2.4). The base is a fact of the payroll history the episode states (SicknessEpisode.inps_base).
 
     **Applies when:** `sickness` applies; the run takes the engine code path.
 
@@ -297,6 +298,13 @@ Each simplification below is a model limitation of the registry. An open limitat
     **Applies when:** `pension_fund_contribution` applies; the run takes the engine code path.
 
     **Remediation:** Resolved: the extra deduction is an input of the enrolment.
+
+!!! note "inps_minimum_extra_month · inps_employee · impact unknown · resolved"
+    A thirteenth or a fourteenth paid by a run of its own is contributed on its pay, and the ordinary run of the same month is still raised to the minimum daily pay of D.L. 463/1983 art. 7 c. 1 when it is below it. No source found says for every employee whether the extra month counts toward the minimum of the month it is paid in. Reading not taken: it counts, as INPS circ. 196/1995 says for the Fondo Volo, so all or part of the raise of the ordinary run is not due and the contributions shown are too high. The base of the run of the extra month is the same in both readings. Largest difference measured in 2026 (full time, no apprentices): sistemazioni-idraulico-forestali-impiegati level I1, June and December, 438 euros of base each, 38.72 for the worker and 112.26 for the employer.
+
+    **Applies when:** `inps_employee` applies; the run takes the engine code path.
+
+    **Remediation:** Closed as a declared reading, not by a source: general criterion for a silent text. The run of the extra month and the raised ordinary run carry the notice inps_minimum_base_extra_month, which does not block. An INPS text for every employee that counts the extra month in its month would lower the raise of the ordinary run. An adjustment and the ratei settled at termination stay blocked, since there the reading can move the base of the run.
 
 ## Sources
 

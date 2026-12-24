@@ -114,7 +114,8 @@ REQUEST_DEFAULTS: Mapping[str, FieldDefault] = {
         "unknown full time: with weekly_hours stated the part-time fraction is "
         "undetermined and the run has a missing_fact full_time_weekly_hours "
         "blocker, except on the hourly-paid domestic CCNL, whose 40 hours "
-        "the run takes; without weekly_hours it is not read",
+        "the run takes; without weekly_hours it is read for the INAIL daily "
+        "base alone, on the week of the CCNL, else on 40 hours",
     ),
     "Employment.full_time_week_days": absence_is_fact(
         "the daily divisor of the CCNL absence rule, whatever the week"
@@ -206,8 +207,8 @@ REQUEST_DEFAULTS: Mapping[str, FieldDefault] = {
         _REPORTED,
         "unknown past apprenticeship duration: a CCNL that credits a share "
         "towards increments shows the service alone, a lower bound, with a "
-        "missing_fact apprenticeship_months blocker; zero confirms no "
-        "preceding apprenticeship",
+        "notice naming apprenticeship_months that does not block; zero "
+        "confirms no preceding apprenticeship",
     ),
     "Employment.level_started_on": requires_fact(
         "base_salary",

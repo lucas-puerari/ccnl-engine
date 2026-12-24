@@ -1244,7 +1244,26 @@
           "review_id": "2026-11-16-ai-accrual-rule"
         }
       }
-    }
+    },
+    "renewals": [
+      {
+        "signed_on": "2026-07-09",
+        "tables_from": "2026-07-01",
+        "source": {
+          "source_document": {
+            "document_id": "cnel-hv51-245848-ccnl-2026",
+            "title": "CCNL Vigilanza privata e servizi fiduciari FEDERDAT, 9 luglio 2026 (archivio CNEL HV51, accordo 245848)",
+            "kind": "cnel",
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/245848",
+            "published_on": "2026-07-09",
+            "sha256": "6a3c337847f6be1a3bae390eff58b7d95b9ec2f7a21d79130cb6ae1519de3a29"
+          },
+          "page": "63",
+          "section": "Art. 119, paga conglobata, row IV; signed on 9 July 2026 (p. 2)",
+          "quote": "LIVELLO In vigore Dicembre 2026 [...] IV 1468,88 1528,88"
+        }
+      }
+    ]
   },
   "apprenticeship": [
     {
@@ -1275,7 +1294,7 @@
     "effective_until": null,
     "source": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/245848",
     "verification_status": "unverified",
-    "source_hash": "e2460798f203ab2b040aa3f2f6470b7cffe7b627074f2f9d090eaa7c49613023",
+    "source_hash": "87a274307b55aec063d681f0f5bd98c26ed612e7068f7657e6aaacb3838f4c07",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -2545,6 +2564,27 @@
         "findings": [
           "The terms agree with the second reading.",
           "The coverage did not name the ferie during a dismissal notice nor the dismissal past the comporto without notice, nor the end after 180 days without the decree or the licence."
+        ]
+      },
+      {
+        "id": "2026-12-23-ai-vigilanza-privata-federdat-gpg-renewal-increase",
+        "date": "2026-12-23",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Signing date and first tranche of the renewal that set the minimo tabellare in force, read in the agreement.",
+        "independence": "same_process",
+        "checked": [
+          "renewals"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/245848",
+            "sha256": "6a3c337847f6be1a3bae390eff58b7d95b9ec2f7a21d79130cb6ae1519de3a29"
+          }
+        ],
+        "findings": [
+          "The renewal is inside the signing window of L. 199/2025 art. 1 c. 7: the increment of the minimo is measured, and the 5% substitute tax applies to an eligible worker."
         ]
       },
       {

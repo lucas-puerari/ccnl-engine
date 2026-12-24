@@ -1162,8 +1162,7 @@ DEFAULT_CASES: Mapping[str, tuple[DefaultCase, ...]] = {
         DefaultCase(
             _apprenticeship_credit(36),
             _apprenticeship_credit(None),
-            "apprenticeship_months",
-            PayrollEngine(repository=_FractionalCreditRepository()),
+            engine=PayrollEngine(repository=_FractionalCreditRepository()),
         ),
     ),
     "FixedTerm.planned_months": tuple(

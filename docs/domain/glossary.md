@@ -17,7 +17,7 @@ The Italian payroll terms the pages use, then the engine's own concepts
 | Malattia | Sickness: INPS indemnity and the employer integration | `SickLeaveEvent`, `SicknessEpisode` |
 | Maternità | Maternity leave and its INPS indemnity | `MaternityLeaveEvent` |
 | Infortunio | Work injury: INAIL indemnity | Not computed (INAIL is outside the engine) |
-| Una tantum | A one-off amount a CCNL renewal pays | Not computed as such; state it as a `BonusEvent` |
+| Una tantum | A one-off amount a CCNL renewal pays | `una_tantum`, from the CCNL data, as arrears of the months it covers; one the data do not carry is an event of the caller |
 | Arretrati | Arrears of earlier periods, taxed separately when of earlier years | `ArrearsEvent` |
 | Premio di risultato | Performance bonus of a second-level agreement, with its substitute tax | `BonusEvent` of kind `productivity_bonus` |
 | TFR | Severance pay accrued every month and paid at the end of the employment | Total `tfr`; `TerminationTFREvent` |

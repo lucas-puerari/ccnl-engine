@@ -1,0 +1,39 @@
+"""The account of the banked overtime hours and its deadline."""
+
+from __future__ import annotations
+
+import pytest
+from pydantic import ValidationError
+
+from ccnl_engine.leave.bank.models import OvertimeBank
+from ccnl_engine.leave.types import LeaveBucket
+from ccnl_engine.provenance.source.rule.models import ProvenanceStatus, RuleProvenance
+
+_CLAUSE = RuleProvenance(status=ProvenanceStatus.ASSUMED)
+
+
+def test_an_own_account_ends_in_december_of_its_year() -> None:
+    """December of the same year, at the hourly quota, with no choice left."""
+    deadline = OvertimeBank(bucket=LeaveBucket.BANCA_ORE, year_end=_CLAUSE).deadline
+    assert deadline is not None
+    assert (deadline.carry_until_month, deadline.carry_years) == (12, 0)
+    assert (deadline.carry_fixed, deadline.permits_hourly) == (True, True)
+    assert deadline.buckets == (LeaveBucket.BANCA_ORE,)
+    assert deadline.provenance == _CLAUSE
+
+
+def test_a_permit_bucket_keeps_the_deadline_of_its_permits() -> None:
+    """The bank kept with the PAR has no deadline of its own."""
+    assert OvertimeBank(bucket=LeaveBucket.ROL).deadline is None
+
+
+@pytest.mark.parametrize(
+    ("bucket", "clause"),
+    [(LeaveBucket.ROL, _CLAUSE), (LeaveBucket.BANCA_ORE, None)],
+)
+def test_the_clause_goes_with_the_own_account(
+    bucket: LeaveBucket, clause: RuleProvenance | None
+) -> None:
+    """A year-end clause on permits, or an own account without one, is refused."""
+    with pytest.raises(ValidationError, match="year_end goes with the banca_ore"):
+        OvertimeBank(bucket=bucket, year_end=clause)

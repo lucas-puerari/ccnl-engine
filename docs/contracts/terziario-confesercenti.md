@@ -30,10 +30,10 @@ Derived from the capability registry. The scenario features and the ones outside
 
 | | |
 |---|---|
-| **Core payroll path** | ✅ |
-| **Limits of this contract** | — |
+| **Core payroll path** | ⚠️ |
+| **Limits of this contract** | base_salary |
 
-5 documented simplification(s) and 0 missing feature(s): see [Known simplifications](#known-simplifications).
+6 documented simplification(s) and 0 missing feature(s): see [Known simplifications](#known-simplifications).
 
 ## Assurance
 
@@ -50,7 +50,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Last renewal** | 2024-03-22 |
-| **Last review** | 2026-12-23 |
+| **Last review** | 2026-12-24 |
 | **Latest salary tranche** | 2027-02-01 |
 
 ## Review history
@@ -93,6 +93,9 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-12-23 | claude-opus-5-6 (ai) | The holiday falling in a sickness: Art. 191 (p. 145). | corrected | The holiday was measured on the net pay as the ordinary days of art. 187; Art. 191 says 'retribuzione di fatto', without 'netta'. |
 | 2026-12-23 | claude-opus-5-6 (ai) | 4 October among the holidays: art. 157 of the definitive text of 27 February 2026, PDF pp. 119-120 (page images). | corrected | Art. 157 lists 4 October among the national holidays: its Sunday was missing.<br>OPEN: the rest of the text of 2026, with its articles renumbered, was not read. |
 | 2026-12-23 | claude-opus-5-6 (ai) | The definitive text of 27 February 2026 read whole on the page images (423 pages, no text layer), and every rule of the file read again in it: arts. 1-261 (pp. 1-172), the tables (pp. 333-336), protocols 1 to 4 (pp. 337-360) and the agreement of 31 October 2024 on the parafarmacie (p. 255). Pages 173-328 and 353-423, the annexes and the training profiles, were read at a low resolution (45 dpi), but for p. 255. | corrected | The articles are renumbered: every citation of the text of 12 December 2019 now names the article and the page of the text of 2026. No amount already in the file changes.<br>Missing: the 90 days more of the leave for the victims of gender violence (art. 17, in force from the renewal of 22 March 2024 as art. 16 bis).<br>Missing: the 35% of the supplementary hours (art. 96), the 1.5% and 36.5% of the elastic clauses and their yearly allowance (art. 97).<br>Missing: the apprentice farmacista di parafarmacia, paid at the second level for the 36 months (agreement of 31 October 2024, p. 255).<br>Missing: the holidays in the maternity and parental leave at 100% of the daily quota (art. 204) and the top-up of art. 201.<br>OPEN: pages 173-328 and 353-423 were read at a low resolution: an independent recheck should take them first.<br>OPEN: the parental leave counts for the ferie and the 13th from 13 August 2022 by law (art. 34 c. 5 D.Lgs. 151/2001), 'salvo quanto diversamente previsto dalla contrattazione collettiva', while art. 198 of the text of 12 December 2019 still left them out: the file reads the months whole (general criterion); on the other reading a month of parental leave before 27 February 2026 would lose its share of ferie, 13th and 14th. Art. 202 of this text counts them, and the permessi from 1 March 2026. The first year the engine computes is 2026, so only January and February 2026 are open to the other reading. |
+| 2026-12-23 | claude-opus-5-6 (ai) | Arts. 210 with its Chiarimento a verbale and 235 of the 2019 text, arts. 214 and 239 of the text of 27 February 2026 (OCR of the scan), on the deduction of an unpaid absence past half of the month. | corrected | An unpaid absence of 1 to 20 July 2026 (17 working days) deducted 1,134.56 EUR at the 4th level, one quota less than the days: the clause deducts 17/26, 1,205.47 EUR.<br>The text of 2026 repeats the two clauses with other numbers. That art. 235 holds for the justified absences too rests on art. 210 and is declared.<br>The note took the pay of the day worked from the clause: it is our reading, from art. 36 Cost. and art. 2094 c.c., and the note now says so. The clause taken alone deducts 26/26 for 26 days of absence. No amount changes. |
+| 2026-12-23 | claude-opus-5-6 (ai) | Arts. 113 and 115 (pp. 73-82) of the definitive text of 27 February 2026, read on the page images: the category each level admits. | corrected | Levels III to VII were reserved to the impiegati: an operaio was refused, and one whose category was not stated was taken for an impiegato, with the INPS sickness base and the recall to arms of an impiegato. |
+| 2026-12-24 | claude-opus-5-6 (ai) | Arts. 89, 157, 190 to 192, 196, 197 and 201 of the text of 27 February 2026 (pp. 64, 119-120, 136-141), read on the page images, each compared with the words of the same article of the CCNL of Confcommercio, whose rules they now share; Cass. 20 February 2023 n. 5288, point 29. | corrected | The clauses are word for word those of Confcommercio; the ruling is on that CCNL and is applied here because the words of art. 190 are the same.<br>Wrong: the 180 days started again on 1 January. Level IV, ill without a break from 1 September 2025: the top-up is paid to 27 February 2026 and no longer to 29 June, 1,925.86 less.<br>Wrong: an illness INPS denies kept the top-up from the fourth day, 140.23 at level IV from 2 to 13 March 2026. Art. 191 does not owe it.<br>Wrong: a holiday on a Sunday was paid in a disciplinary suspension, in an unjustified absence or in another absence imputable to the worker, 142.92 at level IV for 1 November 2026. Art. 157 owes nothing.<br>Missing: the sixty paid days of a serious illness (art. 197) and the comporto of a vertical part time (art. 89).<br>Wrong: the top-up of the maternity stopped at 150 days, and the clause covers five calendar months: 0.26 more in June 2026 for a leave from 10 January.<br>Missing: the runs from October 2027 did not say that the indennità di vacanza contrattuale of art. 4 may be due. |
 
 ## Salary table
 
@@ -171,6 +174,13 @@ Each simplification below is a model limitation of the registry. An open limitat
 
     **Remediation:** Resolved: leave_rules.permit_deadline with the employer fact permit_carryover, read on 2026-11-06.
 
+!!! warning "terziario-confesercenti/vacancy_allowance_2027 · base_salary · impact yes · awaiting_publication"
+    INDENNITÀ DI VACANZA CONTRATTUALE (art. 4, pp. 17-18): the CCNL expires on 31 March 2027 (art. 261). Without a renewal, 'dopo un periodo di sei mesi dalla data di scadenza del CCNL', or from the platform when later, the worker is owed 'un elemento provvisorio della retribuzione (c.d. indennità di vacanza contrattuale), per quattordici mensilità', 30% of the forecast IPCA net of imported energy of the year on the minimi and the ex contingenza. The forecast of 2027 is not published and the renewal is not known: the runs from 1 October 2027 do not hold it.
+
+    **Applies when:** `base_salary` applies; from 2027-10-01.
+
+    **Remediation:** Renewed by 30 September 2027: resolve it on the new text. Otherwise add the element of art. 4 from 1 October 2027 at 30% of the 2027 forecast.
+
 !!! note "apprentice_seniority_simplified · seniority · impact unknown · resolved"
     Apprentices accrue only the CCNL apprentice-specific seniority increment, paid in full: the apprenticeship percentage no longer reduces it a second time. A CCNL that declares no apprentice amount pays none and carries its own open limitation <ccnl_id>/apprentice_seniority, recorded when the level pays matured increments.
 
@@ -179,7 +189,7 @@ Each simplification below is a model limitation of the registry. An open limitat
     **Remediation:** Resolved: the remaining CCNLs are tracked by their own apprentice_seniority limitation.
 
 !!! note "sickness_inps_daily_base · sickness · impact unknown · resolved"
-    The INPS share of a sick day is computed on the INPS daily base of the episode, on the days INPS pays (the weekdays of an operaio, every day but the national holidays on a Sunday of an impiegato, point 7.3 of INPS circ. 134368/1981): the retribuzione media globale giornaliera of the month before the illness (INPS circ. 134368/1981 point 11; circ. 55/2024 Allegato 1), whole or partial month, impiegato or operaio, or for the lavoratori dello spettacolo the average pay of the last 40 daily contributions, capped for a fixed-term worker (INPS circ. 132/2021 par. 2.4). The base is a fact of the payroll history the episode states (SicknessEpisode.inps_base).
+    The INPS share of a sick day is computed on the INPS daily base of the episode, on the days INPS pays (the weekdays of an operaio, every day but the national holidays on a Sunday of an impiegato, points 7.2.1 and 7.2.2 of INPS circ. 134368/1981): the retribuzione media globale giornaliera of the month before the illness (INPS circ. 134368/1981 point 11; circ. 55/2024 Allegato 1), whole or partial month, impiegato or operaio, or for the lavoratori dello spettacolo the average pay of the last 40 daily contributions, capped for a fixed-term worker (INPS circ. 132/2021 par. 2.4). The base is a fact of the payroll history the episode states (SicknessEpisode.inps_base).
 
     **Applies when:** `sickness` applies; the run takes the engine code path.
 
@@ -345,6 +355,13 @@ Each simplification below is a model limitation of the registry. An open limitat
     **Applies when:** `pension_fund_contribution` applies; the run takes the engine code path.
 
     **Remediation:** Resolved: the extra deduction is an input of the enrolment.
+
+!!! note "inps_minimum_extra_month · inps_employee · impact unknown · resolved"
+    A thirteenth or a fourteenth paid by a run of its own is contributed on its pay, and the ordinary run of the same month is still raised to the minimum daily pay of D.L. 463/1983 art. 7 c. 1 when it is below it. No source found says for every employee whether the extra month counts toward the minimum of the month it is paid in. Reading not taken: it counts, as INPS circ. 196/1995 says for the Fondo Volo, so all or part of the raise of the ordinary run is not due and the contributions shown are too high. The base of the run of the extra month is the same in both readings. Largest difference measured in 2026 (full time, no apprentices): sistemazioni-idraulico-forestali-impiegati level I1, June and December, 438 euros of base each, 38.72 for the worker and 112.26 for the employer.
+
+    **Applies when:** `inps_employee` applies; the run takes the engine code path.
+
+    **Remediation:** Closed as a declared reading, not by a source: general criterion for a silent text. The run of the extra month and the raised ordinary run carry the notice inps_minimum_base_extra_month, which does not block. An INPS text for every employee that counts the extra month in its month would lower the raise of the ordinary run. An adjustment and the ratei settled at termination stay blocked, since there the reading can move the base of the run.
 
 ### Without monetary impact
 

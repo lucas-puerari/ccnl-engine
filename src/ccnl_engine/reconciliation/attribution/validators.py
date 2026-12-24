@@ -79,7 +79,7 @@ KIND_CAPABILITIES: dict[str, frozenset[str]] = {
     "overtime_earning": frozenset({"overtime"}),
     "night_holiday_shift_earning": _WORK_TIME,
     "bonus_earning": frozenset({"bonus"}),
-    "commission_earning": frozenset({"bonus"}),
+    "commission_earning": frozenset({"absent_teammate", "bonus", "piecework"}),
     "productivity_bonus_earning": frozenset({"bonus"}),
     "contract_renewal_earning": frozenset({"bonus"}),
     "contract_renewal_arrears": frozenset({"contract_renewal_arrears"}),
@@ -97,6 +97,7 @@ KIND_CAPABILITIES: dict[str, frozenset[str]] = {
     }),
     "work_injury_item": frozenset({"workplace_injury"}),
     "absence_integration_item": frozenset({
+        "disability_permits",
         "maternity_leave",
         "parental_leave",
         "paternity_leave",

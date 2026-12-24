@@ -41,7 +41,9 @@ def period_index(ccnl: CCNL, track: ApprenticeshipTrack, apprentice: Apprentice)
     reads the half from ``Apprentice.programme_months``, the month of the
     midpoint of an odd programme in the half the track says; any other track
     reads the months elapsed, scaled to its printed ``term_months`` when
-    the contract states a programme of another length.
+    the contract states a programme of another length.  An apprentice found
+    fit (``valuation_passed``) is in the second period from the month the
+    track sets for the valuation (``valuation_months``).
 
     Returns:
         The index of the period.
@@ -56,10 +58,14 @@ def period_index(ccnl: CCNL, track: ApprenticeshipTrack, apprentice: Apprentice)
         term = getattr(track, "term_months", None)
         if term is not None and apprentice.programme_months is not None:
             months = months * term // apprentice.programme_months
-        return _find_period_index(
+        position = _find_period_index(
             track.periods,  # type: ignore[arg-type]
             months,
         )
+        valuation = getattr(track, "valuation_months", None)
+        if valuation is None or not apprentice.valuation_passed or months < valuation:
+            return position
+        return max(position, 1)
     length = apprentice.programme_months
     if length is None:
         msg = (

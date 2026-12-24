@@ -309,8 +309,8 @@ class TestYearDecisions:
         # revalue).
         before_the_renewal = 5
         # mètaSalute on each of the 12 monthly runs, the flexible benefits on
-        # the February run.
-        funds = 12 + 1
+        # the February run, MetApprendo on the April run.
+        funds = 12 + 1 + 1
         # 4 October and 1 November, listed by the clause (art. 9) and on a
         # Sunday in 2026.
         sunday_holidays = 2

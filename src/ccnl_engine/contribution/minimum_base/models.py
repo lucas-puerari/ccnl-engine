@@ -168,6 +168,8 @@ class MonthPosition:
             (an extra-month run, an adjustment, a termination run after the
             regular run), or adds to it the ratei of the extra months
             liquidated when the employment ends.
+        extra_month: The run that adds to the month pays a thirteenth or a
+            fourteenth on its own.
         span: First and last employed day of a partly employed month whose
             pay the run posts; ``None`` for a fully employed month.
         absence: An unpaid absence or a sick leave falls in the run.
@@ -188,6 +190,7 @@ class MonthPosition:
 
     month_pay: Decimal
     adds_to_month: bool = False
+    extra_month: bool = False
     span: tuple[date, date] | None = None
     absence: bool = False
     hourly: bool = False

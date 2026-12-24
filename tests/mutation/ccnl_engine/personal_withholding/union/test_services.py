@@ -141,6 +141,26 @@ def test_the_january_reference_values_the_base_on_1_january() -> None:
 
 
 @pytest.mark.parametrize(
+    ("day", "read_on"),
+    [
+        (date(2026, 1, 31), date(2025, 6, 1)),
+        (date(2026, 6, 30), date(2025, 6, 1)),
+        (date(2026, 7, 1), date(2026, 6, 1)),
+        (date(2026, 12, 31), date(2026, 6, 1)),
+    ],
+)
+def test_the_june_reference_starts_in_july(day: date, read_on: date) -> None:
+    """The minimo of June counts from July to the next June."""
+    assert UnionDuesReference.JUNE.on(day) == read_on
+
+
+def test_the_june_reference_values_the_base_on_1_june() -> None:
+    """1600.00 paid in July at the June table: 16.00."""
+    june = _dues(UnionDuesReference.JUNE)
+    assert union_dues_due(_ctx(june), (_base("1600.00"),)) == Decimal("16.00")
+
+
+@pytest.mark.parametrize(
     ("kind", "payments", "due"),
     [
         (RunKind.REGULAR, 12, "16.00"),

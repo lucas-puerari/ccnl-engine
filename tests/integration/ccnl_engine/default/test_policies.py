@@ -71,8 +71,8 @@ _NOT_EXERCISED: dict[str, str] = {
         "test_rules.py exercises the stated and the unknown fact"
     ),
     "Employment.una_tantum_reduced_months": (
-        "read only by the una tantum of the Terziario Confesercenti, paid in "
-        "July 2024 and July 2025, years the bundle has no tax tables for; "
+        "read only in the month of an una tantum whose clause reduces for the "
+        "months lost, which no registry pair reaches; "
         "tests/mutation/ccnl_engine/compensation/test_terziario_una_tantum.py "
         "exercises the stated and the missing fact"
     ),
@@ -195,6 +195,16 @@ _NOT_EXERCISED: dict[str, str] = {
         "tests/mutation/ccnl_engine/sickness/holiday/test_patron_day.py and "
         "test_rollout.py compare stated and unknown dates directly"
     ),
+    "EmployerProfile.funds_joined_on": (
+        "read only for a fund whose fee is owed when the firm joins (Fondo Est, "
+        "Autoscuole), which the cases do not run; tests/knowledge/ccnl_engine/"
+        "fund/test_first_enrolment_fees_text.py compares stated and unknown days"
+    ),
+    "EmployerProfile.fund_rates": (
+        "read only for a fund the employer names and the CCNL prints no rate of "
+        "(Commercio art. 259), which the cases do not run; tests/mutation/"
+        "ccnl_engine/fund/health/test_on_statement.py compares both"
+    ),
     "EmployerProfile.territorial_shares": (
         "read only on a run of an edilizia-industria province whose CCNL "
         "declares territorial_conditions, which the cases do not run; "
@@ -279,6 +289,13 @@ _NOT_EXERCISED: dict[str, str] = {
         "tests/mutation/ccnl_engine/apprenticeship/test_benefit.py shows its "
         "blocker and both stated hires"
     ),
+    "Apprentice.valuation_passed": (
+        "read only by a track with a valuation (Lavanderie industriali to A2), "
+        "which the cases do not run; "
+        "tests/knowledge/ccnl_engine/apprenticeship/"
+        "test_lavanderie_apprentice_valuation_text.py shows its notice and "
+        "both outcomes"
+    ),
     "Apprentice.objective_one_area": (
         "a CCNL paying the apprentices of the Objective 1 areas apart raises "
         "MissingRequiredFactError without it: no result to compare; "
@@ -328,6 +345,9 @@ _NOT_EXERCISED: dict[str, str] = {
 #: ``reported`` or ``requirement`` fields whose cases show no blocker naming
 #: the fact, and why.
 _NAMES_NOT_SHOWN: dict[str, str] = {
+    "SeniorityFact.apprenticeship_months": (
+        "a notice names it: the increments of the service alone are paid"
+    ),
     "Employment.weekly_hours": (
         "every CCNL whose notice is set by the weekly hours is domestic, and a "
         "domestic run without them raises MissingRequiredFactError before the "
@@ -360,6 +380,10 @@ _NAMES_NOT_SHOWN: dict[str, str] = {
     ),
     "DisciplinaryFineEvent.absence_days": (
         "honoured by the same notice, not a blocker; test_turismo_fine_text shows it"
+    ),
+    "TerminationTFREvent.official_rate": (
+        "honoured by the non-blocking tfr_late_interest_rate_unstated notice, "
+        "not a blocker; the late TFR interest tests show the notice"
     ),
     "PeriodFacts.agreed_diaria_average": (
         "honoured by the non-blocking agreed_diaria_average_unknown notice, not "

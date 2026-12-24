@@ -79,6 +79,8 @@ class RegimeAssessment:
             amount, or ``None`` when the regime has no cap.
         missing_fact: Public input field of the missing fact, ``None``
             unless the eligibility is unknown.
+        taxable_left: Taxable of the run this amount could take, ``None``
+            when the run holds all the pay taxed apart.
     """
 
     regime: PreferentialTaxRegime
@@ -90,6 +92,7 @@ class RegimeAssessment:
     ordinary_amount: Decimal
     cap_available: Decimal | None = None
     missing_fact: str | None = None
+    taxable_left: Decimal | None = None
 
     @property
     def status(self) -> CalculationStatus:
@@ -132,6 +135,8 @@ class RegimeAssessment:
         if self.regime.annual_cap is not None and self.cap_available is not None:
             inputs["annual_cap"] = self.regime.annual_cap
             inputs["cap_available"] = self.cap_available
+        if self.taxable_left is not None:
+            inputs["taxable_left"] = self.taxable_left
         return CalculationDecision(
             capability=f"{self.regime.regime_id}_substitute_tax",
             status=self.status,
@@ -171,6 +176,7 @@ def assess_regime(
     amount: Decimal,
     tax_year: int,
     cap_available: Decimal | None = None,
+    taxable_left: Decimal | None = None,
 ) -> RegimeAssessment:
     """Assess ``amount`` against ``regime`` and split it between regimes.
 
@@ -182,6 +188,8 @@ def assess_regime(
         cap_available: Part of the annual cap not yet used this tax year.
             ``None`` takes the whole :attr:`PreferentialTaxRegime.annual_cap`.
             Ignored when the regime has no cap.
+        taxable_left: The most the taxable of the run lets the amount take
+            (:mod:`~ccnl_engine.regime.room.rules`), ``None`` for no bound.
 
     Returns:
         The assessment.  An eligible amount above the available cap is split:
@@ -202,6 +210,8 @@ def assess_regime(
         cap = regime.annual_cap if cap_available is None else cap_available
         available = max(cap, _ZERO)
         eligible = min(eligible, available)
+    if taxable_left is not None:
+        eligible = min(eligible, taxable_left)
     return RegimeAssessment(
         regime=regime,
         facts=facts,
@@ -212,4 +222,5 @@ def assess_regime(
         ordinary_amount=amount - eligible,
         cap_available=available,
         missing_fact=None if missing is None else missing[1],
+        taxable_left=taxable_left,
     )
