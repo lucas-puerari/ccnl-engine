@@ -113,18 +113,18 @@ def test_the_increments_of_the_apprentice(months: int, paid: list[str]) -> None:
     [
         (date(2023, 4, 1), 35, []),
         (date(2023, 3, 1), 36, []),
-        (date(2021, 3, 1), 60, ["21.17"]),
+        (date(2021, 3, 1), 60, ["42.34"]),
     ],
     ids=["in-training", "kept-on", "kept-on-two-years-ago"],
 )
-def test_the_training_before_2026_matures_no_increment(
+def test_the_increments_and_the_training_before_2026(
     hired: date, elapsed: int, paid: list[str]
 ) -> None:
-    """Point 7 bis: "decorre da pari data"; art. 39: "esclusi gli apprendisti".
+    """Point 7 bis: "già in forza al 1° gennaio 2026 [...] decorre da pari data".
 
-    Level 3 in March 2026.  The service of who was still in training counts from
-    1 January, three years from the hire or not; that of a training over on 28
-    February 2024 from the day after: two years, one increment.
+    Level 3 in March 2026.  The service of who was still in training on 1 January
+    counts from that day.  Who was qualified by then, on 29 February 2024, is no
+    apprentice of the clause: five years from the hire, two increments of 21.17.
     """
     period = EmploymentPeriod(hired)
     result = _run("3", _SECOND, elapsed, employment_period=period)

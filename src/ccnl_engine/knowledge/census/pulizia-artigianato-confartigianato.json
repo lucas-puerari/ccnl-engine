@@ -698,7 +698,7 @@
       "calculation": "bonus_one_off",
       "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Art. 35 Una Tantum (2025, PDF p. 7): 'tali importi potranno essere detratti dalla stessa \"una tantum\" fino a concorrenza': an option of the employer on sums paid before, which it states in no fact: the run pays the whole una tantum, 104.00."
+      "remediation": "Art. 35 Una Tantum (2025, PDF p. 7): 'tali importi potranno essere detratti dalla stessa \"una tantum\" fino a concorrenza': an option of the employer ('potranno'), not modelled: no input states the sums already paid, and the run pays the una tantum whole, the reading better for the worker. An employer who uses it owes up to 104.00 less over February and June 2026 and takes it off the result. PersonalWithholding (employer_advance) is not the same: it comes off the net pay, not off the gross una tantum."
     },
     {
       "id": "bonus_one_off_apprentice_2026",
@@ -746,6 +746,23 @@
         "tests/knowledge/ccnl_engine/compensation/test_vacancy_una_tantum_text.py::test_pulizia_pays_52_in_february_and_june_2026[6-6]"
       ],
       "remediation": "Recheck Art. 35 Una Tantum (2025, PDF p. 6) when the text changes. The advances already paid (p. 7) are not deducted."
+    },
+    {
+      "id": "child_sickness_unpaid_three_to_eight",
+      "institute": "child_sickness",
+      "variant": "unpaid_three_to_eight",
+      "source": {
+        "document_id": "ccnl-pulizia-artigianato-rinnovo-2022",
+        "section": "Art. 45"
+      },
+      "discriminant": "unpaid_three_to_eight",
+      "rule": "ccnl/pulizia-artigianato-confartigianato:child_sickness",
+      "calculation": "child_sickness",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_pulizia_artigianato_unpaid_text.py::test_a_month_of_the_leave_after_the_illness"
+      ],
+      "remediation": "Recheck Art. 45 (2022, PDF p. 16) when the text changes. An unpaid absence, as that under three years: the same AbsenceEvent; the caller keeps the five days."
     },
     {
       "id": "child_sickness_unpaid_under_three",
@@ -816,6 +833,23 @@
         "tests/knowledge/ccnl_engine/absence/test_pulizia_artigianato_unpaid_text.py::test_a_suspension_of_five_days"
       ],
       "remediation": "Recheck Art. 47 (2022, PDF p. 25) when the text changes."
+    },
+    {
+      "id": "domestic_violence_by_the_hour",
+      "institute": "domestic_violence",
+      "variant": "by_the_hour",
+      "source": {
+        "document_id": "pulizia-artigianato-rinnovo-2025",
+        "section": "Art. 12 bis"
+      },
+      "discriminant": "by_the_hour",
+      "rule": "src/ccnl_engine/knowledge/agreement/pulizia-artigianato-confartigianato.json#work_rules.insured_absence",
+      "calculation": "domestic_violence",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_pulizia_artigianato_leaves_text.py::test_the_leave_after_violence_by_the_hour"
+      ],
+      "remediation": "Recheck Art. 12 bis (2025, PDF p. 3) when the text changes."
     },
     {
       "id": "domestic_violence_statutory_90_days",
@@ -1404,6 +1438,23 @@
       "remediation": "Recheck Art. 45 (2022, PDF p. 15) when the text changes."
     },
     {
+      "id": "parental_leave_by_the_hour",
+      "institute": "parental_leave",
+      "variant": "by_the_hour",
+      "source": {
+        "document_id": "ccnl-pulizia-artigianato-rinnovo-2022",
+        "section": "Art. 45"
+      },
+      "discriminant": "by_the_hour",
+      "rule": "src/ccnl_engine/knowledge/agreement/pulizia-artigianato-confartigianato.json#work_rules.parental_hourly",
+      "calculation": "parental_leave",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_pulizia_artigianato_leaves_text.py::test_the_parental_leave_by_the_hour"
+      ],
+      "remediation": "Recheck Art. 45 (2022, PDF p. 15) when the text changes."
+    },
+    {
       "id": "parental_leave_inps_thirty_percent",
       "institute": "parental_leave",
       "variant": "inps_thirty_percent",
@@ -1557,9 +1608,9 @@
         "tests/knowledge/ccnl_engine/apprenticeship/test_pulizia_artigianato_apprentices_text.py::test_the_increments_of_the_apprentice[two-years]",
         "tests/knowledge/ccnl_engine/apprenticeship/test_pulizia_artigianato_apprentices_text.py::test_the_increments_of_the_apprentice[past-them]",
         "tests/knowledge/ccnl_engine/apprenticeship/test_pulizia_artigianato_apprentices_text.py::test_the_increments_of_the_apprentice[four-years]",
-        "tests/knowledge/ccnl_engine/apprenticeship/test_pulizia_artigianato_apprentices_text.py::test_the_training_before_2026_matures_no_increment[in-training]",
-        "tests/knowledge/ccnl_engine/apprenticeship/test_pulizia_artigianato_apprentices_text.py::test_the_training_before_2026_matures_no_increment[kept-on]",
-        "tests/knowledge/ccnl_engine/apprenticeship/test_pulizia_artigianato_apprentices_text.py::test_the_training_before_2026_matures_no_increment[kept-on-two-years-ago]"
+        "tests/knowledge/ccnl_engine/apprenticeship/test_pulizia_artigianato_apprentices_text.py::test_the_increments_and_the_training_before_2026[in-training]",
+        "tests/knowledge/ccnl_engine/apprenticeship/test_pulizia_artigianato_apprentices_text.py::test_the_increments_and_the_training_before_2026[kept-on]",
+        "tests/knowledge/ccnl_engine/apprenticeship/test_pulizia_artigianato_apprentices_text.py::test_the_increments_and_the_training_before_2026[kept-on-two-years-ago]"
       ],
       "remediation": "Recheck Art. 58 punto 7-bis (2025, PDF p. 5) when the text changes."
     },
@@ -1797,6 +1848,26 @@
         "tests/knowledge/ccnl_engine/working_time/test_pulizia_artigianato_hours_text.py::test_a_rest_day_moved_late[six-days]"
       ],
       "remediation": "Recheck Art. 30 (2014, PDF p. 18) when the text changes."
+    },
+    {
+      "id": "termination_notice_apprentice_end",
+      "institute": "termination_notice",
+      "variant": "apprentice_end",
+      "source": {
+        "document_id": "ccnl-pulizia-artigianato-rinnovo-2022",
+        "section": "Art. 58 punto 15"
+      },
+      "discriminant": "apprentice_end",
+      "rule": "src/ccnl_engine/knowledge/agreement/pulizia-artigianato-confartigianato.json#work_rules.notice",
+      "calculation": "termination_notice",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/termination/test_pulizia_artigianato_end_text.py::test_the_notice_at_the_end_of_the_apprenticeship[dismissal-operaio-12-days]",
+        "tests/knowledge/ccnl_engine/termination/test_pulizia_artigianato_end_text.py::test_the_notice_at_the_end_of_the_apprenticeship[dismissal-impiegato-one-month]",
+        "tests/knowledge/ccnl_engine/termination/test_pulizia_artigianato_end_text.py::test_the_notice_at_the_end_of_the_apprenticeship[resignation-operaio-12-days]",
+        "tests/knowledge/ccnl_engine/termination/test_pulizia_artigianato_end_text.py::test_the_notice_at_the_end_of_the_apprenticeship[resignation-impiegato-one-month]"
+      ],
+      "remediation": "Recheck Art. 58 punto 15 (2022, PDF p. 24) when the text changes. The length is that of arts. 49 and 50, the point setting none; the pay is that of the apprentice (p. 25: 'Durante il periodo di preavviso continua a trovare applicazione la disciplina del contratto di apprendistato')."
     },
     {
       "id": "termination_notice_closure_and_transfer",

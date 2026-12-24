@@ -25,12 +25,13 @@ def _gross(
     ccnl: str = "pulizia-artigianato-confartigianato",
     track: str = "1-gruppo-4anni-L5",
     level: str = "5",
+    elapsed: int = 48,
 ) -> Decimal:
     result = commercio_run(
         ccnl_id=ccnl,
         level_code=level,
         contract_type=Apprentice(
-            months_elapsed=48,
+            months_elapsed=elapsed,
             track=track,
             training_ends_on=end,
             hired_on_unemployment_benefit=False,
@@ -59,6 +60,25 @@ def test_the_cap_lasts_as_long_as_the_lower_contributions(
 
 def test_a_clause_on_the_training_alone_ends_with_it() -> None:
     """Turismo art. 58 c. 3 says nothing of the worker kept on."""
-    turismo = {"ccnl": "turismo-federalberghi", "track": "standard", "level": "4"}
+    after, later = (
+        _gross(end, ccnl="turismo-federalberghi", track="standard", level="4")
+        for end in (date(2026, 2, 28), date(2024, 2, 28))
+    )
 
-    assert _gross(date(2026, 2, 28), **turismo) == _gross(date(2024, 2, 28), **turismo)
+    assert after == later
+
+
+def test_a_training_paid_at_a_level_is_left_as_it_is() -> None:
+    """Lapidei to level C, its last six months at level C: no share to cut."""
+    inside, after = (
+        _gross(
+            end,
+            ccnl="lapidei-industria",
+            track="professionalizzante_c_as",
+            level="C",
+            elapsed=32,
+        )
+        for end in (date(2026, 3, 15), date(2026, 2, 28))
+    )
+
+    assert inside == after

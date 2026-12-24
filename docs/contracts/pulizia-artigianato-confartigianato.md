@@ -9,7 +9,7 @@
 | **Last renewal** | 2025-12-17 |
 | **Workers (est.)** | ~84505 |
 | **Ruleset version** | `2025.1` |
-| **Readiness** | 🔍 Reviewed |
+| **Readiness** | 🧪 Exploratory |
 
 [← Contracts index](index.md)
 
@@ -45,8 +45,8 @@ Derived from the capability registry. The scenario features and the ones outside
 | **Extraction method** | 🤖 AI-assisted | How the values were read from the sources |
 | **Extraction review** | 🔴 Unverified | Whether a person checked the extracted file against its sources |
 | **Rule provenance** | 141 verified / 0 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md#provenance-status)) |
-| **Ruleset confidence** | 🟢 Verified | The confidence the ruleset declares as a whole |
-| **Readiness** | 🔍 Reviewed | Whether runs of this contract can be paid in `operational` mode ([tiers](../trust/what-is-verified.md#the-three-tiers)) |
+| **Ruleset confidence** | 🔴 Unverified | The confidence the ruleset declares as a whole |
+| **Readiness** | 🧪 Exploratory | Whether runs of this contract can be paid in `operational` mode ([tiers](../trust/what-is-verified.md#the-three-tiers)) |
 
 ## Freshness
 
@@ -351,7 +351,7 @@ Each simplification below is a model limitation of the registry. An open limitat
     
     LEAVE (artt. 21, 23, 24, 34 of the 2014 text): 22 days of ferie on five days, 26 on six (Employment.full_time_week_days), in twelfths with the month over 15 days; 32 hours of ex festività (month of 15 days or more), usable until 30 September of the next year and then paid; 16 hours of permits (art. 21), paid when unused. At termination a day of ferie is the monthly pay over 22 (26 on six days), an hour of permits over 173. The 30 September deadline and payment are modelled by leave_rules.permit_deadline.carry_fixed. In a year with a flexible week the permits are 24 hours, not 16 (art. 21). For Rome art. 23 keeps the 4 days of rest although 29 June, its patron saint, is a holiday again: the same 32 hours.
     
-    APPRENTICE SENIORITY (Art. 58 point 7-bis of the renewal of 17 December 2025, p. 5): from 1 January 2026 the apprentices mature the increments at 6 euro each, not scaled by the apprenticeship percentage; none before, art. 39 of 2014 leaving them out. The run takes the training before 1 January 2026 out of the service it counts from the hire (seniority_increments.apprentice_counted_from), also after the qualification, when the increments take the amounts of the final level.
+    APPRENTICE SENIORITY (Art. 58 point 7-bis of the renewal of 17 December 2025, p. 5): from 1 January 2026 the apprentices mature the increments at 6 euro each, not scaled by the apprenticeship percentage; none before, art. 39 of 2014 leaving them out. For who was still in training on 1 January 2026 the run takes the months before it out of the service it counts from the hire (seniority_increments.apprentice_counted_from), also after the qualification, when the increments take the amounts of the final level. It knows the training only from the Apprentice contract: a caller who states such a worker as Permanent must state the seniority from 1 January 2026. Who was qualified before that day keeps the service from the hire (declared reading).
     
     TERMINATION NOTICE: art. 49 (impiegati and 3S, months by service from the middle or the end of the month) and art. 50 (operai, 6/8/10 days for acts to 31 January 2026, 12/16/20 from 1 February 2026). Levels 3 and 4 hold impiegati and operai: Employment.category selects the ladder. An operaio classified at levels 1, 2 or 3S takes the impiegati notice.
     

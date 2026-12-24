@@ -114,10 +114,12 @@ def stretch_capped(
     contract: RunContract,
     worker_category: WorkerCategory | None,
     chains: tuple[MonthlyPayChain, MonthlyPayChain],
+    scaling: ApprenticeshipScaling | None,
 ) -> tuple[MonthlyPayChain, MonthlyPayChain]:
     """Cap the two stretches of the month an apprenticeship ends inside.
 
-    The whole month is charged the rates of the apprentice.
+    The whole month is charged the rates of the apprentice.  A training paid at
+    a lower level, without ``scaling``, is left as it is.
 
     Returns:
         The chain of the training and the one of the days after it, each
@@ -128,9 +130,10 @@ def stretch_capped(
     parameters = contract.ccnl.parameters
     if parameters.apprentice_net_cap is None or not isinstance(apprentice, Apprentice):
         return chains
-    before = _capped(request, contract, worker_category, apprentice, (before, _WHOLE))[
-        0
-    ]
+    if scaling is not None:
+        before = _capped(
+            request, contract, worker_category, apprentice, (before, scaling)
+        )[0]
     if parameters.net_cap_after_training:
         after = _capped(
             request, contract, worker_category, apprentice, (after, _WHOLE)

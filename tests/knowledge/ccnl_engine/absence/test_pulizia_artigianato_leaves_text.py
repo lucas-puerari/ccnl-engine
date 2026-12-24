@@ -31,8 +31,10 @@ import pytest
 from ccnl_engine.events import (
     DisabilityPermitEvent,
     GenderViolenceLeaveEvent,
+    HourlyParentalLeaveEvent,
     InpsSicknessBase,
     InsuredPermitKind,
+    LeaveHours,
     MaternityLeaveEvent,
     ParentalLeaveEvent,
     ParentalLeaveTaken,
@@ -151,6 +153,29 @@ def test_the_other_months_of_parental_leave(
     assert _items(_run(leave, month=6)).get("inps", Decimal(0)) == Decimal(inps)
 
 
+def test_the_parental_leave_by_the_hour() -> None:
+    """Half the day of the month before (p. 15): ten mornings of March, five days.
+
+    40 hours of 1,444.26 / 173 come off, 333.93; INPS pays 5 x 52.1538 x 30%.
+    """
+    mornings = tuple(
+        LeaveHours(date(2026, 3, d), Decimal(4))
+        for d in (2, 3, 4, 5, 6, 9, 10, 11, 12, 13)
+    )
+    leave = HourlyParentalLeaveEvent(
+        mornings,
+        date(2025, 6, 1),
+        ParentalLeaveTaken(90, 90, 0),
+        Decimal(8),
+        parental_base_pay=_BASE,
+        local_hourly_agreement=False,
+    )
+    result = _run(leave)
+
+    assert _items(result) == _money({"abs": "333.93", "inps": "78.23"})
+    assert _accrued(result) == _accrued(_run())
+
+
 @pytest.mark.parametrize(
     ("month", "paid"),
     [
@@ -206,6 +231,19 @@ def test_twenty_days_more_at_seventy_per_cent() -> None:
     assert _items(result) == _money({"abs": "1110.96", "own": "777.67"})
     assert _accrued(result) == ([Decimal(2)], [Decimal(0)] * 3)
     assert tfr_quota(result) == Decimal("19.13")
+
+
+def test_the_leave_after_violence_by_the_hour() -> None:
+    """Half the day (2025, p. 3): ten days of four hours, 10 x 52.1538 / 2."""
+    days = (date(2026, 3, d) for d in (2, 3, 4, 5, 6, 9, 10, 11, 12, 13))
+    leave = GenderViolenceLeaveEvent(
+        hours=tuple(LeaveHours(day, Decimal(4)) for day in days),
+        violence_base_pay=_BASE,
+    )
+    result = _run(leave)
+
+    assert _items(result) == _money({"habs": "333.93", "inps": "260.77"})
+    assert _accrued(result) == _accrued(_run())
 
 
 def _violence(before: int) -> GenderViolenceLeaveEvent:

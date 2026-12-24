@@ -486,6 +486,17 @@
     },
     {
       "id": "child_sickness",
+      "variant": "unpaid_three_to_eight",
+      "clause": "Art. 45",
+      "text": 1,
+      "page": 16,
+      "quote": "nel limite di cinque giorni lavorativi",
+      "requirement_ids": [
+        "child_sickness_unpaid_three_to_eight"
+      ]
+    },
+    {
+      "id": "child_sickness",
       "variant": "unpaid_under_three",
       "clause": "Art. 45",
       "text": 3,
@@ -526,6 +537,17 @@
       "quote": "sospensione dal servizio e dalla retribuzione fino a 5 giorni",
       "requirement_ids": [
         "disciplinary_deduction_suspension_five_days"
+      ]
+    },
+    {
+      "id": "domestic_violence",
+      "variant": "by_the_hour",
+      "clause": "Art. 12 bis",
+      "text": 2,
+      "page": 3,
+      "quote": "su base oraria è consentita in misura pari alla metà dell'orario medio giornaliero",
+      "requirement_ids": [
+        "domestic_violence_by_the_hour"
       ]
     },
     {
@@ -904,6 +926,17 @@
     },
     {
       "id": "parental_leave",
+      "variant": "by_the_hour",
+      "clause": "Art. 45",
+      "text": 1,
+      "page": 15,
+      "quote": "la fruizione è consentita in misura pari alla metà dell'orario medio giornaliero",
+      "requirement_ids": [
+        "parental_leave_by_the_hour"
+      ]
+    },
+    {
+      "id": "parental_leave",
       "variant": "inps_thirty_percent",
       "clause": "Art. 45",
       "text": 1,
@@ -1142,6 +1175,17 @@
       "quote": "il lavoratore avrà diritto ad una indennità pari al 7% della retribuzione base di una giornata lavorativa.",
       "requirement_ids": [
         "sunday_holiday_rest_shift_7"
+      ]
+    },
+    {
+      "id": "termination_notice",
+      "variant": "apprentice_end",
+      "clause": "Art. 58 punto 15",
+      "text": 1,
+      "page": 24,
+      "quote": "con preavviso decorrente dal termine del suddetto periodo",
+      "requirement_ids": [
+        "termination_notice_apprentice_end"
       ]
     },
     {
@@ -1507,6 +1551,14 @@
       "page": 23,
       "quote": "Le Parti si danno reciprocamente atto che le ore relative alla formazione in sicurezza",
       "reason": "Stato-Regioni mandatory training, not a wage rule."
+    },
+    {
+      "institute": "violence_unpaid_90_days_2022",
+      "clause": "Art. 12 bis",
+      "text": 1,
+      "page": 4,
+      "quote": "esteso di ulteriori 90 giorni non retribuiti",
+      "reason": "Unpaid days of the 2022 text, which the article of 17 December 2025 replaces with three months at 70%."
     },
     {
       "institute": "work_suspension_talks",

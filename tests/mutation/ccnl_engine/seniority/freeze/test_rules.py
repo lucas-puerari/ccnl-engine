@@ -50,36 +50,42 @@ def test_bancari_abi_declares_the_2013_2014_freeze() -> None:
 
 
 @pytest.mark.parametrize(
-    ("hired_on", "training_end", "until"),
+    ("hired_on", "training_end"),
     [
-        (date(2023, 3, 1), None, date(2026, 1, 1)),
-        (date(2023, 3, 1), date(2026, 2, 28), date(2026, 1, 1)),
-        (date(2021, 3, 1), date(2024, 2, 29), date(2024, 3, 1)),
-        (date(2025, 12, 31), None, date(2026, 1, 1)),
+        (date(2023, 3, 1), None),
+        (date(2023, 3, 1), date(2026, 2, 28)),
+        (date(2023, 1, 2), date(2026, 1, 1)),
+        (date(2025, 12, 31), None),
     ],
-    ids=["in-training", "ended-after", "ended-before", "eve"],
+    ids=["in-training", "ended-after", "last-day", "eve"],
 )
 def test_the_training_before_the_clause_is_frozen(
-    hired_on: date, training_end: date | None, until: date
+    hired_on: date, training_end: date | None
 ) -> None:
-    """Pulizia art. 58 point 7 bis: from 2026, or the end of an earlier training."""
+    """Pulizia art. 58 point 7 bis, "già in forza al 1° gennaio 2026"."""
     rules = load_ccnl(
         "pulizia-artigianato-confartigianato"
     ).parameters.seniority_increments
 
     (freeze,) = frozen_training(rules, hired_on, training_end).freezes
 
-    assert (freeze.valid_from, freeze.valid_until) == (hired_on, until)
+    assert (freeze.valid_from, freeze.valid_until) == (hired_on, date(2026, 1, 1))
 
 
-@pytest.mark.parametrize("hired_on", [None, date(2026, 1, 1)])
-def test_a_later_hire_keeps_the_rules(hired_on: date | None) -> None:
-    """Nothing to leave out, or no hire to count from."""
+@pytest.mark.parametrize(
+    ("hired_on", "training_end"),
+    [(None, None), (date(2026, 1, 1), None), (date(2023, 1, 1), date(2025, 12, 31))],
+    ids=["no-hire", "later-hire", "qualified-before"],
+)
+def test_the_others_keep_the_rules(
+    hired_on: date | None, training_end: date | None
+) -> None:
+    """The clause names the apprentices in service on 1 January 2026 alone."""
     rules = load_ccnl(
         "pulizia-artigianato-confartigianato"
     ).parameters.seniority_increments
 
-    assert frozen_training(rules, hired_on, None) is rules
+    assert frozen_training(rules, hired_on, training_end) is rules
 
 
 def test_a_ccnl_without_the_clause_keeps_its_freezes() -> None:

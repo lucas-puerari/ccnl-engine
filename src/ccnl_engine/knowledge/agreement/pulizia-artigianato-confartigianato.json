@@ -138,7 +138,7 @@
       },
       {
         "kind": "info",
-        "text": "APPRENTICE SENIORITY (Art. 58 point 7-bis of the renewal of 17 December 2025, p. 5): from 1 January 2026 the apprentices mature the increments at 6 euro each, not scaled by the apprenticeship percentage; none before, art. 39 of 2014 leaving them out. The run takes the training before 1 January 2026 out of the service it counts from the hire (seniority_increments.apprentice_counted_from), also after the qualification, when the increments take the amounts of the final level."
+        "text": "APPRENTICE SENIORITY (Art. 58 point 7-bis of the renewal of 17 December 2025, p. 5): from 1 January 2026 the apprentices mature the increments at 6 euro each, not scaled by the apprenticeship percentage; none before, art. 39 of 2014 leaving them out. For who was still in training on 1 January 2026 the run takes the months before it out of the service it counts from the hire (seniority_increments.apprentice_counted_from), also after the qualification, when the increments take the amounts of the final level. It knows the training only from the Apprentice contract: a caller who states such a worker as Permanent must state the seniority from 1 January 2026. Who was qualified before that day keeps the service from the hire (declared reading)."
       },
       {
         "kind": "info",
@@ -148,8 +148,8 @@
     ]
   },
   "verification": {
-    "confidence": "verified",
-    "readiness": "reviewed",
+    "confidence": "unverified",
+    "readiness": "exploratory",
     "verified_cases": 0,
     "reviews": [
       {
@@ -856,9 +856,7 @@
           "Arts. 14, 15, 16, 38, 47, 51, 55: study hours, probation, the nine months at level 6, 20 December, fines, elements of the TFR, recall to arms."
         ]
       }
-    ],
-    "owner": "maintainer",
-    "review_due": "2027-01-31"
+    ]
   },
   "parameters": {
     "hourly_divisor": {
@@ -895,9 +893,9 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
-              "extraction_timestamp": "2026-12-24T21:28:04Z",
+              "extraction_timestamp": "2026-12-24T21:45:20Z",
               "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-24T21:28:04Z",
+              "verified_at": "2026-12-24T21:45:20Z",
               "verification_status": "verified",
               "review_id": "2026-12-24-ai-pulizia-artigianato-confartigianato-other-clauses",
               "effective_from": "2022-11-01"
@@ -1207,11 +1205,11 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-6",
-                "extraction_timestamp": "2026-12-24T21:28:04Z",
+                "extraction_timestamp": "2026-12-24T21:45:20Z",
                 "effective_from": "2022-11-01",
                 "verification_status": "verified",
                 "verified_by": "claude-opus-5-6",
-                "verified_at": "2026-12-24T21:28:04Z",
+                "verified_at": "2026-12-24T21:45:20Z",
                 "review_id": "2026-12-24-ai-pulizia-artigianato-confartigianato-other-clauses"
               }
             }
@@ -1235,15 +1233,15 @@
                 "quote": "A decorrere dal 1° gennaio 2026 i lavoratori assunti con contratto di apprendistato iniziano a maturare gli scatti di anzianità. [...] L’importo dello scatto di anzianità maturato durante il periodo di apprendistato è di 6 euro, non rapportato alla percentuale di progressione retributiva."
               },
               "transformation": "6 euro for each increment matured during the apprenticeship, not scaled by the apprenticeship percentage.",
-              "note": "Read on the page image. 'Per gli apprendisti già in forza al 1° gennaio 2026, la maturazione dell'anzianità di servizio ai fini del riconoscimento degli scatti decorre da pari data': the run leaves out the training before that day (apprentice_counted_from), also for the worker kept on afterwards, whose increments art. 39 (2014, p. 22) gave 'esclusi gli apprendisti'. At qualification the increments are repriced at the final level.",
+              "note": "Read on the page image. 'Per gli apprendisti già in forza al 1° gennaio 2026, la maturazione dell'anzianità di servizio ai fini del riconoscimento degli scatti decorre da pari data': the run leaves out the training before that day (apprentice_counted_from), also for the worker kept on after it. DECLARED READING: who was qualified before 1 January 2026 is no 'apprendista già in forza' and keeps the whole service from the hire, as art. 43 c. 13 (2014, p. 24) counts the training 'per intero [...] ai fini dell'anzianità di servizio'; art. 39 (p. 22), 'esclusi gli apprendisti', could leave the training out: level 3 hired in March 2021, March 2026, 42.34 a month paid, 21.17 by the other reading. At qualification the increments are repriced at the final level.",
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-6",
-                "extraction_timestamp": "2026-12-24T21:28:04Z",
+                "extraction_timestamp": "2026-12-24T21:45:20Z",
                 "effective_from": "2026-01-01",
                 "verification_status": "verified",
                 "verified_by": "claude-opus-5-6",
-                "verified_at": "2026-12-24T21:28:04Z",
+                "verified_at": "2026-12-24T21:45:20Z",
                 "review_id": "2026-12-24-ai-pulizia-artigianato-confartigianato-other-clauses"
               }
             }
@@ -1542,9 +1540,9 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
-              "extraction_timestamp": "2026-12-24T21:28:04Z",
+              "extraction_timestamp": "2026-12-24T21:45:20Z",
               "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-24T21:28:04Z",
+              "verified_at": "2026-12-24T21:45:20Z",
               "verification_status": "verified",
               "review_id": "2026-12-24-ai-pulizia-artigianato-confartigianato-other-clauses",
               "effective_from": "2022-11-01"
@@ -1569,9 +1567,9 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
-              "extraction_timestamp": "2026-12-24T21:28:04Z",
+              "extraction_timestamp": "2026-12-24T21:45:20Z",
               "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-24T21:28:04Z",
+              "verified_at": "2026-12-24T21:45:20Z",
               "verification_status": "verified",
               "review_id": "2026-12-24-ai-pulizia-artigianato-confartigianato-other-clauses",
               "effective_from": "2022-11-01"
@@ -1596,9 +1594,9 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
-              "extraction_timestamp": "2026-12-24T21:28:04Z",
+              "extraction_timestamp": "2026-12-24T21:45:20Z",
               "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-24T21:28:04Z",
+              "verified_at": "2026-12-24T21:45:20Z",
               "verification_status": "verified",
               "review_id": "2026-12-24-ai-pulizia-artigianato-confartigianato-other-clauses",
               "effective_from": "2022-11-01"
@@ -1648,10 +1646,10 @@
           "extraction": {
             "method": "ai",
             "model": "claude-opus-5-6",
-            "extraction_timestamp": "2026-12-24T21:28:04Z",
+            "extraction_timestamp": "2026-12-24T21:45:20Z",
             "effective_from": "2022-11-01",
             "verified_by": "claude-opus-5-6",
-            "verified_at": "2026-12-24T21:28:04Z",
+            "verified_at": "2026-12-24T21:45:20Z",
             "verification_status": "verified",
             "review_id": "2026-12-24-ai-pulizia-artigianato-confartigianato-other-clauses"
           }
@@ -1676,10 +1674,10 @@
       "extraction": {
         "method": "ai",
         "model": "claude-opus-5-6",
-        "extraction_timestamp": "2026-12-24T21:28:04Z",
+        "extraction_timestamp": "2026-12-24T21:45:20Z",
         "effective_from": "2022-10-27",
         "verified_by": "claude-opus-5-6",
-        "verified_at": "2026-12-24T21:28:04Z",
+        "verified_at": "2026-12-24T21:45:20Z",
         "verification_status": "verified",
         "review_id": "2026-12-24-ai-pulizia-artigianato-confartigianato-other-clauses"
       }
@@ -1704,10 +1702,10 @@
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-6",
-          "extraction_timestamp": "2026-12-24T21:28:04Z",
+          "extraction_timestamp": "2026-12-24T21:45:20Z",
           "effective_from": "2014-09-18",
           "verified_by": "claude-opus-5-6",
-          "verified_at": "2026-12-24T21:28:04Z",
+          "verified_at": "2026-12-24T21:45:20Z",
           "verification_status": "verified",
           "review_id": "2026-12-24-ai-pulizia-artigianato-confartigianato-other-clauses"
         }
@@ -1763,10 +1761,10 @@
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-6",
-          "extraction_timestamp": "2026-12-24T21:28:04Z",
+          "extraction_timestamp": "2026-12-24T21:45:20Z",
           "effective_from": "2022-10-27",
           "verified_by": "claude-opus-5-6",
-          "verified_at": "2026-12-24T21:28:04Z",
+          "verified_at": "2026-12-24T21:45:20Z",
           "verification_status": "verified",
           "review_id": "2026-12-24-ai-pulizia-artigianato-confartigianato-other-clauses"
         }
@@ -1815,10 +1813,10 @@
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-6",
-          "extraction_timestamp": "2026-12-24T21:28:04Z",
+          "extraction_timestamp": "2026-12-24T21:45:20Z",
           "effective_from": "2022-10-27",
           "verified_by": "claude-opus-5-6",
-          "verified_at": "2026-12-24T21:28:04Z",
+          "verified_at": "2026-12-24T21:45:20Z",
           "verification_status": "verified",
           "review_id": "2026-12-24-ai-pulizia-artigianato-confartigianato-other-clauses"
         }
@@ -1867,10 +1865,10 @@
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-6",
-          "extraction_timestamp": "2026-12-24T21:28:04Z",
+          "extraction_timestamp": "2026-12-24T21:45:20Z",
           "effective_from": "2022-10-27",
           "verified_by": "claude-opus-5-6",
-          "verified_at": "2026-12-24T21:28:04Z",
+          "verified_at": "2026-12-24T21:45:20Z",
           "verification_status": "verified",
           "review_id": "2026-12-24-ai-pulizia-artigianato-confartigianato-other-clauses"
         }
@@ -1920,10 +1918,10 @@
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-6",
-          "extraction_timestamp": "2026-12-24T21:28:04Z",
+          "extraction_timestamp": "2026-12-24T21:45:20Z",
           "effective_from": "2022-10-27",
           "verified_by": "claude-opus-5-6",
-          "verified_at": "2026-12-24T21:28:04Z",
+          "verified_at": "2026-12-24T21:45:20Z",
           "verification_status": "verified",
           "review_id": "2026-12-24-ai-pulizia-artigianato-confartigianato-other-clauses"
         }
@@ -2422,11 +2420,11 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
-              "extraction_timestamp": "2026-12-24T21:28:04Z",
+              "extraction_timestamp": "2026-12-24T21:45:20Z",
               "effective_from": "2022-11-01",
               "verification_status": "verified",
               "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-24T21:28:04Z",
+              "verified_at": "2026-12-24T21:45:20Z",
               "review_id": "2026-12-24-ai-pulizia-artigianato-confartigianato-other-clauses"
             }
           },
@@ -3021,11 +3019,11 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
-              "extraction_timestamp": "2026-12-24T21:28:04Z",
+              "extraction_timestamp": "2026-12-24T21:45:20Z",
               "effective_from": "2022-11-01",
               "verification_status": "verified",
               "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-24T21:28:04Z",
+              "verified_at": "2026-12-24T21:45:20Z",
               "review_id": "2026-12-24-ai-pulizia-artigianato-confartigianato-other-clauses"
             }
           },
@@ -3620,11 +3618,11 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
-              "extraction_timestamp": "2026-12-24T21:28:04Z",
+              "extraction_timestamp": "2026-12-24T21:45:20Z",
               "effective_from": "2022-11-01",
               "verification_status": "verified",
               "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-24T21:28:04Z",
+              "verified_at": "2026-12-24T21:45:20Z",
               "review_id": "2026-12-24-ai-pulizia-artigianato-confartigianato-other-clauses"
             }
           },
@@ -4219,11 +4217,11 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
-              "extraction_timestamp": "2026-12-24T21:28:04Z",
+              "extraction_timestamp": "2026-12-24T21:45:20Z",
               "effective_from": "2022-11-01",
               "verification_status": "verified",
               "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-24T21:28:04Z",
+              "verified_at": "2026-12-24T21:45:20Z",
               "review_id": "2026-12-24-ai-pulizia-artigianato-confartigianato-other-clauses"
             }
           },
@@ -4818,11 +4816,11 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
-              "extraction_timestamp": "2026-12-24T21:28:04Z",
+              "extraction_timestamp": "2026-12-24T21:45:20Z",
               "effective_from": "2022-11-01",
               "verification_status": "verified",
               "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-24T21:28:04Z",
+              "verified_at": "2026-12-24T21:45:20Z",
               "review_id": "2026-12-24-ai-pulizia-artigianato-confartigianato-other-clauses"
             }
           },
@@ -5417,11 +5415,11 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
-              "extraction_timestamp": "2026-12-24T21:28:04Z",
+              "extraction_timestamp": "2026-12-24T21:45:20Z",
               "effective_from": "2022-11-01",
               "verification_status": "verified",
               "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-24T21:28:04Z",
+              "verified_at": "2026-12-24T21:45:20Z",
               "review_id": "2026-12-24-ai-pulizia-artigianato-confartigianato-other-clauses"
             }
           },
@@ -6016,11 +6014,11 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
-              "extraction_timestamp": "2026-12-24T21:28:04Z",
+              "extraction_timestamp": "2026-12-24T21:45:20Z",
               "effective_from": "2022-11-01",
               "verification_status": "verified",
               "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-24T21:28:04Z",
+              "verified_at": "2026-12-24T21:45:20Z",
               "review_id": "2026-12-24-ai-pulizia-artigianato-confartigianato-other-clauses"
             }
           },
@@ -6212,10 +6210,10 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
-              "extraction_timestamp": "2026-12-24T21:28:04Z",
+              "extraction_timestamp": "2026-12-24T21:45:20Z",
               "effective_from": "2014-09-18",
               "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-24T21:28:04Z",
+              "verified_at": "2026-12-24T21:45:20Z",
               "verification_status": "verified",
               "review_id": "2026-12-24-ai-pulizia-artigianato-confartigianato-other-clauses"
             }
@@ -6232,7 +6230,7 @@
     "source": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/Pulizia_Artigianato_Accordo_Rinnovo_27.10.22.pdf",
     "verification_status": "unverified",
     "published_at": "2026-09-12",
-    "source_hash": "c8e4735501dd5673314b44c49c77c854ec9bdd62f8d5d2bcb9f10ddd2813250c",
+    "source_hash": "08f3fc1ded6758bd2cd30094e624e5b925bcc6ee275e9489c44f7c5078b7b49a",
     "source_type": "commercial_secondary"
   },
   "work_rules": {
@@ -6727,10 +6725,10 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
-              "extraction_timestamp": "2026-12-24T21:28:04Z",
+              "extraction_timestamp": "2026-12-24T21:45:20Z",
               "effective_from": "2014-09-18",
               "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-24T21:28:04Z",
+              "verified_at": "2026-12-24T21:45:20Z",
               "verification_status": "verified",
               "review_id": "2026-12-24-ai-pulizia-artigianato-confartigianato-other-clauses"
             }
@@ -6987,10 +6985,10 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
-              "extraction_timestamp": "2026-12-24T21:28:04Z",
+              "extraction_timestamp": "2026-12-24T21:45:20Z",
               "effective_from": "2014-09-18",
               "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-24T21:28:04Z",
+              "verified_at": "2026-12-24T21:45:20Z",
               "verification_status": "verified",
               "review_id": "2026-12-24-ai-pulizia-artigianato-confartigianato-other-clauses"
             }
@@ -7032,10 +7030,10 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
-              "extraction_timestamp": "2026-12-24T21:28:04Z",
+              "extraction_timestamp": "2026-12-24T21:45:20Z",
               "effective_from": "2014-09-18",
               "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-24T21:28:04Z",
+              "verified_at": "2026-12-24T21:45:20Z",
               "verification_status": "verified",
               "review_id": "2026-12-24-ai-pulizia-artigianato-confartigianato-other-clauses"
             }
@@ -7077,10 +7075,10 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
-              "extraction_timestamp": "2026-12-24T21:28:04Z",
+              "extraction_timestamp": "2026-12-24T21:45:20Z",
               "effective_from": "2014-09-18",
               "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-24T21:28:04Z",
+              "verified_at": "2026-12-24T21:45:20Z",
               "verification_status": "verified",
               "review_id": "2026-12-24-ai-pulizia-artigianato-confartigianato-other-clauses"
             }
@@ -7122,10 +7120,10 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
-              "extraction_timestamp": "2026-12-24T21:28:04Z",
+              "extraction_timestamp": "2026-12-24T21:45:20Z",
               "effective_from": "2014-09-18",
               "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-24T21:28:04Z",
+              "verified_at": "2026-12-24T21:45:20Z",
               "verification_status": "verified",
               "review_id": "2026-12-24-ai-pulizia-artigianato-confartigianato-other-clauses"
             }
@@ -7167,10 +7165,10 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
-              "extraction_timestamp": "2026-12-24T21:28:04Z",
+              "extraction_timestamp": "2026-12-24T21:45:20Z",
               "effective_from": "2014-09-18",
               "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-24T21:28:04Z",
+              "verified_at": "2026-12-24T21:45:20Z",
               "verification_status": "verified",
               "review_id": "2026-12-24-ai-pulizia-artigianato-confartigianato-other-clauses"
             }
@@ -7212,10 +7210,10 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
-              "extraction_timestamp": "2026-12-24T21:28:04Z",
+              "extraction_timestamp": "2026-12-24T21:45:20Z",
               "effective_from": "2014-09-18",
               "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-24T21:28:04Z",
+              "verified_at": "2026-12-24T21:45:20Z",
               "verification_status": "verified",
               "review_id": "2026-12-24-ai-pulizia-artigianato-confartigianato-other-clauses"
             }
@@ -7255,10 +7253,10 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
-              "extraction_timestamp": "2026-12-24T21:28:04Z",
+              "extraction_timestamp": "2026-12-24T21:45:20Z",
               "effective_from": "2014-09-18",
               "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-24T21:28:04Z",
+              "verified_at": "2026-12-24T21:45:20Z",
               "verification_status": "verified",
               "review_id": "2026-12-24-ai-pulizia-artigianato-confartigianato-other-clauses"
             }
@@ -7310,10 +7308,10 @@
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-6",
-          "extraction_timestamp": "2026-12-24T21:28:04Z",
+          "extraction_timestamp": "2026-12-24T21:45:20Z",
           "effective_from": "2014-09-18",
           "verified_by": "claude-opus-5-6",
-          "verified_at": "2026-12-24T21:28:04Z",
+          "verified_at": "2026-12-24T21:45:20Z",
           "verification_status": "verified",
           "review_id": "2026-12-24-ai-pulizia-artigianato-confartigianato-other-clauses"
         }
@@ -7338,10 +7336,10 @@
           "extraction": {
             "method": "ai",
             "model": "claude-opus-5-6",
-            "extraction_timestamp": "2026-12-24T21:28:04Z",
+            "extraction_timestamp": "2026-12-24T21:45:20Z",
             "effective_from": "2014-09-18",
             "verified_by": "claude-opus-5-6",
-            "verified_at": "2026-12-24T21:28:04Z",
+            "verified_at": "2026-12-24T21:45:20Z",
             "verification_status": "verified",
             "review_id": "2026-12-24-ai-pulizia-artigianato-confartigianato-other-clauses"
           }
@@ -7401,11 +7399,11 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
-              "extraction_timestamp": "2026-12-24T21:28:04Z",
+              "extraction_timestamp": "2026-12-24T21:45:20Z",
               "effective_from": "2014-09-18",
               "verification_status": "verified",
               "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-24T21:28:04Z",
+              "verified_at": "2026-12-24T21:45:20Z",
               "review_id": "2026-12-24-ai-pulizia-artigianato-confartigianato-other-clauses"
             }
           }
@@ -7498,11 +7496,11 @@
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-6",
-          "extraction_timestamp": "2026-12-24T21:28:04Z",
+          "extraction_timestamp": "2026-12-24T21:45:20Z",
           "effective_from": "2014-09-18",
           "verification_status": "verified",
           "verified_by": "claude-opus-5-6",
-          "verified_at": "2026-12-24T21:28:04Z",
+          "verified_at": "2026-12-24T21:45:20Z",
           "review_id": "2026-12-24-ai-pulizia-artigianato-confartigianato-other-clauses"
         }
       }
@@ -7631,9 +7629,9 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
-              "extraction_timestamp": "2026-12-24T21:28:04Z",
+              "extraction_timestamp": "2026-12-24T21:45:20Z",
               "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-24T21:28:04Z",
+              "verified_at": "2026-12-24T21:45:20Z",
               "verification_status": "verified",
               "effective_from": "2014-09-18",
               "review_id": "2026-12-24-ai-pulizia-artigianato-confartigianato-other-clauses"
@@ -7699,10 +7697,10 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-6",
-                  "extraction_timestamp": "2026-12-24T21:28:04Z",
+                  "extraction_timestamp": "2026-12-24T21:45:20Z",
                   "effective_from": "2014-09-18",
                   "verified_by": "claude-opus-5-6",
-                  "verified_at": "2026-12-24T21:28:04Z",
+                  "verified_at": "2026-12-24T21:45:20Z",
                   "verification_status": "verified",
                   "review_id": "2026-12-24-ai-pulizia-artigianato-confartigianato-other-clauses"
                 }
@@ -7733,11 +7731,11 @@
           "extraction": {
             "method": "ai",
             "model": "claude-opus-5-6",
-            "extraction_timestamp": "2026-12-24T21:28:04Z",
+            "extraction_timestamp": "2026-12-24T21:45:20Z",
             "verification_status": "verified",
             "effective_from": "2014-09-18",
             "verified_by": "claude-opus-5-6",
-            "verified_at": "2026-12-24T21:28:04Z",
+            "verified_at": "2026-12-24T21:45:20Z",
             "review_id": "2026-12-24-ai-pulizia-artigianato-confartigianato-other-clauses"
           },
           "note": "OCR of the signed scan; the renewals of 27 October 2022 and 17 December 2025 do not amend arts. 21, 23, 24 or 34."
@@ -7803,10 +7801,10 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
-              "extraction_timestamp": "2026-12-24T21:28:04Z",
+              "extraction_timestamp": "2026-12-24T21:45:20Z",
               "effective_from": "2014-09-18",
               "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-24T21:28:04Z",
+              "verified_at": "2026-12-24T21:45:20Z",
               "verification_status": "verified",
               "review_id": "2026-12-24-ai-pulizia-artigianato-confartigianato-other-clauses"
             }
@@ -7839,10 +7837,10 @@
           "extraction": {
             "method": "ai",
             "model": "claude-opus-5-6",
-            "extraction_timestamp": "2026-12-24T21:28:04Z",
+            "extraction_timestamp": "2026-12-24T21:45:20Z",
             "effective_from": "2014-09-18",
             "verified_by": "claude-opus-5-6",
-            "verified_at": "2026-12-24T21:28:04Z",
+            "verified_at": "2026-12-24T21:45:20Z",
             "verification_status": "verified",
             "review_id": "2026-12-24-ai-pulizia-artigianato-confartigianato-other-clauses"
           }
@@ -7871,9 +7869,9 @@
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-6",
-          "extraction_timestamp": "2026-12-24T21:28:04Z",
+          "extraction_timestamp": "2026-12-24T21:45:20Z",
           "verified_by": "claude-opus-5-6",
-          "verified_at": "2026-12-24T21:28:04Z",
+          "verified_at": "2026-12-24T21:45:20Z",
           "verification_status": "verified",
           "review_id": "2026-12-24-ai-pulizia-artigianato-confartigianato-other-clauses",
           "effective_from": "2022-11-01"
@@ -8138,7 +8136,7 @@
           "section": "Art. 50 - Preavviso di licenziamento e di dimissioni - Operai, nota a verbale",
           "quote": "La modifica inerente al periodo di preavviso prevista nella presente ipotesi di accordo troverà applicazione per i licenziamenti e le dimissioni effettuate a decorrere dal 1° febbraio 2026. Per i licenziamenti e le dimissioni effettuati in data antecedente al 1° febbraio 2026 continuerà a trovare applicazione la previgente disciplina."
         },
-        "transformation": "Art. 50 of the renewal of 17 December 2025 (p. 5): operai 12, 16, 20 calendar days up to 5 years of service, up to 10 and beyond, for either cause, on any day, for acts from 1 February 2026; the CCNL of 18 September 2014 art. 50 (pp. 29-30), kept for earlier acts: 6, 8, 10 days. Art. 49 of 2014 (p. 29), unchanged since: levels 1, 2 and 3S 1 1/2, 2, 2 1/2 months; impiegati of levels 3 and 4 1, 1 1/2, 2 months; from the middle or the end of the month, for either cause. Levels 3 and 4 hold impiegati d'ordine and operai (art. 15 of 2025 names impiegati of levels 3 and 4), so their bands name the category; 3S is named in art. 49 whatever the category. TFR: art. 49 (p. 29), the notice 'anche se sostituito dalla corrispondente indennità, è computato nell'anzianità agli effetti del trattamento di fine rapporto': the indemnity of impiegati and of 3S is in the base; art. 50 (p. 30), the notice of the operai counts 'se realmente svolto': their indemnity is not.",
+        "transformation": "Art. 50 of the renewal of 17 December 2025 (p. 5): operai 12, 16, 20 calendar days up to 5 years of service, up to 10 and beyond, for either cause, on any day, for acts from 1 February 2026; the CCNL of 18 September 2014 art. 50 (pp. 29-30), kept for earlier acts: 6, 8, 10 days. Art. 49 of 2014 (p. 29), unchanged since: levels 1, 2 and 3S 1 1/2, 2, 2 1/2 months; impiegati of levels 3 and 4 1, 1 1/2, 2 months; from the middle or the end of the month, for either cause. Levels 3 and 4 hold impiegati d'ordine and operai (art. 15 of 2025 names impiegati of levels 3 and 4), so their bands name the category; 3S is named in art. 49 whatever the category. TFR: art. 49 (p. 29), the notice 'anche se sostituito dalla corrispondente indennità, è computato nell'anzianità agli effetti del trattamento di fine rapporto': the indemnity of impiegati and of 3S is in the base; art. 50 (p. 30), the notice of the operai counts 'se realmente svolto': their indemnity is not. End of the apprenticeship (art. 58 point 15 of 2022, p. 24): 'ciascuna delle parti può recedere dal contratto ai sensi di quanto disposto dall'art. 2118 c.c., con preavviso decorrente dal termine del suddetto periodo'. The point sets no length of its own: the band of arts. 49 and 50 for the level and the service from the hire; it runs from the day after the training, whatever the category.",
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-5",
@@ -8148,7 +8146,8 @@
           "verification_status": "verified",
           "review_id": "2026-12-16-ai-pulizia-artigianato-notice"
         }
-      }
+      },
+      "apprentice_end_by_level": true
     },
     "insured_absence": {
       "injury": {
@@ -8457,10 +8456,10 @@
           "extraction": {
             "method": "ai",
             "model": "claude-opus-5-6",
-            "extraction_timestamp": "2026-12-24T21:28:04Z",
+            "extraction_timestamp": "2026-12-24T21:45:20Z",
             "effective_from": "2014-09-18",
             "verified_by": "claude-opus-5-6",
-            "verified_at": "2026-12-24T21:28:04Z",
+            "verified_at": "2026-12-24T21:45:20Z",
             "verification_status": "verified",
             "review_id": "2026-12-24-ai-pulizia-artigianato-confartigianato-other-clauses"
           }
@@ -8498,10 +8497,10 @@
           "extraction": {
             "method": "ai",
             "model": "claude-opus-5-6",
-            "extraction_timestamp": "2026-12-24T21:28:04Z",
+            "extraction_timestamp": "2026-12-24T21:45:20Z",
             "effective_from": "2022-10-27",
             "verified_by": "claude-opus-5-6",
-            "verified_at": "2026-12-24T21:28:04Z",
+            "verified_at": "2026-12-24T21:45:20Z",
             "verification_status": "verified",
             "review_id": "2026-12-24-ai-pulizia-artigianato-confartigianato-other-clauses"
           }
@@ -8531,10 +8530,10 @@
           "extraction": {
             "method": "ai",
             "model": "claude-opus-5-6",
-            "extraction_timestamp": "2026-12-24T21:28:04Z",
+            "extraction_timestamp": "2026-12-24T21:45:20Z",
             "effective_from": "2014-09-18",
             "verified_by": "claude-opus-5-6",
-            "verified_at": "2026-12-24T21:28:04Z",
+            "verified_at": "2026-12-24T21:45:20Z",
             "verification_status": "verified",
             "review_id": "2026-12-24-ai-pulizia-artigianato-confartigianato-other-clauses"
           }
@@ -8569,10 +8568,10 @@
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-6",
-          "extraction_timestamp": "2026-12-24T21:28:04Z",
+          "extraction_timestamp": "2026-12-24T21:45:20Z",
           "effective_from": "2014-09-18",
           "verified_by": "claude-opus-5-6",
-          "verified_at": "2026-12-24T21:28:04Z",
+          "verified_at": "2026-12-24T21:45:20Z",
           "verification_status": "verified",
           "review_id": "2026-12-24-ai-pulizia-artigianato-confartigianato-other-clauses"
         }
@@ -8599,10 +8598,10 @@
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-6",
-          "extraction_timestamp": "2026-12-24T21:28:04Z",
+          "extraction_timestamp": "2026-12-24T21:45:20Z",
           "effective_from": "2014-09-18",
           "verified_by": "claude-opus-5-6",
-          "verified_at": "2026-12-24T21:28:04Z",
+          "verified_at": "2026-12-24T21:45:20Z",
           "verification_status": "verified",
           "review_id": "2026-12-24-ai-pulizia-artigianato-confartigianato-other-clauses"
         }

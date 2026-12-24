@@ -9,6 +9,9 @@ CCNL of 18 September 2014, PDF pages, and renewal of 17 December 2025.
   month: 1 1/2, 2 and 2 1/2 months at levels 1, 2 and 3 Super, 1, 1 1/2 and 2 at
   levels 3 and 4.  Art. 50 (2025, p. 5): operai, 12, 16 and 20 days from 1
   February 2026, 6, 8 and 10 before.
+- Art. 58 point 15 (2022, pp. 24-25): at the end of the apprenticeship the same
+  notice, "decorrente dal termine del suddetto periodo", at the pay of an
+  apprentice.
 - Art. 47 (2022, p. 25): ten days of absence without reason end the employment and
   "tratterrà, a titolo di penale, una somma pari all'indennità sostitutiva".
 - Art. 51 (p. 30): the closed list of the elements of the TFR.
@@ -25,6 +28,7 @@ from typing import TYPE_CHECKING, Any
 import pytest
 
 from ccnl_engine.inputs import (
+    Apprentice,
     DismissalGround,
     EmploymentPeriod,
     PersonalWithholding,
@@ -32,6 +36,7 @@ from ccnl_engine.inputs import (
     TerminationCause,
     WorkerCategory,
 )
+from ccnl_engine.pay_item.rounding.policies import money
 from tests.knowledge.ccnl_engine.employment.builders import amounts, commercio_run
 from tests.knowledge.ccnl_engine.termination.builders import (
     Leaver,
@@ -196,3 +201,51 @@ def test_the_damages_by_instalments(ended: date | None, withheld: str) -> None:
     )
 
     assert amounts(result, "personal_withholding") == [Decimal(withheld)]
+
+
+@pytest.mark.parametrize(
+    ("level", "category", "track", "hired", "owed"),
+    [
+        ("5", _OPERAIO, "1-gruppo-4anni-L5", date(2022, 3, 21), "579.28"),
+        (
+            "4",
+            _IMPIEGATO,
+            "4-gruppo-impiegati-30mesi-L4-L2",
+            date(2023, 9, 21),
+            "1408.13",
+        ),
+    ],
+    ids=["operaio-12-days", "impiegato-one-month"],
+)
+@pytest.mark.parametrize("cause", [_DISMISSAL, _RESIGNATION])
+def test_the_notice_at_the_end_of_the_apprenticeship(
+    cause: TerminationCause,
+    level: str,
+    category: WorkerCategory,
+    track: str,
+    hired: date,
+    owed: str,
+) -> None:
+    """The act of 10 March, the end of the training on the 20th: whole from the 21st.
+
+    Level 5: (1,343.58 + 1,255.41 / 12) x 12 / 30 = 579.28; from the act only two
+    days were left after the 20th.  Level 4 at 90%, a month: 1,213.29 + 93.73 +
+    1,213.29 / 12 = 1,408.13; at the pay of the qualified worker, 1,498.60.
+    """
+    end = date(2026, 3, 20)
+    apprentice = Apprentice(
+        months_elapsed=30 if level == "4" else 48,
+        track=track,
+        training_ends_on=end,
+        hired_on_unemployment_benefit=False,
+    )
+    worker = Leaver(_ID, level, hired, category, apprentice)
+    result = terminate(worker, date(2026, 3, 10), cause, ended=end)
+    (due,) = (
+        d.inputs
+        for d in result.decisions
+        if d.reason_code in {"notice_indemnity_due", "notice_withheld_from_worker"}
+    )
+    amount = Decimal(due["indemnity_months"]) * Decimal(due["monthly_pay"])
+
+    assert money(amount) == Decimal(owed)
