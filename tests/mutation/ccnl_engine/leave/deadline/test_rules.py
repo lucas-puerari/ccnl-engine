@@ -2,13 +2,25 @@
 
 from __future__ import annotations
 
+from decimal import Decimal
+
 import pytest
+from pydantic import ValidationError
 
 from ccnl_engine.employer.inputs import EmployerProfile, Headcount
 from ccnl_engine.leave.deadline.models import PermitDeadline
-from ccnl_engine.leave.deadline.rules import carries_permits, lapsing_year
+from ccnl_engine.leave.deadline.rules import (
+    carries_permits,
+    deadline_of,
+    lapsing_year,
+)
+from ccnl_engine.leave.models import LeaveRules
+from ccnl_engine.leave.permit.models import PermitHours, PermitRules
 from ccnl_engine.leave.types import LeaveBucket
+from ccnl_engine.provenance.source.rule.models import ProvenanceStatus, RuleProvenance
 from ccnl_engine.run.types import PeriodId
+
+_CLAUSE = RuleProvenance(status=ProvenanceStatus.ASSUMED)
 
 
 def _deadline(**changes: object) -> PermitDeadline:
@@ -60,3 +72,59 @@ def test_the_year_that_lapses(
         lapsing_year(_deadline(carry_years=years), PeriodId(2026, month), employer)
         == year
     )
+
+
+def _apart(**changes: object) -> dict[str, object]:
+    return {
+        "carry_until_month": 12,
+        "carry_years": 0,
+        "carry_fixed": True,
+        "buckets": (LeaveBucket.EX_FESTIVITA,),
+        **changes,
+    }
+
+
+def test_the_deadline_of_other_buckets_falls_in_its_month() -> None:
+    """June for the ROL, December for the ex festività of the same year."""
+    deadline = _deadline(carry_fixed=True, apart=_apart())
+    rules = LeaveRules(
+        default_annual_days=Decimal(22),
+        permits=tuple(
+            PermitRules(bucket=bucket, annual_hours=(PermitHours(hours=Decimal(16)),))
+            for bucket in (LeaveBucket.ROL, LeaveBucket.EX_FESTIVITA)
+        ),
+        permit_deadline=deadline,
+    )
+
+    assert deadline.every_bucket == {LeaveBucket.ROL, LeaveBucket.EX_FESTIVITA}
+    assert deadline_of(rules, 12) == deadline.apart
+    assert deadline_of(rules, 6) == deadline_of(rules, 11) == deadline
+
+
+def test_a_deadline_alone_is_of_every_month() -> None:
+    """No other one; without rules or without a deadline there is none."""
+    deadline = _deadline()
+    rules = LeaveRules(default_annual_days=Decimal(22), provenance=_CLAUSE)
+
+    assert deadline.every_bucket == {LeaveBucket.ROL}
+    assert deadline.of_month(12) == deadline.of_month(6) == deadline
+    assert deadline_of(None, 12) is None
+    assert deadline_of(rules, 12) is None
+
+
+@pytest.mark.parametrize(
+    ("fixed", "apart"),
+    [
+        (True, {"carry_until_month": 6}),
+        (True, {"buckets": (LeaveBucket.ROL, LeaveBucket.EX_FESTIVITA)}),
+        (True, {"carry_fixed": False}),
+        (False, {}),
+    ],
+    ids=["same-month", "same-bucket", "a-choice", "a-choice-of-the-first"],
+)
+def test_a_deadline_apart_is_of_another_month_and_buckets(
+    fixed: bool, apart: dict[str, object]
+) -> None:
+    """The run of a month reads one deadline, which asks the employer nothing."""
+    with pytest.raises(ValidationError, match="a deadline apart is fixed, of another"):
+        _deadline(carry_fixed=fixed, apart=_apart(**apart))

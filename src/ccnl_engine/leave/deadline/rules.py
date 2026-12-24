@@ -7,11 +7,23 @@ from typing import TYPE_CHECKING
 if TYPE_CHECKING:
     from ccnl_engine.employer.inputs import EmployerProfile
     from ccnl_engine.leave.deadline.models import PermitDeadline
+    from ccnl_engine.leave.models import LeaveRules
     from ccnl_engine.run.types import PeriodId
 
-__all__ = ["carries_permits", "lapsing_year"]
+__all__ = ["carries_permits", "deadline_of", "lapsing_year"]
 
 _DECEMBER = 12
+
+
+def deadline_of(rules: LeaveRules | None, month: int) -> PermitDeadline | None:
+    """Return the deadline of the permits a pay of ``month`` reads.
+
+    Returns:
+        That of the month, for a CCNL whose buckets lapse in two months;
+        ``None`` without a deadline.
+    """
+    deadline = None if rules is None else rules.permit_deadline
+    return None if deadline is None else deadline.of_month(month)
 
 
 def carries_permits(deadline: PermitDeadline, employer: EmployerProfile) -> bool | None:
