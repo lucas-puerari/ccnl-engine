@@ -1819,9 +1819,9 @@
       "valid_to": "2029-12-31",
       "ruleset_id": "ccnl/pulizia-artigianato-confartigianato",
       "ruleset_version": "2025.1",
-      "source_hash": "387b13d2b9697c319cc4d8b819a7db8f717a7f6789896c23c8b890ffe615e1db",
+      "source_hash": "45568ffabc86736e0b31c9b83c8ea36690a03a239f901e4e3cbe24c1435b7c0c",
       "source_type": "commercial_secondary",
-      "owner": "ccnl-engine maintainers",
+      "owner": "maintainer",
       "wheel_resource": "agreement/pulizia-artigianato-confartigianato.json.gz"
     },
     {
