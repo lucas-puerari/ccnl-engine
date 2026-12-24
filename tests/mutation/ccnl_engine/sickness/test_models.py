@@ -36,6 +36,11 @@ class TestEpisode:
                 {"unjustified_absence_hours_before": 8},
                 "SicknessEpisode.unjustified_absence_hours_before",
             ),
+            (
+                {"wage_guarantee_net": Decimal("-0.01")},
+                "SicknessEpisode.wage_guarantee_net",
+            ),
+            ({"wage_guarantee_net": 1700}, "SicknessEpisode.wage_guarantee_net"),
         ],
     )
     def test_invalid_episode_is_rejected(

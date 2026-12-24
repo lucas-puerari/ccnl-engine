@@ -1,0 +1,90 @@
+{
+  "_description": "metalmeccanico-confapi impiegato level 5, 2026: Ordinary month, 60 employees, TFR to the CCNL pension fund. Input packet for a payroll provider.",
+  "artifact": {
+    "id": "engine-provisional/metalmeccanico-confapi/employer_cost",
+    "kind": "engine_provisional",
+    "sha256": null
+  },
+  "provenance": {
+    "source": "Input packet written for an independent payroll provider; the values are computed by ccnl-engine while no provider output exists.",
+    "obtained_on": "2026-12-24",
+    "independence": "None yet: the values are an output of this engine, so the packet covers no output until a provider computes the same inputs.",
+    "anonymisation": "Synthetic worker and employer: no personal data.",
+    "retention": "Kept in the repository under its licence."
+  },
+  "inputs": {
+    "scenario": "employer_cost",
+    "ccnl_id": "metalmeccanico-confapi",
+    "level_code": "5",
+    "year": 2026,
+    "month": 3,
+    "headcount": 60,
+    "contract_type": "permanent",
+    "category": "impiegato",
+    "hired_on": "2025-01-01",
+    "weekly_hours": 40,
+    "full_time_weekly_hours": 40,
+    "regione": "IT-25",
+    "comune_belfiore": "A005",
+    "prior_year_employment_income": "30000.00",
+    "current_year_employment_only_on": "2026-01-01",
+    "tfr_treasury_fund": true,
+    "pension_fund": {
+      "fund_code": "FONDAPI",
+      "employee_rate": "0.012",
+      "tfr_to_fund": true,
+      "young_member": false
+    },
+    "seniority_months": 14,
+    "seniority_as_of": "2026-03-01",
+    "family_composition": "none",
+    "employment_sector": "private",
+    "contractual_funds": [
+      "ebm"
+    ],
+    "provincial_pay_element": false,
+    "tfr_fund": {
+      "year": 2025,
+      "amount": "2000.00",
+      "revaluations": "0.00",
+      "advances": "0.00"
+    },
+    "opening": "zero_balances_at_january"
+  },
+  "outputs": [
+    {
+      "output": "employer_contributions",
+      "value": "642.30",
+      "perimeter": "INPS contributions due by the employer for the run (INAIL excluded)",
+      "tolerance": "0.01",
+      "rounding": "half_up_cents",
+      "result": "pending"
+    },
+    {
+      "output": "tfr",
+      "value": "152.39",
+      "perimeter": "TFR accrued in the run, kept by the employer or paid to a fund",
+      "tolerance": "0.01",
+      "rounding": "half_up_cents",
+      "result": "pending"
+    },
+    {
+      "output": "employer_cost",
+      "value": "3059.01",
+      "perimeter": "Gross pay, employer contributions, TFR accrual and employer fund contributions of the run",
+      "tolerance": "0.01",
+      "rounding": "half_up_cents",
+      "result": "pending"
+    }
+  ],
+  "review": {
+    "reviewer": "claude-opus-5-6",
+    "date": "2026-12-24",
+    "owner": "maintainer",
+    "review_by": "2027-06-24"
+  },
+  "versions": {
+    "engine": "0.6.0",
+    "bundle": "bundled"
+  }
+}
