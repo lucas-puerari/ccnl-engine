@@ -134,6 +134,7 @@ class InjuryRules(BaseModel):
         excluded: Codes of the elements ``carenza_rate`` and the bands leave out.
         integration_rate: Share of the pay the employer tops the INAIL
             indemnity up to, ``None`` for no top-up.
+        average_pay: Whether that share is of INAIL's average daily pay.
         integration_bands: The top-up by day, in place of one
             ``integration_rate`` (DMO art. 172: 90% to the 20th day, then 100%).
         after_probation: Whose treatment starts after the probation:
@@ -192,6 +193,7 @@ class InjuryRules(BaseModel):
     normal_pay: bool = False
     excluded: tuple[str, ...] = ()
     integration_rate: Decimal | None = Field(default=None, gt=Decimal(0), le=Decimal(1))
+    average_pay: bool = False
     integration_bands: tuple[InjuryIntegrationBand, ...] = ()
     apprentice_bands: tuple[InjuryIntegrationBand, ...] = ()
     after_probation: Literal["everyone", "apprentices"] | None = None
@@ -230,6 +232,7 @@ class InjuryRules(BaseModel):
             raise ValueError(msg)
         self._check_extra_months()
         self._check_advance()
+        self._check_average()
         for bands in (
             self.integration_bands,
             self.apprentice_bands,
@@ -240,6 +243,11 @@ class InjuryRules(BaseModel):
                 msg = f"injury integration bands must be in order; got {order}"
                 raise ValueError(msg)
         return self
+
+    def _check_average(self) -> None:
+        if self.average_pay and (self.integration_rate is None or self.net_basis):
+            msg = "the average daily pay of INAIL needs a gross integration_rate"
+            raise ValueError(msg)
 
     def _check_advance(self) -> None:
         starts = [s.day_from for s in self.advanced_shares]

@@ -195,7 +195,8 @@ def holiday_extra(
             already = rate * quota
         else:
             insurer = rates.rate_on((day - injury_on).days) * daily
-            ordinary = integration_target(rules, pay, injury_on, day, day, quota)
+            base = daily if rules.average_pay else quota
+            ordinary = integration_target(rules, pay, injury_on, day, day, base)
             integration = (
                 _ZERO
                 if ordinary is None
