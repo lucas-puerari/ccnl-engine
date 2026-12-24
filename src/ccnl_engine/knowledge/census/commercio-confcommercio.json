@@ -102,7 +102,7 @@
       "discriminant": "the est clauses of the text",
       "rule": "ccnl/commercio-confcommercio:parameters.health_funds",
       "calculation": "assistance_contribution",
-      "state": "unverified",
+      "state": "implemented",
       "scenarios": [
         "tests/knowledge/ccnl_engine/fund/test_commercio_fondo_est_text.py::test_a_quadro_or_fixed_term_worker_is_not_enrolled[fixed_term]",
         "tests/knowledge/ccnl_engine/fund/test_commercio_fondo_est_text.py::test_a_quadro_or_fixed_term_worker_is_not_enrolled[quadro]",
@@ -110,9 +110,10 @@
         "tests/knowledge/ccnl_engine/fund/test_commercio_fondo_est_text.py::test_the_omitted_quota_pays_16_euro_on_14_months[thirteenth]",
         "tests/knowledge/ccnl_engine/fund/test_commercio_fondo_est_text.py::test_the_quota_of_a_permanent_worker[4]",
         "tests/knowledge/ccnl_engine/fund/test_commercio_fondo_est_text.py::test_the_quota_of_a_permanent_worker[OV1]",
-        "tests/knowledge/ccnl_engine/fund/test_commercio_fondo_est_text.py::test_the_quota_of_a_permanent_worker[OV2]"
+        "tests/knowledge/ccnl_engine/fund/test_commercio_fondo_est_text.py::test_the_quota_of_a_permanent_worker[OV2]",
+        "tests/knowledge/ccnl_engine/fund/test_commercio_omitted_fund_text.py::test_the_element_is_paid_as_pay_of_the_month[fondo-est]"
       ],
-      "remediation": "Open: the elemento distinto of a fund the employer omits is part of the retribuzione di fatto (arts. 24, 106, 107, 108) and does not reach the notice, the twelfths, the ferie and the permits. Tested so far: Recheck the linked tests against art. 106 when the text changes or the Fondo EST quota is renewed. The one-off quota of 30 EUR is due since 1 March 2011 only from an employer enrolling its workers in the fund for the first time, a fact of the employer outside the run: the employer posts it"
+      "remediation": "Recheck the linked tests against art. 106 when the text changes or the Fondo EST quota is renewed. The one-off quota of 30 EUR is due since 1 March 2011 only from an employer enrolling its workers in the fund for the first time: the run charges it in the month EmployerProfile.funds_joined_on states"
     },
     {
       "id": "assistance_contribution_lazio",
@@ -125,15 +126,16 @@
       "discriminant": "the lazio clauses of the text",
       "rule": "ccnl/commercio-confcommercio:parameters.health_funds",
       "calculation": "assistance_contribution",
-      "state": "unverified",
+      "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/fund/test_commercio_sanimpresa_text.py::test_the_quota_of_the_work_in_lazio[rome_paid]",
+        "tests/knowledge/ccnl_engine/fund/test_commercio_omitted_fund_text.py::test_the_element_is_paid_as_pay_of_the_month[fondo-est]",
+        "tests/knowledge/ccnl_engine/fund/test_commercio_sanimpresa_text.py::test_an_unstated_province_posts_nothing_with_a_notice",
+        "tests/knowledge/ccnl_engine/fund/test_commercio_sanimpresa_text.py::test_the_element_is_paid_on_the_extra_months",
         "tests/knowledge/ccnl_engine/fund/test_commercio_sanimpresa_text.py::test_the_quota_of_the_work_in_lazio[latina_omitted]",
         "tests/knowledge/ccnl_engine/fund/test_commercio_sanimpresa_text.py::test_the_quota_of_the_work_in_lazio[milan]",
-        "tests/knowledge/ccnl_engine/fund/test_commercio_sanimpresa_text.py::test_the_element_is_paid_on_the_extra_months",
-        "tests/knowledge/ccnl_engine/fund/test_commercio_sanimpresa_text.py::test_an_unstated_province_posts_nothing_with_a_notice"
+        "tests/knowledge/ccnl_engine/fund/test_commercio_sanimpresa_text.py::test_the_quota_of_the_work_in_lazio[rome_paid]"
       ],
-      "remediation": "Open: the elemento distinto of a fund the employer omits is part of the retribuzione di fatto (arts. 24, 106, 107, 108) and does not reach the notice, the twelfths, the ferie and the permits. Tested so far: Recheck the linked tests against art. 108 and the Fondo Est circular on the Lazio quota when either changes; the work province stands for the seat of the firm"
+      "remediation": "Recheck the linked tests against art. 108 and the Fondo Est circular on the Lazio quota when either changes; the work province stands for the seat of the firm"
     },
     {
       "id": "assistance_contribution_quadri",
@@ -146,11 +148,12 @@
       "discriminant": "Employment.category quadro",
       "rule": "ccnl/commercio-confcommercio:assistance_contribution",
       "calculation": "assistance_contribution",
-      "state": "unverified",
+      "state": "implemented",
       "scenarios": [
+        "tests/knowledge/ccnl_engine/fund/test_commercio_omitted_fund_text.py::test_the_element_is_paid_as_pay_of_the_month[quas]",
         "tests/knowledge/ccnl_engine/fund/test_enrolment_fee_text.py::test_the_quas_fee_of_art_107"
       ],
-      "remediation": "Open: the elemento distinto of a fund the employer omits is part of the retribuzione di fatto (arts. 24, 106, 107, 108) and does not reach the notice, the twelfths, the ferie and the permits. Tested so far: Recheck the linked test against art. 107 when the text changes; a quadro promoted after the hiring owes the fee in the month of the promotion, which the caller posts"
+      "remediation": "Recheck the linked test against art. 107 when the text changes; a quadro promoted after the hiring owes the fee in the month of the promotion, which the caller posts"
     },
     {
       "id": "base_salary_all",
@@ -293,11 +296,12 @@
       "discriminant": "",
       "rule": "ccnl/commercio-confcommercio:bilateral_funds",
       "calculation": "bilateral_funds",
-      "state": "unverified",
+      "state": "implemented",
       "scenarios": [
+        "tests/knowledge/ccnl_engine/fund/test_commercio_omitted_fund_text.py::test_the_element_is_paid_as_pay_of_the_month[ebt]",
         "tests/mutation/ccnl_engine/fund/health/test_services_turismo_fipe.py::test_commercio_13th_pays_the_ebt_and_both_elements"
       ],
-      "remediation": "Open: the elemento distinto of a fund the employer omits is part of the retribuzione di fatto (arts. 24, 106, 107, 108) and does not reach the notice, the twelfths, the ferie and the permits. Tested so far: Recheck the linked test against art. 24 when the text changes"
+      "remediation": "Recheck the linked test against art. 24 when the text changes"
     },
     {
       "id": "board_lodging_all",
@@ -1672,6 +1676,7 @@
       "calculation": "termination_notice",
       "state": "unverified",
       "scenarios": [
+        "tests/knowledge/ccnl_engine/fund/test_commercio_omitted_fund_text.py::test_the_end_of_the_employment_holds_it",
         "tests/knowledge/ccnl_engine/termination/test_commercio_early_end_text.py::test_a_notice_worked_to_its_end_leaves_nothing",
         "tests/knowledge/ccnl_engine/termination/test_commercio_early_end_text.py::test_the_employer_pays_the_days_it_took_off",
         "tests/knowledge/ccnl_engine/termination/test_commercio_notice_text.py::test_the_tables_of_arts_251_and_256[dismissal-Q-60-60]",
@@ -1681,7 +1686,7 @@
         "tests/mutation/ccnl_engine/termination/test_notice.py::test_the_calendar_day_tables_of_the_terziario[commercio-confcommercio-1-61-90-60]",
         "tests/mutation/ccnl_engine/termination/test_notice.py::test_the_calendar_day_tables_of_the_terziario[commercio-confcommercio-2-121-60-45]"
       ],
-      "remediation": "Open: the conventional seniority of Allegato 6 (PDF p. 294) is not an input; the elemento distinto of a fund the employer omits is part of the retribuzione di fatto (arts. 24, 106, 107, 108) and does not reach the notice, the twelfths, the ferie and the permits. Tested so far: Recheck the linked tables test against arts. 251 and 256 when the text changes"
+      "remediation": "Open: the conventional seniority of Allegato 6 (PDF p. 294) is not an input. Tested so far: Recheck the linked tables test against arts. 251 and 256 when the text changes"
     },
     {
       "id": "termination_notice_operatori_vendita",
@@ -1757,14 +1762,15 @@
       "discriminant": "",
       "rule": "ccnl/commercio-confcommercio:termination_residual_leave",
       "calculation": "termination_residual_leave",
-      "state": "unverified",
+      "state": "implemented",
       "scenarios": [
+        "tests/knowledge/ccnl_engine/fund/test_commercio_omitted_fund_text.py::test_the_end_of_the_employment_holds_it",
         "tests/knowledge/ccnl_engine/leave/test_commercio_leave_text.py::test_the_ferie_of_art_162",
         "tests/knowledge/ccnl_engine/leave/test_commercio_month_fraction_text.py::test_the_residual_leave_of_a_worker_who_leaves_on_the_twentieth",
         "tests/knowledge/ccnl_engine/variable_pay/test_commercio_commission_averages_text.py::test_the_ratei_at_the_end_hold_the_averages[level-4]",
         "tests/mutation/ccnl_engine/leave/settlement/test_services.py::test_commercio_leaves_the_ferie_out_of_the_tfr"
       ],
-      "remediation": "Open: the elemento distinto of a fund the employer omits is part of the retribuzione di fatto (arts. 24, 106, 107, 108) and does not reach the notice, the twelfths, the ferie and the permits. Tested so far: Recheck the linked test against arts. 162 and 165 when the text changes. A month of 15 days or more counts whole (art. 208)"
+      "remediation": "Recheck the linked test against arts. 162 and 165 when the text changes. A month of 15 days or more counts whole (art. 208)"
     },
     {
       "id": "termination_tfr_all",

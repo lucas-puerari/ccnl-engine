@@ -121,8 +121,8 @@ def with_sickness_variant(
 
     The leave rules of the worker's level in ``leave_rules_by_level``, else
     of the category in ``leave_rules_by_category``, replace ``leave_rules``;
-    the injury rules of the level in ``injury_rules_by_level`` those of
-    ``insured_absence``.
+    the injury rules of the level in ``injury_rules_by_level``, else of the
+    category in ``injury_rules_by_category``, those of ``insured_absence``.
 
     A level of ``sickness_rules_by_level`` has its rules, its apprentices
     included (Commercio, annex 3 on the apprenticeship of the operatori di
@@ -138,7 +138,7 @@ def with_sickness_variant(
         of the worker's kind.
     """
     ccnl = _with_leave_of_kind(
-        _with_injury_of_level(ccnl, level_code), category, level_code
+        _with_injury_of_kind(ccnl, category, level_code), category, level_code
     )
     work = ccnl.work_rules
     if work is None:
@@ -175,17 +175,21 @@ def _apprentice_rules(
     return work.apprentice_sickness_rules
 
 
-def _with_injury_of_level(ccnl: CCNL, level_code: str | None) -> CCNL:
-    """Return ``ccnl`` with the injury rules of the level, when it has some.
+def _with_injury_of_kind(
+    ccnl: CCNL, category: WorkerCategory | None, level_code: str | None
+) -> CCNL:
+    """Return ``ccnl`` with the injury rules of the level, else of the category.
 
     Returns:
-        ``ccnl`` unchanged, or a copy whose ``insured_absence.injury`` is
-        the entry of ``injury_rules_by_level`` of the level.
+        ``ccnl`` unchanged, or a copy whose ``insured_absence.injury`` is the
+        entry of ``injury_rules_by_level`` or ``injury_rules_by_category``.
     """
     work = ccnl.work_rules
-    if work is None or work.insured_absence is None or level_code is None:
+    if work is None or work.insured_absence is None:
         return ccnl
-    injury = work.injury_rules_by_level.get(level_code)
+    injury = None if level_code is None else work.injury_rules_by_level.get(level_code)
+    if injury is None and category is not None:
+        injury = work.injury_rules_by_category.get(category)
     if injury is None:
         return ccnl
     insured = work.insured_absence.model_copy(update={"injury": injury})

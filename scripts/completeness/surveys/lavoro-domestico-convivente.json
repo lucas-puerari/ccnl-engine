@@ -20,9 +20,15 @@
       "signed_on": "2026-01-01"
     },
     {
-      "url": "https://www.fiscoetasse.com/files/21293/tabella-lavoro-dom.pdf",
+      "url": "https://www.lavoro.gov.it/temi-e-priorita-rapporti-di-lavoro-e-relazioni-industriali/focus/tabella-lavoro-domestico-2026",
       "sha256": "c986d5942940883dec0858242d501eba7192ea6a3fe0abf103757d436170ae91",
-      "version": "Copia tabella Commissione 2026; 11 febbraio 2026 attribuito dal bundle; il PDF non reca firme",
+      "version": "Tabella minimi retributivi 2026 della Commissione nazionale, firmata dalle parti, sul sito del Ministero del Lavoro",
+      "signed_on": "2026-02-11"
+    },
+    {
+      "url": "https://www.lavoro.gov.it/temi-e-priorita-rapporti-di-lavoro-e-relazioni-industriali/focus/lavoro-domestico-accordo-minimi",
+      "sha256": "2169c01856ad19f5d6c130d4d36c993e6916e1e76d480c78cc0fbe6f102f1f0d",
+      "version": "Verbale di riunione dell'11 febbraio 2026 (art. 38 c. 2), firmato dalle parti e dal Ministero del Lavoro; scansione senza testo",
       "signed_on": "2026-02-11"
     }
   ],
@@ -292,6 +298,17 @@
       ]
     },
     {
+      "id": "board_lodging",
+      "variant": "unpaid_absence",
+      "clause": "Art. 19 c. 6",
+      "text": 0,
+      "page": 32,
+      "quote": "In caso di permesso non retribuito, non è dovuta l’indennità",
+      "requirement_ids": [
+        "board_lodging_unpaid_absence"
+      ]
+    },
+    {
       "id": "leave",
       "variant": "bereavement",
       "clause": "Art. 19 c. 3",
@@ -421,6 +438,28 @@
       "quote": "del 50%, se prestato dalle ore 22.00 alle ore 6.00;",
       "requirement_ids": [
         "overtime_night"
+      ]
+    },
+    {
+      "id": "overtime",
+      "variant": "night_holiday",
+      "clause": "Art. 15 c. 3",
+      "text": 0,
+      "page": 27,
+      "quote": "del 50%, se prestato dalle ore 22.00 alle ore 6.00",
+      "requirement_ids": [
+        "overtime_night_holiday"
+      ]
+    },
+    {
+      "id": "overtime",
+      "variant": "sunday",
+      "clause": "Art. 15 c. 3",
+      "text": 0,
+      "page": 27,
+      "quote": "del 60% in una delle festività indicate nell’art. 16 o nella",
+      "requirement_ids": [
+        "overtime_sunday"
       ]
     },
     {
@@ -836,6 +875,6 @@
       "reason": "Intento politico futuro, non obbligazione retributiva."
     }
   ],
-  "perimeter_verified": false,
-  "perimeter_reason": "All 116 PDF pages of the four texts read and decided by hand (CCNL 28 October 2025 as signed, 62 pages; the Cas.Sa.Colf reproduction, 52 pages; the DOMINA and Commissione 2026 tables, one page each). Not certified: the two reproductions give two values for the 2026 level B minimum of the orario ridotto (702.35 and 702.25), the copy of the Commissione table bears no signatures, and the 2027 table is not published."
+  "perimeter_verified": true,
+  "perimeter_reason": "All 117 PDF pages of the five texts read and decided by hand: the CCNL of 28 October 2025 as signed (62 pages), its Cas.Sa.Colf reproduction (52), the DOMINA table (1), the 2026 table of the Commissione nazionale and the minutes of 11 February 2026 it is annexed to, both signed and published by the Ministero del Lavoro (1 each). The table settles level B of the orario ridotto at 702.25. No later act was found on 23 December 2026: the CNEL archive has nothing under H501 after 29 January 2025, and the pages of the ministry, Assindatcolf and DOMINA link no later one (the DOMINA booklet of September 2026 is an earlier draft of the same CCNL without the tables). The 2027 table is not published yet and is awaited under the limitation of the minimi."
 }

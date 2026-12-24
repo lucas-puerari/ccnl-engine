@@ -428,8 +428,10 @@ def summary(rows: dict[str, Row]) -> str:
     lines += [
         "",
         "Employer cost has no independent comparison for "
-        + (", ".join(f"`{c}`" for c in uncovered) if uncovered else "no CCNL")
-        + " among the `production` CCNLs.",
+        + ", ".join(f"`{c}`" for c in uncovered)
+        + " among the `production` CCNLs."
+        if uncovered
+        else "Employer cost has an independent comparison for every `production` CCNL.",
         "",
         *production_coverage(rows),
         "",

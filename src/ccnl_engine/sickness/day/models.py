@@ -4,7 +4,8 @@ The CCNL treatment of a day comes from one of two models of
 :class:`~ccnl_engine.sickness.integration.models.SicknessRules`:
 
 - per episode: the index of the day in its episode and the relapses it
-  continues selects the tier (months of 30 days) and ends the comporto
+  continues selects the tier (months of 30 days, or of the calendar for one
+  unbroken sickness when the tier says so) and ends the comporto
   past ``max_duration_days``;
 - cumulated: the sick days of several episodes are counted
   (:mod:`~ccnl_engine.sickness.cumulation.rules`).
@@ -15,6 +16,7 @@ from __future__ import annotations
 import sys
 from dataclasses import dataclass, field, replace
 from decimal import Decimal
+from functools import partial
 from typing import TYPE_CHECKING
 
 from ccnl_engine.sickness.cumulation.rules import (
@@ -35,8 +37,6 @@ if TYPE_CHECKING:
     from ccnl_engine.sickness.models import SicknessEpisode, SicknessHistory
 
 __all__ = ["DayTreatment", "SickPayRules"]
-
-_TIER_MONTH_DAYS = 30
 
 #: CCNL treatment of a sick day of an episode, from its relapse-chain index
 #: and its date.
@@ -80,8 +80,12 @@ class SickPayRules:
         statute = self.inps.fixed_term
         return self.fixed_term and statute is not None and statute.paid_directly
 
-    def target_rate(self, index: int) -> Decimal:
+    def target_rate(self, index: int, started_on: date | None = None) -> Decimal:
         """Return the CCNL integration target of episode day ``index``.
+
+        Args:
+            index: Day of the episode and of those it continues.
+            started_on: First day of an episode that continues no other.
 
         Returns:
             The rate of the day band ``index`` falls in, else of the tier of
@@ -90,24 +94,17 @@ class SickPayRules:
         band = next((b for b in self.ccnl.day_bands if b.holds(index)), None)
         if band is not None:
             return band.integration_rate
-        month = (index - 1) // _TIER_MONTH_DAYS + 1
         tiers = sorted(self.ccnl.tiers, key=lambda t: t.month_from, reverse=True)
-        tier = next(
-            (
-                t
-                for t in tiers
-                if t.month_from <= month
-                and (t.month_until is None or month < t.month_until)
-            ),
-            None,
-        )
+        tier = next((t for t in tiers if t.holds(index, started_on)), None)
         return (
             self.ccnl.full_pay_integration_rate
             if tier is None
             else tier.integration_rate
         )
 
-    def _per_episode(self, index: int, day: date) -> CcnlDay:
+    def _per_episode(
+        self, index: int, day: date, *, started_on: date | None
+    ) -> CcnlDay:
         """Return the treatment of episode day ``index`` of the per-episode model.
 
         Returns:
@@ -117,7 +114,7 @@ class SickPayRules:
         del day
         return CcnlDay(
             beyond_comporto=index > self.ccnl.max_duration_days,
-            rate=self.target_rate(index),
+            rate=self.target_rate(index, started_on),
             carenza_rate=self.ccnl.carenza_integration_rate,
         )
 
@@ -158,7 +155,7 @@ class SickPayRules:
             episode,
             history.earlier(episode),
             self.worker,
-            self.target_rate,
+            partial(self.target_rate, started_on=_unbroken_from(episode)),
             history.offset(episode),
         )
 
@@ -234,7 +231,18 @@ class SickPayRules:
         if cumulative is not None:
             return cumulative.day
         year = self.year(episode, history)
-        return self._per_episode if year is None else year.day
+        if year is not None:
+            return year.day
+        return partial(self._per_episode, started_on=_unbroken_from(episode))
+
+
+def _unbroken_from(episode: SicknessEpisode) -> date | None:
+    """Return the first day of a sickness that continues no other one.
+
+    Returns:
+        The first day, ``None`` for a relapse.
+    """
+    return episode.started_on if episode.relapse_of is None else None
 
 
 #: Episode index past every waiting day: the whole carenza is unpaid.

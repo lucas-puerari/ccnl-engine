@@ -242,6 +242,11 @@
       {
         "kind": "source",
         "text": "INPS pays the recalled impiegati directly (art. 182): its service page on the indemnity (updated 31 January 2025) says so; no clause of the CCNL and no article read of L. 653/1940 or L. 190/1985 does."
+      },
+      {
+        "kind": "info",
+        "capability": "contractual_funds",
+        "text": "ELEMENT OF AN OMITTED FUND (arts. 24, 106, 107 and 108): the elemento distinto the employer owes in place of a contribution 'rientra nella retribuzione di fatto, di cui all'art. 212'. It is an element of the monthly pay for the 14 months: the notice, the leave left, the twelfths, the holidays on a Sunday, the hour of overtime and the pay of a sickness hold it; the maggiorazioni on the normale retribuzione (art. 210) leave it out. It follows the part time as the pay does."
       }
     ]
   },
@@ -750,6 +755,7 @@
         },
         "alternative_extra_months": true,
         "alternative_tfr": true,
+        "alternative_in_pay": true,
         "provenance": {
           "status": "derived",
           "location": {
@@ -845,7 +851,7 @@
             "quote": "A decorrere dal 1°aprile 2025 il contributo obbligatorio a favore del Fondo è incrementato di euro 3,00 mensile, a carico del datore di lavoro. [...] l'azienda che ometta il versamento delle suddette quote è tenuta ad erogare al lavoratore un elemento distinto della retribuzione non assorbibile di importo pari ad euro 16,00 lordi, da corrispondere per 14 mensilità e che rientra nella retribuzione di fatto, di cui all'art. 208."
           },
           "transformation": "Also: CCNL Terziario Distribuzione e Servizi (Confcommercio), Testo Unico 30 luglio 2019, p. 102: per il personale assunto a tempo pieno, 10 euro mensili per ciascun iscritto, con decorrenza dal 1° settembre 2005; ... A decorrere dal 1° giugno 2011 il contributo obbligatorio a favore del Fondo è incrementato di euro 1,00 mensile, a carico del lavoratore. A decorrere dal 1° gennaio 2012 il contributo obbligatorio a favore del Fondo è incrementato di euro 1,00 mensile, a carico del lavoratore. Art. 57 of the 2026 text (PDF p. 75): 'gli apprendisti rispondono ai requisiti di iscrivibilità al Fondo di Assistenza Sanitaria Integrativa di categoria (EST)': the professionalising apprenticeship is a contract a tempo indeterminato (art. 41 D.Lgs. 81/2015), so an apprentice counts as permanent for art. 106 (apprentices_permanent). The operatori di vendita (OV1, OV2) are enrolled too: art. 106 leaves out the quadri alone, and the protocollo aggiuntivo of the operatori di vendita (2026 text, PDF p. 491) applies to them 'Tutti gli articoli compresi nel presente CCNL escluso quanto espressamente previsto dal presente protocollo aggiuntivo', which has no health fund of its own. The 10 euro start on 1 January 2014, when the quota of the part-time workers (7 euro) was made equal to that of the full-time ones. suspended_in_unpaid_leave: Regolamento delle attività of the fund, art. 3, in the same words in the texts of 2016, of 5 June 2023 and of 26 November 2026: 'Di norma nei periodi di aspettativa non retribuita o di applicazione degli ammortizzatori sociali l'Azienda non ha l'obbligo della contribuzione al Fondo Est, salvo che l'azienda medesima, per accordo sindacale o per sua scelta, non prosegua i versamenti [...] facendosi carico del relativo onere'. A month wholly in an unpaid leave posts no share and the share of the worker with it (FAQ of the fund: 'va sospeso sia il contributo ordinario che quello a carico dipendente'); an employer that goes on paying bears it. The circular 2/2010 of the fund lists these leaves, the parental leave and the unpaid leave for sickness among them.",
-          "note": "Employer share 13 EUR from 1 April 2025 (10 + 3), worker share 2 EUR; the observed payslip p17 (January 2026) prints 'contributo fondo EST' 2.00 and 'c/ditta' 13.00. The element is dated 'dal mese successivo alla data di sottoscrizione' of an earlier CCNL whose signature date was not identified: its valid_from is floored to the Testo Unico of 30 July 2019, before every period the bundle computes. The one-off 30 EUR of a first enrolment is not modelled.",
+          "note": "Employer share 13 EUR from 1 April 2025 (10 + 3), worker share 2 EUR; the observed payslip p17 (January 2026) prints 'contributo fondo EST' 2.00 and 'c/ditta' 13.00. The element is dated 'dal mese successivo alla data di sottoscrizione' of an earlier CCNL whose signature date was not identified: its valid_from is floored to the Testo Unico of 30 July 2019, before every period the bundle computes. The one-off 30 EUR of the firm that first joins are in enrolment_fee.",
           "extraction": {
             "review_id": "2026-12-17-ai-commercio-confcommercio-apprentice-est",
             "method": "ai",
@@ -853,6 +859,48 @@
             "extraction_timestamp": "2026-12-17T00:00:00",
             "verification_status": "verified"
           }
+        },
+        "alternative_in_pay": true,
+        "enrolment_fee": {
+          "employer": {
+            "periods": [
+              {
+                "valid_from": "2011-03-01",
+                "valid_until": null,
+                "value": "30.00",
+                "provenance": {
+                  "status": "verified",
+                  "location": {
+                    "source_document": {
+                      "document_id": "confcommercio-tds-2026",
+                      "title": "CCNL Terziario Distribuzione e Servizi, testo 2026 (Confcommercio)",
+                      "kind": "associazione",
+                      "url": "https://www.confcommercio.it/documents/20126/64376/CCNL_dipendenti-terziario-distribuzione-servizi_2026.pdf/f0e7f8ce-b355-e3bf-fe51-6200636391a8?version=1.0&t=1",
+                      "pages": [],
+                      "jurisdiction": "it",
+                      "sha256": "5701a97dd70639aa718f949c7899aff33d313cb04e18b073649399a46dc6eb51"
+                    },
+                    "page": "103",
+                    "section": "Art. 106 - Fondo EST",
+                    "quote": "È inoltre dovuta al Fondo una quota una tantum, a carico della azienda, pari a 30 euro per ciascun lavoratore di cui ai precedenti commi 2 e 3. Dal 1° marzo 2011 la quota una tantum individuata al precedente comma dovrà essere erogata esclusivamente dalle aziende che per la prima volta iscrivano i propri lavoratori al Fondo."
+                  },
+                  "transformation": "Employer only, for the staff in force in the month the firm first joins the fund (EmployerProfile.funds_joined_on), full time and part time alike. A worker hired later by a firm of the fund owes none. The regulation of the fund in force from 26 November 2026 (par. 4.1.1, p. 5, sha256 813e3b86...) has the same rule, 'in forza all’azienda medesima nel mese di iscrizione, ad esclusione di quei dipendenti già iscritti in precedenza al Fondo': a worker enrolled before is left out (first_only, Employment.funds_joined_before). Not stated, the run of the month of hiring charges none, with a notice of the amount. The INPS solidarity contribution of 10% is owed on it, 3.00 (L. 166/1991 art. 9-bis). The maintainer chose on 2026-12-23 to compute the first-enrolment fees.",
+                  "extraction": {
+                    "method": "ai",
+                    "model": "claude-opus-5-6",
+                    "extraction_timestamp": "2026-12-23T19:30:17Z",
+                    "effective_from": "2011-03-01",
+                    "verified_by": "claude-opus-5-6",
+                    "verified_at": "2026-12-23T19:30:17Z",
+                    "verification_status": "verified",
+                    "review_id": "2026-12-23-ai-commercio-fondo-est-joining-fee"
+                  }
+                }
+              }
+            ]
+          },
+          "first_only": true,
+          "firm_joining": true
         }
       },
       {
@@ -903,6 +951,7 @@
         },
         "alternative_extra_months": true,
         "alternative_tfr": true,
+        "alternative_in_pay": true,
         "provenance": {
           "status": "derived",
           "location": {
@@ -985,6 +1034,7 @@
         },
         "alternative_extra_months": true,
         "alternative_tfr": true,
+        "alternative_in_pay": true,
         "provenance": {
           "status": "derived",
           "location": {
@@ -998,7 +1048,7 @@
             "page": "18",
             "quote": "A decorrere dal 1° giugno 2011 il contributo obbligatorio annuo a favore della Cassa è pari a euro 350,00 a carico del datore di lavoro e di euro 56,00 a carico del lavoratore appartenente alla categoria dei Quadri. A decorrere dal 1° gennaio 2025 il contributo obbligatorio annuo a favore della Cassa è incrementato di euro 20,00 a carico del datore di lavoro a favore della categoria dei Quadri. A decorrere dal 1° gennaio 2026 il contributo obbligatorio annuo a favore della Cassa è incrementato di euro 20,00 a carico del datore di lavoro a favore della categoria dei Quadri. [...] L'azienda che ometta il versamento dei suddetti contributi obbligatori è tenuta ad erogare al lavoratore un elemento distinto della retribuzione non assorbibile di importo pari ad euro 37,00 lordi, da corrispondere per 14 mensilità e che rientra nella retribuzione di fatto, di cui all'art. 208."
           },
-          "note": "Annual amounts charged a twelfth a month; the payment schedule of the Cassa regulation was not read. Art. 107 of the 2026 text (PDF p. 103): 'un contributo di euro 247,90 da corrispondere una sola volta all'atto dell'iscrizione' from 1989, 'A decorrere dal 1° gennaio 2009 il contributo obbligatorio da corrispondere una sola volta all'atto dell'iscrizione ed il contributo annuo a favore della Cassa sono incrementati ciascuno di euro 38,00': enrolment_fee 285.90, charged in the month of hiring. The 30 EUR una tantum of the Fondo EST (art. 106) is owed since 1 March 2011 only by an employer enrolling its workers for the first time, a fact of the employer the engine does not ask: not modelled."
+          "note": "Annual amounts charged a twelfth a month; the payment schedule of the Cassa regulation was not read. Art. 107 of the 2026 text (PDF p. 103): 'un contributo di euro 247,90 da corrispondere una sola volta all'atto dell'iscrizione' from 1989, 'A decorrere dal 1° gennaio 2009 il contributo obbligatorio da corrispondere una sola volta all'atto dell'iscrizione ed il contributo annuo a favore della Cassa sono incrementati ciascuno di euro 38,00': enrolment_fee 285.90, charged in the month of hiring. The 30 EUR una tantum of the Fondo EST (art. 106) are in its own entry."
         },
         "enrolment_fee": {
           "employer": {
@@ -1242,7 +1292,9 @@
           "4": "1122.46",
           "5": "1014.11",
           "6": "910.44",
-          "7": "779.47"
+          "7": "779.47",
+          "OV1": "1059.56",
+          "OV2": "887.96"
         },
         "minimum_before_source": {
           "source_document": {
@@ -1255,7 +1307,7 @@
           },
           "page": "64",
           "section": "Accordo integrativo 28/03/2024, table 'Paga base dal 1/4/2023'",
-          "quote": "IV 1122,46 524,22 1646,68"
+          "quote": "IV 1122,46 524,22 1646,68 [...] Operatori di vendita I categoria 1059,56 530,04 1589,60 II categoria 887,96 526,11 1414,07"
         }
       }
     ],
@@ -4411,7 +4463,7 @@
           "section": "Accordo integrativo 28/03/2024, table 'Paga base dal 1/4/2024', section 'Operatori di vendita', row I categoria (scanned page read on the image)",
           "quote": "I categoria 1125,64 530,04 1655,68"
         },
-        "transformation": "The operatori di vendita of I and II categoria are paid by their own rows of the tables of the accordo integrativo of 28 March 2024, on a career ladder of their own (ladder operatori_vendita): base_salary is the paga base column, CONTINGENZA_EDR the 'Contingenza + EDR' one, 'Altri el.' is empty. Their commissions are BonusEvent of kind 'commission', topped up to the art. 217 minimum (work_rules.commission_guarantee, CommissionFacts.fixed_part); the travel reimbursements of the protocollo aggiuntivo are not modelled.",
+        "transformation": "The operatori di vendita of I and II categoria are paid by their own rows of the tables of the accordo integrativo of 28 March 2024, on a career ladder of their own (ladder operatori_vendita): base_salary is the paga base column, CONTINGENZA_EDR the 'Contingenza + EDR' one, 'Altri el.' is empty. Their commissions are BonusEvent of kind 'commission', topped up to the minimum of art. 221 (work_rules.commission_guarantee, CommissionFacts.fixed_part); the travel reimbursements of the protocollo aggiuntivo are not modelled.",
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-5",
@@ -4685,7 +4737,7 @@
           "section": "Accordo integrativo 28/03/2024, table 'Paga base dal 1/4/2024', section 'Operatori di vendita', row II categoria (scanned page read on the image)",
           "quote": "II categoria 943,44 526,11 1469,55"
         },
-        "transformation": "The operatori di vendita of I and II categoria are paid by their own rows of the tables of the accordo integrativo of 28 March 2024, on a career ladder of their own (ladder operatori_vendita): base_salary is the paga base column, CONTINGENZA_EDR the 'Contingenza + EDR' one, 'Altri el.' is empty. Their commissions are BonusEvent of kind 'commission', topped up to the art. 217 minimum (work_rules.commission_guarantee, CommissionFacts.fixed_part); the travel reimbursements of the protocollo aggiuntivo are not modelled.",
+        "transformation": "The operatori di vendita of I and II categoria are paid by their own rows of the tables of the accordo integrativo of 28 March 2024, on a career ladder of their own (ladder operatori_vendita): base_salary is the paga base column, CONTINGENZA_EDR the 'Contingenza + EDR' one, 'Altri el.' is empty. Their commissions are BonusEvent of kind 'commission', topped up to the minimum of art. 221 (work_rules.commission_guarantee, CommissionFacts.fixed_part); the travel reimbursements of the protocollo aggiuntivo are not modelled.",
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-5",
@@ -5147,7 +5199,7 @@
     "effective_until": null,
     "source": "https://uiltucs.it/wp-content/uploads/2022/02/testo-unico-CCNL-TDS-Confcommercio-2019.pdf",
     "verification_status": "unverified",
-    "source_hash": "7ac41e54ec1cca89d9614bf495848859fcd2d27dffe3d4e9c90e229deac2d878",
+    "source_hash": "9bb44384ae8ef1f650bc3956e506ae12448fc589a4c23035e4de0b1ca4d412d5",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -6391,8 +6443,9 @@
           "verified_at": "2026-10-11T18:00:00Z",
           "review_id": "2026-10-11-ai"
         },
-        "transformation": "A late arrival, an absence of hours: the 2026 text, art. 240 (PDF p. 239), 'sarà operata una trattenuta, che dovrà figurare sul prospetto paga, di importo pari alle spettanze corrispondenti al ritardo', read at the quota oraria of art. 215 (PDF p. 227), the monthly pay divided by 168 for the 40-hour week; an absence of whole days keeps the 26th of art. 214, as art. 239 deducts 'tante quote giornaliere della retribuzione di fatto'."
-      }
+        "transformation": "A late arrival, an absence of hours: the 2026 text, art. 240 (PDF p. 239), 'sarà operata una trattenuta, che dovrà figurare sul prospetto paga, di importo pari alle spettanze corrispondenti al ritardo', read at the quota oraria of art. 215 (PDF p. 227), the monthly pay divided by 168 for the 40-hour week; an absence of whole days keeps the 26th of art. 214, as art. 239 deducts 'tante quote giornaliere della retribuzione di fatto'. Each day of absence deducts 1/26 in a month of 27 working days too: art. 214 (PDF p. 226) applies the divisor 'in tutti i casi', with 'l’equivalenza di trattamento sia per le trattenute sia per il pagamento delle giornate lavorative'. Art. 239 counts the days for the unjustified absences: that it holds for the others is our reading. The clause prices a day of absence and does not speak of the day worked: that it is paid is our reading, from the law (art. 36 Cost., art. 2094 c.c.), and not the clause's. Absent on 26 working days of the 27 of July 2026 the 4th level keeps one quota, 70.91, for the day worked. The clause taken alone deducts 26/26 and pays nothing for it."
+      },
+      "quota_per_absent_day": true
     },
     "leave_rules": {
       "default_annual_days": "26",
@@ -8327,7 +8380,8 @@
             "extraction_timestamp": "2026-12-17T00:00:00",
             "verification_status": "verified",
             "review_id": "2026-12-17-ai-commercio-confcommercio-sales-operators-sickness"
-          }
+          },
+          "note": "READINGS, protocol art. 12 (PDF pp. 498-499): points 1, 3 and 4 are declared where the text is silent, point 2 is read from its words; amounts at OV1, 1,717.04 a month, 66.04 a working day, 33.02 at half pay, the INPS indemnity included. (1) The months of several illnesses are not converted into days by the text: taken, 5 = 152, 8 = 243, 12 = 365, a twelfth of 365 days each. With months of 30 days (150, 240, 360) two days fewer are paid in full, 66.04 less, and three fewer at half, 99.06 less. (2) The months of full pay add up over several illnesses, as the comporto does. This one is read from the text: 'Cesseranno per l’azienda gli obblighi di cui alla precedente tabella, qualora il lavoratore raggiunga, in complesso, durante 12 mesi consecutivi, i limiti massimi previsti alla lettera a) [...] anche in caso di diverse malattie'. The duties of the table are all its columns, the full and the half pay with the keeping of the post, 'i limiti massimi' of lettera a) alone are the limits of the row, and 'in complesso' adds the illnesses up. The reading not taken gives each illness its own five months: after 150 days of sickness in the twelve months, an illness from 2 to 11 March 2026 is at full pay to its end, seven working days, 231.14 more. (3) The text does not say whether a relapse uses the months of the first illness: taken, it does. Read as a new illness the days add up instead: one sick day on 10 December 2025 and a relapse from 1 February 2026 have 151 more days of full pay and not 150, 33.02 more. (4) It does not say whether the day the sixth year is completed is 'oltre 6 anni': taken, it is, the worker-favourable side (general criterion of 2026-12-06). On the other reading an illness that starts that day has row a): three months at half and not at full pay, 2,575.56 less, and nothing for the last four, 3,434.08 less. The CCNL may go to production with a reading declared here (maintainer decision of 2026-12-23, which does not choose the reading)."
         }
       },
       "OV2": {
@@ -8422,7 +8476,8 @@
             "extraction_timestamp": "2026-12-17T00:00:00",
             "verification_status": "verified",
             "review_id": "2026-12-17-ai-commercio-confcommercio-sales-operators-sickness"
-          }
+          },
+          "note": "READINGS, protocol art. 12 (PDF pp. 498-499): points 1, 3 and 4 are declared where the text is silent, point 2 is read from its words; amounts of an OV1 as the measure, 1,717.04 a month, 66.04 a working day, 33.02 at half pay, the INPS indemnity included. (1) The months of several illnesses are not converted into days by the text: taken, 5 = 152, 8 = 243, 12 = 365, a twelfth of 365 days each. With months of 30 days (150, 240, 360) two days fewer are paid in full, 66.04 less, and three fewer at half, 99.06 less. (2) The months of full pay add up over several illnesses, as the comporto does. This one is read from the text: 'Cesseranno per l’azienda gli obblighi di cui alla precedente tabella, qualora il lavoratore raggiunga, in complesso, durante 12 mesi consecutivi, i limiti massimi previsti alla lettera a) [...] anche in caso di diverse malattie'. The duties of the table are all its columns, the full and the half pay with the keeping of the post, 'i limiti massimi' of lettera a) alone are the limits of the row, and 'in complesso' adds the illnesses up. The reading not taken gives each illness its own five months: after 150 days of sickness in the twelve months, an illness from 2 to 11 March 2026 is at full pay to its end, seven working days, 231.14 more. (3) The text does not say whether a relapse uses the months of the first illness: taken, it does. Read as a new illness the days add up instead: one sick day on 10 December 2025 and a relapse from 1 February 2026 have 151 more days of full pay and not 150, 33.02 more. (4) It does not say whether the day the sixth year is completed is 'oltre 6 anni': taken, it is, the worker-favourable side (general criterion of 2026-12-06). On the other reading an illness that starts that day has row a): three months at half and not at full pay, 2,575.56 less, and nothing for the last four, 3,434.08 less. The CCNL may go to production with a reading declared here (maintainer decision of 2026-12-23, which does not choose the reading)."
         }
       }
     },
@@ -8910,7 +8965,8 @@
               "verified_at": "2026-12-19T09:00:00Z",
               "verification_status": "verified",
               "review_id": "2026-12-19-ai-commercio-confcommercio-scommesse-cohort"
-            }
+            },
+            "note": "DECLARED READINGS, art. 9 (PDF p. 515), where the text is silent; both are the worker-favourable side (general criterion of 2026-12-06). (1) 'fino ad un massimo di mesi 10' does not say whether the months are of each illness or of all together: taken, of each. The other reading adds them up: after an illness of one month, the tenth month of the next is not paid, 1,781.68 less at level 4 in 2026. (2) It does not say whether the days back at work before a relapse use the months: taken, they do not. The other reading counts them: ill from 1 to 10 January 2026 and again from 1 February, the pay ends on 31 October and not on 21 November, 18 working days, 1,816.68 x 18 / 26 = 1,257.70 less at level 4. The CCNL may go to production with a reading declared here (maintainer decision of 2026-12-23, which does not choose the reading)."
           },
           "comporto_bands": [
             {
@@ -9013,7 +9069,8 @@
               "verified_at": "2026-12-19T09:00:00Z",
               "verification_status": "verified",
               "review_id": "2026-12-19-ai-commercio-confcommercio-trieste-gorizia"
-            }
+            },
+            "note": "DECLARED READINGS, Allegato 4 (PDF p. 289), where the text is silent. (1) '100% della retribuzione' does not say gross or net: taken, the gross pay, the worker-favourable side (general criterion of 2026-12-06). The other reading tops up to the net, as art. 191 does: for a worker of level 4 with ten increments, ill for the whole of March 2026 after the twentieth day, 1,988.28 of pay and 1,325.39 of INPS, the employer pays 519.60 and not 662.89, 143.29 less. (2) Point 3 does not say how the days from the 181st to the 270th add up over several illnesses: taken, they are the days of one illness, the worker-favourable side, so a later illness of the same year starts again at 100%. The other reading counts the days of the calendar year: past the 180th the day is paid at 50%, 34.26 and not 68.53 a working day at level 4. The CCNL may go to production with a reading declared here (maintainer decision of 2026-12-23, which does not choose the reading)."
           },
           "day_bands": [
             {
@@ -9135,7 +9192,8 @@
               "verified_at": "2026-12-19T09:00:00Z",
               "verification_status": "verified",
               "review_id": "2026-12-19-ai-commercio-confcommercio-trieste-gorizia"
-            }
+            },
+            "note": "DECLARED READING, Allegato 4 (PDF p. 289), where the text is silent. '100% della retribuzione' does not say gross or net: taken, the gross pay, the worker-favourable side (general criterion of 2026-12-06). The other reading tops up to the net, as art. 191 does: for a worker of level 4 with ten increments, ill for the whole of March 2026 after the twentieth day, 1,988.28 of pay and 1,325.39 of INPS, the employer pays 519.60 and not 662.89, 143.29 less. The CCNL may go to production with a reading declared here (maintainer decision of 2026-12-23, which does not choose the reading)."
           },
           "comporto_calendar_year": true,
           "comporto_bands": [
@@ -11595,6 +11653,119 @@
         "findings": [
           "The two-year apprentice, at the third level throughout, had no track: on the general one the run paid the fourth level for the first 18 months.",
           "The apprentice of the revisione legale had the sickness pay of the apprentices, not the one of the qualified workers of art. 5."
+        ]
+      },
+      {
+        "id": "2026-12-23-ai-commercio-omitted-fund",
+        "date": "2026-12-23",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "The elemento distinto of a fund the employer omits, in the retribuzione di fatto.",
+        "independence": "same_process",
+        "checked": [
+          "parameters.health_funds"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.confcommercio.it/documents/20126/64376/CCNL_dipendenti-terziario-distribuzione-servizi_2026.pdf/f0e7f8ce-b355-e3bf-fe51-6200636391a8?version=1.0&t=1",
+            "sha256": "5701a97dd70639aa718f949c7899aff33d313cb04e18b073649399a46dc6eb51"
+          }
+        ],
+        "findings": [
+          "Corrected: the element of an omitted fund was a line of the month and of the extra months only; arts. 24 and 106 to 108 put it in the retribuzione di fatto, so it now reaches the notice, the leave left, the twelfths, the quotas of a day and of an hour and the sickness."
+        ]
+      },
+      {
+        "id": "2026-12-23-ai-commercio-declared-readings",
+        "date": "2026-12-23",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "The points the text leaves open in three sickness clauses: protocol 2 art. 9 (PDF p. 515), Allegato 4 (PDF p. 289) and protocol 1 art. 12 (PDF pp. 498-499).",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.hire_cohorts",
+          "work_rules.sickness_rules_by_level"
+        ],
+        "outcome": "confirmed",
+        "sources": [
+          {
+            "url": "https://www.confcommercio.it/documents/20126/64376/CCNL_dipendenti-terziario-distribuzione-servizi_2026.pdf/f0e7f8ce-b355-e3bf-fe51-6200636391a8?version=1.0&t=1",
+            "sha256": "5701a97dd70639aa718f949c7899aff33d313cb04e18b073649399a46dc6eb51"
+          }
+        ],
+        "findings": [
+          "Declared in the notes of the provenance: the reading taken and the other one, with its amount, for the betting agencies, for Trieste and Gorizia and for the operatori di vendita. No value changes.",
+          "Confirmed on the text: for the operatori di vendita the months of full pay add up over several illnesses, because the duties of the whole table cease when the worker reaches 'in complesso' the 'limiti massimi previsti alla lettera a)', 'anche in caso di diverse malattie' (PDF pp. 498-499). This answers the point the review of 22 December left open."
+        ]
+      },
+      {
+        "id": "2026-12-23-ai-commercio-confcommercio-quota-per-absent-day",
+        "date": "2026-12-23",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Arts. 90, 213, 214 with its Chiarimento a verbale, 239 and 240 of the 2026 text, on the deduction of an unpaid absence past half of the month.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.absence_rules"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.confcommercio.it/documents/20126/64376/CCNL_dipendenti-terziario-distribuzione-servizi_2026.pdf/f0e7f8ce-b355-e3bf-fe51-6200636391a8?version=1.0&t=1",
+            "sha256": "5701a97dd70639aa718f949c7899aff33d313cb04e18b073649399a46dc6eb51"
+          }
+        ],
+        "findings": [
+          "An unpaid absence of 1 to 20 July 2026 (17 working days) deducted 1,134.56 EUR at the 4th level, one quota less than the days: the clause deducts 17/26, 1,205.47 EUR.",
+          "Art. 239 counts the days of the unjustified absences only: the extension to the others rests on art. 214 and is declared.",
+          "The note took the pay of the day worked from the clause: it is our reading, from art. 36 Cost. and art. 2094 c.c., and the note now says so. The clause taken alone deducts 26/26 for 26 days of absence. No amount changes."
+        ]
+      },
+      {
+        "id": "2026-12-23-ai-commercio-operators-renewal",
+        "date": "2026-12-23",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Paga base of the operatori di vendita before the renewal of 22 March 2024 (accordo integrativo of 28 March 2024, PDF p. 64), read on the page image.",
+        "independence": "same_process",
+        "checked": [
+          "renewals"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://uiltucs.it/wp-content/uploads/2024/07/Ccnl_Tds_Confcommercio_2023-2027_e_accordo_integrativo.pdf",
+            "sha256": "980356a766c5fad7450dd234052a9f311a2b66d732cb72b6632b354ffaf18001"
+          }
+        ],
+        "findings": [
+          "The table 'Paga base dal 1/4/2023' lists the two categories of operatori di vendita below the levels; the file had copied the levels only, so their increment was not measured and the 5% tax of L. 199/2025 not applied."
+        ]
+      },
+      {
+        "id": "2026-12-23-ai-commercio-fondo-est-joining-fee",
+        "date": "2026-12-23",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Art. 106 of the 2026 text (PDF p. 103) and par. 4.1.1 (p. 5) of the regulation of Fondo Est in force from 26 November 2026: who owes the 30 euro of the enrolment, when, and whether twice.",
+        "independence": "same_process",
+        "checked": [
+          "parameters.health_funds"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.confcommercio.it/documents/20126/64376/CCNL_dipendenti-terziario-distribuzione-servizi_2026.pdf/f0e7f8ce-b355-e3bf-fe51-6200636391a8?version=1.0&t=1",
+            "sha256": "5701a97dd70639aa718f949c7899aff33d313cb04e18b073649399a46dc6eb51"
+          },
+          {
+            "url": "https://www.fondoest.it/public/uploads/2026-11-26/Regolamento-delle-attivit%C3%A0-2027.pdf",
+            "sha256": "813e3b864457858332fa60489b58e3e67d85f7fd5937eca2ce322d7871033e6a"
+          }
+        ],
+        "findings": [
+          "The 30 euro were not modelled. They are owed 'esclusivamente dalle aziende che per la prima volta iscrivano i propri lavoratori al Fondo': the run charges them in the month the employer states it joined. Not stated, it charges none, and the run of a hiring has a notice with the amount."
         ]
       }
     ],

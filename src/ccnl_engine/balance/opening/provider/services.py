@@ -105,6 +105,7 @@ class OpeningBalances:
         inps_employee: Employee INPS contributions withheld.
         pension_deducted: Pension fund contributions already deducted from
             the taxable income (D.Lgs. 252/2005 art. 8 c. 4).
+        renewal_taxed: Renewal increments taxed at 5% (L. 199/2025 c. 7).
         irpef_withheld: IRPEF withheld.
         surtax_withheld: Regional and municipal surtax withheld.
         municipal_advance_withheld: Part of ``surtax_withheld`` withheld as
@@ -136,9 +137,8 @@ class OpeningBalances:
         irpef_shortfall: IRPEF due on earlier runs and not yet withheld for
             lack of pay.
         surtax_shortfall: Surtax due on earlier runs and not yet withheld.
-        credit_recovery_shortfall: Credit recoveries (trattamento
-            integrativo, somma esente, installments) due on earlier runs
-            and not yet withheld for lack of pay.
+        credit_recovery_shortfall: Credit recoveries (trattamento, somma
+            esente, installments) due on earlier runs and not yet withheld.
         work_time_regime_used: Night, holiday and shift supplements already
             taxed at the substitute rate (L. 199/2025 art. 1 cc. 10-11).
         recoveries: Required.  Installment recoveries still running, from
@@ -193,6 +193,7 @@ class OpeningBalances:
     taxable: Decimal = _ZERO
     inps_employee: Decimal = _ZERO
     pension_deducted: Decimal = _ZERO
+    renewal_taxed: Decimal = _ZERO
     irpef_withheld: Decimal = _ZERO
     surtax_withheld: Decimal = _ZERO
     municipal_advance_withheld: Decimal = _ZERO

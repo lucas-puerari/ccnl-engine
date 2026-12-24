@@ -10,10 +10,15 @@ contingenza (the minimi tabellari integrati in Gas acqua).  Where the
 contingenza is a fixed allowance of its own (Multiservizi art. 61, "l'1%
 della retribuzione tabellare e indennità di contingenza per 14
 mensilità"), the rule names it among the allowances of the base.
+Metalmeccanica Federmeccanica art. 7 (22 November 2025, p. 36) takes "l'1% del
+minimo tabellare in vigore nel mese di giugno di ciascun anno, per tredici
+mensilità", and the amount of a year "avrà decorrenza dal successivo mese di
+luglio".
 """
 
 from __future__ import annotations
 
+from datetime import date
 from enum import StrEnum
 from typing import Literal
 
@@ -23,6 +28,8 @@ from ccnl_engine.agreement.validity.rules import TimeSeries
 
 __all__ = ["UnionDues", "UnionDuesReference"]
 
+_JUNE = 6
+
 
 class UnionDuesReference(StrEnum):
     """The date the base salary of the dues is read on.
@@ -31,10 +38,25 @@ class UnionDuesReference(StrEnum):
         MONTH: The competence date of the run.
         JANUARY: 1 January of the year of the run ("in atto al primo
             gennaio di ciascun anno").
+        JUNE: 1 June of the year of the run from July on, of the year before
+            until June.
     """
 
     MONTH = "month"
     JANUARY = "january"
+    JUNE = "june"
+
+    def on(self, day: date) -> date:
+        """Return the date the base salary of a run is read on.
+
+        Returns:
+            The date for a run of the competence ``day``.
+        """
+        if self is UnionDuesReference.JANUARY:
+            return date(day.year, 1, 1)
+        if self is UnionDuesReference.JUNE:
+            return date(day.year - (day.month <= _JUNE), _JUNE, 1)
+        return day
 
 
 class UnionDues(BaseModel):

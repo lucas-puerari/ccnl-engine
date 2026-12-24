@@ -42,7 +42,7 @@ from ccnl_engine.extra_month.liquidation.weight.rules import (
 )
 from ccnl_engine.extra_month.parental.services import kind_non_accruing
 from ccnl_engine.extra_month.qualification.services import (
-    non_accruing_days,
+    run_non_accruing_days,
     termination_settlements,
     unknown_accrual_days,
     worker_accrual_rule,
@@ -101,7 +101,7 @@ def run_settlements(
         return ()
     calendar = effective_calendar(ccnl, run_id.year, None)
     stated, unstated = window_days(request.opening_state.accrual.extra_month_windows)
-    non_accruing = non_accruing_days(request.events, ccnl, request.seniority) | stated
+    non_accruing = run_non_accruing_days(request, ccnl) | stated
     own = kind_non_accruing(ccnl.parameters.parental_leave_accrual, request.events)
     settled = termination_settlements(
         calendar,
@@ -166,7 +166,7 @@ def settlement_issues(
     settled = termination_settlements(
         calendar,
         period,
-        non_accruing_days(request.events, ccnl, request.seniority),
+        run_non_accruing_days(request, ccnl),
         worker_accrual_rule(ccnl, request.level_code, request.category),
         pattern=request.work_pattern,
         payment_dates=_extra_payment_dates(ccnl, calendar, request.payment_date.day),

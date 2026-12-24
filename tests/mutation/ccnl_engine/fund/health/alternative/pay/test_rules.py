@@ -1,0 +1,144 @@
+"""The element of an omitted fund among the allowances of the level.
+
+The hand figures of the whole runs are those of the text test of the clauses.
+"""
+
+from __future__ import annotations
+
+from datetime import date
+from decimal import Decimal
+from types import SimpleNamespace
+from typing import TYPE_CHECKING, cast
+
+import pytest
+
+from ccnl_engine.catalog.loaders import load_ccnl
+from ccnl_engine.employment.fixed_term.inputs import FixedTerm
+from ccnl_engine.employment.inputs import Permanent
+from ccnl_engine.fund.health.alternative.pay.rules import (
+    element_code,
+    with_fund_elements,
+)
+from tests.knowledge.ccnl_engine.fund import test_commercio_omitted_fund_text as text
+
+if TYPE_CHECKING:
+    from ccnl_engine.agreement.facade import CCNL
+    from ccnl_engine.compensation.models import Allowance
+    from ccnl_engine.employment.inputs import Contract
+    from ccnl_engine.period.requests import PeriodCalculationRequest
+
+pytestmark = pytest.mark.census("commercio-confcommercio")
+
+_CCNL = load_ccnl("commercio-confcommercio")
+_MARCH = date(2026, 3, 31)
+
+
+def _added(
+    paid: frozenset[str] | None,
+    *,
+    level: str = "4",
+    province: str | None = "IT-MI",
+    contract: Contract | None = None,
+    ccnl: CCNL = _CCNL,
+    day: date = _MARCH,
+) -> dict[str, tuple[Allowance, ...]]:
+    request = SimpleNamespace(
+        level_code=level,
+        employer=SimpleNamespace(contractual_funds=paid, subsector=None),
+        contract_type=contract or Permanent(),
+        employment_period=None,
+        fund_opt_ins=None,
+        work_province=province,
+        weekly_hours=None,
+    )
+    changed = with_fund_elements(
+        ccnl, cast("PeriodCalculationRequest", request), day, None
+    )
+    return {
+        new.code: new.fixed_allowances[len(old.fixed_allowances) :]
+        for old, new in zip(ccnl.levels, changed.levels, strict=True)
+    }
+
+
+@pytest.mark.parametrize(
+    ("paid", "level", "province", "codes"),
+    [
+        (None, "4", "IT-MI", []),
+        ({"ebt", "fondo_est"}, "4", "IT-MI", []),
+        (set(), "4", "IT-MI", ["ebt_element", "fondo_est_element"]),
+        ({"ebt", "fondo_est"}, "4", "IT-RM", ["sanimpresa_element"]),
+        ({"ebt"}, "Q", "IT-MI", ["quas_element"]),
+    ],
+    ids=["unstated", "paid", "none", "lazio", "quadro"],
+)
+def test_the_funds_whose_element_is_pay(
+    paid: set[str] | None, level: str, province: str, codes: list[str]
+) -> None:
+    """Those the employer omits and that cover the worker, on every level."""
+    stated = None if paid is None else frozenset(paid)
+    added = _added(stated, level=level, province=province)
+    assert {tuple(a.code for a in lines) for lines in added.values()} == {tuple(codes)}
+
+
+def test_a_worker_the_fund_leaves_out_has_no_element() -> None:
+    """Art. 106 enrols the permanent workers: a fixed term is owed the EBT only."""
+    lines = _added(frozenset(), contract=FixedTerm())["4"]
+    assert [a.code for a in lines] == ["ebt_element"]
+
+
+def test_the_line_of_the_element() -> None:
+    """0.30% of paga base and contingenza, 14 times, in the TFR base."""
+    lines = _added(frozenset())
+    ebt, est = lines["4"]
+    assert ebt.monthly.value_at(date(2000, 1, 1)) == Decimal("5.35")
+    assert lines["1"][0].monthly.value_at(_MARCH) == Decimal("7.51")
+    assert est.monthly.value_at(_MARCH) == Decimal("16.00")
+    assert est.individual
+    assert est.months_per_year is None
+    assert est.tfr_relevant
+    assert est.apprenticeship_pct_relevant
+    assert est.part_time_proportionable
+    assert est.description == (
+        "elemento distinto in place of Fondo EST, assistenza sanitaria "
+        "integrativa, Art. 106"
+    )
+
+
+def test_the_flags_of_the_fund_reach_the_line() -> None:
+    """Twelve payments, out of the TFR base, when the clause says so."""
+    funds = tuple(
+        f.model_copy(
+            update={"alternative_extra_months": False, "alternative_tfr": False}
+        )
+        for f in _CCNL.parameters.health_funds
+    )
+    parameters = _CCNL.parameters.model_copy(update={"health_funds": funds})
+    ccnl = _CCNL.model_copy(update={"parameters": parameters})
+    (line,) = _added(frozenset({"ebt"}), ccnl=ccnl)["4"]
+    assert line.months_per_year == 12
+    assert line.tfr_relevant is False
+    assert element_code(funds[0]) == "ebt_element"
+
+
+def test_an_element_posted_apart_is_no_allowance() -> None:
+    """Without the flag of the clause the fund posts it as before."""
+    dmo = load_ccnl("dmo-federdistribuzione")
+    assert set(_added(frozenset(), ccnl=dmo).values()) == {()}
+
+
+def test_a_level_not_yet_in_force_has_no_rate() -> None:
+    """A day before the tables of the file: the fixed amounts alone."""
+    funds = tuple(f for f in _CCNL.parameters.health_funds if f.code == "ebt")
+    parameters = _CCNL.parameters.model_copy(update={"health_funds": funds})
+    ccnl = _CCNL.model_copy(update={"parameters": parameters})
+    (line,) = _added(frozenset(), ccnl=ccnl, day=date(2012, 1, 1))["4"]
+    assert line.monthly.value_at(_MARCH) == 0
+
+
+def test_the_whole_runs() -> None:
+    """The month, the end of the employment and the quotas."""
+    text.test_the_element_is_paid_as_pay_of_the_month("fondo_est", "4", 20, "8.00")
+    text.test_the_end_of_the_employment_holds_it()
+    text.test_the_quotas_of_the_month_hold_it(
+        text._MARCH, text._OVERTIME, "_evt0", "0.95"
+    )

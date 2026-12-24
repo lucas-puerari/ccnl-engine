@@ -2,9 +2,9 @@
 
 Provincial and second-level elements the employer replaces, the elements of
 an employer option the choice excludes, the provincial
-table of the work province, the worker's individual elements, the
-employer's second-level elements and rates and the commission pay, applied
-in this order at the competence date.
+table of the work province, the worker's individual elements, the element of
+a fund the employer omits, the employer's second-level elements and rates and
+the commission pay, applied in this order at the competence date.
 """
 
 from __future__ import annotations
@@ -21,6 +21,7 @@ from ccnl_engine.compensation.provincial_element.services import (
 )
 from ccnl_engine.compensation.rest_extension.rules import with_rest_extension
 from ccnl_engine.compensation.second_level.rules import with_second_level_elements
+from ccnl_engine.fund.health.alternative.pay.rules import with_fund_elements
 from ccnl_engine.period.context.agreement.commission import with_commission_pay
 from ccnl_engine.territorial.absence import daily_hours, deducted_days
 from ccnl_engine.territorial.rules import with_territorial_elements
@@ -123,6 +124,7 @@ def with_pay_elements(
         request.individual_elements,
         competence,
     )
+    ccnl = with_fund_elements(ccnl, request, competence, category)
     ccnl = with_second_level_elements(
         ccnl, level_code, employer.second_level_elements, competence
     )

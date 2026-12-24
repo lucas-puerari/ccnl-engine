@@ -54,7 +54,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Last renewal** | 2021-06-08 |
-| **Last review** | 2026-12-22 |
+| **Last review** | 2026-12-23 |
 | **Latest salary tranche** | 2025-07-01 |
 
 ## Review history
@@ -85,6 +85,8 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-12-13 | claude-opus-5-5 (ai) | The termination notice of art. 57, from a proposal by gpt-6-sol on the signed texts of the CNEL archive. | corrected | The quote of art. 57 matches the signed text (sha256 recorded); the 2021 renewal refers to art. 57 without replacing it, and the 2025 renewal and the August integrative text are not signed by ANIP. |
 | 2026-12-22 | claude-opus-5-6 (ai) | Previambiente enrolment fee: Allegato 18 of the 2021 text (PDF p. 183) and the fund's scheda 'I costi'. | corrected | The enrolment fee of Previambiente, 5.16 EUR of the employer and 5.16 of the worker, was not modelled. |
 | 2026-12-22 | claude-opus-5-6 (ai) | Art. 10 of the CCNL of 8 June 2021 (PDF pp. 22-34), the categories named under each level. | corrected | Art. 10 names impiegati and operai at each level from II to VI; the file reserved 2, 3 and 4 to operai and 5 and 6 to impiegati, so the other category was refused.<br>The scatti of the impiegati of levels 2 to 6 moved from the default to the impiegato amounts: a run without the category would have been paid them without a word. |
+| 2026-12-23 | claude-opus-5-6 (ai) | The signatories of the renewal of 13 June 2025 and of the tables of 6 August 2025, first page of both. | confirmed | ANIP signed neither text: the minimi of this file do not change. The notice names the file of the four associations that signed. |
+| 2026-12-23 | claude-opus-5-6 (ai) | Art. 51, PDF pp. 23-24 of the 2021 text and pp. 9-10 of the renewal of 13 June 2025, on the page images: the pay of a work injury. | corrected | Art. 51 pays the operai 100% of the pay to the recovery and the impiegati the whole pay for five months and half for seven: the file held the waiting days alone, for everybody, and never topped up the INAIL indemnity. |
 
 ## Salary table
 
@@ -138,11 +140,11 @@ Destination levels: `7`
 Each simplification below is a model limitation of the registry. An open limitation with a monetary impact (`yes` or `unknown`) makes every result it applies to not payable, with an `open_limitation` blocker; the result lists every applicable limitation in `assurance.limitations`.
 
 !!! warning "multiservizi-anip/renewal_not_signed_by_anip · base_salary · impact yes · unsourced"
-    SIGNATORIES AND LATER TRANCHES: ANIP is not among the signatories of the renewal of 13 June 2025 and its tables of 6 August 2025 (CNEL K511, deposits 234754 and 234752), whose level 2 tranches run from 1 July 2025 (+40.00, 819.21), 1 May 2026 (+35.00) and 1 October 2026 (+35.00). A search dated 2026-12-11 (Filcams, Uiltrasporti, Fisascat, Confindustria; anip.it unreachable) found no ANIP accession and no separate ANIP agreement, which are not excluded. From July 2025 the file applies the ANIP-signed fifth tranche of the 8 June 2021 renewal (CNEL 139292 p. 34) and leaves out the unsigned tranches: one limitation from July 2025 covers both decorrenze, the first unsigned tranche (July 2025) and the later ones (May and October 2026). With an accession the 2025 renewal minima would apply instead, from their own dates.
+    SIGNATORIES AND LATER TRANCHES: ANIP is not among the signatories of the renewal of 13 June 2025 and its tables of 6 August 2025 (CNEL K511, deposits 234754 and 234752), whose level 2 tranches run from 1 July 2025 (+40.00, 819.21), 1 May 2026 (+35.00) and 1 October 2026 (+35.00). A search dated 2026-12-11 (Filcams, Uiltrasporti, Fisascat, Confindustria; anip.it unreachable) found no ANIP accession and no separate ANIP agreement, which are not excluded. The companies of the four associations that signed (AGCI Servizi, Confcooperative Lavoro e Servizi, Legacoop Produzione e Servizi, Unionservizi Confapi) are in multiservizi-cooperative-confapi. From July 2025 this file applies the ANIP-signed fifth tranche of the 8 June 2021 renewal (CNEL 139292 p. 34) and leaves out the unsigned tranches: at level 2 the tabellare since October 2026 is 779.21 here and 889.21 there. Whether an ANIP company owes the new minimi all the same (by accession, by its own practice or as the measure of a sufficient pay) is open: this file does not say so. One limitation from July 2025 covers the first unsigned tranche and the later ones (May and October 2026).
 
     **Applies when:** `base_salary` applies; from 2025-07-01.
 
-    **Remediation:** Source an ANIP accession to the 13 June 2025 renewal, or an ANIP-signed later agreement, with its decorrenza; then add its minima from their dates (July 2025, May 2026, October 2026).
+    **Remediation:** A company of AGCI Servizi, Confcooperative Lavoro e Servizi, Legacoop Produzione e Servizi or Unionservizi Confapi uses multiservizi-cooperative-confapi: level 2 is 889.21 there against 779.21 here since October 2026. For an ANIP company, source an accession to the 13 June 2025 renewal, or an ANIP-signed later agreement, with its decorrenza; then add its minima from their dates (July 2025, May 2026, October 2026).
 
 !!! warning "multiservizi-anip/anip_ipca_consuntivo · base_salary · impact unknown · unsourced"
     IPCA CONSUNTIVO: CNEL 139292 p. 34 makes the July 2025 table provisional, subject to the 2021-2024 IPCA consuntivo of June 2025 (pp. 35-36 provide the 2025-2026 IPCA mechanism). The level 2 minimum of the file from July 2025 (tabellare 779.21, with contingenza 513.96: 1,293.17) reconciles with the 2021 renewal (Filcams copy p. 83). As of 2026-12-11 no verbale, date or amount of the consuntivo was found: the 13 June 2025 renewal folds the 2021-2024 recovery into its own increases, but ANIP did not sign it. The July 2025 amounts stay provisional from that date; this check is separate from the ANIP accession.
