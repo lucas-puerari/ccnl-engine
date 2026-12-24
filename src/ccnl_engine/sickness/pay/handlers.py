@@ -222,7 +222,7 @@ def episode_pay(
     recognised = recognised_share(rules, episode)
     segments = classify_days(episode, span, terms.history, rules)
     units = within_month(
-        segment_units(segments, quota.method, quota.divisor, quota.daily_hours),
+        segment_units(segments, quota),
         terms.counted,
         quota.divisor,
     )
