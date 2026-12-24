@@ -14,6 +14,7 @@ from __future__ import annotations
 
 from datetime import date
 from decimal import Decimal
+from typing import TypedDict, Unpack
 
 import pytest
 
@@ -25,8 +26,13 @@ pytestmark = pytest.mark.census("edilizia-ance")
 _WORKER = "edilizia-ance 3 operaio"
 
 
+class _Dates(TypedDict, total=False):
+    hired: date
+    ended: date
+
+
 def _ape(
-    province: str, hours: int, weekly: int | None = None, **dates: date
+    province: str, hours: int, weekly: int | None = None, **dates: Unpack[_Dates]
 ) -> Decimal:
     result = building_payslip(
         _WORKER, hours=hours, province=province, weekly=weekly, **dates
@@ -89,7 +95,7 @@ def test_the_least_contribution_of_vicenza(
     ],
     ids=["hired_13", "hired_14", "ended_19", "ended_18"],
 )
-def test_a_month_begun_or_ended_inside(dates: dict[str, date], least: bool) -> None:
+def test_a_month_begun_or_ended_inside(dates: _Dates, least: bool) -> None:
     """Point 4: "successivo al giorno 13", "antecedente il giorno 19"."""
     paid = _ape("IT-VI", 100, **dates)
     assert (paid == Decimal(49)) is least
