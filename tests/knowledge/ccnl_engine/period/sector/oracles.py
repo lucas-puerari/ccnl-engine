@@ -1768,8 +1768,9 @@ _AUTOSCUOLE_LEAVE = _cents(Decimal(11) * _autoscuole_pay(6) / 22) + _cents(
 
 def _autoscuole_june() -> tuple[Pay, ...]:
     pays = [_autoscuole_month(m) for m in range(1, 6)]
-    june = _autoscuole_month(6, _autoscuole_half() + _AUTOSCUOLE_LEAVE)
-    return (*pays, june, _autoscuole_fourteenth())
+    #: The 14th, due by 10 July (art. 19 c. 2), is settled with the last pay.
+    ratei = _autoscuole_half() + _autoscuole_half()
+    return (*pays, _autoscuole_month(6, ratei + _AUTOSCUOLE_LEAVE))
 
 
 AUTOSCUOLE_YEAR = sector_year(
