@@ -118,9 +118,12 @@ def test_the_days_taken_at_half_time() -> None:
     assert _paid(result, "leave_hours") == [Decimal("221.23")]
 
 
-@pytest.mark.parametrize(("day", "differs"), [(10, False), (20, True)])
-def test_the_hours_in_force_on_the_day(day: int, differs: bool) -> None:
-    """Half time from 16 November: paid whole on the 10th, by half on the 20th."""
+@pytest.mark.parametrize(("day", "paid"), [(10, []), (20, [Decimal("221.23")])])
+def test_the_hours_in_force_on_the_day(day: int, paid: list[Decimal]) -> None:
+    """Half time from 16 November: paid whole on the 10th, by half on the 20th.
+
+    On the 20th the month pays 2.5 of the five days: 2.5 x 88.492727 more.
+    """
     segments = (
         MonthSegment(date(2026, 11, 1), "3", _FULL),
         MonthSegment(date(2026, 11, 16), "3", _HALF),
@@ -128,7 +131,7 @@ def test_the_hours_in_force_on_the_day(day: int, differs: bool) -> None:
     account = LeaveAccount((_days(2025, "10", "10"),))
     result = _run(account, _HALF, _five(day), segments=segments)
 
-    assert bool(_paid(result, "leave_hours")) is differs
+    assert _paid(result, "leave_hours") == paid
 
 
 def test_the_days_left_at_the_end() -> None:

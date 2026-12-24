@@ -89,11 +89,11 @@ def _paid(
 
     Returns:
         The quota of the monthly pay of a full month over ``by``, once a day,
-        the pay of a day of ``found`` without its own codes
+        at the pay in force on it (:class:`MonthChains`), the pay of a day of
+        ``found`` without its own codes
         (:attr:`SundayHolidayPay.day_excluded`), with the night and shift
         supplements of the month on a day of ``global_pay_days``; of the
-        clause's share of a
-        twelfth of the annual pay when it sets one.
+        clause's share of a twelfth of the annual pay when it sets one.
     """
     excluded = frozenset() if clause is None else clause.excluded
     own = {} if clause is None else clause.own_exclusions(found, days)
@@ -105,9 +105,10 @@ def _paid(
         "divisor": by,
         "monthly": monthly,
     }
+    chains = ctx.month_chains
+    dated = [*days, *half] if chains.stretches else own
     pays = {
-        d: monthly_pay(ctx.regular_chain, codes) + commission
-        for d, codes in own.items()
+        d: monthly_pay(chains.on(d), own.get(d, excluded)) + commission for d in dated
     }
     global_days = (
         set()
@@ -119,7 +120,8 @@ def _paid(
         inputs["supplements"] = supplements
         pays |= {d: pays.get(d, monthly) + supplements for d in global_days & set(days)}
     inputs |= {f"monthly_{d.isoformat()}": pays[d] for d in sorted(pays)}
-    paid = sum((pays.get(d, monthly) for d in days), monthly * len(half) / 2)
+    halves = sum((pays.get(d, monthly) for d in half), Decimal(0))
+    paid = sum((pays.get(d, monthly) for d in days), halves / 2)
     share = None if clause is None else clause.annual_share
     if share is not None:
         payments = ctx.contract.ccnl.parameters.additional_months.value_at(
