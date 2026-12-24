@@ -971,7 +971,25 @@
           "page": "69",
           "section": "Art. 82 - Minimi tabellari, prima colonna \"A regime €/mese\"",
           "quote": "5° 824,69 114,00 178,13 53,44 31,17 31,17 31,17 31,17 1.002,82"
-        }
+        },
+        "allowances": [
+          {
+            "code": "MANEGGIO_DENARO",
+            "source": {
+              "source_document": {
+                "document_id": "lavoro-contratti-cms-magazine-uploads-aziendetermali-ccnl-2024-2027-08102024-pdf",
+                "title": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/AziendeTermali_CCNL_2024_2027_08102024.pdf",
+                "kind": "associazione",
+                "url": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/AziendeTermali_CCNL_2024_2027_08102024.pdf",
+                "sha256": "5032131e3e3742dabdea2ad11a074fb602c965cb9e0b34c77d73d04e9623c0a5"
+              },
+              "page": "58",
+              "section": "Art. 49, I",
+              "quote": "L’impiegato, la cui normale mansione consiste nel maneggio di denaro, per pagamenti e riscossioni, con responsabilità, per errori, anche finanziaria, ha diritto ad una particolare indennità mensile pari al 7% del minimo di stipendio della categoria di appartenenza e delle indennità di contingenza."
+            },
+            "reading": "Agenzia delle Entrate circ. 2/E of 24 February 2026, p. 5: the 5% is for the 'soli incrementi retributivi, previsti dai rinnovi contrattuali interessati, che confluiscono nella retribuzione diretta, vale a dire le dodici mensilità della retribuzione, la tredicesima e la quattordicesima mensilità'; 'Rimangono sempre esclusi gli scatti di anzianità e le somme corrisposte per prestazioni aggiuntive all’ordinaria attività'. Paid in the twelve months, the 13th and the 14th; the contingenza in its base does not rise. The circular does not name an allowance measured on the minimo: it is monthly pay for the ordinary work, not on its list of exclusions, and the renewal raises it by raising the minimo. The other reading keeps it under the ordinary IRPEF because the renewal does not state its amount: at level 4 11.55 in June 2026 a month would not be taxed at 5%."
+          }
+        ]
       }
     ]
   },
@@ -4441,7 +4459,7 @@
     "effective_from": "2024-10-01",
     "source": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/AziendeTermali_CCNL_2024_2027_08102024.pdf",
     "verification_status": "unverified",
-    "source_hash": "afe6b4dd07b5c1f825edffcf8bef3736e8ceb63f62207dc6a936f2645a0af8cc",
+    "source_hash": "eec8411e889388d89539d7aa9b325618df159605f67815d75dd4b57c9142f4e5",
     "published_at": "2026-09-12",
     "source_type": "commercial_secondary"
   },
@@ -8120,6 +8138,60 @@
         "findings": [
           "MATCH: the ferie, the rests and the days of the abolished festivities paid at the end are out, since the list is closed by 'esclusivamente' and names none of them.",
           "Noted: a company agreement may expressly count one of them, the last element of the list. The strongest argument for the opposite reading is that they are matured pay and not occasional, which art. 2120 of the civil code would count without the clause."
+        ]
+      },
+      {
+        "id": "2026-12-24-ai-aziende-termali-federterme-renewal-allowances",
+        "date": "2026-12-24",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Whether the renewal raised or created an element of the pay outside the minimo, for the 5% of L. 199/2025 art. 1 c. 7, against circ. 2/E/2026 par. 1.",
+        "independence": "same_process",
+        "checked": [
+          "parameters.renewals[*].allowances"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.agenziaentrate.gov.it/portale/documents/20143/9680913/Circolare+n.+2+del+24+febbraio+2026.pdf/a340d513-97f7-061b-108f-cbf31ceb21d9",
+            "sha256": "5847d45c1c1c7f21b4574bf2487289ac4268fb14b661f5165efe2a73030109d1"
+          },
+          {
+            "url": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/AziendeTermali_CCNL_2024_2027_08102024.pdf",
+            "sha256": "5032131e3e3742dabdea2ad11a074fb602c965cb9e0b34c77d73d04e9623c0a5"
+          }
+        ],
+        "findings": [
+          "The increase that the renewal of the minimo brings to MANEGGIO_DENARO, a percentage of it, was left under the ordinary IRPEF; it is taxed at 5% with the minimo."
+        ]
+      },
+      {
+        "id": "2026-12-24-gpt-aziende-termali-federterme-renewal-allowances-recheck",
+        "date": "2026-12-24",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "scope": "The circular on the 5% and the clause of the allowance, on the page images alone, without the data nor our reasoning.",
+        "independence": "separate_model",
+        "checked": [
+          "parameters.renewals[*].allowances"
+        ],
+        "rechecks": [
+          "2026-12-24-ai-aziende-termali-federterme-renewal-allowances"
+        ],
+        "outcome": "flagged",
+        "sources": [
+          {
+            "url": "https://www.agenziaentrate.gov.it/portale/documents/20143/9680913/Circolare+n.+2+del+24+febbraio+2026.pdf/a340d513-97f7-061b-108f-cbf31ceb21d9",
+            "sha256": "5847d45c1c1c7f21b4574bf2487289ac4268fb14b661f5165efe2a73030109d1"
+          },
+          {
+            "url": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/AziendeTermali_CCNL_2024_2027_08102024.pdf",
+            "sha256": "5032131e3e3742dabdea2ad11a074fb602c965cb9e0b34c77d73d04e9623c0a5"
+          }
+        ],
+        "findings": [
+          "The page confirms the base and the rate: 7% of the minimo and of the contingenza (art. 49), which art. 83 leaves at its amounts of November 1991.",
+          "OPEN: the circular does not name an allowance measured on the minimo. For the 5%: the allowance rises with the minimo, it is monthly pay, and it is not on the list of what is excluded. Against: the circular speaks of increases 'previsti dai rinnovi contrattuali interessati', and the renewal does not state this one. The reader calls the 5% on the share of the renewal plausible and not certain."
         ]
       },
       {

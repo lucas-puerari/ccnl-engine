@@ -35,6 +35,7 @@ from ccnl_engine.event.facade import (
     ArrearsEvent,
     BilateralFundEvent,
     BonusEvent,
+    CallBackEvent,
     FringeEvent,
     HolidayWorkEvent,
     NightShiftEvent,
@@ -395,6 +396,7 @@ def test_report_leaves_out_declared_amounts() -> None:
 #: fact, one it cannot compute an engine limitation).  A fringe benefit
 #: records its own decision.
 _FACTS_ONLY = frozenset({
+    CallBackEvent,
     StandbyEvent,
     IntermittentAvailabilityEvent,
     SicknessEpisode,

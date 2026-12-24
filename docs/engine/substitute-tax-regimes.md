@@ -206,7 +206,24 @@ signing date, first tranche, quote of the table). A renewal signed before the
 window, listed too, takes neither the tax nor the notice. Where the first tranche
 of a renewal is dated before it was signed, or also pays a tranche of the one
 before, the file lists the minimo before the renewal (`minimum_before`, and
-`minimum_before_by_subsector` where a sub-sector has its own table). A run
+`minimum_before_by_subsector` where a sub-sector has its own table).
+
+A renewal can also raise the pay outside the minimo. It names those elements in
+`allowances`, each with its clause and the reading of circ. 2/E/2026 it rests on:
+
+- one the renewal **created** (`created`, the EPA of Logistica) is an increment
+  whole;
+- one **measured on the minimo** (the cash indemnity, 5% of it in Commercio)
+  holds the share its own base holds: level 4 from November 2026, 64.62, of
+  which 8.50. The circular does not name this case; the other reading keeps the
+  8.50 under the ordinary IRPEF.
+
+The increment follows the payments of the element: the cash indemnity of
+Autoscuole, out of the extra months, gives none to the tredicesima. What the
+circular leaves out is not named: seniority increments, sums for extra work, una
+tantum. The decision states the part outside the minimo in `allowance_increment`.
+
+A run
 whose minimo has no table dated within the window (e.g. Farmacie private,
 last table of 2021) takes no decision on it.
 

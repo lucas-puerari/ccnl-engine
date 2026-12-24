@@ -656,7 +656,25 @@
           "page": "148-149",
           "section": "Sez. Quarta, Titolo IV, Tabelle dei minimi contrattuali",
           "quote": "D1 1.784,94 1.833,02 1.885,37"
-        }
+        },
+        "allowances": [
+          {
+            "code": "MANEGGIO_DENARO",
+            "source": {
+              "source_document": {
+                "document_id": "fim-ccnl-federmeccanica-2025-11-22",
+                "title": "CCNL 22 novembre 2025 per l’industria metalmeccanica privata e della installazione di impianti, stesura definitiva firmata il 29 luglio 2026 (FIM-CISL)",
+                "kind": "associazione",
+                "url": "https://www.fim-cisl.it/wp-content/uploads/2026/09/CCNL-FedermeccanicaAssistal-2025_28.pdf",
+                "sha256": "4feefd5872effa1335bcc60799a3a99279c7194a079c1482472fb4a5dd47bf6d"
+              },
+              "page": "136",
+              "section": "Sez. Quarta, Titolo IV, Art. 11",
+              "quote": "Il lavoratore, la cui normale mansione consista nel maneggio di denaro per riscossioni e pagamenti, con responsabilità per errore anche finanziaria, ha diritto ad una particolare indennità mensile pari al 6 per cento del minimo tabellare del livello di appartenenza."
+            },
+            "reading": "Agenzia delle Entrate circ. 2/E of 24 February 2026, p. 5: the 5% is for the 'soli incrementi retributivi, previsti dai rinnovi contrattuali interessati, che confluiscono nella retribuzione diretta, vale a dire le dodici mensilità della retribuzione, la tredicesima e la quattordicesima mensilità'; 'Rimangono sempre esclusi gli scatti di anzianità e le somme corrisposte per prestazioni aggiuntive all’ordinaria attività'. Paid in the twelve months and the 13th. The circular does not name an allowance measured on the minimo: it is monthly pay for the ordinary work, not on its list of exclusions, and the renewal raises it by raising the minimo. The other reading keeps it under the ordinary IRPEF because the renewal does not state its amount: at level C3 from June 2026 3.19 a month would not be taxed at 5%."
+          }
+        ]
       }
     ],
     "health_funds": [
@@ -4511,7 +4529,7 @@
     "effective_until": null,
     "source": "https://www.uilmnazionale.it/wp-content/uploads/2025/11/20251122-CCNL-Federmeccanica-Assistal-Fim-Fiom-Uilm_Ipotesi-di-accordo-siglata.pdf",
     "verification_status": "unverified",
-    "source_hash": "5036ecfe68f3dd480e8c9b356f060e8a54748406badca1fb8a090e1fc1a604c2",
+    "source_hash": "65d6bdc1cce31ea9fd32549a4cc3b1adcee76ceb1b960825218e594ac2c7a5ff",
     "published_at": "2026-09-08",
     "source_type": "contracting_party"
   },
@@ -10809,6 +10827,60 @@
           "Flagged, hour of the weeks of 44 and 48 hours: the reader would divide the raised pay by 173 and calls the text unresolved. The file keeps 190.3 and 207.6, the same hour as at 40, and now declares the other reading with its amount.",
           "Flagged, Saturday past two hours: the reader would raise the first two hours too in the case agreed with the union, and pay 30% in the third for repair and maintenance. Both were declared already.",
           "Flagged, compulsory leave longer than five months: the text sends to the better treatment and does not say which one it is. The file keeps the whole pay and declares the other reading."
+        ]
+      },
+      {
+        "id": "2026-12-24-ai-metalmeccanico-federmeccanica-renewal-allowances",
+        "date": "2026-12-24",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Whether the renewal raised or created an element of the pay outside the minimo, for the 5% of L. 199/2025 art. 1 c. 7, against circ. 2/E/2026 par. 1.",
+        "independence": "same_process",
+        "checked": [
+          "parameters.renewals[*].allowances"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.agenziaentrate.gov.it/portale/documents/20143/9680913/Circolare+n.+2+del+24+febbraio+2026.pdf/a340d513-97f7-061b-108f-cbf31ceb21d9",
+            "sha256": "5847d45c1c1c7f21b4574bf2487289ac4268fb14b661f5165efe2a73030109d1"
+          },
+          {
+            "url": "https://www.fim-cisl.it/wp-content/uploads/2026/09/CCNL-FedermeccanicaAssistal-2025_28.pdf",
+            "sha256": "4feefd5872effa1335bcc60799a3a99279c7194a079c1482472fb4a5dd47bf6d"
+          }
+        ],
+        "findings": [
+          "The increase that the renewal of the minimo brings to MANEGGIO_DENARO, a percentage of it, was left under the ordinary IRPEF; it is taxed at 5% with the minimo."
+        ]
+      },
+      {
+        "id": "2026-12-24-gpt-metalmeccanico-federmeccanica-renewal-allowances-recheck",
+        "date": "2026-12-24",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "scope": "The circular on the 5% and the clause of the allowance, on the page images alone, without the data nor our reasoning.",
+        "independence": "separate_model",
+        "checked": [
+          "parameters.renewals[*].allowances"
+        ],
+        "rechecks": [
+          "2026-12-24-ai-metalmeccanico-federmeccanica-renewal-allowances"
+        ],
+        "outcome": "flagged",
+        "sources": [
+          {
+            "url": "https://www.agenziaentrate.gov.it/portale/documents/20143/9680913/Circolare+n.+2+del+24+febbraio+2026.pdf/a340d513-97f7-061b-108f-cbf31ceb21d9",
+            "sha256": "5847d45c1c1c7f21b4574bf2487289ac4268fb14b661f5165efe2a73030109d1"
+          },
+          {
+            "url": "https://www.fim-cisl.it/wp-content/uploads/2026/09/CCNL-FedermeccanicaAssistal-2025_28.pdf",
+            "sha256": "4feefd5872effa1335bcc60799a3a99279c7194a079c1482472fb4a5dd47bf6d"
+          }
+        ],
+        "findings": [
+          "The page confirms the base and the rate: 6% of the 'minimo tabellare del livello di appartenenza' (art. 11).",
+          "OPEN: the circular does not name an allowance measured on the minimo. For the 5%: the allowance rises with the minimo, it is monthly pay, and it is not on the list of what is excluded. Against: the circular speaks of increases 'previsti dai rinnovi contrattuali interessati', and the renewal does not state this one. The reader calls the 5% on the share of the renewal plausible and not certain."
         ]
       }
     ],

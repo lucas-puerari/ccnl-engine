@@ -11,11 +11,15 @@
         "section": "Art. 62"
       },
       "discriminant": "impiegati",
-      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-artigianato-cna.json#work_rules.leave_rules.default_annual_days",
-      "calculation": "src/ccnl_engine: annual_leave",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Add an exact edilizia-artigianato-cna test for Art. 62 (annual_leave_impiegati) exercising the quoted rule and values through work_rules.leave_rules.default_annual_days; no clause-specific collected test establishes this variant. Confirm four calendar weeks versus the 20/22 working-day tiers and category-specific accrual."
+      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-artigianato-cna.json#work_rules.leave_rules_by_category",
+      "calculation": "src/ccnl_engine: leave",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/leave/test_building_clerks_leave_text.py::test_what_is_left_at_the_end[cna-five-days]",
+        "tests/knowledge/ccnl_engine/leave/test_building_clerks_leave_text.py::test_what_is_left_at_the_end[cna-six-days]",
+        "tests/knowledge/ccnl_engine/leave/test_building_clerks_leave_text.py::test_the_month_of_the_hire[cna]"
+      ],
+      "remediation": "Recheck the linked tests against art. 62 when the text changes."
     },
     {
       "id": "annual_leave_operai",
@@ -30,7 +34,7 @@
       "calculation": "src/ccnl_engine: annual_leave",
       "state": "unverified",
       "scenarios": [],
-      "remediation": "Add an exact edilizia-artigianato-cna test for Art. 18 (annual_leave_operai) exercising the quoted rule and values through work_rules.leave_rules.default_annual_days; no clause-specific collected test establishes this variant. Confirm four calendar weeks versus the 20/22 working-day tiers and category-specific accrual. Verify the 160-hour production-worker entitlement separately."
+      "remediation": "Add an exact edilizia-artigianato-cna test for Art. 18 (annual_leave_operai) exercising the quoted rule and values through work_rules.leave_rules.default_annual_days; no clause-specific collected test establishes this variant. Confirm the accrual by whole months. Verify the 160-hour production-worker entitlement separately."
     },
     {
       "id": "ape_minimum_hours_2026",
@@ -1039,11 +1043,17 @@
         "section": "Art. 47"
       },
       "discriminant": "riposi_annui_impiegati",
-      "rule": "No encoded Art. 47 rule/value in src/ccnl_engine/knowledge/agreement/edilizia-artigianato-cna.json#work_rules or parameters; no corresponding CCNL engine computation.",
+      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-artigianato-cna.json#work_rules.leave_rules_by_category",
       "calculation": "src/ccnl_engine: leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement accrual and payment in lieu for 88 hours. Encode the clause-specific values/conditions in the bundle, implement their engine computation and add an exact-CCNL test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/leave/test_building_clerks_leave_text.py::test_what_is_left_at_the_end[cna-five-days]",
+        "tests/knowledge/ccnl_engine/leave/test_building_clerks_leave_text.py::test_what_is_left_at_the_end[cna-six-days]",
+        "tests/knowledge/ccnl_engine/leave/test_building_clerks_leave_text.py::test_the_month_of_the_hire[cna]",
+        "tests/knowledge/ccnl_engine/leave/test_building_clerks_leave_text.py::test_the_permits_of_the_year_before_are_paid_in_june[edilizia-artigianato-cna]",
+        "tests/knowledge/ccnl_engine/leave/test_building_clerks_leave_text.py::test_november_pays_the_fourth[edilizia-artigianato-cna]"
+      ],
+      "remediation": "Recheck the linked tests against art. 47 B when the text changes."
     },
     {
       "id": "leave_riposi_annui_operai",
