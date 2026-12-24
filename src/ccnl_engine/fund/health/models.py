@@ -217,30 +217,28 @@ class ContractualFund(FundScope):
 
     @model_validator(mode="after")
     def _check_instalments(self) -> Self:
-        choice = self.alternative or self.alternative_in or self.group
-        if (self.default_paid or self.on_statement) and choice:
-            msg = f"{self.code}: a fund paid by default has no alternative or group"
-            raise ValueError(msg)
-        if self.employer is None and not self.on_statement:
-            msg = f"{self.code}: a fund without a measure is posted on_statement"
-            raise ValueError(msg)
-        if self.charged_in_months and self.charged_in_month is not None:
-            msg = f"{self.code}: state charged_in_month or charged_in_months"
-            raise ValueError(msg)
-        if self.prior_year_staff and not self.charged_yearly:
-            msg = f"{self.code}: prior_year_staff needs a fund charged yearly"
-            raise ValueError(msg)
-        if self.first_year_whole_from is not None and self.charged_yearly:
-            msg = f"{self.code}: first_year_whole_from is of a fund charged monthly"
-            raise ValueError(msg)
-        if self.enrolment_twelfths and not self.charged_in_months:
-            msg = f"{self.code}: enrolment_twelfths needs charged_in_months"
-            raise ValueError(msg)
-        if not self.charged_in_months <= frozenset(range(1, 13)):
-            msg = f"{self.code}: charged_in_months are months 1-12"
-            raise ValueError(msg)
-        if self.alternative_in_pay and self.alternative is None:
-            msg = f"{self.code}: alternative_in_pay needs an alternative"
+        choice = bool(self.alternative or self.alternative_in or self.group)
+        yearly, months = self.charged_yearly, self.charged_in_months
+        whole_first = self.first_year_whole_from is not None
+        by_default = self.default_paid or self.on_statement
+        refused = {
+            "a fund paid by default has no alternative or group": by_default and choice,
+            "a fund without a measure is posted on_statement": self.employer is None
+            and not self.on_statement,
+            "state charged_in_month or charged_in_months": bool(months)
+            and self.charged_in_month is not None,
+            "prior_year_staff needs a fund charged yearly": self.prior_year_staff
+            and not yearly,
+            "first_year_whole_from is of a fund charged monthly": whole_first
+            and yearly,
+            "enrolment_twelfths needs charged_in_months": self.enrolment_twelfths
+            and not months,
+            "charged_in_months are months 1-12": not months <= frozenset(range(1, 13)),
+            "alternative_in_pay needs an alternative": self.alternative_in_pay
+            and self.alternative is None,
+        }
+        if why := next((text for text, wrong in refused.items() if wrong), None):
+            msg = f"{self.code}: {why}"
             raise ValueError(msg)
         return self
 
