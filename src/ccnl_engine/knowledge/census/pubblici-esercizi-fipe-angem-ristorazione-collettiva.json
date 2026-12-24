@@ -1005,6 +1005,30 @@
       "remediation": "Review a contract-specific test of paid_leave:proration and confirm each value in src/ccnl_engine/knowledge/agreement/pubblici-esercizi-fipe-angem-ristorazione-collettiva.json#work_rules.leave_rules.permits."
     },
     {
+      "id": "paid_leave_unpaid_absence",
+      "institute": "paid_leave",
+      "variant": "unpaid_absence",
+      "source": {
+        "document_id": "confcommerciomilano-it-export-sites-unione-doc-contratti_lavoro-contrattazione_c",
+        "section": "Articolo 114 comma 14"
+      },
+      "discriminant": "unpaid_absence",
+      "rule": "work_rules.leave_rules.permits",
+      "calculation": "paid_leave",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/leave/test_fipe_unpaid_permits_text.py::test_a_month_without_pay_leaves_no_hours_to_pay[pubblici-esercizi-fipe-angem-ristorazione-collettiva]",
+        "tests/knowledge/ccnl_engine/leave/test_fipe_unpaid_permits_text.py::test_the_days_left_add_up_in_the_year[pubblici-esercizi-fipe-angem-ristorazione-collettiva]",
+        "tests/knowledge/ccnl_engine/leave/test_fipe_unpaid_permits_text.py::test_the_days_without_pay_leave_the_month[half-pubblici-esercizi-fipe-angem-ristorazione-collettiva]",
+        "tests/knowledge/ccnl_engine/leave/test_fipe_unpaid_permits_text.py::test_the_days_without_pay_leave_the_month[hour-pubblici-esercizi-fipe-angem-ristorazione-collettiva]",
+        "tests/knowledge/ccnl_engine/leave/test_fipe_unpaid_permits_text.py::test_the_days_without_pay_leave_the_month[month-pubblici-esercizi-fipe-angem-ristorazione-collettiva]",
+        "tests/knowledge/ccnl_engine/leave/test_fipe_unpaid_permits_text.py::test_the_days_without_pay_leave_the_month[parental-pubblici-esercizi-fipe-angem-ristorazione-collettiva]",
+        "tests/knowledge/ccnl_engine/leave/test_fipe_unpaid_permits_text.py::test_the_days_without_pay_leave_the_month[strike-pubblici-esercizi-fipe-angem-ristorazione-collettiva]",
+        "tests/knowledge/ccnl_engine/leave/test_fipe_unpaid_permits_text.py::test_the_days_without_pay_leave_the_month[week-pubblici-esercizi-fipe-angem-ristorazione-collettiva]"
+      ],
+      "remediation": "The renewal of 5 June 2024 (p. 15) keeps the maternity, the paternity and the parental leave in. Recheck the linked tests against art. 114 cc. 13-14 (2018 text, PDF p. 95) when the text changes"
+    },
+    {
       "id": "parental_leave_hourly_and_nursing",
       "institute": "parental_leave",
       "variant": "hourly_and_nursing",

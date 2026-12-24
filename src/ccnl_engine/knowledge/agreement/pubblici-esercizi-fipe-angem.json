@@ -715,6 +715,18 @@
         },
         "employee_deductible": true,
         "solidarity_rate": "0.1",
+        "enrolment_fee": {
+          "employer": {
+            "periods": [
+              {
+                "valid_from": "2018-02-08",
+                "valid_until": null,
+                "value": "340.00"
+              }
+            ]
+          }
+        },
+        "first_year_whole_from": "2025-01-01",
         "provenance": {
           "status": "derived",
           "location": {
@@ -728,19 +740,8 @@
             "page": "114",
             "quote": "(2) La relativa quota contributiva annua è fissata in euro 340,00 a carico dell'azienda e in euro 50,00 a carico del dipendente. (3) La quota costitutiva una tantum è fissata in euro 340,00 a carico dell'azienda."
           },
-          "transformation": "Also: CCNL Pubblici Esercizi FIPE, accordo di rinnovo 5 giugno 2024 (scansione firmata), p. 15: A decorrere dal 1° gennaio 2025, il contributo obbligatorio annuo a favore della cassa è incrementato di euro 20,00 € a carico del datore di lavoro a favore della categoria dei Quadri. A decorrere dal 1° gennaio 2026, il contributo obbligatorio annuo a favore della cassa è incrementato di euro 20,00 € a carico del datore di lavoro a favore della categoria dei Quadri.",
+          "transformation": "Also: CCNL Pubblici Esercizi FIPE, accordo di rinnovo 5 giugno 2024 (scansione firmata), p. 15: A decorrere dal 1° gennaio 2025, il contributo obbligatorio annuo a favore della cassa è incrementato di euro 20,00 € a carico del datore di lavoro a favore della categoria dei Quadri. A decorrere dal 1° gennaio 2026, il contributo obbligatorio annuo a favore della cassa è incrementato di euro 20,00 € a carico del datore di lavoro a favore della categoria dei Quadri. Year of the enrolment (first_year_whole_from). QuAS regulation 2026, art. 3 (printed p. 8, PDF p. 2, https://www.quas.it/wp-content/uploads/2026/01/Regolamento2026_GestioneOrdinaria.pdf, sha256 8882a8afb69a3f4bfebdf9bb5bcb51e050783ecd5fd28dbdf6c7d4b59075023d): 'Limitatamente al primo anno di iscrizione a QuAS, il contributo annuale deve essere versato interamente per la parte di competenza del Quadro (€ 50,00), mentre è frazionabile quella a carico dell'Azienda (€ 380,00) come descritto nella tabella in calce'. The table (printed p. 13) counts the months from the one of the appointment up to its 15th day and from the next one after it: 12 months 380.00, 11 months 348.00, 10 months 317.00, 4 months 126.00, none from 16 December, the quadro always 50.00. The regulation of 2025 has the same rule (p. 8, table p. 12); those before it were not read, so the rule starts on 1 January 2025. Art. 153 of the CCNL sets the yearly amounts and says nothing on a year begun after 1 January; the regulation names H05Y. Charged in the month of the hiring, or of the passage to quadro stated in SeniorityFact.promotion: the worker's 50.00 whole and the months left of the employer's share, by exact twelfths (the table rounds them to the euro, by 0.67 at most); nothing in the other months of that year, a twelfth a month from the 1 January after it. DECLARED READING: no text names the payslip of the withholding; the firm pays the year in one sum within 30 days of the communication of the enrolment, itself due within 30 days of the hiring, or by the 16th of the month after it (artt. 2.4 and 3.1), so the share is withheld in the payslip of the enrolment. In the other reading the same 50.00 is spread over the payslips left in the year. The year is not given back when the employment ends (art. 3.1; operating guide of November 2026, p. 17: 'non frazionabile né rimborsabile'), and the first employer of the year pays it (guide, p. 22: 'a carico del primo datore di lavoro presso cui i Quadri hanno prestato attività lavorativa nell'anno'): a later one owes nothing (Employment.funds_paid_this_year). DECLARED READING: for a quadro enrolled in an earlier year whom a new firm hires during the year the months are counted too, as the guide has it for every 'iscrizioni che decorrono in corso d'anno' (p. 19). In the other reading the table is only for the first year in QuAS ever and the new firm owes the whole 380.00; the 50.00 of the worker do not change. LIMIT: a quadro enrolled in an earlier year who leaves during the year is charged a twelfth for each month worked, while the fund is owed the whole year.",
           "note": "Not in the repo coverage note. 340 valid_from set to CCNL 2018 start; it predates it. The quota costitutiva una tantum of c. 3 is enrolment_fee, charged in the month of hiring."
-        },
-        "enrolment_fee": {
-          "employer": {
-            "periods": [
-              {
-                "valid_from": "2018-02-08",
-                "valid_until": null,
-                "value": "340.00"
-              }
-            ]
-          }
         }
       },
       {
@@ -7405,7 +7406,7 @@
     "effective_until": null,
     "source": "https://www.fipe.it/wp-content/uploads/2025/02/Tabelle-retributive-2024.pdf",
     "verification_status": "unverified",
-    "source_hash": "d0bca2631f360e7667cb6bb7c79afd2c2598712bfb7788dc80e9caab8b05560c",
+    "source_hash": "4103f226ba3e8161c3479832b7c583089e281a622d1ad2071ea9bc20a6f870d7",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -8192,6 +8193,7 @@
             }
           ],
           "month_credit": "cumulated",
+          "unpaid_days_unserved": true,
           "provenance": {
             "status": "verified",
             "location": {
@@ -8217,7 +8219,7 @@
               "verification_status": "verified",
               "review_id": "2026-10-19-ai-leave"
             },
-            "note": "The 32 hours of the abolished festivities, kept apart from the rest of the 104 hours because Art. 114 c.4 grants only them to the hires after 1 January 2018 for two years. Cumulated month fractions (c.13) not modelled."
+            "note": "The 32 hours of the abolished festivities, kept apart from the rest of the 104 hours because Art. 114 c.4 grants only them to the hires after 1 January 2018 for two years. The month fractions of c. 13 are cumulated (month_credit). C. 14 (p. 95) takes out the absences without pay, as for the rol bucket."
           }
         },
         {
@@ -8281,6 +8283,7 @@
             "seasonal_terms_excluded": true,
             "sector_seniority": true
           },
+          "unpaid_days_unserved": true,
           "provenance": {
             "status": "verified",
             "location": {
@@ -8306,7 +8309,7 @@
               "verification_status": "verified",
               "review_id": "2026-12-06-ai-pubblici-esercizi-fipe-angem-balneari-seasonal"
             },
-            "transformation": "72 = 104 - 32 and, for the stabilimenti balneari (EmployerProfile.subsector), 76 = 108 - 32: the text states the totals holding the 32 hours of ex festività. Art. 114 c.13 (PDF p. 95 of the 2018 text, read on the page image): 'ai fini della determinazione dei ratei di permessi di cui al comma 2, 3 e 8, le frazioni di mese saranno cumulate. La somma così ottenuta comporterà la corresponsione di un rateo mensile per ogni trenta giorni di calendario, nonché per la eventuale frazione residua pari o superiore a quindici giorni'; c.14: 'I permessi di cui sopra non maturano per i periodi di assenza del lavoratore senza diritto alla retribuzione' (an unpaid absence suspends the accrual). The month fractions of each bucket are cumulated on its own balance (MonthCredit.CUMULATED)."
+            "transformation": "72 = 104 - 32 and, for the stabilimenti balneari (EmployerProfile.subsector), 76 = 108 - 32: the text states the totals holding the 32 hours of ex festività. Art. 114 c.13 (PDF p. 95 of the 2018 text, read on the page image): 'ai fini della determinazione dei ratei di permessi di cui al comma 2, 3 e 8, le frazioni di mese saranno cumulate. La somma così ottenuta comporterà la corresponsione di un rateo mensile per ogni trenta giorni di calendario, nonché per la eventuale frazione residua pari o superiore a quindici giorni'; c.14: 'I permessi di cui sopra non maturano per i periodi di assenza del lavoratore senza diritto alla retribuzione' (unpaid_days_unserved). The month fractions of each bucket are cumulated on its own balance (MonthCredit.CUMULATED). The renewal of 5 June 2024 (p. 15) keeps c. 14 and adds: 'Tuttavia i periodi di congedo per maternità, per paternità e di congedo parentale sono utili ai fini della maturazione.' Every day without any pay is out, a strike too, whatever the caller states of the other institutes (suspends_accrual); a day worked in part is worked, and an absence the CCNL pays in part, a sickness and an injury keep a right to pay and stay in. The month left by the absence is a fraction of c. 13, its calendar days cumulated: one day off a month still gives the month's rateo, a whole month none."
           }
         }
       ],
@@ -11251,6 +11254,129 @@
           "Confirmed: art. 159 divides the monthly pay by 26, \"ivi compresi i casi di trattenuta per assenze non retribuite\"; art. 160 by 172 for each hour of a week of 40.",
           "Confirmed: art. 78 c. 1 proportions the treatment of a part-timer and art. 79 c. 1 applies the clauses compatible with his employment; no clause names his day or his hour. A first reading had been given the wrong pages for this point and was done again on pp. 78-81.",
           "OPEN: no clause gives the deduction of one day of a part-timer; the text does not settle it for a worker present on fewer days of the week. The reader gives two readings for a day of half the hours: the pay at his hours over 26, or his hours at the hourly quota. The file takes the first and declares the second."
+        ]
+      },
+      {
+        "id": "2026-12-24-ai-pubblici-esercizi-fipe-angem-quas-first-year",
+        "date": "2026-12-24",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "What QuAS charges in the year a quadro is enrolled: the regulations of 2026 and 2025 on the page images (art. 3 and the tables), the guide for the firms of November 2026 (pp. 13, 17, 19, 22), the FAQ of the fund and the article of the agreement.",
+        "independence": "same_process",
+        "checked": [
+          "parameters.health_funds[quas]"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.quas.it/wp-content/uploads/2026/01/Regolamento2026_GestioneOrdinaria.pdf",
+            "sha256": "8882a8afb69a3f4bfebdf9bb5bcb51e050783ecd5fd28dbdf6c7d4b59075023d"
+          },
+          {
+            "url": "https://www.quas.it/wp-content/uploads/2025/10/0_Nomenclatore2025_autocopertinato_v3.pdf",
+            "sha256": "f5d38d4833092541f78451f39b48b040428103de47b5e374abff2106d9339182"
+          },
+          {
+            "url": "https://www.quas.it/wp-content/uploads/2026/11/Miniguida_Aziende_V3.pdf",
+            "sha256": "94bd94469183e0e87fc37bf245bb1178008160949b548e5b924fd525eca85841"
+          }
+        ],
+        "findings": [
+          "The worker's yearly 50.00 is due whole in the year of the enrolment, not a twelfth a month: a quadro hired on 10 March 2026 bore 41.70 and bears 50.00, all in the payslip of March.",
+          "The employer's share follows the table of the regulation, by months left with the 15th as the last day: hired on 10 March 2026, 10 months, 316.67, charged in March; hired on 20 March, 9 months, 285.00, where the file charged 10.",
+          "A quadro enrolled in an earlier year is charged as before, a twelfth a month."
+        ]
+      },
+      {
+        "id": "2026-12-24-gpt-pubblici-esercizi-fipe-angem-quas-first-year-recheck",
+        "date": "2026-12-24",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "scope": "Blind reading of the first year in QuAS by a separate model, on the pages alone: regulations of 2026 and 2025 with the images of the tables, guide for the firms, FAQ and the article of the agreement. It saw neither our data nor our reading.",
+        "independence": "separate_model",
+        "checked": [
+          "parameters.health_funds[quas]"
+        ],
+        "rechecks": [
+          "2026-12-24-ai-pubblici-esercizi-fipe-angem-quas-first-year"
+        ],
+        "outcome": "confirmed",
+        "sources": [
+          {
+            "url": "https://www.quas.it/wp-content/uploads/2026/01/Regolamento2026_GestioneOrdinaria.pdf",
+            "sha256": "8882a8afb69a3f4bfebdf9bb5bcb51e050783ecd5fd28dbdf6c7d4b59075023d"
+          },
+          {
+            "url": "https://www.quas.it/wp-content/uploads/2025/10/0_Nomenclatore2025_autocopertinato_v3.pdf",
+            "sha256": "f5d38d4833092541f78451f39b48b040428103de47b5e374abff2106d9339182"
+          },
+          {
+            "url": "https://www.quas.it/wp-content/uploads/2026/11/Miniguida_Aziende_V3.pdf",
+            "sha256": "94bd94469183e0e87fc37bf245bb1178008160949b548e5b924fd525eca85841"
+          }
+        ],
+        "findings": [
+          "MATCH: the worker's share of the first year is whole, 50.00, and the firm's is divided by the table: 10 months, 317.00, for 10 March, 9 for 20 March, 11 for 16 January, none from 16 December. It read the same rule in the regulation of 2025.",
+          "MATCH: nothing more and nothing back for who leaves in the year; part-timers, fixed terms and the trial period owe the same; a passage to quadro counts from its own day; the first employer of the year pays the year and a second one owes and withholds nothing.",
+          "MATCH: art. 153 of 2018 and its renewal of 2024: silent on the first year, no mention of the regulation.",
+          "NOT SETTLED for it: the payslip of the withholding. No text names it; it is sure only that the whole 50.00 is of the worker and that the firm pays it at once. The payslip of the enrolment stays a declared reading.",
+          "DIFFERENT, only on the cost of the firm: for a quadro enrolled in an earlier year whom a new firm hires on 15 June 2026 it prefers the whole 380.00 to the 222.00 of the table, on the words 'primo anno di iscrizione a QuAS', and calls the texts ambiguous. Kept on the table, as the guide counts every enrolment begun during the year (p. 19).",
+          "OPEN: a quadro of an earlier year who leaves in March still owes the fund the whole 50.00; no text says who bears the part not yet withheld. The run withholds a twelfth a month, as before."
+        ]
+      },
+      {
+        "id": "2026-12-24-ai-pubblici-esercizi-fipe-angem-permits-unpaid-absence",
+        "date": "2026-12-24",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "The paid permits in an absence without pay: art. 114 cc. 13-14 (2018 text, PDF p. 95) and c. 14 of the renewal of 5 June 2024 (p. 15), on the page images.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.leave_rules.permits"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.confcommerciomilano.it/export/sites/unione/doc/contratti_lavoro/contrattazione_collettiva/ccnl_ristorazione_2018.pdf",
+            "sha256": "32a2831b6ff1965adf82da1714f46ac6dc46102971012d6f646368837f72cf85"
+          },
+          {
+            "url": "https://www.fipe.it/wp-content/uploads/2024/06/Contratto-CCNL-05_06_24.pdf",
+            "sha256": "b133dcca1351c72309389e53eeea21cb9b0459c82736423749206d6f11235c43"
+          }
+        ],
+        "findings": [
+          "An absence without pay took the permits only when the caller stated that it suspends the accrual: a month of unpaid leave of April 2026 still matured 8.67 hours, a strike too. The days without pay are now out of the fraction of month of c. 13: nothing matures in a whole month, and a day alone changes nothing until the days cumulated in the year fall below a rateo."
+        ]
+      },
+      {
+        "id": "2026-12-24-gpt-pubblici-esercizi-fipe-angem-permits-unpaid-absence-recheck",
+        "date": "2026-12-24",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "scope": "Restaurant, art. 114 (2018 text, PDF pp. 94-96; renewal of 5 June 2024, p. 15), on the text of the pages with open questions, without this file nor its answers.",
+        "independence": "separate_model",
+        "checked": [
+          "work_rules.leave_rules.permits"
+        ],
+        "rechecks": [
+          "2026-12-24-ai-pubblici-esercizi-fipe-angem-permits-unpaid-absence"
+        ],
+        "outcome": "flagged",
+        "sources": [
+          {
+            "url": "https://www.confcommerciomilano.it/export/sites/unione/doc/contratti_lavoro/contrattazione_collettiva/ccnl_ristorazione_2018.pdf",
+            "sha256": "32a2831b6ff1965adf82da1714f46ac6dc46102971012d6f646368837f72cf85"
+          },
+          {
+            "url": "https://www.fipe.it/wp-content/uploads/2024/06/Contratto-CCNL-05_06_24.pdf",
+            "sha256": "b133dcca1351c72309389e53eeea21cb9b0459c82736423749206d6f11235c43"
+          }
+        ],
+        "findings": [
+          "Confirmed: 72 and 32 hours a year; nothing in a month without pay; the whole rateo with fifteen days or more left; April with 15 days, May less a strike day and June with 18 make 63 days, two rateos in three months; the parental and the maternity leave stay in.",
+          "OPEN: c. 13 counts the thirty calendar days for the permits of 'comma 2, 3 e 8' and does not name c. 1, where the 104 hours are: the reader applies it to them with moderate confidence, as c. 3 speaks of the same reductions. The file does the same.",
+          "OPEN: the pages do not say whether a sickness is an absence without a right to pay; the file keeps the permits in it. C. 11 keeps the sickness in for the ferie only."
         ]
       }
     ],

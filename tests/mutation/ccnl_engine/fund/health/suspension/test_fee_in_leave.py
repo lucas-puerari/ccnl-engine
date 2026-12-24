@@ -52,6 +52,7 @@ def _ctx(
             employment_period=SimpleNamespace(started_on=_HIRED),
             employer=SimpleNamespace(contractual_funds=pays, funds_joined_on={}),
             funds_joined_before=joined,
+            funds_paid_this_year=None,
             weekly_hours=None,
             full_time_weekly_hours=None,
         ),

@@ -43,6 +43,7 @@ from ccnl_engine.fund.health.default import (
 )
 from ccnl_engine.fund.health.enrolment.rules import enrolment_fee
 from ccnl_engine.fund.health.event.rules import event_fund_notice, less_event_funds
+from ccnl_engine.fund.health.first_year.rules import first_year_shares
 from ccnl_engine.fund.health.fixed_term.rules import idle_months
 from ccnl_engine.fund.health.floor.rules import floored_share
 from ccnl_engine.fund.health.reduced.rules import owes_reduced_shares
@@ -205,7 +206,8 @@ def _monthly(
     full = ctx.contract.level.base_salary.value_at(day)
     fixed = _ZERO if amount.monthly is None else amount.monthly.value_at(day)
     if amount.annual is not None:
-        fixed += amount.annual.value_at(day) * (share or _ONE_TWELFTH)
+        part = _ONE_TWELFTH if share is None else share
+        fixed += amount.annual.value_at(day) * part
     rate = _ZERO if amount.rate is None else amount.rate.value_at(day)
     if scaled:
         fixed = fixed * paid / full
@@ -216,13 +218,14 @@ def _paid(ctx: RunContext, fund: ContractualFund) -> ExtraMonthSettlement:
     if ctx.run_kind in _EXTRA_KINDS and not fund.extra_months:
         return ExtraMonthSettlement()
     share = yearly_share(fund, ctx)
+    of_firm, of_worker = first_year_shares(fund, ctx) or (share, share)
     reduced = owes_reduced_shares(fund, ctx.request)
     employer_share = fund.reduced_employer if reduced else None
     employee_share = fund.reduced_employee if reduced else None
     employer = floored_share(
-        ctx, fund, _monthly(ctx, fund, employer_share or fund.employer, share=share)
+        ctx, fund, _monthly(ctx, fund, employer_share or fund.employer, share=of_firm)
     )
-    employee = _monthly(ctx, fund, employee_share or fund.employee, share=share)
+    employee = _monthly(ctx, fund, employee_share or fund.employee, share=of_worker)
     if ctx.proration.idle:  # owed for the month, no pay to withhold the share
         employee = _ZERO
     if months := idle_months(fund, ctx):  # a fixed term bears the months left whole
