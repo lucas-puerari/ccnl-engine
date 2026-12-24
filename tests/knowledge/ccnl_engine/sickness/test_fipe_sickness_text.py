@@ -49,11 +49,13 @@ def test_the_sections_of_arts_250_and_266(subsector: str) -> None:
     Art. 250 (balneari) and art. 266 (alberghi diurni): "alla normale
     retribuzione per i primi tre giorni di malattia" with no five-day
     condition, "una integrazione [...] pari al 28 per cento della
-    retribuzione", the comporto of art. 194 for all.
+    retribuzione", the comporto of art. 194 for all.  C. 1 a) has INPS at the
+    general 50% and two thirds: no regime of the pubblici esercizi.
     """
     assert _WORK is not None
     rules = _WORK.subsector_rules[subsector].sickness_rules
     assert rules is not None
+    assert rules.inps_regime is None
 
     assert (
         rules.carenza_integration_rate,

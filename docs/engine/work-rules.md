@@ -348,6 +348,14 @@ for `pubblici_esercizi`, in the terziario tables), and every run adds it to
 the employer contributions as the `sick_pay_supplement_employer` component.
 A year whose table has no supplement for the regime is a data error.
 
+The beach establishments and the day hotels of Pubblici Esercizi are outside the
+regime: arts. 250 and 266 of the CCNL have INPS at 50% and two thirds, and circ. 71/1985
+ties the 80% and the 0.77% to the CCNL classing the business as a pubblico esercizio.
+Their `EmployerProfile.subsector` is `stabilimenti_balneari` or `alberghi_diurni`. A bar
+or restaurant attached to one is a pubblico esercizio (art. 1 c. 1, I g): run its staff
+with no `subsector`, and the 80% and the 0.77% apply. No INPS text was found that names
+the rate of CSC 7.05.03 or of the day hotels.
+
 INPS pays the days of at most 180 days of sickness in a calendar year. Every
 sick day of every recorded episode counts, the waiting period, Sundays and
 holidays included (INPS circ. 120/2004, annex 2); sick days the state does not
