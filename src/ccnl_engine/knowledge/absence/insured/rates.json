@@ -247,7 +247,7 @@
     "published_at": "2026-10-20",
     "source": "D.Lgs. 151/2001 artt. 22-23 (maternity), 27-bis and 29 (paternity), D.Lgs. 80/2015 art. 24 (gender-violence leave), 34 (parental leave), 43-44 and L. 104/1992 art. 33 (disability permits), 42 c. 5 (extraordinary leave); D.P.R. 1124/1965 artt. 68, 73, 116-117 (work injury), Normattiva, texts in force read on 2026-10-20 and 2026-10-30; L. 653/1940 art. 1 (recall to arms); L. 106/2025 art. 2 (medical permits); INPS msg. 2951/2023 (marriage leave); D.Lgs. 148/2015 art. 3 and INPS circ. 4/2026 (wage guarantee).",
     "verification_status": "verified",
-    "source_hash": "794937781a8116ff1da4be2d9538afe8c28ca2a62421a2bfa2305b6ccc7bddcb",
+    "source_hash": "c4a18558ba991543d0fda253381d287041456055efadcf303c587a01d2d0d9b8",
     "source_type": "official_primary",
     "verified_by": "claude-opus-5-5",
     "verified_at": "2026-10-20"
@@ -336,7 +336,7 @@
     },
     "worker_share": "0.0584",
     "provenance": {
-      "status": "verified",
+      "status": "derived",
       "location": {
         "source_document": {
           "document_id": "inps-circ-4-2026",
