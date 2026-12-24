@@ -5100,7 +5100,7 @@
     "effective_until": "2024-12-31",
     "source": "https://www.quotidianosanita.it/allegati/allegato1736872056.pdf",
     "verification_status": "unverified",
-    "source_hash": "849ef9bbcb5ca12c67142e816e2452058ed8c8103cf19bc98a5e2154f72a46de",
+    "source_hash": "d79ade364e24ef194c93659b7b3f69c719ea1bc7e36c8418b6aa51f6ceab13d8",
     "published_at": "2026-09-07",
     "source_type": "commercial_secondary"
   },
@@ -6959,6 +6959,32 @@
           "A work injury had the statutory pay alone (the 60% of the waiting days, nothing after them) in place of the whole pay (art. 42 c. 1).",
           "The file held no notice for a resignation, no standby pay, no supplementary hours, no ferie accrual, and refused the overtime and the strike of a worker with a differenziale.",
           "The overtime was paid to the elevata qualificazione too, whose position allowance absorbs it (art. 26 c. 9). It was paid to the holders of an incarico di elevata complessità as well, over the 5,000 a year that absorb it (CCNL 27.10.2025 art. 23 c. 6)."
+        ]
+      },
+      {
+        "id": "2026-12-24-ai-sanita-aran-employer-paid-leaves",
+        "date": "2026-12-24",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Leaves the ente pays itself: CCNL 27.10.2025 arts. 39 c. 1, 44, 45, 51 c. 1, 59, 60 and CCNL 2.11.2022 art. 53, with D.Lgs. 151/2001 arts. 2, 22, 27-bis, 32, 34, 35, 42, 47, 57.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.insured_absence"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.aranagenzia.it/wp-content/uploads/2022/11/2022_11_02_COMP-SANITA_2019-2021.pdf",
+            "sha256": "c9f57cf60c3ae2cacbfea57dd856ba13d4e9d197a4bc1c58f9b3d37aa5785722"
+          },
+          {
+            "url": "https://www.aranagenzia.it/wp-content/uploads/2025/10/2025_10_27_COMP-SANITA_2022-2024.pdf",
+            "sha256": "44703973da37ba07c1c1455795c18e710a596de00a28d59bbc462662f678235d"
+          }
+        ],
+        "findings": [
+          "The maternity, the paternity, the first thirty days of parental leave, the violence leave and the permits of L. 104/1992 had the INPS indemnity of the private sector, free of contributions, in place of the ordinary pay of the ente: a nurse on leave for March 2026 had 2,070.18 in place of 2,298.21.",
+          "Thirty days a year of the sickness of a child were deducted as an unpaid absence: 399.34 a week."
         ]
       }
     ],

@@ -1904,7 +1904,7 @@
       "valid_to": "2024-12-31",
       "ruleset_id": "ccnl/sanita-aran",
       "ruleset_version": "2026.2",
-      "source_hash": "849ef9bbcb5ca12c67142e816e2452058ed8c8103cf19bc98a5e2154f72a46de",
+      "source_hash": "d79ade364e24ef194c93659b7b3f69c719ea1bc7e36c8418b6aa51f6ceab13d8",
       "source_type": "commercial_secondary",
       "owner": "maintainer",
       "wheel_resource": "agreement/sanita-aran.json.gz"
@@ -4638,7 +4638,7 @@
       "valid_to": null,
       "ruleset_id": null,
       "ruleset_version": null,
-      "source_hash": "0bd5a709a991ade3188db2c731ca7fd158414b1a39aee7f4c1bc4fe240af2f0b",
+      "source_hash": "d3966aff91d442d070b09913dca6dd9e171d1c9a74da8fc388dcc562c084766d",
       "source_type": null,
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "census/sanita-aran.json.gz",

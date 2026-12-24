@@ -202,6 +202,30 @@ CCNL daily quota it posts nothing and is `incomplete`
 (`insured_absence_without_daily_quota`). The pay of the month before is the
 monthly pay of the run: its variable pay is not known.
 
+#### Leaves of a public employee
+
+A public administration pays these leaves itself, with ordinary pay (D.Lgs.
+151/2001 art. 2 c. 2): no INPS indemnity and no base of the month before. The
+days are deducted and the share the agreement or the law gives is paid back.
+`work_rules.insured_absence.employer_paid` holds one clause for each leave:
+maternity, paternity, parental, sickness of a child, violence, L. 104/1992.
+
+| Leave | Paid | Pension | TFS or TFR | Credit fund and life insurance |
+|---|---|---|---|---|
+| Paid whole | the share of the clause, 100% | on what is paid | whole | whole |
+| Parental, after the first days | 80% or 30% (art. 34) | on what is paid | on the whole pay | on the whole pay |
+| Parental or sickness of a child, no pay | nothing | none | none | on the whole pay |
+| Extraordinary (art. 42 c. 5) | the last fixed pay, within the ceiling | on what is paid | none | on what is paid |
+
+The first days of parental leave are days of the statutory leave, so they use
+up the months at 80%. The extraordinary leave is set by the law and needs no
+clause; the ceiling is the yearly total less the pension contributions of the
+administration (`extraordinary_leave.yearly_totals`). For the sickness of a
+child the `AbsenceEvent` of reason `child_sickness` states `child_born_on` and
+`child_paid_days_before`; each is a `missing_fact` when absent, and a leave paid
+only in part is refused. A leave without a clause in the bundle posts nothing
+and is `incomplete` (`public_leave_clause_unread`).
+
 ### Notice of termination
 
 Art. 2118 c.c. leaves the notice of an open-ended employment to the

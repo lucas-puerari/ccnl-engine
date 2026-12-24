@@ -14,6 +14,7 @@ from decimal import Decimal
 from typing import TYPE_CHECKING
 
 from ccnl_engine.absence.insured.handlers import _span
+from ccnl_engine.absence.insured.hours.rules import hours_pay
 from ccnl_engine.absence.insured.issue.rules import no_quota
 from ccnl_engine.absence.insured.parental.handlers import (
     PARENTAL,
@@ -22,8 +23,8 @@ from ccnl_engine.absence.insured.parental.handlers import (
 )
 from ccnl_engine.absence.insured.parental.hourly.agreement import agreement_issue
 from ccnl_engine.absence.insured.parental.hourly.handlers import (
+    HOURS_UNDERIVED,
     _day_hours,
-    _deduction,
     _limitations,
 )
 from ccnl_engine.absence.insured.parental.hourly.rules import allocate_hours
@@ -154,7 +155,9 @@ def handle_public_parental_hours(
     issues = _fact_issues(
         before is None, missing_sixth_end=False, cohort_unknown=unknown
     )
-    deduction = _deduction(event, span, terms, ctx)
+    deduction = hours_pay(
+        event.hours, span, ctx.hourly, PARENTAL, HOURS_UNDERIVED, whole=True
+    )
     hours = event.hours_within(*span)
     if isinstance(deduction, CalculationIssue):
         issues.append(deduction)

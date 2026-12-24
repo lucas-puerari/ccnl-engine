@@ -133,7 +133,7 @@ def _hours(
         issue of an hourly base that cannot be derived.
     """
     taken = tuple(item for item in hours if span[0] <= item.day <= span[1])
-    deduction = hours_pay(taken, span, ctx.hourly, *where)
+    deduction = hours_pay(taken, span, ctx.hourly, *where, whole=True)
     if isinstance(deduction, CalculationIssue):
         return _ZERO, _ZERO, _ZERO, [deduction]
     count = sum((item.hours for item in taken), _ZERO)
