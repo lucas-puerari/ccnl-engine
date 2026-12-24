@@ -131,7 +131,7 @@
       },
       {
         "kind": "info",
-        "text": "SENIORITY (CNEL 105782 art. 22, pp. 41-42, 90): operai at levels 1-6 take one sector quota after four years (by declared category at mixed levels); impiegati up to eight biennial scatti of 6.25% of the tabellare 'in vigore al momento della maturazione dello scatto' plus EUR 279.60, each priced at the amount of the month it started (seniority_increments.priced_at_maturation) and kept at later tranches; on a promotion (SeniorityFact.promotion) the operai take the quota of the new level, the matured scatti of the impiegati and quadri keep the amount of the level of origin (on_promotion.kept_fixed), read at the run date: a scatto repriced by a later tranche of the old level is paid the higher amount (worker-favourable), and a worker paid less states EarnedIncrements. A scatto matured before July 2021 takes the July 2021 amount, the first of the series; a worker paid less states it through EarnedIncrements. The 50% ceiling cannot bind: eight scatti of 6.25% are 50%, each priced on a tabellare no higher than the current one. From July 2025 the amounts are those of the appendix of 6 August 2025 (CNEL 234752 p. 4), before it those of the appendix of 8 June 2021. Recognised sector service across contract changes is SeniorityFact.",
+        "text": "SENIORITY (CNEL 105782 art. 22, pp. 41-42, 90): operai at levels 1-6 take one sector quota after four years (by declared category at mixed levels); impiegati up to eight biennial scatti of 6.25% of the tabellare 'in vigore al momento della maturazione dello scatto' plus EUR 279.60, each priced at the amount of the month it started (seniority_increments.priced_at_maturation) and kept at later tranches; on a promotion (SeniorityFact.promotion) the operai take the quota of the new level, the matured scatti of the impiegati and quadri keep the amount of the level of origin (on_promotion.kept_fixed) in force when each of them matured ('mantiene l'importo in cifra degli aumenti maturati'): a later tranche of the old level does not raise them. A worker paid another amount states EarnedIncrements. A scatto matured before July 2021 takes the July 2021 amount, the first of the series; a worker paid less states it through EarnedIncrements. The 50% ceiling cannot bind: eight scatti of 6.25% are 50%, each priced on a tabellare no higher than the current one. From July 2025 the amounts are those of the appendix of 6 August 2025 (CNEL 234752 p. 4), before it those of the appendix of 8 June 2021. Recognised sector service across contract changes is SeniorityFact.",
         "capability": "seniority"
       },
       {
@@ -8940,7 +8940,7 @@
     "effective_until": null,
     "source": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/234754",
     "verification_status": "unverified",
-    "source_hash": "3a0a4c4af90e25b68666424f5328b1a72ae6b434b3ca5b71c3d0ddedf7ae9d4e",
+    "source_hash": "82559321e94ab740e8131778a83d7f4c4647e5459ad31c9def90ef01b4419ef1",
     "published_at": "2026-12-23",
     "source_type": "official_primary"
   },

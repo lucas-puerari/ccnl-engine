@@ -132,9 +132,9 @@ def test_the_scatti_are_eight(ccnl: str) -> None:
     ("ccnl", "category", "amount"),
     [
         (ANIP, OPERAIO, "63.15"),
-        (ANIP, IMPIEGATO, "132.36"),
+        (ANIP, IMPIEGATO, "127.98"),
         (COOP, OPERAIO, "63.15"),
-        (COOP, IMPIEGATO, "137.36"),
+        (COOP, IMPIEGATO, "127.98"),
     ],
     ids=[
         "anip-operaio",
@@ -146,8 +146,9 @@ def test_the_scatti_are_eight(ccnl: str) -> None:
 def test_the_passage_of_level(ccnl: str, category: WorkerCategory, amount: str) -> None:
     """From level 2 to 4 in January 2025, in service since January 2021.
 
-    The impiegato keeps two scatti of level 2, 66.18 or 68.68 each on the
-    table of the run; the operaio takes the amount of the level of today.
+    The impiegato keeps two scatti of level 2 in figures, 62.43 of January
+    2023 and 65.55 of January 2025; the operaio takes the amount of the level
+    of today.
     """
     fact = SeniorityFact(
         62,

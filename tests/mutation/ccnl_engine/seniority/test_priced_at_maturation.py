@@ -121,7 +121,7 @@ def test_operai_quota_is_the_fixed_sector_amount() -> None:
 
 
 def test_promotion_keeps_the_matured_scatti_fixed() -> None:
-    """Two level-5 scatti at promotion to 6, a third later: 2 x 80.03 + 95.22."""
+    """Level 5 in March 2022 and 2024, level 6 in 2026: 73.60 + 77.62 + 95.22."""
     rule = _RULES.on_promotion
     assert rule is not None
     assert rule.kept_fixed
@@ -134,7 +134,7 @@ def test_promotion_keeps_the_matured_scatti_fixed() -> None:
         72,
         date(2026, 3, 1),
         worker_category=WorkerCategory.IMPIEGATO,
-    ) == Decimal("255.28")
+    ) == Decimal("246.44")
 
 
 @pytest.mark.parametrize(

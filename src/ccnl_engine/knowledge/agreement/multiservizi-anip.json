@@ -209,7 +209,7 @@
       },
       {
         "kind": "info",
-        "text": "SENIORITY (CNEL 105782 art. 22, pp. 41-42, 90): operai at levels 1-6 take one sector quota after four years (by declared category at mixed levels); impiegati up to eight biennial scatti of 6.25% of the tabellare 'in vigore al momento della maturazione dello scatto' plus EUR 279.60, each priced at the amount of the month it started (seniority_increments.priced_at_maturation) and kept at later tranches; on a promotion (SeniorityFact.promotion) the operai take the quota of the new level, the matured scatti of the impiegati and quadri keep the amount of the level of origin (on_promotion.kept_fixed), read at the run date: a scatto repriced by a later tranche of the old level is paid the higher amount (worker-favourable), and a worker paid less states EarnedIncrements. A scatto matured before July 2021 takes the July 2021 amount, the first of the series; a worker paid less states it through EarnedIncrements. The 50% ceiling cannot bind: eight scatti of 6.25% are 50%, each priced on a tabellare no higher than the current one. The impiegati scatti of levels 2-4 are those of the appendix signed on 8 June 2021 (PDF p. 85); its July 2025 column is provisional under art. 73 (anip_ipca_consuntivo). Recognised sector service across contract changes is SeniorityFact.",
+        "text": "SENIORITY (CNEL 105782 art. 22, pp. 41-42, 90): operai at levels 1-6 take one sector quota after four years (by declared category at mixed levels); impiegati up to eight biennial scatti of 6.25% of the tabellare 'in vigore al momento della maturazione dello scatto' plus EUR 279.60, each priced at the amount of the month it started (seniority_increments.priced_at_maturation) and kept at later tranches; on a promotion (SeniorityFact.promotion) the operai take the quota of the new level, the matured scatti of the impiegati and quadri keep the amount of the level of origin (on_promotion.kept_fixed) in force when each of them matured ('mantiene l'importo in cifra degli aumenti maturati'): a later tranche of the old level does not raise them. A worker paid another amount states EarnedIncrements. A scatto matured before July 2021 takes the July 2021 amount, the first of the series; a worker paid less states it through EarnedIncrements. The 50% ceiling cannot bind: eight scatti of 6.25% are 50%, each priced on a tabellare no higher than the current one. The impiegati scatti of levels 2-4 are those of the appendix signed on 8 June 2021 (PDF p. 85); its July 2025 column is provisional under art. 73 (anip_ipca_consuntivo). Recognised sector service across contract changes is SeniorityFact.",
         "capability": "seniority"
       },
       {
@@ -7933,7 +7933,7 @@
     "effective_until": null,
     "source": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/139292",
     "verification_status": "unverified",
-    "source_hash": "1315f0c979f7352549160f707fc8a22090b9af85e4caf9ec83bbc7c2c21e2de9",
+    "source_hash": "4f620b8b786505d80c3013265c8c46188ce58bafe8994d0f00a2fcd9dace253b",
     "published_at": "2026-09-07",
     "source_type": "official_primary"
   },
