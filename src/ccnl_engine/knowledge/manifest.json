@@ -1394,7 +1394,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/logistica-trasporto-confetra-viaggiante",
       "ruleset_version": "2026.2",
-      "source_hash": "5d65aa5e45a32de7b689c370e0cc1220661c182768190f98a4fa201679b1f26b",
+      "source_hash": "460ca3fd5af73f615683aa8469d4f99a7de1aa93dc5a729a6981e705a5de4ce8",
       "source_type": "contracting_party",
       "owner": "maintainer",
       "wheel_resource": "agreement/logistica-trasporto-confetra-viaggiante.json.gz"
@@ -1411,7 +1411,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/logistica-trasporto-confetra",
       "ruleset_version": "2026.2",
-      "source_hash": "9f9824e1adbfff7e8ca42071c7854fea1e005901a3d2b8bfe112139955bcc1cb",
+      "source_hash": "a6dc4b730fe2edf03277df4280e749ce28e9d84cb7849c053b498297a9c7b64e",
       "source_type": "contracting_party",
       "owner": "maintainer",
       "wheel_resource": "agreement/logistica-trasporto-confetra.json.gz"

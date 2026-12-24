@@ -9659,7 +9659,7 @@
     "effective_until": null,
     "source": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
     "verification_status": "unverified",
-    "source_hash": "9f9824e1adbfff7e8ca42071c7854fea1e005901a3d2b8bfe112139955bcc1cb",
+    "source_hash": "a6dc4b730fe2edf03277df4280e749ce28e9d84cb7849c053b498297a9c7b64e",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -12773,9 +12773,9 @@
     "insured_absence": {
       "maternity": {
         "integration_rate": "1",
-        "integration_days": 150,
+        "integration_months": 5,
         "next_integration_rate": "0.5",
-        "next_integration_days": 30,
+        "next_integration_months": 1,
         "parental_sixth_month": true,
         "net_basis": true,
         "provenance": {
@@ -12792,16 +12792,16 @@
             "section": "Parte speciale, sezione prima, Art. 64, comma 1(b)",
             "quote": "corrispondere ad ogni fine mese, mediante integrazione con gli stessi criteri previsti dal precedente art.63 di quanto le lavoratrici percepiscono per atti di previdenza a cui l'azienda è tenuta per disposizioni di legge, l'intera retribuzione globale mensile per i primi 5 mesi della sua assenza ed il 50% di essa per il 6° mese."
           },
-          "transformation": "First 150 calendar days from the recorded leave start target the full monthly global pay; the following 30 calendar days target 50% of that pay. Both targets include the INPS indemnity, so employer integration cannot be negative. Thirty-day months are the existing engine convention for five months = 150 days; the source itself specifies months, not a calendar-day conversion. When the following 30 days after compulsory maternity leave are parental leave, those days also target 50% of global pay net of the INPS parental indemnity. The integration follows 'gli stessi criteri previsti dal precedente art.63': art. 63 A c. 14 (p. 88) sets against the top-up 'unicamente la parte di indennità afferente la normale retribuzione globale mensile di cui all'art.61 del CCNL comma 1 punti 1, 2, 3, 4 e 6 aumentata figurativamente dell'incidenza contributiva a carico del dipendente': a gross target, with that part of the indemnity divided by one less the worker's INPS rate, IRPEF left out. The ratei of the extra months in the INPS daily base are not set against the top-up and stay with the worker; the 50% of the sixth month is of a thirtieth of the monthly pay for each day.",
+          "transformation": "integration_months 5 and next_integration_months 1: months of the calendar, as the clause counts them, from the first day of the leave, which c. 2 sets at the early interdiction where there is one. The first five target the full monthly global pay, the sixth 50% of that pay. Both targets include the INPS indemnity, so employer integration cannot be negative. When the month after compulsory maternity leave is parental leave, its days also target 50% of global pay net of the INPS parental indemnity. The integration follows 'gli stessi criteri previsti dal precedente art.63': art. 63 A c. 14 (p. 88) sets against the top-up 'unicamente la parte di indennità afferente la normale retribuzione globale mensile di cui all'art.61 del CCNL comma 1 punti 1, 2, 3, 4 e 6 aumentata figurativamente dell'incidenza contributiva a carico del dipendente': a gross target, with that part of the indemnity divided by one less the worker's INPS rate, IRPEF left out. The ratei of the extra months in the INPS daily base are not set against the top-up and stay with the worker; the 50% of the sixth month is of a thirtieth of the monthly pay for each day.",
           "extraction": {
             "method": "ai",
             "model": "claude-opus-5-6",
-            "extraction_timestamp": "2026-12-22T22:17:43Z",
+            "extraction_timestamp": "2026-12-24T09:54:16Z",
             "effective_from": null,
             "verified_by": "claude-opus-5-6",
-            "verified_at": "2026-12-22T22:17:43Z",
+            "verified_at": "2026-12-24T09:54:16Z",
             "verification_status": "verified",
-            "review_id": "2026-12-22-ai-logistica-indemnity-share"
+            "review_id": "2026-12-24-ai-logistica-trasporto-confetra-maternity-months"
           }
         },
         "normal_pay_indemnity": true
@@ -16569,6 +16569,27 @@
         "findings": [
           "The rate and the words are confirmed: 'un’erogazione pari al 1,5% del minimo conglobato' (p. 56).",
           "OPEN: whether that base holds the EPA. The page says neither 'minimo tabellare' nor the whole pay, and the reader finds in it no ground to count the EPA. The file keeps the EPA in, the reading that favours the worker, and declares the other with its amount."
+        ]
+      },
+      {
+        "id": "2026-12-24-ai-logistica-trasporto-confetra-maternity-months",
+        "date": "2026-12-24",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "How long the maternity top-up lasts: art. 64 c. 1 b) and c. 2, p. 90, on the page image.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.insured_absence.maternity"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
+            "sha256": "99d743d0924958c9cea8e80ec97377763090ad2b3b84d1a4bb8aa5900f0d6e24"
+          }
+        ],
+        "findings": [
+          "The clause counts months, 'per i primi 5 mesi della sua assenza ed il 50% di essa per il 6° mese'. The file counted 150 days and 30: the full top-up ended up to three days early, and the sixth month had 30 days whatever its length."
         ]
       }
     ],
