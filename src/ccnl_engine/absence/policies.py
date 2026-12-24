@@ -132,14 +132,27 @@ def verified_rules(terms: HourlyTerms, day: date) -> AbsenceRules | str:
     return rules
 
 
-def _pay_divided(day: date, terms: HourlyTerms, rules: AbsenceRules) -> HourlyBase:
-    """Return the monthly pay an absence on ``day`` divides.
+def _own_base(event: AbsenceEvent, rules: AbsenceRules) -> tuple[str, ...] | None:
+    """Return what the base of the absence rule leaves out for ``event``.
+
+    Returns:
+        ``AbsenceRules.base_excluded``; ``None``, the hourly base, for a
+        reason whose clause names that pay.
+    """
+    named = any(r.hourly_base and r.reason == event.reason for r in rules.reasons)
+    return None if named else rules.base_excluded
+
+
+def _pay_divided(
+    event: AbsenceEvent, terms: HourlyTerms, rules: AbsenceRules
+) -> HourlyBase:
+    """Return the monthly pay ``event`` divides.
 
     Returns:
         The elements ``AbsenceRules.base_excluded`` leaves, those of the
         hourly base without it; never the allowances paid in kind.
     """
-    excluded = rules.base_excluded
+    day, excluded = event.event_date, _own_base(event, rules)
     method = None if excluded is None else HourlyBaseMethod.GROSS_INCL_ALLOWANCES
     base = terms.base(day, _FIELD, _FEATURE, method, excluded=excluded)
     return base.without(in_kind(terms.chain))
@@ -163,7 +176,7 @@ def resolve_absence(event: AbsenceEvent, terms: HourlyTerms) -> AbsenceQuota:
     if isinstance(units, str | Unstated):
         reject_underived(_FIELD, _FEATURE, day, units, _WHOLE_MONTH)
     count, days = units
-    base = _pay_divided(day, terms, rules)
+    base = _pay_divided(event, terms, rules)
     if days is None:
         return AbsenceQuota(
             money(count * base.rate),

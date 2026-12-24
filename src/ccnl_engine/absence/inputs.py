@@ -100,7 +100,8 @@ class AbsenceEvent:
             that reason (``AbsenceRules.reasons``): paid in part, e.g.
             ``child_sickness``, the deduction is the pay less that share; out
             of the seniority, e.g. ``drug_rehabilitation``, the days suspend
-            the accrual.  The run where such a leave ends asks for
+            the accrual; taken off a smaller pay, e.g. ``strike``.  The run
+            where such an unpaid leave ends asks for
             ``Employment.seniority`` without it; a leave that ends on the
             last day of a month gives no such notice, since it may go on and
             the state keeps no absence for the next run to see.

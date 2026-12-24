@@ -496,11 +496,14 @@
         "section": "Art. 84 c. 8"
       },
       "discriminant": "eleven_days_to_six_months",
-      "rule": "ccnl/sanita-aran:disciplinary_suspension",
+      "rule": "src/ccnl_engine/knowledge/agreement/sanita-aran.json#work_rules.absence_rules",
       "calculation": "disciplinary_suspension",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Needs the whole monthly pay in the deduction of a part of a month (row disciplinary_suspension_ten_days_unpaid). A whole month is right."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_sanita_hours_text.py::test_an_unpaid_absence_takes_off_the_whole_pay[a-day]",
+        "tests/knowledge/ccnl_engine/working_time/test_sanita_hours_text.py::test_an_unpaid_absence_takes_off_the_whole_pay[a-suspension-of-ten-days]"
+      ],
+      "remediation": "Recheck Art. 84 c. 8 (CCNL 2.11.2022, PDF p. 125): \"privazione della retribuzione\". The caller states the days as an AbsenceEvent of reason disciplinary_suspension."
     },
     {
       "id": "disciplinary_suspension_ten_days_unpaid",
@@ -511,11 +514,14 @@
         "section": "Art. 84 c. 4"
       },
       "discriminant": "ten_days_unpaid",
-      "rule": "ccnl/sanita-aran:disciplinary_suspension",
+      "rule": "src/ccnl_engine/knowledge/agreement/sanita-aran.json#work_rules.absence_rules",
       "calculation": "disciplinary_suspension",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Needs the whole monthly pay in the deduction (art. 59 c. 2 c): the day is taken off on the tabellare alone, the base of the strike. A nurse loses 79.87 a day in place of 88.39. A whole month is right."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_sanita_hours_text.py::test_an_unpaid_absence_takes_off_the_whole_pay[a-day]",
+        "tests/knowledge/ccnl_engine/working_time/test_sanita_hours_text.py::test_an_unpaid_absence_takes_off_the_whole_pay[a-suspension-of-ten-days]"
+      ],
+      "remediation": "Recheck Art. 84 c. 4 (CCNL 2.11.2022, PDF p. 124): \"privazione della retribuzione\". The caller states the days as an AbsenceEvent of reason disciplinary_suspension."
     },
     {
       "id": "emergency_department_allowance_local_rate",

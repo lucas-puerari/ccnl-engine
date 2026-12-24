@@ -35,7 +35,7 @@ A nurse has 2,076.58 of tabellare and, with the allowances, 2,298.21 a month.
 
 from __future__ import annotations
 
-from datetime import date
+from datetime import date, timedelta
 from decimal import Decimal
 from typing import Any
 
@@ -148,14 +148,44 @@ def test_a_strike_of_a_day() -> None:
         working_days=1,
         no_pay_due=True,
         suspends_accrual=False,
+        reason="strike",
     )
 
     assert paid(run(3, strike), "_evt0") == Decimal("79.87")
 
 
+@pytest.mark.parametrize(
+    ("hours", "days", "reason", "withheld"),
+    [
+        ("7.2", 1, None, "88.39"),
+        ("36", 5, None, "441.96"),
+        ("2", None, None, "29.46"),
+        ("72", 10, "disciplinary_suspension", "883.93"),
+    ],
+    ids=["a-day", "a-week", "two-hours", "a-suspension-of-ten-days"],
+)
+def test_an_unpaid_absence_takes_off_the_whole_pay(
+    hours: str, days: int | None, reason: str | None, withheld: str
+) -> None:
+    """Art. 59 cc. 2-4: 2,298.21 of lett. c), over 26 a day and 156 an hour."""
+    absence = AbsenceEvent(
+        _DAY,
+        Decimal(hours),
+        end_date=None if days is None else _DAY + timedelta(days=days - 1),
+        working_days=days,
+        no_pay_due=False,
+        suspends_accrual=False,
+        reason=reason,
+    )
+
+    assert paid(run(3, absence), "_evt0") == Decimal(withheld)
+
+
 def test_a_strike_of_two_hours() -> None:
     """2,076.58 / 156 is 13.3114 an hour, without the rateo of the overtime."""
-    strike = AbsenceEvent(_DAY, Decimal(2), no_pay_due=True, suspends_accrual=False)
+    strike = AbsenceEvent(
+        _DAY, Decimal(2), no_pay_due=True, suspends_accrual=False, reason="strike"
+    )
 
     assert paid(run(3, strike), "_evt0") == Decimal("26.62")
 
@@ -218,6 +248,7 @@ def test_the_differenziale_in_the_pay_and_in_its_hour() -> None:
         working_days=1,
         no_pay_due=True,
         suspends_accrual=False,
+        reason="strike",
     )
     december = PayrollRun.thirteenth(2026, 12)
 

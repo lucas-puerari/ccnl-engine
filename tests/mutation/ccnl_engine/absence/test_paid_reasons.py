@@ -93,3 +93,27 @@ def test_the_shares_increase_in_date() -> None:
     data["shares"] = list(reversed(data["shares"]))
     with pytest.raises(ValidationError, match="increase in date"):
         AbsenceReason.model_validate(data)
+
+
+@pytest.mark.parametrize(
+    "effects",
+    [
+        {"shares": []},
+        {"hourly_base": True},
+        {"shares": [], "hourly_base": True, "suspends_accrual": True},
+    ],
+    ids=["none", "shares-and-base", "accrual-and-base"],
+)
+def test_a_reason_has_one_effect(effects: dict[str, object]) -> None:
+    """Shares, the accrual suspended, or the pay of the hourly base."""
+    data = {**_paid()[0].model_dump(), **effects}
+
+    with pytest.raises(ValidationError, match="one of the three"):
+        AbsenceReason.model_validate(data)
+
+
+def test_a_reason_of_the_hourly_base_alone_is_valid() -> None:
+    """The strike of Comparto Sanità has no share of the pay."""
+    data = {**_paid()[0].model_dump(), "shares": [], "hourly_base": True}
+
+    assert AbsenceReason.model_validate(data).hourly_base
