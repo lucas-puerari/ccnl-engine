@@ -79,6 +79,13 @@ def validate_episode(episode: SicknessEpisode) -> None:
         minimum=Decimal(0),
         optional=True,
     )
+    require_decimal(
+        episode.wage_guarantee_net,
+        f"{_OWNER}.wage_guarantee_net",
+        feature=_FEATURE,
+        minimum=Decimal(0),
+        optional=True,
+    )
     if episode.short_absence_exempt is not None:
         require_bool(
             episode.short_absence_exempt,
