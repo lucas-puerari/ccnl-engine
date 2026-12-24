@@ -11598,7 +11598,7 @@
     "effective_until": null,
     "source": "https://www.uiltrasporti.it/wp-content/uploads/2025/03/TABELLA-AUTOFERRO.pdf",
     "verification_status": "unverified",
-    "source_hash": "dacdf0d1453b5d2d43ac3a262d03405a2949b1ec4d7017eb46c30455fbb267cb",
+    "source_hash": "05c1bde89dca232614aa19193b93869f136d4b63606d9105544fc8d142efc7ec",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -12914,6 +12914,38 @@
       }
     },
     "insured_absence": {
+      "maternity": {
+        "integration_rate": "1",
+        "integration_months": 5,
+        "net_basis": false,
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "cnel-728",
+              "title": "Ipotesi di accordo 27 novembre 2000 di rinnovo del CCNL Autoferrotranvieri-Internavigatori, Federtrasporti, Fenit, ANAV, FILT-CGIL, FIT-CISL, Uiltrasporti (deposito CNEL I022, typed text, plain Latin-1 served as I022000.rtf)",
+              "kind": "cnel",
+              "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/728",
+              "published_on": "2000-11-27",
+              "sha256": "c836884cef2dcca81dcc04a6ceb527047a368b0f5ab750d2e88f18199f2da129"
+            },
+            "section": "Art. 8 - Trattamento di maternità",
+            "quote": "Durante il periodo di astensione obbligatoria dal lavoro di cui all'art. 4, comma 1, legge 30.12.71 n. 1204, così come novellata dalla legge n. 53/00, e comunque per un periodo complessivo non superiore a 5 mesi, la lavoratrice ha diritto a un'indennità integrativa di quella a carico INPS, da corrispondersi a carico del datore di lavoro, in modo da raggiungere il 100% della quota giornaliera della retribuzione spettante."
+          },
+          "transformation": "Top-up of the INPS indemnity to 100% of the daily pay. integration_months 5: five months of the calendar from the first day of the leave. net_basis false: the clause measures the retribuzione without saying netta. The whole INPS indemnity is set against the top-up, the quotas of the extra months included.",
+          "note": "Typed text deposited at the CNEL, with no page; the integrated text of February 2013 has the same words at PDF p. 88. The nota a verbale caps the top-up at the difference between the INPS measure of 2000, 80%, and 100% of the daily pay. The cap is not modelled: with an INPS base below the monthly pay the top-up can exceed 20% of it.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-24T09:23:31Z",
+            "effective_from": "2000-11-27",
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-24T09:23:31Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-24-ai-autoferrotranvieri-internavigatori-maternity-top-up"
+          }
+        }
+      },
       "injury": {
         "carenza_rate": "1",
         "integration_bands": [
@@ -13366,6 +13398,27 @@
         ],
         "findings": [
           "The agreements of 2005 (All. 3 and 4) bring the pay of a work injury to the one of the sickness for the whole absence: it was not in the file, and a work injury was paid the measures of the law alone."
+        ]
+      },
+      {
+        "id": "2026-12-24-ai-autoferrotranvieri-internavigatori-maternity-top-up",
+        "date": "2026-12-24",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "The top-up of the compulsory maternity leave: Art. 8 - Trattamento di maternità, typed text.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.insured_absence.maternity"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/728",
+            "sha256": "c836884cef2dcca81dcc04a6ceb527047a368b0f5ab750d2e88f18199f2da129"
+          }
+        ],
+        "findings": [
+          "The file had no maternity rule: the run paid the INPS indemnity alone, with the notice that the treatment of the CCNL was not modelled."
         ]
       }
     ]
