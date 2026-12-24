@@ -37,11 +37,11 @@ and 585.06; June over five years (74.37) 1610.95 and 598.22, serious disease
 A worker injured from 9 January 2026 is on days 51-81 in March, on days
 113-143 in May.  B c. 5 bis recalls c. 12 and not c. 14: the whole INAIL
 indemnity is set against the gross pay, the reading that favours the worker.
-Staff, level 3, in March: INAIL 1946.84 / 168 * 40 / 6 * 31 * 60% = 1436.95;
-top-up 1946.84 - 1436.95 = 509.89 (383.69 under c. 14).  In May the junior one
+Staff, level 3, in March: INAIL 1946.84 / 168 * 39 / 6 * 31 * 60% = 1401.03;
+top-up 1946.84 - 1401.03 = 545.81 (422.77 under c. 14).  In May the junior one
 gets half, below the 75% of INAIL: no top-up; over five years, 2019.65 /
-168 * 40 / 6 * 31 * 75% = 1863.37 and 156.28.  Travelling, level C3, in March:
-INAIL on 2021.61, 1492.14; top-up 529.47 (413.79 under c. 14).
+168 * 39 / 6 * 31 * 75% = 1816.78 and 202.87.  Travelling, level C3, in March:
+INAIL on 2021.61, 1454.84; top-up 566.77 (453.99 under c. 14).
 """
 
 from __future__ import annotations

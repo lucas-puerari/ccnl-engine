@@ -426,9 +426,22 @@
           "verified_at": "2026-10-12T11:23:51Z",
           "review_id": "2026-10-12-ai-travelling"
         },
-        "transformation": "Art. 17 c. 2, right column (personale viaggiante): C3, B3, A3 24.79; F2, E2, D2 24.27; H1 23.24; G1 23.14; I 22.18; L 21.62. Same biennial cadence and 5 bienni as the non-travelling staff (c. 1). Norme transitorie, 'Ex CCNL autotrasporto, spedizione merci e logistica' (p. 41): 'Per i lavoratori assunti prima dell’1 giugno 2000 il numero di scatti è pari a 8': the staff in service on 31 May 2000 has a maximum of 8, except at the firms of Sezione seconda (EmployerProfile.legacy_section_applicable true), whose own transitional rule freezes the increments matured by 30 December 1983 and is not modelled."
+        "transformation": "Art. 17 c. 2, right column (personale viaggiante): C3, B3, A3 24.79; F2, E2, D2 24.27; H1 23.24; G1 23.14; I 22.18; L 21.62. Same biennial cadence and 5 bienni as the non-travelling staff (c. 1). Norme transitorie, 'Ex CCNL autotrasporto, spedizione merci e logistica' (p. 41): 'Per i lavoratori assunti prima dell’1 giugno 2000 il numero di scatti è pari a 8': the staff in service on 31 May 2000 has a maximum of 8, except at the firms of Sezione seconda (EmployerProfile.legacy_section_applicable true), whose own transitional rule freezes the increments matured by 30 December 1983 (frozen_cohort): the worker states them (SeniorityFact.earned). Art. 4 bis c. 3 (p. 16), the hires of a plan agreed with the unions: 'I trattamenti relativi a quanto stabilito dall'art. 17 troveranno applicazione e conseguente maturazione a decorrere dal 4° anno di assunzione', from the third with public incentives (counted_after, 36 and 24 months, by the roles piano_assunzioni and piano_assunzioni_incentivato). The biennia start with the fourth year, 'conseguente maturazione a decorrere': the other reading, the whole service counted once the fourth year begins, gives a hire of 1 January 2019 74.37 instead of 49.58 at C3 in June 2026."
       },
-      "apprentice_level_amount": true
+      "apprentice_level_amount": true,
+      "counted_after": {
+        "piano_assunzioni": 36,
+        "piano_assunzioni_incentivato": 24
+      },
+      "frozen_cohort": {
+        "in_service_on": "1983-12-30",
+        "categories": [
+          "operaio",
+          "impiegato",
+          "quadro"
+        ],
+        "legacy_section": true
+      }
     },
     "accrual_rule": {
       "min_days": 15,
@@ -1602,6 +1615,53 @@
               "review_id": "2026-12-24-ai-logistica-trasporto-confetra-viaggiante-counted-amounts"
             }
           }
+        },
+        {
+          "code": "REPERIBILITA_SEZIONE_SECONDA",
+          "description": "Indennità di reperibilità, 25,82 al mese (art. 76) (Sezione seconda)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2025-01-01",
+                "valid_until": null,
+                "value": "25.82"
+              }
+            ]
+          },
+          "role": "reperibile",
+          "months_per_year": 12,
+          "tfr_relevant": false,
+          "absence_relevant": false,
+          "indemnity_relevant": false,
+          "apprenticeship_pct_relevant": false,
+          "part_time_proportionable": false,
+          "legacy_section": true,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-logistica-testo-unico-2025",
+                "title": "CCNL Logistica, Trasporto Merci e Spedizione 6 dicembre 2024, testo unico (Verbale di accordo 25 settembre 2025)",
+                "kind": "associazione",
+                "url": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
+                "published_on": "2025-09-25",
+                "sha256": "99d743d0924958c9cea8e80ec97377763090ad2b3b84d1a4bb8aa5900f0d6e24"
+              },
+              "page": "95",
+              "section": "Art. 76 cc. 1-2, Indennità di reperibilità (Sezione seconda)",
+              "quote": "l'azienda corrisponderà un'indennità minima di reperibilità di € 25,82 lorde mensili, per dodici mensilità. Tale indennità non ha alcuna incidenza sulla retribuzione da corrispondere per lavoro straordinario, notturno e festivo e relative maggiorazioni."
+            },
+            "transformation": "Role 'reperibile' of Employment.roles, an employer of the Sezione seconda (EmployerProfile.legacy_section_applicable true). Out of the hour (c. 2) and of the TFR, whose list in art. 37 c. 2 is closed; whole for a part-time worker, the sum paying the duty to be found and not the hours worked.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-24T03:03:46Z",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-24T03:03:46Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-24-ai-logistica-trasporto-confetra-viaggiante-plan-hires-and-calls"
+            }
+          }
         }
       ],
       "provenance": {
@@ -2244,6 +2304,53 @@
               "review_id": "2026-12-24-ai-logistica-trasporto-confetra-viaggiante-counted-amounts"
             }
           }
+        },
+        {
+          "code": "REPERIBILITA_SEZIONE_SECONDA",
+          "description": "Indennità di reperibilità, 25,82 al mese (art. 76) (Sezione seconda)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2025-01-01",
+                "valid_until": null,
+                "value": "25.82"
+              }
+            ]
+          },
+          "role": "reperibile",
+          "months_per_year": 12,
+          "tfr_relevant": false,
+          "absence_relevant": false,
+          "indemnity_relevant": false,
+          "apprenticeship_pct_relevant": false,
+          "part_time_proportionable": false,
+          "legacy_section": true,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-logistica-testo-unico-2025",
+                "title": "CCNL Logistica, Trasporto Merci e Spedizione 6 dicembre 2024, testo unico (Verbale di accordo 25 settembre 2025)",
+                "kind": "associazione",
+                "url": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
+                "published_on": "2025-09-25",
+                "sha256": "99d743d0924958c9cea8e80ec97377763090ad2b3b84d1a4bb8aa5900f0d6e24"
+              },
+              "page": "95",
+              "section": "Art. 76 cc. 1-2, Indennità di reperibilità (Sezione seconda)",
+              "quote": "l'azienda corrisponderà un'indennità minima di reperibilità di € 25,82 lorde mensili, per dodici mensilità. Tale indennità non ha alcuna incidenza sulla retribuzione da corrispondere per lavoro straordinario, notturno e festivo e relative maggiorazioni."
+            },
+            "transformation": "Role 'reperibile' of Employment.roles, an employer of the Sezione seconda (EmployerProfile.legacy_section_applicable true). Out of the hour (c. 2) and of the TFR, whose list in art. 37 c. 2 is closed; whole for a part-time worker, the sum paying the duty to be found and not the hours worked.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-24T03:03:46Z",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-24T03:03:46Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-24-ai-logistica-trasporto-confetra-viaggiante-plan-hires-and-calls"
+            }
+          }
         }
       ],
       "provenance": {
@@ -2881,6 +2988,53 @@
               "verified_at": "2026-12-24T01:56:12Z",
               "verification_status": "verified",
               "review_id": "2026-12-24-ai-logistica-trasporto-confetra-viaggiante-counted-amounts"
+            }
+          }
+        },
+        {
+          "code": "REPERIBILITA_SEZIONE_SECONDA",
+          "description": "Indennità di reperibilità, 25,82 al mese (art. 76) (Sezione seconda)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2025-01-01",
+                "valid_until": null,
+                "value": "25.82"
+              }
+            ]
+          },
+          "role": "reperibile",
+          "months_per_year": 12,
+          "tfr_relevant": false,
+          "absence_relevant": false,
+          "indemnity_relevant": false,
+          "apprenticeship_pct_relevant": false,
+          "part_time_proportionable": false,
+          "legacy_section": true,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-logistica-testo-unico-2025",
+                "title": "CCNL Logistica, Trasporto Merci e Spedizione 6 dicembre 2024, testo unico (Verbale di accordo 25 settembre 2025)",
+                "kind": "associazione",
+                "url": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
+                "published_on": "2025-09-25",
+                "sha256": "99d743d0924958c9cea8e80ec97377763090ad2b3b84d1a4bb8aa5900f0d6e24"
+              },
+              "page": "95",
+              "section": "Art. 76 cc. 1-2, Indennità di reperibilità (Sezione seconda)",
+              "quote": "l'azienda corrisponderà un'indennità minima di reperibilità di € 25,82 lorde mensili, per dodici mensilità. Tale indennità non ha alcuna incidenza sulla retribuzione da corrispondere per lavoro straordinario, notturno e festivo e relative maggiorazioni."
+            },
+            "transformation": "Role 'reperibile' of Employment.roles, an employer of the Sezione seconda (EmployerProfile.legacy_section_applicable true). Out of the hour (c. 2) and of the TFR, whose list in art. 37 c. 2 is closed; whole for a part-time worker, the sum paying the duty to be found and not the hours worked.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-24T03:03:46Z",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-24T03:03:46Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-24-ai-logistica-trasporto-confetra-viaggiante-plan-hires-and-calls"
             }
           }
         }
@@ -3525,6 +3679,53 @@
               "review_id": "2026-12-24-ai-logistica-trasporto-confetra-viaggiante-counted-amounts"
             }
           }
+        },
+        {
+          "code": "REPERIBILITA_SEZIONE_SECONDA",
+          "description": "Indennità di reperibilità, 25,82 al mese (art. 76) (Sezione seconda)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2025-01-01",
+                "valid_until": null,
+                "value": "25.82"
+              }
+            ]
+          },
+          "role": "reperibile",
+          "months_per_year": 12,
+          "tfr_relevant": false,
+          "absence_relevant": false,
+          "indemnity_relevant": false,
+          "apprenticeship_pct_relevant": false,
+          "part_time_proportionable": false,
+          "legacy_section": true,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-logistica-testo-unico-2025",
+                "title": "CCNL Logistica, Trasporto Merci e Spedizione 6 dicembre 2024, testo unico (Verbale di accordo 25 settembre 2025)",
+                "kind": "associazione",
+                "url": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
+                "published_on": "2025-09-25",
+                "sha256": "99d743d0924958c9cea8e80ec97377763090ad2b3b84d1a4bb8aa5900f0d6e24"
+              },
+              "page": "95",
+              "section": "Art. 76 cc. 1-2, Indennità di reperibilità (Sezione seconda)",
+              "quote": "l'azienda corrisponderà un'indennità minima di reperibilità di € 25,82 lorde mensili, per dodici mensilità. Tale indennità non ha alcuna incidenza sulla retribuzione da corrispondere per lavoro straordinario, notturno e festivo e relative maggiorazioni."
+            },
+            "transformation": "Role 'reperibile' of Employment.roles, an employer of the Sezione seconda (EmployerProfile.legacy_section_applicable true). Out of the hour (c. 2) and of the TFR, whose list in art. 37 c. 2 is closed; whole for a part-time worker, the sum paying the duty to be found and not the hours worked.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-24T03:03:46Z",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-24T03:03:46Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-24-ai-logistica-trasporto-confetra-viaggiante-plan-hires-and-calls"
+            }
+          }
         }
       ],
       "provenance": {
@@ -4162,6 +4363,53 @@
               "verified_at": "2026-12-24T01:56:12Z",
               "verification_status": "verified",
               "review_id": "2026-12-24-ai-logistica-trasporto-confetra-viaggiante-counted-amounts"
+            }
+          }
+        },
+        {
+          "code": "REPERIBILITA_SEZIONE_SECONDA",
+          "description": "Indennità di reperibilità, 25,82 al mese (art. 76) (Sezione seconda)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2025-01-01",
+                "valid_until": null,
+                "value": "25.82"
+              }
+            ]
+          },
+          "role": "reperibile",
+          "months_per_year": 12,
+          "tfr_relevant": false,
+          "absence_relevant": false,
+          "indemnity_relevant": false,
+          "apprenticeship_pct_relevant": false,
+          "part_time_proportionable": false,
+          "legacy_section": true,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-logistica-testo-unico-2025",
+                "title": "CCNL Logistica, Trasporto Merci e Spedizione 6 dicembre 2024, testo unico (Verbale di accordo 25 settembre 2025)",
+                "kind": "associazione",
+                "url": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
+                "published_on": "2025-09-25",
+                "sha256": "99d743d0924958c9cea8e80ec97377763090ad2b3b84d1a4bb8aa5900f0d6e24"
+              },
+              "page": "95",
+              "section": "Art. 76 cc. 1-2, Indennità di reperibilità (Sezione seconda)",
+              "quote": "l'azienda corrisponderà un'indennità minima di reperibilità di € 25,82 lorde mensili, per dodici mensilità. Tale indennità non ha alcuna incidenza sulla retribuzione da corrispondere per lavoro straordinario, notturno e festivo e relative maggiorazioni."
+            },
+            "transformation": "Role 'reperibile' of Employment.roles, an employer of the Sezione seconda (EmployerProfile.legacy_section_applicable true). Out of the hour (c. 2) and of the TFR, whose list in art. 37 c. 2 is closed; whole for a part-time worker, the sum paying the duty to be found and not the hours worked.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-24T03:03:46Z",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-24T03:03:46Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-24-ai-logistica-trasporto-confetra-viaggiante-plan-hires-and-calls"
             }
           }
         }
@@ -4888,6 +5136,53 @@
               "review_id": "2026-12-24-ai-logistica-trasporto-confetra-viaggiante-counted-amounts"
             }
           }
+        },
+        {
+          "code": "REPERIBILITA_SEZIONE_SECONDA",
+          "description": "Indennità di reperibilità, 25,82 al mese (art. 76) (Sezione seconda)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2025-01-01",
+                "valid_until": null,
+                "value": "25.82"
+              }
+            ]
+          },
+          "role": "reperibile",
+          "months_per_year": 12,
+          "tfr_relevant": false,
+          "absence_relevant": false,
+          "indemnity_relevant": false,
+          "apprenticeship_pct_relevant": false,
+          "part_time_proportionable": false,
+          "legacy_section": true,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-logistica-testo-unico-2025",
+                "title": "CCNL Logistica, Trasporto Merci e Spedizione 6 dicembre 2024, testo unico (Verbale di accordo 25 settembre 2025)",
+                "kind": "associazione",
+                "url": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
+                "published_on": "2025-09-25",
+                "sha256": "99d743d0924958c9cea8e80ec97377763090ad2b3b84d1a4bb8aa5900f0d6e24"
+              },
+              "page": "95",
+              "section": "Art. 76 cc. 1-2, Indennità di reperibilità (Sezione seconda)",
+              "quote": "l'azienda corrisponderà un'indennità minima di reperibilità di € 25,82 lorde mensili, per dodici mensilità. Tale indennità non ha alcuna incidenza sulla retribuzione da corrispondere per lavoro straordinario, notturno e festivo e relative maggiorazioni."
+            },
+            "transformation": "Role 'reperibile' of Employment.roles, an employer of the Sezione seconda (EmployerProfile.legacy_section_applicable true). Out of the hour (c. 2) and of the TFR, whose list in art. 37 c. 2 is closed; whole for a part-time worker, the sum paying the duty to be found and not the hours worked.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-24T03:03:46Z",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-24T03:03:46Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-24-ai-logistica-trasporto-confetra-viaggiante-plan-hires-and-calls"
+            }
+          }
         }
       ],
       "provenance": {
@@ -5610,6 +5905,53 @@
               "verified_at": "2026-12-24T01:56:12Z",
               "verification_status": "verified",
               "review_id": "2026-12-24-ai-logistica-trasporto-confetra-viaggiante-counted-amounts"
+            }
+          }
+        },
+        {
+          "code": "REPERIBILITA_SEZIONE_SECONDA",
+          "description": "Indennità di reperibilità, 25,82 al mese (art. 76) (Sezione seconda)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2025-01-01",
+                "valid_until": null,
+                "value": "25.82"
+              }
+            ]
+          },
+          "role": "reperibile",
+          "months_per_year": 12,
+          "tfr_relevant": false,
+          "absence_relevant": false,
+          "indemnity_relevant": false,
+          "apprenticeship_pct_relevant": false,
+          "part_time_proportionable": false,
+          "legacy_section": true,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-logistica-testo-unico-2025",
+                "title": "CCNL Logistica, Trasporto Merci e Spedizione 6 dicembre 2024, testo unico (Verbale di accordo 25 settembre 2025)",
+                "kind": "associazione",
+                "url": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
+                "published_on": "2025-09-25",
+                "sha256": "99d743d0924958c9cea8e80ec97377763090ad2b3b84d1a4bb8aa5900f0d6e24"
+              },
+              "page": "95",
+              "section": "Art. 76 cc. 1-2, Indennità di reperibilità (Sezione seconda)",
+              "quote": "l'azienda corrisponderà un'indennità minima di reperibilità di € 25,82 lorde mensili, per dodici mensilità. Tale indennità non ha alcuna incidenza sulla retribuzione da corrispondere per lavoro straordinario, notturno e festivo e relative maggiorazioni."
+            },
+            "transformation": "Role 'reperibile' of Employment.roles, an employer of the Sezione seconda (EmployerProfile.legacy_section_applicable true). Out of the hour (c. 2) and of the TFR, whose list in art. 37 c. 2 is closed; whole for a part-time worker, the sum paying the duty to be found and not the hours worked.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-24T03:03:46Z",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-24T03:03:46Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-24-ai-logistica-trasporto-confetra-viaggiante-plan-hires-and-calls"
             }
           }
         }
@@ -6336,6 +6678,53 @@
               "review_id": "2026-12-24-ai-logistica-trasporto-confetra-viaggiante-counted-amounts"
             }
           }
+        },
+        {
+          "code": "REPERIBILITA_SEZIONE_SECONDA",
+          "description": "Indennità di reperibilità, 25,82 al mese (art. 76) (Sezione seconda)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2025-01-01",
+                "valid_until": null,
+                "value": "25.82"
+              }
+            ]
+          },
+          "role": "reperibile",
+          "months_per_year": 12,
+          "tfr_relevant": false,
+          "absence_relevant": false,
+          "indemnity_relevant": false,
+          "apprenticeship_pct_relevant": false,
+          "part_time_proportionable": false,
+          "legacy_section": true,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-logistica-testo-unico-2025",
+                "title": "CCNL Logistica, Trasporto Merci e Spedizione 6 dicembre 2024, testo unico (Verbale di accordo 25 settembre 2025)",
+                "kind": "associazione",
+                "url": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
+                "published_on": "2025-09-25",
+                "sha256": "99d743d0924958c9cea8e80ec97377763090ad2b3b84d1a4bb8aa5900f0d6e24"
+              },
+              "page": "95",
+              "section": "Art. 76 cc. 1-2, Indennità di reperibilità (Sezione seconda)",
+              "quote": "l'azienda corrisponderà un'indennità minima di reperibilità di € 25,82 lorde mensili, per dodici mensilità. Tale indennità non ha alcuna incidenza sulla retribuzione da corrispondere per lavoro straordinario, notturno e festivo e relative maggiorazioni."
+            },
+            "transformation": "Role 'reperibile' of Employment.roles, an employer of the Sezione seconda (EmployerProfile.legacy_section_applicable true). Out of the hour (c. 2) and of the TFR, whose list in art. 37 c. 2 is closed; whole for a part-time worker, the sum paying the duty to be found and not the hours worked.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-24T03:03:46Z",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-24T03:03:46Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-24-ai-logistica-trasporto-confetra-viaggiante-plan-hires-and-calls"
+            }
+          }
         }
       ],
       "provenance": {
@@ -7060,6 +7449,53 @@
               "review_id": "2026-12-24-ai-logistica-trasporto-confetra-viaggiante-counted-amounts"
             }
           }
+        },
+        {
+          "code": "REPERIBILITA_SEZIONE_SECONDA",
+          "description": "Indennità di reperibilità, 25,82 al mese (art. 76) (Sezione seconda)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2025-01-01",
+                "valid_until": null,
+                "value": "25.82"
+              }
+            ]
+          },
+          "role": "reperibile",
+          "months_per_year": 12,
+          "tfr_relevant": false,
+          "absence_relevant": false,
+          "indemnity_relevant": false,
+          "apprenticeship_pct_relevant": false,
+          "part_time_proportionable": false,
+          "legacy_section": true,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-logistica-testo-unico-2025",
+                "title": "CCNL Logistica, Trasporto Merci e Spedizione 6 dicembre 2024, testo unico (Verbale di accordo 25 settembre 2025)",
+                "kind": "associazione",
+                "url": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
+                "published_on": "2025-09-25",
+                "sha256": "99d743d0924958c9cea8e80ec97377763090ad2b3b84d1a4bb8aa5900f0d6e24"
+              },
+              "page": "95",
+              "section": "Art. 76 cc. 1-2, Indennità di reperibilità (Sezione seconda)",
+              "quote": "l'azienda corrisponderà un'indennità minima di reperibilità di € 25,82 lorde mensili, per dodici mensilità. Tale indennità non ha alcuna incidenza sulla retribuzione da corrispondere per lavoro straordinario, notturno e festivo e relative maggiorazioni."
+            },
+            "transformation": "Role 'reperibile' of Employment.roles, an employer of the Sezione seconda (EmployerProfile.legacy_section_applicable true). Out of the hour (c. 2) and of the TFR, whose list in art. 37 c. 2 is closed; whole for a part-time worker, the sum paying the duty to be found and not the hours worked.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-24T03:03:46Z",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-24T03:03:46Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-24-ai-logistica-trasporto-confetra-viaggiante-plan-hires-and-calls"
+            }
+          }
         }
       ],
       "provenance": {
@@ -7769,6 +8205,53 @@
               "verified_at": "2026-12-24T01:56:12Z",
               "verification_status": "verified",
               "review_id": "2026-12-24-ai-logistica-trasporto-confetra-viaggiante-counted-amounts"
+            }
+          }
+        },
+        {
+          "code": "REPERIBILITA_SEZIONE_SECONDA",
+          "description": "Indennità di reperibilità, 25,82 al mese (art. 76) (Sezione seconda)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2025-01-01",
+                "valid_until": null,
+                "value": "25.82"
+              }
+            ]
+          },
+          "role": "reperibile",
+          "months_per_year": 12,
+          "tfr_relevant": false,
+          "absence_relevant": false,
+          "indemnity_relevant": false,
+          "apprenticeship_pct_relevant": false,
+          "part_time_proportionable": false,
+          "legacy_section": true,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-logistica-testo-unico-2025",
+                "title": "CCNL Logistica, Trasporto Merci e Spedizione 6 dicembre 2024, testo unico (Verbale di accordo 25 settembre 2025)",
+                "kind": "associazione",
+                "url": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
+                "published_on": "2025-09-25",
+                "sha256": "99d743d0924958c9cea8e80ec97377763090ad2b3b84d1a4bb8aa5900f0d6e24"
+              },
+              "page": "95",
+              "section": "Art. 76 cc. 1-2, Indennità di reperibilità (Sezione seconda)",
+              "quote": "l'azienda corrisponderà un'indennità minima di reperibilità di € 25,82 lorde mensili, per dodici mensilità. Tale indennità non ha alcuna incidenza sulla retribuzione da corrispondere per lavoro straordinario, notturno e festivo e relative maggiorazioni."
+            },
+            "transformation": "Role 'reperibile' of Employment.roles, an employer of the Sezione seconda (EmployerProfile.legacy_section_applicable true). Out of the hour (c. 2) and of the TFR, whose list in art. 37 c. 2 is closed; whole for a part-time worker, the sum paying the duty to be found and not the hours worked.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-24T03:03:46Z",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-24T03:03:46Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-24-ai-logistica-trasporto-confetra-viaggiante-plan-hires-and-calls"
             }
           }
         }
@@ -8495,6 +8978,53 @@
               "review_id": "2026-12-24-ai-logistica-trasporto-confetra-viaggiante-counted-amounts"
             }
           }
+        },
+        {
+          "code": "REPERIBILITA_SEZIONE_SECONDA",
+          "description": "Indennità di reperibilità, 25,82 al mese (art. 76) (Sezione seconda)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2025-01-01",
+                "valid_until": null,
+                "value": "25.82"
+              }
+            ]
+          },
+          "role": "reperibile",
+          "months_per_year": 12,
+          "tfr_relevant": false,
+          "absence_relevant": false,
+          "indemnity_relevant": false,
+          "apprenticeship_pct_relevant": false,
+          "part_time_proportionable": false,
+          "legacy_section": true,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-logistica-testo-unico-2025",
+                "title": "CCNL Logistica, Trasporto Merci e Spedizione 6 dicembre 2024, testo unico (Verbale di accordo 25 settembre 2025)",
+                "kind": "associazione",
+                "url": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
+                "published_on": "2025-09-25",
+                "sha256": "99d743d0924958c9cea8e80ec97377763090ad2b3b84d1a4bb8aa5900f0d6e24"
+              },
+              "page": "95",
+              "section": "Art. 76 cc. 1-2, Indennità di reperibilità (Sezione seconda)",
+              "quote": "l'azienda corrisponderà un'indennità minima di reperibilità di € 25,82 lorde mensili, per dodici mensilità. Tale indennità non ha alcuna incidenza sulla retribuzione da corrispondere per lavoro straordinario, notturno e festivo e relative maggiorazioni."
+            },
+            "transformation": "Role 'reperibile' of Employment.roles, an employer of the Sezione seconda (EmployerProfile.legacy_section_applicable true). Out of the hour (c. 2) and of the TFR, whose list in art. 37 c. 2 is closed; whole for a part-time worker, the sum paying the duty to be found and not the hours worked.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-24T03:03:46Z",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-24T03:03:46Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-24-ai-logistica-trasporto-confetra-viaggiante-plan-hires-and-calls"
+            }
+          }
         }
       ],
       "provenance": {
@@ -9217,6 +9747,53 @@
               "verified_at": "2026-12-24T01:56:12Z",
               "verification_status": "verified",
               "review_id": "2026-12-24-ai-logistica-trasporto-confetra-viaggiante-counted-amounts"
+            }
+          }
+        },
+        {
+          "code": "REPERIBILITA_SEZIONE_SECONDA",
+          "description": "Indennità di reperibilità, 25,82 al mese (art. 76) (Sezione seconda)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2025-01-01",
+                "valid_until": null,
+                "value": "25.82"
+              }
+            ]
+          },
+          "role": "reperibile",
+          "months_per_year": 12,
+          "tfr_relevant": false,
+          "absence_relevant": false,
+          "indemnity_relevant": false,
+          "apprenticeship_pct_relevant": false,
+          "part_time_proportionable": false,
+          "legacy_section": true,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-logistica-testo-unico-2025",
+                "title": "CCNL Logistica, Trasporto Merci e Spedizione 6 dicembre 2024, testo unico (Verbale di accordo 25 settembre 2025)",
+                "kind": "associazione",
+                "url": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
+                "published_on": "2025-09-25",
+                "sha256": "99d743d0924958c9cea8e80ec97377763090ad2b3b84d1a4bb8aa5900f0d6e24"
+              },
+              "page": "95",
+              "section": "Art. 76 cc. 1-2, Indennità di reperibilità (Sezione seconda)",
+              "quote": "l'azienda corrisponderà un'indennità minima di reperibilità di € 25,82 lorde mensili, per dodici mensilità. Tale indennità non ha alcuna incidenza sulla retribuzione da corrispondere per lavoro straordinario, notturno e festivo e relative maggiorazioni."
+            },
+            "transformation": "Role 'reperibile' of Employment.roles, an employer of the Sezione seconda (EmployerProfile.legacy_section_applicable true). Out of the hour (c. 2) and of the TFR, whose list in art. 37 c. 2 is closed; whole for a part-time worker, the sum paying the duty to be found and not the hours worked.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-24T03:03:46Z",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-24T03:03:46Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-24-ai-logistica-trasporto-confetra-viaggiante-plan-hires-and-calls"
             }
           }
         }
@@ -9943,6 +10520,53 @@
               "review_id": "2026-12-24-ai-logistica-trasporto-confetra-viaggiante-counted-amounts"
             }
           }
+        },
+        {
+          "code": "REPERIBILITA_SEZIONE_SECONDA",
+          "description": "Indennità di reperibilità, 25,82 al mese (art. 76) (Sezione seconda)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2025-01-01",
+                "valid_until": null,
+                "value": "25.82"
+              }
+            ]
+          },
+          "role": "reperibile",
+          "months_per_year": 12,
+          "tfr_relevant": false,
+          "absence_relevant": false,
+          "indemnity_relevant": false,
+          "apprenticeship_pct_relevant": false,
+          "part_time_proportionable": false,
+          "legacy_section": true,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-logistica-testo-unico-2025",
+                "title": "CCNL Logistica, Trasporto Merci e Spedizione 6 dicembre 2024, testo unico (Verbale di accordo 25 settembre 2025)",
+                "kind": "associazione",
+                "url": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
+                "published_on": "2025-09-25",
+                "sha256": "99d743d0924958c9cea8e80ec97377763090ad2b3b84d1a4bb8aa5900f0d6e24"
+              },
+              "page": "95",
+              "section": "Art. 76 cc. 1-2, Indennità di reperibilità (Sezione seconda)",
+              "quote": "l'azienda corrisponderà un'indennità minima di reperibilità di € 25,82 lorde mensili, per dodici mensilità. Tale indennità non ha alcuna incidenza sulla retribuzione da corrispondere per lavoro straordinario, notturno e festivo e relative maggiorazioni."
+            },
+            "transformation": "Role 'reperibile' of Employment.roles, an employer of the Sezione seconda (EmployerProfile.legacy_section_applicable true). Out of the hour (c. 2) and of the TFR, whose list in art. 37 c. 2 is closed; whole for a part-time worker, the sum paying the duty to be found and not the hours worked.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-24T03:03:46Z",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-24T03:03:46Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-24-ai-logistica-trasporto-confetra-viaggiante-plan-hires-and-calls"
+            }
+          }
         }
       ],
       "provenance": {
@@ -10051,7 +10675,7 @@
     "effective_until": null,
     "source": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
     "verification_status": "unverified",
-    "source_hash": "83934d9461784ecff1f9022588893bbc231318622bba00f908efb917fa7dd856",
+    "source_hash": "441ff3206dd4e2377c03fd86e8ff7d3b3a795bea3f3969c33523d01a34fa5096",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -10117,7 +10741,8 @@
       },
       "hourly_base_excluded": [
         "EDR_2021",
-        "MANEGGIO_DENARO"
+        "MANEGGIO_DENARO",
+        "REPERIBILITA_SEZIONE_SECONDA"
       ],
       "overtime_bands": [
         {
@@ -10488,6 +11113,49 @@
               "review_id": "2026-12-24-ai-logistica-trasporto-confetra-viaggiante-minor-clauses"
             }
           }
+        },
+        {
+          "code": "OT_FLESSIBILITA",
+          "description": "Ore in regime di flessibilità annuale (art. 59 c. 4), quota del 17%",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2025-01-01",
+                "valid_until": null,
+                "value": "0.17"
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "plurisettimanale"
+          ],
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-logistica-testo-unico-2025",
+                "title": "CCNL Logistica, Trasporto Merci e Spedizione 6 dicembre 2024, testo unico (Verbale di accordo 25 settembre 2025)",
+                "kind": "associazione",
+                "url": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
+                "published_on": "2025-09-25",
+                "sha256": "99d743d0924958c9cea8e80ec97377763090ad2b3b84d1a4bb8aa5900f0d6e24"
+              },
+              "page": "84",
+              "section": "Art. 59 c. 4",
+              "quote": "In regime di flessibilità, per ogni ora prestata oltre il normale orario, ferma restando la compensazione di cui al precedente comma, verrà corrisposta una quota pari al 17% della paga oraria globale, con la retribuzione dello stesso mese in cui è avvenuta la maggiore prestazione."
+            },
+            "transformation": "The premium alone (OvertimeKind.MULTIWEEK): the hour is rested within 180 days. The regime needs an agreement with the RSU or the territorial unions. Arts. 9 and 69 are of the other staff: a driver has no other flexible regime.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-24T03:03:46Z",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-24T03:03:46Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-24-ai-logistica-trasporto-confetra-viaggiante-plan-hires-and-calls"
+            }
+          }
         }
       ],
       "supplement_bands": [
@@ -10663,6 +11331,267 @@
               "verified_at": "2026-12-23T09:15:49Z",
               "verification_status": "verified",
               "review_id": "2026-12-23-ai-logistica-viaggiante-common-part"
+            }
+          }
+        },
+        {
+          "code": "FLESSIBILITA_NON_RECUPERATA",
+          "description": "Ore di flessibilità non recuperate alla fine del rapporto (art. 59 c. 6)",
+          "work": "day_shift",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2025-01-01",
+                "valid_until": null,
+                "value": "0.13"
+              }
+            ]
+          },
+          "service": "flessibilita_non_recuperate",
+          "hours_paid_apart": true,
+          "ordinary_tax": true,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-logistica-testo-unico-2025",
+                "title": "CCNL Logistica, Trasporto Merci e Spedizione 6 dicembre 2024, testo unico (Verbale di accordo 25 settembre 2025)",
+                "kind": "associazione",
+                "url": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
+                "published_on": "2025-09-25",
+                "sha256": "99d743d0924958c9cea8e80ec97377763090ad2b3b84d1a4bb8aa5900f0d6e24"
+              },
+              "page": "84",
+              "section": "Art. 59 c. 6",
+              "quote": "Al lavoratore che non abbia potuto godere dei permessi compensativi a causa della risoluzione del rapporto spetterà la retribuzione relativa alle ore prestate in regime di flessibilità oltre l'orario normale di lavoro maggiorate di una percentuale pari alla differenza intercorrente tra la percentuale di maggiorazione prevista per il lavoro straordinario che sarebbe spettata ed il 17% già erogato"
+            },
+            "transformation": "ShiftWorkEvent in the last run, its hours those not made up by the end: the hour, unpaid until then, and 30% of art. 13 less the 17% paid in the month of the work. Ordinary tax: L. 199/2025 art. 1 c. 10 does not reach overtime pay.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-24T03:03:46Z",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-24T03:03:46Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-24-ai-logistica-trasporto-confetra-viaggiante-plan-hires-and-calls"
+            }
+          }
+        },
+        {
+          "code": "FLESSIBILITA_NON_RECUPERATA_NOTTURNE",
+          "description": "Ore di flessibilità non recuperate alla fine del rapporto (art. 59 c. 6)",
+          "work": "night_shift",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2025-01-01",
+                "valid_until": null,
+                "value": "0.33"
+              }
+            ]
+          },
+          "service": "flessibilita_non_recuperate_notturne",
+          "hours_paid_apart": true,
+          "ordinary_tax": true,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-logistica-testo-unico-2025",
+                "title": "CCNL Logistica, Trasporto Merci e Spedizione 6 dicembre 2024, testo unico (Verbale di accordo 25 settembre 2025)",
+                "kind": "associazione",
+                "url": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
+                "published_on": "2025-09-25",
+                "sha256": "99d743d0924958c9cea8e80ec97377763090ad2b3b84d1a4bb8aa5900f0d6e24"
+              },
+              "page": "84",
+              "section": "Art. 59 c. 6",
+              "quote": "Al lavoratore che non abbia potuto godere dei permessi compensativi a causa della risoluzione del rapporto spetterà la retribuzione relativa alle ore prestate in regime di flessibilità oltre l'orario normale di lavoro maggiorate di una percentuale pari alla differenza intercorrente tra la percentuale di maggiorazione prevista per il lavoro straordinario che sarebbe spettata ed il 17% già erogato"
+            },
+            "transformation": "ShiftWorkEvent in the last run, its hours those not made up by the end: the hour, unpaid until then, and 50% of art. 13 less the 17% paid in the month of the work. Ordinary tax: L. 199/2025 art. 1 c. 10 does not reach overtime pay.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-24T03:03:46Z",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-24T03:03:46Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-24-ai-logistica-trasporto-confetra-viaggiante-plan-hires-and-calls"
+            }
+          }
+        },
+        {
+          "code": "FLESSIBILITA_NON_RECUPERATA_FESTIVE",
+          "description": "Ore di flessibilità non recuperate alla fine del rapporto (art. 59 c. 6)",
+          "work": "day_shift",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2025-01-01",
+                "valid_until": null,
+                "value": "0.48"
+              }
+            ]
+          },
+          "service": "flessibilita_non_recuperate_festive",
+          "hours_paid_apart": true,
+          "ordinary_tax": true,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-logistica-testo-unico-2025",
+                "title": "CCNL Logistica, Trasporto Merci e Spedizione 6 dicembre 2024, testo unico (Verbale di accordo 25 settembre 2025)",
+                "kind": "associazione",
+                "url": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
+                "published_on": "2025-09-25",
+                "sha256": "99d743d0924958c9cea8e80ec97377763090ad2b3b84d1a4bb8aa5900f0d6e24"
+              },
+              "page": "84",
+              "section": "Art. 59 c. 6",
+              "quote": "Al lavoratore che non abbia potuto godere dei permessi compensativi a causa della risoluzione del rapporto spetterà la retribuzione relativa alle ore prestate in regime di flessibilità oltre l'orario normale di lavoro maggiorate di una percentuale pari alla differenza intercorrente tra la percentuale di maggiorazione prevista per il lavoro straordinario che sarebbe spettata ed il 17% già erogato"
+            },
+            "transformation": "ShiftWorkEvent in the last run, its hours those not made up by the end: the hour, unpaid until then, and 65% of art. 13 less the 17% paid in the month of the work. Ordinary tax: L. 199/2025 art. 1 c. 10 does not reach overtime pay.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-24T03:03:46Z",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-24T03:03:46Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-24-ai-logistica-trasporto-confetra-viaggiante-plan-hires-and-calls"
+            }
+          }
+        },
+        {
+          "code": "FLESSIBILITA_NON_RECUPERATA_NOTTURNE_FESTIVE",
+          "description": "Ore di flessibilità non recuperate alla fine del rapporto (art. 59 c. 6)",
+          "work": "night_shift",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2025-01-01",
+                "valid_until": null,
+                "value": "0.58"
+              }
+            ]
+          },
+          "service": "flessibilita_non_recuperate_notturne_festive",
+          "hours_paid_apart": true,
+          "ordinary_tax": true,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-logistica-testo-unico-2025",
+                "title": "CCNL Logistica, Trasporto Merci e Spedizione 6 dicembre 2024, testo unico (Verbale di accordo 25 settembre 2025)",
+                "kind": "associazione",
+                "url": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
+                "published_on": "2025-09-25",
+                "sha256": "99d743d0924958c9cea8e80ec97377763090ad2b3b84d1a4bb8aa5900f0d6e24"
+              },
+              "page": "84",
+              "section": "Art. 59 c. 6",
+              "quote": "Al lavoratore che non abbia potuto godere dei permessi compensativi a causa della risoluzione del rapporto spetterà la retribuzione relativa alle ore prestate in regime di flessibilità oltre l'orario normale di lavoro maggiorate di una percentuale pari alla differenza intercorrente tra la percentuale di maggiorazione prevista per il lavoro straordinario che sarebbe spettata ed il 17% già erogato"
+            },
+            "transformation": "ShiftWorkEvent in the last run, its hours those not made up by the end: the hour, unpaid until then, and 75% of art. 13 less the 17% paid in the month of the work. Ordinary tax: L. 199/2025 art. 1 c. 10 does not reach overtime pay.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-24T03:03:46Z",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-24T03:03:46Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-24-ai-logistica-trasporto-confetra-viaggiante-plan-hires-and-calls"
+            }
+          }
+        },
+        {
+          "code": "CHIAMATA_SENZA_LAVORO",
+          "description": "Operaio chiamato in un giorno lavorativo senza prestazione, 2 ore (art. 76 c. 7) (Sezione seconda)",
+          "work": "day_shift",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2025-01-01",
+                "valid_until": null,
+                "value": "1"
+              }
+            ]
+          },
+          "hours_paid_apart": false,
+          "service": "chiamata_senza_lavoro",
+          "categories": [
+            "operaio"
+          ],
+          "ordinary_tax": true,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-logistica-testo-unico-2025",
+                "title": "CCNL Logistica, Trasporto Merci e Spedizione 6 dicembre 2024, testo unico (Verbale di accordo 25 settembre 2025)",
+                "kind": "associazione",
+                "url": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
+                "published_on": "2025-09-25",
+                "sha256": "99d743d0924958c9cea8e80ec97377763090ad2b3b84d1a4bb8aa5900f0d6e24"
+              },
+              "page": "95",
+              "section": "Art. 76 c. 7 (Sezione seconda)",
+              "quote": "Qualora l'operaio, chiamato a prestare servizio in giorni lavorativi, per motivi non a lui imputabili, non effettui alcuna prestazione d'opera, sarà corrisposta un'indennità non inferiore a 2 ore di retribuzione di fatto."
+            },
+            "transformation": "ShiftWorkEvent of kind day with 2 hours, or more where the firm pays more: the hour alone, no premium. The service code selects the band, which is of the Sezione seconda. The hour and the day hold the EPA: art. 74 names it apart and does not say which pay it enters, and counting it is better for the worker. Without it a C3 has 23.47, not 24.07, in June 2026.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-24T03:03:46Z",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-24T03:03:46Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-24-ai-logistica-trasporto-confetra-viaggiante-plan-hires-and-calls"
+            }
+          }
+        },
+        {
+          "code": "DISPONIBILITA_VIAGGIO",
+          "description": "Tempo di viaggio o di attesa del turno di guida oltre l'orario ordinario, 50% (art. 11 c. 3)",
+          "work": "day_shift",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2025-01-01",
+                "valid_until": null,
+                "value": "0.50"
+              }
+            ]
+          },
+          "hours_paid_apart": false,
+          "service": "disponibilita_viaggio",
+          "ordinary_tax": true,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-logistica-testo-unico-2025",
+                "title": "CCNL Logistica, Trasporto Merci e Spedizione 6 dicembre 2024, testo unico (Verbale di accordo 25 settembre 2025)",
+                "kind": "associazione",
+                "url": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
+                "published_on": "2025-09-25",
+                "sha256": "99d743d0924958c9cea8e80ec97377763090ad2b3b84d1a4bb8aa5900f0d6e24"
+              },
+              "page": "31",
+              "section": "Art. 11 c. 3",
+              "quote": "I seguenti periodi si calcolano, ai soli fini retributivi, in ragione del 50% della loro durata per la sola parte che eccede il limite dell'orario ordinario e non concorrono al computo del lavoro straordinario: a) tempo trascorso in viaggio, per treno, per nave, aereo od altri mezzi di trasporto per la esecuzione dei servizi affidati al lavoratore; b) tempo di attesa del proprio turno di guida nella cabina dell'autotreno guidato da due conducenti"
+            },
+            "transformation": "ShiftWorkEvent of kind day, its hours those of travel or of waiting past the ordinary hours of the week: half of the hour, no overtime premium. The hours inside the ordinary time are in the monthly pay. An agreement on flat pay (c. 8) replaces it.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-24T03:03:46Z",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-24T03:03:46Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-24-ai-logistica-trasporto-confetra-viaggiante-plan-hires-and-calls"
             }
           }
         }
@@ -10901,6 +11830,53 @@
               "verified_by": "claude-opus-5-5",
               "review_id": "2026-12-06-ai-logistica-trasporto-confetra-viaggiante-leave-ledger"
             }
+          },
+          "ramp": {
+            "hired_after": "2000-01-01",
+            "steps": [
+              {
+                "service_months_min": 0,
+                "share": "0.25"
+              },
+              {
+                "service_months_min": 12,
+                "share": "0.625"
+              },
+              {
+                "service_months_min": 24,
+                "share": "0.875"
+              }
+            ],
+            "whole_from": {
+              "piano_assunzioni": 36,
+              "piano_assunzioni_incentivato": 24
+            },
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "ccnl-logistica-testo-unico-2025",
+                  "title": "CCNL Logistica, Trasporto Merci e Spedizione 6 dicembre 2024, testo unico (Verbale di accordo 25 settembre 2025)",
+                  "kind": "associazione",
+                  "url": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
+                  "published_on": "2025-09-25",
+                  "sha256": "99d743d0924958c9cea8e80ec97377763090ad2b3b84d1a4bb8aa5900f0d6e24"
+                },
+                "page": "16",
+                "section": "Art. 4 bis c. 3",
+                "quote": "durante il primo anno di assunzione sarà riconosciuta una maturazione del 30% pari a 12 ore di ROL ed ex festività pari ad 1 giornata e di 1,5 giornate di permessi per il personale viaggiante; Il secondo anno sarà riconosciuta una maturazione del 60% pari a 24 ore di ROL ed ex festività pari a 2,5 giornate e di 2,5 giornate di permessi per il personale viaggiante; Il terzo anno sarà riconosciuta una maturazione del 90% pari a 36 ore di ROL ed ex festività pari a 3,5 giornate e di 4 giornate di permessi per il personale viaggiante"
+              },
+              "transformation": "Roles of Employment.roles: 'piano_assunzioni' for a hire of the plan agreed with the unions (art. 4 bis cc. 1-2), 'piano_assunzioni_incentivato' when the firm has public incentives for it, whole from the third year. The treatment is given once in the working life: a worker who had it with another firm holds neither role, and a worker without the role is hired outside a plan. 1, 2.5 and 3.5 of the 4 days: the days the clause prints, not 30%, 60% and 90% of 4. The role alone selects the worker: the date of hired_after leaves nobody out.",
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2026-12-24T03:03:46Z",
+                "verified_by": "claude-opus-5-6",
+                "verified_at": "2026-12-24T03:03:46Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-24-ai-logistica-trasporto-confetra-viaggiante-plan-hires-and-calls"
+              }
+            }
           }
         },
         {
@@ -10935,6 +11911,53 @@
               "verification_status": "verified",
               "verified_by": "claude-opus-5-5",
               "review_id": "2026-12-06-ai-logistica-trasporto-confetra-viaggiante-leave-ledger"
+            }
+          },
+          "ramp": {
+            "hired_after": "2000-01-01",
+            "steps": [
+              {
+                "service_months_min": 0,
+                "share": "0.3333333333333333333333333333"
+              },
+              {
+                "service_months_min": 12,
+                "share": "0.5555555555555555555555555556"
+              },
+              {
+                "service_months_min": 24,
+                "share": "0.8888888888888888888888888889"
+              }
+            ],
+            "whole_from": {
+              "piano_assunzioni": 36,
+              "piano_assunzioni_incentivato": 24
+            },
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "ccnl-logistica-testo-unico-2025",
+                  "title": "CCNL Logistica, Trasporto Merci e Spedizione 6 dicembre 2024, testo unico (Verbale di accordo 25 settembre 2025)",
+                  "kind": "associazione",
+                  "url": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
+                  "published_on": "2025-09-25",
+                  "sha256": "99d743d0924958c9cea8e80ec97377763090ad2b3b84d1a4bb8aa5900f0d6e24"
+                },
+                "page": "16",
+                "section": "Art. 4 bis c. 3",
+                "quote": "durante il primo anno di assunzione sarà riconosciuta una maturazione del 30% pari a 12 ore di ROL ed ex festività pari ad 1 giornata e di 1,5 giornate di permessi per il personale viaggiante; Il secondo anno sarà riconosciuta una maturazione del 60% pari a 24 ore di ROL ed ex festività pari a 2,5 giornate e di 2,5 giornate di permessi per il personale viaggiante; Il terzo anno sarà riconosciuta una maturazione del 90% pari a 36 ore di ROL ed ex festività pari a 3,5 giornate e di 4 giornate di permessi per il personale viaggiante"
+              },
+              "transformation": "Roles of Employment.roles: 'piano_assunzioni' for a hire of the plan agreed with the unions (art. 4 bis cc. 1-2), 'piano_assunzioni_incentivato' when the firm has public incentives for it, whole from the third year. The treatment is given once in the working life: a worker who had it with another firm holds neither role, and a worker without the role is hired outside a plan. 1.5, 2.5 and 4 of the 4.5 days: the days the clause prints, not 30%, 60% and 90% of 4.5. The incentives bring forward the ROL and the ex festività; the 4.5 days follow them, the reading better for the worker (the other one gives 4 days in the third year). The role alone selects the worker: the date of hired_after leaves nobody out.",
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2026-12-24T03:03:46Z",
+                "verified_by": "claude-opus-5-6",
+                "verified_at": "2026-12-24T03:03:46Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-24-ai-logistica-trasporto-confetra-viaggiante-plan-hires-and-calls"
+              }
             }
           }
         },
@@ -11123,6 +12146,32 @@
             "0.25",
             "0"
           ]
+        },
+        "fixed_term_whole": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "ccnl-logistica-testo-unico-2025",
+              "title": "CCNL Logistica, Trasporto Merci e Spedizione 6 dicembre 2024, testo unico (Verbale di accordo 25 settembre 2025)",
+              "kind": "associazione",
+              "url": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
+              "published_on": "2025-09-25",
+              "sha256": "99d743d0924958c9cea8e80ec97377763090ad2b3b84d1a4bb8aa5900f0d6e24"
+            },
+            "page": "69",
+            "section": "Art. 55 c. 15",
+            "quote": "Al lavoratore assunto con contratto a tempo determinato viene garantito un trattamento di malattia o infortunio pari a quello spettante al personale a tempo indeterminato, rapportato in funzione della durata del rapporto di lavoro."
+          },
+          "transformation": "The clause prints no scale: neither the length at which the periods are whole nor what is reduced. The treatment of a permanent worker of the same seniority is paid while the contract lasts, the reading better for the worker. The other reading, the periods in proportion to 24 months as in other CCNLs that print the scale, ends the full pay of a contract of six months after 23 of the 90 days: a C3 ill for the whole of June 2026, a top-up of 546.41 instead of 670.77.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-24T03:03:46Z",
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-24T03:03:46Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-24-ai-logistica-trasporto-confetra-viaggiante-plan-hires-and-calls"
+          }
         }
       },
       "provenance": {
@@ -11379,7 +12428,7 @@
             "section": "Parte speciale, Sezione prima, Art. 63 lettera B c. 5 bis and lettera A c. 12; lettera B cc. 8-10",
             "quote": "Durante il periodo di infortunio o malattia professionale l’Azienda riconoscerà al lavoratore il trattamento complessivo di cui comma 12 della precedente lettera A). [...] 1) corresponsione dell'intera retribuzione globale mensile per 3 mesi e della metà di essa per altri 5 mesi, se aventi anzianità di servizio non superiore a 5 anni; 2) corresponsione dell'intera retribuzione globale mensile per 5 mesi e della metà di essa per altri 7, se aventi anzianità di servizio superiore a 5 anni. [...] La parte di indennità afferente i ratei di 13a e 14a mensilità, anche quella afferente le ferie e i riposi compensativi, sarà trattenuta dall'azienda in quanto poi tali Istituti non potranno subire in nessun caso alcuna decurtazione all'atto del loro pagamento e/o fruizione. [...] qualora la parte d'indennità dovuta dall'INAIL utilizzata per determinare le quote d'integrazione sia maggiore del trattamento previsto dal presente articolo e anticipato dall’Azienda, l’intera indennità risulterà acquisita dal lavoratore e da parte dell’azienda non si farà luogo a ritenute. [...] è data facoltà di recuperare l’anticipazione corrisposta, in occasione del secondo periodo di retribuzione mensile successivo a quello in cui la medesima è avvenuta"
           },
-          "transformation": "The travelling staff of section one: the total treatment of the sickness, INAIL included, on the gross retribuzione globale: 100% for 3 months (90 days) then 50% for 5 (to day 240), 5 and 7 months (150 and 360 days) beyond 5 years of service, the month as 30 days as in the sickness rules; the waiting days in full. Section two keeps art. 77 (legacy_section_injury); an employer that does not state its section is paid section one with a missing-fact issue, neither treatment being the more favourable in every month. Two readings of the INAIL share set against the top-up. (1) The whole indemnity: B c. 5 bis recalls only 'il trattamento complessivo di cui comma 12' and letter B has its own rules on the indemnity (cc. 8 and 9). (2) Only the part of A c. 14, grossed up by the worker's contributions: B c. 9 speaks of 'la parte d'indennità dovuta dall'INAIL utilizzata per determinare le quote d'integrazione', without naming the contribution increase. The text is ambiguous: reading (1) is applied, the more favourable to the worker (general criterion of 2026-12-06). Top-up of a full month, level C3 in March 2026, INAIL 1492.14: 529.47 on the whole indemnity, 413.79 under c. 14. C. 8, the parts of the indemnity for the 13th, the 14th, the ferie and the rests: the employer keeps them, 'in quanto poi tali Istituti non potranno subire in nessun caso alcuna decurtazione all'atto del loro pagamento'. They are not paid on the days the treatment is above INAIL, and nothing is withheld later. C. 9 leaves the whole indemnity to the worker where it is above the treatment: on the half-pay days, at 60% or 75%, INAIL is always above the half, and those parts are paid with it (whole_indemnity_kept), on the daily amounts the employer entered in the claim (WorkInjuryEvent.inail_extra_months_pay and inail_ferie_pay, the second with the festività and the rests). The comparison is by the band of the day, as for the top-up. Cc. 9 and 10 speak of the treatment 'anticipato dall'Azienda' and of 'l'anticipazione corrisposta': the employer advances the INAIL indemnity on the payslip and gets it back.",
+          "transformation": "The travelling staff of section one: the total treatment of the sickness, INAIL included, on the gross retribuzione globale: 100% for 3 months (90 days) then 50% for 5 (to day 240), 5 and 7 months (150 and 360 days) beyond 5 years of service, the month as 30 days as in the sickness rules; the waiting days in full. Section two keeps art. 77 (legacy_section_injury); an employer that does not state its section is paid section one with a missing-fact issue, neither treatment being the more favourable in every month. Two readings of the INAIL share set against the top-up. (1) The whole indemnity: B c. 5 bis recalls only 'il trattamento complessivo di cui comma 12' and letter B has its own rules on the indemnity (cc. 8 and 9). (2) Only the part of A c. 14, grossed up by the worker's contributions: B c. 9 speaks of 'la parte d'indennità dovuta dall'INAIL utilizzata per determinare le quote d'integrazione', without naming the contribution increase. The text is ambiguous: reading (1) is applied, the more favourable to the worker (general criterion of 2026-12-06). Top-up of a full month, level C3 in March 2026, INAIL 1454.84: 566.77 on the whole indemnity, 453.99 under c. 14. C. 8, the parts of the indemnity for the 13th, the 14th, the ferie and the rests: the employer keeps them, 'in quanto poi tali Istituti non potranno subire in nessun caso alcuna decurtazione all'atto del loro pagamento'. They are not paid on the days the treatment is above INAIL, and nothing is withheld later. C. 9 leaves the whole indemnity to the worker where it is above the treatment: on the half-pay days, at 60% or 75%, INAIL is always above the half, and those parts are paid with it (whole_indemnity_kept), on the daily amounts the employer entered in the claim (WorkInjuryEvent.inail_extra_months_pay and inail_ferie_pay, the second with the festività and the rests). The comparison is by the band of the day, as for the top-up. Cc. 9 and 10 speak of the treatment 'anticipato dall'Azienda' and of 'l'anticipazione corrisposta': the employer advances the INAIL indemnity on the payslip and gets it back.",
           "extraction": {
             "method": "ai",
             "model": "claude-opus-5-6",
@@ -13601,6 +14650,37 @@
         "findings": [
           "The sickness of a member of a cooperative was paid by art. 63: since 1 January 2025 it follows the number of the event in the calendar year.",
           "The work injury of a member was paid by art. 63 B: the second, third and fourth day after it reach 90%."
+        ]
+      },
+      {
+        "id": "2026-12-24-ai-logistica-trasporto-confetra-viaggiante-plan-hires-and-calls",
+        "date": "2026-12-24",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Arts. 4 bis, 11, 17, 24, 55, 56, 57, 59 and 76, PDF pages 16, 31, 33, 36, 41, 45, 46, 60, 68, 69, 71 to 73, 84 and 95.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.sickness_rules.cumulation.fixed_term_whole",
+          "work_rules.leave_rules.permits",
+          "parameters.seniority_increments.counted_after",
+          "work_rules.time_supplements.supplement_bands",
+          "work_rules.time_supplements.overtime_bands",
+          "parameters.seniority_increments.frozen_cohort",
+          "work_rules.insured_absence.injury"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
+            "sha256": "99d743d0924958c9cea8e80ec97377763090ad2b3b84d1a4bb8aa5900f0d6e24"
+          }
+        ],
+        "findings": [
+          "The hires of a plan agreed with the unions matured whole ROL, ex festività and days of permit and counted the increments from the hire: art. 4 bis c. 3 reduces them for three years.",
+          "The flexible hours not recovered at the end of the employment, the on-call allowance and the minimum of a call of the Sezione seconda had no pay.",
+          "The example in the note of the work injury was on the week of 40 hours: the figures are now those of 39.",
+          "The travel and the waiting of a second driver past the ordinary hours had no pay at 50%, nor the 17% of the flexible hours.",
+          "The staff of the general warehouses in service on 30 December 1983 was paid the increments of the table instead of its frozen ones."
         ]
       }
     ],

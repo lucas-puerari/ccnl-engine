@@ -168,7 +168,6 @@ REQUEST_DEFAULTS: Mapping[str, FieldDefault] = {
     ),
     "SeniorityFact.promotion": absence_is_fact("no promotion since the last increment"),
     "Permanent.entry_pay": absence_is_fact("the pay of the level, no entry pay"),
-    "Permanent.entry_pay_clause": absence_is_fact("the first clause, with a notice"),
     "Employment.elastic_clause_allowance": absence_is_fact(
         "no allowance agreed: the premiums of the flexible and elastic clauses"
     ),

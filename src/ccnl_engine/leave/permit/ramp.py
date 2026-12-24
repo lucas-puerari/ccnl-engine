@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from collections.abc import Mapping  # noqa: TC003
 from datetime import date  # noqa: TC003
 from decimal import Decimal
 from typing import Self
@@ -9,6 +10,7 @@ from typing import Self
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
 from ccnl_engine.provenance.source.rule.models import RuleProvenance  # noqa: TC001
+from ccnl_engine.types import FrozenDict
 
 __all__ = ["NewHireRamp", "RampStep", "check_steps"]
 
@@ -62,6 +64,11 @@ class NewHireRamp(BaseModel):
             fixed-term contract (Pubblici esercizi art. 114 c. 5).
         sector_seniority: The ramp counts the recognised seniority when
             longer than the months since the hire (art. 114 c. 6).
+        whole_from: Months since the hire the hours are whole from, by role
+            of the worker (``Employment.roles``); the ramp then reaches only
+            who holds one (Logistica art. 4 bis c. 3: the hires of a plan
+            agreed with the unions, whole "dal quarto anno", "dal terzo" for
+            a firm with public incentives); empty for every new hire.
         provenance: Source of the ramp.
     """
 
@@ -74,11 +81,15 @@ class NewHireRamp(BaseModel):
     steps: tuple[RampStep, ...] = Field(min_length=1)
     seasonal_terms_excluded: bool = False
     sector_seniority: bool = False
+    whole_from: Mapping[str, int] = Field(default_factory=dict)
     provenance: RuleProvenance | None = None
 
     @model_validator(mode="after")
     def _ordered(self) -> Self:
         check_steps(self.steps)
+        object.__setattr__(  # noqa: PLC2801
+            self, "whole_from", FrozenDict(self.whole_from)
+        )
         return self
 
     def covers(self, headcount: int, subsector: str | None = None) -> bool:

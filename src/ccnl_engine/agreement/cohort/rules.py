@@ -90,7 +90,11 @@ def _holds(
         levels = (lv for lv in ccnl.levels if lv.code == request.level_code)
         category = next((lv.category for lv in levels), None)
     return cohort.holds(
-        hired_on, request.employer.subsector, request.work_province, category
+        hired_on,
+        request.employer.subsector,
+        request.work_province,
+        category,
+        legacy_section=request.employer.legacy_section_applicable,
     )
 
 
@@ -136,7 +140,8 @@ def with_cohorts(
     (:func:`~ccnl_engine.compensation.legacy_section.rules.with_section_elements`).
     The sickness rules and days of ferie of the cohort
     (:class:`~ccnl_engine.agreement.cohort.models.HireCohort`) replace the
-    CCNL's, and its increments for a level they price when they pay at
+    CCNL's, the days when they are more (Logistica: 25, but 26 for a week of
+    six days), and its increments for a level they price when they pay at
     least the CCNL's in the month (a level the cohort has no amount for
     keeps the CCNL's); then the base salaries of the hire cohort
     (:func:`~ccnl_engine.compensation.cohort.rules.with_hire_cohort`).
@@ -152,9 +157,10 @@ def with_cohorts(
         if cohort.sickness_rules is not None:
             update["sickness_rules"] = cohort.sickness_rules
         days = _annual_leave_days(cohort, request)
-        if days is not None and work.leave_rules is not None:
+        leave = work.leave_rules
+        if days is not None and leave and days > leave.default_annual_days:
             tier = LeaveEntitlementTier(service_months_min=0, annual_days=days)
-            update["leave_rules"] = work.leave_rules.model_copy(
+            update["leave_rules"] = leave.model_copy(
                 update={"default_annual_days": days, "entitlement_tiers": (tier,)}
             )
         changed: dict[str, object] = {"work_rules": work.model_copy(update=update)}

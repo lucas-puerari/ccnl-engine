@@ -36,6 +36,14 @@ ROLE_DEFAULTS: Mapping[str, FieldDefault] = {
         "holiday hours in full with a non-blocking holiday_company_offset "
         "notice; zero states none",
     ),
+    "Permanent.entry_pay_clause": requires_fact(
+        "base_salary",
+        "permanent.entry_pay_clause",
+        FactEnforcement.REPORTED,
+        "unknown entry pay clause of a CCNL with two for one worker (Logistica "
+        "art. 5 of the craft section and art. 11 ter): the first is paid, with "
+        "a non-blocking entry_pay_clause_unstated notice",
+    ),
     "Employment.una_tantum_reduced_months": requires_fact(
         "una_tantum",
         "employment.una_tantum_reduced_months",

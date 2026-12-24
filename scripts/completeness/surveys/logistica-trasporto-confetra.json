@@ -1103,6 +1103,17 @@
       "requirement_ids": [
         "wage_guarantee_delayed_renewal"
       ]
+    },
+    {
+      "id": "sickness",
+      "variant": "fixed_term_pro_rata",
+      "clause": "Art. 55 c. 15",
+      "text": 0,
+      "page": 69,
+      "quote": "rapportato in funzione della durata del rapporto di lavoro",
+      "requirement_ids": [
+        "sickness_fixed_term_pro_rata"
+      ]
     }
   ],
   "exclusions": [

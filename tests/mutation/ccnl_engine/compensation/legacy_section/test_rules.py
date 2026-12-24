@@ -54,7 +54,9 @@ def test_the_allowances_of_the_other_section_are_left_out(
     ccnl = load_ccnl(_SLUG)
     chosen = with_section_elements(ccnl, legacy)
     cash = {"INDENNITA_CASSA", "MANEGGIO_DENARO"}
-    second = {f"{code}_SEZIONE_SECONDA" for code in (*cash, "INDENNITA_MENSA")}
+    second = {
+        f"{code}_SEZIONE_SECONDA" for code in (*cash, "INDENNITA_MENSA", "REPERIBILITA")
+    }
     lost = cash if legacy else second
 
     for level in ccnl.levels:
@@ -191,3 +193,32 @@ def test_the_increments_alone_raise_the_issue() -> None:
 
     assert issue is not None
     assert issue.message.startswith("the CCNL sets the maximum of the seniority")
+
+
+@pytest.mark.parametrize(
+    ("legacy", "of_legacy", "kept"),
+    [
+        (True, True, True),
+        (False, True, False),
+        (None, True, False),
+        (False, False, True),
+        (True, False, True),
+    ],
+    ids=["warehouses", "in-force", "unstated", "every-firm", "every-firm-legacy"],
+)
+def test_the_frozen_cohort_of_the_legacy_section(
+    legacy: bool | None, of_legacy: bool, kept: bool
+) -> None:
+    """The increments frozen in 1983 are of the general warehouses alone."""
+    ccnl = load_ccnl(_SLUG)
+    rules = ccnl.parameters.seniority_increments
+    assert rules.frozen_cohort is not None
+    assert rules.frozen_cohort.legacy_section is True
+    frozen = rules.frozen_cohort.model_copy(update={"legacy_section": of_legacy})
+    rules = rules.model_copy(update={"frozen_cohort": frozen})
+    parameters = ccnl.parameters.model_copy(update={"seniority_increments": rules})
+    chosen = with_section_elements(
+        ccnl.model_copy(update={"parameters": parameters}), legacy
+    ).parameters.seniority_increments
+    assert chosen.frozen_cohort == (frozen if kept else None)
+    assert (chosen.in_service_cohort is None) is bool(legacy)
