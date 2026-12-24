@@ -97,9 +97,12 @@
       "discriminant": "artisan_over_29_rehire",
       "rule": "ccnl/logistica-trasporto-confetra:base_salary",
       "calculation": "base_salary",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement base_salary/artisan_over_29_rehire per Sezione artigiana art. 5 (text 0 p. 108), including eligibility, formula and a collected variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_logistica_craft_reinsertion_text.py::test_a_craft_hire_over_29_is_paid_a_share_of_the_minimo",
+        "tests/knowledge/ccnl_engine/compensation/test_logistica_craft_reinsertion_text.py::test_the_suspended_months_take_no_reduced_pay"
+      ],
+      "remediation": "Recheck the percentages and the elements they are applied to when the text changes."
     },
     {
       "id": "base_salary_daily_divisor_five_days",

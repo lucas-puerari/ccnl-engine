@@ -8908,7 +8908,7 @@
     "effective_until": null,
     "source": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
     "verification_status": "unverified",
-    "source_hash": "fd450da33c9e688c18f5071a7740da400701a794eb767fb4b16d925aa90a0572",
+    "source_hash": "0e0e62d2bb6ef4d84abf4748dba91da0f4ecd2c565d947aff80cd2f021e1f519",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -11851,6 +11851,60 @@
           "review_id": "2026-12-23-ai-logistica-trasporto-confetra-supplement-tfr"
         }
       }
+    },
+    "subsector_rules": {
+      "artigianato": {
+        "entry_pay": {
+          "periods": [
+            {
+              "months_from": 0,
+              "months_until": 12,
+              "levels_below": 0,
+              "percentage": "0.85"
+            },
+            {
+              "months_from": 12,
+              "months_until": 36,
+              "levels_below": 0,
+              "percentage": "0.90"
+            },
+            {
+              "months_from": 36,
+              "months_until": 60,
+              "levels_below": 0,
+              "percentage": "0.95"
+            }
+          ],
+          "suspended_from": "2023-08-01",
+          "suspended_until": "2024-03-31",
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-logistica-testo-unico-2025",
+                "title": "CCNL Logistica, Trasporto Merci e Spedizione 6 dicembre 2024, testo unico (Verbale di accordo 25 settembre 2025)",
+                "kind": "associazione",
+                "url": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
+                "published_on": "2025-09-25",
+                "sha256": "99d743d0924958c9cea8e80ec97377763090ad2b3b84d1a4bb8aa5900f0d6e24"
+              },
+              "page": "108",
+              "section": "Sezione artigiana, Articolo 5 - Occupazione e reinserimento al lavoro",
+              "quote": "i lavoratori che abbiano più di 29 anni di età potranno essere assunti con il contratto di lavoro a tempo indeterminato di seguito disciplinato. Nei primi 5 anni di rapporto la retribuzione sarà calcolata applicando le seguenti percentuali riferite al livello di inquadramento: 1° anno 85% 2° anno 90% 3° anno 90% 4° anno 95% 5° anno 95% [...] L'efficacia del presente articolo è temporaneamente sospesa per i contratti stipulati a far data dal 1° agosto 2023 e sino alla data di scadenza del CCNL fissata al 31 marzo 2024 e riprenderà gli effetti dal 1° aprile 2024."
+            },
+            "transformation": "The share is of the minimo of the level alone, the EPA, the EDR and the scatti whole: the clause does not say which elements the 'retribuzione' holds, and this is the reading better for the worker. On the minimo and the EPA, the other reading, a level 3 of the first year would lose 4.50 a month more in 2026 and 13.50 from June 2027, when the EPA is 90.00. The caller states with Permanent.entry_pay that the worker is over 29, hired in writing a tempo indeterminato, has not worked over five years in the same professionalism nor in the same activity at the company, and that the unit had no collective dismissal in the last six months nor a suspension or reduction of hours for the same tasks. The hire day stands for the day of the contract.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-24T02:05:40Z",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-24T02:05:40Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-24-ai-logistica-trasporto-confetra-craft-reinsertion"
+            }
+          }
+        }
+      }
     }
   },
   "verification": {
@@ -13544,6 +13598,28 @@
           "Art. 41: the craft and the cooperative sections do not take the eight hours of c. 1; the note says so.",
           "Art. 9 cc. 15 and 16: the 50 euro a week and the 8 euro a day of a changed schedule had no rule.",
           "Art. 9 cc. 6 and 8: the 35% of the tenth hour and the 10% of a stretched lunch break had no rule; the second was not in the census either."
+        ]
+      },
+      {
+        "id": "2026-12-24-ai-logistica-trasporto-confetra-craft-reinsertion",
+        "date": "2026-12-24",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Craft section, art. 5, PDF page 108.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.subsector_rules.artigianato.entry_pay"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
+            "sha256": "99d743d0924958c9cea8e80ec97377763090ad2b3b84d1a4bb8aa5900f0d6e24"
+          }
+        ],
+        "findings": [
+          "The reduced pay of a hire over 29 by a craft firm, 85% to 95% of the minimo in the first five years, had no rule.",
+          "The clause was suspended for the contracts of 1 August 2023 to 31 March 2024: such a hire is refused the reduced pay."
         ]
       }
     ],

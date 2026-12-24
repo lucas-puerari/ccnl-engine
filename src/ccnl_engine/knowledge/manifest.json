@@ -1411,7 +1411,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/logistica-trasporto-confetra",
       "ruleset_version": "2026.2",
-      "source_hash": "fd450da33c9e688c18f5071a7740da400701a794eb767fb4b16d925aa90a0572",
+      "source_hash": "0e0e62d2bb6ef4d84abf4748dba91da0f4ecd2c565d947aff80cd2f021e1f519",
       "source_type": "contracting_party",
       "owner": "maintainer",
       "wheel_resource": "agreement/logistica-trasporto-confetra.json.gz"
@@ -4058,7 +4058,7 @@
       "valid_to": null,
       "ruleset_id": null,
       "ruleset_version": null,
-      "source_hash": "ff1b618cdbc2a386182ad901688980dd0d7aab0dd1f48914d5e33cbc0477aa65",
+      "source_hash": "b50901745329072a15faf82c17605ae63557d26a5bfaab89a64d02ec4465073b",
       "source_type": null,
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "census/logistica-trasporto-confetra.json.gz",

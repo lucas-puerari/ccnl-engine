@@ -14,6 +14,7 @@ from pydantic import BaseModel, ConfigDict, Field
 from ccnl_engine.absence.insured.injury_models import InjuryRules
 from ccnl_engine.absence.models import AbsenceRules
 from ccnl_engine.agreement.validity.rules import TimeSeries
+from ccnl_engine.compensation.entry.models import EntryPay
 from ccnl_engine.compensation.sunday_holiday.models import SundayHolidayPay
 from ccnl_engine.employment.category.models import WorkerCategory
 from ccnl_engine.leave.flexibility.models import FlexibilityPermits
@@ -70,6 +71,9 @@ class SubsectorRules(BaseModel):
             the sub-sector, in place of the CCNL's (Commercio, agenti
             immobiliari FIMAA protocol art. 5: 45 minutes a week up to 44
             hours, 70 up to 48).
+        entry_pay: The entry pay of the sub-sector, in place of the CCNL's
+            (Logistica, craft section Art. 5: 85% of the minimo in the first
+            year of a hire over 29).
     """
 
     model_config = ConfigDict(extra="forbid", frozen=True)
@@ -96,3 +100,4 @@ class SubsectorRules(BaseModel):
     additional_months: TimeSeries | None = None
     standby_rules: StandbyRules | None = None
     leave_flexibility: FlexibilityPermits | None = None
+    entry_pay: EntryPay | None = None

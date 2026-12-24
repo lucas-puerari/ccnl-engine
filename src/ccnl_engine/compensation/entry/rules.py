@@ -37,7 +37,8 @@ def entry_level(
 
     Raises:
         InvalidInputError: When the entry pay is chosen on a CCNL without
-            one, at a level it excludes, or without the hire date.
+            one, at a level it excludes, without the hire date, or for a
+            hire of the days the clause was suspended.
     """
     if not chosen:
         return level
@@ -49,6 +50,8 @@ def entry_level(
         problem = f"the entry pay of {ccnl.meta.ccnl_id} excludes level {level.code}"
     elif hired_on is None:
         problem = "the entry pay needs Employment.employment_period"
+    elif rule.suspended_on(hired_on):
+        problem = f"the entry pay of {ccnl.meta.ccnl_id} was suspended on {hired_on}"
     if problem is not None or rule is None or hired_on is None:
         raise InvalidInputError(str(problem), field=_FIELD, feature="base_salary")
     since = SeniorityFact.since(hired_on, SenioritySource.EMPLOYER_RECORDS)

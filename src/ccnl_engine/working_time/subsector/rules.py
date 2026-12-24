@@ -26,7 +26,6 @@ from ccnl_engine.working_time.subsector.bands import band_applies, stated_subsec
 from ccnl_engine.working_time.subsector.validators import check_subsector
 
 if TYPE_CHECKING:
-    from ccnl_engine.absence.models import AbsenceRules
     from ccnl_engine.agreement.coverage.models import CCNLWorkRules
     from ccnl_engine.agreement.facade import CCNL
     from ccnl_engine.employment.category.models import WorkerCategory
@@ -248,21 +247,23 @@ def _with_sector_rules(
         "parameters": parameters.model_copy(update=changed),
     }
     if work is not None and rules is not None:
-        absence = rules.absence_rules_by_category.get(category) if category else None
-        update["work_rules"] = _own_work_rules(work, rules, absence)
+        update["work_rules"] = _own_work_rules(work, rules, category)
+        update["entry_pay"] = rules.entry_pay or ccnl.entry_pay
     return ccnl.model_copy(update=update)
 
 
 def _own_work_rules(
-    work: CCNLWorkRules, rules: SubsectorRules, absence: AbsenceRules | None
+    work: CCNLWorkRules, rules: SubsectorRules, category: WorkerCategory | None
 ) -> CCNLWorkRules:
     """Return the work rules with those the sub-sector sets in their place.
 
     Returns:
         ``work`` with the sickness, injury, Sunday-holiday, trasferta, time-supplement,
-        notice, standby and ``absence`` rules of ``rules`` that are set, and
-        the leave rules with the flexibility of the sub-sector.
+        notice and standby rules of ``rules`` that are set, the absence rules
+        of ``category``, and the leave rules with the flexibility of the
+        sub-sector.
     """
+    absence = rules.absence_rules_by_category.get(category) if category else None
     leave = work.leave_rules
     flex = rules.leave_flexibility
     if flex is not None and leave is not None:
