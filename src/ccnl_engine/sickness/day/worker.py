@@ -27,13 +27,13 @@ def worker_rate(
         stay: The hospital share of the CCNL on a day of a stay.
 
     Returns:
-        The INPS share topped up to the CCNL target (or plus the employer
-        share, or a share of the gap, as the CCNL says), at least the INPS
-        share plus the hospital share; the INPS share alone on a day INPS
+        The INPS share plus the employer share, topped up to the CCNL target
+        of the day (or by a share of the gap, as the CCNL says), at least the
+        INPS share plus the hospital share; the INPS share alone on a day INPS
         pays when the CCNL pays only the days it does not.
     """
     share = sick.employer_share
-    worker = max(ccnl.rate, rate) if share is None else rate + share * paid
+    worker = max(ccnl.rate, rate + (share or _ZERO) * paid)
     full = sick.full_pay_integration_rate
     if sick.rate_of_integration and ccnl.rate < full:
         worker = rate + ccnl.rate * max(_ZERO, full - rate)
