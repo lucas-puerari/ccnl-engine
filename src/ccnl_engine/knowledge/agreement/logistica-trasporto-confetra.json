@@ -8464,7 +8464,7 @@
     "effective_until": null,
     "source": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
     "verification_status": "unverified",
-    "source_hash": "0ac6711390e9b2ec48bf110935511264316a14893b6df6447f71fc4dc9695a5c",
+    "source_hash": "0fe34b490f7e46a545eef24c3962e9d0d58a1a587130c4641ceb10bd2e09078e",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -9776,7 +9776,8 @@
           "verified_by": "claude-opus-5-5",
           "verified_at": "2026-10-11T19:57:35Z",
           "review_id": "2026-10-11-ai"
-        }
+        },
+        "transformation": "An absence of hours, such as those of art. 20 c. 3 (p. 42) that are not paid or the job search of a resignation (art. 36 c. 6, p. 54), is deducted at the retribuzione oraria: 'dividendo la retribuzione mensile per 168' (art. 61 c. 3, p. 86). An absence of whole days states working_days and keeps the daily quota."
       },
       "week_days_methods": [
         {
@@ -9809,7 +9810,8 @@
             }
           }
         }
-      ]
+      ],
+      "hours_at_hourly_quota": true
     },
     "legacy_section_absence_rules": {
       "daily_divisor_method": "by_26",
@@ -9839,8 +9841,9 @@
           "verified_at": "2026-12-23T06:19:39Z",
           "review_id": "2026-12-23-ai-logistica-section-day"
         },
-        "transformation": "An employer of Sezione seconda divides the month by 26 wherever the CCNL pays or deducts a day: absences, sick and insured days, polling days, a month partly employed or with a change of level. Art. 61 c. 3 (1/22, and 1/26 for the six-day week) is of Sezione prima. A day of ferie left at the termination is 1/22: art. 24 c. 1 counts the 22 days without the Saturday, which the 26 count."
-      }
+        "transformation": "An employer of Sezione seconda divides the month by 26 wherever the CCNL pays or deducts a day: absences, sick and insured days, polling days, a month partly employed or with a change of level. Art. 61 c. 3 (1/22, and 1/26 for the six-day week) is of Sezione prima. A day of ferie left at the termination is 1/22: art. 24 c. 1 counts the 22 days without the Saturday, which the 26 count. An absence of hours, such as those of art. 20 c. 3 (p. 42) that are not paid or the job search of a resignation (art. 36 c. 6, p. 54), is deducted at the retribuzione oraria: 1/168 (art. 73 c. 5). An absence of whole days states working_days and keeps the daily quota."
+      },
+      "hours_at_hourly_quota": true
     },
     "leave_rules": {
       "default_annual_days": "22",
@@ -12837,6 +12840,28 @@
         ],
         "findings": [
           "EDR_2021: a month wholly without pay still paid it, 7.58 to 12.80 by level. The clauses on the unpaid leaves give no pay of any kind: it is not owed. The other reading is declared."
+        ]
+      },
+      {
+        "id": "2026-12-23-ai-logistica-trasporto-confetra-hours-of-absence",
+        "date": "2026-12-23",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Arts. 20 cc. 2-6, 36 c. 6, 61 c. 3 and 73 c. 5: the deduction of an absence of hours.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.absence_rules",
+          "work_rules.legacy_section_absence_rules"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
+            "sha256": "99d743d0924958c9cea8e80ec97377763090ad2b3b84d1a4bb8aa5900f0d6e24"
+          }
+        ],
+        "findings": [
+          "An absence of hours without the hourly rate of the caller was refused, while the CCNL states the hourly quota: 1/168."
         ]
       },
       {

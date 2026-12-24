@@ -9475,7 +9475,7 @@
     "effective_until": null,
     "source": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
     "verification_status": "unverified",
-    "source_hash": "621c2a0bfe14b24e2931b9258ed652142e12d299dfd6c13184c433996d0207e0",
+    "source_hash": "c27d866de98cf6ee379dc92b57f315ea1051480b0ca5c29b1446709127228e08",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -9551,7 +9551,7 @@
           "rate": {
             "periods": [
               {
-                "valid_from": "2023-05-01",
+                "valid_from": "2025-01-01",
                 "value": 0.3,
                 "provenance": null,
                 "valid_until": null
@@ -9562,23 +9562,31 @@
             "weekday"
           ],
           "provenance": {
-            "status": "derived",
+            "status": "verified",
             "location": {
               "source_document": {
-                "document_id": "ccnl-logistica-trasporto-confetra-2023",
-                "title": "CCNL Logistica, Trasporto Merci e Spedizione (Confetra) 2023-2026",
-                "kind": "tabella_retributiva",
-                "url": "https://www.confetra.com/wp-content/uploads/2025/09/testo-unico-ccnl-logistica-2025.pdf"
+                "document_id": "ccnl-logistica-testo-unico-2025",
+                "title": "CCNL Logistica, Trasporto Merci e Spedizione 6 dicembre 2024, testo unico (Verbale di accordo 25 settembre 2025)",
+                "kind": "associazione",
+                "url": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
+                "published_on": "2025-09-25",
+                "sha256": "99d743d0924958c9cea8e80ec97377763090ad2b3b84d1a4bb8aa5900f0d6e24"
               },
-              "section": "Art. straordinario — maggiorazione 30%"
+              "page": "38",
+              "section": "Art. 13 c. 6, Lavoro straordinario",
+              "quote": "lavoro straordinario feriale diurno: maggiorazione 30%"
             },
             "extraction": {
-              "method": "manual",
-              "extraction_timestamp": "2026-09-08T00:00:00",
-              "verification_status": "unverified",
-              "effective_from": "2023-05-01"
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-23T14:16:00Z",
+              "verification_status": "verified",
+              "effective_from": "2025-01-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T14:16:00Z",
+              "review_id": "2026-12-23-ai-logistica-trasporto-confetra-viaggiante-overtime-rates"
             },
-            "note": "Art. 13 c. 6 (pp. 38-39) applies to every worker: 30% weekday, 50% night, 65% festivo by day, 75% festivo by night. The travelling staff's Saturday and Sunday overtime is 30% (OT_RIPOSO, kind rest_day)."
+            "note": "Art. 13 c. 6 states the rate for every worker; only the Saturday and Sunday overtime of the travelling staff has its own, 30% (OT_RIPOSO, kind rest_day). From 1 January 2025, the start of the salary series: no source stated the earlier start of 2023-05-01."
           }
         },
         {
@@ -9588,7 +9596,7 @@
           "rate": {
             "periods": [
               {
-                "valid_from": "2023-05-01",
+                "valid_from": "2025-01-01",
                 "value": 0.5,
                 "provenance": null,
                 "valid_until": null
@@ -9599,23 +9607,31 @@
             "night"
           ],
           "provenance": {
-            "status": "derived",
+            "status": "verified",
             "location": {
               "source_document": {
-                "document_id": "ccnl-logistica-trasporto-confetra-2023",
-                "title": "CCNL Logistica, Trasporto Merci e Spedizione (Confetra) 2023-2026",
-                "kind": "tabella_retributiva",
-                "url": "https://www.confetra.com/wp-content/uploads/2025/09/testo-unico-ccnl-logistica-2025.pdf"
+                "document_id": "ccnl-logistica-testo-unico-2025",
+                "title": "CCNL Logistica, Trasporto Merci e Spedizione 6 dicembre 2024, testo unico (Verbale di accordo 25 settembre 2025)",
+                "kind": "associazione",
+                "url": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
+                "published_on": "2025-09-25",
+                "sha256": "99d743d0924958c9cea8e80ec97377763090ad2b3b84d1a4bb8aa5900f0d6e24"
               },
-              "section": "Art. straordinario — maggiorazione notturno 50%"
+              "page": "39",
+              "section": "Art. 13 c. 6, Lavoro straordinario",
+              "quote": "lavoro straordinario feriale notturno: maggiorazione 50%"
             },
             "extraction": {
-              "method": "manual",
-              "extraction_timestamp": "2026-09-08T00:00:00",
-              "verification_status": "unverified",
-              "effective_from": "2023-05-01"
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-23T14:16:00Z",
+              "verification_status": "verified",
+              "effective_from": "2025-01-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T14:16:00Z",
+              "review_id": "2026-12-23-ai-logistica-trasporto-confetra-viaggiante-overtime-rates"
             },
-            "note": "Art. 13 c. 6 (pp. 38-39) applies to every worker: 30% weekday, 50% night, 65% festivo by day, 75% festivo by night. The travelling staff's Saturday and Sunday overtime is 30% (OT_RIPOSO, kind rest_day)."
+            "note": "Art. 13 c. 6 states the rate for every worker; only the Saturday and Sunday overtime of the travelling staff has its own, 30% (OT_RIPOSO, kind rest_day). From 1 January 2025, the start of the salary series: no source stated the earlier start of 2023-05-01."
           }
         },
         {
@@ -9625,7 +9641,7 @@
           "rate": {
             "periods": [
               {
-                "valid_from": "2023-05-01",
+                "valid_from": "2025-01-01",
                 "value": 0.65,
                 "provenance": null,
                 "valid_until": null
@@ -9636,23 +9652,31 @@
             "holiday"
           ],
           "provenance": {
-            "status": "derived",
+            "status": "verified",
             "location": {
               "source_document": {
-                "document_id": "ccnl-logistica-trasporto-confetra-2023",
-                "title": "CCNL Logistica, Trasporto Merci e Spedizione (Confetra) 2023-2026",
-                "kind": "tabella_retributiva",
-                "url": "https://www.confetra.com/wp-content/uploads/2025/09/testo-unico-ccnl-logistica-2025.pdf"
+                "document_id": "ccnl-logistica-testo-unico-2025",
+                "title": "CCNL Logistica, Trasporto Merci e Spedizione 6 dicembre 2024, testo unico (Verbale di accordo 25 settembre 2025)",
+                "kind": "associazione",
+                "url": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
+                "published_on": "2025-09-25",
+                "sha256": "99d743d0924958c9cea8e80ec97377763090ad2b3b84d1a4bb8aa5900f0d6e24"
               },
-              "section": "Art. straordinario — maggiorazione festivo 65%"
+              "page": "39",
+              "section": "Art. 13 c. 6, Lavoro straordinario",
+              "quote": "lavoro straordinario festivo diurno: maggiorazione 65%"
             },
             "extraction": {
-              "method": "manual",
-              "extraction_timestamp": "2026-09-08T00:00:00",
-              "verification_status": "unverified",
-              "effective_from": "2023-05-01"
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-23T14:16:00Z",
+              "verification_status": "verified",
+              "effective_from": "2025-01-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T14:16:00Z",
+              "review_id": "2026-12-23-ai-logistica-trasporto-confetra-viaggiante-overtime-rates"
             },
-            "note": "Art. 13 c. 6 (pp. 38-39) applies to every worker: 30% weekday, 50% night, 65% festivo by day, 75% festivo by night. The travelling staff's Saturday and Sunday overtime is 30% (OT_RIPOSO, kind rest_day)."
+            "note": "Art. 13 c. 6 states the rate for every worker; only the Saturday and Sunday overtime of the travelling staff has its own, 30% (OT_RIPOSO, kind rest_day). From 1 January 2025, the start of the salary series: no source stated the earlier start of 2023-05-01."
           }
         },
         {
@@ -9662,7 +9686,7 @@
           "rate": {
             "periods": [
               {
-                "valid_from": "2023-05-01",
+                "valid_from": "2025-01-01",
                 "value": 0.75,
                 "provenance": null,
                 "valid_until": null
@@ -9673,23 +9697,31 @@
             "night_holiday"
           ],
           "provenance": {
-            "status": "derived",
+            "status": "verified",
             "location": {
               "source_document": {
-                "document_id": "ccnl-logistica-trasporto-confetra-2023",
-                "title": "CCNL Logistica, Trasporto Merci e Spedizione (Confetra) 2023-2026",
-                "kind": "tabella_retributiva",
-                "url": "https://www.confetra.com/wp-content/uploads/2025/09/testo-unico-ccnl-logistica-2025.pdf"
+                "document_id": "ccnl-logistica-testo-unico-2025",
+                "title": "CCNL Logistica, Trasporto Merci e Spedizione 6 dicembre 2024, testo unico (Verbale di accordo 25 settembre 2025)",
+                "kind": "associazione",
+                "url": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
+                "published_on": "2025-09-25",
+                "sha256": "99d743d0924958c9cea8e80ec97377763090ad2b3b84d1a4bb8aa5900f0d6e24"
               },
-              "section": "Art. straordinario — notturno festivo 75%"
+              "page": "39",
+              "section": "Art. 13 c. 6, Lavoro straordinario",
+              "quote": "lavoro straordinario festivo notturno: maggiorazione 75%"
             },
             "extraction": {
-              "method": "manual",
-              "extraction_timestamp": "2026-09-08T00:00:00",
-              "verification_status": "unverified",
-              "effective_from": "2023-05-01"
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-23T14:16:00Z",
+              "verification_status": "verified",
+              "effective_from": "2025-01-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T14:16:00Z",
+              "review_id": "2026-12-23-ai-logistica-trasporto-confetra-viaggiante-overtime-rates"
             },
-            "note": "Art. 13 c. 6 (pp. 38-39) applies to every worker: 30% weekday, 50% night, 65% festivo by day, 75% festivo by night. The travelling staff's Saturday and Sunday overtime is 30% (OT_RIPOSO, kind rest_day)."
+            "note": "Art. 13 c. 6 states the rate for every worker; only the Saturday and Sunday overtime of the travelling staff has its own, 30% (OT_RIPOSO, kind rest_day). From 1 January 2025, the start of the salary series: no source stated the earlier start of 2023-05-01."
           }
         },
         {
@@ -10151,8 +10183,10 @@
           "verified_by": "claude-opus-5-5",
           "verified_at": "2026-10-11T19:57:35Z",
           "review_id": "2026-10-11-ai"
-        }
-      }
+        },
+        "transformation": "An absence of hours, such as those of art. 20 c. 3 (p. 42) that are not paid or the job search of a resignation (art. 36 c. 6, p. 54), is deducted at the retribuzione oraria: 'dividendo la retribuzione mensile per 168' (art. 61 c. 3, p. 86). An absence of whole days states working_days and keeps the daily quota."
+      },
+      "hours_at_hourly_quota": true
     },
     "legacy_section_absence_rules": {
       "daily_divisor_method": "by_26",
@@ -10182,8 +10216,9 @@
           "verified_at": "2026-12-23T06:19:39Z",
           "review_id": "2026-12-23-ai-logistica-viaggiante-section-day"
         },
-        "transformation": "An employer of Sezione seconda divides the month by 26 wherever the CCNL pays or deducts a day: absences, sick and insured days, polling days, a month partly employed or with a change of level. Art. 61 c. 3 (1/22) is of Sezione prima. A day of ferie left at the termination is 1/22: art. 24 c. 1 counts the 22 days without the Saturday, which the 26 count."
-      }
+        "transformation": "An employer of Sezione seconda divides the month by 26 wherever the CCNL pays or deducts a day: absences, sick and insured days, polling days, a month partly employed or with a change of level. Art. 61 c. 3 (1/22) is of Sezione prima. A day of ferie left at the termination is 1/22: art. 24 c. 1 counts the 22 days without the Saturday, which the 26 count. An absence of hours, such as those of art. 20 c. 3 (p. 42) that are not paid or the job search of a resignation (art. 36 c. 6, p. 54), is deducted at the retribuzione oraria: 1/168 (art. 73 c. 5). An absence of whole days states working_days and keeps the daily quota."
+      },
+      "hours_at_hourly_quota": true
     },
     "leave_rules": {
       "default_annual_days": "22",
@@ -10953,7 +10988,7 @@
           "verification_status": "verified",
           "review_id": "2026-12-18-ai-logistica-travel-six-hours"
         },
-        "transformation": "Territorio nazionale 23.80, 35.02, 43.16 and estero 31.94, 45.05, 62.49 for 6-12, 12-18, 18-24 hours away (c. 3); six hours or less no allowance (c. 8: 'qualora la durata del servizio non superi nel complesso le sei ore continuative'), so the first band starts above 6 hours. C. 7: 'Le differenze in più rispetto ai valori esenti dall'IRPEF hanno natura retributiva e sono computabili esclusivamente nel T.F.R.': the part above the exemption enters the TFR base (above_exempt). Art. 16 c. 1 (p. 40): 'una indennità di euro 0,93 per ciascuna indennità di trasferta da 18 a 24 ore [...] L'indennità di lavoro notturno ha natura retributiva e viene computata esclusivamente ai fini del T.F.R.': 0.93 for each day of 18 hours or more, taxable and in the TFR base. Art. 16 also pays the 0.93 for each trasferta allowance of an absence overlapping, even in part, the night hours (TravelAllowanceEvent.night_overlap).",
+        "transformation": "Territorio nazionale 23.80, 35.02, 43.16 and estero 31.94, 45.05, 62.49 for 6-12, 12-18, 18-24 hours away (c. 3); six hours or less no allowance (c. 8: 'qualora la durata del servizio non superi nel complesso le sei ore continuative'), so the first band starts above 6 hours. C. 7: 'Le differenze in più rispetto ai valori esenti dall'IRPEF hanno natura retributiva e sono computabili esclusivamente nel T.F.R.': the part above the exemption enters the TFR base (above_exempt). Art. 16 c. 1 (p. 40): 'una indennità di euro 0,93 per ciascuna indennità di trasferta da 18 a 24 ore [...] L'indennità di lavoro notturno ha natura retributiva e viene computata esclusivamente ai fini del T.F.R.': 0.93 for each day of 18 hours or more, taxable and in the TFR base. Art. 16 also pays the 0.93 for each trasferta allowance of an absence overlapping, even in part, the night hours (TravelAllowanceEvent.night_overlap). The riders, letters I and L, have none: art. 6 (p. 26), 'ai quali non spetta l’indennità di trasferta di cui all’art. 62 del CCNL', nor the 0.93 of art. 16, which goes with each trasferta (excluded_levels). Art. 33 c. 4, the diaria of a transfer, is another clause and stays theirs.",
         "note": "Not modelled: the hours abroad and in Italy of one day cumulated (c. 5), and the sum of several short services (c. 9): the caller states the hours of the span."
       },
       "night_allowance": {
@@ -11003,7 +11038,14 @@
           },
           "transformation": "One month of pay paid once (rate 1, divisor 1, one day), plus a quarter of it for each dependant or child who moves with the worker. The EDR of 18 May 2021 is left out: 'non avrà incidenza su alcun istituto contrattuale' (p. 83). Out of the TFR base: the list of art. 37 c. 2 (p. 54) is 'composta tassativamente' of elements that do not include it. The refunds of cc. 3 and 5 are costs, not pay."
         }
-      }
+      },
+      "excluded_levels": [
+        "I110",
+        "I116",
+        "L110",
+        "L116",
+        "L119"
+      ]
     },
     "parental_hourly": {
       "provenance": {
@@ -12485,6 +12527,71 @@
         ],
         "findings": [
           "EDR_2021: a month wholly without pay still paid it, 8.27 to 10.04 by level. The clauses on the unpaid leaves give no pay of any kind: it is not owed. The other reading is declared."
+        ]
+      },
+      {
+        "id": "2026-12-23-ai-logistica-trasporto-confetra-viaggiante-hours-of-absence",
+        "date": "2026-12-23",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Arts. 20 cc. 2-6, 36 c. 6, 61 c. 3 and 73 c. 5: the deduction of an absence of hours.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.absence_rules",
+          "work_rules.legacy_section_absence_rules"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
+            "sha256": "99d743d0924958c9cea8e80ec97377763090ad2b3b84d1a4bb8aa5900f0d6e24"
+          }
+        ],
+        "findings": [
+          "An absence of hours without the hourly rate of the caller was refused, while the CCNL states the hourly quota: 1/168."
+        ]
+      },
+      {
+        "id": "2026-12-23-ai-logistica-trasporto-confetra-viaggiante-riders-travel",
+        "date": "2026-12-23",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Arts. 6 (riders), 16 c. 1, 33 c. 4 and 62: who has the trasferta.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.travel_allowance"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
+            "sha256": "99d743d0924958c9cea8e80ec97377763090ad2b3b84d1a4bb8aa5900f0d6e24"
+          }
+        ],
+        "findings": [
+          "A rider away 6 to 12 hours was paid 23.80 a day without the text giving it, and 0.93 for a night: art. 6 excludes the riders from the trasferta."
+        ]
+      },
+      {
+        "id": "2026-12-23-ai-logistica-trasporto-confetra-viaggiante-overtime-rates",
+        "date": "2026-12-23",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Art. 13 c. 6 (pp. 38-39, page images): the four overtime rates that also hold for the travelling staff.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.time_supplements.overtime_bands"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
+            "sha256": "99d743d0924958c9cea8e80ec97377763090ad2b3b84d1a4bb8aa5900f0d6e24"
+          }
+        ],
+        "findings": [
+          "The rates of 30, 50, 65 and 75% match the text; they had no quote or page and named a document without a hash.",
+          "The start of 2023-05-01 came from no source: they start on 1 January 2025 with the salary series."
         ]
       },
       {

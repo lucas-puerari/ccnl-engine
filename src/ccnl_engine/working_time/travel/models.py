@@ -116,9 +116,8 @@ class CcnlTravelAllowance(BaseModel):
             (Federmeccanica); ``bands`` is then empty.
         daily_share: A share of the daily pay in place of bands and quotas
             (:class:`TravelDailyShare`); ``None`` without one.
-        categories: The worker categories the allowance is for; the others
-            are refunded their costs and paid none (Occhiali art. 96: the
-            impiegati only).  Empty for every category.
+        categories: The worker categories the allowance is for, the others
+            paid none (Occhiali art. 96: impiegati).  Empty for every category.
         roles: The role codes (``Employment.roles``) the allowance is for;
             the others are refunded their costs and paid none (Autorimesse
             art. 22: the "personale viaggiante").  Empty for every worker.
@@ -151,12 +150,12 @@ class CcnlTravelAllowance(BaseModel):
             and pay none (Industria turistica art. 196: the imprese di viaggi
             only).  Empty for every employer.
         others_agreed: Whether the sub-sectors outside :attr:`subsectors`,
-            and an employer stating none, set their diaria by company or
-            territorial agreement (Tessile moda artigianato art. 85):
-            an event of theirs without ``daily_amount`` is paid none, with a
-            notice that does not block the payment.
+            and an employer stating none, agree their diaria (Tessile moda
+            artigianato art. 85): an event without ``daily_amount`` is paid
+            none, with a non-blocking notice.
         agreed_diaria: The levels whose diaria is the individual agreement's
             and its shares (:class:`AgreedDiaria`); ``None`` for no such level.
+        excluded_levels: Levels paid none (Logistica art. 6: the riders).
         relocation_child_share: Share of the diaria of a transfer paid for
             each dependent child moving with the worker, the other dependants
             paid it whole (Commercio art. 186 b) 4: "ridotta a tre quinti");
@@ -211,6 +210,7 @@ class CcnlTravelAllowance(BaseModel):
     subsectors: tuple[str, ...] = ()
     others_agreed: bool = False
     agreed_diaria: AgreedDiaria | None = None
+    excluded_levels: tuple[str, ...] = ()
     relocation_child_share: Decimal | None = Field(default=None, gt=0, le=Decimal(1))
     relocation_days: RelocationDays | None = None
     relocation_share: RelocationShare | None = None
