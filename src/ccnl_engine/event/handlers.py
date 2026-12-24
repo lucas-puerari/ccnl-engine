@@ -25,6 +25,7 @@ if TYPE_CHECKING:
         CalculationDecision,
         CalculationIssue,
     )
+    from ccnl_engine.event.allocation.stretch.services import StretchTerms
     from ccnl_engine.leave.handlers import LeaveTerms
     from ccnl_engine.pay_item.policies import PolicyContext, PolicyResolver
     from ccnl_engine.pay_item.treatment.models import EventTreatment
@@ -98,7 +99,8 @@ class _EventHandlerCtx:
     ``cassa_edile_share`` the share of a bilateral fund contribution the
     INPS base takes (``CCNLParameters.cassa_edile_inps_base_share``);
     ``substitute_room`` what the taxable of the run still lets each substitute
-    tax take, ``None`` for no bound.
+    tax take, ``None`` for no bound;
+    ``stretched`` the pay of each day of a month whose terms change.
     """
 
     evt_id: str
@@ -128,6 +130,7 @@ class _EventHandlerCtx:
     polling_duty: PollingDutyTerms | None = None
     cassa_edile_share: Decimal = _ZERO
     substitute_room: SubstituteRoom | None = None
+    stretched: StretchTerms | None = None
 
     @property
     def tax_year(self) -> int:

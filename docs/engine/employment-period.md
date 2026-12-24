@@ -71,6 +71,15 @@ the CCNL values them at the hours they matured at (Logistica art. 56; for the
 part-time workers Commercio, DMO, Confesercenti, Studi professionali, CED and
 FIAIP), and those taken beyond the accrual are withheld at the lowest pay of the month.
 
+A sickness, a work injury and a leave are deducted and paid at the pay of
+their days: the two sides of one that crosses the change are paid apart, like
+one that crosses two months, and the items of the later side name its first
+day (`_from_16`). Overtime, night work, an unpaid absence, a day of electoral
+duty and a trip take the pay of their day. Two cases keep the mean of the
+month, with the notice `month_of_a_change_at_mean_pay`: a month without a day
+worked, so that nothing of it is left, and the parental and extraordinary
+leaves, whose deduction the pay of the month bounds.
+
 A CCNL whose data define no daily quota (no `absence_rules`, or `by_hourly`
 without `daily_hours` or an hourly divisor in force) never pays the month in
 full: the run posts no pay, the `base_salary` decision is `provisional` with
