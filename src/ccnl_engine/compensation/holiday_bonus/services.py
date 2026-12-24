@@ -12,7 +12,8 @@ c. 3 keeps the twelfths of sickness, maternity and injury whole.  The base is th
 and the listed allowances of the regular chain, so a part-time worker is
 paid in proportion to the hours and an apprentice on the percentage of
 the minimo and IPO.  The bonus is ordinary pay for IRPEF, INPS and TFR
-(policy of ``fixed_allowance_earning``; art. 67 lists it in the TFR base).
+(policy of ``fixed_allowance_earning``; art. 67 lists it in the TFR base), out of
+the TFR base under a clause with ``tfr_relevant`` false.
 """
 
 from __future__ import annotations
@@ -259,5 +260,9 @@ def holiday_bonus(ctx: RunContext) -> HolidayBonusSettlement:
         entries=(entry,),
         decisions=(decision,),
         amount=amount,
-        taxed=(treatment.inps, treatment.tfr, treatment.irpef),
+        taxed=(
+            treatment.inps,
+            treatment.tfr and clause.tfr_relevant,
+            treatment.irpef,
+        ),
     )

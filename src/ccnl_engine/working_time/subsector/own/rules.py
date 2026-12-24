@@ -1,0 +1,75 @@
+"""The work rules and the level allowances a sub-sector sets in place of the CCNL's."""
+
+from __future__ import annotations
+
+from typing import TYPE_CHECKING
+
+from ccnl_engine.working_time.subsector.accrual.rules import hourly_leave
+
+if TYPE_CHECKING:
+    from ccnl_engine.agreement.coverage.models import CCNLWorkRules
+    from ccnl_engine.compensation.models import Level
+    from ccnl_engine.employment.category.models import WorkerCategory
+    from ccnl_engine.working_time.subsector.models import SubsectorRules
+
+__all__ = ["own_levels", "own_work_rules"]
+
+
+def own_levels(levels: tuple[Level, ...], rules: SubsectorRules) -> tuple[Level, ...]:
+    """Return the levels with the allowances the sub-sector sets in their place.
+
+    Returns:
+        ``levels``, those of ``rules.allowances_by_level`` paying the
+        allowances listed there and no other.
+    """
+    own = rules.allowances_by_level
+    return tuple(
+        level.model_copy(update={"fixed_allowances": own[level.code]})
+        if level.code in own
+        else level
+        for level in levels
+    )
+
+
+def own_work_rules(
+    work: CCNLWorkRules, rules: SubsectorRules, category: WorkerCategory | None
+) -> CCNLWorkRules:
+    """Return the work rules with those the sub-sector sets in their place.
+
+    Returns:
+        ``work`` with the sickness, injury, Sunday-holiday, trasferta,
+        time-supplement, notice, standby, crew and monthly-ratei rules that
+        are set, the absence rules of ``category`` and the leave rules: a
+        sub-sector with ``leave_rules`` has those alone, whatever the level
+        and the category.
+    """
+    absence = rules.absence_rules_by_category.get(category) if category else None
+    leave = rules.leave_rules or work.leave_rules
+    flex = rules.leave_flexibility
+    if flex is not None and leave is not None:
+        leave = leave.model_copy(update={"flexibility": flex})
+    leave = hourly_leave(leave, rules.accrual_by_hour)
+    own = {
+        "sickness_rules": rules.sickness_rules,
+        "sickness_rules_by_category": rules.sickness_rules_by_category or None,
+        "injury_rules_by_category": rules.injury_rules_by_category or None,
+        "sunday_holidays": rules.sunday_holidays,
+        "travel_allowance": rules.travel_allowance,
+        "time_supplements": rules.time_supplements,
+        "notice": rules.notice,
+        "standby_rules": rules.standby_rules,
+        "crew_cover": rules.crew_cover,
+        "monthly_extra_months": rules.monthly_extra_months,
+        "absence_rules": absence,
+        "leave_rules": leave,
+    }
+    update: dict[str, object] = {k: v for k, v in own.items() if v is not None}
+    if rules.leave_rules is not None:
+        update |= {"leave_rules_by_level": {}, "leave_rules_by_category": {}}
+    if rules.sickness_rules is not None:
+        update["legacy_section_sickness_rules"] = None
+    if rules.injury_rules is not None and work.insured_absence is not None:
+        update["insured_absence"] = work.insured_absence.model_copy(
+            update={"injury": rules.injury_rules, "legacy_section_injury": None}
+        )
+    return work.model_copy(update=update)

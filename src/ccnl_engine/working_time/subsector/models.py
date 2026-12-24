@@ -9,15 +9,20 @@ overtime, night and holiday premiums in place of the general art. 19.
 
 from __future__ import annotations
 
-from pydantic import BaseModel, ConfigDict, Field
+from typing import Self
+
+from pydantic import BaseModel, ConfigDict, Field, model_validator
 
 from ccnl_engine.absence.insured.injury_models import InjuryRules
 from ccnl_engine.absence.models import AbsenceRules
 from ccnl_engine.agreement.validity.rules import TimeSeries
+from ccnl_engine.compensation.allowance.models import Allowance
 from ccnl_engine.compensation.entry.models import EntryPay
+from ccnl_engine.compensation.holiday_bonus.models import HolidayBonus
 from ccnl_engine.compensation.sunday_holiday.models import SundayHolidayPay
 from ccnl_engine.employment.category.models import WorkerCategory
 from ccnl_engine.leave.flexibility.models import FlexibilityPermits
+from ccnl_engine.leave.models import LeaveRules
 from ccnl_engine.provenance.source.rule.models import RuleProvenance
 from ccnl_engine.sickness.integration.models import SicknessRules
 from ccnl_engine.termination.notice.models import NoticeRules
@@ -88,6 +93,15 @@ class SubsectorRules(BaseModel):
         accrual_by_hour: The clause that matures the 13th, the 14th, the ferie
             and the permits on the hours of the month (Logistica, cooperative
             section art. 61).
+        allowances_by_level: The fixed allowances of a level, every one the
+            sub-sector pays, in place of the level's; a level left out keeps
+            its own (Chimica, Abrasivi arts. 15 and 50: another elemento
+            perequativo, the EAR of the quadri of category A alone).
+        holiday_bonus: The yearly bonus of the sub-sector, in place of the
+            CCNL's (Chimica, Abrasivi p. 220: 22% of the TEM in July).
+        leave_rules: The ferie and the permits of the sub-sector, in place of
+            the CCNL's, those by level and by category included (Chimica
+            art. 13, Lubrificanti e GPL: 20, 23 and 27 days).
     """
 
     model_config = ConfigDict(extra="forbid", frozen=True)
@@ -120,6 +134,19 @@ class SubsectorRules(BaseModel):
     crew_cover: CrewCover | None = None
     monthly_extra_months: RuleProvenance | None = None
     accrual_by_hour: RuleProvenance | None = None
+    allowances_by_level: dict[str, tuple[Allowance, ...]] = Field(default_factory=dict)
+    holiday_bonus: HolidayBonus | None = None
+    leave_rules: LeaveRules | None = None
+
+    @model_validator(mode="after")
+    def _leave_of_any_week(self) -> Self:
+        leave = self.leave_rules
+        if leave is not None and (
+            leave.week_days_annual_days or leave.rota_annual_days
+        ):
+            msg = "the leave rules of a sub-sector do not vary with the working week"
+            raise ValueError(msg)
+        return self
 
     def entry_pay_beside(self, general: EntryPay | None) -> EntryPay | None:
         """Return the entry pay of the sub-sector on a CCNL that pays ``general``.

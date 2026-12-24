@@ -22,8 +22,9 @@ from typing import TYPE_CHECKING
 from ccnl_engine.compensation.ladder.rules import levels_for
 from ccnl_engine.errors import InvalidInputError
 from ccnl_engine.working_time.overlap import rules as overlap
-from ccnl_engine.working_time.subsector.accrual.rules import hourly_leave, ratei_update
+from ccnl_engine.working_time.subsector.accrual.rules import ratei_update
 from ccnl_engine.working_time.subsector.bands import band_applies, stated_subsector
+from ccnl_engine.working_time.subsector.own.rules import own_levels, own_work_rules
 from ccnl_engine.working_time.subsector.validators import check_subsector
 
 if TYPE_CHECKING:
@@ -31,7 +32,6 @@ if TYPE_CHECKING:
     from ccnl_engine.agreement.facade import CCNL
     from ccnl_engine.employment.category.models import WorkerCategory
     from ccnl_engine.working_time.models import OvertimeBand
-    from ccnl_engine.working_time.subsector.models import SubsectorRules
     from ccnl_engine.working_time.supplement.models import SupplementBand
 
 __all__ = ["subsectors_of", "with_subsector"]
@@ -248,6 +248,8 @@ def _with_sector_rules(
         changed["hourly_divisor"] = rules.hourly_divisor_by_category[category]
     if rules is not None and rules.additional_months is not None:
         changed["additional_months"] = rules.additional_months
+    if rules is not None and rules.holiday_bonus is not None:
+        changed["holiday_bonus"] = rules.holiday_bonus
     if rules is not None:
         changed.update(ratei_update(parameters.accrual_rule, rules.accrual_by_hour))
     update: dict[str, object] = {
@@ -255,46 +257,7 @@ def _with_sector_rules(
         "parameters": parameters.model_copy(update=changed),
     }
     if work is not None and rules is not None:
-        update["work_rules"] = _own_work_rules(work, rules, category)
+        update["work_rules"] = own_work_rules(work, rules, category)
         update["entry_pay"] = rules.entry_pay_beside(ccnl.entry_pay)
+        update["levels"] = own_levels(ccnl.levels, rules)
     return ccnl.model_copy(update=update)
-
-
-def _own_work_rules(
-    work: CCNLWorkRules, rules: SubsectorRules, category: WorkerCategory | None
-) -> CCNLWorkRules:
-    """Return the work rules with those the sub-sector sets in their place.
-
-    Returns:
-        ``work`` with the sickness, injury, Sunday-holiday, trasferta,
-        time-supplement, notice, standby, crew and monthly-ratei rules that
-        are set, the absence rules of ``category`` and the leave rules.
-    """
-    absence = rules.absence_rules_by_category.get(category) if category else None
-    leave = work.leave_rules
-    flex = rules.leave_flexibility
-    if flex is not None and leave is not None:
-        leave = leave.model_copy(update={"flexibility": flex})
-    leave = hourly_leave(leave, rules.accrual_by_hour)
-    own = {
-        "sickness_rules": rules.sickness_rules,
-        "sickness_rules_by_category": rules.sickness_rules_by_category or None,
-        "injury_rules_by_category": rules.injury_rules_by_category or None,
-        "sunday_holidays": rules.sunday_holidays,
-        "travel_allowance": rules.travel_allowance,
-        "time_supplements": rules.time_supplements,
-        "notice": rules.notice,
-        "standby_rules": rules.standby_rules,
-        "crew_cover": rules.crew_cover,
-        "monthly_extra_months": rules.monthly_extra_months,
-        "absence_rules": absence,
-        "leave_rules": leave,
-    }
-    update: dict[str, object] = {k: v for k, v in own.items() if v is not None}
-    if rules.sickness_rules is not None:
-        update["legacy_section_sickness_rules"] = None
-    if rules.injury_rules is not None and work.insured_absence is not None:
-        update["insured_absence"] = work.insured_absence.model_copy(
-            update={"injury": rules.injury_rules, "legacy_section_injury": None}
-        )
-    return work.model_copy(update=update)
