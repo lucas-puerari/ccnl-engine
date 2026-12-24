@@ -52,7 +52,7 @@ def test_a_percentage_out_of_the_tfr_stays_out_of_its_hour() -> None:
         "rate": rate,
         "settlement": "cash",
         "tfr_relevant": False,
-        "provenance": {"status": "derived", "transformation": "a synthetic clause"},
+        "provenance": {"status": "missing"},
     })
     chain = MonthlyPayChain(base=Decimal(1000), seniority=Decimal(0), allowances=())
     day = date(2026, 3, 27)

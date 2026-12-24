@@ -55,6 +55,7 @@ from ccnl_engine.sickness.issue.handlers import (
     episode_limitations,
 )
 from ccnl_engine.sickness.owed.rules import kept_share
+from ccnl_engine.sickness.pay.guarantee.rules import within_wage_guarantee
 from ccnl_engine.sickness.pay.handlers import (
     EpisodePay,
     episode_pay,
@@ -234,7 +235,8 @@ def _handle_sickness_episode(
     """
     terms = cure_terms(ctx.sickness, event)
     span = _span(event, terms)
-    pay = with_short_deduction(episode_pay(event, span, terms), event, span, terms)
+    paid = with_short_deduction(episode_pay(event, span, terms), event, span, terms)
+    pay = within_wage_guarantee(paid, event, terms)
     issues = episode_issues(event, pay, terms)
     notice = short_notice(terms.short_unstated, event)
     issues = issues if notice is None else (*issues, notice)
