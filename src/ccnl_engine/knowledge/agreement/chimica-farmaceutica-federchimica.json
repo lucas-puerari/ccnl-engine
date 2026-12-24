@@ -13019,7 +13019,7 @@
     "effective_until": null,
     "source": "https://www.filctemcgil.it/images/download/CONTRATTI/chimico_farmaceutico/250415-_CHIMICO-FARMACEUTICO_RINNOVO%20CCNL_%201-7-2025__30-6-2028.pdf",
     "verification_status": "unverified",
-    "source_hash": "05cbe194f1a8e8a785338746e29b04f9f6625856843d0a632362b58cf9006665",
+    "source_hash": "4bf7066b26fbb76e29d9dcd1d301fb18ade6bf44a5ea56a9f7b897cc5f08d37c",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -13549,7 +13549,8 @@
             ]
           },
           "applies_to_kinds": [
-            "holiday"
+            "holiday",
+            "sunday"
           ],
           "levels": [
             "F",
@@ -13578,16 +13579,16 @@
               "quote": "7) Lavoro straordinario festivo: [...] dalla 41a alla 44a ora 50%"
             },
             "transformation": "Levels C1 to F: the N.B. of art. 9 excludes the quadri and the impiegati direttivi (category A) from the overtime premiums, and the EAR of category B is paid 'in relazione alla non applicabilità della disciplina [...] in materia di lavoro eccedente e/o straordinario' (art. 15 B 3, renewal 19/7/2018 p. 14). Overtime counts from the 41st weekly hour; hour_threshold_per_week counts the overtime hours past the 40th. The premiums do not cumulate: 'la maggiore assorbe la minore'.",
-            "note": "CNEL n. 579 is a Word file (the archive API returns it in base64; the sha256 is of the decoded file): no page, the section locates the clause.",
+            "note": "The Sunday of who rests on another day is festive: art. 11 (PDF p. 55 of the text of 2018) counts 'tutte le domeniche ed i prestabiliti giorni di riposo settimanale' among the festive days, and art. 9 point 7 (PDF p. 49) pays the 'lavoro straordinario festivo'. At night the rates are those of point 8.",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
-              "extraction_timestamp": "2026-10-13T07:29:08Z",
+              "extraction_timestamp": "2026-12-23T15:46:19Z",
               "effective_from": "2006-05-10",
-              "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-10-13T07:29:08Z",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T15:46:19Z",
               "verification_status": "verified",
-              "review_id": "2026-10-13-ai-production"
+              "review_id": "2026-12-23-ai-chimica-farmaceutica-federchimica-sunday-rest"
             }
           }
         },
@@ -13605,7 +13606,8 @@
             ]
           },
           "applies_to_kinds": [
-            "holiday"
+            "holiday",
+            "sunday"
           ],
           "levels": [
             "F",
@@ -13635,16 +13637,16 @@
               "quote": "dalla 45a ora 70%"
             },
             "transformation": "Levels C1 to F: the N.B. of art. 9 excludes the quadri and the impiegati direttivi (category A) from the overtime premiums, and the EAR of category B is paid 'in relazione alla non applicabilità della disciplina [...] in materia di lavoro eccedente e/o straordinario' (art. 15 B 3, renewal 19/7/2018 p. 14). Overtime counts from the 41st weekly hour; hour_threshold_per_week counts all hours already worked in the week (40 plus the former overtime-hour threshold). The premiums do not cumulate: 'la maggiore assorbe la minore'.",
-            "note": "CNEL n. 579 is a Word file (the archive API returns it in base64; the sha256 is of the decoded file): no page, the section locates the clause.",
+            "note": "The Sunday of who rests on another day is festive: art. 11 (PDF p. 55 of the text of 2018) counts 'tutte le domeniche ed i prestabiliti giorni di riposo settimanale' among the festive days, and art. 9 point 7 (PDF p. 49) pays the 'lavoro straordinario festivo'. At night the rates are those of point 8.",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
-              "extraction_timestamp": "2026-11-10T01:34:06Z",
+              "extraction_timestamp": "2026-12-23T15:46:19Z",
               "effective_from": "2006-05-10",
-              "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-11-10T01:34:06Z",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T15:46:19Z",
               "verification_status": "verified",
-              "review_id": "2026-11-10-ai-excess-hours"
+              "review_id": "2026-12-23-ai-chimica-farmaceutica-federchimica-sunday-rest"
             }
           }
         },
@@ -13779,6 +13781,50 @@
               "verified_by": "claude-opus-5-5",
               "verified_at": "2026-10-19T09:00:00Z",
               "review_id": "2026-10-19-ai-hourly-rates"
+            }
+          }
+        },
+        {
+          "code": "CHIM_DOMENICA",
+          "description": "Lavoro di domenica con riposo compensativo, fuori dal ciclo continuo 3x7 (art. 9 punto 3)",
+          "work": "sunday",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2006-05-10",
+                "valid_until": null,
+                "value": "0.50",
+                "provenance": null
+              }
+            ]
+          },
+          "hours_paid_apart": false,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "fulc-ccnl-chimico-farmaceutico-2019",
+                "title": "CCNL chimico, chimico-farmaceutico, fibre chimiche e settori abrasivi, lubrificanti e GPL, testo coordinato 19 luglio 2018 (Federchimica, Farmindustria, Filctem, Femca, Uiltec)",
+                "kind": "associazione",
+                "url": "https://fulcservizi.it/CCNL-chimico-farmaceutico-2019-2022.pdf",
+                "sha256": "614506cd0a95cd3151c56a2c391590f060631a40b9dfb610b6f998e10f25f519",
+                "published_on": "2018-07-19"
+              },
+              "page": "49",
+              "section": "Art. 9, punto 3",
+              "quote": "3) Lavoro compiuto di domenica con riposo compensativo o nei giorni considerati festivi ad esclusione di quanto previsto al successivo punto 6) 50%"
+            },
+            "transformation": "The Sunday is a working day of the monthly pay: the premium alone.",
+            "note": "The same row is in the text of 2006 (CNEL 579). The workers of a 3x7 continuous cycle have the 33% of point 6 (CHIM_DOMENICA_3X7).",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-23T15:46:19Z",
+              "verification_status": "verified",
+              "effective_from": "2006-05-10",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T15:46:19Z",
+              "review_id": "2026-12-23-ai-chimica-farmaceutica-federchimica-sunday-rest"
             }
           }
         },
@@ -17108,6 +17154,29 @@
         ],
         "findings": [
           "Only D1 of the chemical sector had its minimo before the renewal, and a D1 of the fibre and abrasivi sectors was measured against it: increment of March 2026 41.00 instead of 96.00 (fibre) and 0.00 instead of 88.00 (abrasivi). Every level and sub-sector now has its own."
+        ]
+      },
+      {
+        "id": "2026-12-23-ai-chimica-farmaceutica-federchimica-sunday-rest",
+        "date": "2026-12-23",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "The Sunday of a worker who rests on another day: art. 9 (PDF p. 49) and art. 11 (PDF p. 55) of the text of 19 July 2018, page images.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.time_supplements.overtime_bands",
+          "work_rules.time_supplements.supplement_bands"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://fulcservizi.it/CCNL-chimico-farmaceutico-2019-2022.pdf",
+            "sha256": "614506cd0a95cd3151c56a2c391590f060631a40b9dfb610b6f998e10f25f519"
+          }
+        ],
+        "findings": [
+          "The overtime on a Sunday of who rests on another day was paid as the overtime of a weekday. The Sundays are festive days of the CCNL with no exception for a rest on another day: 50%, 70% from the 45th hour of the week.",
+          "The ordinary hours of that Sunday had no rate out of the 3x7 cycle: 50%, art. 9 point 3."
         ]
       },
       {

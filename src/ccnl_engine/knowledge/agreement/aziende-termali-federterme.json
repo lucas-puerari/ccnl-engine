@@ -4459,7 +4459,7 @@
     "effective_from": "2024-10-01",
     "source": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/AziendeTermali_CCNL_2024_2027_08102024.pdf",
     "verification_status": "unverified",
-    "source_hash": "651a10bc75c4d4f23cae01115da51258b7c9635f4cde3e3640a6bc7ad9a3e616",
+    "source_hash": "eec8411e889388d89539d7aa9b325618df159605f67815d75dd4b57c9142f4e5",
     "published_at": "2026-09-12",
     "source_type": "commercial_secondary"
   },
@@ -6778,7 +6778,8 @@
       "relocation_months": {
         "alone": "0.5",
         "family": "1",
-        "lodged_share": "0.5"
+        "lodged_share": "0.5",
+        "superminimi": true
       },
       "tfr_base": "none",
       "provenance": {
@@ -6791,20 +6792,20 @@
             "url": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/AziendeTermali_CCNL_2024_2027_08102024.pdf",
             "sha256": "5032131e3e3742dabdea2ad11a074fb602c965cb9e0b34c77d73d04e9623c0a5"
           },
-          "page": "49-50",
-          "section": "Art. 40, I to III; art. 41, III and IV",
+          "page": "41, 49-50",
+          "section": "Art. 40, I to III; art. 41, III and IV; art. 24, XII",
           "quote": "Le ore di effettivo viaggio saranno compensate con la normale retribuzione fino ad un massimo di otto ore; le ore di effettivo viaggio eccedenti le otto ore, saranno compensate con il 50% della retribuzione normale. [...] Inoltre alla lavoratrice/al lavoratore trasferito è dovuta una indennità pari ad una mensilità di retribuzione se avente familiari a carico e mezza mensilità se non avente carichi di famiglia. IV. Nel caso che l’Azienda metta a disposizione del lavoratore un alloggio nella nuova sede di lavoro tali indennità sono ridotte alla metà."
         },
-        "transformation": "The hours of travel of a day at the hourly quota (art. 35 II b): 100% up to 8 hours, 50% later. A transfer pays a whole month of pay with dependants, half a month without, half of it with a lodging of the employer. No daily allowance: the costs are refunded. Neither is in the closed list of the TFR (art. 43 II). The 8 hours are of travel ('le ore di effettivo viaggio'), those travelled within the working hours, already in the month, included: with 5 hours after 6 of travel at work, 2 are paid whole and 3 at half, 29.56 at level 5. The words settle it, not the general criterion: every hour of travel of the day counts, and point III only forbids adding up different days. The reading not taken counts the 5 alone, 42.23.",
+        "transformation": "The hours of travel of a day at the hourly quota (art. 35 II b): 100% up to 8 hours, 50% later. A transfer pays a whole month of pay with dependants, half a month without, half of it with a lodging of the employer. The month is the one of art. 24 XII (p. 41): 'minimo tabellare, eventuale superminimo, eventuali scatti di anzianità ed eventuale terzo elemento) più la contingenza'. Declared reading: art. 41 III does not list the elements of its month and art. 24 XII lists them for the premiums. No daily allowance: the costs are refunded. Neither is in the closed list of the TFR (art. 43 II). The 8 hours are of travel ('le ore di effettivo viaggio'), those travelled within the working hours, already in the month, included: with 5 hours after 6 of travel at work, 2 are paid whole and 3 at half, 29.56 at level 5. The words settle it, not the general criterion: every hour of travel of the day counts, and point III only forbids adding up different days. The reading not taken counts the 5 alone, 42.23.",
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-6",
           "extraction_timestamp": "2026-12-23T05:18:16Z",
           "effective_from": "2024-10-01",
           "verified_by": "claude-opus-5-6",
-          "verified_at": "2026-12-23T05:18:16Z",
+          "verified_at": "2026-12-24T07:45:39Z",
           "verification_status": "verified",
-          "review_id": "2026-12-23-ai-aziende-termali-federterme-pay-items"
+          "review_id": "2026-12-24-ai-aziende-termali-federterme-transfer-base"
         }
       }
     },
@@ -8191,6 +8192,52 @@
         "findings": [
           "The page confirms the base and the rate: 7% of the minimo and of the contingenza (art. 49), which art. 83 leaves at its amounts of November 1991.",
           "OPEN: the circular does not name an allowance measured on the minimo. For the 5%: the allowance rises with the minimo, it is monthly pay, and it is not on the list of what is excluded. Against: the circular speaks of increases 'previsti dai rinnovi contrattuali interessati', and the renewal does not state this one. The reader calls the 5% on the share of the renewal plausible and not certain."
+        ]
+      },
+      {
+        "id": "2026-12-24-ai-aziende-termali-federterme-transfer-base",
+        "date": "2026-12-24",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Arts. 24 XII and 41 III on the pages of the signed text: the month of pay of a transfer.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.travel_allowance.relocation_months"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/AziendeTermali_CCNL_2024_2027_08102024.pdf",
+            "sha256": "5032131e3e3742dabdea2ad11a074fb602c965cb9e0b34c77d73d04e9623c0a5"
+          }
+        ],
+        "findings": [
+          "The month of pay of a transfer left out the superminimo of the worker, which art. 24 XII counts in the monthly pay."
+        ]
+      },
+      {
+        "id": "2026-12-24-gpt-terme-transfer-base-recheck",
+        "date": "2026-12-24",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "scope": "Recheck by a separate model of arts. 24 XII, 35 and 41 III on the images of the pages (PDF pp. 41, 45 and 49): which elements make the month of pay of a transfer. It had neither the file nor our answer.",
+        "independence": "separate_model",
+        "checked": [
+          "work_rules.travel_allowance.relocation_months"
+        ],
+        "outcome": "confirmed",
+        "rechecks": [
+          "2026-12-24-ai-aziende-termali-federterme-transfer-base"
+        ],
+        "sources": [
+          {
+            "url": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/AziendeTermali_CCNL_2024_2027_08102024.pdf",
+            "sha256": "5032131e3e3742dabdea2ad11a074fb602c965cb9e0b34c77d73d04e9623c0a5"
+          }
+        ],
+        "findings": [
+          "MATCH: minimo, contingenza, scatti and superminimo are in, the refund of the travel costs is out.",
+          "Noted: art. 41 III does not list the elements; the list of art. 24 XII is given for the premiums of the overtime, which is the strongest argument against."
         ]
       }
     ],

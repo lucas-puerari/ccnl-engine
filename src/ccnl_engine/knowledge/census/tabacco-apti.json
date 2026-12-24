@@ -358,9 +358,11 @@
       "discriminant": "holiday_daytime",
       "rule": "src/ccnl_engine/knowledge/agreement/tabacco-apti.json#work_rules.time_supplements.overtime_bands[code=OT_FESTIVO].rate.periods",
       "calculation": "src/ccnl_engine: overtime",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Collect a tabacco-apti-specific pytest node asserting the quoted clause and all applicable 2026–27 values via src/ccnl_engine/working_time/overtime/models.py; existing collected tests do not cover this exact variant."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_tabacco_overtime_text.py::test_the_overtime_of_each_kind_of_day[holiday]"
+      ],
+      "remediation": "Recheck art. 17 when the text changes."
     },
     {
       "id": "overtime_holiday_night",
@@ -373,9 +375,11 @@
       "discriminant": "holiday_night",
       "rule": "src/ccnl_engine/knowledge/agreement/tabacco-apti.json#work_rules.time_supplements.overtime_bands[code=OT_NOTTURNO_FESTIVO].rate.periods",
       "calculation": "src/ccnl_engine: overtime",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Collect a tabacco-apti-specific pytest node asserting the quoted clause and all applicable 2026–27 values via src/ccnl_engine/working_time/overtime/models.py; existing collected tests do not cover this exact variant."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_tabacco_overtime_text.py::test_the_overtime_of_each_kind_of_day[holiday-at-night]"
+      ],
+      "remediation": "Recheck art. 17 when the text changes."
     },
     {
       "id": "overtime_weekday_daytime",
@@ -388,9 +392,11 @@
       "discriminant": "weekday_daytime",
       "rule": "src/ccnl_engine/knowledge/agreement/tabacco-apti.json#work_rules.time_supplements.overtime_bands[code=OT_DIURNO].rate.periods",
       "calculation": "src/ccnl_engine: overtime",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Collect a tabacco-apti-specific pytest node asserting the quoted clause and all applicable 2026–27 values via src/ccnl_engine/working_time/overtime/models.py; existing collected tests do not cover this exact variant."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_tabacco_overtime_text.py::test_the_overtime_of_each_kind_of_day[day]"
+      ],
+      "remediation": "Recheck art. 17 when the text changes."
     },
     {
       "id": "overtime_weekday_night",
@@ -403,9 +409,11 @@
       "discriminant": "weekday_night",
       "rule": "src/ccnl_engine/knowledge/agreement/tabacco-apti.json#work_rules.time_supplements.overtime_bands[code=OT_NOTTURNO].rate.periods",
       "calculation": "src/ccnl_engine: overtime",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Collect a tabacco-apti-specific pytest node asserting the quoted clause and all applicable 2026–27 values via src/ccnl_engine/working_time/overtime/models.py; existing collected tests do not cover this exact variant."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_tabacco_overtime_text.py::test_the_overtime_of_each_kind_of_day[night]"
+      ],
+      "remediation": "Recheck art. 17 when the text changes."
     },
     {
       "id": "paid_leave_assembly",
