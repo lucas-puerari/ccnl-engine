@@ -42,7 +42,7 @@ Derived from the capability registry. The scenario features and the ones outside
 |---|---|---|
 | **Extraction method** | 🤖 AI-assisted | How the values were read from the sources |
 | **Extraction review** | 🔴 Unverified | Whether a person checked the extracted file against its sources |
-| **Rule provenance** | 2 verified / 40 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md#provenance-status)) |
+| **Rule provenance** | 6 verified / 36 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md#provenance-status)) |
 | **Ruleset confidence** | 🔴 Unverified | The confidence the ruleset declares as a whole |
 | **Readiness** | 🧪 Exploratory | Whether runs of this contract can be paid in `operational` mode ([tiers](../trust/what-is-verified.md#the-three-tiers)) |
 
@@ -51,7 +51,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Last renewal** | 2024-11-06 |
-| **Last review** | 2026-12-16 |
+| **Last review** | 2026-12-23 |
 | **Latest salary tranche** | 2024-12-01 |
 
 ## Review history
@@ -66,6 +66,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-11-28 | claude-opus-5-5 (ai) | Night, holiday and shift work and the travel allowance: whether the national CCNL pays them. | corrected | Art. 44 (PDF pp. 41-42, scanned): night and holiday work are priced only as overtime (c. 5); the shifts and their allowances are left to the company (c. 12).<br>Art. 77 c. 1 (PDF p. 68): travel costs refunded or compensated as the company agreement sets.<br>INPS classification: the CCNL states none and the research of 13 November 2026 found no public source; terziario_rates_proxy declared an unsourced residual. |
 | 2026-12-05 | claude-opus-5-5 (ai) | Readings the texts leave open, settled by the maintainer decisions of 2026-12-05: terziario_rates_proxy, ivc_renewal_gap. | corrected | The IVC is paid from July 2025 at 50%, the practice of the companies the signatory UIL FPL attests (circular 542/25 of 10/07/2025); no 30% window before it (maintainer decision of 2026-12-05).<br>The terziario rates are the default for the ex-IACP economic entities (maintainer decision of 2026-12-05). |
 | 2026-12-16 | claude-opus-5-5 (ai) | The termination notice of art. 68, from a proposal by gpt-6-sol on the signed CCNL of 6 November 2024. | confirmed | The three terms, the halving and the 1st or 16th start match the page image of p. 56; the area codes follow art. 69. |
+| 2026-12-23 | claude-opus-5-6 (ai) | Overtime: art. 44, PDF p. 41, and art. 71, p. 63 and 64 (page images). | corrected | The overtime hour left out the quote of the 13th and 14th (art. 71 c. 5).<br>No rule said if the individual elements enter the hour, and a worker with one was refused: art. 71 leaves them out.<br>15%, 30% and 50% match the text.<br>Not modelled: half the percentage for work from remote during a reperibilità (c. 6). |
 
 ## Salary table
 

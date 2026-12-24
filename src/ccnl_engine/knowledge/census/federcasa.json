@@ -253,9 +253,13 @@
       "discriminant": "holiday_night",
       "rule": "src/ccnl_engine/knowledge/agreement/federcasa.json#work_rules.time_supplements.overtime_bands",
       "calculation": "overtime",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "The bundle has holiday/night 30% and combined holiday-night 50% bands read by working_time/supplement; missing collected Federcasa hourly pay tests for each band and its correct base."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_federcasa_overtime_text.py::test_overtime_by_kind_of_day[holiday]",
+        "tests/knowledge/ccnl_engine/working_time/test_federcasa_overtime_text.py::test_overtime_by_kind_of_day[night-holiday]",
+        "tests/knowledge/ccnl_engine/working_time/test_federcasa_overtime_text.py::test_overtime_by_kind_of_day[night]"
+      ],
+      "remediation": "Recheck at the next renewal."
     },
     {
       "id": "overtime_hours_bank",
@@ -298,9 +302,12 @@
       "discriminant": "weekday",
       "rule": "src/ccnl_engine/knowledge/agreement/federcasa.json#work_rules.time_supplements.overtime_bands",
       "calculation": "overtime",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "The bundle has the weekday 15% band read by working_time/supplement; missing a collected Federcasa weekday overtime pay test, including the hourly base."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_federcasa_overtime_text.py::test_overtime_by_kind_of_day[sunday]",
+        "tests/knowledge/ccnl_engine/working_time/test_federcasa_overtime_text.py::test_overtime_by_kind_of_day[weekday]"
+      ],
+      "remediation": "Recheck at the next renewal."
     },
     {
       "id": "paid_leave_bereavement_birth",
