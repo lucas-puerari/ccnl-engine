@@ -642,6 +642,30 @@
         "findings": [
           "Arts. 98, 110 and 118 pay a work injury in full, by sector and category: none of it was in the file, and a work injury was paid the measures of the law alone."
         ]
+      },
+      {
+        "id": "2026-12-23-ai-chemical-ceramics-sickness",
+        "date": "2026-12-23",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Art. 98, PDF pp. 116-118, on the page images: the sickness pay of the chemical, glass and ceramics sectors.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.subsector_rules.chimica.sickness_rules",
+          "work_rules.subsector_rules.vetro.sickness_rules",
+          "work_rules.subsector_rules.ceramica.sickness_rules",
+          "work_rules.subsector_rules.ceramica.sickness_rules_by_category"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.confartigianatovicenza.it/wp-content/uploads/2026/01/01_CCNL-Area-Moda-Chimica-16.07.2024_stesura-definitiva.pdf",
+            "sha256": "a42631366ff40865c48517ad61ee7b93002a1a938945946741cff3161d30f310"
+          }
+        ],
+        "findings": [
+          "The three sectors were paid as the operai of the textile area (art. 109): short illnesses too little, the first three days of the ceramics operai too much (80% for 65%), the impiegati of ceramics out of the law."
+        ]
       }
     ]
   },
@@ -9817,7 +9841,7 @@
     "effective_until": null,
     "source": "https://www.filctemcgil.it/images/download/CONTRATTI/artigianato/240722_ARTIGIANATO_Verbale%20e%20Tabelle%20Ipotesi%20accordo%20ccnl%20Artigianato.pdf",
     "verification_status": "unverified",
-    "source_hash": "3697de14e26160a1864d2d42b795ce72327cc89c9d595a166f8aa68b9cff64cb",
+    "source_hash": "79b1b955bd89ab7fb0a1cd49ce18f63594f0d85d01272e2b7980ddd7b3d5e57b",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -11193,7 +11217,7 @@
           "quote": "Per il Settore Tessile, Abbigliamento, Calzaturiero: - l'80% della retribuzione normale di fatto dal 1° al 7° giorno d'assenza. Tale trattamento non verrà corrisposto nei primi 3 giorni d'assenza per malattia di durata inferiore a 8 giorni di calendario; - il 100% della retribuzione normale di fatto netta dall'8° al 180° giorno d'assenza. Tale trattamento verrà corrisposto dal 1° giorno d'assenza qualora la malattia superi i 21 giorni di calendario. [...] Al lavoratore ammalato, non in prova, sarà conservato il posto, con decorrenza dell'anzianità a tutti gli effetti contrattuali, per un periodo di 12 (dodici) mesi."
         },
         "transformation": "Art. 109, operai of Tessile, Abbigliamento, Calzaturiero: 80% for days 1-7 (the carenza days 1-3 at 80% only when the illness lasts 8 days or more: carenza_min_days 7), 100% of the net pay for days 8-180 (net_basis), no integration from day 181; Art. 97: the job is kept for 12 months of one illness (365 days, months of 365/12 days). The file had a flat 80% and no carenza. Read on 2026-10-31 on the OCR of the signed scan, checked on the page images.",
-        "note": "Not modelled: 'Tale trattamento verrà corrisposto dal 1° giorno d'assenza qualora la malattia superi i 21 giorni di calendario': an illness of more than 21 days is paid 100% net from day 1, the engine pays days 1-7 at 80% (underpaid); the 80% of days 1-7 is of the gross 'retribuzione normale di fatto', the engine takes every rate on the net basis, so the INPS share of days 4-7 is grossed up. Art. 97 sums several illnesses over a window: 'ove nell'arco di 21 mesi si raggiunga il limite predetto anche con più malattie' (sickness_rules.comporto_windows: 365 days over 21 months, review of 2026-11-28 and the SICKNESS WINDOW note); the pay bands of arts. 109 and 118 name no window across episodes and are counted on the episode and its relapses. The bundle holds one rule: the impiegati, intermedi and quadri of Art. 118 (the whole pay for 3 months and half for 3 more up to 10 years of seniority, 4 and 6 above; Occhialeria 100% for days 1-180), the operai of Pulitintolavanderia (80% days 1-8, 100% net days 9-180) and Occhialeria (80% days 1-20, 100% net days 21-180, from day 1 past 28 days) and the Area Chimica/Ceramica (Art. 98) are paid as the operai of Tessile, Abbigliamento, Calzaturiero. The 12 more months of an oncological illness or grave infermità in 24 months and the 90 more days of a disability certified under L. 68/1999.",
+        "note": "Not modelled: 'Tale trattamento verrà corrisposto dal 1° giorno d'assenza qualora la malattia superi i 21 giorni di calendario': an illness of more than 21 days is paid 100% net from day 1, the engine pays days 1-7 at 80% (underpaid); the 80% of days 1-7 is of the gross 'retribuzione normale di fatto', the engine takes every rate on the net basis, so the INPS share of days 4-7 is grossed up. Art. 97 sums several illnesses over a window: 'ove nell'arco di 21 mesi si raggiunga il limite predetto anche con più malattie' (sickness_rules.comporto_windows: 365 days over 21 months, review of 2026-11-28 and the SICKNESS WINDOW note); the pay bands of arts. 109 and 118 name no window across episodes and are counted on the episode and its relapses. The bundle holds one rule: the impiegati, intermedi and quadri of Art. 118 (the whole pay for 3 months and half for 3 more up to 10 years of seniority, 4 and 6 above; Occhialeria 100% for days 1-180) and the operai of Pulitintolavanderia (80% days 1-8, 100% net days 9-180) and Occhialeria (80% days 1-20, 100% net days 21-180, from day 1 past 28 days) are paid as the operai of Tessile, Abbigliamento, Calzaturiero. The 12 more months of an oncological illness or grave infermità in 24 months and the 90 more days of a disability certified under L. 68/1999.",
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-5",
@@ -11701,6 +11725,73 @@
         }
       },
       "chimica": {
+        "sickness_rules": {
+          "carenza_integration_rate": "1",
+          "full_pay_integration_rate": "1",
+          "carenza_min_days": 6,
+          "day_bands": [
+            {
+              "day_from": 4,
+              "day_until": 181,
+              "integration_rate": "1"
+            },
+            {
+              "day_from": 181,
+              "day_until": null,
+              "integration_rate": "0"
+            }
+          ],
+          "net_basis": true,
+          "comporto_bands": [
+            {
+              "seniority_months_from": 0,
+              "comporto_days": 274
+            },
+            {
+              "seniority_months_from": 60,
+              "comporto_days": 365
+            }
+          ],
+          "comporto_windows": [
+            {
+              "seniority_months_from": 0,
+              "window_months": 24,
+              "comporto_days": 274
+            },
+            {
+              "seniority_months_from": 60,
+              "window_months": 24,
+              "comporto_days": 365
+            }
+          ],
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-area-moda-chimica-artigianato-2024-07-16",
+                "title": "CCNL Area Tessile-Moda Chimica-Ceramica artigianato, Roma 16 luglio 2024, stesura definitiva firmata (Confartigianato Vicenza; scanned, read by OCR)",
+                "kind": "associazione",
+                "url": "https://www.confartigianatovicenza.it/wp-content/uploads/2026/01/01_CCNL-Area-Moda-Chimica-16.07.2024_stesura-definitiva.pdf",
+                "published_on": "2024-07-16",
+                "sha256": "a42631366ff40865c48517ad61ee7b93002a1a938945946741cff3161d30f310"
+              },
+              "page": "116-117",
+              "section": "Art. 98 - Trattamento in caso di malattia ed infortunio per l'Area Chimica/Ceramica",
+              "quote": "calcolato sulla normale retribuzione di fatto al netto delle ritenute a carico del lavoratore, tale da fargli conseguire complessivamente i seguenti importi: in caso di malattia o infortunio non sul lavoro superiore a 6 giorni, le aziende garantiranno ai lavoratori un'integrazione economica fino al raggiungimento del 100% a partire dal 1° giorno e fino al 180° giorno; in caso di malattia di durata inferiore o pari a 6 giorni viene riconosciuta al lavoratore un'integrazione economica a carico dell'azienda fino al raggiungimento del 100% della retribuzione a partire dal 4° giorno e fino al 180°."
+            },
+            "transformation": "Settore Chimica, Gomma Plastica, Vetro: the whole net pay from the first day when the illness lasts more than 6 days, from the fourth when it does not, to the 180th. For every worker: the text makes no exception for the impiegati. The job is kept 9 months up to 5 years of service, 12 beyond (274 and 365 days), for one illness and for several over 24 months. Not modelled, no pay depends on it: the hospital stay that lengthens the job by 30 days at most. The probation is not left out: \"non in prova\" is in the sentence on the job, not in the one on the pay; on the other reading a worker in the probation has the INPS indemnity alone.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-23T20:09:04Z",
+              "effective_from": "2024-07-16",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T20:09:04Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-23-ai-chemical-ceramics-sickness"
+            }
+          }
+        },
         "notice": {
           "bands": [
             {
@@ -12059,6 +12150,73 @@
         }
       },
       "vetro": {
+        "sickness_rules": {
+          "carenza_integration_rate": "1",
+          "full_pay_integration_rate": "1",
+          "carenza_min_days": 6,
+          "day_bands": [
+            {
+              "day_from": 4,
+              "day_until": 181,
+              "integration_rate": "1"
+            },
+            {
+              "day_from": 181,
+              "day_until": null,
+              "integration_rate": "0"
+            }
+          ],
+          "net_basis": true,
+          "comporto_bands": [
+            {
+              "seniority_months_from": 0,
+              "comporto_days": 274
+            },
+            {
+              "seniority_months_from": 60,
+              "comporto_days": 365
+            }
+          ],
+          "comporto_windows": [
+            {
+              "seniority_months_from": 0,
+              "window_months": 24,
+              "comporto_days": 274
+            },
+            {
+              "seniority_months_from": 60,
+              "window_months": 24,
+              "comporto_days": 365
+            }
+          ],
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-area-moda-chimica-artigianato-2024-07-16",
+                "title": "CCNL Area Tessile-Moda Chimica-Ceramica artigianato, Roma 16 luglio 2024, stesura definitiva firmata (Confartigianato Vicenza; scanned, read by OCR)",
+                "kind": "associazione",
+                "url": "https://www.confartigianatovicenza.it/wp-content/uploads/2026/01/01_CCNL-Area-Moda-Chimica-16.07.2024_stesura-definitiva.pdf",
+                "published_on": "2024-07-16",
+                "sha256": "a42631366ff40865c48517ad61ee7b93002a1a938945946741cff3161d30f310"
+              },
+              "page": "116-117",
+              "section": "Art. 98 - Trattamento in caso di malattia ed infortunio per l'Area Chimica/Ceramica",
+              "quote": "calcolato sulla normale retribuzione di fatto al netto delle ritenute a carico del lavoratore, tale da fargli conseguire complessivamente i seguenti importi: in caso di malattia o infortunio non sul lavoro superiore a 6 giorni, le aziende garantiranno ai lavoratori un'integrazione economica fino al raggiungimento del 100% a partire dal 1° giorno e fino al 180° giorno; in caso di malattia di durata inferiore o pari a 6 giorni viene riconosciuta al lavoratore un'integrazione economica a carico dell'azienda fino al raggiungimento del 100% della retribuzione a partire dal 4° giorno e fino al 180°."
+            },
+            "transformation": "Settore Chimica, Gomma Plastica, Vetro: the whole net pay from the first day when the illness lasts more than 6 days, from the fourth when it does not, to the 180th. For every worker: the text makes no exception for the impiegati. The job is kept 9 months up to 5 years of service, 12 beyond (274 and 365 days), for one illness and for several over 24 months. Not modelled, no pay depends on it: the hospital stay that lengthens the job by 30 days at most. The probation is not left out: \"non in prova\" is in the sentence on the job, not in the one on the pay; on the other reading a worker in the probation has the INPS indemnity alone.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-23T20:09:04Z",
+              "effective_from": "2024-07-16",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T20:09:04Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-23-ai-chemical-ceramics-sickness"
+            }
+          }
+        },
         "notice": {
           "bands": [
             {
@@ -12417,6 +12575,223 @@
         }
       },
       "ceramica": {
+        "sickness_rules": {
+          "carenza_integration_rate": "0.65",
+          "full_pay_integration_rate": "1",
+          "carenza_min_days": 6,
+          "day_bands": [
+            {
+              "day_from": 4,
+              "day_until": 151,
+              "integration_rate": "1"
+            },
+            {
+              "day_from": 151,
+              "day_until": null,
+              "integration_rate": "0"
+            }
+          ],
+          "net_basis": true,
+          "comporto_bands": [
+            {
+              "seniority_months_from": 0,
+              "comporto_days": 274
+            },
+            {
+              "seniority_months_from": 60,
+              "comporto_days": 365
+            }
+          ],
+          "comporto_windows": [
+            {
+              "seniority_months_from": 0,
+              "window_months": 24,
+              "comporto_days": 274
+            },
+            {
+              "seniority_months_from": 60,
+              "window_months": 24,
+              "comporto_days": 365
+            }
+          ],
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-area-moda-chimica-artigianato-2024-07-16",
+                "title": "CCNL Area Tessile-Moda Chimica-Ceramica artigianato, Roma 16 luglio 2024, stesura definitiva firmata (Confartigianato Vicenza; scanned, read by OCR)",
+                "kind": "associazione",
+                "url": "https://www.confartigianatovicenza.it/wp-content/uploads/2026/01/01_CCNL-Area-Moda-Chimica-16.07.2024_stesura-definitiva.pdf",
+                "published_on": "2024-07-16",
+                "sha256": "a42631366ff40865c48517ad61ee7b93002a1a938945946741cff3161d30f310"
+              },
+              "page": "118",
+              "section": "Art. 98 - Trattamento in caso di malattia ed infortunio per l'Area Chimica/Ceramica",
+              "quote": "calcolato sulla normale retribuzione di fatto al netto delle ritenute a carico del lavoratore, tale da fargli conseguire complessivamente un importo pari: - in caso di malattia o infortunio non sul lavoro superiore a 6 giorni, le aziende garantiranno ai lavoratori un'integrazione economica fino al raggiungimento del 100% nel periodo compreso tra il 4° e il 150° giorno; in tal caso, viene assicurata al lavoratore un'indennità a carico dell'azienda pari al 65% della retribuzione per i primi tre giorni; - in caso di malattia di durata da un minimo di 4 ad un massimo di 6 giorni, viene riconosciuta al lavoratore un'integrazione salariale a carico dell'azienda, fino al raggiungimento del 100% della retribuzione dal 4° al 6° giorno."
+            },
+            "transformation": "Settore Ceramica, Terracotta, Gres e Decorazione di Piastrelle: the whole net pay from the 4th to the 150th day, 65% for the first three days when the illness lasts more than 6 days, nothing for them when it does not. From the 151st day the INPS indemnity alone. The job is kept 9 months up to 5 years of service, 12 beyond (274 and 365 days), for one illness and for several over 24 months. Not modelled, no pay depends on it: the hospital stay that lengthens the job by 30 days at most. The probation is not left out: \"non in prova\" is in the sentence on the job, not in the one on the pay; on the other reading a worker in the probation has the INPS indemnity alone.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-23T20:09:04Z",
+              "effective_from": "2024-07-16",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T20:09:04Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-23-ai-chemical-ceramics-sickness"
+            }
+          }
+        },
+        "sickness_rules_by_category": {
+          "impiegato": {
+            "carenza_integration_rate": "1",
+            "full_pay_integration_rate": "1",
+            "cumulation": {
+              "window_years": 2,
+              "reset_after_days": 1,
+              "reduced_integration_rate": "0",
+              "bands": [
+                {
+                  "seniority_months_from": 0,
+                  "full_pay_days": 30,
+                  "comporto_days": 274,
+                  "steps": [
+                    {
+                      "day_from": 31,
+                      "day_until": 91,
+                      "integration_rate": "0.5"
+                    }
+                  ]
+                },
+                {
+                  "seniority_months_from": 60,
+                  "full_pay_days": 30,
+                  "comporto_days": 365,
+                  "steps": [
+                    {
+                      "day_from": 31,
+                      "day_until": 91,
+                      "integration_rate": "0.5"
+                    }
+                  ]
+                },
+                {
+                  "seniority_months_from": 120,
+                  "full_pay_days": 60,
+                  "comporto_days": 365,
+                  "steps": [
+                    {
+                      "day_from": 61,
+                      "day_until": 181,
+                      "integration_rate": "0.5"
+                    }
+                  ]
+                }
+              ]
+            },
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "ccnl-area-moda-chimica-artigianato-2024-07-16",
+                  "title": "CCNL Area Tessile-Moda Chimica-Ceramica artigianato, Roma 16 luglio 2024, stesura definitiva firmata (Confartigianato Vicenza; scanned, read by OCR)",
+                  "kind": "associazione",
+                  "url": "https://www.confartigianatovicenza.it/wp-content/uploads/2026/01/01_CCNL-Area-Moda-Chimica-16.07.2024_stesura-definitiva.pdf",
+                  "published_on": "2024-07-16",
+                  "sha256": "a42631366ff40865c48517ad61ee7b93002a1a938945946741cff3161d30f310"
+                },
+                "page": "118",
+                "section": "Art. 98 - Trattamento in caso di malattia ed infortunio per l'Area Chimica/Ceramica",
+                "quote": "Per gli impiegati restano ferme le norme per la conservazione del posto e relativamente al trattamento economico si applicano le disposizioni di legge in vigore."
+              },
+              "transformation": "The law is art. 6 of the R.D.L. 13 November 1924 no. 1825 (https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:regio.decreto.legge:1924-11-13;1825~art6): \"Nel caso di cui alla lettera a) l'impiegato avrà diritto alla intera retribuzione per il primo mese e alla metà di essa per i successivi due mesi; nel caso della lettera b) alla intera retribuzione nei primi due mesi e alla metà di essa per i successivi\", a) up to 10 years of service, b) over them, in 6 months. Each illness has its own months, of 30 days; the pay is gross and from the first day. The quadri are read with the impiegati (L. 190/1985 art. 2 c. 3). The job is kept as for the operai, 9 or 12 months.",
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2026-12-23T20:09:04Z",
+                "effective_from": "2024-07-16",
+                "verified_by": "claude-opus-5-6",
+                "verified_at": "2026-12-23T20:09:04Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-23-ai-chemical-ceramics-sickness"
+              }
+            }
+          },
+          "quadro": {
+            "carenza_integration_rate": "1",
+            "full_pay_integration_rate": "1",
+            "cumulation": {
+              "window_years": 2,
+              "reset_after_days": 1,
+              "reduced_integration_rate": "0",
+              "bands": [
+                {
+                  "seniority_months_from": 0,
+                  "full_pay_days": 30,
+                  "comporto_days": 274,
+                  "steps": [
+                    {
+                      "day_from": 31,
+                      "day_until": 91,
+                      "integration_rate": "0.5"
+                    }
+                  ]
+                },
+                {
+                  "seniority_months_from": 60,
+                  "full_pay_days": 30,
+                  "comporto_days": 365,
+                  "steps": [
+                    {
+                      "day_from": 31,
+                      "day_until": 91,
+                      "integration_rate": "0.5"
+                    }
+                  ]
+                },
+                {
+                  "seniority_months_from": 120,
+                  "full_pay_days": 60,
+                  "comporto_days": 365,
+                  "steps": [
+                    {
+                      "day_from": 61,
+                      "day_until": 181,
+                      "integration_rate": "0.5"
+                    }
+                  ]
+                }
+              ]
+            },
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "ccnl-area-moda-chimica-artigianato-2024-07-16",
+                  "title": "CCNL Area Tessile-Moda Chimica-Ceramica artigianato, Roma 16 luglio 2024, stesura definitiva firmata (Confartigianato Vicenza; scanned, read by OCR)",
+                  "kind": "associazione",
+                  "url": "https://www.confartigianatovicenza.it/wp-content/uploads/2026/01/01_CCNL-Area-Moda-Chimica-16.07.2024_stesura-definitiva.pdf",
+                  "published_on": "2024-07-16",
+                  "sha256": "a42631366ff40865c48517ad61ee7b93002a1a938945946741cff3161d30f310"
+                },
+                "page": "118",
+                "section": "Art. 98 - Trattamento in caso di malattia ed infortunio per l'Area Chimica/Ceramica",
+                "quote": "Per gli impiegati restano ferme le norme per la conservazione del posto e relativamente al trattamento economico si applicano le disposizioni di legge in vigore."
+              },
+              "transformation": "The law is art. 6 of the R.D.L. 13 November 1924 no. 1825 (https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:regio.decreto.legge:1924-11-13;1825~art6): \"Nel caso di cui alla lettera a) l'impiegato avrà diritto alla intera retribuzione per il primo mese e alla metà di essa per i successivi due mesi; nel caso della lettera b) alla intera retribuzione nei primi due mesi e alla metà di essa per i successivi\", a) up to 10 years of service, b) over them, in 6 months. Each illness has its own months, of 30 days; the pay is gross and from the first day. The quadri are read with the impiegati (L. 190/1985 art. 2 c. 3). The job is kept as for the operai, 9 or 12 months.",
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2026-12-23T20:09:04Z",
+                "effective_from": "2024-07-16",
+                "verified_by": "claude-opus-5-6",
+                "verified_at": "2026-12-23T20:09:04Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-23-ai-chemical-ceramics-sickness"
+              }
+            }
+          }
+        },
         "notice": {
           "bands": [
             {
