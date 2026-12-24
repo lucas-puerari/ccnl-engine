@@ -8,7 +8,7 @@ from typing import TYPE_CHECKING
 from ccnl_engine.employment.category.models import WorkerCategory
 from ccnl_engine.sickness.base.inputs import InpsSicknessBase
 from ccnl_engine.sickness.base.normal.rules import counted_share
-from ccnl_engine.sickness.base.rules import daily_base
+from ccnl_engine.sickness.base.rules import daily_base, share_divisor
 
 if TYPE_CHECKING:
     from ccnl_engine.absence.insured.models import MaternityRules
@@ -47,22 +47,52 @@ def maternity_daily_base(
     return daily_base(base, category, monthly_payments), True
 
 
+def ratei_share(
+    base: InpsSicknessBase | None,
+    category: WorkerCategory | None,
+    extra_months: Decimal,
+    rmgg: Decimal | None,
+) -> Decimal:
+    """Return the share of the INPS indemnity for the ratei of the extra months.
+
+    Args:
+        base: The stated pay of the month before the leave.
+        category: Category of the worker, which divides the ratei.
+        extra_months: Months the CCNL pays beyond the twelve.
+        rmgg: The daily base of ``base``; ``None`` when the run pays on its
+            own monthly pay.
+
+    Returns:
+        The daily ratei over the daily base; zero when INPS pays the worker.
+    """
+    if base is None or rmgg is None:
+        return extra_months / (_MONTHS + extra_months)
+    if not rmgg:
+        return Decimal(0)
+    whole = base.theoretical_pay if base.full_month_pay is None else base.full_month_pay
+    return whole * extra_months / _MONTHS / share_divisor(category) / rmgg
+
+
 def maternity_offset(
     insurer: Decimal,
     rules: MaternityRules,
     pay: MonthPay,
     base_pay: InpsSicknessBase | None,
     rmgg: Decimal | None,
+    withheld: Decimal = Decimal(0),
 ) -> Decimal:
     """Return the INPS share of a leave as set against the top-up.
 
     Without a stated base the run's daily base holds the ratei of the extra
     months beside a thirtieth of the monthly pay: they are not counted.
 
+    ``withheld`` is the share of the indemnity the run of the extra months
+    withholds: it stays with the worker until then.
+
     Returns:
         The share the CCNL counts, grossed up on a net basis.
     """
-    counted = _ONE
+    counted = _ONE - withheld
     if rules.normal_pay_indemnity:
         counted = counted_share(pay.chain, base_pay, rmgg)
         if rmgg is None:

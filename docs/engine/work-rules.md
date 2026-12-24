@@ -422,7 +422,8 @@ the illness records that part in the window of each extra month
 last one of the employment, withholds it in one line (`insurer_ratei_<run>`),
 out of the INPS and IRPEF bases, not of the TFR. An illness after the extra
 month is paid is withheld by its own run. A part not known is a notice,
-`insurer_ratei_unknown`, and nothing is withheld.
+`insurer_ratei_unknown`, and nothing is withheld. A maternity leave does the same
+with `extra_months_withheld`.
 
 The closing state records each episode up to its last processed day
 (`EmploymentAccrualState.sickness_episodes`); `OpeningBalances` takes the

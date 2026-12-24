@@ -281,11 +281,13 @@
         "section": "Art. 32"
       },
       "discriminant": "five_months_full_pay",
-      "rule": "src/ccnl_engine/knowledge/agreement/contoterzismo-caiagromec.json#work_rules",
+      "rule": "src/ccnl_engine/knowledge/agreement/contoterzismo-caiagromec.json#work_rules.insured_absence.maternity",
       "calculation": "maternity",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Advance and top up maternity wages for five months."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_maternity_top_up_six_texts.py::test_the_top_up_lasts_five_months[contoterzismo-caiagromec]"
+      ],
+      "remediation": "100% for five months of the calendar from the first day of the leave."
     },
     {
       "id": "night_work_festive",
