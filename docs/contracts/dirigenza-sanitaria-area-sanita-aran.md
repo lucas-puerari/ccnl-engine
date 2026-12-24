@@ -45,7 +45,7 @@ Derived from the capability registry. The scenario features and the ones outside
 |---|---|---|
 | **Extraction method** | 🤖 AI-assisted | How the values were read from the sources |
 | **Extraction review** | 🔴 Unverified | Whether a person checked the extracted file against its sources |
-| **Rule provenance** | 3 verified / 11 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md#provenance-status)) |
+| **Rule provenance** | 4 verified / 11 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md#provenance-status)) |
 | **Ruleset confidence** | 🔴 Unverified | The confidence the ruleset declares as a whole |
 | **Readiness** | 🧪 Exploratory | Whether runs of this contract can be paid in `operational` mode ([tiers](../trust/what-is-verified.md#the-three-tiers)) |
 
@@ -54,7 +54,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Last renewal** | 2026-02-27 |
-| **Last review** | 2026-12-23 |
+| **Last review** | 2026-12-24 |
 | **Latest salary tranche** | 2024-01-01 |
 
 ## Review history
@@ -68,6 +68,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-11-28 | claude-opus-5-5 (ai) | Retribuzione di posizione (art. 14 and 17 CCNL 27.2.2026) and its TFS/TFR relevance; overtime rates of art. 31 CCNL 23.1.2024 and art. 8 CCNL 27.2.2026; TFR relevance of the indennità di direzione di struttura complessa. | corrected | The overtime rate of 34.73 (notturno o festivo) was bound to night_holiday only: night and holiday overtime had no band and the notturno-festivo rate of 40.07 was missing. Three bands now, as art. 8 c. 3.<br>The overtime rates started on 2026-03-01 without provenance: the rates of art. 31 c. 3 CCNL 23.1.2024 (28.72, 32.33, 37.14) apply from 1 February 2024, the month after its signature.<br>The retribuzione di posizione is graded by the Azienda within the ranges of art. 14: the caller states the amount in godimento as a non-absorbable individual element on 13 months in the TFR base (INPDAP nota operativa n. 32/2008).<br>The indennità di direzione di struttura complessa was out of the TFR base; INPDAP nota operativa n. 32/2008 lists it as utile ai fini IPS and TFR. |
 | 2026-12-22 | claude-opus-5-6 (ai) | Art. 20 cc. 4 and 9 (PDF pp. 27-28), with arts. 41 and 59 of the CCNL of 23 January 2024: the pay of the indemnity in lieu of notice and its place in the TFR, against arts. 2118 and 2121 c.c. (Normattiva). | corrected | The provenance said that the ratei of the extra months are set only where the text states them, while the run always pays them. The clause reaches the pay by reference to a list without the 13th: the rateo rests on the civil code, and the opposite reading is written next to it. The amount does not change. |
 | 2026-12-23 | gpt-6-sol (ai) | Blind reading by a separate model of the text named in the sources alone: on which pay the notice not given is owed by the employer and by the worker, and whether the indemnity is in the TFR. The model was asked what the clauses say and leave open, without the reading of this file; its quotes were then looked up in the text. | flagged | Open, with the two readings the file records: art. 20 c. 9 sends to letter c) of the pay definitions, which leaves out the rateo of the 13th that letter d) adds, while art. 20 c. 4 speaks of the 'retribuzione spettante per il periodo di mancato preavviso'.<br>Silent on the indemnity in the TFR base: out of it, as the file has it by default. |
+| 2026-12-24 | claude-opus-5-6 (ai) | The advance of the 2025-2027 renewal: the RGS table of 2025, L. 207/2024 art. 1 c. 128 on Normattiva and the clause of the CCNL that keeps it. | corrected | The advance of the 2025-2027 renewal, 0.6% of the tabellare from April 2025 and 1% from July 2025, was not in the file. |
 
 ## Salary table
 
