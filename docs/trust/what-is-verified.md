@@ -11,11 +11,7 @@ layer explicit so you know which questions you can answer and which you cannot.
 
 ## Layer 2 : Source correctness
 
-<<<<<<< HEAD
 **The modelled rules correspond to the current authoritative sources.** A bug-free implementation of an outdated table is still source-incorrect. Only CCNL rulesets carry a [readiness tier](#ruleset-readiness); tax, INPS and surtax rules report per-rule [provenance](provenance.md). The bundle has <!-- trust:readiness-production -->10<!-- /trust:readiness-production --> production CCNL rulesets and <!-- trust:rules-verified -->9397<!-- /trust:rules-verified --> verified payable rules. In simulation mode the tier is reported, not enforced; in operational mode a CCNL below production blocks payability.
-=======
-**The modelled rules correspond to the current authoritative sources.** A bug-free implementation of an outdated table is still source-incorrect. Only CCNL rulesets carry a [readiness tier](#ruleset-readiness); tax, INPS and surtax rules report per-rule [provenance](provenance.md). The bundle has <!-- trust:readiness-production -->10<!-- /trust:readiness-production --> production CCNL rulesets and <!-- trust:rules-verified -->9397<!-- /trust:rules-verified --> verified payable rules. In simulation mode the tier is reported, not enforced; in operational mode a CCNL below production blocks payability.
->>>>>>> origin/main
 
 ---
 
@@ -139,11 +135,7 @@ hold an entry in the review log, and
 <!-- trust:reviewed-confidence-verified -->15<!-- /trust:reviewed-confidence-verified -->
 set `verification.confidence = "verified"` (the [promotion criteria](../contributing/quality-and-review.md#promotion-criteria)).
 A per-value review is recorded only by the provenance status `verified` of a
-<<<<<<< HEAD
 payable rule, and <!-- trust:rules-verified -->9397<!-- /trust:rules-verified -->
-=======
-payable rule, and <!-- trust:rules-verified -->9397<!-- /trust:rules-verified -->
->>>>>>> origin/main
 payable rules of the bundle have it (see
 [Provenance](provenance.md#provenance-status)).
 
