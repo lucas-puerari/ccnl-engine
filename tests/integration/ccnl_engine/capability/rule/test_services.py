@@ -208,7 +208,7 @@ def _leave_ctx(*, without_leave: bool = False) -> RunContext:
 
 
 def test_leave_rules_name_each_bucket_and_ramp() -> None:
-    """Commercio: the ferie accrual, the ex festività, the ROL and its ramp."""
+    """Commercio: ferie and their pay, the ex festività, the ROL and its ramp."""
     rules = LOADED["termination_residual_leave"](_leave_ctx())
     statuses = {
         record.status for _, record in rules if isinstance(record, RuleProvenance)
@@ -217,6 +217,7 @@ def test_leave_rules_name_each_bucket_and_ramp() -> None:
     assert _names(rules) == [
         "work_rules.leave_rules",
         "work_rules.leave_rules.ferie_accrual",
+        "work_rules.leave_rules.period_hours",
         "work_rules.leave_rules.permits[ex_festivita]",
         "work_rules.leave_rules.permits[rol]",
         "work_rules.leave_rules.permits[rol].ramp",
