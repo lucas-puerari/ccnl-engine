@@ -121,7 +121,8 @@ def _permit(
         month is credited; the hours of a year at once on the patron day of
         a bucket accrued then, a quarter on each abolished festivity.  A
         bucket that counts the absences by day follows the month rule on the
-        days of the employment, less the share of the days without pay.  A
+        days of the employment, less the share of the days without pay; one
+        that leaves the unpaid days unserved follows it on the paid ones.  A
         first-level apprentice accrues the hours the CCNL names for one.
     """
     if permit.patron_day:
@@ -129,9 +130,13 @@ def _permit(
     service = facts.service
     if permit.absences_by_day:
         service = facts.employment or service
+    elif permit.unpaid_days_unserved:
+        service = facts.paid or service
     credited, exact, summed = month_credit(permit.month_credit, service, before)
     if permit.absences_by_day:
-        credited *= 1 - facts.unpaid_share
+        credited *= 1 - (
+            facts.parental_share if permit.parental_by_day else facts.unpaid_share
+        )
     if permit.abolished_festivities:
         credited, exact = festivity_twelfths(facts.festivities), service.known
     ratio = Decimal(1)

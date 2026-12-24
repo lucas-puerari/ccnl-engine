@@ -148,6 +148,30 @@
       "remediation": "Art. 101 c. 5 (PDF p. 96): 'il diritto al rimborso delle spese necessarie sia per l'anticipato rientro, sia per tornare': a refund of a cost, not pay, with no amount in the contract: no run posts it. The days of ferie not taken stay in the balance of the worker."
     },
     {
+      "id": "annual_leave_unpaid_absence",
+      "institute": "annual_leave",
+      "variant": "unpaid_absence",
+      "source": {
+        "document_id": "ccnl-studi-professionali-2024-02-16",
+        "section": "Articolo 91"
+      },
+      "discriminant": "unpaid_absence",
+      "rule": "work_rules.leave_rules.permits",
+      "calculation": "annual_leave",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/leave/test_studi_unpaid_permits_text.py::test_a_month_without_pay_leaves_no_hours_of_article_91_to_pay",
+        "tests/knowledge/ccnl_engine/leave/test_studi_unpaid_permits_text.py::test_the_days_without_pay_do_not_make_the_month[half]",
+        "tests/knowledge/ccnl_engine/leave/test_studi_unpaid_permits_text.py::test_the_days_without_pay_do_not_make_the_month[hour]",
+        "tests/knowledge/ccnl_engine/leave/test_studi_unpaid_permits_text.py::test_the_days_without_pay_do_not_make_the_month[month]",
+        "tests/knowledge/ccnl_engine/leave/test_studi_unpaid_permits_text.py::test_the_days_without_pay_do_not_make_the_month[parental]",
+        "tests/knowledge/ccnl_engine/leave/test_studi_unpaid_permits_text.py::test_the_days_without_pay_do_not_make_the_month[strike]",
+        "tests/knowledge/ccnl_engine/leave/test_studi_unpaid_permits_text.py::test_the_days_without_pay_do_not_make_the_month[to-the-16th]",
+        "tests/knowledge/ccnl_engine/leave/test_studi_unpaid_permits_text.py::test_the_days_without_pay_do_not_make_the_month[week]"
+      ],
+      "remediation": "The 32 hours of art. 98 have no such clause. The days the INPS or the INAIL pays stay in: our reading, in the note of the rule. Recheck the linked tests against art. 91 c. 6 (PDF p. 47) when the text changes"
+    },
+    {
       "id": "apprenticeship_absence_extension",
       "institute": "apprenticeship",
       "variant": "absence_extension",

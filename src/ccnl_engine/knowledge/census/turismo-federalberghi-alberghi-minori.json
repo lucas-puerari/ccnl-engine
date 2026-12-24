@@ -1682,6 +1682,31 @@
       "remediation": "Art. 40 (p. 79): 'Permessi sindacali retribuiti' for the members of the union bodies: union time paid as normal hours, which the run pays as worked hours: no amount or rate of its own (as the Commercio survey and FIPE arts. 45-49)"
     },
     {
+      "id": "paid_permits_unpaid_absence",
+      "institute": "paid_permits",
+      "variant": "unpaid_absence",
+      "source": {
+        "document_id": "intranet-federalberghi-it-pubblicazioni-ccnl-20turismo-ccnl-20turismo-205-20lugl",
+        "section": "Art. 111 comma 9 (2024)"
+      },
+      "discriminant": "unpaid_absence",
+      "rule": "work_rules.leave_rules.permits",
+      "calculation": "paid_permits",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/leave/test_turismo_unpaid_permits_text.py::test_the_permits_left_are_paid_without_the_days_lost[turismo-federalberghi-alberghi-minori]",
+        "tests/knowledge/ccnl_engine/leave/test_turismo_unpaid_permits_text.py::test_the_permits_mature_on_the_days_worked[february-turismo-federalberghi-alberghi-minori]",
+        "tests/knowledge/ccnl_engine/leave/test_turismo_unpaid_permits_text.py::test_the_permits_mature_on_the_days_worked[half-turismo-federalberghi-alberghi-minori]",
+        "tests/knowledge/ccnl_engine/leave/test_turismo_unpaid_permits_text.py::test_the_permits_mature_on_the_days_worked[hour-turismo-federalberghi-alberghi-minori]",
+        "tests/knowledge/ccnl_engine/leave/test_turismo_unpaid_permits_text.py::test_the_permits_mature_on_the_days_worked[july-turismo-federalberghi-alberghi-minori]",
+        "tests/knowledge/ccnl_engine/leave/test_turismo_unpaid_permits_text.py::test_the_permits_mature_on_the_days_worked[month-turismo-federalberghi-alberghi-minori]",
+        "tests/knowledge/ccnl_engine/leave/test_turismo_unpaid_permits_text.py::test_the_permits_mature_on_the_days_worked[parental-turismo-federalberghi-alberghi-minori]",
+        "tests/knowledge/ccnl_engine/leave/test_turismo_unpaid_permits_text.py::test_the_permits_mature_on_the_days_worked[strike-turismo-federalberghi-alberghi-minori]",
+        "tests/knowledge/ccnl_engine/leave/test_turismo_unpaid_permits_text.py::test_the_permits_mature_on_the_days_worked[week-turismo-federalberghi-alberghi-minori]"
+      ],
+      "remediation": "The days left count in twenty-sixths (art. 225 c. 1, 2010 text p. 183): our reading of February and of a month of 27 working days is in the note of the rule. The caller states a strike or an unpaid leave as an AbsenceEvent. Recheck the linked tests against the clause when the text changes"
+    },
+    {
       "id": "parental_leave_hourly",
       "institute": "parental_leave",
       "variant": "hourly",
