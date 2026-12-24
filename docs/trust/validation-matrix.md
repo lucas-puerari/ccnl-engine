@@ -52,6 +52,7 @@ output, or list what it still misses at each level in
 | `pubblici-esercizi-fipe-angem-ristorazione-collettiva` | 4 | ordinary month, 2026-10, synthetic inputs | PagheOpen 02.80.34, tables of 2026-10-15 | base_salary | gross, employee_contributions, employer_contributions, tax, net, tfr, employer_cost | — |
 | `pubblici-esercizi-fipe-angem` | 5 | ordinary month, 2026-03, synthetic inputs | PagheOpen 02.80.34, tables of 2026-10-15 | tfr | employee_contributions, employer_contributions, tax, net, employer_cost | base_salary, gross |
 | `pubblici-esercizi-fipe-angem` | 4 | ordinary month, 2026-03, synthetic inputs | PagheOpen 02.80.34, tables of 2026-10-15 | — | base_salary, gross, employee_contributions, employer_contributions, tfr, employer_cost | tax, net |
+| `studi-professionali-confprofessioni` | 3 | ordinary month, 2026-03, synthetic inputs | PagheOpen 02.80.34, tables of 2026-10-15 | base_salary, gross, tfr | employee_contributions, employer_contributions, tax, net, employer_cost | — |
 | `terziario-confesercenti` | IV | ordinary month, 2026-03, synthetic inputs | PagheOpen 02.80.34, tables of 2026-10-15 | tfr | employee_contributions, employer_contributions, tax, net | base_salary, gross, employer_cost |
 | `turismo-federalberghi` | 5 | ordinary month, 2026-03, synthetic inputs | PagheOpen 02.80.34 | gross, tfr | employee_contributions, employer_contributions, tax, net, employer_cost | base_salary |
 
@@ -73,6 +74,7 @@ Totals matched against any independent output (provider packets, real or generat
 - `metalmeccanico-federmeccanica`: base_salary, gross, employee_contributions, tax, net, tfr
 - `pubblici-esercizi-fipe-angem-ristorazione-collettiva`: base_salary, gross, tfr
 - `pubblici-esercizi-fipe-angem`: base_salary, tfr
+- `studi-professionali-confprofessioni`: base_salary, gross, tfr
 - `terziario-confesercenti`: tfr
 - `turismo-federalberghi`: base_salary, gross, tfr
 
@@ -96,9 +98,10 @@ Proof of each total of the `production` CCNLs: `independent` (a provider output 
 | `metalmeccanico-federmeccanica` | independent | independent | independent | explained | independent | independent | independent | explained |
 | `pubblici-esercizi-fipe-angem` | independent | explained | explained | explained | explained | explained | independent | explained |
 | `pubblici-esercizi-fipe-angem-ristorazione-collettiva` | independent | independent | explained | explained | explained | explained | independent | explained |
+| `studi-professionali-confprofessioni` | independent | independent | explained | explained | explained | explained | independent | explained |
 | `turismo-federalberghi` | independent | independent | explained | explained | explained | explained | independent | explained |
 
-Totals with an independent match: 49 of 120; net 4 of 15; employer cost 1 of 15.
+Totals with an independent match: 52 of 128; net 4 of 16; employer cost 1 of 16.
 
 <!-- validation-summary:end -->
 
@@ -132,7 +135,7 @@ Totals with an independent match: 49 of 120; net 4 of 15; employer cost 1 of 15.
 | `pubblici-esercizi-fipe-angem-ristorazione-collettiva` | production | payslip or official example, primary, validation packet | conguaglio, extra month, ordinary month, termination | permanent, full time | — | headcount 6-15, minimo tranche of September, trattamento integrativo and somma esente bands | base_salary (provider output), employee_contributions (provider output), employer_contributions (provider output), employer_cost (provider output), gross (provider output), net (provider output), tax (provider output), tfr (provider output) | fixed_allowances (source-linked) | — | explained variance, match | 2026-12-24 | 2027-06-01 |
 | `pubblici-esercizi-fipe-angem` | production | payslip or official example, primary, validation packet | conguaglio, extra month, ordinary month, termination | permanent, full time | — | headcount 6-15, minimo tranche of June, trattamento integrativo and somma esente bands | base_salary (provider output), employee_contributions (provider output), employer_contributions (provider output), employer_cost (provider output), gross (provider output), net (provider output), tax (provider output), tfr (provider output) | fixed_allowances (source-linked) | — | explained variance, match | 2026-12-24 | 2027-06-01 |
 | `sanita-aran` | reviewed | primary | ordinary month | permanent, full time | — | — | base_salary (source-linked) | — | — | match | 2026-12-24 | 2027-01-31 |
-| `studi-professionali-confprofessioni` | reviewed | primary | conguaglio, extra month, ordinary month, termination | permanent, full time | — | headcount 6-15, minimo tranche of December, trattamento integrativo and somma esente bands | base_salary (source-linked), employee_contributions (hand oracle), employer_contributions (hand oracle), employer_cost (hand oracle), gross (hand oracle), net (hand oracle), tax (hand oracle), tfr (hand oracle) | — | — | match | 2026-12-24 | 2027-04-30 |
+| `studi-professionali-confprofessioni` | production | payslip generated on fictitious data, primary, validation packet | conguaglio, extra month, ordinary month, termination | permanent, full time | — | headcount 6-15, minimo tranche of December, trattamento integrativo and somma esente bands | base_salary (provider output), employee_contributions (provider output), employer_contributions (provider output), employer_cost (provider output), gross (provider output), net (provider output), tax (provider output), tfr (provider output) | — | — | explained variance, match | 2026-12-24 | 2027-04-30 |
 | `terziario-confesercenti` | reviewed | payslip generated on fictitious data, primary, validation packet | conguaglio, extra month, ordinary month, termination | permanent, full time | — | headcount above 15, tranche of November, trattamento integrativo and somma esente bands | base_salary (source-linked), employee_contributions (provider output), employer_contributions (provider output), employer_cost (hand oracle), gross (hand oracle), net (provider output), tax (provider output), tfr (provider output) | fixed_allowances (source-linked) | — | explained variance, match | 2026-12-24 | 2027-03-31 |
 | `turismo-federalberghi` | production | payslip or official example, primary, validation packet | conguaglio, extra month, ordinary month, termination | permanent, full time | — | headcount 6-15, minimo tranche of May, trattamento integrativo and somma esente bands | base_salary (provider output), employee_contributions (provider output), employer_contributions (provider output), employer_cost (provider output), gross (provider output), net (provider output), tax (provider output), tfr (provider output) | fixed_allowances (source-linked) | — | explained variance, match | 2026-12-23 | 2027-04-30 |
 
