@@ -490,7 +490,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/commercio-confcommercio",
       "ruleset_version": "2026.2",
-      "source_hash": "38647932f62e2fb79ec17d718388b8901a47d7bc5485615a206cfb4b82815112",
+      "source_hash": "e6165e51193718a9dac10da3aba9c20aa32dd1e289cefb2024b889e6d979f674",
       "source_type": "contracting_party",
       "owner": "maintainer",
       "wheel_resource": "agreement/commercio-confcommercio.json.gz"
@@ -1785,7 +1785,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/pubblici-esercizi-fipe-angem-ristorazione-collettiva",
       "ruleset_version": "2026.2",
-      "source_hash": "7be7799cb259dc232340542877287341515283ff08fdc37d560dc32b0618f858",
+      "source_hash": "89e2934d3c070d9c6e81bf2efde7c8ec84e7f2a7432997b3f46c0afb8ec55925",
       "source_type": "contracting_party",
       "owner": "maintainer",
       "wheel_resource": "agreement/pubblici-esercizi-fipe-angem-ristorazione-collettiva.json.gz"
@@ -1802,7 +1802,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/pubblici-esercizi-fipe-angem",
       "ruleset_version": "2026.2",
-      "source_hash": "96483333df3e669fcd50703e883481b2aeba4a8158dec306c6fabf00244071de",
+      "source_hash": "b59f1b654ae98a32bdc9f03631a3dc600cb0d56be74fabefef5f3eb9ba04f614",
       "source_type": "contracting_party",
       "owner": "maintainer",
       "wheel_resource": "agreement/pubblici-esercizi-fipe-angem.json.gz"
@@ -2227,7 +2227,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/turismo-federalberghi",
       "ruleset_version": "2026.2",
-      "source_hash": "78afe5c3c6599a3a7e0ede75300055bae4c5f20a6a958454ae065188d154e92f",
+      "source_hash": "0f6e9fe5fb0d6b2bdf8fb9580f3658a7e036a452df2a6e2383bd98e280c1a988",
       "source_type": "contracting_party",
       "owner": "maintainer",
       "wheel_resource": "agreement/turismo-federalberghi.json.gz"
@@ -2978,7 +2978,7 @@
       "valid_to": null,
       "ruleset_id": null,
       "ruleset_version": null,
-      "source_hash": "cb7fcb542a6defe269983a7437400e4129138a08316f75488debd6f3254646e1",
+      "source_hash": "1b4c63bb0510687d3cf2186dd3bb43a824ed39ce6614eb4ed3f2d3bf0b0a780d",
       "source_type": null,
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "census/commercio-confcommercio.json.gz",

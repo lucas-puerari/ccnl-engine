@@ -4321,7 +4321,7 @@
     "effective_until": null,
     "source": "https://www.fipe.it/wp-content/uploads/2025/02/Tabelle-retributive-2024.pdf",
     "verification_status": "unverified",
-    "source_hash": "7be7799cb259dc232340542877287341515283ff08fdc37d560dc32b0618f858",
+    "source_hash": "89e2934d3c070d9c6e81bf2efde7c8ec84e7f2a7432997b3f46c0afb8ec55925",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -7248,6 +7248,7 @@
         ],
         "findings": [
           "Confirmed: 72 and 32 hours a year; nothing in a month without pay; the whole rateo with fifteen days or more left; the days of April, May and June cumulated make two rateos, not three; the parental and the maternity leave stay in.",
+          "OPEN: c. 13 names the permits of 'comma 2, 3 e 8' and not c. 1, where the 104 hours are; the file and the reader apply it to them.",
           "OPEN: the pages do not say whether a sickness is an absence without a right to pay; the file keeps the permits in it. C. 11 keeps the sickness in for the ferie only."
         ]
       }

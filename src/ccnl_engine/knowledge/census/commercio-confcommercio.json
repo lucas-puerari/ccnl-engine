@@ -846,7 +846,7 @@
         "tests/knowledge/ccnl_engine/leave/test_commercio_unpaid_permits_text.py::test_the_days_without_pay_do_not_make_the_month[week-4]",
         "tests/knowledge/ccnl_engine/leave/test_commercio_unpaid_permits_text.py::test_the_days_without_pay_do_not_make_the_month[week-OV1]"
       ],
-      "remediation": "The days the INPS or the INAIL pays stay in: our reading, in the note of the rule. Recheck the linked tests against art. 161 when the text changes"
+      "remediation": "The days the INPS or the INAIL pays stay in: our reading, in the note of the rule. KNOWN LIMIT: art. 202 keeps the permits in a parental leave from 1 March 2026, the engine in January and February 2026 too. Recheck the linked tests against art. 161 when the text changes"
     },
     {
       "id": "maternity_leave_all",

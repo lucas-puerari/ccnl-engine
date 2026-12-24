@@ -5114,7 +5114,7 @@
     "effective_until": null,
     "source": "https://uiltucs.it/wp-content/uploads/2022/02/testo-unico-CCNL-TDS-Confcommercio-2019.pdf",
     "verification_status": "unverified",
-    "source_hash": "38647932f62e2fb79ec17d718388b8901a47d7bc5485615a206cfb4b82815112",
+    "source_hash": "e6165e51193718a9dac10da3aba9c20aa32dd1e289cefb2024b889e6d979f674",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -12790,6 +12790,8 @@
         ],
         "findings": [
           "Confirmed: 32 and 72 hours a year above fifteen employees; nothing in a month without pay nor with fourteen days left; the whole twelfth with fifteen, by art. 208; the same for the operatori di vendita; the parental leave keeps the permits of art. 161.",
+          "OPEN: the stricter reading of 'per ogni mese intero' would lose the twelfth for one day; the reader too prefers art. 208.",
+          "OPEN: art. 202 keeps the permits of art. 161 in a parental leave 'con decorrenza dal 1° marzo 2026'; the file keeps them in January and February 2026 too (general criterion).",
           "OPEN: art. 202 names the permits of art. 161 only. For the operatori di vendita, whose permits are of the protocol, the reader finds zero in a month of parental leave the closer reading and calls it uncertain; the file keeps them (general criterion).",
           "OPEN: the pages do not say whether the employer owes the pay of a maternity leave or of a sickness; the file keeps the permits in both."
         ]
