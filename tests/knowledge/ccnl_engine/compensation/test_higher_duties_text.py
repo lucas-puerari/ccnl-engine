@@ -12,6 +12,9 @@ the month is paid by stretches (``month_segments``) at the CCNL daily quota
 of 1/26, 16 Mondays to Saturdays at level 6 and 10 at level 5:
 - Turismo: 1476.34 x 16/26 + 1557.44 x 10/26 = 908.52 + 599.02 = 1507.54;
 - FIPE: 1458.31 x 16/26 + 1543.85 x 10/26 = 897.42 + 593.79 = 1491.21.
+Industria turistica (renewal of 21 December 2024, art. 38, p. 21): "il
+prestatore ha diritto al trattamento corrispondente all'attività svolta", on the
+same days a C2 at C1: 1671.59 x 16/26 + 1771.21 x 10/26 = 1709.90.
 Once the assignment becomes definitive the caller states the higher level.
 """
 
@@ -42,14 +45,19 @@ _HIGHER = (
 )
 
 
-def _base(ccnl_id: str, segments: tuple[MonthSegment, ...]) -> Decimal:
+def _base(
+    ccnl_id: str,
+    segments: tuple[MonthSegment, ...],
+    level: str = "6",
+    subsector: str | None = None,
+) -> Decimal:
     result = calculate_period(
         PeriodCalculationRequest(
-            employer=EmployerProfile(headcount=Headcount(20)),
+            employer=EmployerProfile(headcount=Headcount(20), subsector=subsector),
             period_id=PeriodId(year=2026, month=3),
             payment_date=date(2026, 3, 27),
             ccnl_id=ccnl_id,
-            level_code="6",
+            level_code=level,
             category=WorkerCategory.IMPIEGATO,
             opening_state=PeriodState.zero(),
             employment_period=EmploymentPeriod(date(2025, 1, 1), None),
@@ -75,3 +83,14 @@ def test_the_fipe_month_pays_the_higher_level_for_its_days() -> None:
     """Level 5 for 10 of 26 days, level 6 for the rest."""
     assert _base("pubblici-esercizi-fipe-angem", ()) == Decimal("1458.31")
     assert _base("pubblici-esercizi-fipe-angem", _HIGHER) == Decimal("1491.21")
+
+
+@pytest.mark.census("industria-turistica-federturismo")
+def test_the_federturismo_month_pays_the_higher_level_for_its_days() -> None:
+    """Level C1 for 10 of 26 days, level C2 for the rest."""
+    ccnl, firm = "industria-turistica-federturismo", "strutture_alberghiere"
+    higher = tuple(
+        MonthSegment(s.starts_on, {"6": "C2", "5": "C1"}[s.level_code]) for s in _HIGHER
+    )
+    assert _base(ccnl, (), "C2", firm) == Decimal("1671.59")
+    assert _base(ccnl, higher, "C2", firm) == Decimal("1709.90")

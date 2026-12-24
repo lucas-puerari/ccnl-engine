@@ -108,6 +108,19 @@ class PermitRules(BaseModel):
             sopra non matureranno per i periodi di assenza [...] senza
             diritto a retribuzione"); ``False`` applies the month rule to
             the absences too.
+        unpaid_days_unserved: Whether the days without any pay are not served
+            toward these hours, whatever the caller states of the other
+            institutes: the month rule counts the days left, or takes a
+            twenty-sixth off for each under that rule (Turismo art.
+            111 c. 9, FIPE art. 114 c. 14: "non maturano per i periodi di
+            assenza del lavoratore senza diritto alla retribuzione"). A day
+            worked in part is a day served.
+        parental_by_day: Whether the days of a parental leave are among the
+            absences of ``absences_by_day`` (Logistica art. 9 c. 14:
+            "riproporzionati su base annua in rapporto alle assenze non
+            retribuite (assenze facoltative post-partum, aspettativa, ecc.)";
+            art. 34 c. 5 D.Lgs. 151/2001 keeps them in "salvo quanto
+            diversamente previsto dalla contrattazione collettiva").
         excluded_roles: Roles (``Employment.roles``) whose holders accrue
             none of the hours (Chimica art. 13 A: the reductions go to the
             "lavoratori giornalieri e turnisti non a ciclo continuo").
@@ -132,6 +145,8 @@ class PermitRules(BaseModel):
     patron_day: bool = False
     abolished_festivities: bool = False
     absences_by_day: bool = False
+    unpaid_days_unserved: bool = False
+    parental_by_day: bool = False
     excluded_roles: tuple[str, ...] = ()
     provenance: RuleProvenance | None = None
 
@@ -142,6 +157,12 @@ class PermitRules(BaseModel):
             raise ValueError(msg)
         if self.includes_ex_festivita and self.bucket is not LeaveBucket.ROL:
             msg = "only the rol bucket can include the ex festività hours"
+            raise ValueError(msg)
+        if self.absences_by_day and self.unpaid_days_unserved:
+            msg = "absences_by_day and unpaid_days_unserved are two measures: state one"
+            raise ValueError(msg)
+        if self.parental_by_day and not self.absences_by_day:
+            msg = "parental_by_day needs absences_by_day"
             raise ValueError(msg)
         for group in {h.subsectors for h in self.annual_hours}:
             sizes = [

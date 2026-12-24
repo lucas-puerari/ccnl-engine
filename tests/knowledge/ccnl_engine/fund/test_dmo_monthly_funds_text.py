@@ -186,7 +186,7 @@ def test_sanimpresa_is_of_rome_and_its_province(
     [
         ("IV", "fondo_est", date(2026, 3, 1), date(2025, 1, 1), "43.00"),
         ("IV", "fondo_est", date(2025, 1, 1), date(2026, 3, 1), "13.00"),
-        ("Q", "quas", date(2025, 1, 1), date(2026, 3, 1), "372.50"),
+        ("Q", "quas", date(2025, 1, 1), date(2026, 3, 1), "665.00"),
         ("Q", "quas", date(2025, 1, 1), date(2025, 1, 1), "32.50"),
     ],
     ids=["est-firm-joins", "est-later-hire", "quas-new-quadro", "quas-enrolled"],
@@ -194,7 +194,11 @@ def test_sanimpresa_is_of_rome_and_its_province(
 def test_the_fee_of_the_first_enrolment(
     level: str, fund: str, joined: date, hired: date, share: str
 ) -> None:
-    """March 2026: 30.00 when the firm joins, 340.00 for a new quadro."""
+    """March 2026: 30.00 when the firm joins, 340.00 for a new quadro.
+
+    The quadro of 1 March also owes the year at once: 390 x 10 / 12 = 325.00
+    of the firm (QuAS regulation 2026 art. 3).
+    """
     result = commercio_run(
         ccnl_id="dmo-federdistribuzione",
         level_code=level,

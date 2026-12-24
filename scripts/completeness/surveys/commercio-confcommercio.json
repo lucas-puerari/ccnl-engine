@@ -1352,6 +1352,17 @@
       ]
     },
     {
+      "id": "leave",
+      "variant": "unpaid_absence",
+      "clause": "Art. 161; Protocollo aggiuntivo 1 – Operatori di vendita – Art. 6",
+      "requirement_ids": [
+        "leave_unpaid_absence"
+      ],
+      "text": 0,
+      "page": 187,
+      "quote": "i periodi in cui non è dovuta, a carico del datore di lavoro, retribuzione"
+    },
+    {
       "id": "severance",
       "variant": "overtime_and_premiums_in_base",
       "clause": "Art. 253 (p. 245)",
