@@ -118,7 +118,7 @@
       },
       {
         "kind": "simplification",
-        "text": "APPRENTICESHIP (stesura 22/9/2012, art. 3 A, CNEL n. 468 pp. 16 and 22, signed by Federchimica, Farmindustria and UGL-Chimici, FAILC-CONFAIL, FIALC-CISAL): the contract of 6 months to 3 years is split in two halves; in the first the apprentice is one category below the destination, in the second at the destination, both paid the minimo contrattuale without IPO. Maintainer decision of 2026-12-07: this rule applies to every apprentice of the CCNL, no later text reprinting another. Modelled as an under-classification track by halves (Apprentice.programme_months), the first half at the highest position of the category below (levels_below counted by categories, level_groups), each paying the minimo of the category (minimum_by_group) with the fixed allowances of the position paid (EAR, EDR, elemento perequativo: worker-favourable reading, the table excluding only the IPO), the midpoint month of an odd programme in the second half. Level F has no category below and no track; the apprentice Informatore scientifico del farmaco is stated in category C. The minimo is the one of the chemical sector for every sector: the Fibre and the Abrasivi have their own (category D from 1 July 2026, 1,998.03 and 1,828.44 in place of 2,053.03, Federchimica tables), a known excess of 55.00 and 224.59 a month.",
+        "text": "APPRENTICESHIP (stesura 22/9/2012, art. 3 A, CNEL n. 468 pp. 16 and 22, signed by Federchimica, Farmindustria and UGL-Chimici, FAILC-CONFAIL, FIALC-CISAL): the contract of 6 months to 3 years is split in two halves; in the first the apprentice is one category below the destination, in the second at the destination, both paid the minimo contrattuale without IPO. Maintainer decision of 2026-12-07: this rule applies to every apprentice of the CCNL, no later text reprinting another. Modelled as an under-classification track by halves (Apprentice.programme_months), the first half at the highest position of the category below (levels_below counted by categories, level_groups), each paying the minimo of the category (minimum_by_group) with the fixed allowances of the position paid (EAR, EDR, elemento perequativo: worker-favourable reading, the table excluding only the IPO), the midpoint month of an odd programme in the second half. Level F has no category below and no track; the apprentice Informatore scientifico del farmaco is stated in category C. The Fibre and the Abrasivi have a track each with the minimi of their own table (category D from 1 July 2026, 1,998.03 and 1,828.44; the chemical sector 2,053.03). No table of theirs was found for 1 July 2027: the run of their apprentices stops from that date. Position C3, of the Abrasivi alone, has no apprentices here: the run refuses it as a destination.",
         "capability": "base_salary",
         "monetary_impact": "yes",
         "limitation": {
@@ -13217,6 +13217,1778 @@
       "excluded_elements": [
         "EDR"
       ]
+    },
+    {
+      "type": "under_classification",
+      "name": "professionalizzante_fibre",
+      "destination_levels": [
+        "E4",
+        "E3",
+        "E2",
+        "E1",
+        "D3",
+        "D2",
+        "D1",
+        "C2",
+        "C1",
+        "B2",
+        "B1",
+        "A3",
+        "A2",
+        "A1"
+      ],
+      "periods": [
+        {
+          "months_from": 0,
+          "months_until": null,
+          "levels_below": 1,
+          "half": 1
+        },
+        {
+          "months_from": 0,
+          "months_until": null,
+          "levels_below": 0,
+          "half": 2
+        }
+      ],
+      "minimum_by_group": {
+        "F": {
+          "periods": [
+            {
+              "valid_from": "2024-07-01",
+              "valid_until": "2025-07-01",
+              "value": "1673.46",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "cnel-178786-intesa-2024-01-08",
+                    "title": "Intesa 8 gennaio 2024, CCNL industria chimica e chimico-farmaceutica: anticipazione del TEM, tabelle dal 1 gennaio e dal 1 luglio 2024 (CNEL n. 178786)",
+                    "kind": "cnel",
+                    "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/178786",
+                    "published_on": "2024-01-08",
+                    "sha256": "88d0b9af3d0bdb975a5c3316dafeacba36523d5444cb98726f3518905db63383"
+                  },
+                  "page": "3",
+                  "section": "Settore Fibre, 'Trattamento Economico Minimo (TEM) mensile alle diverse scadenze e EDR', column 'Dal 1° luglio 2024', row F",
+                  "quote": "F 1.615,46 0,00 14,00 1.659,46 0,00 0,00 1.673,46 0,00 0,00"
+                },
+                "transformation": "Minimo contrattuale of category F in the Fibre table, 1673.46, without the IPO of the position (0.00); the same for every position of the category. Stesura 22/9/2012 art. 3 A: 'Minimo contrattuale senza I.P.O.'.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-6",
+                  "extraction_timestamp": "2026-12-24T20:22:08Z",
+                  "effective_from": "2024-07-01",
+                  "verified_by": "claude-opus-5-6",
+                  "verified_at": "2026-12-24T20:22:08Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-24-ai-chimica-sector-apprentices"
+                }
+              }
+            },
+            {
+              "valid_from": "2025-07-01",
+              "valid_until": "2025-12-01",
+              "value": "1740.46",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "federchimica-comparti-luglio_2025",
+                    "title": "Tabelle minimi e IPO, luglio 2025, Federchimica",
+                    "kind": "associazione",
+                    "url": "https://wp-notiziario.confindustria.umbria.it/wp-content/uploads/2025/06/134.25-All.-Tabelle-minimi_ipo_luglio-2025.pdf",
+                    "sha256": "357209cdc188e2a9afb89039e43863c57f25397cb6937aaf5caa6450d9dad991"
+                  },
+                  "page": "1",
+                  "section": "Settore fibre, effective-date TEM mensile, row F",
+                  "quote": "F      1.673,46      0,00       67,00     0,00       1.740,46    0,00"
+                },
+                "transformation": "Minimo contrattuale of category F in the Fibre table, 1740.46, without the IPO of the position (0.00); the same for every position of the category. Stesura 22/9/2012 art. 3 A: 'Minimo contrattuale senza I.P.O.'.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-6",
+                  "extraction_timestamp": "2026-12-24T20:22:08Z",
+                  "effective_from": "2025-07-01",
+                  "verified_by": "claude-opus-5-6",
+                  "verified_at": "2026-12-24T20:22:08Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-24-ai-chimica-sector-apprentices"
+                }
+              }
+            },
+            {
+              "valid_from": "2025-12-01",
+              "valid_until": "2026-07-01",
+              "value": "1753.46",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "federchimica-comparti-dicembre_2025",
+                    "title": "Tabelle minimi e IPO, dicembre 2025, Federchimica",
+                    "kind": "associazione",
+                    "url": "https://www.confindustria.an.it/documenti/2025/11_novembre/225_25TabelleMinimi_ipo_dicembre2025.pdf",
+                    "sha256": "8f30b6f9eaebe45c06988eb179bd5486e5002d707922be8f760be984722610e6"
+                  },
+                  "page": "1",
+                  "section": "Settore fibre, effective-date TEM mensile, row F",
+                  "quote": "F      1.740,46      0,00       13,00     0,00     1.753,46     0,00"
+                },
+                "transformation": "Minimo contrattuale of category F in the Fibre table, 1753.46, without the IPO of the position (0.00); the same for every position of the category. Stesura 22/9/2012 art. 3 A: 'Minimo contrattuale senza I.P.O.'.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-6",
+                  "extraction_timestamp": "2026-12-24T20:22:08Z",
+                  "effective_from": "2025-12-01",
+                  "verified_by": "claude-opus-5-6",
+                  "verified_at": "2026-12-24T20:22:08Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-24-ai-chimica-sector-apprentices"
+                }
+              }
+            },
+            {
+              "valid_from": "2026-07-01",
+              "valid_until": "2027-07-01",
+              "value": "1793.46",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "federchimica-comparti-luglio_2026",
+                    "title": "Tabelle minimi e IPO, luglio 2026, Federchimica",
+                    "kind": "associazione",
+                    "url": "https://confindustriatoscanacentroecosta.it/wp-content/uploads/2026/05/All.-Tabelle-minimi_ipo_luglio-2026.pdf",
+                    "sha256": "cbdb7878f93eacd2ee9f5467cac157ebb7ca6ceaa1d1354871a6f75017aefef4"
+                  },
+                  "page": "1",
+                  "section": "Settore fibre, effective-date TEM mensile, row F",
+                  "quote": "F      1.753,46      0,00       40,00     0,00       1.793,46    0,00"
+                },
+                "transformation": "Minimo contrattuale of category F in the Fibre table, 1793.46, without the IPO of the position (0.00); the same for every position of the category. Stesura 22/9/2012 art. 3 A: 'Minimo contrattuale senza I.P.O.'.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-6",
+                  "extraction_timestamp": "2026-12-24T20:22:08Z",
+                  "effective_from": "2026-07-01",
+                  "verified_by": "claude-opus-5-6",
+                  "verified_at": "2026-12-24T20:22:08Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-24-ai-chimica-sector-apprentices"
+                }
+              }
+            },
+            {
+              "valid_from": "2027-07-01",
+              "valid_until": null,
+              "gap_kind": "unknown"
+            }
+          ]
+        },
+        "E": {
+          "periods": [
+            {
+              "valid_from": "2024-07-01",
+              "valid_until": "2025-07-01",
+              "value": "1709.87",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "cnel-178786-intesa-2024-01-08",
+                    "title": "Intesa 8 gennaio 2024, CCNL industria chimica e chimico-farmaceutica: anticipazione del TEM, tabelle dal 1 gennaio e dal 1 luglio 2024 (CNEL n. 178786)",
+                    "kind": "cnel",
+                    "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/178786",
+                    "published_on": "2024-01-08",
+                    "sha256": "88d0b9af3d0bdb975a5c3316dafeacba36523d5444cb98726f3518905db63383"
+                  },
+                  "page": "3",
+                  "section": "Settore Fibre, 'Trattamento Economico Minimo (TEM) mensile alle diverse scadenze e EDR', column 'Dal 1° luglio 2024', row E1",
+                  "quote": "E1 1.651,87 215,41 19,00 1.695,87 226,41 0,00 1.709,87 231,41 0,00"
+                },
+                "transformation": "Minimo contrattuale of category E in the Fibre table, 1709.87, without the IPO of the position (231.41); the same for every position of the category. Stesura 22/9/2012 art. 3 A: 'Minimo contrattuale senza I.P.O.'.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-6",
+                  "extraction_timestamp": "2026-12-24T20:22:08Z",
+                  "effective_from": "2024-07-01",
+                  "verified_by": "claude-opus-5-6",
+                  "verified_at": "2026-12-24T20:22:08Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-24-ai-chimica-sector-apprentices"
+                }
+              }
+            },
+            {
+              "valid_from": "2025-07-01",
+              "valid_until": "2025-12-01",
+              "value": "1777.87",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "federchimica-comparti-luglio_2025",
+                    "title": "Tabelle minimi e IPO, luglio 2025, Federchimica",
+                    "kind": "associazione",
+                    "url": "https://wp-notiziario.confindustria.umbria.it/wp-content/uploads/2025/06/134.25-All.-Tabelle-minimi_ipo_luglio-2025.pdf",
+                    "sha256": "357209cdc188e2a9afb89039e43863c57f25397cb6937aaf5caa6450d9dad991"
+                  },
+                  "page": "1",
+                  "section": "Settore fibre, effective-date TEM mensile, row E1",
+                  "quote": "E1     1.709,87     231,41      68,00     14,00      1.777,87   245,41"
+                },
+                "transformation": "Minimo contrattuale of category E in the Fibre table, 1777.87, without the IPO of the position (245.41); the same for every position of the category. Stesura 22/9/2012 art. 3 A: 'Minimo contrattuale senza I.P.O.'.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-6",
+                  "extraction_timestamp": "2026-12-24T20:22:08Z",
+                  "effective_from": "2025-07-01",
+                  "verified_by": "claude-opus-5-6",
+                  "verified_at": "2026-12-24T20:22:08Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-24-ai-chimica-sector-apprentices"
+                }
+              }
+            },
+            {
+              "valid_from": "2025-12-01",
+              "valid_until": "2026-07-01",
+              "value": "1790.87",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "federchimica-comparti-dicembre_2025",
+                    "title": "Tabelle minimi e IPO, dicembre 2025, Federchimica",
+                    "kind": "associazione",
+                    "url": "https://www.confindustria.an.it/documenti/2025/11_novembre/225_25TabelleMinimi_ipo_dicembre2025.pdf",
+                    "sha256": "8f30b6f9eaebe45c06988eb179bd5486e5002d707922be8f760be984722610e6"
+                  },
+                  "page": "1",
+                  "section": "Settore fibre, effective-date TEM mensile, row E1",
+                  "quote": "E1     1.777,87     245,41      13,00     3,00     1.790,87    248,41"
+                },
+                "transformation": "Minimo contrattuale of category E in the Fibre table, 1790.87, without the IPO of the position (248.41); the same for every position of the category. Stesura 22/9/2012 art. 3 A: 'Minimo contrattuale senza I.P.O.'.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-6",
+                  "extraction_timestamp": "2026-12-24T20:22:08Z",
+                  "effective_from": "2025-12-01",
+                  "verified_by": "claude-opus-5-6",
+                  "verified_at": "2026-12-24T20:22:08Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-24-ai-chimica-sector-apprentices"
+                }
+              }
+            },
+            {
+              "valid_from": "2026-07-01",
+              "valid_until": "2027-07-01",
+              "value": "1830.87",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "federchimica-comparti-luglio_2026",
+                    "title": "Tabelle minimi e IPO, luglio 2026, Federchimica",
+                    "kind": "associazione",
+                    "url": "https://confindustriatoscanacentroecosta.it/wp-content/uploads/2026/05/All.-Tabelle-minimi_ipo_luglio-2026.pdf",
+                    "sha256": "cbdb7878f93eacd2ee9f5467cac157ebb7ca6ceaa1d1354871a6f75017aefef4"
+                  },
+                  "page": "1",
+                  "section": "Settore fibre, effective-date TEM mensile, row E1",
+                  "quote": "E1     1.790,87     248,41      40,00     8,00       1.830,87   256,41"
+                },
+                "transformation": "Minimo contrattuale of category E in the Fibre table, 1830.87, without the IPO of the position (256.41); the same for every position of the category. Stesura 22/9/2012 art. 3 A: 'Minimo contrattuale senza I.P.O.'.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-6",
+                  "extraction_timestamp": "2026-12-24T20:22:08Z",
+                  "effective_from": "2026-07-01",
+                  "verified_by": "claude-opus-5-6",
+                  "verified_at": "2026-12-24T20:22:08Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-24-ai-chimica-sector-apprentices"
+                }
+              }
+            },
+            {
+              "valid_from": "2027-07-01",
+              "valid_until": null,
+              "gap_kind": "unknown"
+            }
+          ]
+        },
+        "D": {
+          "periods": [
+            {
+              "valid_from": "2024-07-01",
+              "valid_until": "2025-07-01",
+              "value": "1871.03",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "cnel-178786-intesa-2024-01-08",
+                    "title": "Intesa 8 gennaio 2024, CCNL industria chimica e chimico-farmaceutica: anticipazione del TEM, tabelle dal 1 gennaio e dal 1 luglio 2024 (CNEL n. 178786)",
+                    "kind": "cnel",
+                    "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/178786",
+                    "published_on": "2024-01-08",
+                    "sha256": "88d0b9af3d0bdb975a5c3316dafeacba36523d5444cb98726f3518905db63383"
+                  },
+                  "page": "3",
+                  "section": "Settore Fibre, 'Trattamento Economico Minimo (TEM) mensile alle diverse scadenze e EDR', column 'Dal 1° luglio 2024', row D1",
+                  "quote": "D1 1.809,03 293,23 21,00 1.856,03 309,23 0,00 1.871,03 314,23 0,00"
+                },
+                "transformation": "Minimo contrattuale of category D in the Fibre table, 1871.03, without the IPO of the position (314.23); the same for every position of the category. Stesura 22/9/2012 art. 3 A: 'Minimo contrattuale senza I.P.O.'.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-6",
+                  "extraction_timestamp": "2026-12-24T20:22:08Z",
+                  "effective_from": "2024-07-01",
+                  "verified_by": "claude-opus-5-6",
+                  "verified_at": "2026-12-24T20:22:08Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-24-ai-chimica-sector-apprentices"
+                }
+              }
+            },
+            {
+              "valid_from": "2025-07-01",
+              "valid_until": "2025-12-01",
+              "value": "1942.03",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "federchimica-comparti-luglio_2025",
+                    "title": "Tabelle minimi e IPO, luglio 2025, Federchimica",
+                    "kind": "associazione",
+                    "url": "https://wp-notiziario.confindustria.umbria.it/wp-content/uploads/2025/06/134.25-All.-Tabelle-minimi_ipo_luglio-2025.pdf",
+                    "sha256": "357209cdc188e2a9afb89039e43863c57f25397cb6937aaf5caa6450d9dad991"
+                  },
+                  "page": "1",
+                  "section": "Settore fibre, effective-date TEM mensile, row D1",
+                  "quote": "D1     1.871,03     314,23      71,00     25,00      1.942,03   339,23"
+                },
+                "transformation": "Minimo contrattuale of category D in the Fibre table, 1942.03, without the IPO of the position (339.23); the same for every position of the category. Stesura 22/9/2012 art. 3 A: 'Minimo contrattuale senza I.P.O.'.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-6",
+                  "extraction_timestamp": "2026-12-24T20:22:08Z",
+                  "effective_from": "2025-07-01",
+                  "verified_by": "claude-opus-5-6",
+                  "verified_at": "2026-12-24T20:22:08Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-24-ai-chimica-sector-apprentices"
+                }
+              }
+            },
+            {
+              "valid_from": "2025-12-01",
+              "valid_until": "2026-07-01",
+              "value": "1956.03",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "federchimica-comparti-dicembre_2025",
+                    "title": "Tabelle minimi e IPO, dicembre 2025, Federchimica",
+                    "kind": "associazione",
+                    "url": "https://www.confindustria.an.it/documenti/2025/11_novembre/225_25TabelleMinimi_ipo_dicembre2025.pdf",
+                    "sha256": "8f30b6f9eaebe45c06988eb179bd5486e5002d707922be8f760be984722610e6"
+                  },
+                  "page": "1",
+                  "section": "Settore fibre, effective-date TEM mensile, row D1",
+                  "quote": "D1     1.942,03     339,23      14,00     5,00     1.956,03    344,23"
+                },
+                "transformation": "Minimo contrattuale of category D in the Fibre table, 1956.03, without the IPO of the position (344.23); the same for every position of the category. Stesura 22/9/2012 art. 3 A: 'Minimo contrattuale senza I.P.O.'.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-6",
+                  "extraction_timestamp": "2026-12-24T20:22:08Z",
+                  "effective_from": "2025-12-01",
+                  "verified_by": "claude-opus-5-6",
+                  "verified_at": "2026-12-24T20:22:08Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-24-ai-chimica-sector-apprentices"
+                }
+              }
+            },
+            {
+              "valid_from": "2026-07-01",
+              "valid_until": "2027-07-01",
+              "value": "1998.03",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "federchimica-comparti-luglio_2026",
+                    "title": "Tabelle minimi e IPO, luglio 2026, Federchimica",
+                    "kind": "associazione",
+                    "url": "https://confindustriatoscanacentroecosta.it/wp-content/uploads/2026/05/All.-Tabelle-minimi_ipo_luglio-2026.pdf",
+                    "sha256": "cbdb7878f93eacd2ee9f5467cac157ebb7ca6ceaa1d1354871a6f75017aefef4"
+                  },
+                  "page": "1",
+                  "section": "Settore fibre, effective-date TEM mensile, row D1",
+                  "quote": "D1     1.956,03     344,23      42,00     14,00      1.998,03   358,23"
+                },
+                "transformation": "Minimo contrattuale of category D in the Fibre table, 1998.03, without the IPO of the position (358.23); the same for every position of the category. Stesura 22/9/2012 art. 3 A: 'Minimo contrattuale senza I.P.O.'.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-6",
+                  "extraction_timestamp": "2026-12-24T20:22:08Z",
+                  "effective_from": "2026-07-01",
+                  "verified_by": "claude-opus-5-6",
+                  "verified_at": "2026-12-24T20:22:08Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-24-ai-chimica-sector-apprentices"
+                }
+              }
+            },
+            {
+              "valid_from": "2027-07-01",
+              "valid_until": null,
+              "gap_kind": "unknown"
+            }
+          ]
+        },
+        "C": {
+          "periods": [
+            {
+              "valid_from": "2024-07-01",
+              "valid_until": "2025-07-01",
+              "value": "2062.25",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "cnel-178786-intesa-2024-01-08",
+                    "title": "Intesa 8 gennaio 2024, CCNL industria chimica e chimico-farmaceutica: anticipazione del TEM, tabelle dal 1 gennaio e dal 1 luglio 2024 (CNEL n. 178786)",
+                    "kind": "cnel",
+                    "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/178786",
+                    "published_on": "2024-01-08",
+                    "sha256": "88d0b9af3d0bdb975a5c3316dafeacba36523d5444cb98726f3518905db63383"
+                  },
+                  "page": "3",
+                  "section": "Settore Fibre, 'Trattamento Economico Minimo (TEM) mensile alle diverse scadenze e EDR', column 'Dal 1° luglio 2024', row C1",
+                  "quote": "C1 1.992,25 242,40 22,00 2.045,25 255,40 0,00 2.062,25 260,40 0,00"
+                },
+                "transformation": "Minimo contrattuale of category C in the Fibre table, 2062.25, without the IPO of the position (260.40); the same for every position of the category. Stesura 22/9/2012 art. 3 A: 'Minimo contrattuale senza I.P.O.'.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-6",
+                  "extraction_timestamp": "2026-12-24T20:22:08Z",
+                  "effective_from": "2024-07-01",
+                  "verified_by": "claude-opus-5-6",
+                  "verified_at": "2026-12-24T20:22:08Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-24-ai-chimica-sector-apprentices"
+                }
+              }
+            },
+            {
+              "valid_from": "2025-07-01",
+              "valid_until": "2025-12-01",
+              "value": "2143.25",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "federchimica-comparti-luglio_2025",
+                    "title": "Tabelle minimi e IPO, luglio 2025, Federchimica",
+                    "kind": "associazione",
+                    "url": "https://wp-notiziario.confindustria.umbria.it/wp-content/uploads/2025/06/134.25-All.-Tabelle-minimi_ipo_luglio-2025.pdf",
+                    "sha256": "357209cdc188e2a9afb89039e43863c57f25397cb6937aaf5caa6450d9dad991"
+                  },
+                  "page": "1",
+                  "section": "Settore fibre, effective-date TEM mensile, row C1",
+                  "quote": "C1     2.062,25     260,40      81,00     19,00      2.143,25   279,40"
+                },
+                "transformation": "Minimo contrattuale of category C in the Fibre table, 2143.25, without the IPO of the position (279.40); the same for every position of the category. Stesura 22/9/2012 art. 3 A: 'Minimo contrattuale senza I.P.O.'.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-6",
+                  "extraction_timestamp": "2026-12-24T20:22:08Z",
+                  "effective_from": "2025-07-01",
+                  "verified_by": "claude-opus-5-6",
+                  "verified_at": "2026-12-24T20:22:08Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-24-ai-chimica-sector-apprentices"
+                }
+              }
+            },
+            {
+              "valid_from": "2025-12-01",
+              "valid_until": "2026-07-01",
+              "value": "2159.25",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "federchimica-comparti-dicembre_2025",
+                    "title": "Tabelle minimi e IPO, dicembre 2025, Federchimica",
+                    "kind": "associazione",
+                    "url": "https://www.confindustria.an.it/documenti/2025/11_novembre/225_25TabelleMinimi_ipo_dicembre2025.pdf",
+                    "sha256": "8f30b6f9eaebe45c06988eb179bd5486e5002d707922be8f760be984722610e6"
+                  },
+                  "page": "1",
+                  "section": "Settore fibre, effective-date TEM mensile, row C1",
+                  "quote": "C1     2.143,25     279,40      16,00     4,00     2.159,25    283,40"
+                },
+                "transformation": "Minimo contrattuale of category C in the Fibre table, 2159.25, without the IPO of the position (283.40); the same for every position of the category. Stesura 22/9/2012 art. 3 A: 'Minimo contrattuale senza I.P.O.'.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-6",
+                  "extraction_timestamp": "2026-12-24T20:22:08Z",
+                  "effective_from": "2025-12-01",
+                  "verified_by": "claude-opus-5-6",
+                  "verified_at": "2026-12-24T20:22:08Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-24-ai-chimica-sector-apprentices"
+                }
+              }
+            },
+            {
+              "valid_from": "2026-07-01",
+              "valid_until": "2027-07-01",
+              "value": "2206.25",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "federchimica-comparti-luglio_2026",
+                    "title": "Tabelle minimi e IPO, luglio 2026, Federchimica",
+                    "kind": "associazione",
+                    "url": "https://confindustriatoscanacentroecosta.it/wp-content/uploads/2026/05/All.-Tabelle-minimi_ipo_luglio-2026.pdf",
+                    "sha256": "cbdb7878f93eacd2ee9f5467cac157ebb7ca6ceaa1d1354871a6f75017aefef4"
+                  },
+                  "page": "1",
+                  "section": "Settore fibre, effective-date TEM mensile, row C1",
+                  "quote": "C1     2.159,25     283,40      47,00     12,00      2.206,25   295,40"
+                },
+                "transformation": "Minimo contrattuale of category C in the Fibre table, 2206.25, without the IPO of the position (295.40); the same for every position of the category. Stesura 22/9/2012 art. 3 A: 'Minimo contrattuale senza I.P.O.'.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-6",
+                  "extraction_timestamp": "2026-12-24T20:22:08Z",
+                  "effective_from": "2026-07-01",
+                  "verified_by": "claude-opus-5-6",
+                  "verified_at": "2026-12-24T20:22:08Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-24-ai-chimica-sector-apprentices"
+                }
+              }
+            },
+            {
+              "valid_from": "2027-07-01",
+              "valid_until": null,
+              "gap_kind": "unknown"
+            }
+          ]
+        },
+        "B": {
+          "periods": [
+            {
+              "valid_from": "2024-07-01",
+              "valid_until": "2025-07-01",
+              "value": "2274.22",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "cnel-178786-intesa-2024-01-08",
+                    "title": "Intesa 8 gennaio 2024, CCNL industria chimica e chimico-farmaceutica: anticipazione del TEM, tabelle dal 1 gennaio e dal 1 luglio 2024 (CNEL n. 178786)",
+                    "kind": "cnel",
+                    "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/178786",
+                    "published_on": "2024-01-08",
+                    "sha256": "88d0b9af3d0bdb975a5c3316dafeacba36523d5444cb98726f3518905db63383"
+                  },
+                  "page": "3",
+                  "section": "Settore Fibre, 'Trattamento Economico Minimo (TEM) mensile alle diverse scadenze e EDR', column 'Dal 1° luglio 2024', row B1",
+                  "quote": "B1 2.192,22 280,76 26,00 2.254,22 296,76 0,00 2.274,22 301,76 0,00"
+                },
+                "transformation": "Minimo contrattuale of category B in the Fibre table, 2274.22, without the IPO of the position (301.76); the same for every position of the category. Stesura 22/9/2012 art. 3 A: 'Minimo contrattuale senza I.P.O.'.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-6",
+                  "extraction_timestamp": "2026-12-24T20:22:08Z",
+                  "effective_from": "2024-07-01",
+                  "verified_by": "claude-opus-5-6",
+                  "verified_at": "2026-12-24T20:22:08Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-24-ai-chimica-sector-apprentices"
+                }
+              }
+            },
+            {
+              "valid_from": "2025-07-01",
+              "valid_until": "2025-12-01",
+              "value": "2367.22",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "federchimica-comparti-luglio_2025",
+                    "title": "Tabelle minimi e IPO, luglio 2025, Federchimica",
+                    "kind": "associazione",
+                    "url": "https://wp-notiziario.confindustria.umbria.it/wp-content/uploads/2025/06/134.25-All.-Tabelle-minimi_ipo_luglio-2025.pdf",
+                    "sha256": "357209cdc188e2a9afb89039e43863c57f25397cb6937aaf5caa6450d9dad991"
+                  },
+                  "page": "1",
+                  "section": "Settore fibre, effective-date TEM mensile, row B1",
+                  "quote": "B1     2.274,22     301,76      93,00     24,00      2.367,22   325,76"
+                },
+                "transformation": "Minimo contrattuale of category B in the Fibre table, 2367.22, without the IPO of the position (325.76); the same for every position of the category. Stesura 22/9/2012 art. 3 A: 'Minimo contrattuale senza I.P.O.'.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-6",
+                  "extraction_timestamp": "2026-12-24T20:22:08Z",
+                  "effective_from": "2025-07-01",
+                  "verified_by": "claude-opus-5-6",
+                  "verified_at": "2026-12-24T20:22:08Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-24-ai-chimica-sector-apprentices"
+                }
+              }
+            },
+            {
+              "valid_from": "2025-12-01",
+              "valid_until": "2026-07-01",
+              "value": "2386.22",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "federchimica-comparti-dicembre_2025",
+                    "title": "Tabelle minimi e IPO, dicembre 2025, Federchimica",
+                    "kind": "associazione",
+                    "url": "https://www.confindustria.an.it/documenti/2025/11_novembre/225_25TabelleMinimi_ipo_dicembre2025.pdf",
+                    "sha256": "8f30b6f9eaebe45c06988eb179bd5486e5002d707922be8f760be984722610e6"
+                  },
+                  "page": "1",
+                  "section": "Settore fibre, effective-date TEM mensile, row B1",
+                  "quote": "B1     2.367,22     325,76      19,00     5,00     2.386,22    330,76"
+                },
+                "transformation": "Minimo contrattuale of category B in the Fibre table, 2386.22, without the IPO of the position (330.76); the same for every position of the category. Stesura 22/9/2012 art. 3 A: 'Minimo contrattuale senza I.P.O.'.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-6",
+                  "extraction_timestamp": "2026-12-24T20:22:08Z",
+                  "effective_from": "2025-12-01",
+                  "verified_by": "claude-opus-5-6",
+                  "verified_at": "2026-12-24T20:22:08Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-24-ai-chimica-sector-apprentices"
+                }
+              }
+            },
+            {
+              "valid_from": "2026-07-01",
+              "valid_until": "2027-07-01",
+              "value": "2441.22",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "federchimica-comparti-luglio_2026",
+                    "title": "Tabelle minimi e IPO, luglio 2026, Federchimica",
+                    "kind": "associazione",
+                    "url": "https://confindustriatoscanacentroecosta.it/wp-content/uploads/2026/05/All.-Tabelle-minimi_ipo_luglio-2026.pdf",
+                    "sha256": "cbdb7878f93eacd2ee9f5467cac157ebb7ca6ceaa1d1354871a6f75017aefef4"
+                  },
+                  "page": "1",
+                  "section": "Settore fibre, effective-date TEM mensile, row B1",
+                  "quote": "B1     2.386,22     330,76      55,00     14,00      2.441,22   344,76"
+                },
+                "transformation": "Minimo contrattuale of category B in the Fibre table, 2441.22, without the IPO of the position (344.76); the same for every position of the category. Stesura 22/9/2012 art. 3 A: 'Minimo contrattuale senza I.P.O.'.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-6",
+                  "extraction_timestamp": "2026-12-24T20:22:08Z",
+                  "effective_from": "2026-07-01",
+                  "verified_by": "claude-opus-5-6",
+                  "verified_at": "2026-12-24T20:22:08Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-24-ai-chimica-sector-apprentices"
+                }
+              }
+            },
+            {
+              "valid_from": "2027-07-01",
+              "valid_until": null,
+              "gap_kind": "unknown"
+            }
+          ]
+        },
+        "A": {
+          "periods": [
+            {
+              "valid_from": "2024-07-01",
+              "valid_until": "2025-07-01",
+              "value": "2510.52",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "cnel-178786-intesa-2024-01-08",
+                    "title": "Intesa 8 gennaio 2024, CCNL industria chimica e chimico-farmaceutica: anticipazione del TEM, tabelle dal 1 gennaio e dal 1 luglio 2024 (CNEL n. 178786)",
+                    "kind": "cnel",
+                    "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/178786",
+                    "published_on": "2024-01-08",
+                    "sha256": "88d0b9af3d0bdb975a5c3316dafeacba36523d5444cb98726f3518905db63383"
+                  },
+                  "page": "3",
+                  "section": "Settore Fibre, 'Trattamento Economico Minimo (TEM) mensile alle diverse scadenze e EDR', column 'Dal 1° luglio 2024', row A1",
+                  "quote": "A1 2.415,52 475,96 33,00 2.486,52 502,96 0,00 2.510,52 511,96 0,00"
+                },
+                "transformation": "Minimo contrattuale of category A in the Fibre table, 2510.52, without the IPO of the position (511.96); the same for every position of the category. Stesura 22/9/2012 art. 3 A: 'Minimo contrattuale senza I.P.O.'.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-6",
+                  "extraction_timestamp": "2026-12-24T20:22:08Z",
+                  "effective_from": "2024-07-01",
+                  "verified_by": "claude-opus-5-6",
+                  "verified_at": "2026-12-24T20:22:08Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-24-ai-chimica-sector-apprentices"
+                }
+              }
+            },
+            {
+              "valid_from": "2025-07-01",
+              "valid_until": "2025-12-01",
+              "value": "2616.52",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "federchimica-comparti-luglio_2025",
+                    "title": "Tabelle minimi e IPO, luglio 2025, Federchimica",
+                    "kind": "associazione",
+                    "url": "https://wp-notiziario.confindustria.umbria.it/wp-content/uploads/2025/06/134.25-All.-Tabelle-minimi_ipo_luglio-2025.pdf",
+                    "sha256": "357209cdc188e2a9afb89039e43863c57f25397cb6937aaf5caa6450d9dad991"
+                  },
+                  "page": "1",
+                  "section": "Settore fibre, effective-date TEM mensile, row A1",
+                  "quote": "A1     2.510,52     511,96      106,00    41,00      2.616,52   552,96"
+                },
+                "transformation": "Minimo contrattuale of category A in the Fibre table, 2616.52, without the IPO of the position (552.96); the same for every position of the category. Stesura 22/9/2012 art. 3 A: 'Minimo contrattuale senza I.P.O.'.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-6",
+                  "extraction_timestamp": "2026-12-24T20:22:08Z",
+                  "effective_from": "2025-07-01",
+                  "verified_by": "claude-opus-5-6",
+                  "verified_at": "2026-12-24T20:22:08Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-24-ai-chimica-sector-apprentices"
+                }
+              }
+            },
+            {
+              "valid_from": "2025-12-01",
+              "valid_until": "2026-07-01",
+              "value": "2638.52",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "federchimica-comparti-dicembre_2025",
+                    "title": "Tabelle minimi e IPO, dicembre 2025, Federchimica",
+                    "kind": "associazione",
+                    "url": "https://www.confindustria.an.it/documenti/2025/11_novembre/225_25TabelleMinimi_ipo_dicembre2025.pdf",
+                    "sha256": "8f30b6f9eaebe45c06988eb179bd5486e5002d707922be8f760be984722610e6"
+                  },
+                  "page": "1",
+                  "section": "Settore fibre, effective-date TEM mensile, row A1",
+                  "quote": "A1     2.616,52     552,96      22,00     8,00     2.638,52    560,96"
+                },
+                "transformation": "Minimo contrattuale of category A in the Fibre table, 2638.52, without the IPO of the position (560.96); the same for every position of the category. Stesura 22/9/2012 art. 3 A: 'Minimo contrattuale senza I.P.O.'.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-6",
+                  "extraction_timestamp": "2026-12-24T20:22:08Z",
+                  "effective_from": "2025-12-01",
+                  "verified_by": "claude-opus-5-6",
+                  "verified_at": "2026-12-24T20:22:08Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-24-ai-chimica-sector-apprentices"
+                }
+              }
+            },
+            {
+              "valid_from": "2026-07-01",
+              "valid_until": "2027-07-01",
+              "value": "2700.52",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "federchimica-comparti-luglio_2026",
+                    "title": "Tabelle minimi e IPO, luglio 2026, Federchimica",
+                    "kind": "associazione",
+                    "url": "https://confindustriatoscanacentroecosta.it/wp-content/uploads/2026/05/All.-Tabelle-minimi_ipo_luglio-2026.pdf",
+                    "sha256": "cbdb7878f93eacd2ee9f5467cac157ebb7ca6ceaa1d1354871a6f75017aefef4"
+                  },
+                  "page": "1",
+                  "section": "Settore fibre, effective-date TEM mensile, row A1",
+                  "quote": "A1     2.638,52     560,96      62,00     24,00      2.700,52   584,96"
+                },
+                "transformation": "Minimo contrattuale of category A in the Fibre table, 2700.52, without the IPO of the position (584.96); the same for every position of the category. Stesura 22/9/2012 art. 3 A: 'Minimo contrattuale senza I.P.O.'.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-6",
+                  "extraction_timestamp": "2026-12-24T20:22:08Z",
+                  "effective_from": "2026-07-01",
+                  "verified_by": "claude-opus-5-6",
+                  "verified_at": "2026-12-24T20:22:08Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-24-ai-chimica-sector-apprentices"
+                }
+              }
+            },
+            {
+              "valid_from": "2027-07-01",
+              "valid_until": null,
+              "gap_kind": "unknown"
+            }
+          ]
+        }
+      },
+      "level_groups": {
+        "F": "F",
+        "E4": "E",
+        "E3": "E",
+        "E2": "E",
+        "E1": "E",
+        "D3": "D",
+        "D2": "D",
+        "D1": "D",
+        "C2": "C",
+        "C1": "C",
+        "B2": "B",
+        "B1": "B",
+        "A3": "A",
+        "A2": "A",
+        "A1": "A"
+      },
+      "midpoint_month_second": true,
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "cnel-468-stesura-ccnl-chimica-2012-09-22",
+            "title": "Stesura CCNL 22.09.2012 per gli addetti all'industria chimica, chimico-farmaceutica, delle fibre chimiche e dei settori abrasivi, lubrificanti e GPL, sottoscritta tra Federchimica, Farmindustria e UGL-Chimici, FAILC-CONFAIL, FIALC-CISAL (CNEL n. 468)",
+            "kind": "cnel",
+            "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/468",
+            "published_on": "2012-09-22",
+            "sha256": "8b39b932916762ab7a1b65bc40784bf30b530cf43096003aec3f566912e80f99"
+          },
+          "page": "22",
+          "section": "Art. 3 A) Apprendistato professionalizzante - Inquadramento e trattamento retributivo",
+          "quote": "il contratto è suddiviso in due periodi di uguale durata per i quali si applicherà quanto segue: Periodo Inquadramento Retribuzione Primo periodo Una categoria inferiore a quella di destinazione Minimo contrattuale senza I.P.O. Secondo periodo Categoria di destinazione Minimo contrattuale senza I.P.O."
+        },
+        "transformation": "The levels in their categories (level_groups F, E, D, C, B, A): the first half is paid at the highest position of the category below the destination (levels_below 1 counts categories), the second at the destination; both at the minimo of the category (minimum_by_group), the IPO of the position out. The fixed allowances of the position paid (EAR, EDR, elemento perequativo) stay. Programme of 6 months to 3 years (p. 16: 'Da un minimo di 6 mesi fino a 3 anni'), split by Apprentice.programme_months. The EDR is not paid (excluded_elements): text of 19 July 2018, art. 3 A 7 (PDF pp. 16-17), 'Agli apprendisti non si applica quanto previsto dall’art.15 punto 5) e quindi per gli stessi non è previsto l’EDR di cui all’art.15 lettera B1)'. The Fibre have a table of their own (Federchimica): this track pays its minimi in place of the chemical ones.",
+        "note": "Maintainer decision of 2026-12-07: the rule of this stesura, signed by UGL-Chimici, FAILC-CONFAIL and FIALC-CISAL, applies to every apprentice of the CCNL (the renewal of 22/9/2012 signed by FILCTEM, FEMCA and UILCEM, p. 13, only announces an 'Adeguamento, prima della stesura del ccnl, della disciplina del Contratto di Apprendistato' and no later text reprints it). Maintainer decision of 2026-12-07 (general criterion: worker-favourable reading): the table excludes only the IPO, so the EAR, the EDR and the elemento perequativo of the position paid are kept; the position paid in the category below is its highest; the month that holds the midpoint of an odd programme is paid as the second half (midpoint_month_second). Level F has no category below: an apprentice to F has no track. The apprentice to the Informatore scientifico del farmaco, 'inquadrato in categoria C', is stated with a destination of category C (general criterion: rare cases through the closest existing input). The Lubrificanti e GPL table of p. 23 belongs to those sectors, outside this file.",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-12-07T17:15:00Z",
+          "effective_from": "2012-09-22",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-12-07T17:15:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-07-ai-chimica-farmaceutica-federchimica-closure"
+        }
+      },
+      "excluded_elements": [
+        "EDR"
+      ],
+      "subsectors": [
+        "fibre"
+      ]
+    },
+    {
+      "type": "under_classification",
+      "name": "professionalizzante_abrasivi",
+      "destination_levels": [
+        "E3",
+        "E2",
+        "E1",
+        "D3",
+        "D2",
+        "D1",
+        "C2",
+        "C1",
+        "B2",
+        "B1",
+        "A1"
+      ],
+      "periods": [
+        {
+          "months_from": 0,
+          "months_until": null,
+          "levels_below": 1,
+          "half": 1
+        },
+        {
+          "months_from": 0,
+          "months_until": null,
+          "levels_below": 0,
+          "half": 2
+        }
+      ],
+      "minimum_by_group": {
+        "F": {
+          "periods": [
+            {
+              "valid_from": "2024-07-01",
+              "valid_until": "2025-07-01",
+              "value": "1597.78",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "federchimica-comparti-luglio_2024",
+                    "title": "Tabelle minimi e IPO, luglio 2024, Federchimica",
+                    "kind": "associazione",
+                    "url": "https://wp-notiziario.confindustria.umbria.it/wp-content/uploads/2024/06/113.24-All.-Tabelle-minimi_ipo_edr_luglio-2024.pdf",
+                    "sha256": "07bed9c1c018a150625bb85ab245e5fdfa5cde8130737b1defd964dce36c2408"
+                  },
+                  "page": "2",
+                  "section": "Settore abrasivi, effective-date TEM mensile, row F",
+                  "quote": "F       1.583,78    0,00      0,00      14,00      0,00      1.597,78      0,00     0,00"
+                },
+                "transformation": "Minimo contrattuale of category F in the Abrasivi table, 1597.78, without the IPO of the position (0.00); the same for every position of the category. Stesura 22/9/2012 art. 3 A: 'Minimo contrattuale senza I.P.O.'.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-6",
+                  "extraction_timestamp": "2026-12-24T20:22:08Z",
+                  "effective_from": "2024-07-01",
+                  "verified_by": "claude-opus-5-6",
+                  "verified_at": "2026-12-24T20:22:08Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-24-ai-chimica-sector-apprentices"
+                }
+              }
+            },
+            {
+              "valid_from": "2025-07-01",
+              "valid_until": "2025-12-01",
+              "value": "1661.78",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "federchimica-comparti-luglio_2025",
+                    "title": "Tabelle minimi e IPO, luglio 2025, Federchimica",
+                    "kind": "associazione",
+                    "url": "https://wp-notiziario.confindustria.umbria.it/wp-content/uploads/2025/06/134.25-All.-Tabelle-minimi_ipo_luglio-2025.pdf",
+                    "sha256": "357209cdc188e2a9afb89039e43863c57f25397cb6937aaf5caa6450d9dad991"
+                  },
+                  "page": "2",
+                  "section": "Settore abrasivi, effective-date TEM mensile, row F",
+                  "quote": "F       1.597,78        0,00       64,00        0,00         1.661,78       0,00"
+                },
+                "transformation": "Minimo contrattuale of category F in the Abrasivi table, 1661.78, without the IPO of the position (0.00); the same for every position of the category. Stesura 22/9/2012 art. 3 A: 'Minimo contrattuale senza I.P.O.'.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-6",
+                  "extraction_timestamp": "2026-12-24T20:22:08Z",
+                  "effective_from": "2025-07-01",
+                  "verified_by": "claude-opus-5-6",
+                  "verified_at": "2026-12-24T20:22:08Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-24-ai-chimica-sector-apprentices"
+                }
+              }
+            },
+            {
+              "valid_from": "2025-12-01",
+              "valid_until": "2026-07-01",
+              "value": "1674.78",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "federchimica-comparti-dicembre_2025",
+                    "title": "Tabelle minimi e IPO, dicembre 2025, Federchimica",
+                    "kind": "associazione",
+                    "url": "https://www.confindustria.an.it/documenti/2025/11_novembre/225_25TabelleMinimi_ipo_dicembre2025.pdf",
+                    "sha256": "8f30b6f9eaebe45c06988eb179bd5486e5002d707922be8f760be984722610e6"
+                  },
+                  "page": "2",
+                  "section": "Settore abrasivi, effective-date TEM mensile, row F",
+                  "quote": "F       1.661,78        0,00        13,00        0,00      1.674,78       0,00"
+                },
+                "transformation": "Minimo contrattuale of category F in the Abrasivi table, 1674.78, without the IPO of the position (0.00); the same for every position of the category. Stesura 22/9/2012 art. 3 A: 'Minimo contrattuale senza I.P.O.'.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-6",
+                  "extraction_timestamp": "2026-12-24T20:22:08Z",
+                  "effective_from": "2025-12-01",
+                  "verified_by": "claude-opus-5-6",
+                  "verified_at": "2026-12-24T20:22:08Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-24-ai-chimica-sector-apprentices"
+                }
+              }
+            },
+            {
+              "valid_from": "2026-07-01",
+              "valid_until": "2027-07-01",
+              "value": "1712.78",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "federchimica-comparti-luglio_2026",
+                    "title": "Tabelle minimi e IPO, luglio 2026, Federchimica",
+                    "kind": "associazione",
+                    "url": "https://confindustriatoscanacentroecosta.it/wp-content/uploads/2026/05/All.-Tabelle-minimi_ipo_luglio-2026.pdf",
+                    "sha256": "cbdb7878f93eacd2ee9f5467cac157ebb7ca6ceaa1d1354871a6f75017aefef4"
+                  },
+                  "page": "2",
+                  "section": "Settore abrasivi, effective-date TEM mensile, row F",
+                  "quote": "F       1.674,78        0,00        38,00        0,00        1.712,78       0,00"
+                },
+                "transformation": "Minimo contrattuale of category F in the Abrasivi table, 1712.78, without the IPO of the position (0.00); the same for every position of the category. Stesura 22/9/2012 art. 3 A: 'Minimo contrattuale senza I.P.O.'.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-6",
+                  "extraction_timestamp": "2026-12-24T20:22:08Z",
+                  "effective_from": "2026-07-01",
+                  "verified_by": "claude-opus-5-6",
+                  "verified_at": "2026-12-24T20:22:08Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-24-ai-chimica-sector-apprentices"
+                }
+              }
+            },
+            {
+              "valid_from": "2027-07-01",
+              "valid_until": null,
+              "gap_kind": "unknown"
+            }
+          ]
+        },
+        "E": {
+          "periods": [
+            {
+              "valid_from": "2024-07-01",
+              "valid_until": "2025-07-01",
+              "value": "1620.79",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "federchimica-comparti-luglio_2024",
+                    "title": "Tabelle minimi e IPO, luglio 2024, Federchimica",
+                    "kind": "associazione",
+                    "url": "https://wp-notiziario.confindustria.umbria.it/wp-content/uploads/2024/06/113.24-All.-Tabelle-minimi_ipo_edr_luglio-2024.pdf",
+                    "sha256": "07bed9c1c018a150625bb85ab245e5fdfa5cde8130737b1defd964dce36c2408"
+                  },
+                  "page": "2",
+                  "section": "Settore abrasivi, effective-date TEM mensile, row E1",
+                  "quote": "E1      1.606,79   153,42     0,00      14,00      2,00      1.620,79     155,42    0,00"
+                },
+                "transformation": "Minimo contrattuale of category E in the Abrasivi table, 1620.79, without the IPO of the position (155.42); the same for every position of the category. Stesura 22/9/2012 art. 3 A: 'Minimo contrattuale senza I.P.O.'.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-6",
+                  "extraction_timestamp": "2026-12-24T20:22:08Z",
+                  "effective_from": "2024-07-01",
+                  "verified_by": "claude-opus-5-6",
+                  "verified_at": "2026-12-24T20:22:08Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-24-ai-chimica-sector-apprentices"
+                }
+              }
+            },
+            {
+              "valid_from": "2025-07-01",
+              "valid_until": "2025-12-01",
+              "value": "1684.79",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "federchimica-comparti-luglio_2025",
+                    "title": "Tabelle minimi e IPO, luglio 2025, Federchimica",
+                    "kind": "associazione",
+                    "url": "https://wp-notiziario.confindustria.umbria.it/wp-content/uploads/2025/06/134.25-All.-Tabelle-minimi_ipo_luglio-2025.pdf",
+                    "sha256": "357209cdc188e2a9afb89039e43863c57f25397cb6937aaf5caa6450d9dad991"
+                  },
+                  "page": "2",
+                  "section": "Settore abrasivi, effective-date TEM mensile, row E1",
+                  "quote": "E1      1.620,79       155,42      64,00        12,00        1.684,79      167,42"
+                },
+                "transformation": "Minimo contrattuale of category E in the Abrasivi table, 1684.79, without the IPO of the position (167.42); the same for every position of the category. Stesura 22/9/2012 art. 3 A: 'Minimo contrattuale senza I.P.O.'.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-6",
+                  "extraction_timestamp": "2026-12-24T20:22:08Z",
+                  "effective_from": "2025-07-01",
+                  "verified_by": "claude-opus-5-6",
+                  "verified_at": "2026-12-24T20:22:08Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-24-ai-chimica-sector-apprentices"
+                }
+              }
+            },
+            {
+              "valid_from": "2025-12-01",
+              "valid_until": "2026-07-01",
+              "value": "1697.79",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "federchimica-comparti-dicembre_2025",
+                    "title": "Tabelle minimi e IPO, dicembre 2025, Federchimica",
+                    "kind": "associazione",
+                    "url": "https://www.confindustria.an.it/documenti/2025/11_novembre/225_25TabelleMinimi_ipo_dicembre2025.pdf",
+                    "sha256": "8f30b6f9eaebe45c06988eb179bd5486e5002d707922be8f760be984722610e6"
+                  },
+                  "page": "2",
+                  "section": "Settore abrasivi, effective-date TEM mensile, row E1",
+                  "quote": "E1      1.684,79       167,42       13,00        2,00      1.697,79      169,42"
+                },
+                "transformation": "Minimo contrattuale of category E in the Abrasivi table, 1697.79, without the IPO of the position (169.42); the same for every position of the category. Stesura 22/9/2012 art. 3 A: 'Minimo contrattuale senza I.P.O.'.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-6",
+                  "extraction_timestamp": "2026-12-24T20:22:08Z",
+                  "effective_from": "2025-12-01",
+                  "verified_by": "claude-opus-5-6",
+                  "verified_at": "2026-12-24T20:22:08Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-24-ai-chimica-sector-apprentices"
+                }
+              }
+            },
+            {
+              "valid_from": "2026-07-01",
+              "valid_until": "2027-07-01",
+              "value": "1735.79",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "federchimica-comparti-luglio_2026",
+                    "title": "Tabelle minimi e IPO, luglio 2026, Federchimica",
+                    "kind": "associazione",
+                    "url": "https://confindustriatoscanacentroecosta.it/wp-content/uploads/2026/05/All.-Tabelle-minimi_ipo_luglio-2026.pdf",
+                    "sha256": "cbdb7878f93eacd2ee9f5467cac157ebb7ca6ceaa1d1354871a6f75017aefef4"
+                  },
+                  "page": "2",
+                  "section": "Settore abrasivi, effective-date TEM mensile, row E1",
+                  "quote": "E1      1.697,79       169,42       38,00        6,00        1.735,79      175,42"
+                },
+                "transformation": "Minimo contrattuale of category E in the Abrasivi table, 1735.79, without the IPO of the position (175.42); the same for every position of the category. Stesura 22/9/2012 art. 3 A: 'Minimo contrattuale senza I.P.O.'.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-6",
+                  "extraction_timestamp": "2026-12-24T20:22:08Z",
+                  "effective_from": "2026-07-01",
+                  "verified_by": "claude-opus-5-6",
+                  "verified_at": "2026-12-24T20:22:08Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-24-ai-chimica-sector-apprentices"
+                }
+              }
+            },
+            {
+              "valid_from": "2027-07-01",
+              "valid_until": null,
+              "gap_kind": "unknown"
+            }
+          ]
+        },
+        "D": {
+          "periods": [
+            {
+              "valid_from": "2024-07-01",
+              "valid_until": "2025-07-01",
+              "value": "1711.44",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "federchimica-comparti-luglio_2024",
+                    "title": "Tabelle minimi e IPO, luglio 2024, Federchimica",
+                    "kind": "associazione",
+                    "url": "https://wp-notiziario.confindustria.umbria.it/wp-content/uploads/2024/06/113.24-All.-Tabelle-minimi_ipo_edr_luglio-2024.pdf",
+                    "sha256": "07bed9c1c018a150625bb85ab245e5fdfa5cde8130737b1defd964dce36c2408"
+                  },
+                  "page": "2",
+                  "section": "Settore abrasivi, effective-date TEM mensile, row D1",
+                  "quote": "D1      1.696,44   294,06     0,00      15,00      3,00      1.711,44     297,06    0,00"
+                },
+                "transformation": "Minimo contrattuale of category D in the Abrasivi table, 1711.44, without the IPO of the position (297.06); the same for every position of the category. Stesura 22/9/2012 art. 3 A: 'Minimo contrattuale senza I.P.O.'.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-6",
+                  "extraction_timestamp": "2026-12-24T20:22:08Z",
+                  "effective_from": "2024-07-01",
+                  "verified_by": "claude-opus-5-6",
+                  "verified_at": "2026-12-24T20:22:08Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-24-ai-chimica-sector-apprentices"
+                }
+              }
+            },
+            {
+              "valid_from": "2025-07-01",
+              "valid_until": "2025-12-01",
+              "value": "1777.44",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "federchimica-comparti-luglio_2025",
+                    "title": "Tabelle minimi e IPO, luglio 2025, Federchimica",
+                    "kind": "associazione",
+                    "url": "https://wp-notiziario.confindustria.umbria.it/wp-content/uploads/2025/06/134.25-All.-Tabelle-minimi_ipo_luglio-2025.pdf",
+                    "sha256": "357209cdc188e2a9afb89039e43863c57f25397cb6937aaf5caa6450d9dad991"
+                  },
+                  "page": "2",
+                  "section": "Settore abrasivi, effective-date TEM mensile, row D1",
+                  "quote": "D1      1.711,44       297,06      66,00        23,00        1.777,44      320,06"
+                },
+                "transformation": "Minimo contrattuale of category D in the Abrasivi table, 1777.44, without the IPO of the position (320.06); the same for every position of the category. Stesura 22/9/2012 art. 3 A: 'Minimo contrattuale senza I.P.O.'.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-6",
+                  "extraction_timestamp": "2026-12-24T20:22:08Z",
+                  "effective_from": "2025-07-01",
+                  "verified_by": "claude-opus-5-6",
+                  "verified_at": "2026-12-24T20:22:08Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-24-ai-chimica-sector-apprentices"
+                }
+              }
+            },
+            {
+              "valid_from": "2025-12-01",
+              "valid_until": "2026-07-01",
+              "value": "1790.44",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "federchimica-comparti-dicembre_2025",
+                    "title": "Tabelle minimi e IPO, dicembre 2025, Federchimica",
+                    "kind": "associazione",
+                    "url": "https://www.confindustria.an.it/documenti/2025/11_novembre/225_25TabelleMinimi_ipo_dicembre2025.pdf",
+                    "sha256": "8f30b6f9eaebe45c06988eb179bd5486e5002d707922be8f760be984722610e6"
+                  },
+                  "page": "2",
+                  "section": "Settore abrasivi, effective-date TEM mensile, row D1",
+                  "quote": "D1      1.777,44       320,06       13,00        4,00      1.790,44      324,06"
+                },
+                "transformation": "Minimo contrattuale of category D in the Abrasivi table, 1790.44, without the IPO of the position (324.06); the same for every position of the category. Stesura 22/9/2012 art. 3 A: 'Minimo contrattuale senza I.P.O.'.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-6",
+                  "extraction_timestamp": "2026-12-24T20:22:08Z",
+                  "effective_from": "2025-12-01",
+                  "verified_by": "claude-opus-5-6",
+                  "verified_at": "2026-12-24T20:22:08Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-24-ai-chimica-sector-apprentices"
+                }
+              }
+            },
+            {
+              "valid_from": "2026-07-01",
+              "valid_until": "2027-07-01",
+              "value": "1828.44",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "federchimica-comparti-luglio_2026",
+                    "title": "Tabelle minimi e IPO, luglio 2026, Federchimica",
+                    "kind": "associazione",
+                    "url": "https://confindustriatoscanacentroecosta.it/wp-content/uploads/2026/05/All.-Tabelle-minimi_ipo_luglio-2026.pdf",
+                    "sha256": "cbdb7878f93eacd2ee9f5467cac157ebb7ca6ceaa1d1354871a6f75017aefef4"
+                  },
+                  "page": "2",
+                  "section": "Settore abrasivi, effective-date TEM mensile, row D1",
+                  "quote": "D1      1.790,44       324,06       38,00        14,00       1.828,44      338,06"
+                },
+                "transformation": "Minimo contrattuale of category D in the Abrasivi table, 1828.44, without the IPO of the position (338.06); the same for every position of the category. Stesura 22/9/2012 art. 3 A: 'Minimo contrattuale senza I.P.O.'.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-6",
+                  "extraction_timestamp": "2026-12-24T20:22:08Z",
+                  "effective_from": "2026-07-01",
+                  "verified_by": "claude-opus-5-6",
+                  "verified_at": "2026-12-24T20:22:08Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-24-ai-chimica-sector-apprentices"
+                }
+              }
+            },
+            {
+              "valid_from": "2027-07-01",
+              "valid_until": null,
+              "gap_kind": "unknown"
+            }
+          ]
+        },
+        "C": {
+          "periods": [
+            {
+              "valid_from": "2024-07-01",
+              "valid_until": "2025-07-01",
+              "value": "1908.05",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "federchimica-comparti-luglio_2024",
+                    "title": "Tabelle minimi e IPO, luglio 2024, Federchimica",
+                    "kind": "associazione",
+                    "url": "https://wp-notiziario.confindustria.umbria.it/wp-content/uploads/2024/06/113.24-All.-Tabelle-minimi_ipo_edr_luglio-2024.pdf",
+                    "sha256": "07bed9c1c018a150625bb85ab245e5fdfa5cde8130737b1defd964dce36c2408"
+                  },
+                  "page": "2",
+                  "section": "Settore abrasivi, effective-date TEM mensile, row C1",
+                  "quote": "C1      1.892,05   254,50     0,00      16,00      5,00      1.908,05     259,50    0,00"
+                },
+                "transformation": "Minimo contrattuale of category C in the Abrasivi table, 1908.05, without the IPO of the position (259.50); the same for every position of the category. Stesura 22/9/2012 art. 3 A: 'Minimo contrattuale senza I.P.O.'.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-6",
+                  "extraction_timestamp": "2026-12-24T20:22:08Z",
+                  "effective_from": "2024-07-01",
+                  "verified_by": "claude-opus-5-6",
+                  "verified_at": "2026-12-24T20:22:08Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-24-ai-chimica-sector-apprentices"
+                }
+              }
+            },
+            {
+              "valid_from": "2025-07-01",
+              "valid_until": "2025-12-01",
+              "value": "1982.05",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "federchimica-comparti-luglio_2025",
+                    "title": "Tabelle minimi e IPO, luglio 2025, Federchimica",
+                    "kind": "associazione",
+                    "url": "https://wp-notiziario.confindustria.umbria.it/wp-content/uploads/2025/06/134.25-All.-Tabelle-minimi_ipo_luglio-2025.pdf",
+                    "sha256": "357209cdc188e2a9afb89039e43863c57f25397cb6937aaf5caa6450d9dad991"
+                  },
+                  "page": "2",
+                  "section": "Settore abrasivi, effective-date TEM mensile, row C1",
+                  "quote": "C1      1.908,05       259,50      74,00        22,00        1.982,05      281,50"
+                },
+                "transformation": "Minimo contrattuale of category C in the Abrasivi table, 1982.05, without the IPO of the position (281.50); the same for every position of the category. Stesura 22/9/2012 art. 3 A: 'Minimo contrattuale senza I.P.O.'.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-6",
+                  "extraction_timestamp": "2026-12-24T20:22:08Z",
+                  "effective_from": "2025-07-01",
+                  "verified_by": "claude-opus-5-6",
+                  "verified_at": "2026-12-24T20:22:08Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-24-ai-chimica-sector-apprentices"
+                }
+              }
+            },
+            {
+              "valid_from": "2025-12-01",
+              "valid_until": "2026-07-01",
+              "value": "1997.05",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "federchimica-comparti-dicembre_2025",
+                    "title": "Tabelle minimi e IPO, dicembre 2025, Federchimica",
+                    "kind": "associazione",
+                    "url": "https://www.confindustria.an.it/documenti/2025/11_novembre/225_25TabelleMinimi_ipo_dicembre2025.pdf",
+                    "sha256": "8f30b6f9eaebe45c06988eb179bd5486e5002d707922be8f760be984722610e6"
+                  },
+                  "page": "2",
+                  "section": "Settore abrasivi, effective-date TEM mensile, row C1",
+                  "quote": "C1      1.982,05       281,50       15,00        4,00      1.997,05      285,50"
+                },
+                "transformation": "Minimo contrattuale of category C in the Abrasivi table, 1997.05, without the IPO of the position (285.50); the same for every position of the category. Stesura 22/9/2012 art. 3 A: 'Minimo contrattuale senza I.P.O.'.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-6",
+                  "extraction_timestamp": "2026-12-24T20:22:08Z",
+                  "effective_from": "2025-12-01",
+                  "verified_by": "claude-opus-5-6",
+                  "verified_at": "2026-12-24T20:22:08Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-24-ai-chimica-sector-apprentices"
+                }
+              }
+            },
+            {
+              "valid_from": "2026-07-01",
+              "valid_until": "2027-07-01",
+              "value": "2041.05",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "federchimica-comparti-luglio_2026",
+                    "title": "Tabelle minimi e IPO, luglio 2026, Federchimica",
+                    "kind": "associazione",
+                    "url": "https://confindustriatoscanacentroecosta.it/wp-content/uploads/2026/05/All.-Tabelle-minimi_ipo_luglio-2026.pdf",
+                    "sha256": "cbdb7878f93eacd2ee9f5467cac157ebb7ca6ceaa1d1354871a6f75017aefef4"
+                  },
+                  "page": "2",
+                  "section": "Settore abrasivi, effective-date TEM mensile, row C1",
+                  "quote": "C1      1.997,05       285,50       44,00        13,00       2.041,05      298,50"
+                },
+                "transformation": "Minimo contrattuale of category C in the Abrasivi table, 2041.05, without the IPO of the position (298.50); the same for every position of the category. Stesura 22/9/2012 art. 3 A: 'Minimo contrattuale senza I.P.O.'.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-6",
+                  "extraction_timestamp": "2026-12-24T20:22:08Z",
+                  "effective_from": "2026-07-01",
+                  "verified_by": "claude-opus-5-6",
+                  "verified_at": "2026-12-24T20:22:08Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-24-ai-chimica-sector-apprentices"
+                }
+              }
+            },
+            {
+              "valid_from": "2027-07-01",
+              "valid_until": null,
+              "gap_kind": "unknown"
+            }
+          ]
+        },
+        "B": {
+          "periods": [
+            {
+              "valid_from": "2024-07-01",
+              "valid_until": "2025-07-01",
+              "value": "2183.38",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "federchimica-comparti-luglio_2024",
+                    "title": "Tabelle minimi e IPO, luglio 2024, Federchimica",
+                    "kind": "associazione",
+                    "url": "https://wp-notiziario.confindustria.umbria.it/wp-content/uploads/2024/06/113.24-All.-Tabelle-minimi_ipo_edr_luglio-2024.pdf",
+                    "sha256": "07bed9c1c018a150625bb85ab245e5fdfa5cde8130737b1defd964dce36c2408"
+                  },
+                  "page": "2",
+                  "section": "Settore abrasivi, effective-date TEM mensile, row B1",
+                  "quote": "B1      2.165,38   311,04     0,00      18,00      6,00      2.183,38     317,04    0,00"
+                },
+                "transformation": "Minimo contrattuale of category B in the Abrasivi table, 2183.38, without the IPO of the position (317.04); the same for every position of the category. Stesura 22/9/2012 art. 3 A: 'Minimo contrattuale senza I.P.O.'.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-6",
+                  "extraction_timestamp": "2026-12-24T20:22:08Z",
+                  "effective_from": "2024-07-01",
+                  "verified_by": "claude-opus-5-6",
+                  "verified_at": "2026-12-24T20:22:08Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-24-ai-chimica-sector-apprentices"
+                }
+              }
+            },
+            {
+              "valid_from": "2025-07-01",
+              "valid_until": "2025-12-01",
+              "value": "2272.38",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "federchimica-comparti-luglio_2025",
+                    "title": "Tabelle minimi e IPO, luglio 2025, Federchimica",
+                    "kind": "associazione",
+                    "url": "https://wp-notiziario.confindustria.umbria.it/wp-content/uploads/2025/06/134.25-All.-Tabelle-minimi_ipo_luglio-2025.pdf",
+                    "sha256": "357209cdc188e2a9afb89039e43863c57f25397cb6937aaf5caa6450d9dad991"
+                  },
+                  "page": "2",
+                  "section": "Settore abrasivi, effective-date TEM mensile, row B1",
+                  "quote": "B1      2.183,38       317,04      89,00        25,00        2.272,38      342,04"
+                },
+                "transformation": "Minimo contrattuale of category B in the Abrasivi table, 2272.38, without the IPO of the position (342.04); the same for every position of the category. Stesura 22/9/2012 art. 3 A: 'Minimo contrattuale senza I.P.O.'.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-6",
+                  "extraction_timestamp": "2026-12-24T20:22:08Z",
+                  "effective_from": "2025-07-01",
+                  "verified_by": "claude-opus-5-6",
+                  "verified_at": "2026-12-24T20:22:08Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-24-ai-chimica-sector-apprentices"
+                }
+              }
+            },
+            {
+              "valid_from": "2025-12-01",
+              "valid_until": "2026-07-01",
+              "value": "2289.38",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "federchimica-comparti-dicembre_2025",
+                    "title": "Tabelle minimi e IPO, dicembre 2025, Federchimica",
+                    "kind": "associazione",
+                    "url": "https://www.confindustria.an.it/documenti/2025/11_novembre/225_25TabelleMinimi_ipo_dicembre2025.pdf",
+                    "sha256": "8f30b6f9eaebe45c06988eb179bd5486e5002d707922be8f760be984722610e6"
+                  },
+                  "page": "2",
+                  "section": "Settore abrasivi, effective-date TEM mensile, row B1",
+                  "quote": "B1      2.272,38       342,04       17,00        5,00      2.289,38      347,04"
+                },
+                "transformation": "Minimo contrattuale of category B in the Abrasivi table, 2289.38, without the IPO of the position (347.04); the same for every position of the category. Stesura 22/9/2012 art. 3 A: 'Minimo contrattuale senza I.P.O.'.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-6",
+                  "extraction_timestamp": "2026-12-24T20:22:08Z",
+                  "effective_from": "2025-12-01",
+                  "verified_by": "claude-opus-5-6",
+                  "verified_at": "2026-12-24T20:22:08Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-24-ai-chimica-sector-apprentices"
+                }
+              }
+            },
+            {
+              "valid_from": "2026-07-01",
+              "valid_until": "2027-07-01",
+              "value": "2341.38",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "federchimica-comparti-luglio_2026",
+                    "title": "Tabelle minimi e IPO, luglio 2026, Federchimica",
+                    "kind": "associazione",
+                    "url": "https://confindustriatoscanacentroecosta.it/wp-content/uploads/2026/05/All.-Tabelle-minimi_ipo_luglio-2026.pdf",
+                    "sha256": "cbdb7878f93eacd2ee9f5467cac157ebb7ca6ceaa1d1354871a6f75017aefef4"
+                  },
+                  "page": "2",
+                  "section": "Settore abrasivi, effective-date TEM mensile, row B1",
+                  "quote": "B1      2.289,38       347,04       52,00        14,00       2.341,38      361,04"
+                },
+                "transformation": "Minimo contrattuale of category B in the Abrasivi table, 2341.38, without the IPO of the position (361.04); the same for every position of the category. Stesura 22/9/2012 art. 3 A: 'Minimo contrattuale senza I.P.O.'.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-6",
+                  "extraction_timestamp": "2026-12-24T20:22:08Z",
+                  "effective_from": "2026-07-01",
+                  "verified_by": "claude-opus-5-6",
+                  "verified_at": "2026-12-24T20:22:08Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-24-ai-chimica-sector-apprentices"
+                }
+              }
+            },
+            {
+              "valid_from": "2027-07-01",
+              "valid_until": null,
+              "gap_kind": "unknown"
+            }
+          ]
+        },
+        "A": {
+          "periods": [
+            {
+              "valid_from": "2024-07-01",
+              "valid_until": "2025-07-01",
+              "value": "2441.51",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "federchimica-comparti-luglio_2024",
+                    "title": "Tabelle minimi e IPO, luglio 2024, Federchimica",
+                    "kind": "associazione",
+                    "url": "https://wp-notiziario.confindustria.umbria.it/wp-content/uploads/2024/06/113.24-All.-Tabelle-minimi_ipo_edr_luglio-2024.pdf",
+                    "sha256": "07bed9c1c018a150625bb85ab245e5fdfa5cde8130737b1defd964dce36c2408"
+                  },
+                  "page": "2",
+                  "section": "Settore abrasivi, effective-date TEM mensile, row A1",
+                  "quote": "A1      2.417,51   346,47     0,00      24,00      6,00      2.441,51     352,47    0,00"
+                },
+                "transformation": "Minimo contrattuale of category A in the Abrasivi table, 2441.51, without the IPO of the position (352.47); the same for every position of the category. Stesura 22/9/2012 art. 3 A: 'Minimo contrattuale senza I.P.O.'.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-6",
+                  "extraction_timestamp": "2026-12-24T20:22:08Z",
+                  "effective_from": "2024-07-01",
+                  "verified_by": "claude-opus-5-6",
+                  "verified_at": "2026-12-24T20:22:08Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-24-ai-chimica-sector-apprentices"
+                }
+              }
+            },
+            {
+              "valid_from": "2025-07-01",
+              "valid_until": "2025-12-01",
+              "value": "2553.51",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "federchimica-comparti-luglio_2025",
+                    "title": "Tabelle minimi e IPO, luglio 2025, Federchimica",
+                    "kind": "associazione",
+                    "url": "https://wp-notiziario.confindustria.umbria.it/wp-content/uploads/2025/06/134.25-All.-Tabelle-minimi_ipo_luglio-2025.pdf",
+                    "sha256": "357209cdc188e2a9afb89039e43863c57f25397cb6937aaf5caa6450d9dad991"
+                  },
+                  "page": "2",
+                  "section": "Settore abrasivi, effective-date TEM mensile, row A1",
+                  "quote": "A1      2.441,51       352,47      112,00       30,00        2.553,51      382,47"
+                },
+                "transformation": "Minimo contrattuale of category A in the Abrasivi table, 2553.51, without the IPO of the position (382.47); the same for every position of the category. Stesura 22/9/2012 art. 3 A: 'Minimo contrattuale senza I.P.O.'.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-6",
+                  "extraction_timestamp": "2026-12-24T20:22:08Z",
+                  "effective_from": "2025-07-01",
+                  "verified_by": "claude-opus-5-6",
+                  "verified_at": "2026-12-24T20:22:08Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-24-ai-chimica-sector-apprentices"
+                }
+              }
+            },
+            {
+              "valid_from": "2025-12-01",
+              "valid_until": "2026-07-01",
+              "value": "2575.51",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "federchimica-comparti-dicembre_2025",
+                    "title": "Tabelle minimi e IPO, dicembre 2025, Federchimica",
+                    "kind": "associazione",
+                    "url": "https://www.confindustria.an.it/documenti/2025/11_novembre/225_25TabelleMinimi_ipo_dicembre2025.pdf",
+                    "sha256": "8f30b6f9eaebe45c06988eb179bd5486e5002d707922be8f760be984722610e6"
+                  },
+                  "page": "2",
+                  "section": "Settore abrasivi, effective-date TEM mensile, row A1",
+                  "quote": "A1      2.553,51       382,47       22,00        5,00      2.575,51      387,47"
+                },
+                "transformation": "Minimo contrattuale of category A in the Abrasivi table, 2575.51, without the IPO of the position (387.47); the same for every position of the category. Stesura 22/9/2012 art. 3 A: 'Minimo contrattuale senza I.P.O.'.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-6",
+                  "extraction_timestamp": "2026-12-24T20:22:08Z",
+                  "effective_from": "2025-12-01",
+                  "verified_by": "claude-opus-5-6",
+                  "verified_at": "2026-12-24T20:22:08Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-24-ai-chimica-sector-apprentices"
+                }
+              }
+            },
+            {
+              "valid_from": "2026-07-01",
+              "valid_until": "2027-07-01",
+              "value": "2641.51",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "federchimica-comparti-luglio_2026",
+                    "title": "Tabelle minimi e IPO, luglio 2026, Federchimica",
+                    "kind": "associazione",
+                    "url": "https://confindustriatoscanacentroecosta.it/wp-content/uploads/2026/05/All.-Tabelle-minimi_ipo_luglio-2026.pdf",
+                    "sha256": "cbdb7878f93eacd2ee9f5467cac157ebb7ca6ceaa1d1354871a6f75017aefef4"
+                  },
+                  "page": "2",
+                  "section": "Settore abrasivi, effective-date TEM mensile, row A1",
+                  "quote": "A1      2.575,51       387,47       66,00        18,00       2.641,51      405,47"
+                },
+                "transformation": "Minimo contrattuale of category A in the Abrasivi table, 2641.51, without the IPO of the position (405.47); the same for every position of the category. Stesura 22/9/2012 art. 3 A: 'Minimo contrattuale senza I.P.O.'.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-6",
+                  "extraction_timestamp": "2026-12-24T20:22:08Z",
+                  "effective_from": "2026-07-01",
+                  "verified_by": "claude-opus-5-6",
+                  "verified_at": "2026-12-24T20:22:08Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-24-ai-chimica-sector-apprentices"
+                }
+              }
+            },
+            {
+              "valid_from": "2027-07-01",
+              "valid_until": null,
+              "gap_kind": "unknown"
+            }
+          ]
+        }
+      },
+      "level_groups": {
+        "F": "F",
+        "E3": "E",
+        "E2": "E",
+        "E1": "E",
+        "D3": "D",
+        "D2": "D",
+        "D1": "D",
+        "C2": "C",
+        "C1": "C",
+        "B2": "B",
+        "B1": "B",
+        "A1": "A"
+      },
+      "midpoint_month_second": true,
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "cnel-468-stesura-ccnl-chimica-2012-09-22",
+            "title": "Stesura CCNL 22.09.2012 per gli addetti all'industria chimica, chimico-farmaceutica, delle fibre chimiche e dei settori abrasivi, lubrificanti e GPL, sottoscritta tra Federchimica, Farmindustria e UGL-Chimici, FAILC-CONFAIL, FIALC-CISAL (CNEL n. 468)",
+            "kind": "cnel",
+            "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/468",
+            "published_on": "2012-09-22",
+            "sha256": "8b39b932916762ab7a1b65bc40784bf30b530cf43096003aec3f566912e80f99"
+          },
+          "page": "22",
+          "section": "Art. 3 A) Apprendistato professionalizzante - Inquadramento e trattamento retributivo",
+          "quote": "il contratto è suddiviso in due periodi di uguale durata per i quali si applicherà quanto segue: Periodo Inquadramento Retribuzione Primo periodo Una categoria inferiore a quella di destinazione Minimo contrattuale senza I.P.O. Secondo periodo Categoria di destinazione Minimo contrattuale senza I.P.O."
+        },
+        "transformation": "The levels in their categories (level_groups F, E, D, C, B, A): the first half is paid at the highest position of the category below the destination (levels_below 1 counts categories), the second at the destination; both at the minimo of the category (minimum_by_group), the IPO of the position out. The fixed allowances of the position paid (EAR, EDR, elemento perequativo) stay. Programme of 6 months to 3 years (p. 16: 'Da un minimo di 6 mesi fino a 3 anni'), split by Apprentice.programme_months. The EDR is not paid (excluded_elements): text of 19 July 2018, art. 3 A 7 (PDF pp. 16-17), 'Agli apprendisti non si applica quanto previsto dall’art.15 punto 5) e quindi per gli stessi non è previsto l’EDR di cui all’art.15 lettera B1)'. The Abrasivi have a table of their own (Federchimica): this track pays its minimi in place of the chemical ones.",
+        "note": "Maintainer decision of 2026-12-07: the rule of this stesura, signed by UGL-Chimici, FAILC-CONFAIL and FIALC-CISAL, applies to every apprentice of the CCNL (the renewal of 22/9/2012 signed by FILCTEM, FEMCA and UILCEM, p. 13, only announces an 'Adeguamento, prima della stesura del ccnl, della disciplina del Contratto di Apprendistato' and no later text reprints it). Maintainer decision of 2026-12-07 (general criterion: worker-favourable reading): the table excludes only the IPO, so the EAR, the EDR and the elemento perequativo of the position paid are kept; the position paid in the category below is its highest; the month that holds the midpoint of an odd programme is paid as the second half (midpoint_month_second). Level F has no category below: an apprentice to F has no track. The apprentice to the Informatore scientifico del farmaco, 'inquadrato in categoria C', is stated with a destination of category C (general criterion: rare cases through the closest existing input). The Lubrificanti e GPL table of p. 23 belongs to those sectors, outside this file.",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-12-07T17:15:00Z",
+          "effective_from": "2012-09-22",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-12-07T17:15:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-07-ai-chimica-farmaceutica-federchimica-closure"
+        }
+      },
+      "excluded_elements": [
+        "EDR"
+      ],
+      "subsectors": [
+        "abrasivi"
+      ]
     }
   ],
   "ruleset": {
@@ -13226,7 +14998,7 @@
     "effective_until": null,
     "source": "https://www.filctemcgil.it/images/download/CONTRATTI/chimico_farmaceutico/250415-_CHIMICO-FARMACEUTICO_RINNOVO%20CCNL_%201-7-2025__30-6-2028.pdf",
     "verification_status": "unverified",
-    "source_hash": "f679abd656c06165606b5165f6f6e0340854f5629bf0ebd2b811f24a4667355c",
+    "source_hash": "b3a4843ffef0170e026b091ad6d0ca4eacc9ce40fef50a8559abe19203b77640",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -27616,6 +29388,44 @@
           "From July 2027 the Fibre, the Abrasivi and the level F of the Lubrificanti e GPL were paid the EDR of the chemical sector and the other levels of the Lubrificanti e GPL none: each has a table of its own, not published for that date, and those runs now stop, but for the apprentices, who have no EDR.",
           "The Abrasivi on 3x5 and 3x6 had 8 hours of permits too many; their day of ferie left at the end was the pay over 21.875 in place of 21.625.",
           "The level F of the Lubrificanti e GPL had the leave of the chemical sector: 25 days past ten years in place of 23, and 27 past eighteen."
+        ]
+      },
+      {
+        "id": "2026-12-24-ai-chimica-sector-apprentices",
+        "date": "2026-12-24",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "The minimi of the apprentices of the Fibre and the Abrasivi, on the sector tables of July 2024 to July 2026 the levels already cite.",
+        "independence": "same_process",
+        "checked": [
+          "apprenticeship[1].minimum_by_group",
+          "apprenticeship[2].minimum_by_group"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/178786",
+            "sha256": "88d0b9af3d0bdb975a5c3316dafeacba36523d5444cb98726f3518905db63383"
+          },
+          {
+            "url": "https://wp-notiziario.confindustria.umbria.it/wp-content/uploads/2025/06/134.25-All.-Tabelle-minimi_ipo_luglio-2025.pdf",
+            "sha256": "357209cdc188e2a9afb89039e43863c57f25397cb6937aaf5caa6450d9dad991"
+          },
+          {
+            "url": "https://www.confindustria.an.it/documenti/2025/11_novembre/225_25TabelleMinimi_ipo_dicembre2025.pdf",
+            "sha256": "8f30b6f9eaebe45c06988eb179bd5486e5002d707922be8f760be984722610e6"
+          },
+          {
+            "url": "https://confindustriatoscanacentroecosta.it/wp-content/uploads/2026/05/All.-Tabelle-minimi_ipo_luglio-2026.pdf",
+            "sha256": "cbdb7878f93eacd2ee9f5467cac157ebb7ca6ceaa1d1354871a6f75017aefef4"
+          },
+          {
+            "url": "https://wp-notiziario.confindustria.umbria.it/wp-content/uploads/2024/06/113.24-All.-Tabelle-minimi_ipo_edr_luglio-2024.pdf",
+            "sha256": "07bed9c1c018a150625bb85ab245e5fdfa5cde8130737b1defd964dce36c2408"
+          }
+        ],
+        "findings": [
+          "CORRECTED: the apprentices of the two sectors were paid the chemical minimo, for category D from 1 July 2026 2,053.03 in place of 1,998.03 (Fibre) and 1,828.44 (Abrasivi)."
         ]
       }
     ],

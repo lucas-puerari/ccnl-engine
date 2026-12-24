@@ -19,7 +19,9 @@ Art. 11 (p. 55) pays the holiday on a Sunday to the day workers and the turni
 Art. 3 A 7 (pp. 16-17): "Agli apprendisti non si applica quanto previsto
 dall'art. 15 punto 5) e quindi per gli stessi non è previsto l'EDR".  The minimo
 of category D from July 2027 is 2,098.03 (renewal
-of 15 April 2025, PDF p. 48) and the EDR of D1 is 26.00.
+of 15 April 2025, PDF p. 48) and the EDR of D1 is 26.00.  The Fibre and the
+Abrasivi have the minimi of their own tables (Federchimica, July 2026, pp. 1-2):
+E 1,830.87 and 1,735.79, D 1,998.03 and 1,828.44; none was found for July 2027.
 """
 
 from __future__ import annotations
@@ -38,6 +40,7 @@ from ccnl_engine import (
     PayrollRun,
     PeriodInput,
 )
+from ccnl_engine.errors import MissingRuleError
 from ccnl_engine.events import AbsenceEvent
 from ccnl_engine.inputs import (
     Apprentice,
@@ -104,7 +107,9 @@ def test_a_hire_and_an_absence_of_one_month_count_together(
     assert result.period_gross - withheld == Decimal(left)
 
 
-def _on_the_run(year: int, number: int, **facts: object) -> PeriodResult:
+def _on_the_run(
+    year: int, number: int, sector: str | None = None, **facts: object
+) -> PeriodResult:
     worker = {
         "ccnl_id": CCNL,
         "level_code": "D1",
@@ -120,7 +125,7 @@ def _on_the_run(year: int, number: int, **facts: object) -> PeriodResult:
             payment_date=date(year, number, 27),
             employment=Employment(**worker),  # type: ignore[arg-type]
             employer=EmployerProfile(
-                headcount=Headcount(50), second_level_premium=True
+                headcount=Headcount(50), second_level_premium=True, subsector=sector
             ),
         )
     )
@@ -191,6 +196,36 @@ def test_the_apprentices_have_no_edr(
 
     assert paid == ([] if edr is None else [Decimal(edr)])
     assert result.period_gross == Decimal(gross)
+
+
+@pytest.mark.parametrize(
+    ("sector", "elapsed", "minimo"),
+    [
+        pytest.param("fibre", 2, "1830.87", id="fibre-first"),
+        pytest.param("fibre", 8, "1998.03", id="fibre-second"),
+        pytest.param("abrasivi", 2, "1735.79", id="abrasivi-first"),
+        pytest.param("abrasivi", 8, "1828.44", id="abrasivi-second"),
+    ],
+)
+def test_the_apprentices_of_a_sector_have_its_minimo(
+    sector: str, elapsed: int, minimo: str
+) -> None:
+    """Destination D1, twelve months, in September 2026: E, then D."""
+    contract = Apprentice(elapsed, programme_months=12)
+    result = month(9, sector=sector, employment={"contract_type": contract})
+
+    assert result.period_gross == Decimal(minimo)
+
+
+@pytest.mark.parametrize("sector", ["fibre", "abrasivi"])
+def test_the_apprentices_of_a_sector_stop_in_july_2027(sector: str) -> None:
+    """June 2027 is paid, July has no table."""
+    contract = Apprentice(months_elapsed=30, programme_months=36)
+    paid = _on_the_run(2027, 6, sector, contract_type=contract, roles=frozenset())
+
+    assert paid.period_gross > 0
+    with pytest.raises(MissingRuleError):
+        _on_the_run(2027, 7, sector, contract_type=contract, roles=frozenset())
 
 
 def test_an_end_and_an_absence_of_the_same_days_pay_the_same() -> None:
