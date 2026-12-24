@@ -211,10 +211,8 @@ class Level(BaseModel):
 
     The ``base_salary`` series records the contractual minimum, not the
     worker's complete ordinary remuneration. An individual element may
-    supplement it without changing the level minimum. Likewise, a
-    role-dependent qualified-worker floor can require a distinct allowance
-    rather than rewriting the minimum shared by every worker in the level.
-    Such pay is represented in the calculated pay chain, not in this table.
+    supplement it without changing the level minimum, and so may the floor of a
+    role. Such pay is in the calculated pay chain, not in this table.
 
     Attributes:
         code, order, description: Code (``"D3"``), rank (1 = lowest), name.
@@ -242,6 +240,7 @@ class Level(BaseModel):
         transition_to, transition_after_months, transition_hire_bands,
             transition_by, transition_apprentice_months: Entry promotion; an
             apprentice's comes after its months of apprenticeship.
+        transition_category_months: Months of the entry promotion by category.
         transition_service_months: Entry promotion after these months of
             effective service from the hire date, pushed later by the days
             not of effective service (:mod:`~ccnl_engine.compensation.entry.service`).
@@ -280,6 +279,7 @@ class Level(BaseModel):
     transition_by: date | None = None
     transition_apprentice_months: int | None = Field(default=None, gt=0)
     transition_service_months: int | None = Field(default=None, gt=0)
+    transition_category_months: dict[WorkerCategory, int] = Field(default_factory=dict)
     passages: tuple[LevelPassage, ...] = ()
     provenance: RuleProvenance | None = None
 
