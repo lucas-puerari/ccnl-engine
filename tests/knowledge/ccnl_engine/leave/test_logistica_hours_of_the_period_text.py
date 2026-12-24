@@ -217,6 +217,31 @@ def test_a_balance_without_its_hours_takes_the_pay_in_force() -> None:
     assert _paid(_run(run, ended, state), "leave_ferie") == [Decimal("973.42")]
 
 
+def test_an_imported_year_beside_one_that_keeps_its_hours() -> None:
+    """Eleven days of 2025 without their hours and the 22 of 2026.
+
+    To half time: 11 x 973.42 / 22 = 486.71 at the pay in force and 1,460.13:
+    1,946.84.  To full time: 973.42 and 1,460.13, 2,433.55.
+    """
+
+    def paid(first: int, then: int) -> list[Decimal]:
+        old = LeaveBalance(_FERIE, 2025, Decimal(132), Decimal(0))
+        state = _state(_STAFF, 12, first, then)
+        account = state.accrual.leave.with_balances(old)
+        state = replace(state, accrual=replace(state.accrual, leave=account))
+        ended = replace(
+            _worker(_STAFF, then),
+            employment_period=EmploymentPeriod(
+                _HIRED, date(2026, 12, 31), TerminationCause.MUTUAL_AGREEMENT
+            ),
+        )
+        run = PayrollRun(run_kind=RunKind.TERMINATION, month=12, year=2026)
+        return _paid(_run(run, ended, state), "leave_ferie")
+
+    assert paid(40, 20) == [Decimal("1946.84")]
+    assert paid(20, 40) == [Decimal("2433.55")]
+
+
 @pytest.mark.census("logistica-trasporto-confetra-viaggiante")
 def test_the_leave_a_driver_is_paid_at_the_end() -> None:
     """Driver B3, 2,010.37 a month, half the year at full time and half not.

@@ -123,11 +123,15 @@ def test_no_share_without_days_or_hours() -> None:
     assert _shares(settled) == {}
 
 
-def test_a_balance_without_hours_leaves_the_others() -> None:
-    """The one of 2025 does not say: the days of 2026 keep their share."""
-    assert _shares(_balance("5", None, 2025), _balance("10", "7.5")) == {
-        _FERIE: _D("0.75")
-    }
+def test_a_balance_without_hours_beside_one_that_keeps_them() -> None:
+    """Five days of 2025 at the pay in force, ten of 2026 worth 7.5.
+
+    At full time 12.5 days over 15, at half time 5 + 15 = 20 over 15.
+    """
+    balances = (_balance("5", None, 2025), _balance("10", "7.5"))
+
+    assert _shares(*balances) == {_FERIE: 1 - _D("2.5") / _D(15)}
+    assert _shares(*balances, ratio="0.5") == {_FERIE: 1 + _D(5) / _D(15)}
 
 
 def _terms(basis: LeaveTermination | None, ratio: str | None = None) -> SettlementTerms:

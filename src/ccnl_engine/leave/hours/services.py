@@ -85,19 +85,23 @@ def hours_shares(
     """Return what a day left of each bucket is worth in days of the pay in force.
 
     Returns:
-        The share of the buckets whose hours are kept and whose residual is
-        above zero.
+        The share of the buckets with a balance whose hours are kept and a
+        residual above zero; the days of a balance without them count one.
     """
     totals: dict[LeaveBucket, tuple[Decimal, Decimal]] = {}
+    kept: set[LeaveBucket] = set()
     for balance in account.unsettled():
         held, left = balance.hours_twelfths, balance.residual_twelfths
-        if held is None:
-            continue
-        gap = days_gap(max(left, _ZERO), held, ratio, own_year=balance.year == year)
+        gap = _ZERO
+        if held is not None:
+            kept.add(balance.bucket)
+            gap = days_gap(max(left, _ZERO), held, ratio, own_year=balance.year == year)
         days, gaps = totals.get(balance.bucket, (_ZERO, _ZERO))
         totals[balance.bucket] = (days + left, gaps + gap)
     return {
-        bucket: _ONE + gap / days for bucket, (days, gap) in totals.items() if days > 0
+        bucket: _ONE + gap / days
+        for bucket, (days, gap) in totals.items()
+        if days > 0 and bucket in kept
     }
 
 
