@@ -26,6 +26,9 @@ class OwedSickPay(BaseModel):
             missed check (``SicknessEpisode.missed_check_on``); ``None`` when
             the CCNL has no such clause.
         missed_check_share: Share of the employer's pay lost on the later days.
+        wage_guarantee: Whether an illness in a cassa integrazione that reduces
+            the hours is topped up to the net pay of that cassa integrazione
+            (``SicknessEpisode.wage_guarantee_net``; Confapi art. 25).
     """
 
     model_config = ConfigDict(extra="forbid", frozen=True)
@@ -34,3 +37,4 @@ class OwedSickPay(BaseModel):
     excluded_after_days: int = Field(default=0, ge=0)
     missed_check_days: int | None = Field(default=None, ge=1)
     missed_check_share: Decimal = Field(default=Decimal("0.5"), ge=0, le=1)
+    wage_guarantee: bool = False
