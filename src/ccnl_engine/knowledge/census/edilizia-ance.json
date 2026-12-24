@@ -1693,7 +1693,7 @@
         "tests/knowledge/ccnl_engine/fund/test_ance_operai_ape_text.py::test_a_month_begun_or_ended_inside[ended_19]",
         "tests/knowledge/ccnl_engine/fund/test_ance_operai_ape_text.py::test_a_month_begun_or_ended_inside[ended_18]"
       ],
-      "remediation": "Allegato 34 (PDF p. 296) and point 4 of the accord of 31 January 2018 (pp. 2 and 6): 160 hours at 10.00 euro, whole for a part time, not owed for a hire after the 13th, an end before the 19th or 60 hours of absence. The CNCE circular 40/2025 with the euro of each region is for members alone: the amounts are computed, equal to those the Casse of Torino, Brescia, Bari and Catania print.",
+      "remediation": "Allegato 34 (PDF p. 296) and point 4 of the accord of 31 January 2018 (pp. 2 and 6): 160 hours at 10.00 euro, whole for a part time, not owed for a hire after the 13th, an end before the 19th or 60 hours of absence. The CNCE circular 40/2025 with the euro of each region is for members alone: the amounts are computed, equal to those the Casse of Torino, Brescia and Bari print.",
       "origin": "text",
       "links": {
         "limitations": [],
@@ -2557,7 +2557,7 @@
       "calculation": "",
       "state": "unverified",
       "scenarios": [],
-      "remediation": "Open. Art. 3 (PDF p. 10): the pay of the higher work for the time it lasts. A whole month is paid at the level stated. A date alone (LevelPassage) does not settle a part of a month: a worker paid by the hour has one total of hours. Missing: the hours worked at each level. For 40 of 176 hours at level 4 instead of 3 the pay is 26.32 euro more, 32.49 with the 4.95% and the 18.5%; until the hours are an input, the caller states an individual element of that amount.",
+      "remediation": "Open. Art. 3 (PDF p. 10): the pay of the higher work for the time it lasts. A whole month is paid at the level stated. A date alone (LevelPassage) does not settle a part of a month: a worker paid by the hour has one total of hours. Missing: the hours worked at each level. For 40 of 176 hours at level 4 instead of 3 the pay is 26.32 euro more, 32.49 with the 4.95% and the 18.5%; until the hours are an input, the caller states an individual element of 25.87 a month (26.32 x 173 / 176), on which the run adds the percentages. Proposed input: the hours of the month at another level.",
       "origin": "text",
       "links": {
         "limitations": [],
@@ -5283,7 +5283,7 @@
       "calculation": "",
       "state": "unverified",
       "scenarios": [],
-      "remediation": "Open. Art. 8 (PDF p. 13): over two hours of stop in the day the firm pays the difference between the wage integration and the pay for the hours on the site, the first two included. For level 3 in Vicenza, March 2026, the hour is worth 15.98 euro with the 4.95% and the 18.5%, and the integration 9.71 (80% is 12.79, over the seasonal weather maximum of 1,708.44 a month, INPS circular 4/2026, on 176 hours): 6.28 an hour, 25.10 for a stop of four hours. Missing: the hours of the stop on the site, and the integration of INPS (D.Lgs. 148/2015), which the engine does not model.",
+      "remediation": "Open. Art. 8 (PDF p. 13): over two hours of stop in the day the firm pays the difference between the wage integration and the pay for the hours on the site, the first two included. For level 3 in Vicenza, March 2026, the hour is worth 15.98 euro with the 4.95% and the 18.5%, and the integration 9.71 (80% is 12.79, over the seasonal weather maximum of 1,708.44 a month, INPS circular 4/2026, on 176 hours): 6.28 an hour, 25.10 for a stop of four hours. Missing: the hours of the stop on the site, and the integration of INPS (D.Lgs. 148/2015), which the engine does not model. Proposed input: an optional event with the hours of integration of a day and whether the operaio was kept on the site, which serves Art. 9 too.",
       "origin": "text",
       "links": {
         "limitations": [],

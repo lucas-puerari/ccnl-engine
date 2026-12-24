@@ -1042,7 +1042,7 @@
                 "section": "Allegato 49, tabella dell'accordo nazionale 8 ottobre 2025; Art. 29",
                 "quote": "LOMBARDIA 3,33% 2,83%"
               },
-              "transformation": "Regional A.P.E. rate from 1 October 2025, already less the 15% of point 7 (PDF p. 332), on the elements of point 3 of Art. 24 for the ordinary hours and the festività (Art. 29 and Allegato C, PDF pp. 33 and 112-114): 'Il contributo è computato sugli elementi della retribuzione di cui al punto 3) dell’art. 24'. The table calls it the rate the Casse pay to the FNAPE; every Cassa of this family whose own table was read asks the firms for the same rate of its region. No document of this Cassa was read for it.",
+              "transformation": "Regional A.P.E. rate from 1 October 2025, already less the 15% of point 7 (PDF p. 332), on the elements of point 3 of Art. 24 for the ordinary hours and the festività (Art. 29 and Allegato C, PDF pp. 33 and 112-114): 'Il contributo è computato sugli elementi della retribuzione di cui al punto 3) dell’art. 24'. The table calls it the rate the Casse pay to the FNAPE; every Cassa of this family whose own table was read asks the firms for the same rate of its region. No table of the contributions of this Cassa after October 2025 was read.",
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-6",
@@ -1082,7 +1082,7 @@
             "section": "Punto 4 e tabella 2",
             "quote": "conferma che il contributo minimo di cui sopra non si applicherà nei seguenti casi: inizio rapporti di lavoro successivo al giorno 13 del mese; termine rapporto di lavoro antecedente il giorno 19 del mese; assenza di durata complessiva non inferiore a 60 ore nello stesso mese per cassa integrazione, malattia e infortunio, ferie e permessi retribuiti (nei limiti, rispettivamente, di 160 e 88 ore annue), ore denunciate ad altre Casse Edili."
           },
-          "transformation": "Least A.P.E. contribution of a month for each worker, on 160 hours from 1 October 2024 (Allegato 34 of the coordinated text of 2025, PDF p. 296: 'Tale contributo minimo sarà elevato a 150 ore dal 1° ottobre 2023 e a 160 ore dal 1° ottobre 2024'). The accord turns the hours into euro at 10.00 an hour: tabella 2 gives 30.00 for 2.5%, 36.00 for 3.0%, 42.00 for 3.5% on 120 hours, so 160 hours are 1,600 euro times the rate, rounded to the euro. The Casse print the same sums: 45 euro at 2.80% (Torino) and 2.83% (Brescia), 36 at 2.24% (Bari), 30 at 1.86% (Catania). Point 4 has no reduction for a part time: the minimum is whole. The absences are read as the hours of the worker's own week the run does not pay; the caps of 160 and 88 hours a year and an unjustified absence are not seen.",
+          "transformation": "Least A.P.E. contribution of a month for each worker, on 160 hours from 1 October 2024 (Allegato 34 of the coordinated text of 2025, PDF p. 296: 'Tale contributo minimo sarà elevato a 150 ore dal 1° ottobre 2023 e a 160 ore dal 1° ottobre 2024'). The accord turns the hours into euro at 10.00 an hour: tabella 2 gives 30.00 for 2.5%, 36.00 for 3.0%, 42.00 for 3.5% on 120 hours, so 160 hours are 1,600 euro times the rate, rounded to the euro. The Casse print the same sums: 45 euro at 2.80% (Torino) and 2.83% (Brescia) and 36 at 2.24% (Bari). Point 4 has no reduction for a part time: the minimum is whole. The absences are read as the hours of the worker's own week the run does not pay; the caps of 160 and 88 hours a year and an unjustified absence are not seen.",
           "extraction": {
             "method": "ai",
             "model": "claude-opus-5-6",
@@ -1110,7 +1110,7 @@
           "section": "Allegato 49, tabella dell'accordo nazionale 8 ottobre 2025; Art. 29",
           "quote": "LOMBARDIA 3,33% 2,83%"
         },
-        "transformation": "Regional A.P.E. rate from 1 October 2025, already less the 15% of point 7 (PDF p. 332), on the elements of point 3 of Art. 24 for the ordinary hours and the festività (Art. 29 and Allegato C, PDF pp. 33 and 112-114): 'Il contributo è computato sugli elementi della retribuzione di cui al punto 3) dell’art. 24'. The table calls it the rate the Casse pay to the FNAPE; every Cassa of this family whose own table was read asks the firms for the same rate of its region. No document of this Cassa was read for it.",
+        "transformation": "Regional A.P.E. rate from 1 October 2025, already less the 15% of point 7 (PDF p. 332), on the elements of point 3 of Art. 24 for the ordinary hours and the festività (Art. 29 and Allegato C, PDF pp. 33 and 112-114): 'Il contributo è computato sugli elementi della retribuzione di cui al punto 3) dell’art. 24'. The table calls it the rate the Casse pay to the FNAPE; every Cassa of this family whose own table was read asks the firms for the same rate of its region. No table of the contributions of this Cassa after October 2025 was read.",
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-6",
@@ -1131,6 +1131,41 @@
         "impiegato",
         "quadro"
       ]
+    }
+  ],
+  "counted_allowances": [
+    {
+      "code": "EDR",
+      "percentages": [
+        "RIPOSI_ANNUI",
+        "CASSA_EDILE"
+      ],
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "cassa-edile-varese-paghe-industria-2026-03",
+            "title": "Cassa Edile della Provincia di Varese: paghe di Varese industria in vigore dal 01.03.2026",
+            "kind": "tabella_retributiva",
+            "url": "https://cassaediledivarese.azurewebsites.net/Home/Document/GetDocumentoId?p1=10408",
+            "sha256": "9b5e7335425ab708391058335a95f559cbcc3465946886587b7eae8abb5f41fc"
+          },
+          "page": "1",
+          "section": "Paghe orarie operai e discontinui",
+          "quote": "O3 €. 8,40 €. 1,48 €. 3,06 €. 12,94 €. 0,00 €. 12,94 47,36 90,45"
+        },
+        "transformation": "Art. 24 point 3 of the CCNL does not name the EDR, and its note keeps the 'eventuali specifiche discipline in atto a livello locale'. Here the Cassa prints the EDR inside the contingenza (3.06, and 0.00 of EDR), an element of point 3, and its sick pay adds the 4.95% on that total (86.18 to 90.45). The 18.5% on the same total is our reading.",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-24T19:09:25Z",
+          "effective_from": "2025-02-01",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-24T19:09:25Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-24-ai-edilizia-ance-edr-percentages"
+        }
+      }
     }
   ]
 }

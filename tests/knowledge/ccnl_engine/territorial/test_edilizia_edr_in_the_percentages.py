@@ -17,6 +17,10 @@ from decimal import Decimal
 import pytest
 
 from ccnl_engine import PayrollRun
+from ccnl_engine.catalog.loaders import load_ccnl
+from ccnl_engine.territorial.loaders import load_territorial_tables
+from ccnl_engine.territorial.percentage.rules import with_counted_allowances
+from ccnl_engine.territorial.rules import table_for
 from tests.knowledge.ccnl_engine.compensation.building_payslips import building_payslip
 
 pytestmark = pytest.mark.census("edilizia-ance")
@@ -50,3 +54,20 @@ def test_the_impiegati_have_no_such_percentages() -> None:
         run=PayrollRun.regular(2026, 3),
     )
     assert not [i for i in result.pay_items if i.item_id.startswith("cassa_edile")]
+
+
+def test_torino_counts_the_mensa_in_the_cassa_edile() -> None:
+    """Accord of 31 May 2023, p. 12: the mensa "da destinarsi a GNF".
+
+    Not on a payslip: the amount read ends with 2025.
+    """
+    table = table_for(load_territorial_tables("edilizia-industria"), "IT-TO")
+    assert table is not None
+    hourly = with_counted_allowances(
+        load_ccnl("edilizia-ance"), table
+    ).parameters.hourly_pay
+    assert hourly is not None
+    bases = {p.code: p.base_allowances for p in hourly.percentages}
+    assert "mensa" in bases["CASSA_EDILE"]
+    assert "mensa" not in bases["RIPOSI_ANNUI"]
+    assert "EDR" not in bases["CASSA_EDILE"]
