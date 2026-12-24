@@ -971,7 +971,25 @@
           "page": "69",
           "section": "Art. 82 - Minimi tabellari, prima colonna \"A regime €/mese\"",
           "quote": "5° 824,69 114,00 178,13 53,44 31,17 31,17 31,17 31,17 1.002,82"
-        }
+        },
+        "allowances": [
+          {
+            "code": "MANEGGIO_DENARO",
+            "source": {
+              "source_document": {
+                "document_id": "lavoro-contratti-cms-magazine-uploads-aziendetermali-ccnl-2024-2027-08102024-pdf",
+                "title": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/AziendeTermali_CCNL_2024_2027_08102024.pdf",
+                "kind": "associazione",
+                "url": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/AziendeTermali_CCNL_2024_2027_08102024.pdf",
+                "sha256": "5032131e3e3742dabdea2ad11a074fb602c965cb9e0b34c77d73d04e9623c0a5"
+              },
+              "page": "58",
+              "section": "Art. 49, I",
+              "quote": "L’impiegato, la cui normale mansione consiste nel maneggio di denaro, per pagamenti e riscossioni, con responsabilità, per errori, anche finanziaria, ha diritto ad una particolare indennità mensile pari al 7% del minimo di stipendio della categoria di appartenenza e delle indennità di contingenza."
+            },
+            "reading": "Agenzia delle Entrate circ. 2/E of 24 February 2026, p. 5: the 5% is for the 'soli incrementi retributivi, previsti dai rinnovi contrattuali interessati, che confluiscono nella retribuzione diretta, vale a dire le dodici mensilità della retribuzione, la tredicesima e la quattordicesima mensilità'; 'Rimangono sempre esclusi gli scatti di anzianità e le somme corrisposte per prestazioni aggiuntive all’ordinaria attività'. Paid in the twelve months, the 13th and the 14th; the contingenza in its base does not rise. The circular does not name an allowance measured on the minimo: it is monthly pay for the ordinary work, not on its list of exclusions, and the renewal raises it by raising the minimo. The other reading keeps it under the ordinary IRPEF because the renewal does not state its amount: at level 4 11.55 in June 2026 a month would not be taxed at 5%."
+          }
+        ]
       }
     ]
   },
@@ -4441,7 +4459,7 @@
     "effective_from": "2024-10-01",
     "source": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/AziendeTermali_CCNL_2024_2027_08102024.pdf",
     "verification_status": "unverified",
-    "source_hash": "948d5a2f856033cb165f0bfe5c085b51ee4ca8fec6429c2bc1ac0200d63c7cf9",
+    "source_hash": "651a10bc75c4d4f23cae01115da51258b7c9635f4cde3e3640a6bc7ad9a3e616",
     "published_at": "2026-09-12",
     "source_type": "commercial_secondary"
   },
@@ -4624,22 +4642,23 @@
               "url": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/AziendeTermali_CCNL_2024_2027_08102024.pdf",
               "sha256": "5032131e3e3742dabdea2ad11a074fb602c965cb9e0b34c77d73d04e9623c0a5"
             },
-            "page": "43 and 45",
-            "section": "Art. 31, I and VI; art. 35, II b)",
-            "quote": "La risoluzione del rapporto per qualsiasi motivo non pregiudica il diritto alle ferie maturate. [...] b) le quote relative alle ore normali non lavorate o comunque non retribuibili nell’ambito dell’orario contrattuale saranno calcolate dividendo per 173,33 la retribuzione mensile e da questa detratte."
+            "page": "43, 45 and 51",
+            "section": "Art. 31, I and VI; art. 35, II b); art. 43, II",
+            "quote": "La risoluzione del rapporto per qualsiasi motivo non pregiudica il diritto alle ferie maturate. [...] b) le quote relative alle ore normali non lavorate o comunque non retribuibili nell’ambito dell’orario contrattuale saranno calcolate dividendo per 173,33 la retribuzione mensile e da questa detratte. [...] esclusivamente dai seguenti elementi"
           },
-          "transformation": "An hour is the monthly pay over 173.33 and a day of ferie is 8 of the 160 hours: 173.33 / 8 = 21.66625. The text does not say how the rests of art. 18 and the days of art. 32 left are paid; they are matured paid hours, so the same hourly quota. Art. 43 II (PDF p. 51) takes 'esclusivamente' the elements it lists for the TFR: the indemnity of the ferie is not one; the other reading, that it stands for the pay of the days, leaves it in.",
+          "transformation": "An hour is the monthly pay over 173.33 and a day of ferie is 8 of the 160 hours: 173.33 / 8 = 21.66625. The text does not say how the rests of art. 18 and the days of art. 32 left are paid; they are matured paid hours, so the same hourly quota. Art. 43 II (PDF p. 51) takes 'esclusivamente' the elements it lists for the TFR: the indemnity of the ferie is not one, nor are the rests of art. 18 and the days of art. 32 paid at the end; the other reading, that they stand for the pay of the days, leaves them in.",
           "extraction": {
             "method": "ai",
             "model": "claude-opus-5-6",
-            "extraction_timestamp": "2026-12-23T04:59:05Z",
+            "extraction_timestamp": "2026-12-24T06:30:24Z",
             "effective_from": "2024-10-01",
             "verified_by": "claude-opus-5-6",
-            "verified_at": "2026-12-23T04:59:05Z",
+            "verified_at": "2026-12-24T06:30:24Z",
             "verification_status": "verified",
-            "review_id": "2026-12-23-ai-aziende-termali-federterme-leave-part-time"
+            "review_id": "2026-12-24-ai-aziende-termali-federterme-rests-tfr"
           }
-        }
+        },
+        "permits_in_tfr": false
       }
     },
     "sickness_rules": {
@@ -5048,7 +5067,7 @@
               "extraction_timestamp": "2026-11-28T00:00:00Z",
               "effective_from": "2024-10-01",
               "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-23T15:55:00Z",
+              "verified_at": "2026-12-23T15:42:56Z",
               "verification_status": "verified",
               "review_id": "2026-12-23-ai-aziende-termali-federterme-recheck-corrections"
             }
@@ -8072,6 +8091,106 @@
           "For 1° SA the first part wrote 65,62 for the last tranche; the page prints 65,63.",
           "Declared after it, with its amount: the circular does not name the holidays taken. The text gives no rule of its own for part time and apprentices: the reader taxes the increase each is paid, as the engine does.",
           "DIFFERENCE, closed in the engine by #2947 and not in this file: the circular counts an absence with the job kept 'per la sola parte integrata dal datore di lavoro'; the engine taxed the increase of the whole month in a sickness, a maternity leave or an unpaid absence too. It now taxes the part inside the pay the employer bears. How the increase is spread in a top-up is our reading, declared in docs/engine/substitute-tax-regimes.md."
+        ]
+      },
+      {
+        "id": "2026-12-24-ai-aziende-termali-federterme-rests-tfr",
+        "date": "2026-12-24",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Art. 43 II read again on the image of PDF p. 51: the rests of art. 18 and the days of art. 32 paid at the end in the base of the TFR.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.leave_rules.termination"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/AziendeTermali_CCNL_2024_2027_08102024.pdf",
+            "sha256": "5032131e3e3742dabdea2ad11a074fb602c965cb9e0b34c77d73d04e9623c0a5"
+          }
+        ],
+        "findings": [
+          "The rests and the abolished festivities left at the end were in the base of the TFR, which the clause closes to the elements it lists, while the ferie were already out."
+        ]
+      },
+      {
+        "id": "2026-12-24-gpt-terme-rests-tfr-recheck",
+        "date": "2026-12-24",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "scope": "Recheck by a separate model of art. 43 II on the image of the clause (PDF p. 51): which sums enter the pay of the TFR, the ferie, the rests and the abolished festivities paid at the end among them. It had neither the file nor our answer.",
+        "independence": "separate_model",
+        "checked": [
+          "work_rules.leave_rules.termination"
+        ],
+        "outcome": "confirmed",
+        "rechecks": [
+          "2026-12-24-ai-aziende-termali-federterme-rests-tfr"
+        ],
+        "sources": [
+          {
+            "url": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/AziendeTermali_CCNL_2024_2027_08102024.pdf",
+            "sha256": "5032131e3e3742dabdea2ad11a074fb602c965cb9e0b34c77d73d04e9623c0a5"
+          }
+        ],
+        "findings": [
+          "MATCH: the ferie, the rests and the days of the abolished festivities paid at the end are out, since the list is closed by 'esclusivamente' and names none of them.",
+          "Noted: a company agreement may expressly count one of them, the last element of the list. The strongest argument for the opposite reading is that they are matured pay and not occasional, which art. 2120 of the civil code would count without the clause."
+        ]
+      },
+      {
+        "id": "2026-12-24-ai-aziende-termali-federterme-renewal-allowances",
+        "date": "2026-12-24",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Whether the renewal raised or created an element of the pay outside the minimo, for the 5% of L. 199/2025 art. 1 c. 7, against circ. 2/E/2026 par. 1.",
+        "independence": "same_process",
+        "checked": [
+          "parameters.renewals[*].allowances"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.agenziaentrate.gov.it/portale/documents/20143/9680913/Circolare+n.+2+del+24+febbraio+2026.pdf/a340d513-97f7-061b-108f-cbf31ceb21d9",
+            "sha256": "5847d45c1c1c7f21b4574bf2487289ac4268fb14b661f5165efe2a73030109d1"
+          },
+          {
+            "url": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/AziendeTermali_CCNL_2024_2027_08102024.pdf",
+            "sha256": "5032131e3e3742dabdea2ad11a074fb602c965cb9e0b34c77d73d04e9623c0a5"
+          }
+        ],
+        "findings": [
+          "The increase that the renewal of the minimo brings to MANEGGIO_DENARO, a percentage of it, was left under the ordinary IRPEF; it is taxed at 5% with the minimo."
+        ]
+      },
+      {
+        "id": "2026-12-24-gpt-aziende-termali-federterme-renewal-allowances-recheck",
+        "date": "2026-12-24",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "scope": "The circular on the 5% and the clause of the allowance, on the page images alone, without the data nor our reasoning.",
+        "independence": "separate_model",
+        "checked": [
+          "parameters.renewals[*].allowances"
+        ],
+        "rechecks": [
+          "2026-12-24-ai-aziende-termali-federterme-renewal-allowances"
+        ],
+        "outcome": "flagged",
+        "sources": [
+          {
+            "url": "https://www.agenziaentrate.gov.it/portale/documents/20143/9680913/Circolare+n.+2+del+24+febbraio+2026.pdf/a340d513-97f7-061b-108f-cbf31ceb21d9",
+            "sha256": "5847d45c1c1c7f21b4574bf2487289ac4268fb14b661f5165efe2a73030109d1"
+          },
+          {
+            "url": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/AziendeTermali_CCNL_2024_2027_08102024.pdf",
+            "sha256": "5032131e3e3742dabdea2ad11a074fb602c965cb9e0b34c77d73d04e9623c0a5"
+          }
+        ],
+        "findings": [
+          "The page confirms the base and the rate: 7% of the minimo and of the contingenza (art. 49), which art. 83 leaves at its amounts of November 1991.",
+          "OPEN: the circular does not name an allowance measured on the minimo. For the 5%: the allowance rises with the minimo, it is monthly pay, and it is not on the list of what is excluded. Against: the circular speaks of increases 'previsti dai rinnovi contrattuali interessati', and the renewal does not state this one. The reader calls the 5% on the share of the renewal plausible and not certain."
         ]
       }
     ],

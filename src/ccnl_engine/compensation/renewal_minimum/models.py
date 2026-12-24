@@ -10,7 +10,35 @@ from pydantic import BaseModel, ConfigDict, model_validator
 
 from ccnl_engine.provenance.source.models import SourceLocation
 
-__all__ = ["RenewalAgreement"]
+__all__ = ["RenewalAgreement", "RenewalAllowance"]
+
+
+class RenewalAllowance(BaseModel):
+    """An allowance that carries increments of a renewal beside the minimo.
+
+    Attributes:
+        code: Code of the allowance in ``Level.fixed_allowances``.
+        created: Whether the renewal created it: the whole of it is an
+            increment.  Otherwise it is measured on the minimo and rises
+            with it.
+        source: The clause that creates it or sets its measure, quoted.
+        reading: Why the renewal regime covers it, with the words of the tax
+            authority, and what the other reading would give.
+    """
+
+    model_config = ConfigDict(extra="forbid", frozen=True)
+
+    code: str
+    created: bool = False
+    source: SourceLocation
+    reading: str
+
+    @model_validator(mode="after")
+    def _check_quote(self) -> Self:
+        if self.source.quote is None:
+            msg = f"the renewal allowance {self.code!r} must quote its clause"
+            raise ValueError(msg)
+        return self
 
 
 class RenewalAgreement(BaseModel):
@@ -37,6 +65,7 @@ class RenewalAgreement(BaseModel):
             by sub-sector code and level code; ``minimum_before`` holds in
             the other sub-sectors.
         minimum_before_source: Where the two are read, required with them.
+        allowances: Allowances the renewal created or raised, none twice.
     """
 
     model_config = ConfigDict(extra="forbid", frozen=True)
@@ -47,6 +76,7 @@ class RenewalAgreement(BaseModel):
     minimum_before: dict[str, Decimal] = {}
     minimum_before_by_subsector: dict[str, dict[str, Decimal]] = {}
     minimum_before_source: SourceLocation | None = None
+    allowances: tuple[RenewalAllowance, ...] = ()
 
     @property
     def states_minimum_before(self) -> bool:
@@ -76,5 +106,8 @@ class RenewalAgreement(BaseModel):
         tables = (self.minimum_before, *self.minimum_before_by_subsector.values())
         if any(v <= 0 for table in tables for v in table.values()):
             msg = "a minimum_before value must be above zero"
+            raise ValueError(msg)
+        if len({a.code for a in self.allowances}) != len(self.allowances):
+            msg = "a renewal names an allowance twice"
             raise ValueError(msg)
         return self
