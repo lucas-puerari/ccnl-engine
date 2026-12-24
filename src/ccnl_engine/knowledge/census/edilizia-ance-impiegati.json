@@ -11,11 +11,15 @@
         "section": "Art. 64 PREMIO ANNUO"
       },
       "discriminant": "Applicable all office-worker/quadri/apprentice facts and effective period; Annual extra monthly salary on June 30.; Nonprobationary office staff receive one additional month by 30 June.",
-      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-ance-impiegati.json#parameters.additional_months",
-      "calculation": "Verify engine application of parameters.additional_months to all",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "The bundle implements part of it at parameters.additional_months, parameters.fourteenth_payment_day, parameters.accrual_rule. Missing or different: 14 months exists, but June 28 is encoded instead of June 30; no July–June window or nonprobationary check. Source: ../s-survey4-edilizia-ance/pages/22363708bbe4eec342bc220466f25fdb58a62564d52349e5f8addc05ffd55f08/51.txt (Art. 64 PREMIO ANNUO): “è dovuto all’impiegato non in\nprova un premio annuo nella misura di una mensilità” Additional source: ../s-survey4-edilizia-ance/pages/22363708bbe4eec342bc220466f25fdb58a62564d52349e5f8addc05ffd55f08/51.txt: “Il premio è erogato il 30 giugno di ogni anno.”"
+      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-ance-impiegati.json#parameters.additional_months; parameters.accrual_rule",
+      "calculation": "src/ccnl_engine: compensation",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_ance_impiegati_pay_text.py::test_an_extra_month_is_a_month_whole[none-premio-annuo]",
+        "tests/knowledge/ccnl_engine/compensation/test_ance_impiegati_pay_text.py::test_the_twelfths_of_a_new_hire[six-months]",
+        "tests/knowledge/ccnl_engine/compensation/test_ance_impiegati_pay_text.py::test_the_twelfths_of_a_new_hire[fifteen-days]"
+      ],
+      "remediation": "Recheck the linked tests against art. 64 when the text changes. The run of June is on the 28th at the latest, the text pays on the 30th: no amount changes."
     },
     {
       "id": "apprentice_sickness_impiegati",
@@ -161,11 +165,19 @@
         "section": "ALLEGATO B MINIMI DI STIPENDIO MENSILE PER GLI IMPIEGATI"
       },
       "discriminant": "Applicable all office-worker/quadri/apprentice facts and effective period; Monthly minimum salary by category.; Seven level-to-impiegato and quadro wage mappings.; Historical industry-grade monthly minima for office staff, replaced by later renewal tables.; Historical industry-grade minima including office salary levels, subsequently updated.; Monthly national industry minima for all levels, including impiegati/quadri, in 2025, 2026 and 2027.; Office grades 1-7, with seventh covering quadri, map to contractual minimum-salary parameters.; Office/quadri national monthly minima by grade for February 2025, March 2026 and March 2027.; Monthly minimum salary for impiegati grades I–VII rises 1 March 2026 and 1 March 2027; e.g., grade VII €2,234.71 then €2,334.71, with other six grades in the same table.",
-      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-ance-impiegati.json#levels; parameters",
-      "calculation": "Verify engine application of levels; parameters to all",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "The bundle implements it at levels[code=1].base_salary.periods, levels[code=2].base_salary.periods, levels[code=3].base_salary.periods, levels[code=4].base_salary.periods, levels[code=5].base_salary.periods, levels[code=6].base_salary.periods, levels[code=7].base_salary.periods: link a test that checks it against the page and confirm the reading"
+      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-ance-impiegati.json#levels.base_salary",
+      "calculation": "src/ccnl_engine: compensation",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_ance_impiegati_pay_text.py::test_the_minimi_of_annex_b[1]",
+        "tests/knowledge/ccnl_engine/compensation/test_ance_impiegati_pay_text.py::test_the_minimi_of_annex_b[2]",
+        "tests/knowledge/ccnl_engine/compensation/test_ance_impiegati_pay_text.py::test_the_minimi_of_annex_b[3]",
+        "tests/knowledge/ccnl_engine/compensation/test_ance_impiegati_pay_text.py::test_the_minimi_of_annex_b[4]",
+        "tests/knowledge/ccnl_engine/compensation/test_ance_impiegati_pay_text.py::test_the_minimi_of_annex_b[5]",
+        "tests/knowledge/ccnl_engine/compensation/test_ance_impiegati_pay_text.py::test_the_minimi_of_annex_b[6]",
+        "tests/knowledge/ccnl_engine/compensation/test_ance_impiegati_pay_text.py::test_the_minimi_of_annex_b[7]"
+      ],
+      "remediation": "Recheck the linked tests against annex B when the text changes."
     },
     {
       "id": "base_salary_first_employment",
@@ -176,11 +188,13 @@
         "section": "Art. 77 CLASSIFICAZIONE DEI LAVORATORI"
       },
       "discriminant": "Applicable first_employment office-worker/quadri/apprentice facts and effective period; First-entry level-one office pay for up to two years in the occupation.",
-      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-ance-impiegati.json#levels; parameters",
-      "calculation": "Verify engine application of levels; parameters to first_employment",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "The bundle implements part of it at levels[code=1].description, levels[code=1].base_salary.periods. Missing or different: Level 1 minimum exists; no eligibility condition of fewer than two years in the occupation across employers. Source: ../s-survey4-edilizia-ance/pages/ddd11bb850de2e7c642eb662b59e40e36c66e3a534162c505aa1c9a94ac5a00b/99.txt (Art. 77 CLASSIFICAZIONE DEI LAVORATORI): “si considera personale di primo impiego\nquello che non abbia compiuto anche presso diverse aziende, un biennio di servi-\nzio nella specifica mansione.\nResta inteso che l’anzianità utile per la maturazione degli aumenti periodici di\nanzianità decorre dalla data di assunzione.”"
+      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-ance-impiegati.json#levels.base_salary",
+      "calculation": "src/ccnl_engine: compensation",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_ance_impiegati_pay_text.py::test_the_minimi_of_annex_b[1]"
+      ],
+      "remediation": "Recheck the linked tests against annex B and art. 77 when the text changes. The caller states level 1 while the worker has not two years of the job, at any employer, and level 2 after."
     },
     {
       "id": "christmas_bonus_all",
@@ -191,11 +205,15 @@
         "section": "Art. 63 TREDICESIMA MENSILITÀ"
       },
       "discriminant": "Applicable all office-worker/quadri/apprentice facts and effective period; Thirteenth monthly salary, prorated on entry/exit.; Office staff receive prorated thirteenth month by 20 December.",
-      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-ance-impiegati.json#parameters.additional_months",
-      "calculation": "Verify engine application of parameters.additional_months to all",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "The bundle implements part of it at parameters.additional_months, parameters.thirteenth_payment_day, parameters.accrual_rule. Missing or different: 13th month and December 20 match; art.44 items 1–15 basis not specified for extra months. Source: ../s-survey4-edilizia-ance/pages/22363708bbe4eec342bc220466f25fdb58a62564d52349e5f8addc05ffd55f08/51.txt (Art. 63 TREDICESIMA MENSILITÀ): “L’impresa deve corrispondere una tredicesima mensilità da computarsi sugli elementi di cui ai nn. dall’1 al 15”"
+      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-ance-impiegati.json#parameters.additional_months; parameters.accrual_rule",
+      "calculation": "src/ccnl_engine: compensation",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_ance_impiegati_pay_text.py::test_an_extra_month_is_a_month_whole[none-tredicesima]",
+        "tests/knowledge/ccnl_engine/compensation/test_ance_impiegati_pay_text.py::test_the_twelfths_of_a_new_hire[sixteen-days]",
+        "tests/knowledge/ccnl_engine/compensation/test_ance_impiegati_pay_text.py::test_the_twelfths_of_a_new_hire[15-of-july]"
+      ],
+      "remediation": "Recheck the linked tests against art. 63 when the text changes."
     },
     {
       "id": "death_indemnity_all",
@@ -239,10 +257,15 @@
       },
       "discriminant": "Applicable all office-worker/quadri/apprentice facts and effective period; After twenty continuous years office staff receive annual loyalty bonus of one month.",
       "rule": "src/ccnl_engine/knowledge/agreement/edilizia-ance-impiegati.json#parameters.loyalty_premium",
-      "calculation": "Verify engine application of parameters.loyalty_premium to all",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "The bundle implements part of it at parameters.loyalty_premium. Missing or different: 20 years/one month exist; uninterrupted effective same-company/group service, anniversary and art.44 basis missing. Source: ../s-survey4-edilizia-ance/pages/22363708bbe4eec342bc220466f25fdb58a62564d52349e5f8addc05ffd55f08/51.txt (Art. 65 PREMIO DI FEDELTÀ): “va corrisposto, annualmente, un premio di fedeltà pari ad una mensilità”"
+      "calculation": "src/ccnl_engine: compensation",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_ance_impiegati_pay_text.py::test_the_premio_di_fedelta_of_may[twentieth]",
+        "tests/knowledge/ccnl_engine/compensation/test_ance_impiegati_pay_text.py::test_the_premio_di_fedelta_of_may[twenty-first]",
+        "tests/knowledge/ccnl_engine/compensation/test_ance_impiegati_pay_text.py::test_the_premio_di_fedelta_of_may[next-month]",
+        "tests/knowledge/ccnl_engine/compensation/test_ance_impiegati_pay_text.py::test_the_premio_di_fedelta_of_may[nineteenth]"
+      ],
+      "remediation": "Recheck the linked tests against art. 65 when the text changes. Service in the firms of one group is in the seniority the caller states."
     },
     {
       "id": "fidelity_bonus_twenty_years",
@@ -254,10 +277,15 @@
       },
       "discriminant": "Applicable twenty_years office-worker/quadri/apprentice facts and effective period; Annual month's pay after 20 continuous service years.",
       "rule": "src/ccnl_engine/knowledge/agreement/edilizia-ance-impiegati.json#parameters.loyalty_premium",
-      "calculation": "Verify engine application of parameters.loyalty_premium to twenty_years",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "The bundle implements part of it at parameters.loyalty_premium. Missing or different: 20 years/one month exist; continuity, group scope, payment anniversary and wage basis missing. Source: ../s-survey4-edilizia-ance/pages/ddd11bb850de2e7c642eb662b59e40e36c66e3a534162c505aa1c9a94ac5a00b/78.txt (Art. 65 PREMIO DI FEDELTÀ): “va corrisposto,\nannualmente, un premio di fedeltà pari ad una mensilità degli elementi di cui ai\nnn. dall’1 al 15 dell’art. 44.\nNon si computano nei venti anni di servizio ininterrotto ed effettivo le anzianità\nconvenzionali di carattere militare, combattentistiche e simili.\nIl pagamento del premio ”"
+      "calculation": "src/ccnl_engine: compensation",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_ance_impiegati_pay_text.py::test_the_premio_di_fedelta_of_may[twentieth]",
+        "tests/knowledge/ccnl_engine/compensation/test_ance_impiegati_pay_text.py::test_the_premio_di_fedelta_of_may[twenty-first]",
+        "tests/knowledge/ccnl_engine/compensation/test_ance_impiegati_pay_text.py::test_the_premio_di_fedelta_of_may[next-month]",
+        "tests/knowledge/ccnl_engine/compensation/test_ance_impiegati_pay_text.py::test_the_premio_di_fedelta_of_may[nineteenth]"
+      ],
+      "remediation": "Recheck the linked tests against art. 65 when the text changes."
     },
     {
       "id": "flexible_hours_part_time",
@@ -286,10 +314,12 @@
       },
       "discriminant": "Applicable all office-worker/quadri/apprentice facts and effective period; Quadri receive €140 monthly function allowance subject to limited individual supplement absorption.",
       "rule": "src/ccnl_engine/knowledge/agreement/edilizia-ance-impiegati.json#levels.fixed_allowances",
-      "calculation": "Verify engine application of levels.fixed_allowances to all",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "The bundle implements part of it at levels[code=7].fixed_allowances[code=QUADRI_FUNZIONE].monthly, levels[code=7].fixed_allowances[code=QUADRI_FUNZIONE].absorbed_share. Missing or different: €140 and half absorption agree, but art.76 enumerated institute effects not fully encoded; applies only to quadri. Source: ../s-survey4-edilizia-ance/pages/22363708bbe4eec342bc220466f25fdb58a62564d52349e5f8addc05ffd55f08/55.txt (Art. 76 QUADRI Indennità di funzione): “l’indennità di funzione è stabilita in un importo pari a 140 euro mensili”"
+      "calculation": "src/ccnl_engine: compensation",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_ance_impiegati_pay_text.py::test_the_quadro_has_the_allowance_in_the_extra_months_and_the_tfr"
+      ],
+      "remediation": "Recheck the linked tests against art. 76 when the text changes."
     },
     {
       "id": "function_allowance_quadri",
@@ -301,10 +331,12 @@
       },
       "discriminant": "Applicable quadri office-worker/quadri/apprentice facts and effective period; €140 monthly quadro function allowance, with limited offset.",
       "rule": "src/ccnl_engine/knowledge/agreement/edilizia-ance-impiegati.json#levels.fixed_allowances",
-      "calculation": "Verify engine application of levels.fixed_allowances to quadri",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "The bundle implements part of it at levels[code=7].fixed_allowances[code=QUADRI_FUNZIONE].monthly, levels[code=7].fixed_allowances[code=QUADRI_FUNZIONE].absorbed_share. Missing or different: €140 and 50% offset match, but complete list of institutes on which it counts is missing. Source: ../s-survey4-edilizia-ance/pages/ddd11bb850de2e7c642eb662b59e40e36c66e3a534162c505aa1c9a94ac5a00b/84.txt (Art. 76 QUADRI): “l’indennità di funzione è stabilita in un importo\npari a 140 euro mensili con assorbimento dell’eventuale superminimo individuale\nfino a concorrenza del 50% dell’importo predetto. Tale indennità è utile ai fini\ndegli artt. 52, 53, 57, 62, 63, 64, 65, 66, 67, 68, 71, 72 e 99.”"
+      "calculation": "src/ccnl_engine: compensation",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_ance_impiegati_pay_text.py::test_the_quadro_has_the_allowance_in_the_extra_months_and_the_tfr"
+      ],
+      "remediation": "Recheck the linked tests against art. 76 when the text changes."
     },
     {
       "id": "health_fund_contribution_all",
@@ -427,10 +459,14 @@
       },
       "discriminant": "Applicable all office-worker/quadri/apprentice facts and effective period; Office cash handler liable for shortages earns 8% of salary minimum and contingency.",
       "rule": "src/ccnl_engine/knowledge/agreement/edilizia-ance-impiegati.json#levels.fixed_allowances",
-      "calculation": "Verify engine application of levels.fixed_allowances to all",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "The bundle implements it at levels[code=1].fixed_allowances[code=CASH_HANDLING].percentage_rate, levels[code=2].fixed_allowances[code=CASH_HANDLING].percentage_rate, levels[code=3].fixed_allowances[code=CASH_HANDLING].percentage_rate, levels[code=4].fixed_allowances[code=CASH_HANDLING].percentage_rate, levels[code=5].fixed_allowances[code=CASH_HANDLING].percentage_rate, levels[code=6].fixed_allowances[code=CASH_HANDLING].percentage_rate, levels[code=7].fixed_allowances[code=CASH_HANDLING].percentage_rate, levels[code=1].fixed_allowances[code=CASH_HANDLING].percentage_base_allowances, levels[code=2].fixed_allowances[code=CASH_HANDLING].percentage_base_allowances, levels[code=3].fixed_allowances[code=CASH_HANDLING].percentage_base_allowances, levels[code=4].fixed_allowances[code=CASH_HANDLING].percentage_base_allowances, levels[code=5].fixed_allowances[code=CASH_HANDLING].percentage_base_allowances, levels[code=6].fixed_allowances[code=CASH_HANDLING].percentage_base_allowances, levels[code=7].fixed_allowances[code=CASH_HANDLING].percentage_base_allowances: link a test that checks it against the page and confirm the reading"
+      "calculation": "src/ccnl_engine: compensation",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_ance_impiegati_pay_text.py::test_the_allowance_of_a_role[cash]",
+        "tests/knowledge/ccnl_engine/compensation/test_ance_impiegati_pay_text.py::test_an_extra_month_is_a_month_whole[cash-premio-annuo]",
+        "tests/knowledge/ccnl_engine/compensation/test_ance_impiegati_pay_text.py::test_an_extra_month_is_a_month_whole[cash-tredicesima]"
+      ],
+      "remediation": "Recheck the linked tests against art. 50 when the text changes."
     },
     {
       "id": "office_cash_handling_cashiers",
@@ -442,10 +478,14 @@
       },
       "discriminant": "Applicable cashiers office-worker/quadri/apprentice facts and effective period; 8% cashier premium for money-handling liability.",
       "rule": "src/ccnl_engine/knowledge/agreement/edilizia-ance-impiegati.json#levels.fixed_allowances",
-      "calculation": "Verify engine application of levels.fixed_allowances to cashiers",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "The bundle implements it at levels[code=1].fixed_allowances[code=CASH_HANDLING].percentage_rate, levels[code=2].fixed_allowances[code=CASH_HANDLING].percentage_rate, levels[code=3].fixed_allowances[code=CASH_HANDLING].percentage_rate, levels[code=4].fixed_allowances[code=CASH_HANDLING].percentage_rate, levels[code=5].fixed_allowances[code=CASH_HANDLING].percentage_rate, levels[code=6].fixed_allowances[code=CASH_HANDLING].percentage_rate, levels[code=7].fixed_allowances[code=CASH_HANDLING].percentage_rate, levels[code=1].fixed_allowances[code=CASH_HANDLING].percentage_base_allowances, levels[code=2].fixed_allowances[code=CASH_HANDLING].percentage_base_allowances, levels[code=3].fixed_allowances[code=CASH_HANDLING].percentage_base_allowances, levels[code=4].fixed_allowances[code=CASH_HANDLING].percentage_base_allowances, levels[code=5].fixed_allowances[code=CASH_HANDLING].percentage_base_allowances, levels[code=6].fixed_allowances[code=CASH_HANDLING].percentage_base_allowances, levels[code=7].fixed_allowances[code=CASH_HANDLING].percentage_base_allowances: link a test that checks it against the page and confirm the reading"
+      "calculation": "src/ccnl_engine: compensation",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_ance_impiegati_pay_text.py::test_the_allowance_of_a_role[cash]",
+        "tests/knowledge/ccnl_engine/compensation/test_ance_impiegati_pay_text.py::test_an_extra_month_is_a_month_whole[cash-premio-annuo]",
+        "tests/knowledge/ccnl_engine/compensation/test_ance_impiegati_pay_text.py::test_an_extra_month_is_a_month_whole[cash-tredicesima]"
+      ],
+      "remediation": "Recheck the linked tests against art. 50 when the text changes."
     },
     {
       "id": "office_director_allowance_all",
@@ -457,10 +497,14 @@
       },
       "discriminant": "Applicable all office-worker/quadri/apprentice facts and effective period; Exempt technical/administrative directors receive 25% of minimum, contingency and production bonus.",
       "rule": "src/ccnl_engine/knowledge/agreement/edilizia-ance-impiegati.json#levels.fixed_allowances",
-      "calculation": "Verify engine application of levels.fixed_allowances to all",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "The bundle implements part of it at levels[code=1].fixed_allowances[code=DIRETTIVO].percentage_rate, levels[code=2].fixed_allowances[code=DIRETTIVO].percentage_rate, levels[code=3].fixed_allowances[code=DIRETTIVO].percentage_rate, levels[code=4].fixed_allowances[code=DIRETTIVO].percentage_rate, levels[code=5].fixed_allowances[code=DIRETTIVO].percentage_rate, levels[code=6].fixed_allowances[code=DIRETTIVO].percentage_rate, levels[code=7].fixed_allowances[code=DIRETTIVO].percentage_rate, levels[code=1].fixed_allowances[code=DIRETTIVO].percentage_base_allowances, levels[code=2].fixed_allowances[code=DIRETTIVO].percentage_base_allowances, levels[code=3].fixed_allowances[code=DIRETTIVO].percentage_base_allowances, levels[code=4].fixed_allowances[code=DIRETTIVO].percentage_base_allowances, levels[code=5].fixed_allowances[code=DIRETTIVO].percentage_base_allowances, levels[code=6].fixed_allowances[code=DIRETTIVO].percentage_base_allowances, levels[code=7].fixed_allowances[code=DIRETTIVO].percentage_base_allowances. Missing or different: 25% of implicit base minimum salary plus named CONTINGENZA and premio_produzione matches; conditional offset against a superminimum specifically granted for these duties is not encoded. Source: ../s-survey4-edilizia-ance/pages/22363708bbe4eec342bc220466f25fdb58a62564d52349e5f8addc05ffd55f08/44.txt (Art. 47 INDENNITÀ SPECIALE A FAVORE DEL PERSONALE NON SOGGETTO A LIMITAZIONE DI ORARIO): “Il personale di cui sopra ha diritto ad una indennità speciale nella misura del 25% dello stipendio minimo” Additional source: ../s-survey4-edilizia-ance/pages/22363708bbe4eec342bc220466f25fdb58a62564d52349e5f8addc05ffd55f08/44.txt: “Il personale di cui sopra ha diritto ad una indennità speciale nella misura del 25% dello stipendio minimo\nmensile, dell’ex indennità di contingenza, del premio di produzione.”"
+      "calculation": "src/ccnl_engine: compensation",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_ance_impiegati_pay_text.py::test_the_allowance_of_a_role[director]",
+        "tests/knowledge/ccnl_engine/compensation/test_ance_impiegati_pay_text.py::test_an_extra_month_is_a_month_whole[director-premio-annuo]",
+        "tests/knowledge/ccnl_engine/compensation/test_ance_impiegati_pay_text.py::test_an_extra_month_is_a_month_whole[director-tredicesima]"
+      ],
+      "remediation": "Recheck the linked tests against art. 47 when the text changes."
     },
     {
       "id": "office_director_allowance_direttivi",
@@ -472,10 +516,14 @@
       },
       "discriminant": "Applicable direttivi office-worker/quadri/apprentice facts and effective period; 25% special allowance for exempt management employees.",
       "rule": "src/ccnl_engine/knowledge/agreement/edilizia-ance-impiegati.json#levels.fixed_allowances",
-      "calculation": "Verify engine application of levels.fixed_allowances to direttivi",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "The bundle implements part of it at levels[code=1].fixed_allowances[code=DIRETTIVO].percentage_rate, levels[code=2].fixed_allowances[code=DIRETTIVO].percentage_rate, levels[code=3].fixed_allowances[code=DIRETTIVO].percentage_rate, levels[code=4].fixed_allowances[code=DIRETTIVO].percentage_rate, levels[code=5].fixed_allowances[code=DIRETTIVO].percentage_rate, levels[code=6].fixed_allowances[code=DIRETTIVO].percentage_rate, levels[code=7].fixed_allowances[code=DIRETTIVO].percentage_rate, levels[code=1].fixed_allowances[code=DIRETTIVO].percentage_base_allowances, levels[code=2].fixed_allowances[code=DIRETTIVO].percentage_base_allowances, levels[code=3].fixed_allowances[code=DIRETTIVO].percentage_base_allowances, levels[code=4].fixed_allowances[code=DIRETTIVO].percentage_base_allowances, levels[code=5].fixed_allowances[code=DIRETTIVO].percentage_base_allowances, levels[code=6].fixed_allowances[code=DIRETTIVO].percentage_base_allowances, levels[code=7].fixed_allowances[code=DIRETTIVO].percentage_base_allowances. Missing or different: 25% of implicit base minimum salary plus named CONTINGENZA and premio_produzione matches; conditional offset against duty-specific superminimum is missing. Source: ../s-survey4-edilizia-ance/pages/ddd11bb850de2e7c642eb662b59e40e36c66e3a534162c505aa1c9a94ac5a00b/68.txt (Art. 47 INDENNITÀ SPECIALE A FAVORE DEL PERSONALE NON SOGGETTO A LIMITAZIONI DI ORARIO): “Il personale di cui sopra ha diritto ad una indennità speciale nella misura del ven-\nticinque per cento dello stipendio minimo mensile, dell’ex indennità di contin-\ngenza, del premio di produzione e dell’elemento economico territoriale (in vigore\nfino al 31 dicembre 2010).\nÈ in facoltà dell’impresa ”"
+      "calculation": "src/ccnl_engine: compensation",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_ance_impiegati_pay_text.py::test_the_allowance_of_a_role[director]",
+        "tests/knowledge/ccnl_engine/compensation/test_ance_impiegati_pay_text.py::test_an_extra_month_is_a_month_whole[director-premio-annuo]",
+        "tests/knowledge/ccnl_engine/compensation/test_ance_impiegati_pay_text.py::test_an_extra_month_is_a_month_whole[director-tredicesima]"
+      ],
+      "remediation": "Recheck the linked tests against art. 47 when the text changes."
     },
     {
       "id": "office_holidays_all",
@@ -762,10 +810,17 @@
       },
       "discriminant": "Applicable all office-worker/quadri/apprentice facts and effective period; Tunnel allowance and mountain/caisson compensation.; Office staff on continuous tunnel duties receive €25.82 monthly; mountain/caisson duties follow worker rates.",
       "rule": "src/ccnl_engine/knowledge/agreement/edilizia-ance-impiegati.json#levels.fixed_allowances",
-      "calculation": "Verify engine application of levels.fixed_allowances to all",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "The bundle implements it at levels[code=1].fixed_allowances[code=GALLERIA].monthly, levels[code=2].fixed_allowances[code=GALLERIA].monthly, levels[code=3].fixed_allowances[code=GALLERIA].monthly, levels[code=4].fixed_allowances[code=GALLERIA].monthly, levels[code=5].fixed_allowances[code=GALLERIA].monthly, levels[code=6].fixed_allowances[code=GALLERIA].monthly, levels[code=7].fixed_allowances[code=GALLERIA].monthly, levels[code=1].fixed_allowances[code=GALLERIA].absorbed_by_absorbable_only, levels[code=2].fixed_allowances[code=GALLERIA].absorbed_by_absorbable_only, levels[code=3].fixed_allowances[code=GALLERIA].absorbed_by_absorbable_only, levels[code=4].fixed_allowances[code=GALLERIA].absorbed_by_absorbable_only, levels[code=5].fixed_allowances[code=GALLERIA].absorbed_by_absorbable_only, levels[code=6].fixed_allowances[code=GALLERIA].absorbed_by_absorbable_only, levels[code=7].fixed_allowances[code=GALLERIA].absorbed_by_absorbable_only: link a test that checks it against the page and confirm the reading"
+      "calculation": "src/ccnl_engine: compensation",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_ance_impiegati_pay_text.py::test_the_allowance_of_a_role[tunnel]",
+        "tests/knowledge/ccnl_engine/compensation/test_ance_impiegati_pay_text.py::test_an_extra_month_is_a_month_whole[tunnel-premio-annuo]",
+        "tests/knowledge/ccnl_engine/compensation/test_ance_impiegati_pay_text.py::test_an_extra_month_is_a_month_whole[tunnel-tredicesima]",
+        "tests/knowledge/ccnl_engine/compensation/test_ance_impiegati_pay_text.py::test_the_allowance_of_a_role[caisson]",
+        "tests/knowledge/ccnl_engine/compensation/test_ance_impiegati_pay_text.py::test_an_extra_month_is_a_month_whole[caisson-premio-annuo]",
+        "tests/knowledge/ccnl_engine/compensation/test_ance_impiegati_pay_text.py::test_an_extra_month_is_a_month_whole[caisson-tredicesima]"
+      ],
+      "remediation": "Recheck the linked tests against arts. 52 and 72 when the text changes. The percentage of the high mountain is that of the local agreement (art. 23): the caller states it."
     },
     {
       "id": "office_wage_all",
@@ -776,11 +831,21 @@
         "section": "Arts. 44-45 ELEMENTI DEL TRATTAMENTO ECONOMICO GLOBALE; STIPENDIO MINIMO MENSILE"
       },
       "discriminant": "Applicable all office-worker/quadri/apprentice facts and effective period; Hourly divisor 173.; Office minimum salary uses Annex B; hourly quota of eligible monthly elements is divided by 173.",
-      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-ance-impiegati.json#parameters",
-      "calculation": "Verify engine application of parameters to all",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "The bundle implements part of it at levels[code=1].base_salary.periods, levels[code=2].base_salary.periods, levels[code=3].base_salary.periods, levels[code=4].base_salary.periods, levels[code=5].base_salary.periods, levels[code=6].base_salary.periods, levels[code=7].base_salary.periods, levels[code=1].fixed_allowances, levels[code=2].fixed_allowances, levels[code=3].fixed_allowances, levels[code=4].fixed_allowances, levels[code=5].fixed_allowances, levels[code=6].fixed_allowances, levels[code=7].fixed_allowances, parameters.hourly_divisor. Missing or different: Minimum wage and /173 exist; complete art.44 pay includes territorial/individual/collective elements not valued here. Source: ../s-survey4-edilizia-ance/pages/22363708bbe4eec342bc220466f25fdb58a62564d52349e5f8addc05ffd55f08/43.txt (Arts. 44-45 ELEMENTI DEL TRATTAMENTO ECONOMICO GLOBALE; STIPENDIO MINIMO MENSILE): “Agli impiegati è corrisposto lo stipendio minimo mensile di cui all’allegato B)”"
+      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-ance-impiegati.json#levels.base_salary; parameters.hourly_divisor",
+      "calculation": "src/ccnl_engine: compensation",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_ance_impiegati_pay_text.py::test_the_minimi_of_annex_b[1]",
+        "tests/knowledge/ccnl_engine/compensation/test_ance_impiegati_pay_text.py::test_the_minimi_of_annex_b[2]",
+        "tests/knowledge/ccnl_engine/compensation/test_ance_impiegati_pay_text.py::test_the_minimi_of_annex_b[3]",
+        "tests/knowledge/ccnl_engine/compensation/test_ance_impiegati_pay_text.py::test_the_minimi_of_annex_b[4]",
+        "tests/knowledge/ccnl_engine/compensation/test_ance_impiegati_pay_text.py::test_the_minimi_of_annex_b[5]",
+        "tests/knowledge/ccnl_engine/compensation/test_ance_impiegati_pay_text.py::test_the_minimi_of_annex_b[6]",
+        "tests/knowledge/ccnl_engine/compensation/test_ance_impiegati_pay_text.py::test_the_minimi_of_annex_b[7]",
+        "tests/knowledge/ccnl_engine/compensation/test_ance_impiegati_pay_text.py::test_the_allowance_of_a_role[none]",
+        "tests/knowledge/ccnl_engine/working_time/test_ance_impiegati_hours_text.py::test_the_overtime_of_art_54[day]"
+      ],
+      "remediation": "Recheck the linked tests against arts. 44 and 45 when the text changes."
     },
     {
       "id": "on_call_allowance_territory",

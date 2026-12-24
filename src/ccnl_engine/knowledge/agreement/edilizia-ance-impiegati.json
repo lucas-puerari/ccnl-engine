@@ -1299,7 +1299,7 @@
               "section": "Art. 52 a); Art. 20 Gruppo C) lavori in cassoni ad aria compressa",
               "quote": "Agli impiegati destinati a prestare la loro opera, continuativamente e nelle stesse condizioni di lavoro degli operai, in alta montagna, nell’interno di cassoni ad aria compressa o in galleria, spetta: a) per lavori in alta montagna e nei cassoni ad aria compressa: lo stesso trattamento economico, in percentuale o in cifra, stabilito per gli operai dai contratti collettivi [...] Le percentuali devono essere computate sugli elementi di cui ai nn. 1, 2, 3, 4, 5, 6 e 8 dell’art. 44; b) per lavori in galleria: una indennità di euro 25,82 mensili. Le predette indennità vengono assorbite oltre che da quelle eventualmente corrisposte per lo stesso titolo, anche da superminimi in atto che non siano dati a titolo di merito o per altri motivi specifici. [p. 43] Gruppo C) – lavori in cassoni ad aria compressa Le indennità percentuali da corrispondersi, in aggiunta alla retribuzione, al personale addetto ai lavori in cassoni ad aria compressa sono quelle di cui alla seguente tabella: [p. 44] a) da 0 a 10 metri [...] 54 b) da oltre 10 a 16 metri. [...] 72 c) da oltre 16 a 22 metri. [...] 120 d) oltre 22 metri [...] 180 [p. 45] Le percentuali di cui al presente articolo – eccezione fatta per quella relativa alla pioggia o neve – non sono cumulabili e, cioè, la maggiore assorbe la minore"
             },
-            "transformation": "0.54 of the Art. 44 elements 1, 2, 3, 4, 5, 6 and 8 (minimo, the superminimi the caller states as individual elements, ex contingenza, the provincial premio_produzione and the scatti) a month, to the impiegato working continuously in compressed-air caissons da 0 a 10 metri (role cassone_fino_10_metri): the national percentage of the operai (Art. 20 C). The percentages do not add up, the higher absorbs the lower: a higher band excludes the lower. The absorption by the superminimi not given for merit or another specific reason (Art. 52) leaves the worker the higher of the two: the employer states such a superminimo net of the allowance. Art. 44 n. 13: in the extra months and the TFR.",
+            "transformation": "0.54 of the Art. 44 elements 1, 2, 3, 4, 5, 6 and 8 (minimo, the superminimi the caller states as individual elements, ex contingenza, the provincial premio_produzione and the scatti) a month, to the impiegato working continuously in compressed-air caissons da 0 a 10 metri (role cassone_fino_10_metri): the national percentage of the operai (Art. 20 C). The percentages do not add up, the higher absorbs the lower: a higher band excludes the lower. The absorption by the superminimi not given for merit or another specific reason (Art. 52) leaves the worker the higher of the two: the employer states such a superminimo net of the allowance. Art. 44 n. 13: in the extra months. Out of the monthly base of the TFR: art. 72 (coordinated text of 2025, PDF p. 54) takes 'esclusivamente' the elements it lists, and of the three of art. 52 it lists the tunnel and the high mountain only; the extra months are listed whole. For the operai art. 33 lists the caissons.",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
@@ -1315,7 +1315,9 @@
             "cassone_fino_16_metri",
             "cassone_fino_22_metri",
             "cassone_oltre_22_metri"
-          ]
+          ],
+          "tfr_relevant": false,
+          "extra_months_in_tfr": true
         },
         {
           "code": "CASSONE_10_16",
@@ -1352,7 +1354,7 @@
               "section": "Art. 52 a); Art. 20 Gruppo C) lavori in cassoni ad aria compressa",
               "quote": "Agli impiegati destinati a prestare la loro opera, continuativamente e nelle stesse condizioni di lavoro degli operai, in alta montagna, nell’interno di cassoni ad aria compressa o in galleria, spetta: a) per lavori in alta montagna e nei cassoni ad aria compressa: lo stesso trattamento economico, in percentuale o in cifra, stabilito per gli operai dai contratti collettivi [...] Le percentuali devono essere computate sugli elementi di cui ai nn. 1, 2, 3, 4, 5, 6 e 8 dell’art. 44; b) per lavori in galleria: una indennità di euro 25,82 mensili. Le predette indennità vengono assorbite oltre che da quelle eventualmente corrisposte per lo stesso titolo, anche da superminimi in atto che non siano dati a titolo di merito o per altri motivi specifici. [p. 43] Gruppo C) – lavori in cassoni ad aria compressa Le indennità percentuali da corrispondersi, in aggiunta alla retribuzione, al personale addetto ai lavori in cassoni ad aria compressa sono quelle di cui alla seguente tabella: [p. 44] a) da 0 a 10 metri [...] 54 b) da oltre 10 a 16 metri. [...] 72 c) da oltre 16 a 22 metri. [...] 120 d) oltre 22 metri [...] 180 [p. 45] Le percentuali di cui al presente articolo – eccezione fatta per quella relativa alla pioggia o neve – non sono cumulabili e, cioè, la maggiore assorbe la minore"
             },
-            "transformation": "0.72 of the Art. 44 elements 1, 2, 3, 4, 5, 6 and 8 (minimo, the superminimi the caller states as individual elements, ex contingenza, the provincial premio_produzione and the scatti) a month, to the impiegato working continuously in compressed-air caissons da oltre 10 a 16 metri (role cassone_fino_16_metri): the national percentage of the operai (Art. 20 C). The percentages do not add up, the higher absorbs the lower: a higher band excludes the lower. The absorption by the superminimi not given for merit or another specific reason (Art. 52) leaves the worker the higher of the two: the employer states such a superminimo net of the allowance. Art. 44 n. 13: in the extra months and the TFR.",
+            "transformation": "0.72 of the Art. 44 elements 1, 2, 3, 4, 5, 6 and 8 (minimo, the superminimi the caller states as individual elements, ex contingenza, the provincial premio_produzione and the scatti) a month, to the impiegato working continuously in compressed-air caissons da oltre 10 a 16 metri (role cassone_fino_16_metri): the national percentage of the operai (Art. 20 C). The percentages do not add up, the higher absorbs the lower: a higher band excludes the lower. The absorption by the superminimi not given for merit or another specific reason (Art. 52) leaves the worker the higher of the two: the employer states such a superminimo net of the allowance. Art. 44 n. 13: in the extra months. Out of the monthly base of the TFR: art. 72 (coordinated text of 2025, PDF p. 54) takes 'esclusivamente' the elements it lists, and of the three of art. 52 it lists the tunnel and the high mountain only; the extra months are listed whole. For the operai art. 33 lists the caissons.",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
@@ -1367,7 +1369,9 @@
           "excluded_roles": [
             "cassone_fino_22_metri",
             "cassone_oltre_22_metri"
-          ]
+          ],
+          "tfr_relevant": false,
+          "extra_months_in_tfr": true
         },
         {
           "code": "CASSONE_16_22",
@@ -1404,7 +1408,7 @@
               "section": "Art. 52 a); Art. 20 Gruppo C) lavori in cassoni ad aria compressa",
               "quote": "Agli impiegati destinati a prestare la loro opera, continuativamente e nelle stesse condizioni di lavoro degli operai, in alta montagna, nell’interno di cassoni ad aria compressa o in galleria, spetta: a) per lavori in alta montagna e nei cassoni ad aria compressa: lo stesso trattamento economico, in percentuale o in cifra, stabilito per gli operai dai contratti collettivi [...] Le percentuali devono essere computate sugli elementi di cui ai nn. 1, 2, 3, 4, 5, 6 e 8 dell’art. 44; b) per lavori in galleria: una indennità di euro 25,82 mensili. Le predette indennità vengono assorbite oltre che da quelle eventualmente corrisposte per lo stesso titolo, anche da superminimi in atto che non siano dati a titolo di merito o per altri motivi specifici. [p. 43] Gruppo C) – lavori in cassoni ad aria compressa Le indennità percentuali da corrispondersi, in aggiunta alla retribuzione, al personale addetto ai lavori in cassoni ad aria compressa sono quelle di cui alla seguente tabella: [p. 44] a) da 0 a 10 metri [...] 54 b) da oltre 10 a 16 metri. [...] 72 c) da oltre 16 a 22 metri. [...] 120 d) oltre 22 metri [...] 180 [p. 45] Le percentuali di cui al presente articolo – eccezione fatta per quella relativa alla pioggia o neve – non sono cumulabili e, cioè, la maggiore assorbe la minore"
             },
-            "transformation": "1.20 of the Art. 44 elements 1, 2, 3, 4, 5, 6 and 8 (minimo, the superminimi the caller states as individual elements, ex contingenza, the provincial premio_produzione and the scatti) a month, to the impiegato working continuously in compressed-air caissons da oltre 16 a 22 metri (role cassone_fino_22_metri): the national percentage of the operai (Art. 20 C). The percentages do not add up, the higher absorbs the lower: a higher band excludes the lower. The absorption by the superminimi not given for merit or another specific reason (Art. 52) leaves the worker the higher of the two: the employer states such a superminimo net of the allowance. Art. 44 n. 13: in the extra months and the TFR.",
+            "transformation": "1.20 of the Art. 44 elements 1, 2, 3, 4, 5, 6 and 8 (minimo, the superminimi the caller states as individual elements, ex contingenza, the provincial premio_produzione and the scatti) a month, to the impiegato working continuously in compressed-air caissons da oltre 16 a 22 metri (role cassone_fino_22_metri): the national percentage of the operai (Art. 20 C). The percentages do not add up, the higher absorbs the lower: a higher band excludes the lower. The absorption by the superminimi not given for merit or another specific reason (Art. 52) leaves the worker the higher of the two: the employer states such a superminimo net of the allowance. Art. 44 n. 13: in the extra months. Out of the monthly base of the TFR: art. 72 (coordinated text of 2025, PDF p. 54) takes 'esclusivamente' the elements it lists, and of the three of art. 52 it lists the tunnel and the high mountain only; the extra months are listed whole. For the operai art. 33 lists the caissons.",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
@@ -1418,7 +1422,9 @@
           "apprenticeship_pct_relevant": true,
           "excluded_roles": [
             "cassone_oltre_22_metri"
-          ]
+          ],
+          "tfr_relevant": false,
+          "extra_months_in_tfr": true
         },
         {
           "code": "CASSONE_OLTRE_22",
@@ -1455,7 +1461,7 @@
               "section": "Art. 52 a); Art. 20 Gruppo C) lavori in cassoni ad aria compressa",
               "quote": "Agli impiegati destinati a prestare la loro opera, continuativamente e nelle stesse condizioni di lavoro degli operai, in alta montagna, nell’interno di cassoni ad aria compressa o in galleria, spetta: a) per lavori in alta montagna e nei cassoni ad aria compressa: lo stesso trattamento economico, in percentuale o in cifra, stabilito per gli operai dai contratti collettivi [...] Le percentuali devono essere computate sugli elementi di cui ai nn. 1, 2, 3, 4, 5, 6 e 8 dell’art. 44; b) per lavori in galleria: una indennità di euro 25,82 mensili. Le predette indennità vengono assorbite oltre che da quelle eventualmente corrisposte per lo stesso titolo, anche da superminimi in atto che non siano dati a titolo di merito o per altri motivi specifici. [p. 43] Gruppo C) – lavori in cassoni ad aria compressa Le indennità percentuali da corrispondersi, in aggiunta alla retribuzione, al personale addetto ai lavori in cassoni ad aria compressa sono quelle di cui alla seguente tabella: [p. 44] a) da 0 a 10 metri [...] 54 b) da oltre 10 a 16 metri. [...] 72 c) da oltre 16 a 22 metri. [...] 120 d) oltre 22 metri [...] 180 [p. 45] Le percentuali di cui al presente articolo – eccezione fatta per quella relativa alla pioggia o neve – non sono cumulabili e, cioè, la maggiore assorbe la minore"
             },
-            "transformation": "1.80 of the Art. 44 elements 1, 2, 3, 4, 5, 6 and 8 (minimo, the superminimi the caller states as individual elements, ex contingenza, the provincial premio_produzione and the scatti) a month, to the impiegato working continuously in compressed-air caissons oltre 22 metri (role cassone_oltre_22_metri): the national percentage of the operai (Art. 20 C). The percentages do not add up, the higher absorbs the lower: a higher band excludes the lower. The absorption by the superminimi not given for merit or another specific reason (Art. 52) leaves the worker the higher of the two: the employer states such a superminimo net of the allowance. Art. 44 n. 13: in the extra months and the TFR.",
+            "transformation": "1.80 of the Art. 44 elements 1, 2, 3, 4, 5, 6 and 8 (minimo, the superminimi the caller states as individual elements, ex contingenza, the provincial premio_produzione and the scatti) a month, to the impiegato working continuously in compressed-air caissons oltre 22 metri (role cassone_oltre_22_metri): the national percentage of the operai (Art. 20 C). The percentages do not add up, the higher absorbs the lower: a higher band excludes the lower. The absorption by the superminimi not given for merit or another specific reason (Art. 52) leaves the worker the higher of the two: the employer states such a superminimo net of the allowance. Art. 44 n. 13: in the extra months. Out of the monthly base of the TFR: art. 72 (coordinated text of 2025, PDF p. 54) takes 'esclusivamente' the elements it lists, and of the three of art. 52 it lists the tunnel and the high mountain only; the extra months are listed whole. For the operai art. 33 lists the caissons.",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
@@ -1466,7 +1472,9 @@
               "review_id": "2026-12-07-ai-edilizia-ance-impiegati-special-allowances"
             }
           },
-          "apprenticeship_pct_relevant": true
+          "apprenticeship_pct_relevant": true,
+          "tfr_relevant": false,
+          "extra_months_in_tfr": true
         },
         {
           "code": "EDR",
@@ -1497,7 +1505,7 @@
               "section": "Tabella n. 2/2025 impiegati, row 3) E.D.R.",
               "quote": "3) E.D.R. 10,33 10,33 10,33 10,33 10,33 10,33 10,33"
             },
-            "transformation": "Frozen national element of EUR 10.33 a month, read from the ANCE provincial tables (Sassari 1 February 2025, Ragusa 1 March 2026). Outside the TFR base: it is not among the elements Art. 33 (operai) and Art. 72 (impiegati) list 'esclusivamente'. Art. 92 includes the EDR in the base of the apprenticeship percentages.",
+            "transformation": "Frozen national element of EUR 10.33 a month, read from the ANCE provincial tables (Sassari 1 February 2025, Ragusa 1 March 2026). Outside the TFR base: it is not among the elements Art. 33 (operai) and Art. 72 (impiegati) list 'esclusivamente'; the tredicesima and the premio annuo, listed whole, bring theirs in. Art. 92 includes the EDR in the base of the apprenticeship percentages.",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
@@ -1505,7 +1513,8 @@
               "effective_from": "2025-02-01",
               "verification_status": "unverified"
             }
-          }
+          },
+          "extra_months_in_tfr": true
         }
       ],
       "category": "impiegato",
@@ -1848,7 +1857,7 @@
               "section": "Art. 52 a); Art. 20 Gruppo C) lavori in cassoni ad aria compressa",
               "quote": "Agli impiegati destinati a prestare la loro opera, continuativamente e nelle stesse condizioni di lavoro degli operai, in alta montagna, nell’interno di cassoni ad aria compressa o in galleria, spetta: a) per lavori in alta montagna e nei cassoni ad aria compressa: lo stesso trattamento economico, in percentuale o in cifra, stabilito per gli operai dai contratti collettivi [...] Le percentuali devono essere computate sugli elementi di cui ai nn. 1, 2, 3, 4, 5, 6 e 8 dell’art. 44; b) per lavori in galleria: una indennità di euro 25,82 mensili. Le predette indennità vengono assorbite oltre che da quelle eventualmente corrisposte per lo stesso titolo, anche da superminimi in atto che non siano dati a titolo di merito o per altri motivi specifici. [p. 43] Gruppo C) – lavori in cassoni ad aria compressa Le indennità percentuali da corrispondersi, in aggiunta alla retribuzione, al personale addetto ai lavori in cassoni ad aria compressa sono quelle di cui alla seguente tabella: [p. 44] a) da 0 a 10 metri [...] 54 b) da oltre 10 a 16 metri. [...] 72 c) da oltre 16 a 22 metri. [...] 120 d) oltre 22 metri [...] 180 [p. 45] Le percentuali di cui al presente articolo – eccezione fatta per quella relativa alla pioggia o neve – non sono cumulabili e, cioè, la maggiore assorbe la minore"
             },
-            "transformation": "0.54 of the Art. 44 elements 1, 2, 3, 4, 5, 6 and 8 (minimo, the superminimi the caller states as individual elements, ex contingenza, the provincial premio_produzione and the scatti) a month, to the impiegato working continuously in compressed-air caissons da 0 a 10 metri (role cassone_fino_10_metri): the national percentage of the operai (Art. 20 C). The percentages do not add up, the higher absorbs the lower: a higher band excludes the lower. The absorption by the superminimi not given for merit or another specific reason (Art. 52) leaves the worker the higher of the two: the employer states such a superminimo net of the allowance. Art. 44 n. 13: in the extra months and the TFR.",
+            "transformation": "0.54 of the Art. 44 elements 1, 2, 3, 4, 5, 6 and 8 (minimo, the superminimi the caller states as individual elements, ex contingenza, the provincial premio_produzione and the scatti) a month, to the impiegato working continuously in compressed-air caissons da 0 a 10 metri (role cassone_fino_10_metri): the national percentage of the operai (Art. 20 C). The percentages do not add up, the higher absorbs the lower: a higher band excludes the lower. The absorption by the superminimi not given for merit or another specific reason (Art. 52) leaves the worker the higher of the two: the employer states such a superminimo net of the allowance. Art. 44 n. 13: in the extra months. Out of the monthly base of the TFR: art. 72 (coordinated text of 2025, PDF p. 54) takes 'esclusivamente' the elements it lists, and of the three of art. 52 it lists the tunnel and the high mountain only; the extra months are listed whole. For the operai art. 33 lists the caissons.",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
@@ -1864,7 +1873,9 @@
             "cassone_fino_16_metri",
             "cassone_fino_22_metri",
             "cassone_oltre_22_metri"
-          ]
+          ],
+          "tfr_relevant": false,
+          "extra_months_in_tfr": true
         },
         {
           "code": "CASSONE_10_16",
@@ -1901,7 +1912,7 @@
               "section": "Art. 52 a); Art. 20 Gruppo C) lavori in cassoni ad aria compressa",
               "quote": "Agli impiegati destinati a prestare la loro opera, continuativamente e nelle stesse condizioni di lavoro degli operai, in alta montagna, nell’interno di cassoni ad aria compressa o in galleria, spetta: a) per lavori in alta montagna e nei cassoni ad aria compressa: lo stesso trattamento economico, in percentuale o in cifra, stabilito per gli operai dai contratti collettivi [...] Le percentuali devono essere computate sugli elementi di cui ai nn. 1, 2, 3, 4, 5, 6 e 8 dell’art. 44; b) per lavori in galleria: una indennità di euro 25,82 mensili. Le predette indennità vengono assorbite oltre che da quelle eventualmente corrisposte per lo stesso titolo, anche da superminimi in atto che non siano dati a titolo di merito o per altri motivi specifici. [p. 43] Gruppo C) – lavori in cassoni ad aria compressa Le indennità percentuali da corrispondersi, in aggiunta alla retribuzione, al personale addetto ai lavori in cassoni ad aria compressa sono quelle di cui alla seguente tabella: [p. 44] a) da 0 a 10 metri [...] 54 b) da oltre 10 a 16 metri. [...] 72 c) da oltre 16 a 22 metri. [...] 120 d) oltre 22 metri [...] 180 [p. 45] Le percentuali di cui al presente articolo – eccezione fatta per quella relativa alla pioggia o neve – non sono cumulabili e, cioè, la maggiore assorbe la minore"
             },
-            "transformation": "0.72 of the Art. 44 elements 1, 2, 3, 4, 5, 6 and 8 (minimo, the superminimi the caller states as individual elements, ex contingenza, the provincial premio_produzione and the scatti) a month, to the impiegato working continuously in compressed-air caissons da oltre 10 a 16 metri (role cassone_fino_16_metri): the national percentage of the operai (Art. 20 C). The percentages do not add up, the higher absorbs the lower: a higher band excludes the lower. The absorption by the superminimi not given for merit or another specific reason (Art. 52) leaves the worker the higher of the two: the employer states such a superminimo net of the allowance. Art. 44 n. 13: in the extra months and the TFR.",
+            "transformation": "0.72 of the Art. 44 elements 1, 2, 3, 4, 5, 6 and 8 (minimo, the superminimi the caller states as individual elements, ex contingenza, the provincial premio_produzione and the scatti) a month, to the impiegato working continuously in compressed-air caissons da oltre 10 a 16 metri (role cassone_fino_16_metri): the national percentage of the operai (Art. 20 C). The percentages do not add up, the higher absorbs the lower: a higher band excludes the lower. The absorption by the superminimi not given for merit or another specific reason (Art. 52) leaves the worker the higher of the two: the employer states such a superminimo net of the allowance. Art. 44 n. 13: in the extra months. Out of the monthly base of the TFR: art. 72 (coordinated text of 2025, PDF p. 54) takes 'esclusivamente' the elements it lists, and of the three of art. 52 it lists the tunnel and the high mountain only; the extra months are listed whole. For the operai art. 33 lists the caissons.",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
@@ -1916,7 +1927,9 @@
           "excluded_roles": [
             "cassone_fino_22_metri",
             "cassone_oltre_22_metri"
-          ]
+          ],
+          "tfr_relevant": false,
+          "extra_months_in_tfr": true
         },
         {
           "code": "CASSONE_16_22",
@@ -1953,7 +1966,7 @@
               "section": "Art. 52 a); Art. 20 Gruppo C) lavori in cassoni ad aria compressa",
               "quote": "Agli impiegati destinati a prestare la loro opera, continuativamente e nelle stesse condizioni di lavoro degli operai, in alta montagna, nell’interno di cassoni ad aria compressa o in galleria, spetta: a) per lavori in alta montagna e nei cassoni ad aria compressa: lo stesso trattamento economico, in percentuale o in cifra, stabilito per gli operai dai contratti collettivi [...] Le percentuali devono essere computate sugli elementi di cui ai nn. 1, 2, 3, 4, 5, 6 e 8 dell’art. 44; b) per lavori in galleria: una indennità di euro 25,82 mensili. Le predette indennità vengono assorbite oltre che da quelle eventualmente corrisposte per lo stesso titolo, anche da superminimi in atto che non siano dati a titolo di merito o per altri motivi specifici. [p. 43] Gruppo C) – lavori in cassoni ad aria compressa Le indennità percentuali da corrispondersi, in aggiunta alla retribuzione, al personale addetto ai lavori in cassoni ad aria compressa sono quelle di cui alla seguente tabella: [p. 44] a) da 0 a 10 metri [...] 54 b) da oltre 10 a 16 metri. [...] 72 c) da oltre 16 a 22 metri. [...] 120 d) oltre 22 metri [...] 180 [p. 45] Le percentuali di cui al presente articolo – eccezione fatta per quella relativa alla pioggia o neve – non sono cumulabili e, cioè, la maggiore assorbe la minore"
             },
-            "transformation": "1.20 of the Art. 44 elements 1, 2, 3, 4, 5, 6 and 8 (minimo, the superminimi the caller states as individual elements, ex contingenza, the provincial premio_produzione and the scatti) a month, to the impiegato working continuously in compressed-air caissons da oltre 16 a 22 metri (role cassone_fino_22_metri): the national percentage of the operai (Art. 20 C). The percentages do not add up, the higher absorbs the lower: a higher band excludes the lower. The absorption by the superminimi not given for merit or another specific reason (Art. 52) leaves the worker the higher of the two: the employer states such a superminimo net of the allowance. Art. 44 n. 13: in the extra months and the TFR.",
+            "transformation": "1.20 of the Art. 44 elements 1, 2, 3, 4, 5, 6 and 8 (minimo, the superminimi the caller states as individual elements, ex contingenza, the provincial premio_produzione and the scatti) a month, to the impiegato working continuously in compressed-air caissons da oltre 16 a 22 metri (role cassone_fino_22_metri): the national percentage of the operai (Art. 20 C). The percentages do not add up, the higher absorbs the lower: a higher band excludes the lower. The absorption by the superminimi not given for merit or another specific reason (Art. 52) leaves the worker the higher of the two: the employer states such a superminimo net of the allowance. Art. 44 n. 13: in the extra months. Out of the monthly base of the TFR: art. 72 (coordinated text of 2025, PDF p. 54) takes 'esclusivamente' the elements it lists, and of the three of art. 52 it lists the tunnel and the high mountain only; the extra months are listed whole. For the operai art. 33 lists the caissons.",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
@@ -1967,7 +1980,9 @@
           "apprenticeship_pct_relevant": true,
           "excluded_roles": [
             "cassone_oltre_22_metri"
-          ]
+          ],
+          "tfr_relevant": false,
+          "extra_months_in_tfr": true
         },
         {
           "code": "CASSONE_OLTRE_22",
@@ -2004,7 +2019,7 @@
               "section": "Art. 52 a); Art. 20 Gruppo C) lavori in cassoni ad aria compressa",
               "quote": "Agli impiegati destinati a prestare la loro opera, continuativamente e nelle stesse condizioni di lavoro degli operai, in alta montagna, nell’interno di cassoni ad aria compressa o in galleria, spetta: a) per lavori in alta montagna e nei cassoni ad aria compressa: lo stesso trattamento economico, in percentuale o in cifra, stabilito per gli operai dai contratti collettivi [...] Le percentuali devono essere computate sugli elementi di cui ai nn. 1, 2, 3, 4, 5, 6 e 8 dell’art. 44; b) per lavori in galleria: una indennità di euro 25,82 mensili. Le predette indennità vengono assorbite oltre che da quelle eventualmente corrisposte per lo stesso titolo, anche da superminimi in atto che non siano dati a titolo di merito o per altri motivi specifici. [p. 43] Gruppo C) – lavori in cassoni ad aria compressa Le indennità percentuali da corrispondersi, in aggiunta alla retribuzione, al personale addetto ai lavori in cassoni ad aria compressa sono quelle di cui alla seguente tabella: [p. 44] a) da 0 a 10 metri [...] 54 b) da oltre 10 a 16 metri. [...] 72 c) da oltre 16 a 22 metri. [...] 120 d) oltre 22 metri [...] 180 [p. 45] Le percentuali di cui al presente articolo – eccezione fatta per quella relativa alla pioggia o neve – non sono cumulabili e, cioè, la maggiore assorbe la minore"
             },
-            "transformation": "1.80 of the Art. 44 elements 1, 2, 3, 4, 5, 6 and 8 (minimo, the superminimi the caller states as individual elements, ex contingenza, the provincial premio_produzione and the scatti) a month, to the impiegato working continuously in compressed-air caissons oltre 22 metri (role cassone_oltre_22_metri): the national percentage of the operai (Art. 20 C). The percentages do not add up, the higher absorbs the lower: a higher band excludes the lower. The absorption by the superminimi not given for merit or another specific reason (Art. 52) leaves the worker the higher of the two: the employer states such a superminimo net of the allowance. Art. 44 n. 13: in the extra months and the TFR.",
+            "transformation": "1.80 of the Art. 44 elements 1, 2, 3, 4, 5, 6 and 8 (minimo, the superminimi the caller states as individual elements, ex contingenza, the provincial premio_produzione and the scatti) a month, to the impiegato working continuously in compressed-air caissons oltre 22 metri (role cassone_oltre_22_metri): the national percentage of the operai (Art. 20 C). The percentages do not add up, the higher absorbs the lower: a higher band excludes the lower. The absorption by the superminimi not given for merit or another specific reason (Art. 52) leaves the worker the higher of the two: the employer states such a superminimo net of the allowance. Art. 44 n. 13: in the extra months. Out of the monthly base of the TFR: art. 72 (coordinated text of 2025, PDF p. 54) takes 'esclusivamente' the elements it lists, and of the three of art. 52 it lists the tunnel and the high mountain only; the extra months are listed whole. For the operai art. 33 lists the caissons.",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
@@ -2015,7 +2030,9 @@
               "review_id": "2026-12-07-ai-edilizia-ance-impiegati-special-allowances"
             }
           },
-          "apprenticeship_pct_relevant": true
+          "apprenticeship_pct_relevant": true,
+          "tfr_relevant": false,
+          "extra_months_in_tfr": true
         },
         {
           "code": "EDR",
@@ -2046,7 +2063,7 @@
               "section": "Tabella n. 2/2025 impiegati, row 3) E.D.R.",
               "quote": "3) E.D.R. 10,33 10,33 10,33 10,33 10,33 10,33 10,33"
             },
-            "transformation": "Frozen national element of EUR 10.33 a month, read from the ANCE provincial tables (Sassari 1 February 2025, Ragusa 1 March 2026). Outside the TFR base: it is not among the elements Art. 33 (operai) and Art. 72 (impiegati) list 'esclusivamente'. Art. 92 includes the EDR in the base of the apprenticeship percentages.",
+            "transformation": "Frozen national element of EUR 10.33 a month, read from the ANCE provincial tables (Sassari 1 February 2025, Ragusa 1 March 2026). Outside the TFR base: it is not among the elements Art. 33 (operai) and Art. 72 (impiegati) list 'esclusivamente'; the tredicesima and the premio annuo, listed whole, bring theirs in. Art. 92 includes the EDR in the base of the apprenticeship percentages.",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
@@ -2054,7 +2071,8 @@
               "effective_from": "2025-02-01",
               "verification_status": "unverified"
             }
-          }
+          },
+          "extra_months_in_tfr": true
         }
       ],
       "category": "impiegato",
@@ -2397,7 +2415,7 @@
               "section": "Art. 52 a); Art. 20 Gruppo C) lavori in cassoni ad aria compressa",
               "quote": "Agli impiegati destinati a prestare la loro opera, continuativamente e nelle stesse condizioni di lavoro degli operai, in alta montagna, nell’interno di cassoni ad aria compressa o in galleria, spetta: a) per lavori in alta montagna e nei cassoni ad aria compressa: lo stesso trattamento economico, in percentuale o in cifra, stabilito per gli operai dai contratti collettivi [...] Le percentuali devono essere computate sugli elementi di cui ai nn. 1, 2, 3, 4, 5, 6 e 8 dell’art. 44; b) per lavori in galleria: una indennità di euro 25,82 mensili. Le predette indennità vengono assorbite oltre che da quelle eventualmente corrisposte per lo stesso titolo, anche da superminimi in atto che non siano dati a titolo di merito o per altri motivi specifici. [p. 43] Gruppo C) – lavori in cassoni ad aria compressa Le indennità percentuali da corrispondersi, in aggiunta alla retribuzione, al personale addetto ai lavori in cassoni ad aria compressa sono quelle di cui alla seguente tabella: [p. 44] a) da 0 a 10 metri [...] 54 b) da oltre 10 a 16 metri. [...] 72 c) da oltre 16 a 22 metri. [...] 120 d) oltre 22 metri [...] 180 [p. 45] Le percentuali di cui al presente articolo – eccezione fatta per quella relativa alla pioggia o neve – non sono cumulabili e, cioè, la maggiore assorbe la minore"
             },
-            "transformation": "0.54 of the Art. 44 elements 1, 2, 3, 4, 5, 6 and 8 (minimo, the superminimi the caller states as individual elements, ex contingenza, the provincial premio_produzione and the scatti) a month, to the impiegato working continuously in compressed-air caissons da 0 a 10 metri (role cassone_fino_10_metri): the national percentage of the operai (Art. 20 C). The percentages do not add up, the higher absorbs the lower: a higher band excludes the lower. The absorption by the superminimi not given for merit or another specific reason (Art. 52) leaves the worker the higher of the two: the employer states such a superminimo net of the allowance. Art. 44 n. 13: in the extra months and the TFR.",
+            "transformation": "0.54 of the Art. 44 elements 1, 2, 3, 4, 5, 6 and 8 (minimo, the superminimi the caller states as individual elements, ex contingenza, the provincial premio_produzione and the scatti) a month, to the impiegato working continuously in compressed-air caissons da 0 a 10 metri (role cassone_fino_10_metri): the national percentage of the operai (Art. 20 C). The percentages do not add up, the higher absorbs the lower: a higher band excludes the lower. The absorption by the superminimi not given for merit or another specific reason (Art. 52) leaves the worker the higher of the two: the employer states such a superminimo net of the allowance. Art. 44 n. 13: in the extra months. Out of the monthly base of the TFR: art. 72 (coordinated text of 2025, PDF p. 54) takes 'esclusivamente' the elements it lists, and of the three of art. 52 it lists the tunnel and the high mountain only; the extra months are listed whole. For the operai art. 33 lists the caissons.",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
@@ -2413,7 +2431,9 @@
             "cassone_fino_16_metri",
             "cassone_fino_22_metri",
             "cassone_oltre_22_metri"
-          ]
+          ],
+          "tfr_relevant": false,
+          "extra_months_in_tfr": true
         },
         {
           "code": "CASSONE_10_16",
@@ -2450,7 +2470,7 @@
               "section": "Art. 52 a); Art. 20 Gruppo C) lavori in cassoni ad aria compressa",
               "quote": "Agli impiegati destinati a prestare la loro opera, continuativamente e nelle stesse condizioni di lavoro degli operai, in alta montagna, nell’interno di cassoni ad aria compressa o in galleria, spetta: a) per lavori in alta montagna e nei cassoni ad aria compressa: lo stesso trattamento economico, in percentuale o in cifra, stabilito per gli operai dai contratti collettivi [...] Le percentuali devono essere computate sugli elementi di cui ai nn. 1, 2, 3, 4, 5, 6 e 8 dell’art. 44; b) per lavori in galleria: una indennità di euro 25,82 mensili. Le predette indennità vengono assorbite oltre che da quelle eventualmente corrisposte per lo stesso titolo, anche da superminimi in atto che non siano dati a titolo di merito o per altri motivi specifici. [p. 43] Gruppo C) – lavori in cassoni ad aria compressa Le indennità percentuali da corrispondersi, in aggiunta alla retribuzione, al personale addetto ai lavori in cassoni ad aria compressa sono quelle di cui alla seguente tabella: [p. 44] a) da 0 a 10 metri [...] 54 b) da oltre 10 a 16 metri. [...] 72 c) da oltre 16 a 22 metri. [...] 120 d) oltre 22 metri [...] 180 [p. 45] Le percentuali di cui al presente articolo – eccezione fatta per quella relativa alla pioggia o neve – non sono cumulabili e, cioè, la maggiore assorbe la minore"
             },
-            "transformation": "0.72 of the Art. 44 elements 1, 2, 3, 4, 5, 6 and 8 (minimo, the superminimi the caller states as individual elements, ex contingenza, the provincial premio_produzione and the scatti) a month, to the impiegato working continuously in compressed-air caissons da oltre 10 a 16 metri (role cassone_fino_16_metri): the national percentage of the operai (Art. 20 C). The percentages do not add up, the higher absorbs the lower: a higher band excludes the lower. The absorption by the superminimi not given for merit or another specific reason (Art. 52) leaves the worker the higher of the two: the employer states such a superminimo net of the allowance. Art. 44 n. 13: in the extra months and the TFR.",
+            "transformation": "0.72 of the Art. 44 elements 1, 2, 3, 4, 5, 6 and 8 (minimo, the superminimi the caller states as individual elements, ex contingenza, the provincial premio_produzione and the scatti) a month, to the impiegato working continuously in compressed-air caissons da oltre 10 a 16 metri (role cassone_fino_16_metri): the national percentage of the operai (Art. 20 C). The percentages do not add up, the higher absorbs the lower: a higher band excludes the lower. The absorption by the superminimi not given for merit or another specific reason (Art. 52) leaves the worker the higher of the two: the employer states such a superminimo net of the allowance. Art. 44 n. 13: in the extra months. Out of the monthly base of the TFR: art. 72 (coordinated text of 2025, PDF p. 54) takes 'esclusivamente' the elements it lists, and of the three of art. 52 it lists the tunnel and the high mountain only; the extra months are listed whole. For the operai art. 33 lists the caissons.",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
@@ -2465,7 +2485,9 @@
           "excluded_roles": [
             "cassone_fino_22_metri",
             "cassone_oltre_22_metri"
-          ]
+          ],
+          "tfr_relevant": false,
+          "extra_months_in_tfr": true
         },
         {
           "code": "CASSONE_16_22",
@@ -2502,7 +2524,7 @@
               "section": "Art. 52 a); Art. 20 Gruppo C) lavori in cassoni ad aria compressa",
               "quote": "Agli impiegati destinati a prestare la loro opera, continuativamente e nelle stesse condizioni di lavoro degli operai, in alta montagna, nell’interno di cassoni ad aria compressa o in galleria, spetta: a) per lavori in alta montagna e nei cassoni ad aria compressa: lo stesso trattamento economico, in percentuale o in cifra, stabilito per gli operai dai contratti collettivi [...] Le percentuali devono essere computate sugli elementi di cui ai nn. 1, 2, 3, 4, 5, 6 e 8 dell’art. 44; b) per lavori in galleria: una indennità di euro 25,82 mensili. Le predette indennità vengono assorbite oltre che da quelle eventualmente corrisposte per lo stesso titolo, anche da superminimi in atto che non siano dati a titolo di merito o per altri motivi specifici. [p. 43] Gruppo C) – lavori in cassoni ad aria compressa Le indennità percentuali da corrispondersi, in aggiunta alla retribuzione, al personale addetto ai lavori in cassoni ad aria compressa sono quelle di cui alla seguente tabella: [p. 44] a) da 0 a 10 metri [...] 54 b) da oltre 10 a 16 metri. [...] 72 c) da oltre 16 a 22 metri. [...] 120 d) oltre 22 metri [...] 180 [p. 45] Le percentuali di cui al presente articolo – eccezione fatta per quella relativa alla pioggia o neve – non sono cumulabili e, cioè, la maggiore assorbe la minore"
             },
-            "transformation": "1.20 of the Art. 44 elements 1, 2, 3, 4, 5, 6 and 8 (minimo, the superminimi the caller states as individual elements, ex contingenza, the provincial premio_produzione and the scatti) a month, to the impiegato working continuously in compressed-air caissons da oltre 16 a 22 metri (role cassone_fino_22_metri): the national percentage of the operai (Art. 20 C). The percentages do not add up, the higher absorbs the lower: a higher band excludes the lower. The absorption by the superminimi not given for merit or another specific reason (Art. 52) leaves the worker the higher of the two: the employer states such a superminimo net of the allowance. Art. 44 n. 13: in the extra months and the TFR.",
+            "transformation": "1.20 of the Art. 44 elements 1, 2, 3, 4, 5, 6 and 8 (minimo, the superminimi the caller states as individual elements, ex contingenza, the provincial premio_produzione and the scatti) a month, to the impiegato working continuously in compressed-air caissons da oltre 16 a 22 metri (role cassone_fino_22_metri): the national percentage of the operai (Art. 20 C). The percentages do not add up, the higher absorbs the lower: a higher band excludes the lower. The absorption by the superminimi not given for merit or another specific reason (Art. 52) leaves the worker the higher of the two: the employer states such a superminimo net of the allowance. Art. 44 n. 13: in the extra months. Out of the monthly base of the TFR: art. 72 (coordinated text of 2025, PDF p. 54) takes 'esclusivamente' the elements it lists, and of the three of art. 52 it lists the tunnel and the high mountain only; the extra months are listed whole. For the operai art. 33 lists the caissons.",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
@@ -2516,7 +2538,9 @@
           "apprenticeship_pct_relevant": true,
           "excluded_roles": [
             "cassone_oltre_22_metri"
-          ]
+          ],
+          "tfr_relevant": false,
+          "extra_months_in_tfr": true
         },
         {
           "code": "CASSONE_OLTRE_22",
@@ -2553,7 +2577,7 @@
               "section": "Art. 52 a); Art. 20 Gruppo C) lavori in cassoni ad aria compressa",
               "quote": "Agli impiegati destinati a prestare la loro opera, continuativamente e nelle stesse condizioni di lavoro degli operai, in alta montagna, nell’interno di cassoni ad aria compressa o in galleria, spetta: a) per lavori in alta montagna e nei cassoni ad aria compressa: lo stesso trattamento economico, in percentuale o in cifra, stabilito per gli operai dai contratti collettivi [...] Le percentuali devono essere computate sugli elementi di cui ai nn. 1, 2, 3, 4, 5, 6 e 8 dell’art. 44; b) per lavori in galleria: una indennità di euro 25,82 mensili. Le predette indennità vengono assorbite oltre che da quelle eventualmente corrisposte per lo stesso titolo, anche da superminimi in atto che non siano dati a titolo di merito o per altri motivi specifici. [p. 43] Gruppo C) – lavori in cassoni ad aria compressa Le indennità percentuali da corrispondersi, in aggiunta alla retribuzione, al personale addetto ai lavori in cassoni ad aria compressa sono quelle di cui alla seguente tabella: [p. 44] a) da 0 a 10 metri [...] 54 b) da oltre 10 a 16 metri. [...] 72 c) da oltre 16 a 22 metri. [...] 120 d) oltre 22 metri [...] 180 [p. 45] Le percentuali di cui al presente articolo – eccezione fatta per quella relativa alla pioggia o neve – non sono cumulabili e, cioè, la maggiore assorbe la minore"
             },
-            "transformation": "1.80 of the Art. 44 elements 1, 2, 3, 4, 5, 6 and 8 (minimo, the superminimi the caller states as individual elements, ex contingenza, the provincial premio_produzione and the scatti) a month, to the impiegato working continuously in compressed-air caissons oltre 22 metri (role cassone_oltre_22_metri): the national percentage of the operai (Art. 20 C). The percentages do not add up, the higher absorbs the lower: a higher band excludes the lower. The absorption by the superminimi not given for merit or another specific reason (Art. 52) leaves the worker the higher of the two: the employer states such a superminimo net of the allowance. Art. 44 n. 13: in the extra months and the TFR.",
+            "transformation": "1.80 of the Art. 44 elements 1, 2, 3, 4, 5, 6 and 8 (minimo, the superminimi the caller states as individual elements, ex contingenza, the provincial premio_produzione and the scatti) a month, to the impiegato working continuously in compressed-air caissons oltre 22 metri (role cassone_oltre_22_metri): the national percentage of the operai (Art. 20 C). The percentages do not add up, the higher absorbs the lower: a higher band excludes the lower. The absorption by the superminimi not given for merit or another specific reason (Art. 52) leaves the worker the higher of the two: the employer states such a superminimo net of the allowance. Art. 44 n. 13: in the extra months. Out of the monthly base of the TFR: art. 72 (coordinated text of 2025, PDF p. 54) takes 'esclusivamente' the elements it lists, and of the three of art. 52 it lists the tunnel and the high mountain only; the extra months are listed whole. For the operai art. 33 lists the caissons.",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
@@ -2564,7 +2588,9 @@
               "review_id": "2026-12-07-ai-edilizia-ance-impiegati-special-allowances"
             }
           },
-          "apprenticeship_pct_relevant": true
+          "apprenticeship_pct_relevant": true,
+          "tfr_relevant": false,
+          "extra_months_in_tfr": true
         },
         {
           "code": "EDR",
@@ -2595,7 +2621,7 @@
               "section": "Tabella n. 2/2025 impiegati, row 3) E.D.R.",
               "quote": "3) E.D.R. 10,33 10,33 10,33 10,33 10,33 10,33 10,33"
             },
-            "transformation": "Frozen national element of EUR 10.33 a month, read from the ANCE provincial tables (Sassari 1 February 2025, Ragusa 1 March 2026). Outside the TFR base: it is not among the elements Art. 33 (operai) and Art. 72 (impiegati) list 'esclusivamente'. Art. 92 includes the EDR in the base of the apprenticeship percentages.",
+            "transformation": "Frozen national element of EUR 10.33 a month, read from the ANCE provincial tables (Sassari 1 February 2025, Ragusa 1 March 2026). Outside the TFR base: it is not among the elements Art. 33 (operai) and Art. 72 (impiegati) list 'esclusivamente'; the tredicesima and the premio annuo, listed whole, bring theirs in. Art. 92 includes the EDR in the base of the apprenticeship percentages.",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
@@ -2603,7 +2629,8 @@
               "effective_from": "2025-02-01",
               "verification_status": "unverified"
             }
-          }
+          },
+          "extra_months_in_tfr": true
         }
       ],
       "category": "impiegato",
@@ -2946,7 +2973,7 @@
               "section": "Art. 52 a); Art. 20 Gruppo C) lavori in cassoni ad aria compressa",
               "quote": "Agli impiegati destinati a prestare la loro opera, continuativamente e nelle stesse condizioni di lavoro degli operai, in alta montagna, nell’interno di cassoni ad aria compressa o in galleria, spetta: a) per lavori in alta montagna e nei cassoni ad aria compressa: lo stesso trattamento economico, in percentuale o in cifra, stabilito per gli operai dai contratti collettivi [...] Le percentuali devono essere computate sugli elementi di cui ai nn. 1, 2, 3, 4, 5, 6 e 8 dell’art. 44; b) per lavori in galleria: una indennità di euro 25,82 mensili. Le predette indennità vengono assorbite oltre che da quelle eventualmente corrisposte per lo stesso titolo, anche da superminimi in atto che non siano dati a titolo di merito o per altri motivi specifici. [p. 43] Gruppo C) – lavori in cassoni ad aria compressa Le indennità percentuali da corrispondersi, in aggiunta alla retribuzione, al personale addetto ai lavori in cassoni ad aria compressa sono quelle di cui alla seguente tabella: [p. 44] a) da 0 a 10 metri [...] 54 b) da oltre 10 a 16 metri. [...] 72 c) da oltre 16 a 22 metri. [...] 120 d) oltre 22 metri [...] 180 [p. 45] Le percentuali di cui al presente articolo – eccezione fatta per quella relativa alla pioggia o neve – non sono cumulabili e, cioè, la maggiore assorbe la minore"
             },
-            "transformation": "0.54 of the Art. 44 elements 1, 2, 3, 4, 5, 6 and 8 (minimo, the superminimi the caller states as individual elements, ex contingenza, the provincial premio_produzione and the scatti) a month, to the impiegato working continuously in compressed-air caissons da 0 a 10 metri (role cassone_fino_10_metri): the national percentage of the operai (Art. 20 C). The percentages do not add up, the higher absorbs the lower: a higher band excludes the lower. The absorption by the superminimi not given for merit or another specific reason (Art. 52) leaves the worker the higher of the two: the employer states such a superminimo net of the allowance. Art. 44 n. 13: in the extra months and the TFR.",
+            "transformation": "0.54 of the Art. 44 elements 1, 2, 3, 4, 5, 6 and 8 (minimo, the superminimi the caller states as individual elements, ex contingenza, the provincial premio_produzione and the scatti) a month, to the impiegato working continuously in compressed-air caissons da 0 a 10 metri (role cassone_fino_10_metri): the national percentage of the operai (Art. 20 C). The percentages do not add up, the higher absorbs the lower: a higher band excludes the lower. The absorption by the superminimi not given for merit or another specific reason (Art. 52) leaves the worker the higher of the two: the employer states such a superminimo net of the allowance. Art. 44 n. 13: in the extra months. Out of the monthly base of the TFR: art. 72 (coordinated text of 2025, PDF p. 54) takes 'esclusivamente' the elements it lists, and of the three of art. 52 it lists the tunnel and the high mountain only; the extra months are listed whole. For the operai art. 33 lists the caissons.",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
@@ -2962,7 +2989,9 @@
             "cassone_fino_16_metri",
             "cassone_fino_22_metri",
             "cassone_oltre_22_metri"
-          ]
+          ],
+          "tfr_relevant": false,
+          "extra_months_in_tfr": true
         },
         {
           "code": "CASSONE_10_16",
@@ -2999,7 +3028,7 @@
               "section": "Art. 52 a); Art. 20 Gruppo C) lavori in cassoni ad aria compressa",
               "quote": "Agli impiegati destinati a prestare la loro opera, continuativamente e nelle stesse condizioni di lavoro degli operai, in alta montagna, nell’interno di cassoni ad aria compressa o in galleria, spetta: a) per lavori in alta montagna e nei cassoni ad aria compressa: lo stesso trattamento economico, in percentuale o in cifra, stabilito per gli operai dai contratti collettivi [...] Le percentuali devono essere computate sugli elementi di cui ai nn. 1, 2, 3, 4, 5, 6 e 8 dell’art. 44; b) per lavori in galleria: una indennità di euro 25,82 mensili. Le predette indennità vengono assorbite oltre che da quelle eventualmente corrisposte per lo stesso titolo, anche da superminimi in atto che non siano dati a titolo di merito o per altri motivi specifici. [p. 43] Gruppo C) – lavori in cassoni ad aria compressa Le indennità percentuali da corrispondersi, in aggiunta alla retribuzione, al personale addetto ai lavori in cassoni ad aria compressa sono quelle di cui alla seguente tabella: [p. 44] a) da 0 a 10 metri [...] 54 b) da oltre 10 a 16 metri. [...] 72 c) da oltre 16 a 22 metri. [...] 120 d) oltre 22 metri [...] 180 [p. 45] Le percentuali di cui al presente articolo – eccezione fatta per quella relativa alla pioggia o neve – non sono cumulabili e, cioè, la maggiore assorbe la minore"
             },
-            "transformation": "0.72 of the Art. 44 elements 1, 2, 3, 4, 5, 6 and 8 (minimo, the superminimi the caller states as individual elements, ex contingenza, the provincial premio_produzione and the scatti) a month, to the impiegato working continuously in compressed-air caissons da oltre 10 a 16 metri (role cassone_fino_16_metri): the national percentage of the operai (Art. 20 C). The percentages do not add up, the higher absorbs the lower: a higher band excludes the lower. The absorption by the superminimi not given for merit or another specific reason (Art. 52) leaves the worker the higher of the two: the employer states such a superminimo net of the allowance. Art. 44 n. 13: in the extra months and the TFR.",
+            "transformation": "0.72 of the Art. 44 elements 1, 2, 3, 4, 5, 6 and 8 (minimo, the superminimi the caller states as individual elements, ex contingenza, the provincial premio_produzione and the scatti) a month, to the impiegato working continuously in compressed-air caissons da oltre 10 a 16 metri (role cassone_fino_16_metri): the national percentage of the operai (Art. 20 C). The percentages do not add up, the higher absorbs the lower: a higher band excludes the lower. The absorption by the superminimi not given for merit or another specific reason (Art. 52) leaves the worker the higher of the two: the employer states such a superminimo net of the allowance. Art. 44 n. 13: in the extra months. Out of the monthly base of the TFR: art. 72 (coordinated text of 2025, PDF p. 54) takes 'esclusivamente' the elements it lists, and of the three of art. 52 it lists the tunnel and the high mountain only; the extra months are listed whole. For the operai art. 33 lists the caissons.",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
@@ -3014,7 +3043,9 @@
           "excluded_roles": [
             "cassone_fino_22_metri",
             "cassone_oltre_22_metri"
-          ]
+          ],
+          "tfr_relevant": false,
+          "extra_months_in_tfr": true
         },
         {
           "code": "CASSONE_16_22",
@@ -3051,7 +3082,7 @@
               "section": "Art. 52 a); Art. 20 Gruppo C) lavori in cassoni ad aria compressa",
               "quote": "Agli impiegati destinati a prestare la loro opera, continuativamente e nelle stesse condizioni di lavoro degli operai, in alta montagna, nell’interno di cassoni ad aria compressa o in galleria, spetta: a) per lavori in alta montagna e nei cassoni ad aria compressa: lo stesso trattamento economico, in percentuale o in cifra, stabilito per gli operai dai contratti collettivi [...] Le percentuali devono essere computate sugli elementi di cui ai nn. 1, 2, 3, 4, 5, 6 e 8 dell’art. 44; b) per lavori in galleria: una indennità di euro 25,82 mensili. Le predette indennità vengono assorbite oltre che da quelle eventualmente corrisposte per lo stesso titolo, anche da superminimi in atto che non siano dati a titolo di merito o per altri motivi specifici. [p. 43] Gruppo C) – lavori in cassoni ad aria compressa Le indennità percentuali da corrispondersi, in aggiunta alla retribuzione, al personale addetto ai lavori in cassoni ad aria compressa sono quelle di cui alla seguente tabella: [p. 44] a) da 0 a 10 metri [...] 54 b) da oltre 10 a 16 metri. [...] 72 c) da oltre 16 a 22 metri. [...] 120 d) oltre 22 metri [...] 180 [p. 45] Le percentuali di cui al presente articolo – eccezione fatta per quella relativa alla pioggia o neve – non sono cumulabili e, cioè, la maggiore assorbe la minore"
             },
-            "transformation": "1.20 of the Art. 44 elements 1, 2, 3, 4, 5, 6 and 8 (minimo, the superminimi the caller states as individual elements, ex contingenza, the provincial premio_produzione and the scatti) a month, to the impiegato working continuously in compressed-air caissons da oltre 16 a 22 metri (role cassone_fino_22_metri): the national percentage of the operai (Art. 20 C). The percentages do not add up, the higher absorbs the lower: a higher band excludes the lower. The absorption by the superminimi not given for merit or another specific reason (Art. 52) leaves the worker the higher of the two: the employer states such a superminimo net of the allowance. Art. 44 n. 13: in the extra months and the TFR.",
+            "transformation": "1.20 of the Art. 44 elements 1, 2, 3, 4, 5, 6 and 8 (minimo, the superminimi the caller states as individual elements, ex contingenza, the provincial premio_produzione and the scatti) a month, to the impiegato working continuously in compressed-air caissons da oltre 16 a 22 metri (role cassone_fino_22_metri): the national percentage of the operai (Art. 20 C). The percentages do not add up, the higher absorbs the lower: a higher band excludes the lower. The absorption by the superminimi not given for merit or another specific reason (Art. 52) leaves the worker the higher of the two: the employer states such a superminimo net of the allowance. Art. 44 n. 13: in the extra months. Out of the monthly base of the TFR: art. 72 (coordinated text of 2025, PDF p. 54) takes 'esclusivamente' the elements it lists, and of the three of art. 52 it lists the tunnel and the high mountain only; the extra months are listed whole. For the operai art. 33 lists the caissons.",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
@@ -3065,7 +3096,9 @@
           "apprenticeship_pct_relevant": true,
           "excluded_roles": [
             "cassone_oltre_22_metri"
-          ]
+          ],
+          "tfr_relevant": false,
+          "extra_months_in_tfr": true
         },
         {
           "code": "CASSONE_OLTRE_22",
@@ -3102,7 +3135,7 @@
               "section": "Art. 52 a); Art. 20 Gruppo C) lavori in cassoni ad aria compressa",
               "quote": "Agli impiegati destinati a prestare la loro opera, continuativamente e nelle stesse condizioni di lavoro degli operai, in alta montagna, nell’interno di cassoni ad aria compressa o in galleria, spetta: a) per lavori in alta montagna e nei cassoni ad aria compressa: lo stesso trattamento economico, in percentuale o in cifra, stabilito per gli operai dai contratti collettivi [...] Le percentuali devono essere computate sugli elementi di cui ai nn. 1, 2, 3, 4, 5, 6 e 8 dell’art. 44; b) per lavori in galleria: una indennità di euro 25,82 mensili. Le predette indennità vengono assorbite oltre che da quelle eventualmente corrisposte per lo stesso titolo, anche da superminimi in atto che non siano dati a titolo di merito o per altri motivi specifici. [p. 43] Gruppo C) – lavori in cassoni ad aria compressa Le indennità percentuali da corrispondersi, in aggiunta alla retribuzione, al personale addetto ai lavori in cassoni ad aria compressa sono quelle di cui alla seguente tabella: [p. 44] a) da 0 a 10 metri [...] 54 b) da oltre 10 a 16 metri. [...] 72 c) da oltre 16 a 22 metri. [...] 120 d) oltre 22 metri [...] 180 [p. 45] Le percentuali di cui al presente articolo – eccezione fatta per quella relativa alla pioggia o neve – non sono cumulabili e, cioè, la maggiore assorbe la minore"
             },
-            "transformation": "1.80 of the Art. 44 elements 1, 2, 3, 4, 5, 6 and 8 (minimo, the superminimi the caller states as individual elements, ex contingenza, the provincial premio_produzione and the scatti) a month, to the impiegato working continuously in compressed-air caissons oltre 22 metri (role cassone_oltre_22_metri): the national percentage of the operai (Art. 20 C). The percentages do not add up, the higher absorbs the lower: a higher band excludes the lower. The absorption by the superminimi not given for merit or another specific reason (Art. 52) leaves the worker the higher of the two: the employer states such a superminimo net of the allowance. Art. 44 n. 13: in the extra months and the TFR.",
+            "transformation": "1.80 of the Art. 44 elements 1, 2, 3, 4, 5, 6 and 8 (minimo, the superminimi the caller states as individual elements, ex contingenza, the provincial premio_produzione and the scatti) a month, to the impiegato working continuously in compressed-air caissons oltre 22 metri (role cassone_oltre_22_metri): the national percentage of the operai (Art. 20 C). The percentages do not add up, the higher absorbs the lower: a higher band excludes the lower. The absorption by the superminimi not given for merit or another specific reason (Art. 52) leaves the worker the higher of the two: the employer states such a superminimo net of the allowance. Art. 44 n. 13: in the extra months. Out of the monthly base of the TFR: art. 72 (coordinated text of 2025, PDF p. 54) takes 'esclusivamente' the elements it lists, and of the three of art. 52 it lists the tunnel and the high mountain only; the extra months are listed whole. For the operai art. 33 lists the caissons.",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
@@ -3113,7 +3146,9 @@
               "review_id": "2026-12-07-ai-edilizia-ance-impiegati-special-allowances"
             }
           },
-          "apprenticeship_pct_relevant": true
+          "apprenticeship_pct_relevant": true,
+          "tfr_relevant": false,
+          "extra_months_in_tfr": true
         },
         {
           "code": "EDR",
@@ -3144,7 +3179,7 @@
               "section": "Tabella n. 2/2025 impiegati, row 3) E.D.R.",
               "quote": "3) E.D.R. 10,33 10,33 10,33 10,33 10,33 10,33 10,33"
             },
-            "transformation": "Frozen national element of EUR 10.33 a month, read from the ANCE provincial tables (Sassari 1 February 2025, Ragusa 1 March 2026). Outside the TFR base: it is not among the elements Art. 33 (operai) and Art. 72 (impiegati) list 'esclusivamente'. Art. 92 includes the EDR in the base of the apprenticeship percentages.",
+            "transformation": "Frozen national element of EUR 10.33 a month, read from the ANCE provincial tables (Sassari 1 February 2025, Ragusa 1 March 2026). Outside the TFR base: it is not among the elements Art. 33 (operai) and Art. 72 (impiegati) list 'esclusivamente'; the tredicesima and the premio annuo, listed whole, bring theirs in. Art. 92 includes the EDR in the base of the apprenticeship percentages.",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
@@ -3152,7 +3187,8 @@
               "effective_from": "2025-02-01",
               "verification_status": "unverified"
             }
-          }
+          },
+          "extra_months_in_tfr": true
         }
       ],
       "category": "impiegato",
@@ -3495,7 +3531,7 @@
               "section": "Art. 52 a); Art. 20 Gruppo C) lavori in cassoni ad aria compressa",
               "quote": "Agli impiegati destinati a prestare la loro opera, continuativamente e nelle stesse condizioni di lavoro degli operai, in alta montagna, nell’interno di cassoni ad aria compressa o in galleria, spetta: a) per lavori in alta montagna e nei cassoni ad aria compressa: lo stesso trattamento economico, in percentuale o in cifra, stabilito per gli operai dai contratti collettivi [...] Le percentuali devono essere computate sugli elementi di cui ai nn. 1, 2, 3, 4, 5, 6 e 8 dell’art. 44; b) per lavori in galleria: una indennità di euro 25,82 mensili. Le predette indennità vengono assorbite oltre che da quelle eventualmente corrisposte per lo stesso titolo, anche da superminimi in atto che non siano dati a titolo di merito o per altri motivi specifici. [p. 43] Gruppo C) – lavori in cassoni ad aria compressa Le indennità percentuali da corrispondersi, in aggiunta alla retribuzione, al personale addetto ai lavori in cassoni ad aria compressa sono quelle di cui alla seguente tabella: [p. 44] a) da 0 a 10 metri [...] 54 b) da oltre 10 a 16 metri. [...] 72 c) da oltre 16 a 22 metri. [...] 120 d) oltre 22 metri [...] 180 [p. 45] Le percentuali di cui al presente articolo – eccezione fatta per quella relativa alla pioggia o neve – non sono cumulabili e, cioè, la maggiore assorbe la minore"
             },
-            "transformation": "0.54 of the Art. 44 elements 1, 2, 3, 4, 5, 6 and 8 (minimo, the superminimi the caller states as individual elements, ex contingenza, the provincial premio_produzione and the scatti) a month, to the impiegato working continuously in compressed-air caissons da 0 a 10 metri (role cassone_fino_10_metri): the national percentage of the operai (Art. 20 C). The percentages do not add up, the higher absorbs the lower: a higher band excludes the lower. The absorption by the superminimi not given for merit or another specific reason (Art. 52) leaves the worker the higher of the two: the employer states such a superminimo net of the allowance. Art. 44 n. 13: in the extra months and the TFR.",
+            "transformation": "0.54 of the Art. 44 elements 1, 2, 3, 4, 5, 6 and 8 (minimo, the superminimi the caller states as individual elements, ex contingenza, the provincial premio_produzione and the scatti) a month, to the impiegato working continuously in compressed-air caissons da 0 a 10 metri (role cassone_fino_10_metri): the national percentage of the operai (Art. 20 C). The percentages do not add up, the higher absorbs the lower: a higher band excludes the lower. The absorption by the superminimi not given for merit or another specific reason (Art. 52) leaves the worker the higher of the two: the employer states such a superminimo net of the allowance. Art. 44 n. 13: in the extra months. Out of the monthly base of the TFR: art. 72 (coordinated text of 2025, PDF p. 54) takes 'esclusivamente' the elements it lists, and of the three of art. 52 it lists the tunnel and the high mountain only; the extra months are listed whole. For the operai art. 33 lists the caissons.",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
@@ -3511,7 +3547,9 @@
             "cassone_fino_16_metri",
             "cassone_fino_22_metri",
             "cassone_oltre_22_metri"
-          ]
+          ],
+          "tfr_relevant": false,
+          "extra_months_in_tfr": true
         },
         {
           "code": "CASSONE_10_16",
@@ -3548,7 +3586,7 @@
               "section": "Art. 52 a); Art. 20 Gruppo C) lavori in cassoni ad aria compressa",
               "quote": "Agli impiegati destinati a prestare la loro opera, continuativamente e nelle stesse condizioni di lavoro degli operai, in alta montagna, nell’interno di cassoni ad aria compressa o in galleria, spetta: a) per lavori in alta montagna e nei cassoni ad aria compressa: lo stesso trattamento economico, in percentuale o in cifra, stabilito per gli operai dai contratti collettivi [...] Le percentuali devono essere computate sugli elementi di cui ai nn. 1, 2, 3, 4, 5, 6 e 8 dell’art. 44; b) per lavori in galleria: una indennità di euro 25,82 mensili. Le predette indennità vengono assorbite oltre che da quelle eventualmente corrisposte per lo stesso titolo, anche da superminimi in atto che non siano dati a titolo di merito o per altri motivi specifici. [p. 43] Gruppo C) – lavori in cassoni ad aria compressa Le indennità percentuali da corrispondersi, in aggiunta alla retribuzione, al personale addetto ai lavori in cassoni ad aria compressa sono quelle di cui alla seguente tabella: [p. 44] a) da 0 a 10 metri [...] 54 b) da oltre 10 a 16 metri. [...] 72 c) da oltre 16 a 22 metri. [...] 120 d) oltre 22 metri [...] 180 [p. 45] Le percentuali di cui al presente articolo – eccezione fatta per quella relativa alla pioggia o neve – non sono cumulabili e, cioè, la maggiore assorbe la minore"
             },
-            "transformation": "0.72 of the Art. 44 elements 1, 2, 3, 4, 5, 6 and 8 (minimo, the superminimi the caller states as individual elements, ex contingenza, the provincial premio_produzione and the scatti) a month, to the impiegato working continuously in compressed-air caissons da oltre 10 a 16 metri (role cassone_fino_16_metri): the national percentage of the operai (Art. 20 C). The percentages do not add up, the higher absorbs the lower: a higher band excludes the lower. The absorption by the superminimi not given for merit or another specific reason (Art. 52) leaves the worker the higher of the two: the employer states such a superminimo net of the allowance. Art. 44 n. 13: in the extra months and the TFR.",
+            "transformation": "0.72 of the Art. 44 elements 1, 2, 3, 4, 5, 6 and 8 (minimo, the superminimi the caller states as individual elements, ex contingenza, the provincial premio_produzione and the scatti) a month, to the impiegato working continuously in compressed-air caissons da oltre 10 a 16 metri (role cassone_fino_16_metri): the national percentage of the operai (Art. 20 C). The percentages do not add up, the higher absorbs the lower: a higher band excludes the lower. The absorption by the superminimi not given for merit or another specific reason (Art. 52) leaves the worker the higher of the two: the employer states such a superminimo net of the allowance. Art. 44 n. 13: in the extra months. Out of the monthly base of the TFR: art. 72 (coordinated text of 2025, PDF p. 54) takes 'esclusivamente' the elements it lists, and of the three of art. 52 it lists the tunnel and the high mountain only; the extra months are listed whole. For the operai art. 33 lists the caissons.",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
@@ -3563,7 +3601,9 @@
           "excluded_roles": [
             "cassone_fino_22_metri",
             "cassone_oltre_22_metri"
-          ]
+          ],
+          "tfr_relevant": false,
+          "extra_months_in_tfr": true
         },
         {
           "code": "CASSONE_16_22",
@@ -3600,7 +3640,7 @@
               "section": "Art. 52 a); Art. 20 Gruppo C) lavori in cassoni ad aria compressa",
               "quote": "Agli impiegati destinati a prestare la loro opera, continuativamente e nelle stesse condizioni di lavoro degli operai, in alta montagna, nell’interno di cassoni ad aria compressa o in galleria, spetta: a) per lavori in alta montagna e nei cassoni ad aria compressa: lo stesso trattamento economico, in percentuale o in cifra, stabilito per gli operai dai contratti collettivi [...] Le percentuali devono essere computate sugli elementi di cui ai nn. 1, 2, 3, 4, 5, 6 e 8 dell’art. 44; b) per lavori in galleria: una indennità di euro 25,82 mensili. Le predette indennità vengono assorbite oltre che da quelle eventualmente corrisposte per lo stesso titolo, anche da superminimi in atto che non siano dati a titolo di merito o per altri motivi specifici. [p. 43] Gruppo C) – lavori in cassoni ad aria compressa Le indennità percentuali da corrispondersi, in aggiunta alla retribuzione, al personale addetto ai lavori in cassoni ad aria compressa sono quelle di cui alla seguente tabella: [p. 44] a) da 0 a 10 metri [...] 54 b) da oltre 10 a 16 metri. [...] 72 c) da oltre 16 a 22 metri. [...] 120 d) oltre 22 metri [...] 180 [p. 45] Le percentuali di cui al presente articolo – eccezione fatta per quella relativa alla pioggia o neve – non sono cumulabili e, cioè, la maggiore assorbe la minore"
             },
-            "transformation": "1.20 of the Art. 44 elements 1, 2, 3, 4, 5, 6 and 8 (minimo, the superminimi the caller states as individual elements, ex contingenza, the provincial premio_produzione and the scatti) a month, to the impiegato working continuously in compressed-air caissons da oltre 16 a 22 metri (role cassone_fino_22_metri): the national percentage of the operai (Art. 20 C). The percentages do not add up, the higher absorbs the lower: a higher band excludes the lower. The absorption by the superminimi not given for merit or another specific reason (Art. 52) leaves the worker the higher of the two: the employer states such a superminimo net of the allowance. Art. 44 n. 13: in the extra months and the TFR.",
+            "transformation": "1.20 of the Art. 44 elements 1, 2, 3, 4, 5, 6 and 8 (minimo, the superminimi the caller states as individual elements, ex contingenza, the provincial premio_produzione and the scatti) a month, to the impiegato working continuously in compressed-air caissons da oltre 16 a 22 metri (role cassone_fino_22_metri): the national percentage of the operai (Art. 20 C). The percentages do not add up, the higher absorbs the lower: a higher band excludes the lower. The absorption by the superminimi not given for merit or another specific reason (Art. 52) leaves the worker the higher of the two: the employer states such a superminimo net of the allowance. Art. 44 n. 13: in the extra months. Out of the monthly base of the TFR: art. 72 (coordinated text of 2025, PDF p. 54) takes 'esclusivamente' the elements it lists, and of the three of art. 52 it lists the tunnel and the high mountain only; the extra months are listed whole. For the operai art. 33 lists the caissons.",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
@@ -3614,7 +3654,9 @@
           "apprenticeship_pct_relevant": true,
           "excluded_roles": [
             "cassone_oltre_22_metri"
-          ]
+          ],
+          "tfr_relevant": false,
+          "extra_months_in_tfr": true
         },
         {
           "code": "CASSONE_OLTRE_22",
@@ -3651,7 +3693,7 @@
               "section": "Art. 52 a); Art. 20 Gruppo C) lavori in cassoni ad aria compressa",
               "quote": "Agli impiegati destinati a prestare la loro opera, continuativamente e nelle stesse condizioni di lavoro degli operai, in alta montagna, nell’interno di cassoni ad aria compressa o in galleria, spetta: a) per lavori in alta montagna e nei cassoni ad aria compressa: lo stesso trattamento economico, in percentuale o in cifra, stabilito per gli operai dai contratti collettivi [...] Le percentuali devono essere computate sugli elementi di cui ai nn. 1, 2, 3, 4, 5, 6 e 8 dell’art. 44; b) per lavori in galleria: una indennità di euro 25,82 mensili. Le predette indennità vengono assorbite oltre che da quelle eventualmente corrisposte per lo stesso titolo, anche da superminimi in atto che non siano dati a titolo di merito o per altri motivi specifici. [p. 43] Gruppo C) – lavori in cassoni ad aria compressa Le indennità percentuali da corrispondersi, in aggiunta alla retribuzione, al personale addetto ai lavori in cassoni ad aria compressa sono quelle di cui alla seguente tabella: [p. 44] a) da 0 a 10 metri [...] 54 b) da oltre 10 a 16 metri. [...] 72 c) da oltre 16 a 22 metri. [...] 120 d) oltre 22 metri [...] 180 [p. 45] Le percentuali di cui al presente articolo – eccezione fatta per quella relativa alla pioggia o neve – non sono cumulabili e, cioè, la maggiore assorbe la minore"
             },
-            "transformation": "1.80 of the Art. 44 elements 1, 2, 3, 4, 5, 6 and 8 (minimo, the superminimi the caller states as individual elements, ex contingenza, the provincial premio_produzione and the scatti) a month, to the impiegato working continuously in compressed-air caissons oltre 22 metri (role cassone_oltre_22_metri): the national percentage of the operai (Art. 20 C). The percentages do not add up, the higher absorbs the lower: a higher band excludes the lower. The absorption by the superminimi not given for merit or another specific reason (Art. 52) leaves the worker the higher of the two: the employer states such a superminimo net of the allowance. Art. 44 n. 13: in the extra months and the TFR.",
+            "transformation": "1.80 of the Art. 44 elements 1, 2, 3, 4, 5, 6 and 8 (minimo, the superminimi the caller states as individual elements, ex contingenza, the provincial premio_produzione and the scatti) a month, to the impiegato working continuously in compressed-air caissons oltre 22 metri (role cassone_oltre_22_metri): the national percentage of the operai (Art. 20 C). The percentages do not add up, the higher absorbs the lower: a higher band excludes the lower. The absorption by the superminimi not given for merit or another specific reason (Art. 52) leaves the worker the higher of the two: the employer states such a superminimo net of the allowance. Art. 44 n. 13: in the extra months. Out of the monthly base of the TFR: art. 72 (coordinated text of 2025, PDF p. 54) takes 'esclusivamente' the elements it lists, and of the three of art. 52 it lists the tunnel and the high mountain only; the extra months are listed whole. For the operai art. 33 lists the caissons.",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
@@ -3662,7 +3704,9 @@
               "review_id": "2026-12-07-ai-edilizia-ance-impiegati-special-allowances"
             }
           },
-          "apprenticeship_pct_relevant": true
+          "apprenticeship_pct_relevant": true,
+          "tfr_relevant": false,
+          "extra_months_in_tfr": true
         },
         {
           "code": "EDR",
@@ -3693,7 +3737,7 @@
               "section": "Tabella n. 2/2025 impiegati, row 3) E.D.R.",
               "quote": "3) E.D.R. 10,33 10,33 10,33 10,33 10,33 10,33 10,33"
             },
-            "transformation": "Frozen national element of EUR 10.33 a month, read from the ANCE provincial tables (Sassari 1 February 2025, Ragusa 1 March 2026). Outside the TFR base: it is not among the elements Art. 33 (operai) and Art. 72 (impiegati) list 'esclusivamente'. Art. 92 includes the EDR in the base of the apprenticeship percentages.",
+            "transformation": "Frozen national element of EUR 10.33 a month, read from the ANCE provincial tables (Sassari 1 February 2025, Ragusa 1 March 2026). Outside the TFR base: it is not among the elements Art. 33 (operai) and Art. 72 (impiegati) list 'esclusivamente'; the tredicesima and the premio annuo, listed whole, bring theirs in. Art. 92 includes the EDR in the base of the apprenticeship percentages.",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
@@ -3701,7 +3745,8 @@
               "effective_from": "2025-02-01",
               "verification_status": "unverified"
             }
-          }
+          },
+          "extra_months_in_tfr": true
         }
       ],
       "category": "impiegato",
@@ -4044,7 +4089,7 @@
               "section": "Art. 52 a); Art. 20 Gruppo C) lavori in cassoni ad aria compressa",
               "quote": "Agli impiegati destinati a prestare la loro opera, continuativamente e nelle stesse condizioni di lavoro degli operai, in alta montagna, nell’interno di cassoni ad aria compressa o in galleria, spetta: a) per lavori in alta montagna e nei cassoni ad aria compressa: lo stesso trattamento economico, in percentuale o in cifra, stabilito per gli operai dai contratti collettivi [...] Le percentuali devono essere computate sugli elementi di cui ai nn. 1, 2, 3, 4, 5, 6 e 8 dell’art. 44; b) per lavori in galleria: una indennità di euro 25,82 mensili. Le predette indennità vengono assorbite oltre che da quelle eventualmente corrisposte per lo stesso titolo, anche da superminimi in atto che non siano dati a titolo di merito o per altri motivi specifici. [p. 43] Gruppo C) – lavori in cassoni ad aria compressa Le indennità percentuali da corrispondersi, in aggiunta alla retribuzione, al personale addetto ai lavori in cassoni ad aria compressa sono quelle di cui alla seguente tabella: [p. 44] a) da 0 a 10 metri [...] 54 b) da oltre 10 a 16 metri. [...] 72 c) da oltre 16 a 22 metri. [...] 120 d) oltre 22 metri [...] 180 [p. 45] Le percentuali di cui al presente articolo – eccezione fatta per quella relativa alla pioggia o neve – non sono cumulabili e, cioè, la maggiore assorbe la minore"
             },
-            "transformation": "0.54 of the Art. 44 elements 1, 2, 3, 4, 5, 6 and 8 (minimo, the superminimi the caller states as individual elements, ex contingenza, the provincial premio_produzione and the scatti) a month, to the impiegato working continuously in compressed-air caissons da 0 a 10 metri (role cassone_fino_10_metri): the national percentage of the operai (Art. 20 C). The percentages do not add up, the higher absorbs the lower: a higher band excludes the lower. The absorption by the superminimi not given for merit or another specific reason (Art. 52) leaves the worker the higher of the two: the employer states such a superminimo net of the allowance. Art. 44 n. 13: in the extra months and the TFR.",
+            "transformation": "0.54 of the Art. 44 elements 1, 2, 3, 4, 5, 6 and 8 (minimo, the superminimi the caller states as individual elements, ex contingenza, the provincial premio_produzione and the scatti) a month, to the impiegato working continuously in compressed-air caissons da 0 a 10 metri (role cassone_fino_10_metri): the national percentage of the operai (Art. 20 C). The percentages do not add up, the higher absorbs the lower: a higher band excludes the lower. The absorption by the superminimi not given for merit or another specific reason (Art. 52) leaves the worker the higher of the two: the employer states such a superminimo net of the allowance. Art. 44 n. 13: in the extra months. Out of the monthly base of the TFR: art. 72 (coordinated text of 2025, PDF p. 54) takes 'esclusivamente' the elements it lists, and of the three of art. 52 it lists the tunnel and the high mountain only; the extra months are listed whole. For the operai art. 33 lists the caissons.",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
@@ -4060,7 +4105,9 @@
             "cassone_fino_16_metri",
             "cassone_fino_22_metri",
             "cassone_oltre_22_metri"
-          ]
+          ],
+          "tfr_relevant": false,
+          "extra_months_in_tfr": true
         },
         {
           "code": "CASSONE_10_16",
@@ -4097,7 +4144,7 @@
               "section": "Art. 52 a); Art. 20 Gruppo C) lavori in cassoni ad aria compressa",
               "quote": "Agli impiegati destinati a prestare la loro opera, continuativamente e nelle stesse condizioni di lavoro degli operai, in alta montagna, nell’interno di cassoni ad aria compressa o in galleria, spetta: a) per lavori in alta montagna e nei cassoni ad aria compressa: lo stesso trattamento economico, in percentuale o in cifra, stabilito per gli operai dai contratti collettivi [...] Le percentuali devono essere computate sugli elementi di cui ai nn. 1, 2, 3, 4, 5, 6 e 8 dell’art. 44; b) per lavori in galleria: una indennità di euro 25,82 mensili. Le predette indennità vengono assorbite oltre che da quelle eventualmente corrisposte per lo stesso titolo, anche da superminimi in atto che non siano dati a titolo di merito o per altri motivi specifici. [p. 43] Gruppo C) – lavori in cassoni ad aria compressa Le indennità percentuali da corrispondersi, in aggiunta alla retribuzione, al personale addetto ai lavori in cassoni ad aria compressa sono quelle di cui alla seguente tabella: [p. 44] a) da 0 a 10 metri [...] 54 b) da oltre 10 a 16 metri. [...] 72 c) da oltre 16 a 22 metri. [...] 120 d) oltre 22 metri [...] 180 [p. 45] Le percentuali di cui al presente articolo – eccezione fatta per quella relativa alla pioggia o neve – non sono cumulabili e, cioè, la maggiore assorbe la minore"
             },
-            "transformation": "0.72 of the Art. 44 elements 1, 2, 3, 4, 5, 6 and 8 (minimo, the superminimi the caller states as individual elements, ex contingenza, the provincial premio_produzione and the scatti) a month, to the impiegato working continuously in compressed-air caissons da oltre 10 a 16 metri (role cassone_fino_16_metri): the national percentage of the operai (Art. 20 C). The percentages do not add up, the higher absorbs the lower: a higher band excludes the lower. The absorption by the superminimi not given for merit or another specific reason (Art. 52) leaves the worker the higher of the two: the employer states such a superminimo net of the allowance. Art. 44 n. 13: in the extra months and the TFR.",
+            "transformation": "0.72 of the Art. 44 elements 1, 2, 3, 4, 5, 6 and 8 (minimo, the superminimi the caller states as individual elements, ex contingenza, the provincial premio_produzione and the scatti) a month, to the impiegato working continuously in compressed-air caissons da oltre 10 a 16 metri (role cassone_fino_16_metri): the national percentage of the operai (Art. 20 C). The percentages do not add up, the higher absorbs the lower: a higher band excludes the lower. The absorption by the superminimi not given for merit or another specific reason (Art. 52) leaves the worker the higher of the two: the employer states such a superminimo net of the allowance. Art. 44 n. 13: in the extra months. Out of the monthly base of the TFR: art. 72 (coordinated text of 2025, PDF p. 54) takes 'esclusivamente' the elements it lists, and of the three of art. 52 it lists the tunnel and the high mountain only; the extra months are listed whole. For the operai art. 33 lists the caissons.",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
@@ -4112,7 +4159,9 @@
           "excluded_roles": [
             "cassone_fino_22_metri",
             "cassone_oltre_22_metri"
-          ]
+          ],
+          "tfr_relevant": false,
+          "extra_months_in_tfr": true
         },
         {
           "code": "CASSONE_16_22",
@@ -4149,7 +4198,7 @@
               "section": "Art. 52 a); Art. 20 Gruppo C) lavori in cassoni ad aria compressa",
               "quote": "Agli impiegati destinati a prestare la loro opera, continuativamente e nelle stesse condizioni di lavoro degli operai, in alta montagna, nell’interno di cassoni ad aria compressa o in galleria, spetta: a) per lavori in alta montagna e nei cassoni ad aria compressa: lo stesso trattamento economico, in percentuale o in cifra, stabilito per gli operai dai contratti collettivi [...] Le percentuali devono essere computate sugli elementi di cui ai nn. 1, 2, 3, 4, 5, 6 e 8 dell’art. 44; b) per lavori in galleria: una indennità di euro 25,82 mensili. Le predette indennità vengono assorbite oltre che da quelle eventualmente corrisposte per lo stesso titolo, anche da superminimi in atto che non siano dati a titolo di merito o per altri motivi specifici. [p. 43] Gruppo C) – lavori in cassoni ad aria compressa Le indennità percentuali da corrispondersi, in aggiunta alla retribuzione, al personale addetto ai lavori in cassoni ad aria compressa sono quelle di cui alla seguente tabella: [p. 44] a) da 0 a 10 metri [...] 54 b) da oltre 10 a 16 metri. [...] 72 c) da oltre 16 a 22 metri. [...] 120 d) oltre 22 metri [...] 180 [p. 45] Le percentuali di cui al presente articolo – eccezione fatta per quella relativa alla pioggia o neve – non sono cumulabili e, cioè, la maggiore assorbe la minore"
             },
-            "transformation": "1.20 of the Art. 44 elements 1, 2, 3, 4, 5, 6 and 8 (minimo, the superminimi the caller states as individual elements, ex contingenza, the provincial premio_produzione and the scatti) a month, to the impiegato working continuously in compressed-air caissons da oltre 16 a 22 metri (role cassone_fino_22_metri): the national percentage of the operai (Art. 20 C). The percentages do not add up, the higher absorbs the lower: a higher band excludes the lower. The absorption by the superminimi not given for merit or another specific reason (Art. 52) leaves the worker the higher of the two: the employer states such a superminimo net of the allowance. Art. 44 n. 13: in the extra months and the TFR.",
+            "transformation": "1.20 of the Art. 44 elements 1, 2, 3, 4, 5, 6 and 8 (minimo, the superminimi the caller states as individual elements, ex contingenza, the provincial premio_produzione and the scatti) a month, to the impiegato working continuously in compressed-air caissons da oltre 16 a 22 metri (role cassone_fino_22_metri): the national percentage of the operai (Art. 20 C). The percentages do not add up, the higher absorbs the lower: a higher band excludes the lower. The absorption by the superminimi not given for merit or another specific reason (Art. 52) leaves the worker the higher of the two: the employer states such a superminimo net of the allowance. Art. 44 n. 13: in the extra months. Out of the monthly base of the TFR: art. 72 (coordinated text of 2025, PDF p. 54) takes 'esclusivamente' the elements it lists, and of the three of art. 52 it lists the tunnel and the high mountain only; the extra months are listed whole. For the operai art. 33 lists the caissons.",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
@@ -4163,7 +4212,9 @@
           "apprenticeship_pct_relevant": true,
           "excluded_roles": [
             "cassone_oltre_22_metri"
-          ]
+          ],
+          "tfr_relevant": false,
+          "extra_months_in_tfr": true
         },
         {
           "code": "CASSONE_OLTRE_22",
@@ -4200,7 +4251,7 @@
               "section": "Art. 52 a); Art. 20 Gruppo C) lavori in cassoni ad aria compressa",
               "quote": "Agli impiegati destinati a prestare la loro opera, continuativamente e nelle stesse condizioni di lavoro degli operai, in alta montagna, nell’interno di cassoni ad aria compressa o in galleria, spetta: a) per lavori in alta montagna e nei cassoni ad aria compressa: lo stesso trattamento economico, in percentuale o in cifra, stabilito per gli operai dai contratti collettivi [...] Le percentuali devono essere computate sugli elementi di cui ai nn. 1, 2, 3, 4, 5, 6 e 8 dell’art. 44; b) per lavori in galleria: una indennità di euro 25,82 mensili. Le predette indennità vengono assorbite oltre che da quelle eventualmente corrisposte per lo stesso titolo, anche da superminimi in atto che non siano dati a titolo di merito o per altri motivi specifici. [p. 43] Gruppo C) – lavori in cassoni ad aria compressa Le indennità percentuali da corrispondersi, in aggiunta alla retribuzione, al personale addetto ai lavori in cassoni ad aria compressa sono quelle di cui alla seguente tabella: [p. 44] a) da 0 a 10 metri [...] 54 b) da oltre 10 a 16 metri. [...] 72 c) da oltre 16 a 22 metri. [...] 120 d) oltre 22 metri [...] 180 [p. 45] Le percentuali di cui al presente articolo – eccezione fatta per quella relativa alla pioggia o neve – non sono cumulabili e, cioè, la maggiore assorbe la minore"
             },
-            "transformation": "1.80 of the Art. 44 elements 1, 2, 3, 4, 5, 6 and 8 (minimo, the superminimi the caller states as individual elements, ex contingenza, the provincial premio_produzione and the scatti) a month, to the impiegato working continuously in compressed-air caissons oltre 22 metri (role cassone_oltre_22_metri): the national percentage of the operai (Art. 20 C). The percentages do not add up, the higher absorbs the lower: a higher band excludes the lower. The absorption by the superminimi not given for merit or another specific reason (Art. 52) leaves the worker the higher of the two: the employer states such a superminimo net of the allowance. Art. 44 n. 13: in the extra months and the TFR.",
+            "transformation": "1.80 of the Art. 44 elements 1, 2, 3, 4, 5, 6 and 8 (minimo, the superminimi the caller states as individual elements, ex contingenza, the provincial premio_produzione and the scatti) a month, to the impiegato working continuously in compressed-air caissons oltre 22 metri (role cassone_oltre_22_metri): the national percentage of the operai (Art. 20 C). The percentages do not add up, the higher absorbs the lower: a higher band excludes the lower. The absorption by the superminimi not given for merit or another specific reason (Art. 52) leaves the worker the higher of the two: the employer states such a superminimo net of the allowance. Art. 44 n. 13: in the extra months. Out of the monthly base of the TFR: art. 72 (coordinated text of 2025, PDF p. 54) takes 'esclusivamente' the elements it lists, and of the three of art. 52 it lists the tunnel and the high mountain only; the extra months are listed whole. For the operai art. 33 lists the caissons.",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
@@ -4211,7 +4262,9 @@
               "review_id": "2026-12-07-ai-edilizia-ance-impiegati-special-allowances"
             }
           },
-          "apprenticeship_pct_relevant": true
+          "apprenticeship_pct_relevant": true,
+          "tfr_relevant": false,
+          "extra_months_in_tfr": true
         },
         {
           "code": "EDR",
@@ -4242,7 +4295,7 @@
               "section": "Tabella n. 2/2025 impiegati, row 3) E.D.R.",
               "quote": "3) E.D.R. 10,33 10,33 10,33 10,33 10,33 10,33 10,33"
             },
-            "transformation": "Frozen national element of EUR 10.33 a month, read from the ANCE provincial tables (Sassari 1 February 2025, Ragusa 1 March 2026). Outside the TFR base: it is not among the elements Art. 33 (operai) and Art. 72 (impiegati) list 'esclusivamente'. Art. 92 includes the EDR in the base of the apprenticeship percentages.",
+            "transformation": "Frozen national element of EUR 10.33 a month, read from the ANCE provincial tables (Sassari 1 February 2025, Ragusa 1 March 2026). Outside the TFR base: it is not among the elements Art. 33 (operai) and Art. 72 (impiegati) list 'esclusivamente'; the tredicesima and the premio annuo, listed whole, bring theirs in. Art. 92 includes the EDR in the base of the apprenticeship percentages.",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
@@ -4250,7 +4303,8 @@
               "effective_from": "2025-02-01",
               "verification_status": "unverified"
             }
-          }
+          },
+          "extra_months_in_tfr": true
         }
       ],
       "category": "impiegato",
@@ -4593,7 +4647,7 @@
               "section": "Art. 52 a); Art. 20 Gruppo C) lavori in cassoni ad aria compressa",
               "quote": "Agli impiegati destinati a prestare la loro opera, continuativamente e nelle stesse condizioni di lavoro degli operai, in alta montagna, nell’interno di cassoni ad aria compressa o in galleria, spetta: a) per lavori in alta montagna e nei cassoni ad aria compressa: lo stesso trattamento economico, in percentuale o in cifra, stabilito per gli operai dai contratti collettivi [...] Le percentuali devono essere computate sugli elementi di cui ai nn. 1, 2, 3, 4, 5, 6 e 8 dell’art. 44; b) per lavori in galleria: una indennità di euro 25,82 mensili. Le predette indennità vengono assorbite oltre che da quelle eventualmente corrisposte per lo stesso titolo, anche da superminimi in atto che non siano dati a titolo di merito o per altri motivi specifici. [p. 43] Gruppo C) – lavori in cassoni ad aria compressa Le indennità percentuali da corrispondersi, in aggiunta alla retribuzione, al personale addetto ai lavori in cassoni ad aria compressa sono quelle di cui alla seguente tabella: [p. 44] a) da 0 a 10 metri [...] 54 b) da oltre 10 a 16 metri. [...] 72 c) da oltre 16 a 22 metri. [...] 120 d) oltre 22 metri [...] 180 [p. 45] Le percentuali di cui al presente articolo – eccezione fatta per quella relativa alla pioggia o neve – non sono cumulabili e, cioè, la maggiore assorbe la minore"
             },
-            "transformation": "0.54 of the Art. 44 elements 1, 2, 3, 4, 5, 6 and 8 (minimo, the superminimi the caller states as individual elements, ex contingenza, the provincial premio_produzione and the scatti) a month, to the impiegato working continuously in compressed-air caissons da 0 a 10 metri (role cassone_fino_10_metri): the national percentage of the operai (Art. 20 C). The percentages do not add up, the higher absorbs the lower: a higher band excludes the lower. The absorption by the superminimi not given for merit or another specific reason (Art. 52) leaves the worker the higher of the two: the employer states such a superminimo net of the allowance. Art. 44 n. 13: in the extra months and the TFR.",
+            "transformation": "0.54 of the Art. 44 elements 1, 2, 3, 4, 5, 6 and 8 (minimo, the superminimi the caller states as individual elements, ex contingenza, the provincial premio_produzione and the scatti) a month, to the impiegato working continuously in compressed-air caissons da 0 a 10 metri (role cassone_fino_10_metri): the national percentage of the operai (Art. 20 C). The percentages do not add up, the higher absorbs the lower: a higher band excludes the lower. The absorption by the superminimi not given for merit or another specific reason (Art. 52) leaves the worker the higher of the two: the employer states such a superminimo net of the allowance. Art. 44 n. 13: in the extra months. Out of the monthly base of the TFR: art. 72 (coordinated text of 2025, PDF p. 54) takes 'esclusivamente' the elements it lists, and of the three of art. 52 it lists the tunnel and the high mountain only; the extra months are listed whole. For the operai art. 33 lists the caissons.",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
@@ -4609,7 +4663,9 @@
             "cassone_fino_16_metri",
             "cassone_fino_22_metri",
             "cassone_oltre_22_metri"
-          ]
+          ],
+          "tfr_relevant": false,
+          "extra_months_in_tfr": true
         },
         {
           "code": "CASSONE_10_16",
@@ -4646,7 +4702,7 @@
               "section": "Art. 52 a); Art. 20 Gruppo C) lavori in cassoni ad aria compressa",
               "quote": "Agli impiegati destinati a prestare la loro opera, continuativamente e nelle stesse condizioni di lavoro degli operai, in alta montagna, nell’interno di cassoni ad aria compressa o in galleria, spetta: a) per lavori in alta montagna e nei cassoni ad aria compressa: lo stesso trattamento economico, in percentuale o in cifra, stabilito per gli operai dai contratti collettivi [...] Le percentuali devono essere computate sugli elementi di cui ai nn. 1, 2, 3, 4, 5, 6 e 8 dell’art. 44; b) per lavori in galleria: una indennità di euro 25,82 mensili. Le predette indennità vengono assorbite oltre che da quelle eventualmente corrisposte per lo stesso titolo, anche da superminimi in atto che non siano dati a titolo di merito o per altri motivi specifici. [p. 43] Gruppo C) – lavori in cassoni ad aria compressa Le indennità percentuali da corrispondersi, in aggiunta alla retribuzione, al personale addetto ai lavori in cassoni ad aria compressa sono quelle di cui alla seguente tabella: [p. 44] a) da 0 a 10 metri [...] 54 b) da oltre 10 a 16 metri. [...] 72 c) da oltre 16 a 22 metri. [...] 120 d) oltre 22 metri [...] 180 [p. 45] Le percentuali di cui al presente articolo – eccezione fatta per quella relativa alla pioggia o neve – non sono cumulabili e, cioè, la maggiore assorbe la minore"
             },
-            "transformation": "0.72 of the Art. 44 elements 1, 2, 3, 4, 5, 6 and 8 (minimo, the superminimi the caller states as individual elements, ex contingenza, the provincial premio_produzione and the scatti) a month, to the impiegato working continuously in compressed-air caissons da oltre 10 a 16 metri (role cassone_fino_16_metri): the national percentage of the operai (Art. 20 C). The percentages do not add up, the higher absorbs the lower: a higher band excludes the lower. The absorption by the superminimi not given for merit or another specific reason (Art. 52) leaves the worker the higher of the two: the employer states such a superminimo net of the allowance. Art. 44 n. 13: in the extra months and the TFR.",
+            "transformation": "0.72 of the Art. 44 elements 1, 2, 3, 4, 5, 6 and 8 (minimo, the superminimi the caller states as individual elements, ex contingenza, the provincial premio_produzione and the scatti) a month, to the impiegato working continuously in compressed-air caissons da oltre 10 a 16 metri (role cassone_fino_16_metri): the national percentage of the operai (Art. 20 C). The percentages do not add up, the higher absorbs the lower: a higher band excludes the lower. The absorption by the superminimi not given for merit or another specific reason (Art. 52) leaves the worker the higher of the two: the employer states such a superminimo net of the allowance. Art. 44 n. 13: in the extra months. Out of the monthly base of the TFR: art. 72 (coordinated text of 2025, PDF p. 54) takes 'esclusivamente' the elements it lists, and of the three of art. 52 it lists the tunnel and the high mountain only; the extra months are listed whole. For the operai art. 33 lists the caissons.",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
@@ -4661,7 +4717,9 @@
           "excluded_roles": [
             "cassone_fino_22_metri",
             "cassone_oltre_22_metri"
-          ]
+          ],
+          "tfr_relevant": false,
+          "extra_months_in_tfr": true
         },
         {
           "code": "CASSONE_16_22",
@@ -4698,7 +4756,7 @@
               "section": "Art. 52 a); Art. 20 Gruppo C) lavori in cassoni ad aria compressa",
               "quote": "Agli impiegati destinati a prestare la loro opera, continuativamente e nelle stesse condizioni di lavoro degli operai, in alta montagna, nell’interno di cassoni ad aria compressa o in galleria, spetta: a) per lavori in alta montagna e nei cassoni ad aria compressa: lo stesso trattamento economico, in percentuale o in cifra, stabilito per gli operai dai contratti collettivi [...] Le percentuali devono essere computate sugli elementi di cui ai nn. 1, 2, 3, 4, 5, 6 e 8 dell’art. 44; b) per lavori in galleria: una indennità di euro 25,82 mensili. Le predette indennità vengono assorbite oltre che da quelle eventualmente corrisposte per lo stesso titolo, anche da superminimi in atto che non siano dati a titolo di merito o per altri motivi specifici. [p. 43] Gruppo C) – lavori in cassoni ad aria compressa Le indennità percentuali da corrispondersi, in aggiunta alla retribuzione, al personale addetto ai lavori in cassoni ad aria compressa sono quelle di cui alla seguente tabella: [p. 44] a) da 0 a 10 metri [...] 54 b) da oltre 10 a 16 metri. [...] 72 c) da oltre 16 a 22 metri. [...] 120 d) oltre 22 metri [...] 180 [p. 45] Le percentuali di cui al presente articolo – eccezione fatta per quella relativa alla pioggia o neve – non sono cumulabili e, cioè, la maggiore assorbe la minore"
             },
-            "transformation": "1.20 of the Art. 44 elements 1, 2, 3, 4, 5, 6 and 8 (minimo, the superminimi the caller states as individual elements, ex contingenza, the provincial premio_produzione and the scatti) a month, to the impiegato working continuously in compressed-air caissons da oltre 16 a 22 metri (role cassone_fino_22_metri): the national percentage of the operai (Art. 20 C). The percentages do not add up, the higher absorbs the lower: a higher band excludes the lower. The absorption by the superminimi not given for merit or another specific reason (Art. 52) leaves the worker the higher of the two: the employer states such a superminimo net of the allowance. Art. 44 n. 13: in the extra months and the TFR.",
+            "transformation": "1.20 of the Art. 44 elements 1, 2, 3, 4, 5, 6 and 8 (minimo, the superminimi the caller states as individual elements, ex contingenza, the provincial premio_produzione and the scatti) a month, to the impiegato working continuously in compressed-air caissons da oltre 16 a 22 metri (role cassone_fino_22_metri): the national percentage of the operai (Art. 20 C). The percentages do not add up, the higher absorbs the lower: a higher band excludes the lower. The absorption by the superminimi not given for merit or another specific reason (Art. 52) leaves the worker the higher of the two: the employer states such a superminimo net of the allowance. Art. 44 n. 13: in the extra months. Out of the monthly base of the TFR: art. 72 (coordinated text of 2025, PDF p. 54) takes 'esclusivamente' the elements it lists, and of the three of art. 52 it lists the tunnel and the high mountain only; the extra months are listed whole. For the operai art. 33 lists the caissons.",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
@@ -4712,7 +4770,9 @@
           "apprenticeship_pct_relevant": true,
           "excluded_roles": [
             "cassone_oltre_22_metri"
-          ]
+          ],
+          "tfr_relevant": false,
+          "extra_months_in_tfr": true
         },
         {
           "code": "CASSONE_OLTRE_22",
@@ -4749,7 +4809,7 @@
               "section": "Art. 52 a); Art. 20 Gruppo C) lavori in cassoni ad aria compressa",
               "quote": "Agli impiegati destinati a prestare la loro opera, continuativamente e nelle stesse condizioni di lavoro degli operai, in alta montagna, nell’interno di cassoni ad aria compressa o in galleria, spetta: a) per lavori in alta montagna e nei cassoni ad aria compressa: lo stesso trattamento economico, in percentuale o in cifra, stabilito per gli operai dai contratti collettivi [...] Le percentuali devono essere computate sugli elementi di cui ai nn. 1, 2, 3, 4, 5, 6 e 8 dell’art. 44; b) per lavori in galleria: una indennità di euro 25,82 mensili. Le predette indennità vengono assorbite oltre che da quelle eventualmente corrisposte per lo stesso titolo, anche da superminimi in atto che non siano dati a titolo di merito o per altri motivi specifici. [p. 43] Gruppo C) – lavori in cassoni ad aria compressa Le indennità percentuali da corrispondersi, in aggiunta alla retribuzione, al personale addetto ai lavori in cassoni ad aria compressa sono quelle di cui alla seguente tabella: [p. 44] a) da 0 a 10 metri [...] 54 b) da oltre 10 a 16 metri. [...] 72 c) da oltre 16 a 22 metri. [...] 120 d) oltre 22 metri [...] 180 [p. 45] Le percentuali di cui al presente articolo – eccezione fatta per quella relativa alla pioggia o neve – non sono cumulabili e, cioè, la maggiore assorbe la minore"
             },
-            "transformation": "1.80 of the Art. 44 elements 1, 2, 3, 4, 5, 6 and 8 (minimo, the superminimi the caller states as individual elements, ex contingenza, the provincial premio_produzione and the scatti) a month, to the impiegato working continuously in compressed-air caissons oltre 22 metri (role cassone_oltre_22_metri): the national percentage of the operai (Art. 20 C). The percentages do not add up, the higher absorbs the lower: a higher band excludes the lower. The absorption by the superminimi not given for merit or another specific reason (Art. 52) leaves the worker the higher of the two: the employer states such a superminimo net of the allowance. Art. 44 n. 13: in the extra months and the TFR.",
+            "transformation": "1.80 of the Art. 44 elements 1, 2, 3, 4, 5, 6 and 8 (minimo, the superminimi the caller states as individual elements, ex contingenza, the provincial premio_produzione and the scatti) a month, to the impiegato working continuously in compressed-air caissons oltre 22 metri (role cassone_oltre_22_metri): the national percentage of the operai (Art. 20 C). The percentages do not add up, the higher absorbs the lower: a higher band excludes the lower. The absorption by the superminimi not given for merit or another specific reason (Art. 52) leaves the worker the higher of the two: the employer states such a superminimo net of the allowance. Art. 44 n. 13: in the extra months. Out of the monthly base of the TFR: art. 72 (coordinated text of 2025, PDF p. 54) takes 'esclusivamente' the elements it lists, and of the three of art. 52 it lists the tunnel and the high mountain only; the extra months are listed whole. For the operai art. 33 lists the caissons.",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
@@ -4760,7 +4820,9 @@
               "review_id": "2026-12-07-ai-edilizia-ance-impiegati-special-allowances"
             }
           },
-          "apprenticeship_pct_relevant": true
+          "apprenticeship_pct_relevant": true,
+          "tfr_relevant": false,
+          "extra_months_in_tfr": true
         },
         {
           "code": "EDR",
@@ -4791,7 +4853,7 @@
               "section": "Tabella n. 2/2025 impiegati, row 3) E.D.R.",
               "quote": "3) E.D.R. 10,33 10,33 10,33 10,33 10,33 10,33 10,33"
             },
-            "transformation": "Frozen national element of EUR 10.33 a month, read from the ANCE provincial tables (Sassari 1 February 2025, Ragusa 1 March 2026). Outside the TFR base: it is not among the elements Art. 33 (operai) and Art. 72 (impiegati) list 'esclusivamente'. Art. 92 includes the EDR in the base of the apprenticeship percentages.",
+            "transformation": "Frozen national element of EUR 10.33 a month, read from the ANCE provincial tables (Sassari 1 February 2025, Ragusa 1 March 2026). Outside the TFR base: it is not among the elements Art. 33 (operai) and Art. 72 (impiegati) list 'esclusivamente'; the tredicesima and the premio annuo, listed whole, bring theirs in. Art. 92 includes the EDR in the base of the apprenticeship percentages.",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
@@ -4799,7 +4861,8 @@
               "effective_from": "2025-02-01",
               "verification_status": "unverified"
             }
-          }
+          },
+          "extra_months_in_tfr": true
         },
         {
           "code": "QUADRI_FUNZIONE",
@@ -4971,7 +5034,7 @@
     "effective_until": null,
     "source": "https://ance.it/wp-content/uploads/allegati/Tabella_nuovi_minimi_orari-_CCNL_2025.pdf",
     "verification_status": "unverified",
-    "source_hash": "ce27fa4ba9fba68844c0cc2bf3d1d8dddcc491efaa4d39ae18068b242339c296",
+    "source_hash": "b424ffcda81867d14f929b901675b51b6374d28f122625f5fc8f104def585c59",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -7773,6 +7836,30 @@
         ],
         "findings": [
           "The 8% of the Saturday of a week on six days (art. 43) was missing."
+        ]
+      },
+      {
+        "id": "2026-12-24-ai-edilizia-ance-impiegati-tfr-elements",
+        "date": "2026-12-24",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Arts. 44, 47, 50, 52, 63 to 65, 72 and 76 and annex B, read on the pages of the coordinated text: the minimi, the allowances of a role and what enters the TFR.",
+        "independence": "same_process",
+        "checked": [
+          "levels.base_salary",
+          "levels.fixed_allowances"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://ance.it/wp-content/uploads/allegati/TESTO_COORDINATO_CCNL_2025.pdf",
+            "sha256": "22363708bbe4eec342bc220466f25fdb58a62564d52349e5f8addc05ffd55f08"
+          }
+        ],
+        "findings": [
+          "The caisson allowance was in the monthly base of the TFR: art. 72 does not list it.",
+          "The part of the EDR inside the tredicesima and the premio annuo was out of the TFR: art. 72 lists the two whole.",
+          "MATCH: the seven minimi of the three dates of annex B, the 8% of art. 50, the 25% of art. 47, the 25.82 of art. 52 and the 140 of art. 76."
         ]
       }
     ],
