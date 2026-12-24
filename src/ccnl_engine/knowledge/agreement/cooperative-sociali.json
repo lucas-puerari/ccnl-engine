@@ -7388,7 +7388,7 @@
     "effective_until": null,
     "source": "https://www.legacoopsociali.it/wp-content/uploads/low-LEGACOOP-Contratto-Collettivo-2025-COMPLETO.pdf",
     "verification_status": "unverified",
-    "source_hash": "e23c46f378d075a3fd2c8edd8be3f6257a6144fe8499d24f2151ce262bc8796d",
+    "source_hash": "b3f6523227e96cd6d16a1140ffb42cbe7b869121e8c425d5fb89b4dc4b5477e7",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -9739,11 +9739,19 @@
           "work_rules.time_supplements.overtime_bands",
           "work_rules.absence_rules",
           "work_rules.supplement_tfr",
-          "work_rules.insured_absence.military_recall"
+          "work_rules.insured_absence.military_recall",
+          "work_rules.insured_absence.maternity",
+          "work_rules.insured_absence.injury",
+          "work_rules.time_supplements.normal_week",
+          "parameters.hourly_divisor"
         ],
         "rechecks": [
           "2026-12-24-ai-cooperative-sociali-pay-clauses",
-          "2026-12-24-ai-cooperative-sociali-fine-dues-study-recall"
+          "2026-12-24-ai-cooperative-sociali-fine-dues-study-recall",
+          "2026-12-23-ai-cooperative-sociali-maternity-length",
+          "2026-12-23-ai-cooperative-sociali-injury-last-day",
+          "2026-12-24-ai-cooperative-sociali-contract-week",
+          "2026-12-24-ai-cooperative-sociali-signed-deposits"
         ],
         "outcome": "flagged",
         "sources": [
@@ -9762,6 +9770,7 @@
         ],
         "findings": [
           "The minimi, the scatti but C3, the divisors, the percentages and their base, the night and standby amounts, the part time, the days of ferie and of permit, the 180 days, the maternity, the notice (1,801.10 for a C1 with three scatti), the apprentices, the funds, the fines and the allowances agree with the file.",
+          "Among them: the maternity top-up is 'limitatamente al periodo di astensione obbligatoria', with no number of days; the injury one runs from the first day to the 180th; the hour is a month over 165 for a week of 38 hours.",
           "The renewal: the minimi before it are those of the file at every level, 120.00 of a C1 take the 5%, 6.00 a month, and the scatti never do. In six rows the increases printed do not add up to the minimo printed, by 3 cents at most: the file takes the minimi, which are also those of the signed tables.",
           "C3: it reads the 20,63 printed in the edition of 2025. The file keeps 20.66, of the signed tables.",
           "It leaves these as doubts of the text, and the file declares its reading: the 14th at an end in the probation, paid; the 13th inside the notice indemnity, included; the scatti at a change of level, those of the new level (D1 1,658.23 and not 1,656.16); the day of the higher duties, a 26th; the 150 hours of study of a part-time worker, whole; the union dues, twelve a year.",
@@ -9771,6 +9780,32 @@
           "OPEN, the premiums of overtime and of Sunday work in the TFR: art. 35 refers to the law. The file puts the regular ones in.",
           "OPEN, the first three days of an illness: no exclusion in the text, but for longer illnesses the treatment depends on the insurer paying. The file pays them whole.",
           "A slip of its arithmetic: ten hours of overtime are 108.82 by its own factors, not 108.70."
+        ]
+      },
+      {
+        "id": "2026-12-24-gpt-cooperative-sociali-cash-role-recheck",
+        "date": "2026-12-24",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "scope": "Five blind questions on the text layer of arts. 47 (job lists) and 81 (cash allowance) of the edition of 2025, without the data nor our answers.",
+        "independence": "separate_model",
+        "checked": [
+          "levels[*].fixed_allowances[IND_CASSA]"
+        ],
+        "outcome": "confirmed",
+        "rechecks": [
+          "2026-12-23-ai-cooperative-sociali-cash-role"
+        ],
+        "sources": [
+          {
+            "url": "https://www.legacoopsociali.it/wp-content/uploads/low-LEGACOOP-Contratto-Collettivo-2025-COMPLETO.pdf",
+            "sha256": "3ed1d09098959f8b7fb50da86d4f6f1bf3a22023bf1d8852614899ed88919440"
+          }
+        ],
+        "findings": [
+          "No job of art. 47 is said to handle money or to work at a cash desk.",
+          "Art. 81: 30.99 a month to who 'effettua normalmente maneggio di denaro con onere per errori'. Neither the level nor the job decides it: it takes the fact of the single worker, as the notice of the run says.",
+          "It infers that some office jobs (A1, B1, C1, D1, D2, E1) might handle money in practice: the text does not say so."
         ]
       }
     ],
