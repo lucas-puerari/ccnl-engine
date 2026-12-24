@@ -98,5 +98,7 @@ def _handle_paternity_leave(
     ]
     effect.issues = [*base.issues, *terms.payer(PATERNITY)]
     effect.limitations = base.limitations
-    effect.tfr_delta += suspension_tfr(terms, pay.units + own_units)
+    effect.tfr_delta += suspension_tfr(
+        terms, pay.units + own_units, (*days, *employer_days)
+    )
     return effect

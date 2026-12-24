@@ -16,6 +16,8 @@ from typing import TYPE_CHECKING
 
 from ccnl_engine.sickness.day.condition import day_conditions
 from ccnl_engine.sickness.day.rules import SickDayKind
+from ccnl_engine.sickness.owed.rules import owed_treatment, share_kept
+from ccnl_engine.variable_pay.piecework.average.policies import profit_between
 
 if TYPE_CHECKING:
     from ccnl_engine.sickness.day.models import SickPayRules
@@ -48,9 +50,34 @@ def ccnl_rate(
     netted = denied or segment.worker_rate == segment.inps_rate
     if segment.kind is not SickDayKind.INDEMNIFIED or not netted:
         return segment.worker_rate
-    day = rules.treatment(episode, terms.history)(segment.first_index, segment.first)
+    treatment = owed_treatment(rules.treatment(episode, terms.history), episode, rules)
+    day = treatment(segment.first_index, segment.first)
     on_probation, _ = day_conditions(rules, day, segment.first, hospital=False)
     return _ZERO if on_probation else day.rate
+
+
+def _beyond_rate(
+    segment: SickDaySegment,
+    episode: SicknessEpisode,
+    rules: SickPayRules,
+    terms: SicknessTerms,
+    rate: Decimal,
+) -> Decimal:
+    """Return the CCNL rate of the elements the insurer pays nothing of.
+
+    A missed check takes a share of the employer's part.  On the fixed pay INPS
+    has its own, on these elements the employer's part is the whole.
+
+    Returns:
+        ``rate``; after a missed check the share kept of the rate before it.
+    """
+    if episode.missed_check_on is None or not rate:
+        return rate
+    index, first = segment.first_index, segment.first
+    if segment.kind is SickDayKind.CARENZA:
+        return rate
+    day = rules.treatment(episode, terms.history)(index, first)
+    return day.rate * share_kept(episode, rules, index, first)
 
 
 def treatment_pay(
@@ -67,18 +94,21 @@ def treatment_pay(
         segment: The sick days.
         episode: The episode they belong to.
         rules: The INPS and CCNL rules.
-        terms: The facts of the run, with the monthly ``agreed_share``.
+        terms: The facts of the run, with the monthly ``agreed_share`` and the
+            average piecework of each day.
         base: Pay of the days of the segment, without the agreed share.
         month_share: Part of the monthly pay the days are.
 
     Returns:
         The CCNL rate of ``base`` and of the agreed share of the days,
         unrounded, ``base`` at the employer's own rate when INPS denies the
-        illness; zero without an agreed share.
+        illness; zero without an agreed share or average piecework.
     """
-    if not terms.agreed_share:
+    profit = profit_between(terms.piecework, segment.first, segment.last)
+    if not terms.agreed_share and not profit:
         return _ZERO
     rate = ccnl_rate(segment, episode, rules, terms)
     denied = episode.inps_recognized is False
     own = base * (segment.worker_rate if denied else rate)
-    return own + terms.agreed_share * month_share * rate
+    beyond = terms.agreed_share * month_share + profit
+    return own + beyond * _beyond_rate(segment, episode, rules, terms, rate)

@@ -25,6 +25,7 @@ from ccnl_engine.fund.health.alternative.pay.rules import with_fund_elements
 from ccnl_engine.period.context.agreement.commission import with_commission_pay
 from ccnl_engine.territorial.absence import daily_hours, deducted_days
 from ccnl_engine.territorial.rules import with_territorial_elements
+from ccnl_engine.variable_pay.piecework.average.rules import check_piecework_average
 from ccnl_engine.working_time.supplement.employer.rules import with_second_level_rates
 
 if TYPE_CHECKING:
@@ -128,6 +129,7 @@ def with_pay_elements(
     ccnl = with_second_level_elements(
         ccnl, level_code, employer.second_level_elements, competence
     )
+    check_piecework_average(ccnl, request)
     ccnl = with_commission_pay(ccnl, request, competence)
     ccnl = with_second_level_rates(
         ccnl, level_code, employer.second_level_rates, competence

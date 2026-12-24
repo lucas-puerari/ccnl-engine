@@ -122,16 +122,15 @@ class PeriodCalculationRequest:
         meal_benefit_days: Days of electronic meal vouchers; ``None`` is unknown.
         hourly_pay_elements: Additional hourly remuneration elements; ``None`` unknown.
         commission: Fixed part and averages of a worker paid by commission, with
-            ``agreed_diaria_*``, ``service_percentage_*``: PeriodFacts.
+            ``agreed_diaria_*``, ``service_percentage_*``, ``piecework_*``: PeriodFacts.
         days_without_commissions: Set by the run, never by a caller.
         category: Worker category declared on the employment.  ``None``
             takes the one the level fixes, which it must match; required when
             seniority increments for the level differ by category.
         withholding_schedule: Withholding slots of the tax year, one per
-            payment, used by the IRPEF projection and conguaglio.  A year
-            or tax-year plan passes the schedule of its payments.  ``None``
-            builds it from the payments closed, this one and
-            ``planned_payments``.
+            payment, used by the IRPEF projection and conguaglio.  A year or
+            tax-year plan passes the schedule of its payments.  ``None`` builds
+            it from the payments closed, this one and ``planned_payments``.
         planned_payments: Payments of the tax year still planned after this one, in
             payment order; ``()`` makes this payment the conguaglio.  ``None`` projects
             the runs of the CCNL standard calendar that follow this run.
@@ -195,6 +194,7 @@ class PeriodCalculationRequest:
     agreed_diaria_average: Decimal | None = None
     agreed_diaria_days: Decimal | None = None
     service_percentage_pay: Decimal | None = None
+    piecework_hourly_average: Decimal | None = None
     full_time_weekly_hours: WeeklyHours | None = None
     full_time_week_days: int | None = None
     rota: Rota | None = None

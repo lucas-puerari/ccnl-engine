@@ -17,7 +17,7 @@ if TYPE_CHECKING:
     from ccnl_engine.sickness.models import SicknessEpisode
     from ccnl_engine.sickness.owed.models import OwedSickPay
 
-__all__ = ["owed_treatment", "pay_share", "share_without"]
+__all__ = ["owed_treatment", "pay_share", "share_kept", "share_without"]
 
 _ONE = Decimal(1)
 _ZERO = Decimal(0)
@@ -54,18 +54,21 @@ def share_without(chain: MonthlyPayChain, excluded: tuple[str, ...]) -> Decimal:
     return 1 - left_out / monthly if monthly else _ONE
 
 
-def _kept(
+def share_kept(
     episode: SicknessEpisode, rules: SickPayRules, index: int, day: date
 ) -> Decimal:
     """Return the share of the employer's pay of ``day`` a missed check leaves.
 
     Returns:
-        ``1`` for a day of a hospital stay or of an earlier check; else zero
+        ``1`` without a missed check, for a day of a hospital stay or of an
+        earlier check; else zero
         on the first days of the illness and the rest of the share later.
 
     Raises:
         MissingRuleError: When the CCNL has no such clause.
     """
+    if episode.missed_check_on is None:
+        return _ONE
     owed = rules.ccnl.owed
     stays = episode.hospital_stays or ()
     checked = episode.checked_until
@@ -105,7 +108,7 @@ def owed_treatment(
         rate = found.rate * share
         waiting = found.carenza_rate * share
         if missed:
-            kept = _kept(episode, rules, index, day)
+            kept = share_kept(episode, rules, index, day)
             insurer = rules.inps.band_rate(index) if rules.inps_cover else _ZERO
             rate = min(rate, insurer) + max(rate - insurer, _ZERO) * kept
             waiting *= kept

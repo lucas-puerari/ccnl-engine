@@ -89,6 +89,11 @@ def _employer_pay(
         if not share.hourly and share.employer != share.leave:
             total += deducted_days(pay, (share.day,))[1] * share.employer
     hourly = tuple(item for item in event.hours if item.day in {s.day for s in own})
+    # INPS pays the "voci fisse e continuative" (art. 24 c. 4); the days a CCNL adds
+    # are "retribuiti", no base named: on the ordinary pay, average piecework too.
+    for share in own:
+        profit = pay.piecework.get(share.day, _ZERO)
+        total += profit * share.employer / share.leave
     if hourly:
         day_pay = hours_pay(
             hourly,
@@ -159,6 +164,7 @@ def _handle_gender_violence_leave(
     normal = replace(terms.pay, agreed_share=terms.pay.tfr_share)
     effect.tfr_delta += money(
         agreed_pay(shares, hours, normal, monthly_hours, Decimal(1))
+        + sum((terms.pay.piecework.get(s.day, _ZERO) for s in shares), _ZERO)
     )
     pay = InsuredPay(
         units + hour_units, deduction + hourly, indemnity, len(shares), own + diaria

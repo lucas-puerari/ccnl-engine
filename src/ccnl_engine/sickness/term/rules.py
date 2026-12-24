@@ -10,6 +10,7 @@ from ccnl_engine.compensation.proration.rules import SUNDAY
 from ccnl_engine.sickness.models import SicknessHistory
 
 if TYPE_CHECKING:
+    from collections.abc import Mapping
     from datetime import date
 
     from ccnl_engine.absence.models import DailyDivisorMethod
@@ -103,6 +104,7 @@ class SicknessTerms:
             pay share of an agreed diaria, which no sick day is paid
             (Commercio, operatori di vendita arts. 11 and 12).  It enters
             neither the deduction nor the INPS indemnity.
+        piecework: Average piecework profit of each day away, on the same terms.
         category_holidays: Holidays some categories are paid in full, when
             the one of the worker is not known.
         thermal_cure: The clause on the thermal cures, if the CCNL has one.
@@ -133,5 +135,6 @@ class SicknessTerms:
     section_unstated: bool = False
     reference_wages: dict[int, Decimal] = field(default_factory=dict)
     agreed_share: Decimal = Decimal(0)
+    piecework: Mapping[date, Decimal] = field(default_factory=dict)
     category_holidays: frozenset[date] = frozenset()
     thermal_cure: ThermalCure | None = None

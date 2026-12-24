@@ -212,7 +212,8 @@ def _handle_maternity_leave(
     )
     effect.limitations = base.limitations
     effect.insurer_ratei = pay.insurer_ratei
-    effect.tfr_delta += suspension_tfr(terms, pay.units)
+    days = (day for day, _ in span_days(*span, span[0], 0))
+    effect.tfr_delta += suspension_tfr(terms, pay.units, days)
     return effect
 
 
@@ -269,5 +270,5 @@ def _handle_work_injury(event: WorkInjuryEvent, ctx: _EventHandlerCtx) -> EventE
     with_injury_ratei(effect, event, span, terms, rules, pay, ctx, advanced=advanced)
     days = span_days(span[0], span[1], event.injury_on, 0)
     post_absence(effect, terms.absence, "injury", days, None, ctx)
-    effect.tfr_delta += suspension_tfr(terms, pay.units)
+    effect.tfr_delta += suspension_tfr(terms, pay.units, (day for day, _ in days))
     return effect

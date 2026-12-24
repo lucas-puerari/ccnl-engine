@@ -242,6 +242,7 @@ def insured_terms(ctx: RunContext) -> InsuredTerms:
             employee_rate=sick.employee_rate,
             agreed_share=sick.agreed_share,
             tfr_share=suspension_share(ctx),
+            piecework=sick.piecework,
         )
     name = f"ccnl/{ccnl.meta.ccnl_id}" if ccnl.ruleset is None else ccnl.ruleset.id
     record = None

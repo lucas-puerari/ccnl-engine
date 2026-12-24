@@ -134,3 +134,33 @@ only when it could change a day the run pays:
 An import without `sickness_known_from` lists the sickness of its tax year
 only, from 1 January; the engine's own chained state lists every sick day
 of the employment.
+
+## Piecework of the days away
+
+Federmeccanica (pp. 156 and 160) and Confapi (pp. 133 and 138) top a sickness and
+an injury up to what the worker "avrebbe percepito se avesse lavorato", and give a
+maternity "l'intera retribuzione globale": for a worker paid by piecework both hold
+the profit. `PeriodFacts.piecework_hourly_average` states it, the hourly average of
+the quarter before (the window of the ferie), zero for none.
+
+| Question | What the run does |
+| --- | --- |
+| Hours of a day away | those the worker would have worked: `WorkPattern.weekday_hours`, else the weekly hours over five days from Monday, or over the six of `full_time_week_days`; the day of rest is `weekly_rest_day` |
+| Weekday holiday | counts for the hours of the day (L. 260/1949 art. 5: "sulla media oraria") |
+| Month away | 173 hours, whatever its working days; in the ratio of a part-time worker |
+| Part of a month | the hours of the days, never over 173 |
+| Reduced band | the average has the rate of the band |
+| Compulsory paternity, gender-violence leave paid by INPS | in the TFR base alone |
+| Gender-violence leave the CCNL adds | as pay too: "retribuito", no base named, so on the ordinary pay |
+| Past the comporto | in the TFR base with the fixed pay; read strictly, the contracts count the time "nei limiti" of the comporto alone |
+
+Five days at 1.50 euro are 60.00. The other reading, days over 26 as the fixed pay,
+gives 49.90. A pieceworker away without the average (role `cottimista`, or piecework in
+the month) raises the notice `piecework_hourly_average_unknown`, which does not block.
+A `PieceworkEvent` with the guarantee `"average"` states the same average for the ferie:
+another value is refused, and so are hours dated on a day away, which would count twice.
+Hours of the absence dated on another day cannot be told from ferie. The day of an
+injury is a day worked: the hours lost in it, owed "l'intera retribuzione", are stated
+with that event on its date. The run adds no
+average to a marriage leave or a permit by itself: their hours are stated with that
+event too.

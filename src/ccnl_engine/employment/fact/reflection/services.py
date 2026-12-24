@@ -6,6 +6,7 @@ from typing import TYPE_CHECKING
 
 from ccnl_engine.employment.fact.commission.rules import commission_issues
 from ccnl_engine.employment.fact.diaria.rules import diaria_issue
+from ccnl_engine.employment.fact.piecework.rules import piecework_issue
 
 if TYPE_CHECKING:
     from ccnl_engine.decision.models import CalculationIssue
@@ -15,9 +16,9 @@ __all__ = ["reflected_issues"]
 
 
 def reflected_issues(ctx: RunContext) -> tuple[CalculationIssue | None, ...]:
-    """Return the notice of the diaria fissa and the blockers of the commissions.
+    """Return the notices of the diaria fissa and piecework, the commission blockers.
 
     Returns:
-        One entry per missing average, ``None`` for a diaria that needs none.
+        One entry per missing average, ``None`` for a notice that is not due.
     """
-    return (diaria_issue(ctx), *commission_issues(ctx))
+    return (diaria_issue(ctx), piecework_issue(ctx), *commission_issues(ctx))

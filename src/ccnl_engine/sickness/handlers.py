@@ -143,7 +143,7 @@ def _postings(
     items: list[PayItem] = []
     intents: list[PostingIntent] = []
     away = sum((pay.units_of(kind) for kind in SickDayKind), _ZERO)
-    deltas = [_ZERO, suspension_tfr(ctx.insured, away), _ZERO]
+    deltas = [_ZERO, suspension_tfr(ctx.insured, away, pay.sick_days), _ZERO]
     for item_id, amount, resolution, units in lines:
         if amount == _ZERO:
             continue

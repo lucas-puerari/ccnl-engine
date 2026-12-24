@@ -262,7 +262,9 @@ c.c.; D.Lgs. 151/2001 art. 29 for the paternity). The fixed pay of the days
 stays in it, and the run adds their share of the average commissions
 (`CommissionFacts.twelve_month_average`) and of the part of an agreed diaria
 that is pay (`PeriodFacts.agreed_diaria_average`): the monthly amount times the
-days deducted over the divisor of the CCNL. The leave of D.Lgs. 80/2015 art. 24
+days deducted over the divisor of the CCNL. The average piecework profit
+(`PeriodFacts.piecework_hourly_average`) is added by the hour, see
+[Piecework](work-rules-sickness.md#piecework-of-the-days-away). The leave of D.Lgs. 80/2015 art. 24
 counts for the TFR by its own law and does the same.
 
 | Absence | Average in the TFR base | Why |

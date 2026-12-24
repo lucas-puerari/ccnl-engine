@@ -15,7 +15,12 @@ from ccnl_engine.errors import MissingRuleError
 from ccnl_engine.sickness.cumulation.rules import CcnlDay
 from ccnl_engine.sickness.models import SicknessEpisode
 from ccnl_engine.sickness.owed.models import OwedSickPay
-from ccnl_engine.sickness.owed.rules import owed_treatment, pay_share, share_without
+from ccnl_engine.sickness.owed.rules import (
+    owed_treatment,
+    pay_share,
+    share_kept,
+    share_without,
+)
 
 if TYPE_CHECKING:
     from ccnl_engine.sickness.day.models import SickPayRules
@@ -197,3 +202,11 @@ def test_a_missed_check_needs_a_clause(clause: OwedSickPay | None) -> None:
     )
     assert raised.value.as_of == _FIRST
     assert raised.value.feature == "sickness"
+
+
+def test_without_a_missed_check_the_whole_share_is_kept() -> None:
+    """The clause is not read."""
+    episode = SicknessEpisode("e", date(2026, 3, 2), date(2026, 3, 10))
+    rules = cast("SickPayRules", SimpleNamespace(ccnl=SimpleNamespace(owed=None)))
+
+    assert share_kept(episode, rules, 1, date(2026, 3, 2)) == 1
