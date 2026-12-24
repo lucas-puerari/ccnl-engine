@@ -10,8 +10,8 @@ Read on the page image of the testo unico of 25 September 2025:
 - c. 10: the company may "recuperare l'anticipazione corrisposta".
 
 Injured on Friday 9 January 2026, hired on 1 January 2025: full pay for three
-months, to 9 April, then half.  INAIL pays 60% to that day and 75% after it, more than the
-half.  The employer states 12.88 a day for the 13th and 14th, 6.00 for the ferie.
+months, to 9 April, then half.  INAIL pays 60% to that day and 75% after it, more than
+the half.  The employer states 12.88 a day for the 13th and 14th, 6.00 for the ferie.
 
 - March, in full: nothing of those parts.
 - April: 21 days from the 10th, 12.88 x 0.75 x 21 = 202.86 and 94.50.
