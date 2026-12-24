@@ -24,6 +24,7 @@ FROM_CCNL = (
 
 #: Classification of the yearly facts of an overtime event.
 OVERTIME_DEFAULTS: Mapping[str, FieldDefault] = {
+    "CallBackEvent.at_night": absence_is_fact("a call answered by day"),
     "OvertimeEvent.hourly_rate": absence_is_fact(FROM_CCNL),
     "OvertimeEvent.non_occasional": absence_is_fact(OCCASIONAL),
     "OvertimeEvent.banked": absence_is_fact(
