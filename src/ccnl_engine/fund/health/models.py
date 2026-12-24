@@ -111,8 +111,7 @@ class ContractualFund(FundScope):
         reduced_employer: Share of the workers of ``reduced.rules``.
         reduced_up_to_weekly_hours: Weekly hours of the reduced shares.
         employee: Worker share a month, withheld from the pay.
-        reduced_employee: Worker share at most at those hours (Multiservizi
-            art. 66: ONBSI 0.25 EUR each below 20 hours).
+        reduced_employee: Worker share at those hours (Multiservizi art. 66).
         extra_months: Whether the extra months owe the shares too.
         employee_deductible: Whether the worker share leaves the IRPEF base.
         inps_base_share: Share of the shares that enters the INPS base of
@@ -124,8 +123,7 @@ class ContractualFund(FundScope):
         default_paid: Whether the fund is paid when the employer states no
             funds, with a notice, and only when named once it states them
             (Sanedil: unless the employer's Cassa Edile collects it).
-        on_statement: Whether the fund is posted only when the employer names
-            it (Commercio art. 259).
+        on_statement: Whether only naming it posts the fund (Commercio art. 259).
         minimum_hours: Hours a month a rate is read on at least, for a
             worker paid by the hour, on the full-time hourly base of the named
             elements (Sanedil: "un minimo di 120 ore"); ``None`` for no floor.
@@ -233,6 +231,8 @@ class ContractualFund(FundScope):
             and not yearly,
             "first_year_whole_from is of a fund charged monthly": whole_first
             and yearly,
+            "late_entry_whole needs charged_in_month": self.late_entry_whole
+            and self.charged_in_month is None,
             "enrolment_twelfths needs charged_in_months": self.enrolment_twelfths
             and not months,
             "charged_in_months are months 1-12": not months <= frozenset(range(1, 13)),
