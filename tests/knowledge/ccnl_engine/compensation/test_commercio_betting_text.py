@@ -22,14 +22,14 @@ _CCNL = load_ccnl("commercio-confcommercio")
 _DAY = date(2026, 6, 7)
 
 
-def _sunday(subsector: str | None) -> dict[str | None, Decimal | None]:
+def _sunday(subsector: str | None) -> dict[str, Decimal | None]:
     ccnl, unknown = with_subsector(_CCNL, subsector, None, level_code="5")
     assert not unknown
     work = ccnl.work_rules
     assert work is not None
     assert work.time_supplements is not None
     return {
-        band.role: band.rate.value_at(_DAY)
+        band.code: band.rate.value_at(_DAY)
         for band in work.time_supplements.supplement_bands
         if band.work.value == "sunday"
     }
@@ -37,14 +37,18 @@ def _sunday(subsector: str | None) -> dict[str | None, Decimal | None]:
 
 @pytest.mark.census("commercio-confcommercio")
 @pytest.mark.parametrize(
-    ("subsector", "rate"), [("agenzie_scommesse", "0.20"), (None, "0.30")]
+    ("subsector", "code", "rate"),
+    [
+        ("agenzie_scommesse", "TDS_DOMENICA_20", "0.20"),
+        (None, "TDS_DOMENICA", "0.30"),
+    ],
+    ids=["agenzie_scommesse-0.20", "None-0.30"],
 )
-def test_the_ordinary_sunday_work_of_art_8(subsector: str | None, rate: str) -> None:
-    """One Sunday band per role: 20% for the betting agencies."""
-    assert _sunday(subsector) == {
-        None: Decimal(rate),
-        "impianto_carburante_autostradale": Decimal("0.10"),
-    }
+def test_the_ordinary_sunday_work_of_art_8(
+    subsector: str | None, code: str, rate: str
+) -> None:
+    """One Sunday band: 20% for the betting agencies."""
+    assert _sunday(subsector) == {code: Decimal(rate)}
 
 
 @pytest.mark.census("commercio-confcommercio")
