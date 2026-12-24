@@ -1587,13 +1587,13 @@
     },
     {
       "id": "union_dues",
-      "variant": "extraordinary_2026_2027",
+      "variant": "extraordinary_2026_2028",
       "clause": "Dichiarazione quota associativa straordinaria",
       "text": 5,
       "page": 39,
       "quote": "una quota associativa straordinaria di 30,00 euro per ciascuno degli anni 2026,",
       "requirement_ids": [
-        "union_dues_extraordinary_2026_2027"
+        "union_dues_extraordinary_2026_2028"
       ]
     },
     {
@@ -1836,6 +1836,226 @@
       "quote": "dopo 18 mesi di ininterrotta permanenza passeranno alla 3ª",
       "requirement_ids": [
         "level_passages"
+      ]
+    },
+    {
+      "id": "sunday_work",
+      "variant": "ordinary_hours_with_rest",
+      "clause": "Art. 29",
+      "text": 0,
+      "page": 101,
+      "quote": "festivo con riposo compensativo",
+      "requirement_ids": [
+        "sunday_work_ordinary_hours_with_rest"
+      ]
+    },
+    {
+      "id": "overtime",
+      "variant": "sunday_rest_on_another_day",
+      "clause": "Art. 29",
+      "text": 0,
+      "page": 101,
+      "quote": "con riposo compensativo oltre le 8 ore",
+      "requirement_ids": [
+        "overtime_sunday_rest_on_another_day"
+      ]
+    },
+    {
+      "id": "unpaid_leave",
+      "variant": "personal",
+      "clause": "Art. 63",
+      "text": 0,
+      "page": 152,
+      "quote": "un periodo di congedo non retribuito",
+      "requirement_ids": [
+        "unpaid_leave_personal"
+      ]
+    },
+    {
+      "id": "family_leave",
+      "variant": "parental_pay",
+      "clause": "Art. 58",
+      "text": 0,
+      "page": 142,
+      "quote": "La fruizione oraria dei periodi di congedo parentale è frazionabile fino a un minimo di due ore, riproporzionate per i rapporti di lavoro",
+      "requirement_ids": [
+        "family_leave_parental_pay"
+      ]
+    },
+    {
+      "id": "sickness",
+      "variant": "probation",
+      "clause": "Art. 55",
+      "text": 0,
+      "page": 138,
+      "quote": "non in prova",
+      "requirement_ids": [
+        "sickness_probation"
+      ]
+    },
+    {
+      "id": "military_recall",
+      "variant": "military_recall",
+      "clause": "Art. 59",
+      "text": 0,
+      "page": 143,
+      "quote": "La chiamata di leva o il richiamo alle armi non risolve il rapporto di lavoro",
+      "requirement_ids": [
+        "military_recall"
+      ]
+    },
+    {
+      "id": "welfare",
+      "variant": "flexible_benefits",
+      "clause": "Art. 52",
+      "text": 0,
+      "page": 126,
+      "quote": "strumenti di welfare, elencati in via esemplificativa in calce al presente articolo",
+      "requirement_ids": [
+        "welfare_flexible_benefits"
+      ]
+    },
+    {
+      "id": "travel_allowance",
+      "variant": "urban_itinerant",
+      "clause": "Art. 7 XI b",
+      "text": 0,
+      "page": 43,
+      "quote": "nell’ambito dello stesso centro urbano",
+      "requirement_ids": [
+        "travel_allowance_urban_itinerant"
+      ]
+    },
+    {
+      "id": "worker_category",
+      "variant": "apprentice_extension",
+      "clause": "Art. 10",
+      "text": 0,
+      "page": 48,
+      "quote": "il contratto sarà prolungato per un periodo pari alla durata dell’assenza",
+      "requirement_ids": [
+        "worker_category_apprentice_extension"
+      ]
+    },
+    {
+      "id": "unpaid_leave",
+      "variant": "exit_permit",
+      "clause": "Art. 18",
+      "text": 0,
+      "page": 89,
+      "quote": "comporta la retribuzione per la durata del lavoro prestato",
+      "requirement_ids": [
+        "unpaid_leave_exit_permit"
+      ]
+    },
+    {
+      "id": "overtime",
+      "variant": "moved_weekly_rest",
+      "clause": "Art. 31",
+      "text": 0,
+      "page": 103,
+      "quote": "In caso di spostamento eccezionale del giorno di riposo",
+      "requirement_ids": [
+        "overtime_moved_weekly_rest"
+      ]
+    },
+    {
+      "id": "termination_notice",
+      "variant": "late_payment",
+      "clause": "Art. 39",
+      "text": 0,
+      "page": 113,
+      "quote": "compresa la indennità di mancato preavviso",
+      "requirement_ids": [
+        "termination_notice_late_payment"
+      ]
+    },
+    {
+      "id": "termination_notice",
+      "variant": "death",
+      "clause": "Art. 76",
+      "text": 0,
+      "page": 171,
+      "quote": "secondo le disposizioni previste nell’art. 2122 del c.c.",
+      "requirement_ids": [
+        "termination_notice_death"
+      ]
+    },
+    {
+      "id": "termination_notice",
+      "variant": "suspended_worker",
+      "clause": "Art. 75",
+      "text": 0,
+      "page": 171,
+      "quote": "L’indennità sostitutiva di preavviso spetta in ogni caso al lavoratore",
+      "requirement_ids": [
+        "termination_notice_suspended_worker"
+      ]
+    },
+    {
+      "id": "termination_notice",
+      "variant": "job_search",
+      "clause": "Art. 75",
+      "text": 0,
+      "page": 171,
+      "quote": "la distribuzione e la durata dei permessi stessi saranno stabilite dalla direzione",
+      "requirement_ids": [
+        "termination_notice_job_search"
+      ]
+    },
+    {
+      "id": "disciplinary_suspension",
+      "variant": "precautionary",
+      "clause": "Art. 74",
+      "text": 0,
+      "page": 169,
+      "quote": "potrà essere sospeso cautelativamente con effetto immediato",
+      "requirement_ids": [
+        "disciplinary_suspension_precautionary"
+      ]
+    },
+    {
+      "id": "bonus_pdr",
+      "variant": "awards_of_1994",
+      "clause": "Art. 47",
+      "text": 0,
+      "page": 121,
+      "quote": "resta definitivamente fissata negli importi in essere al 30 giugno 1994",
+      "requirement_ids": [
+        "bonus_pdr_awards_of_1994"
+      ]
+    },
+    {
+      "id": "paid_leave",
+      "variant": "continuous_training",
+      "clause": "Art. 61",
+      "text": 0,
+      "page": 149,
+      "quote": "24 ore pro capite nell’arco di ogni triennio",
+      "requirement_ids": [
+        "paid_leave_continuous_training"
+      ]
+    },
+    {
+      "id": "paid_leave",
+      "variant": "safety_delegate",
+      "clause": "Accordo RLS 20 settembre 2011",
+      "text": 0,
+      "page": 273,
+      "quote": "permessi retribuiti",
+      "requirement_ids": [
+        "paid_leave_safety_delegate"
+      ]
+    },
+    {
+      "id": "termination_tfr",
+      "variant": "december_1998_1999",
+      "clause": "Art. 77",
+      "text": 0,
+      "page": 172,
+      "quote": "la gratifica natalizia è esclusa dalla base di calcolo del trattamento di fine rapporto",
+      "requirement_ids": [
+        "termination_tfr_december_1998_1999"
       ]
     }
   ],
@@ -2465,6 +2685,6 @@
       "quote": "Fondo"
     }
   ],
-  "perimeter_verified": false,
-  "perimeter_reason": "98 pages of the 2017 annexes (229-333) expose only headers in the extracted text and may hold unread images; one cited document is unreachable (HTTP 403)"
+  "perimeter_verified": true,
+  "perimeter_reason": "Signed texts in force on 24 December 2026: the CCNL of 3 July 2017 (386 pages), as changed by the renewals of 26 May 2021 and of 4 June 2026, in force until 31 December 2028; the accord of 24 July 2025 on the minimi of 2025 and 2026; the minutes of 11 June 2024, 19 June 2025 and 17 June 2026 on the minimi, the trasferta and the standby. No definitive text joins them. Later texts were looked for on 24 December 2026 on the page of Uilm for this CCNL, which lists 101 notes and accords up to 24 July 2026, the vote that approved the renewal, and in a search of the web: none shows an agreement signed after 17 June 2026. The press tells of a joint declaration of 17 January 2025, on the welfare of that year, whose text was not found: the reading of the welfare says so. The survey of the CCNL was made page by page on its text layer. Read on 24 December 2026: the annexes of pp. 229-333, of which 98 are images, by OCR at 200 dpi, those with pay, paid hours or contributions again on the image (the accords on the safety delegates of 2009 and 2011, the bilateral contributions of 2012); the appendix of pp. 334-386, which reprints laws, the index and blank pages. The annexes add one paid permit, the 40 hours a year of the safety delegate, and confirm the shares inside the contribution to the E.B.M. (18, 6, 28, 8 and 12 euro a year, 72 in all, and 60 with a safety delegate inside the firm). Another model read pp. 24-260, the two renewals, the accord and the minutes blind on the same day: the clauses it found without a row have one. The profiles of the apprentices and the forms (pp. 185-226) had the first reading alone."
 }

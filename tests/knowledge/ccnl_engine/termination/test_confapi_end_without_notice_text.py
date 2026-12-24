@@ -6,7 +6,9 @@ diritto al trattamento di fine rapporto e alla indennità di mancato
 preavviso'; art. 39 (p. 113) gives the same for a pay more than fifteen
 days late.  It is a resignation for just cause: the indemnity is the one of a
 dismissal.  Art. 74 (p. 169): a dismissal for a grave breach is without notice.  Art. 3
-(p. 29): in the probation either party ends the contract without notice.
+(p. 29): in the probation either party ends the contract without notice.  Art.
+76 (p. 171): at a death the notice indemnity is paid 'secondo le disposizioni
+previste nell'art. 2122 del c.c.'.
 
 Level 5, hired on 1 January 2024, two years and nine months of service: a month
 and a half of 2,285.84 with the thirteenth, 1.5 x 2,285.84 x 13 / 12 =
@@ -37,6 +39,7 @@ _END = date(2026, 9, 30)
             TerminationCause.RESIGNATION, True, "3714.49", id="suspended-or-unpaid"
         ),
         pytest.param(TerminationCause.DISMISSAL, False, "3714.49", id="dismissal"),
+        pytest.param(TerminationCause.DEATH, False, "3714.49", id="death"),
     ],
 )
 def test_the_indemnity_of_who_ends_without_notice(

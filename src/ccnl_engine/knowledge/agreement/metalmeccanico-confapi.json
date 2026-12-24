@@ -970,7 +970,7 @@
             "section": "Art. 52 - Welfare",
             "quote": "A decorrere dall'anno 2028 il valore degli strumenti di welfare [...] di € 50,00. Pertanto, a decorrere dall'anno 2028, entro il 1° giugno di ciascun anno le aziende dovranno mettere a disposizione dei lavoratori e lavoratrici strumenti di welfare del valore complessivo di € 250,00."
           },
-          "transformation": "200 a year, in February, and 250 by 1 June from 2028. The renewal of 26 May 2021 (p. 16) sets the 200 for 2022, 2023 and 2024, 'entro la fine del mese di febbraio di ciascun anno'; no text names 2025, 2026 and 2027. Reading taken, a general criterion: the 200 goes on. The CCNL stays in force until it is replaced (art. 90), and the renewal of 2026 raises by 50, to 250, a value it takes as still due. Other reading: nothing is due from 2025 to 2027, 200 a year less. Goods and services out of the pay and of the TFR, 'non [...] riproporzionabili per i lavoratori part-time' (2017, p. 126).",
+          "transformation": "200 a year, in February, and 250 by 1 June from 2028. The renewal of 26 May 2021 (p. 16) sets the 200 for 2022, 2023 and 2024, 'entro la fine del mese di febbraio di ciascun anno'; no signed text at hand names 2025, 2026 and 2027; the labour press of January 2025 tells of a joint declaration of 17 January 2025 that keeps the CCNL in force and confirms the 200 for 2025, whose text was not found. Reading taken, a general criterion: the 200 goes on. The CCNL stays in force until it is replaced (art. 90), and the renewal of 2026 raises by 50, to 250, a value it takes as still due. Other reading: nothing is due from 2025 to 2027, 200 a year less. Goods and services out of the pay and of the TFR, 'non [...] riproporzionabili per i lavoratori part-time' (2017, p. 126).",
           "extraction": {
             "method": "ai",
             "model": "claude-opus-5-6",
@@ -4382,7 +4382,7 @@
     "effective_until": null,
     "source": "https://www.uilmnazionale.it/wp-content/uploads/2026/06/20260604-CCNL-Unionmeccanica-Confapi-2025-2028.pdf",
     "verification_status": "unverified",
-    "source_hash": "88dcc62c94e722ec5d523256e9d2aea196d917acd96d8a3e4489da6e64bd6da6",
+    "source_hash": "415708a8c8bb7948ce2141dfc37dfef700f131b4d35de4ae33cbf363aed77f76",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -10594,6 +10594,57 @@
           "A missed medical check did not take the employer's sick pay away.",
           "The silence on the pay of the parental leave was not recorded.",
           "The staff in service on 17 July 1979 had the five increments of the table and no question."
+        ]
+      },
+      {
+        "id": "2026-12-24-gpt-metalmeccanico-confapi-blind-reading",
+        "date": "2026-12-24",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "scope": "Blind reading, between 15:55 and 16:01 UTC, of the clauses on pay, paid time, absences and the end of the employment of the CCNL of 3 July 2017 (pp. 24-260), of the renewals of 26 May 2021 and 4 June 2026, of the accord of 24 July 2025 and of the minutes of June 2024, 2025 and 2026: every rule and amount listed from the texts alone, then compared with the census and the data.",
+        "independence": "separate_model",
+        "checked": [
+          "pay_scale",
+          "parameters",
+          "work_rules",
+          "apprenticeship",
+          "dual_apprenticeship"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.fim-cisl.it/wp-content/uploads/2021/03/CCNL-Unionmeccanica.pdf",
+            "sha256": "c3e694dc561879c0b5ef510d0e931a16e3562f073a88e8a06a210fbf00451fad"
+          },
+          {
+            "url": "https://www.fim-cisl.it/wp-content/uploads/2021/03/Ipotesi-CCNL-TESTO-firme-accordo-26-maggio-2021.pdf",
+            "sha256": "01ce99791070d03e4c00e9c4dfd498c8036ad6f3555b8a32aaeab71574805a8a"
+          },
+          {
+            "url": "https://www.uilmnazionale.it/wp-content/uploads/2026/06/20260604-CCNL-Unionmeccanica-Confapi-2025-2028.pdf",
+            "sha256": "ae59a64f408072c1438892143e2146eea350d7e2c3e5883fb8538f86ffc47f53"
+          },
+          {
+            "url": "https://www.uilmnazionale.it/wp-content/uploads/2024/06/20240611-UNIONMECCANICA-Verbale-accordo-minimi-2024.pdf",
+            "sha256": "fd9c541ab0e2b292c2ed06303b4b26545e37d8cc4ad3944ca8bebb548cc0b794"
+          },
+          {
+            "url": "https://www.uilmnazionale.it/wp-content/uploads/2025/06/20250619-Unionmeccanica-Confapi-Verbale-di-accordo-adeguamento-IPCA-2024.pdf",
+            "sha256": "83ff956ca1bb1db57329d2611f45337ca3646774bf26c6f96b66af1a98f0215e"
+          },
+          {
+            "url": "https://www.uilmnazionale.it/wp-content/uploads/2025/07/2025-07-24-CCNL-Unionmeccanica-accordo-aumenti-minini-2025-26.pdf",
+            "sha256": "4ec057a5c4a209b5b52d9d582822c5df0e7229475ac74b2602d3a94a436cfc4c"
+          },
+          {
+            "url": "https://www.uilmnazionale.it/wp-content/uploads/2026/06/20260617-Unionmeccanica-Confapi-Verbale-accordo-minimi-1-giugno-2026-IPCA-signed.pdf",
+            "sha256": "61857a25fcb618e5df4353ee564a718c7b549919b37bf60734a722c2a69756f5"
+          }
+        ],
+        "findings": [
+          "The welfare of art. 52 had no census row and no data: added.",
+          "Census rows added for the extension of the apprenticeship, the exit permits, the moved day of rest, the end for a late payment or a death, the notice of who is suspended, the job search, the precautionary suspension, the awards of 1994, the continuous training and the TFR of 1998 and 1999.",
+          "The minimo of level 3 of June 2026 was read as 2,009.18 on the OCR of the minutes of 17 June 2026: the image prints 2,009.48, as the accord of 2025 and the renewal of 2026 do and as the data has."
         ]
       }
     ],

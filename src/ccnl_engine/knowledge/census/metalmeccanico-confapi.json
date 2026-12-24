@@ -571,6 +571,21 @@
       "remediation": "The 8 and the 12 euro a year of the Osservatorio are inside the monthly contribution to the EBM."
     },
     {
+      "id": "bonus_pdr_awards_of_1994",
+      "institute": "bonus_pdr",
+      "variant": "awards_of_1994",
+      "source": {
+        "document_id": "ccnl-unionmeccanica-confapi-2017",
+        "section": "Art. 47, p. 121"
+      },
+      "discriminant": "awards_of_1994",
+      "rule": "ccnl/metalmeccanico-confapi:bonus_pdr",
+      "calculation": "bonus_pdr",
+      "state": "not_applicable",
+      "scenarios": [],
+      "remediation": "Art. 47: the premio di produzione and its substitute indemnity are 'definitivamente fissata negli importi in essere al 30 giugno 1994': amounts of the single firm, not printed in the text, which the caller states as a second-level element."
+    },
+    {
       "id": "bonus_pdr_company",
       "institute": "bonus_pdr",
       "variant": "company",
@@ -756,6 +771,21 @@
         "tests/knowledge/ccnl_engine/absence/test_confapi_leaves_text.py::test_the_most_of_a_fine[whole]"
       ],
       "remediation": "For an absence the fine is a share of the day, below three hours: the caller states the amount and the run keeps it within the three hours."
+    },
+    {
+      "id": "disciplinary_suspension_precautionary",
+      "institute": "disciplinary_suspension",
+      "variant": "precautionary",
+      "source": {
+        "document_id": "ccnl-unionmeccanica-confapi-2017",
+        "section": "Art. 74, p. 169"
+      },
+      "discriminant": "precautionary",
+      "rule": "ccnl/metalmeccanico-confapi:disciplinary_suspension",
+      "calculation": "disciplinary_suspension",
+      "state": "not_applicable",
+      "scenarios": [],
+      "remediation": "Art. 74: the relationship 'potrà essere sospeso cautelativamente con effetto immediato' before a dismissal for just cause: the text does not say if the days are paid. The month's pay runs on, the reading in favour of the worker, unless the caller states an absence without pay."
     },
     {
       "id": "disciplinary_suspension_three_days",
@@ -1301,6 +1331,23 @@
       "remediation": "Recheck the pay of weeks of 40, 44 and 48 hours and the overtime past them."
     },
     {
+      "id": "overtime_moved_weekly_rest",
+      "institute": "overtime",
+      "variant": "moved_weekly_rest",
+      "source": {
+        "document_id": "ccnl-unionmeccanica-confapi-2017",
+        "section": "Art. 31, p. 103"
+      },
+      "discriminant": "moved_weekly_rest",
+      "rule": "work_rules.time_supplements",
+      "calculation": "overtime",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_confapi_premiums_text.py::test_the_overtime_table[rest-day-55]"
+      ],
+      "remediation": "Recheck the 55% of the work on the day of rest moved by exception, in the place of the premium of a holiday."
+    },
+    {
       "id": "overtime_sunday_rest_on_another_day",
       "institute": "overtime",
       "variant": "sunday_rest_on_another_day",
@@ -1367,6 +1414,21 @@
         "tests/knowledge/ccnl_engine/leave/test_confapi_leave_and_permits_text.py::test_the_permits_left_are_paid_after_two_years[2025-in-december]"
       ],
       "remediation": "Recheck the hours left paid in December two years later, at the pay in force."
+    },
+    {
+      "id": "paid_leave_continuous_training",
+      "institute": "paid_leave",
+      "variant": "continuous_training",
+      "source": {
+        "document_id": "ccnl-unionmeccanica-confapi-2017",
+        "section": "Arts. 61 and 62, pp. 149-150"
+      },
+      "discriminant": "continuous_training",
+      "rule": "ccnl/metalmeccanico-confapi:paid_leave",
+      "calculation": "paid_leave",
+      "state": "not_applicable",
+      "scenarios": [],
+      "remediation": "Art. 61: the '24 ore pro capite nell’arco di ogni triennio' at the expense of the firm are a paid leave of a monthly-paid worker: the month's pay runs on unchanged and the ratei accrue, so the run needs no event and computes nothing of its own. The cost of the course, 'fino ad un massimo di 300 euro', is paid to who gives it, not on the payslip."
     },
     {
       "id": "paid_leave_elected_public_office",
@@ -1480,6 +1542,21 @@
       "state": "not_applicable",
       "scenarios": [],
       "remediation": "The hours of the assembly on the safety are inside those of art. 79, 'entro il limite massimo di 10 ore complessive nell’anno solare, per le quali sarà corrisposta la normale retribuzione': a paid leave of a monthly-paid worker: the month's pay runs on unchanged and the ratei accrue, so the run needs no event and computes nothing of its own."
+    },
+    {
+      "id": "paid_leave_safety_delegate",
+      "institute": "paid_leave",
+      "variant": "safety_delegate",
+      "source": {
+        "document_id": "ccnl-unionmeccanica-confapi-2017",
+        "section": "Annexed accord of 20 September 2011, pp. 273-274"
+      },
+      "discriminant": "safety_delegate",
+      "rule": "ccnl/metalmeccanico-confapi:paid_leave",
+      "calculation": "paid_leave",
+      "state": "not_applicable",
+      "scenarios": [],
+      "remediation": "The interconfederal accord on the safety delegates, printed as an image, (p. 273) gives each RLS 40 paid hours a year for the tasks of art. 50 D.Lgs. 81/2008: a paid leave of a monthly-paid worker: the month's pay runs on unchanged and the ratei accrue, so the run needs no event and computes nothing of its own."
     },
     {
       "id": "paid_leave_shift_2027",
@@ -2250,6 +2327,23 @@
       "remediation": "Recheck the complete notice matrix and effective period on any subsequent edition."
     },
     {
+      "id": "termination_notice_death",
+      "institute": "termination_notice",
+      "variant": "death",
+      "source": {
+        "document_id": "ccnl-unionmeccanica-confapi-2017",
+        "section": "Art. 76, p. 171"
+      },
+      "discriminant": "death",
+      "rule": "work_rules.termination.notice",
+      "calculation": "termination_notice",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/termination/test_confapi_end_without_notice_text.py::test_the_indemnity_of_who_ends_without_notice[death]"
+      ],
+      "remediation": "Recheck the indemnity of art. 2122 of the Civil Code at a death."
+    },
+    {
       "id": "termination_notice_dismissal_cause",
       "institute": "termination_notice",
       "variant": "dismissal_cause",
@@ -2266,6 +2360,38 @@
         "tests/knowledge/ccnl_engine/termination/test_confapi_end_without_notice_text.py::test_the_indemnity_of_who_ends_without_notice[dismissal]"
       ],
       "remediation": "Recheck that no indemnity is due, but in the case of point 8 of letter E), whose indemnity the caller asks with the event."
+    },
+    {
+      "id": "termination_notice_job_search",
+      "institute": "termination_notice",
+      "variant": "job_search",
+      "source": {
+        "document_id": "ccnl-unionmeccanica-confapi-2017",
+        "section": "Art. 75, p. 171"
+      },
+      "discriminant": "job_search",
+      "rule": "ccnl/metalmeccanico-confapi:termination_notice",
+      "calculation": "termination_notice",
+      "state": "not_applicable",
+      "scenarios": [],
+      "remediation": "Art. 75: 'la distribuzione e la durata dei permessi stessi saranno stabilite dalla direzione in rapporto alle esigenze dell’azienda': the text sets no hours and does not say if they are paid. The month's pay runs on, unless the caller states an absence."
+    },
+    {
+      "id": "termination_notice_late_payment",
+      "institute": "termination_notice",
+      "variant": "late_payment",
+      "source": {
+        "document_id": "ccnl-unionmeccanica-confapi-2017",
+        "section": "Art. 39, p. 113"
+      },
+      "discriminant": "late_payment",
+      "rule": "work_rules.termination.notice",
+      "calculation": "termination_notice",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/termination/test_confapi_end_without_notice_text.py::test_the_indemnity_of_who_ends_without_notice[suspended-or-unpaid]"
+      ],
+      "remediation": "Recheck the indemnity of who resigns for a pay more than fifteen days late, as a dismissal."
     },
     {
       "id": "termination_notice_probation",
@@ -2302,6 +2428,21 @@
       "remediation": "Recheck that an illness stops the notice of a dismissal."
     },
     {
+      "id": "termination_notice_suspended_worker",
+      "institute": "termination_notice",
+      "variant": "suspended_worker",
+      "source": {
+        "document_id": "ccnl-unionmeccanica-confapi-2017",
+        "section": "Art. 75, p. 171"
+      },
+      "discriminant": "suspended_worker",
+      "rule": "ccnl/metalmeccanico-confapi:termination_notice",
+      "calculation": "termination_notice",
+      "state": "not_applicable",
+      "scenarios": [],
+      "remediation": "Art. 75: 'L’indennità sostitutiva di preavviso spetta in ogni caso al lavoratore che all’atto del licenziamento si trovi in sospensione': no amount of its own. The caller states the indemnity (NoticeIndemnityEvent) and the run pays the one of the table."
+    },
+    {
       "id": "termination_notice_suspension_15_days",
       "institute": "termination_notice",
       "variant": "suspension_15_days",
@@ -2332,6 +2473,21 @@
       "state": "not_applicable",
       "scenarios": [],
       "remediation": "Art. 62: 'il datore di lavoro potrà richiedere una prestazione aggiuntiva del preavviso': days worked more at the pay of the month, which the last day the caller states already holds. Not worked, the clause sets no indemnity for them."
+    },
+    {
+      "id": "termination_tfr_december_1998_1999",
+      "institute": "termination_tfr",
+      "variant": "december_1998_1999",
+      "source": {
+        "document_id": "ccnl-unionmeccanica-confapi-2017",
+        "section": "Art. 77, norme transitorie, p. 172"
+      },
+      "discriminant": "december_1998_1999",
+      "rule": "ccnl/metalmeccanico-confapi:termination_tfr",
+      "calculation": "termination_tfr",
+      "state": "not_applicable",
+      "scenarios": [],
+      "remediation": "Art. 77: 'a decorrere dal 1° gennaio 1998 e fino al 31 dicembre 1999 la gratifica natalizia è esclusa dalla base di calcolo del trattamento di fine rapporto': two years before the ones the engine computes; the TFR of those years is in the balance the caller states."
     },
     {
       "id": "termination_tfr_fondapi",
@@ -2696,6 +2852,21 @@
       "remediation": "Who does not refuse owes the quota: the employer names the fund for them, and an unnamed one is asked in December."
     },
     {
+      "id": "unpaid_leave_exit_permit",
+      "institute": "unpaid_leave",
+      "variant": "exit_permit",
+      "source": {
+        "document_id": "ccnl-unionmeccanica-confapi-2017",
+        "section": "Art. 18, p. 89"
+      },
+      "discriminant": "exit_permit",
+      "rule": "ccnl/metalmeccanico-confapi:unpaid_leave",
+      "calculation": "unpaid_leave",
+      "state": "not_applicable",
+      "scenarios": [],
+      "remediation": "Art. 18: 'Il permesso ottenuto in qualsiasi altro momento dell’orario di lavoro comporta la retribuzione per la durata del lavoro prestato': the hours out are unpaid hours, which the caller states as an absence."
+    },
+    {
       "id": "unpaid_leave_personal",
       "institute": "unpaid_leave",
       "variant": "personal",
@@ -2749,7 +2920,7 @@
         "tests/knowledge/ccnl_engine/compensation/test_confapi_year_text.py::test_the_welfare[june-2026]",
         "tests/knowledge/ccnl_engine/compensation/test_confapi_year_text.py::test_the_welfare[part-time]"
       ],
-      "remediation": "Recheck 200 in February and 250 by 1 June from 2028. No text names 2025, 2026 and 2027: declared reading, the 200 goes on; other reading, 200 a year less."
+      "remediation": "Recheck 200 in February and 250 by 1 June from 2028. No signed text at hand names 2025, 2026 and 2027 (the press tells of a joint declaration of 17 January 2025 for 2025): declared reading, the 200 goes on; other reading, 200 a year less."
     },
     {
       "id": "worker_category_apprentice_duration",
@@ -2775,6 +2946,21 @@
         "tests/knowledge/ccnl_engine/apprenticeship/test_confapi_apprentices_text.py::test_the_three_periods[36-third]"
       ],
       "remediation": "Recheck 36 months, 30 with the diploma and 24 on the assembly lines: the caller names the track."
+    },
+    {
+      "id": "worker_category_apprentice_extension",
+      "institute": "worker_category",
+      "variant": "apprentice_extension",
+      "source": {
+        "document_id": "ccnl-unionmeccanica-confapi-2017",
+        "section": "Art. 10, p. 48"
+      },
+      "discriminant": "apprentice_extension",
+      "rule": "ccnl/metalmeccanico-confapi:worker_category",
+      "calculation": "worker_category",
+      "state": "not_applicable",
+      "scenarios": [],
+      "remediation": "Art. 10: 'In caso di assenza per malattia, infortunio, gravidanza e puerperio superiore a trenta giorni, il contratto sarà prolungato per un periodo pari alla durata dell’assenza': it moves the end of the apprenticeship, not the pay of a month. The caller states the length and the end of the track (Apprentice), as the firm notified them."
     },
     {
       "id": "worker_category_apprentice_initial",
