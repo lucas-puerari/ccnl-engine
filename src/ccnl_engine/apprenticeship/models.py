@@ -209,6 +209,10 @@ class ApprenticeshipUnderClassification(BaseModel):
     sickness pay of the qualified workers in place of the one of the
     apprentices (Commercio, annex on the revisione legale, art. 5: "il
     medesimo trattamento economico previsto per i lavoratori qualificati").
+
+    ``excluded_elements`` lists the codes of the allowances of the level an
+    apprentice is not paid (Chimica art. 3 A 7: "per gli stessi non è
+    previsto l'EDR"); the worker who completes the training is.
     """
 
     model_config = ConfigDict(extra="forbid", frozen=True)
@@ -230,6 +234,7 @@ class ApprenticeshipUnderClassification(BaseModel):
     midpoint_month_second: bool = False
     valuation_months: int | None = Field(default=None, ge=1)
     qualified_sickness: bool = False
+    excluded_elements: tuple[str, ...] = ()
     provenance: RuleProvenance | None = None
 
     @model_validator(mode="after")

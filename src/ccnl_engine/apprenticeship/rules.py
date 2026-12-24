@@ -106,7 +106,7 @@ def _underclass_track_chain(
     groups of levels (:func:`track_level`); a track with
     ``minimum_by_group`` pays the minimo of the level's group as its base
     (Chimica: "Minimo contrattuale senza I.P.O."), the allowances of the
-    level kept.
+    level kept but the ``excluded_elements`` of the track.
 
     Returns:
         A tuple of (chain, the period's percentage, pay_level_code).
@@ -129,7 +129,10 @@ def _underclass_track_chain(
             chain = replace(chain, base=minimum.value_at(as_of))
     if period.midpoint_to_destination:
         chain = _midpoint_chain(chain, ccnl, level, roles, as_of, seniority_months)
-    return chain, period.percentage, paid.code
+    kept = tuple(
+        (a, v) for a, v in chain.allowances if a.code not in track.excluded_elements
+    )
+    return replace(chain, allowances=kept), period.percentage, paid.code
 
 
 def _midpoint_chain(
