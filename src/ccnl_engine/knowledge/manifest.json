@@ -2091,7 +2091,7 @@
       "valid_to": "2027-03-31",
       "ruleset_id": "ccnl/terziario-confesercenti",
       "ruleset_version": "2026.2",
-      "source_hash": "2c7571655fc50921802498f6c7f9b032f27800764af6646e93fe90f9999cf7e4",
+      "source_hash": "5bb00ccf95cea31a7e0f3627e11932395987576c675de5b27c9680ffe798e87e",
       "source_type": "contracting_party",
       "owner": "maintainer",
       "wheel_resource": "agreement/terziario-confesercenti.json.gz"
@@ -4858,7 +4858,7 @@
       "valid_to": null,
       "ruleset_id": null,
       "ruleset_version": null,
-      "source_hash": "3f79dff4d0ecfb3f2fbbabca83433b7c4c10727f590b16d10cdddcec47be1098",
+      "source_hash": "264317784545910201db5d201c8ebdef8f11f755a7cfe6cd7aa94c7584ed98bc",
       "source_type": null,
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "census/terziario-confesercenti.json.gz",

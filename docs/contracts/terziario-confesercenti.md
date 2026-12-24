@@ -30,10 +30,10 @@ Derived from the capability registry. The scenario features and the ones outside
 
 | | |
 |---|---|
-| **Core payroll path** | ✅ |
-| **Limits of this contract** | — |
+| **Core payroll path** | ⚠️ |
+| **Limits of this contract** | base_salary |
 
-5 documented simplification(s) and 0 missing feature(s): see [Known simplifications](#known-simplifications).
+6 documented simplification(s) and 0 missing feature(s): see [Known simplifications](#known-simplifications).
 
 ## Assurance
 
@@ -50,7 +50,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Last renewal** | 2024-03-22 |
-| **Last review** | 2026-12-23 |
+| **Last review** | 2026-12-24 |
 | **Latest salary tranche** | 2027-02-01 |
 
 ## Review history
@@ -95,6 +95,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-12-23 | claude-opus-5-6 (ai) | The definitive text of 27 February 2026 read whole on the page images (423 pages, no text layer), and every rule of the file read again in it: arts. 1-261 (pp. 1-172), the tables (pp. 333-336), protocols 1 to 4 (pp. 337-360) and the agreement of 31 October 2024 on the parafarmacie (p. 255). Pages 173-328 and 353-423, the annexes and the training profiles, were read at a low resolution (45 dpi), but for p. 255. | corrected | The articles are renumbered: every citation of the text of 12 December 2019 now names the article and the page of the text of 2026. No amount already in the file changes.<br>Missing: the 90 days more of the leave for the victims of gender violence (art. 17, in force from the renewal of 22 March 2024 as art. 16 bis).<br>Missing: the 35% of the supplementary hours (art. 96), the 1.5% and 36.5% of the elastic clauses and their yearly allowance (art. 97).<br>Missing: the apprentice farmacista di parafarmacia, paid at the second level for the 36 months (agreement of 31 October 2024, p. 255).<br>Missing: the holidays in the maternity and parental leave at 100% of the daily quota (art. 204) and the top-up of art. 201.<br>OPEN: pages 173-328 and 353-423 were read at a low resolution: an independent recheck should take them first.<br>OPEN: the parental leave counts for the ferie and the 13th from 13 August 2022 by law (art. 34 c. 5 D.Lgs. 151/2001), 'salvo quanto diversamente previsto dalla contrattazione collettiva', while art. 198 of the text of 12 December 2019 still left them out: the file reads the months whole (general criterion); on the other reading a month of parental leave before 27 February 2026 would lose its share of ferie, 13th and 14th. Art. 202 of this text counts them, and the permessi from 1 March 2026. The first year the engine computes is 2026, so only January and February 2026 are open to the other reading. |
 | 2026-12-23 | claude-opus-5-6 (ai) | Arts. 210 with its Chiarimento a verbale and 235 of the 2019 text, arts. 214 and 239 of the text of 27 February 2026 (OCR of the scan), on the deduction of an unpaid absence past half of the month. | corrected | An unpaid absence of 1 to 20 July 2026 (17 working days) deducted 1,134.56 EUR at the 4th level, one quota less than the days: the clause deducts 17/26, 1,205.47 EUR.<br>The text of 2026 repeats the two clauses with other numbers. That art. 235 holds for the justified absences too rests on art. 210 and is declared.<br>The note took the pay of the day worked from the clause: it is our reading, from art. 36 Cost. and art. 2094 c.c., and the note now says so. The clause taken alone deducts 26/26 for 26 days of absence. No amount changes. |
 | 2026-12-23 | claude-opus-5-6 (ai) | Arts. 113 and 115 (pp. 73-82) of the definitive text of 27 February 2026, read on the page images: the category each level admits. | corrected | Levels III to VII were reserved to the impiegati: an operaio was refused, and one whose category was not stated was taken for an impiegato, with the INPS sickness base and the recall to arms of an impiegato. |
+| 2026-12-24 | claude-opus-5-6 (ai) | Arts. 89, 157, 190 to 192, 196, 197 and 201 of the text of 27 February 2026 (pp. 64, 119-120, 136-141), read on the page images, each compared with the words of the same article of the CCNL of Confcommercio, whose rules they now share; Cass. 20 February 2023 n. 5288, point 29. | corrected | The clauses are word for word those of Confcommercio; the ruling is on that CCNL and is applied here because the words of art. 190 are the same.<br>Wrong: the 180 days started again on 1 January. Level IV, ill without a break from 1 September 2025: the top-up is paid to 27 February 2026 and no longer to 29 June, 1,925.86 less.<br>Wrong: an illness INPS denies kept the top-up from the fourth day, 140.23 at level IV from 2 to 13 March 2026. Art. 191 does not owe it.<br>Wrong: a holiday on a Sunday was paid in a disciplinary suspension, in an unjustified absence or in another absence imputable to the worker, 142.92 at level IV for 1 November 2026. Art. 157 owes nothing.<br>Missing: the sixty paid days of a serious illness (art. 197) and the comporto of a vertical part time (art. 89).<br>Wrong: the top-up of the maternity stopped at 150 days, and the clause covers five calendar months: 0.26 more in June 2026 for a leave from 10 January.<br>Missing: the runs from October 2027 did not say that the indennità di vacanza contrattuale of art. 4 may be due. |
 
 ## Salary table
 
@@ -172,6 +173,13 @@ Each simplification below is a model limitation of the registry. An open limitat
     **Applies when:** a fact the request cannot express: never recorded on a run.
 
     **Remediation:** Resolved: leave_rules.permit_deadline with the employer fact permit_carryover, read on 2026-11-06.
+
+!!! warning "terziario-confesercenti/vacancy_allowance_2027 · base_salary · impact yes · awaiting_publication"
+    INDENNITÀ DI VACANZA CONTRATTUALE (art. 4, pp. 17-18): the CCNL expires on 31 March 2027 (art. 261). Without a renewal, 'dopo un periodo di sei mesi dalla data di scadenza del CCNL', or from the platform when later, the worker is owed 'un elemento provvisorio della retribuzione (c.d. indennità di vacanza contrattuale), per quattordici mensilità', 30% of the forecast IPCA net of imported energy of the year on the minimi and the ex contingenza. The forecast of 2027 is not published and the renewal is not known: the runs from 1 October 2027 do not hold it.
+
+    **Applies when:** `base_salary` applies; from 2027-10-01.
+
+    **Remediation:** Renewed by 30 September 2027: resolve it on the new text. Otherwise add the element of art. 4 from 1 October 2027 at 30% of the 2027 forecast.
 
 !!! note "apprentice_seniority_simplified · seniority · impact unknown · resolved"
     Apprentices accrue only the CCNL apprentice-specific seniority increment, paid in full: the apprenticeship percentage no longer reduces it a second time. A CCNL that declares no apprentice amount pays none and carries its own open limitation <ccnl_id>/apprentice_seniority, recorded when the level pays matured increments.
