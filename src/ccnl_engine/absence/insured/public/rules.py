@@ -98,6 +98,10 @@ class PublicPay:
         outside_tfs: Part of ``deduction`` that leaves the TFS and TFR base.
         figurative: Lost pay in the base of the credit and life insurance
             contributions.
+        unpriced: Hours of leave whose hourly pay cannot be derived: none of
+            the amounts holds them.
+        unpriced_whole: Whether those hours are paid whole, so the month loses
+            nothing whatever they are worth.
     """
 
     units: Decimal
@@ -106,6 +110,8 @@ class PublicPay:
     days: Decimal
     outside_tfs: Decimal = _ZERO
     figurative: Decimal = _ZERO
+    unpriced: Decimal = _ZERO
+    unpriced_whole: bool = False
 
 
 def public_payer(ctx: RunContext) -> PublicPayer | None:

@@ -28,3 +28,8 @@ days at 80% or 30% are paid on the fixed pay: where `parental_base_pay` states m
 `public_leave_statutory_floor` names what the indemnity of the law could add. A leave without a clause posts
 nothing and is `incomplete` (`public_leave_clause_unread`): the parental leave and the sickness of a child in
 the Forze di polizia.
+
+Hours of leave need the hourly base of the agreement. Hours paid whole change nothing in the month, so without
+a verified base the run stays payable: it posts no line, has the notice `public_leave_hours_paid_whole` and
+its decision states `hours_not_priced` in place of an amount. Hours paid in part, or not paid, block the run
+(`parental_hours_underived` and the like).

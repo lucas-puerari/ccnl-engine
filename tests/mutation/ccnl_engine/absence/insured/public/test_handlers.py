@@ -206,7 +206,11 @@ def test_a_marriage_leave_longer_than_its_clause() -> None:
     ids=["permits", "violence"],
 )
 def test_hours_whose_pay_is_not_known(leave: PublicLeave, code: str) -> None:
-    """Paid whole they need no value; paid in part they block the run."""
+    """Paid whole they have a notice; paid in part they block the run.
+
+    The decision states the two days, 176.79, and the three hours without an
+    amount; the hour of February is of its run.
+    """
     handler, event = _LEAVES[leave]
     ctx = no_hourly_base()
 
@@ -214,9 +218,30 @@ def test_hours_whose_pay_is_not_known(leave: PublicLeave, code: str) -> None:
     part = posted(run_handler(handler, event, clause(leave, share=_PARTIAL), ctx=ctx))
 
     assert whole.lines == [("abs", "176.79", "5"), ("own", "176.79", "2")]
-    assert whole.issues == []
+    assert whole.issues == [("public_leave_hours_paid_whole", leave.value)]
+    assert whole.decision == (
+        leave.value,
+        "public_leave_hours_paid_whole",
+        PAID_BY_CLAUSE,
+        "None",
+    )
+    assert whole.inputs == {
+        "first_day": "2026-03-02",
+        "last_day": "2026-03-09",
+        "deduction": "176.79",
+        "paid": "176.79",
+        "figurative_pay": "0",
+        "hours_not_priced": "3",
+    }
     assert part.lines == [("abs", "176.79", "2"), ("own", "141.43", "2")]
     assert part.issues == [(code, leave.value)]
+    assert part.decision == (
+        leave.value,
+        "public_leave_hours_unpriced",
+        PAID_BY_CLAUSE,
+        "None",
+    )
+    assert part.inputs == {**whole.inputs, "paid": "141.43"}
 
 
 @pytest.mark.parametrize(

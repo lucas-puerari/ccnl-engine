@@ -9,6 +9,7 @@ A leave without a clause posts nothing and has an ``incomplete`` issue.
 
 from __future__ import annotations
 
+from dataclasses import replace
 from decimal import Decimal
 from typing import TYPE_CHECKING, Any
 
@@ -133,25 +134,25 @@ def _hours(
     share: Decimal,
     ctx: _EventHandlerCtx,
     where: tuple[str, str],
-) -> tuple[Decimal, Decimal, Decimal, list[CalculationIssue]]:
+) -> tuple[PublicPay, list[CalculationIssue]]:
     """Return the hours of leave in ``span``, their pay and what is paid of it.
 
     Returns:
-        The hours, the deduction, the pay and no issue; or nothing and the
-        issue of an hourly base that cannot be derived, which hours paid
-        whole do not need.
+        The pay of the hours and no issue; without an hourly base the hours
+        with no amount, and the issue: a notice for hours paid whole, which
+        do not need it.
     """
     taken = tuple(item for item in hours if span[0] <= item.day <= span[1])
     deduction = hours_pay(taken, span, ctx.hourly, *where, whole=True)
     count = sum((item.hours for item in taken), _ZERO)
     if isinstance(deduction, CalculationIssue):
-        return (
-            (count if share == 1 else _ZERO),
-            _ZERO,
-            _ZERO,
-            unpriced(deduction, share),
+        whole = share == 1
+        units = count if whole else _ZERO
+        pay = PublicPay(
+            units, _ZERO, _ZERO, _ZERO, unpriced=count, unpriced_whole=whole
         )
-    return count, deduction, money(deduction * share), []
+        return pay, unpriced(deduction, share, count)
+    return PublicPay(count, deduction, money(deduction * share), _ZERO), []
 
 
 def handle_public_permit(
@@ -192,7 +193,7 @@ def handle_public_permit(
 
 def _days_and_hours(
     whole: tuple[Decimal, Decimal, Decimal, Decimal],
-    hourly: tuple[Decimal, Decimal, Decimal, list[CalculationIssue]],
+    hourly: tuple[PublicPay, list[CalculationIssue]],
     leave: tuple[str, tuple[date, date], EmployerPaidLeave],
     terms: InsuredTerms,
     ctx: _EventHandlerCtx,
@@ -201,7 +202,7 @@ def _days_and_hours(
 
     Args:
         whole: Units, deduction, pay and number of the whole days.
-        hourly: Hours, deduction and pay of the hours, with their issues.
+        hourly: The pay of the hours, with their issues.
         leave: Capability, days and clause of the leave.
         terms: The terms of the run.
         ctx: The context of the handler.
@@ -211,8 +212,14 @@ def _days_and_hours(
     """
     capability, span, clause = leave
     units, deduction, paid, days = whole
-    hours, hour_deduction, hour_paid, issues = hourly
-    pay = PublicPay(units + hours, deduction + hour_deduction, paid + hour_paid, days)
+    hours, issues = hourly
+    pay = replace(
+        hours,
+        units=units + hours.units,
+        deduction=deduction + hours.deduction,
+        paid=paid + hours.paid,
+        days=days,
+    )
     effect = post_public_leave(
         capability, pay, span, clause.provenance.location, terms, ctx
     )

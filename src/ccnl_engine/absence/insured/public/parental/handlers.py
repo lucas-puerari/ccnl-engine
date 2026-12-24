@@ -10,6 +10,7 @@ the messaggio speaks of "retribuzione ridotta" only.
 
 from __future__ import annotations
 
+from dataclasses import replace
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
@@ -231,11 +232,16 @@ def handle_public_parental_hours(
         event.hours, span, ctx.hourly, PARENTAL, HOURS_UNDERIVED, whole=True
     )
     hours = event.hours_within(*span)
+    no_price, least = _ZERO, min(in_span.values(), default=_ZERO)
     if isinstance(deduction, CalculationIssue):
-        issues += unpriced(deduction, min(in_span.values(), default=_ZERO))
-        hours, deduction = _ZERO, _ZERO
+        issues += unpriced(deduction, least, hours)
+        no_price, hours, deduction = hours, _ZERO, _ZERO
     taken = {item.day: item.hours for item in event.hours}
-    pay = _public_pay((hours, deduction), in_span, taken)
+    pay = replace(
+        _public_pay((hours, deduction), in_span, taken),
+        unpriced=no_price,
+        unpriced_whole=least == _ONE,
+    )
     effect = post_public_leave(
         PARENTAL, pay, span, clause.provenance.location, terms, ctx
     )

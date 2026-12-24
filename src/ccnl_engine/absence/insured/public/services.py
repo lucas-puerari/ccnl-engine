@@ -27,6 +27,8 @@ __all__ = [
     "CLAUSE_UNREAD",
     "DAY_UNSETTLED",
     "EMPLOYER_PAYS",
+    "HOURS_UNPRICED",
+    "HOURS_WHOLE",
     "UNPAID",
     "clause_unread",
     "post_public_leave",
@@ -39,6 +41,10 @@ CLAUSE_UNREAD = "public_leave_clause_unread"
 DAY_UNSETTLED = "public_leave_day_unsettled"
 #: Reason of the decision of a leave the administration pays.
 EMPLOYER_PAYS = "public_employer_pays"
+#: Notice, and reason of the decision, of hours paid whole and not priced.
+HOURS_WHOLE = "public_leave_hours_paid_whole"
+#: Reason of the decision of hours paid in part whose pay cannot be derived.
+HOURS_UNPRICED = "public_leave_hours_unpriced"
 #: Reason of the decision of days of leave without any pay.
 UNPAID = "public_leave_unpaid"
 _KIND = "absence_integration_item"
@@ -64,18 +70,67 @@ def clause_unread(capability: str) -> EventEffect:
     return EventEffect(issues=[issue])
 
 
-def unpriced(issue: CalculationIssue, share: Decimal) -> list[CalculationIssue]:
+def unpriced(
+    issue: CalculationIssue, share: Decimal, hours: Decimal
+) -> list[CalculationIssue]:
     """Return the issues of hours of leave whose hourly pay cannot be derived.
 
     Args:
         issue: Why it cannot.
         share: Share of the pay the administration pays for the hours.
+        hours: The hours of leave in the month.
 
     Returns:
-        ``issue``; nothing for hours paid whole, which take nothing off the
-        month whatever they are worth.
+        ``issue``; for hours paid whole, which take nothing off the month
+        whatever they are worth, a notice that they have no amount.
     """
-    return [] if share == 1 else [issue]
+    if share != 1:
+        return [issue]
+    return [
+        CalculationIssue(
+            code=HOURS_WHOLE,
+            message=(
+                f"{hours} hours of leave are paid whole: the pay of the month does "
+                "not change, but the hours have no amount, because the hourly base "
+                "of the agreement is not verified or cannot be derived"
+            ),
+            status=CalculationStatus.FINAL,
+            capability=issue.capability,
+            cause=IssueCause.RULE,
+            blocks=False,
+        )
+    ]
+
+
+def _reason(pay: PublicPay) -> tuple[CalculationStatus, str]:
+    """Return the status and the reason of the decision of ``pay``.
+
+    Returns:
+        Incomplete only for hours paid in part that have no amount.
+    """
+    if pay.unpriced and pay.unpriced_whole:
+        return CalculationStatus.FINAL, HOURS_WHOLE
+    if pay.unpriced:
+        return CalculationStatus.INCOMPLETE, HOURS_UNPRICED
+    unpaid = pay.deduction and not pay.paid
+    return CalculationStatus.FINAL, UNPAID if unpaid else EMPLOYER_PAYS
+
+
+def _amounts(pay: PublicPay) -> dict[str, Decimal | str]:
+    """Return the amounts of ``pay`` a decision states.
+
+    Returns:
+        What is deducted and paid; with hours that have no amount, those hours
+        and the amounts of the whole days only, when there are any.
+    """
+    amounts: dict[str, Decimal | str] = {
+        "deduction": pay.deduction,
+        "paid": pay.paid,
+        "figurative_pay": pay.figurative,
+    }
+    if not pay.unpriced:
+        return amounts
+    return {**(amounts if pay.deduction else {}), "hours_not_priced": pay.unpriced}
 
 
 def _day_notice(
@@ -136,7 +191,8 @@ def post_public_leave(
 
     Returns:
         The items, entries, base deltas and decision of the leave, with the
-        notice of days whose deduction the agreement does not state.
+        notice of days whose deduction the agreement does not state.  Hours
+        without an hourly pay leave the decision without an amount.
     """
     effect = post_lines(
         (
@@ -149,22 +205,21 @@ def post_public_leave(
     effect.tfr_delta = -money(pay.outside_tfs * (1 - never))
     effect.figurative_pay = pay.figurative
     effect.issues = _day_notice(capability, pay, terms)
+    status, reason = _reason(pay)
     effect.decisions = [
         CalculationDecision(
             capability=capability,
-            status=CalculationStatus.FINAL,
-            reason_code=UNPAID if pay.deduction and not pay.paid else EMPLOYER_PAYS,
+            status=status,
+            reason_code=reason,
             rule=terms.rule.replace("insured_absence", path),
             rule_version=terms.rule_version,
             inputs={
                 "first_day": span[0].isoformat(),
                 "last_day": span[1].isoformat(),
-                "deduction": pay.deduction,
-                "paid": pay.paid,
-                "figurative_pay": pay.figurative,
+                **_amounts(pay),
             },
             source=source,
-            amount=pay.paid,
+            amount=None if pay.unpriced else pay.paid,
         )
     ]
     return effect
