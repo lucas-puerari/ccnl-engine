@@ -4,7 +4,10 @@ Federturismo Allegato 9: the ratei of the premio di anzianità on a
 termination.  Stated as ArrearsEvent with ``on_termination``: taxed
 separately at the caller's rate of the TFR (art. 19 c. 2), whatever year
 it refers to, and in the INPS and TFR bases (maintainer's decision of
-2026-11-29).  2000.00 at 23%: a separate tax of 460.00.
+2026-11-29).  2000.00 less 189.80 of employee INPS, "al netto dei
+contributi obbligatori dovuti per legge" (art. 19 c. 2, Normattiva page sha256
+ca9ea75d4b71973f9fc061cd2eb475edd99c4b2218908184457d19738fd6a2d6), at 23%:
+416.35.
 """
 
 from __future__ import annotations
@@ -59,15 +62,15 @@ def _account(result: PeriodResult, account: AccountKind) -> Decimal:
 
 
 def test_the_award_is_taxed_apart_and_enters_inps_and_tfr() -> None:
-    """460.00 of separate tax; the INPS and TFR bases grow by 2000.00 (TFR 138.15)."""
+    """416.35 of separate tax; the INPS and TFR bases grow by 2000.00 (TFR 138.15)."""
     base, award = _run(), _run(_award(Decimal("0.23")))
     (decision,) = (d for d in award.decisions if d.reason_code == "termination_award")
     assert decision.reason_code == "termination_award"
-    assert decision.amount == Decimal("460.00")
+    assert decision.amount == Decimal("416.35")
     assert decision.inputs["separate_tax_rate"] == Decimal("0.23")
     assert decision.inputs["rate_source"] == "caller"
     (tax,) = (e for e in award.ledger_entries if e.account == AccountKind.SEPARATE_TAX)
-    assert tax.amount == Decimal("460.00")
+    assert tax.amount == Decimal("416.35")
     assert tax.policy_decision_id is not None
     assert len(award.pay_items) == len(base.pay_items) + 1
     assert _account(award, AccountKind.EMPLOYEE_CONTRIBUTIONS) > _account(
