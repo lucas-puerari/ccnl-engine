@@ -108,11 +108,20 @@ def standby_issues(
             f"worker of level {hourly.level_code} may hold: state Employment.roles; "
             "the standby is paid meanwhile"
         )
-        issues.append(_missing(MANAGER_UNKNOWN, message, "roles"))
+        issues.append(
+            _missing(MANAGER_UNKNOWN, message, "roles", blocks=managers.identified)
+        )
     return issues
 
 
-def _missing(code: str, message: str, fact: str) -> CalculationIssue:
+def _missing(
+    code: str, message: str, fact: str, *, blocks: bool = True
+) -> CalculationIssue:
     return CalculationIssue(
-        code, message, CalculationStatus.PROVISIONAL, fact=fact, capability=_FEATURE
+        code,
+        message,
+        CalculationStatus.PROVISIONAL,
+        fact=fact,
+        capability=_FEATURE,
+        blocks=blocks,
     )

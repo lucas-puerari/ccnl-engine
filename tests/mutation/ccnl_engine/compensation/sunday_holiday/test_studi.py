@@ -12,6 +12,8 @@ from __future__ import annotations
 from datetime import date
 from decimal import Decimal
 
+import pytest
+
 from ccnl_engine import (
     EmployerProfile,
     Employment,
@@ -48,6 +50,7 @@ def _quotas(month: int) -> Decimal:
     )
 
 
+@pytest.mark.census("studi-professionali-confprofessioni")
 def test_ognissanti_and_4_november_on_the_first_sunday() -> None:
     """Two quotas in November 2026, none in October."""
     assert _quotas(11) == Decimal(2)

@@ -99,7 +99,7 @@ def piecework_floor(
         if guarantee is None:
             msg = f"the CCNL guarantees no share for the hours {event.guarantee!r}"
             raise MissingRuleError(msg, as_of=day, feature=FEATURE)
-    series = rules.minimum_of(terms.level_code)
+    series = rules.minimum_of(terms.level_code, terms.roles)
     if guarantee is not None and not guarantee.with_minimum:
         series = None
     with rule_scope(ruleset=terms.ruleset, feature=FEATURE):
@@ -130,7 +130,7 @@ def piecework_in_premiums(terms: HourlyTerms, day: date) -> Decimal:
         or rules.premium_role not in (terms.roles or ())
     ):
         return _ZERO
-    series = rules.minimum_of(terms.level_code)
+    series = rules.minimum_of(terms.level_code, terms.roles)
     if series is None:
         return _ZERO
     with rule_scope(ruleset=terms.ruleset, feature=FEATURE):

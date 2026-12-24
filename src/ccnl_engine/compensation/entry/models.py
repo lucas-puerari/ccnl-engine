@@ -111,12 +111,17 @@ class LevelPassage(BaseModel):
     caller's fact and the run only gives a notice (Federmeccanica, Title II
     art. 1: "i lavoratori inquadrati nel Livello D1 dopo 18 mesi di
     ininterrotta permanenza passeranno al Livello D2").  A passage the run
-    applies by itself is ``Level.transition_to``.
+    applies by itself is ``Level.transition_to``.  A renewal may instead
+    close a level from a day and move its workers up (Confapi, ipotesi of 26
+    May 2021, art. 11: the first category).
 
     Attributes:
         to: Code of the level the worker passes to.
         category: Category the passage is of, ``None`` for all of them.
-        after_months: Calendar months at the level before the passage.
+        after_months: Calendar months at the level before the passage,
+            ``None`` for a level closed from a day.
+        from_day: The day from which the level is closed, ``None`` for a
+            passage after some months.
         condition: What the passage asks beside the months and the engine
             does not know, as it completes "it is of the workers ...".
         provenance: Source of the clause.
@@ -126,6 +131,14 @@ class LevelPassage(BaseModel):
 
     to: str
     category: WorkerCategory | None = None
-    after_months: int = Field(gt=0)
+    after_months: int | None = Field(default=None, gt=0)
+    from_day: date | None = None
     condition: str | None = None
     provenance: RuleProvenance
+
+    @model_validator(mode="after")
+    def _one_time(self) -> Self:
+        if (self.after_months is None) == (self.from_day is None):
+            msg = "a passage is after some months or from a day"
+            raise ValueError(msg)
+        return self
