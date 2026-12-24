@@ -67,6 +67,7 @@ def accrual_facts(ctx: RunContext, rules: LeaveRules) -> AccrualFacts:
         unpaid_share=unpaid.share,
         parental_share=month_absences(ctx, suspended | parental).share,
         # Commercio art. 193: past day 180 of an injury the permits stop too.
+        # Only the buckets with ``unpaid_days_unserved`` read the paid days.
         paid=month_service(
             month.year,
             month.month,
