@@ -163,7 +163,7 @@ on unverified sources, or be well sourced and not cleared for production.
 | 31 | S305 | [CCNL Comparto Istruzione e Ricerca 2022-2024 e 2025-2027 (trattamento economico) - ARAN, Enti pubblici di ricerca (ASI compresa)](enti-ricerca-aran.md) | Pubblica Amministrazione | ~1,2M | 2026 | ✅ | — | 34 / 8 / 0 / 0 | 🧪 | ⚙️ |
 | 32 | S305 | [CCNL Comparto Istruzione e Ricerca 2022-2024 e 2025-2027 (trattamento economico) - ARAN, Università (personale tecnico-amministrativo e CEL)](universita-aran.md) | Pubblica Amministrazione | ~1,2M | 2026 | ✅ | — | 22 / 9 / 0 / 0 | 🧪 | ⚙️ |
 | 33 | S305 | [CCNL Comparto Istruzione e Ricerca 2025-2027 (trattamento economico) - ARAN, Università, tecnologi a tempo indeterminato](universita-tecnologi-aran.md) | Pubblica Amministrazione | ~1,2M | 2026 | ✅ | — | 4 / 6 / 0 / 0 | 🧪 | ⚙️ |
-| 34 | S205 | [CCNL Comparto Sanità 2022-2024 — ARAN](sanita-aran.md) | Pubblica Amministrazione | ~580k | 2025 | ⚠️ | base_salary | 69 / 26 / 0 / 0 | 🔍 | 🤖 |
+| 34 | S205 | [CCNL Comparto Sanità 2022-2024 — ARAN](sanita-aran.md) | Pubblica Amministrazione | ~580k | 2025 | ⚠️ | absence, base_salary, disability_permits, gender_violence_leave, maternity_leave, parental_leave, paternity_leave, sickness | 78 / 26 / 0 / 0 | 🔍 | 🤖 |
 | 35 | G029 | [CCNL Comunicazione, Informatica e Servizi Innovativi PMI — Settore Informatico](informatica-pmi-unimatica.md) | informatica-servizi-innovativi | ~20k | — | ✅ | termination_notice | 13 / 36 / 0 / 0 | 🧪 | ⚙️ |
 | 36 | A141 | [CCNL Consorzi Agrari (ASSOCAP-FLAI-FAI-UILA)](consorzi-agrari-assocap.md) | Agricoltura | ~2k | 2023 | ✅ | — | 48 / 18 / 0 / 0 | 🧪 | ⚙️ |
 | 37 | A131 | [CCNL Consorzi di Bonifica (SNEBI-FLAI-FAI-FILBI)](consorzi-di-bonifica-snebi.md) | Agricoltura | ~4k | 2025 | ✅ | — | 61 / 9 / 0 / 0 | 🧪 | ⚙️ |
@@ -180,7 +180,7 @@ on unverified sources, or be well sourced and not cleared for production.
 | 48 | F015 | [CCNL Edilizia e Affini Artigianato](edilizia-artigianato-cna.md) | edilizia | ~350k | — | ✅ | — | 53 / 40 / 0 / 0 | 🧪 | ⚙️ |
 | 49 | F016 | [CCNL Edilizia — Cooperative (ANCPL/Legacoop/Confcooperative/AGCI)](edilizia-cooperative-ancpl.md) | Edilizia | ~90000 | 2025 | ✅ | — | 73 / 5 / 0 / 0 | 🧪 | ⚙️ |
 | 50 | F012 | [CCNL Edilizia — Industria (ANCE), impiegati e quadri](edilizia-ance-impiegati.md) | edilizia | — | — | ✅ | — | 103 / 22 / 0 / 0 | 🏁 | 🤖 |
-| 51 | F012 | [CCNL Edilizia — Industria (ANCE), operai](edilizia-ance.md) | edilizia | ~550k | 2025 | ⚠️ | inps_employer | 59 / 10 / 0 / 0 | 🔍 | 🤖 |
+| 51 | F012 | [CCNL Edilizia — Industria (ANCE), operai](edilizia-ance.md) | edilizia | ~550k | 2025 | ⚠️ | inps_employer | 60 / 10 / 0 / 0 | 🔍 | 🤖 |
 | 52 | B254 | [CCNL Energia e Petrolio (Confindustria Energia)](energia-petrolio-confindustria.md) | energia | ~38k | — | ✅ | — | 154 / 34 / 0 / 0 | 🧪 | ⚙️ |
 | 53 | G211 | [CCNL Esercizi Cinematografici e Cinema-Teatrali (ANEC)](esercizi-cinematografici-anec.md) | cinema | ~6k | — | ✅ | — | 74 / 6 / 0 / 0 | 🧪 | ⚙️ |
 | 54 | H201 | [CCNL Fiori Freschi Recisi, Verde e Piante Ornamentali (ANCEF)](fiori-recisi-ancef.md) | Fiori recisi, verde e piante ornamentali (import-export) | ~1.3k | 2023 | ✅ | — | 42 / 6 / 0 / 0 | 🧪 | ⚙️ |
@@ -192,8 +192,8 @@ on unverified sources, or be well sourced and not cleared for production.
 | 60 | K540 | [CCNL Igiene Ambientale — Servizi Ambientali e di Igiene Urbana](igiene-ambientale-utilitalia.md) | servizi ambientali | ~65k | 2025 | ✅ | — | 140 / 41 / 0 / 0 | 🧪 | ⚙️ |
 | 61 | H077 | [CCNL Impianti e Attività Sportive Profit e No-profit](impianti-sportivi-sport.md) | impianti sportivi, palestre e attività sportive | 35533 | 2024 | ✅ | — | 52 / 5 / 0 / 0 | 🧪 | ⚙️ |
 | 62 | A021 | [CCNL Impiegati e Tecnici Agricoli — Confagricoltura/CIA/Coldiretti](impiegati-tecnici-agricoli.md) | agricoltura | ~80k | 2024 | ✅ | — | 31 / 6 / 0 / 0 | 🧪 | ⚙️ |
-| 63 | B011 | [CCNL Industria Chimica e Farmaceutica (Federchimica-Farmindustria-Assistal)](chimica-farmaceutica-federchimica.md) | chimica | ~210k | — | ✅ | — | 190 / 5 / 0 / 0 | 🔍 | 🤖 |
-| 64 | H05B | [CCNL Industria Turistica (Federturismo Confindustria)](industria-turistica-federturismo.md) | turismo — alberghi, campeggi, villaggi e strutture ricettive | ~40k | 2025 | ✅ | — | 55 / 8 / 0 / 0 | 🧪 | ⚙️ |
+| 63 | B011 | [CCNL Industria Chimica e Farmaceutica (Federchimica-Farmindustria-Assistal)](chimica-farmaceutica-federchimica.md) | chimica | ~210k | — | ✅ | — | 273 / 3 / 0 / 0 | 🔍 | 🤖 |
+| 64 | H05B | [CCNL Industria Turistica (Federturismo Confindustria)](industria-turistica-federturismo.md) | turismo: alberghi, campeggi e villaggi, imprese di viaggi, parchi, porti, stabilimenti balneari, intrattenimento, pubblici esercizi | ~40k | 2024 | ✅ | — | 71 / 5 / 0 / 0 | 🧪 | ⚙️ |
 | 65 | G111 | [CCNL Industrie Cineaudiovisive (ANICA)](cinema-audiovisivi-industria.md) | Cinema e audiovisivo | ~2.3k | 2025 | ✅ | — | 87 / 3 / 0 / 0 | 🧪 | ⚙️ |
 | 66 | HV17 | [CCNL Istituti e Imprese di Vigilanza Privata e Servizi Fiduciari — ASSIV/ANIVP/UNIV (GPG)](vigilanza-privata-assiv.md) | vigilanza-privata | ~85k | 2023 | ✅ | — | 57 / 2 / 0 / 0 | 🧪 | ⚙️ |
 | 67 | HV17 | [CCNL Istituti e Imprese di Vigilanza Privata e Servizi Fiduciari — ASSIV/ANIVP/UNIV (Servizi fiduciari)](vigilanza-privata-assiv-sf.md) | vigilanza privata — servizi fiduciari (SF) | ~40k | 2023 | ✅ | — | 66 / 0 / 0 / 0 | 🧪 | ⚙️ |
@@ -266,7 +266,7 @@ on unverified sources, or be well sourced and not cleared for production.
 | 134 | K461 | [CCNL per i lavoratori dipendenti delle aziende termali](aziende-termali-federterme.md) | turismo termale | — | — | ✅ | — | 106 / 0 / 0 / 0 | 🏁 | 🤖 |
 | 135 | J121 | [CCNL per il personale dipendente non dirigente delle imprese di assicurazione (ANIA)](assicurazioni-ania.md) | assicurazioni | ~45k | 2026 | ✅ | — | 64 / 9 / 0 / 0 | 🧪 | ⚙️ |
 | 136 | N/A | [DPR 24 marzo 2025, n. 53 — Forze di Polizia ad ordinamento civile (Triennio 2022-2024)](forze-polizia-ordinamento-civile.md) | Pubblica Sicurezza — Forze di Polizia ad ordinamento civile | ~130k | 2025 | ✅ | termination_notice | 73 / 130 / 0 / 0 | 🧪 | ⚙️ |
-| 137 | H008 | [Distribuzione Moderna Organizzata — Federdistribuzione](dmo-federdistribuzione.md) | terziario | ~460k | — | ⚠️ | base_salary | 110 / 7 / 0 / 0 | 🔍 | 🤖 |
+| 137 | H008 | [Distribuzione Moderna Organizzata — Federdistribuzione](dmo-federdistribuzione.md) | terziario | ~460k | — | ⚠️ | base_salary | 110 / 11 / 0 / 0 | 🔍 | 🤖 |
 
 [^2]: DPR 53/2025 -- Compensation for Forze di Polizia ad ordinamento civile is set by Presidential Decree, not a CNEL-registered agreement. D.P.R. 24 marzo 2025, n. 53 (GU n. 91, 18 April 2025, SO).
 [^3]: Approximate estimates of the represented population. Contracts can cover overlapping populations, so the figures do not add up. Sources: CNEL, INPS, Ministero del Lavoro, CCNL renewal communications.

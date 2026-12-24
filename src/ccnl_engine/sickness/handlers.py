@@ -1,15 +1,13 @@
 """Handler of a sickness episode: deduction, INPS indemnity and CCNL top-up.
 
-The run that posts the monthly pay of a month pays the sick days of the
-episode in that month and in the employment.  Each day is classified by
-:func:`~ccnl_engine.sickness.day.rules.classify_days`; the payable
-days of each class are counted with the CCNL daily quota of an unpaid
-absence, so a hire, a termination, an absence and a sick day count the same
-days (:mod:`._sickness_pay`).  For each class the run deducts the daily pay
-and pays back:
+The run that posts the monthly pay of a month pays the sick days of the episode in
+that month and in the employment. Each day is classified by
+:func:`~ccnl_engine.sickness.day.rules.classify_days`; the payable days of each class
+are counted with the CCNL daily quota of an unpaid absence, so a hire, a termination,
+an absence and a sick day count the same days. For each class the run deducts the
+daily pay and pays back:
 
-- the INPS indemnity (``sickness_inps_item``), outside the contribution
-  base;
+- the INPS indemnity (``sickness_inps_item``), outside the contribution base;
 - the employer integration up to the CCNL target, and the waiting-period
   pay, as ``sickness_item``.
 
@@ -54,6 +52,8 @@ from ccnl_engine.sickness.issue.handlers import (
     episode_issues,
     episode_limitations,
 )
+from ccnl_engine.sickness.issue.rules import therapy_path
+from ccnl_engine.sickness.owed.rules import kept_share
 from ccnl_engine.sickness.pay.guarantee.rules import within_wage_guarantee
 from ccnl_engine.sickness.pay.handlers import (
     EpisodePay,
@@ -207,23 +207,34 @@ def _span(episode: SicknessEpisode, terms: SicknessTerms) -> tuple[date, date]:
     return span
 
 
+def _post_percentages(
+    effect: EventEffect,
+    event: SicknessEpisode,
+    terms: SicknessTerms,
+    days: tuple[tuple[date, int], ...],
+    ctx: _EventHandlerCtx,
+) -> None:
+    """Add the percentages of the sick ``days``, less a missed medical check."""
+    owed = None if terms.rules is None else terms.rules.ccnl.owed
+    kept = {day: kept_share(event, owed, index, day) for day, index in days}
+    length = terms.history.offset(event) + event.days
+    absence = None if ctx.insured is None else ctx.insured.absence
+    post_absence(effect, absence, "sickness", days, length, ctx, kept)
+
+
 def _handle_sickness_episode(
     event: SicknessEpisode, ctx: _EventHandlerCtx
 ) -> EventEffect:
     """Pay the sick days of ``event`` in the month of the run.
 
     Returns:
-        The items, entries, base deltas, decision and issues of the episode,
-        and the episode cut at its last day in the month, to record,
-        but a cycle of thermal cures.
+        The items, entries, base deltas, decision and issues, and the episode
+        cut at its last day in the month, to record, but a cycle of thermal cures.
     """
     terms = cure_terms(ctx.sickness, event)
     span = _span(event, terms)
-    pay = within_wage_guarantee(
-        with_short_deduction(episode_pay(event, span, terms), event, span, terms),
-        event,
-        terms,
-    )
+    paid = with_short_deduction(episode_pay(event, span, terms), event, span, terms)
+    pay = within_wage_guarantee(paid, event, terms)
     issues = episode_issues(event, pay, terms)
     notice = short_notice(terms.short_unstated, event)
     issues = issues if notice is None else (*issues, notice)
@@ -249,7 +260,10 @@ def _handle_sickness_episode(
         decisions=[episode_decision(event, span, pay, terms, issues)],
         issues=list(issues),
         sickness_episode=None if event.thermal_cure else event.through(span[1]),
-        limitations=episode_limitations(event, pay, terms),
+        limitations=(
+            *episode_limitations(event, pay, terms),
+            *therapy_path(ctx.hourly.ccnl, event, pay, terms.history.episodes),
+        ),
     )
     if pay is None:
         return effect
@@ -282,7 +296,5 @@ def _handle_sickness_episode(
     effect.paid_sick_gap = pay.paid_gap
     effect.insurer_ratei = pay.insurer_ratei
     effect.inps_delta, effect.tfr_delta, effect.irpef_delta = deltas
-    length = terms.history.offset(event) + event.days
-    absence = None if ctx.insured is None else ctx.insured.absence
-    post_absence(effect, absence, "sickness", _absence_days(pay), length, ctx)
+    _post_percentages(effect, event, terms, _absence_days(pay), ctx)
     return effect

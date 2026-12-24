@@ -208,7 +208,8 @@ class Pay:
         solidarity: The 10% solidarity contribution the employer pays to
             INPS on ``fund``: an employer contribution.
         cassa_net: Accrual paid through the Cassa Edile, net of the
-            withholding the Cassa makes: in the gross, not in the cash.
+            withholding the Cassa makes, and the quota nazionale of the
+            worker: in the gross, not in the cash.
         absence: Pay deducted for days of absence, which the run posts
             apart from the gross (the sick pay that replaces it is in the
             gross).
@@ -1133,39 +1134,33 @@ def _d1(month: int) -> Decimal:
 
 
 #: 1 November 2026 falls on a Sunday: "una giornata di retribuzione" (CCNL
-#: art. 11), the monthly pay over 25 (art. 20 point 4), paid with November.
+#: art. 11), the monthly pay over 25 (art. 16 point 2), paid with November.
 _D1_SUNDAY_HOLIDAY = _cents(_D1_FROM_JULY / 25)
-#: Art. 12: Easter, Sunday 5 April 2026, "una quota giornaliera [...] (1/25)".
-_D1_EASTER = _cents(_D1_UNTIL_JUNE / 25)
-
-
-#: Art. 13: "in occasione del pagamento della retribuzione del mese di
-#: agosto, a fronte della ex festività del 4 novembre [...] 8/173 della
-#: retribuzione di fatto".
-_D1_EX_NOVEMBER_FOURTH = _cents(_D1_FROM_JULY * 8 / 173)
+#: Easter and August pay the month alone: the Easter quota ended on 1 March
+#: 2017 (renewal of 15 October 2015, p. 12) and the 8/173 of the ex 4 November
+#: with 2016 (text of 19 July 2018, p. 214).
 
 
 def _chimica_year() -> tuple[Pay, ...]:
     pays = [Pay(_run(m), _d1(m), _d1(m)) for m in range(1, 13)]
-    april = _D1_UNTIL_JUNE + _D1_EASTER
-    pays[3] = Pay(_run(4), april, april)
-    august = _D1_FROM_JULY + _D1_EX_NOVEMBER_FOURTH
-    pays[7] = Pay(_run(8), august, august)
     november = _D1_FROM_JULY + _D1_SUNDAY_HOLIDAY
     pays[10] = Pay(_run(11), november, november)
     #: Tredicesima of one monthly pay, paid "alla vigilia di Natale"
-    #: before the December pay: CCNL 10 May 2006 (CNEL n. 579), art. 21.
+    #: before the December pay: CCNL 19 July 2018, art. 17.
     pays.insert(11, Pay(_run(12, "thirteenth"), _D1_FROM_JULY, _D1_FROM_JULY))
     return tuple(pays)
 
 
 def _chimica_june() -> tuple[Pay, ...]:
     pays = [Pay(_run(m), _d1(m), _d1(m)) for m in range(1, 6)]
-    april = _D1_UNTIL_JUNE + _D1_EASTER
-    pays[3] = Pay(_run(4), april, april)
     #: Six twelfths of the tredicesima are paid with the last month.
     june = _D1_UNTIL_JUNE + _cents(_D1_UNTIL_JUNE * 6 / 12)
-    return (*pays, Pay(_run(6), june, june))
+    #: The leave left (text of 19 July 2018, arts. 12 and 13, pp. 56-58): 10
+    #: days of 8 hours, 34 and 20 hours, each at 1/175 (art. 16 point 2, p.
+    #: 72); not in the closed list of the TFR pay (art. 42, p. 98).
+    hour = _D1_UNTIL_JUNE / 175
+    leave = sum((_cents(hour * h) for h in (80, 34, 20)), _ZERO)
+    return (*pays, Pay(_run(6), june + leave, june))
 
 
 CHIMICA_YEAR = sector_year(_chimica_year(), _INDUSTRIA, _FULL_YEAR, terminated=False)
@@ -1646,6 +1641,10 @@ _PREVEDI_SOLIDARITY = _cents(_PREVEDI / 10)
 #: hours (no indennità territoriale in Sassari), all employer, with the 10%
 #: solidarity (verbale 18 July 2018, Allegato 1, p. 10).
 _SANEDIL = Decimal("0.0060")
+#: Quota nazionale di adesione contrattuale, of the firm and of the operaio
+#: alike: 0.18% of minimo and contingenza raised by 18.5% and 4.95% (testo
+#: coordinato 2025, Art. 36 c, PDF p. 37), with no solidarity contribution.
+_QUOTA = Decimal("0.0018") * Decimal("1.2345")
 #: Edilizia operaio, 16 to 50 employees: Assimpredil ANCE table 1/2026
 #: (sha256 83508e4e61d305be578ecb224a00bdf4f7628214578999a02d4763d93f58756f):
 #: employer 34.28, of which IVS 23.81; worker IVS 9.19 and CIGS 0.30.
@@ -1668,9 +1667,9 @@ def _operaio(month: int) -> Pay:
         _run(month),
         gross,
         gross - _EDR,
-        fund=_PREVEDI + sanedil,
+        fund=_PREVEDI + sanedil + _cents(base * _QUOTA),
         solidarity=_PREVEDI_SOLIDARITY + _cents(sanedil / 10),
-        cassa_net=_cents(base * _CASSA_NET),
+        cassa_net=_cents(base * _CASSA_NET) + _cents(base * _QUOTA),
     )
 
 

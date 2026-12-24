@@ -223,11 +223,11 @@
     "edilizia-ance": {
       "scenarios": [],
       "covered": [
-        "base_salary"
+        "base_salary",
+        "gross",
+        "employee_contributions"
       ],
       "uncovered": [
-        "gross",
-        "employee_contributions",
         "employer_contributions",
         "tax",
         "net",

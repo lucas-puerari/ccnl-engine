@@ -270,5 +270,5 @@ def notice_terms(ctx: RunContext) -> NoticeTerms:
             seasonal=seasonal_business(ccnl, request.employer.options),
         ),
         weekly_hours=None if hours is None else hours.value,
-        regime_unknown=regime_unknown(work, request),
+        regime_unknown=regime_unknown(ccnl, request),
     )
