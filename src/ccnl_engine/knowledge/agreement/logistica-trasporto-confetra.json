@@ -1472,6 +1472,9 @@
             ]
           },
           "percentage_rate": "0.015",
+          "percentage_base_allowances": [
+            "EPA"
+          ],
           "percentage_include_individual": false,
           "option": "equalisation_element",
           "option_choices": [
@@ -2253,6 +2256,9 @@
             ]
           },
           "percentage_rate": "0.015",
+          "percentage_base_allowances": [
+            "EPA"
+          ],
           "percentage_include_individual": false,
           "option": "equalisation_element",
           "option_choices": [
@@ -3015,6 +3021,9 @@
             ]
           },
           "percentage_rate": "0.015",
+          "percentage_base_allowances": [
+            "EPA"
+          ],
           "percentage_include_individual": false,
           "option": "equalisation_element",
           "option_choices": [
@@ -3802,6 +3811,9 @@
             ]
           },
           "percentage_rate": "0.015",
+          "percentage_base_allowances": [
+            "EPA"
+          ],
           "percentage_include_individual": false,
           "option": "equalisation_element",
           "option_choices": [
@@ -4562,6 +4574,9 @@
             ]
           },
           "percentage_rate": "0.015",
+          "percentage_base_allowances": [
+            "EPA"
+          ],
           "percentage_include_individual": false,
           "option": "equalisation_element",
           "option_choices": [
@@ -5435,6 +5450,9 @@
             ]
           },
           "percentage_rate": "0.015",
+          "percentage_base_allowances": [
+            "EPA"
+          ],
           "percentage_include_individual": false,
           "option": "equalisation_element",
           "option_choices": [
@@ -6308,6 +6326,9 @@
             ]
           },
           "percentage_rate": "0.015",
+          "percentage_base_allowances": [
+            "EPA"
+          ],
           "percentage_include_individual": false,
           "option": "equalisation_element",
           "option_choices": [
@@ -7181,6 +7202,9 @@
             ]
           },
           "percentage_rate": "0.015",
+          "percentage_base_allowances": [
+            "EPA"
+          ],
           "percentage_include_individual": false,
           "option": "equalisation_element",
           "option_choices": [
@@ -8054,6 +8078,9 @@
             ]
           },
           "percentage_rate": "0.015",
+          "percentage_base_allowances": [
+            "EPA"
+          ],
           "percentage_include_individual": false,
           "option": "equalisation_element",
           "option_choices": [
@@ -8966,6 +8993,9 @@
             ]
           },
           "percentage_rate": "0.015",
+          "percentage_base_allowances": [
+            "EPA"
+          ],
           "percentage_include_individual": false,
           "option": "equalisation_element",
           "option_choices": [
@@ -9466,7 +9496,7 @@
     "effective_until": null,
     "source": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
     "verification_status": "unverified",
-    "source_hash": "915b878dd0a5b8de0555ff880c6493218ac576b01525e86d2e8cc3e571f4c6e0",
+    "source_hash": "88c3f407370bca491e58c547f78ba8386f52955299b08d5af06872bbcdc2ba90",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },

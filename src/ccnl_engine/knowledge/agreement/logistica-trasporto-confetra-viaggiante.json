@@ -1373,6 +1373,9 @@
             ]
           },
           "percentage_rate": "0.015",
+          "percentage_base_allowances": [
+            "EPA"
+          ],
           "percentage_include_individual": false,
           "option": "equalisation_element",
           "option_choices": [
@@ -2062,6 +2065,9 @@
             ]
           },
           "percentage_rate": "0.015",
+          "percentage_base_allowances": [
+            "EPA"
+          ],
           "percentage_include_individual": false,
           "option": "equalisation_element",
           "option_choices": [
@@ -2748,6 +2754,9 @@
             ]
           },
           "percentage_rate": "0.015",
+          "percentage_base_allowances": [
+            "EPA"
+          ],
           "percentage_include_individual": false,
           "option": "equalisation_element",
           "option_choices": [
@@ -3437,6 +3446,9 @@
             ]
           },
           "percentage_rate": "0.015",
+          "percentage_base_allowances": [
+            "EPA"
+          ],
           "percentage_include_individual": false,
           "option": "equalisation_element",
           "option_choices": [
@@ -4123,6 +4135,9 @@
             ]
           },
           "percentage_rate": "0.015",
+          "percentage_base_allowances": [
+            "EPA"
+          ],
           "percentage_include_individual": false,
           "option": "equalisation_element",
           "option_choices": [
@@ -4892,6 +4907,9 @@
             ]
           },
           "percentage_rate": "0.015",
+          "percentage_base_allowances": [
+            "EPA"
+          ],
           "percentage_include_individual": false,
           "option": "equalisation_element",
           "option_choices": [
@@ -5663,6 +5681,9 @@
             ]
           },
           "percentage_rate": "0.015",
+          "percentage_base_allowances": [
+            "EPA"
+          ],
           "percentage_include_individual": false,
           "option": "equalisation_element",
           "option_choices": [
@@ -6434,6 +6455,9 @@
             ]
           },
           "percentage_rate": "0.015",
+          "percentage_base_allowances": [
+            "EPA"
+          ],
           "percentage_include_individual": false,
           "option": "equalisation_element",
           "option_choices": [
@@ -7205,6 +7229,9 @@
             ]
           },
           "percentage_rate": "0.015",
+          "percentage_base_allowances": [
+            "EPA"
+          ],
           "percentage_include_individual": false,
           "option": "equalisation_element",
           "option_choices": [
@@ -7963,6 +7990,9 @@
             ]
           },
           "percentage_rate": "0.015",
+          "percentage_base_allowances": [
+            "EPA"
+          ],
           "percentage_include_individual": false,
           "option": "equalisation_element",
           "option_choices": [
@@ -8734,6 +8764,9 @@
             ]
           },
           "percentage_rate": "0.015",
+          "percentage_base_allowances": [
+            "EPA"
+          ],
           "percentage_include_individual": false,
           "option": "equalisation_element",
           "option_choices": [
@@ -9505,6 +9538,9 @@
             ]
           },
           "percentage_rate": "0.015",
+          "percentage_base_allowances": [
+            "EPA"
+          ],
           "percentage_include_individual": false,
           "option": "equalisation_element",
           "option_choices": [
@@ -10276,6 +10312,9 @@
             ]
           },
           "percentage_rate": "0.015",
+          "percentage_base_allowances": [
+            "EPA"
+          ],
           "percentage_include_individual": false,
           "option": "equalisation_element",
           "option_choices": [
@@ -10675,7 +10714,7 @@
     "effective_until": null,
     "source": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
     "verification_status": "unverified",
-    "source_hash": "ec42cb1c154746771ae476ab44370a17b93c7f01ede7e975dd8ad2dcdc6c21e9",
+    "source_hash": "8013280b087efc1d8d1a1d658aa9d617236c50f8f226d2ff2cbcef7c6f8aca37",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
