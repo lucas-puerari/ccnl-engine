@@ -42,7 +42,7 @@ Derived from the capability registry. The scenario features and the ones outside
 |---|---|---|
 | **Extraction method** | 🤖 AI-assisted | How the values were read from the sources |
 | **Extraction review** | 🔴 Unverified | Whether a person checked the extracted file against its sources |
-| **Rule provenance** | 0 verified / 11 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md#provenance-status)) |
+| **Rule provenance** | 2 verified / 11 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md#provenance-status)) |
 | **Ruleset confidence** | 🔴 Unverified | The confidence the ruleset declares as a whole |
 | **Readiness** | 🧪 Exploratory | Whether runs of this contract can be paid in `operational` mode ([tiers](../trust/what-is-verified.md#the-three-tiers)) |
 
@@ -51,7 +51,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Last renewal** | 2026-02-23 |
-| **Last review** | 2026-12-16 |
+| **Last review** | 2026-12-24 |
 | **Latest salary tranche** | 2024-01-01 |
 
 ## Review history
@@ -59,6 +59,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | Date | Reviewer | Scope | Outcome | Findings |
 |---|---|---|---|---|
 | 2026-12-16 | claude-opus-5-5 (ai) | Art. 16 of the CCNL Area Funzioni Locali of 23 February 2026: notice of RAL and PTA dirigenti and of secretaries. | corrected | The notice was not modelled: the yearly 15-day increment is a finite ladder of nine bands (semester rounding, 4-month cap).<br>The RAL resignation quarter drops the fraction of a day, as the halves of the other CCNL do; the last band is 3 months, not 2 months 30 days. |
+| 2026-12-24 | claude-opus-5-6 (ai) | The advance of the 2025-2027 renewal: the RGS table of 2025, L. 207/2024 art. 1 c. 128 on Normattiva and the clause of the CCNL that keeps it. | corrected | The advance of the 2025-2027 renewal, 0.6% of the tabellare from April 2025 and 1% from July 2025, was not in the file. |
 
 ## Salary table
 

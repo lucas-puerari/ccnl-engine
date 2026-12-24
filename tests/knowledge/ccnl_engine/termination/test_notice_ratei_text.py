@@ -19,8 +19,9 @@ Hired on 1 June 2025, dismissed on 10 March 2026, by hand:
   (letter c, which art. 70 puts in both extra months): (2759.01 + 250.00) x
   14 / 12 x 4 = 14042.05, where the clause alone gives 12036.04;
 - Dirigenza sanitaria art. 20 c. 9 (p. 28): the pay of art. 59 c. 2 lett. c)
-  of 2024, a list without the 13th.  Eight months: (3846.60 + 124.19) x 13 /
-  12 x 8 = 34413.51, 31766.32 without the rateo.
+  of 2024, a list without the 13th, that names the tabellare and not its advance,
+  which is counted.  Eight months: (3846.60 + 38.47 of
+  the advance + 124.19) x 13 / 12 x 8 = 34746.92, 32074.08 without the rateo.
 """
 
 from __future__ import annotations
@@ -48,7 +49,7 @@ _HIRED, _ACT = date(2025, 6, 1), date(2026, 3, 10)
         ("formazione-professionale", "V", "6687.30"),
         ("trasporto-ferroviario-agens", "C1", "7200.55"),
         ("trasporto-ferroviario-agens", "Q1", "14042.05"),
-        ("dirigenza-sanitaria-area-sanita-aran", "DIRIGENTE", "34413.51"),
+        ("dirigenza-sanitaria-area-sanita-aran", "DIRIGENTE", "34746.92"),
     ],
     ids=["unsic", "formazione", "ferrovie", "ferrovie-quadri", "dirigenza"],
 )

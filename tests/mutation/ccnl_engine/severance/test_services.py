@@ -3,14 +3,15 @@
 Art. 2120 c. 2 c.c.: the TFR counts every sum paid "salvo diversa
 previsione dei contratti collettivi".  The CCNL of the dirigenza medica e
 veterinaria leaves the indennità di specificità medico-veterinaria
-(728.15) out of it: the TFR base of the dirigente is the minimum alone,
-3846.60, and so is the end-of-service base of a public employee.
+(728.15) out of it: the TFR base of the dirigente is the minimum with the
+advance of 2025-2027, 3846.60 + 38.47 = 3885.07, and so is the end-of-service
+base of a public employee.
 
-January 2026, hired that month, gross 3846.60 + 728.15 = 4574.75:
+January 2026, hired that month, gross 3885.07 + 728.15 = 4613.22:
 
-- TFR at the employer: TFR base 3846.60;
-- TFS (INADEL, the CPS): base 80% of 3846.60 = 3077.28, worker 2.50% =
-  76.932 -> 76.93, administration 3.60% = 110.78208 -> 110.78.
+- TFR at the employer: TFR base 3885.07;
+- TFS (INADEL, the CPS): base 80% of 3885.07 = 3108.06, worker 2.50% =
+  77.7015 -> 77.70, administration 3.60% = 111.89016 -> 111.89.
 """
 
 from __future__ import annotations
@@ -47,17 +48,17 @@ def _january(regime: PublicEndOfService) -> PeriodResult:
 
 
 def test_tfr_base_leaves_the_specificita_out() -> None:
-    """3846.60 of a gross of 4820.86 (specificità 728.15, esclusività 246.11)."""
+    """3885.07 of a gross of 4859.33 (specificità 728.15, esclusività 246.11)."""
     result = _january(PublicEndOfService.TFR_EMPLOYER)
-    assert result.period_gross == Decimal("4820.86")
+    assert result.period_gross == Decimal("4859.33")
     (tfr,) = [d for d in result.decisions if d.capability == "tfr"]
-    assert tfr.inputs["base"] == Decimal("3846.60")
+    assert tfr.inputs["base"] == Decimal("3885.07")
 
 
 def test_end_of_service_base_leaves_it_out_too() -> None:
-    """INADEL on 80% of 3846.60: 76.93 and 110.78."""
+    """INADEL on 80% of 3885.07: 77.70 and 111.89."""
     result = _january(PublicEndOfService.TFS)
     components = {c.name: c for c in result.contribution_breakdown.components}
-    assert components["tfs_employee"].base == Decimal("3077.28")
-    assert components["tfs_employee"].amount == Decimal("76.93")
-    assert components["tfs_employer"].amount == Decimal("110.78")
+    assert components["tfs_employee"].base == Decimal("3108.06")
+    assert components["tfs_employee"].amount == Decimal("77.70")
+    assert components["tfs_employer"].amount == Decimal("111.89")
