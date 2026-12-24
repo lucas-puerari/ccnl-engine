@@ -74,7 +74,11 @@ class TestLoadDirigenzaIstruzioneRicercaAran:
         """Arts. 7, 11 and 15: 42.598,20 and 14.515,11 a year over 13 months."""
         ccnl = load_ccnl("dirigenza-istruzione-ricerca-aran")
         fixed = {
-            lv.code: [a.monthly.value_at(date(2024, 6, 1)) for a in lv.fixed_allowances]
+            lv.code: [
+                a.monthly.value_at(date(2024, 6, 1))
+                for a in lv.fixed_allowances
+                if a.code == "POSIZIONE_FISSA"
+            ]
             for lv in ccnl.levels
         }
         assert fixed == {

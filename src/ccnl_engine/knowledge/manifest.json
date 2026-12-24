@@ -626,7 +626,7 @@
       "valid_to": "2024-12-31",
       "ruleset_id": "ccnl/dirigenza-funzioni-centrali-aran",
       "ruleset_version": "2026.2",
-      "source_hash": "3a617f75cdaeb8d68865d084c16469dad6d83161d064b3668054f2812994270f",
+      "source_hash": "9e01f0f9b42408badf52b5bcd6ffc8ee3b27654d83aa2420608f99a92f49ac07",
       "source_type": "official_primary",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/dirigenza-funzioni-centrali-aran.json.gz"
@@ -643,7 +643,7 @@
       "valid_to": "2024-12-31",
       "ruleset_id": "ccnl/dirigenza-funzioni-locali-aran",
       "ruleset_version": "2026.2",
-      "source_hash": "bc421440fc608966a954b269d5046ab29a286429f99878570c9a009bb1114b8c",
+      "source_hash": "b856f6426d55401330b93839a90f7cc7268a9268dd81c8d55806ae7e162f89ca",
       "source_type": "commercial_secondary",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/dirigenza-funzioni-locali-aran.json.gz"
@@ -660,7 +660,7 @@
       "valid_to": "2024-12-31",
       "ruleset_id": "ccnl/dirigenza-istruzione-ricerca-aran",
       "ruleset_version": "2026.2",
-      "source_hash": "1b7c15af7bc5448d1e9bbf71ced73e3bfc958221b9462c59dc4e9a2db8a2d2af",
+      "source_hash": "8bdbb60dad71fe3e9cb59180a1c4818e4703108e07467b16d4cf33b91ea9c22d",
       "source_type": "commercial_secondary",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/dirigenza-istruzione-ricerca-aran.json.gz"
@@ -677,7 +677,7 @@
       "valid_to": "2024-12-31",
       "ruleset_id": "ccnl/dirigenza-sanitaria-area-sanita-aran",
       "ruleset_version": "2026.2",
-      "source_hash": "27a292679e7adafbbad9adf022792316d346311e3c197a7b8b173c086166eb0a",
+      "source_hash": "005cb6600b89f5ab759b125ca53d65ced46ee384b3746a8dabf3b54e3199a2cb",
       "source_type": "institutional_secondary",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/dirigenza-sanitaria-area-sanita-aran.json.gz"
@@ -694,7 +694,7 @@
       "valid_to": "2024-12-31",
       "ruleset_id": "ccnl/dirigenza-sanitaria-medico-veterinaria-aran",
       "ruleset_version": "2026.2",
-      "source_hash": "a534d540ff721e70755af8086bdaf249d85b26f3e32250e5c07a2a15496fd285",
+      "source_hash": "10142eeb40b1a11c8aa46f21df0e5555307eaaa87f3502c95a9d38b79d8d08b8",
       "source_type": "institutional_secondary",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/dirigenza-sanitaria-medico-veterinaria-aran.json.gz"
