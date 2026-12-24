@@ -12,6 +12,10 @@ from decimal import Decimal
 from typing import TYPE_CHECKING
 
 from ccnl_engine.absence.insured.average.rules import average_top_up
+from ccnl_engine.absence.insured.inail.earnings.rules import (
+    counted_daily,
+    monthly_daily,
+)
 from ccnl_engine.absence.insured.inail.rules import netted_apart
 from ccnl_engine.absence.insured.injury_integration import (
     holiday_extra,
@@ -47,6 +51,7 @@ def injury_pay(
     rates: InjuryRates,
     rules: InjuryRules | None,
     holidays: frozenset[date] = frozenset(),
+    stated_ratei: Decimal | None = None,
 ) -> InsuredPay:
     """Return the deduction, the waiting period, the INAIL share and the top-up.
 
@@ -61,6 +66,8 @@ def injury_pay(
         rates: The statutory measures.
         rules: The CCNL treatment, ``None`` for the statutory one.
         holidays: Covered national weekday holidays of the injury episode.
+        stated_ratei: Daily pay of the extra months in the INAIL base;
+            ``None`` for a twelfth of the daily pay for each of them.
 
     Returns:
         The amounts, each rounded to the cent.
@@ -73,7 +80,12 @@ def injury_pay(
     owed_waiting = pay.owed(*waiting)
     carenza = money(waiting_pay(rules, rates.carenza_rate, pay, injury_on, waiting))
     indemnified_from = max(after, waiting_end + timedelta(days=1))
-    daily = pay.monthly / hourly_divisor * weekly_hours / Decimal(rates.weekly_days)
+    daily = counted_daily(
+        rules,
+        monthly_daily(pay, hourly_divisor, weekly_hours, rates),
+        pay.extra_months,
+        stated_ratei,
+    )
     days = _days(indemnified_from, last)
     insured = rules is None or rules.inail_indemnity
     shares = {
