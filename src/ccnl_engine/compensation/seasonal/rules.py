@@ -166,8 +166,8 @@ def _rate(
     """Return the share the worker is paid, zero when none is owed or stated.
 
     Returns:
-        Without bands, the stated rate of a worker hired for the season;
-        with bands, the higher of the band and the stated rate ("condizioni
+        Without bands in the sub-sector, the stated rate of a worker hired for
+        the season; with bands, the higher of the band and the stated rate ("condizioni
         di miglior favore [...] degli Accordi Integrativi provinciali",
         Pubblici esercizi art. 95) of a fixed term of a seasonal business.
 
@@ -176,7 +176,7 @@ def _rate(
             agreed term is not stated.
     """
     stated = request.employer.seasonal_rate or _ZERO
-    if not rule.bands:
+    if not rule.bands_of(request.employer.subsector):
         return stated if seasonal_engagement(ccnl, request) else _ZERO
     contract = request.contract_type
     if not isinstance(contract, FixedTerm) or not seasonal_business(

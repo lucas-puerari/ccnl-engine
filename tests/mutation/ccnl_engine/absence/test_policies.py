@@ -97,10 +97,50 @@ def test_the_hourly_quota_leaves_stated_days_at_the_daily_quota() -> None:
     assert (quota.amount, quota.divisor) == (Decimal("64.62"), Decimal(26))
 
 
-def test_a_part_time_day_is_not_a_26th() -> None:
-    """by_26 for a part-time worker: the caller states the rate."""
-    with pytest.raises(MissingRuleError, match="part-time worker"):
-        resolve_absence(_absence(1), _terms(part_time=True))
+_HALF = MonthlyPayChain(base=Decimal("840.00"), seniority=Decimal(0), allowances=())
+
+
+def test_a_part_time_day_is_a_26th_of_the_pay_at_its_hours() -> None:
+    """Half the hours: 840 / 26 = 32.31, not 1,680 / 26 = 64.62."""
+    quota = resolve_absence(_absence(1), _terms(part_time=True, month_chain=_HALF))
+
+    assert (quota.amount, quota.divisor) == (Decimal("32.31"), Decimal(26))
+
+
+def test_the_day_of_a_vertical_part_time_is_not_a_26th() -> None:
+    """Fewer days than the 26 of the month: the caller states the rate."""
+    terms = _terms(part_time=True, vertical=True, month_chain=_HALF)
+    with pytest.raises(MissingRuleError, match="the day of a vertical part time is"):
+        resolve_absence(_absence(1), terms)
+
+
+def test_a_full_timer_on_a_pattern_keeps_the_26th() -> None:
+    """The pattern matters to a part-timer alone: 1,680 / 26."""
+    quota = resolve_absence(_absence(1), _terms(vertical=True, month_chain=_HALF))
+
+    assert quota.amount == Decimal("64.62")
+
+
+@pytest.mark.parametrize(
+    ("working_days", "expected"), [(None, "38.18"), (1, "38.18"), (2, "76.36")]
+)
+def test_the_month_hours_of_a_part_timer(
+    working_days: int | None, expected: str
+) -> None:
+    """March 2026 has 22 Mondays to Fridays, 176 hours at full time.
+
+    An absence of 4 hours: 1,680 x 4 / 176 = 38.18, at the full-time pay.  The
+    day of 4 hours of a part-timer at half time: 840 / 22 = 38.18, the same; two
+    days 76.36.
+    """
+    terms = _terms(
+        _with_method(DailyDivisorMethod.BY_MONTH_HOURS),
+        part_time=True,
+        month_chain=_HALF,
+        full_time_weekly_hours=Decimal(40),
+    )
+
+    assert resolve_absence(_absence(working_days), terms).amount == Decimal(expected)
 
 
 def test_a_25th_deducts_each_stated_working_day() -> None:

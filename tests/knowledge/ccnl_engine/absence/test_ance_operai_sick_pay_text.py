@@ -78,3 +78,53 @@ def test_the_injury(level: str, pay: str) -> None:
         inail_ferie_pay=Decimal(0),
     )
     assert _paid(level, event)["intg"] == Decimal(pay)
+
+
+@pytest.mark.parametrize(
+    ("level", "pay"), [("3", "315.30"), ("D1", "276.97")], ids=["level_3", "row_b"]
+)
+def test_the_injury_after_eight_hours_of_unjustified_absence(
+    level: str, pay: str
+) -> None:
+    """Art. 27: 330.5766 less 8/173; 288.0518 less 8/208 for the row b)."""
+    event = WorkInjuryEvent(
+        injury_on=date(2026, 3, 9),
+        ended_on=date(2026, 3, 29),
+        inail_ferie_pay=Decimal(0),
+        unjustified_absence_hours_before=Decimal(8),
+    )
+    assert _paid(level, event)["intg"] == Decimal(pay)
+
+
+@pytest.mark.parametrize(
+    ("checked_until", "waiting", "accrued"),
+    [
+        # 28 hours x 11.3972 = 319.12; x 18.5% = 59.04
+        (None, "0", "59.04"),
+        # days 1 and 2 are kept: 2 x 40/6 x 1.0495 x 11.3972; 44 hours, 501.48
+        (date(2026, 3, 3), "159.49", "92.77"),
+    ],
+    ids=["never_checked", "checked_on_day_2"],
+)
+def test_a_missed_medical_check(
+    checked_until: date | None, waiting: str, accrued: str
+) -> None:
+    """Art. 98: ill 2-20 March, nothing to the 11th and half after it.
+
+    Eight payable days from the 12th, 0.3795 x 40/6 x 11.3972 x 8 = 230.68, half
+    115.34; the 18.5% on seven working days of eight hours, half of them.
+    """
+    paid = _paid(
+        "3",
+        SicknessEpisode(
+            episode_id="march",
+            started_on=date(2026, 3, 2),
+            ended_on=date(2026, 3, 20),
+            inps_base=InpsSicknessBase(Decimal(2000), Decimal(0), paid_days=26),
+            missed_check_on=date(2026, 3, 5),
+            checked_until=checked_until,
+        ),
+    )
+    assert paid.get("crnz", Decimal(0)) == Decimal(waiting)
+    assert paid["intg"] == Decimal("115.34")
+    assert paid["cassa_edile_sickness0"] == Decimal(accrued)

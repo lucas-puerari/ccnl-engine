@@ -40,6 +40,7 @@ from ccnl_engine.inputs import (
     WeeklyHours,
     WorkerCategory,
 )
+from ccnl_engine.types import present
 from ccnl_engine.working_time.hourly.policies import HourlyTerms
 
 if TYPE_CHECKING:
@@ -183,9 +184,12 @@ def test_a_part_time_month_is_the_pay_of_the_part_time() -> None:
     """20 hours of 40: half the pay, all of it deducted."""
     result = _run(_COMMERCIO, _off(1, 31, 23, unpaid=True), weekly=20)
     assert _deducted(result) == result.period_gross == _D("921.83")
-    with pytest.raises(MissingRuleError, match="part-time worker") as error:
-        _run(_COMMERCIO, _off(1, 30, 26, unpaid=True), weekly=20)
-    assert error.value.remediation == _REFUSED
+
+
+def test_a_part_timer_keeps_the_day_worked() -> None:
+    """26 of the 27 days of July off: 921.83 - 921.83 / 26 = 886.38."""
+    result = _run(_COMMERCIO, _off(1, 30, 26), weekly=20)
+    assert _deducted(result) == _D("886.38")
 
 
 def test_events_that_together_cover_the_month_are_one() -> None:
@@ -514,11 +518,25 @@ def test_a_part_time_worker_of_an_hourly_ccnl_has_only_the_pay_as_limit() -> Non
     assert month_deductions((event,), terms)[0].amount == _D("1680.00")
 
 
-def test_a_part_time_worker_by_the_hour_has_no_day_left() -> None:
-    """Commercio deducts hours at 1/168 under its 26: the pay is the limit."""
-    terms = _terms(DailyDivisorMethod.BY_26, part_time=True)
-    event = AbsenceEvent(date(2026, 7, 1), _D(176), end_date=date(2026, 7, 30))
-    assert month_deductions((event,), terms)[0].amount == _D("1680.00")
+@pytest.mark.parametrize(("days", "expected"), [(1, "807.69"), (None, "840.00")])
+def test_the_day_a_part_timer_worked_beside_hours_of_absence(
+    days: int | None, expected: str
+) -> None:
+    """88 hours at 1,680 / 168 are 880, more than the 840 of half the hours.
+
+    With the 1st off as a day the 31st is worked: 840 - 840 / 26 = 807.69.  With
+    absences in hours alone the pay is the only limit.
+    """
+    half = MonthlyPayChain(base=_D("840.00"), seniority=_D(0), allowances=())
+    terms = replace(
+        _terms(DailyDivisorMethod.BY_26, part_time=True),
+        pay_chain=half,
+        month_chain=half,
+    )
+    first = AbsenceEvent(date(2026, 7, 1), _D(4), working_days=days)
+    event = AbsenceEvent(date(2026, 7, 2), _D(84), end_date=date(2026, 7, 30))
+    found = month_deductions((first, event), terms)
+    assert sum(present(d.amount) for d in found.values()) == _D(expected)
 
 
 def _allowance(code: str, *, in_kind: bool = False) -> Allowance:
@@ -604,6 +622,7 @@ def _terms(method: DailyDivisorMethod, *, part_time: bool = False) -> HourlyTerm
         ccnl=ccnl.model_copy(update={"work_rules": work}),
         chain=chain,
         pay_chain=chain,
+        month_chain=chain,
         part_time=part_time,
         employed=(date(2026, 7, 1), date(2026, 7, 31)),
     )
