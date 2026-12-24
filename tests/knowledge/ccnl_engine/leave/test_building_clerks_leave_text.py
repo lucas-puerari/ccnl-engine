@@ -138,9 +138,9 @@ def _tfr(result: PeriodResult) -> Decimal:
         pytest.param(_COOP, 6, 20, "861.55", "547.81", id="coop-six-days"),
     ],
 )
-@pytest.mark.census(_CNA)
-@pytest.mark.census(_ANIEM)
-@pytest.mark.census(_COOP)
+@pytest.mark.census("edilizia-artigianato-cna")
+@pytest.mark.census("edilizia-pmi-confapi-aniem")
+@pytest.mark.census("edilizia-cooperative-ancpl")
 def test_what_is_left_at_the_end(
     ccnl_id: str, days: int, yearly: int, ferie: str, permits: str
 ) -> None:
@@ -159,9 +159,9 @@ def test_what_is_left_at_the_end(
         pytest.param(_COOP, "-5.64", id="coop"),
     ],
 )
-@pytest.mark.census(_CNA)
-@pytest.mark.census(_ANIEM)
-@pytest.mark.census(_COOP)
+@pytest.mark.census("edilizia-artigianato-cna")
+@pytest.mark.census("edilizia-pmi-confapi-aniem")
+@pytest.mark.census("edilizia-cooperative-ancpl")
 def test_the_tfr_of_what_is_left(ccnl_id: str, change: str) -> None:
     """Four of the five twelfths: over 13.5 for ANIEM, less the 0.50% for all.
 
@@ -183,9 +183,9 @@ def test_the_tfr_of_what_is_left(ccnl_id: str, change: str) -> None:
         pytest.param(_COOP, 20, "7.33", id="coop"),
     ],
 )
-@pytest.mark.census(_CNA)
-@pytest.mark.census(_ANIEM)
-@pytest.mark.census(_COOP)
+@pytest.mark.census("edilizia-artigianato-cna")
+@pytest.mark.census("edilizia-pmi-confapi-aniem")
+@pytest.mark.census("edilizia-cooperative-ancpl")
 def test_the_month_of_the_hire(ccnl_id: str, days: int, hours: str) -> None:
     """Hired on 16 May, 16 days: a twelfth but for ANIEM; the hours by the day."""
     result = _run(ccnl_id, 5, period=EmploymentPeriod(date(2026, 5, 16), None))
@@ -196,8 +196,8 @@ def test_the_month_of_the_hire(ccnl_id: str, days: int, hours: str) -> None:
 
 
 @pytest.mark.parametrize("ccnl_id", _DEADLINE)
-@pytest.mark.census(_CNA)
-@pytest.mark.census(_ANIEM)
+@pytest.mark.census("edilizia-artigianato-cna")
+@pytest.mark.census("edilizia-pmi-confapi-aniem")
 def test_the_permits_of_the_year_before_are_paid_in_june(ccnl_id: str) -> None:
     """Ten hours of 2025: nothing in May, a hundred and seventy-third each in June."""
     period = EmploymentPeriod(date(2025, 1, 1), None)
@@ -209,8 +209,8 @@ def test_the_permits_of_the_year_before_are_paid_in_june(ccnl_id: str) -> None:
 
 
 @pytest.mark.parametrize("ccnl_id", _DEADLINE)
-@pytest.mark.census(_CNA)
-@pytest.mark.census(_ANIEM)
+@pytest.mark.census("edilizia-artigianato-cna")
+@pytest.mark.census("edilizia-pmi-confapi-aniem")
 def test_november_pays_the_fourth(ccnl_id: str) -> None:
     """A twenty-fifth for 4 November: 2,514.53 / 25 and 2,499.48 / 25."""
     period = EmploymentPeriod(date(2025, 1, 1), None)
