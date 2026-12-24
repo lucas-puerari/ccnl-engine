@@ -5277,7 +5277,7 @@
     "effective_until": null,
     "source": "https://acopnazionale.it/wp-content/uploads/2022/03/ccnl-rsa-aiop-2012.pdf",
     "verification_status": "unverified",
-    "source_hash": "28cf415e16b0ab01c8a5401dc717722c8aae5adb5bcabc7d1f617500774a7d61",
+    "source_hash": "2d2171fbcd26f5b45ac5efb9659673efc9f27ab6a4f8bd68490478192f0dfc78",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -6015,7 +6015,7 @@
           "section": "par. 2.1",
           "quote": "in assenza di una contrattazione collettiva che disciplini compiutamente il congedo parentale su base oraria, i genitori lavoratori dipendenti possono fruire del congedo parentale ad ore in misura pari alla metà dell’orario medio giornaliero"
         },
-        "transformation": "The CCNL text read sets no rule on the parental leave by the hour, nor the hours of a day of leave: the general criterion of art. 32 c. 1-ter D.Lgs. 151/2001 applies (documents read: https://w, sha256 5369af742968cdbf536ec3535b8da42bf73a52104390fc9c029e11a7e96635f2; https://a, sha256 a857ab65ee5a6101fb8ae50099804c1229815a1c676b798896a2ea7ed0260919)."
+        "transformation": "The CCNL text read sets no rule on the parental leave by the hour, nor the hours of a day of leave: the general criterion of art. 32 c. 1-ter D.Lgs. 151/2001 applies (documents read: https://www.aiop.it/Portals/0/documenti/CCNL/ccnl_AiopRSA_v1_0.pdf, sha256 278e7c71b2b22f866dedd0aa4b89357df908966b3ce80d7c39fa58dc39744e4e; https://www.aiop.it/Portals/0/documenti/CCNL/Accordo%20ponte%20RSA%202021-2023.pdf, sha256 8c4bc6f957e9c122714cd1ebe77300d97ec31d4da25d62be241d0bb22db73214; https://acopnazionale.it/wp-content/uploads/2022/03/ccnl-rsa-aiop-2012.pdf, sha256 a857ab65ee5a6101fb8ae50099804c1229815a1c676b798896a2ea7ed0260919; https://www.frgeditore.it/images/cop/pdf/titolo-6/ccnl/rsa/63_accordo_3-10-2023_aiop.pdf, sha256 5369af742968cdbf536ec3535b8da42bf73a52104390fc9c029e11a7e96635f2)."
       }
     },
     "capability_basis": {

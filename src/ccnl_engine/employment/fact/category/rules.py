@@ -4,14 +4,17 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from ccnl_engine.compensation.entry.step.rules import category_undecided
 from ccnl_engine.decision.models import CalculationIssue, CalculationStatus
 
 if TYPE_CHECKING:
     from ccnl_engine.agreement.facade import CCNL
     from ccnl_engine.employment.category.models import WorkerCategory
+    from ccnl_engine.period.context.services import RunContext
 
 CATEGORY_FACT = "category"
 PAY_CATEGORY_UNKNOWN = "pay_category_unknown"
+STEP_CATEGORY_UNKNOWN = "entry_level_category_unknown"
 
 
 def pay_category_issue(
@@ -47,6 +50,43 @@ def pay_category_issue(
             "the month, and what else goes by category (INPS rate, contractual "
             "fund, sickness, notice) is assumed or left out; state "
             "Employment.category"
+        ),
+        status=CalculationStatus.INCOMPLETE,
+        fact=CATEGORY_FACT,
+    )
+
+
+def step_category_issue(ctx: RunContext) -> CalculationIssue | None:
+    """Return the missing-fact issue of a passage of level due by category.
+
+    Metalmeccanica artigianato art. 17: from the 12th to the 24th month at
+    the sixth level the pay is that of the fifth for an impiegato only.
+
+    Returns:
+        An incomplete issue naming ``category`` in the months in which the
+        category decides the level paid, else ``None``.
+    """
+    level = ctx.contract.level
+    period = ctx.request.employment_period
+    started_on = ctx.request.level_started_on
+    if started_on is None and period is not None:
+        started_on = period.started_on
+    if ctx.worker_category is not None or not category_undecided(
+        level, started_on, ctx.contract.tctx.competence
+    ):
+        return None
+    waits = ", ".join(
+        f"{months} months for {category.value}"
+        for category, months in sorted(level.transition_category_months.items())
+    )
+    return CalculationIssue(
+        code=STEP_CATEGORY_UNKNOWN,
+        capability="base_salary",
+        message=(
+            f"the pay passes from level {level.code} to level "
+            f"{level.transition_to} after {waits}, and the category of the "
+            "worker is unknown: the amounts shown are those of the level "
+            "before; state Employment.category"
         ),
         status=CalculationStatus.INCOMPLETE,
         fact=CATEGORY_FACT,

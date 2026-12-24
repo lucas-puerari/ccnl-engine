@@ -121,7 +121,16 @@ _PROVIDED = {
         "tax",
         "tfr",
     ),
-    "cooperative-sociali_ordinary_month": ("gross", "net", "tax", "tfr"),
+    "cooperative-sociali_ordinary_month": (
+        "base_salary",
+        "employee_contributions",
+        "employer_contributions",
+        "employer_cost",
+        "gross",
+        "net",
+        "tax",
+        "tfr",
+    ),
     "logistica-trasporto-confetra_ordinary_month": (
         "employee_contributions",
         "employer_contributions",

@@ -1737,7 +1737,7 @@
     "effective_until": null,
     "source": "https://www.redigo.info/2023/11/20/ccnl-recapito-corrispondenza-fise-nuove-tabelle-dal-rinnovo-di-novembre-2023/",
     "verification_status": "unverified",
-    "source_hash": "d67544c8b65e52e2053aae06b2a070578edddd82ec54c86923f340b0e784198b",
+    "source_hash": "f6b1055cbd49ac346f50d1838e491d9ff014c3fa63453c47f8253a790b25bf82",
     "published_at": "2026-09-07",
     "source_type": "commercial_secondary"
   },
@@ -2338,7 +2338,7 @@
           "section": "par. 2.1",
           "quote": "in assenza di una contrattazione collettiva che disciplini compiutamente il congedo parentale su base oraria, i genitori lavoratori dipendenti possono fruire del congedo parentale ad ore in misura pari alla metà dell’orario medio giornaliero"
         },
-        "transformation": "The CCNL text read sets no rule on the parental leave by the hour, nor the hours of a day of leave: the general criterion of art. 32 c. 1-ter D.Lgs. 151/2001 applies (documents read: https://s, sha256 785ee3c31d65ddd27413b5950f4267476204f9b4a823601b904e0a245b7c6b50; https://a, sha256 aaec9fe6e382a0a0c1ae7988384c34e66d6696bf2d79d21d157dbb133d8a70d5; https://w, sha256 b4394f1dbb34c7fe1c75bf977736778dc2dab550d55b8bd371ae38ad2f04b3d3)."
+        "transformation": "The CCNL text read sets no rule on the parental leave by the hour, nor the hours of a day of leave: the general criterion of art. 32 c. 1-ter D.Lgs. 151/2001 applies (documents read: https://slp-cisl.it/wp-content/uploads/2023/11/2023.11.14-verbale-di-accordo-Agenzie-di-recapito-private-FISE.pdf, sha256 785ee3c31d65ddd27413b5950f4267476204f9b4a823601b904e0a245b7c6b50; https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/87908, sha256 72c2356a4f04865282782f7e4af30c7c5edc87b12fb2a6f5c2c01102906ba9ae; https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/43, sha256 aaec9fe6e382a0a0c1ae7988384c34e66d6696bf2d79d21d157dbb133d8a70d5)."
       }
     },
     "capability_basis": {

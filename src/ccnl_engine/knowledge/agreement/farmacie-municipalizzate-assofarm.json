@@ -3966,7 +3966,7 @@
     "effective_from": "2022-07-01",
     "source": "https://www.assofarm.it/wp-content/uploads/2024/12/CCNL2022.2024.signedcorrect.pdf",
     "verification_status": "unverified",
-    "source_hash": "d6fea24e3fefd9afb532c5483cee134d8a2bfbb2930af6782c04880e38d65561",
+    "source_hash": "e513fafc5a0cb3e08c847b2a2b677c86c21758fd9aa310b9852e8eecab3a0084",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -4655,7 +4655,7 @@
           "section": "par. 2.1",
           "quote": "in assenza di una contrattazione collettiva che disciplini compiutamente il congedo parentale su base oraria, i genitori lavoratori dipendenti possono fruire del congedo parentale ad ore in misura pari alla metà dell’orario medio giornaliero"
         },
-        "transformation": "The CCNL text read sets no rule on the parental leave by the hour, nor the hours of a day of leave: the general criterion of art. 32 c. 1-ter D.Lgs. 151/2001 applies (documents read: https://w, sha256 063a3548487866acce38f2771d8b29271b07a993c954294288b244854be1aae5)."
+        "transformation": "The CCNL text read sets no rule on the parental leave by the hour, nor the hours of a day of leave: the general criterion of art. 32 c. 1-ter D.Lgs. 151/2001 applies (documents read: https://www.assofarm.it/wp-content/uploads/2024/12/CCNL2022.2024.signedcorrect.pdf, sha256 31dbf30a09f942830176634dff56320a55b830e07cee11f5629595192d852365; https://www.assofarm.it/wp-content/uploads/2026/09/CCNL-Assofarm-2027-2029-firmato.pdf, sha256 063a3548487866acce38f2771d8b29271b07a993c954294288b244854be1aae5)."
       }
     },
     "sunday_holidays": {

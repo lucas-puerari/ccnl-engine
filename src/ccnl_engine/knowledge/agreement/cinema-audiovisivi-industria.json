@@ -2720,7 +2720,7 @@
     "effective_until": "2027-12-31",
     "source": "https://www.lavoro-economia.it/contratti-collettivi/ccnl.aspx?c=153",
     "verification_status": "unverified",
-    "source_hash": "7da26cb23dea41a7ef2bf15d4f7c926cf721a59239f020ec65f17aeb1b0ca067",
+    "source_hash": "4e6289301e034d8c415d064106a03a4fdef7d67305ed09f8085e3ee299ea94eb",
     "published_at": "2026-09-18",
     "source_type": "commercial_secondary"
   },
@@ -4772,7 +4772,7 @@
           "section": "par. 2.1",
           "quote": "in assenza di una contrattazione collettiva che disciplini compiutamente il congedo parentale su base oraria, i genitori lavoratori dipendenti possono fruire del congedo parentale ad ore in misura pari alla metà dell’orario medio giornaliero"
         },
-        "transformation": "The CCNL text read sets no rule on the parental leave by the hour, nor the hours of a day of leave: the general criterion of art. 32 c. 1-ter D.Lgs. 151/2001 applies (documents read: https://w, sha256 04cc8516569fb71baf9aa5165fc4d0c83ff1018fe00ee98feaf546de93c7d02e)."
+        "transformation": "The CCNL text read sets no rule on the parental leave by the hour, nor the hours of a day of leave: the general criterion of art. 32 c. 1-ter D.Lgs. 151/2001 applies (documents read: https://www.anica.it/multimedia/files/allegati/CCNL%20Cineaudiovisivo%2023%20luglio%202025%20Testo%20definitivo.pdf, sha256 2fa6b9899a19c4730026569800eb971ce2f372df5756b3396d48d0c81e13fdf6; https://www.uilfpc.it/wp-content/uploads/2025/07/CCNL-Cineaudiovisivo-23-lugllio-2025-con-firme.pdf, sha256 04cc8516569fb71baf9aa5165fc4d0c83ff1018fe00ee98feaf546de93c7d02e)."
       }
     },
     "travel_allowance": {

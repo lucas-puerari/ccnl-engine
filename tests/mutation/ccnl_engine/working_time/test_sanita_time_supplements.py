@@ -22,6 +22,7 @@ from ccnl_engine.event.facade import (
 )
 from ccnl_engine.working_time.hourly.components import rateo
 from ccnl_engine.working_time.inputs import ShiftKind
+from ccnl_engine.working_time.models import TimeSupplements
 from tests.mutation.ccnl_engine.variable_pay.travel.test_handlers import _run
 
 pytestmark = pytest.mark.census("sanita-aran")
@@ -71,6 +72,8 @@ def test_the_indennita_are_fixed_amounts(
 def test_the_rateo_of_further_payments() -> None:
     """13 payments add a twelfth; none add nothing."""
     parts = (("base_salary", Decimal(1200)),)
-    assert rateo(parts, 13) == (("rateo", Decimal(100)),)
-    assert rateo(parts, 14) == (("rateo", Decimal(200)),)
-    assert rateo(parts, None) == ()
+    twelfth = TimeSupplements(hourly_base_yearly_payments=13)
+    sixth = TimeSupplements(hourly_base_yearly_payments=14)
+    assert rateo(parts, twelfth, part_time=False) == (("rateo", Decimal(100)),)
+    assert rateo(parts, sixth, part_time=True) == (("rateo", Decimal(200)),)
+    assert rateo(parts, TimeSupplements(), part_time=False) == ()

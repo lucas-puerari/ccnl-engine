@@ -191,6 +191,9 @@ class SupplementBand(BaseModel):
             included, where the CCNL keeps them out of the other premiums
             (:attr:`IndividualInBase.HOUR_ONLY`; DMO art. 134: the night 15%
             on the "retribuzione di fatto di cui all'art. 191").
+        on_overtime_hour: Whether the base is that of the overtime hour, with
+            ``hourly_base_yearly_payments`` (Anas art. 102 c. 1: a holiday hour
+            on "la retribuzione oraria di cui all'art. 99, comma 2").
         no_premium_days: Days (``MM-DD``) whose hours are paid without the
             maggiorazione (Turismo art. 128 c. 2, 4 November: "la retribuzione
             per le ore di servizio effettivamente prestato senza alcuna
@@ -237,6 +240,7 @@ class SupplementBand(BaseModel):
     added: bool = False
     sunday_apart: bool = False
     premium_on_actual_pay: bool = False
+    on_overtime_hour: bool = False
     tfr: SupplementTfr | None = None
     ordinary_tax: bool = False
     provenance: RuleProvenance

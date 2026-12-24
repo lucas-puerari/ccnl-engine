@@ -2071,7 +2071,7 @@
     "effective_until": null,
     "source": "https://www.mnlf.it/documenti/ContrattoCollettivoNazionalediLavorodeidipendentidafarmaciaprivata2021.pdf",
     "verification_status": "unverified",
-    "source_hash": "480d6b93db6a3573381c0abbcda95d977b63fc54b6252e9def805c1db4a14846",
+    "source_hash": "cf36217a71a5e462d0fe1b8f580e8eff9d56828b5b19692c5bdd7cbef154833c",
     "published_at": "2026-11-01",
     "source_type": "contracting_party"
   },
@@ -3027,7 +3027,7 @@
           "section": "par. 2.1",
           "quote": "in assenza di una contrattazione collettiva che disciplini compiutamente il congedo parentale su base oraria, i genitori lavoratori dipendenti possono fruire del congedo parentale ad ore in misura pari alla metà dell’orario medio giornaliero"
         },
-        "transformation": "The CCNL text read sets no rule on the parental leave by the hour, nor the hours of a day of leave: the general criterion of art. 32 c. 1-ter D.Lgs. 151/2001 applies (documents read: https://u, sha256 dfc1fc57234cb43fb5ab7a4a7e22d89c464b7784b344cedd288de560f170cea4; https://w, sha256 b6798989a01293d9629dc61f8cb56faeb07f4f5eb4d447526b911c761ac40214)."
+        "transformation": "The CCNL text read sets no rule on the parental leave by the hour, nor the hours of a day of leave: the general criterion of art. 32 c. 1-ter D.Lgs. 151/2001 applies (documents read: https://uiltucs.it/wp-content/uploads/2023/07/CCNL-per-i-Dipendenti-da-Farmacia-Privata-7-settembre-2021.pdf, sha256 dfc1fc57234cb43fb5ab7a4a7e22d89c464b7784b344cedd288de560f170cea4; https://www.mnlf.it/documenti/ContrattoCollettivoNazionalediLavorodeidipendentidafarmaciaprivata2021.pdf, sha256 b6798989a01293d9629dc61f8cb56faeb07f4f5eb4d447526b911c761ac40214)."
       }
     },
     "sunday_holidays": {

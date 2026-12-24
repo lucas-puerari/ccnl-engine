@@ -3614,7 +3614,7 @@
     "effective_until": null,
     "source": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/183889",
     "verification_status": "unverified",
-    "source_hash": "cd2f7c0f4aa571e4275e4848ad89cc5f2ca63eac68e65d0b919fc18d147115d6",
+    "source_hash": "de66297b9fb06028dd779b3ff44564893a65eaaccee221b1878822c42d6c549a",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -4673,7 +4673,7 @@
           "section": "par. 2.1",
           "quote": "in assenza di una contrattazione collettiva che disciplini compiutamente il congedo parentale su base oraria, i genitori lavoratori dipendenti possono fruire del congedo parentale ad ore in misura pari alla metà dell’orario medio giornaliero"
         },
-        "transformation": "The CCNL text read sets no rule on the parental leave by the hour, nor the hours of a day of leave: the general criterion of art. 32 c. 1-ter D.Lgs. 151/2001 applies (documents read: https://a, sha256 ac95bdd705f26d693bf3b466325794990791c7b6712097e620a12b041318f7f8; https://u, sha256 8ecf93f628ae223f3fc7b3b0d39d89e58bf85fa8f067a698ccf93189a09329f0)."
+        "transformation": "Art. 170 c. 3 (renewal of 29 March 2024, p. 65) leaves the ways of the leave by the hour and the hours of a day to later bargaining, 'anche di livello aziendale', and without it lets each parent choose 'tra la fruizione oraria e quella giornaliera', as the law does. It does not say how many hours make a day of leave, so the general criterion of art. 32 c. 1-ter D.Lgs. 151/2001 applies (documents read: https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/183889, sha256 ac95bdd705f26d693bf3b466325794990791c7b6712097e620a12b041318f7f8; https://uiltucs.it/wp-content/uploads/2018/12/CCNL_Cooperazione_2011.pdf, sha256 8ecf93f628ae223f3fc7b3b0d39d89e58bf85fa8f067a698ccf93189a09329f0)."
       }
     },
     "capability_basis": {

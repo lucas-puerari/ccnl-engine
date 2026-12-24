@@ -11,9 +11,10 @@ from datetime import date, timedelta
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
+from ccnl_engine.absence.insured.average.rules import average_top_up
+from ccnl_engine.absence.insured.inail.rules import netted_apart
 from ccnl_engine.absence.insured.injury_integration import (
     holiday_extra,
-    netted_apart,
     part_integration,
 )
 from ccnl_engine.absence.insured.payer.rules import advanced_part
@@ -83,7 +84,15 @@ def injury_pay(
     indemnity = money(sum(shares.values(), _ZERO))
     integration = _ZERO
     topped_up: frozenset[date] = frozenset()
-    for part in netted_apart(rules, rates) if rules is not None and days else ():
+    rate = rules.integration_rate if rules is not None and rules.average_pay else None
+    if rate is not None:
+        integration, topped_up = average_top_up(rate, daily, shares)
+    parts = (
+        netted_apart(rules, rates, pay, injury_on, last)
+        if rules is not None and days and rate is None
+        else ()
+    )
+    for part in parts:
         amount, reached = part_integration(
             part,
             pay,

@@ -522,6 +522,27 @@
         ]
       },
       {
+        "id": "2026-12-23-ai-esercizi-cinematografici-anec-parental-fractions",
+        "date": "2026-12-23",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Art. 65 (p. 50) and art. 24 (p. 28) on the parental leave by the hour.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.parental_hourly"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.fistelcisl.it/wp-content/uploads/2025/10/CCNL-Esercizi-cinematografici-2023-2026.pdf",
+            "sha256": "3bf774ddda3db69a37228fb7fb02ae6f451fe89a26ce64de78c771400185c382"
+          }
+        ],
+        "findings": [
+          "Art. 65 allows the leave 'anche per frazioni di giornata': the file applied the half day of the law and refused any other fraction. Corrected; the other reading is in the provenance."
+        ]
+      },
+      {
         "id": "2026-12-23-ai-esercizi-cinematografici-anec-renewal-increase",
         "date": "2026-12-23",
         "reviewer": "claude-opus-5-6",
@@ -3210,7 +3231,7 @@
     "effective_until": null,
     "source": "https://www.fistelcisl.it/wp-content/uploads/2025/10/CCNL-Esercizi-cinematografici-2023-2026.pdf",
     "verification_status": "unverified",
-    "source_hash": "6adde4d1ed96aacde75ed985f39e69870913e27c215df07d8aa6d94d51a774fd",
+    "source_hash": "e9b7712f7ee8c64096c6e700e3f0dab645cbaa0b27d4a4dd9da75a279c618c11",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -4495,22 +4516,23 @@
       }
     },
     "parental_hourly": {
+      "regulated": true,
       "provenance": {
         "status": "derived",
         "location": {
           "source_document": {
-            "document_id": "inps-circolare-152-2015",
-            "title": "INPS Circolare n. 152 del 18 agosto 2015",
-            "kind": "inps_circolare",
-            "url": "https://servizi2.inps.it/CircolariZIP/Circolare%20numero%20152%20del%2018-08-2015.pdf",
-            "published_on": "2015-08-18",
-            "sha256": "6e74e62dd50378c23117df7aaca509ab9b8b93e60f99cad23e9c64982fd3734e"
+            "document_id": "fistelcisl-it-wp-content-uploads-2025-10-ccnl-esercizi-cinematografici-2023-2026",
+            "title": "CCNL Esercizi cinematografici 2023-2026",
+            "kind": "altro",
+            "url": "https://www.fistelcisl.it/wp-content/uploads/2025/10/CCNL-Esercizi-cinematografici-2023-2026.pdf",
+            "published_on": "2025-10-16",
+            "sha256": "3bf774ddda3db69a37228fb7fb02ae6f451fe89a26ce64de78c771400185c382"
           },
-          "page": "2",
-          "section": "par. 2.1",
-          "quote": "in assenza di una contrattazione collettiva che disciplini compiutamente il congedo parentale su base oraria, i genitori lavoratori dipendenti possono fruire del congedo parentale ad ore in misura pari alla metà dell’orario medio giornaliero"
+          "page": "50",
+          "section": "Art. 65",
+          "quote": "Il permesso per congedi parentali o maternità/paternità potrà essere fruito anche per frazioni di giornata."
         },
-        "transformation": "The CCNL text read sets no rule on the parental leave by the hour, nor the hours of a day of leave: the general criterion of art. 32 c. 1-ter D.Lgs. 151/2001 applies (documents read: https://w, sha256 3bf774ddda3db69a37228fb7fb02ae6f451fe89a26ce64de78c771400185c382; https://a, sha256 e6522a5586305ef79acc58d62615c19efb013abf640f7c8573cc0885aaca49cf)."
+        "transformation": "Art. 65 (p. 50) allows the leave 'anche per frazioni di giornata' and sets neither the size of a fraction nor the hours of a day of leave: any fraction of the day is taken, and a day of leave is the average daily hours (INPS circ. 152/2015 par. 2.2). General criterion, the reading that favours the worker. The other reading, from art. 24 (p. 28) which refers to the law, is the criterion of art. 32 c. 1-ter D.Lgs. 151/2001: half the average daily hours at a time, and no other hourly permit on the same day. The pay of an hour is the same (documents read: https://www.fistelcisl.it/wp-content/uploads/2025/10/CCNL-Esercizi-cinematografici-2023-2026.pdf, sha256 3bf774ddda3db69a37228fb7fb02ae6f451fe89a26ce64de78c771400185c382; https://anec.it/wp-content/uploads/2026/02/VerbaleTabelle-aggiornate-12-.02.2026.pdf, sha256 e6522a5586305ef79acc58d62615c19efb013abf640f7c8573cc0885aaca49cf)."
       }
     },
     "capability_basis": {

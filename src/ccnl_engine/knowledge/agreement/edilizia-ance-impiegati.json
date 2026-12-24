@@ -1264,6 +1264,7 @@
             ]
           },
           "role": "cash_handler_with_error_liability",
+          "uncommon_role": true,
           "percentage_rate": "0.08",
           "percentage_base_allowances": [
             "CONTINGENZA"
@@ -1873,6 +1874,7 @@
             ]
           },
           "role": "cash_handler_with_error_liability",
+          "uncommon_role": true,
           "percentage_rate": "0.08",
           "percentage_base_allowances": [
             "CONTINGENZA"
@@ -3137,6 +3139,7 @@
             ]
           },
           "role": "cash_handler_with_error_liability",
+          "uncommon_role": true,
           "percentage_rate": "0.08",
           "percentage_base_allowances": [
             "CONTINGENZA"
@@ -3746,6 +3749,7 @@
             ]
           },
           "role": "cash_handler_with_error_liability",
+          "uncommon_role": true,
           "percentage_rate": "0.08",
           "percentage_base_allowances": [
             "CONTINGENZA"
@@ -4401,6 +4405,7 @@
             ]
           },
           "role": "cash_handler_with_error_liability",
+          "uncommon_role": true,
           "percentage_rate": "0.08",
           "percentage_base_allowances": [
             "CONTINGENZA"
@@ -5010,6 +5015,7 @@
             ]
           },
           "role": "cash_handler_with_error_liability",
+          "uncommon_role": true,
           "percentage_rate": "0.08",
           "percentage_base_allowances": [
             "CONTINGENZA"
@@ -5611,7 +5617,7 @@
     "effective_until": null,
     "source": "https://ance.it/wp-content/uploads/allegati/Tabella_nuovi_minimi_orari-_CCNL_2025.pdf",
     "verification_status": "unverified",
-    "source_hash": "faeaf5c18fe202e91c696b20ec658305203be38bf239fbe6284b5f76f03f24e2",
+    "source_hash": "0e1faadf241823706b61f3803765615c6875f705c227d7adec967544e668e414",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -6693,7 +6699,7 @@
           "section": "par. 2.1",
           "quote": "in assenza di una contrattazione collettiva che disciplini compiutamente il congedo parentale su base oraria, i genitori lavoratori dipendenti possono fruire del congedo parentale ad ore in misura pari alla metà dell’orario medio giornaliero"
         },
-        "transformation": "The CCNL text read sets no rule on the parental leave by the hour, nor the hours of a day of leave: the general criterion of art. 32 c. 1-ter D.Lgs. 151/2001 applies (documents read: https://w, sha256 8842aac0e23bd7060d5d9f81f7ab79ceaee2c5591b879daf0f8acfbcac2438d5; https://a, sha256 31e0b1ce6313012293eceb6c9d09da655dfeed2950ffe7f172ff1deab15d792a)."
+        "transformation": "The CCNL text read sets no rule on the parental leave by the hour, nor the hours of a day of leave: the general criterion of art. 32 c. 1-ter D.Lgs. 151/2001 applies (documents read: https://www.filleacgil.net/images/ORGANIZZAZIONE/CONTRATTI_E_TABELLE/EDILIZIA/CCNL_EDILIZIA_INDUSTRIA_2010_TESTO_COMPLETO.pdf, sha256 ddd11bb850de2e7c642eb662b59e40e36c66e3a534162c505aa1c9a94ac5a00b; https://www.filleacgil.net/images/ORGANIZZAZIONE/CONTRATTI_E_TABELLE/EDILIZIA/CCNL_EDILIZIA_INDUSTRIA_2014_ACCORDO_DI_RINNOVO.pdf, sha256 3d459447db7117d381084ddb5e5e832eedb25d06ae98125bd1d5dade1cab9563; https://www.filleacgil.net/images/GIORGI/Dipartimento_Edilizia/Verbale_Accordo_18.07.2018.pdf, sha256 ca9d30d725ee684ee35c906a5fb6a00b8a9daed618a431f16b6aeea3c93645df; https://www.filleacgil.net/images/ORGANIZZAZIONE/CONTRATTI_E_TABELLE/EDILIZIA/Verbale_di_Accordo_CCNL_Edilizia_industria_2022_firmato.pdf, sha256 8842aac0e23bd7060d5d9f81f7ab79ceaee2c5591b879daf0f8acfbcac2438d5; https://ance.it/wp-content/uploads/allegati/20250221_Verbale_rinnovo_ccnl.pdf, sha256 f7288f24fc18e459f57d2c857635af323036d818c7f0a64b39d84c6678423eaf; https://ance.it/wp-content/uploads/allegati/20250221_Dichiarazione_a_verbale.pdf, sha256 31e0b1ce6313012293eceb6c9d09da655dfeed2950ffe7f172ff1deab15d792a)."
       }
     },
     "travel_allowance": {
@@ -8487,6 +8493,28 @@
         ]
       },
       {
+        "id": "2026-12-23-ai-edilizia-ance-impiegati-cash-role",
+        "date": "2026-12-23",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Whether the cash allowance belongs to a common job of the level.",
+        "independence": "same_process",
+        "checked": [
+          "levels[*].fixed_allowances[CASH_HANDLING]"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.filleacgil.net/images/ORGANIZZAZIONE/CONTRATTI_E_TABELLE/EDILIZIA/CCNL_EDILIZIA_INDUSTRIA_2010_TESTO_COMPLETO.pdf",
+            "sha256": "ddd11bb850de2e7c642eb662b59e40e36c66e3a534162c505aa1c9a94ac5a00b"
+          }
+        ],
+        "findings": [
+          "Art. 50 (p. 70): the impiegato 'che ha normalmente maneggio di denaro con onere per errori'. The job lists (pp. 85-99) name one job that pays money out: at level 3, who 'cura la compilazione delle paghe e ne effettua i versamenti ai lavoratori' (p. 91). The block stays there.",
+          "At the levels 1, 2, 4, 5, 6, 7 a run without the roles has a notice in place of a block. No amount changes."
+        ]
+      },
+      {
         "id": "2026-12-24-ai-edilizia-ance-impiegati-leave",
         "date": "2026-12-24",
         "reviewer": "claude-opus-5-6",
@@ -8838,6 +8866,30 @@
         "findings": [
           "The seven values before the renewal and the increments from March 2026 (130.00, 152.10, 169.00, 182.00, 195.00, 234.00 and 260.00) are the same; both tranches, of February 2025 and of March 2026, take the 5%. No other element of the monthly pay is raised by the agreement.",
           "OPEN: the pages do not settle whether the part of a percentage allowance that rises with the minimo takes the 5%. Of the caissons it says that they pay particular working conditions and may be closer to what the circular excludes. The file declares both readings."
+        ]
+      },
+      {
+        "id": "2026-12-24-gpt-edilizia-ance-impiegati-cash-role-recheck",
+        "date": "2026-12-24",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "scope": "The jobs that handle money at each level, on the text of the pages alone, without the data nor our reading.",
+        "independence": "separate_model",
+        "checked": [
+          "levels[*].fixed_allowances[CASH_HANDLING]"
+        ],
+        "rechecks": [
+          "2026-12-23-ai-edilizia-ance-impiegati-cash-role"
+        ],
+        "outcome": "confirmed",
+        "sources": [
+          {
+            "url": "https://www.filleacgil.net/images/ORGANIZZAZIONE/CONTRATTI_E_TABELLE/EDILIZIA/CCNL_EDILIZIA_INDUSTRIA_2010_TESTO_COMPLETO.pdf",
+            "sha256": "ddd11bb850de2e7c642eb662b59e40e36c66e3a534162c505aa1c9a94ac5a00b"
+          }
+        ],
+        "findings": [
+          "MATCH: a job that pays the workers at level 3 alone, none at the others. The 'liquidazioni dei conti dei fornitori' of level 5 do not say that money is paid by hand."
         ]
       }
     ],

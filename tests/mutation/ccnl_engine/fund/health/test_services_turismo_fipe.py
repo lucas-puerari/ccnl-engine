@@ -389,14 +389,17 @@ def test_dmo_quadro_pays_quas_a_twelfth_a_month() -> None:
 @pytest.mark.parametrize(
     ("funds", "employer", "elements"),
     [
-        (frozenset({"fondo_est"}), Decimal(12), []),
-        (frozenset(), Decimal(0), [Decimal("16.00")]),
+        (frozenset({"fondo_est"}), Decimal(12), [Decimal("10.54")]),
+        (frozenset(), Decimal(0), [Decimal("10.54"), Decimal("16.00")]),
     ],
 )
 def test_ristorazione_collettiva_fondo_est(
     funds: frozenset[str], employer: Decimal, elements: list[Decimal]
 ) -> None:
-    """Art. 186 covers ristorazione collettiva: 12 EUR, or 16 EUR not paid."""
+    """Arts. 24 and 186 cover ristorazione collettiva: 12 EUR, or 16 EUR not paid.
+
+    The EBT is not paid in either case: 0.60% of 1,757.14, June 2026, is 10.54.
+    """
     result = _run("pubblici-esercizi-fipe-angem-ristorazione-collettiva", "3", funds)
 
     assert _posted(result, AccountKind.BILATERAL_FUND_EMPLOYER) == employer
