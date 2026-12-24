@@ -1179,11 +1179,13 @@
         "section": "Art. 11"
       },
       "discriminant": "weekly_38",
-      "rule": "src/ccnl_engine/knowledge/agreement/organizzazioni-allevatori-aia.json#parameters.hourly_divisor",
-      "calculation": "working_hours",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle src/ccnl_engine/knowledge/agreement/organizzazioni-allevatori-aia.json#parameters.hourly_divisor has related data; add a text-specific collected scenario for this variant and verify all quoted values."
+      "rule": "src/ccnl_engine/knowledge/agreement/organizzazioni-allevatori-aia.json#work_rules.time_supplements.normal_week",
+      "calculation": "src/ccnl_engine: workplace_injury",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_injury_contract_week_text.py::test_allevatori"
+      ],
+      "remediation": "Recheck at the next renewal."
     },
     {
       "id": "workplace_injury_apprentice",

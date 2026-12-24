@@ -766,9 +766,12 @@
       "discriminant": "day_night",
       "rule": "src/ccnl_engine/knowledge/agreement/pubblici-esercizi-fipe-angem-ristorazione-collettiva.json#work_rules.time_supplements",
       "calculation": "overtime",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Review a contract-specific test of overtime:day_night and confirm each value in src/ccnl_engine/knowledge/agreement/pubblici-esercizi-fipe-angem-ristorazione-collettiva.json#work_rules.time_supplements."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_ristorazione_collettiva_holiday_overtime_text.py::test_overtime_on_a_holiday_adds_its_20_percent[day]",
+        "tests/knowledge/ccnl_engine/working_time/test_ristorazione_collettiva_holiday_overtime_text.py::test_overtime_on_a_holiday_adds_its_20_percent[night]"
+      ],
+      "remediation": "Recheck art. 126 when the text changes."
     },
     {
       "id": "overtime_multiperiod_threshold",
@@ -1301,7 +1304,8 @@
       "state": "implemented",
       "scenarios": [
         "tests/knowledge/ccnl_engine/absence/test_fipe_holiday_in_absence_text.py::test_a_holiday_in_a_sickness_is_a_whole_day[easter-monday-pubblici-esercizi-fipe-angem-ristorazione-collettiva]",
-        "tests/knowledge/ccnl_engine/absence/test_fipe_holiday_in_absence_text.py::test_the_list_of_the_clause_covers_no_other_holiday[pubblici-esercizi-fipe-angem-ristorazione-collettiva]"
+        "tests/knowledge/ccnl_engine/absence/test_fipe_holiday_in_absence_text.py::test_the_list_of_the_clause_covers_no_other_holiday[pubblici-esercizi-fipe-angem-ristorazione-collettiva]",
+        "tests/knowledge/ccnl_engine/absence/test_fipe_holiday_in_absence_text.py::test_a_holiday_in_a_denied_sickness_is_a_whole_day[easter-monday-pubblici-esercizi-fipe-angem-ristorazione-collettiva]"
       ],
       "remediation": "Recheck the linked tests against art. 131 cc. 1 and 4 (2018 text, p. 102); the list is closed: 4 October (L. 151/2025) is not covered when the text changes"
     },
@@ -1335,7 +1339,8 @@
       "calculation": "sunday_holiday",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_fipe_holiday_in_absence_text.py::test_a_holiday_in_a_sickness_is_a_whole_day[fourth-of-november-pubblici-esercizi-fipe-angem-ristorazione-collettiva]"
+        "tests/knowledge/ccnl_engine/absence/test_fipe_holiday_in_absence_text.py::test_a_holiday_in_a_sickness_is_a_whole_day[fourth-of-november-pubblici-esercizi-fipe-angem-ristorazione-collettiva]",
+        "tests/knowledge/ccnl_engine/absence/test_fipe_holiday_in_absence_text.py::test_a_holiday_in_a_denied_sickness_is_a_whole_day[fourth-of-november-pubblici-esercizi-fipe-angem-ristorazione-collettiva]"
       ],
       "remediation": "Recheck the linked tests against art. 133 c. 5 (2018 text, p. 104) when the text changes"
     },

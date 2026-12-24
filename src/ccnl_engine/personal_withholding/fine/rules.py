@@ -4,7 +4,10 @@ Commercio caps the fines of the operatori di vendita (protocol arts. 7 and
 22) at a share of one day of pay: 10% for an unjustified absence, half a day
 for the other fines.  The day is the one an unjustified absence is deducted
 at: the monthly pay of the hourly base over the days of the CCNL absence
-rule (:mod:`~ccnl_engine.absence.policies`).  The 10% is read on one day of
+rule (:mod:`~ccnl_engine.absence.policies`).  Where the worker is paid by
+commission too, "per retribuzione si intende la media mensile dei guadagni
+globali percepiti nei dodici mesi precedenti" (protocol art. 15): the day holds
+the average commissions.  The 10% is read on one day of
 pay whatever the days of the absence, up to three: the clause refers it to
 "la retribuzione giornaliera di fatto", not to the sum withheld, and the
 lower cap is the reading more favourable to the worker.  Terme caps every
@@ -14,6 +17,8 @@ share of the pay the days lose (art. 139 c. 2).  Art. 138 c. 7 a) names those
 absences among the cases of its own fine and art. 139 sets aside none of it: the
 two caps hold together and the lower one stops the fine, the reading more
 favourable to the worker.  Past the days of art. 139 the three hours hold alone.
+Federmeccanica counts its three hours on the minimo tabellare alone (Titolo VII
+art. 8 c).
 """
 
 from __future__ import annotations
@@ -104,14 +109,19 @@ def daily_pay(
     """Return one day of the full-time monthly pay of ``base``, unrounded.
 
     Returns:
-        The monthly pay over the days of the CCNL absence rule, at most the
-        day of a part-time worker; ``None`` without a verified daily rule.
+        The monthly pay, with the average commissions of an operatore di
+        vendita, over the days of the CCNL absence rule, at most the day of a
+        part-time worker; ``None`` without a verified daily rule.
     """
     rules = verified_rules(terms, event.event_date)
     if isinstance(rules, str):
         return None
     days = DAILY_DIVISORS.get(rules.daily_divisor_method)
-    return None if days is None else base.monthly / days
+    return None if days is None else (base.monthly + terms.commission) / days
+
+
+def _of_minimum(base: HourlyBase) -> HourlyBase:
+    return base.without({code for code, _ in base.components} - {"base_salary"})
 
 
 def cap_amount(
@@ -120,11 +130,12 @@ def cap_amount(
     """Return the most the fine may reach under ``cap``, to the cent.
 
     Returns:
-        The hours of the cap at the hourly base, or its share of a day of
-        pay; ``None`` for a share without a verified daily rule.
+        The hours of the cap at the hourly base, or at its minimo alone, or
+        the share of a day of pay; ``None`` for a share without a verified
+        daily rule.
     """
     if cap.hours is not None:
-        return money(cap.hours * base.rate)
+        return money(cap.hours * (_of_minimum(base) if cap.of_minimum else base).rate)
     day = daily_pay(event, terms, base)
     return None if day is None else money((cap.daily_share or 0) * day)
 
@@ -157,5 +168,5 @@ def cap_name(cap: FineCap) -> str:
         The hours of pay, or the share of a day of pay.
     """
     if cap.hours is not None:
-        return f"{cap.hours} hours of pay"
+        return f"{cap.hours} hours of {'the minimo' if cap.of_minimum else 'pay'}"
     return f"{cap.daily_share:.0%} of a day of pay"

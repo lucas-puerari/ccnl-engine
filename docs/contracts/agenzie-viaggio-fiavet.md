@@ -76,6 +76,8 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-12-19 | claude-opus-5-5 (ai) | The apprentice training outside the shift of art. 65 c. 4. | corrected | The bundle did not pay the training hours outside the shift. Art. 65 c. 4 pays them, out of the working time. |
 | 2026-12-19 | claude-opus-5-5 (ai) | The Fondo EST enrolment fees of art. 161 cc. 2-3. | corrected | The Fondo EST had no enrolment fee. Art. 161 c. 2 of the 2019 text (p. 62) charges 15 EUR for a full-time worker and c. 3 8 EUR for a part-timer, from the employer. |
 | 2026-12-22 | claude-opus-5-6 (ai) | Fon.Te. rates and enrolment fee: art. 160 c. 3 of the CCNL of 24 July 2019 (p. 62) against the fund's operating instructions of 28 November 2025 (p. 11); the 2024 renewal does not touch them. | corrected | The enrolment fee of art. 160 c. 3, 11.88 EUR of the employer and 3.62 of the worker, was not modelled. The rates of the bundle (0.55% each of the TFR base) match the clause. |
+| 2026-12-23 | claude-opus-5-6 (ai) | Regulation of Fondo Est, arts. 3, 4.1 and 4.2, on the contribution in a month without pay. | corrected | A month of 2026 wholly in an unpaid leave charged the employer 10.00 EUR and the 10% of solidarity, and the worker 2.00 EUR. Nothing is due: the regulation suspends the contribution. |
+| 2026-12-23 | claude-opus-5-6 (ai) | The enrolment fee of Fondo Est: art. 161 cc. 2-3 (2019 text, p. 62) against par. 4.1.3 (p. 5) of the regulation of the fund in force from 26 November 2026. | corrected | The fee was charged at every hiring. The regulation leaves out the 'dipendenti già iscritti in precedenza al Fondo': none is charged for a worker stated as enrolled before. Not stated, it is charged as before, now with a notice of the amount. |
 | 2026-12-23 | claude-opus-5-6 (ai) | Arts. 54 and 55: the category each level admits, on the page images of the signed renewal of 2024 (pp. 18-23) and of the CCNL of 24 July 2019 (PDF pp. 28-30). | corrected | Levels 3 to 6 were reserved to the impiegati: a driver of level 5 stated as operaio was refused, and one whose category was not stated was taken for an impiegato, with the INPS sickness base and rate of an impiegato. |
 
 ## Salary table
@@ -131,7 +133,7 @@ Each simplification below is a model limitation of the registry. An open limitat
     **Remediation:** Resolved: the remaining CCNLs are tracked by their own apprentice_seniority limitation.
 
 !!! note "sickness_inps_daily_base · sickness · impact unknown · resolved"
-    The INPS share of a sick day is computed on the INPS daily base of the episode, on the days INPS pays (the weekdays of an operaio, every day but the national holidays on a Sunday of an impiegato, point 7.3 of INPS circ. 134368/1981): the retribuzione media globale giornaliera of the month before the illness (INPS circ. 134368/1981 point 11; circ. 55/2024 Allegato 1), whole or partial month, impiegato or operaio, or for the lavoratori dello spettacolo the average pay of the last 40 daily contributions, capped for a fixed-term worker (INPS circ. 132/2021 par. 2.4). The base is a fact of the payroll history the episode states (SicknessEpisode.inps_base).
+    The INPS share of a sick day is computed on the INPS daily base of the episode, on the days INPS pays (the weekdays of an operaio, every day but the national holidays on a Sunday of an impiegato, points 7.2.1 and 7.2.2 of INPS circ. 134368/1981): the retribuzione media globale giornaliera of the month before the illness (INPS circ. 134368/1981 point 11; circ. 55/2024 Allegato 1), whole or partial month, impiegato or operaio, or for the lavoratori dello spettacolo the average pay of the last 40 daily contributions, capped for a fixed-term worker (INPS circ. 132/2021 par. 2.4). The base is a fact of the payroll history the episode states (SicknessEpisode.inps_base).
 
     **Applies when:** `sickness` applies; the run takes the engine code path.
 
@@ -283,6 +285,13 @@ Each simplification below is a model limitation of the registry. An open limitat
     **Applies when:** `pension_fund_contribution` applies; the run takes the engine code path.
 
     **Remediation:** Resolved: the extra deduction is an input of the enrolment.
+
+!!! note "inps_minimum_extra_month · inps_employee · impact unknown · resolved"
+    A thirteenth or a fourteenth paid by a run of its own is contributed on its pay, and the ordinary run of the same month is still raised to the minimum daily pay of D.L. 463/1983 art. 7 c. 1 when it is below it. No source found says for every employee whether the extra month counts toward the minimum of the month it is paid in. Reading not taken: it counts, as INPS circ. 196/1995 says for the Fondo Volo, so all or part of the raise of the ordinary run is not due and the contributions shown are too high. The base of the run of the extra month is the same in both readings. Largest difference measured in 2026 (full time, no apprentices): sistemazioni-idraulico-forestali-impiegati level I1, June and December, 438 euros of base each, 38.72 for the worker and 112.26 for the employer.
+
+    **Applies when:** `inps_employee` applies; the run takes the engine code path.
+
+    **Remediation:** Closed as a declared reading, not by a source: general criterion for a silent text. The run of the extra month and the raised ordinary run carry the notice inps_minimum_base_extra_month, which does not block. An INPS text for every employee that counts the extra month in its month would lower the raise of the ordinary run. An adjustment and the ratei settled at termination stay blocked, since there the reading can move the base of the run.
 
 ### Without monetary impact
 

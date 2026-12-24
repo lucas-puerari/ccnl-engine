@@ -790,9 +790,11 @@
       "discriminant": "rest_day",
       "rule": "src/ccnl_engine/knowledge/agreement/vigilanza-privata-federdat-gpg.json#work_rules.time_supplements.overtime_bands",
       "calculation": "src/ccnl_engine: overtime",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle computes the quoted rule, but no collected GPG-specific test proves this variant; add an exact pytest node."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_vigilanza_federdat_overtime_text.py::test_overtime_by_kind_of_day[rest-day]"
+      ],
+      "remediation": "Recheck at the next renewal."
     },
     {
       "id": "overtime_shift_replacement",
@@ -820,9 +822,13 @@
       "discriminant": "weekday",
       "rule": "src/ccnl_engine/knowledge/agreement/vigilanza-privata-federdat-gpg.json#work_rules.time_supplements.overtime_bands",
       "calculation": "src/ccnl_engine: overtime",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle computes the quoted rule, but no collected GPG-specific test proves this variant; add an exact pytest node."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_vigilanza_federdat_overtime_text.py::test_overtime_by_kind_of_day[night]",
+        "tests/knowledge/ccnl_engine/working_time/test_vigilanza_federdat_overtime_text.py::test_overtime_by_kind_of_day[sunday]",
+        "tests/knowledge/ccnl_engine/working_time/test_vigilanza_federdat_overtime_text.py::test_overtime_by_kind_of_day[weekday]"
+      ],
+      "remediation": "Recheck at the next renewal."
     },
     {
       "id": "paid_assembly_all",
@@ -1381,9 +1387,12 @@
       "discriminant": "holiday_overtime",
       "rule": "src/ccnl_engine/knowledge/agreement/vigilanza-privata-federdat-gpg.json#work_rules.time_supplements.overtime_bands",
       "calculation": "src/ccnl_engine: sunday_holiday",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle computes the quoted rule, but no collected GPG-specific test proves this variant; add an exact pytest node."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_vigilanza_federdat_overtime_text.py::test_overtime_by_kind_of_day[holiday]",
+        "tests/knowledge/ccnl_engine/working_time/test_vigilanza_federdat_overtime_text.py::test_overtime_by_kind_of_day[night-holiday]"
+      ],
+      "remediation": "Recheck at the next renewal."
     },
     {
       "id": "sunday_holiday_holiday_work",

@@ -1,4 +1,4 @@
-"""The TFR value of the band of a supplement the caller prices."""
+"""The band of a supplement the caller prices."""
 
 from __future__ import annotations
 
@@ -10,21 +10,21 @@ from ccnl_engine.working_time.supplement.policies import work_of
 
 if TYPE_CHECKING:
     from ccnl_engine.working_time.hourly.policies import HourlyTerms
+    from ccnl_engine.working_time.supplement.models import SupplementBand
     from ccnl_engine.working_time.supplement.policies import SupplementEvent
-    from ccnl_engine.working_time.tfr.models import SupplementTfr
 
-__all__ = ["stated_band_tfr"]
+__all__ = ["stated_band"]
 
 
-def stated_band_tfr(event: SupplementEvent, terms: HourlyTerms) -> SupplementTfr | None:
-    """Return what the band of an event paid at the caller's amount says of the TFR.
+def stated_band(event: SupplementEvent, terms: HourlyTerms) -> SupplementBand | None:
+    """Return the band of the work of an event paid at the caller's amount.
 
     Returns:
-        ``SupplementBand.tfr`` of the band of the work; ``None`` when no band
-        can be chosen or it says nothing.
+        The band, whose treatment (TFR, tax) the stated amount follows;
+        ``None`` when no band can be chosen.
     """
     work = work_of(event)
     if work is None:
         return None
     found = band_for(terms, work, event.event_date, getattr(event, "service", None))
-    return None if isinstance(found, str | Unstated) else found[0].tfr
+    return None if isinstance(found, str | Unstated) else found[0]

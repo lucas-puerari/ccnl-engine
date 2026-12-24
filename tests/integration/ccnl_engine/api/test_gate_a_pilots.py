@@ -34,6 +34,7 @@ from ccnl_engine import (
 )
 from ccnl_engine.catalog.loaders import load_ccnl
 from ccnl_engine.inputs import (
+    ContributableHours,
     CurrentYearTaxFacts,
     EmploymentPeriod,
     EmploymentSector,
@@ -45,6 +46,8 @@ from ccnl_engine.inputs import (
     PriorYearTaxFacts,
     SeniorityFact,
     SenioritySource,
+    TaxSector,
+    WeeklyHours,
     WorkerCategory,
 )
 
@@ -120,20 +123,22 @@ def _not_production(ccnl_id: str) -> frozenset[Blocker]:
 
 #: Blockers of each pilot that no fact of the base case clears.  A pilot that
 #: is not complete in the completeness report is ``reviewed``, not
-#: production, so operational mode does not pay it: today every pilot.
+#: production, so operational mode does not pay it.
 _SPECIFIC: Final[dict[str, frozenset[Blocker]]] = {
+    "autoscuole-unasca": frozenset(),
+    "aziende-termali-federterme": frozenset(),
     "chimica-farmaceutica-federchimica": _not_production(
         "chimica-farmaceutica-federchimica"
     ),
-    "turismo-federalberghi": _not_production("turismo-federalberghi"),
-    "pubblici-esercizi-fipe-angem": _not_production("pubblici-esercizi-fipe-angem"),
+    "turismo-federalberghi": frozenset(),
+    "pubblici-esercizi-fipe-angem": frozenset(),
     "terziario-confesercenti": _not_production("terziario-confesercenti"),
     "metalmeccanico-confapi": _not_production("metalmeccanico-confapi"),
-    "metalmeccanico-federmeccanica": _not_production("metalmeccanico-federmeccanica"),
+    "metalmeccanico-federmeccanica": frozenset(),
     "studi-professionali-confprofessioni": _not_production(
         "studi-professionali-confprofessioni"
     ),
-    "commercio-confcommercio": _not_production("commercio-confcommercio"),
+    "commercio-confcommercio": frozenset(),
 }
 #: Pilots whose renewal increment cannot be measured at the middle level:
 #: the CCNL does not list its renewal (``parameters.renewals``) or the
@@ -153,6 +158,8 @@ _SURTAX_PRIOR_THRESHOLD: Final[frozenset[Blocker]] = frozenset({
 #: Pilots whose middle level stays under Milan's exemption threshold: the
 #: comunale is a provisional zero.
 _UNDER_MILAN_THRESHOLD: Final = frozenset({
+    "autoscuole-unasca",
+    "aziende-termali-federterme",
     "turismo-federalberghi",
     "pubblici-esercizi-fipe-angem",
     "studi-professionali-confprofessioni",
@@ -197,6 +204,7 @@ def engine() -> PayrollEngine:
 
 
 _CHIMICA = "chimica-farmaceutica-federchimica"
+_TERME = "aziende-termali-federterme"
 
 
 def _base_case(
@@ -230,6 +238,8 @@ def _base_case(
                 # Chimica: the premio di partecipazione in place of the
                 # elemento perequativo (renewal of 2015, p. 9).
                 second_level_premium=True if ccnl_id == _CHIMICA else None,
+                # Terme: INPS puts the spas in the terziario or the industria.
+                inps_sector=TaxSector.TERZIARIO if ccnl_id == _TERME else None,
                 contractual_funds=_FUNDS_PAID,
                 permit_carryover=False,
             ),
@@ -264,3 +274,46 @@ def test_base_case_blockers(
     expected = _expected(ccnl_id, income, comune)
     assert blockers == expected
     assert year.is_payable is (not expected)
+
+
+@pytest.mark.parametrize(
+    ("ccnl_id", "level", "week", "full_time"),
+    [
+        ("lavoro-domestico-convivente", "CS", 54, WeeklyHours(Decimal(54))),
+        ("lavoro-domestico-convivente-orario-ridotto", "BS", 30, None),
+        ("lavoro-domestico-non-convivente", "BS", 30, None),
+    ],
+)
+def test_a_household_pays_the_year_of_a_domestic_worker(
+    engine: PayrollEngine,
+    ccnl_id: str,
+    level: str,
+    week: int,
+    full_time: WeeklyHours | None,
+) -> None:
+    """A household withholds no tax: its base case states hours, not a comune."""
+    year = engine.calculate_competence_year(
+        CompetenceYearPlan(
+            year=2026,
+            employment=Employment(
+                ccnl_id=ccnl_id,
+                level_code=level,
+                weekly_hours=WeeklyHours(Decimal(week)),
+                full_time_weekly_hours=full_time,
+                contract_type=Permanent(),
+                employment_period=EmploymentPeriod(_HIRED, None),
+                seniority=SeniorityFact(
+                    months=0, as_of=_HIRED, source=SenioritySource.EMPLOYER_RECORDS
+                ),
+                roles=frozenset(),
+                pension_fund=NoPensionFund(),
+            ),
+            employer=EmployerProfile(headcount=Headcount(1)),
+            default_facts=PeriodFacts(
+                contributable_hours=ContributableHours(Decimal(week) * 52 / 12)
+            ),
+        )
+    )
+
+    assert year.blockers == ()
+    assert year.is_payable

@@ -26,6 +26,8 @@ from ccnl_engine.severance.advance.inputs import TfrAdvanceEvent
 from ccnl_engine.severance.advance.validators import tfr_advance_errors
 from ccnl_engine.termination.inputs import TerminationTFREvent
 from ccnl_engine.termination.notice.inputs import NoticeIndemnityEvent
+from ccnl_engine.variable_pay.crew.inputs import AbsentTeammateEvent
+from ccnl_engine.variable_pay.piecework.inputs import PieceworkEvent
 from ccnl_engine.variable_pay.travel.inputs import TravelAllowanceEvent
 from ccnl_engine.working_time.inputs import (
     HolidayWorkEvent,
@@ -63,6 +65,8 @@ WORK_DAY_EVENTS = (
     LeaveTakenEvent,
     NightShiftEvent,
     OvertimeEvent,
+    PieceworkEvent,
+    AbsentTeammateEvent,
     PresenceWorkEvent,
     ShiftWorkEvent,
     StandbyEvent,

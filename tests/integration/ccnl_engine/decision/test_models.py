@@ -31,7 +31,7 @@ from tests.knowledge.ccnl_engine.balance.builders import (
 from tests.knowledge.ccnl_engine.irpef.other_income.builders import (
     employment_only,
 )
-from tests.unit.ccnl_engine.builders import year_plan
+from tests.unit.ccnl_engine.builders import EMPLOYER_50, year_plan
 
 if TYPE_CHECKING:
     from ccnl_engine.year.results import CompetenceYearResult
@@ -85,6 +85,7 @@ def year_result() -> CompetenceYearResult:
             2026,
             "metalmeccanico-federmeccanica",
             "C3",
+            employer=replace(EMPLOYER_50, contractual_funds=frozenset()),
             facts=resident(),
             opening_state=fresh_tax_year(2026, leave_balances=()),
             current_year=employment_only(2026),

@@ -27,22 +27,16 @@ from ccnl_engine.decision.models import (
     IssueCause,
 )
 from ccnl_engine.errors import InvalidInputError
-from ccnl_engine.extra_month.balance.models import (
-    absences_unknown,
-    window_days,
-)
+from ccnl_engine.extra_month.balance.models import absences_unknown, window_days
 from ccnl_engine.extra_month.balance.rules import with_weighted_balance
-from ccnl_engine.extra_month.leave_share import (
-    leave_share,
-    maternity_share,
-)
+from ccnl_engine.extra_month.leave_share import leave_share, maternity_share
 from ccnl_engine.extra_month.liquidation.weight.rules import (
     run_ratio,
     weighted_settlements,
 )
-from ccnl_engine.extra_month.parental.services import kind_non_accruing
+from ccnl_engine.extra_month.parental.services import kind_non_accruing, with_recorded
 from ccnl_engine.extra_month.qualification.services import (
-    non_accruing_days,
+    run_non_accruing_days,
     termination_settlements,
     unknown_accrual_days,
     worker_accrual_rule,
@@ -100,9 +94,12 @@ def run_settlements(
     if ended_on is None or ended_on.year != run_id.year:
         return ()
     calendar = effective_calendar(ccnl, run_id.year, None)
-    stated, unstated = window_days(request.opening_state.accrual.extra_month_windows)
-    non_accruing = non_accruing_days(request.events, ccnl, request.seniority) | stated
-    own = kind_non_accruing(ccnl.parameters.parental_leave_accrual, request.events)
+    state = request.opening_state
+    windows = state.accrual.extra_month_windows
+    stated, unstated = window_days(windows)
+    non_accruing = run_non_accruing_days(request, ccnl) | stated
+    clause = ccnl.parameters.parental_leave_accrual
+    own = with_recorded(kind_non_accruing(clause, request.events), windows)
     settled = termination_settlements(
         calendar,
         period,
@@ -125,8 +122,6 @@ def run_settlements(
     if run_id.month != ended_on.month or not _pays_month(request, run_id, regular):
         return ()
     paid = _paid_early(request, ended_on.month, accruals)
-    state = request.opening_state
-    windows = state.accrual.extra_month_windows
     return tuple(
         with_weighted_balance(accrual, windows, state, run_ratio(request))
         for accrual in accruals
@@ -166,7 +161,7 @@ def settlement_issues(
     settled = termination_settlements(
         calendar,
         period,
-        non_accruing_days(request.events, ccnl, request.seniority),
+        run_non_accruing_days(request, ccnl),
         worker_accrual_rule(ccnl, request.level_code, request.category),
         pattern=request.work_pattern,
         payment_dates=_extra_payment_dates(ccnl, calendar, request.payment_date.day),

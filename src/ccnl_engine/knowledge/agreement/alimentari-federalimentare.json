@@ -52,7 +52,7 @@
       },
       {
         "kind": "info",
-        "text": "CONTINGENCY ALLOWANCE: the amounts frozen at 1 November 1991 of Art. 52: 1S=545.72, 1=538.70, 2=530.51, 3A=525.83, 3=522.32, 4=519.99, 5=517.65, 6=515.31. The oleario-margariniero categories 1-10 and the viaggiatori o piazzisti tables are outside the 8 modelled levels."
+        "text": "CONTINGENCY ALLOWANCE: the amounts frozen at 1 November 1991 of Art. 52: 1S=545.72, 1=538.70, 2=530.51, 3A=525.83, 3=522.32, 4=519.99, 5=517.65, 6=515.31. The oleario-margariniero categories 1-10 and the viaggiatori o piazzisti tables are outside the 8 modelled levels. So is the element of Art. 51 bis of the sector olio e margarina, which has a table of its own (47.17 EUR at category 1 to 21.74 at category 10 from 1 January 2023)."
       },
       {
         "kind": "info",
@@ -708,6 +708,48 @@
         },
         "group": "bilateralita"
       }
+    ],
+    "renewals": [
+      {
+        "signed_on": "2024-03-01",
+        "tables_from": "2023-12-01",
+        "source": {
+          "source_document": {
+            "document_id": "ccnl-industria-alimentare-2024-03-01",
+            "title": "CCNL per i lavoratori dell'industria alimentare 2023-2027, Roma 1 marzo 2024 (testo integrale, FLAI-CGIL)",
+            "kind": "associazione",
+            "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL-Industria-Alimentare-2023-2027.pdf",
+            "published_on": "2024-03-01",
+            "sha256": "11792ad3df71999684bae85fea8aaf1e3d492d477043eecc78545b5f41db842c"
+          },
+          "page": "116",
+          "section": "Art. 51 lett. A, 'Nuovi minimi dal 01/12/2023', row 3A; signed 'Roma, 1° marzo 2024' (p. 1)",
+          "quote": "3A 145 1561,62 226,50 21,17 1582,79"
+        },
+        "minimum_before": {
+          "6": "1077.00",
+          "5": "1184.70",
+          "4": "1292.37",
+          "3": "1400.10",
+          "3A": "1561.62",
+          "2": "1777.03",
+          "1": "2153.93",
+          "1S": "2477.05"
+        },
+        "minimum_before_source": {
+          "source_document": {
+            "document_id": "ccnl-industria-alimentare-2024-03-01",
+            "title": "CCNL per i lavoratori dell'industria alimentare 2023-2027, Roma 1 marzo 2024 (testo integrale, FLAI-CGIL)",
+            "kind": "associazione",
+            "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL-Industria-Alimentare-2023-2027.pdf",
+            "published_on": "2024-03-01",
+            "sha256": "11792ad3df71999684bae85fea8aaf1e3d492d477043eecc78545b5f41db842c"
+          },
+          "page": "116",
+          "section": "Art. 51 lett. A, column 'Vecchi minimi al 30/11/2023'",
+          "quote": "3A 145 1561,62"
+        }
+      }
     ]
   },
   "levels": [
@@ -1051,17 +1093,46 @@
               {
                 "valid_from": "2023-12-01",
                 "valid_until": "2027-01-01",
-                "gap_kind": "not_applicable"
+                "value": "21.90"
               },
               {
                 "valid_from": "2027-01-01",
                 "valid_until": null,
-                "value": "32.85"
+                "value": "32.85",
+                "provenance": {
+                  "status": "verified",
+                  "location": {
+                    "source_document": {
+                      "document_id": "ccnl-industria-alimentare-2024-03-01",
+                      "title": "CCNL per i lavoratori dell'industria alimentare 2023-2027, Roma 1 marzo 2024 (testo integrale, FLAI-CGIL)",
+                      "kind": "associazione",
+                      "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL-Industria-Alimentare-2023-2027.pdf",
+                      "published_on": "2024-03-01",
+                      "sha256": "11792ad3df71999684bae85fea8aaf1e3d492d477043eecc78545b5f41db842c"
+                    },
+                    "page": "119",
+                    "section": "Art. 51 bis - Trattamento economico per mancata contrattazione di secondo livello",
+                    "quote": "Trattamento economico per la mancata contrattazione di secondo livello dal 1/01/2027: 6 [...] 32,85"
+                  },
+                  "transformation": "32.85 EUR a month for level 6 from 1 January 2027 (column 'dal 1/01/2027'). Paid on 12 months, out of the TFR base, to the workers of a firm without the premio per obiettivi (EmployerProfile.second_level_premium false); a payment with the same function absorbs it and the caller then states second_level_premium true, and a firm that does not say gets a missing-fact blocker. 'Gli importi suddetti non hanno riflesso alcuno sugli istituti contrattuali e/o di legge': it is out of the leave and notice indemnities (indemnity_relevant false) and of the daily quota of an absence or a sickness, where it is paid whole (absence_relevant false), as in the CCNL of the small and medium food industry. The clause does not speak of absences: on the other reading five unpaid days deduct 5/26 of it too, 5.48 EUR at level 3 until 2026. Nor does it speak of part time or of apprentices: by the general rules a part-timer is paid in proportion to the hours and an apprentice the amount of the level that pays the wage. The clause pays it from 1 January 2023: the months before 1 December 2023, where the pay tables of this file start, are not in it.",
+                  "extraction": {
+                    "method": "ai",
+                    "model": "claude-opus-5-6",
+                    "extraction_timestamp": "2026-12-23T16:39:28Z",
+                    "effective_from": "2027-01-01",
+                    "verified_by": "claude-opus-5-6",
+                    "verified_at": "2026-12-23T16:39:28Z",
+                    "verification_status": "verified",
+                    "review_id": "2026-12-23-ai-second-level-element"
+                  }
+                }
               }
             ]
           },
           "months_per_year": 12,
           "tfr_relevant": false,
+          "absence_relevant": false,
+          "indemnity_relevant": false,
           "replaced_by": "second_level_premium",
           "provenance": {
             "status": "verified",
@@ -1076,18 +1147,18 @@
               },
               "page": "119",
               "section": "Art. 51 bis - Trattamento economico per mancata contrattazione di secondo livello",
-              "quote": "Le aziende che non realizzano la contrattazione del premio per obiettivi di cui all’art. 55 del CCNL, erogheranno, a titolo di indennità per mancata contrattazione di secondo livello a favore dei lavoratori dipendenti, gli importi di cui alla tabella di seguito riportata: [...] 6 [...] 32,85 [...] Tali importi saranno erogati a partire dal 1° gennaio 2027 per 12 mensilità, assorbono fino a concorrenza eventuali erogazioni svolgenti funzione analoga agli istituti di cui sopra. [...] gli importi di cui sopra sono esclusi dal computo del T.F.R."
+              "quote": "Trattamento economico per la mancata contrattazione di secondo livello fino al 31/12/2026: 6 [...] 21,9"
             },
-            "transformation": "32.85 EUR a month for level 6 from 1 January 2027 (column 'dal 1/01/2027'), on 12 monthly payments, out of the TFR base, owed where the firm pays no premio per obiettivi (EmployerProfile.second_level_premium false); a payment with the same function absorbs it and the caller then states second_level_premium true. The column 'fino al 31/12/2026' is not paid: the clause pays the amounts from 1 January 2027 (Art. 51 ter: 'prima dell'entrata in applicazione dell'art. 51 bis').",
+            "transformation": "21.90 EUR a month for level 6, the column 'fino al 31/12/2026'. The text of 31 July 2020 (https://www.uila.eu/web/wp-content/uploads/2019/02/CCNL-Industria-Alimentare-2019-2023.pdf, sha256 66316057f9980efa1cd9a11e24047db7b605563c3d9632a31f456b1dd75add12, PDF p. 100) prints the same amount 'erogati a partire dal 1° gennaio 2023 per 12 mensilità'. The sentence of the 2024 text on 1 January 2027 comes from the signed agreement of 1 March 2024 (https://www.uila.eu/web/wp-content/uploads/2022/04/CCNL-INDUSTRIA-ALIMENTARE-01-03-2024.pdf, sha256 d43547ad0a72dada0e1e055b501f6de3265e8d3ec2e3cda3fc30d660c3d6db14, PDF p. 40), where it follows a table with the new amounts only: it dates the increase and does not suspend the element in force. Paid on 12 months, out of the TFR base, to the workers of a firm without the premio per obiettivi (EmployerProfile.second_level_premium false); a payment with the same function absorbs it and the caller then states second_level_premium true, and a firm that does not say gets a missing-fact blocker. 'Gli importi suddetti non hanno riflesso alcuno sugli istituti contrattuali e/o di legge': it is out of the leave and notice indemnities (indemnity_relevant false) and of the daily quota of an absence or a sickness, where it is paid whole (absence_relevant false), as in the CCNL of the small and medium food industry. The clause does not speak of absences: on the other reading five unpaid days deduct 5/26 of it too, 5.48 EUR at level 3 until 2026. Nor does it speak of part time or of apprentices: by the general rules a part-timer is paid in proportion to the hours and an apprentice the amount of the level that pays the wage. The clause pays it from 1 January 2023: the months before 1 December 2023, where the pay tables of this file start, are not in it.",
             "extraction": {
               "method": "ai",
-              "model": "claude-opus-5-5",
-              "extraction_timestamp": "2026-11-01T17:14:58Z",
-              "effective_from": "2027-01-01",
-              "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-11-01T17:14:58Z",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-23T16:39:28Z",
+              "effective_from": "2023-12-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T16:39:28Z",
               "verification_status": "verified",
-              "review_id": "2026-11-01-ai-omission-element"
+              "review_id": "2026-12-23-ai-second-level-element"
             }
           }
         }
@@ -1459,17 +1530,46 @@
               {
                 "valid_from": "2023-12-01",
                 "valid_until": "2027-01-01",
-                "gap_kind": "not_applicable"
+                "value": "24.09"
               },
               {
                 "valid_from": "2027-01-01",
                 "valid_until": null,
-                "value": "36.13"
+                "value": "36.13",
+                "provenance": {
+                  "status": "verified",
+                  "location": {
+                    "source_document": {
+                      "document_id": "ccnl-industria-alimentare-2024-03-01",
+                      "title": "CCNL per i lavoratori dell'industria alimentare 2023-2027, Roma 1 marzo 2024 (testo integrale, FLAI-CGIL)",
+                      "kind": "associazione",
+                      "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL-Industria-Alimentare-2023-2027.pdf",
+                      "published_on": "2024-03-01",
+                      "sha256": "11792ad3df71999684bae85fea8aaf1e3d492d477043eecc78545b5f41db842c"
+                    },
+                    "page": "119",
+                    "section": "Art. 51 bis - Trattamento economico per mancata contrattazione di secondo livello",
+                    "quote": "Trattamento economico per la mancata contrattazione di secondo livello dal 1/01/2027: 5 [...] 36,13"
+                  },
+                  "transformation": "36.13 EUR a month for level 5 from 1 January 2027 (column 'dal 1/01/2027'). Paid on 12 months, out of the TFR base, to the workers of a firm without the premio per obiettivi (EmployerProfile.second_level_premium false); a payment with the same function absorbs it and the caller then states second_level_premium true, and a firm that does not say gets a missing-fact blocker. 'Gli importi suddetti non hanno riflesso alcuno sugli istituti contrattuali e/o di legge': it is out of the leave and notice indemnities (indemnity_relevant false) and of the daily quota of an absence or a sickness, where it is paid whole (absence_relevant false), as in the CCNL of the small and medium food industry. The clause does not speak of absences: on the other reading five unpaid days deduct 5/26 of it too, 5.48 EUR at level 3 until 2026. Nor does it speak of part time or of apprentices: by the general rules a part-timer is paid in proportion to the hours and an apprentice the amount of the level that pays the wage. The clause pays it from 1 January 2023: the months before 1 December 2023, where the pay tables of this file start, are not in it.",
+                  "extraction": {
+                    "method": "ai",
+                    "model": "claude-opus-5-6",
+                    "extraction_timestamp": "2026-12-23T16:39:28Z",
+                    "effective_from": "2027-01-01",
+                    "verified_by": "claude-opus-5-6",
+                    "verified_at": "2026-12-23T16:39:28Z",
+                    "verification_status": "verified",
+                    "review_id": "2026-12-23-ai-second-level-element"
+                  }
+                }
               }
             ]
           },
           "months_per_year": 12,
           "tfr_relevant": false,
+          "absence_relevant": false,
+          "indemnity_relevant": false,
           "replaced_by": "second_level_premium",
           "provenance": {
             "status": "verified",
@@ -1484,18 +1584,18 @@
               },
               "page": "119",
               "section": "Art. 51 bis - Trattamento economico per mancata contrattazione di secondo livello",
-              "quote": "Le aziende che non realizzano la contrattazione del premio per obiettivi di cui all’art. 55 del CCNL, erogheranno, a titolo di indennità per mancata contrattazione di secondo livello a favore dei lavoratori dipendenti, gli importi di cui alla tabella di seguito riportata: [...] 5 [...] 36,13 [...] Tali importi saranno erogati a partire dal 1° gennaio 2027 per 12 mensilità, assorbono fino a concorrenza eventuali erogazioni svolgenti funzione analoga agli istituti di cui sopra. [...] gli importi di cui sopra sono esclusi dal computo del T.F.R."
+              "quote": "Trattamento economico per la mancata contrattazione di secondo livello fino al 31/12/2026: 5 [...] 24,09"
             },
-            "transformation": "36.13 EUR a month for level 5 from 1 January 2027 (column 'dal 1/01/2027'), on 12 monthly payments, out of the TFR base, owed where the firm pays no premio per obiettivi (EmployerProfile.second_level_premium false); a payment with the same function absorbs it and the caller then states second_level_premium true. The column 'fino al 31/12/2026' is not paid: the clause pays the amounts from 1 January 2027 (Art. 51 ter: 'prima dell'entrata in applicazione dell'art. 51 bis').",
+            "transformation": "24.09 EUR a month for level 5, the column 'fino al 31/12/2026'. The text of 31 July 2020 (https://www.uila.eu/web/wp-content/uploads/2019/02/CCNL-Industria-Alimentare-2019-2023.pdf, sha256 66316057f9980efa1cd9a11e24047db7b605563c3d9632a31f456b1dd75add12, PDF p. 100) prints the same amount 'erogati a partire dal 1° gennaio 2023 per 12 mensilità'. The sentence of the 2024 text on 1 January 2027 comes from the signed agreement of 1 March 2024 (https://www.uila.eu/web/wp-content/uploads/2022/04/CCNL-INDUSTRIA-ALIMENTARE-01-03-2024.pdf, sha256 d43547ad0a72dada0e1e055b501f6de3265e8d3ec2e3cda3fc30d660c3d6db14, PDF p. 40), where it follows a table with the new amounts only: it dates the increase and does not suspend the element in force. Paid on 12 months, out of the TFR base, to the workers of a firm without the premio per obiettivi (EmployerProfile.second_level_premium false); a payment with the same function absorbs it and the caller then states second_level_premium true, and a firm that does not say gets a missing-fact blocker. 'Gli importi suddetti non hanno riflesso alcuno sugli istituti contrattuali e/o di legge': it is out of the leave and notice indemnities (indemnity_relevant false) and of the daily quota of an absence or a sickness, where it is paid whole (absence_relevant false), as in the CCNL of the small and medium food industry. The clause does not speak of absences: on the other reading five unpaid days deduct 5/26 of it too, 5.48 EUR at level 3 until 2026. Nor does it speak of part time or of apprentices: by the general rules a part-timer is paid in proportion to the hours and an apprentice the amount of the level that pays the wage. The clause pays it from 1 January 2023: the months before 1 December 2023, where the pay tables of this file start, are not in it.",
             "extraction": {
               "method": "ai",
-              "model": "claude-opus-5-5",
-              "extraction_timestamp": "2026-11-01T17:14:58Z",
-              "effective_from": "2027-01-01",
-              "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-11-01T17:14:58Z",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-23T16:39:28Z",
+              "effective_from": "2023-12-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T16:39:28Z",
               "verification_status": "verified",
-              "review_id": "2026-11-01-ai-omission-element"
+              "review_id": "2026-12-23-ai-second-level-element"
             }
           }
         }
@@ -1867,17 +1967,46 @@
               {
                 "valid_from": "2023-12-01",
                 "valid_until": "2027-01-01",
-                "gap_kind": "not_applicable"
+                "value": "26.28"
               },
               {
                 "valid_from": "2027-01-01",
                 "valid_until": null,
-                "value": "39.42"
+                "value": "39.42",
+                "provenance": {
+                  "status": "verified",
+                  "location": {
+                    "source_document": {
+                      "document_id": "ccnl-industria-alimentare-2024-03-01",
+                      "title": "CCNL per i lavoratori dell'industria alimentare 2023-2027, Roma 1 marzo 2024 (testo integrale, FLAI-CGIL)",
+                      "kind": "associazione",
+                      "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL-Industria-Alimentare-2023-2027.pdf",
+                      "published_on": "2024-03-01",
+                      "sha256": "11792ad3df71999684bae85fea8aaf1e3d492d477043eecc78545b5f41db842c"
+                    },
+                    "page": "119",
+                    "section": "Art. 51 bis - Trattamento economico per mancata contrattazione di secondo livello",
+                    "quote": "Trattamento economico per la mancata contrattazione di secondo livello dal 1/01/2027: 4 [...] 39,42"
+                  },
+                  "transformation": "39.42 EUR a month for level 4 from 1 January 2027 (column 'dal 1/01/2027'). Paid on 12 months, out of the TFR base, to the workers of a firm without the premio per obiettivi (EmployerProfile.second_level_premium false); a payment with the same function absorbs it and the caller then states second_level_premium true, and a firm that does not say gets a missing-fact blocker. 'Gli importi suddetti non hanno riflesso alcuno sugli istituti contrattuali e/o di legge': it is out of the leave and notice indemnities (indemnity_relevant false) and of the daily quota of an absence or a sickness, where it is paid whole (absence_relevant false), as in the CCNL of the small and medium food industry. The clause does not speak of absences: on the other reading five unpaid days deduct 5/26 of it too, 5.48 EUR at level 3 until 2026. Nor does it speak of part time or of apprentices: by the general rules a part-timer is paid in proportion to the hours and an apprentice the amount of the level that pays the wage. The clause pays it from 1 January 2023: the months before 1 December 2023, where the pay tables of this file start, are not in it.",
+                  "extraction": {
+                    "method": "ai",
+                    "model": "claude-opus-5-6",
+                    "extraction_timestamp": "2026-12-23T16:39:28Z",
+                    "effective_from": "2027-01-01",
+                    "verified_by": "claude-opus-5-6",
+                    "verified_at": "2026-12-23T16:39:28Z",
+                    "verification_status": "verified",
+                    "review_id": "2026-12-23-ai-second-level-element"
+                  }
+                }
               }
             ]
           },
           "months_per_year": 12,
           "tfr_relevant": false,
+          "absence_relevant": false,
+          "indemnity_relevant": false,
           "replaced_by": "second_level_premium",
           "provenance": {
             "status": "verified",
@@ -1892,18 +2021,18 @@
               },
               "page": "119",
               "section": "Art. 51 bis - Trattamento economico per mancata contrattazione di secondo livello",
-              "quote": "Le aziende che non realizzano la contrattazione del premio per obiettivi di cui all’art. 55 del CCNL, erogheranno, a titolo di indennità per mancata contrattazione di secondo livello a favore dei lavoratori dipendenti, gli importi di cui alla tabella di seguito riportata: [...] 4 [...] 39,42 [...] Tali importi saranno erogati a partire dal 1° gennaio 2027 per 12 mensilità, assorbono fino a concorrenza eventuali erogazioni svolgenti funzione analoga agli istituti di cui sopra. [...] gli importi di cui sopra sono esclusi dal computo del T.F.R."
+              "quote": "Trattamento economico per la mancata contrattazione di secondo livello fino al 31/12/2026: 4 [...] 26,28"
             },
-            "transformation": "39.42 EUR a month for level 4 from 1 January 2027 (column 'dal 1/01/2027'), on 12 monthly payments, out of the TFR base, owed where the firm pays no premio per obiettivi (EmployerProfile.second_level_premium false); a payment with the same function absorbs it and the caller then states second_level_premium true. The column 'fino al 31/12/2026' is not paid: the clause pays the amounts from 1 January 2027 (Art. 51 ter: 'prima dell'entrata in applicazione dell'art. 51 bis').",
+            "transformation": "26.28 EUR a month for level 4, the column 'fino al 31/12/2026'. The text of 31 July 2020 (https://www.uila.eu/web/wp-content/uploads/2019/02/CCNL-Industria-Alimentare-2019-2023.pdf, sha256 66316057f9980efa1cd9a11e24047db7b605563c3d9632a31f456b1dd75add12, PDF p. 100) prints the same amount 'erogati a partire dal 1° gennaio 2023 per 12 mensilità'. The sentence of the 2024 text on 1 January 2027 comes from the signed agreement of 1 March 2024 (https://www.uila.eu/web/wp-content/uploads/2022/04/CCNL-INDUSTRIA-ALIMENTARE-01-03-2024.pdf, sha256 d43547ad0a72dada0e1e055b501f6de3265e8d3ec2e3cda3fc30d660c3d6db14, PDF p. 40), where it follows a table with the new amounts only: it dates the increase and does not suspend the element in force. Paid on 12 months, out of the TFR base, to the workers of a firm without the premio per obiettivi (EmployerProfile.second_level_premium false); a payment with the same function absorbs it and the caller then states second_level_premium true, and a firm that does not say gets a missing-fact blocker. 'Gli importi suddetti non hanno riflesso alcuno sugli istituti contrattuali e/o di legge': it is out of the leave and notice indemnities (indemnity_relevant false) and of the daily quota of an absence or a sickness, where it is paid whole (absence_relevant false), as in the CCNL of the small and medium food industry. The clause does not speak of absences: on the other reading five unpaid days deduct 5/26 of it too, 5.48 EUR at level 3 until 2026. Nor does it speak of part time or of apprentices: by the general rules a part-timer is paid in proportion to the hours and an apprentice the amount of the level that pays the wage. The clause pays it from 1 January 2023: the months before 1 December 2023, where the pay tables of this file start, are not in it.",
             "extraction": {
               "method": "ai",
-              "model": "claude-opus-5-5",
-              "extraction_timestamp": "2026-11-01T17:14:58Z",
-              "effective_from": "2027-01-01",
-              "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-11-01T17:14:58Z",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-23T16:39:28Z",
+              "effective_from": "2023-12-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T16:39:28Z",
               "verification_status": "verified",
-              "review_id": "2026-11-01-ai-omission-element"
+              "review_id": "2026-12-23-ai-second-level-element"
             }
           }
         }
@@ -2275,17 +2404,46 @@
               {
                 "valid_from": "2023-12-01",
                 "valid_until": "2027-01-01",
-                "gap_kind": "not_applicable"
+                "value": "28.47"
               },
               {
                 "valid_from": "2027-01-01",
                 "valid_until": null,
-                "value": "42.70"
+                "value": "42.70",
+                "provenance": {
+                  "status": "verified",
+                  "location": {
+                    "source_document": {
+                      "document_id": "ccnl-industria-alimentare-2024-03-01",
+                      "title": "CCNL per i lavoratori dell'industria alimentare 2023-2027, Roma 1 marzo 2024 (testo integrale, FLAI-CGIL)",
+                      "kind": "associazione",
+                      "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL-Industria-Alimentare-2023-2027.pdf",
+                      "published_on": "2024-03-01",
+                      "sha256": "11792ad3df71999684bae85fea8aaf1e3d492d477043eecc78545b5f41db842c"
+                    },
+                    "page": "119",
+                    "section": "Art. 51 bis - Trattamento economico per mancata contrattazione di secondo livello",
+                    "quote": "Trattamento economico per la mancata contrattazione di secondo livello dal 1/01/2027: 3 [...] 42,70"
+                  },
+                  "transformation": "42.70 EUR a month for level 3 from 1 January 2027 (column 'dal 1/01/2027'). Paid on 12 months, out of the TFR base, to the workers of a firm without the premio per obiettivi (EmployerProfile.second_level_premium false); a payment with the same function absorbs it and the caller then states second_level_premium true, and a firm that does not say gets a missing-fact blocker. 'Gli importi suddetti non hanno riflesso alcuno sugli istituti contrattuali e/o di legge': it is out of the leave and notice indemnities (indemnity_relevant false) and of the daily quota of an absence or a sickness, where it is paid whole (absence_relevant false), as in the CCNL of the small and medium food industry. The clause does not speak of absences: on the other reading five unpaid days deduct 5/26 of it too, 5.48 EUR at level 3 until 2026. Nor does it speak of part time or of apprentices: by the general rules a part-timer is paid in proportion to the hours and an apprentice the amount of the level that pays the wage. The clause pays it from 1 January 2023: the months before 1 December 2023, where the pay tables of this file start, are not in it.",
+                  "extraction": {
+                    "method": "ai",
+                    "model": "claude-opus-5-6",
+                    "extraction_timestamp": "2026-12-23T16:39:28Z",
+                    "effective_from": "2027-01-01",
+                    "verified_by": "claude-opus-5-6",
+                    "verified_at": "2026-12-23T16:39:28Z",
+                    "verification_status": "verified",
+                    "review_id": "2026-12-23-ai-second-level-element"
+                  }
+                }
               }
             ]
           },
           "months_per_year": 12,
           "tfr_relevant": false,
+          "absence_relevant": false,
+          "indemnity_relevant": false,
           "replaced_by": "second_level_premium",
           "provenance": {
             "status": "verified",
@@ -2300,18 +2458,18 @@
               },
               "page": "119",
               "section": "Art. 51 bis - Trattamento economico per mancata contrattazione di secondo livello",
-              "quote": "Le aziende che non realizzano la contrattazione del premio per obiettivi di cui all’art. 55 del CCNL, erogheranno, a titolo di indennità per mancata contrattazione di secondo livello a favore dei lavoratori dipendenti, gli importi di cui alla tabella di seguito riportata: [...] 3 [...] 42,70 [...] Tali importi saranno erogati a partire dal 1° gennaio 2027 per 12 mensilità, assorbono fino a concorrenza eventuali erogazioni svolgenti funzione analoga agli istituti di cui sopra. [...] gli importi di cui sopra sono esclusi dal computo del T.F.R."
+              "quote": "Trattamento economico per la mancata contrattazione di secondo livello fino al 31/12/2026: 3 [...] 28,47"
             },
-            "transformation": "42.70 EUR a month for level 3 from 1 January 2027 (column 'dal 1/01/2027'), on 12 monthly payments, out of the TFR base, owed where the firm pays no premio per obiettivi (EmployerProfile.second_level_premium false); a payment with the same function absorbs it and the caller then states second_level_premium true. The column 'fino al 31/12/2026' is not paid: the clause pays the amounts from 1 January 2027 (Art. 51 ter: 'prima dell'entrata in applicazione dell'art. 51 bis').",
+            "transformation": "28.47 EUR a month for level 3, the column 'fino al 31/12/2026'. The text of 31 July 2020 (https://www.uila.eu/web/wp-content/uploads/2019/02/CCNL-Industria-Alimentare-2019-2023.pdf, sha256 66316057f9980efa1cd9a11e24047db7b605563c3d9632a31f456b1dd75add12, PDF p. 100) prints the same amount 'erogati a partire dal 1° gennaio 2023 per 12 mensilità'. The sentence of the 2024 text on 1 January 2027 comes from the signed agreement of 1 March 2024 (https://www.uila.eu/web/wp-content/uploads/2022/04/CCNL-INDUSTRIA-ALIMENTARE-01-03-2024.pdf, sha256 d43547ad0a72dada0e1e055b501f6de3265e8d3ec2e3cda3fc30d660c3d6db14, PDF p. 40), where it follows a table with the new amounts only: it dates the increase and does not suspend the element in force. Paid on 12 months, out of the TFR base, to the workers of a firm without the premio per obiettivi (EmployerProfile.second_level_premium false); a payment with the same function absorbs it and the caller then states second_level_premium true, and a firm that does not say gets a missing-fact blocker. 'Gli importi suddetti non hanno riflesso alcuno sugli istituti contrattuali e/o di legge': it is out of the leave and notice indemnities (indemnity_relevant false) and of the daily quota of an absence or a sickness, where it is paid whole (absence_relevant false), as in the CCNL of the small and medium food industry. The clause does not speak of absences: on the other reading five unpaid days deduct 5/26 of it too, 5.48 EUR at level 3 until 2026. Nor does it speak of part time or of apprentices: by the general rules a part-timer is paid in proportion to the hours and an apprentice the amount of the level that pays the wage. The clause pays it from 1 January 2023: the months before 1 December 2023, where the pay tables of this file start, are not in it.",
             "extraction": {
               "method": "ai",
-              "model": "claude-opus-5-5",
-              "extraction_timestamp": "2026-11-01T17:14:58Z",
-              "effective_from": "2027-01-01",
-              "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-11-01T17:14:58Z",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-23T16:39:28Z",
+              "effective_from": "2023-12-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T16:39:28Z",
               "verification_status": "verified",
-              "review_id": "2026-11-01-ai-omission-element"
+              "review_id": "2026-12-23-ai-second-level-element"
             }
           }
         }
@@ -2683,17 +2841,46 @@
               {
                 "valid_from": "2023-12-01",
                 "valid_until": "2027-01-01",
-                "gap_kind": "not_applicable"
+                "value": "31.76"
               },
               {
                 "valid_from": "2027-01-01",
                 "valid_until": null,
-                "value": "47.63"
+                "value": "47.63",
+                "provenance": {
+                  "status": "verified",
+                  "location": {
+                    "source_document": {
+                      "document_id": "ccnl-industria-alimentare-2024-03-01",
+                      "title": "CCNL per i lavoratori dell'industria alimentare 2023-2027, Roma 1 marzo 2024 (testo integrale, FLAI-CGIL)",
+                      "kind": "associazione",
+                      "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL-Industria-Alimentare-2023-2027.pdf",
+                      "published_on": "2024-03-01",
+                      "sha256": "11792ad3df71999684bae85fea8aaf1e3d492d477043eecc78545b5f41db842c"
+                    },
+                    "page": "119",
+                    "section": "Art. 51 bis - Trattamento economico per mancata contrattazione di secondo livello",
+                    "quote": "Trattamento economico per la mancata contrattazione di secondo livello dal 1/01/2027: 3A [...] 47,63"
+                  },
+                  "transformation": "47.63 EUR a month for level 3A from 1 January 2027 (column 'dal 1/01/2027'). Paid on 12 months, out of the TFR base, to the workers of a firm without the premio per obiettivi (EmployerProfile.second_level_premium false); a payment with the same function absorbs it and the caller then states second_level_premium true, and a firm that does not say gets a missing-fact blocker. 'Gli importi suddetti non hanno riflesso alcuno sugli istituti contrattuali e/o di legge': it is out of the leave and notice indemnities (indemnity_relevant false) and of the daily quota of an absence or a sickness, where it is paid whole (absence_relevant false), as in the CCNL of the small and medium food industry. The clause does not speak of absences: on the other reading five unpaid days deduct 5/26 of it too, 5.48 EUR at level 3 until 2026. Nor does it speak of part time or of apprentices: by the general rules a part-timer is paid in proportion to the hours and an apprentice the amount of the level that pays the wage. The clause pays it from 1 January 2023: the months before 1 December 2023, where the pay tables of this file start, are not in it.",
+                  "extraction": {
+                    "method": "ai",
+                    "model": "claude-opus-5-6",
+                    "extraction_timestamp": "2026-12-23T16:39:28Z",
+                    "effective_from": "2027-01-01",
+                    "verified_by": "claude-opus-5-6",
+                    "verified_at": "2026-12-23T16:39:28Z",
+                    "verification_status": "verified",
+                    "review_id": "2026-12-23-ai-second-level-element"
+                  }
+                }
               }
             ]
           },
           "months_per_year": 12,
           "tfr_relevant": false,
+          "absence_relevant": false,
+          "indemnity_relevant": false,
           "replaced_by": "second_level_premium",
           "provenance": {
             "status": "verified",
@@ -2708,18 +2895,18 @@
               },
               "page": "119",
               "section": "Art. 51 bis - Trattamento economico per mancata contrattazione di secondo livello",
-              "quote": "Le aziende che non realizzano la contrattazione del premio per obiettivi di cui all’art. 55 del CCNL, erogheranno, a titolo di indennità per mancata contrattazione di secondo livello a favore dei lavoratori dipendenti, gli importi di cui alla tabella di seguito riportata: [...] 3A [...] 47,63 [...] Tali importi saranno erogati a partire dal 1° gennaio 2027 per 12 mensilità, assorbono fino a concorrenza eventuali erogazioni svolgenti funzione analoga agli istituti di cui sopra. [...] gli importi di cui sopra sono esclusi dal computo del T.F.R."
+              "quote": "Trattamento economico per la mancata contrattazione di secondo livello fino al 31/12/2026: 3A [...] 31,76"
             },
-            "transformation": "47.63 EUR a month for level 3A from 1 January 2027 (column 'dal 1/01/2027'), on 12 monthly payments, out of the TFR base, owed where the firm pays no premio per obiettivi (EmployerProfile.second_level_premium false); a payment with the same function absorbs it and the caller then states second_level_premium true. The column 'fino al 31/12/2026' is not paid: the clause pays the amounts from 1 January 2027 (Art. 51 ter: 'prima dell'entrata in applicazione dell'art. 51 bis').",
+            "transformation": "31.76 EUR a month for level 3A, the column 'fino al 31/12/2026'. The text of 31 July 2020 (https://www.uila.eu/web/wp-content/uploads/2019/02/CCNL-Industria-Alimentare-2019-2023.pdf, sha256 66316057f9980efa1cd9a11e24047db7b605563c3d9632a31f456b1dd75add12, PDF p. 100) prints the same amount 'erogati a partire dal 1° gennaio 2023 per 12 mensilità'. The sentence of the 2024 text on 1 January 2027 comes from the signed agreement of 1 March 2024 (https://www.uila.eu/web/wp-content/uploads/2022/04/CCNL-INDUSTRIA-ALIMENTARE-01-03-2024.pdf, sha256 d43547ad0a72dada0e1e055b501f6de3265e8d3ec2e3cda3fc30d660c3d6db14, PDF p. 40), where it follows a table with the new amounts only: it dates the increase and does not suspend the element in force. Paid on 12 months, out of the TFR base, to the workers of a firm without the premio per obiettivi (EmployerProfile.second_level_premium false); a payment with the same function absorbs it and the caller then states second_level_premium true, and a firm that does not say gets a missing-fact blocker. 'Gli importi suddetti non hanno riflesso alcuno sugli istituti contrattuali e/o di legge': it is out of the leave and notice indemnities (indemnity_relevant false) and of the daily quota of an absence or a sickness, where it is paid whole (absence_relevant false), as in the CCNL of the small and medium food industry. The clause does not speak of absences: on the other reading five unpaid days deduct 5/26 of it too, 5.48 EUR at level 3 until 2026. Nor does it speak of part time or of apprentices: by the general rules a part-timer is paid in proportion to the hours and an apprentice the amount of the level that pays the wage. The clause pays it from 1 January 2023: the months before 1 December 2023, where the pay tables of this file start, are not in it.",
             "extraction": {
               "method": "ai",
-              "model": "claude-opus-5-5",
-              "extraction_timestamp": "2026-11-01T17:14:58Z",
-              "effective_from": "2027-01-01",
-              "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-11-01T17:14:58Z",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-23T16:39:28Z",
+              "effective_from": "2023-12-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T16:39:28Z",
               "verification_status": "verified",
-              "review_id": "2026-11-01-ai-omission-element"
+              "review_id": "2026-12-23-ai-second-level-element"
             }
           }
         }
@@ -3091,17 +3278,46 @@
               {
                 "valid_from": "2023-12-01",
                 "valid_until": "2027-01-01",
-                "gap_kind": "not_applicable"
+                "value": "36.14"
               },
               {
                 "valid_from": "2027-01-01",
                 "valid_until": null,
-                "value": "54.20"
+                "value": "54.20",
+                "provenance": {
+                  "status": "verified",
+                  "location": {
+                    "source_document": {
+                      "document_id": "ccnl-industria-alimentare-2024-03-01",
+                      "title": "CCNL per i lavoratori dell'industria alimentare 2023-2027, Roma 1 marzo 2024 (testo integrale, FLAI-CGIL)",
+                      "kind": "associazione",
+                      "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL-Industria-Alimentare-2023-2027.pdf",
+                      "published_on": "2024-03-01",
+                      "sha256": "11792ad3df71999684bae85fea8aaf1e3d492d477043eecc78545b5f41db842c"
+                    },
+                    "page": "119",
+                    "section": "Art. 51 bis - Trattamento economico per mancata contrattazione di secondo livello",
+                    "quote": "Trattamento economico per la mancata contrattazione di secondo livello dal 1/01/2027: 2 [...] 54,20"
+                  },
+                  "transformation": "54.20 EUR a month for level 2 from 1 January 2027 (column 'dal 1/01/2027'). Paid on 12 months, out of the TFR base, to the workers of a firm without the premio per obiettivi (EmployerProfile.second_level_premium false); a payment with the same function absorbs it and the caller then states second_level_premium true, and a firm that does not say gets a missing-fact blocker. 'Gli importi suddetti non hanno riflesso alcuno sugli istituti contrattuali e/o di legge': it is out of the leave and notice indemnities (indemnity_relevant false) and of the daily quota of an absence or a sickness, where it is paid whole (absence_relevant false), as in the CCNL of the small and medium food industry. The clause does not speak of absences: on the other reading five unpaid days deduct 5/26 of it too, 5.48 EUR at level 3 until 2026. Nor does it speak of part time or of apprentices: by the general rules a part-timer is paid in proportion to the hours and an apprentice the amount of the level that pays the wage. The clause pays it from 1 January 2023: the months before 1 December 2023, where the pay tables of this file start, are not in it.",
+                  "extraction": {
+                    "method": "ai",
+                    "model": "claude-opus-5-6",
+                    "extraction_timestamp": "2026-12-23T16:39:28Z",
+                    "effective_from": "2027-01-01",
+                    "verified_by": "claude-opus-5-6",
+                    "verified_at": "2026-12-23T16:39:28Z",
+                    "verification_status": "verified",
+                    "review_id": "2026-12-23-ai-second-level-element"
+                  }
+                }
               }
             ]
           },
           "months_per_year": 12,
           "tfr_relevant": false,
+          "absence_relevant": false,
+          "indemnity_relevant": false,
           "replaced_by": "second_level_premium",
           "provenance": {
             "status": "verified",
@@ -3116,18 +3332,18 @@
               },
               "page": "119",
               "section": "Art. 51 bis - Trattamento economico per mancata contrattazione di secondo livello",
-              "quote": "Le aziende che non realizzano la contrattazione del premio per obiettivi di cui all’art. 55 del CCNL, erogheranno, a titolo di indennità per mancata contrattazione di secondo livello a favore dei lavoratori dipendenti, gli importi di cui alla tabella di seguito riportata: [...] 2 [...] 54,20 [...] Tali importi saranno erogati a partire dal 1° gennaio 2027 per 12 mensilità, assorbono fino a concorrenza eventuali erogazioni svolgenti funzione analoga agli istituti di cui sopra. [...] gli importi di cui sopra sono esclusi dal computo del T.F.R."
+              "quote": "Trattamento economico per la mancata contrattazione di secondo livello fino al 31/12/2026: 2 [...] 36,14"
             },
-            "transformation": "54.20 EUR a month for level 2 from 1 January 2027 (column 'dal 1/01/2027'), on 12 monthly payments, out of the TFR base, owed where the firm pays no premio per obiettivi (EmployerProfile.second_level_premium false); a payment with the same function absorbs it and the caller then states second_level_premium true. The column 'fino al 31/12/2026' is not paid: the clause pays the amounts from 1 January 2027 (Art. 51 ter: 'prima dell'entrata in applicazione dell'art. 51 bis').",
+            "transformation": "36.14 EUR a month for level 2, the column 'fino al 31/12/2026'. The text of 31 July 2020 (https://www.uila.eu/web/wp-content/uploads/2019/02/CCNL-Industria-Alimentare-2019-2023.pdf, sha256 66316057f9980efa1cd9a11e24047db7b605563c3d9632a31f456b1dd75add12, PDF p. 100) prints the same amount 'erogati a partire dal 1° gennaio 2023 per 12 mensilità'. The sentence of the 2024 text on 1 January 2027 comes from the signed agreement of 1 March 2024 (https://www.uila.eu/web/wp-content/uploads/2022/04/CCNL-INDUSTRIA-ALIMENTARE-01-03-2024.pdf, sha256 d43547ad0a72dada0e1e055b501f6de3265e8d3ec2e3cda3fc30d660c3d6db14, PDF p. 40), where it follows a table with the new amounts only: it dates the increase and does not suspend the element in force. Paid on 12 months, out of the TFR base, to the workers of a firm without the premio per obiettivi (EmployerProfile.second_level_premium false); a payment with the same function absorbs it and the caller then states second_level_premium true, and a firm that does not say gets a missing-fact blocker. 'Gli importi suddetti non hanno riflesso alcuno sugli istituti contrattuali e/o di legge': it is out of the leave and notice indemnities (indemnity_relevant false) and of the daily quota of an absence or a sickness, where it is paid whole (absence_relevant false), as in the CCNL of the small and medium food industry. The clause does not speak of absences: on the other reading five unpaid days deduct 5/26 of it too, 5.48 EUR at level 3 until 2026. Nor does it speak of part time or of apprentices: by the general rules a part-timer is paid in proportion to the hours and an apprentice the amount of the level that pays the wage. The clause pays it from 1 January 2023: the months before 1 December 2023, where the pay tables of this file start, are not in it.",
             "extraction": {
               "method": "ai",
-              "model": "claude-opus-5-5",
-              "extraction_timestamp": "2026-11-01T17:14:58Z",
-              "effective_from": "2027-01-01",
-              "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-11-01T17:14:58Z",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-23T16:39:28Z",
+              "effective_from": "2023-12-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T16:39:28Z",
               "verification_status": "verified",
-              "review_id": "2026-11-01-ai-omission-element"
+              "review_id": "2026-12-23-ai-second-level-element"
             }
           }
         }
@@ -3499,17 +3715,46 @@
               {
                 "valid_from": "2023-12-01",
                 "valid_until": "2027-01-01",
-                "gap_kind": "not_applicable"
+                "value": "43.80"
               },
               {
                 "valid_from": "2027-01-01",
                 "valid_until": null,
-                "value": "65.69"
+                "value": "65.69",
+                "provenance": {
+                  "status": "verified",
+                  "location": {
+                    "source_document": {
+                      "document_id": "ccnl-industria-alimentare-2024-03-01",
+                      "title": "CCNL per i lavoratori dell'industria alimentare 2023-2027, Roma 1 marzo 2024 (testo integrale, FLAI-CGIL)",
+                      "kind": "associazione",
+                      "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL-Industria-Alimentare-2023-2027.pdf",
+                      "published_on": "2024-03-01",
+                      "sha256": "11792ad3df71999684bae85fea8aaf1e3d492d477043eecc78545b5f41db842c"
+                    },
+                    "page": "119",
+                    "section": "Art. 51 bis - Trattamento economico per mancata contrattazione di secondo livello",
+                    "quote": "Trattamento economico per la mancata contrattazione di secondo livello dal 1/01/2027: 1 [...] 65,69"
+                  },
+                  "transformation": "65.69 EUR a month for level 1 from 1 January 2027 (column 'dal 1/01/2027'). Paid on 12 months, out of the TFR base, to the workers of a firm without the premio per obiettivi (EmployerProfile.second_level_premium false); a payment with the same function absorbs it and the caller then states second_level_premium true, and a firm that does not say gets a missing-fact blocker. 'Gli importi suddetti non hanno riflesso alcuno sugli istituti contrattuali e/o di legge': it is out of the leave and notice indemnities (indemnity_relevant false) and of the daily quota of an absence or a sickness, where it is paid whole (absence_relevant false), as in the CCNL of the small and medium food industry. The clause does not speak of absences: on the other reading five unpaid days deduct 5/26 of it too, 5.48 EUR at level 3 until 2026. Nor does it speak of part time or of apprentices: by the general rules a part-timer is paid in proportion to the hours and an apprentice the amount of the level that pays the wage. The clause pays it from 1 January 2023: the months before 1 December 2023, where the pay tables of this file start, are not in it.",
+                  "extraction": {
+                    "method": "ai",
+                    "model": "claude-opus-5-6",
+                    "extraction_timestamp": "2026-12-23T16:39:28Z",
+                    "effective_from": "2027-01-01",
+                    "verified_by": "claude-opus-5-6",
+                    "verified_at": "2026-12-23T16:39:28Z",
+                    "verification_status": "verified",
+                    "review_id": "2026-12-23-ai-second-level-element"
+                  }
+                }
               }
             ]
           },
           "months_per_year": 12,
           "tfr_relevant": false,
+          "absence_relevant": false,
+          "indemnity_relevant": false,
           "replaced_by": "second_level_premium",
           "provenance": {
             "status": "verified",
@@ -3524,18 +3769,18 @@
               },
               "page": "119",
               "section": "Art. 51 bis - Trattamento economico per mancata contrattazione di secondo livello",
-              "quote": "Le aziende che non realizzano la contrattazione del premio per obiettivi di cui all’art. 55 del CCNL, erogheranno, a titolo di indennità per mancata contrattazione di secondo livello a favore dei lavoratori dipendenti, gli importi di cui alla tabella di seguito riportata: [...] 1 [...] 65,69 [...] Tali importi saranno erogati a partire dal 1° gennaio 2027 per 12 mensilità, assorbono fino a concorrenza eventuali erogazioni svolgenti funzione analoga agli istituti di cui sopra. [...] gli importi di cui sopra sono esclusi dal computo del T.F.R."
+              "quote": "Trattamento economico per la mancata contrattazione di secondo livello fino al 31/12/2026: 1 [...] 43,8"
             },
-            "transformation": "65.69 EUR a month for level 1 from 1 January 2027 (column 'dal 1/01/2027'), on 12 monthly payments, out of the TFR base, owed where the firm pays no premio per obiettivi (EmployerProfile.second_level_premium false); a payment with the same function absorbs it and the caller then states second_level_premium true. The column 'fino al 31/12/2026' is not paid: the clause pays the amounts from 1 January 2027 (Art. 51 ter: 'prima dell'entrata in applicazione dell'art. 51 bis').",
+            "transformation": "43.80 EUR a month for level 1, the column 'fino al 31/12/2026'. The text of 31 July 2020 (https://www.uila.eu/web/wp-content/uploads/2019/02/CCNL-Industria-Alimentare-2019-2023.pdf, sha256 66316057f9980efa1cd9a11e24047db7b605563c3d9632a31f456b1dd75add12, PDF p. 100) prints the same amount 'erogati a partire dal 1° gennaio 2023 per 12 mensilità'. The sentence of the 2024 text on 1 January 2027 comes from the signed agreement of 1 March 2024 (https://www.uila.eu/web/wp-content/uploads/2022/04/CCNL-INDUSTRIA-ALIMENTARE-01-03-2024.pdf, sha256 d43547ad0a72dada0e1e055b501f6de3265e8d3ec2e3cda3fc30d660c3d6db14, PDF p. 40), where it follows a table with the new amounts only: it dates the increase and does not suspend the element in force. Paid on 12 months, out of the TFR base, to the workers of a firm without the premio per obiettivi (EmployerProfile.second_level_premium false); a payment with the same function absorbs it and the caller then states second_level_premium true, and a firm that does not say gets a missing-fact blocker. 'Gli importi suddetti non hanno riflesso alcuno sugli istituti contrattuali e/o di legge': it is out of the leave and notice indemnities (indemnity_relevant false) and of the daily quota of an absence or a sickness, where it is paid whole (absence_relevant false), as in the CCNL of the small and medium food industry. The clause does not speak of absences: on the other reading five unpaid days deduct 5/26 of it too, 5.48 EUR at level 3 until 2026. Nor does it speak of part time or of apprentices: by the general rules a part-timer is paid in proportion to the hours and an apprentice the amount of the level that pays the wage. The clause pays it from 1 January 2023: the months before 1 December 2023, where the pay tables of this file start, are not in it.",
             "extraction": {
               "method": "ai",
-              "model": "claude-opus-5-5",
-              "extraction_timestamp": "2026-11-01T17:14:58Z",
-              "effective_from": "2027-01-01",
-              "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-11-01T17:14:58Z",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-23T16:39:28Z",
+              "effective_from": "2023-12-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T16:39:28Z",
               "verification_status": "verified",
-              "review_id": "2026-11-01-ai-omission-element"
+              "review_id": "2026-12-23-ai-second-level-element"
             }
           }
         }
@@ -3948,17 +4193,46 @@
               {
                 "valid_from": "2023-12-01",
                 "valid_until": "2027-01-01",
-                "gap_kind": "not_applicable"
+                "value": "50.37"
               },
               {
                 "valid_from": "2027-01-01",
                 "valid_until": null,
-                "value": "75.55"
+                "value": "75.55",
+                "provenance": {
+                  "status": "verified",
+                  "location": {
+                    "source_document": {
+                      "document_id": "ccnl-industria-alimentare-2024-03-01",
+                      "title": "CCNL per i lavoratori dell'industria alimentare 2023-2027, Roma 1 marzo 2024 (testo integrale, FLAI-CGIL)",
+                      "kind": "associazione",
+                      "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL-Industria-Alimentare-2023-2027.pdf",
+                      "published_on": "2024-03-01",
+                      "sha256": "11792ad3df71999684bae85fea8aaf1e3d492d477043eecc78545b5f41db842c"
+                    },
+                    "page": "119",
+                    "section": "Art. 51 bis - Trattamento economico per mancata contrattazione di secondo livello",
+                    "quote": "Trattamento economico per la mancata contrattazione di secondo livello dal 1/01/2027: 1S [...] 75,55"
+                  },
+                  "transformation": "75.55 EUR a month for level 1S from 1 January 2027 (column 'dal 1/01/2027'). Paid on 12 months, out of the TFR base, to the workers of a firm without the premio per obiettivi (EmployerProfile.second_level_premium false); a payment with the same function absorbs it and the caller then states second_level_premium true, and a firm that does not say gets a missing-fact blocker. 'Gli importi suddetti non hanno riflesso alcuno sugli istituti contrattuali e/o di legge': it is out of the leave and notice indemnities (indemnity_relevant false) and of the daily quota of an absence or a sickness, where it is paid whole (absence_relevant false), as in the CCNL of the small and medium food industry. The clause does not speak of absences: on the other reading five unpaid days deduct 5/26 of it too, 5.48 EUR at level 3 until 2026. Nor does it speak of part time or of apprentices: by the general rules a part-timer is paid in proportion to the hours and an apprentice the amount of the level that pays the wage. The clause pays it from 1 January 2023: the months before 1 December 2023, where the pay tables of this file start, are not in it.",
+                  "extraction": {
+                    "method": "ai",
+                    "model": "claude-opus-5-6",
+                    "extraction_timestamp": "2026-12-23T16:39:28Z",
+                    "effective_from": "2027-01-01",
+                    "verified_by": "claude-opus-5-6",
+                    "verified_at": "2026-12-23T16:39:28Z",
+                    "verification_status": "verified",
+                    "review_id": "2026-12-23-ai-second-level-element"
+                  }
+                }
               }
             ]
           },
           "months_per_year": 12,
           "tfr_relevant": false,
+          "absence_relevant": false,
+          "indemnity_relevant": false,
           "replaced_by": "second_level_premium",
           "provenance": {
             "status": "verified",
@@ -3973,18 +4247,18 @@
               },
               "page": "119",
               "section": "Art. 51 bis - Trattamento economico per mancata contrattazione di secondo livello",
-              "quote": "Le aziende che non realizzano la contrattazione del premio per obiettivi di cui all’art. 55 del CCNL, erogheranno, a titolo di indennità per mancata contrattazione di secondo livello a favore dei lavoratori dipendenti, gli importi di cui alla tabella di seguito riportata: [...] 1S [...] 75,55 [...] Tali importi saranno erogati a partire dal 1° gennaio 2027 per 12 mensilità, assorbono fino a concorrenza eventuali erogazioni svolgenti funzione analoga agli istituti di cui sopra. [...] gli importi di cui sopra sono esclusi dal computo del T.F.R."
+              "quote": "Trattamento economico per la mancata contrattazione di secondo livello fino al 31/12/2026: 1S [...] 50,37"
             },
-            "transformation": "75.55 EUR a month for level 1S from 1 January 2027 (column 'dal 1/01/2027'), on 12 monthly payments, out of the TFR base, owed where the firm pays no premio per obiettivi (EmployerProfile.second_level_premium false); a payment with the same function absorbs it and the caller then states second_level_premium true. The column 'fino al 31/12/2026' is not paid: the clause pays the amounts from 1 January 2027 (Art. 51 ter: 'prima dell'entrata in applicazione dell'art. 51 bis').",
+            "transformation": "50.37 EUR a month for level 1S, the column 'fino al 31/12/2026'. The text of 31 July 2020 (https://www.uila.eu/web/wp-content/uploads/2019/02/CCNL-Industria-Alimentare-2019-2023.pdf, sha256 66316057f9980efa1cd9a11e24047db7b605563c3d9632a31f456b1dd75add12, PDF p. 100) prints the same amount 'erogati a partire dal 1° gennaio 2023 per 12 mensilità'. The sentence of the 2024 text on 1 January 2027 comes from the signed agreement of 1 March 2024 (https://www.uila.eu/web/wp-content/uploads/2022/04/CCNL-INDUSTRIA-ALIMENTARE-01-03-2024.pdf, sha256 d43547ad0a72dada0e1e055b501f6de3265e8d3ec2e3cda3fc30d660c3d6db14, PDF p. 40), where it follows a table with the new amounts only: it dates the increase and does not suspend the element in force. Paid on 12 months, out of the TFR base, to the workers of a firm without the premio per obiettivi (EmployerProfile.second_level_premium false); a payment with the same function absorbs it and the caller then states second_level_premium true, and a firm that does not say gets a missing-fact blocker. 'Gli importi suddetti non hanno riflesso alcuno sugli istituti contrattuali e/o di legge': it is out of the leave and notice indemnities (indemnity_relevant false) and of the daily quota of an absence or a sickness, where it is paid whole (absence_relevant false), as in the CCNL of the small and medium food industry. The clause does not speak of absences: on the other reading five unpaid days deduct 5/26 of it too, 5.48 EUR at level 3 until 2026. Nor does it speak of part time or of apprentices: by the general rules a part-timer is paid in proportion to the hours and an apprentice the amount of the level that pays the wage. The clause pays it from 1 January 2023: the months before 1 December 2023, where the pay tables of this file start, are not in it.",
             "extraction": {
               "method": "ai",
-              "model": "claude-opus-5-5",
-              "extraction_timestamp": "2026-11-01T17:14:58Z",
-              "effective_from": "2027-01-01",
-              "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-11-01T17:14:58Z",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-23T16:39:28Z",
+              "effective_from": "2023-12-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T16:39:28Z",
               "verification_status": "verified",
-              "review_id": "2026-11-01-ai-omission-element"
+              "review_id": "2026-12-23-ai-second-level-element"
             }
           }
         }
@@ -4226,7 +4500,7 @@
     "effective_until": null,
     "source": "https://www.flai.it/wp-content/uploads/2018/11/CCNL-Industria-Alimentare-2023-2027.pdf",
     "verification_status": "unverified",
-    "source_hash": "376bab83613e1e2b7c9689cc5bed8ff20f1dda5c4255a020a26cb4868577e6b1",
+    "source_hash": "6fa2c29871fa61ce1d239bb4e11ab22963b9157e41a078c8f75992388d8747c1",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -16765,6 +17039,58 @@
         ],
         "findings": [
           "Art. 34 point d) lists the 'giorno del Santo Patrono della località ove ha sede l’unità produttiva' and pays 'una delle giornate festive sopra indicate' on a Sunday a 26th; the local associations may replace a patron on a Sunday with another day by January."
+        ]
+      },
+      {
+        "id": "2026-12-23-ai-second-level-element",
+        "date": "2026-12-23",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Art. 51 bis on the page images of the text of 2024 (p. 119), of the text of 31 July 2020 (p. 100) and of the signed agreement of 1 March 2024 (p. 40).",
+        "independence": "same_process",
+        "checked": [
+          "levels[].fixed_allowances[MANCATA_CONTRATTAZIONE]"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL-Industria-Alimentare-2023-2027.pdf",
+            "sha256": "11792ad3df71999684bae85fea8aaf1e3d492d477043eecc78545b5f41db842c"
+          },
+          {
+            "url": "https://www.uila.eu/web/wp-content/uploads/2019/02/CCNL-Industria-Alimentare-2019-2023.pdf",
+            "sha256": "66316057f9980efa1cd9a11e24047db7b605563c3d9632a31f456b1dd75add12"
+          },
+          {
+            "url": "https://www.uila.eu/web/wp-content/uploads/2022/04/CCNL-INDUSTRIA-ALIMENTARE-01-03-2024.pdf",
+            "sha256": "d43547ad0a72dada0e1e055b501f6de3265e8d3ec2e3cda3fc30d660c3d6db14"
+          }
+        ],
+        "findings": [
+          "The review of 1 November 2026 read the start of 1 January 2027 for the whole table and left December 2023 to December 2026 without the element. The text of 2020 pays 50.37 (1S) to 21.90 (6) from 1 January 2023, the column 'fino al 31/12/2026' of 2024 prints them again, and the signed agreement of 2024 ties the date of 2027 to the new amounts only: they are now paid.",
+          "The element has no effect on the other institutes: absence_relevant and indemnity_relevant are now false. The clause does not name the absences, and the other reading is declared."
+        ]
+      },
+      {
+        "id": "2026-12-23-ai-alimentari-federalimentare-renewal-increase",
+        "date": "2026-12-23",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Signing date and first tranche of the renewal that set the minimo tabellare in force, read in the agreement.",
+        "independence": "same_process",
+        "checked": [
+          "renewals"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL-Industria-Alimentare-2023-2027.pdf",
+            "sha256": "11792ad3df71999684bae85fea8aaf1e3d492d477043eecc78545b5f41db842c"
+          }
+        ],
+        "findings": [
+          "The renewal is inside the signing window of L. 199/2025 art. 1 c. 7: the increment of the minimo is measured, and the 5% substitute tax applies to an eligible worker.",
+          "The first tranche runs from 1 December 2023, before the signature: the minimo before the renewal is the column of 30 November 2023. The rise of the IAR (p. 118), paid in the extra months and the TFR, is not part of the measured increment."
         ]
       }
     ],

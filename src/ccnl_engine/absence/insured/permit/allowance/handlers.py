@@ -1,0 +1,158 @@
+"""Handlers of a medical permit and of a marriage leave INPS pays in part.
+
+The employer pays the month whole and advances the INPS share, posted as
+``maternity_item``: taxed (INPS circ. 263/1997 lists "il congedo matrimoniale"
+and the sickness among the "proventi conseguiti in sostituzione di redditi di
+lavoro dipendente"), out of the contributions as a sum of a compulsory
+insurance (art. 12 c. 4 lett. d L. 153/1969) and offset against them.  What
+the share stands for is deducted from the pay, so that:
+
+- a medical permit deducts its hours, pays the indemnity and tops it up to
+  the rate of the CCNL;
+- a marriage leave changes only the gross pay the allowance stands for: the
+  days after the seven, and every day of a worker INPS owes nothing to, stay
+  in the monthly pay.  On a net basis the net pay is that of a month worked.
+
+The allowance is paid by the run of the first day of the leave: the employer
+offsets it "con i contributi dovuti per il periodo di paga considerato".
+"""
+
+from __future__ import annotations
+
+from decimal import Decimal
+from typing import TYPE_CHECKING
+
+from ccnl_engine.absence.insured.handlers import _INTEGRATION, _decision
+from ccnl_engine.absence.insured.hours.rules import hours_pay
+from ccnl_engine.absence.insured.issue.rules import not_modelled
+from ccnl_engine.absence.insured.permit.allowance.rules import (
+    marriage_allowance,
+    medical_base,
+)
+from ccnl_engine.absence.insured.permit.inputs import FEATURE
+from ccnl_engine.absence.insured.posting.services import post_lines
+from ccnl_engine.absence.insured.rules import InsuredPay
+from ccnl_engine.decision.models import CalculationIssue, CalculationStatus
+from ccnl_engine.event.handlers import EventEffect
+from ccnl_engine.pay_item.rounding.policies import money
+
+if TYPE_CHECKING:
+    from datetime import date
+
+    from ccnl_engine.absence.insured.permit.inputs import DisabilityPermitEvent
+    from ccnl_engine.absence.insured.rules import MonthPay
+    from ccnl_engine.absence.insured.services import InsuredTerms
+    from ccnl_engine.event.handlers import _EventHandlerCtx
+
+__all__ = [
+    "MARRIAGE_CATEGORY_UNKNOWN",
+    "MEDICAL_HOURS_UNDERIVED",
+    "handle_marriage_leave",
+    "handle_medical_permit",
+]
+
+#: Hours of a medical permit whose CCNL hourly base cannot be derived.
+MEDICAL_HOURS_UNDERIVED = "medical_permit_hours_underived"
+#: A marriage leave of a worker whose category is not stated.
+MARRIAGE_CATEGORY_UNKNOWN = "marriage_leave_category_unknown"
+_ZERO = Decimal(0)
+
+
+def handle_medical_permit(
+    event: DisabilityPermitEvent,
+    ctx: _EventHandlerCtx,
+    terms: InsuredTerms,
+    pay: MonthPay,
+    span: tuple[date, date],
+) -> EventEffect:
+    """Pay the hours of L. 106/2025 in the month of the run.
+
+    Returns:
+        The items, entries, base deltas, decision and issues of the hours.
+    """
+    owed = hours_pay(event.hours, span, ctx.hourly, FEATURE, MEDICAL_HOURS_UNDERIVED)
+    if isinstance(owed, CalculationIssue):
+        return EventEffect(issues=[owed])
+    rates = terms.rates.medical_permit
+    hours = event.hours_within(*span)
+    hourly, issues = medical_base(event, terms, pay)
+    indemnity = min(money(hourly * rates.indemnity_rate * hours), owed)
+    rules = None if terms.rules is None else terms.rules.medical_permit
+    top_up = _ZERO
+    if rules is None:
+        issues = (*issues, not_modelled(FEATURE))
+    else:
+        top_up = max(money(rules.integration_rate * owed) - indemnity, _ZERO)
+    effect = post_lines(
+        (
+            ("abshours", -owed, _INTEGRATION, hours),
+            ("inpshours", indemnity, "maternity_item", hours),
+            ("intg", top_up, _INTEGRATION, hours),
+        ),
+        ctx,
+    )
+    result = InsuredPay(hours, owed, indemnity, 0, top_up)
+    effect.decisions = [
+        _decision(
+            FEATURE, terms, span, result, modelled=rules is not None, advanced=True
+        )
+    ]
+    effect.issues = list(issues)
+    return effect
+
+
+def handle_marriage_leave(
+    event: DisabilityPermitEvent,
+    ctx: _EventHandlerCtx,
+    terms: InsuredTerms,
+    pay: MonthPay,
+    span: tuple[date, date],
+) -> EventEffect:
+    """Pay the INPS allowance of a marriage leave that starts in the month.
+
+    Returns:
+        The items, entries, base deltas, decision and issues of the leave;
+        no item for a worker INPS owes nothing to, for the days of a leave
+        begun in an earlier month and for a CCNL without a rule.
+    """
+    rules = None if terms.rules is None else terms.rules.marriage_leave
+    issues: list[CalculationIssue] = []
+    units = allowance = replaced = _ZERO
+    if rules is None:
+        issues.append(not_modelled(FEATURE))
+    elif terms.category is None:
+        issues.append(
+            CalculationIssue(
+                code=MARRIAGE_CATEGORY_UNKNOWN,
+                message=(
+                    "INPS pays seven days of the marriage leave of an operaio "
+                    "and the category is not stated: the employer pays them all"
+                ),
+                status=CalculationStatus.INCOMPLETE,
+                capability=FEATURE,
+                fact="category",
+            )
+        )
+    elif (
+        event.days[0] >= span[0]
+        and terms.category in terms.rates.marriage_leave.categories
+        and terms.sector in terms.rates.marriage_leave.sectors
+    ):
+        units, allowance, replaced = marriage_allowance(
+            pay, terms.rates.marriage_leave, net_basis=rules.net_basis
+        )
+    effect = post_lines(
+        (
+            ("abs", -replaced, _INTEGRATION, units),
+            ("inps", allowance, "maternity_item", units),
+        ),
+        ctx,
+    )
+    result = InsuredPay(units, replaced, allowance, int(units))
+    effect.decisions = [
+        _decision(
+            FEATURE, terms, span, result, modelled=rules is not None, advanced=True
+        )
+    ]
+    effect.issues = issues
+    return effect

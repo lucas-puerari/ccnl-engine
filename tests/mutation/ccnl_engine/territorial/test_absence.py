@@ -20,7 +20,10 @@ from ccnl_engine.absence.insured.parental.hourly.inputs import (
     HourlyParentalLeaveEvent,
 )
 from ccnl_engine.absence.insured.parental.inputs import ParentalLeaveEvent
-from ccnl_engine.absence.insured.permit.inputs import DisabilityPermitEvent
+from ccnl_engine.absence.insured.permit.inputs import (
+    DisabilityPermitEvent,
+    InsuredPermitKind,
+)
 from ccnl_engine.absence.insured.rest.inputs import NursingRestEvent
 from ccnl_engine.agreement.validity.rules import TimeSeries
 from ccnl_engine.leave.inputs import LeaveTakenEvent
@@ -168,6 +171,7 @@ def test_a_date_counted_as_worked_wins_over_any_absence() -> None:
         DisabilityPermitEvent,
         days=(date(2026, 3, 16),),
         hours=(LeaveHours(date(2026, 3, 17), Decimal(2)),),
+        kind=InsuredPermitKind.DISABILITY,
     )
     maternity = MaternityLeaveEvent(date(2026, 3, 18), date(2026, 3, 20))
     absent = (_sickness(9, 20), _rol(17, "4"))
@@ -236,3 +240,21 @@ def test_a_gap_stays_a_gap() -> None:
     """A period without value is kept as it is."""
     (period,) = less_absences(26, _series(None), Decimal(3)).periods
     assert period.value is None
+
+
+def test_a_medical_permit_and_a_marriage_leave_are_not_worked() -> None:
+    """Three days of marriage leave; six medical hours of an eight-hour day."""
+    marriage = _bare(
+        DisabilityPermitEvent,
+        days=tuple(date(2026, 3, day) for day in (16, 17, 18)),
+        hours=(),
+        kind=InsuredPermitKind.MARRIAGE,
+    )
+    medical = _bare(
+        DisabilityPermitEvent,
+        days=(),
+        hours=(LeaveHours(date(2026, 3, 19), Decimal(6)),),
+        kind=InsuredPermitKind.MEDICAL,
+    )
+    assert _days(marriage) == 3
+    assert _days(medical) == Decimal(6) / _DAY_40

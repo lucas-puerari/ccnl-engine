@@ -11,14 +11,17 @@ from __future__ import annotations
 
 from pydantic import BaseModel, ConfigDict, Field
 
+from ccnl_engine.absence.insured.injury_models import InjuryRules
 from ccnl_engine.absence.models import AbsenceRules
 from ccnl_engine.agreement.validity.rules import TimeSeries
+from ccnl_engine.compensation.entry.models import EntryPay
 from ccnl_engine.compensation.sunday_holiday.models import SundayHolidayPay
 from ccnl_engine.employment.category.models import WorkerCategory
 from ccnl_engine.leave.flexibility.models import FlexibilityPermits
 from ccnl_engine.provenance.source.rule.models import RuleProvenance
 from ccnl_engine.sickness.integration.models import SicknessRules
 from ccnl_engine.termination.notice.models import NoticeRules
+from ccnl_engine.variable_pay.crew.models import CrewCover
 from ccnl_engine.working_time.models import TimeSupplements
 from ccnl_engine.working_time.standby.models import StandbyRules
 from ccnl_engine.working_time.travel.models import CcnlTravelAllowance
@@ -36,6 +39,12 @@ class SubsectorRules(BaseModel):
             category in the sub-sector, in place of the CCNL's by category
             (Legno-lapidei artigianato art. 49: operai and impiegati of the
             lapidei apart from those of the legno); empty to keep them.
+        injury_rules_by_category: Injury rules of the workers of a category in
+            the sub-sector, in place of the CCNL's by category (Tessile-moda
+            artigianato art. 118: the impiegati of the occhialeria to the
+            recovery); empty to keep them.
+        injury_rules: Injury rules of every worker of the sub-sector, in
+            place of the CCNL's and of its legacy section's.
         hourly_divisor_by_category: Hourly divisor of the workers of a
             category, in place of the CCNL's.
         hourly_minimum_by_level: Directly quoted hourly minimums, not monthly
@@ -65,6 +74,14 @@ class SubsectorRules(BaseModel):
             the sub-sector, in place of the CCNL's (Commercio, agenti
             immobiliari FIMAA protocol art. 5: 45 minutes a week up to 44
             hours, 70 up to 48).
+        entry_pay: The entry pay of the sub-sector, in place of the CCNL's
+            (Logistica, craft section Art. 5: 85% of the minimo in the first
+            year of a hire over 29).
+        other_entry_pay: A second entry pay clause of the sub-sector, beside
+            the CCNL's, which the caller names (Logistica, a driver of a
+            craft firm); ``None`` when it has none.
+        crew_cover: The pay of an absent member the crew shares in the
+            sub-sector (Federmeccanica, steel plants, art. 9).
     """
 
     model_config = ConfigDict(extra="forbid", frozen=True)
@@ -73,6 +90,10 @@ class SubsectorRules(BaseModel):
     sickness_rules_by_category: dict[WorkerCategory, SicknessRules] = Field(
         default_factory=dict
     )
+    injury_rules_by_category: dict[WorkerCategory, InjuryRules] = Field(
+        default_factory=dict
+    )
+    injury_rules: InjuryRules | None = None
     hourly_divisor_by_category: dict[WorkerCategory, TimeSeries] = Field(
         default_factory=dict
     )
@@ -88,3 +109,17 @@ class SubsectorRules(BaseModel):
     additional_months: TimeSeries | None = None
     standby_rules: StandbyRules | None = None
     leave_flexibility: FlexibilityPermits | None = None
+    entry_pay: EntryPay | None = None
+    other_entry_pay: EntryPay | None = None
+    crew_cover: CrewCover | None = None
+
+    def entry_pay_beside(self, general: EntryPay | None) -> EntryPay | None:
+        """Return the entry pay of the sub-sector on a CCNL that pays ``general``.
+
+        Returns:
+            :attr:`entry_pay`, else ``general`` with :attr:`other_entry_pay`
+            as its alternative.
+        """
+        if self.entry_pay is not None or general is None:
+            return self.entry_pay
+        return general.model_copy(update={"alternative": self.other_entry_pay})

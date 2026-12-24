@@ -792,6 +792,25 @@
           }
         }
       }
+    ],
+    "renewals": [
+      {
+        "signed_on": "2026-05-28",
+        "tables_from": "2026-06-01",
+        "source": {
+          "source_document": {
+            "document_id": "verbale-ccnl-operai-agricoli-2026-05-28-flai",
+            "title": "Verbale di accordo di rinnovo del CCNL operai agricoli e florovivaisti, 28 maggio 2026 (FLAI CGIL)",
+            "kind": "associazione",
+            "url": "https://www.flai.it/wp-content/uploads/2018/11/Verbale-di-accordo-CCNL-operai-agricoli-e-florovivaisti-maggio-2026.pdf",
+            "published_on": "2026-05-28",
+            "sha256": "487f3412d7fdb68c80b4d7e5cff223888c34ce51fc109b6a9ebdecda689dd6fa"
+          },
+          "page": "52",
+          "section": "Allegato n. 1, Tabella n. 1, operai agricoli, Area 2; signed on 28 May 2026 (p. 1)",
+          "quote": "Area2 1398,093"
+        }
+      }
     ]
   },
   "levels": [
@@ -1484,7 +1503,7 @@
     "effective_until": null,
     "source": "https://ebta.it/documenti/CCNL_operai_agricoli_e_florovivaisti_2022-2025.pdf",
     "verification_status": "unverified",
-    "source_hash": "c743e78382d7f7e3818b5301c62bb6a55b5c08dc0968c79d4d5a918dd9e786c0",
+    "source_hash": "4229f70af2a160f3d0783bc9a2759bf2a2c7f9a8b89eb3bf398a31bd1bed272a",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -3396,6 +3415,28 @@
         "findings": [
           "Not confirmed by the text, nor denied: the clause does not say whether the ratei of the extra months enter. The run counts them by art. 2121 c.c., which the model was not given.",
           "Silent on the indemnity in the TFR base: out of it, as the file has it by default."
+        ]
+      },
+      {
+        "id": "2026-12-23-ai-operai-agricoli-florovivaisti-renewal-increase",
+        "date": "2026-12-23",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Signing date and first tranche of the renewal that set the minimo tabellare in force, read in the agreement.",
+        "independence": "same_process",
+        "checked": [
+          "renewals"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.flai.it/wp-content/uploads/2018/11/Verbale-di-accordo-CCNL-operai-agricoli-e-florovivaisti-maggio-2026.pdf",
+            "sha256": "487f3412d7fdb68c80b4d7e5cff223888c34ce51fc109b6a9ebdecda689dd6fa"
+          }
+        ],
+        "findings": [
+          "The renewal is inside the signing window of L. 199/2025 art. 1 c. 7: the increment of the minimo is measured, and the 5% substitute tax applies to an eligible worker.",
+          "The table of January 2025 is of the accord of 27 October 2023, signed before the window: no 5% tax before June 2026."
         ]
       }
     ],

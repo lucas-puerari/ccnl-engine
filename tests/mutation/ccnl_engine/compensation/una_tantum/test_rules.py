@@ -83,7 +83,7 @@ def _una(**fields: Any) -> UnaTantum:  # noqa: ANN401
     ("paid_in", "amounts", "message"),
     [
         (date(2025, 3, 2), {"A": Decimal(1)}, "first day"),
-        (date(2025, 3, 1), {}, "above zero"),
+        (date(2025, 3, 1), {}, "one table"),
         (date(2025, 3, 1), {"A": Decimal(0)}, "above zero"),
     ],
 )

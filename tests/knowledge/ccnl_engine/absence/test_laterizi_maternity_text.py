@@ -1,10 +1,11 @@
 """Laterizi art. 35 ter (renewal of 31 May 2022, p. 10): the maternity top-up.
 
 "L'integrazione conto azienda viene erogata fino al raggiungimento del 100%
-della retribuzione ordinaria."  Level C operaio, leave from 1 March 2026:
+della retribuzione ordinaria."  Level C operaio, leave from 1 March to 10 August 2026:
 - March: pay 2,012.08, INPS 1,801.93, top-up 210.15;
-- July: the 150 days end on 28 July, (2,067.08 - 1,851.18) x 28/31 = 195.01;
-- August: nothing.
+- July: 2,067.08 - 1,851.18 = 215.90;
+- August: the ten days of a late birth, 8 payable days of 26, 636.02, less
+  1,851.18 x 10 / 31 = 597.15: 38.87.
 """
 
 from __future__ import annotations
@@ -41,7 +42,7 @@ def _top_up(month: int) -> Decimal:
             level_code="C",
             category=WorkerCategory.OPERAIO,
             opening_state=PeriodState.zero(),
-            events=(MaternityLeaveEvent(date(2026, 3, 1), date(2026, 8, 31)),),
+            events=(MaternityLeaveEvent(date(2026, 3, 1), date(2026, 8, 10)),),
             employment_period=EmploymentPeriod(date(2025, 1, 1), None),
         ),
         repo=bundled_repository(),
@@ -56,9 +57,9 @@ def _top_up(month: int) -> Decimal:
 
 @pytest.mark.parametrize(
     ("month", "top_up"),
-    [(3, "210.15"), (7, "195.01"), (8, "0")],
-    ids=["march", "july-to-day-150", "august"],
+    [(3, "210.15"), (7, "215.90"), (8, "38.87")],
+    ids=["march", "july", "august-late-birth"],
 )
 def test_the_top_up_reaches_the_ordinary_pay(month: int, top_up: str) -> None:
-    """100% of the ordinary gross pay for the 150 days of the leave."""
+    """100% of the ordinary gross pay for the whole leave."""
     assert _top_up(month) == Decimal(top_up)

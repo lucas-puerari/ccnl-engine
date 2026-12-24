@@ -98,7 +98,8 @@ TRAVEL_DEFAULTS: Mapping[str, FieldDefault] = {
     "TravelAllowanceEvent.travel_hours": absence_is_fact(
         "read only by a CCNL that pays the hours of travel outside the "
         "working hours (Laterizi art. 89): there, unstated, the event "
-        "without daily_amount is rejected"
+        "without daily_amount pays the allowance alone with a notice, and is "
+        "rejected when no amount of the day is due"
     ),
     "TravelAllowanceEvent.travel_hours_at_work": absence_is_fact(
         "read only by a CCNL that pays whole the first hours of travel of a "
@@ -119,6 +120,16 @@ TRAVEL_DEFAULTS: Mapping[str, FieldDefault] = {
         "read only by a CCNL that pays one more quota of a mission on a "
         "non-working day (Energia art. 42): there, unstated, the event "
         "without daily_amount is rejected"
+    ),
+    "TravelAllowanceEvent.harsh_site": absence_is_fact(
+        "neither in the high mountains nor underground, where Federmeccanica "
+        "raises the amounts by 10%"
+    ),
+    "TravelAllowanceEvent.sick_days": absence_is_fact(
+        "no day of illness or injury away, which Federmeccanica pays for ten"
+    ),
+    "TravelAllowanceEvent.sick_days_before": absence_is_fact(
+        "no day of the same illness away paid by another event or run"
     ),
     "TravelAllowanceEvent.relocation": absence_is_fact(
         "a trasferta; a transfer of the place of work is a fact the event "

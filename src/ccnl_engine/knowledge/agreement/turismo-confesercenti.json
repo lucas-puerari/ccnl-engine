@@ -99,6 +99,11 @@
         "kind": "info",
         "text": "TERMINATION NOTICE (art. 193 of the text of 22 July 2024): the same for resignation; Quadri 4, 5, 6 months; 1st 2, 3, 4; 2nd-3rd 1 month, 45 days, 2 months; 4th-5th 20, 30, 45 days; 6S-7th 15, 20, 20 days; up to 5, 10, over 10 years; a dismissal notice starts after sickness or ferie (art. 194); seasonal hotels and campsites 15 days (option seasonal_business, arts. 217 and 263).",
         "capability": "termination_notice"
+      },
+      {
+        "kind": "info",
+        "capability": "bilateral_funds",
+        "text": "FUNDS NOT IN THE FILE YET: the bilateral body EBN Turismo (art. 25: 0.20% of the employer and 0.20% of the worker, 0.60% of pay when omitted) and the health and training funds of the quadri (arts. 150-154). A run has no charge for them."
       }
     ]
   },
@@ -930,7 +935,141 @@
           }
         }
       }
-    }
+    },
+    "health_funds": [
+      {
+        "code": "aster",
+        "description": "Fondo ASTER, assistenza sanitaria integrativa, Art. 169",
+        "levels": [
+          "7",
+          "6",
+          "6S",
+          "5",
+          "4",
+          "3",
+          "2",
+          "1"
+        ],
+        "permanent_only": true,
+        "apprentices_permanent": true,
+        "fixed_term_opt_in": {
+          "initial_months_over": 3,
+          "idle_months_charged": true,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-turismo-confesercenti-2024",
+                "title": "CCNL Turismo Assoturismo-Confesercenti, testo firmato 22 luglio 2024 (CNEL 246905)",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/246905",
+                "sha256": "38061d11d7b5e582597082787cde42e0f7d4d0878a80a68cb140cea033cbd180"
+              },
+              "page": "124",
+              "section": "Art. 169 - Assistenza sanitaria integrativa, comma 8",
+              "quote": "È consentita l'iscrizione di lavoratori dipendenti assunti con contratto a tempo determinato di durata iniziale superiore a tre mesi, a condizione che il lavoratore ne faccia richiesta all'azienda per iscritto all'atto dell'assunzione, assumendo a proprio carico l'intero onere relativo ai periodi dell'anno non lavorati ed autorizzando la trattenuta del relativo importo dalle competenze di fine rapporto."
+            },
+            "transformation": "A fixed term whose initial term is longer than three months joins the fund when the worker names it in Employment.fund_opt_ins (the written request at the hiring), with the contribution and the fee of a permanent worker; in the run of the end the worker is withheld the whole contribution of each month of the calendar year after the month of the end.",
+            "note": "'Periodi dell'anno non lavorati' read as the months of the calendar year left after the end, as for the same clause of the Pubblici esercizi FIPE: 'anno' with no other year named.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-24T14:00:00Z",
+              "effective_from": "2024-07-22",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-24T14:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-24-ai-turismo-confesercenti-aster"
+            }
+          }
+        },
+        "employer": {
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2018-02-01",
+                "valid_until": "2019-01-01",
+                "value": "11.0"
+              },
+              {
+                "valid_from": "2019-01-01",
+                "valid_until": "2027-01-01",
+                "value": "12.0"
+              },
+              {
+                "valid_from": "2027-01-01",
+                "valid_until": null,
+                "value": "15.0"
+              }
+            ]
+          }
+        },
+        "employee_deductible": true,
+        "solidarity_rate": "0.1",
+        "alternative": {
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2024-07-22",
+                "valid_until": null,
+                "value": "16.0"
+              }
+            ]
+          }
+        },
+        "alternative_extra_months": true,
+        "alternative_tfr": true,
+        "alternative_in_pay": true,
+        "suspended_in_unpaid_leave": true,
+        "enrolment_fee": {
+          "employer": {
+            "periods": [
+              {
+                "valid_from": "2024-07-22",
+                "valid_until": null,
+                "value": "15.00"
+              }
+            ]
+          },
+          "part_time": {
+            "periods": [
+              {
+                "valid_from": "2024-07-22",
+                "valid_until": null,
+                "value": "8.00"
+              }
+            ]
+          }
+        },
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "ccnl-turismo-confesercenti-2024",
+              "title": "CCNL Turismo Assoturismo-Confesercenti, testo firmato 22 luglio 2024 (CNEL 246905)",
+              "kind": "cnel",
+              "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/246905",
+              "sha256": "38061d11d7b5e582597082787cde42e0f7d4d0878a80a68cb140cea033cbd180"
+            },
+            "page": "123-124",
+            "section": "Art. 169 - Assistenza sanitaria integrativa",
+            "quote": "2. [...] Fondo di assistenza sanitaria integrativa (Fondo Aster) al quale devono essere iscritti i lavoratori dipendenti, inclusi gli apprendisti. 3. Sono iscritti al fondo i lavoratori dipendenti da aziende dei Settori assunti a tempo indeterminato con contratto a tempo pieno, ad esclusione dei quadri [...] All'atto dell'iscrizione è dovuta al fondo una quota una tantum pari a quindici euro per ciascun iscritto a carico del datore di lavoro. 4. [...] a tempo parziale [...] una quota di iscrizione pari a otto euro a carico del datore di lavoro. 5. A decorrere dal 1° febbraio 2018, per il finanziamento del fondo è dovuto un contributo pari a 11,00 euro mensili, per dodici mensilità, a carico del datore di lavoro. A decorrere dal 10 gennaio 2019, [...] pari a 12,00 euro mensili, per dodici mensilità, a carico del datore di lavoro. A decorrere da gennaio 2027, il contributo obbligatorio a favore del Fondo e incrementato di tre euro mensili a carico del datore di lavoro. [...] 12. L'azienda che ometta il versamento delle suddette quote è tenuta ad erogare al lavoratore un elemento distinto della retribuzione non assorbibile di importo pari ad euro 16,00 lordi, da corrispondere per 14 mensilità e che rientra nella retribuzione, di cui all'articolo 155"
+          },
+          "transformation": "Every comparto: c. 1 names Fiepet, Fiba, Assohotel, Assocamping and Assoviaggi, c. 3 the 'aziende dei Settori'. Permanent staff and apprentices (c. 2), without the quadri. The whole contribution is of the employer, the same in part time. '10 gennaio 2019' is a slip of the pen for 1 January: the contribution is monthly. The fee is charged at each hiring, 15.00 in full time and 8.00 in part time: the FAQ of the fund (enteaster.it/faq.html, read on 24 December 2026, sha256 1d84e5d74f540a1a7825346e3e2224a05ab5165b660ef7b7f8be4ec525b68725) has the same amounts for each new hire and leaves out no worker enrolled before. alternative_in_pay: c. 12 puts the 16.00 'nella retribuzione, di cui all'articolo 155'. suspended_in_unpaid_leave: the same FAQ, 'Nei periodi di aspettativa non retribuita [...] il pagamento del contributo viene sospeso'; the regulation of the fund is not published and was not read.",
+          "note": "The element and the fee start on the signature of the text read; the earlier texts were not read for them. The 1.20 a month of solidarity is ours, from L. 166/1991 art. 9-bis, as for every fund; the FAQ says it is not due on the fee ('Il contributo di solidarietà non va versato sulle quote Una Tantum') and cites no rule: 1.50 or 0.80 at the hiring.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-24T14:00:00Z",
+            "effective_from": "2018-02-01",
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-24T14:00:00Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-24-ai-turismo-confesercenti-aster"
+          }
+        }
+      }
+    ]
   },
   "apprenticeship": [
     {
@@ -7397,7 +7536,7 @@
     "effective_until": null,
     "source": "https://www.lavoro-economia.it/ccnl/ccnl.aspx?c=257",
     "verification_status": "unverified",
-    "source_hash": "3e2216b369f54473c5820987881ececd374ae3a27acace19373c8dc6f99ef084",
+    "source_hash": "44ce868fdef639da39d8431a367b63be217487c8597fc96d51229b3dbf894e75",
     "published_at": "2026-09-07",
     "source_type": "commercial_secondary"
   },
@@ -7450,7 +7589,95 @@
         },
         {
           "code": "OT_FESTIVO",
-          "description": "Straordinario festivo e domenicale",
+          "description": "Straordinario festivo",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2022-01-01",
+                "valid_until": null,
+                "value": "0.50"
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "holiday"
+          ],
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-246905",
+                "title": "CCNL Turismo (Confesercenti), testo firmato, CNEL accordo 246905, scansione",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/246905",
+                "sha256": "38061d11d7b5e582597082787cde42e0f7d4d0878a80a68cb140cea033cbd180"
+              },
+              "page": "163",
+              "section": "Art. 226 cc. 1-2 (straordinario); art. 227 c. 1 (festività) - aziende alberghiere",
+              "quote": "[Art. 226] 1. Il lavoro straordinario diurno è compensato con la retribuzione ragguagliata ad ore maggiorata del 30 per cento. 2. Il lavoro straordinario notturno è compensato con la retribuzione ragguagliata ad ore maggiorata del 60 per cento. [...] [Art. 227] 1. Al personale che presta la propria opera nelle festività di cui all'art. 134 è dovuta, oltre alla normale retribuzione, quella per le ore di servizio effettivamente prestate, con la maggiorazione del 20 per cento per lavoro festivo."
+            },
+            "transformation": "The 30% by day of art. 226 plus the 20% of art. 227 for the overtime of a festività: 50%, by maintainer decision of 2026-12-23. The clause keeps from adding up only the overtime at night and the ordinary work at night. The same words for the campsites (arts. 272 and 273, pp. 186-187), the public establishments (arts. 298 and 299, pp. 205-206), the beaches (arts. 357 and 358, p. 233) and the day hotels (arts. 381 and 382, pp. 247-248). The travel agencies have bands of their own.",
+            "note": "The reading not taken: the overtime premium absorbs the 20%, 30% by day and 60% at night. Ten hours of a level 4 on 15 August 2026 would be 128.16 by day and 157.74 at night, in place of 147.88 and 177.46.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-23T14:30:30Z",
+              "effective_from": "2022-01-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T14:30:30Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-23-ai-turismo-confesercenti-holiday-overtime"
+            }
+          }
+        },
+        {
+          "code": "OT_NOTTURNO_FESTIVO",
+          "description": "Straordinario notturno festivo",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2022-01-01",
+                "valid_until": null,
+                "value": "0.80"
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "night_holiday"
+          ],
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-246905",
+                "title": "CCNL Turismo (Confesercenti), testo firmato, CNEL accordo 246905, scansione",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/246905",
+                "sha256": "38061d11d7b5e582597082787cde42e0f7d4d0878a80a68cb140cea033cbd180"
+              },
+              "page": "163",
+              "section": "Art. 226 cc. 1-2 (straordinario); art. 227 c. 1 (festività) - aziende alberghiere",
+              "quote": "[Art. 226] 1. Il lavoro straordinario diurno è compensato con la retribuzione ragguagliata ad ore maggiorata del 30 per cento. 2. Il lavoro straordinario notturno è compensato con la retribuzione ragguagliata ad ore maggiorata del 60 per cento. [...] [Art. 227] 1. Al personale che presta la propria opera nelle festività di cui all'art. 134 è dovuta, oltre alla normale retribuzione, quella per le ore di servizio effettivamente prestate, con la maggiorazione del 20 per cento per lavoro festivo."
+            },
+            "transformation": "The 60% at night of art. 226 plus the 20% of art. 227 for the overtime of a festività: 80%, by maintainer decision of 2026-12-23. The clause keeps from adding up only the overtime at night and the ordinary work at night. The same words for the campsites (arts. 272 and 273, pp. 186-187), the public establishments (arts. 298 and 299, pp. 205-206), the beaches (arts. 357 and 358, p. 233) and the day hotels (arts. 381 and 382, pp. 247-248). The travel agencies have bands of their own.",
+            "note": "The reading not taken: the overtime premium absorbs the 20%, 30% by day and 60% at night. Ten hours of a level 4 on 15 August 2026 would be 128.16 by day and 157.74 at night, in place of 147.88 and 177.46.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-23T14:30:30Z",
+              "effective_from": "2022-01-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T14:30:30Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-23-ai-turismo-confesercenti-holiday-overtime"
+            }
+          }
+        },
+        {
+          "code": "OT_RIPOSO",
+          "description": "Straordinario diurno nel giorno di riposo settimanale",
           "kind": "percentage",
           "rate": {
             "periods": [
@@ -7462,7 +7689,7 @@
             ]
           },
           "applies_to_kinds": [
-            "holiday"
+            "rest_day"
           ],
           "provenance": {
             "status": "verified",
@@ -7478,16 +7705,16 @@
               "section": "Art. 226 cc. 1-2 (alberghi); art. 298 c. 1 (pubblici esercizi)",
               "quote": "Art. 226 (Lavoro straordinario) 1. Il lavoro straordinario diurno è compensato con la retribuzione ragguagliata ad ore maggiorata del 30 per cento. 2. Il lavoro straordinario notturno è compensato con la retribuzione ragguagliata ad ore maggiorata del 60 per cento. [...] Art. 298 (Maggiorazione per lavoro straordinario) 1. Il lavoro straordinario è compensato con la retribuzione ragguagliata ad ore maggiorata del 30 per cento se diurno o 60 per cento se notturno."
             },
-            "transformation": "No festivo overtime rate outside the agenzie di viaggio (40%, art. 394 c. 2): the daytime overtime 30% applies; the ordinary festivo 20% is a separate band.",
+            "transformation": "Overtime of the weekly rest day: the 30% of the overtime by day. The 20% of art. 227 is for the festività of art. 134 alone.",
             "extraction": {
               "method": "ai",
-              "model": "gpt-6-sol",
-              "extraction_timestamp": "2026-12-04T00:00:00Z",
-              "effective_from": "2024-07-01",
-              "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-12-04T00:00:00Z",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-23T14:30:30Z",
+              "effective_from": "2022-01-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T14:30:30Z",
               "verification_status": "verified",
-              "review_id": "2026-12-04-ai-turismo-confesercenti-overtime"
+              "review_id": "2026-12-23-ai-turismo-confesercenti-holiday-overtime"
             }
           }
         },
@@ -7623,6 +7850,98 @@
               "verified_at": "2026-12-05T00:00:00Z",
               "verification_status": "verified",
               "review_id": "2026-12-05-ai-turismo-confesercenti-comparti"
+            }
+          }
+        },
+        {
+          "code": "OT_NOTTURNO_FESTIVO_AGENZIE",
+          "description": "Agenzie di viaggio: straordinario notturno festivo",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2022-01-01",
+                "valid_until": null,
+                "value": "0.50"
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "night_holiday"
+          ],
+          "subsectors": [
+            "agenzie_viaggio"
+          ],
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-246905",
+                "title": "CCNL Turismo (Confesercenti), testo firmato, CNEL accordo 246905, scansione",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/246905",
+                "sha256": "38061d11d7b5e582597082787cde42e0f7d4d0878a80a68cb140cea033cbd180"
+              },
+              "page": "257-258",
+              "section": "Art. 394 cc. 1-3, 5 (agenzie di viaggio)",
+              "quote": "1. Il lavoro straordinario è compensato con la retribuzione ragguagliata ad ore maggiorata del 30 per cento. 2. Salvo quanto disposto dal successivo articolo le ore straordinarie di lavoro prestato nei giorni festivi verranno retribuite con la retribuzione ragguagliata ad ore maggiorata del 40 per cento. 3. Le ore straordinarie di lavoro prestate la notte - intendendosi per tali quelle effettuate dalle ore ventidue alle ore sei del mattino, sempre che non si tratti di turni regolari di servizio - verranno retribuite con la retribuzione ragguagliata ad ore maggiorata del 50 per cento. [...] 5. Le varie maggiorazioni previste dal presente articolo non sono cumulabili fra loro."
+            },
+            "transformation": "Night overtime on a festività in a travel agency: the 50% of the night alone. C. 5: \"Le varie maggiorazioni previste dal presente articolo non sono cumulabili fra loro\", so the higher one.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-23T14:30:30Z",
+              "effective_from": "2022-01-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T14:30:30Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-23-ai-turismo-confesercenti-holiday-overtime"
+            }
+          }
+        },
+        {
+          "code": "OT_RIPOSO_AGENZIE",
+          "description": "Agenzie di viaggio: straordinario nel giorno di riposo settimanale",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2022-01-01",
+                "valid_until": null,
+                "value": "0.40"
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "rest_day"
+          ],
+          "subsectors": [
+            "agenzie_viaggio"
+          ],
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-246905",
+                "title": "CCNL Turismo (Confesercenti), testo firmato, CNEL accordo 246905, scansione",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/246905",
+                "sha256": "38061d11d7b5e582597082787cde42e0f7d4d0878a80a68cb140cea033cbd180"
+              },
+              "page": "257-258",
+              "section": "Art. 394 cc. 1-3, 5 (agenzie di viaggio)",
+              "quote": "1. Il lavoro straordinario è compensato con la retribuzione ragguagliata ad ore maggiorata del 30 per cento. 2. Salvo quanto disposto dal successivo articolo le ore straordinarie di lavoro prestato nei giorni festivi verranno retribuite con la retribuzione ragguagliata ad ore maggiorata del 40 per cento. 3. Le ore straordinarie di lavoro prestate la notte - intendendosi per tali quelle effettuate dalle ore ventidue alle ore sei del mattino, sempre che non si tratti di turni regolari di servizio - verranno retribuite con la retribuzione ragguagliata ad ore maggiorata del 50 per cento. [...] 5. Le varie maggiorazioni previste dal presente articolo non sono cumulabili fra loro."
+            },
+            "transformation": "Overtime of the weekly rest day in a travel agency: 40%, read as work \"nei giorni festivi\" (art. 394 c. 2), which the article does not limit to the festività (general criterion). The reading not taken: the 30% of c. 1.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-23T14:30:30Z",
+              "effective_from": "2022-01-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T14:30:30Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-23-ai-turismo-confesercenti-holiday-overtime"
             }
           }
         }
@@ -7869,23 +8188,33 @@
       "daily_divisor_method": "by_26",
       "daily_hours": null,
       "provenance": {
-        "status": "derived",
+        "status": "verified",
         "location": {
           "source_document": {
-            "document_id": "ccnl-turismo-confesercenti",
-            "title": "CCNL Turismo Confesercenti (Pubblici Esercizi e Ristorazione)",
-            "kind": "tabella_retributiva",
-            "url": "https://www.lavoro-economia.it/ccnl/ccnl.aspx?c=257"
+            "document_id": "ccnl-turismo-confesercenti-2024",
+            "title": "CCNL Turismo Assoturismo-Confesercenti, testo firmato 22 luglio 2024 (CNEL 246905)",
+            "kind": "associazione",
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/246905",
+            "published_on": "2024-07-22",
+            "sha256": "38061d11d7b5e582597082787cde42e0f7d4d0878a80a68cb140cea033cbd180"
           },
-          "section": "Art. orario di lavoro"
+          "page": "110",
+          "section": "Art. 157 cc. 1-2 (Determinazione della retribuzione giornaliera)",
+          "quote": "La retribuzione giornaliera si ottiene dividendo la retribuzione mensile per ventisei."
         },
         "extraction": {
-          "method": "manual",
-          "extraction_timestamp": "2026-09-08T00:00:00",
-          "verification_status": "unverified",
-          "effective_from": "2022-01-01"
-        }
-      }
+          "method": "ai",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-23T13:21:20Z",
+          "verification_status": "verified",
+          "effective_from": "2022-01-01",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-23T13:21:20Z",
+          "review_id": "2026-12-23-ai-turismo-confesercenti-quota-per-absent-day"
+        },
+        "transformation": "Art. 157 c. 2: 'Tale indice è valido a tutti i fini contrattuali ivi compresi i casi di trattenuta per assenze non retribuite', as art. 142 c. 2 of the 2003 text: each day of absence deducts 1/26 in a month of 27 working days too. The clause prices a day of absence and does not speak of the day worked: that it is paid is our reading, from the law (art. 36 Cost., art. 2094 c.c.), and not the clause's. Absent on 26 working days of the 27 of July 2026 the 4th level keeps one quota, 69.03, for the day worked. The clause taken alone deducts 26/26 and pays nothing for it."
+      },
+      "quota_per_absent_day": true
     },
     "leave_rules": {
       "default_annual_days": "26",
@@ -8743,6 +9072,77 @@
         ],
         "findings": [
           "Art. 117 c. 1 and c. 4, art. 142: the list of the festività holds the 'S. Patrono della città', and 'a tutto il personale assente nelle giornate di festività, per riposo settimanale' a day of pay is owed: the weekly rest day, whatever day it is, over 26."
+        ]
+      },
+      {
+        "id": "2026-12-23-ai-turismo-confesercenti-quota-per-absent-day",
+        "date": "2026-12-23",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Art. 157 cc. 1-2 of the signed text of 22 July 2024 (p. 110, OCR of the scan) and art. 142 of the 2003 text: the daily quota and the deduction of an unpaid absence.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.absence_rules"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/246905",
+            "sha256": "38061d11d7b5e582597082787cde42e0f7d4d0878a80a68cb140cea033cbd180"
+          },
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/715",
+            "sha256": "18cd59a16ab6d5d5b5a152b0502cda95218d83faf50c5adb05032f314e856171"
+          }
+        ],
+        "findings": [
+          "The divisor came from a web table and was derived: an unpaid absence was refused. The signed text states it.",
+          "An unpaid absence of 1 to 20 July 2026 (17 working days) now deducts 17/26, 1,173.55 EUR at the 4th level.",
+          "The note took the pay of the day worked from the clause: it is our reading, from art. 36 Cost. and art. 2094 c.c., and the note now says so. The clause taken alone deducts 26/26 for 26 days of absence. No amount changes."
+        ]
+      },
+      {
+        "id": "2026-12-23-ai-turismo-confesercenti-holiday-overtime",
+        "date": "2026-12-23",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Overtime on a holiday, at night on a holiday and on the weekly rest day: arts. 226-227 (p. 163), 272-273, 298-299, 357-358, 381-382 and, for the travel agencies, 394-395 (pp. 257-258), page images.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.time_supplements.overtime_bands"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/246905",
+            "sha256": "38061d11d7b5e582597082787cde42e0f7d4d0878a80a68cb140cea033cbd180"
+          }
+        ],
+        "findings": [
+          "Overtime on a festività was paid 30%: 50% by day and 80% at night, by maintainer decision of 2026-12-23.",
+          "Night overtime on a festività had no band and stopped the run, in the travel agencies too (50%).",
+          "The rest day took the holiday band: it has its own, at the rate it had, 30% and 40% in the travel agencies."
+        ]
+      },
+      {
+        "id": "2026-12-24-ai-turismo-confesercenti-aster",
+        "date": "2026-12-24",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Art. 169 of the text of 22 July 2024 (CNEL 246905, pp. 123-125), read on the page images.",
+        "independence": "same_process",
+        "checked": [
+          "parameters.health_funds"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/246905",
+            "sha256": "38061d11d7b5e582597082787cde42e0f7d4d0878a80a68cb140cea033cbd180"
+          }
+        ],
+        "findings": [
+          "Missing: Fondo ASTER, 12.00 a month and 15.00 from January 2027, the fee at the hiring, the 16.00 of an employer that does not pay it."
         ]
       }
     ]

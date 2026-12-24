@@ -40,7 +40,7 @@ Derived from the capability registry. The scenario features and the ones outside
 |---|---|---|
 | **Extraction method** | 🤖 AI-assisted | How the values were read from the sources |
 | **Extraction review** | 🔴 Unverified | Whether a person checked the extracted file against its sources |
-| **Rule provenance** | 69 verified / 10 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md#provenance-status)) |
+| **Rule provenance** | 74 verified / 6 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md#provenance-status)) |
 | **Ruleset confidence** | 🔴 Unverified | The confidence the ruleset declares as a whole |
 | **Readiness** | 🧪 Exploratory | Whether runs of this contract can be paid in `operational` mode ([tiers](../trust/what-is-verified.md#the-three-tiers)) |
 
@@ -49,7 +49,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Last renewal** | 2025-10-16 |
-| **Last review** | 2026-12-07 |
+| **Last review** | 2026-12-23 |
 | **Latest salary tranche** | 2026-01-01 |
 
 ## Review history
@@ -74,6 +74,8 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-12-07 | claude-opus-5-5 (ai) | Art. 61 (festività in an absence) against the page image. | corrected | Easter Sunday was not paid and the holidays of a parental leave were not topped up.<br>HOLIDAYS IN AN ABSENCE (art. 61, https://www.fistelcisl.it/wp-content/uploads/2025/10/CCNL-Esercizi-cinematografici-2023-2026.pdf, sha256 3bf774ddda3db69a37228fb7fb02ae6f451fe89a26ce64de78c771400185c382, PDF pp. 46-47, read on the page image): the listed holidays, Easter Sunday and the local patron included, are paid 'per intero' also in ferie, permessi, parental leave, congedo matrimoniale, justified absences, reduced hours, suspensions and on a Sunday (lett. a-e); in a sickness, injury or maternity the employer tops the insurer up 'fino a raggiungere l'intera retribuzione giornaliera'. The engine pays: a weekday holiday in a sickness, injury or maternity up to the full daily pay (sickness_rules.holiday, insured_absence.injury.holiday and maternity.holiday), and in a parental leave the same (maternity.parental_holiday); a holiday on a Sunday, Easter Sunday included, by one further daily quota whatever the absence of the day (work_rules.sunday_holidays, maintainer decision of 2026-12-07, general criterion: worker-favourable reading); in an unpaid absence the deduction counts only the working days the caller states (AbsenceEvent.working_days), which a holiday is not, so the holiday stays paid in the monthly pay. Ferie, permessi and the congedo matrimoniale are paid days already. |
 | 2026-12-07 | claude-opus-5-5 (ai) | Art. 64 (sickness) against the page image. | corrected | From day 181 the engine paid 50% of the pay, not of the integration, and counted the therapy days and the long grave illnesses.<br>SICKNESS (art. 64, https://www.fistelcisl.it/wp-content/uploads/2025/10/CCNL-Esercizi-cinematografici-2023-2026.pdf, sha256 3bf774ddda3db69a37228fb7fb02ae6f451fe89a26ce64de78c771400185c382, PDF p. 50, read on the page image): the employer tops the INPS indemnity up to 100% of the normal net pay for 180 days 'ed il 50% della integrazione datoriale per la seconda metà del periodo stesso (da 181 gg. a 360 gg.)', over the absences of the 36 months before each new episode: from day 181 the employer pays half of the gap between the INPS indemnity and the full pay (sickness_rules.rate_of_integration), so a day INPS no longer indemnifies is paid at half the pay. Both counts leave out the hospital stays and day hospital, the life-saving therapies, the recurring treatments in a hospital and the grave illnesses certified by a hospital (SicknessEpisode.excluded_comporto_days), and up to 90 days the continuous absences of more than a month for a grave pathology (SicknessEpisode.serious_illness), cumulation.excluded_from_counts; maintainer decision of 2026-12-07 (general criterion: worker-favourable reading): a long episode is left out from its first day, and the certified grave illness of the second paragraph without the cap. |
 | 2026-12-07 | claude-opus-5-5 (ai) | Art. 60 (supplements beyond 8 hours a day) against the page image. | corrected | The ordinary hours past the 8th of a day were priced at the rates up to the 8th.<br>ORDINARY HOURS OVER 8 A DAY (art. 60, https://www.fistelcisl.it/wp-content/uploads/2025/10/CCNL-Esercizi-cinematografici-2023-2026.pdf, sha256 3bf774ddda3db69a37228fb7fb02ae6f451fe89a26ce64de78c771400185c382, PDF p. 46, read on the page image): night work 20% up to 8 hours a day and 40% beyond, festivo (the weekly rest day) 80% and 100%, the festività of art. 61 55% and 65%, 'non cumulabili, intendendosi che la maggiore assorbe la minore'. The hours up to the 8th of the day are an event without a service, those beyond it an event of service beyond_8 (NightShiftEvent.service, HolidayWorkEvent.service), which takes the bands U_NIGHT_BEYOND_8, U_REST_DAY_BEYOND_8 and U_HOLIDAY_BEYOND_8. |
+| 2026-12-23 | claude-opus-5-6 (ai) | Signing date and first tranche of the renewal that set the minimo tabellare in force, read in the agreement. | corrected | The renewal is inside the signing window of L. 199/2025 art. 1 c. 7: the increment of the minimo is measured, and the 5% substitute tax applies to an eligible worker.<br>Tranche 1 (EUR 35.00 at level 4) is 'già corrisposto a decorrere dal 01/01/2023' under the accord of 31 May 2023, signed before the window, and is left out of the increment. The other reading, the whole increase of the 2025 agreement, would tax EUR 35.00 a month more at 5% at level 4. |
+| 2026-12-23 | claude-opus-5-6 (ai) | Overtime: art. 60, PDF p. 46 (page image); art. 61, p. 46 and 47 (text layer). | corrected | The four rates held, 35%, 60%, 70% and 80%, are not in art. 60.<br>Weekday 30%; at night 30%, and 40% past the 8th hour of the day; on a festività 55% and 65%; on the rest day 80% and 100%. |
 
 ## Salary table
 
@@ -138,7 +140,7 @@ Each simplification below is a model limitation of the registry. An open limitat
     **Remediation:** Resolved: the remaining CCNLs are tracked by their own apprentice_seniority limitation.
 
 !!! note "sickness_inps_daily_base · sickness · impact unknown · resolved"
-    The INPS share of a sick day is computed on the INPS daily base of the episode, on the days INPS pays (the weekdays of an operaio, every day but the national holidays on a Sunday of an impiegato, point 7.3 of INPS circ. 134368/1981): the retribuzione media globale giornaliera of the month before the illness (INPS circ. 134368/1981 point 11; circ. 55/2024 Allegato 1), whole or partial month, impiegato or operaio, or for the lavoratori dello spettacolo the average pay of the last 40 daily contributions, capped for a fixed-term worker (INPS circ. 132/2021 par. 2.4). The base is a fact of the payroll history the episode states (SicknessEpisode.inps_base).
+    The INPS share of a sick day is computed on the INPS daily base of the episode, on the days INPS pays (the weekdays of an operaio, every day but the national holidays on a Sunday of an impiegato, points 7.2.1 and 7.2.2 of INPS circ. 134368/1981): the retribuzione media globale giornaliera of the month before the illness (INPS circ. 134368/1981 point 11; circ. 55/2024 Allegato 1), whole or partial month, impiegato or operaio, or for the lavoratori dello spettacolo the average pay of the last 40 daily contributions, capped for a fixed-term worker (INPS circ. 132/2021 par. 2.4). The base is a fact of the payroll history the episode states (SicknessEpisode.inps_base).
 
     **Applies when:** `sickness` applies; the run takes the engine code path.
 
@@ -290,6 +292,13 @@ Each simplification below is a model limitation of the registry. An open limitat
     **Applies when:** `pension_fund_contribution` applies; the run takes the engine code path.
 
     **Remediation:** Resolved: the extra deduction is an input of the enrolment.
+
+!!! note "inps_minimum_extra_month · inps_employee · impact unknown · resolved"
+    A thirteenth or a fourteenth paid by a run of its own is contributed on its pay, and the ordinary run of the same month is still raised to the minimum daily pay of D.L. 463/1983 art. 7 c. 1 when it is below it. No source found says for every employee whether the extra month counts toward the minimum of the month it is paid in. Reading not taken: it counts, as INPS circ. 196/1995 says for the Fondo Volo, so all or part of the raise of the ordinary run is not due and the contributions shown are too high. The base of the run of the extra month is the same in both readings. Largest difference measured in 2026 (full time, no apprentices): sistemazioni-idraulico-forestali-impiegati level I1, June and December, 438 euros of base each, 38.72 for the worker and 112.26 for the employer.
+
+    **Applies when:** `inps_employee` applies; the run takes the engine code path.
+
+    **Remediation:** Closed as a declared reading, not by a source: general criterion for a silent text. The run of the extra month and the raised ordinary run carry the notice inps_minimum_base_extra_month, which does not block. An INPS text for every employee that counts the extra month in its month would lower the raise of the ordinary run. An adjustment and the ratei settled at termination stay blocked, since there the reading can move the base of the run.
 
 ## Sources
 

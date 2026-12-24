@@ -1,0 +1,173 @@
+{
+  "_description": "lavoro-domestico-convivente level CS, 2026: Ordinary month, 54 hours a week, compared with an independent payroll program on synthetic data.",
+  "artifact": {
+    "id": "pagheopen-02.80.34/lavoro-domestico-convivente/CS-2026-03",
+    "kind": "provider_output",
+    "sha256": "7ad3299c768d839e2a072fec18a2454a05f0ee5ea3d76d7bfa317c5db603fa4b"
+  },
+  "provenance": {
+    "source": "March 2026 payslip computed by PagheOpen 02.80.34 (open-source payroll software, run locally without network), contract detail 92, level CS, after January and February; exported as JSON from its CEDOLINO and CEDOLINO_ELEMENTO tables.",
+    "obtained_on": "2026-12-23",
+    "independence": "Independent software with its own pay table and its own INPS rows of 2026 for domestic work, not derived from ccnl-engine: no amount of pay and no rate was entered by hand. Entered by hand, as facts of the case: the level; the employer as a private person who employs a domestic worker, a type its table marks as no withholding agent; the INPS band 'Orario superiore a 24 ore settimanali', which the program does not choose, so the run confirms the rates of the band and not the choice; no baby-sitter, several assisted persons or certification (the packet inputs have no key for the roles, which the engine reports as a missing fact); the tax on contract increases switched off. The hours paid, 234, are its own: 54 x 52 / 12.",
+    "anonymisation": "Synthetic worker and employer: no personal data.",
+    "retention": "The exported payslip is kept by the maintainer outside the repository; the packet pins it by SHA-256."
+  },
+  "inputs": {
+    "scenario": "ordinary_month",
+    "ccnl_id": "lavoro-domestico-convivente",
+    "level_code": "CS",
+    "year": 2026,
+    "month": 3,
+    "headcount": 1,
+    "contract_type": "permanent",
+    "hired_on": "2025-01-01",
+    "weekly_hours": 54,
+    "full_time_weekly_hours": 54,
+    "contributable_hours": "234",
+    "tfr_treasury_fund": false,
+    "pension_fund": "none",
+    "seniority_months": 14,
+    "seniority_as_of": "2026-03-01",
+    "employment_sector": "private",
+    "contractual_funds": [],
+    "tfr_fund": {
+      "year": 2025,
+      "amount": "500.00",
+      "revaluations": "0.00",
+      "advances": "0.00"
+    },
+    "opening": "zero_balances_at_january"
+  },
+  "outputs": [
+    {
+      "output": "base_salary",
+      "value": "1193.84",
+      "perimeter": "Paga base (minimo tabellare) of the month, before any other element",
+      "tolerance": "0.01",
+      "rounding": "half_up_cents",
+      "result": "match",
+      "explanation": "PagheOpen 1193.84, from its own table: 45.91692 x 26."
+    },
+    {
+      "output": "gross",
+      "value": "1193.84",
+      "perimeter": "Gross pay of the run: every earning of the run before contributions and taxes",
+      "tolerance": "0.01",
+      "rounding": "half_up_cents",
+      "result": "match",
+      "explanation": "PagheOpen 1193.84: the pay is the only earning. Board and lodging in kind are not in it on either side."
+    },
+    {
+      "output": "employee_contributions",
+      "value": "72.54",
+      "perimeter": "INPS contributions withheld from the worker in the run",
+      "tolerance": "0.01",
+      "rounding": "half_up_cents",
+      "result": "match",
+      "explanation": "PagheOpen 72.54 = 234 hours x 0.31, its own INPS row of 2026. The 4.68 to Cas.Sa.Colf are apart, equal on both sides."
+    },
+    {
+      "output": "employer_contributions",
+      "value": "217.62",
+      "perimeter": "INPS contributions due by the employer for the run (INAIL excluded)",
+      "tolerance": "0.01",
+      "rounding": "half_up_cents",
+      "result": "match",
+      "explanation": "PagheOpen 217.62 = 234 hours x 0.93, its own INPS row of 2026 (1.24 less the 0.31 of the worker). The 9.36 to Cas.Sa.Colf are apart, equal on both sides."
+    },
+    {
+      "output": "tax",
+      "value": "0.00",
+      "perimeter": "IRPEF and surtaxes withheld in the run net of refunds, before tax credits",
+      "tolerance": "0.01",
+      "rounding": "half_up_cents",
+      "result": "match",
+      "explanation": "No tax on either side: PagheOpen withholds none, since its own table of employers marks who employs a domestic worker as no withholding agent."
+    },
+    {
+      "output": "net",
+      "value": "1116.62",
+      "perimeter": "Net pay of the run, before advances and deductions unrelated to payroll",
+      "tolerance": "0.01",
+      "rounding": "half_up_cents",
+      "result": "match",
+      "explanation": "PagheOpen 1116.62: the gross less INPS and the 4.68 to Cas.Sa.Colf."
+    },
+    {
+      "output": "tfr",
+      "value": "103.23",
+      "perimeter": "TFR accrued in the run, kept by the employer or paid to a fund",
+      "tolerance": "0.01",
+      "rounding": "half_up_cents",
+      "result": "explained_difference",
+      "explanation": "PagheOpen 88.4326, computed by the program: 1193.84 / 13.5. The engine is 14.80 higher: the conventional value of board and lodging in kind, 6.66 x 30 = 199.80, over 13.5, which PagheOpen leaves out of the monthly TFR. Art. 41 c. 1 (PDF p. 47): 'sull’ammontare delle retribuzioni percepite nell’anno, comprensive del valore convenzionale di vitto e alloggio: il totale è diviso per 13,5'."
+    },
+    {
+      "output": "employer_cost",
+      "value": "1524.05",
+      "perimeter": "Gross pay, employer contributions, TFR accrual and employer fund contributions of the run",
+      "tolerance": "0.01",
+      "rounding": "half_up_cents",
+      "result": "explained_difference",
+      "explanation": "The program gives no such total: 1509.25 is the sum, made by us, of its four components, 1193.84 + 217.62 of INPS + 9.36 to Cas.Sa.Colf + 88.43 of TFR. The engine is 14.80 higher: the conventional value of board and lodging in kind, 6.66 x 30 = 199.80, over 13.5, which PagheOpen leaves out of the monthly TFR. It is the difference of the TFR (art. 41 c. 1)."
+    }
+  ],
+  "review": {
+    "reviewer": "claude-opus-5-6",
+    "date": "2026-12-23",
+    "owner": "maintainer",
+    "review_by": "2027-06-23"
+  },
+  "versions": {
+    "engine": "0.6.0",
+    "bundle": "bundled",
+    "provider": "PagheOpen 02.80.34, tables of 2026-10-15"
+  },
+  "provider_status": "reconciled",
+  "provider": {
+    "totals": {
+      "base_salary": "1193.84",
+      "gross": "1193.84",
+      "employee_contributions": "72.54",
+      "employer_contributions": "217.62",
+      "tax": "0.00",
+      "net": "1116.62",
+      "tfr": "88.43"
+    },
+    "pending": [],
+    "progressivi": {
+      "opening": "zero_balances_at_january",
+      "jan_feb": "January and February computed in PagheOpen",
+      "march": "compared run"
+    },
+    "excluded_items": [
+      "no employer cost total in the provider: its components are added up by us",
+      "the INPS band is entered, not chosen by the provider"
+    ],
+    "perimeter": {
+      "base_salary": "Paga base (minimo tabellare) of the month, before any other element",
+      "gross": "Gross pay of the run: every earning of the run before contributions and taxes",
+      "employee_contributions": "INPS contributions withheld from the worker in the run",
+      "employer_contributions": "INPS contributions due by the employer for the run (INAIL excluded)",
+      "tax": "IRPEF and surtaxes withheld in the run net of refunds, before tax credits",
+      "net": "Net pay of the run, before advances and deductions unrelated to payroll",
+      "tfr": "TFR accrued in the run, kept by the employer or paid to a fund",
+      "employer_cost": "Gross pay, employer contributions, TFR accrual and employer fund contributions of the run"
+    },
+    "tolerances": {
+      "base_salary": "0.01",
+      "gross": "0.01",
+      "employee_contributions": "0.01",
+      "employer_contributions": "0.01",
+      "tax": "0.01",
+      "net": "0.01",
+      "tfr": "0.01",
+      "employer_cost": "0.01"
+    },
+    "date": "2026-12-23",
+    "reason": "Same synthetic worker computed by an independent payroll program on its own pay table and INPS rows",
+    "closure_evidence": "TFR and employer cost differ by 14.80, board and lodging in kind in the TFR base (art. 41 c. 1); the other six totals are equal",
+    "artifact_sha256": "7ad3299c768d839e2a072fec18a2454a05f0ee5ea3d76d7bfa317c5db603fa4b",
+    "provider_version": "PagheOpen 02.80.34, tables of 2026-10-15"
+  }
+}

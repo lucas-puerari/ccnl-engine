@@ -554,11 +554,14 @@
         "section": "Art. 27"
       },
       "discriminant": "holiday_fifty_percent",
-      "rule": "src/ccnl_engine/knowledge/agreement/comunicazione-artigianato-confartigianato.json#work_rules.time_supplements.overtime_bands[code=OT_FESTIVO]",
+      "rule": "src/ccnl_engine/knowledge/agreement/comunicazione-artigianato-confartigianato.json#work_rules.time_supplements.overtime_bands",
       "calculation": "src/ccnl_engine: overtime",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Missing a collected test exercising exactly this CCNL and clause, checking the signed values and applicable dates."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_comunicazione_overtime_text.py::test_overtime_by_kind_of_day[holiday]",
+        "tests/knowledge/ccnl_engine/working_time/test_comunicazione_overtime_text.py::test_overtime_by_kind_of_day[rest-day]"
+      ],
+      "remediation": "Recheck at the next renewal."
     },
     {
       "id": "overtime_holiday_night_sixtyfive_percent",
@@ -569,11 +572,13 @@
         "section": "Art. 27"
       },
       "discriminant": "holiday_night_sixtyfive_percent",
-      "rule": "ccnl/comunicazione-artigianato-confartigianato:overtime",
+      "rule": "src/ccnl_engine/knowledge/agreement/comunicazione-artigianato-confartigianato.json#work_rules.time_supplements.overtime_bands",
       "calculation": "src/ccnl_engine: overtime",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Add the overtime_holiday_night_sixtyfive_percent clause-specific bundle value and engine calculation/input path, then collect a CCNL-specific signed-text test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_comunicazione_overtime_text.py::test_overtime_by_kind_of_day[night-holiday]"
+      ],
+      "remediation": "Recheck at the next renewal."
     },
     {
       "id": "overtime_weekday_thirtyfive_percent",
@@ -584,11 +589,14 @@
         "section": "Art. 27"
       },
       "discriminant": "weekday_thirtyfive_percent",
-      "rule": "src/ccnl_engine/knowledge/agreement/comunicazione-artigianato-confartigianato.json#work_rules.time_supplements.overtime_bands[code=OT_DIURNO]",
+      "rule": "src/ccnl_engine/knowledge/agreement/comunicazione-artigianato-confartigianato.json#work_rules.time_supplements.overtime_bands",
       "calculation": "src/ccnl_engine: overtime",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Correct OT_DIURNO 25% to signed 35%; add a CCNL-specific overtime test. The existing tests do not establish the corrected signed rule."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_comunicazione_overtime_text.py::test_overtime_by_kind_of_day[sunday]",
+        "tests/knowledge/ccnl_engine/working_time/test_comunicazione_overtime_text.py::test_overtime_by_kind_of_day[weekday]"
+      ],
+      "remediation": "Recheck at the next renewal."
     },
     {
       "id": "part_time_elastic_eight_percent",

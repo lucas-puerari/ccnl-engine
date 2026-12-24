@@ -13,7 +13,7 @@
       ]
     },
     "tax_sector": "industria",
-    "agreement_date": "2022-07-13",
+    "agreement_date": "2025-07-11",
     "signatories": [
       "ASSORISORSE",
       "FILCTEM-CGIL",
@@ -28,6 +28,14 @@
         "url": "https://www.filctemcgil.it/images/download/CONTRATTI/miniere/220713_ATTIVITA%20MINERARIE_RINNOVO%20CCNL%202022-2025.pdf",
         "pages": [],
         "published_on": "2022-07-13"
+      },
+      {
+        "document_id": "filctem-b282-ccnl-attivita-minerarie-2025-2028",
+        "title": "Ipotesi di rinnovo CCNL Attività Minerarie 2025-2028, 11 luglio 2025 (ASSORISORSE, FILCTEM, FEMCA, UILTEC), scansione firmata, copia FILCTEM-CGIL",
+        "kind": "associazione",
+        "url": "https://www.filctemcgil.it/images/download/CONTRATTI/miniere/250711_ATTIVITA%20MINERARIE_RINNOVO%20CCNL%202025-2028.pdf",
+        "published_on": "2025-07-11",
+        "sha256": "ac6d4ba308485a0ffde054a582207cc6d072dc99c08ca5d4334d3d9ca85e08ce"
       }
     ],
     "extraction": {
@@ -43,15 +51,15 @@
     "notes": [
       {
         "kind": "info",
-        "text": "SALARY MODEL: conglobated. Art. 17 shows Minimi di Retribuzione as a single total amount per level with no separate contingenza column. base_salary = total monthly minimum; fixed_allowances = [] for all levels."
+        "text": "SALARY MODEL: conglobated. Art. 17 shows Minimi di Retribuzione as a single total amount per level with no separate contingenza column. base_salary = total monthly minimum; the only fixed allowance is the indennità di funzione of level 1S."
       },
       {
         "kind": "info",
-        "text": "SALARY PERIODS: 4 tranches — baseline 2022-04-01 (pre-increase values); I tranche 2023-01-01; II tranche 2023-12-01; III tranche 2025-01-01. IPCA 9% applied over contract duration 2022-2025."
+        "text": "SALARY PERIODS: renewal of 13 July 2022, 2022-04-01 (before the increases), 2023-01-01, 2023-12-01, 2025-01-01; renewal of 11 July 2025, 2025-12-01, 2026-03-01, 2027-01-01, 2028-01-01."
       },
       {
         "kind": "info",
-        "text": "SIGNATORIES: ASSORISORSE (Risorse Naturali ed Energie Sostenibili) + FILCTEM-CGIL + FEMCA-CISL + UILTEC-UIL. Agreement signed Roma, 13 luglio 2022. Renews CCNL 11 aprile 2019."
+        "text": "SIGNATORIES: ASSORISORSE (Risorse Naturali ed Energie Sostenibili) + FILCTEM-CGIL + FEMCA-CISL + UILTEC-UIL. Renewal signed Roma, 11 luglio 2025, for 1 April 2025 to 31 March 2028; renews the CCNL of 13 July 2022."
       },
       {
         "kind": "info",
@@ -109,6 +117,16 @@
         "kind": "info",
         "capability": "termination_notice",
         "text": "TERMINATION NOTICE (coordinated text of 2004, unchanged to the renewal of 11 July 2025): operai six working days; intermedi 4B and 6B (levels 4 and 6, role intermedio) 1-2 months and half a month to 1 and a half; quadri and impiegati 1-4 months by level group and service up to 5, 10, over 10 years; resignation at half (half days rounded down); intermedi and impiegati from the next 16th or 1st."
+      },
+      {
+        "kind": "source",
+        "capability": "base_salary",
+        "text": "RATIFICATION: the signed text of 11 July 2025 is an ipotesi whose reservation was to be lifted by 31 July 2025 (art. 53). No document of the parties lifting it was found on 23 December 2026. The tables are in force here on this evidence: Fondenergia applies the new employer rate of the CCNL Attività Minerarie (scheda in force from 24 September 2026), and the pay tables published for the sector are those of the ipotesi."
+      },
+      {
+        "kind": "source",
+        "capability": "health_fund",
+        "text": "HEALTH FUND: from 11 July 2025 the employer pays the whole contribution of the BASE option for the worker alone; a higher option or the family is on the worker (p. 5). The yearly amount is not in the signed text, and the Piano sanitario 2026 of FASIE prints none for this sector (p. 12): the employer cost is not modelled and the worker owes nothing for the BASE option."
       }
     ]
   },
@@ -376,6 +394,47 @@
           "Corrected: 'fino a 3 anni', 'fino a 6 anni' and 'oltre 6 anni': 37 and 73 to 36 and 72 months.",
           "The higher band was granted up to a month late: completed months are counted, so the seniority exceeds N years from 12 x N."
         ]
+      },
+      {
+        "id": "2026-12-23-ai-attivita-minerarie-renewal-2025",
+        "date": "2026-12-23",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "The whole ipotesi of renewal of 11 July 2025 (8 pages, read on the page images): minimi, quadri, pension and health funds, classification, duration.",
+        "independence": "same_process",
+        "checked": [
+          "base_salary",
+          "fixed_allowances",
+          "employer_funds",
+          "renewals"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.filctemcgil.it/images/download/CONTRATTI/miniere/250711_ATTIVITA%20MINERARIE_RINNOVO%20CCNL%202025-2028.pdf",
+            "sha256": "ac6d4ba308485a0ffde054a582207cc6d072dc99c08ca5d4334d3d9ca85e08ce"
+          },
+          {
+            "url": "https://www.filctemcgil.it/images/download/CONTRATTI/miniere/190411_MINIERE_RINNOVO%20CCNL%202019-2022.pdf",
+            "sha256": "ad2f8ee45a8c31e361f5703200bc715cbccb7529d773ab40c393fa64d4e89cd1"
+          },
+          {
+            "url": "https://www.fondenergia.it/cms/resource/open/1668/20260924-nota-informativa-parte-i-scheda-i-destinatari-e-i-contributi.pdf",
+            "sha256": "f70d8bf342608273dbd0059dede909779b1c9313f2579e59dfe24fb4e2cab3d5"
+          },
+          {
+            "url": "https://www.fondenergia.it/cms/resource/open/467/nota-informativa-parte-i-scheda-i-costi(1).pdf",
+            "sha256": "f1a429111b3e71e3e3b3bb3054ce6aea3f564831ae925fb5d51c7ed5f4f50a95"
+          }
+        ],
+        "findings": [
+          "The tables stopped at 1 January 2025: the four tranches of the renewal (December 2025, March 2026, January 2027, January 2028) are added. Level 5 was paid EUR 80.00 a month too little from March 2026.",
+          "The indennità di funzione of level 1S was missing: 70.00 from 2020, 90.00 with the renewal.",
+          "Fondenergia is added: employer 4%, worker 1.20%.",
+          "The base of the first tranche differs by one to five cents from the table of 2025 stored for levels 1S, 3, 4 and 6 (2022 text, p. 9): both are kept as printed.",
+          "The commission on the classification was to end by April 2026 (p. 5): no result was found, the levels stay as they are. No una tantum in the text.",
+          "The increases of the minimi are measured against the table of January 2025, for the 5% tax of L. 199/2025 art. 1 c. 7. The 20.00 of the quadri stay under ordinary tax: the engine measures the minimo alone."
+        ]
       }
     ]
   },
@@ -528,7 +587,154 @@
           "verification_status": "unverified"
         }
       }
-    }
+    },
+    "employer_funds": [
+      {
+        "code": "FONDENERGIA",
+        "description": "Fondenergia - Fondo pensione negoziale per i lavoratori del settore energia",
+        "rate": {
+          "periods": [
+            {
+              "valid_from": "2025-07-11",
+              "valid_until": null,
+              "value": "0.04"
+            }
+          ]
+        },
+        "employee_min_rate": {
+          "periods": [
+            {
+              "valid_from": "2025-07-11",
+              "valid_until": null,
+              "value": "0.012",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "fondenergia-scheda-destinatari-contributi-2026-09-24",
+                    "title": "Fondenergia, Nota informativa, Parte I, Scheda 'I destinatari e i contributi', in vigore dal 24 settembre 2026",
+                    "kind": "altro",
+                    "url": "https://www.fondenergia.it/cms/resource/open/1668/20260924-nota-informativa-parte-i-scheda-i-destinatari-e-i-contributi.pdf",
+                    "published_on": "2026-09-24",
+                    "sha256": "f70d8bf342608273dbd0059dede909779b1c9313f2579e59dfe24fb4e2cab3d5"
+                  },
+                  "page": "1",
+                  "section": "Table of the contributions, column 'Attività Minerarie Assorisorse'",
+                  "quote": "A carico del lavoratore [...] 1,20%"
+                },
+                "transformation": "Worker 1.20%, the rate the CCNL sets from 1 January 2003 (Previdenza complementare, point 7).",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-6",
+                  "extraction_timestamp": "2026-12-23T00:00:00Z",
+                  "verification_status": "verified",
+                  "effective_from": "2025-07-11",
+                  "verified_by": "claude-opus-5-6",
+                  "verified_at": "2026-12-23T00:00:00Z",
+                  "review_id": "2026-12-23-ai-attivita-minerarie-renewal-2025"
+                }
+              }
+            }
+          ]
+        },
+        "contribution_base": "tfr_base",
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "filctem-b282-ccnl-attivita-minerarie-2025-2028",
+              "title": "Ipotesi di rinnovo CCNL Attività Minerarie 2025-2028, 11 luglio 2025 (ASSORISORSE, FILCTEM, FEMCA, UILTEC), scansione firmata, copia FILCTEM-CGIL",
+              "kind": "associazione",
+              "url": "https://www.filctemcgil.it/images/download/CONTRATTI/miniere/250711_ATTIVITA%20MINERARIE_RINNOVO%20CCNL%202025-2028.pdf",
+              "published_on": "2025-07-11",
+              "sha256": "ac6d4ba308485a0ffde054a582207cc6d072dc99c08ca5d4334d3d9ca85e08ce"
+            },
+            "page": "5",
+            "section": "Previdenza complementare",
+            "quote": "A far data dal 11 luglio 2025 la quota aziendale è aumentata al 4% comprensiva dello 0,2% per la quota di premorienza"
+          },
+          "transformation": "Employer 4% of the pay useful for the TFR, the base point 7 of the CCNL sets ('retribuzione annua utile ai fini del T.F.R.'): 3.80% to the position and 0.20% to the insurance for death and disability.",
+          "note": "The signed text does not name the fund: Fondenergia does (scheda 'I destinatari e i contributi' in force from 24 September 2026, sha256 f70d8bf3..., p. 1), with 3.80% and 0.20% for the CCNL Attività Minerarie of the companies of Assorisorse. The 0.20% is not due for a member with the TFR alone or by silence.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-23T00:00:00Z",
+            "verification_status": "verified",
+            "effective_from": "2025-07-11",
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-23T00:00:00Z",
+            "review_id": "2026-12-23-ai-attivita-minerarie-renewal-2025"
+          }
+        },
+        "enrolment_fee": {
+          "employer": {
+            "periods": [
+              {
+                "valid_from": "2026-01-01",
+                "valid_until": null,
+                "value": "12.00"
+              }
+            ]
+          },
+          "employee": {
+            "periods": [
+              {
+                "valid_from": "2026-01-01",
+                "valid_until": null,
+                "value": "3.00"
+              }
+            ]
+          },
+          "timing": "next_month",
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "fondenergia-scheda-costi-2026",
+                "title": "Fondenergia, Nota informativa, Parte I, Scheda 'I costi'",
+                "kind": "altro",
+                "url": "https://www.fondenergia.it/cms/resource/open/467/nota-informativa-parte-i-scheda-i-costi(1).pdf",
+                "sha256": "f1a429111b3e71e3e3b3bb3054ce6aea3f564831ae925fb5d51c7ed5f4f50a95"
+              },
+              "page": "1",
+              "section": "Spese di adesione",
+              "quote": "€ 15, di cui € 3 a carico del lavoratore e € 12 a carico dell’azienda, da versare in unica soluzione all’atto dell’adesione"
+            },
+            "transformation": "Worker 3.00 and employer 12.00, once, with the first contributions.",
+            "note": "The contributions start on the first day of the month after the fund receives the request (scheda 'I destinatari e i contributi', p. 2): the fee is placed in the same pay. valid_from is the first day of the bundled tax year.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-23T00:00:00Z",
+              "verification_status": "verified",
+              "effective_from": "2026-01-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T00:00:00Z",
+              "review_id": "2026-12-23-ai-attivita-minerarie-renewal-2025"
+            }
+          }
+        }
+      }
+    ],
+    "renewals": [
+      {
+        "signed_on": "2025-07-11",
+        "tables_from": "2025-12-01",
+        "source": {
+          "source_document": {
+            "document_id": "filctem-b282-ccnl-attivita-minerarie-2025-2028",
+            "title": "Ipotesi di rinnovo CCNL Attività Minerarie 2025-2028, 11 luglio 2025 (ASSORISORSE, FILCTEM, FEMCA, UILTEC), scansione firmata, copia FILCTEM-CGIL",
+            "kind": "associazione",
+            "url": "https://www.filctemcgil.it/images/download/CONTRATTI/miniere/250711_ATTIVITA%20MINERARIE_RINNOVO%20CCNL%202025-2028.pdf",
+            "published_on": "2025-07-11",
+            "sha256": "ac6d4ba308485a0ffde054a582207cc6d072dc99c08ca5d4334d3d9ca85e08ce"
+          },
+          "page": "8",
+          "section": "Art. 17 - Minimi di retribuzione; signed 'Addì 11 luglio 2025' in Rome (p. 1)",
+          "quote": "5 2.103,19 135 2.123,19 2.183,19 2.263,19 2.334,19"
+        }
+      }
+    ]
   },
   "apprenticeship": [
     {
@@ -669,7 +875,7 @@
           },
           {
             "valid_from": "2025-01-01",
-            "valid_until": null,
+            "valid_until": "2025-12-01",
             "value": "1705.38",
             "provenance": {
               "status": "verified",
@@ -697,6 +903,134 @@
                 "review_id": "2026-10-17-ai-minimi"
               },
               "note": "Scanned PDF without a text layer: read by OCR (tesseract, Italian) and checked on the page image; each minimo equals the one before plus the printed increment of the scale."
+            }
+          },
+          {
+            "valid_from": "2025-12-01",
+            "valid_until": "2026-03-01",
+            "value": "1720.19",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "filctem-b282-ccnl-attivita-minerarie-2025-2028",
+                  "title": "Ipotesi di rinnovo CCNL Attività Minerarie 2025-2028, 11 luglio 2025 (ASSORISORSE, FILCTEM, FEMCA, UILTEC), scansione firmata, copia FILCTEM-CGIL",
+                  "kind": "associazione",
+                  "url": "https://www.filctemcgil.it/images/download/CONTRATTI/miniere/250711_ATTIVITA%20MINERARIE_RINNOVO%20CCNL%202025-2028.pdf",
+                  "published_on": "2025-07-11",
+                  "sha256": "ac6d4ba308485a0ffde054a582207cc6d072dc99c08ca5d4334d3d9ca85e08ce"
+                },
+                "page": "8",
+                "section": "Art. 17 - Minimi di retribuzione, column 'Minimi da 01.12.25', row 8",
+                "quote": "8 1.705,38 100 1.720,19 1.764,64 1.823,90 1.876,49"
+              },
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2026-12-23T00:00:00Z",
+                "verification_status": "verified",
+                "effective_from": "2025-12-01",
+                "verified_by": "claude-opus-5-6",
+                "verified_at": "2026-12-23T00:00:00Z",
+                "review_id": "2026-12-23-ai-attivita-minerarie-renewal-2025"
+              },
+              "note": "Scanned PDF without a text layer: read on the page image; each minimo equals the one before plus the printed increment of p. 7, within a cent."
+            }
+          },
+          {
+            "valid_from": "2026-03-01",
+            "valid_until": "2027-01-01",
+            "value": "1764.64",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "filctem-b282-ccnl-attivita-minerarie-2025-2028",
+                  "title": "Ipotesi di rinnovo CCNL Attività Minerarie 2025-2028, 11 luglio 2025 (ASSORISORSE, FILCTEM, FEMCA, UILTEC), scansione firmata, copia FILCTEM-CGIL",
+                  "kind": "associazione",
+                  "url": "https://www.filctemcgil.it/images/download/CONTRATTI/miniere/250711_ATTIVITA%20MINERARIE_RINNOVO%20CCNL%202025-2028.pdf",
+                  "published_on": "2025-07-11",
+                  "sha256": "ac6d4ba308485a0ffde054a582207cc6d072dc99c08ca5d4334d3d9ca85e08ce"
+                },
+                "page": "8",
+                "section": "Art. 17 - Minimi di retribuzione, column 'Minimi da 01.03.26', row 8",
+                "quote": "8 1.705,38 100 1.720,19 1.764,64 1.823,90 1.876,49"
+              },
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2026-12-23T00:00:00Z",
+                "verification_status": "verified",
+                "effective_from": "2026-03-01",
+                "verified_by": "claude-opus-5-6",
+                "verified_at": "2026-12-23T00:00:00Z",
+                "review_id": "2026-12-23-ai-attivita-minerarie-renewal-2025"
+              },
+              "note": "Scanned PDF without a text layer: read on the page image; each minimo equals the one before plus the printed increment of p. 7, within a cent."
+            }
+          },
+          {
+            "valid_from": "2027-01-01",
+            "valid_until": "2028-01-01",
+            "value": "1823.90",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "filctem-b282-ccnl-attivita-minerarie-2025-2028",
+                  "title": "Ipotesi di rinnovo CCNL Attività Minerarie 2025-2028, 11 luglio 2025 (ASSORISORSE, FILCTEM, FEMCA, UILTEC), scansione firmata, copia FILCTEM-CGIL",
+                  "kind": "associazione",
+                  "url": "https://www.filctemcgil.it/images/download/CONTRATTI/miniere/250711_ATTIVITA%20MINERARIE_RINNOVO%20CCNL%202025-2028.pdf",
+                  "published_on": "2025-07-11",
+                  "sha256": "ac6d4ba308485a0ffde054a582207cc6d072dc99c08ca5d4334d3d9ca85e08ce"
+                },
+                "page": "8",
+                "section": "Art. 17 - Minimi di retribuzione, column 'Minimi da 01.01.27', row 8",
+                "quote": "8 1.705,38 100 1.720,19 1.764,64 1.823,90 1.876,49"
+              },
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2026-12-23T00:00:00Z",
+                "verification_status": "verified",
+                "effective_from": "2027-01-01",
+                "verified_by": "claude-opus-5-6",
+                "verified_at": "2026-12-23T00:00:00Z",
+                "review_id": "2026-12-23-ai-attivita-minerarie-renewal-2025"
+              },
+              "note": "Scanned PDF without a text layer: read on the page image; each minimo equals the one before plus the printed increment of p. 7, within a cent."
+            }
+          },
+          {
+            "valid_from": "2028-01-01",
+            "valid_until": null,
+            "value": "1876.49",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "filctem-b282-ccnl-attivita-minerarie-2025-2028",
+                  "title": "Ipotesi di rinnovo CCNL Attività Minerarie 2025-2028, 11 luglio 2025 (ASSORISORSE, FILCTEM, FEMCA, UILTEC), scansione firmata, copia FILCTEM-CGIL",
+                  "kind": "associazione",
+                  "url": "https://www.filctemcgil.it/images/download/CONTRATTI/miniere/250711_ATTIVITA%20MINERARIE_RINNOVO%20CCNL%202025-2028.pdf",
+                  "published_on": "2025-07-11",
+                  "sha256": "ac6d4ba308485a0ffde054a582207cc6d072dc99c08ca5d4334d3d9ca85e08ce"
+                },
+                "page": "8",
+                "section": "Art. 17 - Minimi di retribuzione, column 'Minimi da 01.01.28', row 8",
+                "quote": "8 1.705,38 100 1.720,19 1.764,64 1.823,90 1.876,49"
+              },
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2026-12-23T00:00:00Z",
+                "verification_status": "verified",
+                "effective_from": "2028-01-01",
+                "verified_by": "claude-opus-5-6",
+                "verified_at": "2026-12-23T00:00:00Z",
+                "review_id": "2026-12-23-ai-attivita-minerarie-renewal-2025"
+              },
+              "note": "Scanned PDF without a text layer: read on the page image; each minimo equals the one before plus the printed increment of p. 7, within a cent."
             }
           }
         ]
@@ -826,7 +1160,7 @@
           },
           {
             "valid_from": "2025-01-01",
-            "valid_until": null,
+            "valid_until": "2025-12-01",
             "value": "1856.57",
             "provenance": {
               "status": "verified",
@@ -854,6 +1188,134 @@
                 "review_id": "2026-10-17-ai-minimi"
               },
               "note": "Scanned PDF without a text layer: read by OCR (tesseract, Italian) and checked on the page image; each minimo equals the one before plus the printed increment of the scale."
+            }
+          },
+          {
+            "valid_from": "2025-12-01",
+            "valid_until": "2026-03-01",
+            "value": "1873.61",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "filctem-b282-ccnl-attivita-minerarie-2025-2028",
+                  "title": "Ipotesi di rinnovo CCNL Attività Minerarie 2025-2028, 11 luglio 2025 (ASSORISORSE, FILCTEM, FEMCA, UILTEC), scansione firmata, copia FILCTEM-CGIL",
+                  "kind": "associazione",
+                  "url": "https://www.filctemcgil.it/images/download/CONTRATTI/miniere/250711_ATTIVITA%20MINERARIE_RINNOVO%20CCNL%202025-2028.pdf",
+                  "published_on": "2025-07-11",
+                  "sha256": "ac6d4ba308485a0ffde054a582207cc6d072dc99c08ca5d4334d3d9ca85e08ce"
+                },
+                "page": "8",
+                "section": "Art. 17 - Minimi di retribuzione, column 'Minimi da 01.12.25', row 7",
+                "quote": "7 1.856,57 115 1.873,61 1.924,72 1.992,87 2.053,35"
+              },
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2026-12-23T00:00:00Z",
+                "verification_status": "verified",
+                "effective_from": "2025-12-01",
+                "verified_by": "claude-opus-5-6",
+                "verified_at": "2026-12-23T00:00:00Z",
+                "review_id": "2026-12-23-ai-attivita-minerarie-renewal-2025"
+              },
+              "note": "Scanned PDF without a text layer: read on the page image; each minimo equals the one before plus the printed increment of p. 7, within a cent."
+            }
+          },
+          {
+            "valid_from": "2026-03-01",
+            "valid_until": "2027-01-01",
+            "value": "1924.72",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "filctem-b282-ccnl-attivita-minerarie-2025-2028",
+                  "title": "Ipotesi di rinnovo CCNL Attività Minerarie 2025-2028, 11 luglio 2025 (ASSORISORSE, FILCTEM, FEMCA, UILTEC), scansione firmata, copia FILCTEM-CGIL",
+                  "kind": "associazione",
+                  "url": "https://www.filctemcgil.it/images/download/CONTRATTI/miniere/250711_ATTIVITA%20MINERARIE_RINNOVO%20CCNL%202025-2028.pdf",
+                  "published_on": "2025-07-11",
+                  "sha256": "ac6d4ba308485a0ffde054a582207cc6d072dc99c08ca5d4334d3d9ca85e08ce"
+                },
+                "page": "8",
+                "section": "Art. 17 - Minimi di retribuzione, column 'Minimi da 01.03.26', row 7",
+                "quote": "7 1.856,57 115 1.873,61 1.924,72 1.992,87 2.053,35"
+              },
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2026-12-23T00:00:00Z",
+                "verification_status": "verified",
+                "effective_from": "2026-03-01",
+                "verified_by": "claude-opus-5-6",
+                "verified_at": "2026-12-23T00:00:00Z",
+                "review_id": "2026-12-23-ai-attivita-minerarie-renewal-2025"
+              },
+              "note": "Scanned PDF without a text layer: read on the page image; each minimo equals the one before plus the printed increment of p. 7, within a cent."
+            }
+          },
+          {
+            "valid_from": "2027-01-01",
+            "valid_until": "2028-01-01",
+            "value": "1992.87",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "filctem-b282-ccnl-attivita-minerarie-2025-2028",
+                  "title": "Ipotesi di rinnovo CCNL Attività Minerarie 2025-2028, 11 luglio 2025 (ASSORISORSE, FILCTEM, FEMCA, UILTEC), scansione firmata, copia FILCTEM-CGIL",
+                  "kind": "associazione",
+                  "url": "https://www.filctemcgil.it/images/download/CONTRATTI/miniere/250711_ATTIVITA%20MINERARIE_RINNOVO%20CCNL%202025-2028.pdf",
+                  "published_on": "2025-07-11",
+                  "sha256": "ac6d4ba308485a0ffde054a582207cc6d072dc99c08ca5d4334d3d9ca85e08ce"
+                },
+                "page": "8",
+                "section": "Art. 17 - Minimi di retribuzione, column 'Minimi da 01.01.27', row 7",
+                "quote": "7 1.856,57 115 1.873,61 1.924,72 1.992,87 2.053,35"
+              },
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2026-12-23T00:00:00Z",
+                "verification_status": "verified",
+                "effective_from": "2027-01-01",
+                "verified_by": "claude-opus-5-6",
+                "verified_at": "2026-12-23T00:00:00Z",
+                "review_id": "2026-12-23-ai-attivita-minerarie-renewal-2025"
+              },
+              "note": "Scanned PDF without a text layer: read on the page image; each minimo equals the one before plus the printed increment of p. 7, within a cent."
+            }
+          },
+          {
+            "valid_from": "2028-01-01",
+            "valid_until": null,
+            "value": "2053.35",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "filctem-b282-ccnl-attivita-minerarie-2025-2028",
+                  "title": "Ipotesi di rinnovo CCNL Attività Minerarie 2025-2028, 11 luglio 2025 (ASSORISORSE, FILCTEM, FEMCA, UILTEC), scansione firmata, copia FILCTEM-CGIL",
+                  "kind": "associazione",
+                  "url": "https://www.filctemcgil.it/images/download/CONTRATTI/miniere/250711_ATTIVITA%20MINERARIE_RINNOVO%20CCNL%202025-2028.pdf",
+                  "published_on": "2025-07-11",
+                  "sha256": "ac6d4ba308485a0ffde054a582207cc6d072dc99c08ca5d4334d3d9ca85e08ce"
+                },
+                "page": "8",
+                "section": "Art. 17 - Minimi di retribuzione, column 'Minimi da 01.01.28', row 7",
+                "quote": "7 1.856,57 115 1.873,61 1.924,72 1.992,87 2.053,35"
+              },
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2026-12-23T00:00:00Z",
+                "verification_status": "verified",
+                "effective_from": "2028-01-01",
+                "verified_by": "claude-opus-5-6",
+                "verified_at": "2026-12-23T00:00:00Z",
+                "review_id": "2026-12-23-ai-attivita-minerarie-renewal-2025"
+              },
+              "note": "Scanned PDF without a text layer: read on the page image; each minimo equals the one before plus the printed increment of p. 7, within a cent."
             }
           }
         ]
@@ -983,7 +1445,7 @@
           },
           {
             "valid_from": "2025-01-01",
-            "valid_until": null,
+            "valid_until": "2025-12-01",
             "value": "1981.71",
             "provenance": {
               "status": "verified",
@@ -1011,6 +1473,134 @@
                 "review_id": "2026-10-17-ai-minimi"
               },
               "note": "Scanned PDF without a text layer: read by OCR (tesseract, Italian) and checked on the page image; each minimo equals the one before plus the printed increment of the scale."
+            }
+          },
+          {
+            "valid_from": "2025-12-01",
+            "valid_until": "2026-03-01",
+            "value": "2000.22",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "filctem-b282-ccnl-attivita-minerarie-2025-2028",
+                  "title": "Ipotesi di rinnovo CCNL Attività Minerarie 2025-2028, 11 luglio 2025 (ASSORISORSE, FILCTEM, FEMCA, UILTEC), scansione firmata, copia FILCTEM-CGIL",
+                  "kind": "associazione",
+                  "url": "https://www.filctemcgil.it/images/download/CONTRATTI/miniere/250711_ATTIVITA%20MINERARIE_RINNOVO%20CCNL%202025-2028.pdf",
+                  "published_on": "2025-07-11",
+                  "sha256": "ac6d4ba308485a0ffde054a582207cc6d072dc99c08ca5d4334d3d9ca85e08ce"
+                },
+                "page": "8",
+                "section": "Art. 17 - Minimi di retribuzione, column 'Minimi da 01.12.25', row 6",
+                "quote": "6 1.981,70 125 2.000,22 2.055,77 2.129,85 2.195,59"
+              },
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2026-12-23T00:00:00Z",
+                "verification_status": "verified",
+                "effective_from": "2025-12-01",
+                "verified_by": "claude-opus-5-6",
+                "verified_at": "2026-12-23T00:00:00Z",
+                "review_id": "2026-12-23-ai-attivita-minerarie-renewal-2025"
+              },
+              "note": "Scanned PDF without a text layer: read on the page image; each minimo equals the one before plus the printed increment of p. 7, within a cent."
+            }
+          },
+          {
+            "valid_from": "2026-03-01",
+            "valid_until": "2027-01-01",
+            "value": "2055.77",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "filctem-b282-ccnl-attivita-minerarie-2025-2028",
+                  "title": "Ipotesi di rinnovo CCNL Attività Minerarie 2025-2028, 11 luglio 2025 (ASSORISORSE, FILCTEM, FEMCA, UILTEC), scansione firmata, copia FILCTEM-CGIL",
+                  "kind": "associazione",
+                  "url": "https://www.filctemcgil.it/images/download/CONTRATTI/miniere/250711_ATTIVITA%20MINERARIE_RINNOVO%20CCNL%202025-2028.pdf",
+                  "published_on": "2025-07-11",
+                  "sha256": "ac6d4ba308485a0ffde054a582207cc6d072dc99c08ca5d4334d3d9ca85e08ce"
+                },
+                "page": "8",
+                "section": "Art. 17 - Minimi di retribuzione, column 'Minimi da 01.03.26', row 6",
+                "quote": "6 1.981,70 125 2.000,22 2.055,77 2.129,85 2.195,59"
+              },
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2026-12-23T00:00:00Z",
+                "verification_status": "verified",
+                "effective_from": "2026-03-01",
+                "verified_by": "claude-opus-5-6",
+                "verified_at": "2026-12-23T00:00:00Z",
+                "review_id": "2026-12-23-ai-attivita-minerarie-renewal-2025"
+              },
+              "note": "Scanned PDF without a text layer: read on the page image; each minimo equals the one before plus the printed increment of p. 7, within a cent."
+            }
+          },
+          {
+            "valid_from": "2027-01-01",
+            "valid_until": "2028-01-01",
+            "value": "2129.85",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "filctem-b282-ccnl-attivita-minerarie-2025-2028",
+                  "title": "Ipotesi di rinnovo CCNL Attività Minerarie 2025-2028, 11 luglio 2025 (ASSORISORSE, FILCTEM, FEMCA, UILTEC), scansione firmata, copia FILCTEM-CGIL",
+                  "kind": "associazione",
+                  "url": "https://www.filctemcgil.it/images/download/CONTRATTI/miniere/250711_ATTIVITA%20MINERARIE_RINNOVO%20CCNL%202025-2028.pdf",
+                  "published_on": "2025-07-11",
+                  "sha256": "ac6d4ba308485a0ffde054a582207cc6d072dc99c08ca5d4334d3d9ca85e08ce"
+                },
+                "page": "8",
+                "section": "Art. 17 - Minimi di retribuzione, column 'Minimi da 01.01.27', row 6",
+                "quote": "6 1.981,70 125 2.000,22 2.055,77 2.129,85 2.195,59"
+              },
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2026-12-23T00:00:00Z",
+                "verification_status": "verified",
+                "effective_from": "2027-01-01",
+                "verified_by": "claude-opus-5-6",
+                "verified_at": "2026-12-23T00:00:00Z",
+                "review_id": "2026-12-23-ai-attivita-minerarie-renewal-2025"
+              },
+              "note": "Scanned PDF without a text layer: read on the page image; each minimo equals the one before plus the printed increment of p. 7, within a cent."
+            }
+          },
+          {
+            "valid_from": "2028-01-01",
+            "valid_until": null,
+            "value": "2195.59",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "filctem-b282-ccnl-attivita-minerarie-2025-2028",
+                  "title": "Ipotesi di rinnovo CCNL Attività Minerarie 2025-2028, 11 luglio 2025 (ASSORISORSE, FILCTEM, FEMCA, UILTEC), scansione firmata, copia FILCTEM-CGIL",
+                  "kind": "associazione",
+                  "url": "https://www.filctemcgil.it/images/download/CONTRATTI/miniere/250711_ATTIVITA%20MINERARIE_RINNOVO%20CCNL%202025-2028.pdf",
+                  "published_on": "2025-07-11",
+                  "sha256": "ac6d4ba308485a0ffde054a582207cc6d072dc99c08ca5d4334d3d9ca85e08ce"
+                },
+                "page": "8",
+                "section": "Art. 17 - Minimi di retribuzione, column 'Minimi da 01.01.28', row 6",
+                "quote": "6 1.981,70 125 2.000,22 2.055,77 2.129,85 2.195,59"
+              },
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2026-12-23T00:00:00Z",
+                "verification_status": "verified",
+                "effective_from": "2028-01-01",
+                "verified_by": "claude-opus-5-6",
+                "verified_at": "2026-12-23T00:00:00Z",
+                "review_id": "2026-12-23-ai-attivita-minerarie-renewal-2025"
+              },
+              "note": "Scanned PDF without a text layer: read on the page image; each minimo equals the one before plus the printed increment of p. 7, within a cent."
             }
           }
         ]
@@ -1140,7 +1730,7 @@
           },
           {
             "valid_from": "2025-01-01",
-            "valid_until": null,
+            "valid_until": "2025-12-01",
             "value": "2103.19",
             "provenance": {
               "status": "verified",
@@ -1168,6 +1758,134 @@
                 "review_id": "2026-10-17-ai-minimi"
               },
               "note": "Scanned PDF without a text layer: read by OCR (tesseract, Italian) and checked on the page image; each minimo equals the one before plus the printed increment of the scale."
+            }
+          },
+          {
+            "valid_from": "2025-12-01",
+            "valid_until": "2026-03-01",
+            "value": "2123.19",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "filctem-b282-ccnl-attivita-minerarie-2025-2028",
+                  "title": "Ipotesi di rinnovo CCNL Attività Minerarie 2025-2028, 11 luglio 2025 (ASSORISORSE, FILCTEM, FEMCA, UILTEC), scansione firmata, copia FILCTEM-CGIL",
+                  "kind": "associazione",
+                  "url": "https://www.filctemcgil.it/images/download/CONTRATTI/miniere/250711_ATTIVITA%20MINERARIE_RINNOVO%20CCNL%202025-2028.pdf",
+                  "published_on": "2025-07-11",
+                  "sha256": "ac6d4ba308485a0ffde054a582207cc6d072dc99c08ca5d4334d3d9ca85e08ce"
+                },
+                "page": "8",
+                "section": "Art. 17 - Minimi di retribuzione, column 'Minimi da 01.12.25', row 5",
+                "quote": "5 2.103,19 135 2.123,19 2.183,19 2.263,19 2.334,19"
+              },
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2026-12-23T00:00:00Z",
+                "verification_status": "verified",
+                "effective_from": "2025-12-01",
+                "verified_by": "claude-opus-5-6",
+                "verified_at": "2026-12-23T00:00:00Z",
+                "review_id": "2026-12-23-ai-attivita-minerarie-renewal-2025"
+              },
+              "note": "Scanned PDF without a text layer: read on the page image; each minimo equals the one before plus the printed increment of p. 7, within a cent."
+            }
+          },
+          {
+            "valid_from": "2026-03-01",
+            "valid_until": "2027-01-01",
+            "value": "2183.19",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "filctem-b282-ccnl-attivita-minerarie-2025-2028",
+                  "title": "Ipotesi di rinnovo CCNL Attività Minerarie 2025-2028, 11 luglio 2025 (ASSORISORSE, FILCTEM, FEMCA, UILTEC), scansione firmata, copia FILCTEM-CGIL",
+                  "kind": "associazione",
+                  "url": "https://www.filctemcgil.it/images/download/CONTRATTI/miniere/250711_ATTIVITA%20MINERARIE_RINNOVO%20CCNL%202025-2028.pdf",
+                  "published_on": "2025-07-11",
+                  "sha256": "ac6d4ba308485a0ffde054a582207cc6d072dc99c08ca5d4334d3d9ca85e08ce"
+                },
+                "page": "8",
+                "section": "Art. 17 - Minimi di retribuzione, column 'Minimi da 01.03.26', row 5",
+                "quote": "5 2.103,19 135 2.123,19 2.183,19 2.263,19 2.334,19"
+              },
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2026-12-23T00:00:00Z",
+                "verification_status": "verified",
+                "effective_from": "2026-03-01",
+                "verified_by": "claude-opus-5-6",
+                "verified_at": "2026-12-23T00:00:00Z",
+                "review_id": "2026-12-23-ai-attivita-minerarie-renewal-2025"
+              },
+              "note": "Scanned PDF without a text layer: read on the page image; each minimo equals the one before plus the printed increment of p. 7, within a cent."
+            }
+          },
+          {
+            "valid_from": "2027-01-01",
+            "valid_until": "2028-01-01",
+            "value": "2263.19",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "filctem-b282-ccnl-attivita-minerarie-2025-2028",
+                  "title": "Ipotesi di rinnovo CCNL Attività Minerarie 2025-2028, 11 luglio 2025 (ASSORISORSE, FILCTEM, FEMCA, UILTEC), scansione firmata, copia FILCTEM-CGIL",
+                  "kind": "associazione",
+                  "url": "https://www.filctemcgil.it/images/download/CONTRATTI/miniere/250711_ATTIVITA%20MINERARIE_RINNOVO%20CCNL%202025-2028.pdf",
+                  "published_on": "2025-07-11",
+                  "sha256": "ac6d4ba308485a0ffde054a582207cc6d072dc99c08ca5d4334d3d9ca85e08ce"
+                },
+                "page": "8",
+                "section": "Art. 17 - Minimi di retribuzione, column 'Minimi da 01.01.27', row 5",
+                "quote": "5 2.103,19 135 2.123,19 2.183,19 2.263,19 2.334,19"
+              },
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2026-12-23T00:00:00Z",
+                "verification_status": "verified",
+                "effective_from": "2027-01-01",
+                "verified_by": "claude-opus-5-6",
+                "verified_at": "2026-12-23T00:00:00Z",
+                "review_id": "2026-12-23-ai-attivita-minerarie-renewal-2025"
+              },
+              "note": "Scanned PDF without a text layer: read on the page image; each minimo equals the one before plus the printed increment of p. 7, within a cent."
+            }
+          },
+          {
+            "valid_from": "2028-01-01",
+            "valid_until": null,
+            "value": "2334.19",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "filctem-b282-ccnl-attivita-minerarie-2025-2028",
+                  "title": "Ipotesi di rinnovo CCNL Attività Minerarie 2025-2028, 11 luglio 2025 (ASSORISORSE, FILCTEM, FEMCA, UILTEC), scansione firmata, copia FILCTEM-CGIL",
+                  "kind": "associazione",
+                  "url": "https://www.filctemcgil.it/images/download/CONTRATTI/miniere/250711_ATTIVITA%20MINERARIE_RINNOVO%20CCNL%202025-2028.pdf",
+                  "published_on": "2025-07-11",
+                  "sha256": "ac6d4ba308485a0ffde054a582207cc6d072dc99c08ca5d4334d3d9ca85e08ce"
+                },
+                "page": "8",
+                "section": "Art. 17 - Minimi di retribuzione, column 'Minimi da 01.01.28', row 5",
+                "quote": "5 2.103,19 135 2.123,19 2.183,19 2.263,19 2.334,19"
+              },
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2026-12-23T00:00:00Z",
+                "verification_status": "verified",
+                "effective_from": "2028-01-01",
+                "verified_by": "claude-opus-5-6",
+                "verified_at": "2026-12-23T00:00:00Z",
+                "review_id": "2026-12-23-ai-attivita-minerarie-renewal-2025"
+              },
+              "note": "Scanned PDF without a text layer: read on the page image; each minimo equals the one before plus the printed increment of p. 7, within a cent."
             }
           }
         ]
@@ -1297,7 +2015,7 @@
           },
           {
             "valid_from": "2025-01-01",
-            "valid_until": null,
+            "valid_until": "2025-12-01",
             "value": "2228.15",
             "provenance": {
               "status": "verified",
@@ -1325,6 +2043,134 @@
                 "review_id": "2026-10-17-ai-minimi"
               },
               "note": "Scanned PDF without a text layer: read by OCR (tesseract, Italian) and checked on the page image; each minimo equals the one before plus the printed increment of the scale."
+            }
+          },
+          {
+            "valid_from": "2025-12-01",
+            "valid_until": "2026-03-01",
+            "value": "2249.64",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "filctem-b282-ccnl-attivita-minerarie-2025-2028",
+                  "title": "Ipotesi di rinnovo CCNL Attività Minerarie 2025-2028, 11 luglio 2025 (ASSORISORSE, FILCTEM, FEMCA, UILTEC), scansione firmata, copia FILCTEM-CGIL",
+                  "kind": "associazione",
+                  "url": "https://www.filctemcgil.it/images/download/CONTRATTI/miniere/250711_ATTIVITA%20MINERARIE_RINNOVO%20CCNL%202025-2028.pdf",
+                  "published_on": "2025-07-11",
+                  "sha256": "ac6d4ba308485a0ffde054a582207cc6d072dc99c08ca5d4334d3d9ca85e08ce"
+                },
+                "page": "8",
+                "section": "Art. 17 - Minimi di retribuzione, column 'Minimi da 01.12.25', row 4",
+                "quote": "4 2.228,16 145 2.249,64 2.314,09 2.400,01 2.476,27"
+              },
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2026-12-23T00:00:00Z",
+                "verification_status": "verified",
+                "effective_from": "2025-12-01",
+                "verified_by": "claude-opus-5-6",
+                "verified_at": "2026-12-23T00:00:00Z",
+                "review_id": "2026-12-23-ai-attivita-minerarie-renewal-2025"
+              },
+              "note": "Scanned PDF without a text layer: read on the page image; each minimo equals the one before plus the printed increment of p. 7, within a cent."
+            }
+          },
+          {
+            "valid_from": "2026-03-01",
+            "valid_until": "2027-01-01",
+            "value": "2314.09",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "filctem-b282-ccnl-attivita-minerarie-2025-2028",
+                  "title": "Ipotesi di rinnovo CCNL Attività Minerarie 2025-2028, 11 luglio 2025 (ASSORISORSE, FILCTEM, FEMCA, UILTEC), scansione firmata, copia FILCTEM-CGIL",
+                  "kind": "associazione",
+                  "url": "https://www.filctemcgil.it/images/download/CONTRATTI/miniere/250711_ATTIVITA%20MINERARIE_RINNOVO%20CCNL%202025-2028.pdf",
+                  "published_on": "2025-07-11",
+                  "sha256": "ac6d4ba308485a0ffde054a582207cc6d072dc99c08ca5d4334d3d9ca85e08ce"
+                },
+                "page": "8",
+                "section": "Art. 17 - Minimi di retribuzione, column 'Minimi da 01.03.26', row 4",
+                "quote": "4 2.228,16 145 2.249,64 2.314,09 2.400,01 2.476,27"
+              },
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2026-12-23T00:00:00Z",
+                "verification_status": "verified",
+                "effective_from": "2026-03-01",
+                "verified_by": "claude-opus-5-6",
+                "verified_at": "2026-12-23T00:00:00Z",
+                "review_id": "2026-12-23-ai-attivita-minerarie-renewal-2025"
+              },
+              "note": "Scanned PDF without a text layer: read on the page image; each minimo equals the one before plus the printed increment of p. 7, within a cent."
+            }
+          },
+          {
+            "valid_from": "2027-01-01",
+            "valid_until": "2028-01-01",
+            "value": "2400.01",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "filctem-b282-ccnl-attivita-minerarie-2025-2028",
+                  "title": "Ipotesi di rinnovo CCNL Attività Minerarie 2025-2028, 11 luglio 2025 (ASSORISORSE, FILCTEM, FEMCA, UILTEC), scansione firmata, copia FILCTEM-CGIL",
+                  "kind": "associazione",
+                  "url": "https://www.filctemcgil.it/images/download/CONTRATTI/miniere/250711_ATTIVITA%20MINERARIE_RINNOVO%20CCNL%202025-2028.pdf",
+                  "published_on": "2025-07-11",
+                  "sha256": "ac6d4ba308485a0ffde054a582207cc6d072dc99c08ca5d4334d3d9ca85e08ce"
+                },
+                "page": "8",
+                "section": "Art. 17 - Minimi di retribuzione, column 'Minimi da 01.01.27', row 4",
+                "quote": "4 2.228,16 145 2.249,64 2.314,09 2.400,01 2.476,27"
+              },
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2026-12-23T00:00:00Z",
+                "verification_status": "verified",
+                "effective_from": "2027-01-01",
+                "verified_by": "claude-opus-5-6",
+                "verified_at": "2026-12-23T00:00:00Z",
+                "review_id": "2026-12-23-ai-attivita-minerarie-renewal-2025"
+              },
+              "note": "Scanned PDF without a text layer: read on the page image; each minimo equals the one before plus the printed increment of p. 7, within a cent."
+            }
+          },
+          {
+            "valid_from": "2028-01-01",
+            "valid_until": null,
+            "value": "2476.27",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "filctem-b282-ccnl-attivita-minerarie-2025-2028",
+                  "title": "Ipotesi di rinnovo CCNL Attività Minerarie 2025-2028, 11 luglio 2025 (ASSORISORSE, FILCTEM, FEMCA, UILTEC), scansione firmata, copia FILCTEM-CGIL",
+                  "kind": "associazione",
+                  "url": "https://www.filctemcgil.it/images/download/CONTRATTI/miniere/250711_ATTIVITA%20MINERARIE_RINNOVO%20CCNL%202025-2028.pdf",
+                  "published_on": "2025-07-11",
+                  "sha256": "ac6d4ba308485a0ffde054a582207cc6d072dc99c08ca5d4334d3d9ca85e08ce"
+                },
+                "page": "8",
+                "section": "Art. 17 - Minimi di retribuzione, column 'Minimi da 01.01.28', row 4",
+                "quote": "4 2.228,16 145 2.249,64 2.314,09 2.400,01 2.476,27"
+              },
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2026-12-23T00:00:00Z",
+                "verification_status": "verified",
+                "effective_from": "2028-01-01",
+                "verified_by": "claude-opus-5-6",
+                "verified_at": "2026-12-23T00:00:00Z",
+                "review_id": "2026-12-23-ai-attivita-minerarie-renewal-2025"
+              },
+              "note": "Scanned PDF without a text layer: read on the page image; each minimo equals the one before plus the printed increment of p. 7, within a cent."
             }
           }
         ]
@@ -1454,7 +2300,7 @@
           },
           {
             "valid_from": "2025-01-01",
-            "valid_until": null,
+            "valid_until": "2025-12-01",
             "value": "2460.22",
             "provenance": {
               "status": "verified",
@@ -1482,6 +2328,134 @@
                 "review_id": "2026-10-17-ai-minimi"
               },
               "note": "Scanned PDF without a text layer: read by OCR (tesseract, Italian) and checked on the page image; each minimo equals the one before plus the printed increment of the scale."
+            }
+          },
+          {
+            "valid_from": "2025-12-01",
+            "valid_until": "2026-03-01",
+            "value": "2484.67",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "filctem-b282-ccnl-attivita-minerarie-2025-2028",
+                  "title": "Ipotesi di rinnovo CCNL Attività Minerarie 2025-2028, 11 luglio 2025 (ASSORISORSE, FILCTEM, FEMCA, UILTEC), scansione firmata, copia FILCTEM-CGIL",
+                  "kind": "associazione",
+                  "url": "https://www.filctemcgil.it/images/download/CONTRATTI/miniere/250711_ATTIVITA%20MINERARIE_RINNOVO%20CCNL%202025-2028.pdf",
+                  "published_on": "2025-07-11",
+                  "sha256": "ac6d4ba308485a0ffde054a582207cc6d072dc99c08ca5d4334d3d9ca85e08ce"
+                },
+                "page": "8",
+                "section": "Art. 17 - Minimi di retribuzione, column 'Minimi da 01.12.25', row 3",
+                "quote": "3 2.460,23 165 2.484,67 2.558,01 2.655,79 2.742,56"
+              },
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2026-12-23T00:00:00Z",
+                "verification_status": "verified",
+                "effective_from": "2025-12-01",
+                "verified_by": "claude-opus-5-6",
+                "verified_at": "2026-12-23T00:00:00Z",
+                "review_id": "2026-12-23-ai-attivita-minerarie-renewal-2025"
+              },
+              "note": "Scanned PDF without a text layer: read on the page image; each minimo equals the one before plus the printed increment of p. 7, within a cent."
+            }
+          },
+          {
+            "valid_from": "2026-03-01",
+            "valid_until": "2027-01-01",
+            "value": "2558.01",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "filctem-b282-ccnl-attivita-minerarie-2025-2028",
+                  "title": "Ipotesi di rinnovo CCNL Attività Minerarie 2025-2028, 11 luglio 2025 (ASSORISORSE, FILCTEM, FEMCA, UILTEC), scansione firmata, copia FILCTEM-CGIL",
+                  "kind": "associazione",
+                  "url": "https://www.filctemcgil.it/images/download/CONTRATTI/miniere/250711_ATTIVITA%20MINERARIE_RINNOVO%20CCNL%202025-2028.pdf",
+                  "published_on": "2025-07-11",
+                  "sha256": "ac6d4ba308485a0ffde054a582207cc6d072dc99c08ca5d4334d3d9ca85e08ce"
+                },
+                "page": "8",
+                "section": "Art. 17 - Minimi di retribuzione, column 'Minimi da 01.03.26', row 3",
+                "quote": "3 2.460,23 165 2.484,67 2.558,01 2.655,79 2.742,56"
+              },
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2026-12-23T00:00:00Z",
+                "verification_status": "verified",
+                "effective_from": "2026-03-01",
+                "verified_by": "claude-opus-5-6",
+                "verified_at": "2026-12-23T00:00:00Z",
+                "review_id": "2026-12-23-ai-attivita-minerarie-renewal-2025"
+              },
+              "note": "Scanned PDF without a text layer: read on the page image; each minimo equals the one before plus the printed increment of p. 7, within a cent."
+            }
+          },
+          {
+            "valid_from": "2027-01-01",
+            "valid_until": "2028-01-01",
+            "value": "2655.79",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "filctem-b282-ccnl-attivita-minerarie-2025-2028",
+                  "title": "Ipotesi di rinnovo CCNL Attività Minerarie 2025-2028, 11 luglio 2025 (ASSORISORSE, FILCTEM, FEMCA, UILTEC), scansione firmata, copia FILCTEM-CGIL",
+                  "kind": "associazione",
+                  "url": "https://www.filctemcgil.it/images/download/CONTRATTI/miniere/250711_ATTIVITA%20MINERARIE_RINNOVO%20CCNL%202025-2028.pdf",
+                  "published_on": "2025-07-11",
+                  "sha256": "ac6d4ba308485a0ffde054a582207cc6d072dc99c08ca5d4334d3d9ca85e08ce"
+                },
+                "page": "8",
+                "section": "Art. 17 - Minimi di retribuzione, column 'Minimi da 01.01.27', row 3",
+                "quote": "3 2.460,23 165 2.484,67 2.558,01 2.655,79 2.742,56"
+              },
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2026-12-23T00:00:00Z",
+                "verification_status": "verified",
+                "effective_from": "2027-01-01",
+                "verified_by": "claude-opus-5-6",
+                "verified_at": "2026-12-23T00:00:00Z",
+                "review_id": "2026-12-23-ai-attivita-minerarie-renewal-2025"
+              },
+              "note": "Scanned PDF without a text layer: read on the page image; each minimo equals the one before plus the printed increment of p. 7, within a cent."
+            }
+          },
+          {
+            "valid_from": "2028-01-01",
+            "valid_until": null,
+            "value": "2742.56",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "filctem-b282-ccnl-attivita-minerarie-2025-2028",
+                  "title": "Ipotesi di rinnovo CCNL Attività Minerarie 2025-2028, 11 luglio 2025 (ASSORISORSE, FILCTEM, FEMCA, UILTEC), scansione firmata, copia FILCTEM-CGIL",
+                  "kind": "associazione",
+                  "url": "https://www.filctemcgil.it/images/download/CONTRATTI/miniere/250711_ATTIVITA%20MINERARIE_RINNOVO%20CCNL%202025-2028.pdf",
+                  "published_on": "2025-07-11",
+                  "sha256": "ac6d4ba308485a0ffde054a582207cc6d072dc99c08ca5d4334d3d9ca85e08ce"
+                },
+                "page": "8",
+                "section": "Art. 17 - Minimi di retribuzione, column 'Minimi da 01.01.28', row 3",
+                "quote": "3 2.460,23 165 2.484,67 2.558,01 2.655,79 2.742,56"
+              },
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2026-12-23T00:00:00Z",
+                "verification_status": "verified",
+                "effective_from": "2028-01-01",
+                "verified_by": "claude-opus-5-6",
+                "verified_at": "2026-12-23T00:00:00Z",
+                "review_id": "2026-12-23-ai-attivita-minerarie-renewal-2025"
+              },
+              "note": "Scanned PDF without a text layer: read on the page image; each minimo equals the one before plus the printed increment of p. 7, within a cent."
             }
           }
         ]
@@ -1611,7 +2585,7 @@
           },
           {
             "valid_from": "2025-01-01",
-            "valid_until": null,
+            "valid_until": "2025-12-01",
             "value": "2768.11",
             "provenance": {
               "status": "verified",
@@ -1639,6 +2613,134 @@
                 "review_id": "2026-10-17-ai-minimi"
               },
               "note": "Scanned PDF without a text layer: read by OCR (tesseract, Italian) and checked on the page image; each minimo equals the one before plus the printed increment of the scale."
+            }
+          },
+          {
+            "valid_from": "2025-12-01",
+            "valid_until": "2026-03-01",
+            "value": "2796.26",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "filctem-b282-ccnl-attivita-minerarie-2025-2028",
+                  "title": "Ipotesi di rinnovo CCNL Attività Minerarie 2025-2028, 11 luglio 2025 (ASSORISORSE, FILCTEM, FEMCA, UILTEC), scansione firmata, copia FILCTEM-CGIL",
+                  "kind": "associazione",
+                  "url": "https://www.filctemcgil.it/images/download/CONTRATTI/miniere/250711_ATTIVITA%20MINERARIE_RINNOVO%20CCNL%202025-2028.pdf",
+                  "published_on": "2025-07-11",
+                  "sha256": "ac6d4ba308485a0ffde054a582207cc6d072dc99c08ca5d4334d3d9ca85e08ce"
+                },
+                "page": "8",
+                "section": "Art. 17 - Minimi di retribuzione, column 'Minimi da 01.12.25', row 2",
+                "quote": "2 2.768,11 190 2.796,26 2.880,70 2.993,30 3.093,22"
+              },
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2026-12-23T00:00:00Z",
+                "verification_status": "verified",
+                "effective_from": "2025-12-01",
+                "verified_by": "claude-opus-5-6",
+                "verified_at": "2026-12-23T00:00:00Z",
+                "review_id": "2026-12-23-ai-attivita-minerarie-renewal-2025"
+              },
+              "note": "Scanned PDF without a text layer: read on the page image; each minimo equals the one before plus the printed increment of p. 7, within a cent."
+            }
+          },
+          {
+            "valid_from": "2026-03-01",
+            "valid_until": "2027-01-01",
+            "value": "2880.70",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "filctem-b282-ccnl-attivita-minerarie-2025-2028",
+                  "title": "Ipotesi di rinnovo CCNL Attività Minerarie 2025-2028, 11 luglio 2025 (ASSORISORSE, FILCTEM, FEMCA, UILTEC), scansione firmata, copia FILCTEM-CGIL",
+                  "kind": "associazione",
+                  "url": "https://www.filctemcgil.it/images/download/CONTRATTI/miniere/250711_ATTIVITA%20MINERARIE_RINNOVO%20CCNL%202025-2028.pdf",
+                  "published_on": "2025-07-11",
+                  "sha256": "ac6d4ba308485a0ffde054a582207cc6d072dc99c08ca5d4334d3d9ca85e08ce"
+                },
+                "page": "8",
+                "section": "Art. 17 - Minimi di retribuzione, column 'Minimi da 01.03.26', row 2",
+                "quote": "2 2.768,11 190 2.796,26 2.880,70 2.993,30 3.093,22"
+              },
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2026-12-23T00:00:00Z",
+                "verification_status": "verified",
+                "effective_from": "2026-03-01",
+                "verified_by": "claude-opus-5-6",
+                "verified_at": "2026-12-23T00:00:00Z",
+                "review_id": "2026-12-23-ai-attivita-minerarie-renewal-2025"
+              },
+              "note": "Scanned PDF without a text layer: read on the page image; each minimo equals the one before plus the printed increment of p. 7, within a cent."
+            }
+          },
+          {
+            "valid_from": "2027-01-01",
+            "valid_until": "2028-01-01",
+            "value": "2993.30",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "filctem-b282-ccnl-attivita-minerarie-2025-2028",
+                  "title": "Ipotesi di rinnovo CCNL Attività Minerarie 2025-2028, 11 luglio 2025 (ASSORISORSE, FILCTEM, FEMCA, UILTEC), scansione firmata, copia FILCTEM-CGIL",
+                  "kind": "associazione",
+                  "url": "https://www.filctemcgil.it/images/download/CONTRATTI/miniere/250711_ATTIVITA%20MINERARIE_RINNOVO%20CCNL%202025-2028.pdf",
+                  "published_on": "2025-07-11",
+                  "sha256": "ac6d4ba308485a0ffde054a582207cc6d072dc99c08ca5d4334d3d9ca85e08ce"
+                },
+                "page": "8",
+                "section": "Art. 17 - Minimi di retribuzione, column 'Minimi da 01.01.27', row 2",
+                "quote": "2 2.768,11 190 2.796,26 2.880,70 2.993,30 3.093,22"
+              },
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2026-12-23T00:00:00Z",
+                "verification_status": "verified",
+                "effective_from": "2027-01-01",
+                "verified_by": "claude-opus-5-6",
+                "verified_at": "2026-12-23T00:00:00Z",
+                "review_id": "2026-12-23-ai-attivita-minerarie-renewal-2025"
+              },
+              "note": "Scanned PDF without a text layer: read on the page image; each minimo equals the one before plus the printed increment of p. 7, within a cent."
+            }
+          },
+          {
+            "valid_from": "2028-01-01",
+            "valid_until": null,
+            "value": "3093.22",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "filctem-b282-ccnl-attivita-minerarie-2025-2028",
+                  "title": "Ipotesi di rinnovo CCNL Attività Minerarie 2025-2028, 11 luglio 2025 (ASSORISORSE, FILCTEM, FEMCA, UILTEC), scansione firmata, copia FILCTEM-CGIL",
+                  "kind": "associazione",
+                  "url": "https://www.filctemcgil.it/images/download/CONTRATTI/miniere/250711_ATTIVITA%20MINERARIE_RINNOVO%20CCNL%202025-2028.pdf",
+                  "published_on": "2025-07-11",
+                  "sha256": "ac6d4ba308485a0ffde054a582207cc6d072dc99c08ca5d4334d3d9ca85e08ce"
+                },
+                "page": "8",
+                "section": "Art. 17 - Minimi di retribuzione, column 'Minimi da 01.01.28', row 2",
+                "quote": "2 2.768,11 190 2.796,26 2.880,70 2.993,30 3.093,22"
+              },
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2026-12-23T00:00:00Z",
+                "verification_status": "verified",
+                "effective_from": "2028-01-01",
+                "verified_by": "claude-opus-5-6",
+                "verified_at": "2026-12-23T00:00:00Z",
+                "review_id": "2026-12-23-ai-attivita-minerarie-renewal-2025"
+              },
+              "note": "Scanned PDF without a text layer: read on the page image; each minimo equals the one before plus the printed increment of p. 7, within a cent."
             }
           }
         ]
@@ -1768,7 +2870,7 @@
           },
           {
             "valid_from": "2025-01-01",
-            "valid_until": null,
+            "valid_until": "2025-12-01",
             "value": "2991.12",
             "provenance": {
               "status": "verified",
@@ -1796,6 +2898,134 @@
                 "review_id": "2026-10-17-ai-minimi"
               },
               "note": "Scanned PDF without a text layer: read by OCR (tesseract, Italian) and checked on the page image; each minimo equals the one before plus the printed increment of the scale."
+            }
+          },
+          {
+            "valid_from": "2025-12-01",
+            "valid_until": "2026-03-01",
+            "value": "3021.79",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "filctem-b282-ccnl-attivita-minerarie-2025-2028",
+                  "title": "Ipotesi di rinnovo CCNL Attività Minerarie 2025-2028, 11 luglio 2025 (ASSORISORSE, FILCTEM, FEMCA, UILTEC), scansione firmata, copia FILCTEM-CGIL",
+                  "kind": "associazione",
+                  "url": "https://www.filctemcgil.it/images/download/CONTRATTI/miniere/250711_ATTIVITA%20MINERARIE_RINNOVO%20CCNL%202025-2028.pdf",
+                  "published_on": "2025-07-11",
+                  "sha256": "ac6d4ba308485a0ffde054a582207cc6d072dc99c08ca5d4334d3d9ca85e08ce"
+                },
+                "page": "8",
+                "section": "Art. 17 - Minimi di retribuzione, column 'Minimi da 01.12.25', row 1",
+                "quote": "1 2.991,12 207 3.021,79 3.113,79 3.236,45 3.345,32"
+              },
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2026-12-23T00:00:00Z",
+                "verification_status": "verified",
+                "effective_from": "2025-12-01",
+                "verified_by": "claude-opus-5-6",
+                "verified_at": "2026-12-23T00:00:00Z",
+                "review_id": "2026-12-23-ai-attivita-minerarie-renewal-2025"
+              },
+              "note": "Scanned PDF without a text layer: read on the page image; each minimo equals the one before plus the printed increment of p. 7, within a cent."
+            }
+          },
+          {
+            "valid_from": "2026-03-01",
+            "valid_until": "2027-01-01",
+            "value": "3113.79",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "filctem-b282-ccnl-attivita-minerarie-2025-2028",
+                  "title": "Ipotesi di rinnovo CCNL Attività Minerarie 2025-2028, 11 luglio 2025 (ASSORISORSE, FILCTEM, FEMCA, UILTEC), scansione firmata, copia FILCTEM-CGIL",
+                  "kind": "associazione",
+                  "url": "https://www.filctemcgil.it/images/download/CONTRATTI/miniere/250711_ATTIVITA%20MINERARIE_RINNOVO%20CCNL%202025-2028.pdf",
+                  "published_on": "2025-07-11",
+                  "sha256": "ac6d4ba308485a0ffde054a582207cc6d072dc99c08ca5d4334d3d9ca85e08ce"
+                },
+                "page": "8",
+                "section": "Art. 17 - Minimi di retribuzione, column 'Minimi da 01.03.26', row 1",
+                "quote": "1 2.991,12 207 3.021,79 3.113,79 3.236,45 3.345,32"
+              },
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2026-12-23T00:00:00Z",
+                "verification_status": "verified",
+                "effective_from": "2026-03-01",
+                "verified_by": "claude-opus-5-6",
+                "verified_at": "2026-12-23T00:00:00Z",
+                "review_id": "2026-12-23-ai-attivita-minerarie-renewal-2025"
+              },
+              "note": "Scanned PDF without a text layer: read on the page image; each minimo equals the one before plus the printed increment of p. 7, within a cent."
+            }
+          },
+          {
+            "valid_from": "2027-01-01",
+            "valid_until": "2028-01-01",
+            "value": "3236.45",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "filctem-b282-ccnl-attivita-minerarie-2025-2028",
+                  "title": "Ipotesi di rinnovo CCNL Attività Minerarie 2025-2028, 11 luglio 2025 (ASSORISORSE, FILCTEM, FEMCA, UILTEC), scansione firmata, copia FILCTEM-CGIL",
+                  "kind": "associazione",
+                  "url": "https://www.filctemcgil.it/images/download/CONTRATTI/miniere/250711_ATTIVITA%20MINERARIE_RINNOVO%20CCNL%202025-2028.pdf",
+                  "published_on": "2025-07-11",
+                  "sha256": "ac6d4ba308485a0ffde054a582207cc6d072dc99c08ca5d4334d3d9ca85e08ce"
+                },
+                "page": "8",
+                "section": "Art. 17 - Minimi di retribuzione, column 'Minimi da 01.01.27', row 1",
+                "quote": "1 2.991,12 207 3.021,79 3.113,79 3.236,45 3.345,32"
+              },
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2026-12-23T00:00:00Z",
+                "verification_status": "verified",
+                "effective_from": "2027-01-01",
+                "verified_by": "claude-opus-5-6",
+                "verified_at": "2026-12-23T00:00:00Z",
+                "review_id": "2026-12-23-ai-attivita-minerarie-renewal-2025"
+              },
+              "note": "Scanned PDF without a text layer: read on the page image; each minimo equals the one before plus the printed increment of p. 7, within a cent."
+            }
+          },
+          {
+            "valid_from": "2028-01-01",
+            "valid_until": null,
+            "value": "3345.32",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "filctem-b282-ccnl-attivita-minerarie-2025-2028",
+                  "title": "Ipotesi di rinnovo CCNL Attività Minerarie 2025-2028, 11 luglio 2025 (ASSORISORSE, FILCTEM, FEMCA, UILTEC), scansione firmata, copia FILCTEM-CGIL",
+                  "kind": "associazione",
+                  "url": "https://www.filctemcgil.it/images/download/CONTRATTI/miniere/250711_ATTIVITA%20MINERARIE_RINNOVO%20CCNL%202025-2028.pdf",
+                  "published_on": "2025-07-11",
+                  "sha256": "ac6d4ba308485a0ffde054a582207cc6d072dc99c08ca5d4334d3d9ca85e08ce"
+                },
+                "page": "8",
+                "section": "Art. 17 - Minimi di retribuzione, column 'Minimi da 01.01.28', row 1",
+                "quote": "1 2.991,12 207 3.021,79 3.113,79 3.236,45 3.345,32"
+              },
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2026-12-23T00:00:00Z",
+                "verification_status": "verified",
+                "effective_from": "2028-01-01",
+                "verified_by": "claude-opus-5-6",
+                "verified_at": "2026-12-23T00:00:00Z",
+                "review_id": "2026-12-23-ai-attivita-minerarie-renewal-2025"
+              },
+              "note": "Scanned PDF without a text layer: read on the page image; each minimo equals the one before plus the printed increment of p. 7, within a cent."
             }
           }
         ]
@@ -1925,7 +3155,7 @@
           },
           {
             "valid_from": "2025-01-01",
-            "valid_until": null,
+            "valid_until": "2025-12-01",
             "value": "3037.95",
             "provenance": {
               "status": "verified",
@@ -1954,10 +3184,212 @@
               },
               "note": "Scanned PDF without a text layer: read by OCR (tesseract, Italian) and checked on the page image; each minimo equals the one before plus the printed increment of the scale."
             }
+          },
+          {
+            "valid_from": "2025-12-01",
+            "valid_until": "2026-03-01",
+            "value": "3069.75",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "filctem-b282-ccnl-attivita-minerarie-2025-2028",
+                  "title": "Ipotesi di rinnovo CCNL Attività Minerarie 2025-2028, 11 luglio 2025 (ASSORISORSE, FILCTEM, FEMCA, UILTEC), scansione firmata, copia FILCTEM-CGIL",
+                  "kind": "associazione",
+                  "url": "https://www.filctemcgil.it/images/download/CONTRATTI/miniere/250711_ATTIVITA%20MINERARIE_RINNOVO%20CCNL%202025-2028.pdf",
+                  "published_on": "2025-07-11",
+                  "sha256": "ac6d4ba308485a0ffde054a582207cc6d072dc99c08ca5d4334d3d9ca85e08ce"
+                },
+                "page": "8",
+                "section": "Art. 17 - Minimi di retribuzione, column 'Minimi da 01.12.25', row 1S",
+                "quote": "1S 3.037,90 215 3.069,75 3.165,31 3.292,71 3.412,16"
+              },
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2026-12-23T00:00:00Z",
+                "verification_status": "verified",
+                "effective_from": "2025-12-01",
+                "verified_by": "claude-opus-5-6",
+                "verified_at": "2026-12-23T00:00:00Z",
+                "review_id": "2026-12-23-ai-attivita-minerarie-renewal-2025"
+              },
+              "note": "Scanned PDF without a text layer: read on the page image; each minimo equals the one before plus the printed increment of p. 7, within a cent."
+            }
+          },
+          {
+            "valid_from": "2026-03-01",
+            "valid_until": "2027-01-01",
+            "value": "3165.31",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "filctem-b282-ccnl-attivita-minerarie-2025-2028",
+                  "title": "Ipotesi di rinnovo CCNL Attività Minerarie 2025-2028, 11 luglio 2025 (ASSORISORSE, FILCTEM, FEMCA, UILTEC), scansione firmata, copia FILCTEM-CGIL",
+                  "kind": "associazione",
+                  "url": "https://www.filctemcgil.it/images/download/CONTRATTI/miniere/250711_ATTIVITA%20MINERARIE_RINNOVO%20CCNL%202025-2028.pdf",
+                  "published_on": "2025-07-11",
+                  "sha256": "ac6d4ba308485a0ffde054a582207cc6d072dc99c08ca5d4334d3d9ca85e08ce"
+                },
+                "page": "8",
+                "section": "Art. 17 - Minimi di retribuzione, column 'Minimi da 01.03.26', row 1S",
+                "quote": "1S 3.037,90 215 3.069,75 3.165,31 3.292,71 3.412,16"
+              },
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2026-12-23T00:00:00Z",
+                "verification_status": "verified",
+                "effective_from": "2026-03-01",
+                "verified_by": "claude-opus-5-6",
+                "verified_at": "2026-12-23T00:00:00Z",
+                "review_id": "2026-12-23-ai-attivita-minerarie-renewal-2025"
+              },
+              "note": "Scanned PDF without a text layer: read on the page image; each minimo equals the one before plus the printed increment of p. 7, within a cent."
+            }
+          },
+          {
+            "valid_from": "2027-01-01",
+            "valid_until": "2028-01-01",
+            "value": "3292.71",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "filctem-b282-ccnl-attivita-minerarie-2025-2028",
+                  "title": "Ipotesi di rinnovo CCNL Attività Minerarie 2025-2028, 11 luglio 2025 (ASSORISORSE, FILCTEM, FEMCA, UILTEC), scansione firmata, copia FILCTEM-CGIL",
+                  "kind": "associazione",
+                  "url": "https://www.filctemcgil.it/images/download/CONTRATTI/miniere/250711_ATTIVITA%20MINERARIE_RINNOVO%20CCNL%202025-2028.pdf",
+                  "published_on": "2025-07-11",
+                  "sha256": "ac6d4ba308485a0ffde054a582207cc6d072dc99c08ca5d4334d3d9ca85e08ce"
+                },
+                "page": "8",
+                "section": "Art. 17 - Minimi di retribuzione, column 'Minimi da 01.01.27', row 1S",
+                "quote": "1S 3.037,90 215 3.069,75 3.165,31 3.292,71 3.412,16"
+              },
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2026-12-23T00:00:00Z",
+                "verification_status": "verified",
+                "effective_from": "2027-01-01",
+                "verified_by": "claude-opus-5-6",
+                "verified_at": "2026-12-23T00:00:00Z",
+                "review_id": "2026-12-23-ai-attivita-minerarie-renewal-2025"
+              },
+              "note": "Scanned PDF without a text layer: read on the page image; each minimo equals the one before plus the printed increment of p. 7, within a cent."
+            }
+          },
+          {
+            "valid_from": "2028-01-01",
+            "valid_until": null,
+            "value": "3412.16",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "filctem-b282-ccnl-attivita-minerarie-2025-2028",
+                  "title": "Ipotesi di rinnovo CCNL Attività Minerarie 2025-2028, 11 luglio 2025 (ASSORISORSE, FILCTEM, FEMCA, UILTEC), scansione firmata, copia FILCTEM-CGIL",
+                  "kind": "associazione",
+                  "url": "https://www.filctemcgil.it/images/download/CONTRATTI/miniere/250711_ATTIVITA%20MINERARIE_RINNOVO%20CCNL%202025-2028.pdf",
+                  "published_on": "2025-07-11",
+                  "sha256": "ac6d4ba308485a0ffde054a582207cc6d072dc99c08ca5d4334d3d9ca85e08ce"
+                },
+                "page": "8",
+                "section": "Art. 17 - Minimi di retribuzione, column 'Minimi da 01.01.28', row 1S",
+                "quote": "1S 3.037,90 215 3.069,75 3.165,31 3.292,71 3.412,16"
+              },
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2026-12-23T00:00:00Z",
+                "verification_status": "verified",
+                "effective_from": "2028-01-01",
+                "verified_by": "claude-opus-5-6",
+                "verified_at": "2026-12-23T00:00:00Z",
+                "review_id": "2026-12-23-ai-attivita-minerarie-renewal-2025"
+              },
+              "note": "Scanned PDF without a text layer: read on the page image; each minimo equals the one before plus the printed increment of p. 7, within a cent."
+            }
           }
         ]
       },
-      "fixed_allowances": [],
+      "fixed_allowances": [
+        {
+          "code": "IND_FUNZIONE_QUADRO",
+          "description": "Indennità di funzione dei quadri (art. 15 c. 9): 70,00 euro from 2020, 20,00 more with the renewal of 2025",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2022-04-01",
+                "valid_until": "2025-04-01",
+                "value": "70.00",
+                "provenance": {
+                  "status": "verified",
+                  "location": {
+                    "source_document": {
+                      "document_id": "filctem-minerarie-rinnovo-2019",
+                      "title": "Rinnovo CCNL Attività Minerarie 11 aprile 2019 (FILCTEM, scansione)",
+                      "kind": "associazione",
+                      "url": "https://www.filctemcgil.it/images/download/CONTRATTI/miniere/190411_MINIERE_RINNOVO%20CCNL%202019-2022.pdf",
+                      "sha256": "ad2f8ee45a8c31e361f5703200bc715cbccb7529d773ab40c393fa64d4e89cd1"
+                    },
+                    "page": "4",
+                    "section": "Articolo 15 - Quadri",
+                    "quote": "L'indennità Quadri è aumenta ad Euro 70 mensili a far data dal 1 gennaio 2020."
+                  },
+                  "transformation": "EUR 70.00 a month from 1 January 2020; the series starts with the first table of the level. The renewal of 2022 does not change it.",
+                  "extraction": {
+                    "method": "ai",
+                    "model": "claude-opus-5-6",
+                    "extraction_timestamp": "2026-12-23T00:00:00Z",
+                    "verification_status": "verified",
+                    "effective_from": "2020-01-01",
+                    "verified_by": "claude-opus-5-6",
+                    "verified_at": "2026-12-23T00:00:00Z",
+                    "review_id": "2026-12-23-ai-attivita-minerarie-renewal-2025"
+                  }
+                }
+              },
+              {
+                "valid_from": "2025-04-01",
+                "valid_until": null,
+                "value": "90.00"
+              }
+            ]
+          },
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "filctem-b282-ccnl-attivita-minerarie-2025-2028",
+                "title": "Ipotesi di rinnovo CCNL Attività Minerarie 2025-2028, 11 luglio 2025 (ASSORISORSE, FILCTEM, FEMCA, UILTEC), scansione firmata, copia FILCTEM-CGIL",
+                "kind": "associazione",
+                "url": "https://www.filctemcgil.it/images/download/CONTRATTI/miniere/250711_ATTIVITA%20MINERARIE_RINNOVO%20CCNL%202025-2028.pdf",
+                "published_on": "2025-07-11",
+                "sha256": "ac6d4ba308485a0ffde054a582207cc6d072dc99c08ca5d4334d3d9ca85e08ce"
+              },
+              "page": "7",
+              "section": "Quadri",
+              "quote": "si coglie l'opportunità di valorizzare maggiormente i ruoli dei quadri riconoscendo un aumento relativo alla loro indennità di 20 euro lordi mensili."
+            },
+            "transformation": "70.00 + 20.00 = 90.00 a month, for the whole level 1S: the qualifica of quadro 'viene riconosciuta ai lavoratori inquadrati nel 1° livello S' (art. 15 c. 2 of the text of 2004). It is part of the monthly pay (parte impiegati art. 6 c. 1), so also of the thirteenth (art. 8), and of the TFR base (art. 15 c. 2, last item).",
+            "note": "The clause states no date: the general criterion takes the start of the contract, 1 April 2025 (art. 53), the reading that favours the worker; from the signature, 11 July 2025, the difference is EUR 20.00 a month for April to June 2025 and part of July. No month of 2026 depends on it. The allowance absorbs the ERS the worker had before (art. 15 c. 9), an individual element. The percentages of an apprentice apply to minimo, contingenza and EDR only (text of 2004, art. 25 D 9): this allowance is not reduced.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-23T00:00:00Z",
+              "verification_status": "verified",
+              "effective_from": "2025-04-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T00:00:00Z",
+              "review_id": "2026-12-23-ai-attivita-minerarie-renewal-2025"
+            }
+          },
+          "apprenticeship_pct_relevant": false
+        }
+      ],
       "provenance": {
         "status": "assumed",
         "location": {
@@ -1986,7 +3418,7 @@
     "effective_until": null,
     "source": "https://www.filctemcgil.it/images/download/CONTRATTI/miniere/220713_ATTIVITA%20MINERARIE_RINNOVO%20CCNL%202022-2025.pdf",
     "verification_status": "unverified",
-    "source_hash": "fa45e5b486b3d1159c9e48d403c6a61b2c2c8ed2238093130a6f72f262a4c2a6",
+    "source_hash": "abbb13251c3b28c7a200845914a85d2d97acbdf529071c8acbbd9e23f9530a44",
     "published_at": "2026-09-18",
     "source_type": "contracting_party"
   },

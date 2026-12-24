@@ -32,6 +32,7 @@ __all__ = [
 _MATERNITY = "maternity_leave"
 _INJURY = "workplace_injury"
 _PATERNITY = "paternity_leave"
+_ZERO = Decimal(0)
 #: Most working days of a paternity leave: those of a multiple birth.
 #: Twenty statutory days of a multiple birth and the days a CCNL adds.
 _MAX_PATERNITY_DAYS = 25
@@ -70,9 +71,7 @@ class MaternityVariablePay:
         if self.kind not in _VARIABLE_KINDS:
             msg = "unknown maternity variable pay kind"
             raise InvalidInputError(
-                msg,
-                field="MaternityVariablePay.kind",
-                feature=_MATERNITY,
+                msg, field="MaternityVariablePay.kind", feature=_MATERNITY
             )
         require_decimal(
             self.monthly_amount,
@@ -84,7 +83,7 @@ class MaternityVariablePay:
 
 @dataclass(frozen=True, slots=True)
 class MaternityLeaveEvent:
-    """A compulsory maternity leave (congedo di maternità).
+    """A compulsory maternity leave, or the father's in its place (art. 28).
 
     Attributes:
         started_on: First day of the leave.
@@ -128,22 +127,15 @@ class MaternityLeaveEvent:
             feature=_MATERNITY,
             optional=True,
         )
+        field = "MaternityLeaveEvent.variable_pay"
         if not isinstance(self.variable_pay, tuple) or any(
             not isinstance(item, MaternityVariablePay) for item in self.variable_pay
         ):
             msg = "variable_pay must be a tuple of MaternityVariablePay"
-            raise InvalidInputError(
-                msg,
-                field="MaternityLeaveEvent.variable_pay",
-                feature=_MATERNITY,
-            )
+            raise InvalidInputError(msg, field=field, feature=_MATERNITY)
         if len({item.kind for item in self.variable_pay}) != len(self.variable_pay):
             msg = "variable_pay kinds must be unique"
-            raise InvalidInputError(
-                msg,
-                field="MaternityLeaveEvent.variable_pay",
-                feature=_MATERNITY,
-            )
+            raise InvalidInputError(msg, field=field, feature=_MATERNITY)
         if self.ended_on < self.started_on:
             msg = "MaternityLeaveEvent.ended_on must not precede started_on"
             raise InvalidInputError(
@@ -265,16 +257,24 @@ class WorkInjuryEvent:
     Attributes:
         injury_on: Day of the injury, paid in full by the employer.
         ended_on: Last day of the inability.
+        inail_extra_months_pay: Daily pay of the 13th and the further extra
+            months in the INAIL base; ``None`` unknown (a notice if withheld).
+        inail_ferie_pay: Daily pay of the ferie in the INAIL base, likewise.
 
     Raises:
-        InvalidInputError: When a day is not a date or the inability ends
-            before the injury.
+        InvalidInputError: When a field is not of its type or the inability
+            ends before the injury.
     """
 
     injury_on: date
     ended_on: date
+    inail_extra_months_pay: Decimal | None = None
+    inail_ferie_pay: Decimal | None = None
 
     def __post_init__(self) -> None:  # noqa: D105
+        for name in ("inail_extra_months_pay", "inail_ferie_pay"):
+            path, value = f"WorkInjuryEvent.{name}", getattr(self, name)
+            require_decimal(value, path, feature=_INJURY, minimum=_ZERO, optional=True)
         for name in ("injury_on", "ended_on"):
             require_date(
                 getattr(self, name), f"WorkInjuryEvent.{name}", feature=_INJURY

@@ -97,6 +97,14 @@ an element or a group:
 | the fund is named | employer share to `bilateral_fund_employer`, INPS solidarity on it (10% for a health fund) to `employer_contributions`, worker share withheld to `bilateral_fund_employee` and, for a health fund, taken out of the IRPEF base (TUIR art. 51 c. 2 lett. a); on the extra months only when the CCNL says so |
 | the fund is not named | the elemento distinto as an earning in the INPS and IRPEF bases (and the TFR base when the CCNL says so), on the extra months when it is due "per 14 mensilità" |
 
+A CCNL may owe a contribution and leave its measure to agreements it does not
+print (Commercio art. 259, the contributo di assistenza contrattuale,
+`ascom_covelco`). The employer that pays it names the fund and states the
+rate: `EmployerProfile.fund_rates={"ascom_covelco": FundRate(employer, worker,
+FundRateBase.MINIMUM)}`, `MONTHLY_PAY` for a share of the gross pay. Named
+without a rate, nothing is posted, with the non-blocking notice
+`contractual_fund_rate_unknown`; not named, nothing is posted.
+
 The shares are per capita: a fixed share is due in full whatever the part
 time, a share in percent follows the minimo of the run. A health fund is
 owed for every month of the employment, the months of a vertical part time
@@ -104,10 +112,67 @@ not worked included (Fondo Est, FAQ "part time verticale": "sia per i mesi
 di effettivo svolgimento dell'attività lavorativa, sia per i mesi non
 lavorati"): such a month posts the employer share and its solidarity, and
 does not withhold the worker share from a payslip without pay; the
-non-blocking notice `contractual_fund_share_not_withheld` names the funds,
-whose worker share the employer recovers as agreed with the worker. The
-contractual contribution of a CCNL to its pension fund, the bilateral
-bodies and the elements are not owed in such a month. The element is pay:
+non-blocking notice `contractual_fund_share_not_withheld` names the funds.
+The texts do not say what becomes of that share: not withholding it is our
+reading, and in the other one it stays a debt of the worker, which the
+employer recovers as agreed with the worker.
+
+A fund whose regulation suspends the contribution in an unpaid leave
+(`suspended_in_unpaid_leave`: Fondo Est, Regolamento delle attività art. 3)
+posts no share, neither of the employer nor of the worker, in a month wholly
+in one. The kind of leave decides, not the pay:
+
+| Month wholly in | Fondo Est |
+|---|---|
+| an absence no pay is due for (`no_pay_due`) | suspended |
+| a parental leave, with the INPS indemnity or without | suspended (circular 2/2010, FAQ "maternità facoltativa") |
+| a sickness past the comporto | suspended (circular 2/2010, "aspettativa non retribuita per malattia"); that the days past the comporto are such a leave is our reading |
+| a sickness within the comporto, paid or not | due |
+| a disciplinary suspension, an unjustified absence or a strike | due: none is a leave; our reading |
+| a maternity leave, compulsory or anticipated | due (FAQ) |
+| another leave INPS or INAIL indemnifies | due: the fund does not list it; our reading |
+
+FONTUR (Terme) has the same clause (regulation art. 4 c. 4), so its shares of
+10.00 and 2.00 EUR stop too, with the same leaves as our reading. The year is
+paid by 31 January and no clause gives an instalment back: a firm that has paid
+it bears 11.00 EUR for the month, the solidarity contribution included.
+
+ASTER (Terziario Confesercenti) suspends its 13.00 and 2.00 EUR too: the FAQ
+of the fund says so of its Regolamento, which is not published. Which leaves
+count is the reading of the table above.
+
+### Enrolment fee of a health fund (*quota una tantum*)
+
+Some funds charge the employer a fee once (`ContractualFund.enrolment_fee`).
+It is a cost of the firm, with the 10% solidarity contribution on it, and never
+touches the pay of the worker. A run charges it only for a fund the employer
+pays, also when the first month is wholly in an unpaid leave, which suspends
+the monthly shares alone. Who owes it depends on the clause:
+
+| Clause | Example | The run charges it | Not stated |
+|---|---|---|---|
+| at the enrolment, no word on an earlier one | Qu.A.S. in Commercio, 285.90 | in the month of hiring | |
+| at the first enrolment of the worker (`first_only`) | Fontur in Terme, 15.00; Fondo Est in Pubblici esercizi and FIAVET, 15.00 (8.00 part time); Qu.A.S. in Turismo, 340.00 | in the month of hiring, unless `Employment.funds_joined_before` names the fund | charged, with the non-blocking notice `fund_first_enrolment_unknown` and the amount |
+| when the firm first joins (`firm_joining`) | Fondo Est in Commercio and Autoscuole, 30.00 | in the month `EmployerProfile.funds_joined_on` gives for the fund, for each worker in force and not enrolled before | not charged, with the non-blocking notice `fund_firm_joining_unknown` and the amount, in the month of hiring |
+
+A worker in service when a fund starts (Terme, 1 January 2025) is not charged
+by any run.
+
+A month partly in a leave owes the whole contribution: the month "non può essere
+frazionato" (FAQ, on the month of leaving). The regulation leaves the employer free to go on paying at its own cost: the non-blocking notice
+`contractual_fund_suspended_in_unpaid_leave` says so, with the monthly amount
+and the leaves it covers.
+
+A month whose absences without pay or unpaid sickness leave nothing to pay
+has a payslip at zero:
+
+- a fund not suspended is read like a month of vertical part time not worked:
+  the fixed employer share is owed, the worker share is not withheld;
+- a share in percent (the bilateral bodies, Co.Ve.L.Co. "sulle retribuzioni
+  corrisposte", the contractual contribution to a pension fund) and the
+  elements in place of a fund are zero with the pay.
+
+The element is pay:
 part time, a partial month and the ratei of an extra month scale it, unless
 the CCNL owes it in full (`alternative_scaled: false`). A yearly amount
 (`annual`, e.g. Qu.A.S.) is charged a twelfth a month. Funds that are

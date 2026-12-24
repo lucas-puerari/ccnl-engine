@@ -20,13 +20,9 @@ from decimal import Decimal
 from typing import TYPE_CHECKING
 
 from ccnl_engine.absence.insured.base.rules import leave_base, run_daily_base
-from ccnl_engine.absence.insured.handlers import (
-    _decision,
-    _no_quota,
-    _not_modelled,
-    _span,
-)
+from ccnl_engine.absence.insured.handlers import _decision, _span
 from ccnl_engine.absence.insured.hours.rules import hours_pay
+from ccnl_engine.absence.insured.issue.rules import no_quota, not_modelled
 from ccnl_engine.absence.insured.parental.handlers import (
     PARENTAL,
     PARENTAL_BASE_LIMITATION,
@@ -80,7 +76,7 @@ def _handle_hourly_parental(
     terms = ctx.insured
     span = _span(event, terms, PARENTAL)
     if terms is None or terms.pay is None:
-        return _no_quota(PARENTAL)
+        return no_quota(PARENTAL)
     rates = terms.rates.parental
     days, unknown = allocate_hours(event, rates, _day_hours(event, terms))
     base = leave_base(
@@ -101,7 +97,7 @@ def _handle_hourly_parental(
     rule = None if terms.rules is None else terms.rules.parental
     stated = _stated(terms, rule)
     issues: list[CalculationIssue] = [
-        *([] if stated else [_not_modelled(PARENTAL)]),
+        *([] if stated else [not_modelled(PARENTAL)]),
         *base.issues,
         *terms.payer(PARENTAL),
     ]

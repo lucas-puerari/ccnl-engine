@@ -95,18 +95,23 @@ class FixedTerm:
             business open all year).  ``None`` means not known: a CCNL that
             spares such contracts its new-hire ramp of the permits (art.
             114 c. 5) applies it and marks the balance inexact.
-        planned_months: Length of the contract in months as agreed
-            ("durata prevista"), for a CCNL that scales the sickness of a
-            short contract by it (Chimica art. 40 B-C: up to 9 months, 1,
-            2 and 3 years).  ``None`` means not known: a sickness episode
-            such a CCNL scales raises ``MissingRequiredFactError``.
+        planned_months: Length of the contract in months as agreed, its
+            extensions included ("durata prevista"), for a CCNL that scales
+            the sickness of a short contract by it (Chimica art. 40 B-C: up
+            to 9 months, 1, 2 and 3 years).  ``None`` means not known:
+            a sickness episode such a CCNL scales raises
+            ``MissingRequiredFactError``, or has a ``missing_fact`` blocker
+            where the CCNL scales the days in direct proportion
+            (Federmeccanica Titolo I art. 4).
         term_ends_on: Last day of the term agreed in the contract ("termine
-            del periodo di ingaggio"), for a CCNL that pays the remaining
-            pay of a contract ended before it (Turismo art. 211, Pubblici
-            esercizi arts. 96-97), or raises the pay by the length of the
-            engagement (Pubblici esercizi art. 95).  ``None`` means not
-            known: the run of such an end has a ``missing_fact`` blocker,
-            a run of such a raise raises ``MissingRequiredFactError``.
+            del periodo di ingaggio"), its extensions included, for the
+            surcharge of the days past it (D.Lgs. 81/2015 art. 22) and for a
+            CCNL that pays the remaining pay of a contract ended before it
+            (Turismo art. 211, Pubblici esercizi arts. 96-97), or raises the
+            pay by the length of the engagement (Pubblici esercizi art. 95).
+            ``None`` means not known: the run of such an end has a
+            ``missing_fact`` blocker, a run of such a raise raises
+            ``MissingRequiredFactError``.
 
     Raises:
         InvalidInputError: When ``renewals`` or ``qualifying_years`` is not
