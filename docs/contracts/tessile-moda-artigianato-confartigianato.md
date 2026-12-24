@@ -58,7 +58,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Last renewal** | 2024-07-16 |
-| **Last review** | 2026-12-23 |
+| **Last review** | 2026-12-24 |
 | **Latest salary tranche** | 2026-10-01 |
 
 ## Review history
@@ -85,6 +85,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-12-22 | claude-opus-5-6 (ai) | Art. 103 (PDF pp. 121-123, page images): the tables, read a second time by an independent reader, and the sentence on the TFR. | confirmed | The days of every table agree with the second reading.<br>The provenance now says that the indemnity in the TFR base is a worker-favourable reading: the sentence names the period of notice alone. |
 | 2026-12-23 | claude-opus-5-6 (ai) | Art. 110, Malattia professionale e infortunio sul lavoro (operai, Area Tessile-Moda), PDF pp. 127; 132; 117; 118-119, on the page images: the pay of a work injury. | corrected | Arts. 98, 110 and 118 pay a work injury in full, by sector and category: none of it was in the file, and a work injury was paid the measures of the law alone. |
 | 2026-12-23 | claude-opus-5-6 (ai) | Art. 98, PDF pp. 116-118, on the page images: the sickness pay of the chemical, glass and ceramics sectors. | corrected | The three sectors were paid as the operai of the textile area (art. 109): short illnesses too little, the first three days of the ceramics operai too much (80% for 65%), the impiegati of ceramics out of the law. |
+| 2026-12-24 | claude-opus-5-6 (ai) | Art. 29 (PDF p. 28) and art. 119 (p. 133) read on the page images. | corrected | The 20.66 asked for the role 'quadro_occhialeria' beside the category: a quadro of level 6 stated by the category alone was not paid it. The role is replaced by the category. |
 
 ## Salary table
 
@@ -178,7 +179,7 @@ Each simplification below is a model limitation of the registry. An open limitat
     **Remediation:** Resolved (review of 2026-12-07): the four other sector tables are modelled from the page images, checked against the printed increases, and the levels a table lacks are rejected.
 
 !!! note "tessile-moda-artigianato-confartigianato/chimica_ceramica_level_rules · seniority · impact yes · resolved"
-    SUB-SECTOR RULES (chimica and ceramica, art. 67-68, stesura 16 July 2024 pp. 89-95, 133-134): five biennial increments by sector and level and three apprenticeship groups each; apprentices 6 EUR per increment from 2025. The impiegati amministrativi of every sector take the track impiegati_amministrativi (3 years, 70-90%) when Apprentice.track names it. The quadri of chimica (level 7) take the art. 120 indennità di funzione of 51.60, the occhialeria quadri on level 6 the art. 119 one of 20.66 (role quadro_occhialeria), both absorbing up to half of the individual superminimo; ceramica prints no level allowance. The levels holding several categories read Employment.category, as the LEVEL CATEGORY note says.
+    SUB-SECTOR RULES (chimica and ceramica, art. 67-68, stesura 16 July 2024 pp. 89-95, 133-134): five biennial increments by sector and level and three apprenticeship groups each; apprentices 6 EUR per increment from 2025. The impiegati amministrativi of every sector take the track impiegati_amministrativi (3 years, 70-90%) when Apprentice.track names it. The quadri of chimica (level 7) take the art. 120 indennità di funzione of 51.60, the occhialeria quadri on level 6 the art. 119 one of 20.66 (role quadro), both absorbing up to half of the individual superminimo; ceramica prints no level allowance. The levels holding several categories read Employment.category, as the LEVEL CATEGORY note says.
 
     **Applies when:** `seniority` applies; level in 5s, 7, A, B, C, D, E, F, G.
 

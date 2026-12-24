@@ -670,12 +670,14 @@
         "document_id": "ania-tabelle-stipendiali-2026",
         "section": "Allegato 2/F"
       },
-      "discriminant": "quadro_6",
+      "discriminant": "quadro",
       "rule": "src/ccnl_engine/knowledge/agreement/assicurazioni-ania.json#levels[1].fixed_allowances",
       "calculation": "fixed_allowance",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Check the quoted amounts, eligibility and effective dates against the bundle and collect an exact CCNL-specific pytest node for this clause."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_quadri_of_a_shared_level_text.py::test_the_ania_quadro_of_the_sixth_level"
+      ],
+      "remediation": "Recheck the amount against Allegato 2/F at the next table."
     },
     {
       "id": "fourteenth_month_june_pro_rata",
