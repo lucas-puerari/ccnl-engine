@@ -22,6 +22,9 @@ from pydantic import BaseModel, ConfigDict, Field, model_validator
 from ccnl_engine.provenance.source.rule.models import RuleProvenance
 
 __all__ = [
+    "ASSOCIATION_SHARE",
+    "ASSOCIATION_SHARE_DUE",
+    "ASSOCIATION_SHARE_NOT_DUE",
     "EQUALISATION",
     "EQUALISATION_NOT_DUE",
     "EQUALISATION_NO_AGREEMENT",
@@ -47,6 +50,14 @@ __all__ = [
     "EmployerOption",
     "check_declared",
 ]
+
+#: The share of a contractual fund the members of one association do not owe
+#: (Logistica art. 66, nota a verbale of the FAI: 0.6% to the FASC).
+ASSOCIATION_SHARE = "fund_association_share"
+#: Choice of :data:`ASSOCIATION_SHARE`: the firm owes the whole rate.
+ASSOCIATION_SHARE_DUE = "due"
+#: Choice of :data:`ASSOCIATION_SHARE`: the firm is a member and owes less.
+ASSOCIATION_SHARE_NOT_DUE = "not_due"
 
 #: The patron saint holiday, or paid permits in its place (Logistica art. 60
 #: c. 7).
@@ -112,6 +123,7 @@ EQUALISATION_NO_AGREEMENT = "no_agreement"
 EQUALISATION_SPECIAL_TRANSPORT = "special_transport"
 #: The options the engine applies, with the choices it knows for each.
 KNOWN_OPTIONS: Mapping[str, frozenset[str]] = MappingProxyType({
+    ASSOCIATION_SHARE: frozenset({ASSOCIATION_SHARE_DUE, ASSOCIATION_SHARE_NOT_DUE}),
     PATRON_PERMITS: frozenset({PATRON_HOLIDAY, PATRON_REPLACED}),
     SHORT_SICKNESS: frozenset({SHORT_APPLIED, SHORT_NOT_APPLIED}),
     GUARANTEE: frozenset({GUARANTEE_CASH, GUARANTEE_WELFARE, GUARANTEE_NOT_DUE}),

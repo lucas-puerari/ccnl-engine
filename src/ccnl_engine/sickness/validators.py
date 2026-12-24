@@ -64,6 +64,7 @@ def validate_episode(episode: SicknessEpisode) -> None:
         non_blank=True,
         optional=True,
     )
+    require_bool(episode.thermal_cure, f"{_OWNER}.thermal_cure", feature=_FEATURE)
     if episode.inps_recognized is not None:
         require_bool(
             episode.inps_recognized,

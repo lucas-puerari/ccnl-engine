@@ -236,6 +236,10 @@ FACT_DEFAULTS: Mapping[str, FieldDefault] = {
         "no fraction of month summed: whole months, or a rule that does not "
         "cumulate them"
     ),
+    "LeaveBalance.hours_twelfths": absence_is_fact(
+        "the hours the days matured at are not kept: the days left are worth "
+        "the pay in force"
+    ),
     "LeaveBalance.settled": absence_is_fact(
         "the residual of the balance was not paid: a settled balance is the "
         "one paid at the end of the employment"

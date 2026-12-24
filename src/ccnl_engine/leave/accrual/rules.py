@@ -23,6 +23,7 @@ from datetime import date, timedelta
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
+from ccnl_engine.extra_month.days import week_days
 from ccnl_engine.leave.accrual.abolished.rules import festivity_twelfths
 from ccnl_engine.leave.accrual.credit.rules import month_credit
 from ccnl_engine.leave.accrual.models import MonthService
@@ -78,7 +79,14 @@ def month_service(
         and day not in suspended
     )
     return MonthService(
-        served=max(0, employed - off), days=days, known=known, working=working
+        served=max(0, employed - off),
+        days=days,
+        known=known,
+        working=working,
+        weekdays=week_days(first, last, suspended, 5),
+        month_weekdays=week_days(
+            date(year, month, 1), date(year, month, days), frozenset(), 5
+        ),
     )
 
 
@@ -203,6 +211,11 @@ def accrue_month(
     )
     for bucket, (twelfths, exact, summed) in credited:
         account = account.credited(
-            bucket, facts.year, twelfths, exact=exact, fraction_days=summed
+            bucket,
+            facts.year,
+            twelfths,
+            exact=exact,
+            fraction_days=summed,
+            ratio=facts.hours_ratio if bucket.unit == "days" else None,
         )
     return account

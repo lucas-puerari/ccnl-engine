@@ -44,12 +44,14 @@ def excluded(
 
     A permanent-only fund leaves out the other contracts but a fixed term
     enrolled on the worker's request (:func:`opted_in_fixed_term`), a fund of
-    ``provinces`` the work elsewhere or unstated, one of ``subsectors`` the
-    other employers; a fixed term whose stated end comes before
-    ``minimum_fixed_term_months``, a part-timer below ``minimum_weekly_hours``
-    and, for a fund that ``excludes_probation``, a month starting within the
-    probation are left out too, the months counted within the year of the run
-    with ``fixed_term_months_in_year``.  A fixed term without an end is covered.
+    ``provinces`` the work elsewhere or unstated, one with a scope the other
+    employers and contracts
+    (:class:`~ccnl_engine.fund.health.coverage.models.FundScope`); a fixed
+    term whose stated end comes before ``minimum_fixed_term_months``, a
+    part-timer below ``minimum_weekly_hours`` and, for a fund that
+    ``excludes_probation``, a month starting within the probation are left out
+    too, the months counted within the year of the run with
+    ``fixed_term_months_in_year``.  A fixed term without an end is covered.
 
     Returns:
         True when the worker is not covered.
@@ -61,7 +63,7 @@ def excluded(
     elsewhere = (
         fund.provinces is not None and request.work_province not in fund.provinces
     )
-    if elsewhere or not fund.covers_subsector(request.employer.subsector):
+    if elsewhere or not fund.in_scope(request.employer, request.contract_type):
         return True
     hours, minimum = request.weekly_hours, fund.minimum_weekly_hours
     if minimum is not None and hours is not None and Decimal(hours.value) < minimum:

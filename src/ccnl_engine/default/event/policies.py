@@ -142,6 +142,7 @@ EVENT_DEFAULTS: Mapping[str, FieldDefault] = {
         "unknown income of the two years before: arrears of an earlier year "
         "without a caller rate have no separate tax, with a blocker",
     ),
+    "BonusEvent.tfr_relevant": absence_is_fact("left to the CCNL, or out"),
     "BonusEvent.kind": absence_is_fact(
         "an ordinary bonus taxed as income; a preferential kind is declared"
     ),

@@ -22,12 +22,14 @@ from ccnl_engine.extra_month.models import (
     ExtraMonthAccrual,
     MonthAccrualRule,
 )
+from ccnl_engine.extra_month.monthly.services import year_ratei
 from ccnl_engine.extra_month.parental.services import kind_non_accruing
 from ccnl_engine.extra_month.qualification.services import (
     non_accruing_days,
     termination_settlements,
     unknown_accrual_days,
 )
+from ccnl_engine.extra_month.schedule.models import ExtraMonthKind
 from ccnl_engine.period.inputs import PeriodInput
 from ccnl_engine.period.request.opening_state import with_other_employers
 from ccnl_engine.sickness.variant.rules import with_sickness_variant
@@ -48,10 +50,7 @@ if TYPE_CHECKING:
     from ccnl_engine.employment.period.inputs import EmploymentPeriod
     from ccnl_engine.extra_month.parental.models import ParentalLeaveAccrual
     from ccnl_engine.extra_month.parental.services import KindDays
-    from ccnl_engine.extra_month.schedule.models import (
-        ExtraMonthKind,
-        ExtraMonthSchedule,
-    )
+    from ccnl_engine.extra_month.schedule.models import ExtraMonthSchedule
     from ccnl_engine.irpef.other_income.inputs import CurrentYearTaxFacts
     from ccnl_engine.period.requests import PeriodCalculationRequest
     from ccnl_engine.run.models import PayrollRun, PayrollRunId
@@ -94,7 +93,9 @@ class YearPlan:
         accrual_rule: Month-qualification rule of the CCNL ratei.
         leave_share: Days of the compulsory maternity leave the CCNL pays
             the ratei of at a share, with the share; ``None`` otherwise.
-        kind_days: Days that accrue no rateo of one extra month only.
+        kind_days: Days that accrue no rateo of one extra month only, the
+            months that pay their own ratei included.
+        monthly: The ratei of those months, by run id.
     """
 
     schedule: PayrollSchedule
@@ -105,6 +106,7 @@ class YearPlan:
     unknown_accrual: frozenset[date] = frozenset()
     leave_share: LeaveShare | None = None
     kind_days: KindDays = field(default_factory=dict)
+    monthly: dict[str, tuple[ExtraMonthAccrual, ...]] = field(default_factory=dict)
 
     def without(self, kind: ExtraMonthKind) -> frozenset[date]:
         """Return the days that accrue no rateo of the extra month ``kind``.
@@ -175,6 +177,10 @@ def plan_year(
     )
     unknown_days = unknown_accrual_days(events) | unstated
     kind_days = kind_non_accruing(parental, events)
+    monthly, monthly_paid = year_ratei(plan, year_calendar, accrual_rule, non_accruing)
+    kind_days = {
+        kind: kind_days.get(kind, frozenset()) | monthly_paid for kind in ExtraMonthKind
+    }
     return YearPlan(
         schedule=schedule,
         non_accruing=non_accruing,
@@ -195,6 +201,7 @@ def plan_year(
         unknown_accrual=unknown_days,
         leave_share=leave_share(extra_month_share, events),
         kind_days=kind_days,
+        monthly=monthly,
     )
 
 
@@ -260,7 +267,7 @@ def run_request(
 
     settlements = tuple(
         balanced(ratei.settlement(s)) for s in year_plan.settlements.get(run.run_id, ())
-    )
+    ) + year_plan.monthly.get(run.run_id, ())
     return period_input.calculation_request(
         extra_month_accrual=(
             balanced(ratei.rateo(extra_sched, plan.year))

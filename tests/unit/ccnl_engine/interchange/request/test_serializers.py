@@ -82,6 +82,7 @@ from ccnl_engine.employment.sharing.inputs import SharedWeeklyHours
 from ccnl_engine.employment.spell.models import EmploymentSpell
 from ccnl_engine.errors import InvalidInputError
 from ccnl_engine.event.facade import WorkEvent
+from ccnl_engine.extra_month.monthly.inputs import MonthlyRateiEvent
 from ccnl_engine.extra_month.schedule.models import (
     ExtraMonthKind,
     ExtraMonthSchedule,
@@ -116,6 +117,7 @@ from ccnl_engine.leave.types import LeaveBucket
 from ccnl_engine.pension_fund.inputs import NoPensionFund, PensionFundEnrolment
 from ccnl_engine.period.facts.holiday import PaidHolidayDays
 from ccnl_engine.period.inputs import PeriodFacts, PeriodInput
+from ccnl_engine.personal_withholding.damage.inputs import DamageClaim, DamagedThing
 from ccnl_engine.personal_withholding.fine.inputs import DisciplinaryFineEvent
 from ccnl_engine.personal_withholding.inputs import (
     PersonalWithholding,
@@ -228,6 +230,7 @@ _EVENTS: dict[type, WorkEvent] = {
             live_in_charged=True,
             live_in_value=Decimal("150.00"),
         ),
+        MonthlyRateiEvent(_DAY),
         DisciplinaryFineEvent(_DAY, Decimal("12.50"), unjustified_absence=True),
         HardshipWorkEvent(
             _DAY, Decimal(8), ("galleria_fronte",), {"galleria_fronte": Decimal("0.4")}
@@ -366,6 +369,14 @@ def _employment(contract: Contract) -> Employment:
                 date(2026, 1, 1),
                 Decimal("9000.00"),
                 Decimal("250.00"),
+            ),
+            PersonalWithholding(
+                "damage_1",
+                PersonalWithholdingKind.EMPLOYER_ADVANCE,
+                date(2025, 12, 8),
+                date(2026, 1, 1),
+                Decimal("900.00"),
+                damage=DamageClaim(DamagedThing.LIGHT_VEHICLE, gross_fault=False),
             ),
         ),
         tax_returns=(

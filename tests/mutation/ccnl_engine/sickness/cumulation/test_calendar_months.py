@@ -59,6 +59,56 @@ _RULES = SicknessRules(
 )
 
 
+#: Logistica art. 63 A cc. 7 and 12: 3 months in full and 5 at half, the job
+#: kept 245 days: three months from 1 February 2026 are 89 days, eight 242.
+_KEPT_IN_DAYS = {
+    "seniority_months_from": 0,
+    "full_pay_days": 90,
+    "full_pay_months": 3,
+    "comporto_days": 245,
+    "treatment_months": 8,
+    "window_months": 24,
+    "steps": (SicknessDayBand(day_from=91, day_until=241, integration_rate=_HALF),),
+}
+
+
+def test_the_treatment_ends_in_months_and_the_job_is_kept_in_days() -> None:
+    """Days 1-89 in full, 90-242 at half, 245 of comporto; as printed for several."""
+    cumulation = _CUMULATION.model_copy(
+        update={"bands": (SicknessSeniorityBand.model_validate(_KEPT_IN_DAYS),)}
+    )
+    one, several = (
+        replace(_treatment(*past), cumulation=cumulation).band
+        for past in ((), (_past(date(2025, 12, 10)),))
+    )
+
+    assert (one.full_pay_days, one.comporto_days) == (89, 245)
+    assert [(s.day_from, s.day_until) for s in one.steps] == [(90, 243)]
+    assert (several.full_pay_days, several.comporto_days) == (90, 245)
+    assert [(s.day_from, s.day_until) for s in several.steps] == [(91, 241)]
+
+
+@pytest.mark.parametrize(
+    ("changes", "message"),
+    [
+        ({"full_pay_months": None}, "full_pay_months goes with"),
+        ({"treatment_months": None}, "full_pay_months goes with"),
+        ({"window_months": None}, "and window_months"),
+        ({"steps": ()}, "treatment_months is the end of the last of the steps"),
+        (
+            {"steps": (SicknessDayBand(day_from=91, integration_rate=_HALF),)},
+            "treatment_months is the end of the last of the steps",
+        ),
+    ],
+)
+def test_the_months_of_the_treatment_are_checked(
+    changes: dict[str, object], message: str
+) -> None:
+    """They need the full pay in months, the window and a last step that ends."""
+    with pytest.raises(ValidationError, match=message):
+        SicknessSeniorityBand.model_validate({**_KEPT_IN_DAYS, **changes})
+
+
 def _treatment(
     *earlier: SicknessEpisode,
     relapse_of: str | None = None,
@@ -206,7 +256,9 @@ def test_the_band_of_a_seniority_that_grows_within_the_illness() -> None:
 )
 def test_the_months_go_together_with_a_window(stated: dict[str, int]) -> None:
     """One of the two months alone, or both without a window, are refused."""
-    with pytest.raises(ValidationError, match="go together, with window_months"):
+    with pytest.raises(
+        ValidationError, match="full_pay_months goes with comporto_months or"
+    ):
         SicknessSeniorityBand.model_validate({
             "seniority_months_from": 0,
             "full_pay_days": 152,

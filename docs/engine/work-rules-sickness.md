@@ -88,6 +88,12 @@ counts the sickness of several episodes. Metalmeccanici Federmeccanica
   exempts the absence (`SicknessEpisode.short_absence_exempt`).
 - The band is the one of the seniority on the first day of the episode.
 
+A band can count months of the calendar for one illness alone, its relapses
+included: `full_pay_months` ends the full pay, `comporto_months` the comporto
+(Commercio), or `treatment_months` the last step where the job is kept in days
+(Logistica art. 63 A: 3 and 5 months of pay, 245 days of comporto). Another
+illness in the window brings the days back.
+
 A seniority band can count over its own window (`window_months`: Logistica
 Confetra art. 63, 24 months up to 5 years of seniority and 30 above) and pay
 the days past its full-pay days by steps (`steps`, by day of the count: the

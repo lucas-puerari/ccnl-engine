@@ -113,8 +113,8 @@ def test_each_extra_month_pays_its_ratei_of_the_whole_chain() -> None:
         (14, _D("345.00")),
     ]
     assert [i.source for i in _earnings(settled)] == [
-        "ratei at termination: 6/12",
-        "ratei at termination: 3/12",
+        "ratei: 6/12",
+        "ratei: 3/12",
     ]
     assert [e.amount for e in settled.entries] == [_D("690.00"), _D("345.00")]
 
