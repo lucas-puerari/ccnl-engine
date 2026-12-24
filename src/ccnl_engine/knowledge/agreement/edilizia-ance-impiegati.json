@@ -544,10 +544,10 @@
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-6",
-          "extraction_timestamp": "2026-12-24T16:00:00Z",
+          "extraction_timestamp": "2026-12-24T05:41:41Z",
           "effective_from": "2025-02-01",
           "verified_by": "claude-opus-5-6",
-          "verified_at": "2026-12-24T16:00:00Z",
+          "verified_at": "2026-12-24T05:41:41Z",
           "verification_status": "verified",
           "review_id": "2026-12-24-ai-edilizia-ance-impiegati-leave"
         }
@@ -839,10 +839,10 @@
           "extraction": {
             "method": "ai",
             "model": "claude-opus-5-6",
-            "extraction_timestamp": "2026-12-24T20:00:00Z",
+            "extraction_timestamp": "2026-12-24T06:02:38Z",
             "effective_from": "2025-10-01",
             "verified_by": "claude-opus-5-6",
-            "verified_at": "2026-12-24T20:00:00Z",
+            "verified_at": "2026-12-24T06:02:38Z",
             "verification_status": "verified",
             "review_id": "2026-12-24-ai-edilizia-ance-impiegati-prevedi"
           }
@@ -996,6 +996,117 @@
     ],
     "site_meal_codes": [
       "mensa"
+    ],
+    "renewals": [
+      {
+        "signed_on": "2025-02-21",
+        "tables_from": "2025-02-01",
+        "source": {
+          "source_document": {
+            "document_id": "ance-verbale-rinnovo-2025-02-21",
+            "title": "Verbale di accordo 21 febbraio 2025 di rinnovo del CCNL edilizia industria e cooperative, copia firmata (ANCE)",
+            "kind": "associazione",
+            "url": "https://ance.it/wp-content/uploads/allegati/20250221_Verbale_accordo_rinnovo_CCNL_firmato.pdf",
+            "published_on": "2025-02-21",
+            "sha256": "0b7cb19806ab34c07589282ce8b01a41905d2a79b885203ebf3dc04a47228554"
+          },
+          "page": "31",
+          "section": "Allegato 10 - Aumenti retributivi e minimi di paga base e di stipendio, Industria, column 01/02/2025",
+          "quote": "IV 140 252,00 112,00 70,00 70,00 1.494,31 1.564,31 1.634,31"
+        },
+        "minimum_before": {
+          "1": "987.36",
+          "2": "1155.21",
+          "3": "1283.56",
+          "4": "1382.31",
+          "5": "1481.02",
+          "6": "1777.23",
+          "7": "1974.71"
+        },
+        "minimum_before_source": {
+          "source_document": {
+            "document_id": "fillea-verbale-rinnovo-2022-03-03",
+            "title": "Verbale di accordo 3 marzo 2022 di rinnovo del CCNL edilizia industria e cooperative, copia firmata (FILLEA CGIL)",
+            "kind": "associazione",
+            "url": "https://www.filleacgil.net/images/ORGANIZZAZIONE/CONTRATTI_E_TABELLE/EDILIZIA/Verbale_di_Accordo_CCNL_Edilizia_industria_2022_firmato.pdf",
+            "published_on": "2022-03-03",
+            "sha256": "8842aac0e23bd7060d5d9f81f7ab79ceaee2c5591b879daf0f8acfbcac2438d5"
+          },
+          "page": "24",
+          "section": "Allegato 17 - Aumenti retributivi e minimi di paga base e di stipendio, Industria, column 01/07/2023",
+          "quote": "IV 140 128,80 72,80 56,00 1.326,31 1.382,31"
+        },
+        "allowances": [
+          {
+            "code": "CASH_HANDLING",
+            "source": {
+              "source_document": {
+                "document_id": "ccnl-edilizia-industria-2025-coordinato",
+                "title": "CCNL 21 febbraio 2025 per i dipendenti delle imprese edili e affini, testo coordinato (ANCE)",
+                "kind": "associazione",
+                "url": "https://ance.it/wp-content/uploads/allegati/TESTO_COORDINATO_CCNL_2025.pdf",
+                "published_on": "2026-04-01",
+                "sha256": "22363708bbe4eec342bc220466f25fdb58a62564d52349e5f8addc05ffd55f08"
+              },
+              "page": "45",
+              "section": "Art. 50 - Indennità di cassa e di maneggio di denaro",
+              "quote": "deve essere corrisposta una maggiorazione dell’8% dello stipendio minimo mensile e dell’ex indennità di contingenza"
+            },
+            "reading": "Agenzia delle Entrate circ. 2/E of 24 February 2026, p. 5: the 5% is for the 'soli incrementi retributivi, previsti dai rinnovi contrattuali interessati, che confluiscono nella retribuzione diretta, vale a dire le dodici mensilità della retribuzione, la tredicesima e la quattordicesima mensilità'. The circular does not name an allowance measured on the minimo: it is monthly pay for the ordinary work, not on its list of exclusions, and the renewal raises it by raising the minimo. The other reading keeps it under the ordinary IRPEF because the renewal does not state its amount: at level 4 from March 2026 14.56 a month (8% of 182.00) would not be taxed at 5%."
+          },
+          {
+            "code": "DIPLOMATO",
+            "source": {
+              "source_document": {
+                "document_id": "ccnl-edilizia-industria-2025-coordinato",
+                "title": "CCNL 21 febbraio 2025 per i dipendenti delle imprese edili e affini, testo coordinato (ANCE)",
+                "kind": "associazione",
+                "url": "https://ance.it/wp-content/uploads/allegati/TESTO_COORDINATO_CCNL_2025.pdf",
+                "published_on": "2026-04-01",
+                "sha256": "22363708bbe4eec342bc220466f25fdb58a62564d52349e5f8addc05ffd55f08"
+              },
+              "page": "68",
+              "section": "Art. 77 - Laureati e diplomati",
+              "quote": "agli impiegati diplomati, se mantenuti in terza categoria, è dovuta una maggiorazione dell’otto per cento sullo stipendio minimo mensile di cui all’art. 45"
+            },
+            "reading": "Agenzia delle Entrate circ. 2/E of 24 February 2026, p. 5: the 5% is for the 'soli incrementi retributivi, previsti dai rinnovi contrattuali interessati, che confluiscono nella retribuzione diretta, vale a dire le dodici mensilità della retribuzione, la tredicesima e la quattordicesima mensilità'. The circular does not name an allowance measured on the minimo: it is monthly pay for the ordinary work, not on its list of exclusions, and the renewal raises it by raising the minimo. The other reading keeps it under the ordinary IRPEF because the renewal does not state its amount: at level 3 from March 2026 13.52 a month (8% of 169.00) would not be taxed at 5%."
+          },
+          {
+            "code": "LAUREATO",
+            "source": {
+              "source_document": {
+                "document_id": "ccnl-edilizia-industria-2025-coordinato",
+                "title": "CCNL 21 febbraio 2025 per i dipendenti delle imprese edili e affini, testo coordinato (ANCE)",
+                "kind": "associazione",
+                "url": "https://ance.it/wp-content/uploads/allegati/TESTO_COORDINATO_CCNL_2025.pdf",
+                "published_on": "2026-04-01",
+                "sha256": "22363708bbe4eec342bc220466f25fdb58a62564d52349e5f8addc05ffd55f08"
+              },
+              "page": "68",
+              "section": "Art. 77 - Laureati e diplomati",
+              "quote": "agli impiegati laureati, se mantenuti in seconda categoria, è dovuta una maggiorazione del cinque per cento sullo stipendio minimo mensile di cui all’art. 45"
+            },
+            "reading": "Agenzia delle Entrate circ. 2/E of 24 February 2026, p. 5: the 5% is for the 'soli incrementi retributivi, previsti dai rinnovi contrattuali interessati, che confluiscono nella retribuzione diretta, vale a dire le dodici mensilità della retribuzione, la tredicesima e la quattordicesima mensilità'. The circular does not name an allowance measured on the minimo: it is monthly pay for the ordinary work, not on its list of exclusions, and the renewal raises it by raising the minimo. The other reading keeps it under the ordinary IRPEF because the renewal does not state its amount: at level 5 from March 2026 9.75 a month (5% of 195.00) would not be taxed at 5%."
+          },
+          {
+            "code": "CAPOSQUADRA",
+            "source": {
+              "source_document": {
+                "document_id": "ccnl-edilizia-industria-2025-coordinato",
+                "title": "CCNL 21 febbraio 2025 per i dipendenti delle imprese edili e affini, testo coordinato (ANCE)",
+                "kind": "associazione",
+                "url": "https://ance.it/wp-content/uploads/allegati/TESTO_COORDINATO_CCNL_2025.pdf",
+                "published_on": "2026-04-01",
+                "sha256": "22363708bbe4eec342bc220466f25fdb58a62564d52349e5f8addc05ffd55f08"
+              },
+              "page": "68",
+              "section": "Art. 77 - Caposquadra",
+              "quote": "è riconosciuta, per tale particolare incarico e limitatamente alla durata dello stesso, una maggiorazione del 10% da computarsi sugli elementi della retribuzione di cui al punto 3) dell’art. 24"
+            },
+            "reading": "Agenzia delle Entrate circ. 2/E of 24 February 2026, p. 5: the 5% is for the 'soli incrementi retributivi, previsti dai rinnovi contrattuali interessati, che confluiscono nella retribuzione diretta, vale a dire le dodici mensilità della retribuzione, la tredicesima e la quattordicesima mensilità'. The circular does not name an allowance measured on the minimo: it is monthly pay for the ordinary work, not on its list of exclusions, and the renewal raises it by raising the minimo. The other reading keeps it under the ordinary IRPEF because the renewal does not state its amount: at level 4 from March 2026 18.20 a month (10% of 182.00) would not be taxed at 5%."
+          }
+        ]
+      }
     ]
   },
   "levels": [
@@ -5500,7 +5611,7 @@
     "effective_until": null,
     "source": "https://ance.it/wp-content/uploads/allegati/Tabella_nuovi_minimi_orari-_CCNL_2025.pdf",
     "verification_status": "unverified",
-    "source_hash": "96483da0f60dea9c5848a503f177fe4876c7f0784c7e66c370a95449cea62622",
+    "source_hash": "faeaf5c18fe202e91c696b20ec658305203be38bf239fbe6284b5f76f03f24e2",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -6105,10 +6216,10 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
-              "extraction_timestamp": "2026-12-24T18:00:00Z",
+              "extraction_timestamp": "2026-12-24T06:02:38Z",
               "effective_from": "2025-02-01",
               "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-24T18:00:00Z",
+              "verified_at": "2026-12-24T06:02:38Z",
               "verification_status": "verified",
               "review_id": "2026-12-24-ai-edilizia-ance-impiegati-hours"
             }
@@ -6174,10 +6285,10 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
-              "extraction_timestamp": "2026-12-24T16:00:00Z",
+              "extraction_timestamp": "2026-12-24T05:41:41Z",
               "effective_from": "2025-02-01",
               "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-24T16:00:00Z",
+              "verified_at": "2026-12-24T05:41:41Z",
               "verification_status": "verified",
               "review_id": "2026-12-24-ai-edilizia-ance-impiegati-leave"
             }
@@ -6203,10 +6314,10 @@
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-6",
-          "extraction_timestamp": "2026-12-24T16:00:00Z",
+          "extraction_timestamp": "2026-12-24T05:41:41Z",
           "effective_from": "2025-02-01",
           "verified_by": "claude-opus-5-6",
-          "verified_at": "2026-12-24T16:00:00Z",
+          "verified_at": "2026-12-24T05:41:41Z",
           "verification_status": "verified",
           "review_id": "2026-12-24-ai-edilizia-ance-impiegati-leave"
         }
@@ -6232,10 +6343,10 @@
           "extraction": {
             "method": "ai",
             "model": "claude-opus-5-6",
-            "extraction_timestamp": "2026-12-24T16:00:00Z",
+            "extraction_timestamp": "2026-12-24T05:41:41Z",
             "effective_from": "2025-02-01",
             "verified_by": "claude-opus-5-6",
-            "verified_at": "2026-12-24T16:00:00Z",
+            "verified_at": "2026-12-24T05:41:41Z",
             "verification_status": "verified",
             "review_id": "2026-12-24-ai-edilizia-ance-impiegati-leave"
           }
@@ -6271,10 +6382,10 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
-              "extraction_timestamp": "2026-12-24T16:00:00Z",
+              "extraction_timestamp": "2026-12-24T05:41:41Z",
               "effective_from": "2025-02-01",
               "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-24T16:00:00Z",
+              "verified_at": "2026-12-24T05:41:41Z",
               "verification_status": "verified",
               "review_id": "2026-12-24-ai-edilizia-ance-impiegati-leave"
             },
@@ -6305,10 +6416,10 @@
           "extraction": {
             "method": "ai",
             "model": "claude-opus-5-6",
-            "extraction_timestamp": "2026-12-24T16:00:00Z",
+            "extraction_timestamp": "2026-12-24T05:41:41Z",
             "effective_from": "2025-02-01",
             "verified_by": "claude-opus-5-6",
-            "verified_at": "2026-12-24T16:00:00Z",
+            "verified_at": "2026-12-24T05:41:41Z",
             "verification_status": "verified",
             "review_id": "2026-12-24-ai-edilizia-ance-impiegati-leave"
           },
@@ -6342,10 +6453,10 @@
           "extraction": {
             "method": "ai",
             "model": "claude-opus-5-6",
-            "extraction_timestamp": "2026-12-24T16:00:00Z",
+            "extraction_timestamp": "2026-12-24T05:41:41Z",
             "effective_from": "2025-02-01",
             "verified_by": "claude-opus-5-6",
-            "verified_at": "2026-12-24T16:00:00Z",
+            "verified_at": "2026-12-24T05:41:41Z",
             "verification_status": "verified",
             "review_id": "2026-12-24-ai-edilizia-ance-impiegati-leave"
           }
@@ -7059,10 +7170,10 @@
           "extraction": {
             "method": "ai",
             "model": "claude-opus-5-6",
-            "extraction_timestamp": "2026-12-24T16:00:00Z",
+            "extraction_timestamp": "2026-12-24T05:41:41Z",
             "effective_from": "2025-02-01",
             "verified_by": "claude-opus-5-6",
-            "verified_at": "2026-12-24T16:00:00Z",
+            "verified_at": "2026-12-24T05:41:41Z",
             "verification_status": "verified",
             "review_id": "2026-12-24-ai-edilizia-ance-impiegati-leave"
           }
@@ -7090,10 +7201,10 @@
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-6",
-          "extraction_timestamp": "2026-12-24T16:00:00Z",
+          "extraction_timestamp": "2026-12-24T05:41:41Z",
           "effective_from": "2025-02-01",
           "verified_by": "claude-opus-5-6",
-          "verified_at": "2026-12-24T16:00:00Z",
+          "verified_at": "2026-12-24T05:41:41Z",
           "verification_status": "verified",
           "review_id": "2026-12-24-ai-edilizia-ance-impiegati-leave"
         }
@@ -7163,7 +7274,7 @@
   },
   "verification": {
     "confidence": "verified",
-    "readiness": "reviewed",
+    "readiness": "production",
     "verified_cases": 1,
     "reviews": [
       {
@@ -8653,6 +8764,80 @@
           "OPEN: the EDR inside the tredicesima and the premio annuo stays in the TFR, as art. 72 lists the two payments whole. The 'superminimi ad personam di merito' of art. 72 are read as every individual superminimo: art. 44 n. 3 names no other.",
           "An employment of exactly three months, left open by the accord of 4 July 2025, takes table A by the addendum of 15 July 2025 (allegato 48, PDF p. 329): as the file has it.",
           "OPEN: no clause gives a daily divisor nor the deduction of an unpaid day; 8 hours over 173 is the value the text supports. Not shown to the model: the CNCE rules of the Prevedi contribution and the provincial tables of the other provinces, which rest on the earlier reviews."
+        ]
+      },
+      {
+        "id": "2026-12-24-ai-edilizia-ance-impiegati-renewal",
+        "date": "2026-12-24",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "The renewal of 21 February 2025 and the minimo before it, for the 5% of L. 199/2025 art. 1 c. 7, read on the page images of the two signed agreements and in circ. 2/E/2026 par. 1.",
+        "independence": "same_process",
+        "checked": [
+          "renewals",
+          "parameters.renewals[*].allowances"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://ance.it/wp-content/uploads/allegati/20250221_Verbale_accordo_rinnovo_CCNL_firmato.pdf",
+            "sha256": "0b7cb19806ab34c07589282ce8b01a41905d2a79b885203ebf3dc04a47228554"
+          },
+          {
+            "url": "https://www.filleacgil.net/images/ORGANIZZAZIONE/CONTRATTI_E_TABELLE/EDILIZIA/Verbale_di_Accordo_CCNL_Edilizia_industria_2022_firmato.pdf",
+            "sha256": "8842aac0e23bd7060d5d9f81f7ab79ceaee2c5591b879daf0f8acfbcac2438d5"
+          },
+          {
+            "url": "https://ance.it/wp-content/uploads/allegati/TESTO_COORDINATO_CCNL_2025.pdf",
+            "sha256": "22363708bbe4eec342bc220466f25fdb58a62564d52349e5f8addc05ffd55f08"
+          },
+          {
+            "url": "https://www.agenziaentrate.gov.it/portale/documents/20143/9680913/Circolare+n.+2+del+24+febbraio+2026.pdf/a340d513-97f7-061b-108f-cbf31ceb21d9",
+            "sha256": "5847d45c1c1c7f21b4574bf2487289ac4268fb14b661f5165efe2a73030109d1"
+          }
+        ],
+        "findings": [
+          "The renewal was not listed: a worker with employment income of 2025 up to 33,000 had ordinary IRPEF on the whole minimo and a provisional result.",
+          "The first table of the file is the first of the renewal: the minimo before is that of 1 July 2023. At each of the seven levels it adds up with the tranche of 1 February 2025 to the table in force from that day (level 4: 1,382.31 + 112.00 = 1,494.31).",
+          "DECLARED READING: two percentages stay under the ordinary IRPEF. Art. 47 (25% to the staff without limits of hours) stands for the hours beyond the normal ones, and art. 52 a) (54% to 180% in caissons) pays a condition of the work: both are closer to the 'prestazioni aggiuntive all’ordinaria attività' the circular leaves out. The other reading taxes at 5% 45.50 a month and 98.28 (0 to 10 metres) at level 4 from March 2026."
+        ]
+      },
+      {
+        "id": "2026-12-24-gpt-edilizia-ance-impiegati-renewal-recheck",
+        "date": "2026-12-24",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "scope": "Four blind questions on the two tables (signatures cut off), pp. 5 and 6 of circ. 2/E/2026 and PDF pp. 44, 45 and 68 of the coordinated text, without the data nor our reasoning.",
+        "independence": "separate_model",
+        "checked": [
+          "renewals",
+          "parameters.renewals[*].allowances"
+        ],
+        "rechecks": [
+          "2026-12-24-ai-edilizia-ance-impiegati-renewal"
+        ],
+        "outcome": "flagged",
+        "sources": [
+          {
+            "url": "https://ance.it/wp-content/uploads/allegati/20250221_Verbale_accordo_rinnovo_CCNL_firmato.pdf",
+            "sha256": "0b7cb19806ab34c07589282ce8b01a41905d2a79b885203ebf3dc04a47228554"
+          },
+          {
+            "url": "https://www.filleacgil.net/images/ORGANIZZAZIONE/CONTRATTI_E_TABELLE/EDILIZIA/Verbale_di_Accordo_CCNL_Edilizia_industria_2022_firmato.pdf",
+            "sha256": "8842aac0e23bd7060d5d9f81f7ab79ceaee2c5591b879daf0f8acfbcac2438d5"
+          },
+          {
+            "url": "https://ance.it/wp-content/uploads/allegati/TESTO_COORDINATO_CCNL_2025.pdf",
+            "sha256": "22363708bbe4eec342bc220466f25fdb58a62564d52349e5f8addc05ffd55f08"
+          },
+          {
+            "url": "https://www.agenziaentrate.gov.it/portale/documents/20143/9680913/Circolare+n.+2+del+24+febbraio+2026.pdf/a340d513-97f7-061b-108f-cbf31ceb21d9",
+            "sha256": "5847d45c1c1c7f21b4574bf2487289ac4268fb14b661f5165efe2a73030109d1"
+          }
+        ],
+        "findings": [
+          "The seven values before the renewal and the increments from March 2026 (130.00, 152.10, 169.00, 182.00, 195.00, 234.00 and 260.00) are the same; both tranches, of February 2025 and of March 2026, take the 5%. No other element of the monthly pay is raised by the agreement.",
+          "OPEN: the pages do not settle whether the part of a percentage allowance that rises with the minimo takes the 5%. Of the caissons it says that they pay particular working conditions and may be closer to what the circular excludes. The file declares both readings."
         ]
       }
     ],

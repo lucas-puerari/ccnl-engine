@@ -83,21 +83,21 @@
     },
     {
       "output": "tax",
-      "value": "248.61",
+      "value": "197.79",
       "perimeter": "IRPEF and surtaxes withheld in the run net of refunds, before tax credits",
       "tolerance": "0.01",
       "rounding": "half_up_cents",
       "result": "explained_difference",
-      "explanation": "PagheOpen 236.05 on the taxable 2133.71 against 248.61 on 2126.65: -2.34 for the CIGS of the worker, which lowers the taxable of the month and of the year; +15.82 because the provider presumes a year of 13 months of pay for the art. 13 TUIR deduction and arts. 63 and 64 of the CCNL (PDF p. 51) pay a tredicesima and a premio annuo, 14 in all; -0.92 because the engine counts January and February on the minimum 1494.31 paid in them (Allegato B, PDF p. 111). 12.56 in all."
+      "explanation": "PagheOpen 236.05 against 197.79 (188.69 + substitute tax 9.10). The renewal of 21 February 2025 pays 182.00 of the month (1564.31 - 1382.31, the minimo of 1 July 2023): with 30,000 of employment income in 2025 it is out of the IRPEF base and taxed at 5% (L. 199/2025 art. 1 c. 7). The payslip of the program has no substitute tax: 23% on the whole 2133.71. The provider figure recomputed by hand with the 182.00 left out: gross tax 448.89 on 1951.71, ulteriore detrazione 1,000 x 31/365 = 84.93, art. 13 TUIR work deduction on its 13 months of pay, 25,372.23: 2,215.50 a year, 188.17 in March; 175.79, with the substitute tax 184.89. From there: -2.32 for the 7.05 of the CIGS of the worker, which lowers the taxable of the month and of the year; +15.11 because arts. 63 and 64 of the CCNL (PDF p. 51) pay a tredicesima and a premio annuo, 14 months in all and not 13; +0.11 because January and February were paid on the minimo of 1494.31 (Allegato B, PDF p. 111), with 6.64 less of INPS in each. 197.79."
     },
     {
       "output": "net",
-      "value": "1878.04",
+      "value": "1928.86",
       "perimeter": "Net pay of the run, before advances and deductions unrelated to payroll",
       "tolerance": "0.01",
       "rounding": "half_up_cents",
       "result": "explained_difference",
-      "explanation": "PagheOpen 1897.65 against 1878.04: the 7.05 of the CIGS and the 12.56 of the tax output. The gross is equal."
+      "explanation": "PagheOpen 1897.65 against 1928.86: the 38.26 less of the tax output and the 7.05 more of the CIGS. The gross is equal."
     },
     {
       "output": "tfr",
@@ -169,7 +169,7 @@
     },
     "date": "2026-12-24",
     "reason": "Same synthetic inputs computed by an independent payroll program on its own pay table",
-    "closure_evidence": "Minimo and gross equal on the table of the program; the contributions differ by the CIGS its row lacks and by the solidarity contribution on Prevedi; the TFR by the EDR art. 72 leaves out; tax by the CIGS, the fourteenth month and the lower minimum of January and February; net by contributions and tax; the cost by contributions, TFR and Prevedi",
+    "closure_evidence": "Minimo and gross equal on the table of the program; the contributions differ by the CIGS its row lacks and by the solidarity contribution on Prevedi; the TFR by the EDR art. 72 leaves out; tax by the 5% on the renewal increment, which the program does not apply, the CIGS, the fourteenth month and the lower minimum of January and February; net by contributions and tax; the cost by contributions, TFR and Prevedi",
     "artifact_sha256": "33ed1661f91527b29d3f006591f5c977b82b6e8f30884830a2ea6d84a0715dc0",
     "provider_version": "PagheOpen 02.80.34, tables of 2026-10-15"
   }

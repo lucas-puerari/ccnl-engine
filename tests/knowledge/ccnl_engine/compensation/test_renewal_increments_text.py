@@ -55,6 +55,9 @@ alimentaristi-cooperative-e016 3A operaio 3 1746.84 1561.62 185.22 9.26
 autostrade-trafori C impiegato 9 1975.70 1910.70 65.00 3.25
 chimica-farmaceutica-federchimica E1 - 3 2088.28 2002.28 86.00 4.30
 dmo-federdistribuzione IV impiegato 3 1257.46 1122.46 135.00 6.75
+edilizia-ance-impiegati 4 impiegato 2 1494.31 1382.31 112.00 5.60
+edilizia-ance-impiegati 4 impiegato 3 1564.31 1382.31 182.00 9.10
+edilizia-ance-impiegati 1 impiegato 3 1117.36 987.36 130.00 6.50
 esercizi-cinematografici-anec 4 impiegato 3 1590.07 1448.49 141.58 7.08
 farmacie-municipalizzate-assofarm 1 impiegato 10 2229.97 2109.97 120.00 6.00
 gas-acqua-utilitalia 5 impiegato 3 2435.69 2347.94 87.75 4.39
@@ -86,6 +89,7 @@ alimentaristi-cooperative-e016 3A operaio 3 13 60.20 3.01 5.3 6.20
 autostrade-trafori C impiegato 9 10 16.25 0.81 7.1 1.96
 chimica-farmaceutica-federchimica E1 - 3 13 27.95 1.40 7.1 3.38
 dmo-federdistribuzione IV impiegato 3 15 50.63 2.53 7.1 6.12
+edilizia-ance-impiegati 4 impiegato 3 15 68.25 3.41 5.3 7.03
 esercizi-cinematografici-anec 4 impiegato 3 20 70.79 3.54 5.3 7.29
 farmacie-municipalizzate-assofarm 1 impiegato 10 12 36.00 1.80 7.1 4.36
 gas-acqua-utilitalia 5 impiegato 3 13 28.52 1.43 5.3 2.94
