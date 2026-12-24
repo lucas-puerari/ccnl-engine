@@ -32,15 +32,15 @@ _END = date(2026, 12, 31)
 def test_the_injury_is_topped_up() -> None:
     """Injured on 7 September, back on the 28th.
 
-    The three waiting days whole: 3 x 2,285.84 / 26 = 263.75.  INAIL gives
-    898.48 for the other days and the employer tops it up: without the clause
-    the month was 1,608.69 net.
+    The three waiting days whole: 3 x 2,285.84 / 26 = 263.75.  INAIL gives,
+    for 17 days at 60%, 2,285.84 / 173 x 40 / 6 x 13 / 12 x 0.6 x 17 = 973.35
+    and the employer tops it up: without the clause the month was 1,608.69 net.
     """
     injury = WorkInjuryEvent(date(2026, 9, 7), date(2026, 9, 27))
     result = run(9, injury)
 
     assert paid(result, "_crnz") == Decimal("263.75")
-    assert paid(result, "_inail") == Decimal("898.48")
+    assert paid(result, "_inail") == Decimal("973.35")
     assert paid(result, "_intg") > 0
     assert result.period_net > Decimal("1608.69")
 
@@ -72,7 +72,7 @@ def test_an_apprentice_injured_in_the_probation() -> None:
     """Art. 10 (p. 48): art. 54 is for the "apprendista non in prova".
 
     Injured on 14 September 2026 in the probation: the waiting days at 60%,
-    no top-up, and INAIL pays its 607.11 to the apprentice, which the run says.
+    no top-up, and INAIL pays its 657.70 to the apprentice, which the run says.
     """
     result = run(
         9,
@@ -86,7 +86,7 @@ def test_an_apprentice_injured_in_the_probation() -> None:
     assert paid(result, "_crnz") == Decimal("139.83")
     assert paid(result, "_intg") == paid(result, "_inail") == 0
     assert len(told) == 1
-    assert "607.11" in told[0].message
+    assert "657.70" in told[0].message
     assert not told[0].blocks
 
 
