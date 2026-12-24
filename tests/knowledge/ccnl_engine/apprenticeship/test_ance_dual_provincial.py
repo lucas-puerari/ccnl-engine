@@ -74,7 +74,11 @@ def _run(level: str, track: str, province: str = "IT-MI") -> dict[str, Decimal]:
                 tfr_treasury_fund=False,
                 contract_type=Apprentice(
                     0,
-                    programme=ApprenticeshipProgramme.FIRST_LEVEL,
+                    programme=(
+                        ApprenticeshipProgramme.THIRD_LEVEL
+                        if track.startswith("alta")
+                        else ApprenticeshipProgramme.FIRST_LEVEL
+                    ),
                     track=track,
                     hours=_HOURS,
                 ),
@@ -122,6 +126,18 @@ def test_the_qualifica_apprentice_takes_the_level_one_amounts() -> None:
     pay = _run("3", "qualifica_altri")
     assert pay["allowance_its"] == Decimal("80.75")
     assert pay["allowance_evr"] == Decimal("17.40")
+
+
+@pytest.mark.census("edilizia-ance")
+def test_the_higher_apprentice_of_the_first_semester() -> None:
+    """Art. 92: 70% of the level, the training at the employer a tenth of it.
+
+    (100 x 0.70 + 20 x 0.07) / 160 = 0.44625.  Level 3: 1,387.56 x 168 / 173 x
+    0.44625 = 601.30, ITS 1.50 x 168 x 0.44625 = 112.46.
+    """
+    pay = _run("3", "alta_formazione_ricerca")
+    assert pay["base_salary"] == Decimal("601.30")
+    assert pay["allowance_its"] == Decimal("112.46")
 
 
 def test_an_hourly_mensa_is_paid_on_the_hours_at_the_employer() -> None:

@@ -25,7 +25,7 @@ from typing import TYPE_CHECKING
 
 from ccnl_engine.extra_month.days import week_days
 from ccnl_engine.leave.accrual.abolished.rules import festivity_twelfths
-from ccnl_engine.leave.accrual.credit.rules import month_credit
+from ccnl_engine.leave.accrual.credit.rules import month_credit, paid_month_credit
 from ccnl_engine.leave.accrual.models import MonthService
 from ccnl_engine.leave.accrual.ramp import ramp_factor
 from ccnl_engine.leave.permit.seniority.rules import seniority_hours
@@ -121,7 +121,8 @@ def _permit(
         month is credited; the hours of a year at once on the patron day of
         a bucket accrued then, a quarter on each abolished festivity.  A
         bucket that counts the absences by day follows the month rule on the
-        days of the employment, less the share of the days without pay.  A
+        days of the employment, less the share of the days without pay; one
+        that leaves the unpaid days unserved credits the paid ones alone.  A
         first-level apprentice accrues the hours the CCNL names for one.
     """
     if permit.patron_day:
@@ -130,8 +131,14 @@ def _permit(
     if permit.absences_by_day:
         service = facts.employment or service
     credited, exact, summed = month_credit(permit.month_credit, service, before)
+    if permit.unpaid_days_unserved and facts.employment and facts.paid:
+        credited, exact, summed = paid_month_credit(
+            permit.month_credit, facts.employment, facts.paid, before
+        )
     if permit.absences_by_day:
-        credited *= 1 - facts.unpaid_share
+        credited *= 1 - (
+            facts.parental_share if permit.parental_by_day else facts.unpaid_share
+        )
     if permit.abolished_festivities:
         credited, exact = festivity_twelfths(facts.festivities), service.known
     ratio = Decimal(1)

@@ -26,6 +26,7 @@ from ccnl_engine.pay_item.rounding.policies import money
 if TYPE_CHECKING:
     from datetime import date
 
+    from ccnl_engine.absence.insured.inputs import WorkInjuryEvent
     from ccnl_engine.absence.insured.models import InjuryRules
     from ccnl_engine.absence.insured.rules import InsuredPay
     from ccnl_engine.absence.insured.services import InsuredTerms
@@ -83,6 +84,11 @@ class HourlyInjuryIntegration(BaseModel):
             states none.
         week_days: Days the weekly hours are divided by, 7.
         bands: Coefficients by day of the injury.
+        absence_reduction: Whether the treatment is cut by one part in the
+            hourly divisor of the worker for each hour of unjustified absence
+            in the calendar month before (Edilizia ANCE Art. 27: "ridotto di
+            1/173 per ogni ora di assenza ingiustificata", 1/208 for the
+            operai discontinui).
 
     Raises:
         ValueError: Without a band, or with bands out of day order.
@@ -94,6 +100,7 @@ class HourlyInjuryIntegration(BaseModel):
     standard_weekly_hours: Decimal = Field(gt=0)
     week_days: int = Field(ge=1, le=7)
     bands: tuple[HourlyInjuryBand, ...]
+    absence_reduction: bool = False
 
     @model_validator(mode="after")
     def _check(self) -> Self:
@@ -119,6 +126,7 @@ class HourlyInjuryIntegration(BaseModel):
         injury_on: date,
         first: date,
         last: date,
+        absence_hours: Decimal | None = None,
     ) -> Decimal:
         """Return the treatment of the days ``first`` to ``last``.
 
@@ -130,12 +138,13 @@ class HourlyInjuryIntegration(BaseModel):
             injury_on: Day of the injury.
             first: First day of the inability in the month.
             last: Last day of the inability in the month.
+            absence_hours: Hours of unjustified absence of the month before.
 
         Returns:
             The sum of each calendar day's coefficient times the hourly
             base (the named monthly elements over ``divisor``, the named
             elements paid by the hour at their rate on ``first``) times the
-            daily hours, rounded once to the cent.
+            daily hours, less the cut for ``absence_hours``, rounded once.
         """
         named = self.base_allowances
         base = chain.base + sum(
@@ -152,14 +161,17 @@ class HourlyInjuryIntegration(BaseModel):
             ),
             _ZERO,
         )
-        return money(hourly * daily * coefficients)
+        kept = Decimal(1)
+        if self.absence_reduction and absence_hours:
+            kept = max(_ZERO, 1 - absence_hours / divisor)
+        return money(hourly * daily * coefficients * kept)
 
 
 def with_hourly_injury(
     pay: InsuredPay,
     rules: InjuryRules | None,
     terms: InsuredTerms,
-    injury_on: date,
+    event: WorkInjuryEvent,
     span: tuple[date, date],
 ) -> tuple[InsuredPay, InjuryRules | None]:
     """Add the hourly treatment of a worker paid by the hour to the top-up.
@@ -176,8 +188,13 @@ def with_hourly_injury(
     chain = terms.hourly_chain
     if not terms.paid_by_the_hour or chain is None:
         return pay, None
-    first = max(span[0], injury_on + timedelta(days=1))
     amount = spec.pay(
-        chain, terms.hourly_divisor, terms.contract_hours, injury_on, first, span[1]
+        chain,
+        terms.hourly_divisor,
+        terms.contract_hours,
+        event.injury_on,
+        max(span[0], event.injury_on + timedelta(days=1)),
+        span[1],
+        event.unjustified_absence_hours_before,
     )
     return replace(pay, integration=pay.integration + amount), rules

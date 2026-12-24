@@ -1568,6 +1568,17 @@
       ]
     },
     {
+      "id": "leave",
+      "variant": "unpaid_absence",
+      "clause": "Articolo 114 comma 14",
+      "requirement_ids": [
+        "leave_unpaid_absence"
+      ],
+      "text": 0,
+      "page": 95,
+      "quote": "non maturano per i periodi di assenza del lavoratore senza diritto alla"
+    },
+    {
       "id": "termination_notice",
       "variant": "start_after_sickness_or_ferie",
       "clause": "Articolo 209 comma 4",
