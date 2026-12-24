@@ -5,7 +5,8 @@ its clause sets (:class:`~.models.PartTimeShares`); a clause that takes off
 the months lost of the covered period counts the part time in them, unless
 it sets that share.  An apprentice takes the share of the clause
 (``apprentice_share``) or the amount of the level the apprenticeship pays
-(``apprentice_pay_level``).
+(``apprentice_pay_level``).  A clause with a table for each sub-sector
+pays that of the employer, and none while it is not stated.
 
 The run that pays its month pays the installment of that month: the regular
 run, or a termination run when the regular one is not closed.  A clause
@@ -34,9 +35,16 @@ if TYPE_CHECKING:
     )
     from ccnl_engine.period.requests import PeriodCalculationRequest
 
-__all__ = ["due_installments", "installment_level", "worker_share"]
+__all__ = [
+    "due_installments",
+    "installment_level",
+    "level_amount",
+    "subsector_unknown",
+    "worker_share",
+]
 
 _ONE = Decimal(1)
+_ZERO = Decimal(0)
 _WEEKS_A_YEAR = 52
 _MONTHS_A_YEAR = 12
 #: The programmes paid on the hours of training, not by a level.
@@ -102,6 +110,36 @@ def installment_level(
             ccnl, request.level_code, employment, request.category
         )
     return request.level_code
+
+
+def subsector_unknown(
+    request: PeriodCalculationRequest, installment: UnaTantumInstallment
+) -> bool:
+    """Return whether the table of ``installment`` depends on an unstated fact.
+
+    Returns:
+        ``True`` when each sub-sector has its table and the employer states
+        none.
+    """
+    return bool(installment.subsector_amounts) and request.employer.subsector is None
+
+
+def level_amount(
+    request: PeriodCalculationRequest, installment: UnaTantumInstallment, level: str
+) -> Decimal | None:
+    """Return the amount of ``installment`` for ``level``.
+
+    Returns:
+        That of the table of the employer's sub-sector when each has its own;
+        zero when the sub-sector is not stated and some table pays the level;
+        ``None`` for a level the table does not pay.
+    """
+    tables = installment.subsector_amounts
+    if not tables:
+        return installment.amounts.get(level)
+    if subsector_unknown(request, installment):
+        return _ZERO if any(level in table for table in tables.values()) else None
+    return tables.get(request.employer.subsector or "", {}).get(level)
 
 
 def _pays_month(request: PeriodCalculationRequest, kind: RunKind) -> bool:

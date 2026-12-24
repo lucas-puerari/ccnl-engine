@@ -20,6 +20,7 @@ from ccnl_engine.absence.insured.extraordinary.models import (
     YearCeiling,
 )
 from ccnl_engine.absence.insured.injury_models import (
+    InjuryAdvanceShare,
     InjuryIntegrationBand,
     InjuryRules,
 )
@@ -47,6 +48,7 @@ from ccnl_engine.provenance.source.rule.models import RuleProvenance
 
 __all__ = [
     "ExtraordinaryLeaveRates",
+    "InjuryAdvanceShare",
     "InjuryBand",
     "InjuryIntegrationBand",
     "InjuryRates",

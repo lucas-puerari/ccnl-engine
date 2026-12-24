@@ -2,14 +2,17 @@
 
 from __future__ import annotations
 
+import re
 from datetime import date, timedelta
 from decimal import Decimal
 from types import SimpleNamespace
 from typing import TYPE_CHECKING, cast
 
 import pytest
+from pydantic import ValidationError
 
-from ccnl_engine.absence.insured.injury_models import InjuryRules
+from ccnl_engine.absence.insured.injury_integration import worker_rules
+from ccnl_engine.absence.insured.injury_models import InjuryAdvanceShare, InjuryRules
 from ccnl_engine.absence.insured.payer.rules import (
     advance_line,
     advanced_amount,
@@ -42,6 +45,26 @@ def _rules(**changes: object) -> InjuryRules:
         ),
         **changes,
     })
+
+
+def _clause(ccnl_id: str, **changes: object) -> InjuryRules:
+    work = load_ccnl(ccnl_id).work_rules
+    assert work is not None
+    assert work.insured_absence is not None
+    assert work.insured_absence.injury is not None
+    return InjuryRules.model_validate({
+        **work.insured_absence.injury.model_dump(),
+        **changes,
+    })
+
+
+def _terms(*, permanent: bool, apprentice: bool = False) -> InsuredTerms:
+    return cast(
+        "InsuredTerms",
+        SimpleNamespace(
+            permanent=permanent, apprentice=apprentice, seniority=None, period=None
+        ),
+    )
 
 
 def _pay(part: str | None) -> InsuredPay:
@@ -127,3 +150,74 @@ def test_the_law_advances_nothing() -> None:
     """Without a clause INAIL pays the worker."""
     terms = cast("InsuredTerms", SimpleNamespace(permanent=True))
     assert employer_advances(None, terms) is False
+
+
+def test_each_day_takes_the_share_that_holds_on_it() -> None:
+    """AIOP-ARIS: the whole to the 90th day, 0.80 from the 91st: 10 + 8 + 8."""
+    shares = {_ON + timedelta(days=n): Decimal(10) for n in (90, 91, 92)}
+    rules = _clause("sanita-privata-aiop-aris")
+    assert advanced_part(rules, _ON, shares) == Decimal("26.00")
+    whole = {_ON + timedelta(days=n): Decimal(10) for n in (89, 90)}
+    assert advanced_part(rules, _ON, whole) is None
+
+
+def test_a_share_ends_with_the_treatment() -> None:
+    """UNEBA: 80% of 10.01 on the 179th day after, 8.008; nothing on the 180th."""
+    shares = {_ON + timedelta(days=n): Decimal("10.01") for n in (179, 180)}
+    assert str(advanced_part(_clause("uneba-uneba"), _ON, shares)) == "8.01"
+
+
+@pytest.mark.parametrize(
+    ("permanent", "apprentice", "carenza"),
+    [(True, False, 1), (False, True, 1), (False, False, None)],
+    ids=["permanent", "apprentice", "fixed-term"],
+)
+def test_a_clause_can_leave_the_fixed_term_out(
+    *, permanent: bool, apprentice: bool, carenza: int | None
+) -> None:
+    """Autoferrotranvieri: the law alone, no top-up."""
+    clause = _clause("autoferrotranvieri-internavigatori")
+    terms = _terms(permanent=permanent, apprentice=apprentice)
+    rules = worker_rules(clause, terms, _ON)
+    assert rules.carenza_rate == (None if carenza is None else Decimal(carenza))
+    assert bool(rules.integration_bands) is (carenza is not None)
+
+
+def test_a_clause_silent_on_the_fixed_term_reaches_it() -> None:
+    """UNEBA art. 69 pays it like the others."""
+    clause = _clause("uneba-uneba")
+    assert worker_rules(clause, _terms(permanent=False), _ON) == clause
+
+
+@pytest.mark.parametrize(
+    "changes",
+    [
+        {"advanced": False},
+        {"extra_months_withheld": True},
+        {"advanced_shares": ({"day_from": 2, "share": "0.80"},)},
+        {
+            "advanced_shares": (
+                {"day_from": 1, "share": "0.80"},
+                {"day_from": 1, "share": "0.60"},
+            )
+        },
+    ],
+    ids=["no-advance", "withheld-later", "not-from-day-one", "twice"],
+)
+def test_a_share_needs_an_advance_from_the_first_day(
+    changes: dict[str, object],
+) -> None:
+    """The model refuses the others."""
+    message = (
+        "Value error, injury advance shares need an advance with no part withheld "
+        "later, from day 1 up; got ["
+    )
+    with pytest.raises(ValidationError, match=re.escape(message)):
+        _clause("uneba-uneba", **changes)
+
+
+@pytest.mark.parametrize("share", ["0", "1.01"])
+def test_a_share_is_above_zero_and_at_most_one(share: str) -> None:
+    """Nothing advanced is written with ``advanced``."""
+    with pytest.raises(ValidationError):
+        InjuryAdvanceShare(day_from=1, share=Decimal(share))

@@ -168,5 +168,5 @@ a condition of a dependant is unknown, or
 (`substitute_tax_applied` or `annual_limit_reached`, only for a bonus routed
 to the PdR substitute tax), `fringe_benefit` (`within_threshold`,
 `above_threshold` or `above_threshold_retroactive`, one per `FringeEvent`,
-see [Fringe benefits](work-rules-events.md#fringe-benefits)) and the substitute tax
+see [Fringe benefits](work-rules-taxed-events.md#fringe-benefits)) and the substitute tax
 regimes described in [Substitute tax regimes](substitute-tax-regimes.md).
