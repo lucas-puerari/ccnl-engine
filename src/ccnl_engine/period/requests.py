@@ -10,6 +10,7 @@ from typing import TYPE_CHECKING
 from ccnl_engine.balance.models import PeriodState
 from ccnl_engine.contribution.ceiling.inputs import ContributionHistory
 from ccnl_engine.employer.inputs import EmployerProfile
+from ccnl_engine.employment.category.models import roles_with_category
 from ccnl_engine.employment.fact.inputs import (
     ContributableHours,
     PublicEndOfService,
@@ -286,15 +287,11 @@ class PeriodCalculationRequest:
             self.opening_state,
             self.withholding_schedule,
         )
-        object.__setattr__(self, "opening_state", self._stated_opening())
+        object.__setattr__(self, "opening_state", stated_opening(self))
 
-    def _stated_opening(self) -> PeriodState:
-        """Return the opening state with the stated base of other employers.
-
-        Returns:
-            ``opening_state``, with the INPS base of other employments of
-            ``current_year`` when it is of the competence year.
-        """
-        return stated_opening(self)
+    @property
+    def held_roles(self) -> frozenset[str]:
+        """The roles stated, with the one the stated category stands for."""
+        return roles_with_category(self.roles, self.category)
 
     _field_specs = period_field_specs

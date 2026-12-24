@@ -21,6 +21,7 @@ from ccnl_engine.agreement.validity.rules import TimeSeries, ValidityPeriod
 from ccnl_engine.catalog.loaders import load_ccnl
 from ccnl_engine.compensation.element.services import _resolve_chain
 from ccnl_engine.compensation.models import Allowance
+from ccnl_engine.employment.category.models import WorkerCategory
 from ccnl_engine.employment.fact.roles import roles_issue, uncommon_role_issue
 from ccnl_engine.employment.inputs import Permanent
 from ccnl_engine.employment.period.inputs import EmploymentPeriod
@@ -34,13 +35,18 @@ _FISM = load_ccnl("scuole-materne-fism")
 _AS_OF = date(2026, 1, 1)
 
 
-def _context(ccnl: CCNL, level: str, hired: date | None) -> RunContext:
+def _context(
+    ccnl: CCNL,
+    level: str,
+    hired: date | None,
+    category: WorkerCategory | None = None,
+) -> RunContext:
     period = None if hired is None else EmploymentPeriod(hired)
     return cast(
         "RunContext",
         SimpleNamespace(
             request=SimpleNamespace(
-                roles=None, employment_period=period, seniority=None
+                roles=None, category=category, employment_period=period, seniority=None
             ),
             contract=SimpleNamespace(
                 ccnl=ccnl,
@@ -164,3 +170,32 @@ def test_no_notice(roles: frozenset[str] | None, *, uncommon: bool) -> None:
     ctx = _uncommon(roles, uncommon=uncommon)
     assert uncommon_role_issue(ctx) is None
     assert (roles_issue(ctx) is not None) is (not uncommon)
+
+
+@pytest.mark.parametrize(
+    ("ccnl_id", "level", "category", "blocked"),
+    [
+        ("funivie-anef", "1S", None, True),
+        ("funivie-anef", "1S", WorkerCategory.QUADRO, False),
+        ("funivie-anef", "1S", WorkerCategory.IMPIEGATO, False),
+        ("metalmeccanico-confapi", "8", WorkerCategory.QUADRO, True),
+        ("edilizia-ance-impiegati", "7", WorkerCategory.QUADRO, True),
+    ],
+)
+def test_a_stated_category_settles_the_role_of_the_quadri_alone(
+    ccnl_id: str, level: str, category: WorkerCategory | None, *, blocked: bool
+) -> None:
+    """Confapi 8 also asks of the oreficeria, ANCE 7 of the cassiere."""
+    issue = roles_issue(_context(load_ccnl(ccnl_id), level, None, category))
+
+    assert (issue is not None) is blocked
+
+
+def test_an_allowance_of_the_quadri_alone_is_not_among_those_asked() -> None:
+    """ANCE 7: the function allowance is settled, the cash one is not."""
+    ccnl = load_ccnl("edilizia-ance-impiegati")
+    issue = roles_issue(_context(ccnl, "7", None, WorkerCategory.QUADRO))
+
+    assert issue is not None
+    assert "CASH_HANDLING" in issue.message
+    assert "QUADRI_FUNZIONE" not in issue.message
