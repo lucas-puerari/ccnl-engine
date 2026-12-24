@@ -44,6 +44,8 @@ output, or list what it still misses at each level in
 | `logistica-trasporto-confetra` | 3S | ordinary month, 2026-03, synthetic inputs | PagheOpen 02.80.34 | gross, employee_contributions | employer_contributions, tax, net, tfr, employer_cost | base_salary |
 | `metalmeccanico-federmeccanica` | C3 | ordinary month, 2026-03, synthetic inputs | PagheOpen 02.80.34 | base_salary, gross, employee_contributions, tax, net, tfr | — | employer_contributions, employer_cost |
 | `metalmeccanico-federmeccanica` | C3 | termination, 2026-04, synthetic inputs | PagheOpen 02.80.34 | base_salary | gross, employee_contributions, employer_contributions, tax, net, tfr, employer_cost | — |
+| `pubblici-esercizi-fipe-angem` | 5 | ordinary month, 2026-03, synthetic inputs | PagheOpen 02.80.34, tables of 2026-10-15 | tfr | employee_contributions, employer_contributions, tax, net, employer_cost | base_salary, gross |
+| `pubblici-esercizi-fipe-angem` | 4 | ordinary month, 2026-03, synthetic inputs | PagheOpen 02.80.34, tables of 2026-10-15 | — | base_salary, gross, employee_contributions, employer_contributions, tfr, employer_cost | tax, net |
 | `turismo-federalberghi` | 5 | ordinary month, 2026-03, synthetic inputs | PagheOpen 02.80.34 | gross, tfr | employee_contributions, employer_contributions, tax, net, employer_cost | base_salary |
 
 Totals matched against any independent output (provider packets, real or generated payslips, official worked examples), per CCNL:
@@ -61,7 +63,7 @@ Totals matched against any independent output (provider packets, real or generat
 - `logistica-trasporto-confetra`: base_salary, gross, employee_contributions
 - `metalmeccanico-federmeccanica`: base_salary, gross, employee_contributions, tax, net, tfr
 - `pubblici-esercizi-fipe-angem-ristorazione-collettiva`: base_salary
-- `pubblici-esercizi-fipe-angem`: base_salary
+- `pubblici-esercizi-fipe-angem`: base_salary, tfr
 - `turismo-federalberghi`: base_salary, gross, tfr
 
 Employer cost has an independent comparison for every `production` CCNL.
@@ -75,9 +77,10 @@ Proof of each total of the `production` CCNLs: `independent` (a provider output 
 | `lavoro-domestico-convivente` | independent | independent | independent | independent | independent | independent | explained | explained |
 | `lavoro-domestico-convivente-orario-ridotto` | independent | independent | independent | independent | independent | independent | explained | explained |
 | `lavoro-domestico-non-convivente` | independent | independent | independent | independent | independent | independent | independent | independent |
+| `pubblici-esercizi-fipe-angem` | independent | explained | explained | explained | explained | explained | independent | explained |
 | `turismo-federalberghi` | independent | independent | explained | explained | explained | explained | independent | explained |
 
-Totals with an independent match: 25 of 48; net 3 of 6; employer cost 1 of 6.
+Totals with an independent match: 27 of 56; net 3 of 7; employer cost 1 of 7.
 
 <!-- validation-summary:end -->
 
@@ -108,8 +111,8 @@ Totals with an independent match: 25 of 48; net 3 of 6; employer cost 1 of 6.
 | `metalmeccanico-confapi` | reviewed | primary | conguaglio, extra month, ordinary month, termination | permanent, full time | — | headcount 16-50, minimo tranche of June, trattamento integrativo and somma esente bands | base_salary (source-linked), employee_contributions (hand oracle), employer_contributions (hand oracle), employer_cost (hand oracle), gross (hand oracle), net (hand oracle), tax (hand oracle), tfr (hand oracle) | — | — | match | 2026-12-23 | 2027-05-01 |
 | `metalmeccanico-federmeccanica` | reviewed | payslip or official example, primary, real payslip, validation packet | conguaglio, extra month, ordinary month, partial month, termination | apprentice, full time, fixed term, full time, permanent, full time, permanent, hours not stated, permanent, part time | overtime, sickness | extra-month ratei above 15 days, headcount 16-50, headcount 50, minimo tranche of June, trattamento integrativo and somma esente bands | base_salary (provider output), employee_contributions (provider output), employer_contributions (provider output), employer_cost (provider output), gross (provider output), net (provider output), tax (provider output), tfr (provider output) | — | employee_inps_rate (provider output) | explained variance, match | 2026-12-23 | 2027-06-01 |
 | `multiservizi-anip` | exploratory | primary | ordinary month | permanent, full time | — | — | — | fixed_allowances (source-linked) | — | match | 2026-12-23 | — |
-| `pubblici-esercizi-fipe-angem-ristorazione-collettiva` | reviewed | payslip or official example, primary | conguaglio, extra month, ordinary month, termination | permanent, full time | — | headcount 6-15, minimo tranche of September, trattamento integrativo and somma esente bands | base_salary (provider output), employee_contributions (hand oracle), employer_contributions (hand oracle), employer_cost (hand oracle), gross (hand oracle), net (hand oracle), tax (hand oracle), tfr (hand oracle) | fixed_allowances (source-linked) | — | match | 2026-12-23 | 2027-06-01 |
-| `pubblici-esercizi-fipe-angem` | reviewed | payslip or official example, primary | conguaglio, extra month, ordinary month, termination | permanent, full time | — | headcount 6-15, minimo tranche of June, trattamento integrativo and somma esente bands | base_salary (provider output), employee_contributions (hand oracle), employer_contributions (hand oracle), employer_cost (hand oracle), gross (hand oracle), net (hand oracle), tax (hand oracle), tfr (hand oracle) | fixed_allowances (source-linked) | — | match | 2026-12-23 | 2027-06-01 |
+| `pubblici-esercizi-fipe-angem-ristorazione-collettiva` | reviewed | payslip or official example, primary | conguaglio, extra month, ordinary month, termination | permanent, full time | — | headcount 6-15, minimo tranche of September, trattamento integrativo and somma esente bands | base_salary (provider output), employee_contributions (hand oracle), employer_contributions (hand oracle), employer_cost (hand oracle), gross (hand oracle), net (hand oracle), tax (hand oracle), tfr (hand oracle) | fixed_allowances (source-linked) | — | match | 2026-12-24 | 2027-06-01 |
+| `pubblici-esercizi-fipe-angem` | production | payslip or official example, primary, validation packet | conguaglio, extra month, ordinary month, termination | permanent, full time | — | headcount 6-15, minimo tranche of June, trattamento integrativo and somma esente bands | base_salary (provider output), employee_contributions (provider output), employer_contributions (provider output), employer_cost (provider output), gross (provider output), net (provider output), tax (provider output), tfr (provider output) | fixed_allowances (source-linked) | — | explained variance, match | 2026-12-24 | 2027-06-01 |
 | `sanita-aran` | reviewed | primary | ordinary month | permanent, full time | — | — | base_salary (source-linked) | — | — | match | 2026-12-22 | 2027-01-31 |
 | `studi-professionali-confprofessioni` | reviewed | primary | conguaglio, extra month, ordinary month, termination | permanent, full time | — | headcount 6-15, minimo tranche of December, trattamento integrativo and somma esente bands | base_salary (source-linked), employee_contributions (hand oracle), employer_contributions (hand oracle), employer_cost (hand oracle), gross (hand oracle), net (hand oracle), tax (hand oracle), tfr (hand oracle) | — | — | match | 2026-12-23 | 2027-04-30 |
 | `terziario-confesercenti` | reviewed | primary | conguaglio, extra month, ordinary month, termination | permanent, full time | — | headcount above 15, tranche of November, trattamento integrativo and somma esente bands | base_salary (source-linked), employee_contributions (hand oracle), employer_contributions (hand oracle), employer_cost (hand oracle), gross (hand oracle), net (hand oracle), tax (hand oracle), tfr (hand oracle) | fixed_allowances (source-linked) | — | match | 2026-12-23 | 2027-03-31 |

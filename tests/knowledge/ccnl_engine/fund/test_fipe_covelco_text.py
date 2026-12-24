@@ -10,8 +10,10 @@
   che manifestino la loro contraria volontà a mezzo di singola dichiarazione
   scritta". The employer names ``covelco`` for a worker who did not refuse.
 
-Level 4 in June 2026: 1692.69 of pay, 0.10% = 1.69 withheld, on the
-fourteenth too.
+Level 4 in June 2026: 1,692.69 of pay and the 16.00 of an employer that does
+not pay Fondo Est (art. 186 c. 12 of 2024: it "rientra nella retribuzione"),
+1,708.69 x 0.10% = 1.71 withheld, on the fourteenth too.  An employer that
+pays Fondo Est: 1.69.
 """
 
 from __future__ import annotations
@@ -74,7 +76,10 @@ def _covelco(run: PayrollRun, funds: frozenset[str]) -> dict[str, Decimal]:
 )
 def test_the_worker_pays_a_tenth_of_a_percent(run: PayrollRun, entry: str) -> None:
     """0.10% of the pay of the run, the extra months included."""
-    assert _covelco(run, frozenset({"covelco", "ebt"})) == {entry: Decimal("1.69")}
+    without_est = frozenset({"covelco", "ebt"})
+
+    assert _covelco(run, without_est) == {entry: Decimal("1.71")}
+    assert _covelco(run, without_est | {"fondo_est"}) == {entry: Decimal("1.69")}
 
 
 @pytest.mark.census("pubblici-esercizi-fipe-angem")
