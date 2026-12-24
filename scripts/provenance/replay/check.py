@@ -78,6 +78,7 @@ INPUT_KEYS: Final = frozenset({
     "contributable_hours",
     "regione",
     "comune_belfiore",
+    "work_province",
     "prior_year_employment_income",
     "tfr_treasury_fund",
     "public_end_of_service",
