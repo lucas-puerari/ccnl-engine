@@ -196,3 +196,48 @@ def test_no_minimum_in_the_premiums_of_the_others() -> None:
     other = load_ccnl("commercio-confcommercio")
     assert piecework_in_premiums(replace(held, ccnl=other), _DAY) == 0
     assert piecework_in_premiums(HourlyTerms(), _DAY) == 0
+
+
+@pytest.mark.parametrize(
+    ("level", "roles", "share"),
+    [
+        pytest.param("C3", None, "0.01", id="roles-not-stated"),
+        pytest.param("C3", frozenset({"other"}), "0.01", id="another-role"),
+        pytest.param("C3", frozenset({"gold", "other"}), "0.02", id="the-role"),
+        pytest.param("C3", frozenset({"gold", "silver"}), "0.02", id="two-roles"),
+        pytest.param("B1", frozenset({"gold"}), None, id="outside-its-table"),
+        pytest.param(None, frozenset({"gold"}), None, id="no-level"),
+    ],
+)
+def test_the_table_of_a_role(
+    level: str | None, roles: frozenset[str] | None, share: str | None
+) -> None:
+    """The table of the role stands in place of the general one, whole."""
+    rules = _rules(
+        minimum_by_level={"C3": _series("0.01"), "B1": _series("0.03")},
+        minimum_by_role={
+            "silver": {"C3": _series("0.05")},
+            "gold": {"C3": _series("0.02")},
+        },
+    )
+    found = rules.minimum_of(level, roles)
+
+    assert (None if found is None else str(found.value_at(_DAY))) == share
+
+
+def test_the_role_reaches_the_floor_and_the_premiums() -> None:
+    """1,730 x 2% = 34.60 a month and 0.20 an hour, the role stated."""
+    work = load_ccnl("metalmeccanico-federmeccanica").work_rules
+    assert work is not None
+    rules = _rules(
+        minimum_by_level={"C3": _series("0.01")},
+        minimum_by_role={"gold": {"C3": _series("0.02")}},
+        premium_role="cottimista",
+    )
+    ccnl = load_ccnl("metalmeccanico-federmeccanica").model_copy(
+        update={"work_rules": work.model_copy(update={"piecework": rules})}
+    )
+    terms = replace(_terms(), ccnl=ccnl, roles=frozenset({"gold", "cottimista"}))
+
+    assert piecework_floor(_EVENT, rules, terms).amount == Decimal("20.00")
+    assert piecework_in_premiums(terms, _DAY) == Decimal("34.60")

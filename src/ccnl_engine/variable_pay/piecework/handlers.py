@@ -27,10 +27,15 @@ from ccnl_engine.variable_pay.piecework.inputs import FEATURE
 from ccnl_engine.variable_pay.piecework.rules import piecework_floor, piecework_rules
 
 if TYPE_CHECKING:
+    from datetime import date
+
     from ccnl_engine.variable_pay.piecework.inputs import PieceworkEvent
+    from ccnl_engine.variable_pay.piecework.models import PieceworkRules
+    from ccnl_engine.working_time.hourly.policies import HourlyTerms
 
 __all__ = [
     "ADVANCES_EXCEED_JOB",
+    "OTHER_TABLE",
     "PIECEWORK_AVERAGE",
     "PIECEWORK_PAID",
     "PIECEWORK_TOPPED_UP",
@@ -47,6 +52,8 @@ _KIND: Final = "commission_earning"
 _ZERO = Decimal(0)
 #: Notice of advances higher than what a job counted at its end is due.
 ADVANCES_EXCEED_JOB = "piecework_advances_exceed_job"
+#: Notice of another table of minimum profits the worker may be under.
+OTHER_TABLE = "piecework_other_minimum"
 #: Excess the rounding of the advances to the cent can make.
 _ROUNDING = Decimal(1)
 
@@ -74,6 +81,40 @@ def _excess_notice(advanced: Decimal, due: Decimal) -> list[CalculationIssue]:
             cause=IssueCause.CONDITION,
             blocks=False,
         )
+    ]
+
+
+def _table_notices(
+    rules: PieceworkRules, terms: HourlyTerms, day: date
+) -> list[CalculationIssue]:
+    """Return the notice of the minimum profits kept for a role.
+
+    Returns:
+        A notice that does not block for each role with a share of its own at
+        the level, when the roles of the worker are not stated.
+    """
+    if terms.roles is not None:
+        return []
+    tables = {
+        role: rules.minimum_of(terms.level_code, frozenset({role}))
+        for role in rules.minimum_by_role
+    }
+    return [
+        CalculationIssue(
+            code=OTHER_TABLE,
+            capability=FEATURE,
+            message=(
+                f"the CCNL sets the minimum profit of the role {role!r} at "
+                f"{series.value_at(day):.2%} of the minimo, and the amounts shown "
+                "do not: state it in Employment.roles if it is the case, or an "
+                "empty set if not"
+            ),
+            status=CalculationStatus.PROVISIONAL,
+            cause=IssueCause.CONDITION,
+            blocks=False,
+        )
+        for role, series in tables.items()
+        if series is not None
     ]
 
 
@@ -156,5 +197,8 @@ def _handle_piecework(event: PieceworkEvent, ctx: _EventHandlerCtx) -> EventEffe
         tfr_delta=tfr,
         irpef_delta=irpef,
         decisions=[decision],
-        issues=_excess_notice(advanced, due),
+        issues=[
+            *_excess_notice(advanced, due),
+            *_table_notices(rules, ctx.hourly, event.event_date),
+        ],
     )
