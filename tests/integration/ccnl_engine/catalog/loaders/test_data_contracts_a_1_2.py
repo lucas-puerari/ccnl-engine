@@ -69,7 +69,8 @@ class TestLoadEdiliziaAnce:
     def test_edilizia_contingenza_and_edr(self) -> None:
         """Every operai level carries the contingenza, the EDR and the caposquadra.
 
-        The discontinuous rows D1 and D2 have no caposquadra.
+        The discontinuous rows D1 and D2 have no caposquadra; level 3 has the
+        14% of the one in charge of more track-laying groups too.
         """
         ccnl = load_ccnl("edilizia-ance")
         for level in ccnl.levels:
@@ -77,6 +78,8 @@ class TestLoadEdiliziaAnce:
             expected = ["CONTINGENZA", "EDR"]
             if level.ladder is None:
                 expected.append("CAPOSQUADRA")
+            if level.code == "3":
+                expected.append("CAPOSQUADRA_ARMAMENTO_PIU_GRUPPI")
             assert codes == expected, level.code
 
     def test_edilizia_operai_have_no_scatti(self) -> None:
