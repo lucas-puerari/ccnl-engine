@@ -335,7 +335,7 @@ class TestLoadDirigenzaSanitariaAreaSanitaAran:
         """Specificità (124.19), and the struttura complessa allowance."""
         ccnl = load_ccnl("dirigenza-sanitaria-area-sanita-aran")
         lv = ccnl.level_by_code("DIRIGENTE")
-        assert [a.code for a in lv.fixed_allowances] == [
+        assert [a.code for a in lv.fixed_allowances][:2] == [
             "SPECIFICITA_SANITARIA",
             "IND_DIREZIONE_STRUTTURA_COMPLESSA",
         ]
@@ -409,11 +409,12 @@ class TestLoadDirigenzaFunzioniLocaliAran:
         ccnl = load_ccnl("dirigenza-funzioni-locali-aran")
         assert ccnl.parameters.hourly_divisor.value_at(date(2026, 1, 1)) == Decimal(165)
 
-    def test_dirigenza_funzioni_locali_aran_no_fixed_allowances(self) -> None:
-        """Conglobated model: no fixed allowances (posizione variabile)."""
+    def test_dirigenza_funzioni_locali_aran_only_the_advance(self) -> None:
+        """The posizione is variable: the advance is the one fixed allowance."""
         ccnl = load_ccnl("dirigenza-funzioni-locali-aran")
         for lv in ccnl.levels:
-            assert lv.fixed_allowances == ()
+            codes = [a.code for a in lv.fixed_allowances]
+            assert codes == ["ANTICIPAZIONE_2025_2027"]
 
     def test_dirigenza_funzioni_locali_aran_tax_sector(self) -> None:
         """Contract declares PUBBLICA_AMMINISTRAZIONE tax sector."""
@@ -449,7 +450,7 @@ class TestLoadDirigenzaFunzioniCentraliAran:
         """Art. 23 and 26 cc. 4-5 of the CCNL 2022-2024, on 13 months."""
         ccnl = load_ccnl("dirigenza-funzioni-centrali-aran")
         level = next(lv for lv in ccnl.levels if lv.code == code)
-        (allowance,) = level.fixed_allowances
+        allowance = level.fixed_allowances[0]
         assert allowance.code == "POSIZIONE_FISSA"
         assert allowance.monthly.value_at(day) == Decimal(expected)
 

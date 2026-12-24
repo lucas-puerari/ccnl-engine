@@ -19,6 +19,11 @@ worker as horizontal and says so in a notice.
 - Cooperative sociali (text of 2025, PDF p. 96), art. 59: 1/26 of the month.
   An absence stated in hours stays at 1/165 for each (art. 26 F, PDF p. 55: "La
   retribuzione oraria si ottiene come stabilito dall'articolo 75").
+- Turismo (text of 2010, PDF pp. 96 and 134), art. 150: 1/26, "ivi compresi i
+  casi di trattenuta per assenze non retribuite"; art. 69 c. 1: "secondo i
+  criteri di proporzionalità all'entità della prestazione lavorativa".
+- Logistica (text of 2025, PDF pp. 71 and 86), art. 61 c. 3: 1/22; art. 56 c.
+  20: the same words as Autoscuole.
 
 April 2026, hired on 1 January 2026.
 """
@@ -49,6 +54,9 @@ _FIPE = "pubblici-esercizi-fipe-angem"
 _CATERING = "pubblici-esercizi-fipe-angem-ristorazione-collettiva"
 _AUTOSCUOLE = "autoscuole-unasca"
 _COOP = "cooperative-sociali"
+_TURISMO = "turismo-federalberghi"
+_LOGISTICA = "logistica-trasporto-confetra"
+_WEEKS = {_COOP: 38, _LOGISTICA: 39, f"{_LOGISTICA}-viaggiante": 39}
 _VERTICAL = WorkPattern(
     weekday_hours=tuple(Decimal(h) for h in (8, 0, 8, 0, 4, 0, 0)),
 )
@@ -81,7 +89,7 @@ def _run(
             tfr_treasury_fund=False,
             roles=frozenset(),
             weekly_hours=WeeklyHours(Decimal(20)),
-            full_time_weekly_hours=WeeklyHours(Decimal(38 if ccnl_id == _COOP else 40)),
+            full_time_weekly_hours=WeeklyHours(Decimal(_WEEKS.get(ccnl_id, 40))),
             work_pattern=pattern,
         ),
         events=(event,),
@@ -103,15 +111,20 @@ def _day_off(day: int, last: int | None = None, days: int = 1) -> AbsenceEvent:
         (_CATERING, "4", "826.35", "31.78"),
         (_AUTOSCUOLE, "4", "789.23", "34.31"),
         (_COOP, "C1", "813.27", "31.28"),
+        (_TURISMO, "4", "830.35", "31.94"),
+        (_LOGISTICA, "3S", "1077.59", "46.63"),
+        (f"{_LOGISTICA}-viaggiante", "C3", "1088.99", "47.12"),
     ],
 )
 def test_a_day_off_is_a_quota_of_the_pay_at_the_hours_worked(
     ccnl_id: str, level: str, gross: str, expected: str
 ) -> None:
-    """891.88, 826.35 and 813.27 over 26.
+    """891.88, 826.35, 813.27 and 830.35 over 26.
 
     Autoscuole: 754.92 over 22, the 789.23 less the 34.31 of the holiday on
-    Saturday 25 April, paid by itself.
+    Saturday 25 April, paid by itself.  Logistica at 20 hours of 39: 1,010.45 and
+    the 15.38 of the EPA over 22, the EDR of 2021 left out; travelling staff
+    1,011.08 and 25.64.
     """
     result = _run(ccnl_id, level, _day_off(8))
 
