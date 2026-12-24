@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import calendar
+from datetime import date
 from typing import TYPE_CHECKING
 
 from ccnl_engine.absence.inputs import AbsenceEvent
@@ -21,8 +23,24 @@ from ccnl_engine.seniority.services import seniority_months_at
 if TYPE_CHECKING:
     from ccnl_engine.leave.models import LeaveRules
     from ccnl_engine.period.context.services import RunContext
+    from ccnl_engine.period.requests import PeriodCalculationRequest
 
 __all__ = ["accrual_facts"]
+
+
+def _idle_days(request: PeriodCalculationRequest) -> frozenset[date]:
+    """Return the days of the month a vertical part time does not work.
+
+    Returns:
+        Every day of a month outside ``WorkPattern.months``, else none.
+    """
+    month, pattern = request.period_id, request.work_pattern
+    if pattern is None:
+        return frozenset()
+    last = calendar.monthrange(month.year, month.month)[1]
+    return pattern.idle_days(
+        date(month.year, month.month, 1), date(month.year, month.month, last)
+    )
 
 
 def accrual_facts(ctx: RunContext, rules: LeaveRules) -> AccrualFacts:
@@ -32,14 +50,18 @@ def accrual_facts(ctx: RunContext, rules: LeaveRules) -> AccrualFacts:
         The days served, the employer size, the hire date, the seniority,
         the part-time ratio, the full-time week and the patron day.  Under
         a CCNL that keeps the hours of each period the ratio is that of the
-        whole month, a change inside it included.
+        whole month, a change inside it included.  A month a vertical part
+        time does not work (``WorkPattern.months``) is not served, as for
+        the extra months: the treatment follows the work done (D.Lgs.
+        81/2015 art. 7 c. 2).
     """
     request = ctx.request
+    idle = _idle_days(request)
     absences = [e for e in request.events if isinstance(e, AbsenceEvent)]
     # An extraordinary leave, a recall, an unpaid parental leave accrue no leave.
     suspended = frozenset(
         day for event in absences if event.suspends_accrual for day in event.days
-    ) | unaccrued_days(request.events, ctx.contract.ccnl)
+    ).union(unaccrued_days(request.events, ctx.contract.ccnl), idle)
     month, period = request.period_id, request.employment_period
     week = request.full_time_weekly_hours
     known = all(e.suspends_accrual is not None for e in absences)
@@ -52,9 +74,7 @@ def accrual_facts(ctx: RunContext, rules: LeaveRules) -> AccrualFacts:
         year=month.year,
         month=month.month,
         service=month_service(month.year, month.month, period, suspended, known=known),
-        employment=month_service(
-            month.year, month.month, period, frozenset(), known=True
-        ),
+        employment=month_service(month.year, month.month, period, idle, known=True),
         unpaid_share=unpaid.share,
         festivities=festivities_served(competence, period, unpaid.whole | suspended),
         headcount=request.employer.headcount.value,
