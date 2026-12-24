@@ -181,7 +181,7 @@ Groups are ordered by the workers they cover, then by their weak (`assumed` or `
 | [`edilizia-ance`](../contracts/edilizia-ance.md) (anchor) | 550 000 | reviewed | 0 | 10 | 59 | party or official | maintainer | 2027-02-28 |
 | [`edilizia-cooperative-ancpl`](../contracts/edilizia-cooperative-ancpl.md) | 90 000 | exploratory | 0 | 5 | 73 | party or official | none | none |
 | [`edilizia-pmi-confapi-aniem`](../contracts/edilizia-pmi-confapi-aniem.md) | 70 000 | exploratory | 0 | 28 | 40 | party or official | maintainer | 2027-03-01 |
-| [`edilizia-ance-impiegati`](../contracts/edilizia-ance-impiegati.md) | none | reviewed | 0 | 22 | 103 | party or official | maintainer | 2027-02-28 |
+| [`edilizia-ance-impiegati`](../contracts/edilizia-ance-impiegati.md) | none | production | 0 | 22 | 103 | party or official | maintainer | 2027-02-28 |
 
 ## credito
 
