@@ -22,7 +22,7 @@ from ccnl_engine.compensation.hourly.base import (
 from ccnl_engine.pay_item.rounding.policies import money
 
 if TYPE_CHECKING:
-    from collections.abc import Iterable
+    from collections.abc import Iterable, Mapping
     from datetime import date
 
     from ccnl_engine.calendar.holiday.models import NationalHolidays
@@ -44,6 +44,7 @@ __all__ = [
 ]
 
 _ZERO = Decimal(0)
+_ONE = Decimal(1)
 Kind = Literal["sickness", "injury"]
 
 
@@ -193,17 +194,19 @@ def _counts(
     bands: tuple[AbsenceBand, ...],
     days: tuple[tuple[date, int], ...],
     length: int | None,
-) -> list[int]:
+    kept: Mapping[date, Decimal],
+) -> list[Decimal]:
     """Return the normal working days each band holds.
 
     Returns:
-        One count per band, in their order.
+        One count per band, in their order, a day counting for its share of
+        ``kept`` and whole without one.
     """
-    counts = [0] * len(bands)
+    counts = [_ZERO] * len(bands)
     for day, index in days:
         found = _band(bands, index, length)
         if found is not None and terms.working(clause, day):
-            counts[found] += 1
+            counts[found] += kept.get(day, _ONE)
     return counts
 
 
@@ -212,6 +215,7 @@ def absence_amounts(
     kind: Kind,
     days: Iterable[tuple[date, int]],
     length: int | None,
+    kept: Mapping[date, Decimal] | None = None,
 ) -> tuple[AbsenceAmount, ...]:
     """Return the percentages earned on the absence ``days`` of one event.
 
@@ -221,6 +225,8 @@ def absence_amounts(
         days: Each day with its index in the absence.
         length: Days of the illness, its relapses counted; ``None``
             for an injury, which no band limits by length.
+        kept: Share of a day a missed medical check leaves; a day out of it
+            is whole.
 
     Returns:
         One amount per clause and band holding a normal working day, in
@@ -235,7 +241,8 @@ def absence_amounts(
         hourly = percentage_hourly_base(
             terms.chain, percentage, terms.divisor, terms.day
         )
-        for position, count in enumerate(_counts(terms, clause, bands, listed, length)):
+        counts = _counts(terms, clause, bands, listed, length, kept or {})
+        for position, count in enumerate(counts):
             if count == 0:
                 continue
             band = bands[position]

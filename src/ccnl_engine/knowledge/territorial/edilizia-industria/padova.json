@@ -61,6 +61,13 @@
       "kind": "associazione",
       "url": "https://ceverona.it/wp-content/uploads/2025/07/Accordo-Collettivo-Territoriale-EVR-Verona-Tabelle.pdf",
       "sha256": "be019117940f8e216976714f4ab53a3e58941346dd6ef5389d5555f599de552c"
+    },
+    {
+      "document_id": "accordo-fnape-2018-01-31",
+      "title": "Accordo nazionale 31 gennaio 2018 sul contributo APE e sul contributo minimo (ANCE, ACI PL, ANAEPA, CNA, FIAE, CLAAI, Feneal, Filca, Fillea), con il documento della Commissione APE del 13 dicembre 2017",
+      "kind": "associazione",
+      "url": "https://www.filleacgil.net/images/VILLANI/AccNazFnape31gennaio18.pdf",
+      "sha256": "824931631ee496bc1e0b7552d995fa6248e828736f8cdeab4651211b1ac0bd00"
     }
   ],
   "elements": [
@@ -1709,6 +1716,7 @@
         "EDR",
         "its"
       ],
+      "rate_individual": true,
       "employee_rate": {
         "periods": [
           {
@@ -1880,6 +1888,40 @@
         "EDR",
         "its"
       ],
+      "rate_individual": true,
+      "floor": {
+        "base": "1600",
+        "started_after": 13,
+        "ended_before": 19,
+        "absence_hours": "60",
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "accordo-fnape-2018-01-31",
+              "title": "Accordo nazionale 31 gennaio 2018 sul contributo APE e sul contributo minimo (ANCE, ACI PL, ANAEPA, CNA, FIAE, CLAAI, Feneal, Filca, Fillea), con il documento della Commissione APE del 13 dicembre 2017",
+              "kind": "associazione",
+              "url": "https://www.filleacgil.net/images/VILLANI/AccNazFnape31gennaio18.pdf",
+              "published_on": "2018-01-31",
+              "sha256": "824931631ee496bc1e0b7552d995fa6248e828736f8cdeab4651211b1ac0bd00"
+            },
+            "page": "2, 6",
+            "section": "Punto 4 e tabella 2",
+            "quote": "conferma che il contributo minimo di cui sopra non si applicherà nei seguenti casi: inizio rapporti di lavoro successivo al giorno 13 del mese; termine rapporto di lavoro antecedente il giorno 19 del mese; assenza di durata complessiva non inferiore a 60 ore nello stesso mese per cassa integrazione, malattia e infortunio, ferie e permessi retribuiti (nei limiti, rispettivamente, di 160 e 88 ore annue), ore denunciate ad altre Casse Edili."
+          },
+          "transformation": "Least A.P.E. contribution of a month for each worker, on 160 hours from 1 October 2024 (Allegato 34 of the coordinated text of 2025, PDF p. 296: 'Tale contributo minimo sarà elevato a 150 ore dal 1° ottobre 2023 e a 160 ore dal 1° ottobre 2024'). The accord turns the hours into euro at 10.00 an hour: tabella 2 gives 30.00 for 2.5%, 36.00 for 3.0%, 42.00 for 3.5% on 120 hours, so 160 hours are 1,600 euro times the rate, rounded to the euro. The Casse print the same sums: 45 euro at 2.80% (Torino) and 2.83% (Brescia) and 36 at 2.24% (Bari). Point 4 has no reduction for a part time: the minimum is whole. The absences are read as the hours of the worker's own week the run does not pay; the caps of 160 and 88 hours a year and an unjustified absence are not seen.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-24T18:49:53Z",
+            "effective_from": "2024-10-01",
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-24T18:49:53Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-24-ai-edilizia-ance-fnape"
+          }
+        }
+      },
       "provenance": {
         "status": "verified",
         "location": {
@@ -1985,6 +2027,7 @@
         "EDR",
         "its"
       ],
+      "rate_individual": true,
       "provenance": {
         "status": "verified",
         "location": {
@@ -2090,6 +2133,7 @@
         "EDR",
         "its"
       ],
+      "rate_individual": true,
       "provenance": {
         "status": "verified",
         "location": {
@@ -2195,6 +2239,7 @@
         "EDR",
         "its"
       ],
+      "rate_individual": true,
       "provenance": {
         "status": "verified",
         "location": {
@@ -2300,6 +2345,7 @@
         "EDR",
         "its"
       ],
+      "rate_individual": true,
       "provenance": {
         "status": "verified",
         "location": {
@@ -2379,6 +2425,7 @@
         "EDR",
         "its"
       ],
+      "rate_individual": true,
       "provenance": {
         "status": "verified",
         "location": {
@@ -2404,6 +2451,41 @@
           "effective_from": "2025-10-01"
         },
         "transformation": "Rate of the line on the base stated: 'Aliquote da applicare sugli elementi della retribuzione di cui al punto 3) art. 24 del CCNL 1° luglio 2014 (paga base di fatto, ex indennità di contingenza, EDR, indennità territoriale di settore )'."
+      }
+    }
+  ],
+  "counted_allowances": [
+    {
+      "code": "EDR",
+      "percentages": [
+        "RIPOSI_ANNUI",
+        "CASSA_EDILE"
+      ],
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "ceiv-operai-2026-03",
+            "title": "C.E.I.V. Cassa Edile Interprovinciale del Veneto: retribuzioni minime orarie operai della provincia di Padova, Treviso e Rovigo in vigore dal 1 marzo 2026",
+            "kind": "tabella_retributiva",
+            "url": "https://www.ceiv.eu/wp-content/uploads/2026/03/TABELLE-PAGA-OPERAI-da-1-marzo-2026.pdf",
+            "sha256": "1a203f1cad484f96c94e558db69c9a14d750d11d10d32767c09ac4f50527f83b"
+          },
+          "page": "1",
+          "section": "Percentuali del 4,95% e del 18,50%",
+          "quote": "Operaio 3º livello specializzato 8,40 0,06 1,49 3,00 12,95 0,64 2,40 1,84"
+        },
+        "transformation": "Art. 24 point 3 of the CCNL does not name the EDR, and its note keeps the 'eventuali specifiche discipline in atto a livello locale'. Here the column 5 is 1+2+3+4 with the E.D.R., and the 4.95%, the 18.50% and the 14.20% are \"su 5\".",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-24T19:00:52Z",
+          "effective_from": "2025-02-01",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-24T19:00:52Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-24-ai-edilizia-ance-edr-percentages"
+        }
       }
     }
   ]
