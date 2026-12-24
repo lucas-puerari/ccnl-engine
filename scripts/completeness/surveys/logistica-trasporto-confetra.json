@@ -1193,6 +1193,17 @@
       "quote": "riproporzionati su base annua in rapporto alle assenze non retribuite"
     },
     {
+      "id": "paid_leave",
+      "variant": "permits_month_in_part",
+      "clause": "Art. 9 c. 14; Art. 14 c. 1",
+      "requirement_ids": [
+        "paid_leave_permits_month_in_part"
+      ],
+      "text": 0,
+      "page": 41,
+      "quote": "mentre saranno considerate come mese intero se superiori a 15 giorni"
+    },
+    {
       "id": "overtime",
       "variant": "training_outside_hours",
       "clause": "Art. 13 c. 13",

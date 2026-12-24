@@ -10849,7 +10849,7 @@
     "effective_until": null,
     "source": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
     "verification_status": "unverified",
-    "source_hash": "0ac246515ee906956ddf32bf818840edd887fa943329a4f9960413df6feb76d3",
+    "source_hash": "e8e4265daa30d58f13965df9a2a0edb1f28f5a3cd50c7be4f8a1d02a1086b959",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -11969,14 +11969,15 @@
         },
         "extraction": {
           "method": "manual",
-          "extraction_timestamp": "2026-09-08T00:00:00",
+          "extraction_timestamp": "2026-12-24T20:30:13Z",
           "verification_status": "verified",
           "effective_from": "2023-05-01",
-          "verified_by": "claude-opus-5-5",
-          "verified_at": "2026-10-11T19:57:35Z",
-          "review_id": "2026-10-11-ai"
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-24T20:30:13Z",
+          "review_id": "2026-12-24-ai-logistica-trasporto-confetra-viaggiante-part-time-day",
+          "model": "claude-opus-5-6"
         },
-        "transformation": "An absence of hours, such as those of art. 20 c. 3 (p. 42) that are not paid or the job search of a resignation (art. 36 c. 6, p. 54), is deducted at the retribuzione oraria: 'dividendo la retribuzione mensile per 168' (art. 61 c. 3, p. 86). An absence of whole days states working_days and keeps the daily quota. The hours come off up to the pay of the month, less one quota for each working day no absence touches, so that a day worked is always paid. The other reading deducts each hour: 176 hours from 1 to 30 July 2026 would leave nothing for the work of the 31st. Hours that the dates stated cannot hold, more than 12 for each, have only the pay as a limit."
+        "transformation": "An absence of hours, such as those of art. 20 c. 3 (p. 42) that are not paid or the job search of a resignation (art. 36 c. 6, p. 54), is deducted at the retribuzione oraria: 'dividendo la retribuzione mensile per 168' (art. 61 c. 3, p. 86). An absence of whole days states working_days and keeps the daily quota. The hours come off up to the pay of the month, less one quota for each working day no absence touches, so that a day worked is always paid. The other reading deducts each hour: 176 hours from 1 to 30 July 2026 would leave nothing for the work of the 31st. Hours that the dates stated cannot hold, more than 12 for each, have only the pay as a limit. A part-timer: no clause names his day. Art. 56 cc. 19-20 (p. 71) proportions his pay and applies the clauses in proportion to the work and to the pay, as D.Lgs. 81/2015 art. 7 c. 2 proportions the pay to the reduced work, so the day of a horizontal one is the same 1/22 or 1/26 of the pay at his hours: our reading, the one more favourable to the worker. At level C3, 20 hours of 39, 4 hours in April 2026: 47.12. The other reading, his 4 hours at the 168 of art. 61 c. 3, deducts 48.13, as AbsenceEvent.hours alone does. A day of a vertical one is not derived."
       },
       "hours_at_hourly_quota": true,
       "reasons": [
@@ -16338,6 +16339,53 @@
           "Confirmed: art. 71 keeps the holiday whole in a sickness and an injury and does not name the leaves. The most direct reading is no pay for a holiday in them.",
           "OPEN: no sentence settles that case by itself; 'ai lavoratori è dovuta' (art. 71 c. 2) can be read more widely. The file pays nothing.",
           "OPEN: c. 3 names neither the ratei, nor the ferie, nor the increments, nor the TFR. The reader takes the first three out as contractual effects and leaves the TFR uncertain. The file gives none of them."
+        ]
+      },
+      {
+        "id": "2026-12-24-ai-logistica-trasporto-confetra-viaggiante-part-time-day",
+        "date": "2026-12-24",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "The unpaid absence of a part-timer, arts. 56 and 61 (PDF pp. 70-72 and 86), on the page images.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.absence_rules"
+        ],
+        "outcome": "confirmed",
+        "sources": [
+          {
+            "url": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
+            "sha256": "99d743d0924958c9cea8e80ec97377763090ad2b3b84d1a4bb8aa5900f0d6e24"
+          }
+        ],
+        "findings": [
+          "The quotes of art. 56 cc. 19-20 (p. 71) and art. 61 c. 3 (p. 86) are those of the page images. No amount of a full-timer changes. The day of a part-timer was refused; it is now 1/22 or 1/26 of the pay at his hours, declared as our reading with the amount of the other one."
+        ]
+      },
+      {
+        "id": "2026-12-24-gpt-logistica-trasporto-confetra-viaggiante-part-time-day-recheck",
+        "date": "2026-12-24",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "scope": "The unpaid absence of a full-timer and of a part-timer, arts. 56 and 61 (PDF pp. 70-72 and 86), on the page images with open questions, without this file nor its answers.",
+        "independence": "separate_model",
+        "checked": [
+          "work_rules.absence_rules"
+        ],
+        "rechecks": [
+          "2026-12-24-ai-logistica-trasporto-confetra-viaggiante-part-time-day"
+        ],
+        "outcome": "flagged",
+        "sources": [
+          {
+            "url": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
+            "sha256": "99d743d0924958c9cea8e80ec97377763090ad2b3b84d1a4bb8aa5900f0d6e24"
+          }
+        ],
+        "findings": [
+          "Confirmed: art. 61 c. 3 divides the monthly pay by 22, by 26 for the non-travelling staff on a week of six days, and by 168 for an hour; that these are also what an absence deducts is an inference, for a full-timer too.",
+          "Confirmed: art. 56 cc. 19-20 proportions the pay and the clauses of a part-timer. For half the hours on the same days the reader finds the pay at his hours over 22 or 26.",
+          "OPEN: the text does not settle the day of a worker present on fewer days of the week. The file does not derive it."
         ]
       },
       {

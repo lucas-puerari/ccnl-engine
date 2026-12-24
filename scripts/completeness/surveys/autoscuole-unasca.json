@@ -715,6 +715,17 @@
       ]
     },
     {
+      "id": "annual_leave",
+      "variant": "permits_month_in_part",
+      "clause": "Art. 12",
+      "requirement_ids": [
+        "annual_leave_permits_month_in_part"
+      ],
+      "text": 0,
+      "page": 20,
+      "quote": "Le frazioni di mese non superiori ai 15 giorni non saranno calcolate mentre"
+    },
+    {
       "id": "base_salary",
       "variant": "part_time_elements",
       "clause": "Art. 42 c. 14",

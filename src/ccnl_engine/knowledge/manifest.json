@@ -252,7 +252,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/autoscuole-unasca",
       "ruleset_version": "2026.13",
-      "source_hash": "51d9dc07d229668349b087b8ec91ecf5d7721dbb6ddc59d750016db1ce6a8967",
+      "source_hash": "2fd15bb8f178c0f0d690b448da2239d3e6cd1129fad53d052a5b5572ea1d6f73",
       "source_type": "contracting_party",
       "owner": "maintainer",
       "wheel_resource": "agreement/autoscuole-unasca.json.gz"
@@ -286,7 +286,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/aziende-termali-federterme",
       "ruleset_version": "2024.1",
-      "source_hash": "cab47e3028bfd749cfd92a9acbfb15ec1caf8037c93e20f04001fbf3a0b7c352",
+      "source_hash": "d955f644edaac5e35c7eb815580d5bd4f6d545ef7db7b2099b54b70613eb69c3",
       "source_type": "commercial_secondary",
       "owner": "maintainer",
       "wheel_resource": "agreement/aziende-termali-federterme.json.gz"
@@ -609,7 +609,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/cooperative-sociali",
       "ruleset_version": "2026.2",
-      "source_hash": "b3f6523227e96cd6d16a1140ffb42cbe7b869121e8c425d5fb89b4dc4b5477e7",
+      "source_hash": "30ad7c8a9cdda68b5fb84e6e8ed433811374ff23c4df14713c75924882e902ac",
       "source_type": "contracting_party",
       "owner": "maintainer",
       "wheel_resource": "agreement/cooperative-sociali.json.gz"
@@ -1394,7 +1394,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/logistica-trasporto-confetra-viaggiante",
       "ruleset_version": "2026.2",
-      "source_hash": "0ac246515ee906956ddf32bf818840edd887fa943329a4f9960413df6feb76d3",
+      "source_hash": "e8e4265daa30d58f13965df9a2a0edb1f28f5a3cd50c7be4f8a1d02a1086b959",
       "source_type": "contracting_party",
       "owner": "maintainer",
       "wheel_resource": "agreement/logistica-trasporto-confetra-viaggiante.json.gz"
@@ -1411,7 +1411,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/logistica-trasporto-confetra",
       "ruleset_version": "2026.2",
-      "source_hash": "064e6f859394ca1dbfd9476898ecb427ff5c9c757f4171d4c2e0ca72cd6ab854",
+      "source_hash": "0b4e1aeab32fb940b36513462e344d78051a9dc498e7efcc7fbb4ea294ffe72a",
       "source_type": "contracting_party",
       "owner": "maintainer",
       "wheel_resource": "agreement/logistica-trasporto-confetra.json.gz"
@@ -1785,7 +1785,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/pubblici-esercizi-fipe-angem-ristorazione-collettiva",
       "ruleset_version": "2026.2",
-      "source_hash": "89e2934d3c070d9c6e81bf2efde7c8ec84e7f2a7432997b3f46c0afb8ec55925",
+      "source_hash": "4e2e86f442b7329d0ac1eee7ec4cb298418058dc24a80f3f11611bc8ae8154af",
       "source_type": "contracting_party",
       "owner": "maintainer",
       "wheel_resource": "agreement/pubblici-esercizi-fipe-angem-ristorazione-collettiva.json.gz"
@@ -1802,7 +1802,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/pubblici-esercizi-fipe-angem",
       "ruleset_version": "2026.2",
-      "source_hash": "b59f1b654ae98a32bdc9f03631a3dc600cb0d56be74fabefef5f3eb9ba04f614",
+      "source_hash": "462b991c1fed6cd3fa89c841e60a2e5a33404c067f69e567a9a7ea01a4ac1ae4",
       "source_type": "contracting_party",
       "owner": "maintainer",
       "wheel_resource": "agreement/pubblici-esercizi-fipe-angem.json.gz"
@@ -2210,7 +2210,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/turismo-federalberghi-alberghi-minori",
       "ruleset_version": "2026.2",
-      "source_hash": "c1e08d161ea7d20a1fbfe456c6645a6152cd8a3e062aa4942a4fcfb5f6195653",
+      "source_hash": "770a891ae8376eb7d830025ebad5f2e40dc930dbdb56a23bfe4f9975d8b8d499",
       "source_type": "contracting_party",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/turismo-federalberghi-alberghi-minori.json.gz"
@@ -2227,7 +2227,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/turismo-federalberghi",
       "ruleset_version": "2026.2",
-      "source_hash": "0f6e9fe5fb0d6b2bdf8fb9580f3658a7e036a452df2a6e2383bd98e280c1a988",
+      "source_hash": "295193446c6d79cc7f48de1260057b34326ef1d70ab8ecf0ff00fe08a2f36f0c",
       "source_type": "contracting_party",
       "owner": "maintainer",
       "wheel_resource": "agreement/turismo-federalberghi.json.gz"
@@ -2698,7 +2698,7 @@
       "valid_to": null,
       "ruleset_id": null,
       "ruleset_version": null,
-      "source_hash": "f779379b8b6eedc7f2c1df63a6248b2fc96fe35bd43ba2dbf00ab254ff92f577",
+      "source_hash": "26fd166f9945d70dc3b0ea033fd3738f46bf767a6427a4843b1fa063c3c8a6f4",
       "source_type": null,
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "census/autoscuole-unasca.json.gz",
@@ -4058,7 +4058,7 @@
       "valid_to": null,
       "ruleset_id": null,
       "ruleset_version": null,
-      "source_hash": "a1ad653826436de1817c081f9a52773fa822c94aedc6f2e8f2c2cccaaf9d77e0",
+      "source_hash": "f3ec04aaf677bf89dbe89c50e1ac54b2f66fbe42e0ae312f100f1fe1454a8b76",
       "source_type": null,
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "census/logistica-trasporto-confetra.json.gz",
