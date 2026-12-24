@@ -205,8 +205,8 @@ monthly pay of the run: its variable pay is not known.
 #### Leaves of a public employee
 
 A public administration pays these leaves itself, with ordinary pay (D.Lgs.
-151/2001 art. 2 c. 2): no INPS indemnity and no base of the month before. The
-days are deducted and the share the agreement or the law gives is paid back.
+151/2001 art. 2 c. 2): no INPS indemnity. The days are deducted and the share
+the agreement or the law gives is paid back.
 `work_rules.insured_absence.employer_paid` holds one clause for each leave:
 maternity, paternity, parental, sickness of a child, violence, L. 104/1992. The
 daily rests of the first year are hours of work for the pay (art. 39 c. 2).
@@ -219,11 +219,10 @@ daily rests of the first year are hours of work for the pay (art. 39 c. 2).
 | Extraordinary (art. 42 c. 5) | the last fixed pay, within the ceiling | on what is paid | none | on what is paid |
 
 A day without any pay leaves the TFS and TFR base: INPS messaggio 2968/2020
-keeps only the days at a reduced pay in it, and the rest is our reading.
-
-The first days of parental leave use up the months at 80%. The extraordinary
-leave is set by the law and needs no clause; its last pay holds the rateo of the
-13th, and the ceiling is the yearly total less the pension contributions of the
+keeps only the days at a reduced pay in it, and the rest is our reading. The
+first days of parental leave use up the months at 80%. The extraordinary leave
+is set by the law and needs no clause; its last pay holds the rateo of the 13th,
+and the ceiling is the yearly total less the pension contributions of the
 administration (`extraordinary_leave.yearly_totals`). For the sickness of a
 child the `AbsenceEvent` of reason `child_sickness` states `child_born_on` and
 `child_paid_days_before`; each is a `missing_fact` when absent. The violence
