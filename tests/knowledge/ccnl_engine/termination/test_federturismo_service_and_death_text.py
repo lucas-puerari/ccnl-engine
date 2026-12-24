@@ -21,6 +21,7 @@ from decimal import Decimal
 
 import pytest
 
+from ccnl_engine.errors import InvalidInputError
 from ccnl_engine.events import NoticeIndemnityEvent
 from ccnl_engine.inputs import EmploymentPeriod, TerminationCause
 from tests.knowledge.ccnl_engine.federturismo_cases import items, run
@@ -32,7 +33,7 @@ _HIRED, _LAST = date(2024, 1, 1), date(2026, 9, 15)
 
 
 def _indemnity(
-    cause: TerminationCause, subsector: str, months: int | None = None
+    cause: TerminationCause, subsector: str | None, months: int | None = None
 ) -> Decimal | None:
     just_cause = False if cause is TerminationCause.DISMISSAL else None
     result = run(
@@ -61,3 +62,10 @@ def test_the_conventional_seniority_of_a_travel_firm(
     """The months past the five years give the next notice."""
     paid = _indemnity(TerminationCause.DISMISSAL, "imprese_viaggi_turismo", months)
     assert paid == Decimal(expected)
+
+
+@pytest.mark.parametrize("subsector", [None, "strutture_alberghiere"])
+def test_no_other_firm_adds_it(subsector: str | None) -> None:
+    """The months are refused, also when the firm does not say what it is."""
+    with pytest.raises(InvalidInputError, match="no conventional seniority"):
+        _indemnity(TerminationCause.DISMISSAL, subsector, 36)

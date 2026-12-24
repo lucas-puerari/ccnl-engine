@@ -73,6 +73,7 @@ def _request(
             period_id=PeriodId(year=year, month=7),
             payment_date=date(year, 7, 27),
             level_code=level,
+            employer=SimpleNamespace(subsector=None),
             employment_period=EmploymentPeriod(hired),
             weekly_hours=None if hours is None else WeeklyHours(Decimal(hours)),
             full_time_weekly_hours=WeeklyHours(Decimal(40)),

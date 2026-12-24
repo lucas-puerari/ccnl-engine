@@ -54,11 +54,16 @@ def _open_ended(rules: NoticeRules | None, *, seasonal: bool) -> NoticeRules | N
 
     Returns:
         A copy without the clauses of the fixed terms, nor the bands of a
-        seasonal business when it is not one; ``None`` without rules.
+        seasonal business when it is not one, nor the conventional seniority,
+        whose stated months the general rules refuse; ``None`` without rules.
     """
     if rules is None:
         return None
-    unread: dict[str, object] = {"fixed_term_resignation": None, "fixed_term_end": None}
+    unread: dict[str, object] = {
+        "fixed_term_resignation": None,
+        "fixed_term_end": None,
+        "conventional_seniority_max_months": None,
+    }
     if not seasonal:
         unread["seasonal_bands"] = ()
     return rules.model_copy(update=unread)
