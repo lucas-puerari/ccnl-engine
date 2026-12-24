@@ -2222,9 +2222,11 @@
       "discriminant": "agency_day_thirty_percent",
       "rule": "src/ccnl_engine/knowledge/agreement/turismo-confesercenti.json#work_rules.time_supplements.overtime_bands",
       "calculation": "overtime",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle has a provision at src/ccnl_engine/knowledge/agreement/turismo-confesercenti.json#work_rules.time_supplements.overtime_bands and the engine reads this field; add a collected turismo-confesercenti pytest node exercising this exact clause, including its quoted value, eligibility and 2026–2027 dates; verify any partial coverage."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_confesercenti_holiday_overtime_text.py::test_the_overtime_of_each_kind_of_day[agency-day]"
+      ],
+      "remediation": "Recheck art. 394 when the text changes."
     },
     {
       "id": "overtime_hotel_day_thirty_night_sixty",
@@ -2237,9 +2239,12 @@
       "discriminant": "hotel_day_thirty_night_sixty",
       "rule": "src/ccnl_engine/knowledge/agreement/turismo-confesercenti.json#work_rules.time_supplements.overtime_bands",
       "calculation": "overtime",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle has a provision at src/ccnl_engine/knowledge/agreement/turismo-confesercenti.json#work_rules.time_supplements.overtime_bands and the engine reads this field; add a collected turismo-confesercenti pytest node exercising this exact clause, including its quoted value, eligibility and 2026–2027 dates; verify any partial coverage."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_confesercenti_holiday_overtime_text.py::test_the_overtime_of_each_kind_of_day[day]",
+        "tests/knowledge/ccnl_engine/working_time/test_confesercenti_holiday_overtime_text.py::test_the_overtime_of_each_kind_of_day[night]"
+      ],
+      "remediation": "Recheck art. 226 when the text changes."
     },
     {
       "id": "overtime_seasonal_compensatory_rest",
@@ -3456,7 +3461,7 @@
       "calculation": "sunday_holiday",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/compensation/test_turismo_confesercenti_comparti.py::test_the_agenzie_bands_replace_the_general_ones[agenzie_viaggio-0.40-0.50-0.40]"
+        "tests/mutation/ccnl_engine/compensation/test_turismo_confesercenti_comparti.py::test_the_agenzie_bands_replace_the_general_ones[agenzie_viaggio-0.40-0.50-0.50-0.40-0.40]"
       ],
       "remediation": "None: the collected CCNL-specific node checks the quoted value and applicability."
     },
