@@ -116,15 +116,20 @@ def uncommon_role_issue(ctx: RunContext) -> CalculationIssue | None:
     if ctx.request.roles is not None:
         return None
     level, day = ctx.contract.level, ctx.contract.tctx.competence
+    uncommon = [
+        a
+        for a in level.fixed_allowances
+        if a.uncommon_role and a.monthly.applies_on(day)
+    ]
+    if not uncommon:
+        return None
     common = tuple(
         (a, a.monthly.value_at(day))
         for a in level.fixed_allowances
         if not a.role_gated and a.monthly.applies_on(day)
     )
     due = []
-    for allowance in level.fixed_allowances:
-        if not allowance.uncommon_role or not allowance.monthly.applies_on(day):
-            continue
+    for allowance in uncommon:
         elements = (*common, (allowance, allowance.monthly.value_at(day)))
         priced = role_supplements(
             ctx.contract.ccnl,
@@ -134,8 +139,6 @@ def uncommon_role_issue(ctx: RunContext) -> CalculationIssue | None:
             day,
         )
         due.append(f"{allowance.role} ({allowance.code}, {priced[-1][1]} a month)")
-    if not due:
-        return None
     return CalculationIssue(
         code=UNCOMMON_ROLE_UNSTATED,
         capability="base_salary",

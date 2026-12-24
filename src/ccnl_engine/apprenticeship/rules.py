@@ -87,6 +87,21 @@ def _percentage_track_chain(
     return chain, track.periods[period_index].percentage, None
 
 
+def _without(level: Level, codes: tuple[str, ...]) -> Level:
+    """Return ``level`` without the allowances an apprentice is not owed.
+
+    They leave before their amounts are read: one with no value yet does not
+    stop the run of a worker it is not paid to.
+
+    Returns:
+        The level itself when none of its allowances is in ``codes``.
+    """
+    kept = tuple(a for a in level.fixed_allowances if a.code not in codes)
+    if len(kept) == len(level.fixed_allowances):
+        return level
+    return level.model_copy(update={"fixed_allowances": kept})
+
+
 def _underclass_track_chain(
     ccnl: CCNL,
     level: Level,
@@ -113,6 +128,7 @@ def _underclass_track_chain(
     """
     period = track.periods[period_index]
     paid = track_level(ccnl, track, level, below, worker_category)
+    paid = _without(paid, track.excluded_elements)
     chain = _level_chain(
         ccnl,
         paid,
@@ -128,11 +144,9 @@ def _underclass_track_chain(
             minimum = track.minimum_by_group[track.level_groups[paid.code]]
             chain = replace(chain, base=minimum.value_at(as_of))
     if period.midpoint_to_destination:
-        chain = _midpoint_chain(chain, ccnl, level, roles, as_of, seniority_months)
-    kept = tuple(
-        (a, v) for a, v in chain.allowances if a.code not in track.excluded_elements
-    )
-    return replace(chain, allowances=kept), period.percentage, paid.code
+        whole = _without(level, track.excluded_elements)
+        chain = _midpoint_chain(chain, ccnl, whole, roles, as_of, seniority_months)
+    return chain, period.percentage, paid.code
 
 
 def _midpoint_chain(
