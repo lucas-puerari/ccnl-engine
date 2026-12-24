@@ -6,6 +6,8 @@ from typing import TYPE_CHECKING
 
 from ccnl_engine.event.facade import ParentalLeaveEvent
 from ccnl_engine.extra_month.days import absence_days
+from ccnl_engine.extra_month.monthly.rules import monthly_days
+from ccnl_engine.extra_month.schedule.models import ExtraMonthKind
 
 if TYPE_CHECKING:
     from collections.abc import Iterable, Mapping
@@ -14,10 +16,7 @@ if TYPE_CHECKING:
     from ccnl_engine.event.facade import WorkEvent
     from ccnl_engine.extra_month.balance.models import ExtraMonthWindow
     from ccnl_engine.extra_month.parental.models import ParentalLeaveAccrual
-    from ccnl_engine.extra_month.schedule.models import (
-        ExtraMonthKind,
-        ExtraMonthSchedule,
-    )
+    from ccnl_engine.extra_month.schedule.models import ExtraMonthSchedule
     from ccnl_engine.period.context.services import RunContext
 
 __all__ = ["KindDays", "kind_non_accruing", "own_days", "with_recorded"]
@@ -71,7 +70,10 @@ def own_days(ctx: RunContext, extra: ExtraMonthSchedule) -> frozenset[date]:
 
     Returns:
         :func:`kind_non_accruing` of the CCNL clause and the run's events,
-        for the extra month of ``extra``.
+        for the extra month of ``extra``, and the days of a month that pays its
+        own ratei.
     """
     clause = ctx.contract.ccnl.parameters.parental_leave_accrual
-    return kind_non_accruing(clause, ctx.request.events).get(extra.kind, frozenset())
+    events = ctx.request.events
+    own = kind_non_accruing(clause, events).get(extra.kind, frozenset())
+    return own | monthly_days(events)

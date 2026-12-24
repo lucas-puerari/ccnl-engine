@@ -37,3 +37,22 @@ def test_the_clause_goes_with_the_own_account(
     """A year-end clause on permits, or an own account without one, is refused."""
     with pytest.raises(ValidationError, match="year_end goes with the banca_ore"):
         OvertimeBank(bucket=bucket, year_end=clause)
+
+
+def test_the_hours_carried_into_the_next_year() -> None:
+    """May of the next year, at the pay of 31 December."""
+    bank = OvertimeBank(
+        bucket=LeaveBucket.BANCA_ORE,
+        year_end=_CLAUSE,
+        pay_month=5,
+        carry_years=1,
+        year_end_pay=True,
+    )
+    assert bank.deadline is not None
+    assert (bank.deadline.carry_until_month, bank.deadline.carry_years) == (5, 1)
+
+
+def test_the_pay_of_december_is_of_hours_carried() -> None:
+    """Hours paid within their year have no 31 December behind them."""
+    with pytest.raises(ValidationError, match="hours carried into the next year"):
+        OvertimeBank(bucket=LeaveBucket.BANCA_ORE, year_end=_CLAUSE, year_end_pay=True)

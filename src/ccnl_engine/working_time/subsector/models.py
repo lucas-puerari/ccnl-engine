@@ -82,6 +82,12 @@ class SubsectorRules(BaseModel):
             craft firm); ``None`` when it has none.
         crew_cover: The pay of an absent member the crew shares in the
             sub-sector (Federmeccanica, steel plants, art. 9).
+        monthly_extra_months: The clause that lets the employers of the
+            sub-sector pay the 13th and 14th ratei with each month, by written
+            consent (Logistica, craft section art. 8).
+        accrual_by_hour: The clause that matures the 13th, the 14th, the ferie
+            and the permits on the hours of the month (Logistica, cooperative
+            section art. 61).
     """
 
     model_config = ConfigDict(extra="forbid", frozen=True)
@@ -112,6 +118,8 @@ class SubsectorRules(BaseModel):
     entry_pay: EntryPay | None = None
     other_entry_pay: EntryPay | None = None
     crew_cover: CrewCover | None = None
+    monthly_extra_months: RuleProvenance | None = None
+    accrual_by_hour: RuleProvenance | None = None
 
     def entry_pay_beside(self, general: EntryPay | None) -> EntryPay | None:
         """Return the entry pay of the sub-sector on a CCNL that pays ``general``.

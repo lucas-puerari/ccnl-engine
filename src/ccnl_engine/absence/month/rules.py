@@ -49,7 +49,8 @@ Limits:
   less than the quotas alone would leave: 14 days of absence of 27 leave nine
   quotas for 13 days worked;
 - a CCNL that deducts each hour not worked (Chimica art. 20) keeps the hours,
-  the pay alone being the limit: no day is counted there.
+  the pay alone being the limit: no day is counted there, nor for the hours a
+  daily divisor deducts at the hourly quota (Logistica art. 61 c. 3).
 """
 
 from __future__ import annotations

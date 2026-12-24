@@ -18,6 +18,7 @@ from enum import StrEnum
 from typing import TYPE_CHECKING, final
 
 from ccnl_engine.errors import InvalidInputError
+from ccnl_engine.personal_withholding.damage.inputs import DamageClaim
 from ccnl_engine.validators import (
     parse_enum,
     reject,
@@ -117,12 +118,17 @@ class PersonalWithholding:
             importi da recuperare saranno trattenuti, complessivamente, dalle
             competenze di fine rapporto"); ``None`` when not stated: the run
             withholds the installment and reports the rest.
+        damage: For an advance, the facts of the damage it recovers:
+            ``total_due`` is then the cost documented, of which the CCNL sets
+            the sum charged, the instalment (``installment`` may be left out)
+            and the end (Logistica art. 32 B).
 
     Raises:
         InvalidInputError: When a field is not of its type, ``starts_on``
             precedes ``notified_on``, ``total_due`` is not above zero, or
             ``installment`` is missing for a kind that states it, or
-            ``whole_at_end`` is not a boolean or not for an advance.
+            ``whole_at_end`` is not a boolean or not for an advance, or
+            ``damage`` is not a ``DamageClaim`` of one.
     """
 
     withholding_id: str
@@ -132,6 +138,7 @@ class PersonalWithholding:
     total_due: Decimal
     installment: Decimal | None = None
     whole_at_end: bool | None = None
+    damage: DamageClaim | None = None
 
     def __post_init__(self) -> None:  # noqa: D105
         owner = "PersonalWithholding"
@@ -163,11 +170,17 @@ class PersonalWithholding:
             f"{owner}.installment",
             feature=FEATURE,
             positive=True,
-            optional=not stated,
+            optional=not stated or self.damage is not None,
         )
         if self.whole_at_end is not None:
             path = f"{owner}.whole_at_end"
             require_bool(self.whole_at_end, path, feature=FEATURE)
+            if kind is not PersonalWithholdingKind.EMPLOYER_ADVANCE:
+                msg = f"{path} applies only to an employer_advance"
+                raise InvalidInputError(msg, field=path, feature=FEATURE)
+        if self.damage is not None:
+            path = f"{owner}.damage"
+            require_instance(self.damage, DamageClaim, path, feature=FEATURE)
             if kind is not PersonalWithholdingKind.EMPLOYER_ADVANCE:
                 msg = f"{path} applies only to an employer_advance"
                 raise InvalidInputError(msg, field=path, feature=FEATURE)

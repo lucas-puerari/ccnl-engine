@@ -10,6 +10,7 @@ from pydantic import ValidationError
 
 from ccnl_engine.employment.period.inputs import EmploymentPeriod
 from ccnl_engine.leave.accrual.models import AccrualFacts, MonthService
+from ccnl_engine.leave.accrual.patron import PatronDay
 from ccnl_engine.leave.accrual.rules import accrue_month, month_service
 from ccnl_engine.leave.balance.models import LeaveAccount
 from ccnl_engine.leave.models import FerieAccrual, LeaveEntitlementTier, LeaveRules
@@ -360,6 +361,8 @@ def test_month_service_counts_the_working_days_of_a_six_day_week() -> None:
     )
 
     assert (service.served, service.working) == (20, 18)
+    # 16 days from Monday to Friday, less Thursday 12, of the 22 of March.
+    assert (service.weekdays, service.month_weekdays) == (15, 22)
 
 
 @pytest.mark.parametrize(
@@ -382,3 +385,26 @@ def test_twenty_sixths_credit_the_working_days(working: int, twelfths: Decimal) 
         (twelfths, True)
     ]
     assert not MonthCredit.TWENTY_SIXTHS.credits(31, 31)
+
+
+@pytest.mark.parametrize(
+    ("ratio", "twelfths"),
+    [(None, Decimal(120)), (Decimal("0.5"), Decimal(60))],
+    ids=["hours-not-stated", "half-time"],
+)
+def test_the_patron_day_credits_the_year_at_once(
+    ratio: Decimal | None, twelfths: Decimal
+) -> None:
+    """10 hours x 12 twelfths = 120, half of it at half time."""
+    permit = PermitRules(
+        bucket=LeaveBucket.ROL,
+        annual_hours=(PermitHours(hours=Decimal(10)),),
+        patron_day=True,
+    )
+    rules = _RULES.model_copy(update={"permits": (permit,)})
+    facts = _facts(patron=PatronDay(date(2026, 1, 20)), part_time_ratio=ratio)
+
+    account = accrue_month(LeaveAccount(), rules, facts)
+
+    found = account.balance(LeaveBucket.ROL, 2026)
+    assert (found.accrued_twelfths, found.exact) == (twelfths, True)

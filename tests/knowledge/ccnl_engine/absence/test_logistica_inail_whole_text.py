@@ -9,9 +9,9 @@ Read on the page image of the testo unico of 25 September 2025:
   lavoratore e da parte dell'azienda non si farà luogo a ritenute";
 - c. 10: the company may "recuperare l'anticipazione corrisposta".
 
-Injured on Friday 9 January 2026, hired on 1 January 2025: full pay to 9 April,
-day 90, then half.  INAIL pays 60% to that day and 75% after it, more than the
-half.  The employer states 12.88 a day for the 13th and 14th, 6.00 for the ferie.
+Injured on Friday 9 January 2026, hired on 1 January 2025: full pay for three
+months, to 9 April, then half.  INAIL pays 60% to that day and 75% after it, more than
+the half.  The employer states 12.88 a day for the 13th and 14th, 6.00 for the ferie.
 
 - March, in full: nothing of those parts.
 - April: 21 days from the 10th, 12.88 x 0.75 x 21 = 202.86 and 94.50.
@@ -100,11 +100,11 @@ def test_drivers_keep_the_whole_indemnity() -> None:
 def test_over_five_years_the_full_pay_lasts_five_months(
     ccnl_id: str, level: str
 ) -> None:
-    """To day 150, 8 June: then 22 days, 12.88 x 0.75 x 22 = 212.52 and 99.00."""
+    """To 9 June: then 21 days, 12.88 x 0.75 x 21 = 202.86 and 94.50."""
     hired = date(2020, 1, 1)
     assert _parts(_run(ccnl_id, level, 5, hired)) == (None, None)
     june = _parts(_run(ccnl_id, level, 6, hired))
-    assert june == (Decimal("212.52"), Decimal("99.00"))
+    assert june == (Decimal("202.86"), Decimal("94.50"))
 
 
 def test_the_ferie_not_stated_are_a_notice_on_the_half_pay_days() -> None:

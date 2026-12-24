@@ -1,7 +1,7 @@
 """The whole INAIL indemnity left to the worker (Logistica art. 63 B c. 9).
 
 An injury of Friday 9 January 2026, full pay to 9 April and half pay to
-6 September, day 240.  INAIL pays 60% to day 90 and 75% after it.
+9 September, three and five months.  INAIL pays 60% to day 90 and 75% after it.
 """
 
 from __future__ import annotations
@@ -65,14 +65,14 @@ def _item(result: PeriodResult, name: str) -> Decimal | None:
     [
         (4, "202.86", "94.50"),
         (5, "299.46", "139.50"),
-        (9, "57.96", "27.00"),
+        (9, "86.94", "40.50"),
     ],
-    ids=["from-day-91", "half-pay", "to-day-240"],
+    ids=["from-day-91", "half-pay", "to-9-september"],
 )
 def test_the_parts_of_the_days_inail_is_above(
     month: int, ratei: str, ferie: str
 ) -> None:
-    """12.88 and 6.00 at 75%, on 21, 31 and 6 days."""
+    """12.88 and 6.00 at 75%, on 21, 31 and 9 days."""
     result = _month(month)
     assert _item(result, "inail_ratei") == Decimal(ratei)
     assert _item(result, "inail_ferie") == Decimal(ferie)
@@ -83,7 +83,7 @@ def test_the_parts_of_the_days_inail_is_above(
 
 @pytest.mark.parametrize("month", [3, 10])
 def test_no_part_in_full_pay_or_past_the_treatment(month: int) -> None:
-    """In full the employer keeps them; past day 240 INAIL pays the worker."""
+    """In full the employer keeps them; past the eight months INAIL pays the worker."""
     result = _month(month, None, None)
     assert _item(result, "inail_ratei") is None
     assert not _FACTS & {i.fact for i in result.issues}

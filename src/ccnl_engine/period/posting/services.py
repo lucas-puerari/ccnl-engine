@@ -19,11 +19,11 @@ from ccnl_engine.pay_item.services import (
     _make_entry,
     _require_resolution,
 )
+from ccnl_engine.personal_withholding.damage.services import post_with_damages
 from ccnl_engine.personal_withholding.fine.services import withhold_fine
 from ccnl_engine.personal_withholding.net.services import withhold_in_turn
 from ccnl_engine.personal_withholding.services import (
     PersonalWithholdingPostings,
-    post_personal_withholdings,
 )
 from ccnl_engine.personal_withholding.union.services import post_union_dues
 from ccnl_engine.tax_credit.recovery.services import (
@@ -267,7 +267,7 @@ def post_run(
     all_entries += deferred.entries
     form730 = settle_form730(ctx, run_net(all_entries))
     all_entries += form730.entries
-    personal = post_personal_withholdings(ctx, all_entries)
+    personal = post_with_damages(ctx, all_entries)
     taken_items, taken_entries, taken_issues = withhold_in_turn(
         ctx,
         all_entries + personal.entries,
