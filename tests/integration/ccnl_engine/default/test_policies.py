@@ -333,6 +333,9 @@ _NOT_EXERCISED: dict[str, str] = {
 #: ``reported`` or ``requirement`` fields whose cases show no blocker naming
 #: the fact, and why.
 _NAMES_NOT_SHOWN: dict[str, str] = {
+    "SeniorityFact.apprenticeship_months": (
+        "a notice names it: the increments of the service alone are paid"
+    ),
     "Employment.weekly_hours": (
         "every CCNL whose notice is set by the weekly hours is domestic, and a "
         "domestic run without them raises MissingRequiredFactError before the "

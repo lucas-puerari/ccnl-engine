@@ -957,7 +957,9 @@
         "tests/knowledge/ccnl_engine/variable_pay/test_commercio_commission_averages_text.py::test_an_institute_of_the_month_holds_its_window[overtime]",
         "tests/knowledge/ccnl_engine/variable_pay/test_commercio_commission_averages_text.py::test_the_supplementary_hours_of_a_part_time_worker",
         "tests/knowledge/ccnl_engine/working_time/test_commercio_flexible_hours_text.py::test_the_hours_left_are_paid_with_the_overtime_premium",
-        "tests/mutation/ccnl_engine/compensation/individual/test_overtime_pilots.py::test_overtime_counts_the_superminimo_as_the_ccnl_says[commercio-confcommercio-4-24.39-26.77]"
+        "tests/mutation/ccnl_engine/compensation/individual/test_overtime_pilots.py::test_overtime_counts_the_superminimo_as_the_ccnl_says[commercio-confcommercio-4-24.39-26.77]",
+        "tests/knowledge/ccnl_engine/working_time/test_commercio_reduced_week_text.py::test_the_hour_of_a_reduced_week[overtime-38]",
+        "tests/knowledge/ccnl_engine/working_time/test_commercio_reduced_week_text.py::test_the_hour_of_a_reduced_week[overtime-39]"
       ],
       "remediation": "Recheck the linked supplements test against art. 152 when the text changes. Arts. 140 and 143: the hours not recovered are paid as overtime"
     },
@@ -1326,7 +1328,10 @@
         "tests/knowledge/ccnl_engine/sickness/test_commercio_sickness_text.py::test_the_measures_of_art_191",
         "tests/knowledge/ccnl_engine/sickness/test_coverage.py::test_cover[terziario-dirigente-commercio-confcommercio-False]",
         "tests/knowledge/ccnl_engine/sickness/test_coverage.py::test_cover[terziario-impiegato-commercio-confcommercio-True]",
-        "tests/knowledge/ccnl_engine/sickness/test_coverage.py::test_cover[terziario-operaio-commercio-confcommercio-True]"
+        "tests/knowledge/ccnl_engine/sickness/test_coverage.py::test_cover[terziario-operaio-commercio-confcommercio-True]",
+        "tests/knowledge/ccnl_engine/absence/test_commercio_denied_and_suspended_text.py::test_the_illness_inps_denies[march]",
+        "tests/knowledge/ccnl_engine/absence/test_commercio_denied_and_suspended_text.py::test_the_illness_inps_denies[easter-monday]",
+        "tests/knowledge/ccnl_engine/absence/test_commercio_denied_and_suspended_text.py::test_a_hospital_stay_without_dependants"
       ],
       "remediation": "Recheck the linked sickness test against arts. 190 and 191 when the text changes"
     },
@@ -1389,7 +1394,7 @@
         "tests/knowledge/ccnl_engine/absence/test_commercio_part_time_absence_text.py::test_a_half_time_worker_takes_half_of_every_amount[sickness]",
         "tests/knowledge/ccnl_engine/absence/test_commercio_part_time_absence_text.py::test_the_horizontal_comporto_is_180_days"
       ],
-      "remediation": "Recheck the linked tests against arts. 88-90 (PDF p. 94) when the text changes; the vertical and mixed part time is sickness_part_time_vertical"
+      "remediation": "Recheck the linked tests against arts. 88-90 (PDF p. 95) when the text changes; the vertical and mixed part time is sickness_part_time_vertical"
     },
     {
       "id": "sickness_part_time_vertical",
@@ -1406,7 +1411,7 @@
       "scenarios": [
         "tests/knowledge/ccnl_engine/absence/test_commercio_part_time_absence_text.py::test_the_vertical_comporto_is_half_the_agreed_days"
       ],
-      "remediation": "Recheck the linked test against art. 89 c. 3 (PDF p. 94) when the text changes; the aspettativa of a serious illness (arts. 196-197) stays counted in calendar days"
+      "remediation": "Recheck the linked test against art. 89 c. 3 (PDF p. 95) when the text changes; the aspettativa of a serious illness (arts. 196-197) stays counted in calendar days"
     },
     {
       "id": "sickness_patologie_gravi",
@@ -1466,7 +1471,7 @@
       "calculation": "special_supplement",
       "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Protocol 2 art. 4 (PDF p. 512) and the nota a verbale of art. 7 (PDF p. 514) keep two ad personam amounts of the workers hired before 1 January 2000: the monetised difference between their former 120 hours of permits and those of the CCNL, and a superminimo of EUR 41.32 for the responsabili di agenzia of level 2. Both are 'retribuzione di fatto' and not absorbable: a historical cohort that the caller states as an IndividualElement of the worker (maintainer decision of 2026-12-06, general criterion: rare or historical cases through the closest existing input)"
+      "remediation": "Protocol 2 art. 4 (PDF p. 513) and the nota a verbale of art. 7 (PDF p. 515) keep two ad personam amounts of the workers hired before 1 January 2000: the monetised difference between their former 120 hours of permits and those of the CCNL, and a superminimo of EUR 41.32 for the responsabili di agenzia of level 2. Both are 'retribuzione di fatto' and not absorbable: a historical cohort that the caller states as an IndividualElement of the worker (maintainer decision of 2026-12-06, general criterion: rare or historical cases through the closest existing input)"
     },
     {
       "id": "special_supplement_operatori_vendita",
@@ -1592,7 +1597,8 @@
       "calculation": "sunday_holiday",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_commercio_sunday_text.py::test_the_sunday_work_of_arts_156_and_160[TDS_DOMENICA_AUTOSTRADE-0.10]"
+        "tests/knowledge/ccnl_engine/compensation/test_commercio_sunday_text.py::test_the_sunday_work_of_arts_156_and_160[TDS_DOMENICA_AUTOSTRADE-0.10]",
+        "tests/knowledge/ccnl_engine/compensation/test_commercio_sunday_text.py::test_an_ordinary_sunday_at_a_motorway_station"
       ],
       "remediation": "Recheck the linked test against art. 160 when the text changes"
     },
@@ -1643,8 +1649,11 @@
       "rule": "ccnl/commercio-confcommercio:sunday_holiday",
       "calculation": "sunday_holiday",
       "state": "unverified",
-      "scenarios": [],
-      "remediation": "Open: 'Nulla è dovuto' for a holiday in a suspension from pay and service for a disciplinary measure, an unjustified absence or another cause imputable to the worker; the reason of an absence is not an input yet."
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_commercio_denied_and_suspended_text.py::test_the_holidays_of_a_disciplinary_suspension[suspended]",
+        "tests/knowledge/ccnl_engine/absence/test_commercio_denied_and_suspended_text.py::test_the_holidays_of_a_disciplinary_suspension[another-reason]"
+      ],
+      "remediation": "Open: 'Nulla è dovuto' also for a holiday in an unjustified absence or another absence imputable to the worker (art. 157, PDF p. 185): AbsenceEvent.reason has no value for them and the holiday is paid. The disciplinary suspension is tested."
     },
     {
       "id": "sunday_holiday_sosta_parcheggi",
@@ -2409,7 +2418,7 @@
       "scenarios": [
         "tests/knowledge/ccnl_engine/absence/test_commercio_part_time_absence_text.py::test_a_half_time_worker_takes_half_of_every_amount[injury]"
       ],
-      "remediation": "Recheck the linked test against arts. 88-90 and 192 (PDF pp. 94 and 209) when the text changes; the top-up ends after the 180th day of the injury (art. 193), the 13th and 14th ratei end with it, the leave after it still accrued"
+      "remediation": "Recheck the linked test against arts. 88-90 and 192 (PDF pp. 95 and 211) when the text changes; the top-up ends after the 180th day of the injury (art. 193), the 13th and 14th ratei end with it, the leave after it still accrued"
     }
   ]
 }

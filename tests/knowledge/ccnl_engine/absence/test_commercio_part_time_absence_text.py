@@ -1,4 +1,4 @@
-"""Commercio arts. 88-90 and 192, PDF pp. 94 and 209: absences in part time.
+"""Commercio arts. 88-90 and 192, PDF pp. 95 and 211: absences in part time.
 
 Art. 88: the treatment of the part-time worker is proportional to "il
 rapporto fra orario settimanale o mensile ridotto ed il corrispondente

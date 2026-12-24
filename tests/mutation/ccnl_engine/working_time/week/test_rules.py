@@ -75,7 +75,7 @@ def test_the_week_of_the_level_holds_when_none_is_stated(
     assert ccnl.parameters.hourly_divisor.value_at(_DAY) == Decimal(divisor)
 
 
-@pytest.mark.parametrize("hours", [None, Decimal(40), Decimal(38)])
+@pytest.mark.parametrize("hours", [None, Decimal(40), Decimal(37)])
 def test_a_week_without_a_divisor_of_its_own_keeps_the_ccnl(
     hours: Decimal | None,
 ) -> None:
