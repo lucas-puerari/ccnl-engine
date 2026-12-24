@@ -175,6 +175,8 @@ _UNDER_MILAN_THRESHOLD: Final = frozenset({
 _UNDER_MILAN_THRESHOLD_TAXED: Final = frozenset({
     "terziario-confesercenti",
     "commercio-confcommercio",
+    "logistica-trasporto-confetra",
+    "logistica-trasporto-confetra-viaggiante",
 })
 _PROFILES: Final = [
     (income, comune)
