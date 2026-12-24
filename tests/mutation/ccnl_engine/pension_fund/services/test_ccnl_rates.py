@@ -232,6 +232,7 @@ def test_cometa_unknown_young_membership_is_a_missing_fact() -> None:
     ],
     ids=["metalmeccanico", "tessile"],
 )
+@pytest.mark.census("metalmeccanico-confapi")
 def test_fondapi_on_the_minimum(
     slug: str, level: str, rate: str, employer: str, employee: str
 ) -> None:
@@ -264,6 +265,7 @@ def test_fondapi_on_the_minimum(
     ],
     ids=["quadro-a", "cat-9", "quadro-b", "oreficeria", "not-a-quadro"],
 )
+@pytest.mark.census("metalmeccanico-confapi")
 def test_fondapi_counts_the_quadri_allowance(
     level: str, roles: frozenset[str] | None, employer: str, employee: str
 ) -> None:

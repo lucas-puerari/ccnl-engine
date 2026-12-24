@@ -54,7 +54,8 @@ def percentage_supplement(
     """Calculate a role supplement from the selected pay elements.
 
     An element paid by the hour counts its rate on the monthly hours of
-    ``hourly`` (:func:`monthly_equivalent`).
+    ``hourly`` (:func:`monthly_equivalent`).  The part of the base the clause
+    leaves out (``percentage_leaves_out``) bears no supplement.
 
     Returns:
         The ordinary percentage base and its rounded role supplement.
@@ -70,7 +71,8 @@ def percentage_supplement(
         own_elements += seniority
     # A percentage allowance always states its rate: an integrity check only.
     rate = present(allowance.percentage_rate)  # pragma: no mutate
-    return own_elements, money(own_elements * rate)
+    left_out = allowance.percentage_leaves_out or Decimal(0)
+    return own_elements, money((own_elements - left_out) * rate)
 
 
 def counts(allowance: Allowance, item: Allowance) -> bool:
