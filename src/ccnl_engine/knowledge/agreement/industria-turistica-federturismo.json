@@ -607,7 +607,9 @@
           "Every seasonal employer was given the fifteen days of notice of art. 158 and art. 331, which are of the hotels and of the open-air firms.",
           "An apprentice past the 36th month matured no increment: 'a tutto il personale' (art. 114, p. 121) and art. 43 (p. 77) give it to him. It replaces the reading of 2026-11-06.",
           "The function allowance of art. 103 (p. 115) was paid on top of the individual elements that absorb it.",
-          "Added: una tantum, extra staff, funds, guarantee element, seasonal supplement, permits, part-time premiums, cash allowance, commissions, service percentage, fixed-term end, gender-violence leave, fines, union dues, board prices."
+          "Added: una tantum, extra staff, funds, guarantee element, seasonal supplement, permits, part-time premiums, cash allowance, commissions, service percentage, fixed-term end, gender-violence leave, fines, union dues, board prices.",
+          "Permits matured in the absences without pay: art. 71 (p. 98) excludes them, the maternity, paternity and parental leaves apart (renewal, p. 24).",
+          "Nothing told that a D2 of the hotels passes to D1 after 24 months (art. 154, p. 151): the run now gives a notice."
         ]
       }
     ]
@@ -1757,7 +1759,40 @@
             }
           ]
         }
-      }
+      },
+      "passages": [
+        {
+          "to": "D1",
+          "after_months": 24,
+          "condition": "of the hotels hired after the agreement on the classification that art. 154 names, with the training programme of those months",
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "2019-12031-ccnl-industria-turistica-federturismo-testo-ufficiale-2016-file-html",
+                "title": "CCNL Industria Turistica, testo definitivo 14 novembre 2016 (Federturismo Confindustria)",
+                "kind": "associazione",
+                "url": "https://www.federturismo.it/it/documenti/news-2019/12031-ccnl-industria-turistica-federturismo-testo-ufficiale-2016/file.html",
+                "sha256": "2c01fa555644de38b31a327c517edd8f2888545a41a9b28f20eeccdecf0758fc"
+              },
+              "page": "150-151",
+              "section": "Art. 154 - Classificazione del personale (alberghi), nota a verbale",
+              "quote": "passerà automaticamente dall’area D-D2 (ex livello 7°) all’area superiore D-D1 (ex livello 6S) dopo 24 mesi dall’assunzione"
+            },
+            "transformation": "The passage of the hotels is automatic after 24 months from the hire and names no job; the staff in service at the agreement passed after ten months. The run gives a notice with the difference of the minimi and keeps the level the caller states.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-24T18:00:00Z",
+              "effective_from": "2016-11-14",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-24T18:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-24-ai-industria-turistica-federturismo-whole-text"
+            }
+          }
+        }
+      ]
     },
     {
       "code": "D1",
@@ -13838,7 +13873,7 @@
     "effective_until": null,
     "source": "https://www.federturismo.it/it/documenti/documenti/12210-circolare-tabelle-retributive-ccnl-news-16-gennaio-2025/file.html",
     "verification_status": "unverified",
-    "source_hash": "494cfe90ccd9ed11ec7542ed8245f1cd035c6c9047960d5d6b6f7562af3557da",
+    "source_hash": "194339d6b981345896ff13f8534a6fed1cba01d57eda059a9332341750616b21",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -15354,9 +15389,9 @@
               },
               "page": "97-98",
               "section": "Art. 71 - Riduzione dell'orario",
-              "quote": "viene concordata una riduzione dell’orario annuale pari a centoquattro ore, tranne che per gli Stabilimenti balneari, parchi e aziende di intrattenimento in cui la riduzione dell’orario annuale è, invece, pari a centotto ore [...] Tali riduzioni sono comprensive delle trentadue ore relative alle festività religiose abolite"
+              "quote": "viene concordata una riduzione dell’orario annuale pari a centoquattro ore, tranne che per gli Stabilimenti balneari, parchi e aziende di intrattenimento in cui la riduzione dell’orario annuale è, invece, pari a centotto ore [...] Tali riduzioni sono comprensive delle trentadue ore relative alle festività religiose abolite [...] I permessi di cui sopra non maturano per i periodi di assenza del lavoratore senza diritto alla retribuzione"
             },
-            "transformation": "104 hours of paid permits a year, 108 in the beaches, parks and entertainment firms, the 32 of the abolished holidays included. A month worked in part matures 26ths, as the ferie (p. 98).",
+            "transformation": "104 hours of paid permits a year, 108 in the beaches, parks and entertainment firms, the 32 of the abolished holidays included. A month worked in part matures 26ths, as the ferie (p. 98). An absence without pay takes off its working days (art. 71, last paragraph); the renewal of 21 December 2024 (p. 24) keeps the maternity, the paternity and the parental leave in.",
             "note": "The renewal of 21 December 2024 (p. 24) makes them mature in the maternity, paternity and parental leaves too.",
             "extraction": {
               "method": "ai",
@@ -15368,7 +15403,8 @@
               "verification_status": "verified",
               "review_id": "2026-12-24-ai-industria-turistica-federturismo-whole-text"
             }
-          }
+          },
+          "absences_by_day": true
         }
       ],
       "termination": {
@@ -16247,7 +16283,8 @@
           },
           "start_deferred_on_dismissal": true,
           "apprentice_end_days": 30,
-          "early_end_indemnity": true
+          "early_end_indemnity": true,
+          "conventional_seniority_max_months": 36
         },
         "commission_pay": {
           "average_levels": [],
@@ -18112,7 +18149,8 @@
           },
           "start_deferred_on_dismissal": true,
           "apprentice_end_days": 30,
-          "early_end_indemnity": true
+          "early_end_indemnity": true,
+          "conventional_seniority_max_months": 36
         },
         "commission_pay": {
           "average_levels": [],
@@ -19517,6 +19555,39 @@
           "verified_at": "2026-12-24T18:00:00Z",
           "verification_status": "verified",
           "review_id": "2026-12-24-ai-industria-turistica-federturismo-whole-text"
+        }
+      }
+    },
+    "study_permits": {
+      "right_to_study": {
+        "hours": "150",
+        "years": 3,
+        "part_time_proportional": false,
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "2019-12031-ccnl-industria-turistica-federturismo-testo-ufficiale-2016-file-html",
+              "title": "CCNL Industria Turistica, testo definitivo 14 novembre 2016 (Federturismo Confindustria)",
+              "kind": "associazione",
+              "url": "https://www.federturismo.it/it/documenti/news-2019/12031-ccnl-industria-turistica-federturismo-testo-ufficiale-2016/file.html",
+              "sha256": "2c01fa555644de38b31a327c517edd8f2888545a41a9b28f20eeccdecf0758fc"
+            },
+            "page": "108-109",
+            "section": "Art. 92 - Permessi per lavoratori studenti, diritto allo studio",
+            "quote": "I lavoratori potranno richiedere permessi retribuiti per un massimo di centocinquanta ore pro capite in un triennio"
+          },
+          "transformation": "150 paid hours in three years for each worker, whole for a part-timer, whom the clause does not reduce. The pool of the unit (150 hours for a tenth of the staff), the 2% absent together and the hours of the course are of the firm.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-24T18:00:00Z",
+            "effective_from": "2016-11-14",
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-24T18:00:00Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-24-ai-industria-turistica-federturismo-whole-text"
+          }
         }
       }
     }

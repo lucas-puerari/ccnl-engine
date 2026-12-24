@@ -13,12 +13,18 @@ CCNL of 14 November 2016 (PDF pages).
   p. 100), 128 on a yearly schedule (art. 77, p. 101) and in the hotel chains of
   38 hours, 104 + 24 (art. 173, p. 157), 120 in the collective catering that
   gives them by the week (art. 315, p. 242).
+- Art. 71, p. 98: the permits "non maturano per i periodi di assenza del
+  lavoratore senza diritto alla retribuzione", but, renewal of 21 December 2024,
+  p. 24, "ad esclusione dei periodi di congedo di maternità, congedo di paternità
+  obbligatorio e alternativo e congedo parentale".
 
 Hired on 1 January 2026, six months: ferie 13 days, permits 52, 54, 58, 64 and
 60 hours.  Hired on 16 June 2026: thirteen days of twenty-six, 26 / 12 x 13 / 26
 = 1.0833 days.  Left on 31 October 2026: 104 x 10 / 12 = 86.6667 hours at
 1,706.59 / 172, 859.91; 21.6667 days at 1,706.59 / 26, 1,422.16.  Ten hours of
-2025 left in June 2026 by who carries them, 99.22.
+2025 left in June 2026 by who carries them, 99.22.  April 2026 has twenty-one
+working days, Easter Monday left out: 104 / 12 = 8.6667 hours; five days without
+pay leave 8.6667 x 16 / 21 = 6.6032, the whole month none.
 """
 
 from __future__ import annotations
@@ -32,6 +38,11 @@ import pytest
 
 from ccnl_engine import CompetenceYearPlan, EmployerProfile, Employment, Headcount
 from ccnl_engine.balance.models import PeriodState
+from ccnl_engine.events import (
+    AbsenceEvent,
+    ParentalLeaveEvent,
+    ParentalLeaveTaken,
+)
 from ccnl_engine.inputs import (
     EmploymentPeriod,
     NoPensionFund,
@@ -47,6 +58,7 @@ from tests.knowledge.ccnl_engine.support import ENGINE
 
 if TYPE_CHECKING:
     from ccnl_engine import PeriodResult
+    from ccnl_engine.events import WorkEvent
 
 pytestmark = pytest.mark.census("industria-turistica-federturismo")
 
@@ -142,3 +154,44 @@ def test_the_hours_carried_are_paid_in_june() -> None:
     )
     result = run(6, opening=state, employer={"permit_carryover": True})
     assert amount(result, "leave_rol_2026-06-regular") == Decimal("99.22")
+
+
+_APRIL = (date(2026, 4, 1), date(2026, 4, 30))
+
+
+@pytest.mark.parametrize(
+    ("event", "hours"),
+    [
+        (
+            AbsenceEvent(
+                date(2026, 4, 13),
+                Decimal(40),
+                end_date=date(2026, 4, 17),
+                working_days=5,
+                suspends_accrual=False,
+            ),
+            "6.6032",
+        ),
+        (
+            AbsenceEvent(
+                _APRIL[0],
+                Decimal(172),
+                end_date=_APRIL[1],
+                working_days=26,
+                suspends_accrual=False,
+            ),
+            "0.0000",
+        ),
+        (
+            ParentalLeaveEvent(*_APRIL, date(2025, 10, 1), ParentalLeaveTaken(0, 0, 0)),
+            "8.6667",
+        ),
+    ],
+    ids=["five-days", "whole-month", "parental"],
+)
+def test_no_permit_matures_without_a_right_to_the_pay(
+    event: WorkEvent, hours: str
+) -> None:
+    """The days absent come off, those of the parental leave stay in."""
+    april = run(4, events=(event,))
+    assert round(_accrued(april, LeaveBucket.ROL), 4) == Decimal(hours)

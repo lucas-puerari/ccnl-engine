@@ -487,11 +487,15 @@
         "section": "Articolo 154"
       },
       "discriminant": "d2_to_d1",
-      "rule": "ccnl/industria-turistica-federturismo:classification_pay",
+      "rule": "src/ccnl_engine/knowledge/agreement/industria-turistica-federturismo.json#levels[D2].passages",
       "calculation": "classification_pay",
-      "state": "not_applicable",
-      "scenarios": [],
-      "remediation": "The unskilled jobs of D2 named by the note pass to D1 after 24 months from the hiring: which job the worker has is not told to the engine, so the caller states D1 from that month"
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/employment/test_federturismo_level_passage_text.py::test_the_passage_is_noticed[months-ended]",
+        "tests/knowledge/ccnl_engine/employment/test_federturismo_level_passage_text.py::test_the_passage_is_noticed[a-month-short]",
+        "tests/knowledge/ccnl_engine/employment/test_federturismo_level_passage_text.py::test_the_passage_is_noticed[level-d1]"
+      ],
+      "remediation": "The run gives a notice with the difference and keeps the level the caller states. Recheck the linked tests against the note of art. 154 and Allegato 3 (2016 text, PDF p. 151 and 264-265) when the text changes"
     },
     {
       "id": "classification_pay_higher_duties",
@@ -1308,7 +1312,7 @@
       "calculation": "income_support",
       "state": "not_applicable",
       "scenarios": [],
-      "remediation": "A benefit of the body, not of the employer: Allegato 11 (2016 text, PDF pp. 324-326) has the fund pay the worker up to 60% of the net pay for three months at most, on its own approval and within its means. The payslip carries only the contribution, row income_support_employer_fund_025"
+      "remediation": "A benefit of the body, not of the employer: Allegato 11 (2016 text, PDF pp. 324-326) has the fund pay the worker up to 60% of the net pay for three months at most, on its own approval and within its means; the firm that asks for it advances the sum and has it back (p. 326). The payslip of an ordinary month carries only the contribution, row income_support_employer_fund_025"
     },
     {
       "id": "job_sharing_pay_by_hours_worked",
@@ -1798,11 +1802,13 @@
         "section": "Articolo 92"
       },
       "discriminant": "study_150_hours",
-      "rule": "ccnl/industria-turistica-federturismo:paid_leave",
+      "rule": "src/ccnl_engine/knowledge/agreement/industria-turistica-federturismo.json#work_rules.study_permits.right_to_study",
       "calculation": "paid_leave",
-      "state": "not_applicable",
-      "scenarios": [],
-      "remediation": "A paid leave within a pool of hours of the site: the month's pay runs on"
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_federturismo_leaves_text.py::test_the_study_permits_keep_the_month_whole"
+      ],
+      "remediation": "The pool of the site is the caller's. Recheck the linked tests against art. 92 (2016 text, PDF p. 108-109) when the text changes"
     },
     {
       "id": "paid_leave_union_officers",
@@ -1810,14 +1816,14 @@
       "variant": "union_officers",
       "source": {
         "document_id": "federturismo-ccnl-2016-11-14",
-        "section": "Articoli 28 e 29"
+        "section": "Articoli 28, 29 e 156"
       },
       "discriminant": "union_officers",
       "rule": "ccnl/industria-turistica-federturismo:paid_leave",
       "calculation": "paid_leave",
       "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Paid leave of the union officers: the month's pay runs on; the unpaid days of art. 30 are stated as an unpaid absence"
+      "remediation": "Paid leave of the union officers: the month's pay runs on; the unpaid days of arts. 30 and 156 are stated as an unpaid absence"
     },
     {
       "id": "paid_permits_left_at_30_june",
@@ -1871,6 +1877,25 @@
         "tests/knowledge/ccnl_engine/leave/test_federturismo_leave_text.py::test_six_months_of_permits_and_of_ferie[stabilimenti_balneari-flessibilita_estesa-58]"
       ],
       "remediation": "State the role flessibilita_estesa. Recheck the linked tests against art. 76 (2016 text, PDF p. 100) when the text changes"
+    },
+    {
+      "id": "paid_permits_unpaid_absence",
+      "institute": "paid_permits",
+      "variant": "unpaid_absence",
+      "source": {
+        "document_id": "federturismo-ccnl-2016-11-14",
+        "section": "Articolo 71"
+      },
+      "discriminant": "unpaid_absence",
+      "rule": "src/ccnl_engine/knowledge/agreement/industria-turistica-federturismo.json#work_rules.leave_rules.permits.absences_by_day",
+      "calculation": "paid_permits",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/leave/test_federturismo_leave_text.py::test_no_permit_matures_without_a_right_to_the_pay[five-days]",
+        "tests/knowledge/ccnl_engine/leave/test_federturismo_leave_text.py::test_no_permit_matures_without_a_right_to_the_pay[whole-month]",
+        "tests/knowledge/ccnl_engine/leave/test_federturismo_leave_text.py::test_no_permit_matures_without_a_right_to_the_pay[parental]"
+      ],
+      "remediation": "The renewal (p. 24) keeps the maternity, the paternity and the parental leave in. Recheck the linked tests against art. 71 (2016 text, PDF p. 98) when the text changes"
     },
     {
       "id": "paid_permits_yearly_schedule_128",
@@ -2260,11 +2285,15 @@
         "section": "Articolo 209"
       },
       "discriminant": "war_service_travel",
-      "rule": "ccnl/industria-turistica-federturismo:seniority",
+      "rule": "src/ccnl_engine/knowledge/agreement/industria-turistica-federturismo.json#work_rules.subsector_rules[imprese_viaggi_turismo].notice.conventional_seniority_max_months",
       "calculation": "seniority",
-      "state": "not_applicable",
-      "scenarios": [],
-      "remediation": "Added service for the war-disabled and the decorated: the caller states the service the firm recognises"
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/termination/test_federturismo_service_and_death_text.py::test_the_conventional_seniority_of_a_travel_firm[None-1311.79]",
+        "tests/knowledge/ccnl_engine/termination/test_federturismo_service_and_death_text.py::test_the_conventional_seniority_of_a_travel_firm[36-1967.69]",
+        "tests/knowledge/ccnl_engine/termination/test_federturismo_service_and_death_text.py::test_the_conventional_seniority_of_a_travel_firm[48-1967.69]"
+      ],
+      "remediation": "Of the notice; the TFR counted the service only before June 1982. Recheck the linked tests against art. 209 (2016 text, PDF p. 179) when the text changes"
     },
     {
       "id": "service_percentage_choice_of_fixed_pay",
@@ -2788,11 +2817,13 @@
         "section": "Articolo 150"
       },
       "discriminant": "death",
-      "rule": "ccnl/industria-turistica-federturismo:termination_tfr",
+      "rule": "src/ccnl_engine/knowledge/agreement/industria-turistica-federturismo.json#work_rules.notice",
       "calculation": "termination_tfr",
-      "state": "not_applicable",
-      "scenarios": [],
-      "remediation": "The heirs have the TFR and the notice of the civil code: the engine computes both on the cause the caller states and does not split them among the heirs"
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/termination/test_federturismo_service_and_death_text.py::test_the_heirs_have_the_notice_and_the_tfr"
+      ],
+      "remediation": "The engine does not split the sums among the heirs. Recheck the linked tests against art. 150 (2016 text, PDF p. 141) when the text changes"
     },
     {
       "id": "termination_tfr_payment_30_days",

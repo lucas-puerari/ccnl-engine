@@ -1141,7 +1141,7 @@
     {
       "id": "paid_leave",
       "variant": "union_officers",
-      "clause": "Articoli 28 e 29",
+      "clause": "Articoli 28, 29 e 156",
       "text": 1,
       "page": 63,
       "quote": "hanno diritto ai permessi o congedi retribuiti necessari",
@@ -1180,6 +1180,17 @@
       "quote": "è elevato a 116 ore",
       "requirement_ids": [
         "paid_permits_programme_116"
+      ]
+    },
+    {
+      "id": "paid_permits",
+      "variant": "unpaid_absence",
+      "clause": "Articolo 71",
+      "text": 1,
+      "page": 98,
+      "quote": "non maturano per i periodi di assenza del lavoratore senza diritto alla retribuzione",
+      "requirement_ids": [
+        "paid_permits_unpaid_absence"
       ]
     },
     {
@@ -2177,7 +2188,7 @@
     },
     {
       "institute": "dismissal_and_papers",
-      "clause": "Articoli 137, 141, 159, 160, 165, 334, 144-147, 151-153, 156, 157, 232 and 233",
+      "clause": "Articoli 137, 141, 159, 160, 165, 334, 144-147, 151-153, 157, 232 and 233",
       "text": 1,
       "page": 140,
       "quote": "LICENZIAMENTO DISCRIMINATORIO",
@@ -2241,11 +2252,11 @@
     },
     {
       "institute": "violence_and_appeals",
-      "clause": "Articoli 5, 5-bis, 61 and 36-37 of the renewal",
+      "clause": "Articoli 5, 5-bis, 19, 36-37 and 61 of the renewal and its joint statements, pp. 1-5, 14, 18-20, 22-23, 28 and 30",
       "text": 0,
       "page": 4,
       "quote": "CONTRASTO ALLA VIOLENZA",
-      "reason": "Prevention, contracting out and classification texts of the renewal, with no sum."
+      "reason": "Prevention, the levels of the bargaining, contracting out, classification texts, the wishes on FONTUR and the change of site of a worker in a protection programme: no sum."
     },
     {
       "institute": "bilateral_governance",
@@ -2257,13 +2268,13 @@
     },
     {
       "institute": "annexes_without_pay",
-      "clause": "Allegati 1, 2, 4 bis, 8, 12, 13 and 14",
+      "clause": "Allegati 1, 2, 3, 4, 4 bis, 6, 8, 12, 13 and 14",
       "text": 1,
       "page": 314,
       "quote": "LETTERA INAIL",
-      "reason": "The protocol of 2007 and the joint notice on fixed terms, training certificates, the INAIL letter of 1988 on the seasonal staff, the model statute of the territorial body and the guides of EBIT and FONTUR: no sum the employer owes."
+      "reason": "The protocol of 2007 and the joint notice on fixed terms, the hotel classification (images, pp. 264-265), the training contents, the acts on the contingenza of 1977-1990, already in the tables, training certificates, the INAIL letter of 1988 on the seasonal staff, the model statute of the territorial body and the guides of EBIT and FONTUR: no sum the employer owes."
     }
   ],
   "perimeter_verified": true,
-  "perimeter_reason": "On 2026-12-24 the whole of the two signed texts was read again article by article (articles 1-348 and the annexes of the CCNL of 14 November 2016, pages 1-37 and the economic part of the renewal of 21 December 2024) with the two circulars that print the tables of the renewal: every article is in a row or in an exclusion, and 116 rows were added for clauses with a rule of pay that none covered. The agreement of 25 June 2019 was not found: its signatories describe it as a joint notice on seasonal work, with no pay, and no value of the file rests on it. This certifies the pages read, not the image pages where the text layer is an OCR."
+  "perimeter_reason": "On 2026-12-24 every article of the CCNL of 14 November 2016 (1-348) was matched to a row or to an exclusion; of the articles in an exclusion, of the annexes and of the pages of the renewal of 21 December 2024 that no row cites, every sentence that names a pay, an indemnity, a rise, a refund, a permit or a sum was read on the text layer, and the annex pages without one (264-265) on the image. 117 rows were added for clauses none covered. The two circulars print the tables of the renewal. The agreement of 25 June 2019 was not found: its signatories describe it as a joint notice on seasonal work, with no pay, and no value of the file rests on it. The renewal is a scan read by OCR: a number the OCR misread outside the tables and the rows would not be seen."
 }

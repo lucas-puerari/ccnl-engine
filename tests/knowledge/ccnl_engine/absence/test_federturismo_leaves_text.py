@@ -14,6 +14,8 @@ Level C2 in September 2026: 1,706.59, 65.6381 a day over 26.
 - Art. 108, p. 117: an unpaid day is a twenty-sixth, "ivi compresi i casi di
   trattenuta per assenze non retribuite": 20 of the 26 working days of
   September, 1,312.76.
+- Art. 92, p. 109: study permits "per un massimo di centocinquanta ore pro capite
+  in un triennio", paid.
 """
 
 from __future__ import annotations
@@ -31,8 +33,10 @@ from ccnl_engine.events import (
     GenderViolenceLeaveEvent,
     InpsSicknessBase,
     SicknessEpisode,
+    StudyPermitEvent,
 )
 from ccnl_engine.inputs import WorkerCategory
+from ccnl_engine.leave.study.models import StudyPermitKind
 from tests.knowledge.ccnl_engine.federturismo_cases import CCNL, items, run
 
 if TYPE_CHECKING:
@@ -146,3 +150,13 @@ def test_every_working_day_of_an_absence_is_a_quota() -> None:
     )
     result = run(9, events=(event,))
     assert abs(sum(items(result, "_evt0").values())) == Decimal("1312.76")
+
+
+def test_the_study_permits_keep_the_month_whole() -> None:
+    """The hours of the three years are paid, one more is refused."""
+    day, kind = date(2026, 9, 10), StudyPermitKind.RIGHT_TO_STUDY
+    taken = StudyPermitEvent(day, kind, Decimal(150))
+    over = StudyPermitEvent(day, kind, Decimal(150), hours_taken_before=Decimal(1))
+    assert run(9, events=(taken,)).period_gross == Decimal("1706.59")
+    with pytest.raises(InvalidInputError, match="149 left of the 150"):
+        run(9, events=(over,))
