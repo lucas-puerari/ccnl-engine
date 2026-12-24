@@ -45,6 +45,22 @@ def test_the_injury_is_topped_up() -> None:
     assert result.period_net > Decimal("1608.69")
 
 
+def test_the_raise_of_the_line_workers_in_an_injury() -> None:
+    """Art. 7 XI a) (p. 43): the 30% for the ten days of point V.
+
+    2,803.35 a month, 107.821 a day of 26, and 1,193.72 / 17 = 70.219 a day of
+    INAIL.  To the tenth day 6 x 107.821 - 7 x 70.219 / 0.9051 = 103.86; the
+    eight days after it are due without the 30%, 8 x 87.917 = 703.34, less
+    than the 10 x 70.219 / 0.9051 = 775.81 of INAIL.
+    """
+    injury = WorkInjuryEvent(date(2026, 9, 7), date(2026, 9, 27))
+    result = run(9, injury, roles=frozenset({"stesura_linee"}))
+
+    assert paid(result, "_crnz") == Decimal("323.46")
+    assert paid(result, "_inail") == Decimal("1193.72")
+    assert paid(result, "_intg") == Decimal("103.86")
+
+
 @pytest.mark.parametrize(
     ("hired", "injured"),
     [

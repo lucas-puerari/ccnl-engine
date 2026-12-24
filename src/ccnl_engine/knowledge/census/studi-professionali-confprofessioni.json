@@ -112,7 +112,8 @@
       "state": "implemented",
       "scenarios": [
         "tests/knowledge/ccnl_engine/leave/test_studi_leave_text.py::test_the_leave_of_a_year[half-time]",
-        "tests/knowledge/ccnl_engine/leave/test_studi_leave_text.py::test_the_leave_left_at_the_end[half]"
+        "tests/knowledge/ccnl_engine/leave/test_studi_leave_text.py::test_the_leave_left_at_the_end[half]",
+        "tests/knowledge/ccnl_engine/leave/test_part_time_hours_of_accrual_text.py::test_the_clause_of_the_six_agreements[studi-professionali-confprofessioni-Articolo 49]"
       ],
       "remediation": "Recheck arts. 48 and 49 (PDF p. 75) when the text changes."
     },

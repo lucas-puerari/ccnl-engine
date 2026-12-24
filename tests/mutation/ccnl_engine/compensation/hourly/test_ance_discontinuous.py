@@ -117,11 +117,12 @@ def test_the_row_c_pays_its_own_minimum_and_edr() -> None:
 
 
 def test_a_short_illness_pays_the_riposi_on_208ths() -> None:
-    """Monday 13 to Wednesday 15 April: 24 hours at 5.81 + 2.465721 + 1.04.
+    """Monday 13 to Wednesday 15 April: 28.8 hours at 5.81 + 2.465721 + 1.04.
 
-    9.315721 x 24 = 223.58: 4.95% = 11.07 in cash, 18.5% = 41.36.
+    A day is a fifth of the 48 hours of art. 6, 9.6 as for a holiday: 9.315721 x
+    28.8 = 268.29: 4.95% = 13.28 in cash, 18.5% = 49.63.
     """
     items, _ = _run("D1", 168, sick=True)
 
-    assert items["_evt0_riposi_annui_sickness0"] == Decimal("11.07")
-    assert items["_evt0_cassa_edile_sickness0"] == Decimal("41.36")
+    assert items["_evt0_riposi_annui_sickness0"] == Decimal("13.28")
+    assert items["_evt0_cassa_edile_sickness0"] == Decimal("49.63")

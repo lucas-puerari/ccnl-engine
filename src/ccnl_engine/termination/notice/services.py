@@ -4,22 +4,25 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 from decimal import Decimal
-from typing import TYPE_CHECKING, Any
+from typing import TYPE_CHECKING
 
 from ccnl_engine.apprenticeship.completion import training_end
 from ccnl_engine.compensation.board.live_in.rules import free_board_value
 from ccnl_engine.compensation.element.indemnity import (
     extra_months_unpaid,
+    hourly_month,
     indemnity_allowances,
 )
 from ccnl_engine.compensation.seasonal.rules import seasonal_business
 from ccnl_engine.employment.apprentice.inputs import Apprentice
 from ccnl_engine.employment.fixed_term.inputs import FixedTerm
+from ccnl_engine.employment.full_time.rules import part_time_ratio
 from ccnl_engine.employment.inputs import Permanent
-from ccnl_engine.employment.period.causes import NaspiCase, TerminationCause
+from ccnl_engine.employment.period.causes import TerminationCause
 from ccnl_engine.termination.notice.absences import notice_absences, open_absences
 from ccnl_engine.termination.notice.deferral.rules import deferral_absences
 from ccnl_engine.termination.notice.fixed_term.rules import closure_covered
+from ccnl_engine.termination.notice.period.rules import period_terms
 from ccnl_engine.termination.notice.protection.rules import housed_notice
 from ccnl_engine.termination.notice.regime.rules import regime_unknown
 from ccnl_engine.variable_pay.commission.window.rules import Window
@@ -31,7 +34,7 @@ if TYPE_CHECKING:
 
     from ccnl_engine.calendar.holiday.models import NationalHolidays
     from ccnl_engine.employment.category.models import WorkerCategory
-    from ccnl_engine.employment.period.inputs import DismissalGround, EmploymentPeriod
+    from ccnl_engine.employment.period.inputs import DismissalGround
     from ccnl_engine.period.context.services import RunContext
     from ccnl_engine.provenance.source.models import SourceLocation
     from ccnl_engine.seniority.inputs import SeniorityFact
@@ -83,8 +86,8 @@ class NoticeTerms:
             sub-sector (Servizi ambientali art. 69 c. 4) and the run states
             none.
         monthly: Monthly pay of art. 2121 c.c.: base salary, seniority,
-            cash allowances, the pay share of an agreed diaria and the free
-            board and lodging.
+            cash allowances, the elements paid by the hour, the
+            pay share of an agreed diaria and the free board and lodging.
         yearly_payments: Monthly payments of a year (13 with the 13th, 14
             with the 14th).
         extra_unpaid: What the extra months of a year leave out of
@@ -206,40 +209,6 @@ def _training_end(ctx: RunContext) -> date | None:
     return training_end(ctx.contract.ccnl, ctx.contract.level, apprentice, hired_on)
 
 
-def _period_terms(period: EmploymentPeriod | None) -> dict[str, Any]:
-    """Return the terms the employment period states, ``None`` without it.
-
-    Returns:
-        The end, its cause, just cause, ground, probation, hire and training.
-    """
-    if period is None:
-        return {**dict.fromkeys(_PERIOD_TERMS), "protected_parent": False}
-    return {
-        "ended_on": period.ended_on,
-        "ended_by": period.ended_by,
-        "just_cause": period.just_cause,
-        "probation_until": period.probation_until,
-        "hired_on": period.started_on,
-        "ground": period.dismissal_ground,
-        "disciplinary": period.disciplinary_dismissal,
-        "training_hours": period.training_hours,
-        "protected_parent": period.naspi_case is NaspiCase.PROTECTED_MATERNITY,
-    }
-
-
-_PERIOD_TERMS = (
-    "ended_on",
-    "ended_by",
-    "just_cause",
-    "probation_until",
-    "hired_on",
-    "ground",
-    "disciplinary",
-    "training_hours",
-    "protected_parent",
-)
-
-
 def notice_terms(ctx: RunContext) -> NoticeTerms:
     """Return the notice terms of the run.
 
@@ -253,13 +222,17 @@ def notice_terms(ctx: RunContext) -> NoticeTerms:
     resigned = _fixed_term_resigned(ctx, rules)
     chain = ctx.month_chains.closing
     board = free_board_value(request.events, HourlyTerms(ccnl=ccnl, pay_chain=chain))
-    payments = ccnl.parameters.additional_months.value_at(ctx.contract.tctx.competence)
+    day = ctx.contract.tctx.competence
+    payments = ccnl.parameters.additional_months.value_at(day)
+    by_hour = Decimal(0)
+    if rules is not None and rules.hourly_elements:
+        month = ccnl.parameters.hourly_divisor.value_at(day)
+        by_hour = hourly_month(chain, day, month * (part_time_ratio(request) or 1))
     period = request.employment_period
     name = f"ccnl/{ccnl.meta.ccnl_id}" if ccnl.ruleset is None else ccnl.ruleset.id
-    year = ctx.contract.tctx.competence.year
     hours = request.weekly_hours
     return NoticeTerms(
-        **_period_terms(period),
+        **period_terms(period),
         rules=rules if resigned is None else resigned,
         level=request.level_code,
         seniority=request.seniority,
@@ -272,12 +245,13 @@ def notice_terms(ctx: RunContext) -> NoticeTerms:
         monthly=chain.base
         + chain.seniority
         + indemnity_allowances(chain)
+        + by_hour
         + run_pay_share(ctx, Window.NOTICE)
         + board,
         yearly_payments=payments,
         extra_unpaid=extra_months_unpaid(chain, payments) + board * (payments - 12),
         rule=f"{name}:work_rules.notice",
-        rule_version=str(year) if ccnl.ruleset is None else ccnl.ruleset.version,
+        rule_version=str(day.year) if ccnl.ruleset is None else ccnl.ruleset.version,
         source=None if rules is None else rules.provenance.location,
         category=ctx.worker_category,
         week_days=request.full_time_week_days,

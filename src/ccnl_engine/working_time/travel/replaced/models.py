@@ -10,12 +10,12 @@ __all__ = ["TravelReplacement"]
 
 
 class TravelReplacement(BaseModel):
-    """Workers outside the trasferta, paid an amount the data cannot price.
+    """Workers outside the trasferta, paid an allowance of their role instead.
 
     Confapi art. 7 XI a): the trasferta "non si applica" to those hired only
     for a lot of power, telephone or cable lines; "i minimi di paga base
     contrattuale, al netto dell'ex indennità di contingenza, saranno
-    maggiorati del 30 per cento", and the text does not print that indennità.
+    maggiorati del 30 per cento".
 
     Attributes:
         role: Role (``Employment.roles``) of those workers.

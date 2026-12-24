@@ -139,7 +139,8 @@
       "calculation": "annual_leave",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/leave/test_confesercenti_permits_text.py::test_a_part_timer_has_whole_ferie_and_half_the_permits"
+        "tests/knowledge/ccnl_engine/leave/test_confesercenti_permits_text.py::test_a_part_timer_has_whole_ferie_and_half_the_permits",
+        "tests/knowledge/ccnl_engine/leave/test_part_time_hours_of_accrual_text.py::test_the_clause_of_the_six_agreements[terziario-confesercenti-Art. 92]"
       ],
       "remediation": "Recheck the linked tests against arts. 93 and 94 when the text changes. The whole months alternated with months off of art. 94 c. 2 are an alternative the employer chooses and are not counted."
     },

@@ -17,6 +17,7 @@ if TYPE_CHECKING:
     from ccnl_engine.variable_pay.travel.inputs import TravelAllowanceEvent
     from ccnl_engine.working_time.hourly.policies import HourlyTerms
     from ccnl_engine.working_time.travel.models import CcnlTravelAllowance
+    from ccnl_engine.working_time.travel.share.models import TravelDailyShare
 
 __all__ = ["TravelTerms"]
 
@@ -84,6 +85,24 @@ class TravelTerms:
             return self.monthly_normal
         left_out = (v for code, v in self.pay_parts if code in excluded)
         return self.monthly_pay - sum(left_out, _ZERO)
+
+    def share_base(self, share: TravelDailyShare, day: date) -> Decimal:
+        """Return the pay ``share`` is taken of on ``day``.
+
+        Returns:
+            The hour of the premiums of the CCNL for a share of base
+            ``hourly``, else the monthly pay of :meth:`monthly`.
+
+        Raises:
+            MissingRuleError: When the run has no hourly base.
+        """
+        if share.base != "hourly":
+            return self.monthly(share.base, share.excluded, share.included)
+        if self.hourly is None:
+            msg = "the CCNL pays the trasferta on the hour, which the run cannot derive"
+            raise MissingRuleError(msg, as_of=day, feature="travel_allowance")
+        field = "TravelAllowanceEvent.daily_amount"
+        return self.hourly.base(day, field, "travel_allowance", supplement=True).rate
 
     def resolved(self, day: date) -> CcnlTravelAllowance | None:
         """Return the CCNL allowance of the employer's section and the category.

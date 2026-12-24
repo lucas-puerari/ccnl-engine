@@ -67,8 +67,18 @@ stretch for its payable days. What is due at the end of the employment (the
 leave left, the notice) takes the pay of the last stretch, and a holiday on a
 Sunday the pay in force on its day, never the mean of the month. Two
 exceptions for the ferie: those left after a lower pay keep the mean, unless
-the CCNL values them at the hours they matured at (Logistica art. 56), and
-those taken beyond the accrual are withheld at the lowest pay of the month.
+the CCNL values them at the hours they matured at (Logistica art. 56; for the
+part-time workers Commercio, DMO, Confesercenti, Studi professionali, CED and
+FIAIP), and those taken beyond the accrual are withheld at the lowest pay of the month.
+
+A sickness, a work injury and a leave are deducted and paid at the pay of
+their days: the two sides of one that crosses the change are paid apart, like
+one that crosses two months, and the items of the later side name its first
+day (`_from_16`). Overtime, night work, an unpaid absence, a day of electoral
+duty and a trip take the pay of their day. The bound on what the leaves without
+employer pay take off counts each day left at the pay of its side. A month
+without a day worked keeps the mean, so that nothing of it is left, with the
+notice `month_of_a_change_at_mean_pay`.
 
 A CCNL whose data define no daily quota (no `absence_rules`, or `by_hourly`
 without `daily_hours` or an hourly divisor in force) never pays the month in

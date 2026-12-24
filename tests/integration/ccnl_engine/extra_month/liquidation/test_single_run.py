@@ -92,12 +92,16 @@ def _extra(result: PeriodResult) -> dict[str, Decimal]:
 
 
 def test_a_change_of_hours_pays_each_rateo_at_its_hours_on_both_paths() -> None:
-    """40 to 20 hours on 1 March: two ratei at 100%, two at 50%."""
+    """40 to 20 hours on 1 March: two ratei at 100%, two at 50%.
+
+    Of the 8.6667 days of ferie left, the 4.3333 matured at full time are paid
+    at full time (Commercio art. 94): 2.1667 x 1,783.75 / 26 = 148.65 more.
+    """
     plan, single = _both(40, 20)
 
     assert (single.period_gross, single.period_net) == (
-        Decimal("2166.01"),
-        Decimal("1730.50"),
+        Decimal("2314.66"),
+        Decimal("1837.49"),
     )
     assert (plan.period_gross, plan.period_net) == (
         single.period_gross,

@@ -809,7 +809,11 @@
       "calculation": "leave",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/leave/test_services.py::test_part_time_and_suspended_days_in_the_accrual"
+        "tests/mutation/ccnl_engine/leave/test_services.py::test_part_time_and_suspended_days_in_the_accrual",
+        "tests/knowledge/ccnl_engine/leave/test_part_time_hours_of_accrual_text.py::test_ten_days_of_commercio[full-time-days-at-half-time]",
+        "tests/knowledge/ccnl_engine/leave/test_part_time_hours_of_accrual_text.py::test_ten_days_of_commercio[half-time-days-at-30-hours]",
+        "tests/knowledge/ccnl_engine/leave/test_part_time_hours_of_accrual_text.py::test_ten_days_of_commercio[half-time-days-at-full-time]",
+        "tests/knowledge/ccnl_engine/leave/test_part_time_hours_of_accrual_text.py::test_ten_days_of_commercio[full-time-days-of-the-year]"
       ],
       "remediation": "Recheck the linked test against arts. 93 and 94 when the text changes"
     },

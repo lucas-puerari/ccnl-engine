@@ -56,7 +56,9 @@ class AbsenceEvent:
             reported as caller-supplied.  ``None`` (the default) derives the
             deduction from the CCNL absence rule when it is sourced: ``hours``
             at the hourly quota of a ``by_hourly`` CCNL, ``working_days`` at
-            the daily quota of a CCNL with a daily divisor; otherwise the run
+            the daily quota of a CCNL with a daily divisor, ``hours`` without
+            ``working_days`` over the hours of the month of a
+            ``by_month_hours`` CCNL; otherwise the run
             is rejected.  A month without any work or pay needs none
             (``no_pay_due``).  An amount stated here is never limited: above
             the pay of the run it is rejected.

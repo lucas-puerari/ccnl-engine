@@ -74,6 +74,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-12-23 | claude-opus-5-6 (ai) | Art. 38 c. 4; art. 39 cc. 8-9 e chiarimento a verbale n. 1 (PDF pp. 64-67), on the page images: the pay of a work injury. | corrected | The top-up of the INAIL indemnity to the whole net pay was not in the file: a work injury was paid the measures of the law alone. |
 | 2026-12-23 | claude-opus-5-6 (ai) | Signing date and first tranche of the renewal that set the minimo tabellare in force, read in the agreement. | corrected | The renewal is inside the signing window of L. 199/2025 art. 1 c. 7: the increment of the minimo is measured, and the 5% substitute tax applies to an eligible worker.<br>The tables of 2024 and April 2025 are tranches of the CCNL of 26 January 2023 and are part of the minimo before the renewal. |
 | 2026-12-23 | claude-opus-5-6 (ai) | The end of the advance of the INAIL indemnity, p. 67, on the page image. | confirmed | The clause advances the indemnity with no end: it does not stop with the top-up. |
+| 2026-12-23 | claude-opus-5-6 (ai) | Art. 20 c. 10 (p. 47): the hours of the full-time day, for an absence of less than a day. | corrected | The hours of the month were not countable without the day: 8 hours by the clause. An absence of hours was refused. |
 
 ## Salary table
 

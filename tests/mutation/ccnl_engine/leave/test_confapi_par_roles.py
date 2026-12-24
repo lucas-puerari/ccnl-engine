@@ -6,7 +6,8 @@ Full years, hand computed:
   2027-2028) = 116; neither role: 104; roles not stated: 104, inexact;
 - 2029, a unit of 50: 104 + 4 (the 2029 hours for all) = 108, the 2027-2028
   hours ended;
-- 2026, steel turnista: 104, the shift hours paid with the tredicesima.
+- 2026, steel turnista: 104 + 6 x 8 (art. 24) = 152, the shift hours paid
+  with the tredicesima.
 """
 
 from __future__ import annotations
@@ -60,7 +61,7 @@ def _year(
         (2027, "automotive", frozenset(), False, "104", True),
         (2027, "automotive", None, False, "104", False),
         (2029, "general", frozenset({_UNIT}), False, "108", True),
-        (2026, "steel", frozenset(), True, "104", True),
+        (2026, "steel", frozenset(), True, "152", True),
     ],
 )
 def test_the_hours_of_the_year(

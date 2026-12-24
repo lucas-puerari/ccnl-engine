@@ -27,6 +27,7 @@ from ccnl_engine import (
 from ccnl_engine.absence.insured.rules import MonthPay
 from ccnl_engine.absence.insured.services import InsuredTerms
 from ccnl_engine.absence.models import DailyDivisorMethod
+from ccnl_engine.absence.month.room.models import StretchQuota
 from ccnl_engine.absence.month.room.services import insured_in_room, month_room
 from ccnl_engine.compensation.element.types import MonthlyPayChain
 from ccnl_engine.events import (
@@ -409,15 +410,26 @@ def test_no_room_without_a_monthly_pay_and_a_quota() -> None:
     assert month_room(leave, replace(terms, pay_chain=None), insured) is None
 
 
-def test_a_month_by_the_hour_has_only_the_pay_as_limit() -> None:
-    """2,600 by 173 hours, 26 days off: no day counted, the pay is the limit."""
+@pytest.mark.parametrize(
+    ("part_time", "off", "limit"),
+    [(False, None, "2479.77"), (False, "4", "2539.88"), (True, None, "2600.00")],
+)
+def test_a_month_by_the_hour_pays_the_hours_worked(
+    part_time: bool, off: str | None, limit: str
+) -> None:
+    """2,600 / 173 x 8 = 120.23 for the one weekday left, half with 4 hours off.
+
+    A part-time worker's day has other hours: the pay is the limit.
+    """
     chain = MonthlyPayChain(_D(2600), _D(0), ())
     quota = DailyQuota(DailyDivisorMethod.BY_HOURLY, _D(173), _D(8))
     insured = _insured(MonthPay(chain, quota, 0, _D(0)))
-    terms = HourlyTerms(pay_chain=chain, employed=(_day(1, 7), _day(31, 7)))
-    room = month_room((_parental(1, 30),), terms, insured)
+    span = (_day(1, 7), _day(31, 7))
+    terms = HourlyTerms(pay_chain=chain, employed=span, part_time=part_time)
+    late = () if off is None else (AbsenceEvent(_day(31, 7), _D(off)),)
+    room = month_room((_parental(1, 30), *late), terms, insured)
     assert room is not None
-    assert room.limit == _D(2600)
+    assert room.limit == _D(limit)
     assert not room.covered
 
 
@@ -435,3 +447,21 @@ def test_a_leave_deducts_its_quota_within_the_room_of_the_month() -> None:
     assert replace(pay, room=_D(900)).taken(*span) == (_D(13), _D(900))
     rest = replace(pay, room=_D(1400), takes_rest=True)
     assert rest.taken(*span) == (_D(13), _D(1400))
+
+
+def test_a_leave_of_half_a_changed_month_keeps_its_quotas() -> None:
+    """A day is worth 50 to 15 July and 100 from the 16th, in a pay of 1,950.
+
+    The leave holds 13 of the 27 days, all at 100: 1,300, though the days left
+    (13 at 50 and one at 100) would allow 1,200.
+    """
+    chain = MonthlyPayChain(_D(1950), _D(0), ())
+    quota = DailyQuota(DailyDivisorMethod.BY_26, _D(26))
+    room = month_room(
+        (_parental(17, 31),),
+        HourlyTerms(pay_chain=chain, employed=(_day(1, 7), _day(31, 7))),
+        _insured(MonthPay(chain, quota, 0, _D(0))),
+        (StretchQuota(_day(1, 7), _D(50)), StretchQuota(_day(16, 7), _D(100))),
+    )
+    assert room is not None
+    assert (room.limit, room.days_left) == (_D(1300), 14)

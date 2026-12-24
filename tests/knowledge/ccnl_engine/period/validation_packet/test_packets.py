@@ -63,12 +63,15 @@ _PILOTS = (
 )
 #: CCNLs without a pension fund of the sector: Terme, art. 76 II, dissolved.
 _NO_PENSION_FUND = frozenset({"aziende-termali-federterme"})
+_CATERING = "pubblici-esercizi-fipe-angem-ristorazione-collettiva"
 #: A second run of a scenario: PagheOpen on its own pay table and INPS row.
 _EXTRA = {
     "autoscuole-unasca_ordinary_month_own_table",
     "aziende-termali-federterme_ordinary_month_own_table",
     "logistica-trasporto-confetra-viaggiante_ordinary_month_own_table",
     "logistica-trasporto-confetra_ordinary_month_own_table",
+    f"{_CATERING}_ordinary_month_own_table",
+    f"{_CATERING}_ordinary_month_own_table_october",
     "pubblici-esercizi-fipe-angem_ordinary_month_own_table",
 }
 _PACKETS: dict[str, dict[str, Any]] = {
@@ -88,6 +91,7 @@ def test_every_production_ccnl_has_a_packet_for_every_scenario() -> None:
 _DOMESTIC = tuple(c for c in _PILOTS if c.startswith("lavoro-domestico"))
 _PROVIDED = {
     **{f"{ccnl}_ordinary_month": tuple(READER_OF) for ccnl in _DOMESTIC},
+    **{name: tuple(READER_OF) for name in _EXTRA if _CATERING in name},
     "autoscuole-unasca_ordinary_month": ("net", "tax", "tfr"),
     "autoscuole-unasca_ordinary_month_own_table": (
         "base_salary",

@@ -105,6 +105,51 @@ def test_the_shares_are_of_the_normal_pay() -> None:
     assert on_injury_base(whole, _pay()) is whole
 
 
+@pytest.mark.parametrize(
+    ("bands", "lowered"),
+    [
+        pytest.param(
+            [(1, "0.80"), (40, "1")], [(1, "0.80"), (11, "0.60"), (40, "0.75")], id="in"
+        ),
+        pytest.param(
+            [(1, "1"), (10, "0.80"), (11, "1")],
+            [(1, "1"), (10, "0.80"), (11, "0.75")],
+            id="a-band-the-day-after",
+        ),
+        pytest.param([(12, "1")], [(12, "0.75")], id="later"),
+        pytest.param([], [], id="none"),
+    ],
+)
+def test_an_element_left_out_after_ten_days(
+    bands: list[tuple[int, str]], lowered: list[tuple[int, str]]
+) -> None:
+    """The EPA is 550 of 2200: 75% of each band from the eleventh day."""
+    rules = _rules(
+        excluded=("EPA",),
+        excluded_after_days=10,
+        carenza_rate="1",
+        integration_bands=[{"day_from": d, "rate": r} for d, r in bands],
+    )
+    found = on_injury_base(rules, _pay())
+
+    assert found.carenza_rate == Decimal(1)
+    assert [(b.day_from, b.rate) for b in found.integration_bands] == [
+        (d, Decimal(r)) for d, r in lowered
+    ]
+
+
+def test_a_band_by_month_is_after_the_days() -> None:
+    """A month is longer than the ten days: both bands are lowered."""
+    bands = [{"day_from": 11, "rate": "1"}, {"month_from": 2, "rate": "0.80"}]
+    rules = _rules(excluded=("EPA",), excluded_after_days=10, integration_bands=bands)
+    found = on_injury_base(rules, _pay()).integration_bands
+
+    assert [(b.day_from, b.month_from, b.rate) for b in found] == [
+        (11, None, Decimal("0.75")),
+        (None, 2, Decimal("0.60")),
+    ]
+
+
 def test_one_rule_for_the_waiting_days() -> None:
     """A flat rate and the shares by day exclude each other."""
     with pytest.raises(ValidationError, match="not both"):
