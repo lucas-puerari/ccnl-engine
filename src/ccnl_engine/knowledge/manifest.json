@@ -2074,7 +2074,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/telecomunicazioni-asstel",
       "ruleset_version": "2026.2",
-      "source_hash": "5097f928d3856e696746116a3fac82c3269839ba79191cda3e4a6ee1c983a49c",
+      "source_hash": "69f25328c516fcf7590cbdde6dc19914c7f751aba5360fbbf6b40e8b735eb09d",
       "source_type": "contracting_party",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/telecomunicazioni-asstel.json.gz"
@@ -2176,7 +2176,7 @@
       "valid_to": "2026-12-31",
       "ruleset_id": "ccnl/trasporto-ferroviario-agens",
       "ruleset_version": "2026.2",
-      "source_hash": "1ff4bb33e97f9f7fb8616a8a78846ea268d37311d271292b40345e4dd6863a09",
+      "source_hash": "4a9d8bc248a569f7b7f0e638d6e814f9e3092d6e163ad990d2a4538dce901839",
       "source_type": "contracting_party",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/trasporto-ferroviario-agens.json.gz"
@@ -4838,7 +4838,7 @@
       "valid_to": null,
       "ruleset_id": null,
       "ruleset_version": null,
-      "source_hash": "9b4f139858acbde4fe2fefb6b09cd558b51e94997c2f016b066d191af65f5458",
+      "source_hash": "9d03c9cd5e17f552da961c7d567bfef2ca863e6e594c81df26aca1397946d8b6",
       "source_type": null,
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "census/telecomunicazioni-asstel.json.gz",
