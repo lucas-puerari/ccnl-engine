@@ -391,6 +391,7 @@ def summary(rows: dict[str, Row]) -> str:
         scenario = (
             f"{inputs['scenario'].replace('_', ' ')}, "
             f"{inputs['year']}-{inputs['month']:02d}, synthetic inputs"
+            + (f", `{inputs['subsector']}`" if "subsector" in inputs else "")
         )
         by_result = {
             group: [o["output"] for o in packet["outputs"] if _group(o) == group]
