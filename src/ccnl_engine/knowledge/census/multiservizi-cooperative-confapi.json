@@ -1,0 +1,1042 @@
+{
+  "schema_version": 1,
+  "ccnl_id": "multiservizi-cooperative-confapi",
+  "requirements": [
+    {
+      "id": "annual_leave_five_six_day",
+      "institute": "annual_leave",
+      "variant": "five_six_day",
+      "source": {
+        "document_id": "filcams-ccnl-2021-06-08",
+        "section": "Articolo 42"
+      },
+      "discriminant": "five_six_day",
+      "rule": "ccnl/multiservizi-cooperative-confapi:annual_leave",
+      "calculation": "annual_leave",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Read the clause in the signed text again, then add a test of its own before calling the row implemented."
+    },
+    {
+      "id": "base_salary_apprentice_grade",
+      "institute": "base_salary",
+      "variant": "apprentice_grade",
+      "source": {
+        "document_id": "filcams-ccnl-2021-06-08",
+        "section": "Articolo 12"
+      },
+      "discriminant": "apprentice_grade",
+      "rule": "ccnl/multiservizi-cooperative-confapi:base_salary",
+      "calculation": "base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Read the clause in the signed text again, then add a test of its own before calling the row implemented."
+    },
+    {
+      "id": "base_salary_hourly_daily_divisors",
+      "institute": "base_salary",
+      "variant": "hourly_daily_divisors",
+      "source": {
+        "document_id": "filcams-ccnl-2021-06-08",
+        "section": "Articolo 19"
+      },
+      "discriminant": "hourly_daily_divisors",
+      "rule": "ccnl/multiservizi-cooperative-confapi:base_salary",
+      "calculation": "base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Read the clause in the signed text again, then add a test of its own before calling the row implemented."
+    },
+    {
+      "id": "base_salary_ipca_after_2028",
+      "institute": "base_salary",
+      "variant": "ipca_after_2028",
+      "source": {
+        "document_id": "cnel-k511-234754",
+        "section": "Articolo 73-bis"
+      },
+      "discriminant": "ipca_after_2028",
+      "rule": "src/ccnl_engine/knowledge/agreement/multiservizi-cooperative-confapi.json#levels[*].base_salary",
+      "calculation": "src/ccnl_engine: base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No amount exists before June 2029: read the agreement on the IPCA of that month."
+    },
+    {
+      "id": "base_salary_levels_2025_2028",
+      "institute": "base_salary",
+      "variant": "levels_2025_2028",
+      "source": {
+        "document_id": "cnel-k511-234752",
+        "section": "Articolo 73"
+      },
+      "discriminant": "levels_2025_2028",
+      "rule": "src/ccnl_engine/knowledge/agreement/multiservizi-cooperative-confapi.json#levels",
+      "calculation": "src/ccnl_engine/compensation/base/services.py",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_multiservizi_renewal_text.py::test_the_pay_of_level_two[2026-10]",
+        "tests/knowledge/ccnl_engine/compensation/test_multiservizi_renewal_text.py::test_the_pay_of_level_two[2026-5]",
+        "tests/knowledge/ccnl_engine/compensation/test_multiservizi_renewal_text.py::test_the_pay_of_level_two[2026-9]"
+      ],
+      "remediation": "Recheck the tables at the renewal (31 December 2028)."
+    },
+    {
+      "id": "base_salary_painting_cohort_param125",
+      "institute": "base_salary",
+      "variant": "painting_cohort_param125",
+      "source": {
+        "document_id": "filcams-ccnl-2021-06-08",
+        "section": "Articolo 10"
+      },
+      "discriminant": "painting_cohort_param125",
+      "rule": "src/ccnl_engine/knowledge/agreement/multiservizi-cooperative-confapi.json#levels",
+      "calculation": "src/ccnl_engine/compensation/base/services.py",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_multiservizi_renewal_text.py::test_the_two_derived_levels[4par125]"
+      ],
+      "remediation": "No table prints the tabellare: recheck it when a definitive text does."
+    },
+    {
+      "id": "base_salary_school_health_param115",
+      "institute": "base_salary",
+      "variant": "school_health_param115",
+      "source": {
+        "document_id": "filcams-ccnl-2021-06-08",
+        "section": "Articolo 10"
+      },
+      "discriminant": "school_health_param115",
+      "rule": "src/ccnl_engine/knowledge/agreement/multiservizi-cooperative-confapi.json#levels",
+      "calculation": "src/ccnl_engine/compensation/base/services.py",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_multiservizi_renewal_text.py::test_the_two_derived_levels[2par115]"
+      ],
+      "remediation": "No table prints the tabellare: recheck it when a definitive text does."
+    },
+    {
+      "id": "bilateral_funds_onbsi_threshold_20_hours",
+      "institute": "bilateral_funds",
+      "variant": "onbsi_threshold_20_hours",
+      "source": {
+        "document_id": "filcams-ccnl-2021-06-08",
+        "section": "Articolo 66"
+      },
+      "discriminant": "onbsi_threshold_20_hours",
+      "rule": "ccnl/multiservizi-cooperative-confapi:bilateral_funds",
+      "calculation": "bilateral_funds",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Read the clause in the signed text again, then add a test of its own before calling the row implemented."
+    },
+    {
+      "id": "board_lodging_free_accommodation",
+      "institute": "board_lodging",
+      "variant": "free_accommodation",
+      "source": {
+        "document_id": "filcams-ccnl-2021-06-08",
+        "section": "Articolo 25"
+      },
+      "discriminant": "free_accommodation",
+      "rule": "ccnl/multiservizi-cooperative-confapi:board_lodging",
+      "calculation": "board_lodging",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Read the clause in the signed text again, then add a test of its own before calling the row implemented."
+    },
+    {
+      "id": "bonus_pdr_company",
+      "institute": "bonus_pdr",
+      "variant": "company",
+      "source": {
+        "document_id": "filcams-ccnl-2021-06-08",
+        "section": "Articolo 3"
+      },
+      "discriminant": "company",
+      "rule": "ccnl/multiservizi-cooperative-confapi:bonus_pdr",
+      "calculation": "bonus_pdr",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Read the clause in the signed text again, then add a test of its own before calling the row implemented."
+    },
+    {
+      "id": "duty_allowance_cash_handling",
+      "institute": "duty_allowance",
+      "variant": "cash_handling",
+      "source": {
+        "document_id": "filcams-ccnl-2021-06-08",
+        "section": "Articolo 24"
+      },
+      "discriminant": "cash_handling",
+      "rule": "ccnl/multiservizi-cooperative-confapi:duty_allowance",
+      "calculation": "duty_allowance",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Read the clause in the signed text again, then add a test of its own before calling the row implemented."
+    },
+    {
+      "id": "duty_allowance_difficult_work",
+      "institute": "duty_allowance",
+      "variant": "difficult_work",
+      "source": {
+        "document_id": "filcams-ccnl-2021-06-08",
+        "section": "Articolo 24"
+      },
+      "discriminant": "difficult_work",
+      "rule": "ccnl/multiservizi-cooperative-confapi:duty_allowance",
+      "calculation": "duty_allowance",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Read the clause in the signed text again, then add a test of its own before calling the row implemented."
+    },
+    {
+      "id": "duty_allowance_industrial_premises",
+      "institute": "duty_allowance",
+      "variant": "industrial_premises",
+      "source": {
+        "document_id": "filcams-ccnl-2021-06-08",
+        "section": "Articolo 24"
+      },
+      "discriminant": "industrial_premises",
+      "rule": "ccnl/multiservizi-cooperative-confapi:duty_allowance",
+      "calculation": "duty_allowance",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Read the clause in the signed text again, then add a test of its own before calling the row implemented."
+    },
+    {
+      "id": "duty_allowance_radiation",
+      "institute": "duty_allowance",
+      "variant": "radiation",
+      "source": {
+        "document_id": "filcams-ccnl-2021-06-08",
+        "section": "Articolo 24"
+      },
+      "discriminant": "radiation",
+      "rule": "ccnl/multiservizi-cooperative-confapi:duty_allowance",
+      "calculation": "duty_allowance",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Read the clause in the signed text again, then add a test of its own before calling the row implemented."
+    },
+    {
+      "id": "duty_allowance_underground",
+      "institute": "duty_allowance",
+      "variant": "underground",
+      "source": {
+        "document_id": "filcams-ccnl-2021-06-08",
+        "section": "Articolo 24"
+      },
+      "discriminant": "underground",
+      "rule": "ccnl/multiservizi-cooperative-confapi:duty_allowance",
+      "calculation": "duty_allowance",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Read the clause in the signed text again, then add a test of its own before calling the row implemented."
+    },
+    {
+      "id": "fourteenth_month_global_accrual",
+      "institute": "fourteenth_month",
+      "variant": "global_accrual",
+      "source": {
+        "document_id": "filcams-ccnl-2021-06-08",
+        "section": "Articolo 21"
+      },
+      "discriminant": "global_accrual",
+      "rule": "ccnl/multiservizi-cooperative-confapi:fourteenth_month",
+      "calculation": "fourteenth_month",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Read the clause in the signed text again, then add a test of its own before calling the row implemented."
+    },
+    {
+      "id": "health_funds_asim_hours_and_enrolment",
+      "institute": "health_funds",
+      "variant": "asim_hours_and_enrolment",
+      "source": {
+        "document_id": "filcams-ccnl-2021-06-08",
+        "section": "Articolo 69"
+      },
+      "discriminant": "asim_hours_and_enrolment",
+      "rule": "ccnl/multiservizi-cooperative-confapi:health_funds",
+      "calculation": "health_funds",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Read the clause in the signed text again, then add a test of its own before calling the row implemented."
+    },
+    {
+      "id": "leave_bereavement",
+      "institute": "leave",
+      "variant": "bereavement",
+      "source": {
+        "document_id": "filcams-ccnl-2021-06-08",
+        "section": "Articolo 35"
+      },
+      "discriminant": "bereavement",
+      "rule": "ccnl/multiservizi-cooperative-confapi:leave",
+      "calculation": "leave",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Read the clause in the signed text again, then add a test of its own before calling the row implemented."
+    },
+    {
+      "id": "leave_birth",
+      "institute": "leave",
+      "variant": "birth",
+      "source": {
+        "document_id": "filcams-ccnl-2021-06-08",
+        "section": "Articolo 35"
+      },
+      "discriminant": "birth",
+      "rule": "ccnl/multiservizi-cooperative-confapi:leave",
+      "calculation": "leave",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Read the clause in the signed text again, then add a test of its own before calling the row implemented."
+    },
+    {
+      "id": "leave_marriage_cohort",
+      "institute": "leave",
+      "variant": "marriage_cohort",
+      "source": {
+        "document_id": "filcams-ccnl-2021-06-08",
+        "section": "Articolo 35"
+      },
+      "discriminant": "marriage_cohort",
+      "rule": "ccnl/multiservizi-cooperative-confapi:leave",
+      "calculation": "leave",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Read the clause in the signed text again, then add a test of its own before calling the row implemented."
+    },
+    {
+      "id": "leave_rol_40_hours",
+      "institute": "leave",
+      "variant": "rol_40_hours",
+      "source": {
+        "document_id": "filcams-ccnl-2021-06-08",
+        "section": "Articolo 42"
+      },
+      "discriminant": "rol_40_hours",
+      "rule": "ccnl/multiservizi-cooperative-confapi:leave",
+      "calculation": "leave",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Read the clause in the signed text again, then add a test of its own before calling the row implemented."
+    },
+    {
+      "id": "leave_student_exams",
+      "institute": "leave",
+      "variant": "student_exams",
+      "source": {
+        "document_id": "filcams-ccnl-2021-06-08",
+        "section": "Articolo 37"
+      },
+      "discriminant": "student_exams",
+      "rule": "ccnl/multiservizi-cooperative-confapi:leave",
+      "calculation": "leave",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Read the clause in the signed text again, then add a test of its own before calling the row implemented."
+    },
+    {
+      "id": "leave_study_150_hours",
+      "institute": "leave",
+      "variant": "study_150_hours",
+      "source": {
+        "document_id": "filcams-ccnl-2021-06-08",
+        "section": "Articolo 36"
+      },
+      "discriminant": "study_150_hours",
+      "rule": "ccnl/multiservizi-cooperative-confapi:leave",
+      "calculation": "leave",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Read the clause in the signed text again, then add a test of its own before calling the row implemented."
+    },
+    {
+      "id": "leave_union_officers_paid",
+      "institute": "leave",
+      "variant": "union_officers_paid",
+      "source": {
+        "document_id": "filcams-ccnl-2021-06-08",
+        "section": "Articolo 61"
+      },
+      "discriminant": "union_officers_paid",
+      "rule": "ccnl/multiservizi-cooperative-confapi:leave",
+      "calculation": "leave",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Read the clause in the signed text again, then add a test of its own before calling the row implemented."
+    },
+    {
+      "id": "leave_violence_90_plus_90",
+      "institute": "leave",
+      "variant": "violence_90_plus_90",
+      "source": {
+        "document_id": "cnel-k511-234754",
+        "section": "Articolo 52-bis"
+      },
+      "discriminant": "violence_90_plus_90",
+      "rule": "src/ccnl_engine/knowledge/agreement/multiservizi-cooperative-confapi.json#work_rules.insured_absence.gender_violence",
+      "calculation": "src/ccnl_engine/absence/insured/violence",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_multiservizi_renewal_text.py::test_the_further_ninety_days_are_paid_whole"
+      ],
+      "remediation": "Recheck art. 52-bis at the renewal (31 December 2028)."
+    },
+    {
+      "id": "maternity_impiegate_four_months",
+      "institute": "maternity",
+      "variant": "impiegate_four_months",
+      "source": {
+        "document_id": "filcams-ccnl-2021-06-08",
+        "section": "Articolo 52"
+      },
+      "discriminant": "impiegate_four_months",
+      "rule": "src/ccnl_engine/knowledge/agreement/multiservizi-cooperative-confapi.json#work_rules.insured_absence.maternity",
+      "calculation": "src/ccnl_engine: maternity_leave",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_multiservizi_maternity_text.py::test_the_impiegate_of_the_cooperatives_have_the_same_months"
+      ],
+      "remediation": "Recheck art. 52 at the renewal (31 December 2028)."
+    },
+    {
+      "id": "night_work_continuous_in_deferred_pay",
+      "institute": "night_work",
+      "variant": "continuous_in_deferred_pay",
+      "source": {
+        "document_id": "filcams-ccnl-2021-06-08",
+        "section": "Articolo 38"
+      },
+      "discriminant": "continuous_in_deferred_pay",
+      "rule": "ccnl/multiservizi-cooperative-confapi:night_work",
+      "calculation": "night_work",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Read the clause in the signed text again, then add a test of its own before calling the row implemented."
+    },
+    {
+      "id": "overtime_day_night_holiday",
+      "institute": "overtime",
+      "variant": "day_night_holiday",
+      "source": {
+        "document_id": "filcams-ccnl-2021-06-08",
+        "section": "Articolo 38"
+      },
+      "discriminant": "day_night_holiday",
+      "rule": "ccnl/multiservizi-cooperative-confapi:overtime",
+      "calculation": "overtime",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Read the clause in the signed text again, then add a test of its own before calling the row implemented."
+    },
+    {
+      "id": "overtime_part_time_supplementary_28",
+      "institute": "overtime",
+      "variant": "part_time_supplementary_28",
+      "source": {
+        "document_id": "cnel-k511-234754",
+        "section": "Articolo 33"
+      },
+      "discriminant": "part_time_supplementary_28",
+      "rule": "ccnl/multiservizi-cooperative-confapi:overtime",
+      "calculation": "overtime",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Read the clause in the signed text again, then add a test of its own before calling the row implemented."
+    },
+    {
+      "id": "part_time_apprentice_minimum",
+      "institute": "part_time",
+      "variant": "apprentice_minimum",
+      "source": {
+        "document_id": "filcams-ccnl-2021-06-08",
+        "section": "Articolo 12"
+      },
+      "discriminant": "apprentice_minimum",
+      "rule": "ccnl/multiservizi-cooperative-confapi:part_time",
+      "calculation": "part_time",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Read the clause in the signed text again, then add a test of its own before calling the row implemented."
+    },
+    {
+      "id": "part_time_elastic_placement",
+      "institute": "part_time",
+      "variant": "elastic_placement",
+      "source": {
+        "document_id": "cnel-k511-234754",
+        "section": "Articolo 33"
+      },
+      "discriminant": "elastic_placement",
+      "rule": "ccnl/multiservizi-cooperative-confapi:part_time",
+      "calculation": "part_time",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Read the clause in the signed text again, then add a test of its own before calling the row implemented."
+    },
+    {
+      "id": "pension_fund_fondapi_previdenza_cooperativa",
+      "institute": "pension_fund",
+      "variant": "fondapi_previdenza_cooperativa",
+      "source": {
+        "document_id": "filcams-ccnl-2021-06-08",
+        "section": "Articolo 54"
+      },
+      "discriminant": "fondapi_previdenza_cooperativa",
+      "rule": "ccnl/multiservizi-cooperative-confapi:pension_fund",
+      "calculation": "pension_fund",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Read the clause in the signed text again, then add a test of its own before calling the row implemented."
+    },
+    {
+      "id": "pension_fund_historical_level_bases",
+      "institute": "pension_fund",
+      "variant": "historical_level_bases",
+      "source": {
+        "document_id": "filcams-ccnl-2021-06-08",
+        "section": "Appendice Articolo 54"
+      },
+      "discriminant": "historical_level_bases",
+      "rule": "ccnl/multiservizi-cooperative-confapi:pension_fund",
+      "calculation": "pension_fund",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Read the clause in the signed text again, then add a test of its own before calling the row implemented."
+    },
+    {
+      "id": "pension_fund_joining_fees",
+      "institute": "pension_fund",
+      "variant": "joining_fees",
+      "source": {
+        "document_id": "filcams-ccnl-2021-06-08",
+        "section": "Allegati 17 and 19"
+      },
+      "discriminant": "joining_fees",
+      "rule": "ccnl/multiservizi-cooperative-confapi:pension_fund",
+      "calculation": "pension_fund",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Fondapi 5.68 and 5.68 (Allegato 19); Previdenza Cooperativa 10.00 of the employer (circular 2/2026 of the fund): read the current sheets of both funds, then add the fees and a test."
+    },
+    {
+      "id": "quadri_allowance_monthly",
+      "institute": "quadri_allowance",
+      "variant": "monthly",
+      "source": {
+        "document_id": "filcams-ccnl-2021-06-08",
+        "section": "Articolo 10"
+      },
+      "discriminant": "monthly",
+      "rule": "ccnl/multiservizi-cooperative-confapi:quadri_allowance",
+      "calculation": "quadri_allowance",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Read the clause in the signed text again, then add a test of its own before calling the row implemented."
+    },
+    {
+      "id": "seniority_apprentice_time",
+      "institute": "seniority",
+      "variant": "apprentice_time",
+      "source": {
+        "document_id": "filcams-ccnl-2021-06-08",
+        "section": "Allegato 8"
+      },
+      "discriminant": "apprentice_time",
+      "rule": "ccnl/multiservizi-cooperative-confapi:seniority",
+      "calculation": "seniority",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Read the clause in the signed text again, then add a test of its own before calling the row implemented."
+    },
+    {
+      "id": "seniority_apprentice_transfer",
+      "institute": "seniority",
+      "variant": "apprentice_transfer",
+      "source": {
+        "document_id": "filcams-ccnl-2021-06-08",
+        "section": "Articolo 4"
+      },
+      "discriminant": "apprentice_transfer",
+      "rule": "ccnl/multiservizi-cooperative-confapi:seniority",
+      "calculation": "seniority",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Read the clause in the signed text again, then add a test of its own before calling the row implemented."
+    },
+    {
+      "id": "seniority_impiegati",
+      "institute": "seniority",
+      "variant": "impiegati",
+      "source": {
+        "document_id": "filcams-ccnl-2021-06-08",
+        "section": "Articolo 22"
+      },
+      "discriminant": "impiegati",
+      "rule": "ccnl/multiservizi-cooperative-confapi:seniority",
+      "calculation": "seniority",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Read the clause in the signed text again, then add a test of its own before calling the row implemented."
+    },
+    {
+      "id": "seniority_impiegati_table",
+      "institute": "seniority",
+      "variant": "impiegati_table",
+      "source": {
+        "document_id": "cnel-k511-234752",
+        "section": "Appendice Articolo 22"
+      },
+      "discriminant": "impiegati_table",
+      "rule": "src/ccnl_engine/knowledge/agreement/multiservizi-cooperative-confapi.json#parameters.seniority_increments",
+      "calculation": "seniority",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_multiservizi_renewal_text.py::test_the_scatti_keep_the_amount_of_their_month"
+      ],
+      "remediation": "Recheck the appendix at the renewal (31 December 2028)."
+    },
+    {
+      "id": "seniority_operai_sector",
+      "institute": "seniority",
+      "variant": "operai_sector",
+      "source": {
+        "document_id": "filcams-ccnl-2021-06-08",
+        "section": "Articolo 22"
+      },
+      "discriminant": "operai_sector",
+      "rule": "ccnl/multiservizi-cooperative-confapi:seniority",
+      "calculation": "seniority",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Read the clause in the signed text again, then add a test of its own before calling the row implemented."
+    },
+    {
+      "id": "seniority_operai_table",
+      "institute": "seniority",
+      "variant": "operai_table",
+      "source": {
+        "document_id": "cnel-k511-234752",
+        "section": "Appendice Articolo 22"
+      },
+      "discriminant": "operai_table",
+      "rule": "ccnl/multiservizi-cooperative-confapi:seniority",
+      "calculation": "seniority",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Read the clause in the signed text again, then add a test of its own before calling the row implemented."
+    },
+    {
+      "id": "sickness_fixed_term_comporto",
+      "institute": "sickness",
+      "variant": "fixed_term_comporto",
+      "source": {
+        "document_id": "filcams-ccnl-2021-06-08",
+        "section": "Articolo 11"
+      },
+      "discriminant": "fixed_term_comporto",
+      "rule": "ccnl/multiservizi-cooperative-confapi:sickness",
+      "calculation": "sickness",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Read the clause in the signed text again, then add a test of its own before calling the row implemented."
+    },
+    {
+      "id": "sickness_impiegati_5_7_months",
+      "institute": "sickness",
+      "variant": "impiegati_5_7_months",
+      "source": {
+        "document_id": "cnel-k511-234754",
+        "section": "Articolo 51"
+      },
+      "discriminant": "impiegati_5_7_months",
+      "rule": "ccnl/multiservizi-cooperative-confapi:sickness",
+      "calculation": "sickness",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Read the clause in the signed text again, then add a test of its own before calling the row implemented."
+    },
+    {
+      "id": "sickness_operai_180_270_days",
+      "institute": "sickness",
+      "variant": "operai_180_270_days",
+      "source": {
+        "document_id": "cnel-k511-234754",
+        "section": "Articolo 51"
+      },
+      "discriminant": "operai_180_270_days",
+      "rule": "ccnl/multiservizi-cooperative-confapi:sickness",
+      "calculation": "sickness",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Read the clause in the signed text again, then add a test of its own before calling the row implemented."
+    },
+    {
+      "id": "sickness_rolling_comporto",
+      "institute": "sickness",
+      "variant": "rolling_comporto",
+      "source": {
+        "document_id": "cnel-k511-234754",
+        "section": "Articolo 51"
+      },
+      "discriminant": "rolling_comporto",
+      "rule": "ccnl/multiservizi-cooperative-confapi:sickness",
+      "calculation": "sickness",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Read the clause in the signed text again, then add a test of its own before calling the row implemented."
+    },
+    {
+      "id": "sixth_day_work_premium",
+      "institute": "sixth_day_work",
+      "variant": "premium",
+      "source": {
+        "document_id": "filcams-ccnl-2021-06-08",
+        "section": "Articolo 30"
+      },
+      "discriminant": "premium",
+      "rule": "ccnl/multiservizi-cooperative-confapi:sixth_day_work",
+      "calculation": "sixth_day_work",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Read the clause in the signed text again, then add a test of its own before calling the row implemented."
+    },
+    {
+      "id": "sunday_holiday_coincident_rest",
+      "institute": "sunday_holiday",
+      "variant": "coincident_rest",
+      "source": {
+        "document_id": "filcams-ccnl-2021-06-08",
+        "section": "Articolo 41"
+      },
+      "discriminant": "coincident_rest",
+      "rule": "ccnl/multiservizi-cooperative-confapi:sunday_holiday",
+      "calculation": "sunday_holiday",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Read the clause in the signed text again, then add a test of its own before calling the row implemented."
+    },
+    {
+      "id": "sunday_holiday_shifted_rest_day",
+      "institute": "sunday_holiday",
+      "variant": "shifted_rest_day",
+      "source": {
+        "document_id": "filcams-ccnl-2021-06-08",
+        "section": "Articolo 40"
+      },
+      "discriminant": "shifted_rest_day",
+      "rule": "ccnl/multiservizi-cooperative-confapi:sunday_holiday",
+      "calculation": "sunday_holiday",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Read the clause in the signed text again, then add a test of its own before calling the row implemented."
+    },
+    {
+      "id": "termination_notice_change_of_contract",
+      "institute": "termination_notice",
+      "variant": "change_of_contract",
+      "source": {
+        "document_id": "filcams-ccnl-2021-06-08",
+        "section": "Articolo 4"
+      },
+      "discriminant": "change_of_contract",
+      "rule": "ccnl/multiservizi-cooperative-confapi:termination_notice",
+      "calculation": "termination_notice",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Read the clause in the signed text again, then add a test of its own before calling the row implemented."
+    },
+    {
+      "id": "termination_notice_impiegati_levels_tenure",
+      "institute": "termination_notice",
+      "variant": "impiegati_levels_tenure",
+      "source": {
+        "document_id": "filcams-ccnl-2021-06-08",
+        "section": "Articolo 57"
+      },
+      "discriminant": "impiegati_levels_tenure",
+      "rule": "ccnl/multiservizi-cooperative-confapi:termination_notice",
+      "calculation": "termination_notice",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Read the clause in the signed text again, then add a test of its own before calling the row implemented."
+    },
+    {
+      "id": "termination_notice_operai",
+      "institute": "termination_notice",
+      "variant": "operai",
+      "source": {
+        "document_id": "filcams-ccnl-2021-06-08",
+        "section": "Articolo 57"
+      },
+      "discriminant": "operai",
+      "rule": "ccnl/multiservizi-cooperative-confapi:termination_notice",
+      "calculation": "termination_notice",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Read the clause in the signed text again, then add a test of its own before calling the row implemented."
+    },
+    {
+      "id": "termination_notice_probation",
+      "institute": "termination_notice",
+      "variant": "probation",
+      "source": {
+        "document_id": "filcams-ccnl-2021-06-08",
+        "section": "Articolo 8"
+      },
+      "discriminant": "probation",
+      "rule": "ccnl/multiservizi-cooperative-confapi:termination_notice",
+      "calculation": "termination_notice",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Read the clause in the signed text again, then add a test of its own before calling the row implemented."
+    },
+    {
+      "id": "termination_notice_probation_end_month",
+      "institute": "termination_notice",
+      "variant": "probation_end_month",
+      "source": {
+        "document_id": "filcams-ccnl-2021-06-08",
+        "section": "Articolo 8"
+      },
+      "discriminant": "probation_end_month",
+      "rule": "ccnl/multiservizi-cooperative-confapi:termination_notice",
+      "calculation": "termination_notice",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Read the clause in the signed text again, then add a test of its own before calling the row implemented."
+    },
+    {
+      "id": "termination_tfr_included_elements",
+      "institute": "termination_tfr",
+      "variant": "included_elements",
+      "source": {
+        "document_id": "filcams-ccnl-2021-06-08",
+        "section": "Articolo 55"
+      },
+      "discriminant": "included_elements",
+      "rule": "ccnl/multiservizi-cooperative-confapi:termination_tfr",
+      "calculation": "termination_tfr",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Read the clause in the signed text again, then add a test of its own before calling the row implemented."
+    },
+    {
+      "id": "thirteenth_month_global_accrual",
+      "institute": "thirteenth_month",
+      "variant": "global_accrual",
+      "source": {
+        "document_id": "filcams-ccnl-2021-06-08",
+        "section": "Articolo 20"
+      },
+      "discriminant": "global_accrual",
+      "rule": "ccnl/multiservizi-cooperative-confapi:thirteenth_month",
+      "calculation": "thirteenth_month",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Read the clause in the signed text again, then add a test of its own before calling the row implemented."
+    },
+    {
+      "id": "time_bank_multiperiod",
+      "institute": "time_bank",
+      "variant": "multiperiod",
+      "source": {
+        "document_id": "filcams-ccnl-2021-06-08",
+        "section": "Articolo 31"
+      },
+      "discriminant": "multiperiod",
+      "rule": "ccnl/multiservizi-cooperative-confapi:time_bank",
+      "calculation": "time_bank",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Read the clause in the signed text again, then add a test of its own before calling the row implemented."
+    },
+    {
+      "id": "transfer_allowance_family_status",
+      "institute": "transfer_allowance",
+      "variant": "family_status",
+      "source": {
+        "document_id": "filcams-ccnl-2021-06-08",
+        "section": "Articolo 29"
+      },
+      "discriminant": "family_status",
+      "rule": "ccnl/multiservizi-cooperative-confapi:transfer_allowance",
+      "calculation": "transfer_allowance",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Read the clause in the signed text again, then add a test of its own before calling the row implemented."
+    },
+    {
+      "id": "union_dues_delegated_one_percent",
+      "institute": "union_dues",
+      "variant": "delegated_one_percent",
+      "source": {
+        "document_id": "filcams-ccnl-2021-06-08",
+        "section": "Articolo 61"
+      },
+      "discriminant": "delegated_one_percent",
+      "rule": "ccnl/multiservizi-cooperative-confapi:union_dues",
+      "calculation": "union_dues",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Read the clause in the signed text again, then add a test of its own before calling the row implemented."
+    },
+    {
+      "id": "work_interruption_operai_unannounced_70",
+      "institute": "work_interruption",
+      "variant": "operai_unannounced_70",
+      "source": {
+        "document_id": "filcams-ccnl-2021-06-08",
+        "section": "Articolo 34"
+      },
+      "discriminant": "operai_unannounced_70",
+      "rule": "ccnl/multiservizi-cooperative-confapi:work_interruption",
+      "calculation": "work_interruption",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Read the clause in the signed text again, then add a test of its own before calling the row implemented."
+    },
+    {
+      "id": "worker_category_apprentice_duration_current",
+      "institute": "worker_category",
+      "variant": "apprentice_duration_current",
+      "source": {
+        "document_id": "filcams-ccnl-2021-06-08",
+        "section": "Allegato 8, Durata"
+      },
+      "discriminant": "apprentice_duration_current",
+      "rule": "ccnl/multiservizi-cooperative-confapi:worker_category",
+      "calculation": "worker_category",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Read the clause in the signed text again, then add a test of its own before calling the row implemented."
+    },
+    {
+      "id": "worker_category_level_two_first_18_months",
+      "institute": "worker_category",
+      "variant": "level_two_first_18_months",
+      "source": {
+        "document_id": "filcams-ccnl-2021-06-08",
+        "section": "Articolo 10"
+      },
+      "discriminant": "level_two_first_18_months",
+      "rule": "ccnl/multiservizi-cooperative-confapi:worker_category",
+      "calculation": "worker_category",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Read the clause in the signed text again, then add a test of its own before calling the row implemented."
+    },
+    {
+      "id": "worker_category_machine_diameter_cohort",
+      "institute": "worker_category",
+      "variant": "machine_diameter_cohort",
+      "source": {
+        "document_id": "filcams-ccnl-2021-06-08",
+        "section": "Allegato 11"
+      },
+      "discriminant": "machine_diameter_cohort",
+      "rule": "ccnl/multiservizi-cooperative-confapi:worker_category",
+      "calculation": "worker_category",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Read the clause in the signed text again, then add a test of its own before calling the row implemented."
+    },
+    {
+      "id": "worker_category_mixed_levels",
+      "institute": "worker_category",
+      "variant": "mixed_levels",
+      "source": {
+        "document_id": "filcams-ccnl-2021-06-08",
+        "section": "Articolo 10"
+      },
+      "discriminant": "mixed_levels",
+      "rule": "ccnl/multiservizi-cooperative-confapi:worker_category",
+      "calculation": "worker_category",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Read the clause in the signed text again, then add a test of its own before calling the row implemented."
+    },
+    {
+      "id": "worker_category_new_sector_nine_months",
+      "institute": "worker_category",
+      "variant": "new_sector_nine_months",
+      "source": {
+        "document_id": "filcams-ccnl-2021-06-08",
+        "section": "Articolo 10"
+      },
+      "discriminant": "new_sector_nine_months",
+      "rule": "ccnl/multiservizi-cooperative-confapi:worker_category",
+      "calculation": "worker_category",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Read the clause in the signed text again, then add a test of its own before calling the row implemented."
+    },
+    {
+      "id": "worker_category_prior_apprenticeship_periods",
+      "institute": "worker_category",
+      "variant": "prior_apprenticeship_periods",
+      "source": {
+        "document_id": "filcams-ccnl-2021-06-08",
+        "section": "Allegato 8"
+      },
+      "discriminant": "prior_apprenticeship_periods",
+      "rule": "ccnl/multiservizi-cooperative-confapi:worker_category",
+      "calculation": "worker_category",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Read the clause in the signed text again, then add a test of its own before calling the row implemented."
+    },
+    {
+      "id": "working_time_apprentice_training_paid",
+      "institute": "working_time",
+      "variant": "apprentice_training_paid",
+      "source": {
+        "document_id": "filcams-ccnl-2021-06-08",
+        "section": "Allegato 8"
+      },
+      "discriminant": "apprentice_training_paid",
+      "rule": "ccnl/multiservizi-cooperative-confapi:working_time",
+      "calculation": "working_time",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Read the clause in the signed text again, then add a test of its own before calling the row implemented."
+    },
+    {
+      "id": "working_time_discontinuous_forty_five",
+      "institute": "working_time",
+      "variant": "discontinuous_forty_five",
+      "source": {
+        "document_id": "filcams-ccnl-2021-06-08",
+        "section": "Articolo 32"
+      },
+      "discriminant": "discontinuous_forty_five",
+      "rule": "ccnl/multiservizi-cooperative-confapi:working_time",
+      "calculation": "working_time",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Read the clause in the signed text again, then add a test of its own before calling the row implemented."
+    },
+    {
+      "id": "workplace_injury_operai_100",
+      "institute": "workplace_injury",
+      "variant": "operai_100",
+      "source": {
+        "document_id": "cnel-k511-234754",
+        "section": "Articolo 51"
+      },
+      "discriminant": "operai_100",
+      "rule": "src/ccnl_engine/knowledge/agreement/multiservizi-cooperative-confapi.json#work_rules.insured_absence.injury",
+      "calculation": "workplace_injury",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_multiservizi_renewal_text.py::test_an_injury_is_paid_whole_until_recovery"
+      ],
+      "remediation": "Recheck art. 51 at the renewal (31 December 2028)."
+    }
+  ]
+}

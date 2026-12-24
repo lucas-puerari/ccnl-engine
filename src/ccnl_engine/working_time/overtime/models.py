@@ -14,6 +14,7 @@ from ccnl_engine.working_time.inputs import (
     ShiftWorkEvent,
 )
 from ccnl_engine.working_time.overtime.day.rules import DayEvents
+from ccnl_engine.working_time.overtime.exclusion.rules import role_exclusions
 
 if TYPE_CHECKING:
     from ccnl_engine.agreement.facade import CCNL
@@ -57,10 +58,15 @@ class CCNLOvertimeBands:
             threshold of hours, if any.
         unstated_role_kinds: Work kinds a band of a role pays apart, when the
             worker's roles are not stated: an event of them is blocked.
+        unstated_exclusions: Bands that do not pay the hour to a role, when the
+            worker's roles are not stated: an event of their kinds is paid
+            as that of a worker without the role, with a notice.
         annual_limits: Yearly limits of the overtime and elastic hours.
         patterned: Whether the worker has a vertical or mixed part time.
         day: The work of the run, which places each overtime event among
             the hours of its day; empty for an event taken alone.
+        role_bands: The bands of a role at the level of the run, which name
+            the role to state when the roles are not.
     """
 
     bands: tuple[OvertimeBand, ...] = ()
@@ -77,6 +83,8 @@ class CCNLOvertimeBands:
     annual_limits: AnnualLimits | None = None
     patterned: bool = False
     day: DayEvents = field(default_factory=DayEvents)
+    role_bands: tuple[OvertimeBand, ...] = ()
+    unstated_exclusions: tuple[OvertimeBand, ...] = ()
 
     @classmethod
     def of(
@@ -100,9 +108,10 @@ class CCNLOvertimeBands:
         rules = ccnl.work_rules
         supplements = None if rules is None else rules.time_supplements
         every = () if supplements is None else supplements.overtime_bands
-        bands, unstated = for_roles(
-            tuple(b for b in every if not b.levels or level_code in b.levels), roles
+        own = _within_subsector(
+            tuple(b for b in every if not b.levels or level_code in b.levels)
         )
+        bands, unstated = for_roles(own, roles)
         share = None if supplements is None else supplements.overtime_bank_share
         source = None if supplements is None else supplements.overtime_bank_provenance
         quota = None if supplements is None else supplements.overtime_exempt_quota
@@ -126,6 +135,7 @@ class CCNLOvertimeBands:
             multiweek,
             unstated,
             limits,
+            unstated_exclusions=role_exclusions(own) if roles is None else (),
         )
 
     @classmethod
@@ -152,6 +162,13 @@ class CCNLOvertimeBands:
         supplements = None if rules is None else rules.time_supplements
         if supplements is None:
             return bands
+        level = ctx.request.level_code
+        named = tuple(
+            b
+            for b in supplements.overtime_bands
+            if b.role is not None and (not b.levels or level in b.levels)
+        )
+        bands = replace(bands, role_bands=named)
         if supplements.overtime_bank_seasonal_only and not seasonal_worker(
             ctx.contract.ccnl,
             ctx.request.contract_type,
@@ -188,15 +205,17 @@ class CCNLOvertimeBands:
         """
         kind = event.kind.value
         if event.multiplier is None and kind in self.unstated_role_kinds:
+            found = {str(b.role) for b in self.role_bands if kind in b.applies_to_kinds}
+            names = ", ".join(sorted(found)) or "a role"
             msg = (
-                f"the CCNL ({self.ccnl_id}) pays {kind} overtime apart for a "
-                "role and Employment.roles is not stated"
+                f"the CCNL ({self.ccnl_id}) pays {kind} overtime apart for "
+                f"{names} and Employment.roles is not stated"
             )
             raise MissingRequiredFactError(
                 msg,
                 feature="overtime",
                 ruleset=self.ccnl_id,
-                remediation="State Employment.roles (an empty set for none).",
+                remediation=f"State Employment.roles: {names}, or an empty set.",
             )
 
     def rule_of(self, band: OvertimeBand) -> str:
@@ -231,6 +250,22 @@ def _key(band: OvertimeBand) -> tuple[object, ...]:
     )
 
 
+def _within_subsector(bands: tuple[OvertimeBand, ...]) -> tuple[OvertimeBand, ...]:
+    """Return ``bands`` less those of a role a band of the sub-sector replaces.
+
+    Commercio, FIMAA agreement art. 8: the estate agents have overtime rates of
+    their own, with no exception for the managers art. 149 leaves out.
+
+    Returns:
+        The bands without each one of a role that names no sub-sector, when a
+        band of the run's sub-sector has its kinds and thresholds.
+    """
+    apart = {_key(b) for b in bands if b.subsectors}
+    return tuple(
+        b for b in bands if b.role is None or b.subsectors or _key(b) not in apart
+    )
+
+
 def for_roles(
     bands: tuple[OvertimeBand, ...], roles: frozenset[str] | None
 ) -> tuple[tuple[OvertimeBand, ...], frozenset[str]]:
@@ -240,14 +275,16 @@ def for_roles(
         The bands of no role, less those a band of a held role replaces (the
         same kinds and thresholds), with the bands of the held roles; and,
         when ``roles`` is not stated, the work kinds the bands of a role pay,
-        whose events are then blocked.
+        whose events are then blocked.  A band that does not pay the role
+        the hour blocks none (:func:`role_exclusions`).
     """
     named = [b for b in bands if b.role is not None]
     general = tuple(b for b in bands if b.role is None)
     if not named:
         return bands, frozenset()
     if roles is None:
-        return general, frozenset(k.value for b in named for k in b.applies_to_kinds)
+        paid = [b for b in named if b not in role_exclusions(bands)]
+        return general, frozenset(k.value for b in paid for k in b.applies_to_kinds)
     held = tuple(b for b in named if b.role in roles)
     replaced = {_key(b) for b in held}
     return tuple(b for b in general if _key(b) not in replaced) + held, frozenset()

@@ -50,6 +50,7 @@ def test_bundled_engine_limitations_are_path_triggered() -> None:
         "dual_apprenticeship_contributions",
         "dual_final_settlement_hours",
         "inps_minimum_base_exempt_category",
+        "inps_minimum_extra_month",
         "apprenticeship_midpoint_allowances",
         "apprenticeship_pct_undeclared_components",
         "apprentice_seniority_simplified",

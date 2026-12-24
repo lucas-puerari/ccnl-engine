@@ -43,6 +43,16 @@ PERIOD_DEFAULTS: Mapping[str, FieldDefault] = {
     "NoticeIndemnityEvent.maternity_leave_ended_on": absence_is_fact(
         "no maternity leave ended shortly before the dismissal"
     ),
+    "NoticeIndemnityEvent.conventional_seniority_months": absence_is_fact(
+        "no conventional seniority: the worker documented no title"
+    ),
+    "TerminationTFREvent.official_rate": requires_fact(
+        "termination_tfr",
+        "event.official_rate",
+        _REPORTED,
+        "a TFR paid past the term of the CCNL is paid without the interest of "
+        "the delay, with a non-blocking official_rate notice",
+    ),
     "EmploymentPeriod.just_cause": requires_fact(
         "termination_notice",
         "employment.employment_period.just_cause",

@@ -113,6 +113,13 @@ unemployment benefit under art. 47 c. 4:
 `Apprentice.hired_on_unemployment_benefit=True`. Left unstated, those twelve
 months keep the apprentice rates and the result names the missing fact.
 
+A CCNL may end the first period earlier for the apprentice found fit
+(Lavanderie industriali art. 45, to A2: 12 months in place of 20):
+`Apprentice.valuation_passed` states the outcome. Left unstated, the run pays
+the whole first period, and in the months the outcome changes the pay a notice
+gives both amounts; it does not block the payslip. The periods follow the
+day of the hire: who was hired before the renewal keeps the earlier ones.
+
 ## Part time (*tempo parziale*)
 
 Part time is not a contract type: any of the three above can be part time

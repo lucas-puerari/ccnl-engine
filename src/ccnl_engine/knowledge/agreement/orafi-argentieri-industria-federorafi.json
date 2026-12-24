@@ -441,6 +441,28 @@
         "findings": [
           "The fund was not modelled: employer 2% (2.2% under 35), worker 1.2%, and the one-off fee of 5.16 EUR each of art. 44."
         ]
+      },
+      {
+        "id": "2026-12-23-ai-orafi-argentieri-industria-federorafi-renewal-increase",
+        "date": "2026-12-23",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Signing date and first tranche of the renewal that set the minimo tabellare in force, read in the agreement.",
+        "independence": "same_process",
+        "checked": [
+          "renewals"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.uilmnazionale.it/wp-content/uploads/2026/02/20260210-rinnovo-CCNL-Industria-Orafa-Argentiera_FEDERORAFI-con-copertina.pdf",
+            "sha256": "6d6e945bccd716360debcc1b7519fb79979fb2c2d039e0395a2102adf5b16440"
+          }
+        ],
+        "findings": [
+          "The renewal is inside the signing window of L. 199/2025 art. 1 c. 7: the increment of the minimo is measured, and the 5% substitute tax applies to an eligible worker.",
+          "The tables of December 2024 and June 2025 come from the CCNL of 23 December 2021, signed before the window: no 5% tax before October 2026."
+        ]
       }
     ]
   },
@@ -748,6 +770,25 @@
               "review_id": "2026-12-22-ai-orafi-argentieri-industria-federorafi-cometa-fund"
             }
           }
+        }
+      }
+    ],
+    "renewals": [
+      {
+        "signed_on": "2026-02-10",
+        "tables_from": "2026-10-01",
+        "source": {
+          "source_document": {
+            "document_id": "ccnl-orafi-ipotesi-rinnovo-2026-02-10",
+            "title": "Ipotesi di accordo di rinnovo del CCNL per gli addetti all'industria orafa, argentiera e della gioielleria, 10 febbraio 2026, firmata (UILM)",
+            "kind": "associazione",
+            "url": "https://www.uilmnazionale.it/wp-content/uploads/2026/02/20260210-rinnovo-CCNL-Industria-Orafa-Argentiera_FEDERORAFI-con-copertina.pdf",
+            "published_on": "2026-02-10",
+            "sha256": "6d6e945bccd716360debcc1b7519fb79979fb2c2d039e0395a2102adf5b16440"
+          },
+          "page": "4",
+          "section": "Art. 47, tabella minimi contrattuali, column 'dal 01/10/2026', row 5ª; signed on 10 February 2026 (p. 1)",
+          "quote": "5ª 1980,7 2039,47 2103,47"
         }
       }
     ]
@@ -2692,7 +2733,7 @@
     "effective_until": null,
     "source": "https://www.uilmnazionale.it/wp-content/uploads/2022/01/20211223-CCNL-Orafi-ipotesi-di-rinnovo-apprendistato-firmato.pdf",
     "verification_status": "unverified",
-    "source_hash": "264babb40127869d98e4b17a7bb45d124fc3d5b1d28876c3a88f3b0376fa5c8f",
+    "source_hash": "351c1cabcc5bf6aa1bd2f90bcf7b8cf3c74dbe83ad3606e639f11d38f5c1860e",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },

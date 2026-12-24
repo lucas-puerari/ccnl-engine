@@ -21,6 +21,7 @@ from fractions import Fraction
 from typing import TYPE_CHECKING
 
 from ccnl_engine.employment.period.inputs import TerminationCause
+from ccnl_engine.errors import InvalidInputError
 from ccnl_engine.termination.notice.rules import add_months
 from ccnl_engine.termination.notice.training.rules import extended, extension
 
@@ -31,7 +32,7 @@ if TYPE_CHECKING:
     from ccnl_engine.termination.notice.models import NoticeRules
     from ccnl_engine.termination.notice.services import NoticeTerms
 
-__all__ = ["counted_service", "per_year", "service_band"]
+__all__ = ["conventional_months", "counted_service", "per_year", "service_band"]
 
 #: Days of a month in the minimum and the maximum of a per-year notice.
 _MONTH_DAYS = 30
@@ -56,6 +57,28 @@ def counted_service(
     if (day - anniversary).days >= least:
         return months + 1, False
     return months, False
+
+
+def conventional_months(rules: NoticeRules, stated: int | None) -> int:
+    """Return the months of conventional seniority the notice adds.
+
+    Returns:
+        The ``stated`` months up to the most the CCNL counts; zero for none.
+
+    Raises:
+        InvalidInputError: When some are stated under a CCNL that adds none.
+    """
+    if not stated:
+        return 0
+    most = rules.conventional_seniority_max_months
+    if most is None:
+        msg = "the CCNL adds no conventional seniority to the service of the notice"
+        raise InvalidInputError(
+            msg,
+            field="NoticeIndemnityEvent.conventional_seniority_months",
+            feature="termination_notice",
+        )
+    return min(stated, most)
 
 
 def per_year(band: NoticeBand, months: int, *, round_up: bool) -> NoticeBand:
@@ -85,10 +108,12 @@ def service_band(
     cause: TerminationCause,
     day: date,
     ground: DismissalGround | None = None,
+    conventional: int | None = None,
 ) -> tuple[NoticeBand | None, int]:
     """Return the band of the worker for ``cause`` on an act of ``day``.
 
-    The caller has checked that the CCNL states a notice and the service.
+    The caller has checked that the CCNL states a notice and the service;
+    ``conventional`` are the months of conventional seniority stated.
 
     Returns:
         The band, its per-year notice set for the service and, on a
@@ -100,6 +125,7 @@ def service_band(
     assert rules is not None
     assert seniority is not None
     months, part = counted_service(rules, seniority, day)
+    months += conventional_months(rules, conventional)
     band = rules.band(
         terms.level,
         cause,

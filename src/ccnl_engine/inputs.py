@@ -77,6 +77,7 @@ from ccnl_engine.family.inputs import (
     DependentRelationship,
     FamilyComposition,
 )
+from ccnl_engine.fund.health.stated.inputs import FundRate, FundRateBase
 from ccnl_engine.interchange.request.serializers import (
     request_from_json,
     request_to_json,
@@ -161,6 +162,8 @@ __all__ = [
     "FamilyComposition",
     "FixedTerm",
     "ForeignTaxPaid",
+    "FundRate",
+    "FundRateBase",
     "ImpatriatiRegime",
     "ImportedRatei",
     "InailCoverage",

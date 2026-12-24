@@ -19,11 +19,18 @@ fails, and an entry that names an output now covered, or a CCNL no longer
 ``production``, is stale and fails too.
 
 The module reads raw JSON with the standard library only.
+
+Usage::
+
+    python -m scripts.provenance.readiness.check
+
+``scripts/provenance/check.py --schema`` runs the same check in CI.
 """
 
 from __future__ import annotations
 
 import json
+import sys
 from pathlib import Path
 from typing import TYPE_CHECKING, Final
 
@@ -37,6 +44,7 @@ __all__ = [
     "BASELINE",
     "LEVELS",
     "load_baseline",
+    "main",
     "missing_outputs",
     "readiness_errors",
 ]
@@ -117,3 +125,22 @@ def readiness_errors(
             level, missing_outputs(found, level), allowed.get(level, {})
         )
     ]
+
+
+def main() -> int:
+    """Check the production CCNLs and say how many were checked.
+
+    Returns:
+        The exit code: 1 when any production CCNL falls short.
+    """
+    rows = matrix()
+    errors = readiness_errors(rows)
+    for error in errors:
+        print(error, file=sys.stderr)
+    checked = sum(row.readiness == "production" for row in rows.values())
+    print(f"Production CCNLs checked: {checked}; errors: {len(errors)}")
+    return 1 if errors else 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

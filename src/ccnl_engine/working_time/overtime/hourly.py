@@ -7,6 +7,7 @@ from typing import TYPE_CHECKING
 
 from ccnl_engine.decision.models import CalculationDecision, CalculationStatus
 from ccnl_engine.event.standard.handlers import _standard_event_gross
+from ccnl_engine.variable_pay.piecework.rules import piecework_in_premiums
 from ccnl_engine.working_time.hourly.components import premium_divisor
 from ccnl_engine.working_time.hourly.policies import BASE_PATH
 
@@ -34,12 +35,12 @@ def _restated(multiplier: Decimal, day: date, hourly: HourlyTerms) -> Decimal:
     the pay of the quadri by 165 for the maggiorazione, 175 for the hour.
 
     Returns:
-        ``1 + (multiplier - 1) x normale / fatto``, unrounded.
+        :func:`_on_premium_base` of ``normale / fatto``, unrounded.
     """
     field = "OvertimeEvent.hourly_rate"
     hour = hourly.base(day, field, "overtime", overtime=True)
     normale = hourly.base(day, field, "overtime", supplement=True)
-    return 1 + (multiplier - 1) * normale.rate / hour.rate
+    return _on_premium_base(multiplier, normale.rate / hour.rate)
 
 
 def _premium_apart(
@@ -49,12 +50,13 @@ def _premium_apart(
 
     Returns:
         ``True`` with a divisor of the maggiorazioni for the level, or with
-        individual elements the CCNL counts in the hour only; ``False`` when
+        individual elements the CCNL counts in the hour only, or for a
+        pieceworker, whose minimum profit is in the maggiorazione; ``False`` when
         ``band`` puts the maggiorazione on the pay of the hour.
     """
     if band is not None and band.premium_on_actual_pay:
         return False
-    if premium_divisor(hourly.level, day) is not None:
+    if premium_divisor(hourly.level, day) or piecework_in_premiums(hourly, day):
         return True
     return base.individual == "included" and hourly.hour_only
 
@@ -160,7 +162,8 @@ def _on_premium_base(multiplier: Decimal, ratio: Decimal) -> Decimal:
     A multiplier of at least 1 pays the hour and a premium: only the premium
     moves to the premium base.  Below 1 the band pays the premium alone
     (Unionmeccanica-Confapi art. 23: 15% of the minimi conglobati for an
-    hour of a flexible week), so all of it moves.
+    hour of a flexible week; Commercio art. 149: 30% to a quadro on a
+    Sunday), so all of it moves.
 
     Returns:
         The multiplier on the hourly rate of the run.

@@ -35,16 +35,21 @@ def with_section_elements(ccnl: CCNL, legacy: bool | None) -> CCNL:
             when it does not say.
 
     Returns:
-        ``ccnl`` without the allowances and the seniority cohort of the
+        ``ccnl`` without the allowances and the seniority cohorts of the
         section the employer is not in, and with the daily quota of the
         legacy section for an employer of it; the same object when the CCNL
         has none.
     """
     other = not legacy
     increments = ccnl.parameters.seniority_increments
-    cohort = increments.in_service_cohort
+    cohort, frozen = increments.in_service_cohort, increments.frozen_cohort
+    dropped: dict[str, None] = {}
     if cohort is not None and cohort.legacy_section is other:
-        increments = increments.model_copy(update={"in_service_cohort": None})
+        dropped["in_service_cohort"] = None
+    if frozen is not None and frozen.legacy_section and not legacy:
+        dropped["frozen_cohort"] = None
+    if dropped:
+        increments = increments.model_copy(update=dropped)
         parameters = ccnl.parameters.model_copy(
             update={"seniority_increments": increments}
         )

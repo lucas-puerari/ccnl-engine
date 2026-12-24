@@ -88,6 +88,7 @@ def period_field_specs(request: PeriodCalculationRequest) -> tuple[FieldSpec, ..
         ("service_lodging", request.service_lodging, ServiceLodging, True),
         ("impatriati", request.impatriati, ImpatriatiRegime, True),
         ("erc_amount", request.erc_amount, Decimal, True),
+        ("union_dues_amount", request.union_dues_amount, Decimal, True),
         ("prior_extra_month_amount", request.prior_extra_month_amount, Decimal, True),
         ("holiday_company_offset", request.holiday_company_offset, Decimal, True),
         (

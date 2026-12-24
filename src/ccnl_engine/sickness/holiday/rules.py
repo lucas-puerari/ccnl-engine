@@ -18,6 +18,7 @@ __all__ = [
     "covered_target_holidays",
     "gross_holiday_boundary",
     "legacy_section_issue",
+    "sunday_target_holidays",
 ]
 
 _SUNDAY = 6
@@ -102,13 +103,13 @@ def _eligible_employer(
     )
 
 
-def covered_target_holidays(
+def _target_holidays(
     target: SicknessHoliday | None,
     calendar: NationalHolidays,
     year: int,
     employer: EmployerProfile | None = None,
 ) -> frozenset[date]:
-    """Return the weekday holidays eligible for this target.
+    """Return the holidays eligible for this target, on any day of the week.
 
     4 November counts for a clause that names it.
 
@@ -135,4 +136,35 @@ def covered_target_holidays(
                 days.add(date(y, month, day))
             except ValueError:  # 29 February in a non-leap year
                 continue
-    return frozenset(day for day in days if day.weekday() != _SUNDAY)
+    return frozenset(days)
+
+
+def covered_target_holidays(
+    target: SicknessHoliday | None,
+    calendar: NationalHolidays,
+    year: int,
+    employer: EmployerProfile | None = None,
+) -> frozenset[date]:
+    """Return the weekday holidays eligible for this target.
+
+    Returns:
+        The covered dates but the Sundays, or none when no holiday clause is
+        present.
+    """
+    found = _target_holidays(target, calendar, year, employer)
+    return frozenset(day for day in found if day.weekday() != _SUNDAY)
+
+
+def sunday_target_holidays(
+    target: SicknessHoliday | None,
+    calendar: NationalHolidays,
+    year: int,
+    employer: EmployerProfile | None = None,
+) -> frozenset[date]:
+    """Return the holidays on a Sunday eligible for this target.
+
+    Returns:
+        The dates :func:`covered_target_holidays` leaves out.
+    """
+    found = _target_holidays(target, calendar, year, employer)
+    return frozenset(day for day in found if day.weekday() == _SUNDAY)

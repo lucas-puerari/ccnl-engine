@@ -58,6 +58,10 @@ state types.
 
 ::: ccnl_engine.inputs.RateUnit
 
+::: ccnl_engine.inputs.FundRate
+
+::: ccnl_engine.inputs.FundRateBase
+
 ::: ccnl_engine.inputs.SeniorityFact
 
 ::: ccnl_engine.inputs.SeniorityPromotion

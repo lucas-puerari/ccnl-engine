@@ -44,6 +44,27 @@ _CATALOG = load_capability_catalog(2026)
 
 #: ``requires_fact`` fields without a case, and why.
 _NOT_EXERCISED: dict[str, str] = {
+    "Permanent.entry_pay_clause": (
+        "honoured by the non-blocking entry_pay_clause_unstated notice; "
+        "tests/knowledge/ccnl_engine/compensation/"
+        "test_logistica_craft_drivers_text.py shows it"
+    ),
+    "WorkInjuryEvent.inail_extra_months_pay": (
+        "honoured by a non-blocking missing_fact notice; tests/mutation/"
+        "ccnl_engine/absence/insured/ratei/test_handlers.py shows it"
+    ),
+    "WorkInjuryEvent.inail_ferie_pay": (
+        "honoured by a non-blocking missing_fact notice; tests/mutation/"
+        "ccnl_engine/absence/insured/ratei/test_handlers.py shows it"
+    ),
+    "ImportedRatei.insurer_ratei": (
+        "honoured by the non-blocking insurer_ratei_unknown notice; "
+        "tests/mutation/ccnl_engine/extra_month/insurer/test_services.py shows it"
+    ),
+    "OpeningBalances.insurer_ferie": (
+        "honoured by the non-blocking insurer_ferie_unknown notice; "
+        "tests/mutation/ccnl_engine/leave/insurer/test_services.py shows it"
+    ),
     "ImportedRatei.weighted": (
         "honoured by its default alone (pending): no blocker to compare; a "
         "takeover is paid in tests/integration/ccnl_engine/extra_month/"
@@ -55,8 +76,8 @@ _NOT_EXERCISED: dict[str, str] = {
         "test_rules.py exercises the stated and the unknown fact"
     ),
     "Employment.una_tantum_reduced_months": (
-        "read only by the una tantum of the Terziario Confesercenti, paid in "
-        "July 2024 and July 2025, years the bundle has no tax tables for; "
+        "read only in the month of an una tantum whose clause reduces for the "
+        "months lost, which no registry pair reaches; "
         "tests/mutation/ccnl_engine/compensation/test_terziario_una_tantum.py "
         "exercises the stated and the missing fact"
     ),
@@ -179,6 +200,16 @@ _NOT_EXERCISED: dict[str, str] = {
         "tests/mutation/ccnl_engine/sickness/holiday/test_patron_day.py and "
         "test_rollout.py compare stated and unknown dates directly"
     ),
+    "EmployerProfile.funds_joined_on": (
+        "read only for a fund whose fee is owed when the firm joins (Fondo Est, "
+        "Autoscuole), which the cases do not run; tests/knowledge/ccnl_engine/"
+        "fund/test_first_enrolment_fees_text.py compares stated and unknown days"
+    ),
+    "EmployerProfile.fund_rates": (
+        "read only for a fund the employer names and the CCNL prints no rate of "
+        "(Commercio art. 259), which the cases do not run; tests/mutation/"
+        "ccnl_engine/fund/health/test_on_statement.py compares both"
+    ),
     "EmployerProfile.territorial_shares": (
         "read only on a run of an edilizia-industria province whose CCNL "
         "declares territorial_conditions, which the cases do not run; "
@@ -263,6 +294,13 @@ _NOT_EXERCISED: dict[str, str] = {
         "tests/mutation/ccnl_engine/apprenticeship/test_benefit.py shows its "
         "blocker and both stated hires"
     ),
+    "Apprentice.valuation_passed": (
+        "read only by a track with a valuation (Lavanderie industriali to A2), "
+        "which the cases do not run; "
+        "tests/knowledge/ccnl_engine/apprenticeship/"
+        "test_lavanderie_apprentice_valuation_text.py shows its notice and "
+        "both outcomes"
+    ),
     "Apprentice.objective_one_area": (
         "a CCNL paying the apprentices of the Objective 1 areas apart raises "
         "MissingRequiredFactError without it: no result to compare; "
@@ -283,6 +321,12 @@ _NOT_EXERCISED: dict[str, str] = {
         "has no tables for: no run to compare; "
         "tests/mutation/ccnl_engine/fund/health/test_opt_in.py shows its "
         "missing_fact"
+    ),
+    "Employment.union_dues_amount": (
+        "read only under a signed delegation of a CCNL that sets no share "
+        "(Commercio, Terziario Confesercenti, DMO), which no registry pair "
+        "states; tests/knowledge/ccnl_engine/personal_withholding/"
+        "test_delegated_union_dues_text.py shows its missing_fact"
     ),
     "Employment.funds_joined_before": (
         "read only for a fee owed at the first enrolment in a fund, by a worker "
@@ -312,6 +356,9 @@ _NOT_EXERCISED: dict[str, str] = {
 #: ``reported`` or ``requirement`` fields whose cases show no blocker naming
 #: the fact, and why.
 _NAMES_NOT_SHOWN: dict[str, str] = {
+    "SeniorityFact.apprenticeship_months": (
+        "a notice names it: the increments of the service alone are paid"
+    ),
     "Employment.weekly_hours": (
         "every CCNL whose notice is set by the weekly hours is domestic, and a "
         "domestic run without them raises MissingRequiredFactError before the "
@@ -344,6 +391,10 @@ _NAMES_NOT_SHOWN: dict[str, str] = {
     ),
     "DisciplinaryFineEvent.absence_days": (
         "honoured by the same notice, not a blocker; test_turismo_fine_text shows it"
+    ),
+    "TerminationTFREvent.official_rate": (
+        "honoured by the non-blocking tfr_late_interest_rate_unstated notice, "
+        "not a blocker; the late TFR interest tests show the notice"
     ),
     "PeriodFacts.agreed_diaria_average": (
         "honoured by the non-blocking agreed_diaria_average_unknown notice, not "

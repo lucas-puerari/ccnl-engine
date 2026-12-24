@@ -660,11 +660,14 @@
         "section": "Art. 14"
       },
       "discriminant": "holiday",
-      "rule": "src/ccnl_engine/knowledge/agreement/funivie-anef.json:work_rules.time_supplements.overtime_bands[OT_FESTIVO]",
+      "rule": "src/ccnl_engine/knowledge/agreement/funivie-anef.json#work_rules.time_supplements.overtime_bands",
       "calculation": "overtime",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle computes work_rules.time_supplements.overtime_bands[OT_FESTIVO] (50%) but no collected contract-specific test proves this variant. Missing a collected funivie-anef payroll test for this precise clause/value."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_funivie_overtime_text.py::test_overtime_by_kind_of_day[holiday]",
+        "tests/knowledge/ccnl_engine/working_time/test_funivie_overtime_text.py::test_overtime_by_kind_of_day[rest-day]"
+      ],
+      "remediation": "Recheck at the next renewal."
     },
     {
       "id": "overtime_multiperiod",
@@ -690,11 +693,14 @@
         "section": "Art. 14"
       },
       "discriminant": "night",
-      "rule": "src/ccnl_engine/knowledge/agreement/funivie-anef.json:work_rules.time_supplements.overtime_bands[OT_NOTTURNO]",
+      "rule": "src/ccnl_engine/knowledge/agreement/funivie-anef.json#work_rules.time_supplements.overtime_bands",
       "calculation": "overtime",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle computes work_rules.time_supplements.overtime_bands[OT_NOTTURNO] (50%) but no collected contract-specific test proves this variant. Missing a collected funivie-anef payroll test for this precise clause/value."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_funivie_overtime_text.py::test_overtime_by_kind_of_day[night-holiday]",
+        "tests/knowledge/ccnl_engine/working_time/test_funivie_overtime_text.py::test_overtime_by_kind_of_day[night]"
+      ],
+      "remediation": "Recheck at the next renewal."
     },
     {
       "id": "overtime_weekly",
@@ -705,11 +711,14 @@
         "section": "Art. 12 c. 4"
       },
       "discriminant": "weekly",
-      "rule": "src/ccnl_engine/knowledge/agreement/funivie-anef.json:work_rules.time_supplements.overtime_bands[OT_DIURNO]",
+      "rule": "src/ccnl_engine/knowledge/agreement/funivie-anef.json#work_rules.time_supplements.overtime_bands",
       "calculation": "overtime",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle computes work_rules.time_supplements.overtime_bands[OT_DIURNO] (20%) but no collected contract-specific test proves this variant. Missing a collected funivie-anef payroll test for this precise clause/value."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_funivie_overtime_text.py::test_overtime_by_kind_of_day[sunday]",
+        "tests/knowledge/ccnl_engine/working_time/test_funivie_overtime_text.py::test_overtime_by_kind_of_day[weekday]"
+      ],
+      "remediation": "Recheck at the next renewal."
     },
     {
       "id": "paid_leave_abolished_holidays",

@@ -3109,7 +3109,7 @@
     "effective_until": null,
     "source": "https://ance.it/wp-content/uploads/allegati/Tabella_nuovi_minimi_orari-_CCNL_2025.pdf",
     "verification_status": "unverified",
-    "source_hash": "79395395b52795088364a0c988077372760f68fdc87036774c2735d779ab0b5b",
+    "source_hash": "a5997d79b0c6e85464cb2bb454129a6730e33853292c0513ecee6a01c783f5ff",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -4134,34 +4134,34 @@
     "insured_absence": {
       "maternity": {
         "integration_rate": "1",
-        "integration_days": 150,
+        "integration_whole_leave": true,
         "net_basis": false,
         "provenance": {
           "status": "verified",
           "location": {
             "source_document": {
-              "document_id": "fillea-edilizia-industria-2010",
-              "title": "CCNL edilizia industria 19 aprile 2010 — testo completo (FILLEA-CGIL)",
+              "document_id": "ccnl-edilizia-industria-2025-coordinato",
+              "title": "CCNL 21 febbraio 2025 per i dipendenti delle imprese edili e affini, testo coordinato (ANCE)",
               "kind": "associazione",
-              "url": "https://www.filleacgil.net/images/ORGANIZZAZIONE/CONTRATTI_E_TABELLE/EDILIZIA/CCNL_EDILIZIA_INDUSTRIA_2010_TESTO_COMPLETO.pdf",
-              "sha256": "ddd11bb850de2e7c642eb662b59e40e36c66e3a534162c505aa1c9a94ac5a00b"
+              "url": "https://ance.it/wp-content/uploads/allegati/TESTO_COORDINATO_CCNL_2025.pdf",
+              "sha256": "22363708bbe4eec342bc220466f25fdb58a62564d52349e5f8addc05ffd55f08"
             },
-            "page": "107",
+            "page": "70",
             "section": "Art. 81 — Occupazione femminile e tutela della maternità",
-            "quote": "La misura dell’indennità per il periodo di congedo di maternità di cui all’art. 22, primo comma, del decreto legislativo 26 marzo 2001, n.151, è pari al 100% della retribuzione."
+            "quote": "La misura dell’indennità per il periodo di congedo di maternità di cui all’art. 22, primo comma, del D.Lgs. n. 151/2001, è pari al 100% della retribuzione. Lo stesso trattamento viene riconosciuto in caso di congedo di paternità."
           },
-          "note": "The signed clause states 100% of retribuzione, but neither explicitly identifies gross versus net nor sets an independent number of days or explicitly identifies the payer of the differential. 2014, 2022 and 2025 signed renewals inspected for amendments; 2018 and the restricted 2026 coordinated text not verified.",
+          "note": "The text of 2010 (PDF p. 107) does not name the paternity leave. The clause gives the same to a paternity leave. A father who takes the leave in place of the mother (D.Lgs. 151/2001 art. 28) is stated with the same event. The ten days of art. 27-bis are at 100% by the law (art. 29 c. 1). The event does not say why a leave is longer: days of early interdiction (D.Lgs. 151/2001 art. 17) that the event includes are topped up too, which is a reading and not in the words of the clause.",
           "extraction": {
             "method": "ai",
-            "model": "gpt-6-sol",
-            "extraction_timestamp": "2026-11-08T03:00:00Z",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-23T15:18:57Z",
             "effective_from": null,
-            "verified_by": "claude-opus-5-5",
-            "verified_at": "2026-11-08T03:00:00Z",
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-23T15:18:57Z",
             "verification_status": "verified",
-            "review_id": "2026-11-08-gpt-edilizia-ance-insured-absence"
+            "review_id": "2026-12-23-ai-edilizia-ance-paternity"
           },
-          "transformation": "integration_days 150: the compulsory leave of art. 16 D.Lgs. 151/2001 (five months) the clause refers to; net_basis false: the clause measures the retribuzione without saying netta"
+          "transformation": "integration_whole_leave: the top-up lasts as long as the leave. The clause names the leave of art. 22 c. 1, with no length of its own. The leave of the law is two months before the expected date of birth and three after the birth, with the days in between when the birth is late and the days not taken before an early one (D.Lgs. 151/2001 art. 16 c. 1); art. 22 c. 1 counts in it the extension after the birth of arts. 7 c. 6 and 12 c. 2. net_basis false: the clause measures the retribuzione without saying netta."
         }
       },
       "injury": {
@@ -6071,6 +6071,49 @@
         ],
         "findings": [
           "Art. 17 point 3) lists '4 ottobre – S. Francesco (dall’anno 2026)', owed as 8 hours on a Saturday or Sunday too: the hours stay a fact of the caller, no amount of the engine changes."
+        ]
+      },
+      {
+        "id": "2026-12-23-ai-edilizia-ance-maternity-length",
+        "date": "2026-12-23",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "How long the maternity top-up lasts: Art. 81 — Occupazione femminile e tutela della maternità, PDF p. 70 (page image).",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.insured_absence.maternity"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://ance.it/wp-content/uploads/allegati/TESTO_COORDINATO_CCNL_2025.pdf",
+            "sha256": "22363708bbe4eec342bc220466f25fdb58a62564d52349e5f8addc05ffd55f08"
+          }
+        ],
+        "findings": [
+          "The file counted 150 days of leave, which the clause does not say: The clause names the leave of art. 22 c. 1, with no length of its own.",
+          "The compulsory leave is longer than 150 days: the last days, and those of a late birth, had the indemnity of the INPS alone."
+        ]
+      },
+      {
+        "id": "2026-12-23-ai-edilizia-ance-paternity",
+        "date": "2026-12-23",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "The paternity leave in the maternity clause: Art. 81, PDF p. 70.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.insured_absence.maternity"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://ance.it/wp-content/uploads/allegati/TESTO_COORDINATO_CCNL_2025.pdf",
+            "sha256": "22363708bbe4eec342bc220466f25fdb58a62564d52349e5f8addc05ffd55f08"
+          }
+        ],
+        "findings": [
+          "The note said the paternity leave was not modelled. The father in place of the mother is stated with the maternity event and is already topped up; the ten days of art. 27-bis are at 100% by the law."
         ]
       }
     ],

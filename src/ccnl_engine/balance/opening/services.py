@@ -49,6 +49,7 @@ def opening_state(balances: OpeningBalances) -> PeriodState:
             taxable=balances.taxable,
             inps_employee=balances.inps_employee,
             pension_deducted=balances.pension_deducted,
+            renewal_taxed=balances.renewal_taxed,
         ),
         fringe=FringeYtd(
             value=balances.fringe_value, taxed=balances.fringe_taxed, pdr=balances.pdr
@@ -123,9 +124,11 @@ def _accrual(balances: OpeningBalances) -> EmploymentAccrualState:
             else balances.sickness_known_from
         ),
         leave=(
-            LeaveAccount(known=False)
+            LeaveAccount(known=False, insurer_ferie=balances.insurer_ferie)
             if balances.leave_balances is None
-            else LeaveAccount(balances.leave_balances)
+            else LeaveAccount(
+                balances.leave_balances, insurer_ferie=balances.insurer_ferie
+            )
         ),
     )
 

@@ -13,6 +13,10 @@ before the year "in cui sono percepiti", which the caller supplies as
 the year (art. 51 c. 1 TUIR) and enter the IRPEF base of the run.  The
 year compared is the tax year of the run, so arrears paid by 12 January
 with the December run of the year before belong to that year.
+
+The separate tax waits for the contributions of the run, which reduce its
+taxable (:mod:`~ccnl_engine.variable_pay.arrears.services`): the handler
+leaves the arrears with their rate, and their decision to complete.
 """
 
 from __future__ import annotations
@@ -35,10 +39,9 @@ from ccnl_engine.event.handlers import (
 )
 from ccnl_engine.irpef.separate.rules import separate_tax_rule
 from ccnl_engine.ledger.models import AccountKind, PostingIntent
-from ccnl_engine.ledger.remittance.models import ARREARS_WITHHOLDING
 from ccnl_engine.pay_item.facade import ContractRenewalArrears
-from ccnl_engine.pay_item.rounding.policies import money
 from ccnl_engine.pay_item.services import _require_resolution
+from ccnl_engine.variable_pay.arrears.models import ApartArrears
 
 if TYPE_CHECKING:
     from ccnl_engine.run.types import PeriodId
@@ -55,7 +58,14 @@ REFERENCE_PERIOD_UNKNOWN = "reference_period_unknown"
 #: Engine limitation of a rate the engine computes without the deductions of
 #: art. 21 c. 4 TUIR the worker did not use in the years of the arrears.
 UNUSED_DEDUCTIONS_UNKNOWN = "arrears_unused_deductions_unknown"
-_NO_DEDUCTION = Decimal(0)
+_RATE_UNKNOWN = "arrears_separate_rate_unknown"
+_AWARD_RATE_UNKNOWN = "termination_award_rate_unknown"
+#: Issues of the facts only the separate tax needs.
+RATE_FACTS_UNKNOWN = frozenset({
+    UNUSED_DEDUCTIONS_UNKNOWN,
+    _RATE_UNKNOWN,
+    _AWARD_RATE_UNKNOWN,
+})
 
 
 def _reason(reference: PeriodId | None, tax_year: int, index: str) -> str:
@@ -82,13 +92,14 @@ def _reason(reference: PeriodId | None, tax_year: int, index: str) -> str:
 
 
 def _decision(
-    reason: str, event: ArrearsEvent, tax_year: int, amount: Decimal | None
+    reason: str, event: ArrearsEvent, tax_year: int, amount: Decimal | None = None
 ) -> CalculationDecision:
     reference = event.reference_period
-    unknown = amount is None or reason == REFERENCE_PERIOD_UNKNOWN
     return CalculationDecision(
         capability=_CAPABILITY,
-        status=CalculationStatus.INCOMPLETE if unknown else CalculationStatus.FINAL,
+        status=(
+            CalculationStatus.INCOMPLETE if amount is None else CalculationStatus.FINAL
+        ),
         reason_code=reason,
         rule=separate_tax_rule(tax_year).rule,
         rule_version=str(tax_year),
@@ -124,7 +135,7 @@ def _unknown_issue(index: str, tax_year: int) -> CalculationIssue:
 def _rate_issue(index: str, tax_year: int) -> CalculationIssue:
     law = separate_tax_rule(tax_year)
     return CalculationIssue(
-        code="arrears_separate_rate_unknown",
+        code=_RATE_UNKNOWN,
         capability=_CAPABILITY,
         message=(
             f"ArrearsEvent {index}: the arrears are taxed separately at the "
@@ -155,10 +166,7 @@ def _unused_issue(index: str) -> CalculationIssue:
 
 
 def _termination_award(
-    event: ArrearsEvent,
-    ctx: _EventHandlerCtx,
-    item: ContractRenewalArrears,
-    intents: list[PostingIntent],
+    event: ArrearsEvent, ctx: _EventHandlerCtx, apart: ApartArrears
 ) -> EventEffect:
     """Return a sum paid once because of the termination, taxed apart.
 
@@ -166,46 +174,55 @@ def _termination_award(
         The sum in the INPS and TFR bases, taxed at the caller's rate of the
         TFR; without the rate, an incomplete decision and issue.
     """
-    rate, gross, tax_year = event.separate_tax_rate, event.amount, ctx.tax_year
+    rate = event.separate_tax_rate
+    issues = []
     if rate is None:
-        issue = CalculationIssue(
-            code="termination_award_rate_unknown",
-            capability=_CAPABILITY,
-            message=(
-                f"ArrearsEvent {ctx.evt_id} is paid once because of the "
-                "termination (art. 17 c. 1 lett. a TUIR), taxed at the rate of "
-                "the TFR (art. 19 c. 2): state ArrearsEvent.separate_tax_rate"
-            ),
-            status=CalculationStatus.INCOMPLETE,
-            cause=IssueCause.CONDITION,
+        issues.append(
+            CalculationIssue(
+                code=_AWARD_RATE_UNKNOWN,
+                capability=_CAPABILITY,
+                message=(
+                    f"ArrearsEvent {ctx.evt_id} is paid once because of the "
+                    "termination (art. 17 c. 1 lett. a TUIR), taxed at the rate of "
+                    "the TFR (art. 19 c. 2): state ArrearsEvent.separate_tax_rate"
+                ),
+                status=CalculationStatus.INCOMPLETE,
+                cause=IssueCause.CONDITION,
+            )
         )
-        return EventEffect(
-            items=[item],
-            intents=intents,
-            inps_delta=gross,
-            tfr_delta=gross,
-            decisions=[_decision(TERMINATION_AWARD, event, tax_year, None)],
-            issues=[issue],
-        )
-    sep_tax = money(gross * rate)
-    resolution = _require_resolution(ctx.resolver, _CAPABILITY, ctx.context)
-    tax = PostingIntent(
-        entry_id=f"sep_tax_{ctx.evt_id}",
-        source_item_id=ctx.evt_id,
-        pay_item_kind=_CAPABILITY,
-        account=AccountKind.SEPARATE_TAX,
-        amount=sep_tax,
-        policy_decision_id=resolution.policy_id,
-        remittance_code=ARREARS_WITHHOLDING,
-    )
-    decision = _decision(TERMINATION_AWARD, event, tax_year, sep_tax)
-    inputs = {**decision.inputs, "separate_tax_rate": rate, "rate_source": "caller"}
     return EventEffect(
-        items=[item],
-        intents=[*intents, tax],
-        inps_delta=gross,
-        tfr_delta=gross,
-        decisions=[replace(decision, inputs=inputs)],
+        inps_delta=event.amount,
+        apart_inps_delta=event.amount,
+        tfr_delta=event.amount,
+        apart_arrears=(apart.at_rate(rate, "caller", final=True),),
+        issues=issues,
+    )
+
+
+def _apart(
+    event: ArrearsEvent, ctx: _EventHandlerCtx, apart: ApartArrears
+) -> EventEffect:
+    """Return arrears of an earlier tax year, or of an unstated one.
+
+    Returns:
+        The arrears in the INPS base, taxed apart at the caller's rate or at
+        that of the biennio; the issues of the facts not stated.
+    """
+    unknown = apart.decision.reason_code == REFERENCE_PERIOD_UNKNOWN
+    issues = [_unknown_issue(ctx.evt_id, ctx.tax_year)] if unknown else []
+    computed, unused = event.separate_tax_rate is None, event.unused_deductions
+    rate = ctx.worker_facts.arrears_rate if computed else event.separate_tax_rate
+    if rate is None:
+        issues.append(_rate_issue(ctx.evt_id, ctx.tax_year))
+    elif unused is None:
+        issues.append(_unused_issue(ctx.evt_id))
+    source = "biennio" if computed else "caller"
+    taxed = apart.at_rate(rate, source, unused, final=not unknown)
+    return EventEffect(
+        inps_delta=event.amount,
+        apart_inps_delta=event.amount,
+        apart_arrears=(taxed,),
+        issues=issues,
     )
 
 
@@ -213,8 +230,8 @@ def _handle_arrears(event: ArrearsEvent, ctx: _EventHandlerCtx) -> EventEffect:
     """Handle contract-renewal arrears.
 
     Arrears of an earlier tax year, or of an unstated one, are posted to
-    CASH_EARNINGS and taxed separately at the caller's rate on
-    SEPARATE_TAX; an unstated year also raises a ``missing_fact`` issue.
+    CASH_EARNINGS and left to the separate tax; an unstated year also
+    raises a ``missing_fact`` issue.
     Arrears of the tax year of the run are posted to CASH_EARNINGS and
     enter the IRPEF base of the run.
 
@@ -247,8 +264,6 @@ def _handle_arrears(event: ArrearsEvent, ctx: _EventHandlerCtx) -> EventEffect:
             policy_decision_id=arrears_resolution.policy_id,
         )
     ]
-    if reason == TERMINATION_AWARD:
-        return _termination_award(event, ctx, item, intents)
     if reason == ORDINARY_TAXATION:
         return EventEffect(
             items=[item],
@@ -257,44 +272,13 @@ def _handle_arrears(event: ArrearsEvent, ctx: _EventHandlerCtx) -> EventEffect:
             irpef_delta=gross,
             decisions=[_decision(reason, event, tax_year, gross)],
         )
-    rate = event.separate_tax_rate
-    if rate is None:
-        rate = ctx.worker_facts.arrears_rate
-    unknown = reason == REFERENCE_PERIOD_UNKNOWN
-    issues = [_unknown_issue(ctx.evt_id, tax_year)] if unknown else []
-    if rate is None:
-        return EventEffect(
-            items=[item],
-            intents=intents,
-            inps_delta=gross,
-            decisions=[_decision(reason, event, tax_year, None)],
-            issues=[*issues, _rate_issue(ctx.evt_id, tax_year)],
-        )
-    unused = event.unused_deductions
-    sep_tax = max(money(gross * rate) - (unused or _NO_DEDUCTION), _NO_DEDUCTION)
-    intents.append(
-        PostingIntent(
-            entry_id=f"sep_tax_{ctx.evt_id}",
-            source_item_id=ctx.evt_id,
-            pay_item_kind=_CAPABILITY,
-            account=AccountKind.SEPARATE_TAX,
-            amount=sep_tax,
-            policy_decision_id=arrears_resolution.policy_id,
-            remittance_code=ARREARS_WITHHOLDING,
-        )
+    apart = ApartArrears(
+        item_id=ctx.evt_id,
+        gross=gross,
+        rate=None,
+        unused_deductions=None,
+        policy_id=arrears_resolution.policy_id,
+        decision=_decision(reason, event, tax_year),
     )
-    decision = _decision(reason, event, tax_year, sep_tax)
-    computed = event.separate_tax_rate is None
-    inputs = {
-        **decision.inputs,
-        "separate_tax_rate": rate,
-        "rate_source": "biennio" if computed else "caller",
-        **({} if unused is None else {"unused_deductions": unused}),
-    }
-    return EventEffect(
-        items=[item],
-        intents=intents,
-        inps_delta=gross,
-        decisions=[replace(decision, inputs=inputs)],
-        issues=[*issues, *([_unused_issue(ctx.evt_id)] if unused is None else [])],
-    )
+    rule = _termination_award if reason == TERMINATION_AWARD else _apart
+    return replace(rule(event, ctx, apart), items=[item], intents=intents)

@@ -50,7 +50,7 @@ def test_the_subsectors_of_the_funds_are_accepted() -> None:
     left_out = {f.code for f in funds if f.excluded_subsectors}
 
     assert (named, left_out) == ({"ebna", "sanarti"}, {"sanilog", "ebilog"})
-    assert subsectors_of(logistica) == {"artigianato"}
+    assert subsectors_of(logistica) == {"artigianato", "cooperazione_soci"}
     for kept in (named, left_out):
         only = logistica.model_copy(
             update={
@@ -59,7 +59,7 @@ def test_the_subsectors_of_the_funds_are_accepted() -> None:
                 )
             }
         )
-        assert subsectors_of(only) == {"artigianato"}
+        assert subsectors_of(only) == {"artigianato", "cooperazione_soci"}
 
 
 @pytest.mark.parametrize(
