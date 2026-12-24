@@ -78,6 +78,8 @@ def month_limit(
 
     Returns:
         The limit, on the days of the divisor or on the hours of the worker.
+        In a month whose hours change the one quota some clauses leave is that
+        of the longest day no absence touches.
     """
     method = rules.daily_divisor_method
     first = next(iter(absences)).event_date
@@ -86,8 +88,15 @@ def month_limit(
     def count(days: Iterable[date]) -> Decimal | int:
         return days_worked(days, terms, method, hours)
 
-    left = count(set(month) - absent)
-    worked = count(set(month) - touched(absences, absent, month))
+    free = set(month) - touched(absences, absent, month)
+    left, worked = count(set(month) - absent), count(free)
+    one: Decimal | int = 1
+    if terms.hours_changes:
+        longest = (
+            max((count((day,)) for day in days), default=0)
+            for days in (free, set(month) - absent)
+        )
+        one = next(filter(None, longest), 1)
     of_hours = hours_deducted(absences, amounts)
     if method is DailyDivisorMethod.BY_HOURLY:
         others = absent - {day for event in absences for day in event.days}
@@ -102,4 +111,5 @@ def month_limit(
         hours=of_hours,
         per_day=rules.quota_per_absent_day,
         cap=cap,
+        one=one,
     )

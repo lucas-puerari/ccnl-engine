@@ -166,3 +166,31 @@ def test_by_the_day_a_quota_is_of_the_hours_of_its_day(
     Commercio 4 is paid 1,336.27 and keeps 34.26 of 1,781.68 / 26 / 2.
     """
     assert _deducted(before, after, events, ccnl)[0] == Decimal(expected)
+
+
+@pytest.mark.parametrize(
+    ("before", "after", "events", "expected"),
+    [
+        (_FULL, _HALF, (_off(2, 15, 80), _off(16, 30, 44)), "1267.74"),
+        (_FULL, _HALF, (_off(1, 15, 88), _off(16, 29, 40)), "1302.01"),
+        (_HALF, _FULL, (_off(2, 15, 40), _off(16, 30, 88)), "1302.01"),
+        (_HALF, _FULL, (_off(1, 15, 44), _off(16, 29, 80)), "1267.74"),
+        (_FULL, _HALF, (_off(2, 15, 80), _off(16, 29, 40)), "1267.74"),
+        (_FULL, _HALF, (_off(1, 4, 24), _off(6, 30, 108)), "1267.74"),
+    ],
+)
+def test_the_one_quota_left_is_that_of_the_day_worked(
+    before: WeeklyHours,
+    after: WeeklyHours,
+    events: tuple[WorkEvent, ...],
+    expected: str,
+) -> None:
+    """Commercio 4, 1,336.27: 68.53 for a day of eight hours, 34.26 for one of four.
+
+    Only the 1st or the 30th worked, whichever side is at 40 hours; the longest
+    of the 1st and the 30th; with Sunday the 5th alone out of the
+    dates, the longest day the hours leave.
+    """
+    ccnl = ("commercio-confcommercio", "4")
+
+    assert _deducted(before, after, events, ccnl)[0] == Decimal(expected)
