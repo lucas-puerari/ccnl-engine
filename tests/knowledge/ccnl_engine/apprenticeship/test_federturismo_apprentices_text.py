@@ -30,7 +30,7 @@ from ccnl_engine.errors import CcnlEngineError
 from ccnl_engine.inputs import Apprentice
 from tests.knowledge.ccnl_engine.federturismo_cases import CCNL, run
 
-pytestmark = pytest.mark.census(CCNL)
+pytestmark = pytest.mark.census("industria-turistica-federturismo")
 
 _HIRED = date(2023, 1, 1)
 

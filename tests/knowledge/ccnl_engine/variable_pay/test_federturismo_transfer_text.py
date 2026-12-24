@@ -20,7 +20,7 @@ from ccnl_engine.compensation.individual.inputs import IndividualElement
 from ccnl_engine.events import TravelAllowanceEvent
 from tests.knowledge.ccnl_engine.federturismo_cases import CCNL, items, run
 
-pytestmark = pytest.mark.census(CCNL)
+pytestmark = pytest.mark.census("industria-turistica-federturismo")
 
 
 def _move(dependants: int) -> TravelAllowanceEvent:

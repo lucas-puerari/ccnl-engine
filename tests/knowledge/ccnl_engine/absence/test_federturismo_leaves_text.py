@@ -38,7 +38,7 @@ from tests.knowledge.ccnl_engine.federturismo_cases import CCNL, items, run
 if TYPE_CHECKING:
     from ccnl_engine import PeriodResult
 
-pytestmark = pytest.mark.census(CCNL)
+pytestmark = pytest.mark.census("industria-turistica-federturismo")
 
 _WEEK = tuple(date(2026, 9, day) for day in range(7, 12))
 _BASE = InpsSicknessBase(Decimal("1706.59"), Decimal(0), paid_days=26)

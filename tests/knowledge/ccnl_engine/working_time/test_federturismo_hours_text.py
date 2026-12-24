@@ -49,7 +49,7 @@ from ccnl_engine.inputs import FixedTerm, NaspiExclusion, Weekday, WeeklyHours
 from ccnl_engine.ledger.models import AccountKind
 from tests.knowledge.ccnl_engine.federturismo_cases import CCNL, amount, items, run
 
-pytestmark = pytest.mark.census(CCNL)
+pytestmark = pytest.mark.census("industria-turistica-federturismo")
 
 _DAY = date(2026, 9, 15)
 _PART_TIME = {

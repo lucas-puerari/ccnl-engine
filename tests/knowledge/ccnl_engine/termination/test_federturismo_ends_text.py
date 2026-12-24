@@ -66,7 +66,7 @@ if TYPE_CHECKING:
     from ccnl_engine import PeriodResult
     from ccnl_engine.events import WorkEvent
 
-pytestmark = pytest.mark.census(CCNL)
+pytestmark = pytest.mark.census("industria-turistica-federturismo")
 
 _LAST = date(2026, 8, 15)
 _GONE, _SENT = TerminationCause.RESIGNATION, TerminationCause.DISMISSAL

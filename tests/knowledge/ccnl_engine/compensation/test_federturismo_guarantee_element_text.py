@@ -23,7 +23,7 @@ from ccnl_engine.inputs import WeeklyHours
 from ccnl_engine.irpef.declaration.inputs import PriorYearTaxFacts
 from tests.knowledge.ccnl_engine.federturismo_cases import CCNL, run
 
-pytestmark = pytest.mark.census(CCNL)
+pytestmark = pytest.mark.census("industria-turistica-federturismo")
 
 
 def _paid(

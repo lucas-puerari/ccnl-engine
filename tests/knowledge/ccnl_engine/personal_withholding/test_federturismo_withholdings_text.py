@@ -32,7 +32,7 @@ from ccnl_engine.events import (
 from ccnl_engine.inputs import Apprentice
 from tests.knowledge.ccnl_engine.federturismo_cases import CCNL, items, run
 
-pytestmark = pytest.mark.census(CCNL)
+pytestmark = pytest.mark.census("industria-turistica-federturismo")
 
 _DAY = date(2026, 9, 15)
 _FINE = "disciplinary_fine"

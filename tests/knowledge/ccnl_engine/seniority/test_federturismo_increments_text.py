@@ -32,7 +32,7 @@ from ccnl_engine.inputs import SeniorityFact, SenioritySource
 from ccnl_engine.seniority.inputs import SeniorityPromotion
 from tests.knowledge.ccnl_engine.federturismo_cases import CCNL, run
 
-pytestmark = pytest.mark.census(CCNL)
+pytestmark = pytest.mark.census("industria-turistica-federturismo")
 
 
 def _increments(

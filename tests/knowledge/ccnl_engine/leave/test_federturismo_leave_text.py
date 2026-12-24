@@ -48,7 +48,7 @@ from tests.knowledge.ccnl_engine.support import ENGINE
 if TYPE_CHECKING:
     from ccnl_engine import PeriodResult
 
-pytestmark = pytest.mark.census(CCNL)
+pytestmark = pytest.mark.census("industria-turistica-federturismo")
 
 
 def _month(

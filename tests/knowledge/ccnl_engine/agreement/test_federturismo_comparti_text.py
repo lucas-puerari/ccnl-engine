@@ -60,7 +60,7 @@ def _plain(value: object) -> object:
     return value
 
 
-@pytest.mark.census(_CCNL)
+@pytest.mark.census("industria-turistica-federturismo")
 @pytest.mark.parametrize("small", _PARENT)
 def test_a_smaller_firm_is_named_with_its_comparto(small: str) -> None:
     """In every band, exclusion and rule set of the agreement."""
@@ -74,7 +74,7 @@ def test_a_smaller_firm_is_named_with_its_comparto(small: str) -> None:
     assert apart == set()
 
 
-@pytest.mark.census(_CCNL)
+@pytest.mark.census("industria-turistica-federturismo")
 @pytest.mark.parametrize(
     "small",
     [

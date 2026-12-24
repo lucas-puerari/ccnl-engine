@@ -38,7 +38,7 @@ from ccnl_engine.inputs import (
 )
 from tests.knowledge.ccnl_engine.federturismo_cases import CCNL, items, run
 
-pytestmark = pytest.mark.census(CCNL)
+pytestmark = pytest.mark.census("industria-turistica-federturismo")
 
 _ALL = frozenset({"ebit", "fontur", "quas"})
 

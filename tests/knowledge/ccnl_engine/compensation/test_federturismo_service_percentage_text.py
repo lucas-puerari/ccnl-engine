@@ -52,7 +52,7 @@ from ccnl_engine.events import (
 from ccnl_engine.inputs import CommissionFacts
 from tests.knowledge.ccnl_engine.federturismo_cases import CCNL, amount, items, run
 
-pytestmark = pytest.mark.census(CCNL)
+pytestmark = pytest.mark.census("industria-turistica-federturismo")
 
 _WAITER, _NIGHT = "percentualista", "percentualista_locale_notturno"
 _DAY = date(2026, 9, 15)

@@ -57,7 +57,7 @@ if TYPE_CHECKING:
     from ccnl_engine import PeriodResult
     from ccnl_engine.events import WorkEvent
 
-pytestmark = pytest.mark.census(CCNL)
+pytestmark = pytest.mark.census("industria-turistica-federturismo")
 
 _DAYS = tuple(date(2026, 9, d) for d in (1, 2, 3, 4, 7, 8, 9, 10, 11, 14))
 _MATERNITY = MaternityLeaveEvent(date(2026, 9, 1), date(2026, 9, 30))

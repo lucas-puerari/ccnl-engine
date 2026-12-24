@@ -37,7 +37,7 @@ from ccnl_engine.inputs import (
 from ccnl_engine.ledger.models import AccountKind
 from tests.knowledge.ccnl_engine.federturismo_cases import CCNL, run
 
-pytestmark = pytest.mark.census(CCNL)
+pytestmark = pytest.mark.census("industria-turistica-federturismo")
 
 _IN_SEASON = {"seasonal_business": "seasonal"}
 

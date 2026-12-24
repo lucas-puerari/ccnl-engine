@@ -568,6 +568,7 @@ def test_fiavet_notice_over_ten_years_from_the_sixteenth(
     )
 
 
+@pytest.mark.census("industria-turistica-federturismo")
 @pytest.mark.parametrize(
     ("level", "months", "days", "last_day"),
     [
