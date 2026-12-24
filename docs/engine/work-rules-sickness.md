@@ -101,6 +101,12 @@ and 100% from the fourth, for at most 8, 10 or 15 days "complessivi
 nell'anno" by seniority, and keeps the job 10, 45 or 180 days in the 365
 days from the event.
 
+Commercio (art. 190) keeps the job 180 days "in un anno solare": the 365 days
+that end on the sick day (Cass. 5288/2023, point 29), not the year from 1
+January. The sick days of the year before are asked only when they could,
+with the known ones, pass the 180. A vertical part time counts its agreed
+days over the same 365 (art. 89).
+
 A fact the engine does not know raises a `provisional` issue, a blocker,
 only when it could change a day the run pays:
 

@@ -110,10 +110,11 @@ class ComportoBand(BaseModel):
             illness (ABI Art. 66 c. 4 or Studi Art. 120).
         oncological_comporto_days: Different oncological limit when the
             agreement distinguishes it from other serious diagnoses (ABI).
-        vertical_agreed_share: Share of the working days agreed in the
-            calendar year that is the comporto of a vertical or mixed part
-            time, in place of ``comporto_days`` (Commercio Art. 89: "la
-            metà delle giornate lavorative concordate"); ``None`` for none.
+        vertical_agreed_share: Share of the working days agreed in the 365
+            days that end on the sick day, the comporto of a vertical or
+            mixed part time in place of ``comporto_days`` (Commercio Art.
+            89: "la metà delle giornate lavorative concordate"); ``None``
+            for none.
         comporto_months: The comporto of one illness in calendar months, from
             its first day, in place of ``comporto_days`` (Commercio protocol
             2 art. 9: "fino ad un massimo di mesi 10"): the CCNL states no
