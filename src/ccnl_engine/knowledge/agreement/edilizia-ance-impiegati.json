@@ -568,7 +568,7 @@
           "extraction_timestamp": "2026-10-13T07:47:58Z",
           "effective_from": "2025-02-01",
           "verified_by": "claude-opus-5-6",
-          "verified_at": "2026-12-24T23:00:00Z",
+          "verified_at": "2026-12-24T06:55:51Z",
           "verification_status": "verified",
           "review_id": "2026-12-24-ai-edilizia-ance-impiegati-probation-roles"
         }
@@ -1559,10 +1559,10 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
-              "extraction_timestamp": "2026-12-24T23:00:00Z",
+              "extraction_timestamp": "2026-12-24T06:55:51Z",
               "effective_from": "2025-02-01",
               "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-24T23:00:00Z",
+              "verified_at": "2026-12-24T06:55:51Z",
               "verification_status": "verified",
               "review_id": "2026-12-24-ai-edilizia-ance-impiegati-probation-roles"
             }
@@ -2168,10 +2168,10 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
-              "extraction_timestamp": "2026-12-24T23:00:00Z",
+              "extraction_timestamp": "2026-12-24T06:55:51Z",
               "effective_from": "2025-02-01",
               "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-24T23:00:00Z",
+              "verified_at": "2026-12-24T06:55:51Z",
               "verification_status": "verified",
               "review_id": "2026-12-24-ai-edilizia-ance-impiegati-probation-roles"
             }
@@ -2772,10 +2772,10 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
-              "extraction_timestamp": "2026-12-24T23:00:00Z",
+              "extraction_timestamp": "2026-12-24T06:55:51Z",
               "effective_from": "2025-02-01",
               "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-24T23:00:00Z",
+              "verified_at": "2026-12-24T06:55:51Z",
               "verification_status": "verified",
               "review_id": "2026-12-24-ai-edilizia-ance-impiegati-probation-roles"
             }
@@ -2823,10 +2823,10 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
-              "extraction_timestamp": "2026-12-24T23:00:00Z",
+              "extraction_timestamp": "2026-12-24T06:55:51Z",
               "effective_from": "2025-02-01",
               "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-24T23:00:00Z",
+              "verified_at": "2026-12-24T06:55:51Z",
               "verification_status": "verified",
               "review_id": "2026-12-24-ai-edilizia-ance-impiegati-probation-roles"
             }
@@ -3432,10 +3432,10 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
-              "extraction_timestamp": "2026-12-24T23:00:00Z",
+              "extraction_timestamp": "2026-12-24T06:55:51Z",
               "effective_from": "2025-02-01",
               "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-24T23:00:00Z",
+              "verified_at": "2026-12-24T06:55:51Z",
               "verification_status": "verified",
               "review_id": "2026-12-24-ai-edilizia-ance-impiegati-probation-roles"
             }
@@ -4036,10 +4036,10 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
-              "extraction_timestamp": "2026-12-24T23:00:00Z",
+              "extraction_timestamp": "2026-12-24T06:55:51Z",
               "effective_from": "2025-02-01",
               "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-24T23:00:00Z",
+              "verified_at": "2026-12-24T06:55:51Z",
               "verification_status": "verified",
               "review_id": "2026-12-24-ai-edilizia-ance-impiegati-probation-roles"
             }
@@ -4087,10 +4087,10 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
-              "extraction_timestamp": "2026-12-24T23:00:00Z",
+              "extraction_timestamp": "2026-12-24T06:55:51Z",
               "effective_from": "2025-02-01",
               "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-24T23:00:00Z",
+              "verified_at": "2026-12-24T06:55:51Z",
               "verification_status": "verified",
               "review_id": "2026-12-24-ai-edilizia-ance-impiegati-probation-roles"
             }
@@ -4696,10 +4696,10 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
-              "extraction_timestamp": "2026-12-24T23:00:00Z",
+              "extraction_timestamp": "2026-12-24T06:55:51Z",
               "effective_from": "2025-02-01",
               "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-24T23:00:00Z",
+              "verified_at": "2026-12-24T06:55:51Z",
               "verification_status": "verified",
               "review_id": "2026-12-24-ai-edilizia-ance-impiegati-probation-roles"
             }
@@ -5350,10 +5350,10 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
-              "extraction_timestamp": "2026-12-24T23:00:00Z",
+              "extraction_timestamp": "2026-12-24T06:55:51Z",
               "effective_from": "2025-02-01",
               "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-24T23:00:00Z",
+              "verified_at": "2026-12-24T06:55:51Z",
               "verification_status": "verified",
               "review_id": "2026-12-24-ai-edilizia-ance-impiegati-probation-roles"
             }
@@ -5485,7 +5485,7 @@
     "effective_until": null,
     "source": "https://ance.it/wp-content/uploads/allegati/Tabella_nuovi_minimi_orari-_CCNL_2025.pdf",
     "verification_status": "unverified",
-    "source_hash": "cb2b0bf9ab21d27ce924cd2cd6ac0844b6f33c38689803c84e94565cfee405c3",
+    "source_hash": "3833a9b1f8a0a83661f9c1e42ed0e5b74bb120dfd5e9773fd215fff34fb8c3f0",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -6123,11 +6123,11 @@
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-6",
-          "extraction_timestamp": "2026-12-24T23:00:00Z",
+          "extraction_timestamp": "2026-12-24T06:55:51Z",
           "effective_from": "2025-02-01",
           "verification_status": "verified",
           "verified_by": "claude-opus-5-6",
-          "verified_at": "2026-12-24T23:00:00Z",
+          "verified_at": "2026-12-24T06:55:51Z",
           "review_id": "2026-12-24-ai-edilizia-ance-impiegati-probation-roles"
         }
       }
@@ -6443,9 +6443,9 @@
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-6",
-          "extraction_timestamp": "2026-12-24T23:50:00Z",
+          "extraction_timestamp": "2026-12-24T07:11:44Z",
           "verified_by": "claude-opus-5-6",
-          "verified_at": "2026-12-24T23:50:00Z",
+          "verified_at": "2026-12-24T07:11:44Z",
           "verification_status": "verified",
           "review_id": "2026-12-24-ai-edilizia-ance-impiegati-sick-pay-base"
         }
@@ -6640,10 +6640,10 @@
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-6",
-          "extraction_timestamp": "2026-12-24T23:30:00Z",
+          "extraction_timestamp": "2026-12-24T07:06:06Z",
           "effective_from": null,
           "verified_by": "claude-opus-5-6",
-          "verified_at": "2026-12-24T23:30:00Z",
+          "verified_at": "2026-12-24T07:06:06Z",
           "verification_status": "verified",
           "review_id": "2026-12-24-ai-edilizia-ance-impiegati-transfer"
         }
@@ -6904,10 +6904,10 @@
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-6",
-          "extraction_timestamp": "2026-12-24T23:00:00Z",
+          "extraction_timestamp": "2026-12-24T06:55:51Z",
           "effective_from": "2025-02-01",
           "verified_by": "claude-opus-5-6",
-          "verified_at": "2026-12-24T23:00:00Z",
+          "verified_at": "2026-12-24T06:55:51Z",
           "verification_status": "verified",
           "review_id": "2026-12-24-ai-edilizia-ance-impiegati-probation-roles"
         }
@@ -7003,7 +7003,7 @@
             "extraction_timestamp": "2026-12-23T17:48:00Z",
             "effective_from": null,
             "verified_by": "claude-opus-5-6",
-            "verified_at": "2026-12-24T23:50:00Z",
+            "verified_at": "2026-12-24T07:11:44Z",
             "verification_status": "verified",
             "review_id": "2026-12-24-ai-edilizia-ance-impiegati-sick-pay-base"
           }
@@ -7105,10 +7105,10 @@
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-6",
-          "extraction_timestamp": "2026-12-24T23:30:00Z",
+          "extraction_timestamp": "2026-12-24T07:06:06Z",
           "effective_from": null,
           "verified_by": "claude-opus-5-6",
-          "verified_at": "2026-12-24T23:30:00Z",
+          "verified_at": "2026-12-24T07:06:06Z",
           "verification_status": "verified",
           "review_id": "2026-12-24-ai-edilizia-ance-impiegati-transfer"
         }
@@ -7136,10 +7136,10 @@
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-6",
-          "extraction_timestamp": "2026-12-24T23:50:00Z",
+          "extraction_timestamp": "2026-12-24T07:11:44Z",
           "effective_from": null,
           "verified_by": "claude-opus-5-6",
-          "verified_at": "2026-12-24T23:50:00Z",
+          "verified_at": "2026-12-24T07:11:44Z",
           "verification_status": "verified",
           "review_id": "2026-12-24-ai-edilizia-ance-impiegati-sick-pay-base"
         }
