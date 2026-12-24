@@ -9,7 +9,7 @@
 | **Last renewal** | 2024-02-16 |
 | **Workers (est.)** | ~350k |
 | **Ruleset version** | `2026.2` |
-| **Readiness** | 🔍 Reviewed |
+| **Readiness** | 🏁 Production |
 
 [← Contracts index](index.md)
 
@@ -43,7 +43,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | **Extraction review** | 🔴 Unverified | Whether a person checked the extracted file against its sources |
 | **Rule provenance** | 55 verified / 3 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md#provenance-status)) |
 | **Ruleset confidence** | 🟢 Verified | The confidence the ruleset declares as a whole |
-| **Readiness** | 🔍 Reviewed | Whether runs of this contract can be paid in `operational` mode ([tiers](../trust/what-is-verified.md#the-three-tiers)) |
+| **Readiness** | 🏁 Production | Whether runs of this contract can be paid in `operational` mode ([tiers](../trust/what-is-verified.md#the-three-tiers)) |
 
 ## Freshness
 
@@ -103,6 +103,7 @@ formativo e dell’anzianità di servizio. |
 | 2026-12-24 | claude-opus-5-6 (ai) | The pay of the lavoro intermittente (art. 58, PDF pp. 80-81) and the parental leave by the hour (art. 114, PDF pp. 112-113), read on the page images of the April 2026 text. | corrected | Not modelled before: the intermittent worker was paid the whole month. The run now pays the hours worked and, with them, the shares of the 13th and 14th, of the ferie and of the permits.<br>A month of parental leave by the hour is 174 hours: the file took the average day of 8 hours, and hours that made no whole day of 8 stopped the run. |
 | 2026-12-24 | claude-opus-5-6 (ai) | Articolo 49, Ferie (tempo parziale), PDF page 75: the pay of the ferie of a part-time worker whose hours have changed. | corrected | The ferie matured at one working time and taken or paid at another took the pay in force. They now take the hours of the months they matured in. |
 | 2026-12-24 | gpt-6-sol (ai) | How the ferie of a part-time worker are paid when the hours have changed, on the text of the clause alone, without the data nor our reading. | confirmed | MATCH: the pay follows the ordinary hours of the period the leave accrued in, not those of the day it is taken; ten days accrued at 20 hours and taken at 30 of 40 are paid at 20.<br>The text sets no limit to the current year and does not speak of permits nor of the indemnity at the end.<br>AMBIGUOUS in the text: whether a worker who was, or is now, at full time is covered. The file keeps the reading that pays more in both cases, declared in the rule. |
+| 2026-12-24 | gpt-6-sol (ai) | 28 blind questions on the text layer of arts. 8 to 150 and of Annex B (PDF pp. 28-133, 143 and 144, no page with names) and on p. 11 of the instructions of Fon.Te., without the data nor our answers. | corrected | The same: the minimi of the two dates of 2026, the divisors 26 and 170, every rate of overtime, holiday, supplementary hours and elastic clauses, the funds with the 24.00 of CADIPROF and the 11.88 and 3.62 of Fon.Te., the element of 43.00 on 14 months whole for a part time, sickness and accident, 90% in maternity, 174 hours of parental leave, the apprentices, the notice, the 30 days and the two points of the TFR, the diarie, the passages of level, ferie, permits and the holidays on a Sunday.<br>The study hours of a part-time worker: it proportions them by arts. 36 and 43. Art. 48 keeps the permits of Titolo XIX whole, art. 109 among them: the file stays at 40 hours and now cites the clause.<br>Silent or ambiguous for it, and declared readings of the file: the premium of the work on the weekly rest day (30%, art. 97 F), the ratei inside the INPS indemnity of maternity (art. 113), the payslips that withhold the union dues (art. 10), the scatti in the hour of the intermittent worker (art. 58), a month of permits served in part (arts. 91 and 130), the day the ramp of the permits moves (art. 91).<br>It finds no allowance for who handles cash: the CCNL has none.<br>The printed totals for the staff of Confedertecnica are above the sum of their parts by 0.06 at level 2 and 0.10 at level 3S from March 2024 to November 2026, and equal to it from December 2026: the file pays the parts. |
 
 ## Salary table
 
@@ -389,7 +390,7 @@ Each simplification below is a model limitation of the registry. An open limitat
     
     ENTRY PAY (Art. 56, p. 40): an over 50 or long-term unemployed hired a tempo indeterminato may be paid two levels below for 9 months and one for the 6 after (Permanent.entry_pay, CCNL entry_pay); not for level 5. The engine applies the largest reduction the clause allows ('fino a').
     
-    HOURLY RATE AND SUPPLEMENTS (artt. 93-97, 135, 137 of the CCNL of 16 February 2024): without a caller value the engine derives the hourly base (the art. 135 normale retribuzione over 170) and the 30% on festività hours paid as straordinario festivo (art. 97 lett. E with art. 95); art. 97 also pays the hours themselves, which the engine does not post: the run is provisional. Not derived, the caller states the amount: ordinary night work, which art. 93 leaves to the Area Professionale or second-level bargaining (the 30% of art. 95 is a night overtime rate); work on the weekly rest day ('la relativa sola maggiorazione', art. 97 lett. F, names no percentage).
+    HOURLY RATE AND SUPPLEMENTS (artt. 93-97, 135, 137): without a caller value the engine derives the hourly base, the normale retribuzione of art. 135 over 170. The hours worked on a holiday are paid with the 30% of the straordinario festivo (art. 97 lett. E with art. 95). Those on the weekly rest day take 'la relativa sola maggiorazione' (art. 97 lett. F), which names no percentage: the 30% of the holiday overtime is a declared reading, the more favourable to the worker. Ordinary night work is not derived: art. 93 leaves it to the Area Professionale or the second-level bargaining (the 30% of art. 95 is a rate of night overtime), and the caller states the amount.
     
     LEAVE AT TERMINATION (Art. 137, p. 70): the indemnity for the ferie not taken is the monthly pay divided by 26 ('il computo dell’indennità sostitutiva delle ferie, si ottiene dividendo l’importo mensile per il divisore convenzionale 26'), for any weekly schedule, while the file accrues the 22 days of the settimana corta. The 32 hours of ex festività left are paid by the day, 8 hours at the monthly pay / 26 (the 'retribuzione normale giornaliera' of Art. 98); the 40 hours of ROL of the five-day week (Art. 91) at the monthly pay / 170.
     
@@ -404,6 +405,8 @@ Each simplification below is a model limitation of the registry. An open limitat
     SAFETY FUND, NOT IN THE COST OF THE RUN (annex E par. 7, text of April 2026, PDF p. 157): a firm where no RLS is elected owes the Fund of art. 52 D.Lgs. 81/2008 two hours of work a year for each worker, about EUR 20 a worker at level 3. It is a yearly payment of the firm, apart from the payslips: the employer cost the engine gives does not hold it, and the firm adds it.
     
     INTERMITTENT WORK (art. 58, text of April 2026, PDF pp. 80-81): state the role lavoro_intermittente and PeriodFacts.ordinary_hours_worked. A call revoked less than two hours before is paid as agreed, for a working day at least: the hours of that day, never less than 8, are stated among the hours worked. The run does not know of the revocation.
+    
+    TFR ADVANCE (art. 150, PDF p. 131: 70% after eight years, once in the employment): paid out of the run. A TfrAdvanceEvent is refused for an employer that withholds tax, as in every other file of such an employer: the separate taxation of the advance is not modelled. The caller states the amount paid, its taxable and its tax in TfrFundBalance; the end of the employment takes the advance off the TFR and settles the tax (art. 19 c. 4 TUIR). An advance paid in the year the employment ends has no place there: the TFR is right when the state of the year records it, and its tax stays not computed.
     
 
 ## Raw data

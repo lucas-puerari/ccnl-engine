@@ -480,6 +480,57 @@
             },
             "note": "TFR relevance read from https://servizi2.inps.it/MessaggiZIP/Messaggio%20numero%201281%20del%2029-03-2019_Allegato%20n%203.pdf (sha256 0f11d9163bf57f2f618d4623a5df29ab99c4bb88be103cd15080ebcc7784c172), PDF p. 3: 'indennità di incarico di direzione di struttura complessa nelle misure previste dall’art. 41–comma 1- CCNL 8.06.2000 [...] per 13 mensilità.'"
           }
+        },
+        {
+          "code": "ANTICIPAZIONE_2025_2027",
+          "description": "Anticipazione economica 2025-2027 (art. 47-bis c. 2 D.Lgs. 165/2001, L. 207/2024 art. 1 c. 128)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2019-12-19",
+                "valid_until": "2025-04-01",
+                "gap_kind": "not_applicable"
+              },
+              {
+                "valid_from": "2025-04-01",
+                "valid_until": "2025-07-01",
+                "value": "23.08"
+              },
+              {
+                "valid_from": "2025-07-01",
+                "valid_until": null,
+                "value": "38.47"
+              }
+            ]
+          },
+          "months_per_year": 13,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "rgs-sanita-ivc-2025",
+                "title": "MEF-RGS, Sanità, misure dell'IVC anno 2025",
+                "kind": "amministrazione",
+                "url": "https://www.rgs.mef.gov.it/_Documenti/VERSIONE-I/Attivit--i/Ordinament/Indennita/Misure-dell-ivc-anno-2025/SANITA-IVC-2025.pdf",
+                "published_on": "2026-04-27",
+                "sha256": "00e1a0f0bf279e58a852a3aea55e77a7309a48bda7babb621b1c4b771ec4d077"
+              },
+              "page": "2",
+              "section": "Tabella IVC, Sanità, dirigenti",
+              "quote": "IVC mensile (in euro) dal 1° aprile al 30 giugno 2025 – 0,60% stipendi tabellari [...] dal 1° luglio 2025 – 1% stipendi tabellari [...] FARMACISTI CON ALTRI INCAR. PROF.LI (RAPP. ESCLUSIVO) 23,08 38,47"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-24T19:06:52Z",
+              "verification_status": "verified",
+              "effective_from": "2025-04-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-24T19:06:52Z",
+              "review_id": "2026-12-24-ai-dirigenza-sanitaria-area-sanita-advance-2025-2027"
+            },
+            "transformation": "The same amounts for every dirigente of the table. L. 207/2024 art. 1 c. 128 (Normattiva): 'nella misura percentuale, rispetto agli stipendi tabellari, dello 0,6 per cento dal 1° aprile 2025 al 30 giugno 2025 e dell'1 per cento a decorrere dal 1° luglio 2025', with no end date. CCNL 27.2.2026, text on the duration, c. 6 (PDF p. 7): 'nelle more della definizione del CCNL relativo al triennio 2025-2027, continua ad essere corrisposta nelle misure e con le modalità previste dall'art. 1, comma 128 della legge 30 dicembre 2024, n. 207'. Thirteen payments, as the tabellare it is a share of. The definitive renewal absorbs it."
+          }
         }
       ],
       "provenance": {
@@ -586,7 +637,7 @@
     "effective_until": "2024-12-31",
     "source": "https://www.aranagenzia.it/wp-content/uploads/2026/02/2026.02.27-CCNL-Area-sanita-2022-2024-3.pdf",
     "verification_status": "unverified",
-    "source_hash": "27a292679e7adafbbad9adf022792316d346311e3c197a7b8b173c086166eb0a",
+    "source_hash": "005cb6600b89f5ab759b125ca53d65ced46ee384b3746a8dabf3b54e3199a2cb",
     "published_at": "2026-09-07",
     "source_type": "institutional_secondary"
   },
@@ -1261,7 +1312,7 @@
           "section": "Art. 20(1)–(4), Termini di preavviso (replacement of art. 83 confirmed on PDF p. 28, art. 20(10))",
           "quote": "a) 8 mesi per dirigenti con anzianità di servizio fino a 2 anni;\nb) ulteriori 15 giorni per ogni successivo anno di anzianità fino a un massimo di\naltri 4 mesi di preavviso. A tal fine viene trascurata la frazione di anno inferiore\nal semestre e viene considerata come “anno compiuto” la frazione di anno\nuguale o superiore al semestre.\n\n2. In caso di dimissioni del dirigente il termine di cui al comma 1 è di tre mesi.\n\n3. I termini di preavviso decorrono dal primo o dal sedicesimo giorno di ciascun mese."
         },
-        "transformation": "Bands proposed by a delegated search and checked band by band against the PDF by a separate session. The resignation bands are left out where halving gives a fraction of a month (the engine computes only the indemnity the employer owes on a dismissal); a start day the text does not set is read as the day after the notice. Art. 20 c. 9 (p. 28) computes the indemnity on 'la retribuzione di cui all'art. 59, comma 2, lett. c) del CCNL 23.1.2024', a list of monthly items without the 13th. The run adds its rateo: art. 2121 c.c. computes the indemnity of art. 2118 with 'ogni altro compenso di carattere continuativo', and the 13th is such pay, and art. 2 c. 2 D.Lgs. 165/2001 applies that chapter of the civil code to public employment, save the special rules of the decree. The opposite reading is that the reference is closed, the more so as art. 41 c. 2 of that CCNL names the ratei of the 13th next to the same letter c). The first is kept (maintainer decision of 2026-12-06 (general criterion: worker-favourable reading)). Letter c) also holds the retribuzione di risultato, which the run does not know and leaves out. The notice is computed in the service 'a tutti gli effetti', which does not name the indemnity in the TFR base: tfr_base unset, out of it. Each further 15 days of notice is half a monthly pay of indemnity, so the indemnity grows from 8 to 12 monthly pays with the notice.",
+        "transformation": "Bands proposed by a delegated search and checked band by band against the PDF by a separate session. The resignation bands are left out where halving gives a fraction of a month (the engine computes only the indemnity the employer owes on a dismissal); a start day the text does not set is read as the day after the notice. Art. 20 c. 9 (p. 28) computes the indemnity on 'la retribuzione di cui all'art. 59, comma 2, lett. c) del CCNL 23.1.2024', a list of monthly items without the 13th. The run adds its rateo: art. 2121 c.c. computes the indemnity of art. 2118 with 'ogni altro compenso di carattere continuativo', and the 13th is such pay, and art. 2 c. 2 D.Lgs. 165/2001 applies that chapter of the civil code to public employment, save the special rules of the decree. The opposite reading is that the reference is closed, the more so as art. 41 c. 2 of that CCNL names the ratei of the 13th next to the same letter c). The first is kept (maintainer decision of 2026-12-06 (general criterion: worker-favourable reading)). Letter c) names the stipendio tabellare and not the advance of the 2025-2027 renewal, which is a share of it paid on account of its next increase: the run counts the advance too, by the same criterion. The opposite reading leaves it out, 333.41 less over eight months for a dirigente with no other item. Letter c) also holds the retribuzione di risultato, which the run does not know and leaves out. The notice is computed in the service 'a tutti gli effetti', which does not name the indemnity in the TFR base: tfr_base unset, out of it. Each further 15 days of notice is half a monthly pay of indemnity, so the indemnity grows from 8 to 12 monthly pays with the notice.",
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-5",
@@ -1552,6 +1603,27 @@
         "findings": [
           "Open, with the two readings the file records: art. 20 c. 9 sends to letter c) of the pay definitions, which leaves out the rateo of the 13th that letter d) adds, while art. 20 c. 4 speaks of the 'retribuzione spettante per il periodo di mancato preavviso'.",
           "Silent on the indemnity in the TFR base: out of it, as the file has it by default."
+        ]
+      },
+      {
+        "id": "2026-12-24-ai-dirigenza-sanitaria-area-sanita-advance-2025-2027",
+        "date": "2026-12-24",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "The advance of the 2025-2027 renewal: the RGS table of 2025, L. 207/2024 art. 1 c. 128 on Normattiva and the clause of the CCNL that keeps it.",
+        "independence": "same_process",
+        "checked": [
+          "levels.fixed_allowances"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.rgs.mef.gov.it/_Documenti/VERSIONE-I/Attivit--i/Ordinament/Indennita/Misure-dell-ivc-anno-2025/SANITA-IVC-2025.pdf",
+            "sha256": "00e1a0f0bf279e58a852a3aea55e77a7309a48bda7babb621b1c4b771ec4d077"
+          }
+        ],
+        "findings": [
+          "The advance of the 2025-2027 renewal, 0.6% of the tabellare from April 2025 and 1% from July 2025, was not in the file."
         ]
       }
     ]

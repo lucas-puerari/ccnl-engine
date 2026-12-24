@@ -473,7 +473,10 @@ unpaid absences of the run together, those without `hourly_rate`:
   engine. It holds for a horizontal part time: `Employment.work_pattern` with
   hours on every day of the full-time week. Without a pattern the run computes
   and adds the notice `part_time_day_taken_as_horizontal`; with months, or hours
-  on fewer days, the day is refused, as each is worth more.
+  on fewer days, the day is refused, as each is worth more. On uneven hours a
+  long day and a short one deduct the same quota, as for a full-timer: with 6,
+  6, 4, 2 and 2 hours, Pubblici esercizi 4th level, 31.78 each; by the hours of
+  the day they would be 57.65 and 19.22.
 - **A CCNL that deducts by the hour leaves a day worked its hours**, those of
   `WorkPattern.weekday_hours`. Termali, 20 hours of 40, April 2026: 84 hours
   absent of 88 leave the four worked at the hourly quota. When a part-timer does

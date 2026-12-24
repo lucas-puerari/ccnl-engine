@@ -11,8 +11,10 @@ of the engine, declared with the amount of the other one in the files read for i
 A vertical part-timer works fewer days, each worth more: his day is refused
 when the pattern is stated (:mod:`~ccnl_engine.absence.unit.rules`).  A pattern
 with hours on every day of the full-time week is that of a horizontal part time
-(:func:`~ccnl_engine.employment.full_time.rules.is_vertical`).  When none is
-stated, the day is taken as horizontal and :func:`absence_notices` says so.
+(:func:`~ccnl_engine.employment.full_time.rules.is_vertical`), also when they are
+uneven: a long day and a short one deduct the same quota, as for a full-timer.
+When none is stated, the day is taken as horizontal and :func:`absence_notices`
+says so.
 """
 
 from __future__ import annotations
