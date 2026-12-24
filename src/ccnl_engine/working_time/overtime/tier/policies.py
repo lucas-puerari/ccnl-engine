@@ -10,6 +10,11 @@ for the shift.
 
 Autoscuole art. 42 pays the supplementary premium from the second hour of the
 week: a week that starts in the month before may have had its first hour there.
+
+Telecomunicazioni art. 30 has a column for the workers on shifts (night 40% and
+not 50%), and Energia arts. 28 and 55 absorb in the yearly pay the weekday
+overtime of the "quadri non turnisti" alone: hours paid as those of a worker
+not on shifts ask for the turnista status when no one stated it.
 """
 
 from __future__ import annotations
@@ -38,6 +43,7 @@ if TYPE_CHECKING:
 TIER_EXCEPTION = "overtime_tier_exception_not_checked"
 NIGHT_SHIFT_UNKNOWN = "overtime_night_shift_unknown"
 WEEK_UNKNOWN = "overtime_supplementary_week_unknown"
+SHIFT_STATUS_UNKNOWN = "overtime_shift_status_unknown"
 
 
 def exception_notices(
@@ -48,10 +54,15 @@ def exception_notices(
     Returns:
         One final, non-blocking issue for each slice of ``rate`` at a band
         with an ``exception``, or for its one band when it has no tiers,
-        :func:`_night_shift_notice` and :func:`_week_notice`; none for a
+        :func:`_night_shift_notice`, :func:`_week_notice` and
+        :func:`_shift_status_notice`; none for a
         caller multiplier.
     """
-    notices = _night_shift_notice(event, rate, bands) + _week_notice(event, rate, bands)
+    notices = (
+        _night_shift_notice(event, rate, bands)
+        + _week_notice(event, rate, bands)
+        + _shift_status_notice(event, rate, bands)
+    )
     return notices + tuple(
         CalculationIssue(
             TIER_EXCEPTION,
@@ -162,4 +173,45 @@ def _night_shift_notice(
         if band.after_night_shift is not None
         and kind in band.applies_to_kinds
         and (supplement := _rate_on(band, event)) is not None
+    )
+
+
+def _shift_status_notice(
+    event: OvertimeEvent, rate: OvertimeRate, bands: CCNLOvertimeBands
+) -> tuple[CalculationIssue, ...]:
+    """Return the notice of a rate of the workers not on shifts taken unstated.
+
+    Returns:
+        A provisional, non-blocking issue when the band holds for workers not
+        on shifts, those on shifts have another rate for the same work and the
+        event leaves the status out.
+    """
+    band = rate.derived_band
+    if (
+        band is None
+        or event.in_periodic_shift is not None
+        or band.shift_workers is not False
+    ):
+        return ()
+    same = {None, _rate_on(band, event)}
+    if all(
+        not other.shift_workers
+        or set(band.applies_to_kinds).isdisjoint(other.applies_to_kinds)
+        or _rate_on(other, event) in same
+        for other in bands.bands
+    ):
+        return ()
+    return (
+        CalculationIssue(
+            SHIFT_STATUS_UNKNOWN,
+            f"overtime on {event.event_date.isoformat()} paid at "
+            f"{rate.multiplier} ({band.code}), the rate of a worker not on "
+            "shifts: the CCNL has another one for a worker on shifts; state "
+            "OvertimeEvent.in_periodic_shift",
+            CalculationStatus.PROVISIONAL,
+            source=None if band.provenance is None else band.provenance.location,
+            fact="in_periodic_shift",
+            capability="overtime",
+            blocks=False,
+        ),
     )
