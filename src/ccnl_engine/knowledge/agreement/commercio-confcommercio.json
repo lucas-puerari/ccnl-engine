@@ -1201,7 +1201,26 @@
           "page": "64",
           "section": "Accordo integrativo 28/03/2024, table 'Paga base dal 1/4/2023'",
           "quote": "IV 1122,46 524,22 1646,68 [...] Operatori di vendita I categoria 1059,56 530,04 1589,60 II categoria 887,96 526,11 1414,07"
-        }
+        },
+        "allowances": [
+          {
+            "code": "IND_CASSA",
+            "source": {
+              "source_document": {
+                "document_id": "uiltucs-tu2019",
+                "title": "CCNL per i dipendenti da aziende del Terziario della Distribuzione e dei Servizi, Testo Unico 30 luglio 2019",
+                "kind": "associazione",
+                "url": "https://uiltucs.it/wp-content/uploads/2022/02/testo-unico-CCNL-TDS-Confcommercio-2019.pdf",
+                "published_on": "2019-07-30",
+                "sha256": "76420e3a21e002e2cb37b71db515356ee260a239c7cf38e7df94f68b8f730016"
+              },
+              "page": "200",
+              "section": "Art. 218 – Indennità di cassa e maneggio denaro",
+              "quote": "compete un'indennità di cassa e di maneggio di denaro nella misura del 5% (cinque per cento) della paga base nazionale conglobata di cui all'art. 212 del presente contratto"
+            },
+            "reading": "Agenzia delle Entrate circ. 2/E of 24 February 2026, p. 5: the 5% is for the 'soli incrementi retributivi, previsti dai rinnovi contrattuali interessati, che confluiscono nella retribuzione diretta, vale a dire le dodici mensilità della retribuzione, la tredicesima e la quattordicesima mensilità'; 'Rimangono sempre esclusi gli scatti di anzianità e le somme corrisposte per prestazioni aggiuntive all’ordinaria attività'. Paid in the twelve months, the 13th and the 14th. The circular does not name an allowance measured on the minimo: it is monthly pay for the ordinary work, not on its list of exclusions, and the renewal raises it by raising the minimo. The other reading keeps it under the ordinary IRPEF because the renewal does not state its amount: at level 4 from November 2026 8.50 a month would not be taxed at 5%."
+          }
+        ]
       }
     ],
     "una_tantum": [
@@ -5092,7 +5111,7 @@
     "effective_until": null,
     "source": "https://uiltucs.it/wp-content/uploads/2022/02/testo-unico-CCNL-TDS-Confcommercio-2019.pdf",
     "verification_status": "unverified",
-    "source_hash": "ccbc0f580f38cb2744e4ae1825e554aa98305900e9682349f790c48f33ed390a",
+    "source_hash": "cb3776177baec6b5c4d4a0959b7ca439eee0e1e543f083e0398108a53c419382",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -12474,6 +12493,60 @@
           "Art. 115: the gerente and the capo ufficio are at level 1, the capo reparto at level 2. The technical and administrative directors of art. 149 are not named there: the caller states the role.",
           "Art. 35: the letter of the worker states the amount and the union; silent on the first month and on the number of payments, which the file declares as a reading.",
           "Arts. 7 and 22: a tenth of a day of pay and half a day. Whether they hold the commissions of art. 15 is not said in so many words: the reader finds yes better supported ('per retribuzione si intende', with no limit). The other reading leaves them out: OV1 with 1,000.00 of average commissions, 33.02 and 6.60 and not 40.88 and 10.45."
+        ]
+      },
+      {
+        "id": "2026-12-24-ai-commercio-confcommercio-renewal-allowances",
+        "date": "2026-12-24",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Whether the renewal raised or created an element of the pay outside the minimo, for the 5% of L. 199/2025 art. 1 c. 7, against circ. 2/E/2026 par. 1.",
+        "independence": "same_process",
+        "checked": [
+          "parameters.renewals[*].allowances"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.agenziaentrate.gov.it/portale/documents/20143/9680913/Circolare+n.+2+del+24+febbraio+2026.pdf/a340d513-97f7-061b-108f-cbf31ceb21d9",
+            "sha256": "5847d45c1c1c7f21b4574bf2487289ac4268fb14b661f5165efe2a73030109d1"
+          },
+          {
+            "url": "https://uiltucs.it/wp-content/uploads/2024/07/Ccnl_Tds_Confcommercio_2023-2027_e_accordo_integrativo.pdf",
+            "sha256": "980356a766c5fad7450dd234052a9f311a2b66d732cb72b6632b354ffaf18001"
+          }
+        ],
+        "findings": [
+          "The increase that the renewal of the minimo brings to IND_CASSA, a percentage of it, was left under the ordinary IRPEF; it is taxed at 5% with the minimo."
+        ]
+      },
+      {
+        "id": "2026-12-24-gpt-commercio-confcommercio-renewal-allowances-recheck",
+        "date": "2026-12-24",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "scope": "The circular on the 5% and the clause of the allowance, on the page images alone, without the data nor our reasoning.",
+        "independence": "separate_model",
+        "checked": [
+          "parameters.renewals[*].allowances"
+        ],
+        "rechecks": [
+          "2026-12-24-ai-commercio-confcommercio-renewal-allowances"
+        ],
+        "outcome": "flagged",
+        "sources": [
+          {
+            "url": "https://www.agenziaentrate.gov.it/portale/documents/20143/9680913/Circolare+n.+2+del+24+febbraio+2026.pdf/a340d513-97f7-061b-108f-cbf31ceb21d9",
+            "sha256": "5847d45c1c1c7f21b4574bf2487289ac4268fb14b661f5165efe2a73030109d1"
+          },
+          {
+            "url": "https://uiltucs.it/wp-content/uploads/2024/07/Ccnl_Tds_Confcommercio_2023-2027_e_accordo_integrativo.pdf",
+            "sha256": "980356a766c5fad7450dd234052a9f311a2b66d732cb72b6632b354ffaf18001"
+          }
+        ],
+        "findings": [
+          "The page confirms the base and the rate: 5% of the 'paga base nazionale conglobata' (art. 218). In the tables of 1 April 2023, 1 April 2024 and 1 March 2025 'Altri el.' and 'Contingenza + EDR' do not change at any level: the renewal raises the paga base alone.",
+          "OPEN: the circular does not name an allowance measured on the minimo. For the 5%: the allowance rises with the minimo, it is monthly pay, and it is not on the list of what is excluded. Against: the circular speaks of increases 'previsti dai rinnovi contrattuali interessati', and the renewal does not state this one. The reader calls the 5% on the share of the renewal plausible and not certain."
         ]
       }
     ],

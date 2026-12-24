@@ -22,7 +22,7 @@ if TYPE_CHECKING:
     from ccnl_engine.agreement.facade import CCNL
     from ccnl_engine.compensation.models import Allowance
 
-__all__ = ["apprentice_supplements", "role_supplements"]
+__all__ = ["apprentice_supplements", "counts", "role_supplements"]
 
 type Elements = tuple[tuple[Allowance, Decimal], ...]
 
@@ -64,7 +64,7 @@ def percentage_supplement(
         value
         + (Decimal(0) if item.hourly is None else item.hourly.value_at(as_of) * hours)
         for item, value in allowances
-        if _counts(allowance, item)
+        if counts(allowance, item)
     )
     if allowance.percentage_include_seniority:
         own_elements += seniority
@@ -73,7 +73,7 @@ def percentage_supplement(
     return own_elements, money(own_elements * rate)
 
 
-def _counts(allowance: Allowance, item: Allowance) -> bool:
+def counts(allowance: Allowance, item: Allowance) -> bool:
     """Return whether the percentage of ``allowance`` counts ``item``.
 
     Returns:
@@ -95,7 +95,7 @@ def _hours(
         is paid by the hour, else zero: no CCNL without one needs a divisor.
     """
     if any(
-        item.hourly is not None and _counts(allowance, item) for item, _ in allowances
+        item.hourly is not None and counts(allowance, item) for item, _ in allowances
     ):
         return ccnl.parameters.hourly_divisor.value_at(as_of)
     return Decimal(0)
