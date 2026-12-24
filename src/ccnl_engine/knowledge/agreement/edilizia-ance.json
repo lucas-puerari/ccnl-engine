@@ -700,7 +700,8 @@
           },
           "base_allowances": [
             "CONTINGENZA",
-            "CAPOSQUADRA"
+            "CAPOSQUADRA",
+            "CAPOSQUADRA_ARMAMENTO_PIU_GRUPPI"
           ],
           "settlement": "cash",
           "provenance": {
@@ -799,7 +800,8 @@
           },
           "base_allowances": [
             "CONTINGENZA",
-            "CAPOSQUADRA"
+            "CAPOSQUADRA",
+            "CAPOSQUADRA_ARMAMENTO_PIU_GRUPPI"
           ],
           "settlement": "cassa_edile",
           "net_rate": {
@@ -1480,6 +1482,23 @@
               "quote": "è riconosciuta, per tale particolare incarico e limitatamente alla durata dello stesso, una maggiorazione del 10% da computarsi sugli elementi della retribuzione di cui al punto 3) dell’art. 24"
             },
             "reading": "Agenzia delle Entrate circ. 2/E of 24 February 2026, p. 5: the 5% is for the 'soli incrementi retributivi, previsti dai rinnovi contrattuali interessati, che confluiscono nella retribuzione diretta, vale a dire le dodici mensilità della retribuzione, la tredicesima e la quattordicesima mensilità'. The circular does not name an allowance measured on the minimo: it is monthly pay for the ordinary work, not on its list of exclusions, and the renewal raises it by raising the minimo. The other reading keeps it under the ordinary IRPEF because the renewal does not state its amount: at level 4 from March 2026 18.20 a month (10% of 182.00) would not be taxed at 5%."
+          },
+          {
+            "code": "CAPOSQUADRA_ARMAMENTO_PIU_GRUPPI",
+            "source": {
+              "source_document": {
+                "document_id": "ccnl-edilizia-industria-2025-coordinato",
+                "title": "CCNL 21 febbraio 2025 per i dipendenti delle imprese edili e affini, testo coordinato (ANCE)",
+                "kind": "associazione",
+                "url": "https://ance.it/wp-content/uploads/allegati/TESTO_COORDINATO_CCNL_2025.pdf",
+                "published_on": "2026-04-01",
+                "sha256": "22363708bbe4eec342bc220466f25fdb58a62564d52349e5f8addc05ffd55f08"
+              },
+              "page": "61-62",
+              "section": "Classificazione dei lavoratori, Operai specializzati (3° livello)",
+              "quote": "Quando la mansione di caposquadra si esercita su più gruppi di operai la maggiorazione è riconosciuta nella misura del 14%."
+            },
+            "reading": "The same reading as the 10% of the CAPOSQUADRA: monthly pay for the ordinary work measured on the minimo, not on the list of exclusions of the circ. 2/E of 24 February 2026, and raised by the renewal through the minimo."
           }
         ]
       }
@@ -2283,6 +2302,64 @@
             "its"
           ],
           "floor_level": "2",
+          "tfr_relevant": false
+        },
+        {
+          "code": "CAPOSQUADRA_ARMAMENTO_PIU_GRUPPI",
+          "description": "Maggiorazione del 14% del caposquadra nei lavori di armamento ferroviario che guida più gruppi (classificazione operai, 3° livello)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2025-02-01",
+                "valid_until": "2026-03-01",
+                "value": "266.94"
+              },
+              {
+                "valid_from": "2026-03-01",
+                "valid_until": "2027-03-01",
+                "value": "276.04"
+              },
+              {
+                "valid_from": "2027-03-01",
+                "valid_until": null,
+                "value": "285.14"
+              }
+            ]
+          },
+          "role": "caposquadra_armamento_piu_gruppi",
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-edilizia-industria-2025-coordinato",
+                "title": "CCNL 21 febbraio 2025 per i dipendenti delle imprese edili e affini, testo coordinato (ANCE)",
+                "kind": "associazione",
+                "url": "https://ance.it/wp-content/uploads/allegati/TESTO_COORDINATO_CCNL_2025.pdf",
+                "published_on": "2026-04-01",
+                "sha256": "22363708bbe4eec342bc220466f25fdb58a62564d52349e5f8addc05ffd55f08"
+              },
+              "page": "61-62",
+              "section": "Classificazione dei lavoratori, Operai specializzati (3° livello)",
+              "quote": "Caposquadra nei lavori di armamento e lavori accessori delle linee ferroviarie: che guida l’attività esecutiva di un gruppo di operai, partecipando egli stesso alla esecuzione dei lavori. Date le particolari mansioni che lo stesso deve svolgere nel caso specifico dell’armamento, si conviene di riconoscergli una maggiorazione del 10% sugli elementi della retribuzione di cui al punto 3) dell’art. 24 spettanti all’operaio specializzato (compreso l’utile minimo contrattuale di cottimo qualora lavori a cottimo). Quando la mansione di caposquadra si esercita su più gruppi di operai la maggiorazione è riconosciuta nella misura del 14%."
+            },
+            "transformation": "For the role stated for the months of the assignment, 14% of the minimo with the superminimo, ex contingenza and the provincial indennità territoriale di settore: Art. 24 point 3. It takes the place of the 10% of the role caposquadra, which pays the team leader of one group: state one of the two. Like the 10%, it is in the base of the 18.5% and of the 4.95% (Art. 24 point 4: 'per i capisquadra, anche la speciale maggiorazione'), out of the premiums, of the marriage leave and of the list of Art. 33 (TFR). The number 80 of the page is left out of the quote.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-24T18:04:39Z",
+              "effective_from": "2025-02-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-24T18:04:39Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-24-ai-edilizia-ance-rail-leader"
+            }
+          },
+          "apprenticeship_pct_relevant": true,
+          "percentage_rate": "0.14",
+          "percentage_base_allowances": [
+            "CONTINGENZA",
+            "its"
+          ],
           "tfr_relevant": false
         }
       ],
@@ -3151,7 +3228,8 @@
       "whole_elements": [
         "mensa",
         "trasporto",
-        "CAPOSQUADRA"
+        "CAPOSQUADRA",
+        "CAPOSQUADRA_ARMAMENTO_PIU_GRUPPI"
       ],
       "provenance": {
         "status": "verified",
@@ -3239,7 +3317,8 @@
       "whole_elements": [
         "mensa",
         "trasporto",
-        "CAPOSQUADRA"
+        "CAPOSQUADRA",
+        "CAPOSQUADRA_ARMAMENTO_PIU_GRUPPI"
       ],
       "provenance": {
         "status": "derived",
@@ -3274,7 +3353,7 @@
     "effective_until": null,
     "source": "https://ance.it/wp-content/uploads/allegati/Tabella_nuovi_minimi_orari-_CCNL_2025.pdf",
     "verification_status": "unverified",
-    "source_hash": "98bb54f576d406fbab6e1037387ee8cb60a1d66ce8955693bad7bcc9fb46e298",
+    "source_hash": "0d9653e9f8f4fb7e84e68cf1b6d26735d943f048ab202f384643e500cd301685",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -3316,7 +3395,8 @@
           "its"
         ],
         "hour_only": [
-          "CAPOSQUADRA"
+          "CAPOSQUADRA",
+          "CAPOSQUADRA_ARMAMENTO_PIU_GRUPPI"
         ]
       },
       "individual_elements": {
@@ -6639,6 +6719,29 @@
         "findings": [
           "The clause was not recorded: the leave of a worker paid by the hour paid nothing but a notice.",
           "104 hours of the elements of point 3 of Art. 24: 1,185.31 at level 3 without a provincial allowance, of which 530.85 is the INPS allowance."
+        ]
+      },
+      {
+        "id": "2026-12-24-ai-edilizia-ance-rail-leader",
+        "date": "2026-12-24",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Team leader of the railway track works (classification of level 3), read on the coordinated text of 2025, PDF pp. 61-62.",
+        "independence": "same_process",
+        "checked": [
+          "levels.fixed_allowances[CAPOSQUADRA]",
+          "levels.fixed_allowances[CAPOSQUADRA_ARMAMENTO_PIU_GRUPPI]"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://ance.it/wp-content/uploads/allegati/TESTO_COORDINATO_CCNL_2025.pdf",
+            "sha256": "22363708bbe4eec342bc220466f25fdb58a62564d52349e5f8addc05ffd55f08"
+          }
+        ],
+        "findings": [
+          "The 10% of one group is the rate and the base of the role caposquadra, which now serves both.",
+          "The 14% over several groups was not recorded: a role of its own at level 3."
         ]
       }
     ],
