@@ -20,7 +20,7 @@ from ccnl_engine.contribution.exemption.inputs import (
 from ccnl_engine.employment.apprentice.inputs import Apprentice
 from ccnl_engine.employment.category.models import (
     WorkerCategory,
-    parse_worker_category,
+    stated_category,
 )
 from ccnl_engine.employment.contract.types import Contract, Permanent, _role
 from ccnl_engine.employment.fact.inputs import (
@@ -82,7 +82,8 @@ class Employment:
         contract_type: Permanent, fixed term or apprentice; determines NASpI
             surcharge and the art. 13 TUIR deduction minimum.
         category: Worker category, accepting string values. ``None`` uses the
-            level's fixed category; incompatible or ambiguous categories raise.
+            level's fixed category; incompatible or ambiguous ones raise.  ``quadro``
+            also holds the role ``quadro``, which raises with any other one.
         employment_period: Start and optional end; ``None`` gives a year full ratei.
         level_started_on: Entry date for time-limited levels (Confetra 6J).
         weekly_hours: Contracted weekly hours, required for domestic CCNLs (INPS
@@ -98,9 +99,8 @@ class Employment:
             sets the ferie by rota (FEDERDAT art. 89); ``None`` the default days.
         work_pattern: Vertical or mixed part time: the hours of each day of the week,
             summing to ``weekly_hours`` (which they state when omitted), and the
-            months of the year the worker works.
-            A month not worked pays no monthly pay and accrues no extra-month rateo.
-            ``None`` for a horizontal part time or a full time worked every month.
+            months of the year the worker works: the others pay no monthly pay and
+            accrue no extra-month rateo.  ``None``: horizontal or full time all year.
         weekly_rest_day: Day of the week of the weekly rest, Sunday unless stated
             (L. 370/1934 art. 3); a CCNL that pays a holiday falling on the rest day
             pays it on this day.  A rest day that rotates is not modelled.
@@ -235,7 +235,7 @@ class Employment:
                 path = f"Employment.{name}"
                 codes = frozenset_of(codes, path, _role, feature=FEATURE)
                 object.__setattr__(self, name, codes)
-        object.__setattr__(self, "category", parse_worker_category(self.category))
+        object.__setattr__(self, "category", stated_category(self.category, self.roles))
         for name, kind in (
             ("sector", EmploymentSector),
             ("public_end_of_service", PublicEndOfService),

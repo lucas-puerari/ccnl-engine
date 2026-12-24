@@ -113,8 +113,19 @@ Some allowances of a level are paid only to a worker holding a role, e.g.
 on `Employment.roles`, a `frozenset` of role codes; `frozenset()` states that
 the worker holds none. `roles=None`, the default, means not known: on a level
 with an allowance restricted to a role in force, the run leaves the
-allowance out and has a `missing_fact` blocker for `roles`. A worker
-category, `QUADRO` included, does not unlock a role allowance.
+allowance out and has a `missing_fact` blocker for `roles`.
+
+The category `QUADRO` stated on `Employment.category` holds the role `quadro`
+by itself: it is the same fact (L. 190/1985), stated once. The allowance is
+paid with `roles=None` and with an empty set too, and the blocker stays only
+when the level also asks for other roles. Two limits:
+
+- the category a level fixes does not count, only the one stated: a level
+  reserved to the quadri may hold a worker without the allowance;
+- the role `quadro` with another stated category is a contradiction and raises
+  `InvalidInputError`.
+
+No other category unlocks a role allowance.
 
 A role also selects a CCNL supplement band reserved to it (Turismo
 `qualifica_notturna`; Terziario `impianto_carburante_autostradale`): with

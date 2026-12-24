@@ -58,7 +58,7 @@ def valuation_issue(ctx: RunContext) -> CalculationIssue | None:
             level,
             apprentice,
             0,
-            ctx.request.roles or frozenset(),
+            ctx.request.held_roles,
             ctx.contract.tctx.competence,
             worker_category=category,
         )
