@@ -48,6 +48,8 @@ from typing import TYPE_CHECKING
 from ccnl_engine.compensation.una_tantum.policies import (
     due_installments,
     installment_level,
+    level_amount,
+    subsector_unknown,
     worker_share,
 )
 from ccnl_engine.employment.inputs import FixedTerm
@@ -62,7 +64,7 @@ if TYPE_CHECKING:
     from ccnl_engine.period.requests import PeriodCalculationRequest
     from ccnl_engine.run.models import RunKind
 
-__all__ = ["reductions_missing", "una_tantum_events"]
+__all__ = ["reductions_missing", "subsector_missing", "una_tantum_events"]
 
 _HALF_MONTH = 15
 _ZERO = Decimal(0)
@@ -239,7 +241,8 @@ def una_tantum_events(
     for una in ccnl.parameters.una_tantum:
         due = due_installments(request, una, run_kind)
         level = installment_level(request, ccnl, una) if due else ""
-        amounts = [i.amounts[level] for i in due if level in i.amounts]
+        found = (level_amount(request, i, level) for i in due)
+        amounts = [amount for amount in found if amount is not None]
         if not amounts:
             continue
         met.append(una)
@@ -261,4 +264,20 @@ def reductions_missing(
     """
     return request.una_tantum_reduced_months is None and any(
         una.period_reductions and _owed_months(request, una) for una in met
+    )
+
+
+def subsector_missing(
+    request: PeriodCalculationRequest, met: tuple[UnaTantum, ...]
+) -> bool:
+    """Return whether the run lacks the sub-sector an una tantum needs.
+
+    Returns:
+        ``True`` when a met una tantum owed to the worker has a table for
+        each sub-sector and ``EmployerProfile.subsector`` is not stated.
+    """
+    return any(
+        _owed_months(request, una)
+        and any(subsector_unknown(request, i) for i in una.installments)
+        for una in met
     )

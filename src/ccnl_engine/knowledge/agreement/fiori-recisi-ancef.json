@@ -468,6 +468,28 @@
         "findings": [
           "A month of 2026 wholly in an unpaid leave charged the employer 10.00 EUR and the 10% of solidarity, and the worker 2.00 EUR. Nothing is due: the regulation suspends the contribution."
         ]
+      },
+      {
+        "id": "2026-12-23-ai-fiori-recisi-ancef-renewal-increase",
+        "date": "2026-12-23",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Signing date and first tranche of the renewal that set the minimo tabellare in force, read in the agreement.",
+        "independence": "same_process",
+        "checked": [
+          "renewals"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.ancef.eu/wp-content/uploads/2025/01/Librettro-Ancef-A5-con-copertina-per-uso-digitale.pdf",
+            "sha256": "371f86a796d33168137e99730c70c9df1c580d789695644fad8cef6eda69d8fd"
+          }
+        ],
+        "findings": [
+          "The renewal that set the tables in force was signed before the window of L. 199/2025 art. 1 c. 7: no 5% tax and no notice.",
+          "Signed before 1 January 2024: the tranches of 2024, 2025 and 2026 are taxed as usual."
+        ]
       }
     ]
   },
@@ -704,6 +726,25 @@
             "review_id": "2026-11-14-ai-funds"
           },
           "transformation": "suspended_in_unpaid_leave: Regolamento delle attività of the fund, art. 3, in the same words in the texts of 2016, of 5 June 2023 and of 26 November 2026: 'Di norma nei periodi di aspettativa non retribuita o di applicazione degli ammortizzatori sociali l'Azienda non ha l'obbligo della contribuzione al Fondo Est, salvo che l'azienda medesima, per accordo sindacale o per sua scelta, non prosegua i versamenti [...] facendosi carico del relativo onere'. A month wholly in an unpaid leave posts no share and the share of the worker with it (FAQ of the fund: 'va sospeso sia il contributo ordinario che quello a carico dipendente'); an employer that goes on paying bears it. The circular 2/2010 of the fund lists these leaves, the parental leave and the unpaid leave for sickness among them."
+        }
+      }
+    ],
+    "renewals": [
+      {
+        "signed_on": "2023-03-30",
+        "tables_from": "2023-01-01",
+        "source": {
+          "source_document": {
+            "document_id": "fiori-recisi-ancef-ccnl-testo",
+            "title": "Contratto Collettivo Nazionale di Lavoro per i dipendenti da Aziende esercenti la lavorazione, il commercio, il trasporto, l'esportazione e l'importazione all'ingrosso di fiori freschi recisi, verde e piante ornamentali per imprese commerciali, consortili o cooperative. 2023 - 2026",
+            "kind": "associazione",
+            "url": "https://www.ancef.eu/wp-content/uploads/2025/01/Librettro-Ancef-A5-con-copertina-per-uso-digitale.pdf",
+            "published_on": "2023-03-30",
+            "sha256": "371f86a796d33168137e99730c70c9df1c580d789695644fad8cef6eda69d8fd"
+          },
+          "page": "27",
+          "section": "Art. 45, 'Tabelle Paga a valere dal 1.01.2023', row 3; signed on 30 March 2023 (p. 3)",
+          "quote": "3 132 1187.42 514.82 10.33 1.712,57"
         }
       }
     ]
@@ -1948,7 +1989,7 @@
     "effective_until": null,
     "source": "https://www.ccnlportatili.it/ccnl/fiori-recisi/",
     "verification_status": "unverified",
-    "source_hash": "cd572345aa03e3f2a841af26ce8eca71d99d659faad15dce23585c6d3540ab89",
+    "source_hash": "ba578a60128ca4afe4542dc1be43a2fc808820ba79737e5726c57c637586f677",
     "published_at": "2026-09-07",
     "source_type": "commercial_secondary"
   },

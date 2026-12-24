@@ -318,6 +318,28 @@
           "The element was missing: 50.37 (1A) to 21.90 (6) a month from 1 January 2023 and 75.55 to 32.85 from 1 January 2027, on 12 months, to the workers of a firm without the premio per obiettivi.",
           "It has no effect on the other institutes: absence_relevant and indemnity_relevant are false. The clause does not name the absences, and the other reading is declared."
         ]
+      },
+      {
+        "id": "2026-12-23-ai-alimentaristi-cooperative-e016-renewal-increase",
+        "date": "2026-12-23",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Signing date and first tranche of the renewal that set the minimo tabellare in force, read in the agreement.",
+        "independence": "same_process",
+        "checked": [
+          "renewals"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.flai.it/wp-content/uploads/2024/05/CCNL-cooperazione-alimentare-Accordo-firmato-2023-2027.pdf",
+            "sha256": "b823ac0b7fbc784ab7a49cbbe1e88601b1a0fd926d777a6ef9af45bd23d783c3"
+          }
+        ],
+        "findings": [
+          "The renewal is inside the signing window of L. 199/2025 art. 1 c. 7: the increment of the minimo is measured, and the 5% substitute tax applies to an eligible worker.",
+          "The first tranche runs from 1 December 2023, before the signature: the minimo before the renewal is the column of 30 November 2023. The rise of the IAR is not part of the measured increment."
+        ]
       }
     ]
   },
@@ -4357,7 +4379,47 @@
           "review_id": "2026-10-18-ai-accrual-rule"
         }
       }
-    }
+    },
+    "renewals": [
+      {
+        "signed_on": "2024-05-14",
+        "tables_from": "2023-12-01",
+        "source": {
+          "source_document": {
+            "document_id": "alimentaristi-cooperative-e016-src-b823ac0b",
+            "title": "alimentaristi-cooperative-e016: accordo-2024.pdf",
+            "kind": "associazione",
+            "url": "https://www.flai.it/wp-content/uploads/2024/05/CCNL-cooperazione-alimentare-Accordo-firmato-2023-2027.pdf",
+            "sha256": "b823ac0b7fbc784ab7a49cbbe1e88601b1a0fd926d777a6ef9af45bd23d783c3"
+          },
+          "page": "49",
+          "section": "Art. 45 lett. A, new minimi of the first tranche, row 3A; signed 'Il giorno 14 maggio 2024 in Roma' (p. 1)",
+          "quote": "3A | 145 | 1.561,62 | 226,50 | 21,17 | 1.582,79"
+        },
+        "minimum_before": {
+          "6": "1077.00",
+          "5": "1184.70",
+          "4": "1292.37",
+          "3": "1400.10",
+          "3A": "1561.62",
+          "2": "1777.03",
+          "1": "2153.93",
+          "1A": "2477.05"
+        },
+        "minimum_before_source": {
+          "source_document": {
+            "document_id": "alimentaristi-cooperative-e016-src-b823ac0b",
+            "title": "alimentaristi-cooperative-e016: accordo-2024.pdf",
+            "kind": "associazione",
+            "url": "https://www.flai.it/wp-content/uploads/2024/05/CCNL-cooperazione-alimentare-Accordo-firmato-2023-2027.pdf",
+            "sha256": "b823ac0b7fbc784ab7a49cbbe1e88601b1a0fd926d777a6ef9af45bd23d783c3"
+          },
+          "page": "49",
+          "section": "Art. 45 lett. A, column 'Minimi al 30.11.2023'",
+          "quote": "3A | 145 | 1.561,62"
+        }
+      }
+    ]
   },
   "apprenticeship": [
     {
@@ -4549,7 +4611,7 @@
     "effective_until": null,
     "source": "https://www.lavoro-economia.it/ccnl/ccnl.aspx?c=E016",
     "verification_status": "unverified",
-    "source_hash": "d8955c1ce8d34d5856acfb03c0f47e0d2d73f78bd09e8934180d8c8f197827b1",
+    "source_hash": "ac05e70e8b06e13752566fab7285440ffccd62f61c8b7b8073ffc3db968cd642",
     "published_at": "2026-09-07",
     "source_type": "commercial_secondary"
   },

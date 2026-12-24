@@ -42,13 +42,13 @@ amounts are `Decimal` values in EUR, validated on construction.
 | `ExtraordinaryLeaveEvent` | `started_on`, `ended_on`, `last_fixed_pay` | Extraordinary leave to assist a person with a serious disability (D.Lgs. 151/2001 art. 42 c. 5); the engine deducts the days and pays the INPS indemnity it advances, up to the yearly maximum; see [Maternity leave and work injury](work-rules-events.md#maternity-leave-and-work-injury) |
 | `WorkInjuryEvent` | `injury_on`, `ended_on`, `inail_extra_months_pay`, `inail_ferie_pay` | Temporary inability after a work injury; the engine derives the deduction, the waiting period, the INAIL indemnity (advanced or not) and the CCNL top-up; see [Maternity leave and work injury](work-rules-events.md#maternity-leave-and-work-injury) |
 | `SickLeaveEvent` | `amount`, `sick_days`, `waiting_period_days` | Sick pay the caller computed: an override of the engine, never payable; INPS and IRPEF, no TFR |
-| `FringeEvent` | `amount` | Fringe benefit (art. 51 c. 3 TUIR); exempt while the year total stays within the threshold, then the whole year total is taxable; see [Fringe benefits](work-rules-events.md#fringe-benefits) |
+| `FringeEvent` | `amount` | Fringe benefit (art. 51 c. 3 TUIR); exempt while the year total stays within the threshold, then the whole year total is taxable; see [Fringe benefits](work-rules-taxed-events.md#fringe-benefits) |
 | `WelfareEvent` | `amount` | Welfare benefit; exempt from INPS and IRPEF, no TFR |
 | `TravelAllowanceEvent` | `days`, `outside_municipality`, `meals_lodging` (required), `daily_amount` or `hours_away`, `tfr_base`, `abroad` | Daily travel allowance (indennità di trasferta), paid in cash; outside the comune exempt from IRPEF and INPS up to 46.48 a day (77.47 abroad), reduced by one third or two thirds when meals or lodging are reimbursed or provided (art. 51 c. 5 TUIR, art. 12 c. 2 L. 153/1969); within the comune income in full. Without `daily_amount` the CCNL `work_rules.travel_allowance` amount of the span of `hours_away` is paid (Logistica travelling staff, art. 62), or, for a CCNL that pays by meals and lodging (`quotas`, Federmeccanica art. 7), the whole trasferta for two meals and the overnight stay, otherwise each meal and the overnight stay at their quota, as the event states them (`meals`, `overnight`). The TFR base takes nothing, the whole, or the part above the exemption, as `tfr_base` or the CCNL says; a `trasfertista` (art. 51 c. 6) is rejected |
 | `StandbyEvent` | `kind` (`StandbyKind`: hours, worked day, rest day, holiday, week, week with holiday, week with holiday and rest day; night, residential day and residential month at a flat amount each, as Cooperative sociali and RSA AIOP art. 60 pay them), `quantity`, `calls` | Standby pay (reperibilità) at the CCNL `work_rules.standby_rules` rates of the worker's level band in force on the event date, plus the CCNL fee per call with an intervention; income for IRPEF and INPS; TFR as the CCNL rules say (Federmeccanica: excluded). A CCNL or a date without rates rejects the event (`MissingRuleError`) |
 | `BonusEvent` | `amount`, `kind`, `agreement_signed_on` | One-off bonus; `kind` selects ordinary IRPEF, the PdR regime or the renewal regime |
 | `BilateralFundEvent` | `employee_amount`, `employer_amount` | Bilateral or health fund contribution; see [Pay components](pay-components-funds.md#bilateral-funds-fondi-bilaterali) |
-| `ArrearsEvent` | `amount`, `separate_tax_rate` (optional), `reference_period` | Renewal arrears; see [Renewal arrears](work-rules-events.md#renewal-arrears) |
+| `ArrearsEvent` | `amount`, `separate_tax_rate` (optional), `reference_period` | Renewal arrears; see [Renewal arrears](work-rules-taxed-events.md#renewal-arrears) |
 | `TerminationTFREvent` | `amount`, `separate_tax_rate` (both optional) | TFR settlement at cessazione (art. 19 TUIR); see [TFR settlement](pay-components.md#settlement-at-the-termination) |
 | `PresenceWorkEvent` | `hours`, `night_hours`, `level_code`, `rest_day_or_holiday` | Work asked for in a night of presence, at the hourly pay of its level (`work_rules.presence_work`), with one premium; income for IRPEF, INPS and TFR; see [Night care and relief carers](domestic-work.md#night-care-and-relief-carers) |
 | `TfrAdvanceEvent` | `amount` | TFR paid in advance by an employer that withholds no tax; see [TFR advance](pay-components.md#advance-during-the-employment) |
@@ -180,7 +180,7 @@ allowance paid in cash). The individual elements of the worker
 personam) enter the base as `time_supplements.individual_elements` says:
 in the hour and its maggiorazioni (`included`: chimica art. 15 punto 1,
 Federmeccanica art. 3, Confapi art. 38, Studi artt. 95 and 135, Turismo
-artt. 148 and 151), in neither (`excluded`: FIPE art. 157), or in the hour only
+artt. 148 and 151, FIPE artt. 157 and 160), in neither (`excluded`), or in the hour only
 (`hour_only`: Commercio and Terziario art. 149, the hour at the
 retribuzione di fatto, the maggiorazione on the normale retribuzione; the
 decision reports the restated `multiplier_on_hour`). A band whose own `base` is
@@ -347,6 +347,14 @@ lists it under `inps.sick_pay_supplements` (0.77% of the INPS taxable pay
 for `pubblici_esercizi`, in the terziario tables), and every run adds it to
 the employer contributions as the `sick_pay_supplement_employer` component.
 A year whose table has no supplement for the regime is a data error.
+
+The beach establishments and the day hotels of Pubblici Esercizi are outside the
+regime: arts. 250 and 266 of the CCNL have INPS at 50% and two thirds, and circ. 71/1985
+ties the 80% and the 0.77% to the CCNL classing the business as a pubblico esercizio.
+Their `EmployerProfile.subsector` is `stabilimenti_balneari` or `alberghi_diurni`. A bar
+or restaurant attached to one is a pubblico esercizio (art. 1 c. 1, I g): run its staff
+with no `subsector`, and the 80% and the 0.77% apply. No INPS text was found that names
+the rate of CSC 7.05.03 or of the day hotels.
 
 INPS pays the days of at most 180 days of sickness in a calendar year. Every
 sick day of every recorded episode counts, the waiting period, Sundays and

@@ -131,14 +131,14 @@ _SPECIFIC: Final[dict[str, frozenset[Blocker]]] = {
         "chimica-farmaceutica-federchimica"
     ),
     "turismo-federalberghi": frozenset(),
-    "pubblici-esercizi-fipe-angem": _not_production("pubblici-esercizi-fipe-angem"),
+    "pubblici-esercizi-fipe-angem": frozenset(),
     "terziario-confesercenti": _not_production("terziario-confesercenti"),
     "metalmeccanico-confapi": _not_production("metalmeccanico-confapi"),
     "metalmeccanico-federmeccanica": _not_production("metalmeccanico-federmeccanica"),
     "studi-professionali-confprofessioni": _not_production(
         "studi-professionali-confprofessioni"
     ),
-    "commercio-confcommercio": _not_production("commercio-confcommercio"),
+    "commercio-confcommercio": frozenset(),
 }
 #: Pilots whose renewal increment cannot be measured at the middle level:
 #: the CCNL does not list its renewal (``parameters.renewals``) or the

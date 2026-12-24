@@ -3376,7 +3376,7 @@
     "effective_until": null,
     "source": "https://www.fondazionerimed.eu/wp-content/uploads/2023/12/CCNL-CASE-DI-CURA-PRIVATE-08.10.2020.pdf",
     "verification_status": "unverified",
-    "source_hash": "4a083b7072637bd32ef3b1588257df9ed37d2bd7d48398bdc8a758e8a856e55a",
+    "source_hash": "f62790f1ff23fe19fbab69ae27459811a700c28411ae7c94bda111b668a4030e",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -4344,6 +4344,59 @@
       },
       "reference": "month",
       "payments": 12
+    },
+    "insured_absence": {
+      "injury": {
+        "carenza_rate": "1",
+        "integration_bands": [
+          {
+            "day_from": 1,
+            "rate": "1"
+          },
+          {
+            "day_from": 365,
+            "rate": "0"
+          }
+        ],
+        "net_basis": true,
+        "advanced": true,
+        "advanced_shares": [
+          {
+            "day_from": 1,
+            "share": "1"
+          },
+          {
+            "day_from": 91,
+            "share": "0.80"
+          }
+        ],
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "ccnl-sanita-privata-2020",
+              "title": "CCNL private healthcare, non-medical staff, 8 October 2020",
+              "kind": "associazione",
+              "url": "https://www.fondazionerimed.eu/wp-content/uploads/2023/12/CCNL-CASE-DI-CURA-PRIVATE-08.10.2020.pdf",
+              "sha256": "183c5c0a01c9a113fd08efffed8132b4e598e4db574f6aed402afb7be880a442"
+            },
+            "page": "59-60",
+            "section": "Art. 43, Infortunio sul lavoro and Trattamento economico b)",
+            "quote": "Il 100% della retribuzione globale compreso il giorno in cui si verifica l'infortunio sino al 365° giorno di assenza. Il datore di lavoro è tenuto ad anticipare il 60% della retribuzione, salvo conguaglio con quanto erogato dall'INAIL, con conseguente obbligo del lavoratore di rimborsare quanto percepito a titolo di anticipazione. Detto trattamento non deve essere comunque superiore a quello che il lavoratore avrebbe percepito al netto, se avesse lavorato, a titolo di emolumenti stipendiali fissi e non variabili."
+          },
+          "transformation": "The whole pay to the 365th day of absence, the injury day being the first, then INAIL alone. The treatment may not pass the net pay of a worked month: the INAIL indemnity, which bears no contribution, is grossed up. The employer advances 60% of the pay: the whole indemnity to the 90th day, when INAIL pays 60%, and 0.80 of it from the 91st, when it pays 75% (60 / 75); INAIL pays the worker the rest and the decision of the run states both. The advance ends with the treatment, on the 365th day: from then on INAIL pays the worker. What the worker owes back for the advance is a recovery the caller states. Days of sickness are not added to those of the injury.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-23T18:26:45Z",
+            "effective_from": null,
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-23T18:26:45Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-23-ai-sanita-privata-aiop-aris-work-injury-pay"
+          }
+        }
+      }
     }
   },
   "verification": {
@@ -4735,6 +4788,27 @@
         ],
         "findings": [
           "Thirty calendar days for all permanent employees past probation; Art. 73 expressly lists substitute notice indemnity in the TFR base; fixed-term formula not represented."
+        ]
+      },
+      {
+        "id": "2026-12-23-ai-sanita-privata-aiop-aris-work-injury-pay",
+        "date": "2026-12-23",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Art. 43, Infortunio sul lavoro and Trattamento economico b), PDF pp. 59-60, on the page images: the pay of a work injury.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.insured_absence.injury"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.fondazionerimed.eu/wp-content/uploads/2023/12/CCNL-CASE-DI-CURA-PRIVATE-08.10.2020.pdf",
+            "sha256": "183c5c0a01c9a113fd08efffed8132b4e598e4db574f6aed402afb7be880a442"
+          }
+        ],
+        "findings": [
+          "Art. 43 pays a work injury in full to the 365th day and has 60% of the pay advanced: neither was in the file, and a work injury was paid the measures of the law alone."
         ]
       }
     ]

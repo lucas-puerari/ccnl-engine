@@ -21,6 +21,12 @@ Level 4 hired in 2020, 1,823.00 a month, 1,823.00 / 26 = 70.1154 a day.
   disciplinari", nor in an unjustified absence or another cause imputable to
   the worker.  Sunday 1 November 2026 is Ognissanti and the day of the 4
   November: two quotas of 1,858.00 / 26 = 71.46, 142.92, or nothing.
+- Art. 193: "L'indennità a carico del datore di lavoro non è dovuta se
+  l'INAIL non corrisponde per qualsiasi motivo l'indennità prevista dalla
+  legge".  Hurt on Monday 2 March 2026 and away to Friday 13, denied and not an
+  illness: the 2 March is a whole day, the ten days from Tuesday 3 (Mondays to
+  Saturdays) are 701.15 less, 1,121.85.  An illness for INPS is a
+  SicknessEpisode of the same days: the 210.35 and 109.91 above.
 """
 
 from __future__ import annotations
@@ -115,3 +121,19 @@ def test_the_holidays_of_a_disciplinary_suspension(reason: str, owed: str) -> No
     paid = [i.amount for i in result.pay_items if "sunday_holiday" in i.item_id]
 
     assert sum(paid, Decimal(0)) == Decimal(owed)
+
+
+@pytest.mark.census("commercio-confcommercio")
+def test_an_injury_inail_denies_is_an_unpaid_absence() -> None:
+    """The day of the injury is paid and the employer owes nothing after it."""
+    result = commercio_run(
+        AbsenceEvent(
+            date(2026, 3, 3),
+            Decimal(72),
+            end_date=date(2026, 3, 13),
+            working_days=10,
+            no_pay_due=True,
+        )
+    )
+
+    assert result.unpaid_absence_deduction == Decimal("701.15")

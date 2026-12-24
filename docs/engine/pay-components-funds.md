@@ -128,7 +128,7 @@ in one. The kind of leave decides, not the pay:
 | a parental leave, with the INPS indemnity or without | suspended (circular 2/2010, FAQ "maternità facoltativa") |
 | a sickness past the comporto | suspended (circular 2/2010, "aspettativa non retribuita per malattia"); that the days past the comporto are such a leave is our reading |
 | a sickness within the comporto, paid or not | due |
-| a disciplinary suspension or a strike | due: neither is a leave; our reading |
+| a disciplinary suspension, an unjustified absence or a strike | due: none is a leave; our reading |
 | a maternity leave, compulsory or anticipated | due (FAQ) |
 | another leave INPS or INAIL indemnifies | due: the fund does not list it; our reading |
 

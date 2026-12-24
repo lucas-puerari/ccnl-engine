@@ -16,9 +16,10 @@ the comporto.
 
 Art. 89 c. 3: in a vertical or mixed part time the job is kept "per un
 periodo massimo non superiore alla metà delle giornate lavorative concordate
-fra le parti in un anno solare".  Eight hours on Monday, Wednesday and
-Friday: 156 such days in 2026, less Easter Monday, 1 May and Christmas, 153
-agreed days, half of them 76.5.  Sick from 1 January to 29 June, the worker
+fra le parti in un anno solare", the 365 days that end on the sick day.  Eight
+hours on Monday, Wednesday and Friday: 157 such days in the 365 to 6 or to 8
+July 2026, less 15 August, 8 and 26 December, Easter Monday and 1 May, 152
+agreed days, half of them 76.  Sick from 1 January to 29 June, the worker
 has 75 of them behind; sick again from Monday 6 to Friday 10 July, Monday is
 the 76th, within the comporto and paid; Tuesday is not an agreed day and
 moves nothing; Wednesday is the 77th, past it.
@@ -149,7 +150,7 @@ def _past_june(pattern: WorkPattern | None) -> str:
 
 @pytest.mark.census("commercio-confcommercio")
 def test_the_vertical_comporto_is_half_the_agreed_days() -> None:
-    """Art. 89 c. 3: the 77th sick day of 153 agreed days is past it."""
+    """Art. 89 c. 3: the 77th sick day of 152 agreed days is past it."""
     eight, off = Decimal(8), Decimal(0)
     pattern = WorkPattern(weekday_hours=(eight, off, eight, off, eight, off, off))
 

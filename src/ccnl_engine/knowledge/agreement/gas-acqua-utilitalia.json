@@ -313,7 +313,25 @@
           "verification_status": "unverified"
         }
       }
-    }
+    },
+    "renewals": [
+      {
+        "signed_on": "2025-05-08",
+        "tables_from": "2025-07-01",
+        "source": {
+          "source_document": {
+            "document_id": "gas-acqua-utilitalia-src-430bd692",
+            "title": "gas-acqua-utilitalia: 2025-renewal.pdf",
+            "kind": "associazione",
+            "url": "https://www.filctemcgil.it/images/download/CONTRATTI/gas_acqua/250508_GASACQUA_RINNOVO%20CCNL%20%202025-2027.pdf",
+            "sha256": "430bd6922e1ea3aa0d80b3c6fd2c74fd4cbe3b48404222ff48649f68ad8b4b36"
+          },
+          "page": "36",
+          "section": "Art. 36, tabella retributiva, row 5; signed 'Il giorno 8 maggio 2025, in Roma' (p. 1)",
+          "quote": "5 | 139,96 | € 2.435,69"
+        }
+      }
+    ]
   },
   "levels": [
     {
@@ -2374,7 +2392,7 @@
     "effective_until": null,
     "source": "https://sosvavsrl.it/media/attachments/2024/05/24/ccnl.pdf",
     "verification_status": "unverified",
-    "source_hash": "b26e8103e43c6c1c3d199e5d144ad941e2067d532be6a83f0383d3ddaee61184",
+    "source_hash": "826abbc28937eeae714223224e436d34e1707d72d78c8ee65e856cef5e5043d4",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -3635,6 +3653,28 @@
         "findings": [
           "Art. 29 c. 1 lists 4 ottobre (S. Francesco), 'in vigore dal 1° gennaio 2026', and the Santo Patrono; c. 4 pays 'uno dei giorni festivi sopra indicati' on a Sunday or on the fixed rest day.",
           "Art. 35, daily pay: the hourly pay times the weekly hours over the working days of the week, as the divisors in force."
+        ]
+      },
+      {
+        "id": "2026-12-23-ai-gas-acqua-utilitalia-renewal-increase",
+        "date": "2026-12-23",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Signing date and first tranche of the renewal that set the minimo tabellare in force, read in the agreement.",
+        "independence": "same_process",
+        "checked": [
+          "renewals"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.filctemcgil.it/images/download/CONTRATTI/gas_acqua/250508_GASACQUA_RINNOVO%20CCNL%20%202025-2027.pdf",
+            "sha256": "430bd6922e1ea3aa0d80b3c6fd2c74fd4cbe3b48404222ff48649f68ad8b4b36"
+          }
+        ],
+        "findings": [
+          "The renewal is inside the signing window of L. 199/2025 art. 1 c. 7: the increment of the minimo is measured, and the 5% substitute tax applies to an eligible worker.",
+          "The table of September 2024 is a tranche of the CCNL of 30 September 2022 and is part of the minimo before the renewal."
         ]
       }
     ]

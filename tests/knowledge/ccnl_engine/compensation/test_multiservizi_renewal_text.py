@@ -180,8 +180,8 @@ def test_an_injury_is_paid_whole_until_recovery() -> None:
     assert paid["integration"] == Decimal("183.83")
 
 
-def test_a_maternity_leave_says_that_the_top_up_is_missing() -> None:
-    """Art. 52 tops up the impiegate only: the file holds no top-up."""
+def test_a_maternity_leave_of_an_operaia_has_no_top_up() -> None:
+    """Art. 52 tops up the impiegate only: the law alone, and no warning."""
     result = _run(10, MaternityLeaveEvent(date(2026, 10, 1), date(2027, 2, 28)))
 
-    assert "insured_absence_ccnl_not_modelled" in {i.code for i in result.issues}
+    assert "insured_absence_ccnl_not_modelled" not in {i.code for i in result.issues}

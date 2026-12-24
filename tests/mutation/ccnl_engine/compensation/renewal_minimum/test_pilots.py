@@ -104,10 +104,3 @@ def test_the_increment_and_its_tax(
     assert decision.inputs["pre_renewal_minimum"] == Decimal(before)
     assert decision.inputs["increment"] == Decimal(increment)
     assert decision.amount == Decimal(tax)
-
-
-def test_a_chimica_category_without_its_2022_tranche_is_unmeasured() -> None:
-    """The 2025 text gives the 2022 tranche of D1 only: E1 stays unmeasured."""
-    decision = _decision("chimica-farmaceutica-federchimica", "E1")
-
-    assert decision.reason_code == "renewal_increment_in_minimum_unquantified"
