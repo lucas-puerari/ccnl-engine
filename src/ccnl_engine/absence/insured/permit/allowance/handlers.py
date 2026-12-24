@@ -83,6 +83,9 @@ def handle_medical_permit(
         issues = (*issues, not_modelled(FEATURE))
     else:
         top_up = max(money(rules.integration_rate * owed) - indemnity, _ZERO)
+        if top_up and rules.from_day is not None:
+            covered = event.hours_within(max(span[0], rules.from_day), span[1])
+            top_up = money(top_up * covered / hours)
     effect = post_lines(
         (
             ("abshours", -owed, _INTEGRATION, hours),

@@ -10,6 +10,7 @@ from ccnl_engine.catalog.level.rules import level_in_force
 from ccnl_engine.catalog.services import resolve_ccnl
 from ccnl_engine.compensation.category_months.rules import with_category_months
 from ccnl_engine.compensation.entry.absences import known_absences
+from ccnl_engine.compensation.entry.step.rules import category_step
 from ccnl_engine.compensation.entry.transition import require_effective_salary
 from ccnl_engine.compensation.fixed_term.rules import (
     with_fixed_term_pay,
@@ -192,7 +193,7 @@ def load_contract(
         () if family is None else repo.load_territorial_tables(family),
         _category(ccnl, request),
     )
-    ccnl = elements.ccnl
+    ccnl = category_step(elements.ccnl, _category(ccnl, request), request.contract_type)
     ccnl = select_solidarity_fund(ccnl, tctx.competence)
     ccnl = outside_cigo(ccnl, request.employer.activity)
     ccnl = with_solidarity_headcount(ccnl, request.employer.headcount.value)

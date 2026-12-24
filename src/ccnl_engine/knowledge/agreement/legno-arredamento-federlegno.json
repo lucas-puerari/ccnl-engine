@@ -6327,7 +6327,7 @@
     "effective_until": null,
     "source": "https://www.filleacgil.net/images/DAL-2024/MATERIALI_dipartimento/LEGNO-ARREDO/Verbale_di_accordo_Adeguamento_minimi_anno_2025.pdf",
     "verification_status": "unverified",
-    "source_hash": "c0e63202d179f81dc27686863a7b55f1a0046be710a11abc58df8ca8f3545098",
+    "source_hash": "4da40a73645c6a4b7d1966d524f97726a5f72510ccb3ee76ab3a5fc7cd51d363",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -7030,7 +7030,7 @@
           "section": "par. 2.1",
           "quote": "in assenza di una contrattazione collettiva che disciplini compiutamente il congedo parentale su base oraria, i genitori lavoratori dipendenti possono fruire del congedo parentale ad ore in misura pari alla metà dell’orario medio giornaliero"
         },
-        "transformation": "The CCNL text read sets no rule on the parental leave by the hour, nor the hours of a day of leave: the general criterion of art. 32 c. 1-ter D.Lgs. 151/2001 applies (documents read: https://w, sha256 591296abac43a018b9ffe08f60a521584129d9717e87a46583b8125a58d067bf)."
+        "transformation": "The CCNL text read sets no rule on the parental leave by the hour, nor the hours of a day of leave: the general criterion of art. 32 c. 1-ter D.Lgs. 151/2001 applies (documents read: https://www.filcacisl.it/sindacato/wp-content/uploads/2026/09/contratto-legno-industria.pdf, sha256 3ffe3e57f2e5f83f83018b96f9fe2a66f8213160d361cb247b72b2ea76f85c68; https://www.filleacgil.net/images/ORGANIZZAZIONE/CONTRATTI_E_TABELLE/LEGNO/rinnovo_contratto_collettivo_legno_industria_20_giugno_23.pdf, sha256 69cbcd0c3d83609bab90d5c9578dd262d7c6b4092144bac06e45989688f5e3a7; https://www.filleacgil.net/images/DAL-2024/MATERIALI_dipartimento/LEGNO-ARREDO/Verbale_di_accordo_Adeguamento_minimi_anno_2025.pdf, sha256 7fa0a5f88dd6a883f20166eecb9e31974651d9686dccf1438b4d153843b1bc55; https://www.filleacgil.net/images/ORGANIZZAZIONE/CONTRATTI_E_TABELLE/LEGNO/CCNLlegno_0ttobre2020.pdf, sha256 6ff2f20ad2973bbe3fc514809ddc2f34ab6ee9f39e506b94cfb2a6508ea65f84; https://www.filcacisl.it/sindacato/wp-content/uploads/2022/04/Ccnl-Legno-Arredo-Industria-2016.pdf, sha256 7208f8f6d2dd59c2d32956a3a58f28e26e1ba6e51c341a313ba82ad78c63a8ff; https://www.filleacgil.net/images/MORELLO/CCNLlegnoIndustria2010.pdf, sha256 591296abac43a018b9ffe08f60a521584129d9717e87a46583b8125a58d067bf)."
       }
     },
     "travel_allowance": {

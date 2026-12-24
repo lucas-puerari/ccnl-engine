@@ -851,12 +851,14 @@ def _studi_june() -> tuple[Pay, ...]:
     #: 32 hours of ex festività, 16 hours paid by the day, two days of 8 hours
     #: at the monthly pay over 26 (Art. 98, p. 51); no ROL before the twelfth
     #: month of a hire within the term of the contract (Art. 91 c. 3, p. 47).
+    #: Art. 148 (text of April 2026, PDF p. 130) makes the TFR base
+    #: "esclusivamente" of a list that has the extra months and not the leave.
     pay = _STUDI_UNTIL_NOVEMBER
     leave = _cents(Decimal(11) * pay / 26) + _cents(Decimal(16) * pay / (26 * 8))
-    june = pay + _cents(pay * 6 / 12) + leave
+    june = pay + _cents(pay * 6 / 12)
     return (
         *pays,
-        Pay(_run(6), june, june),
+        Pay(_run(6), june + leave, june),
         Pay(_run(6, "fourteenth"), _STUDI_FOURTEENTH, _STUDI_FOURTEENTH),
     )
 

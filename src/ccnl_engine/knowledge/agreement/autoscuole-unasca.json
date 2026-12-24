@@ -1422,6 +1422,28 @@
         ]
       },
       {
+        "id": "2026-12-23-ai-autoscuole-unasca-cash-role",
+        "date": "2026-12-23",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Whether the cash allowance belongs to a common job of the level.",
+        "independence": "same_process",
+        "checked": [
+          "levels[*].fixed_allowances[IND_CASSA]"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.unasca.it/PDF/ccnl/CCNL_AUTOSCUOLE_-_SCUOLE_NAUTICHE_-_STUDI_DI_CONSULENZA_AUTOMOBILISTICA_FIRMATO_IL_28-02-2023.pdf",
+            "sha256": "e8bf8811c5a57113fb301082daf1b1cdf034da400c31c9292779e6e7042ddae4"
+          }
+        ],
+        "findings": [
+          "Art. 14 (p. 17): workers who 'hanno normalmente maneggio di denaro'. The job lists of art. 6 (pp. 12-13) name no cashier and no job that takes money, at any level.",
+          "At the levels Q, 5, 4, 3, 2, 1 a run without the roles has a notice in place of a block. No amount changes."
+        ]
+      },
+      {
         "id": "2026-12-24-ai-autoscuole-unasca-renewal-allowances",
         "date": "2026-12-24",
         "reviewer": "claude-opus-5-6",
@@ -1473,6 +1495,30 @@
         "findings": [
           "The page confirms the base and the rate: 5% of the 'minimo tabellare mensile' (art. 14), out of the 13th and the 14th by c. 3.",
           "OPEN: the circular does not name an allowance measured on the minimo. For the 5%: the allowance rises with the minimo, it is monthly pay, and it is not on the list of what is excluded. Against: the circular speaks of increases 'previsti dai rinnovi contrattuali interessati', and the renewal does not state this one. The reader calls the 5% on the share of the renewal plausible and not certain."
+        ]
+      },
+      {
+        "id": "2026-12-24-gpt-autoscuole-unasca-cash-role-recheck",
+        "date": "2026-12-24",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "scope": "The jobs that handle money at each level, on the text of the pages alone, without the data nor our reading.",
+        "independence": "separate_model",
+        "checked": [
+          "levels[*].fixed_allowances[IND_CASSA]"
+        ],
+        "rechecks": [
+          "2026-12-23-ai-autoscuole-unasca-cash-role"
+        ],
+        "outcome": "confirmed",
+        "sources": [
+          {
+            "url": "https://www.unasca.it/PDF/ccnl/CCNL_AUTOSCUOLE_-_SCUOLE_NAUTICHE_-_STUDI_DI_CONSULENZA_AUTOMOBILISTICA_FIRMATO_IL_28-02-2023.pdf",
+            "sha256": "e8bf8811c5a57113fb301082daf1b1cdf034da400c31c9292779e6e7042ddae4"
+          }
+        ],
+        "findings": [
+          "MATCH: no job of the six levels is printed with the handling of money. The jobs of accounting (levels Q, 5, 4 and 2) do not say that the worker takes or pays money."
         ]
       }
     ],
@@ -2520,6 +2566,7 @@
             ]
           },
           "role": "cassiere",
+          "uncommon_role": true,
           "months_per_year": 12,
           "tfr_relevant": false,
           "absence_relevant": false,
@@ -2868,6 +2915,7 @@
             ]
           },
           "role": "cassiere",
+          "uncommon_role": true,
           "months_per_year": 12,
           "tfr_relevant": false,
           "absence_relevant": false,
@@ -3216,6 +3264,7 @@
             ]
           },
           "role": "cassiere",
+          "uncommon_role": true,
           "months_per_year": 12,
           "tfr_relevant": false,
           "absence_relevant": false,
@@ -3564,6 +3613,7 @@
             ]
           },
           "role": "cassiere",
+          "uncommon_role": true,
           "months_per_year": 12,
           "tfr_relevant": false,
           "absence_relevant": false,
@@ -3912,6 +3962,7 @@
             ]
           },
           "role": "cassiere",
+          "uncommon_role": true,
           "months_per_year": 12,
           "tfr_relevant": false,
           "absence_relevant": false,
@@ -4260,6 +4311,7 @@
             ]
           },
           "role": "cassiere",
+          "uncommon_role": true,
           "months_per_year": 12,
           "tfr_relevant": false,
           "absence_relevant": false,
@@ -4437,7 +4489,7 @@
     "effective_until": null,
     "source": "https://www.unasca.it/PDF/ccnl/Verbale_di_Accordo_Rettifica_tabelle14-03-2023.pdf",
     "verification_status": "unverified",
-    "source_hash": "f470466f1cd86cb6df0535eed69adb9c5a921607b5fe1db56d738d5f42e6bf74",
+    "source_hash": "51d9dc07d229668349b087b8ec91ecf5d7721dbb6ddc59d750016db1ce6a8967",
     "published_at": "2026-09-12",
     "source_type": "contracting_party"
   },

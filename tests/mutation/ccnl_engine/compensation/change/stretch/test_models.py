@@ -87,16 +87,13 @@ def test_the_pay_of_the_days_of_an_event(
     """In force on the days, else their mean: three at 10 and one at 20, 12.50."""
     found = _CHANGED.over(tuple(date(2026, 11, d) for d in days))
 
-    assert found is not None
     assert found[0] == position
     assert (found[1].base, found[2].base) == tuple(Decimal(v) for v in expected)
 
 
-def test_days_outside_the_stretches() -> None:
-    """No stretch holds a day before the month; another day beside it counts."""
-    before, first = date(2026, 10, 31), date(2026, 11, 1)
-    found = _CHANGED.over((before, first))
+def test_a_day_before_the_month_takes_the_terms_before_the_change() -> None:
+    """Alone, and as one of two days: with the 16th the mean of 10 and 20."""
+    before = date(2026, 10, 31)
 
-    assert _CHANGED.over((before,)) is None
-    assert found is not None
-    assert (found[0], found[1].base) == (0, Decimal(10))
+    assert _CHANGED.over((before,)) == _CHANGED.over((date(2026, 11, 1),))
+    assert _CHANGED.over((before, date(2026, 11, 16)))[1].base == Decimal(15)

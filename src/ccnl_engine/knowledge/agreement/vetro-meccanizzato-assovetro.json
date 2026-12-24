@@ -20045,7 +20045,7 @@
     "source": "https://www.filctemcgil.it/images/download/CONTRATTI/vetro_lampade/260409_VETRO_RINNOVO_ACCORDO_2026-2028_TABELLE.pdf",
     "source_type": "contracting_party",
     "verification_status": "unverified",
-    "source_hash": "620037e6d5992f0f656d913202ab6dbaf907fbc19881ea7f461b5cf9850be2c0"
+    "source_hash": "aae93cd42a4948fe4c9eb05887c19145d1e26a7ab0550a8bc1fb0c2a092d5083"
   },
   "work_rules": {
     "parental_hourly": {
@@ -20064,7 +20064,7 @@
           "section": "par. 2.1",
           "quote": "in assenza di una contrattazione collettiva che disciplini compiutamente il congedo parentale su base oraria, i genitori lavoratori dipendenti possono fruire del congedo parentale ad ore in misura pari alla metà dell’orario medio giornaliero"
         },
-        "transformation": "The CCNL text read sets no rule on the parental leave by the hour, nor the hours of a day of leave: the general criterion of art. 32 c. 1-ter D.Lgs. 151/2001 applies (documents read: https://a, sha256 e91271f843086e80780b607d9b62f3f6b7a40d65888fb542ecc8ecfed667d95f; https://w, sha256 c20fa051273aff50e46189f2a39cabf21182270204459181aea96c1cf765896c)."
+        "transformation": "The CCNL text read sets no rule on the parental leave by the hour, nor the hours of a day of leave: the general criterion of art. 32 c. 1-ter D.Lgs. 151/2001 applies (documents read: https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/135749, sha256 e91271f843086e80780b607d9b62f3f6b7a40d65888fb542ecc8ecfed667d95f; https://www.filctemcgil.it/images/download/CONTRATTI/vetro_lampade/260409_VETRO_RINNOVO_ACCORDO_2026-2028_TABELLE.pdf, sha256 c20fa051273aff50e46189f2a39cabf21182270204459181aea96c1cf765896c)."
       }
     },
     "sunday_holidays": {

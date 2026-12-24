@@ -122,6 +122,7 @@ def test_an_apprentice_owes_the_fund_in_place_of_the_fis_and_the_cigs() -> None:
     assert rates["non_ivs_employer"] == Decimal("0.0161") + Decimal("0.0066667")
 
 
+@pytest.mark.census("studi-professionali-confprofessioni")
 def test_an_employer_in_the_bilateral_system_pays_both_funds() -> None:
     """CADIPROF 20 + 2 solidarity, EBIPRO 7 + 2 of the worker; no element."""
     result = _run()
@@ -135,6 +136,7 @@ def test_an_employer_in_the_bilateral_system_pays_both_funds() -> None:
     assert _elements(result) == []
 
 
+@pytest.mark.census("studi-professionali-confprofessioni")
 def test_a_part_timer_owes_the_shares_in_full() -> None:
     """20 of 40 hours: the 29 EUR stay whole."""
     result = _run(hours=20)
@@ -142,6 +144,7 @@ def test_a_part_timer_owes_the_shares_in_full() -> None:
     assert _posted(result, AccountKind.BILATERAL_FUND_EMPLOYER) == Decimal("27.00")
 
 
+@pytest.mark.census("studi-professionali-confprofessioni")
 @pytest.mark.parametrize("funds", [frozenset(), frozenset({"ebipro"})])
 def test_an_employer_outside_the_system_owes_one_element(
     funds: frozenset[str],

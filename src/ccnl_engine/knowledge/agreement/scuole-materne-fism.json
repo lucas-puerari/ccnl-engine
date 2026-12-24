@@ -62,7 +62,7 @@
     "notes": [
       {
         "kind": "info",
-        "text": "CCNL FISM signed 28/05/2025 (sede ASI). Validity 01/09/2023-31/08/2027. Economic accord for 2026-2027 signed 07/07/2026."
+        "text": "CCNL FISM signed 28/05/2025 (sede ASI). Validity 01/01/2024-31/12/2027, normative part included (art. 2, PDF p. 2). The file starts there: the contract before is not read. Economic accord for 2026-2027 signed 07/07/2026."
       },
       {
         "kind": "info",
@@ -74,7 +74,7 @@
       },
       {
         "kind": "info",
-        "text": "HOURLY DIVISOR (Art. 51, PDF p. 38): 160 for the week of 37 hours, 152 for 35, 139 for 32, by Employment.full_time_weekly_hours; not stated, the run takes 37 hours. Art. 56 sets 32 hours for the teachers of the scuola dell'infanzia and 35 for the educators and the teachers of other subjects: state the week for them. Their pay is the whole one of the level, so 32 or 35 hours are a full time, not a part time. Another week has no divisor and its hour is refused."
+        "text": "HOURLY DIVISOR (Art. 51, PDF p. 38): 160 for the week of 37 hours, 152 for 35, 139 for 32, by Employment.full_time_weekly_hours; not stated, the run takes 37 hours, with a notice on levels V and VI. Art. 56 sets 32 hours for the teachers of the scuola dell'infanzia and 35 for the educators and the teachers of other subjects: state the week for them. Their pay is the whole one of the level, so 32 or 35 hours are a full time, not a part time. Another week has no divisor and its hour is refused."
       },
       {
         "kind": "info",
@@ -421,28 +421,6 @@
         ]
       },
       {
-        "id": "2026-12-23-ai-scuole-materne-fism-renewal-increase",
-        "date": "2026-12-23",
-        "reviewer": "claude-opus-5-6",
-        "reviewer_kind": "ai",
-        "scope": "Signing date and first tranche of the renewal that set the minimo tabellare in force, read in the agreement.",
-        "independence": "same_process",
-        "checked": [
-          "renewals"
-        ],
-        "outcome": "corrected",
-        "sources": [
-          {
-            "url": "https://fism.net/wp-content/uploads/2026/06/28-05-25-ccnl-24-27-definitivo-con-firme.pdf",
-            "sha256": "07c84a5b92ff81e1d119ff08836972e8b1e382c7cce804e3eeb79234ec6b5a36"
-          }
-        ],
-        "findings": [
-          "The renewal is inside the signing window of L. 199/2025 art. 1 c. 7: the increment of the minimo is measured, and the 5% substitute tax applies to an eligible worker.",
-          "The economic accord of 7 July 2026 is the second biennium of the same CCNL: its tranches are measured on the same minimo."
-        ]
-      },
-      {
         "id": "2026-12-23-ai-scuole-materne-fism-hourly-divisors",
         "date": "2026-12-23",
         "reviewer": "claude-opus-5-6",
@@ -463,6 +441,53 @@
           "The weeks shorter than the one of the general divisor took that divisor with no warning: the hours of overtime, night and holiday work of those workers were underpaid.",
           "The overtime was at 35%, 40%, 50% and 60% from an unverified source. Art. 61 d) sets 25% on a weekday, 40% at night, 75% on a holiday and 100% on a holiday at night: weekdays were overpaid, holidays underpaid."
         ]
+      },
+      {
+        "id": "2026-12-23-ai-scuole-materne-fism-usual-weeks",
+        "date": "2026-12-23",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Arts. 2, 34, 42, 44 and 56 (PDF pp. 2, 28-29, 33-34 and 39): the start of the contract, what rests on it, and the levels whose staff has a week shorter than 37 hours.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules",
+          "parameters",
+          "levels"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://fism.net/wp-content/uploads/2026/06/28-05-25-ccnl-24-27-definitivo-con-firme.pdf",
+            "sha256": "07c84a5b92ff81e1d119ff08836972e8b1e382c7cce804e3eeb79234ec6b5a36"
+          }
+        ],
+        "findings": [
+          "The contract runs from 1 January 2024 (art. 2), normative part included: the file starts there, no longer on 1 September 2023, and the night and holiday work no longer in 2000. The rules of the contract before are not read.",
+          "The first column of the pay table is of the contract before, in force from 1 September 2023: art. 42 prints it as the base until 31 May 2025 (p. 33), and it is kept from 1 January 2024 with its own date in the provenance.",
+          "Added: the levels of each week, for the notice of a week not stated."
+        ]
+      },
+      {
+        "id": "2026-12-23-ai-scuole-materne-fism-renewal-increase",
+        "date": "2026-12-23",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Signing date and first tranche of the renewal that set the minimo tabellare in force, read in the agreement.",
+        "independence": "same_process",
+        "checked": [
+          "renewals"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://fism.net/wp-content/uploads/2026/06/28-05-25-ccnl-24-27-definitivo-con-firme.pdf",
+            "sha256": "07c84a5b92ff81e1d119ff08836972e8b1e382c7cce804e3eeb79234ec6b5a36"
+          }
+        ],
+        "findings": [
+          "The renewal is inside the signing window of L. 199/2025 art. 1 c. 7: the increment of the minimo is measured, and the 5% substitute tax applies to an eligible worker.",
+          "The economic accord of 7 July 2026 is the second biennium of the same CCNL: its tranches are measured on the same minimo."
+        ]
       }
     ]
   },
@@ -470,7 +495,7 @@
     "hourly_divisor": {
       "periods": [
         {
-          "valid_from": "2023-09-01",
+          "valid_from": "2024-01-01",
           "valid_until": null,
           "value": "160"
         }
@@ -479,7 +504,7 @@
     "additional_months": {
       "periods": [
         {
-          "valid_from": "2023-09-01",
+          "valid_from": "2024-01-01",
           "valid_until": null,
           "value": "13",
           "provenance": {
@@ -509,7 +534,7 @@
         "I": {
           "periods": [
             {
-              "valid_from": "2023-09-01",
+              "valid_from": "2024-01-01",
               "valid_until": null,
               "value": "0.00"
             }
@@ -518,7 +543,7 @@
         "II": {
           "periods": [
             {
-              "valid_from": "2023-09-01",
+              "valid_from": "2024-01-01",
               "valid_until": null,
               "value": "0.00"
             }
@@ -527,7 +552,7 @@
         "III": {
           "periods": [
             {
-              "valid_from": "2023-09-01",
+              "valid_from": "2024-01-01",
               "valid_until": null,
               "value": "0.00"
             }
@@ -536,7 +561,7 @@
         "IV": {
           "periods": [
             {
-              "valid_from": "2023-09-01",
+              "valid_from": "2024-01-01",
               "valid_until": null,
               "value": "0.00"
             }
@@ -545,7 +570,7 @@
         "V": {
           "periods": [
             {
-              "valid_from": "2023-09-01",
+              "valid_from": "2024-01-01",
               "valid_until": null,
               "value": "0.00"
             }
@@ -554,7 +579,7 @@
         "VI": {
           "periods": [
             {
-              "valid_from": "2023-09-01",
+              "valid_from": "2024-01-01",
               "valid_until": null,
               "value": "0.00"
             }
@@ -563,7 +588,7 @@
         "VII": {
           "periods": [
             {
-              "valid_from": "2023-09-01",
+              "valid_from": "2024-01-01",
               "valid_until": null,
               "value": "0.00"
             }
@@ -572,7 +597,7 @@
         "VIII": {
           "periods": [
             {
-              "valid_from": "2023-09-01",
+              "valid_from": "2024-01-01",
               "valid_until": null,
               "value": "0.00"
             }
@@ -600,7 +625,7 @@
       "apprentice_amount": {
         "periods": [
           {
-            "valid_from": "2023-09-01",
+            "valid_from": "2024-01-01",
             "valid_until": null,
             "value": "0.00",
             "provenance": {
@@ -653,7 +678,7 @@
           "method": "ai",
           "model": "claude-opus-5-5",
           "extraction_timestamp": "2026-10-18T11:00:00Z",
-          "effective_from": "2023-09-01",
+          "effective_from": "2024-01-01",
           "verified_by": "claude-opus-5-5",
           "verified_at": "2026-10-18T11:00:00Z",
           "verification_status": "verified",
@@ -690,7 +715,7 @@
       "base_salary": {
         "periods": [
           {
-            "valid_from": "2023-09-01",
+            "valid_from": "2024-01-01",
             "valid_until": "2025-06-01",
             "value": "1381.82",
             "provenance": {
@@ -848,7 +873,7 @@
           "monthly": {
             "periods": [
               {
-                "valid_from": "2023-09-01",
+                "valid_from": "2024-01-01",
                 "valid_until": "2025-09-01",
                 "gap_kind": "not_applicable"
               },
@@ -925,7 +950,7 @@
           "monthly": {
             "periods": [
               {
-                "valid_from": "2023-09-01",
+                "valid_from": "2024-01-01",
                 "valid_until": "2025-09-01",
                 "gap_kind": "not_applicable"
               },
@@ -1023,7 +1048,7 @@
       "base_salary": {
         "periods": [
           {
-            "valid_from": "2023-09-01",
+            "valid_from": "2024-01-01",
             "valid_until": "2025-06-01",
             "value": "1435.96",
             "provenance": {
@@ -1181,7 +1206,7 @@
           "monthly": {
             "periods": [
               {
-                "valid_from": "2023-09-01",
+                "valid_from": "2024-01-01",
                 "valid_until": "2025-09-01",
                 "gap_kind": "not_applicable"
               },
@@ -1258,7 +1283,7 @@
           "monthly": {
             "periods": [
               {
-                "valid_from": "2023-09-01",
+                "valid_from": "2024-01-01",
                 "valid_until": "2025-09-01",
                 "gap_kind": "not_applicable"
               },
@@ -1356,7 +1381,7 @@
       "base_salary": {
         "periods": [
           {
-            "valid_from": "2023-09-01",
+            "valid_from": "2024-01-01",
             "valid_until": "2025-06-01",
             "value": "1438.04",
             "provenance": {
@@ -1514,7 +1539,7 @@
           "monthly": {
             "periods": [
               {
-                "valid_from": "2023-09-01",
+                "valid_from": "2024-01-01",
                 "valid_until": "2025-09-01",
                 "gap_kind": "not_applicable"
               },
@@ -1591,7 +1616,7 @@
           "monthly": {
             "periods": [
               {
-                "valid_from": "2023-09-01",
+                "valid_from": "2024-01-01",
                 "valid_until": "2025-09-01",
                 "gap_kind": "not_applicable"
               },
@@ -1689,7 +1714,7 @@
       "base_salary": {
         "periods": [
           {
-            "valid_from": "2023-09-01",
+            "valid_from": "2024-01-01",
             "valid_until": "2025-06-01",
             "value": "1484.05",
             "provenance": {
@@ -1847,7 +1872,7 @@
           "monthly": {
             "periods": [
               {
-                "valid_from": "2023-09-01",
+                "valid_from": "2024-01-01",
                 "valid_until": "2025-09-01",
                 "gap_kind": "not_applicable"
               },
@@ -1924,7 +1949,7 @@
           "monthly": {
             "periods": [
               {
-                "valid_from": "2023-09-01",
+                "valid_from": "2024-01-01",
                 "valid_until": "2025-09-01",
                 "gap_kind": "not_applicable"
               },
@@ -2022,7 +2047,7 @@
       "base_salary": {
         "periods": [
           {
-            "valid_from": "2023-09-01",
+            "valid_from": "2024-01-01",
             "valid_until": "2025-06-01",
             "value": "1564.87",
             "provenance": {
@@ -2180,7 +2205,7 @@
           "monthly": {
             "periods": [
               {
-                "valid_from": "2023-09-01",
+                "valid_from": "2024-01-01",
                 "valid_until": "2025-09-01",
                 "gap_kind": "not_applicable"
               },
@@ -2257,7 +2282,7 @@
           "monthly": {
             "periods": [
               {
-                "valid_from": "2023-09-01",
+                "valid_from": "2024-01-01",
                 "valid_until": "2025-09-01",
                 "gap_kind": "not_applicable"
               },
@@ -2355,7 +2380,7 @@
       "base_salary": {
         "periods": [
           {
-            "valid_from": "2023-09-01",
+            "valid_from": "2024-01-01",
             "valid_until": "2025-06-01",
             "value": "1584.55",
             "provenance": {
@@ -2513,7 +2538,7 @@
           "monthly": {
             "periods": [
               {
-                "valid_from": "2023-09-01",
+                "valid_from": "2024-01-01",
                 "valid_until": "2025-09-01",
                 "gap_kind": "not_applicable"
               },
@@ -2590,7 +2615,7 @@
           "monthly": {
             "periods": [
               {
-                "valid_from": "2023-09-01",
+                "valid_from": "2024-01-01",
                 "valid_until": "2025-09-01",
                 "gap_kind": "not_applicable"
               },
@@ -2688,7 +2713,7 @@
       "base_salary": {
         "periods": [
           {
-            "valid_from": "2023-09-01",
+            "valid_from": "2024-01-01",
             "valid_until": "2025-06-01",
             "value": "1740.88",
             "provenance": {
@@ -2846,7 +2871,7 @@
           "monthly": {
             "periods": [
               {
-                "valid_from": "2023-09-01",
+                "valid_from": "2024-01-01",
                 "valid_until": "2025-09-01",
                 "gap_kind": "not_applicable"
               },
@@ -2923,7 +2948,7 @@
           "monthly": {
             "periods": [
               {
-                "valid_from": "2023-09-01",
+                "valid_from": "2024-01-01",
                 "valid_until": "2025-09-01",
                 "gap_kind": "not_applicable"
               },
@@ -3021,7 +3046,7 @@
       "base_salary": {
         "periods": [
           {
-            "valid_from": "2023-09-01",
+            "valid_from": "2024-01-01",
             "valid_until": "2025-06-01",
             "value": "1780.26",
             "provenance": {
@@ -3179,7 +3204,7 @@
           "monthly": {
             "periods": [
               {
-                "valid_from": "2023-09-01",
+                "valid_from": "2024-01-01",
                 "valid_until": "2025-09-01",
                 "gap_kind": "not_applicable"
               },
@@ -3256,7 +3281,7 @@
           "monthly": {
             "periods": [
               {
-                "valid_from": "2023-09-01",
+                "valid_from": "2024-01-01",
                 "valid_until": "2025-09-01",
                 "gap_kind": "not_applicable"
               },
@@ -3402,11 +3427,11 @@
   "ruleset": {
     "id": "ccnl/scuole-materne-fism",
     "version": "2026.2",
-    "effective_from": "2023-09-01",
+    "effective_from": "2024-01-01",
     "effective_until": null,
     "source": "https://fism.net/wp-content/uploads/2026/06/28-05-25-ccnl-24-27-definitivo-con-firme.pdf",
     "verification_status": "verified",
-    "source_hash": "7f4fbe4dc0f7a8ffa115205cad035274dcc1b30b47da678fd41f60890cb75eb5",
+    "source_hash": "75bfdc5eb5c410e5b0897fd01c28ec9105aaf9faff75237a0f1f8fb77145f994",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -3647,7 +3672,11 @@
               "verification_status": "verified",
               "review_id": "2026-12-23-ai-scuole-materne-fism-hourly-divisors"
             }
-          }
+          },
+          "usual_levels": [
+            "V",
+            "VI"
+          ]
         },
         {
           "weekly_hours": 32,
@@ -3677,7 +3706,10 @@
               "verification_status": "verified",
               "review_id": "2026-12-23-ai-scuole-materne-fism-hourly-divisors"
             }
-          }
+          },
+          "usual_levels": [
+            "VI"
+          ]
         }
       ],
       "supplement_bands": [
@@ -3688,7 +3720,7 @@
           "rate": {
             "periods": [
               {
-                "valid_from": "2000-01-01",
+                "valid_from": "2024-01-01",
                 "valid_until": null,
                 "value": "0.25"
               }
@@ -3729,7 +3761,7 @@
           "rate": {
             "periods": [
               {
-                "valid_from": "2000-01-01",
+                "valid_from": "2024-01-01",
                 "valid_until": null,
                 "value": "0.25"
               }
@@ -3770,7 +3802,7 @@
           "rate": {
             "periods": [
               {
-                "valid_from": "2000-01-01",
+                "valid_from": "2024-01-01",
                 "valid_until": null,
                 "value": "0.25"
               }
@@ -3904,6 +3936,20 @@
       "on_coincident_holiday": false,
       "exclude_compensatory_rest_day": false,
       "fourth_november_on_sunday": false,
+      "permit_on_request": [
+        "01-01",
+        "01-06",
+        "04-25",
+        "05-01",
+        "06-02",
+        "08-15",
+        "11-01",
+        "11-04",
+        "12-08",
+        "12-25",
+        "12-26",
+        "patron"
+      ],
       "provenance": {
         "status": "derived",
         "location": {
@@ -3918,7 +3964,7 @@
           "section": "art. 65",
           "quote": "La festività civile del 4 novembre, spostata alla prima domenica successiva, secondo quanto disposto dalla legge n. 54/1977, e le festività religiose e civili coincidenti con la domenica vengono retribuite con un 26mo della retribuzione globale oltre la normale retribuzione o, su richiesta del lavoratore, con permessi retribuiti"
         },
-        "transformation": "L'art. 65 prevede una quota aggiuntiva pari a 1/26 della retribuzione globale per il 4 novembre spostato alla prima domenica successiva (11-04) e per le festività religiose e civili coincidenti con la domenica. Le festività sono quelle elencate all'art. 61 lett. b (PDF p. 41), incluso il Santo Patrono, considerato festivo anche dall'art. 65 (PDF p. 43); il lunedì di Pasqua non può coincidere con la domenica. Nessuna estensione al riposo settimanale, al sabato o alle festività coincidenti tra loro è indicata.",
+        "transformation": "L'art. 65 prevede una quota aggiuntiva pari a 1/26 della retribuzione globale per il 4 novembre spostato alla prima domenica successiva (11-04) e per le festività religiose e civili coincidenti con la domenica. Le festività sono quelle elencate all'art. 61 lett. b (PDF p. 41), incluso il Santo Patrono, considerato festivo anche dall'art. 65 (PDF p. 43); il lunedì di Pasqua non può coincidere con la domenica. Su richiesta del lavoratore ciascuna si prende con un permesso retribuito, al posto del ventiseiesimo. Nessuna estensione al riposo settimanale, al sabato o alle festività coincidenti tra loro è indicata.",
         "extraction": {
           "method": "ai",
           "model": "gpt-6-sol",
@@ -3990,7 +4036,7 @@
           "italy": {
             "periods": [
               {
-                "valid_from": "2023-09-01",
+                "valid_from": "2024-01-01",
                 "valid_until": null,
                 "value": "10.00"
               }
@@ -3999,7 +4045,7 @@
           "abroad": {
             "periods": [
               {
-                "valid_from": "2023-09-01",
+                "valid_from": "2024-01-01",
                 "valid_until": null,
                 "value": "10.00"
               }
@@ -4012,7 +4058,7 @@
           "italy": {
             "periods": [
               {
-                "valid_from": "2023-09-01",
+                "valid_from": "2024-01-01",
                 "valid_until": null,
                 "value": "20.00"
               }
@@ -4021,7 +4067,7 @@
           "abroad": {
             "periods": [
               {
-                "valid_from": "2023-09-01",
+                "valid_from": "2024-01-01",
                 "valid_until": null,
                 "value": "20.00"
               }
@@ -4055,7 +4101,7 @@
           "verified_at": "2026-11-28T00:00:00Z",
           "verification_status": "verified",
           "review_id": "2026-11-28-ai-fism-travel",
-          "effective_from": "2023-09-01"
+          "effective_from": "2024-01-01"
         }
       }
     },

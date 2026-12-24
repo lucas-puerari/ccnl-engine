@@ -29,17 +29,19 @@ _PAY = MonthPay(
 
 
 @pytest.mark.parametrize(
-    "name",
+    ("name", "plain", "patron"),
     [
-        "ced-assoced",
-        "istituzioni-servizi-socio-assistenziali-anaste",
-        "studi-professionali-confprofessioni",
+        ("ced-assoced", "0", "20"),
+        ("istituzioni-servizi-socio-assistenziali-anaste", "0", "20"),
+        ("studi-professionali-confprofessioni", "220", "232.90"),
     ],
 )
-def test_maternity_march_patron_top_up(name: str) -> None:
+def test_maternity_march_patron_top_up(name: str, plain: str, patron: str) -> None:
     """March: 31 INPS days x 80 = 2480; 19 March adds 100 - 80 = 20.
 
     No local date gives zero holiday top-up; an unstated date is never guessed.
+    Studi tops the month up to 90% (art. 113): 2700 - 2480 = 220, 7.10 a day,
+    and the holiday the rest, 12.90.
     """
     rules = load_ccnl(name).work_rules
     assert rules is not None
@@ -47,7 +49,7 @@ def test_maternity_march_patron_top_up(name: str) -> None:
     maternity = rules.insured_absence.maternity
     assert maternity is not None
     assert maternity.holiday is not None
-    for local, expected in ((None, Decimal(0)), ("03-19", Decimal(20))):
+    for local, expected in ((None, Decimal(plain)), ("03-19", Decimal(patron))):
         holidays = maternity.holiday.holidays(_FIRST, _LAST, local)
         result = maternity_pay(
             _FIRST,

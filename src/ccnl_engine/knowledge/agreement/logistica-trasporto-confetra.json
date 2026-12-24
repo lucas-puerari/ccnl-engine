@@ -1782,6 +1782,7 @@
             ]
           },
           "role": "maneggio_denaro",
+          "uncommon_role": true,
           "percentage_rate": "0.04",
           "percentage_base_allowances": [
             "EPA",
@@ -1834,6 +1835,7 @@
             ]
           },
           "role": "maneggio_denaro",
+          "uncommon_role": true,
           "percentage_rate": "0.04",
           "percentage_base_allowances": [
             "EPA",
@@ -2566,6 +2568,7 @@
             ]
           },
           "role": "maneggio_denaro",
+          "uncommon_role": true,
           "percentage_rate": "0.04",
           "percentage_base_allowances": [
             "EPA",
@@ -2619,6 +2622,7 @@
             ]
           },
           "role": "maneggio_denaro",
+          "uncommon_role": true,
           "percentage_rate": "0.04",
           "percentage_base_allowances": [
             "EPA",
@@ -3331,6 +3335,7 @@
             ]
           },
           "role": "cassiere",
+          "uncommon_role": true,
           "percentage_rate": "0.05",
           "percentage_base_allowances": [
             "EPA",
@@ -3384,6 +3389,7 @@
             ]
           },
           "role": "cassiere",
+          "uncommon_role": true,
           "percentage_rate": "0.05",
           "percentage_base_allowances": [
             "EPA",
@@ -3436,6 +3442,7 @@
             ]
           },
           "role": "maneggio_denaro",
+          "uncommon_role": true,
           "excluded_roles": [
             "cassiere"
           ],
@@ -3492,6 +3499,7 @@
             ]
           },
           "role": "maneggio_denaro",
+          "uncommon_role": true,
           "excluded_roles": [
             "cassiere"
           ],
@@ -4121,6 +4129,7 @@
             ]
           },
           "role": "maneggio_denaro",
+          "uncommon_role": true,
           "percentage_rate": "0.04",
           "percentage_base_allowances": [
             "EPA",
@@ -4173,6 +4182,7 @@
             ]
           },
           "role": "maneggio_denaro",
+          "uncommon_role": true,
           "percentage_rate": "0.04",
           "percentage_base_allowances": [
             "EPA",
@@ -6636,6 +6646,7 @@
             ]
           },
           "role": "cassiere",
+          "uncommon_role": true,
           "percentage_rate": "0.05",
           "percentage_base_allowances": [
             "EPA",
@@ -6689,6 +6700,7 @@
             ]
           },
           "role": "cassiere",
+          "uncommon_role": true,
           "percentage_rate": "0.05",
           "percentage_base_allowances": [
             "EPA",
@@ -6741,6 +6753,7 @@
             ]
           },
           "role": "maneggio_denaro",
+          "uncommon_role": true,
           "excluded_roles": [
             "cassiere"
           ],
@@ -6797,6 +6810,7 @@
             ]
           },
           "role": "maneggio_denaro",
+          "uncommon_role": true,
           "excluded_roles": [
             "cassiere"
           ],
@@ -9303,6 +9317,7 @@
             ]
           },
           "role": "cassiere",
+          "uncommon_role": true,
           "percentage_rate": "0.05",
           "percentage_base_allowances": [
             "EPA",
@@ -9357,6 +9372,7 @@
             ]
           },
           "role": "cassiere",
+          "uncommon_role": true,
           "percentage_rate": "0.05",
           "percentage_base_allowances": [
             "EPA",
@@ -9410,6 +9426,7 @@
             ]
           },
           "role": "maneggio_denaro",
+          "uncommon_role": true,
           "excluded_roles": [
             "cassiere"
           ],
@@ -9467,6 +9484,7 @@
             ]
           },
           "role": "maneggio_denaro",
+          "uncommon_role": true,
           "excluded_roles": [
             "cassiere"
           ],
@@ -9694,7 +9712,7 @@
     "effective_until": null,
     "source": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
     "verification_status": "unverified",
-    "source_hash": "140956493170d509005ce2d2dacce63c4a6cbdd5c9ee9af2a435a9fd12ed2402",
+    "source_hash": "549475643d95800b586b831324ca9a6cc56f98b50700d4b2394c6577417a29f7",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -13383,7 +13401,7 @@
           "section": "par. 2.1",
           "quote": "in assenza di una contrattazione collettiva che disciplini compiutamente il congedo parentale su base oraria, i genitori lavoratori dipendenti possono fruire del congedo parentale ad ore in misura pari alla metà dell’orario medio giornaliero"
         },
-        "transformation": "The CCNL text read sets no rule on the parental leave by the hour, nor the hours of a day of leave: the general criterion of art. 32 c. 1-ter D.Lgs. 151/2001 applies (documents read: https://w, sha256 21e031149265d3fef7625b1fc0c76a745f39d1f8a18f5db450ecaf74c45eca3d)."
+        "transformation": "The CCNL text read sets no rule on the parental leave by the hour, nor the hours of a day of leave: the general criterion of art. 32 c. 1-ter D.Lgs. 151/2001 applies (documents read: https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf, sha256 99d743d0924958c9cea8e80ec97377763090ad2b3b84d1a4bb8aa5900f0d6e24)."
       }
     },
     "union_dues": {
@@ -16130,6 +16148,31 @@
         ]
       },
       {
+        "id": "2026-12-23-ai-logistica-trasporto-confetra-cash-role",
+        "date": "2026-12-23",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Whether the cash allowance belongs to a common job of the level.",
+        "independence": "same_process",
+        "checked": [
+          "levels[*].fixed_allowances[INDENNITA_CASSA]",
+          "levels[*].fixed_allowances[INDENNITA_CASSA_SEZIONE_SECONDA]",
+          "levels[*].fixed_allowances[MANEGGIO_DENARO]",
+          "levels[*].fixed_allowances[MANEGGIO_DENARO_SEZIONE_SECONDA]"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
+            "sha256": "99d743d0924958c9cea8e80ec97377763090ad2b3b84d1a4bb8aa5900f0d6e24"
+          }
+        ],
+        "findings": [
+          "Art. 15 (p. 40): the cassiere, and the others who 'hanno normalmente maneggio di denaro'. The job lists name the cassiere principale at level 1 (p. 18), the cassieri at level 2 (p. 19), the impiegati addetti alla cassa at level 3 (p. 21) and, for the staff in service, the fattorini who collect invoices at level 4 (p. 23). The block stays there.",
+          "At the levels 6J, 6, 5, 4J, 3S, Q a run without the roles has a notice in place of a block. No amount changes."
+        ]
+      },
+      {
         "id": "2026-12-24-ai-logistica-trasporto-confetra-contract-week",
         "date": "2026-12-24",
         "reviewer": "claude-opus-5-6",
@@ -16328,6 +16371,61 @@
           "The example in the note of the work injury was on the week of 40 hours: the figures are now those of 39.",
           "The staff of the general warehouses in service in 1975 kept 22 days of ferie instead of 25.",
           "The staff of the general warehouses in service on 30 December 1983 was paid the increments of the table instead of its frozen ones."
+        ]
+      },
+      {
+        "id": "2026-12-24-ai-logistica-trasporto-confetra-renewal-increments",
+        "date": "2026-12-24",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "The renewal of 6 December 2024 for the 5% of L. 199/2025 art. 1 c. 7: the minimo before it (tables of pp. 80-81, each value less the increase printed) and the EPA it created (p. 82), against circ. 2/E/2026 par. 1.",
+        "independence": "same_process",
+        "checked": [
+          "parameters.renewals"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.agenziaentrate.gov.it/portale/documents/20143/9680913/Circolare+n.+2+del+24+febbraio+2026.pdf/a340d513-97f7-061b-108f-cbf31ceb21d9",
+            "sha256": "5847d45c1c1c7f21b4574bf2487289ac4268fb14b661f5165efe2a73030109d1"
+          },
+          {
+            "url": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
+            "sha256": "99d743d0924958c9cea8e80ec97377763090ad2b3b84d1a4bb8aa5900f0d6e24"
+          }
+        ],
+        "findings": [
+          "The file listed no renewal, so every run of an eligible worker had a blocker and the ordinary IRPEF on the whole pay."
+        ]
+      },
+      {
+        "id": "2026-12-24-gpt-logistica-trasporto-confetra-renewal-increments-recheck",
+        "date": "2026-12-24",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "scope": "The circular on the 5%, the tables of pp. 80-82 and arts. 15, 38 and 45, on the page images alone, without the data nor our reasoning.",
+        "independence": "separate_model",
+        "checked": [
+          "parameters.renewals"
+        ],
+        "rechecks": [
+          "2026-12-24-ai-logistica-trasporto-confetra-renewal-increments"
+        ],
+        "outcome": "flagged",
+        "sources": [
+          {
+            "url": "https://www.agenziaentrate.gov.it/portale/documents/20143/9680913/Circolare+n.+2+del+24+febbraio+2026.pdf/a340d513-97f7-061b-108f-cbf31ceb21d9",
+            "sha256": "5847d45c1c1c7f21b4574bf2487289ac4268fb14b661f5165efe2a73030109d1"
+          },
+          {
+            "url": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
+            "sha256": "99d743d0924958c9cea8e80ec97377763090ad2b3b84d1a4bb8aa5900f0d6e24"
+          }
+        ],
+        "findings": [
+          "Every minimo before the renewal is the one in the data, but for level 6: the reader took the increase as 74.23. The page image, read again, prints (+74,33): 1,592.38 - 74.33 = 1,518.05, the amount in the data.",
+          "The EPA is part of the increase and has effect on every institute, so its increase is under the 5% in the twelve months, the 13th and the 14th. The reader notes that no page says it did not exist before: the increase of 120.00 at B3 and 90.00 at 3S against the same EPA in the last table answers it.",
+          "OPEN: the circular does not name an allowance measured on the minimo. For the 5%: the allowance rises with the minimo, it is monthly pay, and it is not on the list of what is excluded. Against: the circular speaks of increases 'previsti dai rinnovi contrattuali interessati', and the renewal does not state this one. The reader calls the 5% on the share of the renewal plausible and not certain."
         ]
       },
       {
@@ -16802,58 +16900,78 @@
         ]
       },
       {
-        "id": "2026-12-24-ai-logistica-trasporto-confetra-renewal-increments",
+        "id": "2026-12-24-ai-logistica-trasporto-confetra-maternity-months",
         "date": "2026-12-24",
         "reviewer": "claude-opus-5-6",
         "reviewer_kind": "ai",
-        "scope": "The renewal of 6 December 2024 for the 5% of L. 199/2025 art. 1 c. 7: the minimo before it (tables of pp. 80-81, each value less the increase printed) and the EPA it created (p. 82), against circ. 2/E/2026 par. 1.",
+        "scope": "How long the maternity top-up lasts: art. 64 c. 1 b) and c. 2, p. 90, on the page image.",
         "independence": "same_process",
         "checked": [
-          "parameters.renewals"
+          "work_rules.insured_absence.maternity"
         ],
         "outcome": "corrected",
         "sources": [
           {
-            "url": "https://www.agenziaentrate.gov.it/portale/documents/20143/9680913/Circolare+n.+2+del+24+febbraio+2026.pdf/a340d513-97f7-061b-108f-cbf31ceb21d9",
-            "sha256": "5847d45c1c1c7f21b4574bf2487289ac4268fb14b661f5165efe2a73030109d1"
-          },
-          {
             "url": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
             "sha256": "99d743d0924958c9cea8e80ec97377763090ad2b3b84d1a4bb8aa5900f0d6e24"
           }
         ],
         "findings": [
-          "The file listed no renewal, so every run of an eligible worker had a blocker and the ordinary IRPEF on the whole pay."
+          "The clause counts months, 'per i primi 5 mesi della sua assenza ed il 50% di essa per il 6° mese'. The file counted 150 days and 30: the full top-up ended up to three days early, and the sixth month had 30 days whatever its length."
         ]
       },
       {
-        "id": "2026-12-24-gpt-logistica-trasporto-confetra-renewal-increments-recheck",
+        "id": "2026-12-24-ai-logistica-trasporto-confetra-injury-months",
         "date": "2026-12-24",
-        "reviewer": "gpt-6-sol",
+        "reviewer": "claude-opus-5-6",
         "reviewer_kind": "ai",
-        "scope": "The circular on the 5%, the tables of pp. 80-82 and arts. 15, 38 and 45, on the page images alone, without the data nor our reasoning.",
-        "independence": "separate_model",
+        "scope": "The months of the treatment of a sickness and of an injury: art. 63 A cc. 8 and 12, B cc. 5 bis and 6, pp. 88 and 89, on the page images.",
+        "independence": "same_process",
         "checked": [
-          "parameters.renewals"
+          "work_rules.insured_absence.injury",
+          "work_rules.sickness_rules"
         ],
-        "rechecks": [
-          "2026-12-24-ai-logistica-trasporto-confetra-renewal-increments"
-        ],
-        "outcome": "flagged",
+        "outcome": "corrected",
         "sources": [
-          {
-            "url": "https://www.agenziaentrate.gov.it/portale/documents/20143/9680913/Circolare+n.+2+del+24+febbraio+2026.pdf/a340d513-97f7-061b-108f-cbf31ceb21d9",
-            "sha256": "5847d45c1c1c7f21b4574bf2487289ac4268fb14b661f5165efe2a73030109d1"
-          },
           {
             "url": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
             "sha256": "99d743d0924958c9cea8e80ec97377763090ad2b3b84d1a4bb8aa5900f0d6e24"
           }
         ],
         "findings": [
-          "Every minimo before the renewal is the one in the data, but for level 6: the reader took the increase as 74.23. The page image, read again, prints (+74,33): 1,592.38 - 74.33 = 1,518.05, the amount in the data.",
-          "The EPA is part of the increase and has effect on every institute, so its increase is under the 5% in the twelve months, the 13th and the 14th. The reader notes that no page says it did not exist before: the increase of 120.00 at B3 and 90.00 at 3S against the same EPA in the last table answers it.",
-          "OPEN: the circular does not name an allowance measured on the minimo. For the 5%: the allowance rises with the minimo, it is monthly pay, and it is not on the list of what is excluded. Against: the circular speaks of increases 'previsti dai rinnovi contrattuali interessati', and the renewal does not state this one. The reader calls the 5% on the share of the renewal plausible and not certain."
+          "Injury: 'per 3 mesi e della metà di essa per altri 5 mesi' and 'per 5 mesi [...] per altri 7' were counted as 90, 240, 150 and 360 days. They are months of the calendar now.",
+          "Sickness: the months stay of 30 days, since c. 8 adds up separate absences. The other reading is declared with its amount."
+        ]
+      },
+      {
+        "id": "2026-12-24-ai-logistica-trasporto-confetra-corrections",
+        "date": "2026-12-24",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Months of a sickness (art. 63 A), unpaid hours (art. 61 c. 3), holidays in an unpaid leave (arts. 20, 21, 26, 54, 60, 63 A, 71, 77, 78) and the share of the FASC of the FAI members (art. 66), on the signed text.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.sickness_rules",
+          "work_rules.legacy_section_sickness_rules",
+          "work_rules.absence_rules",
+          "work_rules.legacy_section_absence_rules",
+          "work_rules.sunday_holidays",
+          "parameters.health_funds[fasc]",
+          "parameters.employer_options[fund_association_share]"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
+            "sha256": "99d743d0924958c9cea8e80ec97377763090ad2b3b84d1a4bb8aa5900f0d6e24"
+          }
+        ],
+        "findings": [
+          "Sickness: 'per 3 mesi [...] per altri 5 mesi' were always months of 30 days. One unbroken sickness counts them on the calendar now; c. 8 adds up the separate absences, which keep 30 days.",
+          "A holiday on a day off was paid in the leaves of arts. 26, 54, 63 A c. 9 and 78, which owe no pay.",
+          "FASC: the firms that are members of the FAI were charged 3.1%; the nota a verbale takes 0.6 off.",
+          "Unpaid hours: 176 hours of a month with one day worked took its pay too. The day keeps its quota; the other reading is declared.",
+          "The leave and the suspension after the comporto (art. 63 A cc. 9 and 11, arts. 77 c. 10 and 78 c. 1) were not in the file: added, with the TFR of the suspension on the full pay."
         ]
       },
       {
@@ -16908,27 +17026,6 @@
         ]
       },
       {
-        "id": "2026-12-24-ai-logistica-trasporto-confetra-maternity-months",
-        "date": "2026-12-24",
-        "reviewer": "claude-opus-5-6",
-        "reviewer_kind": "ai",
-        "scope": "How long the maternity top-up lasts: art. 64 c. 1 b) and c. 2, p. 90, on the page image.",
-        "independence": "same_process",
-        "checked": [
-          "work_rules.insured_absence.maternity"
-        ],
-        "outcome": "corrected",
-        "sources": [
-          {
-            "url": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
-            "sha256": "99d743d0924958c9cea8e80ec97377763090ad2b3b84d1a4bb8aa5900f0d6e24"
-          }
-        ],
-        "findings": [
-          "The clause counts months, 'per i primi 5 mesi della sua assenza ed il 50% di essa per il 6° mese'. The file counted 150 days and 30: the full top-up ended up to three days early, and the sixth month had 30 days whatever its length."
-        ]
-      },
-      {
         "id": "2026-12-24-gpt-logistica-trasporto-confetra-maternity-months-recheck",
         "date": "2026-12-24",
         "reviewer": "gpt-6-sol",
@@ -16952,29 +17049,6 @@
           "Confirmed: five months in full and the sixth at 50%, counted in months from the first day of the leave, an early interdiction included; the page prints no conversion into days. The reader gives the same dates as the engine: from 1 July 2026 to 30 November and 31 December, from 15 January to 14 June and 14 July.",
           "OPEN: whether the months go on in a parental leave. The page neither says so nor excludes it. The file counts them, the reading that favours the worker, and declares the other with its amount.",
           "OPEN: 'ad ogni fine mese' could also count payroll months, which parts from the file only in a leave that starts after the first of a month."
-        ]
-      },
-      {
-        "id": "2026-12-24-ai-logistica-trasporto-confetra-injury-months",
-        "date": "2026-12-24",
-        "reviewer": "claude-opus-5-6",
-        "reviewer_kind": "ai",
-        "scope": "The months of the treatment of a sickness and of an injury: art. 63 A cc. 8 and 12, B cc. 5 bis and 6, pp. 88 and 89, on the page images.",
-        "independence": "same_process",
-        "checked": [
-          "work_rules.insured_absence.injury",
-          "work_rules.sickness_rules"
-        ],
-        "outcome": "corrected",
-        "sources": [
-          {
-            "url": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
-            "sha256": "99d743d0924958c9cea8e80ec97377763090ad2b3b84d1a4bb8aa5900f0d6e24"
-          }
-        ],
-        "findings": [
-          "Injury: 'per 3 mesi e della metà di essa per altri 5 mesi' and 'per 5 mesi [...] per altri 7' were counted as 90, 240, 150 and 360 days. They are months of the calendar now.",
-          "Sickness: the months stay of 30 days, since c. 8 adds up separate absences. The other reading is declared with its amount."
         ]
       },
       {
@@ -17002,37 +17076,6 @@
           "Confirmed: 3 and 5 months, 5 and 7 beyond five years, in months, with no conversion into days. For an injury of 30 June 2026 the reader gives the dates of the engine: full pay to 30 September, or to 30 November beyond five years.",
           "OPEN: whether two injuries share the months. The pages do not say; each is counted by itself, the reading that favours the worker.",
           "OPEN: how separate sicknesses make a month. The pages add them up and give no measure; the file counts 30 days and declares the other reading."
-        ]
-      },
-      {
-        "id": "2026-12-24-ai-logistica-trasporto-confetra-corrections",
-        "date": "2026-12-24",
-        "reviewer": "claude-opus-5-6",
-        "reviewer_kind": "ai",
-        "scope": "Months of a sickness (art. 63 A), unpaid hours (art. 61 c. 3), holidays in an unpaid leave (arts. 20, 21, 26, 54, 60, 63 A, 71, 77, 78) and the share of the FASC of the FAI members (art. 66), on the signed text.",
-        "independence": "same_process",
-        "checked": [
-          "work_rules.sickness_rules",
-          "work_rules.legacy_section_sickness_rules",
-          "work_rules.absence_rules",
-          "work_rules.legacy_section_absence_rules",
-          "work_rules.sunday_holidays",
-          "parameters.health_funds[fasc]",
-          "parameters.employer_options[fund_association_share]"
-        ],
-        "outcome": "corrected",
-        "sources": [
-          {
-            "url": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
-            "sha256": "99d743d0924958c9cea8e80ec97377763090ad2b3b84d1a4bb8aa5900f0d6e24"
-          }
-        ],
-        "findings": [
-          "Sickness: 'per 3 mesi [...] per altri 5 mesi' were always months of 30 days. One unbroken sickness counts them on the calendar now; c. 8 adds up the separate absences, which keep 30 days.",
-          "A holiday on a day off was paid in the leaves of arts. 26, 54, 63 A c. 9 and 78, which owe no pay.",
-          "FASC: the firms that are members of the FAI were charged 3.1%; the nota a verbale takes 0.6 off.",
-          "Unpaid hours: 176 hours of a month with one day worked took its pay too. The day keeps its quota; the other reading is declared.",
-          "The leave and the suspension after the comporto (art. 63 A cc. 9 and 11, arts. 77 c. 10 and 78 c. 1) were not in the file: added, with the TFR of the suspension on the full pay."
         ]
       },
       {

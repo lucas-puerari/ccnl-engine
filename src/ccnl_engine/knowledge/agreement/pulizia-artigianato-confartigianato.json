@@ -698,6 +698,29 @@
         "findings": [
           "The one-off of 2026 was missing: 52.00 in February and 52.00 in June, 36.40 to an apprentice, and the installments left with the last pay of a worker who leaves."
         ]
+      },
+      {
+        "id": "2026-12-23-ai-pulizia-artigianato-confartigianato-cash-role",
+        "date": "2026-12-23",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Whether the cash allowance belongs to a common job of the level.",
+        "independence": "same_process",
+        "checked": [
+          "levels[*].fixed_allowances[CASH_HANDLING]",
+          "levels[*].fixed_allowances[COLLECTION]"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.filcams.cgil.it/media/ccnl_-imprese_artigiane_pulizia_18sett_2014_pdf",
+            "sha256": "38fcc6d742327034b074737d8293908057611a19bffea503a63a8efebc727691"
+          }
+        ],
+        "findings": [
+          "Art. 62 (p. 36): handling cash, and collecting bills and invoices. The job lists (pp. 8-9) name no cashier and no collector, at any level.",
+          "At the levels 1, 2, 3S, 3, 4, 5, 6 a run without the roles has a notice in place of a block. No amount changes."
+        ]
       }
     ]
   },
@@ -2083,6 +2106,7 @@
             ]
           },
           "role": "maneggio_denaro",
+          "uncommon_role": true,
           "percentage_rate": "0.03",
           "percentage_include_individual": false,
           "provenance": {
@@ -2126,6 +2150,7 @@
             ]
           },
           "role": "riscossione",
+          "uncommon_role": true,
           "percentage_rate": "0.05",
           "percentage_include_individual": false,
           "provenance": {
@@ -2675,6 +2700,7 @@
             ]
           },
           "role": "maneggio_denaro",
+          "uncommon_role": true,
           "percentage_rate": "0.03",
           "percentage_include_individual": false,
           "provenance": {
@@ -2718,6 +2744,7 @@
             ]
           },
           "role": "riscossione",
+          "uncommon_role": true,
           "percentage_rate": "0.05",
           "percentage_include_individual": false,
           "provenance": {
@@ -3267,6 +3294,7 @@
             ]
           },
           "role": "maneggio_denaro",
+          "uncommon_role": true,
           "percentage_rate": "0.03",
           "percentage_include_individual": false,
           "provenance": {
@@ -3310,6 +3338,7 @@
             ]
           },
           "role": "riscossione",
+          "uncommon_role": true,
           "percentage_rate": "0.05",
           "percentage_include_individual": false,
           "provenance": {
@@ -3859,6 +3888,7 @@
             ]
           },
           "role": "maneggio_denaro",
+          "uncommon_role": true,
           "percentage_rate": "0.03",
           "percentage_include_individual": false,
           "provenance": {
@@ -3902,6 +3932,7 @@
             ]
           },
           "role": "riscossione",
+          "uncommon_role": true,
           "percentage_rate": "0.05",
           "percentage_include_individual": false,
           "provenance": {
@@ -4451,6 +4482,7 @@
             ]
           },
           "role": "maneggio_denaro",
+          "uncommon_role": true,
           "percentage_rate": "0.03",
           "percentage_include_individual": false,
           "provenance": {
@@ -4494,6 +4526,7 @@
             ]
           },
           "role": "riscossione",
+          "uncommon_role": true,
           "percentage_rate": "0.05",
           "percentage_include_individual": false,
           "provenance": {
@@ -5043,6 +5076,7 @@
             ]
           },
           "role": "maneggio_denaro",
+          "uncommon_role": true,
           "percentage_rate": "0.03",
           "percentage_include_individual": false,
           "provenance": {
@@ -5086,6 +5120,7 @@
             ]
           },
           "role": "riscossione",
+          "uncommon_role": true,
           "percentage_rate": "0.05",
           "percentage_include_individual": false,
           "provenance": {
@@ -5635,6 +5670,7 @@
             ]
           },
           "role": "maneggio_denaro",
+          "uncommon_role": true,
           "percentage_rate": "0.03",
           "percentage_include_individual": false,
           "provenance": {
@@ -5678,6 +5714,7 @@
             ]
           },
           "role": "riscossione",
+          "uncommon_role": true,
           "percentage_rate": "0.05",
           "percentage_include_individual": false,
           "provenance": {
@@ -5748,7 +5785,7 @@
     "source": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/Pulizia_Artigianato_Accordo_Rinnovo_27.10.22.pdf",
     "verification_status": "unverified",
     "published_at": "2026-09-12",
-    "source_hash": "85280f47f1a936b5bdd831a270cbed670179afe82cccda83fc561906a0156fbf",
+    "source_hash": "358cd974b092c278e41ded89666b7f47b19f4fe2352e51bf91712bdca93bf112",
     "source_type": "commercial_secondary"
   },
   "work_rules": {

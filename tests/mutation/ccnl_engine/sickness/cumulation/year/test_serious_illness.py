@@ -44,6 +44,7 @@ def _day(
     return treatment.beyond_comporto, treatment.rate
 
 
+@pytest.mark.census("studi-professionali-confprofessioni")
 def test_studi_serious_month_nine_vs_ordinary() -> None:
     """At €10/day, day 241 pays €7 serious versus €0 ordinary (past 180)."""
     rules = _rules("studi-professionali-confprofessioni")
@@ -199,6 +200,7 @@ def test_invalid_diagnosis_and_excluded_dates_are_rejected() -> None:
         )
 
 
+@pytest.mark.census("studi-professionali-confprofessioni")
 def test_an_abi_diagnosis_does_not_extend_the_studi_comporto() -> None:
     """Studi art. 120 lists its own illnesses, not those of ABI.
 

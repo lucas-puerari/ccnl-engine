@@ -76,6 +76,10 @@ class NoticeRules(BaseModel):
             injury); empty when none does.
         suspended_on: The causes whose notice those absences suspend
             (Orafi: "nel caso di licenziamento"); both by default.
+        open_on_resignation: Whether the text leaves open that they suspend the
+            notice of a resignation too (Confapi art. 75: "le giornate di
+            mancata prestazione", of both parties): the run changes no amount
+            and names the other reading.
         start_deferred_on_dismissal: Whether a dismissal notice may not
             start during a documented sickness, work injury or ferie, and
             starts after them instead (FIAVET art. 190 c. 4).
@@ -133,6 +137,8 @@ class NoticeRules(BaseModel):
             resignation early, by its own choice, owes the days left
             (Commercio art. 256, Turismo art. 189 c. 2); ``False`` when the
             text was not read or does not say.
+        service_from_hire: Whether the bands count the service of this
+            employment alone (:func:`.own_service`).
         provenance: Source of the clause.
     """
 
@@ -146,6 +152,7 @@ class NoticeRules(BaseModel):
         TerminationCause.DISMISSAL,
         TerminationCause.RESIGNATION,
     )
+    open_on_resignation: bool = False
     start_deferred_on_dismissal: bool = False
     tfr_base: bool | None = None
     seasonal_bands: tuple[NoticeBand, ...] = ()
@@ -162,6 +169,7 @@ class NoticeRules(BaseModel):
     worker_debt_without_ratei: bool = False
     conventional_seniority_max_months: int | None = Field(default=None, ge=1)
     early_end_indemnity: bool = False
+    service_from_hire: bool = False
     provenance: RuleProvenance
 
     @model_validator(mode="after")

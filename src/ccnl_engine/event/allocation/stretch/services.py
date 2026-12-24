@@ -181,10 +181,7 @@ def on_its_days(
         days = (part.first,)
     elif isinstance(event, (AbsenceEvent, PollingDutyEvent)):
         days = event.days
-    held = ctx.stretched.chains.over(days)
-    if held is None:
-        return ctx
-    of_days = ctx.stretched.terms_of(*held)
+    of_days = ctx.stretched.terms_of(*ctx.stretched.chains.over(days))
     run = ctx.hourly
     ctx = replace(
         ctx,

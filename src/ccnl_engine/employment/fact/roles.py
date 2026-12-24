@@ -181,7 +181,7 @@ def pieceworker_issue(ctx: RunContext) -> CalculationIssue | None:
         rules is None
         or rules.premium_role is None
         or ctx.request.roles is not None
-        or rules.minimum_of(ctx.contract.level.code) is None
+        or rules.minimum_of(ctx.contract.level.code, None) is None
     ):
         return None
     events = ctx.request.events

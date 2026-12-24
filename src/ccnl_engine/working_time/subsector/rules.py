@@ -53,7 +53,9 @@ def subsectors_of(ccnl: CCNL) -> frozenset[str]:
         for installment in una.installments:
             named.update(installment.subsector_amounts)
     for fund in ccnl.parameters.health_funds:
-        named.update(fund.subsectors, fund.excluded_subsectors)
+        named.update(
+            fund.subsectors, fund.excluded_subsectors, fund.reduced_pattern_subsectors
+        )
     tables = {
         code
         for level in ccnl.levels
@@ -265,9 +267,8 @@ def _own_work_rules(
 
     Returns:
         ``work`` with the sickness, injury, Sunday-holiday, trasferta,
-        time-supplement, notice, standby, crew and monthly-ratei rules of
-        ``rules`` that are set, the absence rules of ``category``, and the
-        leave rules with the flexibility of the sub-sector.
+        time-supplement, notice, standby, crew and monthly-ratei rules that
+        are set, the absence rules of ``category`` and the leave rules.
     """
     absence = rules.absence_rules_by_category.get(category) if category else None
     leave = work.leave_rules

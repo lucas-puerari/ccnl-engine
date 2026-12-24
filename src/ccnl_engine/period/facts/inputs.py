@@ -102,6 +102,12 @@ class PeriodFacts:
             means not supplied, zero means no qualifying days.
         site_presence_days: Of those days, days actually present at the
             contractual work site; ``None`` means not supplied.
+        holidays_as_permit: Day codes (``MM-DD``, ``patron``) of the holidays of
+            the month the worker takes as a paid permit, in the place of the
+            further day of pay, where the CCNL gives the choice (Cooperative
+            sociali art. 60: ``11-04``).  The day of permit needs no event;
+            one never taken is paid: leave its code out.  Empty: each holiday
+            is paid.
         events: Variable work events of the run (overtime, absences,
             bonuses, supplements), each one of the
             :data:`~ccnl_engine.event.types.WorkEvent` types.  A
@@ -152,6 +158,7 @@ class PeriodFacts:
     service_percentage_pay: Decimal | None = None
     presence_days: int | None = None
     site_presence_days: int | None = None
+    holidays_as_permit: tuple[str, ...] = ()
     events: tuple[WorkEvent, ...] = ()
     regione: str | None = None
     comune_belfiore: str | None = None
@@ -228,6 +235,16 @@ class PeriodFacts:
             maximum=31,
             optional=True,
         )
+        codes = tuple_of(
+            self.holidays_as_permit,
+            "PeriodFacts.holidays_as_permit",
+            items_of_type(str, feature=feature),
+            feature=feature,
+        )
+        if len(set(codes)) != len(codes):
+            path = "PeriodFacts.holidays_as_permit"
+            reject(path, "each holiday once", codes, feature=feature)
+        object.__setattr__(self, "holidays_as_permit", codes)
         events = tuple_of(
             self.events,
             "PeriodFacts.events",

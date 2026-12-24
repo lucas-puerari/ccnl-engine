@@ -80,19 +80,18 @@ class MonthChains:
 
     def over(
         self, days: tuple[date, ...]
-    ) -> tuple[int, MonthlyPayChain, MonthlyPayChain] | None:
+    ) -> tuple[int, MonthlyPayChain, MonthlyPayChain]:
         """Return the stretch and the chains of the days of an event.
+
+        A day of the event before the month takes the terms before the change.
 
         Returns:
             Position of the last stretch the days touch, the chain and the
             full-time chain in force on them, their mean by day when a change
-            falls between them; ``None`` when no stretch holds a day.
+            falls between them.
         """
         starts = [day for day, _ in self.stretches]
-        held = Counter(sum(start <= day for start in starts) - 1 for day in days)
-        held.pop(-1, None)
-        if not held:
-            return None
+        held = Counter(max(sum(s <= day for s in starts), 1) - 1 for day in days)
         total = held.total()
         shares = [(n, Decimal(count) / total) for n, count in sorted(held.items())]
         return (

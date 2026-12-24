@@ -26,6 +26,9 @@ class EmployerSubsectors(BaseModel):
             for every employer.
         excluded_subsectors: Sub-sectors whose employers do not owe it, a
             fund of their own standing in its place.
+        reduced_pattern_subsectors: Sub-sectors whose workers on a vertical
+            or mixed part time take the reduced shares (Fondo Est: the
+            school canteens, 12 EUR until the end of 2028).
 
     Raises:
         ValueError: When both are stated.
@@ -35,6 +38,7 @@ class EmployerSubsectors(BaseModel):
 
     subsectors: frozenset[str] = frozenset()
     excluded_subsectors: frozenset[str] = frozenset()
+    reduced_pattern_subsectors: frozenset[str] = frozenset()
 
     @model_validator(mode="after")
     def _check_one(self) -> Self:
