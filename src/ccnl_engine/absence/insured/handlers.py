@@ -16,7 +16,7 @@ from datetime import timedelta
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine.absence.insured.base.rules import leave_base
+from ccnl_engine.absence.insured.base.rules import leave_base, withheld_share
 from ccnl_engine.absence.insured.count.rules import counted_from, first_day_notice
 from ccnl_engine.absence.insured.holiday.rules import injury_holidays, leave_holidays
 from ccnl_engine.absence.insured.injury_hourly import with_hourly_injury
@@ -187,6 +187,7 @@ def _handle_maternity_leave(
         holidays,
         event.variable_pay,
         event.maternity_base_pay,
+        withheld_share(rules, terms, event, base.rmgg),
     )
     effect = post_lines(
         (
@@ -206,6 +207,7 @@ def _handle_maternity_leave(
         first_day_notice(event, rules, topped_up=bool(pay.integration))
     )
     effect.limitations = base.limitations
+    effect.insurer_ratei = pay.insurer_ratei
     return effect
 
 

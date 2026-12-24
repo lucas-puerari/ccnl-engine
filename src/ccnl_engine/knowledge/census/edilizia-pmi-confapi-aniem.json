@@ -195,11 +195,16 @@
         "section": "Art. 76"
       },
       "discriminant": "function_allowance_quadri",
-      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-pmi-confapi-aniem.json",
+      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-pmi-confapi-aniem.json#levels[7].fixed_allowances[QUADRI_FUNZIONE]",
       "calculation": "base_salary",
       "state": "unverified",
-      "scenarios": [],
-      "remediation": "Verify 140 EUR monthly and inclusion in enumerated institutes; collect test."
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_building_confapi_quadri_text.py::test_a_quadro_has_140_more_than_a_clerk_of_the_same_level",
+        "tests/knowledge/ccnl_engine/compensation/test_building_confapi_quadri_text.py::test_the_extra_months_have_it[tredicesima]",
+        "tests/knowledge/ccnl_engine/compensation/test_building_confapi_quadri_text.py::test_a_month_of_sickness_has_it",
+        "tests/knowledge/ccnl_engine/compensation/test_building_confapi_quadri_text.py::test_the_tfr_has_it"
+      ],
+      "remediation": "The 140 is paid and enters the extra months, sickness and the TFR. Compute arts. 52 (caissons and tunnels) and 57 (transfer) of the impiegati, where it also counts."
     },
     {
       "id": "base_salary_graduate_premium_5pct",
@@ -1432,7 +1437,9 @@
       "rule": "src/ccnl_engine/knowledge/agreement/edilizia-pmi-confapi-aniem.json",
       "calculation": "sickness",
       "state": "unverified",
-      "scenarios": [],
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/sickness/test_building_sick_pay_elements_text.py::test_the_mensa_and_the_trasporto_are_out_of_it[confapi]"
+      ],
       "remediation": "Verify 2-year and 6-year seniority thresholds and three pay bands; collect test."
     },
     {
@@ -1444,11 +1451,13 @@
         "section": "Art. 99"
       },
       "discriminant": "missed_control_deduction",
-      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-pmi-confapi-aniem.json",
-      "calculation": "sickness",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Deduct all sick pay first 10 days, half thereafter for unjustified missed control; exclude hospitalization."
+      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-pmi-confapi-aniem.json#work_rules.sickness_rules.owed",
+      "calculation": "src/ccnl_engine/sickness/owed/rules.py",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_building_clerks_injury_text.py::test_a_missed_check_takes_the_pay_away[confapi]"
+      ],
+      "remediation": "Impiegati and quadri. OPEN for the operai: the loss of art. 99 is not computed on their hourly coefficients, and a missed check stops their run."
     },
     {
       "id": "sickness_operai_apprentice",
@@ -1837,11 +1846,13 @@
         "section": "Art. 77"
       },
       "discriminant": "quadri_level_7",
-      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-pmi-confapi-aniem.json",
+      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-pmi-confapi-aniem.json#levels[7]",
       "calculation": "worker_category",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Verify distinct quadro classification, level 7 pay and function allowance; collect test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_building_confapi_quadri_text.py::test_a_quadro_has_140_more_than_a_clerk_of_the_same_level"
+      ],
+      "remediation": "Level 7 pay and the function allowance of the quadri, by the role 'quadro', are tested."
     },
     {
       "id": "worker_category_restoration_impiegati_level_5",
@@ -1882,11 +1893,14 @@
         "section": "Art. 67"
       },
       "discriminant": "impiegati",
-      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-pmi-confapi-aniem.json",
-      "calculation": "workplace_injury",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Verify offset of INAIL benefit, excess-duration 50% and sickness-based rates; collect test."
+      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-pmi-confapi-aniem.json#work_rules.injury_rules_by_category.impiegato",
+      "calculation": "src/ccnl_engine: workplace_injury",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_building_clerks_injury_text.py::test_the_injury_is_paid_whole[confapi]",
+        "tests/knowledge/ccnl_engine/absence/test_building_clerks_injury_text.py::test_past_six_months_the_rate_goes_down[confapi]"
+      ],
+      "remediation": "Recheck arts. 66 and 67 at the next renewal."
     },
     {
       "id": "workplace_injury_operai",
