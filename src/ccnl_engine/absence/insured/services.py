@@ -237,7 +237,7 @@ def insured_terms(ctx: RunContext) -> InsuredTerms:
         pay = MonthPay(
             chain=sick.chain,
             quota=sick.quota,
-            extra_months=int(months) - _MONTHS,
+            extra_months=months - _MONTHS,
             employee_rate=sick.employee_rate,
             agreed_share=sick.agreed_share,
         )

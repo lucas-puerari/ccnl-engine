@@ -32,12 +32,16 @@ if TYPE_CHECKING:
 _EMPLOYED = EmploymentPeriod(date(2026, 1, 1), None)
 
 
-def _context(rest: Weekday = Weekday.SUNDAY) -> RunContext:
+def _context(
+    rest: Weekday = Weekday.SUNDAY,
+    ccnl_id: str = "turismo-federalberghi",
+    level_code: str = "4",
+) -> RunContext:
     request = PeriodCalculationRequest(
         period_id=PeriodId(year=2026, month=11),
         payment_date=date(2026, 11, 27),
-        ccnl_id="turismo-federalberghi",
-        level_code="4",
+        ccnl_id=ccnl_id,
+        level_code=level_code,
         employer=EmployerProfile(headcount=Headcount(10)),
         seniority=new_hire(),
         tfr_treasury_fund=False,
@@ -62,6 +66,22 @@ def test_the_period_and_the_part_time_of_the_request() -> None:
 
     assert terms.period == _EMPLOYED
     assert terms.part_time == Decimal("0.5")
+
+
+@pytest.mark.parametrize(
+    ("ccnl_id", "level", "extra"),
+    [
+        ("turismo-federalberghi", "4", "2"),
+        ("cooperative-sociali", "C1", "1.5"),
+        ("metalmeccanico-federmeccanica", "C3", "1"),
+    ],
+    ids=["fourteen", "thirteen-and-a-half", "thirteen"],
+)
+def test_the_extra_months_of_the_ccnl(ccnl_id: str, level: str, extra: str) -> None:
+    """A half quattordicesima counts for its half (Cooperative art. 79 bis)."""
+    pay = insured_terms(_context(ccnl_id=ccnl_id, level_code=level)).pay
+
+    assert present(pay).extra_months == Decimal(extra)
 
 
 def test_the_rule_is_named_by_the_ruleset() -> None:
