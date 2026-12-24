@@ -841,10 +841,9 @@
       "calculation": "paid_absence",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_public_paid_leaves_text.py::test_a_leave_paid_whole_leaves_the_month_as_it_was[dirigenza-funzioni-locali-aran-law-104]",
-        "tests/knowledge/ccnl_engine/absence/test_public_paid_leaves_text.py::test_a_leave_paid_whole_leaves_the_month_as_it_was[dirigenza-funzioni-locali-aran-law-104-by-the-hour]"
+        "tests/knowledge/ccnl_engine/absence/test_public_paid_leaves_text.py::test_a_leave_paid_whole_leaves_the_month_as_it_was[dirigenza-funzioni-locali-aran-law-104]"
       ],
-      "remediation": "Recheck Art. 33 c. 3 L. 104/1992, L. 5 febbraio 1992 n. 104, art. 33 (Normattiva, testo vigente al 24/12/2026)."
+      "remediation": "Recheck CCNL 17.12.2020 art. 27 c. 1 (PDF p. 35), three days, and L. 104/1992 art. 33 c. 3."
     },
     {
       "id": "paid_absence_events",

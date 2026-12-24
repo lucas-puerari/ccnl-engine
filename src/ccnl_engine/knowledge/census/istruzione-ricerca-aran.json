@@ -2148,8 +2148,8 @@
       "calculation": "disability_leave",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_public_paid_leaves_text.py::test_a_leave_paid_whole_leaves_the_month_as_it_was[istruzione-ricerca-aran-law-104]",
-        "tests/knowledge/ccnl_engine/absence/test_public_paid_leaves_text.py::test_a_leave_paid_whole_leaves_the_month_as_it_was[istruzione-ricerca-aran-law-104-by-the-hour]"
+        "tests/knowledge/ccnl_engine/absence/test_public_paid_leaves_text.py::test_the_permits_of_the_school_staff_who_do_not_teach[law-104]",
+        "tests/knowledge/ccnl_engine/absence/test_public_paid_leaves_text.py::test_the_permits_of_the_school_staff_who_do_not_teach[law-104-by-the-hour]"
       ],
       "remediation": "Recheck Art. 68 c. 1 (permessi previsti da particolari disposizioni di legge), CCNL Comparto Istruzione e Ricerca 2019-2021, 18 gennaio 2024 (PDF p. 86)."
     },
@@ -2181,8 +2181,7 @@
       "calculation": "disability_leave",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_public_paid_leaves_text.py::test_a_leave_paid_whole_leaves_the_month_as_it_was[istruzione-ricerca-aran-law-104]",
-        "tests/knowledge/ccnl_engine/absence/test_public_paid_leaves_text.py::test_a_leave_paid_whole_leaves_the_month_as_it_was[istruzione-ricerca-aran-law-104-by-the-hour]"
+        "tests/knowledge/ccnl_engine/absence/test_public_paid_leaves_text.py::test_a_leave_paid_whole_leaves_the_month_as_it_was[istruzione-ricerca-aran-law-104]"
       ],
       "remediation": "Recheck CCNL Scuola 29 November 2007 art. 15 c. 6 (PDF p. 26): the three days \"sono retribuiti\"."
     },

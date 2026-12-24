@@ -1359,7 +1359,7 @@
     "effective_until": "2024-12-31",
     "source": "https://www.aranagenzia.it/wp-content/uploads/2026/02/CCNL-Comparto-2022-2024-23-02-26.pdf",
     "verification_status": "unverified",
-    "source_hash": "b179a81fdf3b9d6b36c8cfe2cffc1fd2bd873f53429acb24d9eba33ad90f44c6",
+    "source_hash": "fe71886c7aeaf58ebc820a51b41f16d95701ce184002c886664becde4a6b07dc",
     "published_at": "2026-09-07",
     "source_type": "institutional_secondary"
   },
@@ -1889,7 +1889,7 @@
           "verified_at": "2026-10-12T08:35:16Z",
           "review_id": "2026-10-12-ai"
         },
-        "transformation": "A day without pay takes off the whole monthly pay over 26, the indennità di comparto in it. C. 4 divides \"la corrispondente retribuzione mensile\" and does not say which notion of c. 2 an unpaid day takes; a whole month without pay loses every element, and art. 83 names lett. c) for the strike alone. Our reading, that of Comparto Sanità art. 59; the other takes off 0.87 to 1.40 a day less in 2026. An hour is that pay over 156 (c. 3)."
+        "transformation": "A day without pay takes off the whole monthly pay over 26, the indennità di comparto in it. C. 4 divides \"la corrispondente retribuzione mensile\" and does not say which notion of c. 2 an unpaid day takes; but the pay that corresponds to a whole month not worked is all of it, and where the parties meant less they said so: art. 83 names lett. c) for the strike alone. So the text is read as lett. d), as in Comparto Sanità art. 59; the other takes off 0.87 to 1.40 a day less in 2026. An hour is that pay over 156 (c. 3)."
       },
       "base_excluded": [],
       "hours_at_hourly_quota": true,
@@ -2093,22 +2093,22 @@
     "parental_hourly": {
       "day_hours": "6",
       "part_time_scaled": true,
-      "effective_from": "2026-10-29",
+      "effective_from": "2022-11-17",
       "provenance": {
         "status": "derived",
         "location": {
           "source_document": {
-            "document_id": "ccnl-2025-2027-funzioni-locali-aran",
-            "title": "CCNL comparto Funzioni Locali 2025–2027 (testo estratto dal PDF)",
+            "document_id": "ccnl-funzioni-locali-2019-2021-aran",
+            "title": "CCNL Comparto Funzioni Locali 2019-2021, 16 novembre 2022",
             "kind": "amministrazione",
-            "url": "https://www.aranagenzia.it/wp-content/uploads/2026/10/CCNL-comparto-FL-25-27-_-firmato-2.pdf",
-            "sha256": "145dca441a06b77763fa7fe5915113bd71c0105b296ccae22a87a502b0db189e"
+            "url": "https://www.aranagenzia.it/wp-content/uploads/2022/11/2022_11_16_COMP-FL_2019-2021.pdf",
+            "sha256": "8cea8d673cf66299d55169c60b1624417c804cf294b0045b234e35a2e76b764d"
           },
-          "page": "38 (pagina stampata 37)",
-          "section": "Art. 29, comma 7",
-          "quote": "7. I genitori lavoratori, anche adottivi o affidatari, con rapporto di lavoro, sia a tempo\npieno che a tempo parziale, possono fruire anche su base oraria dei periodi di congedo\nparentale. In tale ipotesi, fermo restando, un termine di preavviso pari a 2 giorni, ai fini\ndel computo dei giorni di congedo parentale fruiti da un lavoratore a tempo pieno, 6\nore di congedo parentale sono convenzionalmente equiparate ad un giorno. In caso di\npart time il suddetto numero di ore è riproporzionato per tenere conto della minore\ndurata della prestazione lavorativa. I congedi parentali ad ore sono cumulabili con\npermessi e riposi di cui al D.Lgs 151/2001 e non sono, in ogni caso, fruibili per meno\ndi un’ora."
+          "page": "56",
+          "section": "Art. 45 c. 8 (congedi dei genitori)",
+          "quote": "Ai fini del computo dei giorni di congedo parentale fruiti da un lavoratore a tempo pieno, 6 ore di congedo parentale sono convenzionalmente equiparate ad un giorno. In caso di part-time il suddetto numero di ore è riproporzionato per tenere conto della minore durata della prestazione lavorativa."
         },
-        "transformation": "Il comma equipara esplicitamente 6 ore di congedo di un lavoratore a tempo pieno a un giorno e riproporziona tale numero per il part-time. La decorrenza è il giorno dopo la stipulazione del 28 ottobre 2026, secondo l'art. 2, comma 2, del medesimo CCNL."
+        "transformation": "Six hours are a day of leave, scaled for part time, from the day after the signature (art. 2 c. 2); the same in CCNL 23 February 2026 art. 35 c. 8 (PDF pp. 49-50) and CCNL 28 October 2026 art. 29 c. 7 (PDF p. 38)."
       }
     },
     "sunday_holidays": {
@@ -2611,6 +2611,27 @@
         "findings": [
           "An unpaid day left the indennità di comparto to the worker: 0.87 to 1.40 a day in 2026.",
           "An absence of some hours asked the caller for its amount."
+        ]
+      },
+      {
+        "id": "2026-12-24-ai-funzioni-locali-aran-parental-hours-date",
+        "date": "2026-12-24",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "The first day the six hours of parental leave count for one day.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.parental_hourly"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.aranagenzia.it/wp-content/uploads/2022/11/2022_11_16_COMP-FL_2019-2021.pdf",
+            "sha256": "8cea8d673cf66299d55169c60b1624417c804cf294b0045b234e35a2e76b764d"
+          }
+        ],
+        "findings": [
+          "The clause started in 2026, with the last renewal; the agreement of 2022 had it already, and the runs in between used the half day of the law."
         ]
       }
     ],

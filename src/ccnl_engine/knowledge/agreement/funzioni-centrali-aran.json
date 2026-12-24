@@ -1835,7 +1835,7 @@
     "effective_until": null,
     "source": "https://www.aranagenzia.it/wp-content/uploads/2025/01/CCNL_L_C_FC_2022_2024.pdf",
     "verification_status": "unverified",
-    "source_hash": "80371fc4b85ad21b7bfdef7d356604e3f2345b0a12888574d34e6ae5ca04b845",
+    "source_hash": "c1d4a0b902253a62098169798563ae921de1c4c8324953aa60bbf1f2efb8f62e",
     "published_at": "2026-09-07",
     "source_type": "institutional_secondary"
   },
@@ -2630,22 +2630,23 @@
     "parental_hourly": {
       "day_hours": "6",
       "part_time_scaled": true,
-      "effective_from": "2026-08-07",
+      "effective_from": "2022-05-10",
       "provenance": {
         "status": "derived",
         "location": {
           "source_document": {
-            "document_id": "ccnl-2025-2027.txt",
-            "title": "CCNL comparto Funzioni Centrali 2025-2027",
+            "document_id": "ccnl-funzioni-centrali-2019-2021",
+            "title": "CCNL Comparto Funzioni Centrali 2019-2021, 9 maggio 2022",
             "kind": "amministrazione",
-            "url": "https://www.aranagenzia.it/wp-content/uploads/2026/08/2026_08_06_CCNL_CFC_2025-2027-1.pdf",
-            "sha256": "1a8142a37a08f1ed6558b4cd0b05f35fb9638ac14ef2a8ccc98c3b494824033e"
+            "url": "https://www.aranagenzia.it/wp-content/uploads/2023/05/Frontespizio-e-CCNL-Comparto-Funzioni-Centrali-2019-2021-1.pdf",
+            "published_on": "2022-05-09",
+            "sha256": "459fb979cbfc9cc64ea251fdae5fb868533ebe9ecd7c17980c4c99ff0f79285f"
           },
-          "page": "37 (PDF; pagina stampata 35)",
-          "section": "Art. 26, comma 7 (continuazione)",
-          "quote": "151/2001, ai fini del computo dei giorni di congedo parentale fruiti da un lavoratore a\ntempo pieno, 6 ore di congedo parentale sono convenzionalmente equiparate ad un\ngiorno. In caso di part-time il suddetto numero di ore è riproporzionato per tenere conto\ndella minore durata della prestazione lavorativa. I congedi parentali ad ore non sono,\nin ogni caso, fruibili per meno di un’ora."
+          "page": "37",
+          "section": "Art. 28 c. 8 (congedi dei genitori)",
+          "quote": "Ai fini del computo dei giorni di congedo parentale fruiti da un lavoratore a tempo pieno, 6 ore di congedo parentale sono convenzionalmente equiparate ad un giorno. In caso di part time il suddetto numero di ore è riproporzionato per tenere conto della minore durata della prestazione lavorativa."
         },
-        "transformation": "L'art. 26, comma 7 equipara esplicitamente 6 ore a un giorno di congedo per il tempo pieno e riproporziona tale numero per il part-time. L'art. 2, comma 2 fa decorrere gli effetti dal giorno successivo alla stipulazione del 6 agosto 2026: 7 agosto 2026."
+        "transformation": "Six hours are a day of leave, scaled for part time, from the day after the signature (art. 2 c. 2); the same in CCNL 27 January 2025 art. 23 c. 8 (PDF pp. 37-38) and CCNL 6 August 2026 art. 26 c. 7 (PDF pp. 36-37)."
       }
     },
     "sunday_holidays": {
@@ -3185,6 +3186,27 @@
         ],
         "findings": [
           "An absence of some hours, and so a short strike, asked the caller for its amount."
+        ]
+      },
+      {
+        "id": "2026-12-24-ai-funzioni-centrali-aran-parental-hours-date",
+        "date": "2026-12-24",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "The first day the six hours of parental leave count for one day.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.parental_hourly"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.aranagenzia.it/wp-content/uploads/2023/05/Frontespizio-e-CCNL-Comparto-Funzioni-Centrali-2019-2021-1.pdf",
+            "sha256": "459fb979cbfc9cc64ea251fdae5fb868533ebe9ecd7c17980c4c99ff0f79285f"
+          }
+        ],
+        "findings": [
+          "The clause started in 2026, with the last renewal; the agreement of 2022 had it already, and the runs in between used the half day of the law."
         ]
       }
     ],
