@@ -9496,7 +9496,7 @@
     "effective_until": null,
     "source": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
     "verification_status": "unverified",
-    "source_hash": "88c3f407370bca491e58c547f78ba8386f52955299b08d5af06872bbcdc2ba90",
+    "source_hash": "6fc761402b164a3d183e3ead547e4d61778a4e40f98a86c1eb394020767e6b68",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -16270,6 +16270,27 @@
         "checked": [
           "levels[*].fixed_allowances[ELEMENTO_PEREQUATIVO]"
         ],
+        "outcome": "flagged",
+        "sources": [
+          {
+            "url": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
+            "sha256": "99d743d0924958c9cea8e80ec97377763090ad2b3b84d1a4bb8aa5900f0d6e24"
+          }
+        ],
+        "findings": [
+          "OPEN: the pages do not settle whether the 'minimo conglobato' of the 1.5% holds the EPA. Art. 50 c. 2 (p. 63) lists 'minimo tabellare conglobato, EPA' one after the other; p. 82 says 'L’EPA avrà effetto su tutti gli istituti contrattuali e di Legge'. The reader leans to the EPA out, with moderate confidence and not conclusively."
+        ]
+      },
+      {
+        "id": "2026-12-24-ai-logistica-trasporto-confetra-equalisation-base",
+        "date": "2026-12-24",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "The base of the 1.5% of art. 38 c. 5, after the blind reading of its pages.",
+        "independence": "same_process",
+        "checked": [
+          "levels[*].fixed_allowances[ELEMENTO_PEREQUATIVO]"
+        ],
         "outcome": "corrected",
         "sources": [
           {
@@ -16278,8 +16299,7 @@
           }
         ],
         "findings": [
-          "The pages do not settle the base. Art. 50 c. 2 (p. 63) lists 'minimo tabellare conglobato, EPA' apart; p. 82 says 'L’EPA avrà effetto su tutti gli istituti contrattuali e di Legge'. The reader leans to the EPA out, with moderate confidence and not conclusively.",
-          "By the general criterion the text that does not settle a point is read in favour of the worker: the EPA enters the base. Level 3 in 2026: 28.75 before, 29.20 now; from June 2027 28.90 before, 30.25 now. The other reading is declared with its amount at each level."
+          "The text does not settle the point, so the reading that favours the worker is taken, against the lean of the blind reader: the EPA enters the base of the rate. 3S in 2026: 29.56 before, 30.01 now; from June 2027 29.71 before, 31.06 now. The other reading is declared with its amount at each level."
         ]
       }
     ],
