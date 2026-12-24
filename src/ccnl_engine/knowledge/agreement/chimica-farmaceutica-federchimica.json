@@ -51,6 +51,14 @@
         "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/579",
         "pages": [],
         "published_on": "2006-05-10"
+      },
+      {
+        "document_id": "fulc-ccnl-chimico-farmaceutico-2019",
+        "title": "CCNL chimico, chimico-farmaceutico, fibre chimiche e settori abrasivi, lubrificanti e GPL, testo coordinato 19 luglio 2018 (Federchimica, Farmindustria, Filctem, Femca, Uiltec)",
+        "kind": "associazione",
+        "url": "https://fulcservizi.it/CCNL-chimico-farmaceutico-2019-2022.pdf",
+        "pages": [],
+        "published_on": "2018-07-19"
       }
     ],
     "extraction": {
@@ -70,7 +78,7 @@
       },
       {
         "kind": "info",
-        "text": "SOURCES: tables of the ipotesi di rinnovo 15/4/2025 (signed scan published by FILCTEM-CGIL, pp. 46-49, read by OCR and on the page images; the same text is deposited at CNEL n. 221298); the TEM of 1/7/2024 from the Intesa 8/1/2024 (CNEL n. 178786, p. 2); the rules from the testo definitivo 10/5/2006 (CNEL n. 579), the latest full text public, with the renewals of 2009, 2015, 2018, 2022 and 2025."
+        "text": "SOURCES: tables of the ipotesi di rinnovo 15/4/2025 (signed scan published by FILCTEM-CGIL, pp. 46-49, read by OCR and on the page images; the same text is deposited at CNEL n. 221298); the TEM of 1/7/2024 from the Intesa 8/1/2024 (CNEL n. 178786, p. 2); the rules from the coordinated text of 19/7/2018 (published by Fulc Servizi, 385 pages), whose art. 69 (p. 195) replaces every earlier contract, with the renewals of 2022 and 2025; the rules that still cite the testo definitivo 10/5/2006 (CNEL n. 579) have not been read again on it."
       },
       {
         "kind": "info",
@@ -161,7 +169,7 @@
       },
       {
         "kind": "simplification",
-        "text": "Art. 12: the Easter quota of 1/25 is of the 'retribuzione globale di fatto'. The engine pays it on the monthly pay with every fixed element (minimo, IPO, scatti, individual elements and the EAR; the EDR out, 'non hanno riflessi su altri istituti'), and the holidays on a Sunday of art. 11 on the pay of art. 15 punto 1 (art. 20 punto 4), without the EAR and the EDR. The Easter quota also counts the night and shift supplements the month pays (every NightShiftEvent and ShiftWorkEvent of the month, the band CHIM_TURNO_NOTTURNO_CIFRA included; an occasional night of a non-turnista counts too): maintainer decision of 2026-12-07 (general criterion: worker-favourable reading), the recurring supplements of a turnista being part of the retribuzione globale di fatto.",
+        "text": "Art. 11 (text of 19 July 2018, PDF p. 55): a holiday on a Sunday pays 1/25 of the pay of art. 14 point 1 (art. 16 point 2), without the EAR and the EDR. The Easter quota of 1/25 (art. 12 of 2006) ended on 1 March 2017 (renewal of 15 October 2015, PDF p. 12) and the 8/173 of the ex 4 November, of the Abrasivi alone, with the year 2016 (PDF p. 214): neither is paid.",
         "capability": "base_salary",
         "monetary_impact": "yes",
         "limitation": {
@@ -169,7 +177,7 @@
           "applies_when": {
             "trigger": "outside_input"
           },
-          "remediation": "Resolved: the Easter quota counts the night and shift supplements of the month (sunday_holidays.global_pay_days, review of 2026-12-07).",
+          "remediation": "Resolved: neither Easter nor the ex 4 November pays anything more (review of 2026-12-24).",
           "status": "resolved"
         }
       },
@@ -13019,7 +13027,7 @@
     "effective_until": null,
     "source": "https://www.filctemcgil.it/images/download/CONTRATTI/chimico_farmaceutico/250415-_CHIMICO-FARMACEUTICO_RINNOVO%20CCNL_%201-7-2025__30-6-2028.pdf",
     "verification_status": "unverified",
-    "source_hash": "aa32239905767b60a232ece5a2a98d307dafb6945a417c88682d89c9575807da",
+    "source_hash": "b53be1023aa817459494209f229f14d5e5ca6139fca4db03a2f7147ab05bd6ef",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -14751,81 +14759,41 @@
         "12-25",
         "12-26",
         "easter_monday",
-        "easter",
         "patron"
       ],
       "divisor": "25",
-      "ex_november_fourth": {
-        "month": 8,
-        "hours": "8",
-        "hourly_divisor": "173",
-        "provenance": {
-          "status": "derived",
-          "location": {
-            "source_document": {
-              "document_id": "cnel-579-ccnl-chimica-2006",
-              "title": "CCNL industria chimica, chimico-farmaceutica, fibre chimiche e settori abrasivi, lubrificanti e GPL, testo definitivo 10 maggio 2006 (CNEL n. 579, file Word)",
-              "kind": "cnel",
-              "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/579",
-              "published_on": "2006-05-10",
-              "sha256": "a9926705b06590a6d8fbe2e6ab683c75d56dfd9e898e7b0f71fb377d7edef3d6"
-            },
-            "section": "Art. 13 - Riposi aggiuntivi e riduzione dell'orario di lavoro",
-            "quote": "Inoltre, in occasione del pagamento della retribuzione del mese di agosto, a fronte della ex festività del 4 novembre e in sostituzione del trattamento per detta festività previsto dal precitato Accordo interconfederale, verrà erogato un trattamento aggiuntivo complessivo pari a 8/173 della retribuzione di fatto. Quanto sopra compete in ragione annua."
-          },
-          "transformation": "8/173 of the retribuzione di fatto (minimo, IPO, scatti, individual elements and the EAR; the EDR out, art. 15 B 2) with the August pay, in place of the treatment of 4 November on the first Sunday of November.",
-          "note": "Paid 'in ragione annua': an employment that does not cover the whole year records the clause limitation (its share is not sourced).",
-          "extraction": {
-            "method": "ai",
-            "model": "claude-opus-5-5",
-            "extraction_timestamp": "2026-11-03T09:59:08Z",
-            "effective_from": "2006-05-10",
-            "verification_status": "unverified"
-          }
-        }
-      },
       "provenance": {
         "status": "verified",
         "location": {
           "source_document": {
-            "document_id": "cnel-579-ccnl-chimica-2006",
-            "title": "CCNL industria chimica, chimico-farmaceutica, fibre chimiche e settori abrasivi, lubrificanti e GPL, testo definitivo 10 maggio 2006 (CNEL n. 579, file Word)",
-            "kind": "cnel",
-            "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/579",
-            "published_on": "2006-05-10",
-            "sha256": "a9926705b06590a6d8fbe2e6ab683c75d56dfd9e898e7b0f71fb377d7edef3d6"
+            "document_id": "fulc-ccnl-chimico-farmaceutico-2019",
+            "title": "CCNL chimico, chimico-farmaceutico, fibre chimiche e settori abrasivi, lubrificanti e GPL, testo coordinato 19 luglio 2018 (Federchimica, Farmindustria, Filctem, Femca, Uiltec)",
+            "kind": "associazione",
+            "url": "https://fulcservizi.it/CCNL-chimico-farmaceutico-2019-2022.pdf",
+            "sha256": "614506cd0a95cd3151c56a2c391590f060631a40b9dfb610b6f998e10f25f519",
+            "published_on": "2018-07-19"
           },
+          "page": "55",
           "section": "Art. 11 - Riposo settimanale - Giorni festivi",
-          "quote": "Qualora una delle festività di cui alle lettere b) e c) cadesse di domenica è dovuta al lavoratore giornaliero o all’addetto al turno 2x5 o 2x6 una giornata di retribuzione calcolata secondo le norme di cui all’art. 20."
+          "quote": "Qualora una delle festività di cui alle lettere b) e c) cadesse di domenica è dovuta al lavoratore giornaliero o all’addetto al turno 2x5 o 2x6 una giornata di retribuzione calcolata secondo le norme di cui all’art. 16."
         },
-        "transformation": "Letters b) (25 aprile, 1 maggio, 2 giugno) and c) (Capodanno, Epifania, Assunzione, Ognissanti, Immacolata, Natale, S. Stefano, the patron saint, the day after Easter). The patron saint day of the plant is EmployerProfile.patron_saint_day: on a Sunday it pays the same quota. One daily quota a holiday. Art. 20 point 4: 'La retribuzione giornaliera si ottiene dividendo la retribuzione mensile per 25. Agli effetti di cui sopra si intende per retribuzione mensile quella prevista dal punto 1) dell’art. 15': the minimo and IPO of the level, the scatti and the individual elements of the pay chain over 25, without the EAR (art. 15 B 3, outside the hourly and daily quotas of art. 20), the EDR (art. 15 B 2: 'non hanno riflessi su altri istituti contrattuali') and the elemento perequativo (an element of the trattamento economico complessivo beside them, renewal of 2018 p. 14): excluded EAR, EDR and ELEMENTO_PEREQUATIVO. Easter (Art. 12: 'Nella ricorrenza pasquale [...] verrà corrisposto a tutti i lavoratori l’importo di una quota giornaliera della retribuzione globale di fatto (1/25)'), always a Sunday, is paid on the retribuzione globale di fatto: the monthly pay with every fixed element of the month, the EAR included, the EDR still out (day_excluded easter: EDR).",
-        "note": "The 3x shift workers take rest days instead (Art. 11 last paragraphs): not told apart. 4 October, a holiday from 2026 (L. 151/2025), is not in the 2006 list: its Sunday stays open. The ex 4 November of art. 13 ('8/173 della retribuzione di fatto') is on the same fixed pay as Easter, the EAR included (day_excluded 11-04: EDR). Maintainer decision of 2026-12-07 (general criterion: worker-favourable reading): the 'retribuzione globale di fatto' of the Easter quota counts the night and shift supplements the month pays to a turnista (global_pay_days easter), the CHIM_TURNO_NOTTURNO_CIFRA indemnity included, since art. 12 names the global pay of fact and leaves out no element.",
+        "transformation": "Letters b) (25 aprile, 1 maggio, 2 giugno) and c) (Capodanno, Epifania, Assunzione, Ognissanti, Immacolata, Natale, S. Stefano, the patron saint, the day after Easter). The patron saint day of the plant is EmployerProfile.patron_saint_day. Art. 16 point 2 (PDF p. 71): 1/25 of the monthly pay of art. 14 point 1, without the EAR, the EDR and the elemento perequativo. The Abrasivi keep art. 11 (the list of the articles chapter XVI replaces, PDF p. 196, leaves it out); the Lubrificanti e GPL have the same clause in their art. 11 (PDF p. 262).",
+        "note": "Easter itself pays nothing more: the 'trattamento economico per la Pasqua' of art. 12 of 2006 ended on 1 March 2017 (renewal of 15 October 2015, PDF p. 12: 'a decorrere dal 1 marzo 2017 abolizione del trattamento economico per la Pasqua') and is not in the text of 2018. Nor does the ex 4 November: its 8/173 in August belonged to the Ceramica and Abrasivi sectors, 'sino all'anno 2016' (PDF p. 214). 4 October, a holiday from 2026 (L. 151/2025), is not in the list, which is closed. The turnisti 3x5, 3x6, 2x7 and 3x7 take rest days instead (art. 8 B and art. 12): the engine does not tell them apart and pays them the day.",
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-6",
-          "extraction_timestamp": "2026-12-23T04:54:00Z",
-          "effective_from": "2006-05-10",
+          "extraction_timestamp": "2026-12-24T18:35:00Z",
+          "effective_from": "2019-01-01",
           "verified_by": "claude-opus-5-6",
-          "verified_at": "2026-12-23T04:54:00Z",
+          "verified_at": "2026-12-24T18:35:00Z",
           "verification_status": "verified",
-          "review_id": "2026-12-23-ai-patron-saint-holiday"
+          "review_id": "2026-12-24-ai-chimica-farmaceutica-federchimica-easter-abolished"
         }
       },
       "excluded": [
         "EAR",
         "EDR",
         "ELEMENTO_PEREQUATIVO"
-      ],
-      "day_excluded": {
-        "easter": [
-          "EDR"
-        ],
-        "11-04": [
-          "EDR"
-        ]
-      },
-      "global_pay_days": [
-        "easter"
       ]
     },
     "travel_allowance": {
@@ -14896,89 +14864,6 @@
     },
     "subsector_rules": {
       "abrasivi": {
-        "sunday_holidays": {
-          "holidays": [
-            "04-25",
-            "05-01",
-            "06-02",
-            "01-01",
-            "01-06",
-            "08-15",
-            "11-01",
-            "12-08",
-            "12-25",
-            "12-26",
-            "easter_monday"
-          ],
-          "divisor": "25",
-          "ex_november_fourth": {
-            "month": 8,
-            "hours": "8",
-            "hourly_divisor": "173",
-            "provenance": {
-              "status": "derived",
-              "location": {
-                "source_document": {
-                  "document_id": "cnel-579-ccnl-chimica-2006",
-                  "title": "CCNL industria chimica, chimico-farmaceutica, fibre chimiche e settori abrasivi, lubrificanti e GPL, testo definitivo 10 maggio 2006 (CNEL n. 579, file Word)",
-                  "kind": "cnel",
-                  "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/579",
-                  "published_on": "2006-05-10",
-                  "sha256": "a9926705b06590a6d8fbe2e6ab683c75d56dfd9e898e7b0f71fb377d7edef3d6"
-                },
-                "section": "Art. 13 - Riposi aggiuntivi e riduzione dell'orario di lavoro",
-                "quote": "Inoltre, in occasione del pagamento della retribuzione del mese di agosto, a fronte della ex festività del 4 novembre e in sostituzione del trattamento per detta festività previsto dal precitato Accordo interconfederale, verrà erogato un trattamento aggiuntivo complessivo pari a 8/173 della retribuzione di fatto. Quanto sopra compete in ragione annua."
-              },
-              "transformation": "8/173 of the retribuzione di fatto (minimo, IPO, scatti, individual elements and the EAR; the EDR out, art. 15 B 2) with the August pay, in place of the treatment of 4 November on the first Sunday of November.",
-              "note": "Paid 'in ragione annua': an employment that does not cover the whole year records the clause limitation (its share is not sourced).",
-              "extraction": {
-                "method": "ai",
-                "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-03T09:59:08Z",
-                "effective_from": "2006-05-10",
-                "verification_status": "unverified"
-              }
-            }
-          },
-          "provenance": {
-            "status": "verified",
-            "location": {
-              "source_document": {
-                "document_id": "cnel-579-ccnl-chimica-2006",
-                "title": "CCNL industria chimica, chimico-farmaceutica, fibre chimiche e settori abrasivi, lubrificanti e GPL, testo definitivo 10 maggio 2006 (CNEL n. 579, file Word)",
-                "kind": "cnel",
-                "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/579",
-                "published_on": "2006-05-10",
-                "sha256": "a9926705b06590a6d8fbe2e6ab683c75d56dfd9e898e7b0f71fb377d7edef3d6"
-              },
-              "section": "Art. 11 - Riposo settimanale - Giorni festivi; art. 12 - Trattamento economico per la Pasqua, specificità settoriali",
-              "quote": "Nella ricorrenza pasquale [...] verrà corrisposto a tutti i lavoratori l’importo di una quota giornaliera della retribuzione globale di fatto (1/25). Specificità settoriali: Ceramica e Abrasivi. Il trattamento economico di cui sopra non trova applicazione."
-            },
-            "transformation": "The Sunday holidays of the CCNL without Easter: art. 12 does not apply to the Ceramica e Abrasivi sectors.",
-            "note": "The 3x shift workers take rest days instead (Art. 11 last paragraphs): not told apart. 4 October, a holiday from 2026 (L. 151/2025), is not in the 2006 list: its Sunday stays open. The ex 4 November of art. 13 ('8/173 della retribuzione di fatto') is on the same fixed pay as Easter, the EAR included (day_excluded 11-04: EDR). Maintainer decision of 2026-12-07 (general criterion: worker-favourable reading): the 'retribuzione globale di fatto' of the Easter quota counts the night and shift supplements the month pays to a turnista (global_pay_days easter), the CHIM_TURNO_NOTTURNO_CIFRA indemnity included, since art. 12 names the global pay of fact and leaves out no element.",
-            "extraction": {
-              "method": "ai",
-              "model": "claude-opus-5-5",
-              "extraction_timestamp": "2026-12-07T10:00:00Z",
-              "effective_from": "2006-05-10",
-              "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-12-13T20:00:00Z",
-              "verification_status": "verified",
-              "review_id": "2026-12-13-gpt-chimica-farmaceutica-federchimica-recheck"
-            }
-          },
-          "excluded": [
-            "EAR",
-            "EDR",
-            "ELEMENTO_PEREQUATIVO"
-          ],
-          "day_excluded": {
-            "11-04": [
-              "EDR"
-            ]
-          },
-          "global_pay_days": []
-        },
         "hourly_divisor_by_category": {
           "operaio": {
             "periods": [
@@ -17199,6 +17084,34 @@
         "findings": [
           "The clause says five months and the file counted 150 days: the top-up ended up to three days early.",
           "The file cited art. 41 of the text of 2006: the renewal of 15 April 2025 has the clause at art. 32 (PDF p. 38)."
+        ]
+      },
+      {
+        "id": "2026-12-24-ai-chimica-farmaceutica-federchimica-easter-abolished",
+        "date": "2026-12-24",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "The holidays paid on a Sunday, Easter and the ex 4 November: arts. 11, 12 and 16 of the text of 19 July 2018 (PDF pp. 55-56, 71-72), its Abrasivi chapter (p. 214) and Lubrificanti e GPL chapter (p. 262), and the renewal of 15 October 2015 (PDF p. 12, page image).",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.sunday_holidays",
+          "work_rules.subsector_rules.abrasivi"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://fulcservizi.it/CCNL-chimico-farmaceutico-2019-2022.pdf",
+            "sha256": "614506cd0a95cd3151c56a2c391590f060631a40b9dfb610b6f998e10f25f519"
+          },
+          {
+            "url": "https://www.filctemcgil.it/images/download/CONTRATTI/chimico_farmaceutico/151015_CHIMICO-FARMACEUTICO_RINNOVO%20CCNL%202016-2018.pdf",
+            "sha256": "e2b00ae64c50403e2352a78b14ed4859609ae4cb1b502d2e7f361ae8ffbea783"
+          }
+        ],
+        "findings": [
+          "Easter paid 1/25 of the monthly pay, abolished from 1 March 2017: a D1 was paid 94.41 EUR too much in April 2026.",
+          "August paid 8/173 of the monthly pay for the ex 4 November: a D1 was paid 111.92 EUR too much every year, a D1 of the Abrasivi 100.18. In the text of 2018 the clause is of the Abrasivi alone and ends with 2016.",
+          "The Abrasivi lacked the patron saint day among the holidays paid on a Sunday: they take the general art. 11."
         ]
       }
     ],

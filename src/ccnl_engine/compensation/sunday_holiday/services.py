@@ -42,7 +42,6 @@ from ccnl_engine.compensation.sunday_holiday.rules import (
     unsourced,
     whole_year,
 )
-from ccnl_engine.compensation.sunday_holiday.supplements import month_supplements
 from ccnl_engine.compensation.sunday_holiday.suspension.rules import owed_days
 from ccnl_engine.pay_item.rounding.policies import money
 from ccnl_engine.run.models import RunKind
@@ -84,20 +83,15 @@ def _paid(
     days: list[dt.date],
     by: Decimal,
     half: list[dt.date],
-    found: list[tuple[str, dt.date]],
 ) -> SundayHoliday:
     """Return the earning, entry and decision of ``days`` at the daily quota.
 
     Returns:
         The quota of the monthly pay of a full month over ``by``, once a day,
-        at the pay in force on it (:class:`MonthChains`), the pay of a day of
-        ``found`` without its own codes
-        (:attr:`SundayHolidayPay.day_excluded`), with the night and shift
-        supplements of the month on a day of ``global_pay_days``; of the
-        clause's share of a twelfth of the annual pay when it sets one.
+        at the pay in force on it (:class:`MonthChains`); of the clause's
+        share of a twelfth of the annual pay when it sets one.
     """
     excluded = frozenset() if clause is None else clause.excluded
-    own = {} if clause is None else clause.own_exclusions(found, days)
     commission = run_commission(ctx)
     monthly = monthly_pay(ctx.regular_chain, excluded) + commission
     inputs: dict[str, Decimal | str] = {
@@ -107,19 +101,8 @@ def _paid(
         "monthly": monthly,
     }
     chains = ctx.month_chains
-    dated = [*days, *half] if chains.stretches else own
-    pays = {
-        d: monthly_pay(chains.on(d), own.get(d, excluded)) + commission for d in dated
-    }
-    global_days = (
-        set()
-        if clause is None
-        else {d for c, d in found if c in clause.global_pay_days}
-    )
-    if global_days & set(days):
-        supplements = month_supplements(ctx)
-        inputs["supplements"] = supplements
-        pays |= {d: pays.get(d, monthly) + supplements for d in global_days & set(days)}
+    dated = [*days, *half] if chains.stretches else ()
+    pays = {d: monthly_pay(chains.on(d), excluded) + commission for d in dated}
     inputs |= {f"monthly_{d.isoformat()}": pays[d] for d in sorted(pays)}
     halves = sum((pays.get(d, monthly) for d in half), Decimal(0))
     paid = sum((pays.get(d, monthly) for d in days), halves / 2)
@@ -158,9 +141,7 @@ def _ex_november_fourth(
     ex = None if clause is None else clause.ex_november_fourth
     if clause is None or ex is None or ctx.request.period_id.month != ex.month:
         return SundayHoliday()
-    monthly = monthly_pay(
-        ctx.regular_chain, clause.day_excluded.get("11-04", clause.excluded)
-    )
+    monthly = monthly_pay(ctx.regular_chain, clause.excluded)
     amount = money(monthly * ex.hours / ex.hourly_divisor)
     location = ex.provenance.location
     section = None if location is None else location.section
@@ -242,7 +223,7 @@ def sunday_holiday(ctx: RunContext) -> SundayHoliday:
         unsourced(clause, found, unpayable=bool(days) and by is None)
     )
     if (days or half) and by is not None:
-        result = _paid(ctx, clause, days, by, half, found)
+        result = _paid(ctx, clause, days, by, half)
     elif open_clause:
         listed = ",".join(d.isoformat() for _, d in found)
         result = SundayHoliday(
