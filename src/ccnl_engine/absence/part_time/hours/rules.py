@@ -10,7 +10,7 @@ the pay: on other hours the limit could be another one.
 
 from __future__ import annotations
 
-from decimal import Decimal
+from decimal import ROUND_HALF_UP, Decimal
 from typing import TYPE_CHECKING
 
 from ccnl_engine.absence.models import DailyDivisorMethod
@@ -71,12 +71,12 @@ def days_worked(
         return payable(days, method, full_week)
     if week is not None and hours is not None:
         total = sum((week[day.weekday()] for day in days), Decimal(0)) / hours
-        return total.quantize(_SIXTH_PLACE)
+        return total.quantize(_SIXTH_PLACE, rounding=ROUND_HALF_UP)
     total = Decimal(0)
     for day in days:
         share = next(share for start, share in reversed(changes) if start <= day)
         total += payable((day,), method, full_week) * share / terms.day_share
-    return total.quantize(_SIXTH_PLACE)
+    return total.quantize(_SIXTH_PLACE, rounding=ROUND_HALF_UP)
 
 
 def hours_notices(
