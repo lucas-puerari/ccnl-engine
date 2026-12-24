@@ -25,6 +25,7 @@ from ccnl_engine.variable_pay.travel.relocation.rules import (
     relocated,
     relocation_assessment,
 )
+from ccnl_engine.variable_pay.travel.replaced.rules import replaced_pay
 from ccnl_engine.variable_pay.travel.rules import (
     capped,
     discounted_daily,
@@ -237,7 +238,10 @@ def _handle_travel_allowance(
     event = relocated(event, ctx.ccnl_travel)
     paid, daily = capped(event, ctx.ccnl_travel, _daily_amount(event, ctx.ccnl_travel))
     hours_pay = travel_hours_pay(event, ctx.ccnl_travel, daily)
-    issues = unstated_hours(event, ctx.ccnl_travel, daily)
+    issues = [
+        *unstated_hours(event, ctx.ccnl_travel, daily),
+        *replaced_pay(event, ctx.ccnl_travel),
+    ]
     wage = travel_wage(event, ctx.ccnl_travel, hours_pay)
     daily += _ZERO if wage else hours_pay
     daily *= paid_share(event, ctx.ccnl_travel)

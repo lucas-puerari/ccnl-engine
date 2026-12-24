@@ -690,7 +690,26 @@
           "page": "1",
           "section": "Table 'minimo 01/09/2025', row 1",
           "quote": "b) €22,10: decorrenza 01/09/2025;"
-        }
+        },
+        "allowances": [
+          {
+            "code": "MANEGGIO_DENARO",
+            "source": {
+              "source_document": {
+                "document_id": "ccnl-unionmeccanica-confapi-2017",
+                "title": "CCNL 3 luglio 2017 piccola e media industria metalmeccanica, orafa e installazione impianti (Unionmeccanica-Confapi, Fim-Cisl, Fiom-Cgil, Uilm-Uil), testo a stampa",
+                "kind": "associazione",
+                "url": "https://www.fim-cisl.it/wp-content/uploads/2021/03/CCNL-Unionmeccanica.pdf",
+                "published_on": "2017-07-03",
+                "sha256": "c3e694dc561879c0b5ef510d0e931a16e3562f073a88e8a06a210fbf00451fad"
+              },
+              "page": "120",
+              "section": "Art. 46 - Indennità maneggio denaro - Cauzione",
+              "quote": "Il lavoratore, la cui normale mansione consista nel maneggio di denaro per riscossioni e pagamenti con responsabilità per errore anche finanziaria, ha diritto ad una particolare indennità mensile pari al 6% del minimo tabellare della categoria di appartenenza."
+            },
+            "reading": "Agenzia delle Entrate circ. 2/E of 24 February 2026, p. 5: the 5% is for the 'soli incrementi retributivi, previsti dai rinnovi contrattuali interessati, che confluiscono nella retribuzione diretta, vale a dire le dodici mensilità della retribuzione, la tredicesima e la quattordicesima mensilità'; 'Rimangono sempre esclusi gli scatti di anzianità e le somme corrisposte per prestazioni aggiuntive all’ordinaria attività'. Paid in the twelve months and the 13th. The circular does not name an allowance measured on the minimo: it is monthly pay for the ordinary work, not on its list of exclusions, and the renewal raises it by raising the minimo. The other reading keeps it under the ordinary IRPEF because the renewal does not state its amount."
+          }
+        ]
       },
       {
         "signed_on": "2026-06-04",
@@ -707,7 +726,26 @@
           "page": "5",
           "section": "Minimi tabellari - Livelli retributivi mensili, column 'minimo 01/06/2027', row 1",
           "quote": "per il biennio 2027-2028 l'aumento del minimo retributivo come da tabella. Per il biennio"
-        }
+        },
+        "allowances": [
+          {
+            "code": "MANEGGIO_DENARO",
+            "source": {
+              "source_document": {
+                "document_id": "ccnl-unionmeccanica-confapi-2017",
+                "title": "CCNL 3 luglio 2017 piccola e media industria metalmeccanica, orafa e installazione impianti (Unionmeccanica-Confapi, Fim-Cisl, Fiom-Cgil, Uilm-Uil), testo a stampa",
+                "kind": "associazione",
+                "url": "https://www.fim-cisl.it/wp-content/uploads/2021/03/CCNL-Unionmeccanica.pdf",
+                "published_on": "2017-07-03",
+                "sha256": "c3e694dc561879c0b5ef510d0e931a16e3562f073a88e8a06a210fbf00451fad"
+              },
+              "page": "120",
+              "section": "Art. 46 - Indennità maneggio denaro - Cauzione",
+              "quote": "Il lavoratore, la cui normale mansione consista nel maneggio di denaro per riscossioni e pagamenti con responsabilità per errore anche finanziaria, ha diritto ad una particolare indennità mensile pari al 6% del minimo tabellare della categoria di appartenenza."
+            },
+            "reading": "Agenzia delle Entrate circ. 2/E of 24 February 2026, p. 5: the 5% is for the 'soli incrementi retributivi, previsti dai rinnovi contrattuali interessati, che confluiscono nella retribuzione diretta, vale a dire le dodici mensilità della retribuzione, la tredicesima e la quattordicesima mensilità'; 'Rimangono sempre esclusi gli scatti di anzianità e le somme corrisposte per prestazioni aggiuntive all’ordinaria attività'. Paid in the twelve months and the 13th. The circular does not name an allowance measured on the minimo: it is monthly pay for the ordinary work, not on its list of exclusions, and the renewal raises it by raising the minimo. The other reading keeps it under the ordinary IRPEF because the renewal does not state its amount."
+          }
+        ]
       }
     ],
     "health_funds": [
@@ -892,7 +930,7 @@
           "quote": "A decorrere dall'anno 2008, ai lavoratori in forza al 1° gennaio di ogni anno, nelle aziende prive di contrattazione di secondo livello con contenuti economici e che nel corso dell'anno precedente (1° gennaio - 31 dicembre) abbiano percepito un trattamento retributivo composto esclusivamente da importi retributivi fissati dal CCNL (lavoratori privi di superminimi collettivi o individuali, premi annui o altri compensi comunque soggetti a contribuzione), è corrisposta, a titolo perequativo, con la retribuzione del mese di giugno, una cifra annua pari a 485 Euro onnicomprensiva e non incidente sul trattamento di fine rapporto, ovvero una cifra inferiore, fino a concorrenza, in caso di presenza di retribuzioni aggiuntive a quelle fissate dal CCNL, in funzione della durata, anche non consecutiva, del rapporto di lavoro nel corso dell'anno precedente. La frazione di mese superiore a 15 giorni sarà considerata, a questi effetti, come mese intero. Nel caso di risoluzione del rapporto di lavoro antecedente il momento di corresponsione dell'elemento perequativo, fermo restando i criteri di maturazione dello stesso, il suddetto importo verrà corrisposto all'atto della liquidazione delle competenze. L'elemento perequativo come sopra definito sarà ad ogni effetto di competenza dell'anno di erogazione"
         },
         "transformation": "485 EUR a year with the June pay (paid_in_month 6) to the worker in service on 1 January, for the months of the year before with more than 15 days of service (month_min_days 16) over twelve, in a firm without second-level bargaining (EmployerProfile.second_level_premium false); a termination run before June pays it with the settlement. Paid as an ordinary bonus: INPS base, taxed with the run as income of its year, out of the TFR base and of the extra months ('onnicomprensiva e non incidente sul Tfr').",
-        "note": "The ipotesi of 26 May 2021 and the renewal of 4 June 2026 (sha256 ae59a64f4080...) do not amend Art. 48: no clause on the element was found in their OCR text. The texts are silent on part time and apprentices: the engine pays the whole amount to both, prorated only by the months of service, as the clause prorates it 'in funzione della durata' of the employment; the pay above the CCNL of the year before is read from the individual elements of the run.",
+        "note": "The ipotesi of 26 May 2021 and the renewal of 4 June 2026 (sha256 ae59a64f4080...) do not amend Art. 48: no clause on the element was found in their OCR text. The texts are silent on part time and apprentices: the engine pays the whole amount to both, prorated only by the months of service, as the clause prorates it 'in funzione della durata' of the employment; the pay above the CCNL of the year before is read from the individual elements of the run. Weeks of 44 and 48 hours of the discontinuous workers: 533.50 and 582, because art. 15 (p. 87) applies their hourly pay 'ai fini di tutti gli istituti contrattuali'; the other reading keeps 485.",
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-5",
@@ -1141,6 +1179,51 @@
               "verified_at": "2026-12-11T12:00:00Z"
             }
           }
+        },
+        {
+          "code": "MANEGGIO_DENARO",
+          "description": "Indennità maneggio denaro, 6% del minimo tabellare (art. 46)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2017-07-03",
+                "valid_until": null,
+                "value": "0"
+              }
+            ]
+          },
+          "role": "maneggio_denaro",
+          "uncommon_role": true,
+          "apprenticeship_pct_relevant": false,
+          "percentage_rate": "0.06",
+          "percentage_include_individual": false,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-unionmeccanica-confapi-2017",
+                "title": "CCNL 3 luglio 2017 piccola e media industria metalmeccanica, orafa e installazione impianti (Unionmeccanica-Confapi, Fim-Cisl, Fiom-Cgil, Uilm-Uil), testo a stampa",
+                "kind": "associazione",
+                "url": "https://www.fim-cisl.it/wp-content/uploads/2021/03/CCNL-Unionmeccanica.pdf",
+                "published_on": "2017-07-03",
+                "sha256": "c3e694dc561879c0b5ef510d0e931a16e3562f073a88e8a06a210fbf00451fad"
+              },
+              "page": "120",
+              "section": "Art. 46 - Indennità maneggio denaro - Cauzione",
+              "quote": "Il lavoratore, la cui normale mansione consista nel maneggio di denaro per riscossioni e pagamenti con responsabilità per errore anche finanziaria, ha diritto ad una particolare indennità mensile pari al 6% del minimo tabellare della categoria di appartenenza."
+            },
+            "transformation": "6% of the minimo, without the scatti and the individual elements, for the role maneggio_denaro of Employment.roles. The clause takes it out of no institute: it enters the thirteenth and the TFR. An apprentice under-classified has 6% of the minimo of the level it is paid at. The renewals of 26 May 2021 and 4 June 2026 leave the clause as it was.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-24T14:34:12Z",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-24T14:34:12Z",
+              "verification_status": "verified",
+              "effective_from": "2017-07-03",
+              "review_id": "2026-12-24-ai-metalmeccanico-confapi-absence-week-notice-travel"
+            }
+          }
         }
       ],
       "provenance": {
@@ -1169,7 +1252,41 @@
           "verification_status": "verified",
           "review_id": "2026-10-13-ai-production"
         }
-      }
+      },
+      "passages": [
+        {
+          "to": "2",
+          "from_day": "2023-01-01",
+          "condition": "who do simple production work or simple manual work (all but the 'inservienti e simili')",
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "unionmeccanica-ipotesi-rinnovo-2021-05-26",
+                "title": "Ipotesi di accordo di rinnovo del CCNL Unionmeccanica-Confapi, Fim-Cisl, Fiom-Cgil, Uilm-Uil, Roma 26 maggio 2021 (signed)",
+                "kind": "associazione",
+                "url": "https://www.fim-cisl.it/wp-content/uploads/2021/03/Ipotesi-CCNL-TESTO-firme-accordo-26-maggio-2021.pdf",
+                "published_on": "2021-05-26",
+                "sha256": "01ce99791070d03e4c00e9c4dfd498c8036ad6f3555b8a32aaeab71574805a8a"
+              },
+              "page": "8-9",
+              "section": "Art. 11 - Classificazione dei lavoratori, 1ª categoria",
+              "quote": "a decorrere dal 1° gennaio 2023 i lavoratori che svolgono attività manuali semplici non direttamente collegate al processo produttivo per le quali non occorrono conoscenze professionali dovranno essere inquadrati nella 2° categoria. - inservienti e simili."
+            },
+            "transformation": "Read on the page image. The production workers belong to the second category from 1 October 2021, the other manual workers from 1 January 2023; the first category stays for the 'inservienti e simili' and, by the nota a verbale, as the entry level of the apprentices of the third. The job is a fact the run does not know: a notice, and the level stays the caller's fact. The passage by the months from the first to the second category 'non troverà più applicazione' (p. 9).",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-24T14:34:12Z",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-24T14:34:12Z",
+              "verification_status": "verified",
+              "effective_from": "2021-06-01",
+              "review_id": "2026-12-24-ai-metalmeccanico-confapi-absence-week-notice-travel"
+            }
+          }
+        }
+      ]
     },
     {
       "code": "2",
@@ -1406,6 +1523,51 @@
               "verification_status": "verified",
               "verified_by": "claude-opus-5-5",
               "verified_at": "2026-12-11T12:00:00Z"
+            }
+          }
+        },
+        {
+          "code": "MANEGGIO_DENARO",
+          "description": "Indennità maneggio denaro, 6% del minimo tabellare (art. 46)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2017-07-03",
+                "valid_until": null,
+                "value": "0"
+              }
+            ]
+          },
+          "role": "maneggio_denaro",
+          "uncommon_role": true,
+          "apprenticeship_pct_relevant": false,
+          "percentage_rate": "0.06",
+          "percentage_include_individual": false,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-unionmeccanica-confapi-2017",
+                "title": "CCNL 3 luglio 2017 piccola e media industria metalmeccanica, orafa e installazione impianti (Unionmeccanica-Confapi, Fim-Cisl, Fiom-Cgil, Uilm-Uil), testo a stampa",
+                "kind": "associazione",
+                "url": "https://www.fim-cisl.it/wp-content/uploads/2021/03/CCNL-Unionmeccanica.pdf",
+                "published_on": "2017-07-03",
+                "sha256": "c3e694dc561879c0b5ef510d0e931a16e3562f073a88e8a06a210fbf00451fad"
+              },
+              "page": "120",
+              "section": "Art. 46 - Indennità maneggio denaro - Cauzione",
+              "quote": "Il lavoratore, la cui normale mansione consista nel maneggio di denaro per riscossioni e pagamenti con responsabilità per errore anche finanziaria, ha diritto ad una particolare indennità mensile pari al 6% del minimo tabellare della categoria di appartenenza."
+            },
+            "transformation": "6% of the minimo, without the scatti and the individual elements, for the role maneggio_denaro of Employment.roles. The clause takes it out of no institute: it enters the thirteenth and the TFR. An apprentice under-classified has 6% of the minimo of the level it is paid at. The renewals of 26 May 2021 and 4 June 2026 leave the clause as it was.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-24T14:34:12Z",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-24T14:34:12Z",
+              "verification_status": "verified",
+              "effective_from": "2017-07-03",
+              "review_id": "2026-12-24-ai-metalmeccanico-confapi-absence-week-notice-travel"
             }
           }
         }
@@ -1742,6 +1904,51 @@
               "verified_at": "2026-12-11T12:00:00Z"
             }
           }
+        },
+        {
+          "code": "MANEGGIO_DENARO",
+          "description": "Indennità maneggio denaro, 6% del minimo tabellare (art. 46)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2017-07-03",
+                "valid_until": null,
+                "value": "0"
+              }
+            ]
+          },
+          "role": "maneggio_denaro",
+          "uncommon_role": true,
+          "apprenticeship_pct_relevant": false,
+          "percentage_rate": "0.06",
+          "percentage_include_individual": false,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-unionmeccanica-confapi-2017",
+                "title": "CCNL 3 luglio 2017 piccola e media industria metalmeccanica, orafa e installazione impianti (Unionmeccanica-Confapi, Fim-Cisl, Fiom-Cgil, Uilm-Uil), testo a stampa",
+                "kind": "associazione",
+                "url": "https://www.fim-cisl.it/wp-content/uploads/2021/03/CCNL-Unionmeccanica.pdf",
+                "published_on": "2017-07-03",
+                "sha256": "c3e694dc561879c0b5ef510d0e931a16e3562f073a88e8a06a210fbf00451fad"
+              },
+              "page": "120",
+              "section": "Art. 46 - Indennità maneggio denaro - Cauzione",
+              "quote": "Il lavoratore, la cui normale mansione consista nel maneggio di denaro per riscossioni e pagamenti con responsabilità per errore anche finanziaria, ha diritto ad una particolare indennità mensile pari al 6% del minimo tabellare della categoria di appartenenza."
+            },
+            "transformation": "6% of the minimo, without the scatti and the individual elements, for the role maneggio_denaro of Employment.roles. The clause takes it out of no institute: it enters the thirteenth and the TFR. An apprentice under-classified has 6% of the minimo of the level it is paid at. The renewals of 26 May 2021 and 4 June 2026 leave the clause as it was.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-24T14:34:12Z",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-24T14:34:12Z",
+              "verification_status": "verified",
+              "effective_from": "2017-07-03",
+              "review_id": "2026-12-24-ai-metalmeccanico-confapi-absence-week-notice-travel"
+            }
+          }
         }
       ],
       "provenance": {
@@ -2009,6 +2216,51 @@
               "verified_at": "2026-12-11T12:00:00Z"
             }
           }
+        },
+        {
+          "code": "MANEGGIO_DENARO",
+          "description": "Indennità maneggio denaro, 6% del minimo tabellare (art. 46)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2017-07-03",
+                "valid_until": null,
+                "value": "0"
+              }
+            ]
+          },
+          "role": "maneggio_denaro",
+          "uncommon_role": true,
+          "apprenticeship_pct_relevant": false,
+          "percentage_rate": "0.06",
+          "percentage_include_individual": false,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-unionmeccanica-confapi-2017",
+                "title": "CCNL 3 luglio 2017 piccola e media industria metalmeccanica, orafa e installazione impianti (Unionmeccanica-Confapi, Fim-Cisl, Fiom-Cgil, Uilm-Uil), testo a stampa",
+                "kind": "associazione",
+                "url": "https://www.fim-cisl.it/wp-content/uploads/2021/03/CCNL-Unionmeccanica.pdf",
+                "published_on": "2017-07-03",
+                "sha256": "c3e694dc561879c0b5ef510d0e931a16e3562f073a88e8a06a210fbf00451fad"
+              },
+              "page": "120",
+              "section": "Art. 46 - Indennità maneggio denaro - Cauzione",
+              "quote": "Il lavoratore, la cui normale mansione consista nel maneggio di denaro per riscossioni e pagamenti con responsabilità per errore anche finanziaria, ha diritto ad una particolare indennità mensile pari al 6% del minimo tabellare della categoria di appartenenza."
+            },
+            "transformation": "6% of the minimo, without the scatti and the individual elements, for the role maneggio_denaro of Employment.roles. The clause takes it out of no institute: it enters the thirteenth and the TFR. An apprentice under-classified has 6% of the minimo of the level it is paid at. The renewals of 26 May 2021 and 4 June 2026 leave the clause as it was.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-24T14:34:12Z",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-24T14:34:12Z",
+              "verification_status": "verified",
+              "effective_from": "2017-07-03",
+              "review_id": "2026-12-24-ai-metalmeccanico-confapi-absence-week-notice-travel"
+            }
+          }
         }
       ],
       "provenance": {
@@ -2274,6 +2526,51 @@
               "verification_status": "verified",
               "verified_by": "claude-opus-5-5",
               "verified_at": "2026-12-11T12:00:00Z"
+            }
+          }
+        },
+        {
+          "code": "MANEGGIO_DENARO",
+          "description": "Indennità maneggio denaro, 6% del minimo tabellare (art. 46)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2017-07-03",
+                "valid_until": null,
+                "value": "0"
+              }
+            ]
+          },
+          "role": "maneggio_denaro",
+          "uncommon_role": true,
+          "apprenticeship_pct_relevant": false,
+          "percentage_rate": "0.06",
+          "percentage_include_individual": false,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-unionmeccanica-confapi-2017",
+                "title": "CCNL 3 luglio 2017 piccola e media industria metalmeccanica, orafa e installazione impianti (Unionmeccanica-Confapi, Fim-Cisl, Fiom-Cgil, Uilm-Uil), testo a stampa",
+                "kind": "associazione",
+                "url": "https://www.fim-cisl.it/wp-content/uploads/2021/03/CCNL-Unionmeccanica.pdf",
+                "published_on": "2017-07-03",
+                "sha256": "c3e694dc561879c0b5ef510d0e931a16e3562f073a88e8a06a210fbf00451fad"
+              },
+              "page": "120",
+              "section": "Art. 46 - Indennità maneggio denaro - Cauzione",
+              "quote": "Il lavoratore, la cui normale mansione consista nel maneggio di denaro per riscossioni e pagamenti con responsabilità per errore anche finanziaria, ha diritto ad una particolare indennità mensile pari al 6% del minimo tabellare della categoria di appartenenza."
+            },
+            "transformation": "6% of the minimo, without the scatti and the individual elements, for the role maneggio_denaro of Employment.roles. The clause takes it out of no institute: it enters the thirteenth and the TFR. An apprentice under-classified has 6% of the minimo of the level it is paid at. The renewals of 26 May 2021 and 4 June 2026 leave the clause as it was.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-24T14:34:12Z",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-24T14:34:12Z",
+              "verification_status": "verified",
+              "effective_from": "2017-07-03",
+              "review_id": "2026-12-24-ai-metalmeccanico-confapi-absence-week-notice-travel"
             }
           }
         }
@@ -2544,6 +2841,51 @@
               "verified_at": "2026-12-11T12:00:00Z"
             }
           }
+        },
+        {
+          "code": "MANEGGIO_DENARO",
+          "description": "Indennità maneggio denaro, 6% del minimo tabellare (art. 46)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2017-07-03",
+                "valid_until": null,
+                "value": "0"
+              }
+            ]
+          },
+          "role": "maneggio_denaro",
+          "uncommon_role": true,
+          "apprenticeship_pct_relevant": false,
+          "percentage_rate": "0.06",
+          "percentage_include_individual": false,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-unionmeccanica-confapi-2017",
+                "title": "CCNL 3 luglio 2017 piccola e media industria metalmeccanica, orafa e installazione impianti (Unionmeccanica-Confapi, Fim-Cisl, Fiom-Cgil, Uilm-Uil), testo a stampa",
+                "kind": "associazione",
+                "url": "https://www.fim-cisl.it/wp-content/uploads/2021/03/CCNL-Unionmeccanica.pdf",
+                "published_on": "2017-07-03",
+                "sha256": "c3e694dc561879c0b5ef510d0e931a16e3562f073a88e8a06a210fbf00451fad"
+              },
+              "page": "120",
+              "section": "Art. 46 - Indennità maneggio denaro - Cauzione",
+              "quote": "Il lavoratore, la cui normale mansione consista nel maneggio di denaro per riscossioni e pagamenti con responsabilità per errore anche finanziaria, ha diritto ad una particolare indennità mensile pari al 6% del minimo tabellare della categoria di appartenenza."
+            },
+            "transformation": "6% of the minimo, without the scatti and the individual elements, for the role maneggio_denaro of Employment.roles. The clause takes it out of no institute: it enters the thirteenth and the TFR. An apprentice under-classified has 6% of the minimo of the level it is paid at. The renewals of 26 May 2021 and 4 June 2026 leave the clause as it was.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-24T14:34:12Z",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-24T14:34:12Z",
+              "verification_status": "verified",
+              "effective_from": "2017-07-03",
+              "review_id": "2026-12-24-ai-metalmeccanico-confapi-absence-week-notice-travel"
+            }
+          }
         }
       ],
       "provenance": {
@@ -2810,6 +3152,51 @@
               "verification_status": "verified",
               "verified_by": "claude-opus-5-5",
               "verified_at": "2026-12-11T12:00:00Z"
+            }
+          }
+        },
+        {
+          "code": "MANEGGIO_DENARO",
+          "description": "Indennità maneggio denaro, 6% del minimo tabellare (art. 46)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2017-07-03",
+                "valid_until": null,
+                "value": "0"
+              }
+            ]
+          },
+          "role": "maneggio_denaro",
+          "uncommon_role": true,
+          "apprenticeship_pct_relevant": false,
+          "percentage_rate": "0.06",
+          "percentage_include_individual": false,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-unionmeccanica-confapi-2017",
+                "title": "CCNL 3 luglio 2017 piccola e media industria metalmeccanica, orafa e installazione impianti (Unionmeccanica-Confapi, Fim-Cisl, Fiom-Cgil, Uilm-Uil), testo a stampa",
+                "kind": "associazione",
+                "url": "https://www.fim-cisl.it/wp-content/uploads/2021/03/CCNL-Unionmeccanica.pdf",
+                "published_on": "2017-07-03",
+                "sha256": "c3e694dc561879c0b5ef510d0e931a16e3562f073a88e8a06a210fbf00451fad"
+              },
+              "page": "120",
+              "section": "Art. 46 - Indennità maneggio denaro - Cauzione",
+              "quote": "Il lavoratore, la cui normale mansione consista nel maneggio di denaro per riscossioni e pagamenti con responsabilità per errore anche finanziaria, ha diritto ad una particolare indennità mensile pari al 6% del minimo tabellare della categoria di appartenenza."
+            },
+            "transformation": "6% of the minimo, without the scatti and the individual elements, for the role maneggio_denaro of Employment.roles. The clause takes it out of no institute: it enters the thirteenth and the TFR. An apprentice under-classified has 6% of the minimo of the level it is paid at. The renewals of 26 May 2021 and 4 June 2026 leave the clause as it was.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-24T14:34:12Z",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-24T14:34:12Z",
+              "verification_status": "verified",
+              "effective_from": "2017-07-03",
+              "review_id": "2026-12-24-ai-metalmeccanico-confapi-absence-week-notice-travel"
             }
           }
         }
@@ -3219,6 +3606,51 @@
               "review_id": "2026-11-08-ai-confapi-quadri-allowance"
             }
           }
+        },
+        {
+          "code": "MANEGGIO_DENARO",
+          "description": "Indennità maneggio denaro, 6% del minimo tabellare (art. 46)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2017-07-03",
+                "valid_until": null,
+                "value": "0"
+              }
+            ]
+          },
+          "role": "maneggio_denaro",
+          "uncommon_role": true,
+          "apprenticeship_pct_relevant": false,
+          "percentage_rate": "0.06",
+          "percentage_include_individual": false,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-unionmeccanica-confapi-2017",
+                "title": "CCNL 3 luglio 2017 piccola e media industria metalmeccanica, orafa e installazione impianti (Unionmeccanica-Confapi, Fim-Cisl, Fiom-Cgil, Uilm-Uil), testo a stampa",
+                "kind": "associazione",
+                "url": "https://www.fim-cisl.it/wp-content/uploads/2021/03/CCNL-Unionmeccanica.pdf",
+                "published_on": "2017-07-03",
+                "sha256": "c3e694dc561879c0b5ef510d0e931a16e3562f073a88e8a06a210fbf00451fad"
+              },
+              "page": "120",
+              "section": "Art. 46 - Indennità maneggio denaro - Cauzione",
+              "quote": "Il lavoratore, la cui normale mansione consista nel maneggio di denaro per riscossioni e pagamenti con responsabilità per errore anche finanziaria, ha diritto ad una particolare indennità mensile pari al 6% del minimo tabellare della categoria di appartenenza."
+            },
+            "transformation": "6% of the minimo, without the scatti and the individual elements, for the role maneggio_denaro of Employment.roles. The clause takes it out of no institute: it enters the thirteenth and the TFR. An apprentice under-classified has 6% of the minimo of the level it is paid at. The renewals of 26 May 2021 and 4 June 2026 leave the clause as it was.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-24T14:34:12Z",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-24T14:34:12Z",
+              "verification_status": "verified",
+              "effective_from": "2017-07-03",
+              "review_id": "2026-12-24-ai-metalmeccanico-confapi-absence-week-notice-travel"
+            }
+          }
         }
       ],
       "provenance": {
@@ -3554,6 +3986,51 @@
             }
           },
           "role": "quadro"
+        },
+        {
+          "code": "MANEGGIO_DENARO",
+          "description": "Indennità maneggio denaro, 6% del minimo tabellare (art. 46)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2017-07-03",
+                "valid_until": null,
+                "value": "0"
+              }
+            ]
+          },
+          "role": "maneggio_denaro",
+          "uncommon_role": true,
+          "apprenticeship_pct_relevant": false,
+          "percentage_rate": "0.06",
+          "percentage_include_individual": false,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-unionmeccanica-confapi-2017",
+                "title": "CCNL 3 luglio 2017 piccola e media industria metalmeccanica, orafa e installazione impianti (Unionmeccanica-Confapi, Fim-Cisl, Fiom-Cgil, Uilm-Uil), testo a stampa",
+                "kind": "associazione",
+                "url": "https://www.fim-cisl.it/wp-content/uploads/2021/03/CCNL-Unionmeccanica.pdf",
+                "published_on": "2017-07-03",
+                "sha256": "c3e694dc561879c0b5ef510d0e931a16e3562f073a88e8a06a210fbf00451fad"
+              },
+              "page": "120",
+              "section": "Art. 46 - Indennità maneggio denaro - Cauzione",
+              "quote": "Il lavoratore, la cui normale mansione consista nel maneggio di denaro per riscossioni e pagamenti con responsabilità per errore anche finanziaria, ha diritto ad una particolare indennità mensile pari al 6% del minimo tabellare della categoria di appartenenza."
+            },
+            "transformation": "6% of the minimo, without the scatti and the individual elements, for the role maneggio_denaro of Employment.roles. The clause takes it out of no institute: it enters the thirteenth and the TFR. An apprentice under-classified has 6% of the minimo of the level it is paid at. The renewals of 26 May 2021 and 4 June 2026 leave the clause as it was.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-24T14:34:12Z",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-24T14:34:12Z",
+              "verification_status": "verified",
+              "effective_from": "2017-07-03",
+              "review_id": "2026-12-24-ai-metalmeccanico-confapi-absence-week-notice-travel"
+            }
+          }
         }
       ],
       "category": "quadro",
@@ -3760,7 +4237,7 @@
     "effective_until": null,
     "source": "https://www.uilmnazionale.it/wp-content/uploads/2026/06/20260604-CCNL-Unionmeccanica-Confapi-2025-2028.pdf",
     "verification_status": "unverified",
-    "source_hash": "8eb8366d84a88498466609cd10f3dd491263a7962827e351acedcda43f403cf7",
+    "source_hash": "165204a2d4d3500767fc74014588e9130f2c934ca23849221cf2be3daf266418",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -4919,6 +5396,75 @@
             }
           }
         }
+      ],
+      "hourly_divisor_weekly_hours": "40",
+      "week_divisors": [
+        {
+          "weekly_hours": "44",
+          "divisor": "190.3",
+          "pay_share": "1.1",
+          "direct_proportion": true,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-unionmeccanica-confapi-2017",
+                "title": "CCNL 3 luglio 2017 piccola e media industria metalmeccanica, orafa e installazione impianti (Unionmeccanica-Confapi, Fim-Cisl, Fiom-Cgil, Uilm-Uil), testo a stampa",
+                "kind": "associazione",
+                "url": "https://www.fim-cisl.it/wp-content/uploads/2021/03/CCNL-Unionmeccanica.pdf",
+                "published_on": "2017-07-03",
+                "sha256": "c3e694dc561879c0b5ef510d0e931a16e3562f073a88e8a06a210fbf00451fad"
+              },
+              "page": "86-87",
+              "section": "Art. 15 - Addetti a mansioni discontinue o di semplice attesa o custodia, points II, III and IV",
+              "quote": "I lavoratori discontinui possono essere assunti per un orario di lavoro normale settimanale di 40, di 44 o di 48 ore. [...] III) Nei casi di cui ai commi 1 e 2 del punto II), le ore prestate da 40 e 44 o a 48 saranno compensate con quote orarie di retribuzione (paga di fatto, eventuali incentivi, ecc.) senza le maggiorazioni previste dall’articolo 28 per il lavoro straordinario. Tale retribuzione oraria si applica anche ai fini di tutti gli istituti contrattuali."
+            },
+            "transformation": "A discontinuous worker hired for a normal week of 44 hours (Employment.full_time_weekly_hours): the pay is of 173 hours a month, 40 a week, and the hours to 44 are paid by hourly quotas, so the month is times 44/40 = 1.1 and its hour is over 173 x 1.1 = 190.3. 'Tale retribuzione oraria si applica anche ai fini di tutti gli istituti contrattuali': the scatti, the hours of the permits and the elemento perequativo follow the week. The other reading keeps those three at the 40 hours: at 48 hours, level 5 with one scatto, 5.93 a month, 1.73 hours of permits a month and 97 euro of the 485 a year less. Overtime starts past the 44 hours (point IV) and a day of ferie is 1/6 of the week, times 1.2 on five days: the same as eight fortieths of the week. The renewals of 26 May 2021 and 4 June 2026 leave the clause as it was.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-24T14:34:12Z",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-24T14:34:12Z",
+              "verification_status": "verified",
+              "effective_from": "2017-07-03",
+              "review_id": "2026-12-24-ai-metalmeccanico-confapi-absence-week-notice-travel"
+            }
+          }
+        },
+        {
+          "weekly_hours": "48",
+          "divisor": "207.6",
+          "pay_share": "1.2",
+          "direct_proportion": true,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-unionmeccanica-confapi-2017",
+                "title": "CCNL 3 luglio 2017 piccola e media industria metalmeccanica, orafa e installazione impianti (Unionmeccanica-Confapi, Fim-Cisl, Fiom-Cgil, Uilm-Uil), testo a stampa",
+                "kind": "associazione",
+                "url": "https://www.fim-cisl.it/wp-content/uploads/2021/03/CCNL-Unionmeccanica.pdf",
+                "published_on": "2017-07-03",
+                "sha256": "c3e694dc561879c0b5ef510d0e931a16e3562f073a88e8a06a210fbf00451fad"
+              },
+              "page": "86-87",
+              "section": "Art. 15 - Addetti a mansioni discontinue o di semplice attesa o custodia, points II, III and IV",
+              "quote": "I lavoratori discontinui possono essere assunti per un orario di lavoro normale settimanale di 40, di 44 o di 48 ore. [...] III) Nei casi di cui ai commi 1 e 2 del punto II), le ore prestate da 40 e 44 o a 48 saranno compensate con quote orarie di retribuzione (paga di fatto, eventuali incentivi, ecc.) senza le maggiorazioni previste dall’articolo 28 per il lavoro straordinario. Tale retribuzione oraria si applica anche ai fini di tutti gli istituti contrattuali."
+            },
+            "transformation": "A discontinuous worker hired for a normal week of 48 hours (Employment.full_time_weekly_hours): the pay is of 173 hours a month, 40 a week, and the hours to 48 are paid by hourly quotas, so the month is times 48/40 = 1.2 and its hour is over 173 x 1.2 = 207.6. 'Tale retribuzione oraria si applica anche ai fini di tutti gli istituti contrattuali': the scatti, the hours of the permits and the elemento perequativo follow the week. The other reading keeps those three at the 40 hours: at 48 hours, level 5 with one scatto, 5.93 a month, 1.73 hours of permits a month and 97 euro of the 485 a year less. Overtime starts past the 48 hours (point IV) and a day of ferie is 1/6 of the week, times 1.2 on five days: the same as eight fortieths of the week. The renewals of 26 May 2021 and 4 June 2026 leave the clause as it was.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-24T14:34:12Z",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-24T14:34:12Z",
+              "verification_status": "verified",
+              "effective_from": "2017-07-03",
+              "review_id": "2026-12-24-ai-metalmeccanico-confapi-absence-week-notice-travel"
+            }
+          }
+        }
       ]
     },
     "absence_rules": {
@@ -5286,7 +5832,7 @@
             }
           ],
           "includes_ex_festivita": true,
-          "month_credit": null,
+          "month_credit": "calendar_days",
           "provenance": {
             "status": "verified",
             "location": {
@@ -5298,21 +5844,21 @@
                 "published_on": "2017-07-03",
                 "sha256": "c3e694dc561879c0b5ef510d0e931a16e3562f073a88e8a06a210fbf00451fad"
               },
-              "page": "91",
+              "page": "91-93",
               "section": "Art. 21 - Permessi annui retribuiti",
-              "quote": "Dal 1° gennaio 2000 la riduzione di orario di lavoro è pari a complessive 104 ore retribuite su base annua, comprensive dei quattro gruppi di 8 ore in sostituzione delle festività abolite dalla legge 5 marzo 1977, n. 54."
+              "quote": "Dal 1° gennaio 2000 la riduzione di orario di lavoro è pari a complessive 104 ore retribuite su base annua, comprensive dei quattro gruppi di 8 ore in sostituzione delle festività abolite dalla legge 5 marzo 1977, n. 54. [...] in misura proporzionalmente ridotta per le frazioni di esso."
             },
             "extraction": {
               "method": "ai",
-              "model": "claude-opus-5-5",
-              "extraction_timestamp": "2026-10-19T08:50:55Z",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-24T14:34:12Z",
               "effective_from": "2021-06-01",
-              "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-10-19T08:50:55Z",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-24T14:34:12Z",
               "verification_status": "verified",
-              "review_id": "2026-10-19-ai-leave"
+              "review_id": "2026-12-24-ai-metalmeccanico-confapi-absence-week-notice-travel"
             },
-            "note": "One PAR pool of 104 hours (72 of reduction and 32 of ex festività). The text reduces the hours 'proporzionalmente' for fractions of a year without a month rule: a partial month accrues nothing and the balance is marked inexact."
+            "transformation": "One PAR pool of 104 hours (72 of reduction and 32 of ex festività). Art. 22 (p. 93) reduces them 'in misura proporzionalmente ridotta per le frazioni' of the year of service and names no month rule: a month served in part accrues the calendar days served over those of the month (13 of 30 for a hire on 18 June 2026: 3.76 hours). The other count, on the working days, gives 9 of 22, 3.55 hours."
           }
         }
       ],
@@ -5562,7 +6108,7 @@
           "section": "Art. 55 - 2) Conservazione del posto (p. 136), 3) Trattamento economico (p. 138)",
           "quote": "a) 6 mesi, per anzianità di servizio fino a 3 anni compiuti; [...] per anzianità di servizio fino a 3 anni compiuti, intera retribuzione globale per i primi [...] 2 mesi e metà retribuzione globale per i 4 mesi successivi; [...] economico, si deve tenere conto dei periodi di assenza complessivamente verificatisi nei tre [...] gimento del normale trattamento economico complessivo netto che il lavoratore avrebbe"
         },
-        "transformation": "Full pay for 2, 3, 4 months and half pay for the next 4, 6, 8 months by seniority up to 3 years, 3 to 6, over 6 (bands from 0, 36 and 72 completed months, read at the start of the sickness); comporto breve 6, 9, 12 months; both counted over the sickness of the three years before each new episode (window_years 3, no reset). Months to days as months x 365/12 rounded half up: 61, 91, 122 full-pay days, 183, 274, 365 comporto days. The integration reaches the normal net pay (net_basis); no carenza reduction (carenza 1). 'Fino a 3 anni compiuti' and 'oltre i 3 e sino ai 6' are read as 36 and 72 completed months: the exact third and sixth anniversary days fall in the higher band.",
+        "transformation": "Full pay for 2, 3, 4 months and half pay for the next 4, 6, 8 months by seniority up to 3 years, 3 to 6, over 6 (bands from 0, 36 and 72 completed months, read at the start of the sickness); comporto breve 6, 9, 12 months; both counted over the sickness of the three years before each new episode (window_years 3, no reset). Months to days as months x 365/12 rounded half up: 61, 91, 122 full-pay days, 183, 274, 365 comporto days. The integration reaches the normal net pay (net_basis); no carenza reduction (carenza 1). 'Fino a 3 anni compiuti' and 'oltre i 3 e sino ai 6' are read as 36 and 72 completed months: the exact third and sixth anniversary days fall in the higher band. Probation: point 3 gives the treatment 'al lavoratore, non in prova' (p. 138), and art. 10 (p. 48) to the 'apprendista non in prova': in the probation the law alone is due (after_probation).",
         "note": "Not amended by the ipotesi of 26 May 2021 (p. 13: '3) TRATTAMENTO ECONOMICO OMISSIS'); the renewal of 4 June 2026 (pp. 25-28) adds the disability extension only. The integration is due only when INPS recognises the sickness. Comporto prolungato (renewal of 4 June 2026, art. 55 point 2, PDF pp. 25-26; CCNL 2017 pp. 136 and 138): 9, 13.5 and 18 months (270, 405, 540 days, months of 30 days as the bands) when the comporto breve is passed by one continuous illness, interrupted at most by one return of no more than two months (60 days), when two illnesses of the window lasted three months (90 days) or more, or when an illness of three months or more is running ('prognosi pari o superiore a tre mesi', read on the days of the running illness); its pay is in full for 3, 4.5 and 6 months (90, 135, 180 days) and half after when the illness passes the comporto breve ('Nell'ipotesi in cui il superamento dei suddetti periodi [...] fosse determinato', p. 136; 'Nell'ipotesi di cui ai commi terzo e quarto', p. 138): read on the stated last day of the episode, as the conguaglio 'al termine del periodo di trattamento contrattuale'; an illness that ends within the breve keeps 60, 90 or 120 full-pay days. Pay count (p. 138-139): the eighth and later absences of at most 5 days of the window count twice, an absence with a hospital stay apart (the absences before 13 September 1994 are outside every supported window); the days of hospital stays over 10 consecutive days and of illnesses over 21 days are left out of the pay count and paid in full, up to 60, 75 or 90 days of each kind and 120 in all, and still count for the comporto. Disability (renewal of 4 June 2026, art. 55 point 3, PDF pp. 27-28): from 4 June 2026 the comporto breve or prolungato of a worker with a certified disability (Employment.roles certified_disability) is extended by 1, 1.5 or 2 months (30, 45, 60 days) of the seniority on the day it was passed (a comporto passed from 4 June 2026), with an integration up to 50% of the normal pay; the text says 'verrà prolungato' after 'l'azienda può riconoscere': the extension is applied (general criterion 1).",
         "extraction": {
           "method": "ai",
@@ -5574,7 +6120,8 @@
           "verification_status": "verified",
           "review_id": "2026-12-07-ai-metalmeccanico-confapi-completeness"
         }
-      }
+      },
+      "after_probation": true
     },
     "notice": {
       "bands": [
@@ -5747,23 +6294,34 @@
             "published_on": "2017-07-03",
             "sha256": "c3e694dc561879c0b5ef510d0e931a16e3562f073a88e8a06a210fbf00451fad"
           },
-          "page": "170-171",
-          "section": "Capitolo X, Art. 75 - Preavviso di licenziamento e di dimissioni",
-          "quote": "Il rapporto di lavoro a tempo indeterminato non può essere risolto da nessuna delle due parti senza un preavviso i cui termini sono stabiliti come segue a seconda dell’anzianità e della categoria professionale cui appartiene il lavoratore. [...] Anni di servizio 9ª 8ª 7ª cat. prof. 6ª 5ª 4ª cat. prof. 2ª 3ª cat. prof. 1ª cat. prof. fino 5 anni 2 mesi 1 mese e 15 giorni 10 giorni 7 giorni oltre 5 e fino 10 anni 3 mesi 2 mesi 20 giorni 15 giorni oltre 10 anni 4 mesi 2 mesi e 15 giorni 30 giorni 20 giorni [...] I termini di disdetta decorrono dal giorno del ricevimento dell’atto di dimissioni o di licenziamento e il periodo di preavviso si calcola dal giorno successivo. La parte che risolve il rapporto senza l’osservanza dei predetti termini di preavviso deve corrispondere all’altra una indennità pari all’importo della retribuzione per il periodo di mancato preavviso, come di seguito stabilito. Anni di servizio 9ª 8ª 7ª cat. prof 6ª 5ª 4ª cat. prof 2ª 3ª cat. prof 1ª cat. prof fino 5 anni 2 mensilità 1,5 mensilità 0,33 mensilità 0,24 mensilità oltre 5 e fino 10 anni 3 mensilità 2 mensilità 0,67 mensilità 0,5 mensilità oltre 10 anni 4 mensilità 2,5 mensilità 1 mensilità 0,67 mensilità"
+          "page": "48, 136, 170-171",
+          "section": "Art. 75 - Preavviso di licenziamento e di dimissioni; Art. 55, 2) Conservazione del posto; Art. 10 - Recesso o attribuzione della qualificazione",
+          "quote": "Il rapporto di lavoro a tempo indeterminato non può essere risolto da nessuna delle due parti senza un preavviso i cui termini sono stabiliti come segue a seconda dell’anzianità e della categoria professionale cui appartiene il lavoratore. [...] Anni di servizio 9ª 8ª 7ª cat. prof. 6ª 5ª 4ª cat. prof. 2ª 3ª cat. prof. 1ª cat. prof. fino 5 anni 2 mesi 1 mese e 15 giorni 10 giorni 7 giorni oltre 5 e fino 10 anni 3 mesi 2 mesi 20 giorni 15 giorni oltre 10 anni 4 mesi 2 mesi e 15 giorni 30 giorni 20 giorni [...] I termini di disdetta decorrono dal giorno del ricevimento dell’atto di dimissioni o di licenziamento e il periodo di preavviso si calcola dal giorno successivo. La parte che risolve il rapporto senza l’osservanza dei predetti termini di preavviso deve corrispondere all’altra una indennità pari all’importo della retribuzione per il periodo di mancato preavviso, come di seguito stabilito. Anni di servizio 9ª 8ª 7ª cat. prof 6ª 5ª 4ª cat. prof 2ª 3ª cat. prof 1ª cat. prof fino 5 anni 2 mensilità 1,5 mensilità 0,33 mensilità 0,24 mensilità oltre 5 e fino 10 anni 3 mensilità 2 mensilità 0,67 mensilità 0,5 mensilità oltre 10 anni 4 mensilità 2,5 mensilità 1 mensilità 0,67 mensilità [...] Nell’ambito dei periodi temporali massimi, di seguito previsti, da intendersi di calendario, le giornate di mancata prestazione determinano la sospensione del periodo di preavviso. [...] La malattia ovvero l’infortunio non sul lavoro sospendono il decorso del preavviso nel caso di licenziamento, nei limiti ed agli effetti della normativa sulla conservazione del posto e sul trattamento economico di cui al presente articolo. [...] le parti del contratto individuale potranno recedere dal contratto dando un preavviso, ai sensi di quanto disposto dall’art. 2118 c.c., di 15 giorni decorrente dal termine del contratto medesimo."
         },
-        "transformation": "The two tables of Art. 75: 'fino 5 anni' is up to 60 months of service, 'oltre 5 e fino 10' up to 120, 'oltre 10 anni' any longer; the categorie professionali are the level codes 1 to 9 of this file. 9ª, 8ª, 7ª: 2, 3, 4 months (2, 3, 4 mensilità); 6ª, 5ª, 4ª: 1 month 15 days, 2 months, 2 months 15 days (1.5, 2, 2.5); 2ª, 3ª: 10, 20, 30 days (0.33, 0.67, 1); 1ª: 7, 15, 20 days (0.24, 0.5, 0.67). The article sets one table for 'nessuna delle due parti': the same for dismissal and resignation; the notice runs from the day after the act.",
-        "note": "Art. 75 also says the days not worked within the notice suspend it ('le giornate di mancata prestazione determinano la sospensione del periodo di preavviso'), which the notice period does not model. The renewal of 4 June 2026 (sha256 ae59a64f4080...) amends sickness during the notice, not the table.",
+        "transformation": "The two tables of Art. 75: 'fino 5 anni' is up to 60 months of service, 'oltre 5 e fino 10' up to 120, 'oltre 10 anni' any longer; the categorie professionali are the level codes 1 to 9 of this file. 9ª, 8ª, 7ª: 2, 3, 4 months (2, 3, 4 mensilità); 6ª, 5ª, 4ª: 1 month 15 days, 2 months, 2 months 15 days (1.5, 2, 2.5); 2ª, 3ª: 10, 20, 30 days (0.33, 0.67, 1); 1ª: 7, 15, 20 days (0.24, 0.5, 0.67). The article sets one table for 'nessuna delle due parti': the same for dismissal and resignation; the notice runs from the day after the act. Suspension: the days not worked do not count in the notice of a dismissal (art. 75), sickness, injury, ferie and unpaid absences alike; art. 55 says it of the sickness 'nel caso di licenziamento'. Resignation: art. 75 speaks of both parties, art. 55 names the dismissal alone. The run does not suspend the notice of a resignation, which costs the worker less (general criterion), and names the debt of the other reading: level 5 up to five years, eleven days of sickness, 2,146.15 in place of 1,238.16. 'Nell’ambito dei periodi temporali massimi' is read as the length of the table counted by the calendar, not as a cap on the suspension. End of the apprenticeship (art. 10, p. 48): 15 days from the end of the training, for either party, in place of the notice of the level.",
+        "note": "The renewal of 4 June 2026 (sha256 ae59a64f4080...) keeps the clause of art. 55 on the notice (p. 26) and does not touch the table.",
         "extraction": {
           "method": "ai",
-          "model": "claude-opus-5-5",
-          "extraction_timestamp": "2026-10-31T00:00:00",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-24T14:34:12Z",
           "effective_from": "2017-07-03",
           "verification_status": "verified",
-          "verified_by": "claude-opus-5-5",
-          "verified_at": "2026-10-31T21:00:00Z",
-          "review_id": "2026-10-31-ai"
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-24T14:34:12Z",
+          "review_id": "2026-12-24-ai-metalmeccanico-confapi-absence-week-notice-travel"
         }
-      }
+      },
+      "suspended_by": [
+        "sickness",
+        "injury",
+        "ferie",
+        "unpaid"
+      ],
+      "suspended_on": [
+        "dismissal"
+      ],
+      "open_on_resignation": true,
+      "apprentice_end_days": 15
     },
     "sunday_holidays": {
       "holidays": [
@@ -5959,7 +6517,7 @@
               "section": "Art. 32 - Festività, letters b) and c)",
               "quote": "Qualora le festività di cui ai punti b) e c) ricorrano nel periodo di assenza dovuta a malattia, gravidanza e puerperio o ad infortunio, compensati con retribuzione ridotta, l’azienda integrerà tale trattamento fino a raggiungere per la giornata festiva l’intera retribuzione globale."
             },
-            "transformation": "Top up reduced injury pay to full global daily pay, net of INAIL and ordinary integration already due, on letter b) national weekday holidays and the stated letter c) local patron day. Exclude letter a) 25 April, 1 May and 2 June. The agreed patron substitute and Rome-only 29 June are outside the national calendar.",
+            "transformation": "Top up reduced injury pay to full global daily pay, net of INAIL and ordinary integration already due, on letter b) national weekday holidays and the stated letter c) local patron day. Exclude letter a) 25 April, 1 May and 2 June. The agreed patron substitute and Rome-only 29 June are outside the national calendar. Basis: art. 32 reaches 'l’intera retribuzione globale' of the day and does not say net, as art. 54 does for the ordinary top-up: read on the gross pay, the reading more favourable to the worker (general criterion).",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
@@ -5970,33 +6528,81 @@
               "review_id": "2026-11-09-ai-confapi-absence-holidays"
             },
             "note": "The renewal of 4 June 2026 (PDF p. 20) lists 'San Francesco (4 ottobre)' as point 6 of letter b), after L. 151/2025: the 4 October is topped up like the other letter b) holidays; the national calendar holds it from 2026. A stated EmployerProfile.patron_saint_day is the date of letter c) at the workplace: the patron day, the festività the local organisations agree in its place, or 29 June in Rome (letter b) point 4), maintainer decision of 2026-12-07 (general criteria 2 and 5). Unstated, no local holiday is topped up."
-          }
+          },
+          "gross_basis": true
         },
         "provenance": {
           "status": "verified",
           "location": {
             "source_document": {
-              "document_id": "ccnl-unionmeccanica-2017",
-              "title": "CCNL Unionmeccanica-Confapi 3 luglio 2017, testo delle parti firmatarie (FIM-CISL)",
+              "document_id": "ccnl-unionmeccanica-confapi-2017",
+              "title": "CCNL 3 luglio 2017 piccola e media industria metalmeccanica, orafa e installazione impianti (Unionmeccanica-Confapi, Fim-Cisl, Fiom-Cgil, Uilm-Uil), testo a stampa",
               "kind": "associazione",
               "url": "https://www.fim-cisl.it/wp-content/uploads/2021/03/CCNL-Unionmeccanica.pdf",
+              "published_on": "2017-07-03",
               "sha256": "c3e694dc561879c0b5ef510d0e931a16e3562f073a88e8a06a210fbf00451fad"
             },
-            "page": "133",
+            "page": "133-134",
             "section": "Art. 54 - Infortuni sul lavoro e malattie professionali",
-            "quote": "Inoltre, le aziende corrisponderanno al lavoratore assente per infortunio o malattia professionale una integrazione di quanto egli percepisce, in forza di disposizioni legislative e/o di altre norme, fino al raggiungimento del normale trattamento economico complessivo netto che il lavoratore, se avesse lavorato per un periodo pari a quanto previsto ai soli commi 2 e 3 del punto 3) trattamento economico dell’articolo 55, operando a tal fine i relativi conguagli al termine del periodo di trattamento contrattuale."
+            "quote": "Il lavoratore infortunato ha diritto all’intera retribuzione per la prima giornata nella quale abbandona il lavoro. Inoltre, le aziende corrisponderanno al lavoratore assente per infortunio o malattia professionale una integrazione di quanto egli percepisce, in forza di disposizioni legislative e/o di altre norme, fino al raggiungimento del normale trattamento economico complessivo netto che il lavoratore, se avesse lavorato per un periodo pari a quanto previsto ai soli commi 2 e 3 del punto 3) trattamento economico dell’articolo 55, operando a tal fine i relativi conguagli al termine del periodo di trattamento contrattuale."
           },
+          "transformation": "The day of the injury and the waiting days are paid whole; the INAIL indemnity is topped up to the net pay. The period is that of the second and third comma of point 3 of art. 55 (p. 138): 2 + 4, 3 + 6 or 4 + 8 months by seniority, and 3 + 6, 4.5 + 9 or 6 + 12 when the absence passes the comporto breve, which an injury that long does. So the whole net pay for 9, 13.5 or 18 months, 274, 411 or 548 days (months x 365/12), and then 'il normale trattamento assicurativo': the bands end at 0. Reading taken: the clause sets the measure ('fino al raggiungimento del normale trattamento economico complessivo netto') and takes from art. 55 only the length ('un periodo pari a'). The other reading takes the measures of art. 55 too: whole for 3, 4.5 or 6 months, then half, which INAIL alone exceeds at 75%. Level 5 with one scatto, sixth month of an injury, September 2026: 96.09 gross and 66.32 net a month less. Only commas 2 and 3 are named, so the three years of the sickness are not counted: each injury is apart. Net basis: the INAIL indemnity bears no worker contribution and is grossed up. Nota a verbale: 'non si farà luogo al cumulo [...] riconoscendo in ogni caso al lavoratore il trattamento globale più favorevole'. The advance: 'sarà garantita l’erogazione delle spettanze come avviene per le assenze per malattia' (p. 134), with no limit of time: it goes on after the last day of the top-up, to the recovery. The other reading ends it with the treatment, and INAIL then pays the worker. Apprentices, art. 10 p. 48: art. 54 is for the 'apprendista non in prova'; in the probation the law alone is due and INAIL pays its indemnity to the worker. For the other workers art. 54 names no probation: paid in it too, the reading more favourable to the worker (general criterion). The renewals of 26 May 2021 and 4 June 2026 leave the clause as it was.",
           "extraction": {
             "method": "ai",
-            "model": "gpt-6-sol",
-            "extraction_timestamp": "2026-11-08T03:00:00Z",
-            "effective_from": null,
-            "verified_by": "claude-opus-5-5",
-            "verified_at": "2026-11-08T03:00:00Z",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-24T14:34:12Z",
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-24T14:34:12Z",
             "verification_status": "verified",
-            "review_id": "2026-11-08-gpt-metalmeccanico-confapi-insured-absence"
+            "effective_from": "2017-07-03",
+            "review_id": "2026-12-24-ai-metalmeccanico-confapi-absence-week-notice-travel"
           }
-        }
+        },
+        "carenza_rate": "1",
+        "after_probation": "apprentices",
+        "net_basis": true,
+        "advanced_to_recovery": true,
+        "seniority_bands": [
+          {
+            "seniority_months_from": 0,
+            "bands": [
+              {
+                "day_from": 1,
+                "rate": "1"
+              },
+              {
+                "day_from": 275,
+                "rate": "0"
+              }
+            ]
+          },
+          {
+            "seniority_months_from": 36,
+            "bands": [
+              {
+                "day_from": 1,
+                "rate": "1"
+              },
+              {
+                "day_from": 412,
+                "rate": "0"
+              }
+            ]
+          },
+          {
+            "seniority_months_from": 72,
+            "bands": [
+              {
+                "day_from": 1,
+                "rate": "1"
+              },
+              {
+                "day_from": 549,
+                "rate": "0"
+              }
+            ]
+          }
+        ]
       }
     },
     "parental_hourly": {
@@ -6077,33 +6683,99 @@
               "value": "25.95"
             }
           ]
-        }
+        },
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "metalmeccanico-confapi-travel-source",
+              "title": "https://www.uilmnazionale.it/wp-content/uploads/2026/06/20260617-Unionmeccanica-Confapi-Verbale-accordo-minimi-1-giugno-2026-IPCA-signed.pdf",
+              "kind": "associazione",
+              "url": "https://www.uilmnazionale.it/wp-content/uploads/2026/06/20260617-Unionmeccanica-Confapi-Verbale-accordo-minimi-1-giugno-2026-IPCA-signed.pdf",
+              "sha256": "61857a25fcb618e5df4353ee564a718c7b549919b37bf60734a722c2a69756f5"
+            },
+            "page": "2",
+            "section": "Verbale 17 giugno 2026, Trasferte e Reperibilità, tabella Indennità di trasferta",
+            "quote": "Pertanto, a far data dal 1° giugno 2026 le suddette indennità risultano le seguenti: Indennità di trasferta decorrenza 1° giugno 2026 Trasferta intera € 51,28 Quota pasto meridiano o serale € 13,14 Quota pernottamento € 25,95"
+          },
+          "transformation": "The trasferta allowance of the signed text (pi proposal with quote checked by validate_supp; the full article read for the model); amounts before the first decorrenza read are a declared missing gap.",
+          "extraction": {
+            "method": "ai",
+            "model": "gpt-6-sol",
+            "extraction_timestamp": "2026-12-05T00:00:00Z",
+            "effective_from": "2024-06-01",
+            "verified_by": "claude-opus-5-5",
+            "verified_at": "2026-12-05T00:00:00Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-05-ai-metalmeccanico-confapi-travel"
+          }
+        },
+        "harsh_site_increase": "0.10"
       },
       "tfr_base": "none",
+      "travel_hours_share": "0.85",
+      "travel_hours_tiers": {
+        "whole_hours": "0",
+        "excluded_role": "personale_direttivo"
+      },
+      "sickness_days": 10,
+      "replaced": {
+        "role": "stesura_linee",
+        "work": "workers hired only for a lot of works on pylons, power, telephone or cable lines",
+        "pay": "30% of the minimo without the ex indennità di contingenza",
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "ccnl-unionmeccanica-confapi-2017",
+              "title": "CCNL 3 luglio 2017 piccola e media industria metalmeccanica, orafa e installazione impianti (Unionmeccanica-Confapi, Fim-Cisl, Fiom-Cgil, Uilm-Uil), testo a stampa",
+              "kind": "associazione",
+              "url": "https://www.fim-cisl.it/wp-content/uploads/2021/03/CCNL-Unionmeccanica.pdf",
+              "published_on": "2017-07-03",
+              "sha256": "c3e694dc561879c0b5ef510d0e931a16e3562f073a88e8a06a210fbf00451fad"
+            },
+            "page": "43",
+            "section": "Art. 7 - Trasferte, punto XI a)",
+            "quote": "La disciplina del presente articolo non si applica nei confronti dei lavoratori: a) che vengano esplicitamente ed esclusivamente assunti per prestare la loro opera nell’effettuazione di un determinato lotto dei seguenti lavori, che per la loro esecuzione richiedono il successivo e continuo spostamento del lavoratore: palificazione o stesura dei fili o cavi per linee elettriche, telefoniche, telegrafiche, teleferiche, ferroviarie e simili. Per questi lavoratori, peraltro, i minimi di paga base contrattuale, al netto dell’ex indennità di contingenza, saranno maggiorati del 30 per cento."
+          },
+          "transformation": "A notice alone: the text prints the minimi with the contingenza in them and not how much of each it is, so the 30% cannot be computed from it. The renewals of 26 May 2021 and 4 June 2026 leave the clause as it was.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-24T14:34:12Z",
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-24T14:34:12Z",
+            "verification_status": "verified",
+            "effective_from": "2017-07-03",
+            "review_id": "2026-12-24-ai-metalmeccanico-confapi-absence-week-notice-travel"
+          }
+        }
+      },
       "provenance": {
         "status": "verified",
         "location": {
           "source_document": {
-            "document_id": "metalmeccanico-confapi-travel-source",
-            "title": "https://www.uilmnazionale.it/wp-content/uploads/2026/06/20260617-Unionmeccanica-Confapi-Verbale-accordo-minimi-1-giugno-2026-IPCA-signed.pdf",
+            "document_id": "ccnl-unionmeccanica-confapi-2017",
+            "title": "CCNL 3 luglio 2017 piccola e media industria metalmeccanica, orafa e installazione impianti (Unionmeccanica-Confapi, Fim-Cisl, Fiom-Cgil, Uilm-Uil), testo a stampa",
             "kind": "associazione",
-            "url": "https://www.uilmnazionale.it/wp-content/uploads/2026/06/20260617-Unionmeccanica-Confapi-Verbale-accordo-minimi-1-giugno-2026-IPCA-signed.pdf",
-            "sha256": "61857a25fcb618e5df4353ee564a718c7b549919b37bf60734a722c2a69756f5"
+            "url": "https://www.fim-cisl.it/wp-content/uploads/2021/03/CCNL-Unionmeccanica.pdf",
+            "published_on": "2017-07-03",
+            "sha256": "c3e694dc561879c0b5ef510d0e931a16e3562f073a88e8a06a210fbf00451fad"
           },
-          "page": "2",
-          "section": "Verbale 17 giugno 2026, Trasferte e Reperibilità, tabella Indennità di trasferta",
-          "quote": "Pertanto, a far data dal 1° giugno 2026 le suddette indennità risultano le seguenti: Indennità di trasferta decorrenza 1° giugno 2026 Trasferta intera € 51,28 Quota pasto meridiano o serale € 13,14 Quota pernottamento € 25,95"
+          "page": "41-43",
+          "section": "Art. 7 - Trasferte, punti III, V and X",
+          "quote": "b) corresponsione di un importo pari all’85 percento per le ore eccedenti il normale orario di lavoro di cui al punto a) con esclusione di qualsiasi maggiorazione ex articolo 29. [...] V) In caso di infortunio o malattia, il trattamento di trasferta è dovuto per un periodo massimo di giorni 10 [...] X) Ai lavoratori comandati in trasferta in alta montagna o in sottosuolo verrà riconosciuta una maggiorazione del 10 per cento sui minimi della indennità di trasferta."
         },
-        "transformation": "The trasferta allowance of the signed text (pi proposal with quote checked by validate_supp; the full article read for the model); amounts before the first decorrenza read are a declared missing gap.",
+        "transformation": "The amounts are those of the yearly verbali (quotas.provenance), read on the image of p. 2 of the verbale of 17 June 2026: 51.28, 13.14 and 25.95. Two meals and the night make 52.23, more than the whole 51.28, in the parties' own table: the printed amounts stay. Travel outside the working hours: 85% of the hour, without premiums, 'escluso dal calcolo della retribuzione spettante per tutti gli istituti contrattuali e di legge', so out of the TFR base; a compenso for the time, read as wage, IRPEF and contributions due on all of it; the other reading puts it under the exempt daily cap of art. 51 c. 5 TUIR. Not for the 'personale direttivo' (point III), the role personale_direttivo; hours not stated raise a notice. High mountains and underground: each amount raised by 10% and rounded to the cent. Illness or injury away: ten days; in a hospital the night quota alone, up to 15 days, which the caller states as an event of nights without meals. The renewals of 26 May 2021 and 4 June 2026 leave the clause as it was.",
         "extraction": {
           "method": "ai",
-          "model": "gpt-6-sol",
-          "extraction_timestamp": "2026-12-05T00:00:00Z",
-          "effective_from": "2024-06-01",
-          "verified_by": "claude-opus-5-5",
-          "verified_at": "2026-12-05T00:00:00Z",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-24T14:34:12Z",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-24T14:34:12Z",
           "verification_status": "verified",
-          "review_id": "2026-12-05-ai-metalmeccanico-confapi-travel"
+          "effective_from": "2017-07-03",
+          "review_id": "2026-12-24-ai-metalmeccanico-confapi-absence-week-notice-travel"
         }
       }
     },
@@ -7947,7 +8619,7 @@
           }
         ]
       },
-      "in_tfr_base": true,
+      "in_tfr_base": false,
       "provenance": {
         "status": "verified",
         "location": {
@@ -7963,7 +8635,7 @@
           "section": "Art. 28 - Reperibilità",
           "quote": "In aggiunta al compenso per reperibilità, al trattamento economico per il tempo di viaggio e della retribuzione dovuta per la prestazione effettuata, per ogni chiamata da parte dell’azienda seguita da intervento effettivo sarà riconosciuto un compenso pari a 5,00 euro."
         },
-        "transformation": "Bands 1-3, 4-5 and above the 5th level; the hourly rate is the 16-hour column over 16 ('L’importo orario di reperibilità viene determinato dividendo per 16 gli importi espressi nella prima colonna'); 5.00 euro for each call followed by an intervention. The compenso has 'natura retributiva' and the CCNL does not exclude it from the TFR base: it enters it. Amounts from 1 June 2024, 2025 and 2026 from the signed IPCA verbali.",
+        "transformation": "Bands 1-3, 4-5 and above the 5th level; the hourly rate is the 16-hour column over 16 ('L’importo orario di reperibilità viene determinato dividendo per 16 gli importi espressi nella prima colonna'); 5.00 euro for each call followed by an intervention. The compenso is out of the TFR base (calls_provenance). Amounts from 1 June 2024, 2025 and 2026 from the signed IPCA verbali.",
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-5",
@@ -7974,8 +8646,84 @@
           "verification_status": "verified",
           "review_id": "2026-12-07-ai-metalmeccanico-confapi-completeness"
         },
-        "note": "The travel time after a call (85% of the normal hourly pay without premiums) and the intervention hours (overtime, night or holiday rates) are their own events; the personale direttivo is excluded (p. 99)."
+        "note": "The intervention hours (overtime, night or holiday rates) are their own events."
+      },
+      "travel_share": "0.85",
+      "managers": {
+        "role": "personale_direttivo",
+        "levels": [
+          "7",
+          "8",
+          "9"
+        ]
+      },
+      "calls_provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "ccnl-unionmeccanica-confapi-2017",
+            "title": "CCNL 3 luglio 2017 piccola e media industria metalmeccanica, orafa e installazione impianti (Unionmeccanica-Confapi, Fim-Cisl, Fiom-Cgil, Uilm-Uil), testo a stampa",
+            "kind": "associazione",
+            "url": "https://www.fim-cisl.it/wp-content/uploads/2021/03/CCNL-Unionmeccanica.pdf",
+            "published_on": "2017-07-03",
+            "sha256": "c3e694dc561879c0b5ef510d0e931a16e3562f073a88e8a06a210fbf00451fad"
+          },
+          "page": "99-100",
+          "section": "Art. 28 - Reperibilità",
+          "quote": "Dal momento della chiamata e per il tempo necessario a raggiungere il luogo dell’intervento e di quello necessario al successivo rientro verrà riconosciuto un trattamento pari all’85% della normale retribuzione oraria lorda senza maggiorazioni. [...] Il personale direttivo è escluso dall’applicazione della presente normativa. [...] le parti convengono che i trattamenti economici di cui al presente articolo siano esclusi dalla base di calcolo del trattamento di fine rapporto."
+        },
+        "transformation": "The hours of travel of the calls (StandbyEvent.travel_hours) are paid 85% of the hourly base. Every amount of the article is out of the TFR base (p. 100). The text does not say who the 'personale direttivo' is, and the table of the verbale of 17 June 2026 leaves no level out: '1°, 2°, 3° livello', '4° e 5° livello', 'Superiore al 5° livello'. So no level loses the standby: only a worker who holds the role personale_direttivo is refused it. The first declaratoria with 'funzioni direttive' is that of the 7th category (p. 77): a worker of levels 7 to 9 whose roles are not stated is paid the band and the run asks for them. The renewals of 26 May 2021 and 4 June 2026 leave the clause as it was.",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-24T14:34:12Z",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-24T14:34:12Z",
+          "verification_status": "verified",
+          "effective_from": "2017-07-03",
+          "review_id": "2026-12-24-ai-metalmeccanico-confapi-absence-week-notice-travel"
+        }
       }
+    },
+    "union_dues": {
+      "rate": {
+        "periods": [
+          {
+            "valid_from": "2017-07-03",
+            "valid_until": null,
+            "value": "0.01",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "ccnl-unionmeccanica-confapi-2017",
+                  "title": "CCNL 3 luglio 2017 piccola e media industria metalmeccanica, orafa e installazione impianti (Unionmeccanica-Confapi, Fim-Cisl, Fiom-Cgil, Uilm-Uil), testo a stampa",
+                  "kind": "associazione",
+                  "url": "https://www.fim-cisl.it/wp-content/uploads/2021/03/CCNL-Unionmeccanica.pdf",
+                  "published_on": "2017-07-03",
+                  "sha256": "c3e694dc561879c0b5ef510d0e931a16e3562f073a88e8a06a210fbf00451fad"
+                },
+                "page": "177",
+                "section": "Art. 86 - Versamento dei contributi sindacali",
+                "quote": "il contributo che sarà commisurato alla percentuale dell’1% del minimo tabellare e in vigore nel mese di giugno di ciascun anno, per tredici mensilità all’anno. Il contributo così determinato per ciascun anno avrà decorrenza dal successivo mese di luglio."
+              },
+              "transformation": "1% of the minimo of June, from July to the next June and on the thirteenth, from the month of the delegation (Employment.union_dues_from). A higher contribution in force in the firm before 23 December 1986 is not modelled. The renewals of 26 May 2021 and 4 June 2026 leave the clause as it was.",
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2026-12-24T14:34:12Z",
+                "verified_by": "claude-opus-5-6",
+                "verified_at": "2026-12-24T14:34:12Z",
+                "verification_status": "verified",
+                "effective_from": "2017-07-03",
+                "review_id": "2026-12-24-ai-metalmeccanico-confapi-absence-week-notice-travel"
+              }
+            }
+          }
+        ]
+      },
+      "reference": "june",
+      "payments": 13
     }
   },
   "verification": {
@@ -9014,6 +9762,54 @@
         "findings": [
           "Art. 98: 69.72 for livello A, 49.06 for livello B, and 'Ai Quadri livello B inquadrati nel punto d) parte IV delle Premesse (settore oreficeria) verrà riconosciuta la somma di euro 32,75'. The amounts are those of the file.",
           "The stated category quadro now holds the role 'quadro': without the exclusion a quadro B of the oreficeria would be paid both, 81.81 and not 32.75."
+        ]
+      },
+      {
+        "id": "2026-12-24-ai-metalmeccanico-confapi-absence-week-notice-travel",
+        "date": "2026-12-24",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Work injury, sickness in the probation, weeks of the discontinuous workers, notice, permits of a month in part, trasferta, standby, cash handling, union dues and first category: arts. 7, 10, 15, 21, 28, 46, 54, 55, 75 and 86 of the CCNL of 3 July 2017, with the renewals of 26 May 2021 and 4 June 2026 read for a change of them.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.insured_absence.injury",
+          "work_rules.sickness_rules.after_probation",
+          "work_rules.time_supplements.week_divisors",
+          "work_rules.notice",
+          "work_rules.leave_rules.permits",
+          "work_rules.travel_allowance",
+          "work_rules.standby_rules",
+          "work_rules.union_dues",
+          "levels",
+          "parameters.renewals"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.fim-cisl.it/wp-content/uploads/2021/03/CCNL-Unionmeccanica.pdf",
+            "sha256": "c3e694dc561879c0b5ef510d0e931a16e3562f073a88e8a06a210fbf00451fad"
+          },
+          {
+            "url": "https://www.fim-cisl.it/wp-content/uploads/2021/03/Ipotesi-CCNL-TESTO-firme-accordo-26-maggio-2021.pdf",
+            "sha256": "01ce99791070d03e4c00e9c4dfd498c8036ad6f3555b8a32aaeab71574805a8a"
+          },
+          {
+            "url": "https://www.uilmnazionale.it/wp-content/uploads/2026/06/20260604-CCNL-Unionmeccanica-Confapi-2025-2028.pdf",
+            "sha256": "ae59a64f408072c1438892143e2146eea350d7e2c3e5883fb8538f86ffc47f53"
+          },
+          {
+            "url": "https://www.uilmnazionale.it/wp-content/uploads/2026/06/20260617-Unionmeccanica-Confapi-Verbale-accordo-minimi-1-giugno-2026-IPCA-signed.pdf",
+            "sha256": "61857a25fcb618e5df4353ee564a718c7b549919b37bf60734a722c2a69756f5"
+          }
+        ],
+        "findings": [
+          "The work injury had the INAIL indemnity alone, with no top-up.",
+          "A discontinuous worker of 44 or 48 hours was paid the month of 40.",
+          "A sickness or an injury within the notice of a dismissal did not suspend it, and an apprentice let go at the end of the training was owed the notice of the level, not 15 days.",
+          "A sickness in the probation was topped up, and a month served in part accrued no permits.",
+          "The hours of travel, the 10% of the harsh sites and the ten days of illness of the trasferta were missing.",
+          "The standby entered the TFR base, which art. 28 excludes.",
+          "The cash handling allowance, the union dues and the closure of the first category were in no field."
         ]
       }
     ],
