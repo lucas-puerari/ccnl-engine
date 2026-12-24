@@ -26,6 +26,7 @@ from ccnl_engine.decision.models import (
 )
 from ccnl_engine.extra_month.models import ExtraMonthAccrual
 from ccnl_engine.extra_month.qualification.services import worker_accrual_rule
+from ccnl_engine.types import present
 
 if TYPE_CHECKING:
     from ccnl_engine.employment.period.inputs import EmploymentPeriod
@@ -126,7 +127,7 @@ def new_hire(ctx: RunContext) -> NewHire | None:
 
 
 def deferred_ratei(ctx: RunContext) -> int:
-    """Return the ratei of the extra months paid while the contribution waited.
+    """Return the ratei of the extra months a new hire was paid while waiting.
 
     The contribution is owed on the extra months "in relazione ai ratei
     maturati" (CNCE vademecum): those paid in a month before the run waited
@@ -136,11 +137,7 @@ def deferred_ratei(ctx: RunContext) -> int:
         The ratei, zero when no extra month was paid since the hire.
     """
     request, ccnl = ctx.request, ctx.contract.ccnl
-    covered = _covered(ctx)
-    if covered is None:
-        return 0
-    period = covered[1]
-    now = request.period_id
+    period, now = present(request.employment_period), request.period_id
     rule = worker_accrual_rule(ccnl, request.level_code, request.category)
     ratei = 0
     for year in range(period.started_on.year, now.year + 1):

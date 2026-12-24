@@ -78,6 +78,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-12-22 | claude-opus-5-6 (ai) | Fon.Te. rates and enrolment fee: art. 160 c. 3 of the CCNL of 24 July 2019 (p. 62) against the fund's operating instructions of 28 November 2025 (p. 11); the 2024 renewal does not touch them. | corrected | The enrolment fee of art. 160 c. 3, 11.88 EUR of the employer and 3.62 of the worker, was not modelled. The rates of the bundle (0.55% each of the TFR base) match the clause. |
 | 2026-12-23 | claude-opus-5-6 (ai) | Regulation of Fondo Est, arts. 3, 4.1 and 4.2, on the contribution in a month without pay. | corrected | A month of 2026 wholly in an unpaid leave charged the employer 10.00 EUR and the 10% of solidarity, and the worker 2.00 EUR. Nothing is due: the regulation suspends the contribution. |
 | 2026-12-23 | claude-opus-5-6 (ai) | The enrolment fee of Fondo Est: art. 161 cc. 2-3 (2019 text, p. 62) against par. 4.1.3 (p. 5) of the regulation of the fund in force from 26 November 2026. | corrected | The fee was charged at every hiring. The regulation leaves out the 'dipendenti già iscritti in precedenza al Fondo': none is charged for a worker stated as enrolled before. Not stated, it is charged as before, now with a notice of the amount. |
+| 2026-12-23 | claude-opus-5-6 (ai) | Arts. 54 and 55: the category each level admits, on the page images of the signed renewal of 2024 (pp. 18-23) and of the CCNL of 24 July 2019 (PDF pp. 28-30). | corrected | Levels 3 to 6 were reserved to the impiegati: a driver of level 5 stated as operaio was refused, and one whose category was not stated was taken for an impiegato, with the INPS sickness base and rate of an impiegato. |
 
 ## Salary table
 
@@ -91,9 +92,9 @@ Latest effective values per level (monthly gross, EUR).
 | `2` | Level 2 — Conceptual employee | € 1,967.21 | 2027-12-01 |
 | `3` | Level 3 — Qualified employee | € 1,855.32 | 2027-12-01 |
 | `4` | Level 4 — Employee | € 1,750.69 | 2027-12-01 |
-| `5` | Level 5 — Qualified clerical employee | € 1,641.83 | 2027-12-01 |
-| `6S` | Level 6S — Super clerical employee | € 1,578.72 | 2027-12-01 |
-| `6` | Level 6 — Clerical employee | € 1,556.35 | 2027-12-01 |
+| `5` | Level 5 — Executive tasks with practical preparation | € 1,641.83 | 2027-12-01 |
+| `6S` | Level 6S — Practical and technical skills, work of normal complexity | € 1,578.72 | 2027-12-01 |
+| `6` | Level 6 — Caretakers, doorkeepers and simple attendance | € 1,556.35 | 2027-12-01 |
 | `7` | Level 7 — Auxiliary staff | € 1,458.41 | 2027-12-01 |
 
 ## Seniority increments
