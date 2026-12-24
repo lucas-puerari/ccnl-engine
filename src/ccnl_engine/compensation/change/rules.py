@@ -94,13 +94,13 @@ def segment_shares(
     what = _changed(segments)
     levels = tuple(s.level_code for s in segments)
     method = _method(ccnl, request, levels, what)
-    first, last = _span(request)
-    total = payable_days(method, first, last)
+    first, last, rest = _span(request)
+    total = payable_days(method, first, last, rest)
     if not total:
         _reject("the employment covers no payable day of the month", what)
     ends = [s.starts_on - timedelta(days=1) for s in segments[1:]] + [last]
     return tuple(
-        Decimal(payable_days(method, max(first, s.starts_on), min(end, last)))
+        Decimal(payable_days(method, max(first, s.starts_on), min(end, last), rest))
         / Decimal(total)
         for s, end in zip(segments, ends, strict=True)
     )
@@ -176,9 +176,9 @@ def month_change(
     ):
         return None
     method = _method(ccnl, request, (promotion.from_level, request.level_code))
-    first, last = _span(request)
-    total = payable_days(method, first, last)
-    after = payable_days(method, max(first, promotion.effective_on), last)
+    first, last, rest = _span(request)
+    total = payable_days(method, first, last, rest)
+    after = payable_days(method, max(first, promotion.effective_on), last, rest)
     if not total:
         _reject("the employment covers no payable day of the month")
     return MonthChange(promotion.from_level, Decimal(after) / Decimal(total))
@@ -248,13 +248,13 @@ def _by_the_hour(
     return selected or hourly_category
 
 
-def _span(request: PeriodCalculationRequest) -> tuple[date, date]:
+def _span(request: PeriodCalculationRequest) -> tuple[date, date, int]:
     month = request.period_id
     first = date(month.year, month.month, 1)
     last = first + timedelta(days=calendar.monthrange(month.year, month.month)[1] - 1)
     period = request.employment_period
     span = None if period is None else period.span_in_month(month.year, month.month)
-    return (first, last) if span is None else span
+    return *(span or (first, last)), request.weekly_rest_day.number
 
 
 def _reject(reason: str, what: tuple[str, str] = _PROMOTION) -> NoReturn:

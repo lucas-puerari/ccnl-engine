@@ -7,8 +7,10 @@ from typing import TYPE_CHECKING
 
 from ccnl_engine.absence.insured.base.rules import run_daily_base
 from ccnl_engine.absence.insured.days.rules import deducted_days
+from ccnl_engine.absence.insured.maternity_holiday import holiday_quota
 from ccnl_engine.absence.insured.paternity.models import statutory_days
 from ccnl_engine.absence.insured.rules import InsuredPay
+from ccnl_engine.compensation.proration.rules import SUNDAY
 from ccnl_engine.errors import InvalidInputError
 from ccnl_engine.pay_item.rounding.policies import money
 
@@ -54,13 +56,13 @@ def paternity_pay(
             (
                 money(
                     max(
-                        holiday.rate * pay.deducted(day, day)[1]
+                        holiday.rate * holiday_quota(pay, day)
                         - rates.indemnity_rate * daily,
                         Decimal(0),
                     )
                 )
                 for day in days
-                if day in holidays and day.weekday() != 6
+                if day in holidays and day.weekday() != SUNDAY
             ),
             Decimal(0),
         )
