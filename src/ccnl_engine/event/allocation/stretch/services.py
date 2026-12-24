@@ -138,12 +138,14 @@ def changed_room(
     quotas: tuple[StretchQuota, ...] = ()
     if ctx.stretched is not None:
         chains, terms_of = ctx.stretched.chains, ctx.stretched.terms_of
-        pays = (
-            (first, terms_of(n, chain, chains.full_stretches[n]).insured.pay)
+        sides = (
+            (first, terms_of(n, chain, chains.full_stretches[n]))
             for n, (first, chain) in enumerate(chains.stretches)
         )
         quotas = tuple(
-            StretchQuota(first, day_quota(pay)) for first, pay in pays if pay
+            StretchQuota(first, day_quota(side.insured.pay, side.hourly))
+            for first, side in sides
+            if side.insured.pay
         )
     return month_room(events, ctx.hourly, ctx.insured, quotas)
 

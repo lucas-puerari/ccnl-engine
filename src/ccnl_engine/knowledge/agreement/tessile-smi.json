@@ -2103,7 +2103,7 @@
     "effective_until": null,
     "source": "https://www.sistemamodaitalia.com/",
     "verification_status": "unverified",
-    "source_hash": "95550835cc4e65169e62a3d28cc7428e2bd5fa125b9f28dc05455651e0693807",
+    "source_hash": "97a64c0c6e285d7cc6de6a3059cbd2e8ec1712b68806621f0eebaad4617003e8",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -2680,7 +2680,7 @@
     },
     "absence_rules": {
       "daily_divisor_method": "by_month_hours",
-      "daily_hours": null,
+      "daily_hours": "8",
       "provenance": {
         "status": "verified",
         "location": {
@@ -2705,7 +2705,7 @@
           "verification_status": "verified",
           "review_id": "2026-12-23-ai-tessile-smi-month-hours"
         },
-        "transformation": "An unworked hour is the monthly pay over the working hours of the month: by_month_hours. The clause counts the hours of the whole schedule 'come se non ci fossero assenze di alcun genere (malattia, ferie, festività, ecc.)', weekday holidays included. A day is one of the Mondays to Fridays of the month: July 2026 has 23, February 20. Art. 81 lett. b) repeats it for the operai (PDF p. 90), for a period shorter than a month too; the renewal of 11 November 2024 (p. 27) writes that clause for every worker. It replaces a daily divisor of 26 no clause stated."
+        "transformation": "An unworked hour is the monthly pay over the working hours of the month: by_month_hours. The clause counts the hours of the whole schedule 'come se non ci fossero assenze di alcun genere (malattia, ferie, festività, ecc.)', weekday holidays included. A day is one of the Mondays to Fridays of the month: July 2026 has 23, February 20. Art. 81 lett. b) repeats it for the operai (PDF p. 90), for a period shorter than a month too; the renewal of 11 November 2024 (p. 27) writes that clause for every worker. It replaces a daily divisor of 26 no clause stated. The hours of the month are its Mondays to Fridays at 8 hours a day: Art. 33 (PDF p. 50), \"L’orario di lavoro normalmente è di 40 ore settimanali e normalmente di 8 ore giornaliere\" An absence of less than a day deducts its hours over them; a stated full-time week takes the place of this one."
       }
     },
     "leave_rules": {
@@ -4017,6 +4017,27 @@
         ],
         "findings": [
           "The overtime on a Sunday of who rests on another day was paid as the overtime of a weekday. The Sundays are festive days of the CCNL with no exception for a rest on another day: 61% by day, 66% at night."
+        ]
+      },
+      {
+        "id": "2026-12-23-ai-tessile-smi-hours-of-the-month",
+        "date": "2026-12-23",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Art. 33 (PDF p. 50): the hours of the full-time day, for an absence of less than a day.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.absence_rules.daily_hours"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+            "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+          }
+        ],
+        "findings": [
+          "The hours of the month were not countable without the day: 8 hours by the clause. An absence of hours was refused."
         ]
       },
       {

@@ -10,7 +10,8 @@ from __future__ import annotations
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine.absence.policies import DAILY_DIVISORS, resolve_absence
+from ccnl_engine.absence.policies import resolve_absence
+from ccnl_engine.absence.unit.rules import DAILY_DIVISORS
 from ccnl_engine.pay_item.rounding.policies import money
 from ccnl_engine.working_time.hourly.components import in_kind
 
