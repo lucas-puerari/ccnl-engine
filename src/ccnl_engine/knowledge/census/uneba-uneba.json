@@ -1487,9 +1487,11 @@
       "discriminant": "day",
       "rule": "src/ccnl_engine/knowledge/agreement/uneba-uneba.json#work_rules.time_supplements.overtime_bands",
       "calculation": "overtime",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Compare values of overtime/day to text, correct differences, collect test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_uneba_overtime_text.py::test_overtime_by_kind_of_day[weekday]"
+      ],
+      "remediation": "Recheck at the next renewal."
     },
     {
       "id": "overtime_holiday",
@@ -1502,9 +1504,11 @@
       "discriminant": "holiday",
       "rule": "src/ccnl_engine/knowledge/agreement/uneba-uneba.json#work_rules.time_supplements.overtime_bands",
       "calculation": "overtime",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Compare values of overtime/holiday to text, correct differences, collect test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_uneba_overtime_text.py::test_overtime_by_kind_of_day[holiday]"
+      ],
+      "remediation": "Recheck at the next renewal."
     },
     {
       "id": "overtime_night",
@@ -1517,9 +1521,11 @@
       "discriminant": "night",
       "rule": "src/ccnl_engine/knowledge/agreement/uneba-uneba.json#work_rules.time_supplements.overtime_bands",
       "calculation": "overtime",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Compare values of overtime/night to text, correct differences, collect test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_uneba_overtime_text.py::test_overtime_by_kind_of_day[night]"
+      ],
+      "remediation": "Recheck at the next renewal."
     },
     {
       "id": "overtime_night_holiday",
@@ -1532,9 +1538,11 @@
       "discriminant": "night_holiday",
       "rule": "src/ccnl_engine/knowledge/agreement/uneba-uneba.json#work_rules.time_supplements.overtime_bands",
       "calculation": "overtime",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Compare values of overtime/night_holiday to text, correct differences, collect test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_uneba_overtime_text.py::test_overtime_by_kind_of_day[night-holiday]"
+      ],
+      "remediation": "Recheck at the next renewal."
     },
     {
       "id": "parental_leave_30pct",
