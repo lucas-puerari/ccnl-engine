@@ -4,7 +4,8 @@ The month pays the mean of its stretches, but a day of sickness or suspension
 takes off and is paid what that day is worth; an hour of overtime, night work
 or absence, a day of electoral duty and a trip take the pay of their day.  A
 month no payable day of which is worked keeps the mean: only that leaves
-nothing of it.
+nothing of it.  The bound of the month on its absences counts each day at the
+quota of its stretch.
 """
 
 from __future__ import annotations
@@ -14,7 +15,10 @@ from datetime import timedelta
 from typing import TYPE_CHECKING, cast
 
 from ccnl_engine.absence.insured.inputs import WorkInjuryEvent
-from ccnl_engine.absence.month.room.rules import PAID_SUSPENSIONS, UNPAID_LEAVES
+from ccnl_engine.absence.month.room.models import StretchQuota
+from ccnl_engine.absence.month.room.quota.rules import day_quota
+from ccnl_engine.absence.month.room.rules import PAID_SUSPENSIONS
+from ccnl_engine.absence.month.room.services import month_room
 from ccnl_engine.compensation.polling_duty.inputs import PollingDutyEvent
 from ccnl_engine.decision.models import (
     CalculationIssue,
@@ -49,23 +53,16 @@ __all__ = [
     "DayTerms",
     "StretchTerms",
     "by_stretch",
+    "changed_room",
     "on_its_days",
     "stretch_issues",
 ]
 
 MEAN_PAY = "month_of_a_change_at_mean_pay"
 
-#: The events with the pay of their days; a leave without employer pay is
-#: bound by what the month leaves, which is priced on the mean.
-_BY_DAY = tuple(
-    kind for kind in (SicknessEpisode, *PAID_SUSPENSIONS) if kind not in UNPAID_LEAVES
-)
-_NOT_OF_A_DAY = (
-    ArrearsEvent,
-    NoticeIndemnityEvent,
-    SicknessEpisode,
-    *PAID_SUSPENSIONS,
-)
+#: The events paid at the pay of their days, a side of a change at a time.
+_BY_DAY = (SicknessEpisode, *PAID_SUSPENSIONS)
+_NOT_OF_A_DAY = (ArrearsEvent, NoticeIndemnityEvent, *_BY_DAY)
 
 
 @dataclass(frozen=True)
@@ -119,14 +116,34 @@ def _span(event: WorkEvent, terms: SicknessTerms) -> tuple[date, date] | None:
         which the employer pays whole; ``None`` for another event or without
         such a day.
     """
-    if terms.employed is None or not isinstance(
-        event, (SicknessEpisode, *PAID_SUSPENSIONS)
-    ):
+    if terms.employed is None or not isinstance(event, _BY_DAY):
         return None
     first, last = terms.employed
     if isinstance(event, WorkInjuryEvent):
         first = max(first, event.injury_on + timedelta(days=1))
     return event.within(first, last)
+
+
+def changed_room(
+    events: tuple[WorkEvent, ...], ctx: _EventHandlerCtx
+) -> MonthRoom | None:
+    """Return what the leaves without employer pay may deduct in the month.
+
+    Returns:
+        :func:`~ccnl_engine.absence.month.room.services.month_room` of the
+        run, with the quota of each stretch of a month whose terms change.
+    """
+    quotas: tuple[StretchQuota, ...] = ()
+    if ctx.stretched is not None:
+        chains, terms_of = ctx.stretched.chains, ctx.stretched.terms_of
+        pays = (
+            (first, terms_of(n, chain, chains.full_stretches[n]).insured.pay)
+            for n, (first, chain) in enumerate(chains.stretches)
+        )
+        quotas = tuple(
+            StretchQuota(first, day_quota(pay)) for first, pay in pays if pay
+        )
+    return month_room(events, ctx.hourly, ctx.insured, quotas)
 
 
 def _worked(room: MonthRoom | None) -> bool:
@@ -148,8 +165,8 @@ def by_stretch(
         ``None`` for an event the pay of its day or of the month measures.
     """
     for position, event in order:
-        by_day = ctx.stretched is not None and isinstance(event, _BY_DAY)
-        span = _span(event, ctx.sickness) if by_day and _worked(room) else None
+        by_day = ctx.stretched is not None and _worked(room)
+        span = _span(event, ctx.sickness) if by_day else None
         if span is None:
             yield position, event, None
             continue
@@ -223,25 +240,22 @@ def stretch_issues(
 
     Returns:
         ``issues`` in a month whose terms do not change; else each once, and
-        a notice for each sickness or suspension paid at the mean pay: a
-        leave without employer pay, or any in a month without a day worked.
+        a notice for each sickness or suspension of a month without a day
+        worked, paid at the mean pay.
     """
     if ctx.stretched is None:
         return issues
     found = [issue for n, issue in enumerate(issues) if issue not in issues[:n]]
-    at_mean = (
-        (event, _span(event, ctx.sickness))
-        for event in events
-        if isinstance(event, UNPAID_LEAVES) or not _worked(room)
-    )
+    if _worked(room):
+        return found
+    at_mean = ((event, _span(event, ctx.sickness)) for event in events)
     return found + [
         CalculationIssue(
             code=MEAN_PAY,
             message=(
                 f"the pay changes inside the month: the days from {span[0]} to "
                 f"{span[1]} are deducted and paid at the mean pay of the month, "
-                "not each at its own, because no day is worked or the leave has "
-                "no pay from the employer"
+                "not each at its own, because no day is worked"
             ),
             status=CalculationStatus.PROVISIONAL,
             capability=EVENT_FEATURES[type(event)],

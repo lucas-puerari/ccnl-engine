@@ -12,9 +12,9 @@ from decimal import Decimal
 from typing import TYPE_CHECKING
 
 from ccnl_engine.absence.inputs import AbsenceEvent
-from ccnl_engine.absence.models import DailyDivisorMethod
 from ccnl_engine.absence.month.models import MonthDeduction
-from ccnl_engine.absence.month.room.models import MonthRoom
+from ccnl_engine.absence.month.room.models import MonthRoom, StretchQuota
+from ccnl_engine.absence.month.room.quota.rules import changed_limit, day_quota
 from ccnl_engine.absence.month.room.rules import (
     UNPAID_LEAVES,
     absence_method,
@@ -39,7 +39,6 @@ from ccnl_engine.pay_item.rounding.policies import money
 if TYPE_CHECKING:
     from datetime import date
 
-    from ccnl_engine.absence.insured.rules import MonthPay
     from ccnl_engine.absence.insured.services import InsuredTerms
     from ccnl_engine.working_time.hourly.policies import HourlyTerms
 
@@ -61,20 +60,11 @@ def _derived(events: tuple[object, ...]) -> dict[int, AbsenceEvent]:
     }
 
 
-def _day_quota(pay: MonthPay) -> Decimal:
-    """Return the pay of a day worked.
-
-    Returns:
-        The daily quota, 0 for a CCNL that deducts by the hour: the pay alone
-        limits its absences.
-    """
-    if pay.quota.method is DailyDivisorMethod.BY_HOURLY:
-        return _ZERO
-    return pay.monthly / pay.quota.divisor
-
-
 def month_room(
-    events: tuple[object, ...], terms: HourlyTerms, insured: InsuredTerms | None
+    events: tuple[object, ...],
+    terms: HourlyTerms,
+    insured: InsuredTerms | None,
+    stretches: tuple[StretchQuota, ...] = (),
 ) -> MonthRoom | None:
     """Return what the leaves without employer pay may deduct in the month.
 
@@ -82,6 +72,8 @@ def month_room(
         events: The events of the run.
         terms: The hourly terms of the run, with the employed span.
         insured: What the suspensions of the run are paid with.
+        stretches: The quota of a day on each stretch of a month whose terms
+            change, in day order; empty for a month of one pay.
 
     Returns:
         The room, before any event is posted; ``None`` for a run without a
@@ -109,7 +101,12 @@ def month_room(
     left = payable(month - held - absent, quota.method, week)
     of_month = payable(month, quota.method, week)
     paid = paid_quotas(left, per_day=quota_per_absent_day(terms))
-    limit = deduction_limit(pay, _day_quota(insured.pay), paid, of_month)
+    limit = deduction_limit(pay, day_quota(insured.pay), paid, of_month)
+    if stretches:
+        days = [day for day in month if payable((day,), quota.method, week)]
+        gone = tuple(day for day in days if day in held | absent)
+        there = tuple(day for day in days if day not in held | absent)
+        limit = changed_limit(pay, stretches, gone, there, paid)
     leaves = {i: e for i, e in enumerate(events) if isinstance(e, UNPAID_LEAVES)}
     of_absence = absence_method(terms) if derived else None
     whole = month_method(of_absence or quota.method, week)
