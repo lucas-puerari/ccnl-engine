@@ -84,6 +84,7 @@ il quale è finalizzato il rela |
 | 2026-12-23 | claude-opus-5-6 (ai) | The holidays paid on a Sunday: Art. 61 - Festività - Riposo settimanale, PDF p. 51-52. | corrected | Art. 61 point 3) of the coordinated text of 2025 lists 4 ottobre 'dall’anno 2026' and the Santo Patrono; a coincidence with a Sunday pays the monthly pay over 25, as art. 84 of the 2000 text.<br>The 4 November of the 2000 text was not read again. |
 | 2026-12-23 | claude-opus-5-6 (ai) | The maternity top-up: Art. 81 - Tutela della maternità e della paternità, PDF p. 72 (page image). | corrected | The file had no maternity rule: the leave had the indemnity of the INPS alone, and the clause gives 100% of the pay. |
 | 2026-12-24 | claude-opus-5-6 (ai) | Sanedil: rate, base, minimum hours and start for operai and impiegati. | corrected | The contribution of the employer to Sanedil was missing: 0.60% for the operai and 0.26% for the impiegati. |
+| 2026-12-24 | claude-opus-5-6 (ai) | Ferie, permits and TFR of the impiegati and quadri, read on the images of the pages. | corrected | The ferie and the 88 hours of permits of the impiegati were missing: what was left at the end was not paid. |
 
 ## Salary table
 

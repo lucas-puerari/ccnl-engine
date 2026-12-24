@@ -45,7 +45,7 @@ if TYPE_CHECKING:
     from ccnl_engine.compensation.models import Level
     from ccnl_engine.employment.category.models import WorkerCategory
     from ccnl_engine.employment.fact.inputs import WeeklyHours
-    from ccnl_engine.leave.models import LeaveRules, WeekDaysLeave
+    from ccnl_engine.leave.models import LeaveRules
     from ccnl_engine.working_time.models import TimeSupplements
 
 __all__ = ["with_level_divisor", "with_week_days", "with_week_divisor"]
@@ -192,8 +192,8 @@ def _week_days_update(rules: CCNLWorkRules, days: int) -> dict[str, object]:
     """Return the work rules ``days`` replaces, by field name.
 
     Returns:
-        The absence rules, holiday clause and leave rules with the values
-        the CCNL sets for ``days``; only those it sets.
+        The absence rules, holiday clause and leave rules, those by category
+        and by level too, as the CCNL sets them for ``days``; only those it sets.
     """
     update: dict[str, object] = {}
     absence = rules.absence_rules
@@ -216,23 +216,29 @@ def _week_days_update(rules: CCNLWorkRules, days: int) -> dict[str, object]:
             update={"divisor": divisor.divisor}
         )
     leave = rules.leave_rules
-    if (
-        leave is not None
-        and (ferie := _of_days(leave.week_days_annual_days, days)) is not None
-    ):
-        update["leave_rules"] = _leave_of_days(leave, ferie)
+    if leave is not None and (week := _leave_of_days(leave, days)) is not leave:
+        update["leave_rules"] = week
+    for field in ("leave_rules_by_category", "leave_rules_by_level"):
+        kinds = getattr(rules, field)
+        weeks = {k: _leave_of_days(kind, days) for k, kind in kinds.items()}
+        if weeks != kinds:
+            update[field] = weeks
     return update
 
 
-def _leave_of_days(leave: LeaveRules, ferie: WeekDaysLeave) -> LeaveRules:
-    """Return ``leave`` with the ferie days, divisor and permits of ``ferie``.
+def _leave_of_days(leave: LeaveRules, days: int) -> LeaveRules:
+    """Return ``leave`` with the ferie days, divisor and permits of a week.
 
     Returns:
         ``leave`` whose ``default_annual_days`` and seniority tiers are those
         of the week, whose
         termination divisor is the week's when ``ferie`` sets one, and whose
-        permit buckets named by ``ferie`` take the hours of the week.
+        permit buckets named by ``ferie`` take the hours of the week;
+        ``leave`` itself when it sets nothing for ``days``.
     """
+    ferie = _of_days(leave.week_days_annual_days, days)
+    if ferie is None:
+        return leave
     termination = leave.termination
     if termination is not None and ferie.ferie_divisor is not None:
         termination = termination.model_copy(
