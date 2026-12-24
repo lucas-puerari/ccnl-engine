@@ -41,6 +41,7 @@ from ccnl_engine.working_time.hourly.policies import BASE_PATH, PIECEWORK
 from ccnl_engine.working_time.hourly.validators import Unstated, reject_underived
 from ccnl_engine.working_time.inputs import ShiftKind
 from ccnl_engine.working_time.supplement.bands import band_for
+from ccnl_engine.working_time.supplement.base.rules import band_base
 from ccnl_engine.working_time.supplement.daily import day_pay
 from ccnl_engine.working_time.supplement.models import SupplementWork
 from ccnl_engine.working_time.supplement.turn import shift_pay
@@ -140,25 +141,6 @@ class SupplementPay:
         return bool(self.apart) and not unresolved
 
 
-def _band_base(
-    day: dt.date, field: str, feature: str, band: SupplementBand, terms: HourlyTerms
-) -> HourlyBase | None:
-    """Return the hourly base ``band`` measures its rate on.
-
-    Returns:
-        ``None`` for a fixed amount an hour; the retribuzione di fatto holds
-        the average of the commissions.
-    """
-    if band.fixed_per_hour:
-        return None
-    actual = band.premium_on_actual_pay
-    out = band.base_excluded
-    base = terms.base(
-        day, field, feature, band.base, excluded=out, supplement=not actual
-    )
-    return base.plus("commission_average", terms.commission) if actual else base
-
-
 def _day_rate(band: SupplementBand, rate: Decimal, day: dt.date) -> Decimal:
     return Decimal(0) if f"{day:%m-%d}" in band.no_premium_days else rate
 
@@ -204,7 +186,7 @@ def resolve_supplement(event: SupplementEvent, terms: HourlyTerms) -> Supplement
         amount, daily = day_pay(event, band, rate, terms, (field, feature))
         hours = event.hours or Decimal(0)
         return SupplementPay(amount, band, rate, hours, None, daily)
-    base = _band_base(day, field, feature, band, terms)
+    base = band_base(event, field, feature, band, terms)
     # The event validation requires the hours when the amount is not stated.
     hours = event.hours or Decimal(0)
     return SupplementPay(

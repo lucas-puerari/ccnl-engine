@@ -19514,7 +19514,7 @@
     "effective_until": null,
     "source": "https://www.first-cisl.it/",
     "verification_status": "unverified",
-    "source_hash": "8dc425a946345ddca3d981a873b931f499f18a004ff5170e1819650373ba41cd",
+    "source_hash": "d335ea1b91091045047c9da7f3cfc94736d29dcc115c5595237fac8efac0775c",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -19906,6 +19906,7 @@
             ]
           },
           "hours_paid_apart": true,
+          "on_overtime_hour": true,
           "provenance": {
             "status": "verified",
             "location": {
@@ -19920,16 +19921,16 @@
               "section": "Art. 105 c. 1",
               "quote": "Il lavoro compiuto in giorno festivo, non destinato a riposo settimanale, deve essere retribuito con un compenso pari alla paga oraria, calcolata come indicato nel precedente articolo, aumentata del 30%."
             },
-            "transformation": "Lavoro ordinario in giorno festivo non destinato a riposo settimanale; ai contact center l'art. 164 applica l'art. 105 solo se il lavoro è straordinario.",
+            "transformation": "Lavoro ordinario in giorno festivo non destinato a riposo settimanale; ai contact center l'art. 164 applica l'art. 105 solo se il lavoro è straordinario. The hour is that of the overtime.",
             "extraction": {
               "method": "ai",
               "model": "gpt-6-sol",
               "extraction_timestamp": "2026-12-05T00:00:00Z",
               "effective_from": "2017-02-22",
-              "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-12-05T00:00:00Z",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-24T12:55:00Z",
               "verification_status": "verified",
-              "review_id": "2026-12-05-ai-assicurazioni-ania-time-supplements"
+              "review_id": "2026-12-24-ai-ania-hour-of-holiday-work"
             }
           }
         },
@@ -19947,6 +19948,7 @@
             ]
           },
           "hours_paid_apart": false,
+          "on_overtime_hour": true,
           "provenance": {
             "status": "verified",
             "location": {
@@ -19961,16 +19963,16 @@
               "section": "Art. 106 c. 1",
               "quote": "Il lavoro compiuto di domenica o in altra giornata destinata al riposo settimanale, dà diritto ad un compenso pari al 30% della paga oraria, calcolata come indicato nell’art. 104 nonché al riposo compensativo in un altro giorno lavorativo della setti- mana."
             },
-            "transformation": "Domenica destinata al riposo settimanale, con riposo compensativo in altro giorno lavorativo.",
+            "transformation": "Domenica destinata al riposo settimanale, con riposo compensativo in altro giorno lavorativo. The hour is that of the overtime.",
             "extraction": {
               "method": "ai",
               "model": "gpt-6-sol",
               "extraction_timestamp": "2026-12-05T00:00:00Z",
               "effective_from": "2017-02-22",
-              "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-12-05T00:00:00Z",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-24T12:55:00Z",
               "verification_status": "verified",
-              "review_id": "2026-12-05-ai-assicurazioni-ania-time-supplements"
+              "review_id": "2026-12-24-ai-ania-hour-of-holiday-work"
             }
           }
         },
@@ -19988,6 +19990,7 @@
             ]
           },
           "hours_paid_apart": false,
+          "on_overtime_hour": true,
           "provenance": {
             "status": "verified",
             "location": {
@@ -20002,16 +20005,16 @@
               "section": "Art. 106 c. 1",
               "quote": "Il lavoro compiuto di domenica o in altra giornata destinata al riposo settimanale, dà diritto ad un compenso pari al 30% della paga oraria, calcolata come indicato nell’art. 104 nonché al riposo compensativo in un altro giorno lavorativo della setti- mana."
             },
-            "transformation": "Altra giornata destinata al riposo settimanale, con riposo compensativo.",
+            "transformation": "Altra giornata destinata al riposo settimanale, con riposo compensativo. The hour is that of the overtime.",
             "extraction": {
               "method": "ai",
               "model": "gpt-6-sol",
               "extraction_timestamp": "2026-12-05T00:00:00Z",
               "effective_from": "2017-02-22",
-              "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-12-05T00:00:00Z",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-24T12:55:00Z",
               "verification_status": "verified",
-              "review_id": "2026-12-05-ai-assicurazioni-ania-time-supplements"
+              "review_id": "2026-12-24-ai-ania-hour-of-holiday-work"
             }
           }
         }
@@ -20030,7 +20033,7 @@
           "section": "Art. 104 c. 2",
           "quote": "La paga oraria viene calcolata dividendo un dodicesimo della retribuzione annua con-\n         trattuale per i seguenti divisori:\n         a) personale con orario di lavoro di 37.00 ore settimanali: 160;"
         },
-        "transformation": "The supplements are measured on gross_incl_allowances over the hourly divisor of the CCNL. The hour is a twelfth of the yearly pay over 160: the pay comes in 14 months (p. 80), so 14 yearly payments. Arts. 105 and 106 use the same hour for the ordinary hours of a holiday or a Sunday, which is not modelled.",
+        "transformation": "The supplements are measured on gross_incl_allowances over the hourly divisor of the CCNL. The hour is a twelfth of the yearly pay over 160: the pay comes in 14 months (p. 80), so 14 yearly payments. Arts. 105 and 106 use the same hour for the ordinary hours of a holiday, a Sunday or a rest day.",
         "extraction": {
           "method": "ai",
           "model": "gpt-6-sol",
@@ -20211,7 +20214,7 @@
           "section": "par. 2.1",
           "quote": "in assenza di una contrattazione collettiva che disciplini compiutamente il congedo parentale su base oraria, i genitori lavoratori dipendenti possono fruire del congedo parentale ad ore in misura pari alla metà dell’orario medio giornaliero"
         },
-        "transformation": "The CCNL text read sets no rule on the parental leave by the hour, nor the hours of a day of leave: the general criterion of art. 32 c. 1-ter D.Lgs. 151/2001 applies (documents read: https://w, sha256 727940302d11c5ae4f54817580f0b0d12971b5d176d030bdfba7cbac3c5320bb)."
+        "transformation": "The CCNL text read sets no rule on the parental leave by the hour, nor the hours of a day of leave: the general criterion of art. 32 c. 1-ter D.Lgs. 151/2001 applies (documents read: https://www.fisac-cgil.it/wp-content/uploads/CCNL-ANIA_compressed.pdf, sha256 b93a0549d28901da9a9c4d5d50b5a76e659cdead9e8d89313fa240b194f202ae; https://www.fisac-cgil.it/wp-content/uploads/CCNL_ANIA_20221116-0_Ipotesi_di_intesa.pdf, sha256 3f601994154be25d912eed73cf644cf885a0647cce7d17d0daded71ff815badd; https://www.fisac-cgil.it/wp-content/uploads/2017/12/testo-coordinato-firmato-15.12.-2017.pdf, sha256 8ece938521408684e42e603a94c334b9e9d2c62e0517cc7eef18e5fc6e9cf5be; https://www.fnaitalia.org/files/Tabelle-ANIA-e-ASSISTENZA-definitive.pdf, sha256 727940302d11c5ae4f54817580f0b0d12971b5d176d030bdfba7cbac3c5320bb)."
       }
     },
     "capability_basis": {
@@ -20735,6 +20738,27 @@
           "The level was reserved to the category quadro: a clerk of the Area professionale B, posizione organizzativa 3, was refused or paid as a quadro. It now admits both.",
           "The 74.09 asked for the role 'quadro_6' beside the category: a quadro stated by the category alone was not paid it. The role 'quadro_6' is replaced by the category.",
           "OPEN: the nota a verbale of art. 109 (PDF p. 128) extends the overtime rules to the impiegati of the Area professionale B, posizione organizzativa 3. The text does not say here whether the quadri of the 6th level have them: the bundle pays both, as before."
+        ]
+      },
+      {
+        "id": "2026-12-24-ai-ania-hour-of-holiday-work",
+        "date": "2026-12-24",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Arts. 104, 105 and 106, p. 78: the hour of the ordinary work on a holiday, a Sunday and a rest day.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.time_supplements.supplement_bands"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/224217",
+            "sha256": "09bd618a920174dbee96c526dc46095053f581779fb53ab0b7410794504a1d51"
+          }
+        ],
+        "findings": [
+          "The ordinary hours of a holiday, a Sunday and a rest day were on a month over 160: arts. 105 and 106 name the hour of art. 104, a twelfth of the yearly pay over 160."
         ]
       }
     ]

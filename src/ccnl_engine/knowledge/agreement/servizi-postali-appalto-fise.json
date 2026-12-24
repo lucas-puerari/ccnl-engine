@@ -2,12 +2,12 @@
   "schema_version": "0.6",
   "meta": {
     "ccnl_id": "servizi-postali-appalto-fise",
-    "name": "CCNL Servizi Postali in Appalto (FISE-ARE)",
+    "name": "CCNL Servizi Postali in Appalto (ASSOPOSTE)",
     "cnel_code": "K721",
     "sector": "Servizi postali in appalto e recapito",
     "family": {
       "id": "servizi-postali",
-      "reason": "Postal services contracted out and mail delivery (FISE).",
+      "reason": "Postal services contracted out and mail delivery (ASSOPOSTE).",
       "related": [
         "trasporti-logistica"
       ]
@@ -15,10 +15,10 @@
     "tax_sector": "terziario",
     "agreement_date": "2023-12-21",
     "signatories": [
-      "FISE-ARE",
+      "ASSOPOSTE",
       "SLC-CGIL",
       "SLP-CISL",
-      "UILPOSTE-UIL"
+      "UIL-POSTE"
     ],
     "sources": [
       {
@@ -316,6 +316,32 @@
         "findings": [
           "The 4 Super lists two profiles, both autisti: the bands of the impiegati no longer name it.",
           "The provenance now says what the run does with the start 'in qualunque giorno' at the end of the appalto."
+        ]
+      },
+      {
+        "id": "2026-12-23-ai-servizi-postali-appalto-fise-signatories",
+        "date": "2026-12-23",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "The parties of the renewal of 21 December 2023, on the page image of the signed scan (PDF p. 2) and of the printed text (p. 7).",
+        "independence": "same_process",
+        "checked": [
+          "meta.name",
+          "meta.signatories"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://slp-cisl.it/wp-content/uploads/2025/09/CCNL-SERVIZI-POSTALI-versione-stampa-250624.pdf",
+            "sha256": "85cf6d7066abe5ba2740d39b989b159065a20bd7013f07afae8b77ccbf48cde4"
+          },
+          {
+            "url": "https://slp-cisl.it/wp-content/uploads/2025/06/2023.12.21-CCNL-Appalti-Postali-2023-2025.pdf",
+            "sha256": "d425fc76aae59100a26f9e496e9ff6c7b0d7859ab93c6b2845265ec9aba46c34"
+          }
+        ],
+        "findings": [
+          "The renewal is signed by ASSOPOSTE with SLC-CGIL, SLP-CISL and UIL-POSTE. FISE-ARE, named by the file, is not a party. The id of the file is unchanged."
         ]
       },
       {
@@ -2349,7 +2375,7 @@
     "effective_until": null,
     "source": "https://slp-cisl.it/wp-content/uploads/2025/09/CCNL-SERVIZI-POSTALI-versione-stampa-250624.pdf",
     "verification_status": "unverified",
-    "source_hash": "83df1f539c2338413b89e91dcbb28d61997f3b6cc284bf15b46c5a09386e8d91",
+    "source_hash": "9675a6642c51f9192211e63cc57573fe46d544057b8857a4abdca510cbcf2fc7",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -3188,7 +3214,7 @@
           "section": "par. 2.1",
           "quote": "in assenza di una contrattazione collettiva che disciplini compiutamente il congedo parentale su base oraria, i genitori lavoratori dipendenti possono fruire del congedo parentale ad ore in misura pari alla metà dell’orario medio giornaliero"
         },
-        "transformation": "The CCNL text read sets no rule on the parental leave by the hour, nor the hours of a day of leave: the general criterion of art. 32 c. 1-ter D.Lgs. 151/2001 applies (documents read: https://s, sha256 85cf6d7066abe5ba2740d39b989b159065a20bd7013f07afae8b77ccbf48cde4)."
+        "transformation": "The CCNL text read sets no rule on the parental leave by the hour, nor the hours of a day of leave: the general criterion of art. 32 c. 1-ter D.Lgs. 151/2001 applies (documents read: https://slp-cisl.it/wp-content/uploads/2025/09/CCNL-SERVIZI-POSTALI-versione-stampa-250624.pdf, sha256 85cf6d7066abe5ba2740d39b989b159065a20bd7013f07afae8b77ccbf48cde4)."
       }
     },
     "sunday_holidays": {

@@ -1205,6 +1205,7 @@
             ]
           },
           "role": "cassiere",
+          "uncommon_role": true,
           "provenance": {
             "status": "verified",
             "location": {
@@ -3419,6 +3420,7 @@
             ]
           },
           "role": "cassiere",
+          "uncommon_role": true,
           "provenance": {
             "status": "verified",
             "location": {
@@ -3827,6 +3829,7 @@
             ]
           },
           "role": "cassiere",
+          "uncommon_role": true,
           "provenance": {
             "status": "verified",
             "location": {
@@ -4648,7 +4651,7 @@
     "effective_until": null,
     "source": "https://www.federdistribuzione.it/app/uploads/2026/04/Testo-Unico-CCNL-DMO.pdf",
     "verification_status": "unverified",
-    "source_hash": "b860ab6288e69e919cf49d6375196c6cc02df67aca9489c3862b637b8e13636a",
+    "source_hash": "ac7b17c5d6f6c34f5276316c2b5017cf3ad86fb0a093d4c55c5c0f8bb397ba8a",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -6528,7 +6531,7 @@
           "section": "par. 2.1",
           "quote": "in assenza di una contrattazione collettiva che disciplini compiutamente il congedo parentale su base oraria, i genitori lavoratori dipendenti possono fruire del congedo parentale ad ore in misura pari alla metà dell’orario medio giornaliero"
         },
-        "transformation": "The CCNL text read sets no rule on the parental leave by the hour, nor the hours of a day of leave: the general criterion of art. 32 c. 1-ter D.Lgs. 151/2001 applies (documents read: https://w, sha256 9bb56adb31c2f6aa2c65c48dbe60774701367658177dd544391ccf2da70fbbaf)."
+        "transformation": "The CCNL text read sets no rule on the parental leave by the hour, nor the hours of a day of leave: the general criterion of art. 32 c. 1-ter D.Lgs. 151/2001 applies (documents read: https://www.federdistribuzione.it/wp-content/uploads/2026/04/Testo-Unico-CCNL-DMO.pdf, sha256 9bb56adb31c2f6aa2c65c48dbe60774701367658177dd544391ccf2da70fbbaf)."
       }
     },
     "travel_allowance": {
@@ -7590,6 +7593,28 @@
         "findings": [
           "Added: the interest of art. 235 on a TFR paid after 45 days, at the official rate the caller states plus two points.",
           "OPEN: the text names the 'tasso ufficiale di sconto', abolished; D.Lgs. 213/1998 art. 2 covers five years from 1999 and the act after it was not read."
+        ]
+      },
+      {
+        "id": "2026-12-23-ai-dmo-federdistribuzione-cash-role",
+        "date": "2026-12-23",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Whether the cash allowance belongs to a common job of the level.",
+        "independence": "same_process",
+        "checked": [
+          "levels[*].fixed_allowances[IND_CASSA]"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.federdistribuzione.it/app/uploads/2026/04/Testo-Unico-CCNL-DMO.pdf",
+            "sha256": "9bb56adb31c2f6aa2c65c48dbe60774701367658177dd544391ccf2da70fbbaf"
+          }
+        ],
+        "findings": [
+          "Art. 202 (p. 59): who has the 'completa responsabilità della gestione di cassa'. The job lists name the cassiere principale at level II and sellers who take the payments at level III (p. 34), the cassiere comune at level IV and the 'funzioni di incasso' at level V (p. 35). The block stays there, and at level VI: it has the pompista 'senza responsabilità di cassa' (p. 36), and the text of Confcommercio it comes from a 'portapacchi con o senza facoltà di esazione', not looked for here.",
+          "At the levels VII, I, Q a run without the roles has a notice in place of a block. No amount changes."
         ]
       },
       {

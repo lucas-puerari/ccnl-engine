@@ -478,6 +478,28 @@
           "25% and the 45% of a holiday night match.",
           "Not modelled: the four hours paid for a call after the end of the day (c. 9)."
         ]
+      },
+      {
+        "id": "2026-12-23-ai-trasporto-aereo-assaeroporti-cash-role",
+        "date": "2026-12-23",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Whether the cash allowance belongs to a common job of the level.",
+        "independence": "same_process",
+        "checked": [
+          "levels[*].fixed_allowances[IND_MANEGGIO_DENARO]"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://assaeroporti.com/wp-content/uploads/2025/06/CCNL-Parte-Specifica-versione-accessibile.pdf",
+            "sha256": "a9ea5e4a0d7c90bd3566c2858e2bdec2561f31824fa1710aadb996dd219465de"
+          }
+        ],
+        "findings": [
+          "Art. G27 (p. 42): the worker 'la cui normale mansione consista nel maneggio di denaro'. The cassiere is at levels 6, 5 and 4 and the cassiere operativo at 7 and 6 (pp. 16-17, notes 8 and 13 of p. 19); the addetti di scalo of level 3 do 'operazioni di cassa' (p. 15). The block stays there.",
+          "At the levels 9, 8, 2B, 2A, 1, 1S a run without the roles has a notice in place of a block. No amount changes."
+        ]
       }
     ]
   },
@@ -1212,6 +1234,7 @@
             ]
           },
           "role": "cassiere",
+          "uncommon_role": true,
           "provenance": {
             "status": "derived",
             "location": {
@@ -1597,6 +1620,7 @@
             ]
           },
           "role": "cassiere",
+          "uncommon_role": true,
           "provenance": {
             "status": "derived",
             "location": {
@@ -3907,6 +3931,7 @@
             ]
           },
           "role": "cassiere",
+          "uncommon_role": true,
           "provenance": {
             "status": "derived",
             "location": {
@@ -4292,6 +4317,7 @@
             ]
           },
           "role": "cassiere",
+          "uncommon_role": true,
           "provenance": {
             "status": "derived",
             "location": {
@@ -4677,6 +4703,7 @@
             ]
           },
           "role": "cassiere",
+          "uncommon_role": true,
           "provenance": {
             "status": "derived",
             "location": {
@@ -5062,6 +5089,7 @@
             ]
           },
           "role": "cassiere",
+          "uncommon_role": true,
           "provenance": {
             "status": "derived",
             "location": {
@@ -5280,7 +5308,7 @@
     "effective_until": "2027-12-31",
     "source": "https://assaeroporti.com/wp-content/uploads/2025/06/CCNL-Parte-Specifica-versione-accessibile.pdf",
     "verification_status": "unverified",
-    "source_hash": "ebc84c4e2710cc7ffa672fc2d1ab285ae93c661973b6a6428bd36e6d15bd3689",
+    "source_hash": "6d028528bd4f075a0f5b17d8ee054a84e6a0ce8f296972d423076bbc509d1f91",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },

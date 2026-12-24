@@ -439,7 +439,7 @@
     "effective_until": "2024-12-31",
     "source": "https://www.truenumbers.it/ccnl-dirigenti-enti-locali-aumenti-arretrati/",
     "verification_status": "unverified",
-    "source_hash": "b3ffc70d10dbd63195951b2a8788b9f92ca9e9c0bbd45b137d80addc396d885c",
+    "source_hash": "bc421440fc608966a954b269d5046ab29a286429f99878570c9a009bb1114b8c",
     "published_at": "2026-09-07",
     "source_type": "commercial_secondary"
   },
@@ -565,7 +565,7 @@
           "section": "par. 2.1",
           "quote": "in assenza di una contrattazione collettiva che disciplini compiutamente il congedo parentale su base oraria, i genitori lavoratori dipendenti possono fruire del congedo parentale ad ore in misura pari alla metà dell’orario medio giornaliero"
         },
-        "transformation": "The CCNL text read sets no rule on the parental leave by the hour, nor the hours of a day of leave: the general criterion of art. 32 c. 1-ter D.Lgs. 151/2001 applies (documents read: https://w, sha256 fe95f11130fb28515f32cd5102929497a44fcddc543499b63a080268c0eacae9)."
+        "transformation": "The CCNL text read sets no rule on the parental leave by the hour, nor the hours of a day of leave: the general criterion of art. 32 c. 1-ter D.Lgs. 151/2001 applies (documents read: https://www.aranagenzia.it/wp-content/uploads/2026/02/2026_02_23_AREA-FL-2022-2024.pdf, sha256 2f2980b58b803cb535dc8f86c895a491049c7cc835021100e07341dabfa407bd; https://www.aranagenzia.it/wp-content/uploads/2024/09/Area-II_Raccolta-sistematica_Gennaio-2017.pdf, sha256 fe95f11130fb28515f32cd5102929497a44fcddc543499b63a080268c0eacae9)."
       }
     },
     "sunday_holidays": {
