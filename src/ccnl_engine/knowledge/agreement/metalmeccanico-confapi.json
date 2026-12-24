@@ -260,7 +260,7 @@
       },
       {
         "kind": "info",
-        "text": "HOURLY RATE AND SUPPLEMENTS (Art. 29 of the CCNL of 3 July 2017 (rates untouched by the renewals of 2021 and 2026)): without a caller value the engine derives the hourly base (minimi, scatti and fixed allowances over 173) and the supplements on holiday hours (55%) and on holiday hours with a compensatory rest (10%), equal in both columns. Whether those hours are also paid on top of the monthly pay is not settled: a derived holiday supplement is provisional. Not derived, the caller states the amount: ordinary night work (25% until 22 and 35% after (shift column 25%)), because its window starts 12 hours after the morning shift of each work group and its rate depends on the hour and on the shift column, facts the request does not carry; night holiday work. Individual elements (merito, superminimi, cottimi) are not in the hourly base. Absences: no clause sets the divisor of an absence deduction (work_rules.absence_rules is derived from the 1/26 of art. 32): the caller states AbsenceEvent.hourly_rate."
+        "text": "HOURLY RATE AND SUPPLEMENTS (Art. 29 of the CCNL of 3 July 2017, rates untouched by the renewals of 2021 and 2026): without a caller value the engine derives the hourly base (minimi, scatti and fixed allowances over 173) and the supplements on it: holiday 55%, 10% with a compensatory rest, night until 22 25%, after 22 35%, on shifts 25%, night holiday 60% and 35%, on shifts 55% and 30%. The caller states the hours of each kind: night work starts, for pay, 12 hours after the start of the morning shift. The hours of a public holiday are paid on top of the monthly pay (L. 260/1949 art. 5 c. 3), the premiums of the other ordinary hours are paid alone. Individual elements (merito, superminimi, cottimi) enter the hourly base when the caller states them (PeriodFacts.hourly_pay_elements). Absences: no clause sets the divisor of an absence deduction (work_rules.absence_rules is derived from the 1/26 of art. 32): the caller states AbsenceEvent.hourly_rate."
       },
       {
         "kind": "simplification",
@@ -353,6 +353,10 @@
         "kind": "info",
         "text": "ONCOLOGICAL PERMITS (art. 55 bis, ipotesi of 4 June 2026, PDF p. 29; L. 106/2025 art. 2, from 1 January 2026): ten more hours a year for visits and treatments of a worker, or of the parent of a minor child, with an oncological or invalidating illness (74%): 'Per tali permessi sarà riconosciuta un’integrazione a carico azienda fino al raggiungimento della normale retribuzione che avrebbe percepito se avesse lavorato.' The worker keeps the normal pay of the hours: the run records no absence for them. The indemnity of art. 2 c. 2 the employer advances and recovers from the contributions (c. 3) is part of that pay; the 24-month congedo is unpaid (AbsenceEvent, suspends_accrual).",
         "capability": "sickness"
+      },
+      {
+        "kind": "info",
+        "text": "FIRST-LEVEL APPRENTICE KEPT ON (art. 10 bis, p. 52): 'il periodo di apprendistato verrà computato ai fini dell’anzianità di servizio, nella misura del 50% per tutti gli istituti contrattuali'. Half of the months are service: the caller puts them in SeniorityFact.months, with apprenticeship_months 0, which is for the 65% of the other two apprenticeships and for the scatti alone."
       }
     ]
   },
@@ -906,6 +910,139 @@
           },
           "transformation": "Also: CCNL Unionmeccanica-Confapi 3 luglio 2017 (testo stampato, con Allegato 13 verbale EBM 15 novembre 2013), p. 125: Per i suddetti lavoratori è prevista a decorrere dal 1° gennaio 2018 una contribuzione pari a 60 euro annui (suddivisi in 12 quote mensili da 5 euro l'una) a totale carico dell'azienda",
           "note": "Employer only, health fund (10% INPS solidarity). Covers permanent workers, apprentices and fixed terms of at least 5 months out of probation; the shorter fixed terms and the written renunciation are not modelled."
+        }
+      },
+      {
+        "code": "flexible_benefits",
+        "description": "Welfare, Art. 52",
+        "employer": {
+          "annual": {
+            "periods": [
+              {
+                "valid_from": "2022-01-01",
+                "valid_until": "2028-01-01",
+                "value": "200.00"
+              },
+              {
+                "valid_from": "2028-01-01",
+                "valid_until": null,
+                "value": "250.00"
+              }
+            ]
+          }
+        },
+        "charged_in_month": {
+          "periods": [
+            {
+              "valid_from": "2022-01-01",
+              "valid_until": "2028-01-01",
+              "value": "2"
+            },
+            {
+              "valid_from": "2028-01-01",
+              "valid_until": null,
+              "value": "6"
+            }
+          ]
+        },
+        "welfare": true,
+        "excludes_probation": true,
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "unionmeccanica-ipotesi-rinnovo-2026-06-04",
+              "title": "Ipotesi di accordo di rinnovo del CCNL Unionmeccanica-Confapi, Fim-Cisl, Fiom-Cgil, Uilm-Uil, Roma 4 giugno 2026 (signed)",
+              "kind": "associazione",
+              "url": "https://www.uilmnazionale.it/wp-content/uploads/2026/06/20260604-CCNL-Unionmeccanica-Confapi-2025-2028.pdf",
+              "published_on": "2026-06-04",
+              "sha256": "ae59a64f408072c1438892143e2146eea350d7e2c3e5883fb8538f86ffc47f53"
+            },
+            "page": "24",
+            "section": "Art. 52 - Welfare",
+            "quote": "A decorrere dall'anno 2028 il valore degli strumenti di welfare [...] di € 50,00. Pertanto, a decorrere dall'anno 2028, entro il 1° giugno di ciascun anno le aziende dovranno mettere a disposizione dei lavoratori e lavoratrici strumenti di welfare del valore complessivo di € 250,00."
+          },
+          "transformation": "200 a year, in February, and 250 by 1 June from 2028. The renewal of 26 May 2021 (p. 16) sets the 200 for 2022, 2023 and 2024, 'entro la fine del mese di febbraio di ciascun anno'; no text names 2025, 2026 and 2027. Reading taken, a general criterion: the 200 goes on. The CCNL stays in force until it is replaced (art. 90), and the renewal of 2026 raises by 50, to 250, a value it takes as still due. Other reading: nothing is due from 2025 to 2027, 200 a year less. Goods and services out of the pay and of the TFR, 'non [...] riproporzionabili per i lavoratori part-time' (2017, p. 126).",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-24T15:57:58Z",
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-24T15:57:58Z",
+            "verification_status": "verified",
+            "effective_from": "2022-01-01",
+            "review_id": "2026-12-24-ai-metalmeccanico-confapi-dual-apprentices-welfare-steel"
+          },
+          "note": "Due to who has passed the probation, is in service on 1 January or is hired by 31 December, with three months in the year for a fixed term, and not to who is in an unpaid leave without indemnity (2017, p. 126). The run charges it in its one month: the caller states a WelfareEvent for who gets the right later in the year. A firm that hires the same worker again owes it once."
+        }
+      },
+      {
+        "code": "union_quota",
+        "description": "Quota associativa straordinaria Fim, Fiom, Uilm",
+        "employer": {
+          "annual": {
+            "periods": [
+              {
+                "valid_from": "2026-01-01",
+                "valid_until": null,
+                "value": "0.00"
+              }
+            ]
+          }
+        },
+        "employee": {
+          "annual": {
+            "periods": [
+              {
+                "valid_from": "2026-01-01",
+                "valid_until": null,
+                "value": "30.00"
+              }
+            ]
+          }
+        },
+        "charged_in_month": {
+          "periods": [
+            {
+              "valid_from": "2026-01-01",
+              "valid_until": "2029-01-01",
+              "value": "12"
+            },
+            {
+              "valid_from": "2029-01-01",
+              "valid_until": null,
+              "value": "0"
+            }
+          ]
+        },
+        "on_statement": true,
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "unionmeccanica-ipotesi-rinnovo-2026-06-04",
+              "title": "Ipotesi di accordo di rinnovo del CCNL Unionmeccanica-Confapi, Fim-Cisl, Fiom-Cgil, Uilm-Uil, Roma 4 giugno 2026 (signed)",
+              "kind": "associazione",
+              "url": "https://www.uilmnazionale.it/wp-content/uploads/2026/06/20260604-CCNL-Unionmeccanica-Confapi-2025-2028.pdf",
+              "published_on": "2026-06-04",
+              "sha256": "ae59a64f408072c1438892143e2146eea350d7e2c3e5883fb8538f86ffc47f53"
+            },
+            "page": "39-40",
+            "section": "Dichiarazione Fim-Cisl, Fiom-Cgil e Uilm-Uil, Quota associativa straordinaria",
+            "quote": "chiedono ai lavoratori non iscritti al sindacato una quota associativa straordinaria di 30,00 euro per ciascuno degli anni 2026, 2027 e 2028 da trattenere sulla retribuzione afferente al mese di dicembre dei predetti anni."
+          },
+          "transformation": "30.00 off the net pay of December 2026, 2027 and 2028, only when the employer names the fund: a member does not owe it and a worker can refuse it by 30 November. In December a run without the statement says so and withholds nothing. Month 0 from 2029: no longer charged.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-24T15:57:58Z",
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-24T15:57:58Z",
+            "verification_status": "verified",
+            "effective_from": "2026-06-04",
+            "review_id": "2026-12-24-ai-metalmeccanico-confapi-dual-apprentices-welfare-steel"
+          },
+          "note": "Who does not hand the form back is taken to accept (p. 40, 'silenzio-assenso'). The run cannot know the form or the membership, so it does not withhold by itself."
         }
       }
     ],
@@ -4237,7 +4374,7 @@
     "effective_until": null,
     "source": "https://www.uilmnazionale.it/wp-content/uploads/2026/06/20260604-CCNL-Unionmeccanica-Confapi-2025-2028.pdf",
     "verification_status": "unverified",
-    "source_hash": "2960faeb2d28f741dcccb6851b572e45d7a21a81793697dea1c795da1525eb0f",
+    "source_hash": "6d9851a598142871abc06320a96192cfa78372e3a0281eeb09231cf3434452a6",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -5724,6 +5861,11 @@
         {
           "service_months_min": 216,
           "annual_days": "25"
+        },
+        {
+          "service_months_min": 0,
+          "annual_days": "30",
+          "role": "apprendista_primo_livello_fino_16_anni"
         }
       ],
       "provenance": {
@@ -5741,7 +5883,7 @@
           "section": "Art. 33 - Ferie",
           "quote": "I lavoratori maturano per ogni anno di servizio un periodo di ferie retribuito pari a 4 [...] anzianità di servizio oltre 10 anni e fino a 18 anni compiuti hanno diritto ad un giorno in più [...] i 18 anni compiuti hanno diritto ad una settimana in più di ferie oltre le quattro settimane, [...] Ogni settimana di ferie dovrà essere ragguagliata a 5 ovvero 6 giorni lavorativi, a seconda"
         },
-        "transformation": "Four weeks of 5 working days (20 days) on the 5-day week; one day more over 10 years of service (from 120 completed months) and one week more over 18 years (from 216 completed months). The 6-day week (24, 25, 30 days) and the transitional extra day of p. 106 are not modelled. 'Oltre 10 anni' and 'oltre i 18 anni compiuti' are read as 120 and 216 completed months: the anniversary day itself already falls in the higher tier, one day early.",
+        "transformation": "Four weeks of 5 working days (20 days) on the 5-day week; one day more over 10 years of service (from 120 completed months) and one week more over 18 years (from 216 completed months). The 6-day week (24, 25, 30 days) and the transitional extra day of p. 106 are not modelled. 'Oltre 10 anni' and 'oltre i 18 anni compiuti' are read as 120 and 216 completed months: the anniversary day itself already falls in the higher tier, one day early. The first-level apprentice up to 16 years, stated by the role apprendista_primo_livello_fino_16_anni, has 30 working days (art. 10 bis, p. 51: 'All’apprendista sono riconosciute 4 settimane di ferie (30 giorni lavorativi fino a 16 anni compiuti) e 40 ore a titolo di PAR.').",
         "note": "Not amended by the ipotesi of 26 May 2021 (p. 11, collective leave only) nor by the renewal of 4 June 2026.",
         "extraction": {
           "method": "ai",
@@ -5787,6 +5929,12 @@
           "annual_hours": [
             {
               "hours": "104"
+            },
+            {
+              "hours": "152",
+              "subsectors": [
+                "steel"
+              ]
             }
           ],
           "extra_hours": [
@@ -6029,8 +6177,10 @@
               "verification_status": "verified",
               "review_id": "2026-12-24-ai-metalmeccanico-confapi-absence-week-notice-travel"
             },
-            "transformation": "One PAR pool of 104 hours (72 of reduction and 32 of ex festività). Art. 22 (p. 93) reduces them 'in misura proporzionalmente ridotta per le frazioni' of the year of service and names no month rule: a month served in part accrues the calendar days served over those of the month (13 of 30 for a hire on 18 June 2026: 3.76 hours). The other count, on the working days, gives 9 of 22, 3.55 hours."
-          }
+            "transformation": "One PAR pool of 104 hours (72 of reduction and 32 of ex festività). Art. 22 (p. 93) reduces them 'in misura proporzionalmente ridotta per le frazioni' of the year of service and names no month rule: a month served in part accrues the calendar days served over those of the month (13 of 30 for a hire on 18 June 2026: 3.76 hours). The other count, on the working days, gives 9 of 22, 3.55 hours. first_level_hours: the apprentice of the first level has 40 hours, whole (art. 10 bis, p. 51: 'All’apprendista sono riconosciute 4 settimane di ferie (30 giorni lavorativi fino a 16 anni compiuti) e 40 ore a titolo di PAR.').",
+            "note": "Steel, subsector steel: 152 hours, the 104 of art. 21 and the 'sei gruppi di 8 ore retribuite in ragione di anno di servizio o frazione di esso' of art. 24 (p. 95), given to 'tutti i lavoratori addetti al settore siderurgico' in the place of a 'riposo supplementare'. Reading taken, a general criterion: art. 24 is a rule of its own, in favour of one sector, and no clause sets it against the 104. Other reading: the 'complessive 104 ore' of art. 21 hold the six groups, and the steel worker has 104: 48 hours a year less, 634.22 for a level 5 with one scatto in September 2026."
+          },
+          "first_level_hours": "40"
         }
       ],
       "termination": {
@@ -6279,7 +6429,7 @@
           "section": "Art. 55 - 2) Conservazione del posto (p. 136), 3) Trattamento economico (p. 138)",
           "quote": "a) 6 mesi, per anzianità di servizio fino a 3 anni compiuti; [...] per anzianità di servizio fino a 3 anni compiuti, intera retribuzione globale per i primi [...] 2 mesi e metà retribuzione globale per i 4 mesi successivi; [...] economico, si deve tenere conto dei periodi di assenza complessivamente verificatisi nei tre [...] gimento del normale trattamento economico complessivo netto che il lavoratore avrebbe"
         },
-        "transformation": "Full pay for 2, 3, 4 months and half pay for the next 4, 6, 8 months by seniority up to 3 years, 3 to 6, over 6 (bands from 0, 36 and 72 completed months, read at the start of the sickness); comporto breve 6, 9, 12 months; both counted over the sickness of the three years before each new episode (window_years 3, no reset). Months to days as months x 365/12 rounded half up: 61, 91, 122 full-pay days, 183, 274, 365 comporto days. The integration reaches the normal net pay (net_basis); no carenza reduction (carenza 1). 'Fino a 3 anni compiuti' and 'oltre i 3 e sino ai 6' are read as 36 and 72 completed months: the exact third and sixth anniversary days fall in the higher band. Probation: point 3 gives the treatment 'al lavoratore, non in prova' (p. 138), and art. 10 (p. 48) to the 'apprendista non in prova': in the probation the law alone is due (after_probation).",
+        "transformation": "Full pay for 2, 3, 4 months and half pay for the next 4, 6, 8 months by seniority up to 3 years, 3 to 6, over 6 (bands from 0, 36 and 72 completed months, read at the start of the sickness); comporto breve 6, 9, 12 months; both counted over the sickness of the three years before each new episode (window_years 3, no reset). Months to days as months x 365/12 rounded half up: 61, 91, 122 full-pay days, 183, 274, 365 comporto days. The integration reaches the normal net pay (net_basis); no carenza reduction (carenza 1). 'Fino a 3 anni compiuti' and 'oltre i 3 e sino ai 6' are read as 36 and 72 completed months: the exact third and sixth anniversary days fall in the higher band. Probation: point 3 gives the treatment 'al lavoratore, non in prova' (p. 138), and art. 10 (p. 48) to the 'apprendista non in prova': in the probation the law alone is due (after_probation). owed: art. 54 (p. 135), the worker not found at the check without a reason 'perderà l’intero trattamento economico, parziale o totale a carico dell’azienda, sino a 10 giorni e nella misura della metà per i successivi giorni, nei limiti previsti dal contratto, esclusi quelli di ricovero ospedaliero o già accertati da precedenti visite di controllo' (SicknessEpisode.missed_check_on).",
         "note": "Not amended by the ipotesi of 26 May 2021 (p. 13: '3) TRATTAMENTO ECONOMICO OMISSIS'); the renewal of 4 June 2026 (pp. 25-28) adds the disability extension only. The integration is due only when INPS recognises the sickness. Comporto prolungato (renewal of 4 June 2026, art. 55 point 2, PDF pp. 25-26; CCNL 2017 pp. 136 and 138): 9, 13.5 and 18 months (270, 405, 540 days, months of 30 days as the bands) when the comporto breve is passed by one continuous illness, interrupted at most by one return of no more than two months (60 days), when two illnesses of the window lasted three months (90 days) or more, or when an illness of three months or more is running ('prognosi pari o superiore a tre mesi', read on the days of the running illness); its pay is in full for 3, 4.5 and 6 months (90, 135, 180 days) and half after when the illness passes the comporto breve ('Nell'ipotesi in cui il superamento dei suddetti periodi [...] fosse determinato', p. 136; 'Nell'ipotesi di cui ai commi terzo e quarto', p. 138): read on the stated last day of the episode, as the conguaglio 'al termine del periodo di trattamento contrattuale'; an illness that ends within the breve keeps 60, 90 or 120 full-pay days. Pay count (p. 138-139): the eighth and later absences of at most 5 days of the window count twice, an absence with a hospital stay apart (the absences before 13 September 1994 are outside every supported window); the days of hospital stays over 10 consecutive days and of illnesses over 21 days are left out of the pay count and paid in full, up to 60, 75 or 90 days of each kind and 120 in all, and still count for the comporto. Disability (renewal of 4 June 2026, art. 55 point 3, PDF pp. 27-28): from 4 June 2026 the comporto breve or prolungato of a worker with a certified disability (Employment.roles certified_disability) is extended by 1, 1.5 or 2 months (30, 45, 60 days) of the seniority on the day it was passed (a comporto passed from 4 June 2026), with an integration up to 50% of the normal pay; the text says 'verrà prolungato' after 'l'azienda può riconoscere': the extension is applied (general criterion 1).",
         "extraction": {
           "method": "ai",
@@ -6292,7 +6442,11 @@
           "review_id": "2026-12-07-ai-metalmeccanico-confapi-completeness"
         }
       },
-      "after_probation": true
+      "after_probation": true,
+      "owed": {
+        "missed_check_days": 10,
+        "missed_check_share": "0.5"
+      }
     },
     "notice": {
       "bands": [
@@ -6775,6 +6929,33 @@
           }
         ]
       },
+      "parental_none": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "ccnl-unionmeccanica-confapi-2017",
+            "title": "CCNL 3 luglio 2017 piccola e media industria metalmeccanica, orafa e installazione impianti (Unionmeccanica-Confapi, Fim-Cisl, Fiom-Cgil, Uilm-Uil), testo a stampa",
+            "kind": "associazione",
+            "url": "https://www.fim-cisl.it/wp-content/uploads/2021/03/CCNL-Unionmeccanica.pdf",
+            "published_on": "2017-07-03",
+            "sha256": "c3e694dc561879c0b5ef510d0e931a16e3562f073a88e8a06a210fbf00451fad"
+          },
+          "page": "141",
+          "section": "Art. 58 - Congedi parentali",
+          "quote": "Ai fini e per gli effetti dell’art. 32 del D.Lgs. 26 marzo 2001, n. 151 [...] hanno diritto di astenersi dal lavoro, per un periodo complessivamente non superiore a dieci mesi"
+        },
+        "transformation": "Art. 58 gives the right to the leave, its months and its notice and names no pay of the firm; the verbale annexed (p. 142) puts the hour at 1/173 of the pay 'riferita alle percentuali di legge'. DECLARED READING: the INPS indemnity alone, no top-up. The renewals of 26 May 2021 and 4 June 2026 were searched: they name the leave only for the training after a long absence and for the una tantum.",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-24T16:09:09Z",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-24T16:09:09Z",
+          "verification_status": "verified",
+          "effective_from": "2017-07-03",
+          "review_id": "2026-12-24-ai-metalmeccanico-confapi-dual-apprentices-welfare-steel"
+        }
+      },
       "marriage_leave": {
         "net_basis": true,
         "provenance": {
@@ -6915,7 +7096,7 @@
           "section": "Art. 58 - Congedi parentali, Verbale di Accordo, lett. a)",
           "quote": "La fruizione oraria dei periodi di congedo parentale è frazionabile fino a un minimo di\n due ore, riproporzionate per i rapporti di lavoro part-time.\n     La fruizione oraria non potrà essere programmata per un periodo inferiore, nel mese di\n utilizzo, ad una giornata lavorativa.\n     Ai fini dell’esercizio di tale diritto, il genitore è tenuto a presentare, almeno 15 giorni\n prima, richiesta scritta al datore di lavoro allegando il certificato di nascita ovvero la dichia-\n razione sostitutiva e indicando:\n     a) la durata del periodo richiesto;\n     b) il numero di giornate equivalenti alle ore complessivamente richieste nel periodo;\n     c) il calendario del frazionamento a ore richiesto nel periodo.\n \t\t nel caso in cui il lavoratore sia oggettivamente impossibilitato a rispettare i termini, lo\n        stesso è tenuto a preavvertire il datore di lavoro e a presentare richiesta scritta con la\n        relativa certificazione tempestivamente e comunque entro due giorni dall’inizio della\n        fruizione ad ore del congedo parentale.\n    I criteri di calcolo per la determinazione della retribuzione oraria e della equiparazione\n del monte ore utilizzabile alla singola giornata lavorativa sono i seguenti:\n    a) stante la frazionabilità massima stabilita in gruppi di due ore e la programmazione di\n        una fruizione minima di otto ore al mese, i criteri restano i medesimi applicati ad oggi\n        nel calcolo dell’indennità dovuta su giornata piena di 8 ore che rappresenta l’ordinaria\n        prestazione lavorativa (lavoro di otto ore giornaliere per cinque giorni la settimana);"
         },
-        "transformation": "Il verbale definisce i criteri di equiparazione del monte ore alla singola giornata lavorativa e indica espressamente la giornata piena di 8 ore: per il tempo pieno day_hours = 8. Il minimo di due ore per frazione è riproporzionato per il part-time; non è la misura di una giornata."
+        "transformation": "Il verbale definisce i criteri di equiparazione del monte ore alla singola giornata lavorativa e indica espressamente la giornata piena di 8 ore: per il tempo pieno day_hours = 8. Il minimo di due ore per frazione è riproporzionato per il part-time; non è la misura di una giornata. Lett. d): 'il valore economico della singola ora di congedo equivale ad un centosettantreesimo (1/173), della retribuzione media globale mensile riferita alle percentuali di legge': an hour of leave is taken off at 1/173 of the month. The indemnity paid back is the one of INPS, on its own daily base (art. 34 D.Lgs. 151/2001), as lett. a) says ('i criteri restano i medesimi applicati ad oggi nel calcolo dell’indennità dovuta su giornata piena'). Other reading: 30% of 1/173, at level 5 with one scatto in September 2026 3.96 an hour and not 3.09."
       }
     },
     "travel_allowance": {
@@ -9053,12 +9234,12 @@
           "extraction": {
             "method": "ai",
             "model": "claude-opus-5-6",
-            "extraction_timestamp": "2026-12-24T15:19:14Z",
+            "extraction_timestamp": "2026-12-24T15:57:58Z",
             "verified_by": "claude-opus-5-6",
-            "verified_at": "2026-12-24T15:19:14Z",
+            "verified_at": "2026-12-24T15:57:58Z",
             "verification_status": "verified",
             "effective_from": "2017-07-03",
-            "review_id": "2026-12-24-ai-metalmeccanico-confapi-hours-piecework-leave"
+            "review_id": "2026-12-24-ai-metalmeccanico-confapi-dual-apprentices-welfare-steel"
           }
         }
       }
@@ -9085,12 +9266,12 @@
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-6",
-          "extraction_timestamp": "2026-12-24T15:19:14Z",
+          "extraction_timestamp": "2026-12-24T15:57:58Z",
           "verified_by": "claude-opus-5-6",
-          "verified_at": "2026-12-24T15:19:14Z",
+          "verified_at": "2026-12-24T15:57:58Z",
           "verification_status": "verified",
           "effective_from": "2017-07-03",
-          "review_id": "2026-12-24-ai-metalmeccanico-confapi-hours-piecework-leave"
+          "review_id": "2026-12-24-ai-metalmeccanico-confapi-dual-apprentices-welfare-steel"
         }
       }
     },
@@ -9238,6 +9419,9 @@
           "review_id": "2026-12-24-ai-metalmeccanico-confapi-hours-piecework-leave"
         }
       }
+    },
+    "subsector_rules": {
+      "general": {}
     }
   },
   "verification": {
@@ -10362,9 +10546,414 @@
           "The marriage leave of an operaio left the seven days of INPS to the employer, and the medical permits had no top-up.",
           "The leave for gender violence ended with the 90 days of INPS, and a recall to arms had no pay of the law."
         ]
+      },
+      {
+        "id": "2026-12-24-ai-metalmeccanico-confapi-dual-apprentices-welfare-steel",
+        "date": "2026-12-24",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "First- and third-level apprentices, their ferie and permits, the welfare, the extraordinary union quota, the permits of the steel sector, the missed medical check and the parental leave: arts. 10 bis, 10 ter, 21, 24, 52, 54 and 58 of the CCNL of 3 July 2017, art. 52 of the renewals of 26 May 2021 and 4 June 2026 and the declaration of the unions in the latter.",
+        "independence": "same_process",
+        "checked": [
+          "dual_apprenticeship",
+          "work_rules.leave_rules",
+          "parameters.health_funds",
+          "work_rules.sickness_rules.owed",
+          "work_rules.insured_absence.parental_none",
+          "work_rules.parental_hourly"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.fim-cisl.it/wp-content/uploads/2021/03/CCNL-Unionmeccanica.pdf",
+            "sha256": "c3e694dc561879c0b5ef510d0e931a16e3562f073a88e8a06a210fbf00451fad"
+          },
+          {
+            "url": "https://www.fim-cisl.it/wp-content/uploads/2021/03/Ipotesi-CCNL-TESTO-firme-accordo-26-maggio-2021.pdf",
+            "sha256": "01ce99791070d03e4c00e9c4dfd498c8036ad6f3555b8a32aaeab71574805a8a"
+          },
+          {
+            "url": "https://www.uilmnazionale.it/wp-content/uploads/2026/06/20260604-CCNL-Unionmeccanica-Confapi-2025-2028.pdf",
+            "sha256": "ae59a64f408072c1438892143e2146eea350d7e2c3e5883fb8538f86ffc47f53"
+          }
+        ],
+        "findings": [
+          "The apprentices of the first and of the third level had no pay rule.",
+          "The welfare of 200 euro a year was missing.",
+          "The extraordinary quota of December was missing.",
+          "The six groups of 8 hours of the steel sector were missing.",
+          "A missed medical check did not take the employer's sick pay away.",
+          "The silence on the pay of the parental leave was not recorded."
+        ]
       }
     ],
     "owner": "maintainer",
     "review_due": "2027-05-01"
-  }
+  },
+  "dual_apprenticeship": [
+    {
+      "name": "qualifica",
+      "programme": "first_level",
+      "destination_levels": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9"
+      ],
+      "reference_level": "3",
+      "periods": [
+        {
+          "school_year": 2,
+          "work_rate": "0.55"
+        },
+        {
+          "school_year": 3,
+          "work_rate": "0.60"
+        }
+      ],
+      "work_elements": [
+        "base"
+      ],
+      "company_training_rate": "0.10",
+      "company_training_on": "reference",
+      "company_training_elements": [
+        "base"
+      ],
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "ccnl-unionmeccanica-confapi-2017",
+            "title": "CCNL 3 luglio 2017 piccola e media industria metalmeccanica, orafa e installazione impianti (Unionmeccanica-Confapi, Fim-Cisl, Fiom-Cgil, Uilm-Uil), testo a stampa",
+            "kind": "associazione",
+            "url": "https://www.fim-cisl.it/wp-content/uploads/2021/03/CCNL-Unionmeccanica.pdf",
+            "published_on": "2017-07-03",
+            "sha256": "c3e694dc561879c0b5ef510d0e931a16e3562f073a88e8a06a210fbf00451fad"
+          },
+          "page": "51",
+          "section": "Art. 10 bis - Apprendistato di primo livello, Inquadramento e retribuzione",
+          "quote": "all’apprendista assunto con il contratto di cui all’art. 43 del D.Lgs. 15 giugno 2015, n. 81, sarà attribuita convenzionalmente la 3ª categoria [...] Per le ore di formazione a carico del datore di lavoro è riconosciuta all’apprendista una retribuzione pari al 10 per cento del minimo tabellare [...] La retribuzione per le ore di lavoro svolte dall’apprendista, oltre il c.d. “orario ordinamentale”, sarà determinata dall’applicazione delle percentuali di seguito riportate sul minimo tabellare della 3ª categoria"
+        },
+        "transformation": "Qualifica di istruzione e formazione professionale: second year 55%, third 60%. On the minimo of the 3rd category whatever the destination, without the EDR; the hours of school are unpaid. The rule is for the contracts made after 1 March 2018 (p. 52). The renewals of 26 May 2021 and 4 June 2026 leave the clause as it was.",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-24T15:57:58Z",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-24T15:57:58Z",
+          "verification_status": "verified",
+          "effective_from": "2018-03-01",
+          "review_id": "2026-12-24-ai-metalmeccanico-confapi-dual-apprentices-welfare-steel"
+        }
+      }
+    },
+    {
+      "name": "diploma",
+      "programme": "first_level",
+      "destination_levels": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9"
+      ],
+      "reference_level": "3",
+      "periods": [
+        {
+          "school_year": 2,
+          "work_rate": "0.55"
+        },
+        {
+          "school_year": 3,
+          "work_rate": "0.60"
+        },
+        {
+          "school_year": 4,
+          "work_rate": "0.65"
+        },
+        {
+          "school_year": 5,
+          "work_rate": "0.70"
+        }
+      ],
+      "work_elements": [
+        "base"
+      ],
+      "company_training_rate": "0.10",
+      "company_training_on": "reference",
+      "company_training_elements": [
+        "base"
+      ],
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "ccnl-unionmeccanica-confapi-2017",
+            "title": "CCNL 3 luglio 2017 piccola e media industria metalmeccanica, orafa e installazione impianti (Unionmeccanica-Confapi, Fim-Cisl, Fiom-Cgil, Uilm-Uil), testo a stampa",
+            "kind": "associazione",
+            "url": "https://www.fim-cisl.it/wp-content/uploads/2021/03/CCNL-Unionmeccanica.pdf",
+            "published_on": "2017-07-03",
+            "sha256": "c3e694dc561879c0b5ef510d0e931a16e3562f073a88e8a06a210fbf00451fad"
+          },
+          "page": "51",
+          "section": "Art. 10 bis - Apprendistato di primo livello, Inquadramento e retribuzione",
+          "quote": "all’apprendista assunto con il contratto di cui all’art. 43 del D.Lgs. 15 giugno 2015, n. 81, sarà attribuita convenzionalmente la 3ª categoria [...] Per le ore di formazione a carico del datore di lavoro è riconosciuta all’apprendista una retribuzione pari al 10 per cento del minimo tabellare [...] La retribuzione per le ore di lavoro svolte dall’apprendista, oltre il c.d. “orario ordinamentale”, sarà determinata dall’applicazione delle percentuali di seguito riportate sul minimo tabellare della 3ª categoria"
+        },
+        "transformation": "Diploma of vocational or of upper secondary education: 55%, 60%, 65% and, only for the five-year state courses, 70% in the fifth year. On the minimo of the 3rd category whatever the destination, without the EDR; the hours of school are unpaid. The rule is for the contracts made after 1 March 2018 (p. 52). The renewals of 26 May 2021 and 4 June 2026 leave the clause as it was.",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-24T15:57:58Z",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-24T15:57:58Z",
+          "verification_status": "verified",
+          "effective_from": "2018-03-01",
+          "review_id": "2026-12-24-ai-metalmeccanico-confapi-dual-apprentices-welfare-steel"
+        }
+      }
+    },
+    {
+      "name": "diploma_dopo_qualifica",
+      "programme": "first_level",
+      "destination_levels": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9"
+      ],
+      "reference_level": "3",
+      "periods": [
+        {
+          "work_rate": "0.65"
+        }
+      ],
+      "work_elements": [
+        "base"
+      ],
+      "company_training_rate": "0.10",
+      "company_training_on": "reference",
+      "company_training_elements": [
+        "base"
+      ],
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "ccnl-unionmeccanica-confapi-2017",
+            "title": "CCNL 3 luglio 2017 piccola e media industria metalmeccanica, orafa e installazione impianti (Unionmeccanica-Confapi, Fim-Cisl, Fiom-Cgil, Uilm-Uil), testo a stampa",
+            "kind": "associazione",
+            "url": "https://www.fim-cisl.it/wp-content/uploads/2021/03/CCNL-Unionmeccanica.pdf",
+            "published_on": "2017-07-03",
+            "sha256": "c3e694dc561879c0b5ef510d0e931a16e3562f073a88e8a06a210fbf00451fad"
+          },
+          "page": "51",
+          "section": "Art. 10 bis - Apprendistato di primo livello, Inquadramento e retribuzione",
+          "quote": "all’apprendista assunto con il contratto di cui all’art. 43 del D.Lgs. 15 giugno 2015, n. 81, sarà attribuita convenzionalmente la 3ª categoria [...] Per le ore di formazione a carico del datore di lavoro è riconosciuta all’apprendista una retribuzione pari al 10 per cento del minimo tabellare [...] La retribuzione per le ore di lavoro svolte dall’apprendista, oltre il c.d. “orario ordinamentale”, sarà determinata dall’applicazione delle percentuali di seguito riportate sul minimo tabellare della 3ª categoria"
+        },
+        "transformation": "Diploma of who already holds the qualifica, one year: 65%. On the minimo of the 3rd category whatever the destination, without the EDR; the hours of school are unpaid. The rule is for the contracts made after 1 March 2018 (p. 52). The renewals of 26 May 2021 and 4 June 2026 leave the clause as it was.",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-24T15:57:58Z",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-24T15:57:58Z",
+          "verification_status": "verified",
+          "effective_from": "2018-03-01",
+          "review_id": "2026-12-24-ai-metalmeccanico-confapi-dual-apprentices-welfare-steel"
+        }
+      }
+    },
+    {
+      "name": "corso_integrativo",
+      "programme": "first_level",
+      "destination_levels": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9"
+      ],
+      "reference_level": "3",
+      "periods": [
+        {
+          "school_year": 1,
+          "work_rate": "0.65"
+        },
+        {
+          "school_year": 2,
+          "work_rate": "0.70"
+        }
+      ],
+      "work_elements": [
+        "base"
+      ],
+      "company_training_rate": "0.10",
+      "company_training_on": "reference",
+      "company_training_elements": [
+        "base"
+      ],
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "ccnl-unionmeccanica-confapi-2017",
+            "title": "CCNL 3 luglio 2017 piccola e media industria metalmeccanica, orafa e installazione impianti (Unionmeccanica-Confapi, Fim-Cisl, Fiom-Cgil, Uilm-Uil), testo a stampa",
+            "kind": "associazione",
+            "url": "https://www.fim-cisl.it/wp-content/uploads/2021/03/CCNL-Unionmeccanica.pdf",
+            "published_on": "2017-07-03",
+            "sha256": "c3e694dc561879c0b5ef510d0e931a16e3562f073a88e8a06a210fbf00451fad"
+          },
+          "page": "51",
+          "section": "Art. 10 bis - Apprendistato di primo livello, Inquadramento e retribuzione",
+          "quote": "all’apprendista assunto con il contratto di cui all’art. 43 del D.Lgs. 15 giugno 2015, n. 81, sarà attribuita convenzionalmente la 3ª categoria [...] Per le ore di formazione a carico del datore di lavoro è riconosciuta all’apprendista una retribuzione pari al 10 per cento del minimo tabellare [...] La retribuzione per le ore di lavoro svolte dall’apprendista, oltre il c.d. “orario ordinamentale”, sarà determinata dall’applicazione delle percentuali di seguito riportate sul minimo tabellare della 3ª categoria"
+        },
+        "transformation": "Course for the admission to the state exam: first year 65%, second 70%. On the minimo of the 3rd category whatever the destination, without the EDR; the hours of school are unpaid. The rule is for the contracts made after 1 March 2018 (p. 52). The renewals of 26 May 2021 and 4 June 2026 leave the clause as it was.",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-24T15:57:58Z",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-24T15:57:58Z",
+          "verification_status": "verified",
+          "effective_from": "2018-03-01",
+          "review_id": "2026-12-24-ai-metalmeccanico-confapi-dual-apprentices-welfare-steel"
+        }
+      }
+    },
+    {
+      "name": "specializzazione_tecnica",
+      "programme": "first_level",
+      "destination_levels": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9"
+      ],
+      "reference_level": "3",
+      "periods": [
+        {
+          "work_rate": "0.70"
+        }
+      ],
+      "work_elements": [
+        "base"
+      ],
+      "company_training_rate": "0.10",
+      "company_training_on": "reference",
+      "company_training_elements": [
+        "base"
+      ],
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "ccnl-unionmeccanica-confapi-2017",
+            "title": "CCNL 3 luglio 2017 piccola e media industria metalmeccanica, orafa e installazione impianti (Unionmeccanica-Confapi, Fim-Cisl, Fiom-Cgil, Uilm-Uil), testo a stampa",
+            "kind": "associazione",
+            "url": "https://www.fim-cisl.it/wp-content/uploads/2021/03/CCNL-Unionmeccanica.pdf",
+            "published_on": "2017-07-03",
+            "sha256": "c3e694dc561879c0b5ef510d0e931a16e3562f073a88e8a06a210fbf00451fad"
+          },
+          "page": "51",
+          "section": "Art. 10 bis - Apprendistato di primo livello, Inquadramento e retribuzione",
+          "quote": "all’apprendista assunto con il contratto di cui all’art. 43 del D.Lgs. 15 giugno 2015, n. 81, sarà attribuita convenzionalmente la 3ª categoria [...] Per le ore di formazione a carico del datore di lavoro è riconosciuta all’apprendista una retribuzione pari al 10 per cento del minimo tabellare [...] La retribuzione per le ore di lavoro svolte dall’apprendista, oltre il c.d. “orario ordinamentale”, sarà determinata dall’applicazione delle percentuali di seguito riportate sul minimo tabellare della 3ª categoria"
+        },
+        "transformation": "Certificato di specializzazione tecnica superiore, one year: 70%. On the minimo of the 3rd category whatever the destination, without the EDR; the hours of school are unpaid. The rule is for the contracts made after 1 March 2018 (p. 52). The renewals of 26 May 2021 and 4 June 2026 leave the clause as it was.",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-24T15:57:58Z",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-24T15:57:58Z",
+          "verification_status": "verified",
+          "effective_from": "2018-03-01",
+          "review_id": "2026-12-24-ai-metalmeccanico-confapi-dual-apprentices-welfare-steel"
+        }
+      }
+    },
+    {
+      "name": "alta_formazione_ricerca",
+      "programme": "third_level",
+      "destination_levels": [
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9"
+      ],
+      "periods": [
+        {
+          "half": 1,
+          "programme_months_over": 12,
+          "work_rate": "1",
+          "levels_below": 2
+        },
+        {
+          "half": 2,
+          "programme_months_over": 12,
+          "work_rate": "1",
+          "levels_below": 1
+        },
+        {
+          "programme_months_up_to": 12,
+          "work_rate": "1",
+          "levels_below": 1
+        }
+      ],
+      "company_training_rate": "0.10",
+      "company_training_on": "reference",
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "ccnl-unionmeccanica-confapi-2017",
+            "title": "CCNL 3 luglio 2017 piccola e media industria metalmeccanica, orafa e installazione impianti (Unionmeccanica-Confapi, Fim-Cisl, Fiom-Cgil, Uilm-Uil), testo a stampa",
+            "kind": "associazione",
+            "url": "https://www.fim-cisl.it/wp-content/uploads/2021/03/CCNL-Unionmeccanica.pdf",
+            "published_on": "2017-07-03",
+            "sha256": "c3e694dc561879c0b5ef510d0e931a16e3562f073a88e8a06a210fbf00451fad"
+          },
+          "page": "54",
+          "section": "Art. 10 ter - Apprendistato di alta formazione e di ricerca, Inquadramento e retribuzione",
+          "quote": "Fermo restando quanto previsto dall’art. 45, comma 3, del D.Lgs. 15 giugno 2015, n. 81, l’apprendista [...] sarà inquadrato, anche ai fini retributivi [...] a) per i percorsi di durata superiore all’anno: – per la prima metà del periodo di apprendistato: due livelli sotto quello di destinazione finale; – per la seconda metà del periodo di apprendistato: un livello sotto quello di destinazione finale. b) per i percorsi di durata non superiore all’anno: – per il periodo di apprendistato un livello sotto quello di destinazione finale."
+        },
+        "transformation": "The work hours have the whole pay of the level two, then one below; the hours of training in the firm the 10% of art. 45 c. 3 D.Lgs. 81/2015, on the pay of that level; the hours of the school none. A destination in the 1st or 2nd category has no second level below and is refused. The renewals of 26 May 2021 and 4 June 2026 leave the clause as it was.",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-24T15:57:58Z",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-24T15:57:58Z",
+          "verification_status": "verified",
+          "effective_from": "2018-03-01",
+          "review_id": "2026-12-24-ai-metalmeccanico-confapi-dual-apprentices-welfare-steel"
+        }
+      }
+    }
+  ]
 }

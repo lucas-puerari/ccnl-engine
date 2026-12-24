@@ -49,6 +49,33 @@ def test_the_subsector_of_a_reduced_share_is_accepted() -> None:
     assert subsectors_of(canteens) == {"ristorazione_scolastica"}
 
 
+def test_the_subsectors_of_the_extra_permits_are_accepted() -> None:
+    """Confapi art. 21 gives 8 hours to ten sub-sectors; art. 24 is the steel."""
+    confapi = load_ccnl("metalmeccanico-confapi")
+    assert confapi.work_rules is not None
+    assert confapi.work_rules.leave_rules is not None
+    (permits,) = confapi.work_rules.leave_rules.permits
+    named = {code for extra in permits.extra_hours for code in extra.subsectors}
+
+    assert len(named - {"steel"}) == 10
+    assert subsectors_of(confapi) == {*named, "steel", "general"}
+
+    left_out = permits.model_copy(
+        update={
+            "annual_hours": permits.annual_hours[:1],
+            "extra_hours": tuple(
+                e for e in permits.extra_hours if e.excluded_subsectors
+            ),
+        }
+    )
+    leave = confapi.work_rules.leave_rules.model_copy(update={"permits": (left_out,)})
+    rules = confapi.work_rules.model_copy(
+        update={"leave_rules": leave, "subsector_rules": {}}
+    )
+    only = confapi.model_copy(update={"work_rules": rules})
+    assert subsectors_of(only) == {"steel"}
+
+
 def test_the_subsectors_of_the_funds_are_accepted() -> None:
     """The funds of one sub-sector and those that leave it out both name it."""
     logistica = load_ccnl("logistica-trasporto-confetra")
