@@ -75,7 +75,8 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-12-23 | gpt-6-sol (ai) | Blind reading by a separate model of the text named in the sources alone: on which pay the notice not given is owed by the employer and by the worker, and whether the indemnity is in the TFR. The model was asked what the clauses say and leave open, without the reading of this file; its quotes were then looked up in the text. | flagged | Not confirmed by the text, nor denied: the clause does not say whether the ratei of the extra months enter. The run counts them by art. 2121 c.c., which the model was not given. Art. 46 (PDF p. 65) does list the 13th among the 'elementi aggiuntivi alla retribuzione'.<br>Confirmed: the TFR list of art. 84 is closed ('esclusivamente') and leaves the indemnity out. |
 | 2026-12-23 | claude-opus-5-6 (ai) | Art. 83, table c) and the sentence below it (PDF p. 88, read on the page image); art. 26, categories A and B (PDF pp. 48-49). | corrected | The bands of levels A, B1 and B2 were for a dismissal only: a resignation reported a missing band. The text halves the terms on a resignation: 1 month up to 5 years, 1 month and a half up to 10, 2 months beyond. |
 | 2026-12-23 | claude-opus-5-6 (ai) | The holidays paid on a Sunday: Art. 38 - Riposo settimanale e giorni festivi; Art. 46; Art. 50, PDF p. 60, 67-69. | corrected | Art. 38 letter c) item 8) lists the 'giorno del Santo Patrono del luogo ove ha sede lo stabilimento' and pays 'una delle festività di cui alle lettere b) e c)' on a Sunday; art. 50, divisor 25 on the pay of art. 46 c. 1. |
-| 2026-12-23 | claude-opus-5-6 (ai) | Art. 31 a1) (PDF p. 56): the hours of the full-time day, for an absence of less than a day. | corrected | The hours of the month were not countable without the day: 8 hours by the clause. An absence of hours was refused. |
+| 2026-12-23 | claude-opus-5-6 (ai) | Arts. 50, 51 b) and 60 (PDF pp. 69, 70 and 75-78, page images of pp. 69 and 77, the rest in the text of the PDF), on the daily quota of a sick or injured day. | corrected | The sick day followed the hours of the month, which no clause gives it: it goes to 1/26, declared.<br>Art. 60 is silent on the quota of a sick, injured, maternity or paternity day, so the reading is ours. The other one is the working hours of the month: at level D1 in 2026 the maternity leave of 10-31 March leaves 1,989.08 instead of 1,981.42, and the injury of 4-13 March 1,612.58 instead of 1,667.72. |
+| 2026-12-23 | claude-opus-5-6 (ai) | Arts. 25 b (PDF p. 40) and 26 (p. 48) of the definitive text of 21 January 2021 and art. 25 b of the consolidated text 2023-2026 (CNEL 216342, PDF p. 17), read on the images of the pages; the renewal of 7 March 2024 searched on its OCR for a change of art. 25. | corrected | The periods of the apprentices came from a summary of 2017 and lasted 18, 17, 16 and 14 months. The signed table gives 12 months to every destination but E2, which has 10. |
 
 ## Salary table
 
@@ -116,20 +117,8 @@ Latest effective values per level (monthly gross, EUR).
 
 ## Apprenticeship
 
-**professionalizzante_A_B1_B2** (type: `under_classification`)  
-Destination levels: `A`, `B1`, `B2`
-
-**professionalizzante_C1_C2** (type: `under_classification`)  
-Destination levels: `C1`, `C2`
-
-**professionalizzante_D1** (type: `under_classification`)  
-Destination levels: `D1`
-
-**professionalizzante_D2** (type: `under_classification`)  
-Destination levels: `D2`
-
-**professionalizzante_E1** (type: `under_classification`)  
-Destination levels: `E1`
+**professionalizzante_36** (type: `under_classification`)  
+Destination levels: `A`, `B1`, `B2`, `C1`, `C2`, `D1`, `D2`, `E1`
 
 **professionalizzante_E2** (type: `under_classification`)  
 Destination levels: `E2`
@@ -320,7 +309,7 @@ Each simplification below is a model limitation of the registry. An open limitat
     
     IPO CROSS-CHECK: MySolution 2017 IPO at 01/05/2019: B1=182.63, C1=91.62, D1=103.98, E1=128.23, E2=73.02. Allegato n.1 pre-renewal (30/06/2023): B1=192.63, C1=96.62, D1=108.98, E1=135.73, E2=75.52. Deltas B1+10.00, C1+5.00, D1+5.00, E1+7.50, E2+2.50 — all clean round figures consistent with 2019-2023 renewal cycle.
     
-    APPRENTICESHIP: under_classification per MySolution sintesi 2017 p. 5 (Allegato apprendistato). 6 tracks by destination level, all with levels_below 2 → 1 → 0. D1 period-2: source table prints E2, but 10 of 11 destination tracks are monotone 2->1->0; E2 (order 3) below D1 (order 6) would cut pay mid-track, so D2 (order 5, exactly 1 below D1) is the only consistent reading. Max 36 months per D.Lgs. 167/2011 as amended 26/04/2012 (footnote in source).
+    APPRENTICESHIP (art. 25 b, PDF p. 40 of the definitive text of 21 January 2021): three periods of 12 months, of 10 to E2. Two steps below, then one, then the pay of the destination; a step is a category with its organisational position (art. 26, p. 48). In the third period the apprentice is still classified one step below: only the pay is that of the destination.
     
     OVERTIME: Art. 35 weekday weekly bands (15% through the 48th hour, 25% for the 49th, 35% after) split automatically when OvertimeEvent.weekly_hours_before is supplied. Night overtime is 61% for the first hour of the day and 76% after (OT_NOTTURNO_EXTRA, hour_threshold_per_day 1), split from the overtime events of the day. Holiday overtime is 71%. Premiums do not accumulate ('la maggiore assorbe la minore', p. 57).
     

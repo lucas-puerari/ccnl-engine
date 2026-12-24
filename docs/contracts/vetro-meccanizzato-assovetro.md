@@ -41,7 +41,7 @@ Derived from the capability registry. The scenario features and the ones outside
 |---|---|---|
 | **Extraction method** | 🧑 Manual | How the values were read from the sources |
 | **Extraction review** | 🔴 Unverified | Whether a person checked the extracted file against its sources |
-| **Rule provenance** | 407 verified / 1 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md#provenance-status)) |
+| **Rule provenance** | 411 verified / 1 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md#provenance-status)) |
 | **Ruleset confidence** | 🟡 Needs review | The confidence the ruleset declares as a whole |
 | **Readiness** | 🧪 Exploratory | Whether runs of this contract can be paid in `operational` mode ([tiers](../trust/what-is-verified.md#the-three-tiers)) |
 
@@ -50,7 +50,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Last renewal** | 2026-04-09 |
-| **Last review** | 2026-12-22 |
+| **Last review** | 2026-12-23 |
 | **Latest salary tranche** | 2028-07-01 |
 
 ## Review history
@@ -75,6 +75,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-12-22 | claude-opus-5-6 (ai) | Fonchim enrolment fee: the fund's manual for the employers 2026 (pp. 6-8), the scheda 'I costi' in force from 1 December 2026 (p. 1) and the circular 3/2026 (p. 1), against Capitolo III of the CCNL (pp. 20-21, page images). | corrected | The enrolment fee of Fonchim, 12 EUR of the employer and 4 of the worker, was not modelled; the fund charges it with the first contribution, the month after the joining. |
 | 2026-12-22 | claude-opus-5-6 (ai) | Art. 52 B) and C) of the coordinated text (CNEL 135749), page images 121-123: the seniority of the three treatments. | corrected | Corrected: 'fino a 3 anni compiuti', 'oltre 3 anni e fino a 6 anni compiuti' and 'oltre 6 anni': 37 and 73 to 36 and 72 months.<br>The higher band was granted up to a month late: completed months are counted, so the seniority exceeds N years from 12 x N. |
 | 2026-12-22 | claude-opus-5-6 (ai) | Art. 11 of the coordinated text of the 2023 renewal (PDF pp. 40, 44-57), the table of the categories and their declaratorie, read on the page image. | corrected | Art. 11, table: E is 'I-O', E2, D and D2 'I-QS-O'; the file reserved the four positions to operai, so an impiegato was refused.<br>Checked and kept: F, E3 and D3 ('O'), C2, B and B2 ('I'), A and A2 ('Q'); the levels of the tables B, C and D. |
+| 2026-12-23 | claude-opus-5-6 (ai) | The Sunday of a worker who rests on another day: arts. 19 (PDF p. 86), 20 (PDF p. 88) and 22 (PDF p. 90). | corrected | The overtime on the Sunday of who rests on another day was paid as festive overtime, 65%. Art. 19 counts as festive the Sunday 'senza riposo compensativo' only: out of the shifts the rate of a weekday, 18%, 22% and 30%, at night 50%; in the shifts 38%, at night 58%, the higher premium absorbing the lower.<br>The ordinary hours of that Sunday had no rate and stopped the run: 10%, and 38% in shifts. |
 
 ## Salary table
 

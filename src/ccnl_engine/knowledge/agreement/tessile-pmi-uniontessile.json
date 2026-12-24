@@ -471,6 +471,28 @@
         ]
       },
       {
+        "id": "2026-12-23-ai-tessile-pmi-daily-quota",
+        "date": "2026-12-23",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Art. 63 of the parte generale and art. 14 operai (PDF pp. 89 and 118, page images), on the daily quota of a sick or injured day.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.sickness_rules"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/101877",
+            "sha256": "008b8a6ab4d4cc2601aa44ec63d57e53b3dea43a43696de6f9254c20e53fac8f"
+          }
+        ],
+        "findings": [
+          "The sick day followed the hours of the month, which no clause gives it: it goes to 1/26, declared.",
+          "Art. 63 and art. 14 operai are silent on the quota of a sick, injured, maternity or paternity day, so the reading is ours. The other one is the working hours of the month: at level 4 in 2026 the maternity leave of 10-31 March leaves 1,790.06 instead of 1,783.17, the injury of 4-13 March 1,451.24 instead of 1,500.86, and ten days of paternity at level 1 withhold 708.18 instead of 599.23."
+        ]
+      },
+      {
         "id": "2026-12-23-ai-tessile-pmi-uniontessile-hours-of-the-month",
         "date": "2026-12-23",
         "reviewer": "claude-opus-5-6",
@@ -8276,7 +8298,7 @@
     "source": "https://www.filctemcgil.it/images/download/CONTRATTI/uniontessile_confapi/250331_UNIONTESSILE%20RINNOVO%20CCNL%202024-2027.pdf",
     "source_type": "contracting_party",
     "verification_status": "unverified",
-    "source_hash": "ec1cdc2c19903ea74a56bb6228ac40ea6877dbb40be4be0c6bba885f876d0059"
+    "source_hash": "5ed90de1cdb02ea0e63ebc1aeb6000affb096a16c092f0125d28bf96e2a5138c"
   },
   "work_rules": {
     "sunday_holidays": {
@@ -8932,6 +8954,7 @@
       "after_probation": true,
       "carenza_integration_rate": "0.5",
       "full_pay_integration_rate": "1",
+      "daily_divisor_method": "by_26",
       "net_basis": true,
       "max_duration_days": 455,
       "comporto_windows": [
@@ -8969,7 +8992,7 @@
           "section": "Art. 64 (malattia, per settore) and art. 14 Parte Operai",
           "quote": "Art. 14 Parte Operai: In caso di malattia, all'operaio non in prova saranno corrisposti trattamenti assistenziali ad integrazione dell'indennità di malattia a carico dell'INPS [...] fino al raggiungimento dei seguenti limiti massimi: Dal 1° al 3° giorno di malattia: il 50% della retribuzione normale di fatto. Dal 4° al 180° giorno di malattia: 100% della retribuzione netta normale di fatto. [...] In aggiunta a quanto sopra, all'operaio ammalato, ove venisse a cessare il trattamento a carico dell'INPS, l'azienda riconoscerà una indennità pari al 50% della retribuzione normale di fatto per i periodi di malattia eccedenti il 6° mese compiuto e fino al termine del periodo di conservazione del posto. Art. 64 (settore tessile-abbigliamento-moda): per 13 mesi [...] ove nell'arco di 30 mesi si raggiungano i limiti predetti anche con più malattie [...] periodo mobile [...] 909 giorni di calendario immediatamente precedenti [...] 13 mesi è pari a 394 giorni di calendario [...] elevato a 15 mesi per le seguenti gravi patologie debitamente documentate e accertate che richiedano terapie salvavita."
         },
-        "transformation": "Tessile-abbigliamento-moda and pelli e cuoio (no sub-sector or pelli_cuoio). Operai: 50% of the gross pay on the first three days, the INPS indemnity topped up to the net pay from day 4 to day 180, then 50% of the gross pay to the end of the comporto (INPS having stopped). Comporto 13 months (394 days by the CCNL's own conversion) of one illness and summed over the 909 or 912 days the sector names (30 months); a documented serious illness needing life-saving therapy reaches 15 months, 455 days at the same ratio 394/13. The 2025 renewal (art. 63, scanned, its struck-through numbers read at 300 dpi) brings the footwear comporto to 13 months in 30 and extends the serious-illness limit to every certified life-saving therapy; it leaves the pay unchanged. Not modelled: impiegati and intermedi (their own articles), the unpaid leave after the comporto, the hospital stays left out of the single-illness limit in footwear, pens, eyewear and toys (only out of the window sum here), the fixed-term comporto. The episode runs to 455 days so that a serious illness reaches its limit; an ordinary one ends at the 394 of the comporto.",
+        "transformation": "Tessile-abbigliamento-moda and pelli e cuoio (no sub-sector or pelli_cuoio). Operai: 50% of the gross pay on the first three days, the INPS indemnity topped up to the net pay from day 4 to day 180, then 50% of the gross pay to the end of the comporto (INPS having stopped). Comporto 13 months (394 days by the CCNL's own conversion) of one illness and summed over the 909 or 912 days the sector names (30 months); a documented serious illness needing life-saving therapy reaches 15 months, 455 days at the same ratio 394/13. The 2025 renewal (art. 63, scanned, its struck-through numbers read at 300 dpi) brings the footwear comporto to 13 months in 30 and extends the serious-illness limit to every certified life-saving therapy; it leaves the pay unchanged. Not modelled: impiegati and intermedi (their own articles), the unpaid leave after the comporto, the hospital stays left out of the single-illness limit in footwear, pens, eyewear and toys (only out of the window sum here), the fixed-term comporto. The episode runs to 455 days so that a serious illness reaches its limit; an ordinary one ends at the 394 of the comporto. Arts. 63, 64 and 14 operai state no daily quota for a sick or injured day, and the hours of the month of art. 48 are for the hours not worked: the day is 1/26 of the monthly pay, Mondays to Saturdays (daily_divisor_method, our reading). By the hours of the month level 4, sick 2-6 February 2026, would have 1,812.68 instead of 1,849.17. In a month partly employed the day is one of its working days, as its pay is.",
         "note": "Scanned PDFs: quotes from OCR (2013 text pp. 91-99, 117-118; 2025 renewal pp. 8-10).",
         "extraction": {
           "method": "ai",

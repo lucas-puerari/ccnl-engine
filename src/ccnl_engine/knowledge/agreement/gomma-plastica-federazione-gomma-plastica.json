@@ -457,6 +457,27 @@
         ]
       },
       {
+        "id": "2026-12-23-ai-gomma-injury-net-pay",
+        "date": "2026-12-23",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Art. 38 c. 4; art. 39 cc. 8-9 e chiarimento a verbale n. 1 (PDF pp. 64-67), on the page images: the pay of a work injury.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.insured_absence.injury"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/138012",
+            "sha256": "2ec73cf8b46366b973eb3e1a6f5067071f6c070208969fd55a0c5183f61120d4"
+          }
+        ],
+        "findings": [
+          "The top-up of the INAIL indemnity to the whole net pay was not in the file: a work injury was paid the measures of the law alone."
+        ]
+      },
+      {
         "id": "2026-12-23-ai-gomma-plastica-federazione-gomma-plastica-hours-of-the-month",
         "date": "2026-12-23",
         "reviewer": "claude-opus-5-6",
@@ -3507,7 +3528,7 @@
     "effective_until": null,
     "source": "https://www.filctemcgil.it/images/download/CONTRATTI/gomma_plastica/251002-_GOMMAPLASTICA_RINNOVO%20CCNL%202026-2028_tabelle_minimi.pdf",
     "verification_status": "unverified",
-    "source_hash": "04f892c639828b847739a2bc935270aa12d71bb0e1c1c9e6c051ac729fa94d71",
+    "source_hash": "f5bc41ee223a57ccbcd45295eada705cd9ae8e370cb4fae53b1b1d58e13fe70e",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -5823,6 +5844,81 @@
           "quote": "In caso di licenziamento, i termini di preavviso, con decorrenza dalla metà o dalla fine di ciascun mese, sono i seguenti: [...] fino a 5 anni compiuti 2 mesi 1 mese e 1/2 1 mese 3 settimane 2 settimane [...] oltre 5 anni e fino a 10 anni compiuti 3 mesi 2 mesi 1 mese e 1/2 1 mese 3 settimane [...] oltre 10 anni 4 mesi 3 mesi 2 mesi 1 mese e 1/2 1 mese. In caso di dimissioni, i termini di cui sopra sono ridotti alla metà, con un minimo di due mesi per il livello Q e A, di 1,5 mesi per i livelli B, C e D, di un mese per i livelli E e F, di tre settimane per i livelli G e H e di due settimane per il livello I."
         },
         "transformation": "Art. 56 c. 6 for a dismissal by level group (Q-A, B-C-D, E-F, G-H, I) and service up to 5, 10 years and beyond, from the middle or end of the month (the next 1st or 16th, as for the same words elsewhere). A resignation takes half, with the minimum of the first band for each group: half of 1 month and a half for G-H beyond ten years is 22.5 days, rounded down to 22 (above the 21-day minimum; worker-favourable reading). Weeks are 7 calendar days. The renewals of 2023 and of 10 December 2025 (1 January 2026 to 31 December 2028) do not replace art. 56. The indemnity enters the TFR only when the employer releases the worker, on the elements of art. 57: not expressible, left unset."
+      }
+    },
+    "insured_absence": {
+      "injury": {
+        "carenza_rate": "1",
+        "seniority_bands": [
+          {
+            "seniority_months_from": 0,
+            "bands": [
+              {
+                "day_from": 1,
+                "rate": "1"
+              },
+              {
+                "month_from": 3,
+                "rate": "0"
+              }
+            ]
+          },
+          {
+            "seniority_months_from": 36,
+            "bands": [
+              {
+                "day_from": 1,
+                "rate": "1"
+              },
+              {
+                "month_from": 4,
+                "rate": "0"
+              }
+            ]
+          },
+          {
+            "seniority_months_from": 72,
+            "bands": [
+              {
+                "day_from": 1,
+                "rate": "1"
+              },
+              {
+                "month_from": 5,
+                "rate": "0"
+              }
+            ]
+          }
+        ],
+        "after_probation": "everyone",
+        "net_basis": true,
+        "advanced": true,
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "cnel-b371-138012",
+              "title": "CCNL Gomma, cavi elettrici, materie plastiche, stesura 16 settembre 2020 (Federazione Gomma Plastica, Filctem, Femca, Uiltec)",
+              "kind": "cnel",
+              "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/138012",
+              "sha256": "2ec73cf8b46366b973eb3e1a6f5067071f6c070208969fd55a0c5183f61120d4"
+            },
+            "page": "64-67",
+            "section": "Art. 38 c. 4; art. 39 cc. 8-9 e chiarimento a verbale n. 1",
+            "quote": "Nel caso di malattia o di infortunio professionali, il lavoratore dovrà attenersi alle istruzioni previste dall'art. 39 [...] mentre a lui compete il trattamento dallo stesso articolo stabilito [...] corresponsione di un'integrazione della predetta indennità sino a raggiungere complessivamente l'importo netto dell'intera retribuzione [...] nei primi 3, 4 o 5 mesi [...] L'azienda anticiperà ai lavoratori, anche se in prova, le indennità a carico dell'Inail"
+          },
+          "transformation": "Art. 38 c. 4 gives a work injury the treatment of art. 39 c. 9: the INAIL indemnity topped up to the net of the whole pay for the first 3 months up to three years of seniority, 4 up to six, 5 beyond, a worker in the probation left out. The waiting days are in the 3, 4 or 5 months, so they are paid in full too. After those months Gruppo 3 has no top-up, and Gruppi 1 and 2 are owed two thirds or half of the pay: INAIL pays 75% by then, which is more, so nothing is added. The company advances the INAIL indemnity (chiarimento 1). Each injury is counted alone: the restart after 4 months without sickness (c. 10) is of the sickness.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-23T15:14:00Z",
+            "effective_from": null,
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-23T15:14:00Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-23-ai-gomma-injury-net-pay"
+          }
+        }
       }
     }
   }

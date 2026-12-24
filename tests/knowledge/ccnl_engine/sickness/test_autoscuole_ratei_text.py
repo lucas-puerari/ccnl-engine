@@ -19,6 +19,11 @@ each extra month.  The top-up of June counts the part of the month alone:
   for the 14th of June 2027.
 - C. 6: from day 91 the pay is half, 754.91, and the 30 days of September at
   66.66%, 1174.18, are above it: no top-up and nothing to withhold.
+- An illness from 9 January to 10 April 2026: the whole pay to 8 April, half on
+  9 and 10 April, a Thursday and a Friday.  April owes 411.77 of the first
+  days less 313.11 of INPS, 6/7 of it over 0.905433: 115.36.  In the last two
+  INPS counts 74.11 against a half pay of 68.63: no top-up, nothing to
+  withhold.  8 days of ratei, 22.37 for each extra month.
 - A work injury of 1 July: 27 days of INAIL at 60%.  With 8.39 a day of 13th
   and 14th in its base INAIL pays 135.92 more, 67.96 for each.  With 5.03 of
   ferie it pays 81.49 more: four days taken in August, of the 7.33 accrued by
@@ -147,6 +152,24 @@ def test_an_indemnity_above_the_treatment_is_the_workers() -> None:
     assert amounts["2026-09-regular_evt0_inps"] == Decimal("1174.18")
     assert "2026-09-regular_evt0_intg" not in amounts
     assert _kept(september)["thirteenth", 2026] == 0
+
+
+@pytest.mark.census("autoscuole-unasca")
+@pytest.mark.parametrize("last", [8, 10], ids=["whole-pay", "then-half-pay"])
+def test_two_days_at_half_pay_add_no_top_up(last: int) -> None:
+    """The same top-up and the same ratei with and without the two days."""
+    hired = date(2026, 1, 1)
+    illness = SicknessEpisode(
+        "S1", date(2026, 1, 9), date(2026, 4, last), inps_base=_BASE
+    )
+    state = PeriodState.zero()
+    for month in (1, 2, 3):
+        state = autoscuole_run(
+            PayrollRun.regular(2026, month), state, hired=hired
+        ).closing_state
+    april = autoscuole_run(PayrollRun.regular(2026, 4), state, illness, hired=hired)
+    assert _amounts(april)["2026-04-regular_evt0_intg"] == Decimal("115.36")
+    assert _kept(april)["thirteenth", 2026] == Decimal("22.37")
 
 
 @pytest.mark.census("autoscuole-unasca")

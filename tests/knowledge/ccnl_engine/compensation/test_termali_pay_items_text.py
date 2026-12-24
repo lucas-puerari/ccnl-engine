@@ -362,3 +362,24 @@ def test_the_union_dues_need_the_delegation(since: date | None, dues: str) -> No
 
     assert result.period_gross == month.period_gross
     assert month.period_net - result.period_net == Decimal(dues)
+
+
+@pytest.mark.census("aziende-termali-federterme")
+def test_the_ratei_of_a_fixed_term_count_in_twenty_sixths() -> None:
+    """Art. 37 III (p. 47): "quote giornaliere (26esimi)" of a part month.
+
+    10 January to 20 March 2026: 19 and 17 days from Monday to Saturday and
+    February whole, 62 / 26 of a rateo.  Each element is rounded: 940.47 x 62
+    / 312 = 186.89, 513.32 x 62 / 312 = 102.01 and, in the thirteenth alone,
+    the EDR 10.32 x 62 / 312 = 2.05.  By the 15 days of point II they would be
+    three twelfths, 366.03 and 363.45.
+    """
+    ended = date(2026, 3, 20)
+    contract = FixedTerm(
+        renewals=0, naspi_exclusion=NaspiExclusion.NONE, term_ends_on=ended
+    )
+    period = EmploymentPeriod(date(2026, 1, 10), ended)
+    result = _run(_worker("5", _IMPIEGATO, period, contract))
+    ratei = [i.amount for i in result.pay_items if i.kind == "extra_month_earning"]
+
+    assert ratei == [Decimal("290.95"), Decimal("288.90")]

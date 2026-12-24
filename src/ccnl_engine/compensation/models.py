@@ -66,7 +66,8 @@ class CCNLParameters(BaseModel):
     ``hourly_divisor_by_category``: the divisor of a category, in place of
     ``hourly_divisor`` (Grafica Parte terza art. 3: impiegati "per 170");
     ``accrual_rule_by_category``: the clause on the fraction of a month of a
-    category, ``accrual_rule`` holding that of the categories not listed.
+    category, ``accrual_rule`` holding that of the categories not listed;
+    ``accrual_rule_fixed_term``: the clause of the fixed terms (Terme art. 37 III).
     ``flat_pay_max_weekly_hours``: hours at the full minimum (domestic: 30);
     ``solidarity_fund``: D.Lgs. 148/2015 art. 26, ``solidarity_funds`` the
     funds by INPS sector and date the run selects it from; ``raccordo_element``: ERC;
@@ -135,6 +136,7 @@ class CCNLParameters(BaseModel):
     accrual_rule_by_category: dict[WorkerCategory, ExtraMonthAccrualRule] = Field(
         default_factory=dict
     )
+    accrual_rule_fixed_term: ExtraMonthAccrualRule | None = None
     thirteenth_payment_day: PaymentDay | None = None
     fourteenth_payment_day: PaymentDay | None = None
     assistance_contribution: AssistanceContribution | None = None
