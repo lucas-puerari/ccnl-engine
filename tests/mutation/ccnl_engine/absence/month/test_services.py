@@ -589,6 +589,16 @@ def test_the_clause_of_one_quota_a_day_holds_for_the_hours() -> None:
     assert _deducted(_run(_COMMERCIO, event)) == _D("1772.75")
 
 
+@pytest.mark.parametrize("unpaid", [False, None])
+@pytest.mark.parametrize("hours", [168, 176])
+def test_hours_leave_a_day_no_absence_touches_its_quota(
+    hours: int, unpaid: bool | None
+) -> None:
+    """1 to 30 July, 176 hours are more than 168: the 31st keeps 96.56."""
+    event = replace(_off(1, 30, None, unpaid=unpaid), hours=_D(hours))
+    assert _deducted(_run(_LOGISTICA, event)) == _D("2027.76")
+
+
 def test_hours_of_days_without_pay_leave_the_day_worked_its_quota() -> None:
     """1 to 30 July without any pay, 176 hours: the 31st keeps 96.56."""
     event = replace(_off(1, 30, None, unpaid=True), hours=_D(176))

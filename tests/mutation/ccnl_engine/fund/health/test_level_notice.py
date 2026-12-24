@@ -47,7 +47,11 @@ def test_a_fund_is_told_to_its_levels_and_provinces(
             level=SimpleNamespace(code="Q"),
             tctx=SimpleNamespace(competence=date(2026, 3, 1)),
         ),
-        request=SimpleNamespace(work_province="IT-MI", funds_joined_before=None),
+        request=SimpleNamespace(
+            work_province="IT-MI",
+            funds_joined_before=None,
+            employer=SimpleNamespace(options={}),
+        ),
         proration=SimpleNamespace(idle=Decimal(0)),
         run_id="run",
     )

@@ -74,7 +74,6 @@ if TYPE_CHECKING:
 
 __all__ = [
     "deduction_limit",
-    "hours_deducted",
     "month_in_kind",
     "month_method",
     "month_pay",
@@ -157,28 +156,6 @@ def deduction_limit(pay: Decimal, quota: Decimal, left: int, month: int) -> Deci
         deducts all its quotas, and the deduction never falls as it grows.
     """
     return min(pay, max(pay - left * quota, month // 2 * quota))
-
-
-def hours_deducted(
-    absences: Iterable[AbsenceEvent], amounts: tuple[Decimal, ...]
-) -> Decimal:
-    """Return what the absences of hours deduct, beside the limit on the days.
-
-    A day short of some hours is worked for the rest, which its own hours
-    leave paid: the quota :func:`deduction_limit` keeps for it does not limit
-    them.
-
-    Args:
-        absences: The absences of the month.
-        amounts: What each deducts, in the same order.
-
-    Returns:
-        The sum of the amounts of the absences without ``working_days``; one
-        with ``no_pay_due`` holds its days whole, so the limit counts them.
-    """
-    pairs = zip(absences, amounts, strict=True)
-    hours = (a for e, a in pairs if e.working_days is None and not e.no_pay_due)
-    return sum(hours, Decimal(0))
 
 
 def paid_quotas(left: int, *, per_day: bool) -> int:

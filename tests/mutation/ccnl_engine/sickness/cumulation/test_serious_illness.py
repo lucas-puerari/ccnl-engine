@@ -7,10 +7,12 @@ over 24 months.  A serious illness (INPS circ. 95/2016) is paid in full for
 
 from __future__ import annotations
 
+from dataclasses import replace
 from datetime import date, timedelta
 from decimal import Decimal
 
 import pytest
+from pydantic import ValidationError
 
 from ccnl_engine.errors import InvalidInputError
 from ccnl_engine.seniority.inputs import SeniorityFact, SenioritySource
@@ -80,6 +82,28 @@ def test_serious_illness_is_paid_in_full_outside_the_comporto(
     ccnl = treatment.day(day, _START + timedelta(days=day - 1))
 
     assert (ccnl.rate, ccnl.beyond_comporto) == (rate, beyond)
+
+
+@pytest.mark.parametrize(("day", "rate"), [(546, _ONE), (547, Decimal(0))])
+def test_the_months_of_a_serious_illness_are_of_the_calendar(
+    day: int, rate: Decimal
+) -> None:
+    """Eighteen months from 1 January 2026 end on 30 June 2027, day 546."""
+    rule = SeriousIllnessRule(
+        full_pay_days=540, full_pay_months=18, outside_comporto=True
+    )
+    treatment = replace(
+        _treatment(True),
+        cumulation=_CUMULATION.model_copy(update={"serious_illness": rule}),
+    )
+    assert treatment.day(day, _START + timedelta(days=day - 1)).rate == rate
+
+
+def test_the_months_restate_the_days() -> None:
+    """Months alone are refused; without either no day is in full."""
+    with pytest.raises(ValidationError, match="restates full_pay_days"):
+        SeriousIllnessRule(full_pay_months=18)
+    assert not SeriousIllnessRule().in_full_on(_START, _START)
 
 
 def test_earlier_serious_episodes_leave_the_window() -> None:

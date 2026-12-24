@@ -103,7 +103,7 @@ def contractual_funds(ctx: RunContext, *, unpaid_leave: bool = False) -> FundOut
         return FundOutcome(issues=suspension)
     stated = ctx.request.employer.contractual_funds
     funds = by_default(one_per_group(covered, stated), stated)
-    funds, unrated = with_stated_rates(funds, ctx.request.employer.fund_rates)
+    funds, unrated = with_stated_rates(funds, ctx.request.employer)
     chosen = tuple(f for f in funds if a_choice(f))
     if stated is None and chosen:
         owed = tuple(f for f in funds if not a_choice(f))

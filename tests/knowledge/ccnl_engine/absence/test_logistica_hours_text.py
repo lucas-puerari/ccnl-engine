@@ -119,6 +119,27 @@ def test_many_hours_in_a_month_are_all_deducted(
     assert _deducted(ccnl_id, event, legacy=legacy) == Decimal(deducted)
 
 
+@pytest.mark.parametrize(
+    ("ccnl_id", "legacy", "deducted"),
+    [
+        (_STAFF, False, "1909.44"),
+        (_STAFF, True, "1923.43"),
+        (_DRIVERS, False, "1929.72"),
+        (_DRIVERS, True, "1943.86"),
+    ],
+)
+def test_the_hours_never_take_a_day_worked(
+    ccnl_id: str, legacy: bool, deducted: str
+) -> None:
+    """1 to 30 July, 176 hours: the 31st is worked and keeps its quota.
+
+    A twenty-second is 90.93 and 91.89; a twenty-sixth, Sezione seconda, 76.94
+    and 77.75.  The article divides by 168 and names no end to the hours.
+    """
+    event = AbsenceEvent(date(2026, 7, 1), Decimal(176), end_date=date(2026, 7, 30))
+    assert _deducted(ccnl_id, event, legacy=legacy) == Decimal(deducted)
+
+
 def test_hours_beside_whole_days_are_deducted_too() -> None:
     """1 to 21 July, 15 days, and 30 hours after them.
 

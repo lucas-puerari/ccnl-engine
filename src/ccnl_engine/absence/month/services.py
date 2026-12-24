@@ -13,17 +13,15 @@ from typing import TYPE_CHECKING
 
 from ccnl_engine.absence.inputs import AbsenceEvent
 from ccnl_engine.absence.models import DailyDivisorMethod
+from ccnl_engine.absence.month.limit.rules import MonthLimit, hours_deducted
 from ccnl_engine.absence.month.models import MonthDeduction
 from ccnl_engine.absence.month.policies import five_day_notice
 from ccnl_engine.absence.month.room.rules import held_days
 from ccnl_engine.absence.month.rules import (
-    deduction_limit,
-    hours_deducted,
     month_in_kind,
     month_method,
     month_pay,
     outside_tfr,
-    paid_quotas,
     payable,
     shares,
     span_days,
@@ -158,24 +156,26 @@ def _by_quota(
         return {}
     method = rules.daily_divisor_method
     left = payable(set(month) - absent, method, terms.full_time_week_days)
-    of_month = payable(month, method, terms.full_time_week_days)
+    touched = absent.union(*(event.days for event in derived.values()))
     one = next(iter(quotas.values()))
     divided = _quota_pay(one, terms)
-    day = _day_quota(one, method, terms, first)
-    per_day = rules.quota_per_absent_day
     amounts = tuple(
         money(q.amount * (1 - paid_share_of(derived[i], terms)))
         for i, q in quotas.items()
     )
-    hours = _ZERO if per_day else hours_deducted(derived.values(), amounts)
-
-    def limit_with(more: int) -> Decimal:
-        paid = paid_quotas(left - more, per_day=per_day)
-        return min(money(deduction_limit(divided, day, paid, of_month)) + hours, pay)
-
-    limit = limit_with(0)
+    most = MonthLimit(
+        pay=divided,
+        quota=_day_quota(one, method, terms, first),
+        month=payable(month, method, terms.full_time_week_days),
+        left=left,
+        worked=payable(set(month) - touched, method, terms.full_time_week_days),
+        hours=hours_deducted(derived.values(), amounts),
+        per_day=rules.quota_per_absent_day,
+        cap=pay,
+    )
+    limit = most.amount()
     over = sum(amounts, _ZERO) > limit
-    notices = five_day_notice(derived, quotas, limit_with, month[-1])
+    notices = five_day_notice(derived, quotas, most.amount, month[-1])
     if not over and not notices:
         return {}
     if not over:

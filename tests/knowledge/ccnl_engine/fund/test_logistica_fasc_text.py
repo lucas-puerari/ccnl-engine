@@ -6,6 +6,8 @@ Testo unico of 25 September 2025 (PDF 99d743d09249), read on the page image:
   contributivi, nel settore terziario";
 - c. 2: on the "retribuzione globale mensile di fatto", the 13th and the 14th;
 - c. 5: 2.5% of the worker and 3.1% of the firm;
+- "Nota a verbale della Fai": the 0.6% "a titolo di adesione associativa,
+  previsto dal comma 5 [...] non è dovuto dalle imprese associate alla FAI";
 - c. 6: not in the probation, then "con decorrenza dalla data di assunzione".
 
 Art. 50 c. 2 (p. 63) gives the 1% of the firm to Priamo "per il personale
@@ -16,7 +18,8 @@ and out of the income; that of the firm is out of both.  Apprentices and fixed
 terms up to three months are not enrolled.
 
 Level 3 in June 2026 is 1,946.84 of minimo and EPA, the EDR of 9.70 out:
-48.67 and 60.35; the tax falls by 142.17 - 130.60 = 11.57, the net by 37.10.
+48.67 and 60.35 (48.67 for a member of the FAI); the tax falls by 142.17 - 130.60 =
+11.57, the net by 37.10.
 With 100.00 of superminimo, 2,046.84: 51.17 and 63.45.
 Hired on 16 April with a probation to 31 May, June charges half of April and
 May too: 1,946.84 x 2.5 = 4,867.10, 121.68 and 150.88.
@@ -70,6 +73,7 @@ def _run(
     legacy: bool = False,
     elements: tuple[IndividualElement, ...] = (),
     pension: PensionFundEnrolment | None = None,
+    options: dict[str, str] | None = None,
 ) -> PeriodResult:
     """Run a level 3 of a firm of ``sector``.
 
@@ -97,6 +101,7 @@ def _run(
                 headcount=Headcount(20),
                 inps_sector=sector,
                 legacy_section_applicable=legacy,
+                options=options or {},
             ),
         )
     )
@@ -124,6 +129,22 @@ def test_the_staff_of_a_terziario_firm() -> None:
 
     assert _fasc(_run()) == _shares("48.67", "60.35")
     assert _fasc(_run(elements=(extra,))) == _shares("51.17", "63.45")
+
+
+@pytest.mark.census("logistica-trasporto-confetra")
+def test_a_member_of_the_fai_does_not_owe_the_association_share() -> None:
+    """3.1 less 0.6 is 2.5%: 48.67, 11.68 less; not stated, 60.35 with a notice."""
+    code, unstated = "fund_association_share", _run()
+    member, other = (_run(options={code: c}) for c in ("not_due", "due"))
+    notices = [
+        [i.blocks for i in r.issues if i.code.endswith("association_share_unstated")]
+        for r in (unstated, member, other)
+    ]
+
+    assert _fasc(member) == _shares("48.67", "48.67")
+    assert _fasc(other) == _fasc(unstated) == _shares("48.67", "60.35")
+    assert member.period_net == other.period_net
+    assert notices == [[False], [], []]
 
 
 @pytest.mark.census("logistica-trasporto-confetra")

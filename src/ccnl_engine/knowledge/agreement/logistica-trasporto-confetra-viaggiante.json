@@ -10849,7 +10849,7 @@
     "effective_until": null,
     "source": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
     "verification_status": "unverified",
-    "source_hash": "38dac38e0b0d7451e4c2a707188c1bf7db18041aa31af18569b2f3c364077231",
+    "source_hash": "7fbbc18574fc6677ca9db7c0f733fce17d4c951df97dcf2c4615d10e26778ffd",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -11976,9 +11976,136 @@
           "verified_at": "2026-10-11T19:57:35Z",
           "review_id": "2026-10-11-ai"
         },
-        "transformation": "An absence of hours, such as those of art. 20 c. 3 (p. 42) that are not paid or the job search of a resignation (art. 36 c. 6, p. 54), is deducted at the retribuzione oraria: 'dividendo la retribuzione mensile per 168' (art. 61 c. 3, p. 86). An absence of whole days states working_days and keeps the daily quota."
+        "transformation": "An absence of hours, such as those of art. 20 c. 3 (p. 42) that are not paid or the job search of a resignation (art. 36 c. 6, p. 54), is deducted at the retribuzione oraria: 'dividendo la retribuzione mensile per 168' (art. 61 c. 3, p. 86). An absence of whole days states working_days and keeps the daily quota. The hours come off up to the pay of the month, less one quota for each working day no absence touches, so that a day worked is always paid. The other reading deducts each hour: 176 hours from 1 to 30 July 2026 would leave nothing for the work of the 31st."
       },
-      "hours_at_hourly_quota": true
+      "hours_at_hourly_quota": true,
+      "reasons": [
+        {
+          "reason": "leave_after_comporto",
+          "suspends_accrual": true,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-logistica-testo-unico-2025",
+                "title": "CCNL Logistica, Trasporto Merci e Spedizione 6 dicembre 2024, testo unico (Verbale di accordo 25 settembre 2025)",
+                "kind": "associazione",
+                "url": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
+                "published_on": "2025-09-25",
+                "sha256": "99d743d0924958c9cea8e80ec97377763090ad2b3b84d1a4bb8aa5900f0d6e24"
+              },
+              "page": "88",
+              "section": "Art. 63 A c. 9",
+              "quote": "Superati i periodi di conservazione del posto, al lavoratore verrà accordato, previa richiesta scritta, un periodo di aspettativa per malattia, nella misura massima di 6 mesi non retribuiti. Tale aspettativa non è computabile ad alcun effetto contrattuale nell'anzianità di servizio."
+            },
+            "transformation": "Up to six months, which the run does not count. The days leave the ratei and the ferie; the increments follow the seniority the caller states, and a notice asks for it without the leave. A holiday in the leave is not paid (sunday_holidays.unpaid_reasons).",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-24T10:30:20Z",
+              "verification_status": "verified",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-24T10:30:20Z",
+              "review_id": "2026-12-24-ai-logistica-trasporto-confetra-viaggiante-corrections",
+              "effective_from": "2023-05-01"
+            }
+          }
+        },
+        {
+          "reason": "suspension_after_leave",
+          "suspends_accrual": true,
+          "tfr_accrues": true,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-logistica-testo-unico-2025",
+                "title": "CCNL Logistica, Trasporto Merci e Spedizione 6 dicembre 2024, testo unico (Verbale di accordo 25 settembre 2025)",
+                "kind": "associazione",
+                "url": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
+                "published_on": "2025-09-25",
+                "sha256": "99d743d0924958c9cea8e80ec97377763090ad2b3b84d1a4bb8aa5900f0d6e24"
+              },
+              "page": "88",
+              "section": "Art. 63 A c. 11",
+              "quote": "Ove ciò non avvenga e l'azienda non proceda al licenziamento, il rapporto, per il periodo successivo all'aspettativa, rimane sospeso, salvo la decorrenza dell'anzianità agli effetti del preavviso e del T.F.R.."
+            },
+            "transformation": "When nobody ends the employment. The clause does not say on which pay the TFR accrues: the full monthly pay, the reading more favourable to the worker; the other reading, no pay and so no TFR (art. 2120 c. 2 c.c.), gives nothing. Same words and same reading as Autoscuole. The text does not name the holidays: a holiday in the suspension stays paid.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-24T10:30:20Z",
+              "verification_status": "verified",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-24T10:30:20Z",
+              "review_id": "2026-12-24-ai-logistica-trasporto-confetra-viaggiante-corrections",
+              "effective_from": "2023-05-01"
+            }
+          }
+        },
+        {
+          "reason": "drug_rehabilitation",
+          "suspends_accrual": true,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-logistica-testo-unico-2025",
+                "title": "CCNL Logistica, Trasporto Merci e Spedizione 6 dicembre 2024, testo unico (Verbale di accordo 25 settembre 2025)",
+                "kind": "associazione",
+                "url": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
+                "published_on": "2025-09-25",
+                "sha256": "99d743d0924958c9cea8e80ec97377763090ad2b3b84d1a4bb8aa5900f0d6e24"
+              },
+              "page": "65-66",
+              "section": "Art. 54 cc. 1-2",
+              "quote": "L'assenza di lungo periodo per il trattamento terapeutico-riabilitativo è considerata, ai fini normativi, economici e previdenziali, quale aspettativa non retribuita, senza corresponsione della retribuzione e senza decorrenza di anzianità."
+            },
+            "transformation": "Up to twelve months, which the run does not count. The days leave the ratei and the ferie; the increments follow the seniority the caller states, and a notice asks for it without the leave. A holiday in the leave is not paid (sunday_holidays.unpaid_reasons). The leave of a relative (c. 3) is unpaid too, but c. 3 does not take it out of the seniority: it is stated without this reason. The transitional rule extends the article to the Sezione seconda.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-24T10:30:20Z",
+              "verification_status": "verified",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-24T10:30:20Z",
+              "review_id": "2026-12-24-ai-logistica-trasporto-confetra-viaggiante-corrections",
+              "effective_from": "2023-05-01"
+            }
+          }
+        },
+        {
+          "reason": "alcohol_rehabilitation",
+          "suspends_accrual": true,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-logistica-testo-unico-2025",
+                "title": "CCNL Logistica, Trasporto Merci e Spedizione 6 dicembre 2024, testo unico (Verbale di accordo 25 settembre 2025)",
+                "kind": "associazione",
+                "url": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
+                "published_on": "2025-09-25",
+                "sha256": "99d743d0924958c9cea8e80ec97377763090ad2b3b84d1a4bb8aa5900f0d6e24"
+              },
+              "page": "47",
+              "section": "Art. 26 cc. 1 and 3",
+              "quote": "L'aspettativa prevista dal comma 1 costituisce interruzione dal servizio. Pertanto durante i suddetti periodi non decorrerà retribuzione, né si avrà decorrenza di anzianità di servizio per alcun istituto di legge e/o di contratto."
+            },
+            "transformation": "Once, up to three months, which the run does not count. The days leave the ratei and the ferie; the increments follow the seniority the caller states, and a notice asks for it without the leave. A holiday in the leave is not paid (sunday_holidays.unpaid_reasons).",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-24T10:30:20Z",
+              "verification_status": "verified",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-24T10:30:20Z",
+              "review_id": "2026-12-24-ai-logistica-trasporto-confetra-viaggiante-corrections",
+              "effective_from": "2023-05-01"
+            }
+          }
+        }
+      ]
     },
     "legacy_section_absence_rules": {
       "daily_divisor_method": "by_26",
@@ -12010,7 +12137,134 @@
         },
         "transformation": "An employer of Sezione seconda divides the month by 26 wherever the CCNL pays or deducts a day: absences, sick and insured days, polling days, a month partly employed or with a change of level. Art. 61 c. 3 (1/22) is of Sezione prima. A day of ferie left at the termination is 1/22: art. 24 c. 1 counts the 22 days without the Saturday, which the 26 count. An absence of hours, such as those of art. 20 c. 3 (p. 42) that are not paid or the job search of a resignation (art. 36 c. 6, p. 54), is deducted at the retribuzione oraria: 1/168 (art. 73 c. 5). An absence of whole days states working_days and keeps the daily quota."
       },
-      "hours_at_hourly_quota": true
+      "hours_at_hourly_quota": true,
+      "reasons": [
+        {
+          "reason": "leave_after_comporto",
+          "suspends_accrual": true,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-logistica-testo-unico-2025",
+                "title": "CCNL Logistica, Trasporto Merci e Spedizione 6 dicembre 2024, testo unico (Verbale di accordo 25 settembre 2025)",
+                "kind": "associazione",
+                "url": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
+                "published_on": "2025-09-25",
+                "sha256": "99d743d0924958c9cea8e80ec97377763090ad2b3b84d1a4bb8aa5900f0d6e24"
+              },
+              "page": "96",
+              "section": "Art. 78 cc. 1 and 3 (Sezione seconda)",
+              "quote": "Gli anzidetti periodi di aspettativa non comportano retribuzione, né maturazione di alcun effetto contrattuale."
+            },
+            "transformation": "Up to six months and six more, which the run does not count. The days leave the ratei and the ferie; the increments follow the seniority the caller states, and a notice asks for it without the leave. A holiday in the leave is not paid (sunday_holidays.unpaid_reasons). The aspettativa for personal and family needs (c. 2) is under the same c. 3; it has no reason of its own, so its holiday is paid.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-24T10:30:20Z",
+              "verification_status": "verified",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-24T10:30:20Z",
+              "review_id": "2026-12-24-ai-logistica-trasporto-confetra-viaggiante-corrections",
+              "effective_from": "2023-05-01"
+            }
+          }
+        },
+        {
+          "reason": "suspension_after_leave",
+          "suspends_accrual": true,
+          "tfr_accrues": true,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-logistica-testo-unico-2025",
+                "title": "CCNL Logistica, Trasporto Merci e Spedizione 6 dicembre 2024, testo unico (Verbale di accordo 25 settembre 2025)",
+                "kind": "associazione",
+                "url": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
+                "published_on": "2025-09-25",
+                "sha256": "99d743d0924958c9cea8e80ec97377763090ad2b3b84d1a4bb8aa5900f0d6e24"
+              },
+              "page": "96",
+              "section": "Art. 77 c. 10 (Sezione seconda)",
+              "quote": "Ove ciò non avvenga e l’azienda non proceda al licenziamento, il rapporto rimane sospeso, con maturazione dell’anzianità agli effetti del preavviso e del trattamento di fine rapporto."
+            },
+            "transformation": "When nobody ends the employment. The clause does not say on which pay the TFR accrues: the full monthly pay, the reading more favourable to the worker; the other reading, no pay and so no TFR (art. 2120 c. 2 c.c.), gives nothing. Same words and same reading as Autoscuole. The text does not name the holidays: a holiday in the suspension stays paid.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-24T10:30:20Z",
+              "verification_status": "verified",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-24T10:30:20Z",
+              "review_id": "2026-12-24-ai-logistica-trasporto-confetra-viaggiante-corrections",
+              "effective_from": "2023-05-01"
+            }
+          }
+        },
+        {
+          "reason": "drug_rehabilitation",
+          "suspends_accrual": true,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-logistica-testo-unico-2025",
+                "title": "CCNL Logistica, Trasporto Merci e Spedizione 6 dicembre 2024, testo unico (Verbale di accordo 25 settembre 2025)",
+                "kind": "associazione",
+                "url": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
+                "published_on": "2025-09-25",
+                "sha256": "99d743d0924958c9cea8e80ec97377763090ad2b3b84d1a4bb8aa5900f0d6e24"
+              },
+              "page": "65-66",
+              "section": "Art. 54 cc. 1-2",
+              "quote": "L'assenza di lungo periodo per il trattamento terapeutico-riabilitativo è considerata, ai fini normativi, economici e previdenziali, quale aspettativa non retribuita, senza corresponsione della retribuzione e senza decorrenza di anzianità."
+            },
+            "transformation": "Up to twelve months, which the run does not count. The days leave the ratei and the ferie; the increments follow the seniority the caller states, and a notice asks for it without the leave. A holiday in the leave is not paid (sunday_holidays.unpaid_reasons). The leave of a relative (c. 3) is unpaid too, but c. 3 does not take it out of the seniority: it is stated without this reason. The transitional rule extends the article to the Sezione seconda.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-24T10:30:20Z",
+              "verification_status": "verified",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-24T10:30:20Z",
+              "review_id": "2026-12-24-ai-logistica-trasporto-confetra-viaggiante-corrections",
+              "effective_from": "2023-05-01"
+            }
+          }
+        },
+        {
+          "reason": "alcohol_rehabilitation",
+          "suspends_accrual": true,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-logistica-testo-unico-2025",
+                "title": "CCNL Logistica, Trasporto Merci e Spedizione 6 dicembre 2024, testo unico (Verbale di accordo 25 settembre 2025)",
+                "kind": "associazione",
+                "url": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
+                "published_on": "2025-09-25",
+                "sha256": "99d743d0924958c9cea8e80ec97377763090ad2b3b84d1a4bb8aa5900f0d6e24"
+              },
+              "page": "47",
+              "section": "Art. 26 cc. 1 and 3",
+              "quote": "L'aspettativa prevista dal comma 1 costituisce interruzione dal servizio. Pertanto durante i suddetti periodi non decorrerà retribuzione, né si avrà decorrenza di anzianità di servizio per alcun istituto di legge e/o di contratto."
+            },
+            "transformation": "Once, up to three months, which the run does not count. The days leave the ratei and the ferie; the increments follow the seniority the caller states, and a notice asks for it without the leave. A holiday in the leave is not paid (sunday_holidays.unpaid_reasons).",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-24T10:30:20Z",
+              "verification_status": "verified",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-24T10:30:20Z",
+              "review_id": "2026-12-24-ai-logistica-trasporto-confetra-viaggiante-corrections",
+              "effective_from": "2023-05-01"
+            }
+          }
+        }
+      ]
     },
     "leave_rules": {
       "default_annual_days": "22",
@@ -12456,7 +12710,9 @@
                 "day_until": 241,
                 "integration_rate": "0.5"
               }
-            ]
+            ],
+            "full_pay_months": 3,
+            "treatment_months": 8
           },
           {
             "seniority_months_from": 60,
@@ -12469,12 +12725,15 @@
                 "day_until": 361,
                 "integration_rate": "0.5"
               }
-            ]
+            ],
+            "full_pay_months": 5,
+            "treatment_months": 12
           }
         ],
         "serious_illness": {
           "full_pay_days": 540,
-          "outside_comporto": true
+          "outside_comporto": true,
+          "full_pay_months": 18
         },
         "short_absences": {
           "max_days": 366,
@@ -12532,14 +12791,14 @@
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-6",
-          "extraction_timestamp": "2026-12-24T10:15:54Z",
+          "extraction_timestamp": "2026-12-24T10:30:20Z",
           "verification_status": "verified",
           "effective_from": "2023-05-01",
-          "verified_at": "2026-12-24T10:15:54Z",
-          "review_id": "2026-12-24-ai-logistica-trasporto-confetra-viaggiante-injury-months",
+          "verified_at": "2026-12-24T10:30:20Z",
+          "review_id": "2026-12-24-ai-logistica-trasporto-confetra-viaggiante-corrections",
           "verified_by": "claude-opus-5-6"
         },
-        "transformation": "Up to 5 years of seniority: job kept 245 days (c. 7), counted over the 24 months before the day (c. 8), 3 months in full and 5 at half (c. 12): 90 days at 100%, days 91-240 at 50%, then unpaid. Above 5 years: 365 days over 30 months, 5 months in full and 7 at half: 150 days at 100%, days 151-360 at 50%. Months of 30 days: c. 8 adds up the absences of 24 or 30 months, and the text does not say how separate absences make a month. The other reading, months of the calendar for one unbroken sickness, pays more: level C3, ill from 1 July 2026, a top-up of September of 576.07 instead of 523.69; the band from 60 months reads 'superiore ai 5 anni' as five completed years and any further day. The CCNL treatment tops up the INPS indemnity to these shares of the retribuzione globale (c. 13). Art. 63 A c. 14 (p. 88) sets against the top-up 'unicamente la parte di indennità afferente la normale retribuzione globale mensile di cui all'art.61 del CCNL comma 1 punti 1, 2, 3, 4 e 6 aumentata figurativamente dell'incidenza contributiva a carico del dipendente': a gross target, with that part of the indemnity divided by one less the worker's INPS rate, IRPEF left out. The ratei of the extra months in the INPS daily base and the shares of the elements of points 5 and 7 to 10 (second level, mensa, function allowance, EDR of 2011, EPA) stay with the worker: letter A has no clause that withholds them, and only letter B c. 8 withholds the ratei of an injury. C. 13 compares the treatment with the INPS indemnity 'nell'ambito dei singoli periodi di retribuzione mensile'. Two readings, which part only in the month in which the full pay becomes half pay. (1) The days in full and the days at half are each compared with their own indemnity: applied, the more favourable to the worker, as for the injury. (2) The whole month is one comparison, and the indemnity above the half takes off the top-up of the days in full. Level C3, up to five years of service, ill from 18 March 2026, in June (15 days in full, 15 at half): a top-up of 284.77 EUR on the first, 3.63 on the second. Art. 54 bis c. 4 (p. 66): from the fourth sickness of a calendar year that starts on the day before or after a non-working day, the first three days are paid at 75%, then 50%, 25% and nothing from the seventh (cumulation.short_absences). The measure needs a check with the unions in the company (c. 3), and covers the drivers, the staff who move the goods and the workshops (c. 1). It leaves out the hospital stays, the diseases of INPS circular 95/2016 and the first prognosis of at least 7 days. The caller states whether an event is out, for any of these reasons, with SicknessEpisode.short_absence_exempt: true where the company has made no check. Not stated, the event is paid whole with a missing-fact notice, only when three others of the year are not known to be out. No length sets an event apart (max_days is the whole year): the text looks at the first prognosis, not at the days in the end.",
+        "transformation": "Up to 5 years of seniority: job kept 245 days (c. 7), counted over the 24 months before the day (c. 8), 3 months in full and 5 at half (c. 12): 90 days at 100%, days 91-240 at 50%, then unpaid. Above 5 years: 365 days over 30 months, 5 months in full and 7 at half: 150 days at 100%, days 151-360 at 50%. One unbroken sickness, its relapses included, counts months of the calendar from its first day (full_pay_months, treatment_months), and so do the 18 months of a serious illness: c. 12 prints months. Separate absences add up as c. 8 says, and their months are of 30 days, which the text does not say. The other reading, 30 days always, pays less: level C3, ill from 1 July 2026, a top-up of September of 523.69 instead of 576.07. C. 7 keeps the job in days; the band from 60 months reads 'superiore ai 5 anni' as five completed years and any further day. The CCNL treatment tops up the INPS indemnity to these shares of the retribuzione globale (c. 13). Art. 63 A c. 14 (p. 88) sets against the top-up 'unicamente la parte di indennità afferente la normale retribuzione globale mensile di cui all'art.61 del CCNL comma 1 punti 1, 2, 3, 4 e 6 aumentata figurativamente dell'incidenza contributiva a carico del dipendente': a gross target, with that part of the indemnity divided by one less the worker's INPS rate, IRPEF left out. The ratei of the extra months in the INPS daily base and the shares of the elements of points 5 and 7 to 10 (second level, mensa, function allowance, EDR of 2011, EPA) stay with the worker: letter A has no clause that withholds them, and only letter B c. 8 withholds the ratei of an injury. C. 13 compares the treatment with the INPS indemnity 'nell'ambito dei singoli periodi di retribuzione mensile'. Two readings, which part only in the month in which the full pay becomes half pay. (1) The days in full and the days at half are each compared with their own indemnity: applied, the more favourable to the worker, as for the injury. (2) The whole month is one comparison, and the indemnity above the half takes off the top-up of the days in full. Level C3, up to five years of service, ill from 18 March 2026, in June (15 days in full, 15 at half): a top-up of 284.77 EUR on the first, 3.63 on the second. Art. 54 bis c. 4 (p. 66): from the fourth sickness of a calendar year that starts on the day before or after a non-working day, the first three days are paid at 75%, then 50%, 25% and nothing from the seventh (cumulation.short_absences). The measure needs a check with the unions in the company (c. 3), and covers the drivers, the staff who move the goods and the workshops (c. 1). It leaves out the hospital stays, the diseases of INPS circular 95/2016 and the first prognosis of at least 7 days. The caller states whether an event is out, for any of these reasons, with SicknessEpisode.short_absence_exempt: true where the company has made no check. Not stated, the event is paid whole with a missing-fact notice, only when three others of the year are not known to be out. No length sets an event apart (max_days is the whole year): the text looks at the first prognosis, not at the days in the end.",
         "note": "Malattie particolarmente gravi (INPS circ. 95/2016): left out of the comporto count (c. 8: 'ad esclusione di quelli per malattie particolarmente gravi') and paid 'con la corresponsione dell'intera retribuzione globale mensile per 18 mesi' (c. 12): 540 days of 30-day months from the first day of the episode, stated by SicknessEpisode.serious_illness."
       },
       "net_basis": true,
@@ -12584,15 +12843,15 @@
           "section": "Art. 60(1)(b), (2-4) - Giorni festivi",
           "quote": "Per le festività di cui al punto b), escluse invece le semi festività di cui al punto c), cadenti di sabato, di domenica o in altra festività è dovuta, in aggiunta alla retribuzione mensile, la retribuzione globale di una giornata, calcolata in base ad un ventiduesimo di quella mensile. [...] Uguale trattamento spetterà al lavoratore che in tale festività coincidente con il sabato, la domenica o con altra festività, sia in infortunio, malattia, gravidanza, puerperio e periodo di assenza facoltativa seguente al puerperio, congedo matrimoniale, ferie e permessi per giustificati motivi. [...] fermo restando che non è dovuto alcun compenso nel caso di coincidenza della festività col giorno di riposo compensativo."
         },
-        "transformation": "National letter (b) holidays on Saturday, Sunday or another national holiday pay an extra 1/22 of monthly global pay, also during absence. Local patron and locally substituted holidays require a calendar input not available here. Art. 60(4) excludes a holiday on the worker's non-Sunday compensatory rest day. The EDR_2021 has no incidence on contractual institutes (p. 83) and is excluded from the quota. The statutory Sunday holidays remain covered; the same quota is not paid twice. The patron saint of the place of work (art. 60 c. 1 b) 12), EmployerProfile.patron_saint_day, or the replacement agreed locally stated in its place) is listed as 'patron' and paid on the same triggers.",
+        "transformation": "National letter (b) holidays on Saturday, Sunday or another national holiday pay an extra 1/22 of monthly global pay, also during absence. Local patron and locally substituted holidays require a calendar input not available here. Art. 60(4) excludes a holiday on the worker's non-Sunday compensatory rest day. The EDR_2021 has no incidence on contractual institutes (p. 83) and is excluded from the quota. The statutory Sunday holidays remain covered; the same quota is not paid twice. The patron saint of the place of work (art. 60 c. 1 b) 12), EmployerProfile.patron_saint_day, or the replacement agreed locally stated in its place) is listed as 'patron' and paid on the same triggers. The holiday in an unpaid leave (unpaid_in_suspension, unpaid_reasons): nothing in the aspettativa of arts. 26 c. 3, 54 c. 2 and 63 A c. 9, which owe no pay and stop the seniority; art. 60 c. 3 lists the absences that keep the holiday, up to the 'permessi per giustificati motivi', and names no aspettativa. L. 90/1954 art. 2 keeps the holiday of a suspension 'indipendente dalla volontà del lavoratore', which a leave the worker asks for is not. A short leave (art. 20 c. 2) and the family leave (art. 21) keep it, the reading more favourable to the worker: 93.02 for 15 August 2026 at level C3, nothing in the other. A leave without a reason is paid the holiday, with a notice.",
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-5",
-          "extraction_timestamp": "2026-11-10T02:14:49Z",
-          "verified_at": "2026-11-10T02:14:49Z",
+          "extraction_timestamp": "2026-12-24T10:30:20Z",
+          "verified_at": "2026-12-24T10:30:20Z",
           "verification_status": "verified",
           "verified_by": "claude-opus-5-5",
-          "review_id": "2026-11-10-ai-coincident-holiday-travelling"
+          "review_id": "2026-12-24-ai-logistica-trasporto-confetra-viaggiante-corrections"
         }
       },
       "legacy_section": {
@@ -12631,19 +12890,58 @@
             "section": "Art. 71 cc. 1-4, art. 73 c. 5 and art. 74 (Sezione seconda)",
             "quote": "Qualora una delle festività di cui ai punti b) e c), coincidesse con la domenica, ai lavoratori è dovuta, in aggiunta al normale trattamento economico mensile, una giornata di retribuzione di fatto. [...] non è dovuto alcun compenso nel caso di coincidenza della festività con il giorno di riposo compensativo. [...] La quota oraria di retribuzione è fissata nella misura di 1/168 mentre quella giornaliera è fissata nella misura di 1/26."
           },
-          "transformation": "Employer of Sezione seconda (EmployerProfile.legacy_section_applicable true): a further 1/26 of the monthly pay for a holiday of points b) and c), the Patrono of the seat of the firm included, that falls on a Sunday, also for a worker who works on Sunday and rests on another day. Nothing for a Saturday or another holiday, which art. 71 does not name: c. 4 has the territorial associations set another day for a Patrono on another holiday (state that day in EmployerProfile.patron_saint_day). 4 October is out: points b) and c) are a closed list, without the clause of art. 60 c. 1 b) on the holidays the authority adds. The retribuzione di fatto of art. 74 names the minimo, the EDR of 4 November, the scatti, the superminimi and the substitute of the production premium. The EPA is in, since it has effect 'su tutti gli istituti contrattuali e di Legge' (p. 82); the EDR of 2021 is out, without effect on any institute (p. 83). Art. 74 names neither the function allowance of the quadri nor the elemento perequativo of art. 38: both are kept in, fixed monthly pay the text does not exclude (worker-favourable reading). The substitute holidays the unions agree by January take the place of this pay (c. 2): the engine has no such input and pays the day.",
+          "transformation": "Employer of Sezione seconda (EmployerProfile.legacy_section_applicable true): a further 1/26 of the monthly pay for a holiday of points b) and c), the Patrono of the seat of the firm included, that falls on a Sunday, also for a worker who works on Sunday and rests on another day. Nothing for a Saturday or another holiday, which art. 71 does not name: c. 4 has the territorial associations set another day for a Patrono on another holiday (state that day in EmployerProfile.patron_saint_day). 4 October is out: points b) and c) are a closed list, without the clause of art. 60 c. 1 b) on the holidays the authority adds. The retribuzione di fatto of art. 74 names the minimo, the EDR of 4 November, the scatti, the superminimi and the substitute of the production premium. The EPA is in, since it has effect 'su tutti gli istituti contrattuali e di Legge' (p. 82); the EDR of 2021 is out, without effect on any institute (p. 83). Art. 74 names neither the function allowance of the quadri nor the elemento perequativo of art. 38: both are kept in, fixed monthly pay the text does not exclude (worker-favourable reading). The substitute holidays the unions agree by January take the place of this pay (c. 2): the engine has no such input and pays the day. The holiday in the leaves of arts. 26, 54 and 78 c. 1 is not paid, as in the general rules: art. 26 is of the Capitolo II, common to the sections, and the transitional rule of art. 54 extends that article to this one.",
           "extraction": {
             "method": "ai",
             "model": "claude-opus-5-6",
-            "extraction_timestamp": "2026-12-23T01:20:00Z",
+            "extraction_timestamp": "2026-12-24T10:30:20Z",
             "verification_status": "verified",
             "effective_from": "2025-01-01",
             "verified_by": "claude-opus-5-6",
-            "verified_at": "2026-12-23T01:20:00Z",
-            "review_id": "2026-12-23-ai-logistica-viaggiante-section-holidays"
+            "verified_at": "2026-12-24T10:30:20Z",
+            "review_id": "2026-12-24-ai-logistica-trasporto-confetra-viaggiante-corrections"
           }
-        }
-      }
+        },
+        "unpaid_in_suspension": [
+          "01-01",
+          "01-06",
+          "easter_monday",
+          "04-25",
+          "05-01",
+          "06-02",
+          "08-15",
+          "11-01",
+          "12-08",
+          "12-25",
+          "12-26",
+          "patron"
+        ],
+        "unpaid_reasons": [
+          "leave_after_comporto",
+          "drug_rehabilitation",
+          "alcohol_rehabilitation"
+        ]
+      },
+      "unpaid_in_suspension": [
+        "01-01",
+        "01-06",
+        "easter_monday",
+        "04-25",
+        "05-01",
+        "06-02",
+        "08-15",
+        "11-01",
+        "12-08",
+        "12-25",
+        "12-26",
+        "10-04",
+        "patron"
+      ],
+      "unpaid_reasons": [
+        "leave_after_comporto",
+        "drug_rehabilitation",
+        "alcohol_rehabilitation"
+      ]
     },
     "insured_absence": {
       "maternity": {
@@ -15851,6 +16149,61 @@
           "Confirmed: 3 and 5 months, 5 and 7 beyond five years, in months, with no conversion into days. For an injury of 30 June 2026 the reader gives the dates of the engine: full pay to 30 September, or to 30 November beyond five years.",
           "OPEN: whether two injuries share the months. The pages do not say; each is counted by itself, the reading that favours the worker.",
           "OPEN: how separate sicknesses make a month. The pages add them up and give no measure; the file counts 30 days and declares the other reading."
+        ]
+      },
+      {
+        "id": "2026-12-24-ai-logistica-trasporto-confetra-viaggiante-corrections",
+        "date": "2026-12-24",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Months of a sickness (art. 63 A), holidays in an unpaid leave (arts. 20, 21, 26, 54, 60, 63 A, 71, 77, 78) and the share of the FASC of the FAI members (art. 66), on the signed text.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.sickness_rules",
+          "work_rules.absence_rules",
+          "work_rules.legacy_section_absence_rules",
+          "work_rules.sunday_holidays"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
+            "sha256": "99d743d0924958c9cea8e80ec97377763090ad2b3b84d1a4bb8aa5900f0d6e24"
+          }
+        ],
+        "findings": [
+          "Sickness: 'per 3 mesi [...] per altri 5 mesi' were always months of 30 days. One unbroken sickness counts them on the calendar now; c. 8 adds up the separate absences, which keep 30 days.",
+          "A holiday on a day off was paid in the leaves of arts. 26, 54, 63 A c. 9 and 78, which owe no pay."
+        ]
+      },
+      {
+        "id": "2026-12-24-gpt-logistica-trasporto-confetra-viaggiante-corrections-recheck",
+        "date": "2026-12-24",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "scope": "The same articles (PDF pp. 15, 42, 43, 47, 65, 66, 84-86, 88, 93-96), read on the page images without this file nor its answers.",
+        "independence": "separate_model",
+        "checked": [
+          "work_rules.sickness_rules",
+          "work_rules.absence_rules",
+          "work_rules.legacy_section_absence_rules",
+          "work_rules.sunday_holidays"
+        ],
+        "rechecks": [
+          "2026-12-24-ai-logistica-trasporto-confetra-viaggiante-corrections"
+        ],
+        "outcome": "flagged",
+        "sources": [
+          {
+            "url": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
+            "sha256": "99d743d0924958c9cea8e80ec97377763090ad2b3b84d1a4bb8aa5900f0d6e24"
+          }
+        ],
+        "findings": [
+          "Confirmed: the pay lasts months and the job is kept in days. Ill from 1 July 2026 the reader gives the dates of the engine: in full to 30 September and at half to 28 February 2027, or to 30 November and 30 June 2027 beyond five years; Sezione seconda to 31 December and 30 June 2027.",
+          "Confirmed: the leaves of arts. 26, 54, 63 A c. 9 and 78 owe no pay and stop the seniority, art. 26 in both sections; in the suspension after the leave the seniority runs for the notice and the TFR only.",
+          "OPEN: whether art. 60 c. 3 covers the leave of art. 21, and whether art. 71 pays a Sunday holiday in an unpaid leave. The pages do not say; the file declares both readings.",
+          "OPEN: the pay the TFR accrues on in the suspension, and how the hours of an absence that exceed 168 are deducted when a day is worked. The file takes the reading that favours the worker and declares the other."
         ]
       }
     ],
