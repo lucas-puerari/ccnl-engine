@@ -3341,7 +3341,7 @@
     "effective_until": null,
     "source": "https://associazionedomina.it/wp-content/uploads/2026/02/TABELLA-minimi-retributivi-2026.pdf",
     "verification_status": "unverified",
-    "source_hash": "67a178a4a374e46d15a4ef4c6a940f4dff238b0a9f9fad0b8caa08a5297d099c",
+    "source_hash": "ed75ed69d75f68efc76e54764c9b9ec83af1b374c504551465859efeddbdfc5a",
     "published_at": "2026-10-07",
     "source_type": "commercial_secondary"
   },
@@ -3929,7 +3929,7 @@
           "section": "par. 2.1",
           "quote": "in assenza di una contrattazione collettiva che disciplini compiutamente il congedo parentale su base oraria, i genitori lavoratori dipendenti possono fruire del congedo parentale ad ore in misura pari alla metà dell’orario medio giornaliero"
         },
-        "transformation": "The CCNL text read sets no rule on the parental leave by the hour, nor the hours of a day of leave: the general criterion of art. 32 c. 1-ter D.Lgs. 151/2001 applies (documents read: https://l, sha256 122ca6a72196a835976abac7fb988dc1502973941d52891a546512347fdc9dcf; https://w, sha256 69025160fd599ca2c5ebde1c6c5643923157102a0c83c045ebf9d00ed5ccbfb3)."
+        "transformation": "The CCNL text read sets no rule on the parental leave by the hour, nor the hours of a day of leave: the general criterion of art. 32 c. 1-ter D.Lgs. 151/2001 applies (documents read: https://lavorodomestico.assindatcolf.it/wp-content/uploads/2026/04/CCNL.pdf, sha256 122ca6a72196a835976abac7fb988dc1502973941d52891a546512347fdc9dcf)."
       }
     },
     "capability_basis": {

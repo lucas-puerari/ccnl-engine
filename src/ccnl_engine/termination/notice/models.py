@@ -133,6 +133,8 @@ class NoticeRules(BaseModel):
             resignation early, by its own choice, owes the days left
             (Commercio art. 256, Turismo art. 189 c. 2); ``False`` when the
             text was not read or does not say.
+        service_from_hire: Whether the bands count the service of this
+            employment alone (:func:`.own_service`).
         provenance: Source of the clause.
     """
 
@@ -162,6 +164,7 @@ class NoticeRules(BaseModel):
     worker_debt_without_ratei: bool = False
     conventional_seniority_max_months: int | None = Field(default=None, ge=1)
     early_end_indemnity: bool = False
+    service_from_hire: bool = False
     provenance: RuleProvenance
 
     @model_validator(mode="after")

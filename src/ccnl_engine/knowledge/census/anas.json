@@ -1284,11 +1284,14 @@
         "section": "Art. 102 c. 1"
       },
       "discriminant": "worked_65_85_percent",
-      "rule": "repo/src/ccnl_engine/knowledge/agreement/anas.json#work_rules.time_supplements.supplement_bands[1:3]",
+      "rule": "src/ccnl_engine/knowledge/agreement/anas.json#work_rules.time_supplements.supplement_bands",
       "calculation": "sunday_holiday",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Check the quoted amounts, eligibility and dates against the bundle and engine. Collect an exact ANAS pytest node exercising the entire clause; no collected node proves this variant."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_hour_of_shifts_and_holidays_text.py::test_the_holiday_hour_of_anas_holds_the_thirteenth[day]",
+        "tests/knowledge/ccnl_engine/working_time/test_hour_of_shifts_and_holidays_text.py::test_the_holiday_hour_of_anas_holds_the_thirteenth[night]"
+      ],
+      "remediation": "Recheck at the next renewal."
     },
     {
       "id": "supplementary_pension_contractual_1_percent",

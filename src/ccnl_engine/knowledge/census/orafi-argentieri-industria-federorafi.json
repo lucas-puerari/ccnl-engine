@@ -1473,12 +1473,15 @@
         "document_id": "ccnl-orafi-argentieri-industria-2017",
         "section": "Art. 4 C"
       },
-      "discriminant": "professional_mobility",
-      "rule": "src/ccnl_engine/knowledge/agreement/orafi-argentieri-industria-federorafi.json#work_rules",
-      "calculation": "src/ccnl_engine: worker_category",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement worker_category/professional_mobility clause-specific inputs and a collected test."
+      "discriminant": "Employment.level_code, category, level_started_on and employment_period",
+      "rule": "levels[*].passages",
+      "calculation": "base_salary",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_metal_level_passages_text.py::test_the_goldsmiths[impiegato-2]",
+        "tests/knowledge/ccnl_engine/compensation/test_metal_level_passages_text.py::test_the_goldsmiths[operaio-2]"
+      ],
+      "remediation": "Recheck the two notices (30 months for an operaio, 18 for an impiegato) and their amount, 164.56 a month from October 2026. The caller states the level. The shorter passages of an operaio rest on facts the run does not know and have no notice of their own: 6 months with a five-year diploma, 12 or 18 with a qualification."
     },
     {
       "id": "worker_category_quadri_profile",

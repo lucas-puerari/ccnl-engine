@@ -10,16 +10,21 @@ from calendar import monthrange
 from datetime import date
 from typing import TYPE_CHECKING
 
+from ccnl_engine.employment.inputs import Apprentice
 from ccnl_engine.seniority.inputs import SeniorityFact, SenioritySource
 
 if TYPE_CHECKING:
     from ccnl_engine.agreement.facade import CCNL
     from ccnl_engine.compensation.models import Level
+    from ccnl_engine.employment.category.models import WorkerCategory
 
 __all__ = [
+    "category_step",
+    "category_undecided",
     "chain_entry",
     "hired_within_wait",
     "months_later",
+    "months_on_level",
     "step_started_on",
     "steps_on_months",
 ]
@@ -90,6 +95,24 @@ def months_later(day: date, months: int) -> date:
     return date(year, month, min(day.day, monthrange(year, month)[1]))
 
 
+def months_on_level(level: Level, started_on: date, competence: date) -> int:
+    """Return the months spent at the level a run of the month counts.
+
+    They are those completed by the first day of the month.  A step by
+    category counts those completed by the last one: the month in which the
+    worker passes is paid whole at the new level (Metalmeccanica artigianato
+    art. 17, the reading more favourable to the worker).
+
+    Returns:
+        Completed months, zero or less in the month the level starts.
+    """
+    service = SeniorityFact.since(started_on, SenioritySource.EMPLOYER_RECORDS)
+    year, month = competence.year, competence.month
+    if level.transition_category_months:
+        return service.months_at(date(year, month, monthrange(year, month)[1]))
+    return service.months_in_month(year, month)
+
+
 def chain_entry(ccnl: CCNL, level: Level) -> bool:
     """Return whether the level opens a chain of steps: none leads to it.
 
@@ -116,5 +139,62 @@ def hired_within_wait(level: Level, hired_on: date, competence: date) -> bool:
     wait = level.transition_after_months
     if wait is None or level.transition_hire_bands:
         return False
-    service = SeniorityFact.since(hired_on, SenioritySource.EMPLOYER_RECORDS)
-    return service.months_in_month(competence.year, competence.month) < wait
+    return months_on_level(level, hired_on, competence) < wait
+
+
+def category_step(
+    ccnl: CCNL, category: WorkerCategory | None, contract_type: object
+) -> CCNL:
+    """Return the CCNL with the steps by category set to those of the worker.
+
+    Metalmeccanica artigianato art. 17: from the sixth level to the fifth
+    after 12 months for an impiegato and 24 for an operaio.  Without the
+    category the longest wait holds and :func:`category_undecided` tells the
+    months in which it decides the pay.  An apprentice, and a category the
+    clause does not name, have no step.
+
+    Returns:
+        ``ccnl`` itself when no level steps by category.
+    """
+    if not any(level.transition_category_months for level in ccnl.levels):
+        return ccnl
+    return ccnl.model_copy(
+        update={
+            "levels": tuple(
+                _own_step(level, category, contract_type)
+                if level.transition_category_months
+                else level
+                for level in ccnl.levels
+            )
+        }
+    )
+
+
+def _own_step(
+    level: Level, category: WorkerCategory | None, contract_type: object
+) -> Level:
+    """Return the level with the wait of the category, or with no step.
+
+    Returns:
+        A copy of ``level``.
+    """
+    months = level.transition_category_months
+    wait = max(months.values()) if category is None else months.get(category)
+    if wait is None or isinstance(contract_type, Apprentice):
+        return level.model_copy(
+            update={"transition_to": None, "transition_category_months": {}}
+        )
+    return level.model_copy(update={"transition_after_months": wait})
+
+
+def category_undecided(level: Level, started_on: date | None, competence: date) -> bool:
+    """Return whether the months at the level need the category to be priced.
+
+    Returns:
+        True from the shortest wait to the longest one.
+    """
+    months = level.transition_category_months
+    if not months or started_on is None:
+        return False
+    elapsed = months_on_level(level, started_on, competence)
+    return min(months.values()) <= elapsed < max(months.values())
