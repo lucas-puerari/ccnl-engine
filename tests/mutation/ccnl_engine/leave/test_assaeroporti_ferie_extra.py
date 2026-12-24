@@ -14,6 +14,7 @@ from typing import TYPE_CHECKING, cast
 import pytest
 
 from ccnl_engine.catalog.loaders import load_ccnl
+from ccnl_engine.compensation.change.stretch.models import MonthChains
 from ccnl_engine.compensation.element.types import MonthlyPayChain
 from ccnl_engine.compensation.models import Allowance
 from ccnl_engine.employment.period.inputs import EmploymentPeriod
@@ -56,16 +57,17 @@ def _ctx(
         ccnl=_CCNL,
         tctx=SimpleNamespace(competence=competence, payment=date(2026, 1, 27)),
     )
+    chain = MonthlyPayChain(
+        base=Decimal("2000.00"),
+        seniority=Decimal("60.00"),
+        allowances=((_PAID, Decimal("40.00")), (_EDR, Decimal("22.86"))),
+    )
     return cast(
         "RunContext",
         SimpleNamespace(
             contract=contract,
             request=request,
-            regular_chain=MonthlyPayChain(
-                base=Decimal("2000.00"),
-                seniority=Decimal("60.00"),
-                allowances=((_PAID, Decimal("40.00")), (_EDR, Decimal("22.86"))),
-            ),
+            month_chains=MonthChains(chain, chain),
             cp=CompetencePeriod(year=competence.year, month=competence.month),
             run_id="run-x",
             resolver=_RESOLVER,
