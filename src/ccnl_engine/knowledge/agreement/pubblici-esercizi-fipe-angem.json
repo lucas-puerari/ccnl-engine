@@ -7405,7 +7405,7 @@
     "effective_until": null,
     "source": "https://www.fipe.it/wp-content/uploads/2025/02/Tabelle-retributive-2024.pdf",
     "verification_status": "unverified",
-    "source_hash": "9545b05eabe82943a8eee52e2eff0245a4287c18ca58a3b4e9966254bab0ca56",
+    "source_hash": "fe30bdea96ea3e166f6089efcbb1659aa57824affd595667bf74f8e81bcf4e81",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -8769,7 +8769,7 @@
       "maternity": {
         "integration_rate": "1",
         "net_basis": true,
-        "integration_days": 150,
+        "integration_months": 5,
         "provenance": {
           "status": "verified",
           "location": {
@@ -8784,16 +8784,16 @@
             "section": "Articolo 200, comma 1 — Integrazione congedo di maternità",
             "quote": "Durante il congedo di maternità (astensione obbligatoria) la lavoratrice ha diritto, per un periodo di cinque mesi, ad un’integrazione dell’indennità a carico dell’INPS, da corrispondersi dal datore di lavoro, a proprio carico, in modo da raggiungere complessivamente la misura del cento per cento della retribuzione giornaliera netta cui avrebbe avuto diritto in caso di normale svolgimento del rapporto."
           },
-          "transformation": "Employer tops up INPS allowance to 100% of net daily pay during compulsory maternity leave for five months; five months is not converted to an integer number of days. Five months of the compulsory leave (art. 200 c. 1): 150 days; read on the page image (no text layer). A seasonal worker is paid the indemnity by INPS (art. 199 c. 10 of the renewal of 5 June 2024, p. 21: 'Nei confronti delle lavoratrici assunte a tempo determinato per i lavori stagionali, l'Inps provvede direttamente al pagamento delle prestazioni di maternità'; seasonal_advanced false): the employer pays the top-up of art. 200, measured on that indemnity.",
+          "transformation": "Employer tops up INPS allowance to 100% of net daily pay during compulsory maternity leave for five months (art. 200 c. 1, read on the page image: no text layer). integration_months 5: five months of the calendar from the first day of the leave, as the clause counts them. The days a leave lasts past the five months have the INPS indemnity alone. A seasonal worker is paid the indemnity by INPS (art. 199 c. 10 of the renewal of 5 June 2024, p. 21: 'Nei confronti delle lavoratrici assunte a tempo determinato per i lavori stagionali, l'Inps provvede direttamente al pagamento delle prestazioni di maternità'; seasonal_advanced false): the employer pays the top-up of art. 200, measured on that indemnity.",
           "extraction": {
             "method": "ai",
             "model": "claude-opus-5-6",
-            "extraction_timestamp": "2026-12-23T07:50:22Z",
+            "extraction_timestamp": "2026-12-24T01:12:00Z",
             "effective_from": null,
             "verified_by": "claude-opus-5-6",
-            "verified_at": "2026-12-23T07:50:22Z",
+            "verified_at": "2026-12-24T01:12:00Z",
             "verification_status": "verified",
-            "review_id": "2026-12-23-ai-pubblici-esercizi-fipe-angem-absences-fines-notice"
+            "review_id": "2026-12-24-ai-pubblici-esercizi-fipe-angem-maternity-months"
           }
         }
       },
@@ -11048,6 +11048,27 @@
         ]
       },
       {
+        "id": "2026-12-24-ai-pubblici-esercizi-fipe-angem-maternity-months",
+        "date": "2026-12-24",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "How long the maternity top-up lasts: art. 200 c. 1 of the renewal of 5 June 2024, p. 21.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.insured_absence.maternity"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.fipe.it/wp-content/uploads/2024/06/Contratto-CCNL-05_06_24.pdf",
+            "sha256": "b133dcca1351c72309389e53eeea21cb9b0459c82736423749206d6f11235c43"
+          }
+        ],
+        "findings": [
+          "The clause says five months and the file counted 150 days: the top-up ended up to three days early. Level 4, leave from 1 July to 10 December 2026, 1,300.00 paid in the month before: 119.22 in November before, 132.46 now."
+        ]
+      },
+      {
         "id": "2026-12-24-gpt-pubblici-esercizi-fipe-angem-recheck",
         "date": "2026-12-24",
         "reviewer": "gpt-6-sol",
@@ -11077,6 +11098,7 @@
           "work_rules.insured_absence",
           "work_rules.insured_absence.gender_violence",
           "work_rules.insured_absence.injury",
+          "work_rules.insured_absence.maternity",
           "work_rules.insured_absence.parental_none",
           "work_rules.leave_rules.permit_deadline",
           "work_rules.notice",
@@ -11141,7 +11163,8 @@
           "2026-12-23-ai-pubblici-esercizi-fipe-angem-subsector-inps-rate",
           "2026-12-24-ai-pubblici-esercizi-fipe-angem-omitted-fund-in-pay",
           "2026-12-24-ai-pubblici-esercizi-fipe-angem-low-category-staff",
-          "2026-12-24-ai-pubblici-esercizi-fipe-angem-extra-absences"
+          "2026-12-24-ai-pubblici-esercizi-fipe-angem-extra-absences",
+          "2026-12-24-ai-pubblici-esercizi-fipe-angem-maternity-months"
         ],
         "sources": [
           {
@@ -11174,8 +11197,8 @@
           }
         ],
         "findings": [
-          "MATCH: no value of the file is contradicted. The readings behind these reviews are the same on every point the text settles.",
-          "Corrected after it: art. 24 c. 3, the element of an employer that does not pay the bilateral body is 'retribuzione di fatto', so it is in the hourly and daily pay (2026-12-24-ai-pubblici-esercizi-fipe-angem-omitted-fund-in-pay); art. 249, the reduced pay of the beach establishments of the third and fourth category names the staff of bar and restaurant alone (2026-12-24-ai-pubblici-esercizi-fipe-angem-low-category-staff).",
+          "MATCH: beyond the points corrected below, no value of the file is contradicted: the readings behind these reviews are the same on every point the text settles.",
+          "Corrected after it: art. 24 c. 3, the element of an employer that does not pay the bilateral body is 'retribuzione di fatto', so it is in the hourly and daily pay (2026-12-24-ai-pubblici-esercizi-fipe-angem-omitted-fund-in-pay); art. 249, the reduced pay of the beach establishments of the third and fourth category names the staff of bar and restaurant alone (2026-12-24-ai-pubblici-esercizi-fipe-angem-low-category-staff); art. 200 c. 1, the maternity top-up lasts 'cinque mesi' and the file counted 150 days (2026-12-24-ai-pubblici-esercizi-fipe-angem-maternity-months).",
           "SILENT, declared in the file: the premium of the overtime done on the weekly rest day or on a holiday (arts. 126-132); who pays a holiday in a sickness INPS denies.",
           "AMBIGUOUS, declared in the file: whether the superminimo of one worker is in the hourly pay (arts. 157, 159 and 160); whether the hour of the extra staff holds the waiting days and the top-up of a sickness (arts. 164 and 190); whether art. 190 or art. 266 rules the day hotels; the enrolment fee of Fondo Est for a full-time fixed term, charged as for a permanent worker.",
           "Not settled by the text and not in the file: what accrues in the extension of the leave for gender violence. The passage from level 6 to 6S of a later hire is silent: it concerns the staff of the canteens, which the other CCNL of the collective catering covers (census).",
