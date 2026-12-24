@@ -7139,7 +7139,7 @@
     "effective_until": null,
     "source": "https://www.legacoopsociali.it/wp-content/uploads/low-LEGACOOP-Contratto-Collettivo-2025-COMPLETO.pdf",
     "verification_status": "unverified",
-    "source_hash": "c479712aa53783e456d920834ac5bf626b42941bd683343868101251159ab1ed",
+    "source_hash": "64185c79ff90cd33d7299ac63192d9a6df09b4d1306ff82a298a1cd68c9eb341",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -8373,6 +8373,9 @@
       "on_coincident_holiday": false,
       "exclude_compensatory_rest_day": false,
       "fourth_november_on_sunday": true,
+      "permit_on_request": [
+        "11-04"
+      ],
       "provenance": {
         "status": "verified",
         "location": {
@@ -8388,7 +8391,7 @@
           "section": "Art. 59 - Festività; Art. 60 - Ferie",
           "quote": "Nel caso in cui una delle festività sopra indicate cada nel giorno di riposo settimanale, in aggiunta alla normale retribuzione viene corrisposto un ulteriore importo pari alla retribuzione normale di fatto giornaliera (1/26). [...] Per la festività nazionale del 4 novembre, la cui celebrazione è stata spostata alla 1a domenica del mese, si provvederà a una retribuzione giornaliera suppletiva secondo la regola delle festività cadenti di domenica."
         },
-        "transformation": "A 26th of the month for a holiday on the weekly rest day and for the 4 November. It comes 'in aggiunta alla normale retribuzione': in an absence the worker chose or caused (an unpaid leave of art. 67, a disciplinary suspension, an unjustified absence) there is none, and L. 90/1954 art. 2 lett. c keeps the holiday pay only in the suspensions 'indipendente dalla volontà del lavoratore'. Declared reading; an absence without a reason is paid with a notice. The patron saint is 29 June in Rome.",
+        "transformation": "A 26th of the month for a holiday on the weekly rest day and for the 4 November. It comes 'in aggiunta alla normale retribuzione': in an absence the worker chose or caused (an unpaid leave of art. 67, a disciplinary suspension, an unjustified absence) there is none, and L. 90/1954 art. 2 lett. c keeps the holiday pay only in the suspensions 'indipendente dalla volontà del lavoratore'. Declared reading; an absence without a reason is paid with a notice. The patron saint is 29 June in Rome. Art. 60 lets the firm grant, on the worker's request made beforehand, 'in sostituzione della retribuzione aggiuntiva di cui al presente comma il corrispondente permesso retribuito': 4 November only.",
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-6",

@@ -609,7 +609,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/cooperative-sociali",
       "ruleset_version": "2026.2",
-      "source_hash": "c479712aa53783e456d920834ac5bf626b42941bd683343868101251159ab1ed",
+      "source_hash": "64185c79ff90cd33d7299ac63192d9a6df09b4d1306ff82a298a1cd68c9eb341",
       "source_type": "contracting_party",
       "owner": "maintainer",
       "wheel_resource": "agreement/cooperative-sociali.json.gz"
@@ -1003,7 +1003,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/formazione-professionale",
       "ruleset_version": "2026.1",
-      "source_hash": "e8ccb428cf6959ba9def6c9fcfdf37c7acbf050a6978ed48bfa7e90da41da6fe",
+      "source_hash": "9874a062a6dd06fe7426640fcc9227db791bf90729a36155bc0eba39769a1941",
       "source_type": "contracting_party",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/formazione-professionale.json.gz"
@@ -1938,7 +1938,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/scuole-materne-fism",
       "ruleset_version": "2026.2",
-      "source_hash": "7f4fbe4dc0f7a8ffa115205cad035274dcc1b30b47da678fd41f60890cb75eb5",
+      "source_hash": "e99f6c293c61e27367604ea78fefc28efa46ab8c94023d21aebeb216ca29d5d4",
       "source_type": "contracting_party",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/scuole-materne-fism.json.gz"

@@ -3406,7 +3406,7 @@
     "effective_until": null,
     "source": "https://fism.net/wp-content/uploads/2026/06/28-05-25-ccnl-24-27-definitivo-con-firme.pdf",
     "verification_status": "verified",
-    "source_hash": "7f4fbe4dc0f7a8ffa115205cad035274dcc1b30b47da678fd41f60890cb75eb5",
+    "source_hash": "e99f6c293c61e27367604ea78fefc28efa46ab8c94023d21aebeb216ca29d5d4",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -3904,6 +3904,20 @@
       "on_coincident_holiday": false,
       "exclude_compensatory_rest_day": false,
       "fourth_november_on_sunday": false,
+      "permit_on_request": [
+        "01-01",
+        "01-06",
+        "04-25",
+        "05-01",
+        "06-02",
+        "08-15",
+        "11-01",
+        "11-04",
+        "12-08",
+        "12-25",
+        "12-26",
+        "patron"
+      ],
       "provenance": {
         "status": "derived",
         "location": {
@@ -3918,7 +3932,7 @@
           "section": "art. 65",
           "quote": "La festività civile del 4 novembre, spostata alla prima domenica successiva, secondo quanto disposto dalla legge n. 54/1977, e le festività religiose e civili coincidenti con la domenica vengono retribuite con un 26mo della retribuzione globale oltre la normale retribuzione o, su richiesta del lavoratore, con permessi retribuiti"
         },
-        "transformation": "L'art. 65 prevede una quota aggiuntiva pari a 1/26 della retribuzione globale per il 4 novembre spostato alla prima domenica successiva (11-04) e per le festività religiose e civili coincidenti con la domenica. Le festività sono quelle elencate all'art. 61 lett. b (PDF p. 41), incluso il Santo Patrono, considerato festivo anche dall'art. 65 (PDF p. 43); il lunedì di Pasqua non può coincidere con la domenica. Nessuna estensione al riposo settimanale, al sabato o alle festività coincidenti tra loro è indicata.",
+        "transformation": "L'art. 65 prevede una quota aggiuntiva pari a 1/26 della retribuzione globale per il 4 novembre spostato alla prima domenica successiva (11-04) e per le festività religiose e civili coincidenti con la domenica. Le festività sono quelle elencate all'art. 61 lett. b (PDF p. 41), incluso il Santo Patrono, considerato festivo anche dall'art. 65 (PDF p. 43); il lunedì di Pasqua non può coincidere con la domenica. Su richiesta del lavoratore ciascuna si prende con un permesso retribuito, al posto del ventiseiesimo. Nessuna estensione al riposo settimanale, al sabato o alle festività coincidenti tra loro è indicata.",
         "extraction": {
           "method": "ai",
           "model": "gpt-6-sol",

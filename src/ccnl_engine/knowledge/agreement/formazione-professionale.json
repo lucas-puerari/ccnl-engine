@@ -1151,7 +1151,7 @@
     "effective_until": null,
     "source": "https://www.cislscuola.it/download/ccnl-formazione-professionale-2024-2027/",
     "verification_status": "verified",
-    "source_hash": "e8ccb428cf6959ba9def6c9fcfdf37c7acbf050a6978ed48bfa7e90da41da6fe",
+    "source_hash": "9874a062a6dd06fe7426640fcc9227db791bf90729a36155bc0eba39769a1941",
     "published_at": "2026-09-11",
     "source_type": "contracting_party"
   },
@@ -1694,6 +1694,21 @@
         "11-04",
         "patron"
       ],
+      "permit_on_request": [
+        "01-01",
+        "01-06",
+        "easter_monday",
+        "04-25",
+        "05-01",
+        "06-02",
+        "08-15",
+        "11-01",
+        "12-08",
+        "12-25",
+        "12-26",
+        "11-04",
+        "patron"
+      ],
       "provenance": {
         "status": "verified",
         "location": {
@@ -1708,7 +1723,7 @@
           "section": "Art. 41 c. 1",
           "quote": "Le festività religiose e civili eventualmente cadenti di domenica, sono retribuite nella misura di una giornata lavorativa o, a richiesta del lavoratore, trasformate in giornate di riposo compensativo o collocate nella Banca delle ore, secondo quando previsto dall'art. 39."
         },
-        "transformation": "The clause lists no holiday: by the maintainer's decision of 2026-11-29 the religious and civil holidays are the national holidays and the patron, without Easter Sunday, with 4 November and without 4 October; a working day each, 1/26 of the monthly pay (art. 28 c. 5). The worker's choice of a rest day or the Banca delle ore is not modelled.",
+        "transformation": "The clause lists no holiday: by the maintainer's decision of 2026-11-29 the religious and civil holidays are the national holidays and the patron, without Easter Sunday, with 4 November and without 4 October; a working day each, 1/26 of the monthly pay (art. 28 c. 5). The worker may take any of them as a rest day or put it in the Banca delle ore, whose hours the caller keeps.",
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-5",
