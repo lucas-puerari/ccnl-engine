@@ -26,7 +26,7 @@ from tests.knowledge.ccnl_engine.compensation.building_payslips import building_
 pytestmark = pytest.mark.legal_scenario
 
 #: CCNL, then by level the increments of the tranches paid in March 2026.
-_TRANCHES = {
+_TRANCHES: dict[str, dict[str, tuple[str, ...]]] = {
     "edilizia-artigianato-cna": {
         "1": ("75.00", "35.00"),
         "2": ("86.25", "40.25"),
