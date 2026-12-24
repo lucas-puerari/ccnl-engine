@@ -43,7 +43,9 @@ def test_saturday_band(slug: str, code: str, pay: str) -> None:
     event = OvertimeEvent(
         _SATURDAY, Decimal(5), Decimal("12.00"), None, OvertimeKind.SATURDAY
     )
-    rate = resolve_overtime_rate(event, CCNLOvertimeBands.of(load_ccnl(slug), 2026))
+    ccnl = load_ccnl(slug)
+    level = "5" if slug == "metalmeccanico-artigianato" else None
+    rate = resolve_overtime_rate(event, CCNLOvertimeBands.of(ccnl, 2026, level))
 
     assert rate.band is not None
     assert rate.band.code == code

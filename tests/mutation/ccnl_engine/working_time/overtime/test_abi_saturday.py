@@ -42,7 +42,7 @@ def test_saturday_overtime_takes_thirty_percent(
 ) -> None:
     """The Saturday band pays 30%, a weekday the 25%."""
     event = OvertimeEvent(_SATURDAY, Decimal(2), kind=kind)
-    rate = resolve_overtime_rate(event, CCNLOvertimeBands.of(_ABI, 2026))
+    rate = resolve_overtime_rate(event, CCNLOvertimeBands.of(_ABI, 2026, "3A4"))
     assert rate.band is not None
     assert rate.band.code == code
     assert rate.supplement == Decimal(supplement)

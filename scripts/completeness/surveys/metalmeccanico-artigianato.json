@@ -441,6 +441,17 @@
     },
     {
       "id": "overtime",
+      "variant": "funzioni_direttive_exempt",
+      "clause": "Art. 22",
+      "text": 2,
+      "page": 120,
+      "quote": "trattuali sono esclusi i lavoratori con funzioni direttive per i quali la durata",
+      "requirement_ids": [
+        "overtime_funzioni_direttive_exempt"
+      ]
+    },
+    {
+      "id": "overtime",
       "variant": "night_55",
       "clause": "Art. 22",
       "text": 0,

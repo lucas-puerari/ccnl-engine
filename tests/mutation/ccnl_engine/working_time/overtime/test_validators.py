@@ -13,6 +13,7 @@ import pytest
 
 from ccnl_engine.errors import MissingRuleError
 from ccnl_engine.events import OvertimeEvent
+from ccnl_engine.working_time.event_kinds import OvertimeKind
 from ccnl_engine.working_time.overtime.validators import check_banked
 
 _DAY = date(2026, 3, 10)
@@ -64,5 +65,20 @@ def test_a_band_of_an_amount_has_no_premium_to_bank() -> None:
     assert (error.as_of, error.feature) == (_DAY, "overtime")
     assert error.detail == (
         "The overtime bank of the CCNL needs a percentage band for these hours"
+    )
+    assert error.remediation == "State the hours with banked=False."
+
+
+@pytest.mark.parametrize("amount", [None, Decimal(12)], ids=["percentage", "amount"])
+def test_hours_already_in_the_pay_have_no_hour_to_rest(amount: Decimal | None) -> None:
+    """Multi-week hours are recovered in the schedule, not in the bank."""
+    event = OvertimeEvent(_DAY, Decimal(2), kind=OvertimeKind.MULTIWEEK, banked=True)
+    with pytest.raises(MissingRuleError) as raised:
+        check_banked(event, Decimal("0.50"), amount)
+    error = raised.value
+    assert (error.as_of, error.feature) == (_DAY, "overtime")
+    assert error.detail == (
+        "plurisettimanale hours are already in the pay of the schedule and take "
+        "their premium alone: there is no hour to rest"
     )
     assert error.remediation == "State the hours with banked=False."
