@@ -194,6 +194,10 @@ class SupplementBand(BaseModel):
         on_overtime_hour: Whether the base is that of the overtime hour, with
             ``hourly_base_yearly_payments`` (Anas art. 102 c. 1: a holiday hour
             on "la retribuzione oraria di cui all'art. 99, comma 2").
+        hour_on_ccnl_base: Whether the hours paid apart are at the hourly base
+            of the CCNL, ``base`` being that of the maggiorazione alone
+            (Multiservizi arts. 38 and 41: the hour on the retribuzione
+            globale, the 50% on the retribuzione base).
         no_premium_days: Days (``MM-DD``) whose hours are paid without the
             maggiorazione (Turismo art. 128 c. 2, 4 November: "la retribuzione
             per le ore di servizio effettivamente prestato senza alcuna
@@ -241,6 +245,7 @@ class SupplementBand(BaseModel):
     sunday_apart: bool = False
     premium_on_actual_pay: bool = False
     on_overtime_hour: bool = False
+    hour_on_ccnl_base: bool = False
     tfr: SupplementTfr | None = None
     ordinary_tax: bool = False
     provenance: RuleProvenance

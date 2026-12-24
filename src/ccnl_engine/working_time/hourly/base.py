@@ -74,6 +74,14 @@ class HourlyBase:
         premium = self.without(codes)
         return replace(premium, hour_only=self.monthly - premium.monthly)
 
+    def paying(self, hour: HourlyBase) -> HourlyBase:
+        """Return this base of a maggiorazione, the hour itself paid as ``hour``.
+
+        Returns:
+            The base with the monthly pay ``hour`` has more in :attr:`hour_only`.
+        """
+        return replace(self, hour_only=hour.monthly - self.monthly)
+
     def over(self, premium_divisor: Decimal | None) -> HourlyBase:
         """Return the base of a maggiorazione with a divisor of its own.
 

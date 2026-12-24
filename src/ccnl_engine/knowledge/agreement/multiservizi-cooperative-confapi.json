@@ -102,7 +102,7 @@
       },
       {
         "kind": "info",
-        "text": "OVERTIME AND NIGHT WORK (CNEL 105782 art. 38, p. 57): ordinary overtime hours use global pay, whereas percentage supplements use base pay (tabellare and contingenza). Holiday work attracts 50%; ordinary night work attracts 20% in rotating shifts or 30% otherwise. The four overtime bands, the ordinary holiday band and the two night bands use the printed rates, with a separate tabellare-plus-contingenza premium base. Night work on a holiday takes the 50% alone (night_holiday bands: the higher absorbs the lower). Continuous night work ('Nei soli casi di prestazione notturna continuativa, la relativa maggiorazione dovrà essere computata nei seguenti istituti contrattuali: a) ferie; b) festività; c) 13a mensilità; d) 14a mensilità; e) TFR; f) indennità sostitutiva di preavviso; g) malattia e infortunio'): the worker on a recurring night schedule states its monthly premium as IndividualElement(code='notturno_continuativo', monthly=(tabellare + contingenza) / 173 x 20% or 30% x the night hours of the normal monthly schedule, absorbable=False, extra_months=True, tfr_relevant=True) and the run posts no night events for those scheduled hours; the engine then pays it in every month, in ferie and festività, in the sickness and injury top-up of global pay, in the extra months, the notice indemnity and the TFR, as the clause lists. Occasional night hours stay events, out of the deferred pay. General criterion (2026-12-06), worker-favourable reading: a recurring rotation including nights counts as continuous.",
+        "text": "OVERTIME AND NIGHT WORK (CNEL 105782 art. 38, p. 57): ordinary overtime hours use global pay, whereas percentage supplements use base pay (tabellare and contingenza). The hours worked on a public holiday are paid at the global hour on top of the monthly pay, which holds only the holidays \"non lavorate\" (art. 41, p. 60; L. 260/1949 art. 5 c. 3), with 50% of the base hour; on the words of art. 38 alone the 50% would be all: 32.44 in place of 100.32 for eight hours at level 2 with the sector quota (December 2026). A Sunday with the rest on another day is a working day (art. 40). ordinary night work attracts 20% in rotating shifts or 30% otherwise. The four overtime bands, the ordinary holiday band and the two night bands use the printed rates, with a separate tabellare-plus-contingenza premium base. Night work on a holiday takes the 50% alone (night_holiday bands: the higher absorbs the lower). Continuous night work ('Nei soli casi di prestazione notturna continuativa, la relativa maggiorazione dovrà essere computata nei seguenti istituti contrattuali: a) ferie; b) festività; c) 13a mensilità; d) 14a mensilità; e) TFR; f) indennità sostitutiva di preavviso; g) malattia e infortunio'): the worker on a recurring night schedule states its monthly premium as IndividualElement(code='notturno_continuativo', monthly=(tabellare + contingenza) / 173 x 20% or 30% x the night hours of the normal monthly schedule, absorbable=False, extra_months=True, tfr_relevant=True) and the run posts no night events for those scheduled hours; the engine then pays it in every month, in ferie and festività, in the sickness and injury top-up of global pay, in the extra months, the notice indemnity and the TFR, as the clause lists. Occasional night hours stay events, out of the deferred pay. The discontinuous workers of art. 32 (45 hours) are paid the monthly pay x 45/40: week_divisors. General criterion (2026-12-06), worker-favourable reading: a recurring rotation including nights counts as continuous.",
         "capability": "overtime"
       },
       {
@@ -116,7 +116,7 @@
       },
       {
         "kind": "info",
-        "text": "LEAVE (arts. 19, 41, 42 of the text of 2011): 22 days of ferie on five days, 26 on six (Employment.full_time_week_days), in twelfths with the month over 15 days; 40 hours a year of reduced time (art. 42). At termination a day of ferie is the monthly pay over 22 (26 on six days), an hour of permits over 173. The ex festività are compensatory permits for the abolished holidays worked (art. 41): not a bank, not accrued. The renewal of 2025 does not touch arts. 41 and 42: the 72 hours of permits of the union summary are in no signed page.",
+        "text": "LEAVE (arts. 19, 41, 42 of the text of 2011): 22 days of ferie on five days, 26 on six (Employment.full_time_week_days), in twelfths with the month over 15 days; 40 hours a year of reduced time (art. 42). At termination a day of ferie is the monthly pay over 22 (26 on six days), an hour of permits over 173. The ex festività are compensatory permits for the abolished holidays worked (art. 41): not a bank, not accrued; the day of leave for one of them worked and the daily quota for one that falls on the weekly rest are not computed. The renewal of 2025 does not touch arts. 41 and 42: the 72 hours of permits of the union summary are in no signed page.",
         "capability": "leave"
       },
       {
@@ -131,17 +131,17 @@
       },
       {
         "kind": "info",
-        "text": "SENIORITY (CNEL 105782 art. 22, pp. 41-42, 90): operai at levels 1-6 take one sector quota after four years (by declared category at mixed levels); impiegati up to eight biennial scatti of 6.25% of the tabellare 'in vigore al momento della maturazione dello scatto' plus EUR 279.60, each priced at the amount of the month it started (seniority_increments.priced_at_maturation) and kept at later tranches; on a promotion (SeniorityFact.promotion) the matured scatti keep the amount of the level of origin (on_promotion.kept_fixed), read at the run date: a scatto repriced by a later tranche of the old level is paid the higher amount (worker-favourable), and a worker paid less states EarnedIncrements. A scatto matured before July 2021 takes the July 2021 amount, the first of the series; a worker paid less states it through EarnedIncrements. The 50% ceiling cannot bind: eight scatti of 6.25% are 50%, each priced on a tabellare no higher than the current one. From July 2025 the amounts are those of the appendix of 6 August 2025 (CNEL 234752 p. 4), before it those of the appendix of 8 June 2021. Recognised sector service across contract changes is SeniorityFact.",
+        "text": "SENIORITY (CNEL 105782 art. 22, pp. 41-42, 90): operai at levels 1-6 take one sector quota after four years (by declared category at mixed levels); impiegati up to eight biennial scatti of 6.25% of the tabellare 'in vigore al momento della maturazione dello scatto' plus EUR 279.60, each priced at the amount of the month it started (seniority_increments.priced_at_maturation) and kept at later tranches; on a promotion (SeniorityFact.promotion) the operai take the quota of the new level, the matured scatti of the impiegati and quadri keep the amount of the level of origin (on_promotion.kept_fixed), read at the run date: a scatto repriced by a later tranche of the old level is paid the higher amount (worker-favourable), and a worker paid less states EarnedIncrements. A scatto matured before July 2021 takes the July 2021 amount, the first of the series; a worker paid less states it through EarnedIncrements. The 50% ceiling cannot bind: eight scatti of 6.25% are 50%, each priced on a tabellare no higher than the current one. From July 2025 the amounts are those of the appendix of 6 August 2025 (CNEL 234752 p. 4), before it those of the appendix of 8 June 2021. Recognised sector service across contract changes is SeniorityFact.",
         "capability": "seniority"
       },
       {
         "kind": "info",
-        "text": "SICKNESS (CNEL 234754 art. 51, pp. 7-10): operai 100% of the net global pay from the first day to day 180 and 50% of the gross global pay to day 270 (gross_basis); impiegati non in prova (after_probation) 100% for five months and 50% for seven; rolling comporto of 12 months in 36. The impiegati base 'dell'intera retribuzione (stipendio e contingenza)' is read as the whole pay, the parenthesis naming its main items: General criterion (2026-12-06), worker-favourable reading. The operai 'primo giorno lavorativo di assenza' is the first sick day the engine pays. The impiegati integration is not due for an illness from 'eventi gravemente colposi imputabili all'impiegato': a rare finding of the employer, which the run does not presume (worker-favourable); the INPS indemnity stays due in any case.",
+        "text": "SICKNESS (CNEL 234754 art. 51, pp. 7-10): operai 100% of the net global pay from the first day to day 180 and 50% of the gross global pay to day 270 (gross_basis); impiegati non in prova (after_probation) 100% for five months and 50% for seven; the quadri as the impiegati (art. 10, Quadri, point 7), so from day 151 to day 180 INPS alone, where the operai have the whole pay; rolling comporto of 12 months in 36, read as 365 days, the five months whole as 150. The impiegati base 'dell'intera retribuzione (stipendio e contingenza)' is read as the whole pay, the parenthesis naming its main items: General criterion (2026-12-06), worker-favourable reading. The operai 'primo giorno lavorativo di assenza' is the first sick day the engine pays. The impiegati integration is not due for an illness from 'eventi gravemente colposi imputabili all'impiegato': a rare finding of the employer, which the run does not presume (worker-favourable); the INPS indemnity stays due in any case.",
         "capability": "sickness"
       },
       {
         "kind": "info",
-        "text": "APPRENTICESHIP (Allegato 8, accordo 19 luglio 2012, pp. 119-123 of the 2021 compiled CCNL): the tracks describe the printed maximum terms (term_months 24, 30, 30, 36, 36, 36). A contract that states a shorter term (Apprentice.programme_months: 6 months less with a relevant diploma, 12 with a relevant degree, destinations V-VII; both titles 18 months less, General criterion (2026-12-06), worker-favourable reading) moves the halves with it: months_elapsed scales to the printed term. An absence over 30 days extends the term by its length: Apprentice.months_elapsed counts the months of service, so the absence does not advance the track.",
+        "text": "APPRENTICESHIP (Allegato 8, accordo 19 luglio 2012, pp. 119-123 of the 2021 compiled CCNL): the tracks describe the printed maximum terms (term_months 24, 30, 30, 36, 36, 36); the destination 2par115 has the track of the second level, which it belongs to (art. 10): level I for 24 months, a reading the text does not state. A contract that states a shorter term (Apprentice.programme_months: 6 months less with a relevant diploma, 12 with a relevant degree, destinations V-VII; both titles 18 months less, General criterion (2026-12-06), worker-favourable reading) moves the halves with it: months_elapsed scales to the printed term. An absence over 30 days extends the term by its length: Apprentice.months_elapsed counts the months of service, so the absence does not advance the track.",
         "capability": "base_salary"
       },
       {
@@ -162,6 +162,16 @@
       {
         "kind": "info",
         "text": "TERMINATION NOTICE (art. 57 of the CCNL of 31 May 2011, CNEL 105782, not touched by the renewals of 2021 and 2025): operai 15 days on dismissal, 7 on resignation; impiegati and quadri by level and service (up to 5, up to 10, over 10 years), resignation half of the dismissal term, a half day rounded down (general criterion of 2026-12-06); from the middle or the end of the month. The recipient's right to end the notice early, its counting in the seniority and the job-search leave are not modelled."
+      },
+      {
+        "kind": "info",
+        "capability": "tfr",
+        "text": "TFR (art. 55, CNEL 105782 p. 71): the list is closed (\"tassativamente\"): the overtime is out; the premiums of night and holiday work are in when regular (point 7, \"indennità che abbiano carattere non occasionale\"; art. 38 names the TFR for the continuous night work); the 28% of the supplementary hours already holds their TFR (art. 33). The EDR, which the list does not name, stays in as a pay of every month (point 7); on the other reading the TFR is 0.77 a month lower."
+      },
+      {
+        "kind": "info",
+        "capability": "extra_month",
+        "text": "EXTRA MONTHS IN THE PROBATION (arts. 20-21, CNEL 105782 p. 41): the twelfths for who starts or ends in the year are for \"il lavoratore non in prova\", while art. 8 gives the worker on probation \"tutti i diritti e gli obblighi del presente contratto\". The file pays them in the probation too; on the other reading a worker who leaves within the probation loses, for each month over 15 days, 117.79 of the 13th and as much of the 14th at level 2 without seniority."
       },
       {
         "kind": "info",
@@ -864,17 +874,21 @@
             "section": "Art. 22, scatti biennali per impiegati",
             "quote": "Nel caso di passaggio di livello il dipendente mantiene l’importo in cifra degli aumenti maturati nel livello di provenienza."
           },
-          "transformation": "On a promotion (SeniorityFact.promotion) the scatti matured keep the amounts of the level of origin; the later ones take the new level's (kept_fixed).",
+          "transformation": "On a promotion (SeniorityFact.promotion) the scatti matured keep the amounts of the level of origin; the later ones take the new level's (kept_fixed). The sentence stands under \"SCATTI BIENNALI PER IMPIEGATI\"; the sector quota of the operai is \"nelle misure fisse riportate nella tabella\", by level (p. 42), so an operaio takes the quota of the new level from the promotion.",
           "extraction": {
             "method": "ai",
-            "model": "claude-opus-5-5",
-            "extraction_timestamp": "2026-12-07T15:00:00Z",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-24T22:09:55Z",
             "verified_by": "claude-opus-5-6",
-            "verified_at": "2026-12-23T00:00:00Z",
+            "verified_at": "2026-12-24T22:09:55Z",
             "verification_status": "verified",
-            "review_id": "2026-12-23-ai-multiservizi-cooperative-confapi"
+            "review_id": "2026-12-24-ai-multiservizi-cooperative-confapi-whole-text"
           }
-        }
+        },
+        "categories": [
+          "impiegato",
+          "quadro"
+        ]
       }
     },
     "accrual_rule": {
@@ -8613,6 +8627,53 @@
     },
     {
       "type": "under_classification",
+      "name": "destinazione_2par115",
+      "destination_levels": [
+        "2par115"
+      ],
+      "periods": [
+        {
+          "months_from": 0,
+          "months_until": 24,
+          "levels_below": 2
+        },
+        {
+          "months_from": 24,
+          "months_until": null,
+          "levels_below": 0
+        }
+      ],
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "filcams-multiservizi-2021",
+            "title": "2021 compiled CCNL, reproducing the 19 July 2012 apprenticeship agreement",
+            "kind": "associazione",
+            "url": "https://www.filcams.cgil.it/GetMedia.aspx?id=7bef7b20933046cdac04bba6babe5cc5&s=0",
+            "published_on": "2021-06-08",
+            "sha256": "ca01d1213d006e18f2955501a333393f548b4398fac85ff37837510ae664593f"
+          },
+          "page": "120, 122",
+          "section": "Allegato 8, Durata; Trattamento economico",
+          "quote": "II      livello          24 mesi [...] Gli apprendisti con destinazione finale al secondo livello saranno inquadrati al primo livello per tutto il periodo."
+        },
+        "transformation": "The parameter 115 is a pay of the second level (art. 10, \"inquadrati al secondo livello con parametro 115\"), so the destination is the second level: 24 months at level I, then 2par115. The compiled annex reproduces the 19 July 2012 agreement. The periods describe the printed maximum term (term_months); a contract that states a shorter one (Apprentice.programme_months: 6 months less with a relevant diploma, 12 with a relevant degree, destinations V-VII) moves the halves with it. An absence over 30 days extends the term: months_elapsed counts the months of service, not the absence.",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-24T22:09:55Z",
+          "effective_from": "2012-07-20",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-24T22:09:55Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-24-ai-multiservizi-cooperative-confapi-whole-text"
+        }
+      },
+      "term_months": 24
+    },
+    {
+      "type": "under_classification",
       "name": "destinazione_3",
       "destination_levels": [
         "3"
@@ -8879,7 +8940,7 @@
     "effective_until": null,
     "source": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/234754",
     "verification_status": "unverified",
-    "source_hash": "0c0956c39075d3a52d1ea9bf317103c4178654964f6599e565fea935f85cad18",
+    "source_hash": "3a0a4c4af90e25b68666424f5328b1a72ae6b434b3ca5b71c3d0ddedf7ae9d4e",
     "published_at": "2026-12-23",
     "source_type": "official_primary"
   },
@@ -9111,7 +9172,8 @@
               "verified_at": "2026-12-23T00:00:00Z",
               "review_id": "2026-12-23-ai-multiservizi-cooperative-confapi"
             }
-          }
+          },
+          "tfr": "excluded"
         },
         {
           "code": "OT_CLAUSOLA_FLESSIBILE",
@@ -9203,7 +9265,8 @@
               "verified_at": "2026-12-23T00:00:00Z",
               "review_id": "2026-12-23-ai-multiservizi-cooperative-confapi"
             }
-          }
+          },
+          "tfr": "excluded"
         }
       ],
       "supplement_bands": [
@@ -9222,7 +9285,7 @@
             ]
           },
           "base": "minimo_e_contingenza",
-          "hours_paid_apart": false,
+          "hours_paid_apart": true,
           "provenance": {
             "status": "verified",
             "location": {
@@ -9234,21 +9297,22 @@
                 "published_on": "2011-05-31",
                 "sha256": "e4be4aff27e6bd44f3d9bda9aa4ffceb42e2f80ba9af639cec99cdc42676e8f7"
               },
-              "page": "57",
-              "section": "Art. 38 Lavoro straordinario, notturno e festivo",
-              "quote": "5) lavoro compiuto nei giorni considerati festivi            50%"
+              "page": "57, 60",
+              "section": "Art. 38 Lavoro straordinario, notturno e festivo; art. 41 Ricorrenze festive",
+              "quote": "5) lavoro compiuto nei giorni considerati festivi            50% [...] Il trattamento di tutte le festività non lavorate, di cui al presente articolo è compreso nel trattamento retributivo mensile."
             },
             "extraction": {
               "method": "ai",
-              "model": "claude-opus-5-5",
-              "extraction_timestamp": "2026-11-09T23:38:44Z",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-24T22:09:55Z",
               "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-23T00:00:00Z",
+              "verified_at": "2026-12-24T22:09:55Z",
               "verification_status": "verified",
-              "review_id": "2026-12-23-ai-multiservizi-cooperative-confapi"
+              "review_id": "2026-12-24-ai-multiservizi-cooperative-confapi-whole-text"
             },
-            "transformation": "The printed percentage is applied to the hourly tabellare plus contingenza; the monthly divisor is 173."
-          }
+            "transformation": "The printed percentage is applied to the hourly tabellare plus contingenza; the monthly divisor is 173. The monthly pay holds the holidays not worked (art. 41), so the hours worked on one are paid on top of it, once, at the global hourly pay, as L. 260/1949 art. 5 c. 3 says too (\"la retribuzione per le ore di lavoro effettivamente prestate, con la maggiorazione per il lavoro festivo\"); the percentage is added to them."
+          },
+          "hour_on_ccnl_base": true
         },
         {
           "code": "MS_NOTTURNO",
@@ -9351,7 +9415,7 @@
             ]
           },
           "base": "minimo_e_contingenza",
-          "hours_paid_apart": false,
+          "hours_paid_apart": true,
           "provenance": {
             "status": "derived",
             "location": {
@@ -9363,19 +9427,23 @@
                 "published_on": "2011-05-31",
                 "sha256": "e4be4aff27e6bd44f3d9bda9aa4ffceb42e2f80ba9af639cec99cdc42676e8f7"
               },
-              "page": "57",
-              "section": "Art. 38 Lavoro straordinario, notturno e festivo",
-              "quote": "5) lavoro compiuto nei giorni considerati festivi 50% [...] Le suddette percentuali di maggiorazione non sono cumulabili, nel senso che la maggiore assorbe la minore."
+              "page": "57, 60",
+              "section": "Art. 38 Lavoro straordinario, notturno e festivo; art. 41 Ricorrenze festive",
+              "quote": "5) lavoro compiuto nei giorni considerati festivi 50% [...] Le suddette percentuali di maggiorazione non sono cumulabili, nel senso che la maggiore assorbe la minore. [...] Il trattamento di tutte le festività non lavorate, di cui al presente articolo è compreso nel trattamento retributivo mensile."
             },
             "extraction": {
               "method": "ai",
-              "model": "claude-opus-5-5",
-              "extraction_timestamp": "2026-11-16T00:00:00Z",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-24T22:09:55Z",
               "effective_from": "2021-06-01",
-              "verification_status": "unverified"
+              "verification_status": "unverified",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-24T22:09:55Z",
+              "review_id": "2026-12-24-ai-multiservizi-cooperative-confapi-whole-text"
             },
-            "transformation": "Night work on a holiday takes the holiday 50% alone, since the higher percentage absorbs the lower one (20% or 30% of night work); on the hourly tabellare plus contingenza, monthly divisor 173."
-          }
+            "transformation": "Night work on a holiday takes the holiday 50% alone, since the higher percentage absorbs the lower one (20% or 30% of night work); on the hourly tabellare plus contingenza, monthly divisor 173. The monthly pay holds the holidays not worked (art. 41), so the hours worked on one are paid on top of it, once, at the global hourly pay, as L. 260/1949 art. 5 c. 3 says too (\"la retribuzione per le ore di lavoro effettivamente prestate, con la maggiorazione per il lavoro festivo\"); the percentage is added to them."
+          },
+          "hour_on_ccnl_base": true
         },
         {
           "code": "MS_NOTTURNO_FESTIVO_TURNO",
@@ -9392,7 +9460,7 @@
             ]
           },
           "base": "minimo_e_contingenza",
-          "hours_paid_apart": false,
+          "hours_paid_apart": true,
           "provenance": {
             "status": "derived",
             "location": {
@@ -9404,19 +9472,23 @@
                 "published_on": "2011-05-31",
                 "sha256": "e4be4aff27e6bd44f3d9bda9aa4ffceb42e2f80ba9af639cec99cdc42676e8f7"
               },
-              "page": "57",
-              "section": "Art. 38 Lavoro straordinario, notturno e festivo",
-              "quote": "5) lavoro compiuto nei giorni considerati festivi 50% [...] Le suddette percentuali di maggiorazione non sono cumulabili, nel senso che la maggiore assorbe la minore."
+              "page": "57, 60",
+              "section": "Art. 38 Lavoro straordinario, notturno e festivo; art. 41 Ricorrenze festive",
+              "quote": "5) lavoro compiuto nei giorni considerati festivi 50% [...] Le suddette percentuali di maggiorazione non sono cumulabili, nel senso che la maggiore assorbe la minore. [...] Il trattamento di tutte le festività non lavorate, di cui al presente articolo è compreso nel trattamento retributivo mensile."
             },
             "extraction": {
               "method": "ai",
-              "model": "claude-opus-5-5",
-              "extraction_timestamp": "2026-11-16T00:00:00Z",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-24T22:09:55Z",
               "effective_from": "2021-06-01",
-              "verification_status": "unverified"
+              "verification_status": "unverified",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-24T22:09:55Z",
+              "review_id": "2026-12-24-ai-multiservizi-cooperative-confapi-whole-text"
             },
-            "transformation": "Night work on a holiday takes the holiday 50% alone, since the higher percentage absorbs the lower one (20% or 30% of night work); on the hourly tabellare plus contingenza, monthly divisor 173."
-          }
+            "transformation": "Night work on a holiday takes the holiday 50% alone, since the higher percentage absorbs the lower one (20% or 30% of night work); on the hourly tabellare plus contingenza, monthly divisor 173. The monthly pay holds the holidays not worked (art. 41), so the hours worked on one are paid on top of it, once, at the global hourly pay, as L. 260/1949 art. 5 c. 3 says too (\"la retribuzione per le ore di lavoro effettivamente prestate, con la maggiorazione per il lavoro festivo\"); the percentage is added to them."
+          },
+          "hour_on_ccnl_base": true
         }
       ],
       "hourly_base_provenance": {
@@ -9473,7 +9545,42 @@
             "review_id": "2026-12-23-ai-multiservizi-cooperative-confapi"
           }
         }
-      }
+      },
+      "week_divisors": [
+        {
+          "weekly_hours": 45,
+          "divisor": "194.625",
+          "pay_share": "1.125",
+          "direct_proportion": true,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-k511-105782",
+                "title": "CCNL imprese esercenti servizi di pulizia e servizi integrati/multiservizi, testo definitivo 31 maggio 2011 (CNEL K511, deposito 105782)",
+                "kind": "cnel",
+                "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/105782",
+                "published_on": "2011-05-31",
+                "sha256": "e4be4aff27e6bd44f3d9bda9aa4ffceb42e2f80ba9af639cec99cdc42676e8f7"
+              },
+              "page": "40, 50",
+              "section": "Art. 19 Determinazione del trattamento economico; art. 32 Orario di lavoro dei lavoratori discontinui",
+              "quote": "La retribuzione mensile e il trattamento relativo agli istituti contrattuali aventi carattere economico, sono il corrispettivo di una prestazione articolata su 40 ore settimanali. [...] Per i lavoratori rientranti nel presente articolo l'orario di lavoro contrattuale è fissato nella misura di 45 ore settimanali. La maggiorazione per lavoro straordinario si applica a partire dalla 46° ora settimanale."
+            },
+            "transformation": "The monthly pay is for 40 hours (art. 19), so the discontinuous worker on 45 hours is paid it x 45/40, and the hour stays the same: 173 x 45/40 = 194.625. The same share goes to the seniority and to the hours of the permits, art. 19 naming all the \"istituti contrattuali aventi carattere economico\". No premium on hours 41-45. Worker-favourable reading; on the other one the monthly pay of the table is for the 45 hours, 176.69 less a month at level 2 without seniority since October 2026.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-24T22:09:55Z",
+              "effective_from": "2025-06-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-24T22:09:55Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-24-ai-multiservizi-cooperative-confapi-whole-text"
+            }
+          }
+        }
+      ]
     },
     "absence_rules": {
       "daily_divisor_method": "by_22",
@@ -9735,7 +9842,7 @@
     "sickness_rules": {
       "carenza_integration_rate": "1",
       "full_pay_integration_rate": "1",
-      "max_duration_days": 360,
+      "max_duration_days": 365,
       "net_basis": true,
       "day_bands": [
         {
@@ -9751,7 +9858,7 @@
         },
         {
           "day_from": 271,
-          "day_until": 361,
+          "day_until": 366,
           "integration_rate": "0"
         }
       ],
@@ -9770,7 +9877,7 @@
           "section": "Art. 51, trattamento economico per gli operai",
           "quote": "a) a partire dal primo giorno lavorativo di assenza e fino al 180° giorno, un'integrazione del trattamento INPS fino a raggiungere il 100% della retribuzione globale (art. 18, ultimo comma) netta;\nb) dal 181° giorno al 270° corresponsione del 50% della retribuzione globale."
         },
-        "transformation": "Operai: days 1-180 at 100% of the net global pay (net_basis), days 181-270 at 50% of the gross (gross_basis), nothing from day 271 to the end of the comporto: 'in complesso 12 mesi di assenza nell'arco di 36 mesi consecutivi' (p. 8), 360 days of 30-day months. The text is that of the renewal of 8 June 2021 (CNEL 139292 pp. 22-24).",
+        "transformation": "Operai: days 1-180 at 100% of the net global pay (net_basis), days 181-270 at 50% of the gross (gross_basis), nothing from day 271 to the end of the comporto: 'in complesso 12 mesi di assenza nell'arco di 36 mesi consecutivi' (p. 8), 365 days, a year, and not 360 of 30-day months: the longer reading. The text is that of the renewal of 8 June 2021 (CNEL 139292 pp. 22-24).",
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-6",
@@ -9786,7 +9893,7 @@
         {
           "seniority_months_from": 0,
           "window_months": 36,
-          "comporto_days": 360
+          "comporto_days": 365
         }
       ]
     },
@@ -9894,7 +10001,7 @@
         "carenza_integration_rate": "1",
         "full_pay_integration_rate": "1",
         "net_basis": false,
-        "max_duration_days": 360,
+        "max_duration_days": 365,
         "day_bands": [
           {
             "day_from": 1,
@@ -9903,7 +10010,7 @@
           },
           {
             "day_from": 151,
-            "day_until": 361,
+            "day_until": 366,
             "integration_rate": "0.5"
           }
         ],
@@ -9911,7 +10018,7 @@
           {
             "seniority_months_from": 0,
             "window_months": 36,
-            "comporto_days": 360
+            "comporto_days": 365
           }
         ],
         "provenance": {
@@ -9929,7 +10036,7 @@
             "section": "Art. 51, trattamento economico per gli impiegati",
             "quote": "corresponsione, ad integrazione dei trattamenti INPS, dell'intera retribuzione (stipendio e contingenza) per 5 mesi e della metà di essa per gli altri 7 mesi."
           },
-          "transformation": "Impiegati not in probation: gross pay, five 30-day months whole (days 1-150), seven at half (days 151-360). General criterion (2026-12-06), worker-favourable reading: 'stipendio e contingenza' names the main items of the whole pay; on the two alone a scatto or a superminimo would stay out. The text is that of the renewal of 8 June 2021 (CNEL 139292 pp. 22-24).",
+          "transformation": "Impiegati not in probation: gross pay, five 30-day months whole (days 1-150), seven at half (days 151-365). General criterion (2026-12-06), worker-favourable reading: 'stipendio e contingenza' names the main items of the whole pay; on the two alone a scatto or a superminimo would stay out. The text is that of the renewal of 8 June 2021 (CNEL 139292 pp. 22-24). The 12 months of the comporto are 365 days, a year, and not 360 of 30-day months: the longer reading; the five months whole stay 150 days, since the periods of illness are added up.",
           "extraction": {
             "method": "ai",
             "model": "claude-opus-5-6",
@@ -9939,6 +10046,59 @@
             "verified_by": "claude-opus-5-6",
             "verified_at": "2026-12-23T00:00:00Z",
             "review_id": "2026-12-23-ai-multiservizi-cooperative-confapi"
+          }
+        },
+        "after_probation": true
+      },
+      "quadro": {
+        "carenza_integration_rate": "1",
+        "full_pay_integration_rate": "1",
+        "net_basis": false,
+        "max_duration_days": 365,
+        "day_bands": [
+          {
+            "day_from": 1,
+            "day_until": 151,
+            "integration_rate": "1"
+          },
+          {
+            "day_from": 151,
+            "day_until": 366,
+            "integration_rate": "0.5"
+          }
+        ],
+        "comporto_windows": [
+          {
+            "seniority_months_from": 0,
+            "window_months": 36,
+            "comporto_days": 365
+          }
+        ],
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "cnel-k511-105782",
+              "title": "CCNL imprese esercenti servizi di pulizia e servizi integrati/multiservizi, testo definitivo 31 maggio 2011 (CNEL K511, deposito 105782)",
+              "kind": "cnel",
+              "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/105782",
+              "published_on": "2011-05-31",
+              "sha256": "e4be4aff27e6bd44f3d9bda9aa4ffceb42e2f80ba9af639cec99cdc42676e8f7"
+            },
+            "page": "20",
+            "section": "Art. 10, Quadri, point 7",
+            "quote": "Per quanto qui non espressamente contemplato si fa concorde rinvio alle disposizioni proprie per la categoria degli impiegati."
+          },
+          "transformation": "The quadri have the rule of the impiegati of art. 51: the gross pay whole for five months and half for seven, after the probation. From day 151 to day 180 the half is below the INPS indemnity and adds nothing to it, where the operai would have the whole pay; from day 271 the quadri still have the half.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-24T22:09:55Z",
+            "effective_from": "2025-06-01",
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-24T22:09:55Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-24-ai-multiservizi-cooperative-confapi-whole-text"
           }
         },
         "after_probation": true
@@ -10581,6 +10741,82 @@
           }
         }
       }
+    },
+    "fine_caps": [
+      {
+        "levels": [
+          "1",
+          "2",
+          "2par115",
+          "3",
+          "4par125",
+          "4",
+          "5",
+          "6",
+          "7",
+          "Q"
+        ],
+        "hours": "3",
+        "of_minimum": true,
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "cnel-k511-105782",
+              "title": "CCNL imprese esercenti servizi di pulizia e servizi integrati/multiservizi, testo definitivo 31 maggio 2011 (CNEL K511, deposito 105782)",
+              "kind": "cnel",
+              "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/105782",
+              "published_on": "2011-05-31",
+              "sha256": "e4be4aff27e6bd44f3d9bda9aa4ffceb42e2f80ba9af639cec99cdc42676e8f7"
+            },
+            "page": "63",
+            "section": "Art. 46 Sanzioni disciplinari, c)",
+            "quote": "c) multa non superiore a tre ore di retribuzione oraria calcolata sul minimo tabellare;"
+          },
+          "transformation": "Three hours of the minimo tabellare over 173, below the four hours of art. 7 c. 4 L. 300/1970.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-24T22:09:55Z",
+            "effective_from": "2025-06-01",
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-24T22:09:55Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-24-ai-multiservizi-cooperative-confapi-whole-text"
+          }
+        }
+      }
+    ],
+    "supplement_tfr": {
+      "overtime": "excluded",
+      "premiums": "if_regular",
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "cnel-k511-105782",
+            "title": "CCNL imprese esercenti servizi di pulizia e servizi integrati/multiservizi, testo definitivo 31 maggio 2011 (CNEL K511, deposito 105782)",
+            "kind": "cnel",
+            "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/105782",
+            "published_on": "2011-05-31",
+            "sha256": "e4be4aff27e6bd44f3d9bda9aa4ffceb42e2f80ba9af639cec99cdc42676e8f7"
+          },
+          "page": "57, 71",
+          "section": "Art. 55 Trattamento di fine rapporto; art. 38",
+          "quote": "Sono elementi utili ai fini della determinazione del trattamento di fine rapporto di lavoro gli istituti tassativamente sotto indicati. [...] 7) indennità che abbiano carattere non occasionale;"
+        },
+        "transformation": "The list is closed (\"tassativamente\") and does not name the overtime: out. The premiums of night and holiday work are in when they are not occasional (point 7); art. 38 says it of the continuous night work (\"la relativa maggiorazione dovrà essere computata nei seguenti istituti contrattuali: [...] e) TFR\").",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-24T22:09:55Z",
+          "effective_from": "2025-06-01",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-24T22:09:55Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-24-ai-multiservizi-cooperative-confapi-whole-text"
+        }
+      }
     }
   },
   "verification": {
@@ -10669,6 +10905,44 @@
         "findings": [
           "The injury rule of the operai paid an impiegato too: the whole pay past the fifth month and in the probation, where the clause gives half and nothing.",
           "The four months of whole pay of the impiegate in maternity were not in the file."
+        ]
+      },
+      {
+        "id": "2026-12-24-ai-multiservizi-cooperative-confapi-whole-text",
+        "date": "2026-12-24",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "The clauses this file shares with the CCNL of 2011, read whole for the companies of ANIP: pay of the holidays worked, sickness of the quadri, promotion of the operai, fines, TFR, discontinuous workers, comporto, apprentices of 2par115.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.time_supplements.supplement_bands",
+          "work_rules.time_supplements.week_divisors",
+          "work_rules.sickness_rules",
+          "work_rules.sickness_rules_by_category",
+          "work_rules.fine_caps",
+          "work_rules.supplement_tfr",
+          "parameters.seniority_increments.on_promotion",
+          "apprenticeship[destinazione_2par115]",
+          "levels[*].base_salary"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/105782",
+            "sha256": "e4be4aff27e6bd44f3d9bda9aa4ffceb42e2f80ba9af639cec99cdc42676e8f7"
+          },
+          {
+            "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/234754",
+            "sha256": "c48ac1d26759f53553270b626d7acddcb35621707554d8a7e7306f48bf29976d"
+          }
+        ],
+        "findings": [
+          "Arts. 38 and 41 (pp. 57, 60): the hours worked on a public holiday are paid on top of the monthly pay, with the 50%; the file paid the 50% alone.",
+          "Art. 10, Quadri, point 7 (p. 20): the quadri have the sick pay of the impiegati; the file gave them that of the operai.",
+          "Art. 22 (pp. 41-42): only the impiegati keep the scatti of the old level; an operaio takes the quota of the new one.",
+          "Art. 46 c (p. 63): the fine is at most three hours of the minimo tabellare; the engine allowed the four of the law.",
+          "Arts. 19 and 32 (pp. 40, 50): 45 hours of a discontinuous worker are paid x 45/40.",
+          "Art. 51: the comporto of 12 months is 365 days, not 360."
         ]
       }
     ]
