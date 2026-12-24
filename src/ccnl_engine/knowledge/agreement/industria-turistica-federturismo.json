@@ -13838,7 +13838,7 @@
     "effective_until": null,
     "source": "https://www.federturismo.it/it/documenti/documenti/12210-circolare-tabelle-retributive-ccnl-news-16-gennaio-2025/file.html",
     "verification_status": "unverified",
-    "source_hash": "00340ba65b7a04885203c190f28736a89d769034da11d36082198ebbef61225c",
+    "source_hash": "494cfe90ccd9ed11ec7542ed8245f1cd035c6c9047960d5d6b6f7562af3557da",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -15627,7 +15627,7 @@
           "section": "Art. 196 - Missioni (Titolo XI, imprese di viaggi e turismo e congressi)",
           "quote": "L’impresa ha facoltà di inviare il personale in missione temporanea fuori dalla propria sede. In tal caso al personale compete oltre alle normali spettanze: a) il rimborso delle spese di viaggio effettivamente sostenute; b) il rimborso delle spese di vitto e di alloggio a pié di lista, quando la durata della trasferta obblighi il dipendente a sostenere tali spese; c) il rimborso di eventuali altre spese sostenute in stretta relazione all’espletamento della missione sempre che autorizzate e comprovate (postali, telefoniche e simili); d) un’indennità di trasferta pari al quindici per cento di un ventiseiesimo della retribu- zione mensile per ogni giornata intera di assenza; per le assenze inferiori alle venti- quattro ore, ma superiori alle sei ore, spetterà il dieci per cento di un ventiseiesimo della retribuzione mensile. Nei confronti del personale le cui mansioni comportino viaggi abituali, la misura dell’indennità di trasferta sarà in ogni caso pari al dieci per cento calcolato come sopra. [...] In caso di trasferta fuori del territorio nazionale, fermo restando il rimborso di cui ai precedenti punti a), b) e c) per quanto riguarda l’indennità prevista al punto d), la stessa resta stabilita nel venti per cento calcolato come sopra."
         },
-        "transformation": "Imprese di viaggi e turismo e congressi only (Titolo XI): d) 15% of a twenty-sixth of the monthly pay for each whole day away (rate 0.15, divisor 26, base the pay of art. 106); a day under 24 hours but over 6 pays 10% (partial_from_hours 6, partial_rate 0.10), none at or below 6 hours; habitual travel 10% \"in ogni caso\" (habitual_rate), on a whole or partial day and abroad too; abroad 20% (abroad_rate). The other comparti set no travel allowance (the text has no other clause on trasferta or missione): their employers refund the costs and pay none. Not modelled: the company diaria for tour escorts and the option for better treatments in force, which are the caller's daily_amount. The TFR treatment is not stated: the event states it. The renewal of 21 December 2024 (https://www.federturismo.it/it/documenti/documenti/12209-accordo-rinnovo-ccnl-industria-turistica-2024/file.html, sha256 907e59b80a8244730f63f163caf9d382d32526baea6e184e43814905717e0696, scanned) does not amend artt. 81, 85, 86, 106-109, 174, 176, 182, 192-196, 237, 263, 265, 337, 339 or Allegato 9: its OCR, read page by page, was searched for these article numbers and for the night, holiday, Sunday and travel keywords.",
+        "transformation": "Imprese di viaggi e turismo e congressi only (Titolo XI): d) 15% of a twenty-sixth of the monthly pay for each whole day away (rate 0.15, divisor 26, base the pay of art. 106); a day under 24 hours but over 6 pays 10% (partial_from_hours 6, partial_rate 0.10), none at or below 6 hours; habitual travel 10% \"in ogni caso\" (habitual_rate), on a whole or partial day and abroad too; abroad 20% (abroad_rate). The other comparti set no travel allowance (the text has no other clause on trasferta or missione): their employers refund the costs and pay none. Not modelled: the company diaria for tour escorts and the option for better treatments in force, which are the caller's daily_amount. The TFR treatment is not stated: the event states it. The renewal of 21 December 2024 (https://www.federturismo.it/it/documenti/documenti/12209-accordo-rinnovo-ccnl-industria-turistica-2024/file.html, sha256 907e59b80a8244730f63f163caf9d382d32526baea6e184e43814905717e0696, scanned) does not amend artt. 81, 85, 86, 106-109, 174, 176, 182, 192-196, 237, 263, 265, 337, 339 or Allegato 9: its OCR, read page by page, was searched for these article numbers and for the night, holiday, Sunday and travel keywords. Arts. 197 and 198 (PDF pp. 174-175), the transfer of residence: 'ad un’indennità pari ad una mensilità della normale retribuzione (esclusi gli assegni familiari)' for the worker with a family, 'ridotta al cinquanta per cento' for the others: relocation_months. The refunds of the journey, the removal and the lost rent are the caller's, on the documents. The assegni familiari left out are the family allowances of the time, no item of the engine's month.",
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-5",
@@ -15638,6 +15638,11 @@
           "verification_status": "verified",
           "review_id": "2026-11-28-ai-industria-turistica-federturismo-close"
         }
+      },
+      "relocation_months": {
+        "alone": "0.5",
+        "family": "1",
+        "superminimi": true
       }
     },
     "capability_basis": {
@@ -19188,6 +19193,37 @@
             "model": "claude-opus-5-6",
             "extraction_timestamp": "2026-12-24T18:00:00Z",
             "effective_from": "2025-01-01",
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-24T18:00:00Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-24-ai-industria-turistica-federturismo-whole-text"
+          }
+        }
+      },
+      "military_recall": {
+        "inps_pays_directly": [
+          "impiegato"
+        ],
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "2019-12031-ccnl-industria-turistica-federturismo-testo-ufficiale-2016-file-html",
+              "title": "CCNL Industria Turistica, testo definitivo 14 novembre 2016 (Federturismo Confindustria)",
+              "kind": "associazione",
+              "url": "https://www.federturismo.it/it/documenti/news-2019/12031-ccnl-industria-turistica-federturismo-testo-ufficiale-2016/file.html",
+              "sha256": "2c01fa555644de38b31a327c517edd8f2888545a41a9b28f20eeccdecf0758fc"
+            },
+            "page": "135",
+            "section": "Art. 136 - Richiamo alle armi",
+            "quote": "Tale periodo va computato nella anzianità di servizio ai soli effetti della indennità di anzianità in vigore fino alla data del 31 maggio 1982, nonché degli scatti di anzianità e del preavviso. Durante il periodo di richiamo alle armi tutto il personale avrà diritto al trattamento previsto dalla legge 10 giugno 1940, n. 653"
+          },
+          "transformation": "The recall days are deducted; they accrue no ferie and no extra months, the period counting for the scatti and the notice alone. The indemnity is that of L. 653/1940. DECLARED READING on two points the clause leaves open. The payer: INPS pays the impiegati of the commerce directly (INPS service page on the indemnity, updated 31 January 2025), and L. 88/1989 art. 49 c. 1 d) counts the tourism firms among the commercial ones; the quadri go with the impiegati, the employer advances it to the operai and offsets it. The TFR: the clause does not name it, where the CCNL Terziario with the same words keeps the pay of the days in it: kept here too, in favour of the worker.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-24T18:00:00Z",
+            "effective_from": "2016-11-14",
             "verified_by": "claude-opus-5-6",
             "verified_at": "2026-12-24T18:00:00Z",
             "verification_status": "verified",

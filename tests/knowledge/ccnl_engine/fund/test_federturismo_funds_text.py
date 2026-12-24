@@ -154,7 +154,9 @@ def _term(month: int, *, term: date, opted: bool = True) -> dict[str, str]:
     result = run(
         month,
         period=EmploymentPeriod(
-            date(2026, 6, 1), ended, TerminationCause.MUTUAL_AGREEMENT if ended else None
+            date(2026, 6, 1),
+            ended,
+            TerminationCause.MUTUAL_AGREEMENT if ended else None,
         ),
         employment={
             "contract_type": FixedTerm(renewals=0, term_ends_on=term),

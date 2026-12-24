@@ -128,7 +128,10 @@ def _paid(result: PeriodResult) -> dict[str, str]:
         ("parchi", {"crnz": _WHOLE, "inps": _INPS, "intg": "213.13"}),
         ("imprese_viaggi_turismo", {"crnz": _TRAVEL, "inps": _INPS, "intg": "258.46"}),
         ("agenzie_viaggio_minori", {"crnz": "189.60", "inps": _INPS, "intg": "248.52"}),
-        ("aziende_intrattenimento", {"crnz": "207.30", "inps": _INPS, "intg": "362.09"}),
+        (
+            "aziende_intrattenimento",
+            {"crnz": "207.30", "inps": _INPS, "intg": "362.09"},
+        ),
         ("stabilimenti_balneari", {"crnz": _WHOLE, "inps": _INPS, "intg": "414.04"}),
         ("pubblici_esercizi", {"crnz": _WHOLE, "inps": "1388.02"}),
     ],

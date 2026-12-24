@@ -3,6 +3,57 @@
   "ccnl_id": "industria-turistica-federturismo",
   "requirements": [
     {
+      "id": "annual_leave_longer_unpaid",
+      "institute": "annual_leave",
+      "variant": "longer_unpaid",
+      "source": {
+        "document_id": "federturismo-ccnl-2016-11-14",
+        "section": "Articolo 177"
+      },
+      "discriminant": "longer_unpaid",
+      "rule": "src/ccnl_engine/knowledge/agreement/industria-turistica-federturismo.json#work_rules.absence_rules",
+      "calculation": "annual_leave",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_federturismo_leaves_text.py::test_every_working_day_of_an_absence_is_a_quota"
+      ],
+      "remediation": "Stated as an unpaid absence. Recheck the linked tests against arts. 177 and 340 (2016 text, PDF p. 159 and 255) when the text changes"
+    },
+    {
+      "id": "annual_leave_recall_expenses",
+      "institute": "annual_leave",
+      "variant": "recall_expenses",
+      "source": {
+        "document_id": "federturismo-ccnl-2016-11-14",
+        "section": "Articoli 88 e 195"
+      },
+      "discriminant": "recall_expenses",
+      "rule": "ccnl/industria-turistica-federturismo:annual_leave",
+      "calculation": "annual_leave",
+      "state": "not_applicable",
+      "scenarios": [],
+      "remediation": "A refund of the documented costs of a recall: the caller states it as an expense refund"
+    },
+    {
+      "id": "annual_leave_twenty_six_days",
+      "institute": "annual_leave",
+      "variant": "twenty_six_days",
+      "source": {
+        "document_id": "federturismo-ccnl-2016-11-14",
+        "section": "Articolo 88"
+      },
+      "discriminant": "twenty_six_days",
+      "rule": "src/ccnl_engine/knowledge/agreement/industria-turistica-federturismo.json#work_rules.leave_rules.ferie",
+      "calculation": "annual_leave",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/leave/test_federturismo_leave_text.py::test_six_months_of_permits_and_of_ferie[strutture_alberghiere-None-52]",
+        "tests/knowledge/ccnl_engine/leave/test_federturismo_leave_text.py::test_a_month_worked_in_part_gives_its_twenty_sixths",
+        "tests/knowledge/ccnl_engine/leave/test_federturismo_leave_text.py::test_the_leave_left_is_paid_at_the_end"
+      ],
+      "remediation": "Recheck the linked tests against art. 88 (2016 text, PDF p. 106) when the text changes"
+    },
+    {
       "id": "apprenticeship_artisan_duration",
       "institute": "apprenticeship",
       "variant": "artisan_duration",
@@ -11,11 +62,15 @@
         "section": "Allegato 4 ter"
       },
       "discriminant": "artisan_duration",
-      "rule": "ccnl/industria-turistica-federturismo:apprenticeship",
+      "rule": "src/ccnl_engine/knowledge/agreement/industria-turistica-federturismo.json#apprenticeship",
       "calculation": "apprenticeship",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Artisan-equivalent apprentice jobs: 48 months B2/C1; 42 months C2."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/apprenticeship/test_federturismo_apprentices_text.py::test_a_long_apprenticeship_matures_an_increment[B2-professionalizzante_1_sotto-strutture_alberghiere-expected0]",
+        "tests/knowledge/ccnl_engine/apprenticeship/test_federturismo_apprentices_text.py::test_a_long_apprenticeship_matures_an_increment[B2-professionalizzante_2_sotto-strutture_alberghiere-expected1]",
+        "tests/knowledge/ccnl_engine/apprenticeship/test_federturismo_apprentices_text.py::test_a_long_apprenticeship_matures_an_increment[C2-professionalizzante_1_sotto-imprese_viaggi_turismo-expected2]"
+      ],
+      "remediation": "The engine takes the months the caller states (Apprentice.programme_months, months_elapsed) and sets no maximum length: the 48 and 42 months of the annex are of the individual plan. What they change in the pay is the increment matured after the 36th month. Recheck the linked tests against Allegato 4 ter (2016 text, PDF p. 306) when the text changes"
     },
     {
       "id": "apprenticeship_out_of_shift_training",
@@ -26,11 +81,13 @@
         "section": "Allegato 15 Articolo 3"
       },
       "discriminant": "out_of_shift_training",
-      "rule": "ccnl/industria-turistica-federturismo:apprenticeship",
+      "rule": "src/ccnl_engine/knowledge/agreement/industria-turistica-federturismo.json#work_rules.paid_training",
       "calculation": "apprenticeship",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Pay out-of-shift training hours at ordinary rate."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/personal_withholding/test_federturismo_withholdings_text.py::test_the_training_out_of_the_shift_is_paid_plain"
+      ],
+      "remediation": "Recheck the linked tests against Allegato 15 art. 3 and art. 42 (2016 text, PDF p. 346 and 76) when the text changes"
     },
     {
       "id": "apprenticeship_qualified_duration",
@@ -41,11 +98,14 @@
         "section": "Allegato 15 Articolo 2"
       },
       "discriminant": "qualified_duration",
-      "rule": "ccnl/industria-turistica-federturismo:apprenticeship",
+      "rule": "src/ccnl_engine/knowledge/agreement/industria-turistica-federturismo.json#apprenticeship",
       "calculation": "apprenticeship",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Apprenticeship maximum 36 months B2/C1/C2/C3 and 30 months D1."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/apprenticeship/test_federturismo_apprentices_text.py::test_the_qualified_pay_starts_after_the_training[None-1601.00]",
+        "tests/knowledge/ccnl_engine/apprenticeship/test_federturismo_apprentices_text.py::test_the_qualified_pay_starts_after_the_training[ends1-1706.59]"
+      ],
+      "remediation": "The length is of the individual plan and the caller states it; at its end the pay is that of the level. Recheck the linked tests against Allegato 15 art. 2 (2016 text, PDF p. 344) when the text changes"
     },
     {
       "id": "apprenticeship_seasonal_cycles",
@@ -56,11 +116,15 @@
         "section": "Allegato 5"
       },
       "discriminant": "seasonal_cycles",
-      "rule": "ccnl/industria-turistica-federturismo:apprenticeship",
+      "rule": "src/ccnl_engine/knowledge/agreement/industria-turistica-federturismo.json#apprenticeship[cicli_stagionali]",
       "calculation": "apprenticeship",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Seasonal apprentices: at least four annual cycles of four months, at most 54 months overall."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/apprenticeship/test_federturismo_apprentices_text.py::test_the_seasons_step_up_at_the_third[0-1601.00]",
+        "tests/knowledge/ccnl_engine/apprenticeship/test_federturismo_apprentices_text.py::test_the_seasons_step_up_at_the_third[7-1601.00]",
+        "tests/knowledge/ccnl_engine/apprenticeship/test_federturismo_apprentices_text.py::test_the_seasons_step_up_at_the_third[8-1706.59]"
+      ],
+      "remediation": "Four seasons of four months at least: Apprentice.programme_months holds the whole programme and the step comes at its half. Recheck the linked tests against Allegato 5 (2016 text, PDF p. 307) when the text changes"
     },
     {
       "id": "apprenticeship_seasonal_grade",
@@ -71,11 +135,35 @@
         "section": "Allegato 5"
       },
       "discriminant": "seasonal_grade",
-      "rule": "ccnl/industria-turistica-federturismo:apprenticeship",
+      "rule": "src/ccnl_engine/knowledge/agreement/industria-turistica-federturismo.json#apprenticeship[cicli_stagionali]",
       "calculation": "apprenticeship",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "First two seasonal cycles one grade below target; subsequent cycles target grade."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/apprenticeship/test_federturismo_apprentices_text.py::test_the_seasons_step_up_at_the_third[0-1601.00]",
+        "tests/knowledge/ccnl_engine/apprenticeship/test_federturismo_apprentices_text.py::test_the_seasons_step_up_at_the_third[7-1601.00]",
+        "tests/knowledge/ccnl_engine/apprenticeship/test_federturismo_apprentices_text.py::test_the_seasons_step_up_at_the_third[8-1706.59]",
+        "tests/knowledge/ccnl_engine/apprenticeship/test_federturismo_apprentices_text.py::test_the_levels_an_apprentice_can_reach[professionalizzante_2_sotto-levels0]",
+        "tests/knowledge/ccnl_engine/apprenticeship/test_federturismo_apprentices_text.py::test_the_levels_an_apprentice_can_reach[professionalizzante_1_sotto-levels1]",
+        "tests/knowledge/ccnl_engine/apprenticeship/test_federturismo_apprentices_text.py::test_the_levels_an_apprentice_can_reach[professionalizzante_0_sotto-levels2]"
+      ],
+      "remediation": "Recheck the linked tests against Allegato 5 (2016 text, PDF p. 308) when the text changes"
+    },
+    {
+      "id": "apprenticeship_travel_54_months",
+      "institute": "apprenticeship",
+      "variant": "travel_54_months",
+      "source": {
+        "document_id": "federturismo-ccnl-2016-11-14",
+        "section": "Articolo 190"
+      },
+      "discriminant": "travel_54_months",
+      "rule": "src/ccnl_engine/knowledge/agreement/industria-turistica-federturismo.json#apprenticeship",
+      "calculation": "apprenticeship",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/apprenticeship/test_federturismo_apprentices_text.py::test_a_long_apprenticeship_matures_an_increment[C2-professionalizzante_1_sotto-imprese_viaggi_turismo-expected2]"
+      ],
+      "remediation": "The caller states the length of the programme. Recheck the linked tests against art. 190 (2016 text, PDF p. 172) when the text changes"
     },
     {
       "id": "apprenticeship_two_grade_lower",
@@ -88,9 +176,76 @@
       "discriminant": "two_grade_lower",
       "rule": "src/ccnl_engine/knowledge/agreement/industria-turistica-federturismo.json#apprenticeship[professionalizzante_2_sotto]",
       "calculation": "apprenticeship",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "The two-level under-classification track and engine apprenticeship/rules.py read the target level; collect a Federturismo-specific pytest node verifying the two-level wage against the signed text."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/apprenticeship/test_federturismo_apprentices_text.py::test_the_apprentice_is_paid_the_level_of_the_contract[professionalizzante_2_sotto-1539.69]",
+        "tests/knowledge/ccnl_engine/apprenticeship/test_federturismo_apprentices_text.py::test_the_apprentice_is_paid_the_level_of_the_contract[professionalizzante_1_sotto-1601.00]",
+        "tests/knowledge/ccnl_engine/apprenticeship/test_federturismo_apprentices_text.py::test_the_apprentice_is_paid_the_level_of_the_contract[professionalizzante_0_sotto-1706.59]",
+        "tests/knowledge/ccnl_engine/apprenticeship/test_federturismo_apprentices_text.py::test_no_level_is_two_below_d1"
+      ],
+      "remediation": "Recheck the linked tests against Allegato 15 art. 1 (2016 text, PDF p. 342) when the text changes"
+    },
+    {
+      "id": "base_salary_beach_low_categories",
+      "institute": "base_salary",
+      "variant": "beach_low_categories",
+      "source": {
+        "document_id": "federturismo-ccnl-2016-11-14",
+        "section": "Articolo 240"
+      },
+      "discriminant": "beach_low_categories",
+      "rule": "src/ccnl_engine/knowledge/agreement/industria-turistica-federturismo.json#levels[*].base_salary.by_subsector[stabilimenti_balneari_terza_quarta_categoria]",
+      "calculation": "base_salary",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_federturismo_comparto_pay_text.py::test_the_table_of_each_comparto_in_september_2026[aziende_intrattenimento-A1-2635.75]",
+        "tests/knowledge/ccnl_engine/compensation/test_federturismo_comparto_pay_text.py::test_the_table_of_each_comparto_in_september_2026[aziende_intrattenimento-C2-1831.56]",
+        "tests/knowledge/ccnl_engine/compensation/test_federturismo_comparto_pay_text.py::test_the_table_of_each_comparto_in_september_2026[aziende_intrattenimento-D2-1500.18]"
+      ],
+      "remediation": "The reduction stays the sum the article prints, never raised with the renewals; one published table scales it. Recheck the linked tests against art. 240 (2016 text, PDF p. 202) when the text changes"
+    },
+    {
+      "id": "base_salary_entertainment",
+      "institute": "base_salary",
+      "variant": "entertainment",
+      "source": {
+        "document_id": "federturismo-ccnl-2016-11-14",
+        "section": "Articolo 247"
+      },
+      "discriminant": "entertainment",
+      "rule": "src/ccnl_engine/knowledge/agreement/industria-turistica-federturismo.json#levels[*].base_salary.by_subsector[aziende_intrattenimento]",
+      "calculation": "base_salary",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_federturismo_comparto_pay_text.py::test_the_entertainment_table_takes_the_increases_of_the_renewal[2026-4-1796.56]",
+        "tests/knowledge/ccnl_engine/compensation/test_federturismo_comparto_pay_text.py::test_the_entertainment_table_takes_the_increases_of_the_renewal[2026-5-1831.56]",
+        "tests/knowledge/ccnl_engine/compensation/test_federturismo_comparto_pay_text.py::test_the_entertainment_table_takes_the_increases_of_the_renewal[2027-3-1831.56]",
+        "tests/knowledge/ccnl_engine/compensation/test_federturismo_comparto_pay_text.py::test_the_table_of_each_comparto_in_september_2026[aziende_intrattenimento-A1-2635.75]",
+        "tests/knowledge/ccnl_engine/compensation/test_federturismo_comparto_pay_text.py::test_the_table_of_each_comparto_in_september_2026[aziende_intrattenimento-C2-1831.56]",
+        "tests/knowledge/ccnl_engine/compensation/test_federturismo_comparto_pay_text.py::test_the_table_of_each_comparto_in_september_2026[aziende_intrattenimento-D2-1500.18]"
+      ],
+      "remediation": "The special part prints a table of its own with the night in it. The renewal and its circular do not reprint it: the engine adds the increases of the general table, our reading, which a published table of May 2026 confirms at four levels. Recheck at the next renewal"
+    },
+    {
+      "id": "base_salary_general_levels",
+      "institute": "base_salary",
+      "variant": "general_levels",
+      "source": {
+        "document_id": "federturismo-rinnovo-2024-12-21",
+        "section": "Parte economica"
+      },
+      "discriminant": "general_levels",
+      "rule": "src/ccnl_engine/knowledge/agreement/industria-turistica-federturismo.json#levels[*].base_salary",
+      "calculation": "base_salary",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_federturismo_pay_tables_text.py::test_each_firm_pays_its_table[hotel]",
+        "tests/knowledge/ccnl_engine/compensation/test_federturismo_pay_tables_text.py::test_each_firm_pays_its_table[none]",
+        "tests/knowledge/ccnl_engine/compensation/test_federturismo_comparto_pay_text.py::test_the_table_of_each_comparto_in_september_2026[aziende_intrattenimento-A1-2635.75]",
+        "tests/knowledge/ccnl_engine/compensation/test_federturismo_comparto_pay_text.py::test_the_table_of_each_comparto_in_september_2026[aziende_intrattenimento-C2-1831.56]",
+        "tests/knowledge/ccnl_engine/compensation/test_federturismo_comparto_pay_text.py::test_the_table_of_each_comparto_in_september_2026[aziende_intrattenimento-D2-1500.18]"
+      ],
+      "remediation": "The renewal states the increases at C2 and the circular of Federturismo of 16 January 2025, p. 1, the table of every level. Recheck the linked tests against both at the next renewal"
     },
     {
       "id": "base_salary_minor_hotels",
@@ -106,7 +261,8 @@
       "state": "implemented",
       "scenarios": [
         "tests/knowledge/ccnl_engine/compensation/test_federturismo_pay_tables_text.py::test_each_firm_pays_its_table[small-hotel-april]",
-        "tests/knowledge/ccnl_engine/compensation/test_federturismo_pay_tables_text.py::test_each_firm_pays_its_table[small-hotel-may]"
+        "tests/knowledge/ccnl_engine/compensation/test_federturismo_pay_tables_text.py::test_each_firm_pays_its_table[small-hotel-may]",
+        "tests/knowledge/ccnl_engine/compensation/test_federturismo_pay_tables_text.py::test_the_small_tables_are_the_full_ones_less_the_article[C2]"
       ],
       "remediation": "None: the collected CCNL-specific node checks the quoted value and applicability."
     },
@@ -124,9 +280,29 @@
       "state": "implemented",
       "scenarios": [
         "tests/knowledge/ccnl_engine/compensation/test_federturismo_pay_tables_text.py::test_each_firm_pays_its_table[small-agency-august]",
-        "tests/knowledge/ccnl_engine/compensation/test_federturismo_pay_tables_text.py::test_each_firm_pays_its_table[small-agency-september]"
+        "tests/knowledge/ccnl_engine/compensation/test_federturismo_pay_tables_text.py::test_each_firm_pays_its_table[small-agency-september]",
+        "tests/knowledge/ccnl_engine/compensation/test_federturismo_pay_tables_text.py::test_the_small_tables_are_the_full_ones_less_the_article[C2]"
       ],
       "remediation": "None: the collected CCNL-specific node checks the quoted value and applicability."
+    },
+    {
+      "id": "base_salary_public_low_categories",
+      "institute": "base_salary",
+      "variant": "public_low_categories",
+      "source": {
+        "document_id": "federturismo-ccnl-2016-11-14",
+        "section": "Articolo 270"
+      },
+      "discriminant": "public_low_categories",
+      "rule": "src/ccnl_engine/knowledge/agreement/industria-turistica-federturismo.json#levels[*].base_salary.by_subsector[pubblici_esercizi_terza_quarta_categoria]",
+      "calculation": "base_salary",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_federturismo_comparto_pay_text.py::test_the_table_of_each_comparto_in_september_2026[aziende_intrattenimento-A1-2635.75]",
+        "tests/knowledge/ccnl_engine/compensation/test_federturismo_comparto_pay_text.py::test_the_table_of_each_comparto_in_september_2026[aziende_intrattenimento-C2-1831.56]",
+        "tests/knowledge/ccnl_engine/compensation/test_federturismo_comparto_pay_text.py::test_the_table_of_each_comparto_in_september_2026[aziende_intrattenimento-D2-1500.18]"
+      ],
+      "remediation": "The reduction stays the sum the article prints, never raised with the renewals. Recheck the linked tests against art. 270 (2016 text, PDF p. 226-227) when the text changes"
     },
     {
       "id": "base_salary_small_camps_discount",
@@ -141,9 +317,47 @@
       "calculation": "base_salary",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_federturismo_pay_tables_text.py::test_each_firm_pays_its_table[small-campsite]"
+        "tests/knowledge/ccnl_engine/compensation/test_federturismo_pay_tables_text.py::test_each_firm_pays_its_table[small-campsite]",
+        "tests/knowledge/ccnl_engine/compensation/test_federturismo_pay_tables_text.py::test_the_small_tables_are_the_full_ones_less_the_article[C2]"
       ],
       "remediation": "None: the collected CCNL-specific node checks the quoted value and applicability."
+    },
+    {
+      "id": "base_salary_smaller_firms_other_rules",
+      "institute": "base_salary",
+      "variant": "smaller_firms_other_rules",
+      "source": {
+        "document_id": "federturismo-ccnl-2016-11-14",
+        "section": "Articolo 178"
+      },
+      "discriminant": "smaller_firms_other_rules",
+      "rule": "src/ccnl_engine/knowledge/agreement/industria-turistica-federturismo.json#meta.other_subsectors",
+      "calculation": "base_salary",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/agreement/test_federturismo_comparti_text.py::test_a_smaller_firm_is_named_with_its_comparto[agenzie_viaggio_minori]",
+        "tests/knowledge/ccnl_engine/agreement/test_federturismo_comparti_text.py::test_a_smaller_firm_is_named_with_its_comparto[alberghi_minori]",
+        "tests/knowledge/ccnl_engine/agreement/test_federturismo_comparti_text.py::test_a_smaller_firm_is_named_with_its_comparto[aria_aperta_minori]",
+        "tests/knowledge/ccnl_engine/agreement/test_federturismo_comparti_text.py::test_the_rules_of_a_smaller_firm_are_those_of_its_comparto[agenzie_viaggio_minori]",
+        "tests/knowledge/ccnl_engine/agreement/test_federturismo_comparti_text.py::test_the_rules_of_a_smaller_firm_are_those_of_its_comparto[pubblici_esercizi_terza_quarta_categoria]",
+        "tests/knowledge/ccnl_engine/agreement/test_federturismo_comparti_text.py::test_the_rules_of_a_smaller_firm_are_those_of_its_comparto[stabilimenti_balneari_terza_quarta_categoria]"
+      ],
+      "remediation": "Arts. 178, 203, 240, 270 and 341 lower the paga base and nothing else. Recheck when a new sub-sector is added"
+    },
+    {
+      "id": "base_salary_travel_promotion_excess",
+      "institute": "base_salary",
+      "variant": "travel_promotion_excess",
+      "source": {
+        "document_id": "federturismo-ccnl-2016-11-14",
+        "section": "Articolo 208"
+      },
+      "discriminant": "travel_promotion_excess",
+      "rule": "ccnl/industria-turistica-federturismo:base_salary",
+      "calculation": "base_salary",
+      "state": "not_applicable",
+      "scenarios": [],
+      "remediation": "The worker promoted with a pay above the new minimum keeps the excess: the caller states it as an individual element, which the engine pays and, when stated absorbable, lowers at the next increase"
     },
     {
       "id": "base_salary_travel_tranches",
@@ -172,11 +386,14 @@
         "section": "Finanziamento"
       },
       "discriminant": "employee_employer",
-      "rule": "ccnl/industria-turistica-federturismo:bilateral_funds",
+      "rule": "src/ccnl_engine/knowledge/agreement/industria-turistica-federturismo.json#parameters.employer_funds",
       "calculation": "bilateral_funds",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement 0.20% employee and 0.20% employer on TEM over fourteen months."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/fund/test_federturismo_funds_text.py::test_the_shares_of_the_bilateral_body_and_of_the_health_fund[2026-9-10.00]",
+        "tests/knowledge/ccnl_engine/fund/test_federturismo_funds_text.py::test_the_shares_of_the_bilateral_body_and_of_the_health_fund[2027-1-13.00]"
+      ],
+      "remediation": "Recheck the linked tests against the EBIT funding clause (2024 text, PDF p. 10) when the text changes"
     },
     {
       "id": "bilateral_funds_omission_wage",
@@ -187,11 +404,14 @@
         "section": "Art. 111"
       },
       "discriminant": "omission_wage",
-      "rule": "ccnl/industria-turistica-federturismo:bilateral_funds",
+      "rule": "src/ccnl_engine/knowledge/agreement/industria-turistica-federturismo.json#parameters.health_funds",
       "calculation": "bilateral_funds",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Pay 0.60% TEM per missed EBIT month with deferred-pay incidence."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/fund/test_federturismo_funds_text.py::test_an_employer_that_omits_a_fund_pays_the_worker[funds0-expected0]",
+        "tests/knowledge/ccnl_engine/fund/test_federturismo_funds_text.py::test_an_employer_that_omits_a_fund_pays_the_worker[funds1-expected1]"
+      ],
+      "remediation": "Recheck the linked tests against art. 111 (2024 text, PDF p. 26) when the text changes"
     },
     {
       "id": "bonus_pdr_company",
@@ -202,11 +422,13 @@
         "section": "Articolo 23"
       },
       "discriminant": "company",
-      "rule": "ccnl/industria-turistica-federturismo:bonus_pdr",
+      "rule": "src/ccnl_engine/knowledge/agreement/industria-turistica-federturismo.json#meta.coverage_notes",
       "calculation": "bonus_pdr",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement negotiated second-level prize eligibility and calculation."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_federturismo_guarantee_element_text.py::test_an_agreement_or_pay_above_the_ccnl_closes_it"
+      ],
+      "remediation": "The CCNL leaves the amount and the conditions of the bonus to the company or territorial agreement (arts. 23-24): the caller states what the agreement pays as a VariablePayEvent, or its rates in EmployerProfile.second_level_rates. What the CCNL itself sets is that such an agreement closes the guarantee element, which the linked test checks"
     },
     {
       "id": "cash_allowance_travel_custodian",
@@ -217,11 +439,123 @@
         "section": "Articolo 205"
       },
       "discriminant": "travel_custodian",
-      "rule": "ccnl/industria-turistica-federturismo:cash_allowance",
+      "rule": "src/ccnl_engine/knowledge/agreement/industria-turistica-federturismo.json#levels[C1].fixed_allowances[INDENNITA_CASSA_VIAGGI]",
       "calculation": "cash_allowance",
-      "state": "absent",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_federturismo_comparto_pay_text.py::test_the_cashier_of_a_travel_firm_has_five_per_cent[imprese_viaggi_turismo-roles0-expected0]",
+        "tests/knowledge/ccnl_engine/compensation/test_federturismo_comparto_pay_text.py::test_the_cashier_of_a_travel_firm_has_five_per_cent[imprese_viaggi_turismo-roles1-expected1]"
+      ],
+      "remediation": "State the role cassiere_agenzia_viaggi. Recheck the linked tests against art. 205 (2016 text, PDF p. 177) when the text changes"
+    },
+    {
+      "id": "catering_transfer_pay_kept",
+      "institute": "catering_transfer",
+      "variant": "pay_kept",
+      "source": {
+        "document_id": "federturismo-ccnl-2016-11-14",
+        "section": "Articolo 307"
+      },
+      "discriminant": "pay_kept",
+      "rule": "ccnl/industria-turistica-federturismo:catering_transfer",
+      "calculation": "catering_transfer",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Pay 5% of conglobated base to cashier/exchange staff assuming full cash liability."
+      "remediation": "The incoming contractor keeps the pay documented by the worker: the caller states what exceeds the table as an individual element"
+    },
+    {
+      "id": "catering_transfer_supplementary_allowance_1987",
+      "institute": "catering_transfer",
+      "variant": "supplementary_allowance_1987",
+      "source": {
+        "document_id": "federturismo-ccnl-2016-11-14",
+        "section": "Articolo 312"
+      },
+      "discriminant": "supplementary_allowance_1987",
+      "rule": "ccnl/industria-turistica-federturismo:catering_transfer",
+      "calculation": "catering_transfer",
+      "state": "not_applicable",
+      "scenarios": [],
+      "remediation": "Of the staff in service on 16 February 1987, 5.16 euro a month and seniority sums frozen then (also art. 311): an individual element the caller states for who still has it"
+    },
+    {
+      "id": "classification_pay_d2_to_d1",
+      "institute": "classification_pay",
+      "variant": "d2_to_d1",
+      "source": {
+        "document_id": "federturismo-ccnl-2016-11-14",
+        "section": "Articolo 154"
+      },
+      "discriminant": "d2_to_d1",
+      "rule": "ccnl/industria-turistica-federturismo:classification_pay",
+      "calculation": "classification_pay",
+      "state": "not_applicable",
+      "scenarios": [],
+      "remediation": "The unskilled jobs of D2 named by the note pass to D1 after 24 months from the hiring: which job the worker has is not told to the engine, so the caller states D1 from that month"
+    },
+    {
+      "id": "classification_pay_higher_duties",
+      "institute": "classification_pay",
+      "variant": "higher_duties",
+      "source": {
+        "document_id": "federturismo-rinnovo-2024-12-21",
+        "section": "Articolo 38"
+      },
+      "discriminant": "higher_duties",
+      "rule": "src/ccnl_engine/knowledge/agreement/industria-turistica-federturismo.json#levels",
+      "calculation": "classification_pay",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_higher_duties_text.py::test_the_federturismo_month_pays_the_higher_level_for_its_days"
+      ],
+      "remediation": "State the days at the higher level as month segments; after three months the caller states the new level. Recheck the linked tests against art. 38 (2024 text, PDF p. 21) when the text changes"
+    },
+    {
+      "id": "classification_pay_lower_duties_in_a_hotel_chain",
+      "institute": "classification_pay",
+      "variant": "lower_duties_in_a_hotel_chain",
+      "source": {
+        "document_id": "federturismo-ccnl-2016-11-14",
+        "section": "Articolo 155"
+      },
+      "discriminant": "lower_duties_in_a_hotel_chain",
+      "rule": "ccnl/industria-turistica-federturismo:classification_pay",
+      "calculation": "classification_pay",
+      "state": "not_applicable",
+      "scenarios": [],
+      "remediation": "The sum for the period of lower duties is of the company agreement: the caller states it as an individual element"
+    },
+    {
+      "id": "classification_pay_mixed_duties",
+      "institute": "classification_pay",
+      "variant": "mixed_duties",
+      "source": {
+        "document_id": "federturismo-ccnl-2016-11-14",
+        "section": "Articolo 39"
+      },
+      "discriminant": "mixed_duties",
+      "rule": "ccnl/industria-turistica-federturismo:classification_pay",
+      "calculation": "classification_pay",
+      "state": "not_applicable",
+      "scenarios": [],
+      "remediation": "Which level the prevailing job has is a finding of fact: the caller states the level"
+    },
+    {
+      "id": "commission_travel_extra_months",
+      "institute": "commission",
+      "variant": "travel_extra_months",
+      "source": {
+        "document_id": "federturismo-ccnl-2016-11-14",
+        "section": "Articoli 210 e 211"
+      },
+      "discriminant": "travel_extra_months",
+      "rule": "src/ccnl_engine/knowledge/agreement/industria-turistica-federturismo.json#work_rules.subsector_rules.imprese_viaggi_turismo.commission_pay",
+      "calculation": "commission",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_federturismo_service_percentage_text.py::test_the_extra_months_hold_the_average_commissions"
+      ],
+      "remediation": "Recheck the linked tests against arts. 210-211 (2016 text, PDF p. 179-180) when the text changes"
     },
     {
       "id": "commission_travel_guaranteed_minimum",
@@ -232,11 +566,106 @@
         "section": "Articolo 204"
       },
       "discriminant": "travel_guaranteed_minimum",
-      "rule": "ccnl/industria-turistica-federturismo:commission",
+      "rule": "src/ccnl_engine/knowledge/agreement/industria-turistica-federturismo.json#work_rules.subsector_rules.imprese_viaggi_turismo.commission_guarantee",
       "calculation": "commission",
-      "state": "absent",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_federturismo_service_percentage_text.py::test_the_monthly_minimum_of_the_commission_staff[imprese_viaggi_turismo-1000-expected0]",
+        "tests/knowledge/ccnl_engine/compensation/test_federturismo_service_percentage_text.py::test_the_monthly_minimum_of_the_commission_staff[agenzie_viaggio_minori-1000-expected1]",
+        "tests/knowledge/ccnl_engine/compensation/test_federturismo_service_percentage_text.py::test_the_monthly_minimum_of_the_commission_staff[imprese_viaggi_turismo-1300-expected2]",
+        "tests/knowledge/ccnl_engine/compensation/test_federturismo_service_percentage_text.py::test_a_hotel_has_no_such_minimum"
+      ],
+      "remediation": "The engine pays the monthly minimum; the average over the longer period the parties choose, up to a year, is settled by the employer at its end. Recheck the linked tests against art. 204 (2016 text, PDF p. 177) when the text changes"
+    },
+    {
+      "id": "commission_travel_overtime_hour",
+      "institute": "commission",
+      "variant": "travel_overtime_hour",
+      "source": {
+        "document_id": "federturismo-ccnl-2016-11-14",
+        "section": "Articolo 193"
+      },
+      "discriminant": "travel_overtime_hour",
+      "rule": "src/ccnl_engine/knowledge/agreement/industria-turistica-federturismo.json#work_rules.subsector_rules.imprese_viaggi_turismo.commission_pay",
+      "calculation": "commission",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_federturismo_service_percentage_text.py::test_the_overtime_hour_holds_the_average_of_the_half_year"
+      ],
+      "remediation": "Recheck the linked tests against art. 193 (2016 text, PDF p. 173) when the text changes"
+    },
+    {
+      "id": "daily_hourly_divisors_month_week_day",
+      "institute": "daily_hourly_divisors",
+      "variant": "month_week_day",
+      "source": {
+        "document_id": "federturismo-ccnl-2016-11-14",
+        "section": "Articoli 108 e 109"
+      },
+      "discriminant": "month_week_day",
+      "rule": "src/ccnl_engine/knowledge/agreement/industria-turistica-federturismo.json#parameters.hourly_divisor",
+      "calculation": "daily_hourly_divisors",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_federturismo_absences_text.py::test_a_day_of_unpaid_absence_is_a_twenty_sixth",
+        "tests/knowledge/ccnl_engine/absence/test_federturismo_leaves_text.py::test_every_working_day_of_an_absence_is_a_quota",
+        "tests/knowledge/ccnl_engine/working_time/test_federturismo_hours_text.py::test_the_divisor_of_the_week[stabilimenti_balneari-44-None-116.77]",
+        "tests/knowledge/ccnl_engine/working_time/test_federturismo_hours_text.py::test_the_divisor_of_the_week[imprese_viaggi_turismo-45-None-114.20]",
+        "tests/knowledge/ccnl_engine/working_time/test_federturismo_hours_text.py::test_the_divisor_of_the_week[strutture_alberghiere-38-None-134.46]"
+      ],
+      "remediation": "26 days; 172 hours, 190 at 44 a week, 192 at 45. Recheck the linked tests against arts. 108-109 (2016 text, PDF p. 117-118) when the text changes"
+    },
+    {
+      "id": "disciplinary_fine_absence",
+      "institute": "disciplinary_fine",
+      "variant": "absence",
+      "source": {
+        "document_id": "federturismo-ccnl-2016-11-14",
+        "section": "Articolo 96"
+      },
+      "discriminant": "absence",
+      "rule": "src/ccnl_engine/knowledge/agreement/industria-turistica-federturismo.json#work_rules.absence_fine_cap",
+      "calculation": "disciplinary_fine",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/personal_withholding/test_federturismo_withholdings_text.py::test_the_cap_of_a_fine[True-1-3.28]",
+        "tests/knowledge/ccnl_engine/personal_withholding/test_federturismo_withholdings_text.py::test_the_cap_of_a_fine[True-3-9.85]",
+        "tests/knowledge/ccnl_engine/personal_withholding/test_federturismo_withholdings_text.py::test_the_cap_of_a_fine[True-4-26.26]",
+        "tests/knowledge/ccnl_engine/personal_withholding/test_federturismo_withholdings_text.py::test_the_cap_of_a_fine[True-5-29.77]"
+      ],
+      "remediation": "Both caps hold: five days stop at the three hours. Recheck the linked tests against arts. 95-96 (2016 text, PDF p. 111-113) when the text changes"
+    },
+    {
+      "id": "disciplinary_fine_penal_proceedings",
+      "institute": "disciplinary_fine",
+      "variant": "penal_proceedings",
+      "source": {
+        "document_id": "federturismo-ccnl-2016-11-14",
+        "section": "Articolo 214"
+      },
+      "discriminant": "penal_proceedings",
+      "rule": "ccnl/industria-turistica-federturismo:disciplinary_fine",
+      "calculation": "disciplinary_fine",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Compute annual average commission guarantee 105% of base and monthly advance."
+      "remediation": "A suspension without pay: stated as an unpaid absence with its reason"
+    },
+    {
+      "id": "disciplinary_fine_three_hours",
+      "institute": "disciplinary_fine",
+      "variant": "three_hours",
+      "source": {
+        "document_id": "federturismo-ccnl-2016-11-14",
+        "section": "Articolo 95"
+      },
+      "discriminant": "three_hours",
+      "rule": "src/ccnl_engine/knowledge/agreement/industria-turistica-federturismo.json#work_rules.fine_caps",
+      "calculation": "disciplinary_fine",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/personal_withholding/test_federturismo_withholdings_text.py::test_the_cap_of_a_fine[False-None-29.77]"
+      ],
+      "remediation": "Recheck the linked tests against art. 95 (2016 text, PDF p. 111) when the text changes"
     },
     {
       "id": "equalisation_element_no_second_level",
@@ -247,11 +676,38 @@
         "section": "Articolo 24"
       },
       "discriminant": "no_second_level",
-      "rule": "ccnl/industria-turistica-federturismo:equalisation_element",
+      "rule": "src/ccnl_engine/knowledge/agreement/industria-turistica-federturismo.json#parameters.equalisation_element",
       "calculation": "equalisation_element",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement seven-month trigger, area table and pro-rata."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_federturismo_guarantee_element_text.py::test_the_amount_of_the_area[A1-186.00]",
+        "tests/knowledge/ccnl_engine/compensation/test_federturismo_guarantee_element_text.py::test_the_amount_of_the_area[A2-186.00]",
+        "tests/knowledge/ccnl_engine/compensation/test_federturismo_guarantee_element_text.py::test_the_amount_of_the_area[B1-158.00]",
+        "tests/knowledge/ccnl_engine/compensation/test_federturismo_guarantee_element_text.py::test_it_is_paid_once_in_the_seventh_month[9]",
+        "tests/knowledge/ccnl_engine/compensation/test_federturismo_guarantee_element_text.py::test_it_is_paid_once_in_the_seventh_month[11]",
+        "tests/knowledge/ccnl_engine/compensation/test_federturismo_guarantee_element_text.py::test_the_service_and_the_hours_share_it"
+      ],
+      "remediation": "Recheck the linked tests against art. 24 (2024 text, PDF p. 16-17) when the text changes"
+    },
+    {
+      "id": "equalisation_element_welfare_or_not_due",
+      "institute": "equalisation_element",
+      "variant": "welfare_or_not_due",
+      "source": {
+        "document_id": "federturismo-rinnovo-2024-12-21",
+        "section": "Articolo 24"
+      },
+      "discriminant": "welfare_or_not_due",
+      "rule": "src/ccnl_engine/knowledge/agreement/industria-turistica-federturismo.json#parameters.equalisation_element",
+      "calculation": "equalisation_element",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_federturismo_guarantee_element_text.py::test_the_choices_of_the_employer[welfare-paid0]",
+        "tests/knowledge/ccnl_engine/compensation/test_federturismo_guarantee_element_text.py::test_the_choices_of_the_employer[not_due-paid1]",
+        "tests/knowledge/ccnl_engine/compensation/test_federturismo_guarantee_element_text.py::test_a_firm_that_received_no_platform_owes_nothing",
+        "tests/knowledge/ccnl_engine/compensation/test_federturismo_guarantee_element_text.py::test_an_agreement_or_pay_above_the_ccnl_closes_it"
+      ],
+      "remediation": "Recheck the linked tests against art. 24 (2024 text, PDF p. 16-17) when the text changes"
     },
     {
       "id": "extra_work_hourly_fallback",
@@ -262,11 +718,177 @@
         "section": "Articolo 54"
       },
       "discriminant": "hourly_fallback",
+      "rule": "src/ccnl_engine/knowledge/agreement/industria-turistica-federturismo.json#parameters.hourly_pay.rates",
+      "calculation": "extra_work",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_federturismo_extras_and_season_text.py::test_the_hourly_table_of_the_extra_staff[day0-14.25 13.58 12.99 12.01]",
+        "tests/knowledge/ccnl_engine/compensation/test_federturismo_extras_and_season_text.py::test_the_hourly_table_of_the_extra_staff[day1-15.03 14.32 13.70 12.67]",
+        "tests/knowledge/ccnl_engine/compensation/test_federturismo_extras_and_season_text.py::test_the_hourly_table_of_the_extra_staff[day2-15.30 14.58 13.95 12.90]"
+      ],
+      "remediation": "The four rates of the row are those of 2016; the table of the renewal rises them from June 2025. Recheck the linked tests against art. 54 (2016 text, PDF p. 85) and the circular of 28 January 2025 when a new table is signed"
+    },
+    {
+      "id": "extra_work_minimum_hours",
+      "institute": "extra_work",
+      "variant": "minimum_hours",
+      "source": {
+        "document_id": "federturismo-ccnl-2016-11-14",
+        "section": "Articolo 54"
+      },
+      "discriminant": "minimum_hours",
+      "rule": "src/ccnl_engine/knowledge/agreement/industria-turistica-federturismo.json#parameters.hourly_pay.minimum_service_hours",
+      "calculation": "extra_work",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_federturismo_extras_and_season_text.py::test_a_service_of_two_hours_is_paid_four[strutture_alberghiere]",
+        "tests/knowledge/ccnl_engine/compensation/test_federturismo_extras_and_season_text.py::test_a_service_of_two_hours_is_paid_four[stabilimenti_balneari]"
+      ],
+      "remediation": "Recheck the linked tests against art. 54 (2016 text, PDF p. 85) when the text changes"
+    },
+    {
+      "id": "extra_work_rises_of_the_renewal",
+      "institute": "extra_work",
+      "variant": "rises_of_the_renewal",
+      "source": {
+        "document_id": "federturismo-ccnl-2016-11-14",
+        "section": "Articolo 54"
+      },
+      "discriminant": "rises_of_the_renewal",
+      "rule": "src/ccnl_engine/knowledge/agreement/industria-turistica-federturismo.json#parameters.hourly_pay.rates",
+      "calculation": "extra_work",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_federturismo_extras_and_season_text.py::test_the_hourly_table_of_the_extra_staff[day0-14.25 13.58 12.99 12.01]",
+        "tests/knowledge/ccnl_engine/compensation/test_federturismo_extras_and_season_text.py::test_the_hourly_table_of_the_extra_staff[day1-15.03 14.32 13.70 12.67]",
+        "tests/knowledge/ccnl_engine/compensation/test_federturismo_extras_and_season_text.py::test_the_hourly_table_of_the_extra_staff[day2-15.30 14.58 13.95 12.90]"
+      ],
+      "remediation": "The rates of 2025-2027 are in the circular of 28 January 2025; the text prints those of 2016. Recheck at the next renewal"
+    },
+    {
+      "id": "extra_work_tronc_share",
+      "institute": "extra_work",
+      "variant": "tronc_share",
+      "source": {
+        "document_id": "federturismo-ccnl-2016-11-14",
+        "section": "Articolo 260"
+      },
+      "discriminant": "tronc_share",
       "rule": "ccnl/industria-turistica-federturismo:extra_work",
       "calculation": "extra_work",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Pay C2/C3/D1/D2 EUR 14.25/13.58/12.99/12.01 per hour where no local agreement."
+      "remediation": "How the percentage of a venue is shared between the stable and the extra waiters: the caller states the share of each"
+    },
+    {
+      "id": "fixed_term_end_caution_withholding",
+      "institute": "fixed_term_end",
+      "variant": "caution_withholding",
+      "source": {
+        "document_id": "federturismo-ccnl-2016-11-14",
+        "section": "Articoli 230 e 258"
+      },
+      "discriminant": "caution_withholding",
+      "rule": "ccnl/industria-turistica-federturismo:fixed_term_end",
+      "calculation": "fixed_term_end",
+      "state": "not_applicable",
+      "scenarios": [],
+      "remediation": "A caution the provincial agreements size, half of the seasonal supplement at most, given back at the end of the term: the caller states it as a personal withholding"
+    },
+    {
+      "id": "fixed_term_end_closure_half_pay",
+      "institute": "fixed_term_end",
+      "variant": "closure_half_pay",
+      "source": {
+        "document_id": "federturismo-ccnl-2016-11-14",
+        "section": "Articoli 228 e 255"
+      },
+      "discriminant": "closure_half_pay",
+      "rule": "src/ccnl_engine/knowledge/agreement/industria-turistica-federturismo.json#work_rules.subsector_rules.pubblici_esercizi.notice.fixed_term_end",
+      "calculation": "fixed_term_end",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/termination/test_federturismo_ends_text.py::test_a_closure_for_just_cause_owes_half[pubblici_esercizi-seasonal-expected0]",
+        "tests/knowledge/ccnl_engine/termination/test_federturismo_ends_text.py::test_a_closure_for_just_cause_owes_half[pubblici_esercizi-ordinary-expected1]",
+        "tests/knowledge/ccnl_engine/termination/test_federturismo_ends_text.py::test_a_closure_for_just_cause_owes_half[stabilimenti_balneari-seasonal-expected2]"
+      ],
+      "remediation": "Epidemics and the like go to the unions (also arts. 165 and 334): no sum of the CCNL. Recheck the linked tests against arts. 228 and 255 (2016 text, PDF p. 199 and 223) when the text changes"
+    },
+    {
+      "id": "fixed_term_end_hotels_and_open_air",
+      "institute": "fixed_term_end",
+      "variant": "hotels_and_open_air",
+      "source": {
+        "document_id": "federturismo-ccnl-2016-11-14",
+        "section": "Articolo 163"
+      },
+      "discriminant": "hotels_and_open_air",
+      "rule": "src/ccnl_engine/knowledge/agreement/industria-turistica-federturismo.json#work_rules.notice.fixed_term_end",
+      "calculation": "fixed_term_end",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/termination/test_federturismo_ends_text.py::test_an_unjustified_end_owes_the_pay_to_the_term[strutture_alberghiere-2986.53]",
+        "tests/knowledge/ccnl_engine/termination/test_federturismo_ends_text.py::test_an_unjustified_end_owes_the_pay_to_the_term[porti_turistici-2986.53]",
+        "tests/knowledge/ccnl_engine/termination/test_federturismo_ends_text.py::test_an_unjustified_end_owes_the_pay_to_the_term[aria_aperta-2986.53]"
+      ],
+      "remediation": "Recheck the linked tests against arts. 163 and 332 (2016 text, PDF p. 154 and 253) when the text changes"
+    },
+    {
+      "id": "fixed_term_end_public_and_beach",
+      "institute": "fixed_term_end",
+      "variant": "public_and_beach",
+      "source": {
+        "document_id": "federturismo-ccnl-2016-11-14",
+        "section": "Articoli 229 e 256"
+      },
+      "discriminant": "public_and_beach",
+      "rule": "src/ccnl_engine/knowledge/agreement/industria-turistica-federturismo.json#work_rules.subsector_rules.pubblici_esercizi.notice.fixed_term_end",
+      "calculation": "fixed_term_end",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/termination/test_federturismo_ends_text.py::test_an_unjustified_end_owes_the_pay_to_the_term[pubblici_esercizi-2986.53]",
+        "tests/knowledge/ccnl_engine/termination/test_federturismo_ends_text.py::test_an_unjustified_end_owes_the_pay_to_the_term[stabilimenti_balneari-2986.53]",
+        "tests/knowledge/ccnl_engine/termination/test_federturismo_ends_text.py::test_an_unjustified_end_owes_the_pay_to_the_term[stabilimenti_balneari_terza_quarta_categoria-2980.65]"
+      ],
+      "remediation": "Recheck the linked tests against arts. 229 and 256 (2016 text, PDF p. 199 and 223) when the text changes"
+    },
+    {
+      "id": "fixed_term_end_worker_leaves_a_hotel",
+      "institute": "fixed_term_end",
+      "variant": "worker_leaves_a_hotel",
+      "source": {
+        "document_id": "federturismo-ccnl-2016-11-14",
+        "section": "Articolo 163"
+      },
+      "discriminant": "worker_leaves_a_hotel",
+      "rule": "src/ccnl_engine/knowledge/agreement/industria-turistica-federturismo.json#work_rules.notice.fixed_term_end.worker_owes",
+      "calculation": "fixed_term_end",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/termination/test_federturismo_ends_text.py::test_the_worker_who_leaves_a_hotel_owes_the_same[strutture_alberghiere]",
+        "tests/knowledge/ccnl_engine/termination/test_federturismo_ends_text.py::test_the_worker_who_leaves_a_hotel_owes_the_same[aria_aperta]"
+      ],
+      "remediation": "Recheck the linked tests against arts. 163 and 332 (2016 text, PDF p. 154 and 253) when the text changes"
+    },
+    {
+      "id": "fourteenth_month_july",
+      "institute": "fourteenth_month",
+      "variant": "july",
+      "source": {
+        "document_id": "federturismo-ccnl-2016-11-14",
+        "section": "Articolo 117"
+      },
+      "discriminant": "july",
+      "rule": "src/ccnl_engine/knowledge/agreement/industria-turistica-federturismo.json#parameters.additional_months",
+      "calculation": "fourteenth_month",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/seniority/test_federturismo_increments_text.py::test_the_fourteenth_is_paid_in_july",
+        "tests/knowledge/ccnl_engine/seniority/test_federturismo_increments_text.py::test_the_extra_months_mature_by_twenty_sixths[payroll0-hired0-1706.59]",
+        "tests/knowledge/ccnl_engine/seniority/test_federturismo_increments_text.py::test_the_extra_months_mature_by_twenty_sixths[payroll1-hired1-71.11]",
+        "tests/knowledge/ccnl_engine/seniority/test_federturismo_increments_text.py::test_the_extra_months_mature_by_twenty_sixths[payroll2-hired2-1706.59]"
+      ],
+      "remediation": "Recheck the linked tests against art. 117 (2016 text, PDF p. 123-124) when the text changes"
     },
     {
       "id": "fourteenth_month_parental_2027",
@@ -277,11 +899,32 @@
         "section": "Articolo 117"
       },
       "discriminant": "parental_2027",
-      "rule": "ccnl/industria-turistica-federturismo:fourteenth_month",
+      "rule": "src/ccnl_engine/knowledge/agreement/industria-turistica-federturismo.json#parameters.parental_leave_accrual",
       "calculation": "fourteenth_month",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Accrue full fourteenth during parental leave starting December 2027."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/seniority/test_federturismo_increments_text.py::test_the_parental_leave_counts_in_the_fourteenth_from_december_2027"
+      ],
+      "remediation": "Recheck the linked tests against art. 117 (2024 text, PDF p. 26) when the text changes"
+    },
+    {
+      "id": "function_allowance_absorbed_by_individual_pay",
+      "institute": "function_allowance",
+      "variant": "absorbed_by_individual_pay",
+      "source": {
+        "document_id": "federturismo-ccnl-2016-11-14",
+        "section": "Articolo 103"
+      },
+      "discriminant": "absorbed_by_individual_pay",
+      "rule": "src/ccnl_engine/knowledge/agreement/industria-turistica-federturismo.json#levels[*].fixed_allowances",
+      "calculation": "function_allowance",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_federturismo_comparto_pay_text.py::test_the_individual_pay_absorbs_the_function_allowance[A1-individual0-75.00]",
+        "tests/knowledge/ccnl_engine/compensation/test_federturismo_comparto_pay_text.py::test_the_individual_pay_absorbs_the_function_allowance[A2-individual1-70.00]",
+        "tests/knowledge/ccnl_engine/compensation/test_federturismo_comparto_pay_text.py::test_the_individual_pay_absorbs_the_function_allowance[A1-individual2-45.00]"
+      ],
+      "remediation": "Recheck the linked tests against art. 103 (2016 text, PDF p. 115) when the text changes"
     },
     {
       "id": "function_allowance_quadri_a1_a2",
@@ -294,9 +937,30 @@
       "discriminant": "quadri_a1_a2",
       "rule": "src/ccnl_engine/knowledge/agreement/industria-turistica-federturismo.json#levels[*].fixed_allowances",
       "calculation": "function_allowance",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Collect scenario proving EUR 75 A1 and EUR 70 A2 per month."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_federturismo_comparto_pay_text.py::test_the_individual_pay_absorbs_the_function_allowance[A1-individual0-75.00]",
+        "tests/knowledge/ccnl_engine/compensation/test_federturismo_comparto_pay_text.py::test_the_individual_pay_absorbs_the_function_allowance[A2-individual1-70.00]",
+        "tests/knowledge/ccnl_engine/compensation/test_federturismo_comparto_pay_text.py::test_the_individual_pay_absorbs_the_function_allowance[A1-individual2-45.00]"
+      ],
+      "remediation": "Recheck the linked tests against art. 103 (2016 text, PDF p. 115) when the text changes"
+    },
+    {
+      "id": "gender_violence_leave_first_three_months",
+      "institute": "gender_violence_leave",
+      "variant": "first_three_months",
+      "source": {
+        "document_id": "federturismo-rinnovo-2024-12-21",
+        "section": "Articolo 130-bis"
+      },
+      "discriminant": "first_three_months",
+      "rule": "src/ccnl_engine/knowledge/agreement/industria-turistica-federturismo.json#work_rules.insured_absence.gender_violence",
+      "calculation": "gender_violence_leave",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_federturismo_leaves_text.py::test_the_first_ninety_days_are_of_the_inps"
+      ],
+      "remediation": "Recheck the linked tests against art. 130-bis (2024 text, PDF p. 29) when the text changes"
     },
     {
       "id": "gender_violence_leave_paid_extension",
@@ -307,11 +971,49 @@
         "section": "Articolo 130-bis"
       },
       "discriminant": "paid_extension",
-      "rule": "ccnl/industria-turistica-federturismo:gender_violence_leave",
+      "rule": "src/ccnl_engine/knowledge/agreement/industria-turistica-federturismo.json#work_rules.insured_absence.gender_violence",
       "calculation": "gender_violence_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Pay three-month employer extension following three months INPS funded leave."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_federturismo_leaves_text.py::test_the_three_months_more_are_paid_as_worked",
+        "tests/knowledge/ccnl_engine/absence/test_federturismo_leaves_text.py::test_no_day_is_paid_past_the_six_months"
+      ],
+      "remediation": "Recheck the linked tests against art. 130-bis (2024 text, PDF p. 29) when the text changes"
+    },
+    {
+      "id": "healthcare_fund_enrolment_fees",
+      "institute": "healthcare_fund",
+      "variant": "enrolment_fees",
+      "source": {
+        "document_id": "federturismo-rinnovo-2024-12-21",
+        "section": "Articolo 118"
+      },
+      "discriminant": "enrolment_fees",
+      "rule": "src/ccnl_engine/knowledge/agreement/industria-turistica-federturismo.json#parameters.health_funds",
+      "calculation": "healthcare_fund",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/fund/test_federturismo_funds_text.py::test_the_first_enrolment_costs_the_employer_a_fee[C2-fontur_er-25.00]",
+        "tests/knowledge/ccnl_engine/fund/test_federturismo_funds_text.py::test_the_first_enrolment_costs_the_employer_a_fee[A1-quas_er-370.00]"
+      ],
+      "remediation": "Recheck the linked tests against arts. 101 and 118 (2024 text, PDF p. 25 and 27) when the text changes"
+    },
+    {
+      "id": "healthcare_fund_fixed_term_staff",
+      "institute": "healthcare_fund",
+      "variant": "fixed_term_staff",
+      "source": {
+        "document_id": "federturismo-rinnovo-2024-12-21",
+        "section": "Articolo 118"
+      },
+      "discriminant": "fixed_term_staff",
+      "rule": "src/ccnl_engine/knowledge/agreement/industria-turistica-federturismo.json#parameters.health_funds[fontur]",
+      "calculation": "healthcare_fund",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/fund/test_federturismo_funds_text.py::test_a_fixed_term_joins_the_fontur_at_its_request"
+      ],
+      "remediation": "Recheck the linked tests against art. 118 (2024 text, PDF p. 27) when the text changes"
     },
     {
       "id": "healthcare_fund_fontur",
@@ -322,11 +1024,14 @@
         "section": "Articolo 118"
       },
       "discriminant": "fontur",
-      "rule": "ccnl/industria-turistica-federturismo:healthcare_fund",
+      "rule": "src/ccnl_engine/knowledge/agreement/industria-turistica-federturismo.json#parameters.health_funds[fontur]",
       "calculation": "healthcare_fund",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Compute FONTUR 10/2 monthly 2026, 13/2 from 2027 and initial EUR 15."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/fund/test_federturismo_funds_text.py::test_the_shares_of_the_bilateral_body_and_of_the_health_fund[2026-9-10.00]",
+        "tests/knowledge/ccnl_engine/fund/test_federturismo_funds_text.py::test_the_shares_of_the_bilateral_body_and_of_the_health_fund[2027-1-13.00]"
+      ],
+      "remediation": "Recheck the linked tests against art. 118 (2024 text, PDF p. 27) when the text changes"
     },
     {
       "id": "healthcare_fund_omission_wage",
@@ -337,11 +1042,14 @@
         "section": "Art. 111"
       },
       "discriminant": "omission_wage",
-      "rule": "ccnl/industria-turistica-federturismo:healthcare_fund",
+      "rule": "src/ccnl_engine/knowledge/agreement/industria-turistica-federturismo.json#parameters.health_funds[fontur]",
       "calculation": "healthcare_fund",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Pay EUR 16 for each missed FONTUR month and indirect incidence."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/fund/test_federturismo_funds_text.py::test_an_employer_that_omits_a_fund_pays_the_worker[funds0-expected0]",
+        "tests/knowledge/ccnl_engine/fund/test_federturismo_funds_text.py::test_an_employer_that_omits_a_fund_pays_the_worker[funds1-expected1]"
+      ],
+      "remediation": "Recheck the linked tests against art. 111 (2024 text, PDF p. 26) when the text changes"
     },
     {
       "id": "healthcare_fund_quadri",
@@ -352,11 +1060,166 @@
         "section": "Articolo 101"
       },
       "discriminant": "quadri",
-      "rule": "ccnl/industria-turistica-federturismo:healthcare_fund",
+      "rule": "src/ccnl_engine/knowledge/agreement/industria-turistica-federturismo.json#parameters.health_funds[quas]",
       "calculation": "healthcare_fund",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Compute QuAS EUR 360/50 annual 2026 and 380/50 from 2027."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/fund/test_federturismo_funds_text.py::test_the_quadri_have_the_quas_in_place_of_the_fontur[2026-9-30.00]",
+        "tests/knowledge/ccnl_engine/fund/test_federturismo_funds_text.py::test_the_quadri_have_the_quas_in_place_of_the_fontur[2027-1-31.67]"
+      ],
+      "remediation": "Recheck the linked tests against art. 101 (2024 text, PDF p. 25) when the text changes"
+    },
+    {
+      "id": "holiday_pay_disciplinary_suspension",
+      "institute": "holiday_pay",
+      "variant": "disciplinary_suspension",
+      "source": {
+        "document_id": "federturismo-ccnl-2016-11-14",
+        "section": "Articolo 86"
+      },
+      "discriminant": "disciplinary_suspension",
+      "rule": "src/ccnl_engine/knowledge/agreement/industria-turistica-federturismo.json#work_rules.sunday_holidays.unpaid_in_suspension",
+      "calculation": "holiday_pay",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_federturismo_hours_text.py::test_a_holiday_in_a_suspension[first-of-november]",
+        "tests/knowledge/ccnl_engine/working_time/test_federturismo_hours_text.py::test_a_holiday_in_a_suspension[another-reason]",
+        "tests/knowledge/ccnl_engine/working_time/test_federturismo_hours_text.py::test_a_holiday_in_a_suspension[fourth-of-november]"
+      ],
+      "remediation": "Recheck the linked tests against art. 86 (2016 text, PDF p. 105) when the text changes"
+    },
+    {
+      "id": "holiday_pay_in_injury",
+      "institute": "holiday_pay",
+      "variant": "in_injury",
+      "source": {
+        "document_id": "federturismo-ccnl-2016-11-14",
+        "section": "Articolo 86"
+      },
+      "discriminant": "in_injury",
+      "rule": "src/ccnl_engine/knowledge/agreement/industria-turistica-federturismo.json#work_rules.insured_absence.injury.holiday",
+      "calculation": "holiday_pay",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_federturismo_absences_text.py::test_a_holiday_in_an_injury_is_a_whole_day",
+        "tests/knowledge/ccnl_engine/absence/test_federturismo_leaves_text.py::test_nor_of_an_injury[strutture_alberghiere]",
+        "tests/knowledge/ccnl_engine/absence/test_federturismo_leaves_text.py::test_nor_of_an_injury[imprese_viaggi_turismo]",
+        "tests/knowledge/ccnl_engine/absence/test_federturismo_leaves_text.py::test_nor_of_an_injury[parchi]"
+      ],
+      "remediation": "Recheck the linked tests against art. 86 (2016 text, PDF p. 104-105) when the text changes"
+    },
+    {
+      "id": "holiday_pay_in_maternity",
+      "institute": "holiday_pay",
+      "variant": "in_maternity",
+      "source": {
+        "document_id": "federturismo-ccnl-2016-11-14",
+        "section": "Articolo 86"
+      },
+      "discriminant": "in_maternity",
+      "rule": "src/ccnl_engine/knowledge/agreement/industria-turistica-federturismo.json#work_rules.insured_absence.maternity.holiday",
+      "calculation": "holiday_pay",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_federturismo_absences_text.py::test_the_maternity_is_topped_up_for_five_months"
+      ],
+      "remediation": "The daily top-up to the whole net pay covers the holidays of the leave too. Recheck the linked tests against art. 86 (2016 text, PDF p. 105) when the text changes"
+    },
+    {
+      "id": "holiday_pay_in_sickness",
+      "institute": "holiday_pay",
+      "variant": "in_sickness",
+      "source": {
+        "document_id": "federturismo-ccnl-2016-11-14",
+        "section": "Articolo 86"
+      },
+      "discriminant": "in_sickness",
+      "rule": "src/ccnl_engine/knowledge/agreement/industria-turistica-federturismo.json#work_rules.sickness_rules.holiday",
+      "calculation": "holiday_pay",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/sickness/test_federturismo_sickness_text.py::test_a_holiday_in_a_sickness_is_a_whole_day[strutture_alberghiere-recognised]",
+        "tests/knowledge/ccnl_engine/sickness/test_federturismo_sickness_text.py::test_a_holiday_in_a_sickness_is_a_whole_day[strutture_alberghiere-denied]",
+        "tests/knowledge/ccnl_engine/sickness/test_federturismo_sickness_text.py::test_a_holiday_in_a_sickness_is_a_whole_day[pubblici_esercizi-recognised]",
+        "tests/knowledge/ccnl_engine/absence/test_federturismo_leaves_text.py::test_the_fourth_of_october_is_no_holiday_of_a_sickness[strutture_alberghiere]",
+        "tests/knowledge/ccnl_engine/absence/test_federturismo_leaves_text.py::test_the_fourth_of_october_is_no_holiday_of_a_sickness[imprese_viaggi_turismo]",
+        "tests/knowledge/ccnl_engine/absence/test_federturismo_leaves_text.py::test_the_fourth_of_october_is_no_holiday_of_a_sickness[parchi]"
+      ],
+      "remediation": "The list of the clause is closed: 4 October, a holiday from 2026 by L. 151/2025, is not in it. Recheck the linked tests against art. 86 (2016 text, PDF p. 104-105) when the text changes"
+    },
+    {
+      "id": "holiday_pay_rest_day_or_absence",
+      "institute": "holiday_pay",
+      "variant": "rest_day_or_absence",
+      "source": {
+        "document_id": "federturismo-ccnl-2016-11-14",
+        "section": "Articolo 86"
+      },
+      "discriminant": "rest_day_or_absence",
+      "rule": "src/ccnl_engine/knowledge/agreement/industria-turistica-federturismo.json#work_rules.sunday_holidays",
+      "calculation": "holiday_pay",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/compensation/sunday_holiday/test_rest_day.py::test_the_same_clause_pays_a_holiday_on_the_rest_day[fourth-november-industria-turistica-federturismo]",
+        "tests/mutation/ccnl_engine/compensation/sunday_holiday/test_rest_day.py::test_the_same_clause_pays_a_holiday_on_the_rest_day[christmas-on-friday-rest-industria-turistica-federturismo]",
+        "tests/mutation/ccnl_engine/compensation/sunday_holiday/test_rest_day.py::test_the_same_clause_pays_a_holiday_on_the_rest_day[liberation-on-saturday-industria-turistica-federturismo]",
+        "tests/mutation/ccnl_engine/compensation/sunday_holiday/test_rest_day.py::test_the_same_clause_pays_nothing_off_the_rest_day[industria-turistica-federturismo]"
+      ],
+      "remediation": "Recheck the linked tests against art. 86 (2016 text, PDF p. 105) when the text changes"
+    },
+    {
+      "id": "holiday_work_beach_20",
+      "institute": "holiday_work",
+      "variant": "beach_20",
+      "source": {
+        "document_id": "federturismo-ccnl-2016-11-14",
+        "section": "Articolo 237"
+      },
+      "discriminant": "beach_20",
+      "rule": "src/ccnl_engine/knowledge/agreement/industria-turistica-federturismo.json#work_rules.time_supplements.supplement_bands[FT_FESTIVO_BALNEARI]",
+      "calculation": "holiday_work",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/working_time/tourism/test_federturismo_comparti.py::test_the_holiday_hours_of_a_comparto[stabilimenti_balneari-16.48]"
+      ],
+      "remediation": "Recheck the linked tests against art. 237 (2016 text, PDF p. 201) when the text changes"
+    },
+    {
+      "id": "holiday_work_hotels_20",
+      "institute": "holiday_work",
+      "variant": "hotels_20",
+      "source": {
+        "document_id": "federturismo-ccnl-2016-11-14",
+        "section": "Articolo 176"
+      },
+      "discriminant": "hotels_20",
+      "rule": "src/ccnl_engine/knowledge/agreement/industria-turistica-federturismo.json#work_rules.time_supplements.supplement_bands[FT_FESTIVO_ALBERGHI]",
+      "calculation": "holiday_work",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/working_time/tourism/test_federturismo_comparti.py::test_the_holiday_hours_of_a_comparto[strutture_alberghiere-16.48]",
+        "tests/mutation/ccnl_engine/working_time/tourism/test_federturismo_comparti.py::test_the_holiday_hours_of_a_comparto[alberghi_minori-16.39]"
+      ],
+      "remediation": "Recheck the linked tests against art. 176 (2016 text, PDF p. 159) when the text changes"
+    },
+    {
+      "id": "holiday_work_november_fourth",
+      "institute": "holiday_work",
+      "variant": "november_fourth",
+      "source": {
+        "document_id": "federturismo-ccnl-2016-11-14",
+        "section": "Articolo 87"
+      },
+      "discriminant": "november_fourth",
+      "rule": "src/ccnl_engine/knowledge/agreement/industria-turistica-federturismo.json#work_rules.time_supplements",
+      "calculation": "holiday_work",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_federturismo_hours_text.py::test_the_fourth_of_november_worked_has_no_rise[strutture_alberghiere-12-8-79.38 15.88]",
+        "tests/knowledge/ccnl_engine/working_time/test_federturismo_hours_text.py::test_the_fourth_of_november_worked_has_no_rise[aria_aperta-12-8-79.38 15.88]",
+        "tests/knowledge/ccnl_engine/working_time/test_federturismo_hours_text.py::test_the_fourth_of_november_worked_has_no_rise[pubblici_esercizi-12-8-79.38 15.88]"
+      ],
+      "remediation": "Recheck the linked tests against art. 87 (2016 text, PDF p. 105) when the text changes"
     },
     {
       "id": "holiday_work_open_air_20",
@@ -369,9 +1232,50 @@
       "discriminant": "open_air_20",
       "rule": "src/ccnl_engine/knowledge/agreement/industria-turistica-federturismo.json#work_rules.time_supplements.supplement_bands[FT_FESTIVO_ARIA_APERTA]",
       "calculation": "holiday_work",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "The bundle specifies 20% and hours_paid_apart; the collected holiday scenario checks only the 20% supplement (EUR 16.48), not payment of the additional hours. Collect a full-pay test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/working_time/tourism/test_federturismo_comparti.py::test_the_holiday_hours_of_a_comparto[aria_aperta_minori-16.40]",
+        "tests/mutation/ccnl_engine/working_time/tourism/test_federturismo_comparti.py::test_the_holiday_hours_of_a_comparto[aria_aperta-16.48]",
+        "tests/knowledge/ccnl_engine/working_time/test_federturismo_hours_text.py::test_the_fourth_of_november_worked_has_no_rise[strutture_alberghiere-12-8-79.38 15.88]",
+        "tests/knowledge/ccnl_engine/working_time/test_federturismo_hours_text.py::test_the_fourth_of_november_worked_has_no_rise[aria_aperta-12-8-79.38 15.88]",
+        "tests/knowledge/ccnl_engine/working_time/test_federturismo_hours_text.py::test_the_fourth_of_november_worked_has_no_rise[pubblici_esercizi-12-8-79.38 15.88]"
+      ],
+      "remediation": "The first test reads the 20%, the second the hours paid beside the month. Recheck the linked tests against art. 339 (2016 text, PDF p. 255) when the text changes"
+    },
+    {
+      "id": "holiday_work_public_20",
+      "institute": "holiday_work",
+      "variant": "public_20",
+      "source": {
+        "document_id": "federturismo-ccnl-2016-11-14",
+        "section": "Articolo 265"
+      },
+      "discriminant": "public_20",
+      "rule": "src/ccnl_engine/knowledge/agreement/industria-turistica-federturismo.json#work_rules.time_supplements.supplement_bands[FT_FESTIVO_PUBBLICI_ESERCIZI]",
+      "calculation": "holiday_work",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/working_time/tourism/test_federturismo_comparti.py::test_the_holiday_hours_of_a_comparto[pubblici_esercizi-16.48]"
+      ],
+      "remediation": "Recheck the linked tests against art. 265 (2016 text, PDF p. 225) when the text changes"
+    },
+    {
+      "id": "holiday_work_travel_40",
+      "institute": "holiday_work",
+      "variant": "travel_40",
+      "source": {
+        "document_id": "federturismo-ccnl-2016-11-14",
+        "section": "Articolo 194"
+      },
+      "discriminant": "travel_40",
+      "rule": "src/ccnl_engine/knowledge/agreement/industria-turistica-federturismo.json#work_rules.time_supplements.supplement_bands[FT_FESTIVO_VIAGGI]",
+      "calculation": "holiday_work",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/working_time/tourism/test_federturismo_comparti.py::test_the_holiday_hours_of_a_comparto[imprese_viaggi_turismo-32.66]",
+        "tests/mutation/ccnl_engine/working_time/tourism/test_federturismo_comparti.py::test_the_holiday_hours_of_a_comparto[agenzie_viaggio_minori-32.39]"
+      ],
+      "remediation": "Recheck the linked tests against art. 194 (2016 text, PDF p. 173) when the text changes"
     },
     {
       "id": "income_support_employer_fund_025",
@@ -382,11 +1286,14 @@
         "section": "Allegato 11"
       },
       "discriminant": "employer_fund_025",
-      "rule": "ccnl/industria-turistica-federturismo:income_support",
+      "rule": "src/ccnl_engine/knowledge/agreement/industria-turistica-federturismo.json#parameters.health_funds[ebit_sostegno_reddito]",
       "calculation": "income_support",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Employer income-support fund 0.25% of base plus contingency for fourteen installments."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/fund/test_federturismo_funds_text.py::test_quadrifor_and_the_income_support_are_posted_when_named",
+        "tests/knowledge/ccnl_engine/fund/test_federturismo_funds_text.py::test_a_firm_that_names_no_fund_is_told_of_the_income_support"
+      ],
+      "remediation": "Posted when the employer names the fund in EmployerProfile.contractual_funds, with a notice otherwise: the annex binds firms the CCNL describes by their size and the engine is not told. Recheck the linked tests against Allegato 11 (2016 text, PDF p. 324-326) when the text changes"
     },
     {
       "id": "income_support_net_60_3_months",
@@ -399,9 +1306,24 @@
       "discriminant": "net_60_3_months",
       "rule": "ccnl/industria-turistica-federturismo:income_support",
       "calculation": "income_support",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Income-support benefit up to 60% of monthly net pay for at most three months, conditional on fund approval."
+      "remediation": "A benefit of the body, not of the employer: Allegato 11 (2016 text, PDF pp. 324-326) has the fund pay the worker up to 60% of the net pay for three months at most, on its own approval and within its means. The payslip carries only the contribution, row income_support_employer_fund_025"
+    },
+    {
+      "id": "job_sharing_pay_by_hours_worked",
+      "institute": "job_sharing",
+      "variant": "pay_by_hours_worked",
+      "source": {
+        "document_id": "federturismo-ccnl-2016-11-14",
+        "section": "Articoli 169 e 170"
+      },
+      "discriminant": "pay_by_hours_worked",
+      "rule": "ccnl/industria-turistica-federturismo:job_sharing",
+      "calculation": "job_sharing",
+      "state": "not_applicable",
+      "scenarios": [],
+      "remediation": "Two workers share one post and each is paid for the hours done: the caller states the hours of each as a part-time"
     },
     {
       "id": "maternity_leave_employer_topup",
@@ -421,6 +1343,43 @@
       "remediation": "None: the collected CCNL-specific node checks the quoted value and applicability."
     },
     {
+      "id": "maternity_leave_extra_months_and_accruals",
+      "institute": "maternity_leave",
+      "variant": "extra_months_and_accruals",
+      "source": {
+        "document_id": "federturismo-rinnovo-2024-12-21",
+        "section": "Integrazione congedo di maternità"
+      },
+      "discriminant": "extra_months_and_accruals",
+      "rule": "src/ccnl_engine/knowledge/agreement/industria-turistica-federturismo.json#parameters.additional_months",
+      "calculation": "maternity_leave",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_federturismo_statutory_leaves_text.py::test_the_month_counts_in_the_extra_months[maternity]",
+        "tests/knowledge/ccnl_engine/absence/test_federturismo_statutory_leaves_text.py::test_the_month_counts_in_the_extra_months[paternity]",
+        "tests/knowledge/ccnl_engine/absence/test_federturismo_statutory_leaves_text.py::test_the_month_counts_in_the_extra_months[parental]"
+      ],
+      "remediation": "Recheck the linked tests against the maternity clause (2024 text, PDF p. 34) when the text changes"
+    },
+    {
+      "id": "maternity_leave_seasonal_paid_by_inps",
+      "institute": "maternity_leave",
+      "variant": "seasonal_paid_by_inps",
+      "source": {
+        "document_id": "federturismo-rinnovo-2024-12-21",
+        "section": "Integrazione congedo di maternità"
+      },
+      "discriminant": "seasonal_paid_by_inps",
+      "rule": "src/ccnl_engine/knowledge/agreement/industria-turistica-federturismo.json#work_rules.insured_absence.seasonal_advanced",
+      "calculation": "maternity_leave",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_federturismo_statutory_leaves_text.py::test_inps_pays_the_maternity_of_a_seasonal_worker[seasonal]",
+        "tests/knowledge/ccnl_engine/absence/test_federturismo_statutory_leaves_text.py::test_inps_pays_the_maternity_of_a_seasonal_worker[permanent]"
+      ],
+      "remediation": "INPS pays the seasonal staff itself (D.L. 663/1979 art. 1 c. 6); the clause names no seasonal worker"
+    },
+    {
       "id": "meal_lodging_hotel_prices",
       "institute": "meal_lodging",
       "variant": "hotel_prices",
@@ -429,11 +1388,61 @@
         "section": "Allegato 7"
       },
       "discriminant": "hotel_prices",
+      "rule": "src/ccnl_engine/knowledge/agreement/industria-turistica-federturismo.json#work_rules.board_prices",
+      "calculation": "meal_lodging",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/personal_withholding/test_federturismo_withholdings_text.py::test_the_price_of_the_board_of_the_hotels"
+      ],
+      "remediation": "Recheck the linked tests against Allegato 7 (2016 text, PDF p. 313) when the text changes"
+    },
+    {
+      "id": "meal_lodging_refreshment",
+      "institute": "meal_lodging",
+      "variant": "refreshment",
+      "source": {
+        "document_id": "federturismo-ccnl-2016-11-14",
+        "section": "Articolo 318"
+      },
+      "discriminant": "refreshment",
       "rule": "ccnl/industria-turistica-federturismo:meal_lodging",
       "calculation": "meal_lodging",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Hotel lunch EUR 0.90, breakfast EUR 0.16, overnight EUR 1.00; contractual valuation excluded."
+      "remediation": "In kind and out of every item of pay by the clause itself"
+    },
+    {
+      "id": "military_recall_law_653_of_1940",
+      "institute": "military_recall",
+      "variant": "law_653_of_1940",
+      "source": {
+        "document_id": "federturismo-ccnl-2016-11-14",
+        "section": "Articolo 136"
+      },
+      "discriminant": "law_653_of_1940",
+      "rule": "src/ccnl_engine/knowledge/agreement/industria-turistica-federturismo.json#work_rules.insured_absence.military_recall",
+      "calculation": "military_recall",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_federturismo_statutory_leaves_text.py::test_the_recall_to_arms[clerk]",
+        "tests/knowledge/ccnl_engine/absence/test_federturismo_statutory_leaves_text.py::test_the_recall_to_arms[manual-worker]"
+      ],
+      "remediation": "Who pays the clerks and the TFR of the days are declared readings. Recheck the linked tests against art. 136 (2016 text, PDF p. 135) when the text changes"
+    },
+    {
+      "id": "night_work_entertainment_in_the_table",
+      "institute": "night_work",
+      "variant": "entertainment_in_the_table",
+      "source": {
+        "document_id": "federturismo-ccnl-2016-11-14",
+        "section": "Articolo 245"
+      },
+      "discriminant": "entertainment_in_the_table",
+      "rule": "ccnl/industria-turistica-federturismo:night_work",
+      "calculation": "night_work",
+      "state": "not_applicable",
+      "scenarios": [],
+      "remediation": "The hours from 20 to 6 are the ordinary ones of these venues, paid by the table of art. 247 that holds the night: no band. Coverage note of the file"
     },
     {
       "id": "night_work_hotel_night_qualified",
@@ -504,6 +1513,95 @@
       "remediation": "Recheck the 25% 00:00–06:00 band and the C1 eight-hour EUR 20.60 scenario on change."
     },
     {
+      "id": "nursing_breaks_first_year_paid",
+      "institute": "nursing_breaks",
+      "variant": "first_year_paid",
+      "source": {
+        "document_id": "federturismo-rinnovo-2024-12-21",
+        "section": "Riposi giornalieri"
+      },
+      "discriminant": "first_year_paid",
+      "rule": "src/ccnl_engine/knowledge/agreement/industria-turistica-federturismo.json#work_rules.insured_absence",
+      "calculation": "nursing_breaks",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_federturismo_statutory_leaves_text.py::test_the_daily_rests_are_paid_whole"
+      ],
+      "remediation": "Recheck the linked tests against the clause of the daily rests (2024 text, PDF p. 35) when the text changes"
+    },
+    {
+      "id": "overtime_beach_30_60",
+      "institute": "overtime",
+      "variant": "beach_30_60",
+      "source": {
+        "document_id": "federturismo-ccnl-2016-11-14",
+        "section": "Articolo 236"
+      },
+      "discriminant": "beach_30_60",
+      "rule": "src/ccnl_engine/knowledge/agreement/industria-turistica-federturismo.json#work_rules.time_supplements.overtime_bands[OT_DIURNO,OT_NOTTURNO]",
+      "calculation": "overtime",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_federturismo_holiday_overtime_text.py::test_the_overtime_of_each_kind_of_day[day]",
+        "tests/knowledge/ccnl_engine/working_time/test_federturismo_holiday_overtime_text.py::test_the_overtime_of_each_kind_of_day[night]"
+      ],
+      "remediation": "One pair of bands for every comparto. Recheck the linked tests against art. 236 (2016 text, PDF p. 201) when the text changes"
+    },
+    {
+      "id": "overtime_holiday_50_80",
+      "institute": "overtime",
+      "variant": "holiday_50_80",
+      "source": {
+        "document_id": "federturismo-ccnl-2016-11-14",
+        "section": "Articoli 82 e 86"
+      },
+      "discriminant": "holiday_50_80",
+      "rule": "src/ccnl_engine/knowledge/agreement/industria-turistica-federturismo.json#work_rules.time_supplements.overtime_bands",
+      "calculation": "overtime",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_federturismo_holiday_overtime_text.py::test_the_overtime_of_each_kind_of_day[holiday]",
+        "tests/knowledge/ccnl_engine/working_time/test_federturismo_holiday_overtime_text.py::test_the_overtime_of_each_kind_of_day[holiday-at-night]"
+      ],
+      "remediation": "No clause sums the two rates: 30% + 20% by day and 60% + 20% at night, decision of the maintainer for the tourism agreements; the travel firms are out of it. Coverage note of the file"
+    },
+    {
+      "id": "overtime_hotels_30_60",
+      "institute": "overtime",
+      "variant": "hotels_30_60",
+      "source": {
+        "document_id": "federturismo-ccnl-2016-11-14",
+        "section": "Articolo 175"
+      },
+      "discriminant": "hotels_30_60",
+      "rule": "src/ccnl_engine/knowledge/agreement/industria-turistica-federturismo.json#work_rules.time_supplements.overtime_bands[OT_DIURNO,OT_NOTTURNO]",
+      "calculation": "overtime",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_federturismo_holiday_overtime_text.py::test_the_overtime_of_each_kind_of_day[day]",
+        "tests/knowledge/ccnl_engine/working_time/test_federturismo_holiday_overtime_text.py::test_the_overtime_of_each_kind_of_day[night]"
+      ],
+      "remediation": "Recheck the linked tests against art. 175 (2016 text, PDF p. 158) when the text changes"
+    },
+    {
+      "id": "overtime_in_the_severance_base",
+      "institute": "overtime",
+      "variant": "in_the_severance_base",
+      "source": {
+        "document_id": "federturismo-ccnl-2016-11-14",
+        "section": "Articolo 148"
+      },
+      "discriminant": "in_the_severance_base",
+      "rule": "src/ccnl_engine/knowledge/agreement/industria-turistica-federturismo.json#work_rules.supplement_tfr",
+      "calculation": "overtime",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_federturismo_hours_text.py::test_the_regular_overtime_is_in_the_tfr[yes]",
+        "tests/knowledge/ccnl_engine/working_time/test_federturismo_hours_text.py::test_the_regular_overtime_is_in_the_tfr[no]"
+      ],
+      "remediation": "State OvertimeEvent.non_occasional. Recheck the linked tests against arts. 147-148 (2016 text, PDF p. 140-141) when the text changes"
+    },
+    {
       "id": "overtime_open_air_30_60",
       "institute": "overtime",
       "variant": "open_air_30_60",
@@ -514,9 +1612,30 @@
       "discriminant": "open_air_30_60",
       "rule": "src/ccnl_engine/knowledge/agreement/industria-turistica-federturismo.json#work_rules.time_supplements.overtime_bands[OT_DIURNO,OT_NOTTURNO]",
       "calculation": "overtime",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "The bundle has 30% daytime and 60% nighttime, consumed by period/decision/override/bundle/services.py; collect a Federturismo open-air overtime pytest node checking both rates, branch selection and no ordinary-night stacking."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_federturismo_holiday_overtime_text.py::test_the_overtime_of_each_kind_of_day[day]",
+        "tests/knowledge/ccnl_engine/working_time/test_federturismo_holiday_overtime_text.py::test_the_overtime_of_each_kind_of_day[night]"
+      ],
+      "remediation": "One pair of bands for every comparto; the hotel case reads the 30% and the 60% the open air firms have in the same words, and test_federturismo_comparti_text.py that no band leaves them out. Recheck the linked tests against art. 338 (2016 text, PDF p. 254) when the text changes"
+    },
+    {
+      "id": "overtime_parks_and_entertainment",
+      "institute": "overtime",
+      "variant": "parks_and_entertainment",
+      "source": {
+        "document_id": "federturismo-ccnl-2016-11-14",
+        "section": "Articolo 83"
+      },
+      "discriminant": "parks_and_entertainment",
+      "rule": "src/ccnl_engine/knowledge/agreement/industria-turistica-federturismo.json#work_rules.time_supplements.overtime_bands[OT_DIURNO,OT_NOTTURNO]",
+      "calculation": "overtime",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_federturismo_holiday_overtime_text.py::test_the_overtime_of_each_kind_of_day[day]",
+        "tests/knowledge/ccnl_engine/working_time/test_federturismo_holiday_overtime_text.py::test_the_overtime_of_each_kind_of_day[night]"
+      ],
+      "remediation": "The two special parts print no rate: the engine pays the 30% and 60% of the hotels, our reading of a silent clause, declared in the coverage notes"
     },
     {
       "id": "overtime_public_30_60",
@@ -529,9 +1648,49 @@
       "discriminant": "public_30_60",
       "rule": "src/ccnl_engine/knowledge/agreement/industria-turistica-federturismo.json#work_rules.time_supplements.overtime_bands[OT_DIURNO,OT_NOTTURNO]",
       "calculation": "overtime",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "The bundle has 30% daytime and 60% nighttime, consumed by period/decision/override/bundle/services.py; collect a Federturismo public-establishment overtime pytest node checking both rates, branch selection and no ordinary-night stacking."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_federturismo_holiday_overtime_text.py::test_the_overtime_of_each_kind_of_day[day]",
+        "tests/knowledge/ccnl_engine/working_time/test_federturismo_holiday_overtime_text.py::test_the_overtime_of_each_kind_of_day[night]"
+      ],
+      "remediation": "One pair of bands for every comparto; the hotel case reads the 30% and the 60% the pubblici esercizi have in the same words. Recheck the linked tests against art. 264 (2016 text, PDF p. 225) when the text changes"
+    },
+    {
+      "id": "overtime_rest_at_the_end_of_the_season",
+      "institute": "overtime",
+      "variant": "rest_at_the_end_of_the_season",
+      "source": {
+        "document_id": "federturismo-ccnl-2016-11-14",
+        "section": "Articolo 52"
+      },
+      "discriminant": "rest_at_the_end_of_the_season",
+      "rule": "src/ccnl_engine/knowledge/agreement/industria-turistica-federturismo.json#work_rules.time_supplements.overtime_bank",
+      "calculation": "overtime",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_federturismo_hours_text.py::test_the_seasonal_overtime_can_be_rested_at_the_end"
+      ],
+      "remediation": "Recheck the linked tests against art. 52 (2016 text, PDF p. 83) when the text changes"
+    },
+    {
+      "id": "overtime_travel_30_50_60",
+      "institute": "overtime",
+      "variant": "travel_30_50_60",
+      "source": {
+        "document_id": "federturismo-ccnl-2016-11-14",
+        "section": "Articolo 193"
+      },
+      "discriminant": "travel_30_50_60",
+      "rule": "src/ccnl_engine/knowledge/agreement/industria-turistica-federturismo.json#work_rules.time_supplements.overtime_bands",
+      "calculation": "overtime",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_federturismo_holiday_overtime_text.py::test_the_overtime_of_each_kind_of_day[agency-day]",
+        "tests/knowledge/ccnl_engine/working_time/test_federturismo_holiday_overtime_text.py::test_the_overtime_of_each_kind_of_day[agency-night]",
+        "tests/knowledge/ccnl_engine/working_time/test_federturismo_holiday_overtime_text.py::test_the_overtime_of_each_kind_of_day[agency-holiday]",
+        "tests/knowledge/ccnl_engine/working_time/test_federturismo_holiday_overtime_text.py::test_the_overtime_of_each_kind_of_day[agency-holiday-at-night]"
+      ],
+      "remediation": "Recheck the linked tests against art. 193 (2016 text, PDF p. 173) when the text changes"
     },
     {
       "id": "paid_leave_annual_reduction",
@@ -542,11 +1701,31 @@
         "section": "Articolo 71"
       },
       "discriminant": "annual_reduction",
+      "rule": "src/ccnl_engine/knowledge/agreement/industria-turistica-federturismo.json#work_rules.leave_rules.permits",
+      "calculation": "paid_leave",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/leave/test_federturismo_leave_text.py::test_six_months_of_permits_and_of_ferie[strutture_alberghiere-None-52]",
+        "tests/knowledge/ccnl_engine/leave/test_federturismo_leave_text.py::test_six_months_of_permits_and_of_ferie[stabilimenti_balneari-None-54]",
+        "tests/knowledge/ccnl_engine/leave/test_federturismo_leave_text.py::test_six_months_of_permits_and_of_ferie[parchi-None-54]",
+        "tests/knowledge/ccnl_engine/leave/test_federturismo_leave_text.py::test_six_months_of_permits_and_of_ferie[aziende_intrattenimento-None-54]"
+      ],
+      "remediation": "Recheck the linked tests against art. 71 (2016 text, PDF p. 97) when the text changes"
+    },
+    {
+      "id": "paid_leave_assembly",
+      "institute": "paid_leave",
+      "variant": "assembly",
+      "source": {
+        "document_id": "federturismo-ccnl-2016-11-14",
+        "section": "Articolo 32"
+      },
+      "discriminant": "assembly",
       "rule": "ccnl/industria-turistica-federturismo:paid_leave",
       "calculation": "paid_leave",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Accrue 104 annual hours or 108 for beaches/parks/entertainment."
+      "remediation": "Paid hours of assembly: the month's pay runs on"
     },
     {
       "id": "paid_leave_catering_120_alternative",
@@ -557,11 +1736,192 @@
         "section": "Articolo 315"
       },
       "discriminant": "catering_120_alternative",
+      "rule": "src/ccnl_engine/knowledge/agreement/industria-turistica-federturismo.json#work_rules.leave_rules.permits",
+      "calculation": "paid_leave",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/leave/test_federturismo_leave_text.py::test_six_months_of_permits_and_of_ferie[pubblici_esercizi-permessi_settimanali_ristorazione_collettiva-60]"
+      ],
+      "remediation": "State the role permessi_settimanali_ristorazione_collettiva. Recheck the linked tests against art. 315 (2016 text, PDF p. 242) when the text changes"
+    },
+    {
+      "id": "paid_leave_elections",
+      "institute": "paid_leave",
+      "variant": "elections",
+      "source": {
+        "document_id": "federturismo-ccnl-2016-11-14",
+        "section": "Articolo 91"
+      },
+      "discriminant": "elections",
       "rule": "ccnl/industria-turistica-federturismo:paid_leave",
       "calculation": "paid_leave",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Catering annual paid leave 120 hours in special weekly-use regime, otherwise 104."
+      "remediation": "The statutory leave of L. 53/1990: the month's pay runs on, and the rest days the worker is owed are stated by the caller"
+    },
+    {
+      "id": "paid_leave_family_event",
+      "institute": "paid_leave",
+      "variant": "family_event",
+      "source": {
+        "document_id": "federturismo-ccnl-2016-11-14",
+        "section": "Articolo 90"
+      },
+      "discriminant": "family_event",
+      "rule": "ccnl/industria-turistica-federturismo:paid_leave",
+      "calculation": "paid_leave",
+      "state": "not_applicable",
+      "scenarios": [],
+      "remediation": "A paid leave: the month's pay runs on. The other leaves of the article are taken from the ferie, stated as such, or made up with hours of work; art. 327 raises the limit to six days for the seasonal open air firms"
+    },
+    {
+      "id": "paid_leave_marriage",
+      "institute": "paid_leave",
+      "variant": "marriage",
+      "source": {
+        "document_id": "federturismo-ccnl-2016-11-14",
+        "section": "Articolo 89"
+      },
+      "discriminant": "marriage",
+      "rule": "ccnl/industria-turistica-federturismo:paid_leave",
+      "calculation": "paid_leave",
+      "state": "not_applicable",
+      "scenarios": [],
+      "remediation": "A paid leave of a monthly-paid worker: the month's pay runs on and the ratei accrue. Art. 326 takes it off the seasonal open air firms: their worker is stated absent without pay"
+    },
+    {
+      "id": "paid_leave_study_150_hours",
+      "institute": "paid_leave",
+      "variant": "study_150_hours",
+      "source": {
+        "document_id": "federturismo-ccnl-2016-11-14",
+        "section": "Articolo 92"
+      },
+      "discriminant": "study_150_hours",
+      "rule": "ccnl/industria-turistica-federturismo:paid_leave",
+      "calculation": "paid_leave",
+      "state": "not_applicable",
+      "scenarios": [],
+      "remediation": "A paid leave within a pool of hours of the site: the month's pay runs on"
+    },
+    {
+      "id": "paid_leave_union_officers",
+      "institute": "paid_leave",
+      "variant": "union_officers",
+      "source": {
+        "document_id": "federturismo-ccnl-2016-11-14",
+        "section": "Articoli 28 e 29"
+      },
+      "discriminant": "union_officers",
+      "rule": "ccnl/industria-turistica-federturismo:paid_leave",
+      "calculation": "paid_leave",
+      "state": "not_applicable",
+      "scenarios": [],
+      "remediation": "Paid leave of the union officers: the month's pay runs on; the unpaid days of art. 30 are stated as an unpaid absence"
+    },
+    {
+      "id": "paid_permits_left_at_30_june",
+      "institute": "paid_permits",
+      "variant": "left_at_30_june",
+      "source": {
+        "document_id": "federturismo-ccnl-2016-11-14",
+        "section": "Articolo 71"
+      },
+      "discriminant": "left_at_30_june",
+      "rule": "src/ccnl_engine/knowledge/agreement/industria-turistica-federturismo.json#work_rules.leave_rules.permit_deadline",
+      "calculation": "paid_permits",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/leave/test_federturismo_leave_text.py::test_the_hours_carried_are_paid_in_june"
+      ],
+      "remediation": "The employer that carries the hours states EmployerProfile.permit_carryover. Recheck the linked tests against art. 71 (2016 text, PDF p. 98) when the text changes"
+    },
+    {
+      "id": "paid_permits_part_months",
+      "institute": "paid_permits",
+      "variant": "part_months",
+      "source": {
+        "document_id": "federturismo-ccnl-2016-11-14",
+        "section": "Articolo 71"
+      },
+      "discriminant": "part_months",
+      "rule": "src/ccnl_engine/knowledge/agreement/industria-turistica-federturismo.json#work_rules.leave_rules.accrual",
+      "calculation": "paid_permits",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/leave/test_federturismo_leave_text.py::test_a_month_worked_in_part_gives_its_twenty_sixths",
+        "tests/knowledge/ccnl_engine/leave/test_federturismo_leave_text.py::test_the_leave_left_is_paid_at_the_end"
+      ],
+      "remediation": "Recheck the linked tests against art. 71 (2016 text, PDF p. 98) when the text changes"
+    },
+    {
+      "id": "paid_permits_programme_116",
+      "institute": "paid_permits",
+      "variant": "programme_116",
+      "source": {
+        "document_id": "federturismo-ccnl-2016-11-14",
+        "section": "Articolo 76"
+      },
+      "discriminant": "programme_116",
+      "rule": "src/ccnl_engine/knowledge/agreement/industria-turistica-federturismo.json#work_rules.leave_rules.permits",
+      "calculation": "paid_permits",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/leave/test_federturismo_leave_text.py::test_six_months_of_permits_and_of_ferie[strutture_alberghiere-flessibilita_estesa-58]",
+        "tests/knowledge/ccnl_engine/leave/test_federturismo_leave_text.py::test_six_months_of_permits_and_of_ferie[stabilimenti_balneari-flessibilita_estesa-58]"
+      ],
+      "remediation": "State the role flessibilita_estesa. Recheck the linked tests against art. 76 (2016 text, PDF p. 100) when the text changes"
+    },
+    {
+      "id": "paid_permits_yearly_schedule_128",
+      "institute": "paid_permits",
+      "variant": "yearly_schedule_128",
+      "source": {
+        "document_id": "federturismo-ccnl-2016-11-14",
+        "section": "Articolo 77"
+      },
+      "discriminant": "yearly_schedule_128",
+      "rule": "src/ccnl_engine/knowledge/agreement/industria-turistica-federturismo.json#work_rules.leave_rules.permits",
+      "calculation": "paid_permits",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/leave/test_federturismo_leave_text.py::test_six_months_of_permits_and_of_ferie[strutture_alberghiere-flessibilita_annua-64]"
+      ],
+      "remediation": "State the role flessibilita_annua. Recheck the linked tests against art. 77 (2016 text, PDF p. 101) when the text changes"
+    },
+    {
+      "id": "parental_leave_hourly",
+      "institute": "parental_leave",
+      "variant": "hourly",
+      "source": {
+        "document_id": "federturismo-rinnovo-2024-12-21",
+        "section": "Congedo parentale"
+      },
+      "discriminant": "hourly",
+      "rule": "src/ccnl_engine/knowledge/agreement/industria-turistica-federturismo.json#work_rules.parental_hourly",
+      "calculation": "parental_leave",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_federturismo_statutory_leaves_text.py::test_the_parental_leave_by_the_hour_follows_the_law"
+      ],
+      "remediation": "Recheck the linked tests against the parental leave clause (2024 text, PDF p. 34) when the text changes"
+    },
+    {
+      "id": "parental_resignation_protected_period",
+      "institute": "parental_resignation",
+      "variant": "protected_period",
+      "source": {
+        "document_id": "federturismo-rinnovo-2024-12-21",
+        "section": "Tutela della genitorialità c. 5"
+      },
+      "discriminant": "protected_period",
+      "rule": "src/ccnl_engine/knowledge/agreement/industria-turistica-federturismo.json#work_rules.notice.bands",
+      "calculation": "parental_resignation",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/termination/test_protected_period_resignation_text.py::test_the_other_ccnls_pay_the_notice_of_a_dismissal[industria-turistica-federturismo]"
+      ],
+      "remediation": "State EmploymentPeriod.naspi_case. Recheck the linked tests against c. 5 of the parental chapter (2024 text, PDF p. 33) when the text changes"
     },
     {
       "id": "part_time_elastic_31_5",
@@ -572,11 +1932,13 @@
         "section": "Articolo 48"
       },
       "discriminant": "elastic_31_5",
-      "rule": "ccnl/industria-turistica-federturismo:part_time",
+      "rule": "src/ccnl_engine/knowledge/agreement/industria-turistica-federturismo.json#work_rules.time_supplements.overtime_bands[OT_CLAUSOLA_ELASTICA]",
       "calculation": "part_time",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Pay 31.5% for additional elastic hours."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_federturismo_hours_text.py::test_the_hours_of_a_part_time[added]"
+      ],
+      "remediation": "Recheck the linked tests against art. 48 (2016 text, PDF p. 81) when the text changes"
     },
     {
       "id": "part_time_flexible_1_5",
@@ -587,11 +1949,62 @@
         "section": "Articolo 47"
       },
       "discriminant": "flexible_1_5",
+      "rule": "src/ccnl_engine/knowledge/agreement/industria-turistica-federturismo.json#work_rules.time_supplements.overtime_bands[OT_CLAUSOLA_FLESSIBILE]",
+      "calculation": "part_time",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_federturismo_hours_text.py::test_the_hours_of_a_part_time[moved]"
+      ],
+      "remediation": "Recheck the linked tests against art. 47 (2016 text, PDF p. 81) when the text changes"
+    },
+    {
+      "id": "part_time_refusal_and_withdrawal",
+      "institute": "part_time",
+      "variant": "refusal_and_withdrawal",
+      "source": {
+        "document_id": "federturismo-ccnl-2016-11-14",
+        "section": "Articolo 49"
+      },
+      "discriminant": "refusal_and_withdrawal",
       "rule": "ccnl/industria-turistica-federturismo:part_time",
       "calculation": "part_time",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Pay 1.5% for flexible scheduling."
+      "remediation": "When the worker may withdraw from the clauses: no amount. Without them the hours are stated as supplementary"
+    },
+    {
+      "id": "part_time_supplementary_hours_30",
+      "institute": "part_time",
+      "variant": "supplementary_hours_30",
+      "source": {
+        "document_id": "federturismo-ccnl-2016-11-14",
+        "section": "Articolo 45"
+      },
+      "discriminant": "supplementary_hours_30",
+      "rule": "src/ccnl_engine/knowledge/agreement/industria-turistica-federturismo.json#work_rules.time_supplements.overtime_bands[OT_SUPPLEMENTARE_PT]",
+      "calculation": "part_time",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_federturismo_hours_text.py::test_the_hours_of_a_part_time[supplementary]"
+      ],
+      "remediation": "The 30% stands for the extra months and the ferie; in the hotel chains art. 168 adds the TFR on the same pay, 8.64%, which the engine accrues by law. Recheck the linked tests against arts. 45 and 168 (2016 text, PDF p. 80 and 155) when the text changes"
+    },
+    {
+      "id": "paternity_leave_ten_days",
+      "institute": "paternity_leave",
+      "variant": "ten_days",
+      "source": {
+        "document_id": "federturismo-rinnovo-2024-12-21",
+        "section": "Congedo di paternità"
+      },
+      "discriminant": "ten_days",
+      "rule": "src/ccnl_engine/knowledge/agreement/industria-turistica-federturismo.json#work_rules.insured_absence",
+      "calculation": "paternity_leave",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_federturismo_statutory_leaves_text.py::test_the_ten_days_of_paternity"
+      ],
+      "remediation": "Recheck the linked tests against the parental chapter (2024 text, PDF p. 31-32) when the text changes"
     },
     {
       "id": "probation_open_air_seasonal_10",
@@ -604,9 +2017,45 @@
       "discriminant": "open_air_seasonal_10",
       "rule": "ccnl/industria-turistica-federturismo:probation",
       "calculation": "probation",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Seasonal open-air probation ten working days; returning same-role employee exempt."
+      "remediation": "The length of the trial and the workers it spares: no amount. The caller states the last day of the trial (EmploymentPeriod.probation_until), which the engine reads for the notice, the sickness and the ferie; row termination_notice_probation_none"
+    },
+    {
+      "id": "seasonal_supplement_hotels_territorial",
+      "institute": "seasonal_supplement",
+      "variant": "hotels_territorial",
+      "source": {
+        "document_id": "federturismo-ccnl-2016-11-14",
+        "section": "Articolo 162"
+      },
+      "discriminant": "hotels_territorial",
+      "rule": "src/ccnl_engine/knowledge/agreement/industria-turistica-federturismo.json#parameters.seasonal_supplement",
+      "calculation": "seasonal_supplement",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_federturismo_extras_and_season_text.py::test_the_hotels_have_the_rate_of_the_territorial_agreement[strutture_alberghiere]"
+      ],
+      "remediation": "State SecondLevelRate; a notice asks for it otherwise. Recheck the linked tests against art. 162 (2016 text, PDF p. 153) when the text changes"
+    },
+    {
+      "id": "seasonal_supplement_none_in_the_other_parts",
+      "institute": "seasonal_supplement",
+      "variant": "none_in_the_other_parts",
+      "source": {
+        "document_id": "federturismo-ccnl-2016-11-14",
+        "section": "Articolo 227"
+      },
+      "discriminant": "none_in_the_other_parts",
+      "rule": "src/ccnl_engine/knowledge/agreement/industria-turistica-federturismo.json#parameters.seasonal_supplement",
+      "calculation": "seasonal_supplement",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_federturismo_extras_and_season_text.py::test_the_other_special_parts_have_no_supplement[stabilimenti_balneari]",
+        "tests/knowledge/ccnl_engine/compensation/test_federturismo_extras_and_season_text.py::test_the_other_special_parts_have_no_supplement[parchi]",
+        "tests/knowledge/ccnl_engine/compensation/test_federturismo_extras_and_season_text.py::test_the_other_special_parts_have_no_supplement[aziende_intrattenimento]"
+      ],
+      "remediation": "The parts of the travel firms, parks, beaches and entertainment name no seasonal rise. Recheck at the next renewal"
     },
     {
       "id": "seasonal_supplement_open_air_territorial",
@@ -617,11 +2066,13 @@
         "section": "Articolo 328"
       },
       "discriminant": "open_air_territorial",
-      "rule": "ccnl/industria-turistica-federturismo:seasonal_supplement",
+      "rule": "src/ccnl_engine/knowledge/agreement/industria-turistica-federturismo.json#parameters.seasonal_supplement",
       "calculation": "seasonal_supplement",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Open-air seasonal supplement depends on territorial agreement and season duration."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_federturismo_extras_and_season_text.py::test_the_hotels_have_the_rate_of_the_territorial_agreement[aria_aperta]"
+      ],
+      "remediation": "The rate is of the territorial agreement: state SecondLevelRate, a notice asks for it otherwise. Recheck the linked tests against art. 328 (2016 text, PDF p. 252) when the text changes"
     },
     {
       "id": "seasonal_supplement_public_20_15_8",
@@ -632,11 +2083,17 @@
         "section": "Articolo 254"
       },
       "discriminant": "public_20_15_8",
-      "rule": "ccnl/industria-turistica-federturismo:seasonal_supplement",
+      "rule": "src/ccnl_engine/knowledge/agreement/industria-turistica-federturismo.json#parameters.seasonal_supplement",
       "calculation": "seasonal_supplement",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Public-establishment seasonal premium 20%, 15%, or 8% according to term."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_federturismo_extras_and_season_text.py::test_the_bands_of_the_pubblici_esercizi[pubblici_esercizi-term0-341.32]",
+        "tests/knowledge/ccnl_engine/compensation/test_federturismo_extras_and_season_text.py::test_the_bands_of_the_pubblici_esercizi[pubblici_esercizi-term1-255.99]",
+        "tests/knowledge/ccnl_engine/compensation/test_federturismo_extras_and_season_text.py::test_the_bands_of_the_pubblici_esercizi[pubblici_esercizi-term2-136.53]",
+        "tests/knowledge/ccnl_engine/compensation/test_federturismo_extras_and_season_text.py::test_a_better_territorial_rate_takes_the_place_of_the_band",
+        "tests/knowledge/ccnl_engine/compensation/test_federturismo_extras_and_season_text.py::test_a_firm_open_all_year_pays_no_band"
+      ],
+      "remediation": "Recheck the linked tests against art. 254 (2016 text, PDF p. 223) when the text changes"
     },
     {
       "id": "seniority_amount_by_level",
@@ -649,9 +2106,32 @@
       "discriminant": "amount_by_level",
       "rule": "src/ccnl_engine/knowledge/agreement/industria-turistica-federturismo.json#parameters.seniority_increments.amount_by_level",
       "calculation": "seniority",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Collect scenario proving amounts A1 40.80 through D2 30.47 and next-month start."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/seniority/test_federturismo_increments_text.py::test_six_increments_of_three_years[hired0-C2-0]",
+        "tests/knowledge/ccnl_engine/seniority/test_federturismo_increments_text.py::test_six_increments_of_three_years[hired1-C2-33.05]",
+        "tests/knowledge/ccnl_engine/seniority/test_federturismo_increments_text.py::test_six_increments_of_three_years[hired2-C2-66.10]"
+      ],
+      "remediation": "Recheck the linked tests against art. 114 (2016 text, PDF p. 122) when the text changes"
+    },
+    {
+      "id": "seniority_apprentices",
+      "institute": "seniority",
+      "variant": "apprentices",
+      "source": {
+        "document_id": "federturismo-ccnl-2016-11-14",
+        "section": "Articolo 40"
+      },
+      "discriminant": "apprentices",
+      "rule": "src/ccnl_engine/knowledge/agreement/industria-turistica-federturismo.json#parameters.seniority_increments.apprentice_level_amount",
+      "calculation": "seniority",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/apprenticeship/test_federturismo_apprentices_text.py::test_a_long_apprenticeship_matures_an_increment[B2-professionalizzante_1_sotto-strutture_alberghiere-expected0]",
+        "tests/knowledge/ccnl_engine/apprenticeship/test_federturismo_apprentices_text.py::test_a_long_apprenticeship_matures_an_increment[B2-professionalizzante_2_sotto-strutture_alberghiere-expected1]",
+        "tests/knowledge/ccnl_engine/apprenticeship/test_federturismo_apprentices_text.py::test_a_long_apprenticeship_matures_an_increment[C2-professionalizzante_1_sotto-imprese_viaggi_turismo-expected2]"
+      ],
+      "remediation": "The increment of the level the apprentice is paid at, from the month after the third year. Recheck the linked tests against art. 40 (2016 text, PDF p. 72) when the text changes"
     },
     {
       "id": "seniority_award_hotel_milestones",
@@ -664,9 +2144,46 @@
       "discriminant": "hotel_milestones",
       "rule": "ccnl/industria-turistica-federturismo:seniority_award",
       "calculation": "seniority_award",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Hotel service award 1/1.5/2/3 monthly salaries after 10/15/20/30 years."
+      "remediation": "Abolished on 31 May 1986 (art. 182, 2016 text, PDF p. 160: 'viene soppresso'), saved only for the staff in service that day in a hotel that already paid it: 30 years of service fell due at the latest in May 2016. The table of Allegato 9 pays nobody in the years the engine covers"
+    },
+    {
+      "id": "seniority_promotion",
+      "institute": "seniority",
+      "variant": "promotion",
+      "source": {
+        "document_id": "federturismo-ccnl-2016-11-14",
+        "section": "Articolo 114"
+      },
+      "discriminant": "promotion",
+      "rule": "src/ccnl_engine/knowledge/agreement/industria-turistica-federturismo.json#parameters.seniority_increments.on_promotion",
+      "calculation": "seniority",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/seniority/test_federturismo_increments_text.py::test_a_promotion_reprices_at_the_next_increment[promoted0-62.50]",
+        "tests/knowledge/ccnl_engine/seniority/test_federturismo_increments_text.py::test_a_promotion_reprices_at_the_next_increment[promoted1-66.10]"
+      ],
+      "remediation": "Recheck the linked tests against art. 114 (2016 text, PDF p. 122) when the text changes"
+    },
+    {
+      "id": "seniority_service_from_eighteen",
+      "institute": "seniority",
+      "variant": "service_from_eighteen",
+      "source": {
+        "document_id": "federturismo-ccnl-2016-11-14",
+        "section": "Articolo 114"
+      },
+      "discriminant": "service_from_eighteen",
+      "rule": "src/ccnl_engine/knowledge/agreement/industria-turistica-federturismo.json#parameters.seniority_increments.counted_from_age",
+      "calculation": "seniority",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/seniority/test_federturismo_increments_text.py::test_the_service_counts_from_the_eighteenth_birthday[3-born0-0]",
+        "tests/knowledge/ccnl_engine/seniority/test_federturismo_increments_text.py::test_the_service_counts_from_the_eighteenth_birthday[4-born1-33.05]",
+        "tests/knowledge/ccnl_engine/seniority/test_federturismo_increments_text.py::test_the_service_counts_from_the_eighteenth_birthday[3-born2-33.05]"
+      ],
+      "remediation": "The dates of 1986 of the same article reach nobody who has not matured the six increments. Recheck the linked tests against art. 114 (2016 text, PDF p. 121) when the text changes"
     },
     {
       "id": "seniority_six_triennial",
@@ -679,9 +2196,43 @@
       "discriminant": "six_triennial",
       "rule": "src/ccnl_engine/knowledge/agreement/industria-turistica-federturismo.json#parameters.seniority_increments",
       "calculation": "seniority",
-      "state": "unverified",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/seniority/test_federturismo_increments_text.py::test_six_increments_of_three_years[hired0-C2-0]",
+        "tests/knowledge/ccnl_engine/seniority/test_federturismo_increments_text.py::test_six_increments_of_three_years[hired1-C2-33.05]",
+        "tests/knowledge/ccnl_engine/seniority/test_federturismo_increments_text.py::test_six_increments_of_three_years[hired2-C2-66.10]"
+      ],
+      "remediation": "Recheck the linked tests against art. 114 (2016 text, PDF p. 121) when the text changes"
+    },
+    {
+      "id": "seniority_station_buffets",
+      "institute": "seniority",
+      "variant": "station_buffets",
+      "source": {
+        "document_id": "federturismo-ccnl-2016-11-14",
+        "section": "Articolo 298"
+      },
+      "discriminant": "station_buffets",
+      "rule": "ccnl/industria-turistica-federturismo:seniority",
+      "calculation": "seniority",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Collect a six-triennial specific scenario proving cadence and six increment cap."
+      "remediation": "The service in the same station buffet counts whoever runs it: the caller states the date the service counts from (SeniorityFact.since)"
+    },
+    {
+      "id": "seniority_travel_eight_increments_1990",
+      "institute": "seniority",
+      "variant": "travel_eight_increments_1990",
+      "source": {
+        "document_id": "federturismo-ccnl-2016-11-14",
+        "section": "Articolo 207"
+      },
+      "discriminant": "travel_eight_increments_1990",
+      "rule": "ccnl/industria-turistica-federturismo:seniority",
+      "calculation": "seniority",
+      "state": "not_applicable",
+      "scenarios": [],
+      "remediation": "Saved for the staff of the travel agencies in service on 30 April 1990: matured well before the years the engine covers. The caller states the increments earned (SeniorityFact.earned)"
     },
     {
       "id": "seniority_travel_special_rates",
@@ -701,6 +2252,55 @@
       "remediation": "None: the collected CCNL-specific node checks the quoted value and applicability."
     },
     {
+      "id": "seniority_war_service_travel",
+      "institute": "seniority",
+      "variant": "war_service_travel",
+      "source": {
+        "document_id": "federturismo-ccnl-2016-11-14",
+        "section": "Articolo 209"
+      },
+      "discriminant": "war_service_travel",
+      "rule": "ccnl/industria-turistica-federturismo:seniority",
+      "calculation": "seniority",
+      "state": "not_applicable",
+      "scenarios": [],
+      "remediation": "Added service for the war-disabled and the decorated: the caller states the service the firm recognises"
+    },
+    {
+      "id": "service_percentage_choice_of_fixed_pay",
+      "institute": "service_percentage",
+      "variant": "choice_of_fixed_pay",
+      "source": {
+        "document_id": "federturismo-ccnl-2016-11-14",
+        "section": "Articolo 282"
+      },
+      "discriminant": "choice_of_fixed_pay",
+      "rule": "src/ccnl_engine/knowledge/agreement/industria-turistica-federturismo.json#levels[*].base_salary",
+      "calculation": "service_percentage",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_federturismo_service_percentage_text.py::test_the_other_items_are_paid_on_the_table"
+      ],
+      "remediation": "Without the role percentualista the worker has the table as anyone else. Recheck the linked tests against art. 282 (2016 text, PDF p. 230) when the text changes"
+    },
+    {
+      "id": "service_percentage_extra_months",
+      "institute": "service_percentage",
+      "variant": "extra_months",
+      "source": {
+        "document_id": "federturismo-ccnl-2016-11-14",
+        "section": "Articolo 284"
+      },
+      "discriminant": "extra_months",
+      "rule": "src/ccnl_engine/knowledge/agreement/industria-turistica-federturismo.json#parameters.service_percentage",
+      "calculation": "service_percentage",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_federturismo_service_percentage_text.py::test_the_thirteenth_is_whole_and_the_fourteenth_at_seventy"
+      ],
+      "remediation": "Recheck the linked tests against art. 284 (2016 text, PDF p. 230) when the text changes"
+    },
+    {
       "id": "service_percentage_night_clubs_16_18",
       "institute": "service_percentage",
       "variant": "night_clubs_16_18",
@@ -709,11 +2309,32 @@
         "section": "Articolo 293"
       },
       "discriminant": "night_clubs_16_18",
-      "rule": "ccnl/industria-turistica-federturismo:service_percentage",
+      "rule": "src/ccnl_engine/knowledge/agreement/industria-turistica-federturismo.json#parameters.service_percentage",
       "calculation": "service_percentage",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Night club restaurant 16%, other consumption 18%, restaurant table service night premium included."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_federturismo_service_percentage_text.py::test_the_night_is_in_the_percentage_of_a_night_venue",
+        "tests/knowledge/ccnl_engine/compensation/test_federturismo_service_percentage_text.py::test_the_percentage_is_the_pay_of_the_month"
+      ],
+      "remediation": "The caller states the percentage taken in the month; state the role percentualista_locale_notturno. Recheck the linked tests against art. 293 (2016 text, PDF p. 234) when the text changes"
+    },
+    {
+      "id": "service_percentage_waiting_staff",
+      "institute": "service_percentage",
+      "variant": "waiting_staff",
+      "source": {
+        "document_id": "federturismo-ccnl-2016-11-14",
+        "section": "Articolo 272"
+      },
+      "discriminant": "waiting_staff",
+      "rule": "src/ccnl_engine/knowledge/agreement/industria-turistica-federturismo.json#parameters.service_percentage",
+      "calculation": "service_percentage",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_federturismo_service_percentage_text.py::test_the_percentage_is_the_pay_of_the_month",
+        "tests/knowledge/ccnl_engine/compensation/test_federturismo_service_percentage_text.py::test_the_other_items_are_paid_on_the_table"
+      ],
+      "remediation": "The caller states the sum of the month: the shares of arts. 273-275 are divided by points the provincial agreements set. State the role percentualista. Recheck the linked tests against arts. 272-285 (2016 text, PDF p. 227-231) when the text changes"
     },
     {
       "id": "sickness_beach_28_top_up",
@@ -732,6 +2353,25 @@
         "tests/knowledge/ccnl_engine/sickness/test_federturismo_sickness_text.py::test_a_sickness_inps_denies[beach]"
       ],
       "remediation": "None: the collected CCNL-specific node checks the quoted value and applicability."
+    },
+    {
+      "id": "sickness_denied_by_inps",
+      "institute": "sickness",
+      "variant": "denied_by_inps",
+      "source": {
+        "document_id": "federturismo-ccnl-2016-11-14",
+        "section": "Articolo 183"
+      },
+      "discriminant": "denied_by_inps",
+      "rule": "src/ccnl_engine/knowledge/agreement/industria-turistica-federturismo.json#work_rules.sickness_rules",
+      "calculation": "sickness",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/sickness/test_federturismo_sickness_text.py::test_a_sickness_inps_denies[hotels]",
+        "tests/knowledge/ccnl_engine/sickness/test_federturismo_sickness_text.py::test_a_sickness_inps_denies[open-air]",
+        "tests/knowledge/ccnl_engine/sickness/test_federturismo_sickness_text.py::test_a_sickness_inps_denies[parks]"
+      ],
+      "remediation": "Recheck the linked tests against arts. 183, 212, 220, 242, 248, 288 and 346 (2016 text, PDF p. 161-256) when the text changes"
     },
     {
       "id": "sickness_entertainment_first_three",
@@ -768,6 +2408,25 @@
         "tests/knowledge/ccnl_engine/sickness/test_federturismo_sickness_text.py::test_a_sickness_inps_denies[hotels]"
       ],
       "remediation": "None: the collected CCNL-specific node checks the quoted value and applicability."
+    },
+    {
+      "id": "sickness_job_protection_180_days",
+      "institute": "sickness",
+      "variant": "job_protection_180_days",
+      "source": {
+        "document_id": "federturismo-ccnl-2016-11-14",
+        "section": "Articolo 126"
+      },
+      "discriminant": "job_protection_180_days",
+      "rule": "src/ccnl_engine/knowledge/agreement/industria-turistica-federturismo.json#work_rules.sickness_rules",
+      "calculation": "sickness",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/sickness/test_federturismo_sickness_text.py::test_the_180_days_are_of_the_calendar_year[hotels-to-day-180]",
+        "tests/knowledge/ccnl_engine/sickness/test_federturismo_sickness_text.py::test_the_180_days_are_of_the_calendar_year[beach-to-day-180]",
+        "tests/knowledge/ccnl_engine/sickness/test_federturismo_sickness_text.py::test_the_180_days_are_of_the_calendar_year[after-day-180]"
+      ],
+      "remediation": "Recheck the linked tests against art. 126 (2016 text, PDF p. 130) when the text changes"
     },
     {
       "id": "sickness_open_air_75_100",
@@ -843,6 +2502,38 @@
       "remediation": "None: the collected CCNL-specific node checks the quoted value and applicability."
     },
     {
+      "id": "sickness_tuberculosis_18_months",
+      "institute": "sickness",
+      "variant": "tuberculosis_18_months",
+      "source": {
+        "document_id": "federturismo-ccnl-2016-11-14",
+        "section": "Articolo 130"
+      },
+      "discriminant": "tuberculosis_18_months",
+      "rule": "ccnl/industria-turistica-federturismo:sickness",
+      "calculation": "sickness",
+      "state": "not_applicable",
+      "scenarios": [],
+      "remediation": "How long the post is kept: INPS pays the worker, the CCNL sets no sum"
+    },
+    {
+      "id": "sickness_unpaid_120_days",
+      "institute": "sickness",
+      "variant": "unpaid_120_days",
+      "source": {
+        "document_id": "federturismo-ccnl-2016-11-14",
+        "section": "Articolo 127"
+      },
+      "discriminant": "unpaid_120_days",
+      "rule": "src/ccnl_engine/knowledge/agreement/industria-turistica-federturismo.json#work_rules.absence_rules",
+      "calculation": "sickness",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_federturismo_leaves_text.py::test_every_working_day_of_an_absence_is_a_quota"
+      ],
+      "remediation": "An unpaid leave the worker asks for: stated as an unpaid absence. Recheck the linked tests against art. 127 (2016 text, PDF p. 130) when the text changes"
+    },
+    {
       "id": "sunday_holiday_sunday_rest_other_day",
       "institute": "sunday_holiday",
       "variant": "sunday_rest_other_day",
@@ -860,6 +2551,24 @@
       "remediation": "Recheck 10% and 8.24 C1 test on text change."
     },
     {
+      "id": "supplementary_pension_enrolment_fee",
+      "institute": "supplementary_pension",
+      "variant": "enrolment_fee",
+      "source": {
+        "document_id": "federturismo-ccnl-2016-11-14",
+        "section": "Articolo 119"
+      },
+      "discriminant": "enrolment_fee",
+      "rule": "src/ccnl_engine/knowledge/agreement/industria-turistica-federturismo.json#parameters.employer_funds[MARCO_POLO]",
+      "calculation": "supplementary_pension",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/fund/test_federturismo_funds_text.py::test_marco_polo_and_its_fee[joined0-expected0]",
+        "tests/knowledge/ccnl_engine/fund/test_federturismo_funds_text.py::test_marco_polo_and_its_fee[joined1-expected1]"
+      ],
+      "remediation": "Recheck the linked tests against art. 119 (2016 text, PDF p. 126) when the text changes"
+    },
+    {
       "id": "supplementary_pension_marco_polo",
       "institute": "supplementary_pension",
       "variant": "marco_polo",
@@ -868,11 +2577,124 @@
         "section": "Articolo 119"
       },
       "discriminant": "marco_polo",
-      "rule": "ccnl/industria-turistica-federturismo:supplementary_pension",
+      "rule": "src/ccnl_engine/knowledge/agreement/industria-turistica-federturismo.json#parameters.employer_funds[MARCO_POLO]",
       "calculation": "supplementary_pension",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement 0.55% employee, 1.65% employer, 3.45% accrued TFR, 15.49 enrolment split."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/fund/test_federturismo_funds_text.py::test_marco_polo_and_its_fee[joined0-expected0]",
+        "tests/knowledge/ccnl_engine/fund/test_federturismo_funds_text.py::test_marco_polo_and_its_fee[joined1-expected1]"
+      ],
+      "remediation": "Recheck the linked tests against art. 119 (2016 text, PDF p. 126) when the text changes"
+    },
+    {
+      "id": "termination_notice_all_levels",
+      "institute": "termination_notice",
+      "variant": "all_levels",
+      "source": {
+        "document_id": "federturismo-ccnl-2016-11-14",
+        "section": "Articolo 138"
+      },
+      "discriminant": "all_levels",
+      "rule": "src/ccnl_engine/knowledge/agreement/industria-turistica-federturismo.json#work_rules.notice.bands",
+      "calculation": "termination_notice",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/termination/test_federturismo_ends_text.py::test_the_notice_of_the_general_part[resignation-A1-24-expected0]",
+        "tests/knowledge/ccnl_engine/termination/test_federturismo_ends_text.py::test_the_notice_of_the_general_part[resignation-A2-84-expected1]",
+        "tests/knowledge/ccnl_engine/termination/test_federturismo_ends_text.py::test_the_notice_of_the_general_part[resignation-A1-130-expected2]",
+        "tests/mutation/ccnl_engine/termination/notice/test_handlers.py::test_federturismo_notice_over_ten_years_from_the_day_after[B1-4-0-2026-07-10]",
+        "tests/mutation/ccnl_engine/termination/notice/test_handlers.py::test_federturismo_notice_over_ten_years_from_the_day_after[C1-2-0-2026-05-10]",
+        "tests/mutation/ccnl_engine/termination/notice/test_handlers.py::test_federturismo_notice_over_ten_years_from_the_day_after[C3-0-45-2026-04-24]"
+      ],
+      "remediation": "Recheck the linked tests against art. 138 (2016 text, PDF p. 136-137) when the text changes"
+    },
+    {
+      "id": "termination_notice_apprentice_30_days",
+      "institute": "termination_notice",
+      "variant": "apprentice_30_days",
+      "source": {
+        "document_id": "federturismo-ccnl-2016-11-14",
+        "section": "Articolo 40"
+      },
+      "discriminant": "apprentice_30_days",
+      "rule": "src/ccnl_engine/knowledge/agreement/industria-turistica-federturismo.json#work_rules.notice.apprentice_end_days",
+      "calculation": "termination_notice",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/termination/test_federturismo_ends_text.py::test_the_end_of_an_apprenticeship_has_thirty_days"
+      ],
+      "remediation": "Recheck the linked tests against art. 40 (2016 text, PDF p. 72) when the text changes"
+    },
+    {
+      "id": "termination_notice_beach_fixed_term_15",
+      "institute": "termination_notice",
+      "variant": "beach_fixed_term_15",
+      "source": {
+        "document_id": "federturismo-ccnl-2016-11-14",
+        "section": "Articolo 226"
+      },
+      "discriminant": "beach_fixed_term_15",
+      "rule": "src/ccnl_engine/knowledge/agreement/industria-turistica-federturismo.json#work_rules.subsector_rules.stabilimenti_balneari.notice.fixed_term_resignation",
+      "calculation": "termination_notice",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/termination/test_federturismo_ends_text.py::test_a_beach_worker_owes_fifteen_days_on_a_fixed_term[stabilimenti_balneari]",
+        "tests/knowledge/ccnl_engine/termination/test_federturismo_ends_text.py::test_a_beach_worker_owes_fifteen_days_on_a_fixed_term[stabilimenti_balneari_terza_quarta_categoria]"
+      ],
+      "remediation": "The article binds both parties; for the employer art. 229 sets the pay to the end of the term, which the engine takes. Recheck the linked tests against arts. 226 and 229 (2016 text, PDF p. 199) when the text changes"
+    },
+    {
+      "id": "termination_notice_employer_ends_it_early",
+      "institute": "termination_notice",
+      "variant": "employer_ends_it_early",
+      "source": {
+        "document_id": "federturismo-ccnl-2016-11-14",
+        "section": "Articolo 140"
+      },
+      "discriminant": "employer_ends_it_early",
+      "rule": "src/ccnl_engine/knowledge/agreement/industria-turistica-federturismo.json#work_rules.notice.early_end_indemnity",
+      "calculation": "termination_notice",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/termination/test_federturismo_ends_text.py::test_an_employer_that_ends_the_notice_early_pays_the_days_left"
+      ],
+      "remediation": "Recheck the linked tests against art. 140 (2016 text, PDF p. 137) when the text changes"
+    },
+    {
+      "id": "termination_notice_in_lieu",
+      "institute": "termination_notice",
+      "variant": "in_lieu",
+      "source": {
+        "document_id": "federturismo-ccnl-2016-11-14",
+        "section": "Articolo 139"
+      },
+      "discriminant": "in_lieu",
+      "rule": "src/ccnl_engine/knowledge/agreement/industria-turistica-federturismo.json#work_rules.notice",
+      "calculation": "termination_notice",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/termination/test_federturismo_ends_text.py::test_a_resignation_for_just_cause_has_the_notice_paid",
+        "tests/knowledge/ccnl_engine/termination/test_federturismo_ends_text.py::test_a_dismissal_notice_waits_for_the_end_of_the_absence[injury]",
+        "tests/knowledge/ccnl_engine/termination/test_federturismo_ends_text.py::test_a_dismissal_notice_waits_for_the_end_of_the_absence[ferie]"
+      ],
+      "remediation": "Recheck the linked tests against arts. 139 and 142 (2016 text, PDF p. 137-138) when the text changes"
+    },
+    {
+      "id": "termination_notice_job_search_hours",
+      "institute": "termination_notice",
+      "variant": "job_search_hours",
+      "source": {
+        "document_id": "federturismo-ccnl-2016-11-14",
+        "section": "Articolo 138"
+      },
+      "discriminant": "job_search_hours",
+      "rule": "src/ccnl_engine/knowledge/agreement/industria-turistica-federturismo.json#work_rules.notice",
+      "calculation": "termination_notice",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/termination/test_federturismo_ends_text.py::test_the_hours_to_look_for_work_are_paid"
+      ],
+      "remediation": "Recheck the linked tests against art. 138 (2016 text, PDF p. 137) when the text changes"
     },
     {
       "id": "termination_notice_open_air_seasonal_15",
@@ -887,9 +2709,90 @@
       "calculation": "termination_notice",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/termination/notice/test_handlers.py::test_a_seasonal_federturismo_business_gives_fifteen_days[options2-0-15-2026-03-25]"
+        "tests/mutation/ccnl_engine/termination/notice/test_handlers.py::test_a_seasonal_federturismo_business_gives_fifteen_days[aria_aperta_minori-options4-0-15-2026-03-25]"
       ],
-      "remediation": "Recheck the 15-day seasonal option and scope to open-air employers if branch selection changes."
+      "remediation": "Recheck the linked tests against art. 331 (2016 text, PDF p. 253) when the text changes"
+    },
+    {
+      "id": "termination_notice_probation_none",
+      "institute": "termination_notice",
+      "variant": "probation_none",
+      "source": {
+        "document_id": "federturismo-ccnl-2016-11-14",
+        "section": "Articolo 68"
+      },
+      "discriminant": "probation_none",
+      "rule": "src/ccnl_engine/knowledge/agreement/industria-turistica-federturismo.json#work_rules.notice",
+      "calculation": "termination_notice",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/termination/test_federturismo_ends_text.py::test_no_notice_is_owed_in_the_probation"
+      ],
+      "remediation": "State EmploymentPeriod.probation_until: the lengths, 180 days at A1 to 15 at D2 and ten in a season, set no amount. Recheck the linked tests against art. 68 (2016 text, PDF p. 96) when the text changes"
+    },
+    {
+      "id": "termination_notice_resignation_to_marry",
+      "institute": "termination_notice",
+      "variant": "resignation_to_marry",
+      "source": {
+        "document_id": "federturismo-ccnl-2016-11-14",
+        "section": "Articolo 143"
+      },
+      "discriminant": "resignation_to_marry",
+      "rule": "ccnl/industria-turistica-federturismo:termination_notice",
+      "calculation": "termination_notice",
+      "state": "not_applicable",
+      "scenarios": [],
+      "remediation": "The TFR as in any resignation and no notice paid by the employer: the ordinary resignation of the engine, with nothing to add"
+    },
+    {
+      "id": "termination_notice_seasonal_hotels_15",
+      "institute": "termination_notice",
+      "variant": "seasonal_hotels_15",
+      "source": {
+        "document_id": "federturismo-ccnl-2016-11-14",
+        "section": "Articolo 158"
+      },
+      "discriminant": "seasonal_hotels_15",
+      "rule": "src/ccnl_engine/knowledge/agreement/industria-turistica-federturismo.json#work_rules.notice.seasonal_bands",
+      "calculation": "termination_notice",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/termination/notice/test_handlers.py::test_a_seasonal_federturismo_business_gives_fifteen_days[None-options0-2-0-2026-05-10]",
+        "tests/mutation/ccnl_engine/termination/notice/test_handlers.py::test_a_seasonal_federturismo_business_gives_fifteen_days[None-options1-2-0-2026-05-10]",
+        "tests/mutation/ccnl_engine/termination/notice/test_handlers.py::test_a_seasonal_federturismo_business_gives_fifteen_days[strutture_alberghiere-options2-0-15-2026-03-25]"
+      ],
+      "remediation": "Of the hotels, the ports and the open air alone. Recheck the linked tests against art. 158 (2016 text, PDF p. 153) when the text changes"
+    },
+    {
+      "id": "termination_tfr_before_1982",
+      "institute": "termination_tfr",
+      "variant": "before_1982",
+      "source": {
+        "document_id": "federturismo-ccnl-2016-11-14",
+        "section": "Articolo 215"
+      },
+      "discriminant": "before_1982",
+      "rule": "ccnl/industria-turistica-federturismo:termination_tfr",
+      "calculation": "termination_tfr",
+      "state": "not_applicable",
+      "scenarios": [],
+      "remediation": "Service before June 1982 (also arts. 184, 244 and 291): in the TFR fund the caller states as opening balance"
+    },
+    {
+      "id": "termination_tfr_death",
+      "institute": "termination_tfr",
+      "variant": "death",
+      "source": {
+        "document_id": "federturismo-ccnl-2016-11-14",
+        "section": "Articolo 150"
+      },
+      "discriminant": "death",
+      "rule": "ccnl/industria-turistica-federturismo:termination_tfr",
+      "calculation": "termination_tfr",
+      "state": "not_applicable",
+      "scenarios": [],
+      "remediation": "The heirs have the TFR and the notice of the civil code: the engine computes both on the cause the caller states and does not split them among the heirs"
     },
     {
       "id": "termination_tfr_payment_30_days",
@@ -902,9 +2805,97 @@
       "discriminant": "payment_30_days",
       "rule": "ccnl/industria-turistica-federturismo:termination_tfr",
       "calculation": "termination_tfr",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Settle TFR within 30 days."
+      "remediation": "When the TFR must be paid, not how much: art. 149 (renewal, p. 36) 'non oltre 30 giorni dalla data di cessazione'. The engine posts the TFR in the run the caller chooses and dates"
+    },
+    {
+      "id": "thirteenth_month_december",
+      "institute": "thirteenth_month",
+      "variant": "december",
+      "source": {
+        "document_id": "federturismo-ccnl-2016-11-14",
+        "section": "Articolo 116"
+      },
+      "discriminant": "december",
+      "rule": "src/ccnl_engine/knowledge/agreement/industria-turistica-federturismo.json#parameters.additional_months",
+      "calculation": "thirteenth_month",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/seniority/test_federturismo_increments_text.py::test_the_extra_months_mature_by_twenty_sixths[payroll0-hired0-1706.59]",
+        "tests/knowledge/ccnl_engine/seniority/test_federturismo_increments_text.py::test_the_extra_months_mature_by_twenty_sixths[payroll1-hired1-71.11]",
+        "tests/knowledge/ccnl_engine/seniority/test_federturismo_increments_text.py::test_the_extra_months_mature_by_twenty_sixths[payroll2-hired2-1706.59]"
+      ],
+      "remediation": "Recheck the linked tests against art. 116 (2016 text, PDF p. 123) when the text changes"
+    },
+    {
+      "id": "thirteenth_month_not_reduced_by_sickness",
+      "institute": "thirteenth_month",
+      "variant": "not_reduced_by_sickness",
+      "source": {
+        "document_id": "federturismo-ccnl-2016-11-14",
+        "section": "Articoli 116 e 117"
+      },
+      "discriminant": "not_reduced_by_sickness",
+      "rule": "src/ccnl_engine/knowledge/agreement/industria-turistica-federturismo.json#parameters.additional_months",
+      "calculation": "thirteenth_month",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/sickness/test_federturismo_sickness_text.py::test_a_sickness_takes_nothing_from_the_extra_months[stabilimenti_balneari]",
+        "tests/knowledge/ccnl_engine/sickness/test_federturismo_sickness_text.py::test_a_sickness_takes_nothing_from_the_extra_months[pubblici_esercizi]"
+      ],
+      "remediation": "Recheck the linked tests against arts. 116-117 (2016 text, PDF p. 123-124) when the text changes"
+    },
+    {
+      "id": "training_fund_quadrifor",
+      "institute": "training_fund",
+      "variant": "quadrifor",
+      "source": {
+        "document_id": "federturismo-ccnl-2016-11-14",
+        "section": "Articolo 102"
+      },
+      "discriminant": "quadrifor",
+      "rule": "src/ccnl_engine/knowledge/agreement/industria-turistica-federturismo.json#parameters.health_funds[quadrifor]",
+      "calculation": "training_fund",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/fund/test_federturismo_funds_text.py::test_quadrifor_and_the_income_support_are_posted_when_named"
+      ],
+      "remediation": "Recheck the linked tests against art. 102 (2016 text, PDF p. 115) when the text changes"
+    },
+    {
+      "id": "travel_allowance_relocation",
+      "institute": "travel_allowance",
+      "variant": "relocation",
+      "source": {
+        "document_id": "federturismo-ccnl-2016-11-14",
+        "section": "Articolo 197 e 198"
+      },
+      "discriminant": "relocation",
+      "rule": "src/ccnl_engine/knowledge/agreement/industria-turistica-federturismo.json#work_rules.travel_allowance.relocation_months",
+      "calculation": "travel_allowance",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/variable_pay/test_federturismo_transfer_text.py::test_a_transfer_is_paid_a_month[alone]",
+        "tests/knowledge/ccnl_engine/variable_pay/test_federturismo_transfer_text.py::test_a_transfer_is_paid_a_month[family]",
+        "tests/knowledge/ccnl_engine/variable_pay/test_federturismo_transfer_text.py::test_a_transfer_is_paid_a_month[individual-pay]"
+      ],
+      "remediation": "The refunds of the journey, the removal and the lost rent are the caller's. Recheck the linked tests against arts. 197-198 (2016 text, PDF p. 174-175) when the text changes"
+    },
+    {
+      "id": "travel_allowance_seasonal_tickets",
+      "institute": "travel_allowance",
+      "variant": "seasonal_tickets",
+      "source": {
+        "document_id": "federturismo-ccnl-2016-11-14",
+        "section": "Articolo 164"
+      },
+      "discriminant": "seasonal_tickets",
+      "rule": "ccnl/industria-turistica-federturismo:travel_allowance",
+      "calculation": "travel_allowance",
+      "state": "not_applicable",
+      "scenarios": [],
+      "remediation": "A refund of a cost, also in arts. 225, 253 and 333: the caller states it as an expense refund, outside the pay"
     },
     {
       "id": "travel_allowance_travel_day_away",
@@ -926,6 +2917,65 @@
       "remediation": "Bundle work_rules.travel_allowance: compare 15% whole day, 10% partial/habitual, 20% abroad; collected parameter tests available."
     },
     {
+      "id": "una_tantum_general_450",
+      "institute": "una_tantum",
+      "variant": "general_450",
+      "source": {
+        "document_id": "federturismo-rinnovo-2024-12-21",
+        "section": "Una tantum"
+      },
+      "discriminant": "general_450",
+      "rule": "src/ccnl_engine/knowledge/agreement/industria-turistica-federturismo.json#parameters.una_tantum",
+      "calculation": "una_tantum",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_federturismo_una_tantum_text.py::test_each_comparto_pays_its_tranches[None-months0]",
+        "tests/knowledge/ccnl_engine/compensation/test_federturismo_una_tantum_text.py::test_each_comparto_pays_its_tranches[strutture_alberghiere-months1]",
+        "tests/knowledge/ccnl_engine/compensation/test_federturismo_una_tantum_text.py::test_each_comparto_pays_its_tranches[pubblici_esercizi-months2]",
+        "tests/knowledge/ccnl_engine/compensation/test_federturismo_una_tantum_text.py::test_the_sum_follows_the_months_of_the_second_half_of_2024[hired0-112.50]",
+        "tests/knowledge/ccnl_engine/compensation/test_federturismo_una_tantum_text.py::test_the_sum_follows_the_months_of_the_second_half_of_2024[hired1-75.00]",
+        "tests/knowledge/ccnl_engine/compensation/test_federturismo_una_tantum_text.py::test_the_sum_follows_the_months_of_the_second_half_of_2024[hired2-0]",
+        "tests/knowledge/ccnl_engine/compensation/test_federturismo_una_tantum_text.py::test_a_part_timer_has_the_share_of_the_hours"
+      ],
+      "remediation": "Recheck the linked tests against the una tantum clause (2024 text, PDF p. 38) when the text changes"
+    },
+    {
+      "id": "una_tantum_left_before_payment",
+      "institute": "una_tantum",
+      "variant": "left_before_payment",
+      "source": {
+        "document_id": "federturismo-rinnovo-2024-12-21",
+        "section": "Una tantum"
+      },
+      "discriminant": "left_before_payment",
+      "rule": "src/ccnl_engine/knowledge/agreement/industria-turistica-federturismo.json#parameters.una_tantum",
+      "calculation": "una_tantum",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_federturismo_una_tantum_text.py::test_the_rest_falls_due_with_the_last_pay[ended0-1-450]",
+        "tests/knowledge/ccnl_engine/compensation/test_federturismo_una_tantum_text.py::test_the_rest_falls_due_with_the_last_pay[ended1-3-225]"
+      ],
+      "remediation": "Recheck the linked tests against the una tantum clause (2024 text, PDF p. 38) when the text changes"
+    },
+    {
+      "id": "una_tantum_travel_320",
+      "institute": "una_tantum",
+      "variant": "travel_320",
+      "source": {
+        "document_id": "federturismo-rinnovo-2024-12-21",
+        "section": "Una tantum"
+      },
+      "discriminant": "travel_320",
+      "rule": "src/ccnl_engine/knowledge/agreement/industria-turistica-federturismo.json#parameters.una_tantum",
+      "calculation": "una_tantum",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_federturismo_una_tantum_text.py::test_each_comparto_pays_its_tranches[imprese_viaggi_turismo-months3]",
+        "tests/knowledge/ccnl_engine/compensation/test_federturismo_una_tantum_text.py::test_each_comparto_pays_its_tranches[agenzie_viaggio_minori-months4]"
+      ],
+      "remediation": "Recheck the linked tests against the una tantum clause (2024 text, PDF p. 38) when the text changes"
+    },
+    {
       "id": "union_dues_voluntary",
       "institute": "union_dues",
       "variant": "voluntary",
@@ -934,11 +2984,14 @@
         "section": "Articolo 35"
       },
       "discriminant": "voluntary",
-      "rule": "ccnl/industria-turistica-federturismo:union_dues",
+      "rule": "src/ccnl_engine/knowledge/agreement/industria-turistica-federturismo.json#work_rules.union_dues",
       "calculation": "union_dues",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Deduct opt-in union contribution at least 1% of Jan 1 base and contingency for 14 months."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/personal_withholding/test_federturismo_withholdings_text.py::test_the_union_dues_of_the_pay_of_january[9-None]",
+        "tests/knowledge/ccnl_engine/personal_withholding/test_federturismo_withholdings_text.py::test_the_union_dues_of_the_pay_of_january[6-payroll1]"
+      ],
+      "remediation": "State Employment.union_dues_from. Recheck the linked tests against art. 35 (2016 text, PDF p. 66) when the text changes"
     },
     {
       "id": "worker_category_apprentice_two_below",
@@ -949,11 +3002,15 @@
         "section": "Articolo 40"
       },
       "discriminant": "apprentice_two_below",
-      "rule": "src/ccnl_engine/knowledge/agreement/industria-turistica-federturismo.json#apprenticeship",
+      "rule": "src/ccnl_engine/knowledge/agreement/industria-turistica-federturismo.json#apprenticeship[professionalizzante_2_sotto]",
       "calculation": "worker_category",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "The two-level under-classification track is present and consumed by apprenticeship/rules.py; collect a Federturismo-specific pytest node for pay two levels below the destination."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/apprenticeship/test_federturismo_apprentices_text.py::test_the_apprentice_is_paid_the_level_of_the_contract[professionalizzante_2_sotto-1539.69]",
+        "tests/knowledge/ccnl_engine/apprenticeship/test_federturismo_apprentices_text.py::test_the_apprentice_is_paid_the_level_of_the_contract[professionalizzante_1_sotto-1601.00]",
+        "tests/knowledge/ccnl_engine/apprenticeship/test_federturismo_apprentices_text.py::test_the_apprentice_is_paid_the_level_of_the_contract[professionalizzante_0_sotto-1706.59]"
+      ],
+      "remediation": "Recheck the linked tests against art. 40 (2016 text, PDF p. 71) when the text changes"
     },
     {
       "id": "working_hours_beach_forty_four_hours",
@@ -973,6 +3030,23 @@
       "remediation": "None: the collected CCNL-specific node checks the quoted value and applicability."
     },
     {
+      "id": "working_hours_forty_hours",
+      "institute": "working_hours",
+      "variant": "forty_hours",
+      "source": {
+        "document_id": "federturismo-ccnl-2016-11-14",
+        "section": "Articolo 70"
+      },
+      "discriminant": "forty_hours",
+      "rule": "src/ccnl_engine/knowledge/agreement/industria-turistica-federturismo.json#parameters.hourly_divisor",
+      "calculation": "working_hours",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/working_time/tourism/test_federturismo_comparti.py::test_the_holiday_hours_of_a_comparto[strutture_alberghiere-16.48]"
+      ],
+      "remediation": "172 hours a month. Recheck the linked tests against arts. 70 and 109 (2016 text, PDF p. 97 and 118) when the text changes"
+    },
+    {
       "id": "working_hours_hotel_flexible_divisor",
       "institute": "working_hours",
       "variant": "hotel_flexible_divisor",
@@ -981,11 +3055,64 @@
         "section": "Articolo 173"
       },
       "discriminant": "hotel_flexible_divisor",
+      "rule": "src/ccnl_engine/knowledge/agreement/industria-turistica-federturismo.json#parameters.hourly_divisor",
+      "calculation": "working_hours",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_federturismo_hours_text.py::test_the_divisor_of_the_week[strutture_alberghiere-38-None-134.46]",
+        "tests/knowledge/ccnl_engine/working_time/test_federturismo_hours_text.py::test_the_divisor_of_the_week[strutture_alberghiere-38-1.35-139.63]",
+        "tests/knowledge/ccnl_engine/leave/test_federturismo_leave_text.py::test_six_months_of_permits_and_of_ferie[strutture_alberghiere-flessibilita_alberghi_catena-64]"
+      ],
+      "remediation": "State Employment.contractual_weekly_hours 38, the role flessibilita_alberghi_catena and OvertimeEvent.multiplier 1.35: the regime opens only with a company agreement. A part month gives permits by 26ths, as art. 71, where art. 173 says a twelfth 'per ogni mese intero': our reading, in favour of the worker. Recheck the linked tests against art. 173 (2016 text, PDF p. 157-158) when the text changes"
+    },
+    {
+      "id": "working_hours_hours_bank",
+      "institute": "working_hours",
+      "variant": "hours_bank",
+      "source": {
+        "document_id": "federturismo-ccnl-2016-11-14",
+        "section": "Articolo 77"
+      },
+      "discriminant": "hours_bank",
       "rule": "ccnl/industria-turistica-federturismo:working_hours",
       "calculation": "working_hours",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Add hotel-chain flexibility with 38h average, divisor 165, +24 ROL hours and 35% excess premium."
+      "remediation": "Opened and ruled by a company agreement: the caller states the overtime the worker banks and the rest taken, and the engine moves no hours of its own"
+    },
+    {
+      "id": "working_hours_travel_forty_five_hours",
+      "institute": "working_hours",
+      "variant": "travel_forty_five_hours",
+      "source": {
+        "document_id": "federturismo-ccnl-2016-11-14",
+        "section": "Articolo 191"
+      },
+      "discriminant": "travel_forty_five_hours",
+      "rule": "src/ccnl_engine/knowledge/agreement/industria-turistica-federturismo.json#parameters.week_divisors",
+      "calculation": "working_hours",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_federturismo_hours_text.py::test_the_divisor_of_the_week[imprese_viaggi_turismo-45-None-114.20]"
+      ],
+      "remediation": "State Employment.contractual_weekly_hours 45. Recheck the linked tests against art. 191 (2016 text, PDF p. 172) when the text changes"
+    },
+    {
+      "id": "working_hours_weeks_of_a_programme",
+      "institute": "working_hours",
+      "variant": "weeks_of_a_programme",
+      "source": {
+        "document_id": "federturismo-ccnl-2016-11-14",
+        "section": "Articolo 76"
+      },
+      "discriminant": "weeks_of_a_programme",
+      "rule": "src/ccnl_engine/knowledge/agreement/industria-turistica-federturismo.json#work_rules.time_supplements.overtime_bands[OT_PLURISETTIMANALE]",
+      "calculation": "working_hours",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_federturismo_hours_text.py::test_the_long_weeks_of_a_programme_are_not_overtime"
+      ],
+      "remediation": "Recheck the linked tests against art. 76 (2016 text, PDF p. 99-100) when the text changes"
     },
     {
       "id": "workplace_injury_beach_100",
@@ -1054,6 +3181,40 @@
         "tests/knowledge/ccnl_engine/absence/test_federturismo_absences_text.py::test_each_section_pays_its_own_injury[public]"
       ],
       "remediation": "None: the collected CCNL-specific node checks the quoted value and applicability."
+    },
+    {
+      "id": "workplace_injury_travel_and_open_air",
+      "institute": "workplace_injury",
+      "variant": "travel_and_open_air",
+      "source": {
+        "document_id": "federturismo-ccnl-2016-11-14",
+        "section": "Articolo 124"
+      },
+      "discriminant": "travel_and_open_air",
+      "rule": "src/ccnl_engine/knowledge/agreement/industria-turistica-federturismo.json#work_rules.insured_absence.injury",
+      "calculation": "workplace_injury",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_federturismo_absences_text.py::test_each_section_pays_its_own_injury[travel]",
+        "tests/knowledge/ccnl_engine/absence/test_federturismo_absences_text.py::test_each_section_pays_its_own_injury[open-air]",
+        "tests/knowledge/ccnl_engine/absence/test_federturismo_absences_text.py::test_each_section_pays_its_own_injury[parks]"
+      ],
+      "remediation": "Parts with no injury article of their own have the general one. Recheck the linked tests against art. 124 (2016 text, PDF p. 129) when the text changes"
+    },
+    {
+      "id": "workplace_injury_uninsured_clerks",
+      "institute": "workplace_injury",
+      "variant": "uninsured_clerks",
+      "source": {
+        "document_id": "federturismo-ccnl-2016-11-14",
+        "section": "Articolo 185"
+      },
+      "discriminant": "uninsured_clerks",
+      "rule": "ccnl/industria-turistica-federturismo:workplace_injury",
+      "calculation": "workplace_injury",
+      "state": "not_applicable",
+      "scenarios": [],
+      "remediation": "An insurance the employer takes out for the clerks INAIL does not cover (also arts. 213 and 348): a policy, not an item of pay; the capital falls due on death or invalidity alone"
     }
   ]
 }

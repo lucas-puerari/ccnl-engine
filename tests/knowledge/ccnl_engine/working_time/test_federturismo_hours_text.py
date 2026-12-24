@@ -24,6 +24,8 @@ CCNL of 14 November 2016 (PDF pages).  Level C2 in September 2026: 1,706.59 /
   "senza alcuna maggiorazione": 79.38 and 78.45.  A suspension for
   discipline does not pay the holidays of art. 86, on 1 November 65.64; art. 87
   has no such comma.
+- Arts. 147 and 148, pp. 140-141, send the TFR to L. 297/1982: overtime that is
+  not occasional is in it: (1,706.59 + 128.99) / 13.5 = 135.97, else 126.41.
 - Art. 52, p. 83: the seasonal overtime rested at the end of the term pays
   nothing in the month.
 """
@@ -202,3 +204,14 @@ def test_the_seasonal_overtime_can_be_rested_at_the_end() -> None:
     assert _rested("seasonal", contract) == 0
     with pytest.raises(MissingRuleError):
         _rested("seasonal", {})
+
+
+@pytest.mark.parametrize(
+    ("regular", "quota"), [(True, "135.97"), (False, "126.41")], ids=["yes", "no"]
+)
+def test_the_regular_overtime_is_in_the_tfr(regular: bool, quota: str) -> None:  # noqa: FBT001
+    """Ten hours by day."""
+    event = OvertimeEvent(_DAY, Decimal(10), non_occasional=regular)
+    result = run(9, events=(event,))
+    (decision,) = (d for d in result.decisions if d.capability == "tfr")
+    assert decision.inputs["quota"] == Decimal(quota)

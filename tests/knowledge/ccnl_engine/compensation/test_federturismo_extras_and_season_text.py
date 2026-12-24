@@ -164,7 +164,5 @@ def test_the_other_special_parts_have_no_supplement(subsector: str) -> None:
 
 def test_a_firm_open_all_year_pays_no_band() -> None:
     """Art. 254 is of the 'aziende di stagione'."""
-    paid, _ = _seasonal(
-        "pubblici_esercizi", options={"seasonal_business": "ordinary"}
-    )
+    paid, _ = _seasonal("pubblici_esercizi", options={"seasonal_business": "ordinary"})
     assert paid == []
