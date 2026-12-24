@@ -1080,10 +1080,9 @@
       "calculation": "fourteenth_month",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_studi_pay_text.py::test_the_two_extra_months[half-time]",
-        "tests/knowledge/ccnl_engine/compensation/test_studi_pay_text.py::test_the_two_extra_months[fourteenth]"
+        "tests/knowledge/ccnl_engine/compensation/test_studi_pay_text.py::test_a_year_of_two_schedules"
       ],
-      "remediation": "Recheck art. 46 (PDF p. 75) when the text changes. DECLARED READING of art. 46: a year with two schedules is paid by twelfths, each at the schedule of its month, the pay of the day of payment."
+      "remediation": "Recheck art. 46 (PDF p. 75) when the text changes. A year with two schedules is paid by twelfths, each at the hours of its month and at the pay of the day of payment."
     },
     {
       "id": "intermittent_availability_cancellation_day",
@@ -1216,9 +1215,10 @@
       "calculation": "night_work",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_studi_hours_text.py::test_two_hours_of_overtime[night-26.77-29.37]"
+        "tests/knowledge/ccnl_engine/working_time/test_studi_hours_text.py::test_two_hours_of_overtime[night-26.77-29.37]",
+        "tests/knowledge/ccnl_engine/working_time/test_studi_hours_text.py::test_an_ordinary_shift_at_night_needs_the_amount_of_its_agreement"
       ],
-      "remediation": "Recheck art. 95 (PDF p. 93) when the text changes. DECLARED READING: the clause pays 'le ore di lavoro straordinario [...] con le seguenti maggiorazioni', so the 30% of the night is of the overtime from 22 to 6; an ordinary shift at night has no premium in this file."
+      "remediation": "Recheck arts. 93 and 95 (PDF pp. 92-93) when the text changes. The 30% from 22 to 6 is of the overtime: art. 95 is headed 'Maggiorazione del lavoro straordinario festivo e notturno', and art. 93 leaves the ordinary work at night to other agreements, which 'potranno disciplinare, con apposite norme, tematiche, quali' the 'Maggiorazione retributiva'. The bullet of the night does not repeat the word straordinario: DECLARED READING. The run refuses an ordinary shift at night without the amount of its agreement."
     },
     {
       "id": "nursing_break_father_two_hours_inps",
@@ -2039,15 +2039,11 @@
         "section": "Articoli 149-150"
       },
       "discriminant": "payment_deadline_interest_and_advance",
-      "rule": "src/ccnl_engine/knowledge/agreement/studi-professionali-confprofessioni.json#work_rules.late_tfr_interest",
+      "rule": "ccnl/studi-professionali-confprofessioni:termination_tfr",
       "calculation": "termination_tfr",
-      "state": "implemented",
-      "scenarios": [
-        "tests/knowledge/ccnl_engine/termination/test_studi_end_text.py::test_the_interest_of_a_tfr_paid_late[thirtieth-day]",
-        "tests/knowledge/ccnl_engine/termination/test_studi_end_text.py::test_the_interest_of_a_tfr_paid_late[thirty-days-late]",
-        "tests/knowledge/ccnl_engine/termination/test_studi_end_text.py::test_the_term_of_the_tfr"
-      ],
-      "remediation": "Recheck arts. 149 and 150 (PDF p. 131) when the text changes. The advance of art. 150 is that of art. 2120 c.c., 70% after eight years, which the worker asks for: a TfrAdvanceEvent is refused with its reason for an employer that withholds tax, as in every CCNL (the separate taxation is not modelled)."
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Open for the advance of art. 150 (PDF p. 131), 70% after eight years: a TfrAdvanceEvent is refused for an employer that withholds tax, its separate taxation (arts. 17 and 19 c. 4 TUIR) being not modelled in any CCNL. The term of 30 days and the interest of art. 149 are done and tested (test_studi_end_text.py)."
     },
     {
       "id": "termination_tfr_probation_accrual",
@@ -2115,9 +2111,10 @@
       "calculation": "thirteenth_month",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_studi_pay_text.py::test_the_two_extra_months[half-time]"
+        "tests/knowledge/ccnl_engine/compensation/test_studi_pay_text.py::test_the_two_extra_months[half-time]",
+        "tests/knowledge/ccnl_engine/compensation/test_studi_pay_text.py::test_a_year_of_two_schedules"
       ],
-      "remediation": "Recheck art. 46 (PDF p. 75) when the text changes. DECLARED READING of art. 46: a year with two schedules is paid by twelfths, each at the schedule of its month, the pay of the day of payment."
+      "remediation": "Recheck art. 46 (PDF p. 75) when the text changes. A year with two schedules is paid by twelfths, each at the hours of its month and at the pay of the day of payment."
     },
     {
       "id": "transfer_allowance_family_and_nonfamily",

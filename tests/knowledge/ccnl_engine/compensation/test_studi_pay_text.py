@@ -27,7 +27,14 @@ from typing import Any
 
 import pytest
 
-from ccnl_engine import PayrollRun
+from ccnl_engine import (
+    EmployerProfile,
+    Employment,
+    Headcount,
+    PayrollEngine,
+    PayrollRun,
+    PeriodInput,
+)
 from ccnl_engine.catalog.loaders import load_ccnl
 from ccnl_engine.events import (
     AbsenceEvent,
@@ -35,7 +42,14 @@ from ccnl_engine.events import (
     HolidayWorkKind,
     OvertimeEvent,
 )
-from ccnl_engine.inputs import EmploymentPeriod, IndividualElement, WeeklyHours
+from ccnl_engine.inputs import (
+    EmploymentPeriod,
+    IndividualElement,
+    NoPensionFund,
+    Permanent,
+    WeeklyHours,
+)
+from tests.knowledge.ccnl_engine.balance.builders import fresh_tax_year
 from tests.knowledge.ccnl_engine.employment.builders import amounts, commercio_run
 
 pytestmark = pytest.mark.census("studi-professionali-confprofessioni")
@@ -299,3 +313,41 @@ def test_the_probation_is_paid_at_the_minimo() -> None:
     period = EmploymentPeriod(date(2026, 2, 2), probation_until=date(2026, 6, 1))
 
     assert _run(employment_period=period).period_gross == Decimal("1706.37")
+
+
+def test_a_year_of_two_schedules() -> None:
+    """Art. 46: full time to March, half from April; each twelfth at its hours.
+
+    Quattordicesima, 1,706.37: 3/12 whole and 3/12 at half.  Tredicesima,
+    1,726.37: 3/12 whole and 9/12 of the 863.19 of the half.
+    """
+    state = fresh_tax_year(2026)
+    paid: list[Decimal] = []
+    runs = [(m, PayrollRun.regular(2026, m)) for m in range(1, 13)]
+    runs.insert(6, (6, PayrollRun.fourteenth(2026, 6)))
+    runs.append((12, PayrollRun.thirteenth(2026, 12)))
+    for month, run in runs:
+        result = PayrollEngine.bundled().calculate_period(
+            PeriodInput(
+                run=run,
+                payment_date=date(2026, month, 27),
+                employment=Employment(
+                    ccnl_id="studi-professionali-confprofessioni",
+                    level_code="3",
+                    contract_type=Permanent(),
+                    employment_period=EmploymentPeriod(date(2026, 1, 1)),
+                    weekly_hours=WeeklyHours(Decimal(40 if month < 4 else 20)),
+                    full_time_weekly_hours=WeeklyHours(Decimal(40)),
+                    pension_fund=NoPensionFund(),
+                    tfr_treasury_fund=False,
+                    roles=frozenset(),
+                    prior_extra_month_amount=Decimal(0),
+                ),
+                employer=EmployerProfile(headcount=Headcount(20)),
+                opening_state=state,
+            )
+        )
+        state = result.closing_state
+        paid.append(result.period_gross)
+
+    assert (paid[6], paid[-1]) == (Decimal("639.89"), Decimal("1078.99"))
