@@ -44,6 +44,21 @@ _CATALOG = load_capability_catalog(2026)
 
 #: ``requires_fact`` fields without a case, and why.
 _NOT_EXERCISED: dict[str, str] = {
+    "DamageClaim.thing": (
+        "honoured by the non-blocking damage_facts_unknown notice; "
+        "tests/mutation/ccnl_engine/personal_withholding/damage/"
+        "test_services.py shows it"
+    ),
+    "DamageClaim.gross_fault": (
+        "honoured by the non-blocking damage_facts_unknown notice; "
+        "tests/mutation/ccnl_engine/personal_withholding/damage/"
+        "test_services.py shows it"
+    ),
+    "DamageClaim.event_in_year": (
+        "honoured by the non-blocking damage_facts_unknown notice; "
+        "tests/mutation/ccnl_engine/personal_withholding/damage/"
+        "test_services.py shows it"
+    ),
     "Permanent.entry_pay_clause": (
         "honoured by the non-blocking entry_pay_clause_unstated notice; "
         "tests/knowledge/ccnl_engine/compensation/"

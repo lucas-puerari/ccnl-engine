@@ -68,6 +68,10 @@ from ccnl_engine.leave.study.models import StudyPermitKind
 from ccnl_engine.pension_fund.inputs import NoPensionFund, PensionFundEnrolment
 from ccnl_engine.period.facts.holiday import PaidHolidayDays
 from ccnl_engine.period.inputs import PeriodFacts, PeriodInput
+from ccnl_engine.personal_withholding.damage.inputs import (
+    DamageClaim,
+    DamagedThing,
+)
 from ccnl_engine.personal_withholding.inputs import (
     PersonalWithholding,
     PersonalWithholdingKind,
@@ -134,6 +138,8 @@ REQUEST_TYPES: Mapping[str, type] = MappingProxyType({
             ContributableHours,
             ContributionHistory,
             CurrentYearTaxFacts,
+            DamageClaim,
+            DamagedThing,
             Dependent,
             DualHours,
             DependentRelationship,

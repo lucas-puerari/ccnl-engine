@@ -102,6 +102,10 @@ from ccnl_engine.pension_fund.inputs import (
     PensionFundEnrolment,
 )
 from ccnl_engine.period.facts.holiday import PaidHolidayDays
+from ccnl_engine.personal_withholding.damage.inputs import (
+    DamageClaim,
+    DamagedThing,
+)
 from ccnl_engine.personal_withholding.inputs import (
     PersonalWithholding,
     PersonalWithholdingKind,
@@ -144,6 +148,8 @@ __all__ = [
     "ContributionExemption",
     "ContributionHistory",
     "CurrentYearTaxFacts",
+    "DamageClaim",
+    "DamagedThing",
     "DeferredShortfall",
     "Dependent",
     "DependentRelationship",

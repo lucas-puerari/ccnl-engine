@@ -1,18 +1,12 @@
 """Leave of one run: accrual of its month, leave taken, residual paid.
 
-The stage reads the leave account of the opening state and returns the
-account the closing state carries, in one fixed order:
+From the leave account of the opening state to the closing one, in this order:
 
-1. a regular run credits its competence month
-   (:func:`~ccnl_engine.leave.accrual.rules.accrue_month`), when the CCNL
-   states an accrual;
-2. each :class:`~ccnl_engine.leave.inputs.LeaveTakenEvent` of the run
-   consumes its bucket;
+1. a regular run credits its competence month, when the CCNL states an
+   accrual;
+2. each leave-taken event of the run consumes its bucket;
 3. the permits and the banked overtime left at their deadline are paid;
-4. the run that closes the employment pays the residual
-   (:func:`~ccnl_engine.leave.settlement.services.settle_leave`).
-
-A run closes once: its month is credited and its residual paid once.
+4. a closing run pays the residual.
 """
 
 from __future__ import annotations
@@ -65,6 +59,8 @@ from ccnl_engine.variable_pay.reflection.services import run_pay_share
 from ccnl_engine.working_time.overtime.policies import CCNLOvertimeBands
 
 if TYPE_CHECKING:
+    from decimal import Decimal
+
     from ccnl_engine.leave.models import LeaveRules
     from ccnl_engine.period.context.services import RunContext
 
@@ -177,8 +173,10 @@ def _settlement_terms(ctx: RunContext, terms: LeaveTerms) -> SettlementTerms:
     )
 
 
-def run_leave(ctx: RunContext) -> RunLeave:
+def run_leave(ctx: RunContext, bank_pay_change: Decimal) -> RunLeave:
     """Accrue the month, take the leave of the run and pay the residual.
+
+    ``bank_pay_change`` is added to the monthly pay the banked hours are paid at.
 
     Returns:
         The leave account after the run, with the indemnity of a run that
@@ -201,7 +199,7 @@ def run_leave(ctx: RunContext) -> RunLeave:
         account = account if flex is None else flex.account
         deadline = _deadline_payout(ctx, account, terms)
         account = account if deadline is None else deadline.account
-        bank = _bank_payout(ctx, account, terms)
+        bank = _bank_payout(ctx, account, terms, bank_pay_change)
         return RunLeave(bank.account if bank else account, deadline, flex, bank)
     account = rounded_ferie(account, rules)
     settlement = settle_leave(account, _settlement_terms(ctx, terms))
@@ -293,8 +291,10 @@ def _flexibility_payout(
 
 
 def _bank_payout(
-    ctx: RunContext, account: LeaveAccount, terms: LeaveTerms
+    ctx: RunContext, account: LeaveAccount, terms: LeaveTerms, change: Decimal
 ) -> LeaveSettlement | None:
     if ctx.run_kind is not RunKind.REGULAR:
         return None
-    return bank_payout(account, _settlement_terms(ctx, terms), ctx.request.period_id)
+    now = _settlement_terms(ctx, terms)
+    then = replace(now, monthly_pay=money(now.monthly_pay + change))
+    return bank_payout(account, then, ctx.request.period_id)

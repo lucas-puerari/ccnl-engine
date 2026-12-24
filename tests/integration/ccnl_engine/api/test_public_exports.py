@@ -87,6 +87,8 @@ EXPECTED_PUBLIC: dict[str, frozenset[str]] = {
         "ContributableHours",
         "ContributionHistory",
         "CurrentYearTaxFacts",
+        "DamageClaim",
+        "DamagedThing",
         "DeferredShortfall",
         "Dependent",
         "DependentRelationship",

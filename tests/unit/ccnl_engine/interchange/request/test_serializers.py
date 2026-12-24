@@ -115,6 +115,7 @@ from ccnl_engine.leave.types import LeaveBucket
 from ccnl_engine.pension_fund.inputs import NoPensionFund, PensionFundEnrolment
 from ccnl_engine.period.facts.holiday import PaidHolidayDays
 from ccnl_engine.period.inputs import PeriodFacts, PeriodInput
+from ccnl_engine.personal_withholding.damage.inputs import DamageClaim, DamagedThing
 from ccnl_engine.personal_withholding.fine.inputs import DisciplinaryFineEvent
 from ccnl_engine.personal_withholding.inputs import (
     PersonalWithholding,
@@ -363,6 +364,14 @@ def _employment(contract: Contract) -> Employment:
                 date(2026, 1, 1),
                 Decimal("9000.00"),
                 Decimal("250.00"),
+            ),
+            PersonalWithholding(
+                "damage_1",
+                PersonalWithholdingKind.EMPLOYER_ADVANCE,
+                date(2025, 12, 8),
+                date(2026, 1, 1),
+                Decimal("900.00"),
+                damage=DamageClaim(DamagedThing.LIGHT_VEHICLE, gross_fault=False),
             ),
         ),
         tax_returns=(

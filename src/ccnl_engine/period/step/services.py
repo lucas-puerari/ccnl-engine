@@ -50,6 +50,7 @@ from ccnl_engine.pension_fund.decision.services import (
 )
 from ccnl_engine.period.amount.services import _compute_amounts
 from ccnl_engine.period.context.request.window_terms import window_chains
+from ccnl_engine.period.context.year_end.services import bank_pay_change
 from ccnl_engine.period.decision.override.services import caller_supplied_decisions
 from ccnl_engine.period.decision.services import base_stage_decisions
 from ccnl_engine.period.payslip.services import check_absences_within_pay
@@ -139,7 +140,7 @@ def run_events(ctx: RunContext) -> RunEvents:
         with_sickness=any(i.code == WITH_UNPAID_ABSENCE for i in events.totals.issues),
     )
     paid = (*legacy_holiday_payment(ctx), monetised_permit_payment(ctx))
-    leave = run_leave(ctx)
+    leave = run_leave(ctx, bank_pay_change(ctx))
     parts = (  # noqa: RUF005
         settlement,
         erc,

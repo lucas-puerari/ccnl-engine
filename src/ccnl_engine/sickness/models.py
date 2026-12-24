@@ -116,6 +116,8 @@ class SicknessEpisode:
             the illness started; ``None`` when there were none.  Read only by
             a CCNL that reduces its treatment by them (Edilizia ANCE Art. 26:
             1/173 of the treatment for each hour).
+        thermal_cure: Whether the absence is a prescribed cycle of thermal
+            cures, which the CCNL pays apart (Logistica art. 63 E: 90%).
 
     Raises:
         InvalidInputError: When the identifier is blank, a day is not a
@@ -150,6 +152,7 @@ class SicknessEpisode:
     contractual_daily_wage_by_year: dict[int, Decimal] | None = None
     certified_until: date | None = None
     unjustified_absence_hours_before: Decimal | None = None
+    thermal_cure: bool = False
 
     def __post_init__(self) -> None:  # noqa: D105
         validate_episode(self)

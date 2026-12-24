@@ -1114,6 +1114,17 @@
       "requirement_ids": [
         "sickness_fixed_term_pro_rata"
       ]
+    },
+    {
+      "id": "paid_leave",
+      "variant": "time_bank",
+      "clause": "Art. 13 Banca ore",
+      "text": 0,
+      "page": 39,
+      "quote": "Le ore che confluiranno nella banca ore saranno compensate, con la retribuzione del mese successivo a quello di effettuazione, con la sola maggiorazione per lavoro straordinario.",
+      "requirement_ids": [
+        "paid_leave_time_bank"
+      ]
     }
   ],
   "exclusions": [

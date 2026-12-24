@@ -4,7 +4,11 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from ccnl_engine.default.models import FactEnforcement, requires_fact
+from ccnl_engine.default.models import (
+    FactEnforcement,
+    absence_is_fact,
+    requires_fact,
+)
 
 if TYPE_CHECKING:
     from collections.abc import Mapping
@@ -26,6 +30,31 @@ ROLE_DEFAULTS: Mapping[str, FieldDefault] = {
         FactEnforcement.REPORTED,
         "the last run withholds the installment of an advance only, with a "
         "provisional employer_advance_residual issue naming whole_at_end",
+    ),
+    "SicknessEpisode.thermal_cure": absence_is_fact("an illness, not a cure"),
+    "PersonalWithholding.damage": absence_is_fact("no damage the CCNL measures"),
+    "DamageClaim.acknowledged": absence_is_fact("not signed before the union"),
+    "DamageClaim.excess": absence_is_fact("no insurance with an excess"),
+    "DamageClaim.thing": requires_fact(
+        "personal_withholdings",
+        "personal_withholdings.damage.thing",
+        FactEnforcement.REPORTED,
+        "unknown thing damaged: the general measure of the CCNL, the lower one, "
+        "with a non-blocking damage_facts_unknown notice",
+    ),
+    "DamageClaim.gross_fault": requires_fact(
+        "personal_withholdings",
+        "personal_withholdings.damage.gross_fault",
+        FactEnforcement.REPORTED,
+        "unknown intent or gross fault: the limited charge, with a non-blocking "
+        "damage_facts_unknown notice",
+    ),
+    "DamageClaim.event_in_year": requires_fact(
+        "personal_withholdings",
+        "personal_withholdings.damage.event_in_year",
+        FactEnforcement.REPORTED,
+        "unknown number of the damage in the year: a light vehicle is charged "
+        "the full measure, with a non-blocking damage_facts_unknown notice",
     ),
     "Employment.holiday_company_offset": requires_fact(
         "base_salary",

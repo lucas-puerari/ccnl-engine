@@ -10675,7 +10675,7 @@
     "effective_until": null,
     "source": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
     "verification_status": "unverified",
-    "source_hash": "b534434681e86d2ec0f93d54d6cc8b5d8fe60839436dc66bfe3189bd3f338f06",
+    "source_hash": "25e2c85fbed26626ccd1cf12785985676aaaffd4c7cda072c7fa6d3e6b4eaf1f",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -11703,6 +11703,33 @@
             "review_id": "2026-12-24-ai-logistica-trasporto-confetra-viaggiante-contract-week"
           }
         }
+      },
+      "overtime_bank_share": "1",
+      "overtime_bank_provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "ccnl-logistica-testo-unico-2025",
+            "title": "CCNL Logistica, trasporto merci e spedizione, Testo Unico 25 settembre 2025 (Confetra)",
+            "kind": "associazione",
+            "url": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
+            "published_on": "2025-09-25",
+            "sha256": "99d743d0924958c9cea8e80ec97377763090ad2b3b84d1a4bb8aa5900f0d6e24"
+          },
+          "page": "38",
+          "section": "Art. 13 cc. 1 bis and 1 ter",
+          "quote": "ferma restando, in tal caso, la sola corresponsione delle maggiorazioni di cui al presente articolo in quanto spettanti"
+        },
+        "transformation": "The whole premium is paid with the month of the overtime, the hour goes to the bank. The engine does not check that the hours are past the 165 of the year (a choice of the worker) or past the 250 (always banked): the caller says which are banked.",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-24T03:54:53Z",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-24T03:54:53Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-24-ai-logistica-trasporto-confetra-viaggiante-bank-and-cures"
+        }
       }
     },
     "absence_rules": {
@@ -12095,6 +12122,39 @@
             "verification_status": "verified",
             "verified_by": "claude-opus-5-5",
             "review_id": "2026-12-06-ai-logistica-trasporto-confetra-viaggiante-leave-ledger"
+          }
+        }
+      },
+      "banked_overtime": {
+        "bucket": "banca_ore",
+        "pay_month": 5,
+        "carry_years": 1,
+        "year_end_pay": true,
+        "in_tfr": false,
+        "year_end": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "ccnl-logistica-testo-unico-2025",
+              "title": "CCNL Logistica, trasporto merci e spedizione, Testo Unico 25 settembre 2025 (Confetra)",
+              "kind": "associazione",
+              "url": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
+              "published_on": "2025-09-25",
+              "sha256": "99d743d0924958c9cea8e80ec97377763090ad2b3b84d1a4bb8aa5900f0d6e24"
+            },
+            "page": "40",
+            "section": "Art. 13, Banca ore c. 9",
+            "quote": "Al termine di tale periodo le eventuali ore che risultassero ancora accantonate saranno liquidate con le competenze del mese di maggio, sulla base della retribuzione al 31 dicembre dell’anno di maturazione"
+          },
+          "transformation": "Clause of the hours of letter a), between the 165 and the 250 of the year. The text gives the hours of letter b), past the 250, no month of payment: they are read the same way, so that no hour worked stays unpaid. Out of the TFR like the overtime they come from (art. 37 c. 2 does not list it).",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-24T03:54:53Z",
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-24T03:54:53Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-24-ai-logistica-trasporto-confetra-viaggiante-bank-and-cures"
           }
         }
       }
@@ -13332,6 +13392,81 @@
               "review_id": "2026-12-24-ai-logistica-trasporto-confetra-viaggiante-cooperative-members"
             }
           }
+        }
+      }
+    },
+    "damage_charge": {
+      "general": {
+        "whole_up_to": "1000",
+        "share": "0.75",
+        "maximum": "5000"
+      },
+      "heavy_vehicle": {
+        "whole_up_to": "3000",
+        "share": "0.75",
+        "maximum": "15000"
+      },
+      "light_vehicle_shares": [
+        "0",
+        "0.65"
+      ],
+      "acknowledged_below": "1000",
+      "acknowledged_share": "0.75",
+      "monthly_share": "0.2",
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "ccnl-logistica-testo-unico-2025",
+            "title": "CCNL Logistica, trasporto merci e spedizione, Testo Unico 25 settembre 2025 (Confetra)",
+            "kind": "associazione",
+            "url": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
+            "published_on": "2025-09-25",
+            "sha256": "99d743d0924958c9cea8e80ec97377763090ad2b3b84d1a4bb8aa5900f0d6e24"
+          },
+          "page": "50-51",
+          "section": "Art. 32 B cc. 2 and 13",
+          "quote": "saranno trattenuti con rate mensili, esposte in busta paga, la cui somma non dovrà superare 1/5 della retribuzione base lorda mensile; in caso di cessazione del rapporto di lavoro l’importo residuo sarà detratto dalle competenze di fine rapporto"
+        },
+        "transformation": "Letters c), d) and e): the whole damage up to 1,000 EUR (3,000 for a vehicle over 35 q), past it 75% up to 5,000 (15,000); all of it with intent or gross fault. A vehicle up to 35 q: the first damage of the year is not charged, the second at 65%. C. 13: 75% of a damage under 1,000 EUR the worker signs for. 'Verrà addebitato l'importo inferiore tra danno e franchigia assicurativa': the measures are read on the lower of the two, so 75% of an excess of 2,000 EUR is 1,500; read as a further ceiling the charge would be the whole 2,000. The 'retribuzione base lorda mensile' is the minimo: at level 3 in June 2026 383.37 a month; on the whole monthly pay it would be 391.31, the reading less favourable to the worker.",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-24T03:50:06Z",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-24T03:50:06Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-24-ai-logistica-trasporto-confetra-viaggiante-damages"
+        }
+      }
+    },
+    "thermal_cure": {
+      "rate": "0.90",
+      "max_days": 14,
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "ccnl-logistica-testo-unico-2025",
+            "title": "CCNL Logistica, trasporto merci e spedizione, Testo Unico 25 settembre 2025 (Confetra)",
+            "kind": "associazione",
+            "url": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
+            "published_on": "2025-09-25",
+            "sha256": "99d743d0924958c9cea8e80ec97377763090ad2b3b84d1a4bb8aa5900f0d6e24"
+          },
+          "page": "89",
+          "section": "Art. 63 E c. 1",
+          "quote": "un ciclo di cure idrotermali nell'anno (per un massimo di 2 settimane) sarà applicato per ogni giornata di assenza il trattamento economico di malattia di cui al comma 12 [...] nella misura del 90% della retribuzione"
+        },
+        "transformation": "'Per ogni giornata di assenza': the first three days too are at 90%. 'Il trattamento di cui al comma 12' is read as the amounts of c. 12 without its lower pay of the repeated absences, and the cure enters neither the count of a later illness nor its comporto: read otherwise a cure after three absences would pay less. The absence is outside the ferie by D.L. 463/1983 art. 13 cc. 3 to 5 (L. 412/1991 art. 16 c. 5 keeps it for a prescribed cure); the INPS indemnity is taken off as for an illness, and where INPS does not pay it (inps_recognized false) the employer pays its own part only. The engine does not check that it is the only cycle of the year.",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-24T03:54:53Z",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-24T03:54:53Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-24-ai-logistica-trasporto-confetra-viaggiante-bank-and-cures"
         }
       }
     }
@@ -14788,6 +14923,51 @@
           "The example in the note of the work injury was on the week of 40 hours: the figures are now those of 39.",
           "The travel and the waiting of a second driver past the ordinary hours had no pay at 50%, nor the 17% of the flexible hours.",
           "The staff of the general warehouses in service on 30 December 1983 was paid the increments of the table instead of its frozen ones."
+        ]
+      },
+      {
+        "id": "2026-12-24-ai-logistica-trasporto-confetra-viaggiante-damages",
+        "date": "2026-12-24",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Art. 32 B cc. 2 and 13, PDF pages 50 and 51, on the page images.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.damage_charge"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
+            "sha256": "99d743d0924958c9cea8e80ec97377763090ad2b3b84d1a4bb8aa5900f0d6e24"
+          }
+        ],
+        "findings": [
+          "The file had no measure of the damages charged to the worker: the caller stated the sum and the instalment, and nothing kept them within the clause."
+        ]
+      },
+      {
+        "id": "2026-12-24-ai-logistica-trasporto-confetra-viaggiante-bank-and-cures",
+        "date": "2026-12-24",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Art. 13 (Lavoro straordinario cc. 1 bis and 1 ter, Banca ore) and art. 63 E, PDF pages 38 to 40 and 89, on the page images.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.time_supplements.overtime_bank_share",
+          "work_rules.leave_rules.banked_overtime",
+          "work_rules.thermal_cure"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
+            "sha256": "99d743d0924958c9cea8e80ec97377763090ad2b3b84d1a4bb8aa5900f0d6e24"
+          }
+        ],
+        "findings": [
+          "The file had no rule on the banked overtime: a run with it was refused.",
+          "The file had no rule on the thermal cures: stated as an illness they were paid the percentages of the illness."
         ]
       }
     ],

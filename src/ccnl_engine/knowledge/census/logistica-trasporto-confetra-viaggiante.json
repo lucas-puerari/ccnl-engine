@@ -569,11 +569,13 @@
         "section": "Art. 32 B c. 13"
       },
       "discriminant": "agreed_75 (contract worker facts)",
-      "rule": "",
-      "calculation": "",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement rule, eligibility and amount for damage_deduction_agreed_75 in the viaggiante bundle and calculation pipeline; collect an exact variant-specific pytest node."
+      "rule": "src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra-viaggiante.json#work_rules.damage_charge",
+      "calculation": "src/ccnl_engine: personal_withholding.damage",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/employment/test_logistica_damages_text.py::test_a_small_damage_signed_for"
+      ],
+      "remediation": "Recheck art. 32 B at the next renewal"
     },
     {
       "id": "damage_deduction_vehicle_weight",
@@ -584,11 +586,15 @@
         "section": "Art. 32 B c. 2"
       },
       "discriminant": "vehicle_weight (contract worker facts)",
-      "rule": "",
-      "calculation": "",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement rule, eligibility and amount for damage_deduction_vehicle_weight in the viaggiante bundle and calculation pipeline; collect an exact variant-specific pytest node."
+      "rule": "src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra-viaggiante.json#work_rules.damage_charge",
+      "calculation": "src/ccnl_engine: personal_withholding.damage",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/employment/test_logistica_damages_text.py::test_the_charge_by_the_vehicle",
+        "tests/knowledge/ccnl_engine/employment/test_logistica_damages_text.py::test_the_first_damages_of_the_year",
+        "tests/knowledge/ccnl_engine/employment/test_logistica_damages_text.py::test_the_end_takes_the_rest"
+      ],
+      "remediation": "Recheck art. 32 B at the next renewal"
     },
     {
       "id": "equalisation_element_no_agreement",
@@ -1184,11 +1190,13 @@
         "section": "Art. 13 Banca ore"
       },
       "discriminant": "time_bank (contract worker facts)",
-      "rule": "",
-      "calculation": "",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement rule, eligibility and amount for paid_leave_time_bank in the viaggiante bundle and calculation pipeline; collect an exact variant-specific pytest node."
+      "rule": "src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra-viaggiante.json#work_rules.leave_rules.banked_overtime",
+      "calculation": "src/ccnl_engine: leave.bank",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/leave/test_logistica_bank_text.py::test_the_bank_of_the_driver"
+      ],
+      "remediation": "Recheck art. 13 at the next renewal"
     },
     {
       "id": "paid_leave_union_over_15",
@@ -1708,11 +1716,13 @@
         "section": "Art. 63 E c. 1"
       },
       "discriminant": "thermal_cures (contract worker facts)",
-      "rule": "",
-      "calculation": "",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement rule, eligibility and amount for sickness_thermal_cures in the viaggiante bundle and calculation pipeline; collect an exact variant-specific pytest node."
+      "rule": "src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra-viaggiante.json#work_rules.thermal_cure",
+      "calculation": "src/ccnl_engine: sickness.cure",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/sickness/test_logistica_thermal_cures_text.py::test_the_cure_of_the_driver"
+      ],
+      "remediation": "Recheck art. 63 E at the next renewal"
     },
     {
       "id": "special_transport_substitute_9_8",
