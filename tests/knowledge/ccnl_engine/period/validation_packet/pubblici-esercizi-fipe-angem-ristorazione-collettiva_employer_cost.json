@@ -52,7 +52,7 @@
   "outputs": [
     {
       "output": "employer_contributions",
-      "value": "508.35",
+      "value": "511.40",
       "perimeter": "INPS contributions due by the employer for the run (INAIL excluded)",
       "tolerance": "0.01",
       "rounding": "half_up_cents",
@@ -60,7 +60,7 @@
     },
     {
       "output": "tfr",
-      "value": "115.26",
+      "value": "115.94",
       "perimeter": "TFR accrued in the run, kept by the employer or paid to a fund",
       "tolerance": "0.01",
       "rounding": "half_up_cents",
@@ -68,7 +68,7 @@
     },
     {
       "output": "employer_cost",
-      "value": "2301.48",
+      "value": "2315.18",
       "perimeter": "Gross pay, employer contributions, TFR accrual and employer fund contributions of the run",
       "tolerance": "0.01",
       "rounding": "half_up_cents",
@@ -77,10 +77,10 @@
   ],
   "review": {
     "reviewer": "claude-opus-5-5",
-    "date": "2026-11-05",
+    "date": "2026-12-24",
     "owner": "maintainer",
-    "review_by": "2027-05-06",
-    "rewritten_because": "Art. 186 Fondo Est now covers ristorazione collettiva: an employer that states no fund owes the EUR 16 element on 14 months"
+    "review_by": "2027-06-24",
+    "rewritten_because": "the EBT element of art. 24 and the 5% renewal regime reach the collective catering file"
   },
   "versions": {
     "engine": "0.6.0",

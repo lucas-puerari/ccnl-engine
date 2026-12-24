@@ -109,7 +109,7 @@ class ContractualFund(EmployerSubsectors):
         rate_base: ``minimum`` for the base salary and the
             ``rate_allowances``, ``monthly_pay`` for the pay of the run.
         employer: Employer share a month; ``None`` when the CCNL prints none.
-        reduced_employer: Share at most at ``reduced_up_to_weekly_hours``.
+        reduced_employer: Share of the workers of ``reduced.rules``.
         reduced_up_to_weekly_hours: Weekly hours of the reduced shares.
         employee: Worker share a month, withheld from the pay.
         reduced_employee: Worker share at most at those hours (Multiservizi

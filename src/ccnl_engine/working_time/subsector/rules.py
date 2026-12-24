@@ -52,7 +52,9 @@ def subsectors_of(ccnl: CCNL) -> frozenset[str]:
         for installment in una.installments:
             named.update(installment.subsector_amounts)
     for fund in ccnl.parameters.health_funds:
-        named.update(fund.subsectors, fund.excluded_subsectors)
+        named.update(
+            fund.subsectors, fund.excluded_subsectors, fund.reduced_pattern_subsectors
+        )
     tables = {
         code
         for level in ccnl.levels
