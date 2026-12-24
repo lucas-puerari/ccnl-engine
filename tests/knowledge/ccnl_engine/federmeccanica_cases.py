@@ -69,11 +69,14 @@ def run(
     seniority: SeniorityFact | None = None,
     withholdings: tuple[PersonalWithholding, ...] = (),
     income: Decimal | None = None,
+    dues_from: date | None = None,
+    ccnl: str = "metalmeccanico-federmeccanica",
 ) -> PeriodResult:
     """Calculate a run of a firm of 60 employees, of 2026 unless ``year`` says.
 
     ``week`` is the weekly hours of the worker and of the full time,
-    ``income`` the employment income of the year before.
+    ``income`` the employment income of the year before, ``dues_from``
+    the first month of a union delegation and ``ccnl`` the CCNL.
 
     Returns:
         The payroll result with the events, after the ``earlier`` sickness
@@ -88,7 +91,7 @@ def run(
             else PayrollRun.regular(year, month),
             payment_date=date(year, month, 27),
             employment=Employment(
-                ccnl_id="metalmeccanico-federmeccanica",
+                ccnl_id=ccnl,
                 level_code=level,
                 contract_type=apprentice or fixed_term or Permanent(),
                 category=category,
@@ -108,6 +111,7 @@ def run(
                 pension_fund=fund or NoPensionFund(),
                 tfr_treasury_fund=False,
                 personal_withholdings=withholdings,
+                union_dues_from=dues_from,
                 sector=None if income is None else EmploymentSector.PRIVATE,
                 weekly_hours=WeeklyHours(Decimal(week[0])) if week else None,
                 full_time_weekly_hours=WeeklyHours(Decimal(week[1])) if week else None,

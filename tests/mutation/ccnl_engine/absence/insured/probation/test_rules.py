@@ -14,12 +14,13 @@ from ccnl_engine.absence.insured.injury_models import (
     InjuryRules,
 )
 from ccnl_engine.absence.insured.probation.rules import (
+    insurer_issues,
     probation_issues,
     probation_rules,
 )
 from ccnl_engine.absence.insured.services import InsuredTerms
 from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.decision.models import CalculationStatus
+from ccnl_engine.decision.models import CalculationStatus, IssueCause
 from ccnl_engine.inputs import EmploymentPeriod
 from ccnl_engine.period.services import bundled_repository
 
@@ -167,3 +168,38 @@ def test_a_clause_can_leave_the_fixed_term_out(
     assert bool(worker_rules(rules, terms, injury_on).integration_bands) is paid
     unknown = replace(terms, period=EmploymentPeriod(_HIRED))
     assert bool(probation_issues(rules, unknown, injury_on)) is paid
+
+
+def test_the_indemnity_inail_pays_itself() -> None:
+    """The CCNL advances it, and not to this worker: 607.11 off the payslip."""
+    clause = _rules()
+    left = clause.model_copy(update={"advanced": False})
+
+    (issue,) = insurer_issues(clause, left, Decimal("607.11"))
+
+    assert (issue.code, issue.capability) == (
+        "injury_indemnity_paid_by_inail",
+        "workplace_injury",
+    )
+    assert issue.message == (
+        "INAIL owes the worker 607.11 for the days of this run and pays it itself: "
+        "the CCNL treatment, the advance of the employer included, does not reach "
+        "a worker in the probation or hired for a term that it leaves out, so the "
+        "payslip does not hold it"
+    )
+    assert issue.status is CalculationStatus.FINAL
+    assert issue.cause is IssueCause.CONDITION
+    assert issue.blocks is False
+
+
+def test_the_indemnity_that_needs_no_notice() -> None:
+    """No clause or rules, nothing owed, advanced, or advanced to no one."""
+    clause = _rules()
+    left = clause.model_copy(update={"advanced": False})
+    some = Decimal(1)
+
+    assert insurer_issues(None, left, some) == ()
+    assert insurer_issues(clause, None, some) == ()
+    assert insurer_issues(clause, left, Decimal(0)) == ()
+    assert insurer_issues(clause, clause, some) == ()
+    assert insurer_issues(left, left, some) == ()

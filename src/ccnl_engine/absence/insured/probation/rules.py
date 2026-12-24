@@ -18,18 +18,21 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from ccnl_engine.decision.models import CalculationIssue, CalculationStatus
+from ccnl_engine.decision.models import CalculationIssue, CalculationStatus, IssueCause
 from ccnl_engine.sickness.issue.probation.rules import within_longest
 
 if TYPE_CHECKING:
     from datetime import date
+    from decimal import Decimal
 
     from ccnl_engine.absence.insured.injury_models import InjuryRules
     from ccnl_engine.absence.insured.services import InsuredTerms
 
 __all__ = [
+    "PAID_BY_INAIL",
     "PROBATION_UNKNOWN",
     "fixed_term_left_out",
+    "insurer_issues",
     "law_alone",
     "probation_issues",
     "probation_rules",
@@ -37,6 +40,8 @@ __all__ = [
 
 #: The CCNL treats the injury after the probation, whose end is not stated.
 PROBATION_UNKNOWN = "injury_probation_unknown"
+#: INAIL pays its indemnity to a worker the advance of the CCNL leaves out.
+PAID_BY_INAIL = "injury_indemnity_paid_by_inail"
 
 
 def _reached(rules: InjuryRules, terms: InsuredTerms) -> bool:
@@ -113,5 +118,38 @@ def probation_issues(
             CalculationStatus.PROVISIONAL,
             fact="probation_until",
             capability="workplace_injury",
+        ),
+    )
+
+
+def insurer_issues(
+    clause: InjuryRules | None, rules: InjuryRules | None, indemnity: Decimal
+) -> tuple[CalculationIssue, ...]:
+    """Return the notice of an INAIL indemnity the payslip does not hold.
+
+    Args:
+        clause: The injury clause of the CCNL.
+        rules: The part of it that reaches the worker.
+        indemnity: The INAIL indemnity of the days of the run.
+
+    Returns:
+        A notice that does not block, with the amount INAIL pays, when the
+        employer advances it to the other workers and not to this one.
+    """
+    if clause is None or rules is None or not indemnity:
+        return ()
+    if rules.advanced or not clause.advanced:
+        return ()
+    return (
+        CalculationIssue(
+            PAID_BY_INAIL,
+            f"INAIL owes the worker {indemnity} for the days of this run and pays "
+            "it itself: the CCNL treatment, the advance of the employer included, "
+            "does not reach a worker in the probation or hired for a term that it "
+            "leaves out, so the payslip does not hold it",
+            CalculationStatus.FINAL,
+            cause=IssueCause.CONDITION,
+            capability="workplace_injury",
+            blocks=False,
         ),
     )

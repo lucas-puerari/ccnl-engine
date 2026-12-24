@@ -20,6 +20,7 @@ from ccnl_engine.working_time.travel.relocation.models import (
     RelocationMonths,
     RelocationShare,
 )
+from ccnl_engine.working_time.travel.replaced.models import TravelReplacement
 from ccnl_engine.working_time.travel.share.models import TravelDailyShare
 
 __all__ = [
@@ -166,6 +167,7 @@ class CcnlTravelAllowance(BaseModel):
             whatever the event's ``days``; ``None`` for no such clause.
         relocation_share: The diaria of a transfer as a share of the pay.
         relocation_months: Months of pay of a transfer, in place of a diaria.
+        replaced: The workers paid something else in its place.
         provenance: Source and status of the amounts.
     """
 
@@ -196,6 +198,7 @@ class CcnlTravelAllowance(BaseModel):
     travel_hours_share: Decimal | None = Field(default=None, gt=0, le=Decimal(2))
     travel_hours_base: HourlyBaseMethod | None = None
     travel_hours_tiers: TravelHoursTiers | None = None
+    replaced: TravelReplacement | None = None
     travel_hours_absorbed: bool = False
     meal_day: TravelMealDay | None = None
     quotas: TravelQuotas | None = None

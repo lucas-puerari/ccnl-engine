@@ -34,7 +34,7 @@ from ccnl_engine.inputs import (
     SeniorityFact,
     SenioritySource,
 )
-from ccnl_engine.termination.notice.absences import notice_absences
+from ccnl_engine.termination.notice.absences import notice_absences, open_absences
 from ccnl_engine.termination.notice.types import NoticeAbsence
 
 if TYPE_CHECKING:
@@ -113,7 +113,7 @@ def test_the_closure_of_the_school_brings_four_months() -> None:
     assert _unworked(PeriodState.zero(), DismissalGround.CLOSURE) == "91"
 
 
-def _ctx() -> RunContext:
+def _ctx(cause: TerminationCause | None = None) -> RunContext:
     episode = SicknessEpisode("s", *_SPAN)
     return cast(
         "RunContext",
@@ -121,7 +121,10 @@ def _ctx() -> RunContext:
             opening=SimpleNamespace(
                 accrual=SimpleNamespace(sickness_episodes=(episode,))
             ),
-            request=SimpleNamespace(events=()),
+            request=SimpleNamespace(
+                events=(),
+                employment_period=SimpleNamespace(ended_by=cause) if cause else None,
+            ),
         ),
     )
 
@@ -148,9 +151,34 @@ def test_a_clause_on_dismissal_leaves_a_resignation_alone(
         }
     )
 
-    assert notice_absences(_ctx(), rules, cause) == expected
+    assert notice_absences(_ctx(cause), rules) == expected
+
+
+@pytest.mark.parametrize(
+    ("left_open", "expected"),
+    [pytest.param(True, (_SPAN,), id="open"), pytest.param(False, (), id="closed")],
+)
+def test_a_clause_that_leaves_the_resignation_open(
+    left_open: bool,
+    expected: tuple[tuple[date, date], ...],
+) -> None:
+    """Confapi art. 75: the days not worked, without saying of which notice."""
+    work = load_ccnl(_CCNL).work_rules
+    assert work is not None
+    assert work.notice is not None
+    rules = work.notice.model_copy(
+        update={
+            "suspended_on": (TerminationCause.DISMISSAL,),
+            "suspended_by": (NoticeAbsence.SICKNESS,),
+            "open_on_resignation": left_open,
+        }
+    )
+
+    assert open_absences(_ctx(TerminationCause.RESIGNATION), rules) == expected
 
 
 def test_no_rules_no_absences() -> None:
     """A CCNL without a notice suspends nothing."""
-    assert notice_absences(_ctx(), None, TerminationCause.DISMISSAL) == ()
+    ctx = _ctx(TerminationCause.DISMISSAL)
+
+    assert notice_absences(ctx, None) == open_absences(ctx, None) == ()
