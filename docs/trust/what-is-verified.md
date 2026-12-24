@@ -120,7 +120,7 @@ it drifts):
 <!-- /trust:readiness-table -->
 
 The <!-- trust:readiness-reviewed -->13<!-- /trust:readiness-reviewed -->
-`reviewed` rulesets: <!-- trust:readiness-reviewed-list -->`alimentari-federalimentare`, `chimica-farmaceutica-federchimica`, `concia-unic`, `cooperative-sociali`, `dmo-federdistribuzione`, `edilizia-ance`, `funzioni-centrali-aran`, `funzioni-locali-aran`, `metalmeccanico-confapi`, `pubblici-esercizi-fipe-angem-ristorazione-collettiva`, `sanita-aran`, `studi-professionali-confprofessioni`, `terziario-confesercenti`<!-- /trust:readiness-reviewed-list -->.
+`reviewed` rulesets: <!-- trust:readiness-reviewed-list -->`alimentari-federalimentare`, `chimica-farmaceutica-federchimica`, `concia-unic`, `dmo-federdistribuzione`, `edilizia-ance`, `funzioni-centrali-aran`, `funzioni-locali-aran`, `logistica-trasporto-confetra`, `logistica-trasporto-confetra-viaggiante`, `metalmeccanico-confapi`, `sanita-aran`, `studi-professionali-confprofessioni`, `terziario-confesercenti`<!-- /trust:readiness-reviewed-list -->.
 Each [contract page](../contracts/index.md) shows its own tier.
 
 In October 2026 fifteen rulesets `reviewed` on a file-level review were
@@ -332,7 +332,7 @@ and the employer-paid integration, never on contributions or net.
 
 ## What is not verified
 
-The bundle has <!-- trust:reference-cases -->51<!-- /trust:reference-cases --> reference table cases: <!-- trust:reference-cases-verified -->14<!-- /trust:reference-cases-verified --> compare with a payslip or an official example, <!-- trust:reference-cases-generated -->6<!-- /trust:reference-cases-generated --> with a payslip another payroll program generated on fictitious data, and <!-- trust:reference-cases-source-linked -->31<!-- /trust:reference-cases-source-linked --> only cite the tables they model. They do not verify a full payslip. See [reference case verification](../contributing/quality-and-review.md#reference-case-verification-status) for the evidence standard.
+The bundle has <!-- trust:reference-cases -->49<!-- /trust:reference-cases --> reference table cases: <!-- trust:reference-cases-verified -->12<!-- /trust:reference-cases-verified --> compare with a payslip or an official example, <!-- trust:reference-cases-generated -->6<!-- /trust:reference-cases-generated --> with a payslip another payroll program generated on fictitious data, and <!-- trust:reference-cases-source-linked -->31<!-- /trust:reference-cases-source-linked --> only cite the tables they model. They do not verify a full payslip. See [reference case verification](../contributing/quality-and-review.md#reference-case-verification-status) for the evidence standard.
 
 A readiness tier and a payable result do not certify every scenario or every total against an independent payslip. Comparison is limited to the [variants](#comparison-scope-by-variant) and outputs with evidence in the [validation matrix](validation-matrix.md). Unmodelled facts and open limitations remain the adopter's responsibility.
 

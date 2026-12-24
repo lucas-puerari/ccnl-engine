@@ -136,6 +136,7 @@ _SPECIFIC: Final[dict[str, frozenset[Blocker]]] = {
     ),
     "turismo-federalberghi": frozenset(),
     "pubblici-esercizi-fipe-angem": frozenset(),
+    "pubblici-esercizi-fipe-angem-ristorazione-collettiva": frozenset(),
     "terziario-confesercenti": _not_production("terziario-confesercenti"),
     "metalmeccanico-confapi": _not_production("metalmeccanico-confapi"),
     "metalmeccanico-federmeccanica": frozenset(),
@@ -143,6 +144,7 @@ _SPECIFIC: Final[dict[str, frozenset[Blocker]]] = {
         "studi-professionali-confprofessioni"
     ),
     "commercio-confcommercio": frozenset(),
+    "cooperative-sociali": frozenset(),
     "logistica-trasporto-confetra": frozenset(),
     "logistica-trasporto-confetra-viaggiante": frozenset(),
     "edilizia-ance-impiegati": frozenset(),
@@ -167,8 +169,10 @@ _SURTAX_PRIOR_THRESHOLD: Final[frozenset[Blocker]] = frozenset({
 _UNDER_MILAN_THRESHOLD: Final = frozenset({
     "autoscuole-unasca",
     "aziende-termali-federterme",
+    "cooperative-sociali",
     "turismo-federalberghi",
     "pubblici-esercizi-fipe-angem",
+    "pubblici-esercizi-fipe-angem-ristorazione-collettiva",
     "studi-professionali-confprofessioni",
 })
 #: Pilots whose middle level drops under Milan's threshold once the renewal

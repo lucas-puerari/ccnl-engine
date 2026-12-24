@@ -84,7 +84,7 @@
       },
       {
         "kind": "info",
-        "text": "ADDITIONAL MONTHS: 13 until 31 December 2024 (thirteenth month only). From 1 January 2025: 13.5 (thirteenth month + fourteenth month equal to 50% of one monthly salary, paid in June, introduced by the 26 January 2024 renewal, Art. 79 bis). The 5% tax of L. 199/2025 art. 1 c. 7 is on the increase of the minimo inside the fourteenth, not on the whole of it: AdE circ. 2/E/2026 p. 5 speaks of the 'soli incrementi retributivi' that go into the monthly pays, and says nothing of an extra month that is itself new. Declared reading: a withheld tax relief is not applied beyond the text, and the worker can claim it in the yearly return. C1 in June 2026: 60.00 at 5%; the wide reading would put the whole 772.61, and the half of the scatti, at 5%, about 95 euro a year more net."
+        "text": "ADDITIONAL MONTHS: 13 until 31 December 2024 (thirteenth month only). From 1 January 2025: 13.5 (thirteenth month + fourteenth month equal to 50% of one monthly salary, paid in June, introduced by the 26 January 2024 renewal, Art. 79 bis). The 5% tax of L. 199/2025 art. 1 c. 7 is on the increase of the minimo inside the fourteenth, not on the whole of it: AdE circ. 2/E/2026 p. 5 speaks of the 'soli incrementi retributivi' that go into the monthly pays, and says nothing of an extra month that is itself new. Declared reading: a withheld tax relief is not applied beyond the text, and the worker can claim it in the yearly return. C1 in June 2026: 60.00 at 5%; the wide reading would put the whole 772.61, and the half of the scatti, at 5%, about 95 euro a year more net. No twelfth of the 14th accrues in an unpaid leave: the paragraph is in the signed agreement of 26 January 2024 (deposit CNEL T151 179967, PDF p. 22) and missing from the edition of 2025. An end in the probation pays its twelfths (declared reading)."
       },
       {
         "kind": "info",
@@ -96,7 +96,7 @@
       },
       {
         "kind": "info",
-        "text": "SENIORITY INCREMENTS: one scatto per biennio, at most 5 (Art. 80, pp. 110-111). C3 is printed 20,63 in Art. 80 but 20.66 in the D.D. 30/2024 and CNEL cost tables and in the D1 row: 20.66 is paid, since C3 and D1 'hanno uguale parametro e retribuzione' (nota esplicativa of Art. 47, PDF p. 84); declared reading, the more favourable one. Apprentices accrue none (Art. 28 I.5, apprentice_amount 0); the recognised seniority of a qualified ex-apprentice starts at the end of the apprenticeship (caller's SeniorityFact)."
+        "text": "SENIORITY INCREMENTS: one scatto per biennio, at most 5 (Art. 80, pp. 110-111). C3 is printed 20,63 in Art. 80 but 20.66 in art. 80 of the CCNL of 2019, in the tables signed on 5 March 2024 (three scatti 61,98), in D.D. 30/2024 and in the D1 row: 20.66 is paid, since C3 and D1 'hanno uguale parametro e retribuzione' (nota esplicativa of Art. 47, PDF p. 84); declared reading, the more favourable one. Apprentices accrue none (Art. 28 I.5, apprentice_amount 0); the recognised seniority of a qualified ex-apprentice starts at the end of the apprenticeship (caller's SeniorityFact)."
       },
       {
         "kind": "info",
@@ -198,27 +198,27 @@
             "status": "verified",
             "location": {
               "source_document": {
-                "document_id": "ccnl-cooperative-sociali-2023-2025-legacoop",
-                "title": "CCNL Cooperative sociali 2023-2025, testo completo (edizione Legacoopsociali 2025)",
-                "kind": "associazione",
-                "url": "https://www.legacoopsociali.it/wp-content/uploads/low-LEGACOOP-Contratto-Collettivo-2025-COMPLETO.pdf",
-                "published_on": "2025-11-20",
-                "sha256": "3ed1d09098959f8b7fb50da86d4f6f1bf3a22023bf1d8852614899ed88919440"
+                "document_id": "cnel-t151-179967",
+                "title": "CNEL T151: verbale di accordo per il rinnovo del CCNL Cooperative sociali, 26 gennaio 2024",
+                "kind": "cnel",
+                "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/179967",
+                "published_on": "2024-01-26",
+                "sha256": "581327dcc248cfdf74045244a3512e643ec7022f098cceb078d9338cbf3348dd"
               },
-              "page": "110",
+              "page": "22",
               "section": "Art. 79bis - Quattordicesima mensilità",
-              "quote": "A partire dal 1° gennaio 2025 i lavoratori in forza matureranno la quattordicesi- [...] di ogni anno, per un importo pari alla metà di una retribuzione mensile in vigo-"
+              "quote": "A partire dal 1° gennaio 2025 i lavoratori in forza matureranno la quattordicesima mensilità che verrà corrisposta con le spettanze relative al mese di giugno di ogni anno, per un importo pari alla metà di una retribuzione mensile in vigore nel mese di corresponsione. Nel caso di inizio o cessazione del rapporto di lavoro nel corso dell'anno, sempre a far data dal 1° gennaio 2025, dovranno essere corrisposti tanti dodicesimi dell'ammontare dell'importo di cui al precedente paragrafo, per quanti sono i mesi di servizio prestati presso la cooperativa. [...] L'importo di cui al primo paragrafo non spetta per il periodo trascorso in aspettativa non retribuita per motivi di famiglia o in altra posizione di stato che comporti la sospensione dello stipendio."
             },
-            "transformation": "13 + half a monthly pay paid in June, from 1 January 2025. The run taxes at 5% the increase of the minimo inside the fourteenth alone (coverage note ADDITIONAL MONTHS).",
+            "transformation": "13 + half a monthly pay paid in June, from 1 January 2025. The run taxes at 5% the increase of the minimo inside the fourteenth alone (coverage note ADDITIONAL MONTHS). Read on the page image of the signed agreement. Its paragraph on the periods without pay is missing from the edition of 2025 (PDF p. 110), which prints all the others: the signed text prevails, and an unpaid leave accrues no twelfth, as for the 13th of art. 79. An end in the probation: art. 32 (edition of 2025, PDF p. 67) names 'i ratei di ferie, di 13a e di trattamento di fine rapporto' and not the 14th. The sentence is the same in the CCNL of 2019, when no 14th existed, and art. 79 bis pays the twelfths at every 'cessazione': they are paid, declared reading, the more favourable one.",
             "extraction": {
               "method": "ai",
-              "model": "claude-opus-5-5",
-              "extraction_timestamp": "2026-10-13T07:21:20Z",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-24T15:20:24Z",
               "effective_from": "2025-01-01",
-              "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-10-13T07:21:20Z",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-24T15:20:24Z",
               "verification_status": "verified",
-              "review_id": "2026-10-13-ai-production"
+              "review_id": "2026-12-24-ai-cooperative-sociali-signed-deposits"
             }
           }
         }
@@ -294,7 +294,7 @@
                   "section": "Art. 47 - nota esplicativa; Art. 80 - Scatti di anzianità, rows C3 and D1",
                   "quote": "Le posizioni C3 e D1 hanno uguale parametro e retribuzione [...] C3 € 20,63 [...] D1 € 20,66"
                 },
-                "transformation": "The table prints 20,63 for C3 and 20,66 for D1, which the contract gives the same pay. 20.66 is paid: declared reading, the more favourable one, and the amount of the cost tables of D.D. 30/2024 (p. 186: three scatti C3/D1 743,76 / 36).",
+                "transformation": "The table prints 20,63 for C3 and 20,66 for D1, which the contract gives the same pay. 20.66 is paid: declared reading, the more favourable one, and the amount of the cost tables of D.D. 30/2024 (p. 186: three scatti C3/D1 743,76 / 36). Two texts of the parties say the same: the signed tables of 5 March 2024 (deposit CNEL T151 183378, PDF pp. 2-7) print three scatti of C3/D1 at 61,98, 20.66 each, and art. 80 of the CCNL of 2019 prints 20,66 for C3. 20,63 is a misprint of the edition of 2025.",
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-6",
@@ -870,7 +870,8 @@
                 "verified_at": "2026-10-13T07:21:20Z",
                 "verification_status": "verified",
                 "review_id": "2026-10-13-ai-production"
-              }
+              },
+              "transformation": "The same amount is in the tables the parties signed on 5 March 2024 (deposit CNEL T151 183378, PDF p. 2 (table of February 2024), row 'Minimi contr.li conglobati mensili')."
             }
           },
           {
@@ -901,7 +902,8 @@
                 "verified_at": "2026-10-13T07:21:20Z",
                 "verification_status": "verified",
                 "review_id": "2026-10-13-ai-production"
-              }
+              },
+              "transformation": "The same amount is in the tables the parties signed on 5 March 2024 (deposit CNEL T151 183378, PDF p. 3 (table of October 2024), row 'Minimi contr.li conglobati mensili')."
             }
           },
           {
@@ -932,7 +934,8 @@
                 "verified_at": "2026-10-13T07:21:20Z",
                 "verification_status": "verified",
                 "review_id": "2026-10-13-ai-production"
-              }
+              },
+              "transformation": "The same amount is in the tables the parties signed on 5 March 2024 (deposit CNEL T151 183378, PDF p. 6 and 7 (tables of October 2025 and January 2026), row 'Minimi contr.li conglobati mensili')."
             }
           }
         ]
@@ -1202,7 +1205,8 @@
                 "verified_at": "2026-10-13T07:21:20Z",
                 "verification_status": "verified",
                 "review_id": "2026-10-13-ai-production"
-              }
+              },
+              "transformation": "The same amount is in the tables the parties signed on 5 March 2024 (deposit CNEL T151 183378, PDF p. 2 (table of February 2024), row 'Minimi contr.li conglobati mensili')."
             }
           },
           {
@@ -1233,7 +1237,8 @@
                 "verified_at": "2026-10-13T07:21:20Z",
                 "verification_status": "verified",
                 "review_id": "2026-10-13-ai-production"
-              }
+              },
+              "transformation": "The same amount is in the tables the parties signed on 5 March 2024 (deposit CNEL T151 183378, PDF p. 3 (table of October 2024), row 'Minimi contr.li conglobati mensili')."
             }
           },
           {
@@ -1264,7 +1269,8 @@
                 "verified_at": "2026-10-13T07:21:20Z",
                 "verification_status": "verified",
                 "review_id": "2026-10-13-ai-production"
-              }
+              },
+              "transformation": "The same amount is in the tables the parties signed on 5 March 2024 (deposit CNEL T151 183378, PDF p. 6 and 7 (tables of October 2025 and January 2026), row 'Minimi contr.li conglobati mensili')."
             }
           }
         ]
@@ -1534,7 +1540,8 @@
                 "verified_at": "2026-10-13T07:21:20Z",
                 "verification_status": "verified",
                 "review_id": "2026-10-13-ai-production"
-              }
+              },
+              "transformation": "The same amount is in the tables the parties signed on 5 March 2024 (deposit CNEL T151 183378, PDF p. 2 (table of February 2024), row 'Minimi contr.li conglobati mensili')."
             }
           },
           {
@@ -1565,7 +1572,8 @@
                 "verified_at": "2026-10-13T07:21:20Z",
                 "verification_status": "verified",
                 "review_id": "2026-10-13-ai-production"
-              }
+              },
+              "transformation": "The same amount is in the tables the parties signed on 5 March 2024 (deposit CNEL T151 183378, PDF p. 3 (table of October 2024), row 'Minimi contr.li conglobati mensili')."
             }
           },
           {
@@ -1596,7 +1604,8 @@
                 "verified_at": "2026-10-13T07:21:20Z",
                 "verification_status": "verified",
                 "review_id": "2026-10-13-ai-production"
-              }
+              },
+              "transformation": "The same amount is in the tables the parties signed on 5 March 2024 (deposit CNEL T151 183378, PDF p. 6 and 7 (tables of October 2025 and January 2026), row 'Minimi contr.li conglobati mensili')."
             }
           }
         ]
@@ -1867,7 +1876,8 @@
                 "verified_at": "2026-10-13T07:21:20Z",
                 "verification_status": "verified",
                 "review_id": "2026-10-13-ai-production"
-              }
+              },
+              "transformation": "The same amount is in the tables the parties signed on 5 March 2024 (deposit CNEL T151 183378, PDF p. 2 (table of February 2024), row 'Minimi contr.li conglobati mensili')."
             }
           },
           {
@@ -1898,7 +1908,8 @@
                 "verified_at": "2026-10-13T07:21:20Z",
                 "verification_status": "verified",
                 "review_id": "2026-10-13-ai-production"
-              }
+              },
+              "transformation": "The same amount is in the tables the parties signed on 5 March 2024 (deposit CNEL T151 183378, PDF p. 3 (table of October 2024), row 'Minimi contr.li conglobati mensili')."
             }
           },
           {
@@ -1929,7 +1940,8 @@
                 "verified_at": "2026-10-13T07:21:20Z",
                 "verification_status": "verified",
                 "review_id": "2026-10-13-ai-production"
-              }
+              },
+              "transformation": "The same amount is in the tables the parties signed on 5 March 2024 (deposit CNEL T151 183378, PDF p. 6 and 7 (tables of October 2025 and January 2026), row 'Minimi contr.li conglobati mensili')."
             }
           }
         ]
@@ -2199,7 +2211,8 @@
                 "verified_at": "2026-10-13T07:21:20Z",
                 "verification_status": "verified",
                 "review_id": "2026-10-13-ai-production"
-              }
+              },
+              "transformation": "The same amount is in the tables the parties signed on 5 March 2024 (deposit CNEL T151 183378, PDF p. 2 (table of February 2024), row 'Minimi contr.li conglobati mensili')."
             }
           },
           {
@@ -2230,7 +2243,8 @@
                 "verified_at": "2026-10-13T07:21:20Z",
                 "verification_status": "verified",
                 "review_id": "2026-10-13-ai-production"
-              }
+              },
+              "transformation": "The same amount is in the tables the parties signed on 5 March 2024 (deposit CNEL T151 183378, PDF p. 3 (table of October 2024), row 'Minimi contr.li conglobati mensili')."
             }
           },
           {
@@ -2261,7 +2275,8 @@
                 "verified_at": "2026-10-13T07:21:20Z",
                 "verification_status": "verified",
                 "review_id": "2026-10-13-ai-production"
-              }
+              },
+              "transformation": "The same amount is in the tables the parties signed on 5 March 2024 (deposit CNEL T151 183378, PDF p. 6 and 7 (tables of October 2025 and January 2026), row 'Minimi contr.li conglobati mensili')."
             }
           }
         ]
@@ -2531,7 +2546,8 @@
                 "verified_at": "2026-10-13T07:21:20Z",
                 "verification_status": "verified",
                 "review_id": "2026-10-13-ai-production"
-              }
+              },
+              "transformation": "The same amount is in the tables the parties signed on 5 March 2024 (deposit CNEL T151 183378, PDF p. 2 (table of February 2024), row 'Minimi contr.li conglobati mensili')."
             }
           },
           {
@@ -2562,7 +2578,8 @@
                 "verified_at": "2026-10-13T07:21:20Z",
                 "verification_status": "verified",
                 "review_id": "2026-10-13-ai-production"
-              }
+              },
+              "transformation": "The same amount is in the tables the parties signed on 5 March 2024 (deposit CNEL T151 183378, PDF p. 3 (table of October 2024), row 'Minimi contr.li conglobati mensili')."
             }
           },
           {
@@ -2593,7 +2610,8 @@
                 "verified_at": "2026-10-13T07:21:20Z",
                 "verification_status": "verified",
                 "review_id": "2026-10-13-ai-production"
-              }
+              },
+              "transformation": "The same amount is in the tables the parties signed on 5 March 2024 (deposit CNEL T151 183378, PDF p. 6 and 7 (tables of October 2025 and January 2026), row 'Minimi contr.li conglobati mensili')."
             }
           }
         ]
@@ -2864,7 +2882,8 @@
                 "verified_at": "2026-10-13T07:21:20Z",
                 "verification_status": "verified",
                 "review_id": "2026-10-13-ai-production"
-              }
+              },
+              "transformation": "The same amount is in the tables the parties signed on 5 March 2024 (deposit CNEL T151 183378, PDF p. 2 (table of February 2024), row 'Minimi contr.li conglobati mensili')."
             }
           },
           {
@@ -2895,7 +2914,8 @@
                 "verified_at": "2026-10-13T07:21:20Z",
                 "verification_status": "verified",
                 "review_id": "2026-10-13-ai-production"
-              }
+              },
+              "transformation": "The same amount is in the tables the parties signed on 5 March 2024 (deposit CNEL T151 183378, PDF p. 3 (table of October 2024), row 'Minimi contr.li conglobati mensili')."
             }
           },
           {
@@ -2926,7 +2946,8 @@
                 "verified_at": "2026-10-13T07:21:20Z",
                 "verification_status": "verified",
                 "review_id": "2026-10-13-ai-production"
-              }
+              },
+              "transformation": "The same amount is in the tables the parties signed on 5 March 2024 (deposit CNEL T151 183378, PDF p. 6 and 7 (tables of October 2025 and January 2026), row 'Minimi contr.li conglobati mensili')."
             }
           }
         ]
@@ -3372,7 +3393,8 @@
                 "verified_at": "2026-10-13T07:21:20Z",
                 "verification_status": "verified",
                 "review_id": "2026-10-13-ai-production"
-              }
+              },
+              "transformation": "The same amount is in the tables the parties signed on 5 March 2024 (deposit CNEL T151 183378, PDF p. 2 (table of February 2024), row 'Minimi contr.li conglobati mensili')."
             }
           },
           {
@@ -3403,7 +3425,8 @@
                 "verified_at": "2026-10-13T07:21:20Z",
                 "verification_status": "verified",
                 "review_id": "2026-10-13-ai-production"
-              }
+              },
+              "transformation": "The same amount is in the tables the parties signed on 5 March 2024 (deposit CNEL T151 183378, PDF p. 3 (table of October 2024), row 'Minimi contr.li conglobati mensili')."
             }
           },
           {
@@ -3434,7 +3457,8 @@
                 "verified_at": "2026-10-13T07:21:20Z",
                 "verification_status": "verified",
                 "review_id": "2026-10-13-ai-production"
-              }
+              },
+              "transformation": "The same amount is in the tables the parties signed on 5 March 2024 (deposit CNEL T151 183378, PDF p. 6 and 7 (tables of October 2025 and January 2026), row 'Minimi contr.li conglobati mensili')."
             }
           }
         ]
@@ -3838,7 +3862,8 @@
                 "verified_at": "2026-10-13T07:21:20Z",
                 "verification_status": "verified",
                 "review_id": "2026-10-13-ai-production"
-              }
+              },
+              "transformation": "The same amount is in the tables the parties signed on 5 March 2024 (deposit CNEL T151 183378, PDF p. 2 (table of February 2024), row 'Minimi contr.li conglobati mensili')."
             }
           },
           {
@@ -3869,7 +3894,8 @@
                 "verified_at": "2026-10-13T07:21:20Z",
                 "verification_status": "verified",
                 "review_id": "2026-10-13-ai-production"
-              }
+              },
+              "transformation": "The same amount is in the tables the parties signed on 5 March 2024 (deposit CNEL T151 183378, PDF p. 3 (table of October 2024), row 'Minimi contr.li conglobati mensili')."
             }
           },
           {
@@ -3900,7 +3926,8 @@
                 "verified_at": "2026-10-13T07:21:20Z",
                 "verification_status": "verified",
                 "review_id": "2026-10-13-ai-production"
-              }
+              },
+              "transformation": "The same amount is in the tables the parties signed on 5 March 2024 (deposit CNEL T151 183378, PDF p. 6 and 7 (tables of October 2025 and January 2026), row 'Minimi contr.li conglobati mensili')."
             }
           }
         ]
@@ -4171,7 +4198,8 @@
                 "verified_at": "2026-10-13T07:21:20Z",
                 "verification_status": "verified",
                 "review_id": "2026-10-13-ai-production"
-              }
+              },
+              "transformation": "The same amount is in the tables the parties signed on 5 March 2024 (deposit CNEL T151 183378, PDF p. 2 (table of February 2024), row 'Minimi contr.li conglobati mensili')."
             }
           },
           {
@@ -4202,7 +4230,8 @@
                 "verified_at": "2026-10-13T07:21:20Z",
                 "verification_status": "verified",
                 "review_id": "2026-10-13-ai-production"
-              }
+              },
+              "transformation": "The same amount is in the tables the parties signed on 5 March 2024 (deposit CNEL T151 183378, PDF p. 3 (table of October 2024), row 'Minimi contr.li conglobati mensili')."
             }
           },
           {
@@ -4233,7 +4262,8 @@
                 "verified_at": "2026-10-13T07:21:20Z",
                 "verification_status": "verified",
                 "review_id": "2026-10-13-ai-production"
-              }
+              },
+              "transformation": "The same amount is in the tables the parties signed on 5 March 2024 (deposit CNEL T151 183378, PDF p. 6 and 7 (tables of October 2025 and January 2026), row 'Minimi contr.li conglobati mensili')."
             }
           }
         ]
@@ -4504,7 +4534,8 @@
                 "verified_at": "2026-10-13T07:21:20Z",
                 "verification_status": "verified",
                 "review_id": "2026-10-13-ai-production"
-              }
+              },
+              "transformation": "The same amount is in the tables the parties signed on 5 March 2024 (deposit CNEL T151 183378, PDF p. 2 (table of February 2024), row 'Minimi contr.li conglobati mensili')."
             }
           },
           {
@@ -4535,7 +4566,8 @@
                 "verified_at": "2026-10-13T07:21:20Z",
                 "verification_status": "verified",
                 "review_id": "2026-10-13-ai-production"
-              }
+              },
+              "transformation": "The same amount is in the tables the parties signed on 5 March 2024 (deposit CNEL T151 183378, PDF p. 3 (table of October 2024), row 'Minimi contr.li conglobati mensili')."
             }
           },
           {
@@ -4566,7 +4598,8 @@
                 "verified_at": "2026-10-13T07:21:20Z",
                 "verification_status": "verified",
                 "review_id": "2026-10-13-ai-production"
-              }
+              },
+              "transformation": "The same amount is in the tables the parties signed on 5 March 2024 (deposit CNEL T151 183378, PDF p. 6 and 7 (tables of October 2025 and January 2026), row 'Minimi contr.li conglobati mensili')."
             }
           }
         ]
@@ -4945,7 +4978,8 @@
                 "verified_at": "2026-10-13T07:21:20Z",
                 "verification_status": "verified",
                 "review_id": "2026-10-13-ai-production"
-              }
+              },
+              "transformation": "The same amount is in the tables the parties signed on 5 March 2024 (deposit CNEL T151 183378, PDF p. 2 (table of February 2024), row 'Minimi contr.li conglobati mensili')."
             }
           },
           {
@@ -4976,7 +5010,8 @@
                 "verified_at": "2026-10-13T07:21:20Z",
                 "verification_status": "verified",
                 "review_id": "2026-10-13-ai-production"
-              }
+              },
+              "transformation": "The same amount is in the tables the parties signed on 5 March 2024 (deposit CNEL T151 183378, PDF p. 3 (table of October 2024), row 'Minimi contr.li conglobati mensili')."
             }
           },
           {
@@ -5007,7 +5042,8 @@
                 "verified_at": "2026-10-13T07:21:20Z",
                 "verification_status": "verified",
                 "review_id": "2026-10-13-ai-production"
-              }
+              },
+              "transformation": "The same amount is in the tables the parties signed on 5 March 2024 (deposit CNEL T151 183378, PDF p. 6 and 7 (tables of October 2025 and January 2026), row 'Minimi contr.li conglobati mensili')."
             }
           }
         ]
@@ -5387,7 +5423,8 @@
                 "verified_at": "2026-10-13T07:21:20Z",
                 "verification_status": "verified",
                 "review_id": "2026-10-13-ai-production"
-              }
+              },
+              "transformation": "The same amount is in the tables the parties signed on 5 March 2024 (deposit CNEL T151 183378, PDF p. 2 (table of February 2024), row 'Minimi contr.li conglobati mensili')."
             }
           },
           {
@@ -5418,7 +5455,8 @@
                 "verified_at": "2026-10-13T07:21:20Z",
                 "verification_status": "verified",
                 "review_id": "2026-10-13-ai-production"
-              }
+              },
+              "transformation": "The same amount is in the tables the parties signed on 5 March 2024 (deposit CNEL T151 183378, PDF p. 3 (table of October 2024), row 'Minimi contr.li conglobati mensili')."
             }
           },
           {
@@ -5449,7 +5487,8 @@
                 "verified_at": "2026-10-13T07:21:20Z",
                 "verification_status": "verified",
                 "review_id": "2026-10-13-ai-production"
-              }
+              },
+              "transformation": "The same amount is in the tables the parties signed on 5 March 2024 (deposit CNEL T151 183378, PDF p. 6 and 7 (tables of October 2025 and January 2026), row 'Minimi contr.li conglobati mensili')."
             }
           }
         ]
@@ -5828,7 +5867,8 @@
                 "verified_at": "2026-10-13T07:21:20Z",
                 "verification_status": "verified",
                 "review_id": "2026-10-13-ai-production"
-              }
+              },
+              "transformation": "The same amount is in the tables the parties signed on 5 March 2024 (deposit CNEL T151 183378, PDF p. 2 (table of February 2024), row 'Minimi contr.li conglobati mensili')."
             }
           },
           {
@@ -5859,7 +5899,8 @@
                 "verified_at": "2026-10-13T07:21:20Z",
                 "verification_status": "verified",
                 "review_id": "2026-10-13-ai-production"
-              }
+              },
+              "transformation": "The same amount is in the tables the parties signed on 5 March 2024 (deposit CNEL T151 183378, PDF p. 3 (table of October 2024), row 'Minimi contr.li conglobati mensili')."
             }
           },
           {
@@ -5890,7 +5931,8 @@
                 "verified_at": "2026-10-13T07:21:20Z",
                 "verification_status": "verified",
                 "review_id": "2026-10-13-ai-production"
-              }
+              },
+              "transformation": "The same amount is in the tables the parties signed on 5 March 2024 (deposit CNEL T151 183378, PDF p. 6 and 7 (tables of October 2025 and January 2026), row 'Minimi contr.li conglobati mensili')."
             }
           }
         ]
@@ -6270,7 +6312,8 @@
                 "verified_at": "2026-10-13T07:21:20Z",
                 "verification_status": "verified",
                 "review_id": "2026-10-13-ai-production"
-              }
+              },
+              "transformation": "The same amount is in the tables the parties signed on 5 March 2024 (deposit CNEL T151 183378, PDF p. 2 (table of February 2024), row 'Minimi contr.li conglobati mensili')."
             }
           },
           {
@@ -6301,7 +6344,8 @@
                 "verified_at": "2026-10-13T07:21:20Z",
                 "verification_status": "verified",
                 "review_id": "2026-10-13-ai-production"
-              }
+              },
+              "transformation": "The same amount is in the tables the parties signed on 5 March 2024 (deposit CNEL T151 183378, PDF p. 3 (table of October 2024), row 'Minimi contr.li conglobati mensili')."
             }
           },
           {
@@ -6332,7 +6376,8 @@
                 "verified_at": "2026-10-13T07:21:20Z",
                 "verification_status": "verified",
                 "review_id": "2026-10-13-ai-production"
-              }
+              },
+              "transformation": "The same amount is in the tables the parties signed on 5 March 2024 (deposit CNEL T151 183378, PDF p. 6 and 7 (tables of October 2025 and January 2026), row 'Minimi contr.li conglobati mensili')."
             }
           }
         ]
@@ -6711,7 +6756,8 @@
                 "verified_at": "2026-10-13T07:21:20Z",
                 "verification_status": "verified",
                 "review_id": "2026-10-13-ai-production"
-              }
+              },
+              "transformation": "The same amount is in the tables the parties signed on 5 March 2024 (deposit CNEL T151 183378, PDF p. 2 (table of February 2024), row 'Minimi contr.li conglobati mensili')."
             }
           },
           {
@@ -6742,7 +6788,8 @@
                 "verified_at": "2026-10-13T07:21:20Z",
                 "verification_status": "verified",
                 "review_id": "2026-10-13-ai-production"
-              }
+              },
+              "transformation": "The same amount is in the tables the parties signed on 5 March 2024 (deposit CNEL T151 183378, PDF p. 3 (table of October 2024), row 'Minimi contr.li conglobati mensili')."
             }
           },
           {
@@ -6773,7 +6820,8 @@
                 "verified_at": "2026-10-13T07:21:20Z",
                 "verification_status": "verified",
                 "review_id": "2026-10-13-ai-production"
-              }
+              },
+              "transformation": "The same amount is in the tables the parties signed on 5 March 2024 (deposit CNEL T151 183378, PDF p. 6 and 7 (tables of October 2025 and January 2026), row 'Minimi contr.li conglobati mensili')."
             }
           }
         ]
@@ -7340,7 +7388,7 @@
     "effective_until": null,
     "source": "https://www.legacoopsociali.it/wp-content/uploads/low-LEGACOOP-Contratto-Collettivo-2025-COMPLETO.pdf",
     "verification_status": "unverified",
-    "source_hash": "5cd90110e1e40161d5ecfcc459d9459bd83c1d9097a94adf5afef16a3d850799",
+    "source_hash": "b3f6523227e96cd6d16a1140ffb42cbe7b869121e8c425d5fb89b4dc4b5477e7",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -8964,7 +9012,7 @@
   },
   "verification": {
     "confidence": "verified",
-    "readiness": "reviewed",
+    "readiness": "production",
     "owner": "maintainer",
     "verified_cases": 2,
     "reviews": [
@@ -9617,6 +9665,147 @@
         ],
         "findings": [
           "Seven clauses of the text had no data: they are encoded with the quote of each article."
+        ]
+      },
+      {
+        "id": "2026-12-24-ai-cooperative-sociali-signed-deposits",
+        "date": "2026-12-24",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "The two deposits of the CNEL signed by the parties, the renewal of 26 January 2024 (24 pages) and the end of the reserve of 5 March 2024 with the cost tables (7 pages), read whole on the page images and compared with the file and with the edition of 2025; then the articles the renewal does not touch, compared by a script between the editions of 2025 and of 2019.",
+        "independence": "same_process",
+        "checked": [
+          "levels[*].base_salary",
+          "parameters.additional_months",
+          "parameters.seniority_increments"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/179967",
+            "sha256": "581327dcc248cfdf74045244a3512e643ec7022f098cceb078d9338cbf3348dd"
+          },
+          {
+            "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/183378",
+            "sha256": "0f2a3a4135eaa39f9c6376f35dfe305c5fd26e4650b12032ab17635a713861ac"
+          },
+          {
+            "url": "https://www.legacoopsociali.it/wp-content/uploads/low-LEGACOOP-Contratto-Collettivo-2025-COMPLETO.pdf",
+            "sha256": "3ed1d09098959f8b7fb50da86d4f6f1bf3a22023bf1d8852614899ed88919440"
+          },
+          {
+            "url": "https://www.legacoopsociali.it/wp-content/uploads/LibroCCNL_2017-2019.pdf",
+            "sha256": "b2bd187016dda40e8dc7b1afbeb238da1f140bee18ad509fa63cfe1e7576c561"
+          }
+        ],
+        "findings": [
+          "The minimi of the three signed tables are those of the file at every level: 48 amounts of 48. The scatti, a third of the three the tables print, are those of the file too.",
+          "The amounts and the dates of arts. 47 (temporary element 41 and 41), 57, 63, 79 bis, 85 and 87 are the same in the signed agreement, in the edition of 2025 and in the file.",
+          "The edition of 2025 leaves out a paragraph of the signed art. 79 bis: no 14th for the periods of unpaid leave. The run already accrued none; the quote is now that of the signed page.",
+          "C3 has a scatto of 20.66 in the signed tables and in the CCNL of 2019: the 20,63 of the edition of 2025 is a misprint.",
+          "In the signed tables the professional allowances enter the 13th and the 14th: a nurse of D2 has 12.91 and 6.45 more. The run pays the same.",
+          "LIMIT: the renewal deposits only the articles it changes. These articles that carry an amount, a rate or a number of days are known from the editions of 2019 and of 2025, not from a signed deposit: 26, 28, 33, 41, 42, 48, 50, 52, 53, 54, 55, 56, 58, 59, 60, 61, 62, 64, 69, 70, 71, 72, 75 (divisor 165), 79, 81 and 86, the 50 euro of art. 78, and the final provision on the contributo di servizio. The signed tables confirm the other allowances of art. 78, those of the quadri (art. 47 E) and the scatti (art. 80). No difference of amounts was found between the two editions, but the C3."
+        ]
+      },
+      {
+        "id": "2026-12-24-gpt-cooperative-sociali-recheck",
+        "date": "2026-12-24",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "scope": "Fifty questions in four blind parts, without the data nor our answers. Three on the text of the edition of 2025 (its text layer): pay, scatti, hours, extra months and allowances; ferie, absences, sickness, injury, maternity, permits and discipline; apprenticeship, probation, notice, change of level, funds, travel and TFR. The fourth on extracts of the editions of 2025 and 2019 and of circ. 2/E/2026: the renewal and its 5%, the base of the hour, the TFR, the holidays. The process that keeps this file then compared each answer with the file.",
+        "independence": "separate_model",
+        "checked": [
+          "levels[*].base_salary",
+          "levels[*].fixed_allowances",
+          "parameters.additional_months",
+          "parameters.accrual_rule",
+          "parameters.seniority_increments",
+          "parameters.renewals",
+          "parameters.employer_funds",
+          "parameters.health_funds",
+          "work_rules.time_supplements",
+          "work_rules.leave_rules",
+          "work_rules.sickness_rules",
+          "work_rules.insured_absence",
+          "work_rules.notice",
+          "work_rules.sunday_holidays",
+          "work_rules.standby_rules",
+          "work_rules.study_permits",
+          "work_rules.fine_caps",
+          "work_rules.absence_fine_cap",
+          "work_rules.union_dues",
+          "levels[E2,F1,F2].fixed_allowances[IND_FUN]",
+          "work_rules.time_supplements.hourly_base_method",
+          "work_rules.time_supplements.overtime_bands",
+          "work_rules.absence_rules",
+          "work_rules.supplement_tfr",
+          "work_rules.insured_absence.military_recall",
+          "work_rules.insured_absence.maternity",
+          "work_rules.insured_absence.injury",
+          "work_rules.time_supplements.normal_week",
+          "parameters.hourly_divisor"
+        ],
+        "rechecks": [
+          "2026-12-24-ai-cooperative-sociali-pay-clauses",
+          "2026-12-24-ai-cooperative-sociali-fine-dues-study-recall",
+          "2026-12-23-ai-cooperative-sociali-maternity-length",
+          "2026-12-23-ai-cooperative-sociali-injury-last-day",
+          "2026-12-24-ai-cooperative-sociali-contract-week",
+          "2026-12-24-ai-cooperative-sociali-signed-deposits"
+        ],
+        "outcome": "flagged",
+        "sources": [
+          {
+            "url": "https://www.legacoopsociali.it/wp-content/uploads/low-LEGACOOP-Contratto-Collettivo-2025-COMPLETO.pdf",
+            "sha256": "3ed1d09098959f8b7fb50da86d4f6f1bf3a22023bf1d8852614899ed88919440"
+          },
+          {
+            "url": "https://www.legacoopsociali.it/wp-content/uploads/LibroCCNL_2017-2019.pdf",
+            "sha256": "b2bd187016dda40e8dc7b1afbeb238da1f140bee18ad509fa63cfe1e7576c561"
+          },
+          {
+            "url": "https://www.agenziaentrate.gov.it/portale/documents/20143/9680913/Circolare+n.+2+del+24+febbraio+2026.pdf/a340d513-97f7-061b-108f-cbf31ceb21d9",
+            "sha256": "5847d45c1c1c7f21b4574bf2487289ac4268fb14b661f5165efe2a73030109d1"
+          }
+        ],
+        "findings": [
+          "The minimi, the scatti but C3, the divisors, the percentages and their base, the night and standby amounts, the part time, the days of ferie and of permit, the 180 days, the maternity, the notice (1,801.10 for a C1 with three scatti), the apprentices, the funds, the fines and the allowances agree with the file.",
+          "Among them: the maternity top-up is 'limitatamente al periodo di astensione obbligatoria', with no number of days; the injury one runs from the first day to the 180th; the hour is a month over 165 for a week of 38 hours.",
+          "The renewal: the minimi before it are those of the file at every level, 120.00 of a C1 take the 5%, 6.00 a month, and the scatti never do. In six rows the increases printed do not add up to the minimo printed, by 3 cents at most: the file takes the minimi, which are also those of the signed tables.",
+          "C3: it reads the 20,63 printed in the edition of 2025. The file keeps 20.66, of the signed tables.",
+          "It leaves these as doubts of the text, and the file declares its reading: the 14th at an end in the probation, paid; the 13th inside the notice indemnity, included; the scatti at a change of level, those of the new level (D1 1,658.23 and not 1,656.16); the day of the higher duties, a 26th; the 150 hours of study of a part-time worker, whole; the union dues, twelve a year.",
+          "ANSWERED, the recall to arms: silent on ferie, 13th and seniority; accruing them would favour the worker. The file accrues no ferie: art. 64 counts the like period of the leva 'ai soli fini del TFR e degli scatti d'anzianità'. The twelfths of the extra months are paid inside the indemnity.",
+          "ANSWERED, the new 14th: the circular does not settle whether it takes the 5% whole or on its increase alone (60.00 of a C1, 3.00 of tax). The file takes the increase alone: L. 199/2025 art. 1 c. 7 taxes the increases of pay of the renewal.",
+          "ANSWERED, a holiday on the rest day in a week of unpaid leave: the clause is silent, and a payment would favour the worker. The file pays none: L. 90/1954 art. 2 lists the absences that keep the pay of the holiday, among the suspensions only the one 'indipendente dalla volontà del lavoratore', and a leave the worker asks for is not one.",
+          "OPEN, the premiums of overtime and of Sunday work in the TFR: art. 35 refers to the law. The file puts the regular ones in.",
+          "OPEN, the first three days of an illness: no exclusion in the text, but for longer illnesses the treatment depends on the insurer paying. The file pays them whole.",
+          "A slip of its arithmetic: ten hours of overtime are 108.82 by its own factors, not 108.70."
+        ]
+      },
+      {
+        "id": "2026-12-24-gpt-cooperative-sociali-cash-role-recheck",
+        "date": "2026-12-24",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "scope": "Five blind questions on the text layer of arts. 47 (job lists) and 81 (cash allowance) of the edition of 2025, without the data nor our answers.",
+        "independence": "separate_model",
+        "checked": [
+          "levels[*].fixed_allowances[IND_CASSA]"
+        ],
+        "outcome": "confirmed",
+        "rechecks": [
+          "2026-12-23-ai-cooperative-sociali-cash-role"
+        ],
+        "sources": [
+          {
+            "url": "https://www.legacoopsociali.it/wp-content/uploads/low-LEGACOOP-Contratto-Collettivo-2025-COMPLETO.pdf",
+            "sha256": "3ed1d09098959f8b7fb50da86d4f6f1bf3a22023bf1d8852614899ed88919440"
+          }
+        ],
+        "findings": [
+          "No job of art. 47 is said to handle money or to work at a cash desk.",
+          "Art. 81: 30.99 a month to who 'effettua normalmente maneggio di denaro con onere per errori'. Neither the level nor the job decides it: it takes the fact of the single worker, as the notice of the run says.",
+          "It infers that some office jobs (A1, B1, C1, D1, D2, E1) might handle money in practice: the text does not say so."
         ]
       }
     ],
