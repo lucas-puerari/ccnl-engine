@@ -52,7 +52,7 @@ def test_the_occhiali_six_by_six_week_divides_by_156() -> None:
     assert ccnl.parameters.hourly_divisor.value_at(_DAY) == Decimal(156)
 
 
-@pytest.mark.parametrize("hours", [None, Decimal(40), Decimal(38)])
+@pytest.mark.parametrize("hours", [None, Decimal(40), Decimal(37)])
 def test_a_week_without_a_divisor_of_its_own_keeps_the_ccnl(
     hours: Decimal | None,
 ) -> None:
