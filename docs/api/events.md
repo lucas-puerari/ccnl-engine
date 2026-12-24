@@ -23,6 +23,8 @@ gross, net and employer cost according to its treatment; see
 ::: ccnl_engine.events.HolidayWorkKind
 
 ::: ccnl_engine.events.HourlyParentalLeaveEvent
+::: ccnl_engine.events.InsuredPermitKind
+
 ::: ccnl_engine.events.LeaveBucket
 
 ::: ccnl_engine.events.LeaveTakenEvent
@@ -44,6 +46,10 @@ gross, net and employer cost according to its treatment; see
 ::: ccnl_engine.events.HardshipWorkEvent
 
 ::: ccnl_engine.events.TrainingHoursEvent
+
+::: ccnl_engine.events.PieceworkEvent
+
+::: ccnl_engine.events.AbsentTeammateEvent
 
 ::: ccnl_engine.events.PollingDutyEvent
 

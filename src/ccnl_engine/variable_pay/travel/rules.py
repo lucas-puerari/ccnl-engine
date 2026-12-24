@@ -1,4 +1,4 @@
-"""The pay of the hours of travel of a trasferta."""
+"""The days and the amounts of the day of a trasferta."""
 
 from __future__ import annotations
 
@@ -13,98 +13,12 @@ from ccnl_engine.variable_pay.travel.agreed.rules import agreed_clause
 if TYPE_CHECKING:
     from ccnl_engine.variable_pay.travel.inputs import TravelAllowanceEvent
     from ccnl_engine.variable_pay.travel.terms import TravelTerms
-    from ccnl_engine.working_time.travel.hours.models import TravelHoursTiers
     from ccnl_engine.working_time.travel.models import CcnlTravelAllowance
 
-__all__ = ["capped", "divided_band", "tfr_part", "travel_hours_pay", "travel_wage"]
+__all__ = ["capped", "discounted_daily", "divided_band", "tfr_part"]
 
 _ZERO = Decimal(0)
 _FEATURE = "travel_allowance"
-
-
-def travel_hours_pay(
-    event: TravelAllowanceEvent, terms: TravelTerms | None, daily: Decimal
-) -> Decimal:
-    """Return the pay of the hours of travel outside the working hours of a day.
-
-    Laterizi art. 89 lett. a: "un'indennità pari al 35% della retribuzione
-    oraria normale calcolata ai sensi dell'art. 23 per le ore di viaggio
-    effettivamente compiute oltre l'orario di lavoro contrattuale".
-
-    Returns:
-        ``travel_hours`` times ``travel_hours_share`` of the hourly base of
-        the worker, the first span of a CCNL with two at all of it; zero
-        when the event states its own amount, the CCNL pays no such share,
-        the worker or the place has no allowance, or the ``daily`` amount of
-        the day absorbs the hours.
-
-    Raises:
-        MissingRuleError: When the CCNL pays the hours and the event does not
-            state them, or the run has no hourly base.
-    """
-    rules = None if terms is None else terms.resolved(event.event_date)
-    if event.daily_amount is not None or terms is None or rules is None:
-        return _ZERO
-    share = rules.travel_hours_share
-    if share is None or not terms.entitled(rules, event.event_date):
-        return _ZERO
-    if rules.travel_hours_absorbed and daily > _ZERO:
-        return _ZERO
-    if rules.outside_municipality_only and not event.outside_municipality:
-        return _ZERO
-    if event.travel_hours is None or terms.hourly is None:
-        msg = (
-            "the CCNL pays the hours of travel: state TravelAllowanceEvent.travel_hours"
-        )
-        raise MissingRuleError(msg, as_of=event.event_date, feature=_FEATURE)
-    base = terms.hourly.base(
-        event.event_date,
-        "TravelAllowanceEvent.daily_amount",
-        _FEATURE,
-        rules.travel_hours_base,
-    )
-    hours = event.travel_hours * share
-    if rules.travel_hours_tiers is not None:
-        hours += _whole_hours(event, rules.travel_hours_tiers) * (1 - share)
-    return money(hours * base.rate)
-
-
-def _whole_hours(event: TravelAllowanceEvent, tiers: TravelHoursTiers) -> Decimal:
-    """Return the hours of travel outside the working hours paid whole.
-
-    The hours travelled within the working hours, already in the monthly pay,
-    use the span first.
-
-    Returns:
-        The hours of the first span left, at most ``travel_hours``.
-
-    Raises:
-        MissingRuleError: When the event does not state the hours of travel
-            within the working hours.
-    """
-    if event.travel_hours_at_work is None:
-        msg = (
-            "the CCNL pays whole the first hours of travel of the day: state "
-            "TravelAllowanceEvent.travel_hours_at_work, 0 for none"
-        )
-        raise MissingRuleError(msg, as_of=event.event_date, feature=_FEATURE)
-    left = max(_ZERO, tiers.whole_hours - event.travel_hours_at_work)
-    return min(left, event.travel_hours or _ZERO)
-
-
-def travel_wage(
-    event: TravelAllowanceEvent, terms: TravelTerms | None, hours_pay: Decimal
-) -> Decimal:
-    """Return the pay of the travel hours of the event that is wage.
-
-    Returns:
-        ``hours_pay`` for each day when the CCNL pays the hours as wage
-        (:class:`TravelHoursTiers`), else zero.
-    """
-    rules = None if terms is None else terms.resolved(event.event_date)
-    if rules is None or rules.travel_hours_tiers is None:
-        return _ZERO
-    return money(hours_pay * event.days)
 
 
 def divided_band(
@@ -156,6 +70,7 @@ def capped(
         ``event`` and zero when none is left.
     """
     rules = None if terms is None else terms.resolved(event.event_date)
+    event, daily = _less_sick_days(event, rules, daily)
     cap = None if rules is None else rules.max_days_per_month
     if cap is None or terms is None or event.daily_amount is not None:
         return event, daily
@@ -173,7 +88,29 @@ def capped(
     left = max(0, cap - used)
     if left >= event.days:
         return event, daily
-    return (replace(event, days=left), daily) if left else (event, _ZERO)
+    if not left:
+        return event, _ZERO
+    return replace(event, days=left, sick_days=min(event.sick_days, left)), daily
+
+
+def _less_sick_days(
+    event: TravelAllowanceEvent, rules: CcnlTravelAllowance | None, daily: Decimal
+) -> tuple[TravelAllowanceEvent, Decimal]:
+    """Return ``event`` without the days of illness past those the CCNL pays.
+
+    Returns:
+        ``event`` and ``daily`` unchanged without a limit or a day past it;
+        else the event of the days left, or ``event`` and zero for none left.
+    """
+    limit = None if rules is None else rules.sickness_days
+    if limit is None or event.daily_amount is not None:
+        return event, daily
+    over = max(0, event.sick_days_before + event.sick_days - limit)
+    unpaid = min(over, event.sick_days)
+    left = event.days - unpaid
+    if not left:
+        return event, _ZERO
+    return replace(event, days=left, sick_days=event.sick_days - unpaid), daily
 
 
 def tfr_part(
@@ -213,3 +150,19 @@ def _ccnl_tfr_base(event: TravelAllowanceEvent, terms: TravelTerms | None) -> st
             remediation="Pass TravelAllowanceEvent.tfr_base.",
         )
     return rules.tfr_base
+
+
+def discounted_daily(
+    event: TravelAllowanceEvent, rules: CcnlTravelAllowance, daily: Decimal
+) -> Decimal:
+    """Apply the larger applicable discount once.
+
+    Returns:
+        The rounded reduced rate, or the unchanged rate without a discount.
+    """
+    discount = max(
+        rules.habitual_discount if event.habitual_travel else _ZERO,
+        rules.long_mission_discount if event.mission_over_month else _ZERO,
+        rules.two_month_mission_discount if event.mission_over_two_months else _ZERO,
+    )
+    return money(daily * (Decimal(1) - discount)) if discount else daily

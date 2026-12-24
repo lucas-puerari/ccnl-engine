@@ -1,4 +1,8 @@
-"""Defaults of the fields of :class:`~ccnl_engine.events.HardshipWorkEvent`."""
+"""Defaults of the fields of the hours in hardship and of the piecework.
+
+:class:`~ccnl_engine.events.HardshipWorkEvent` and
+:class:`~ccnl_engine.events.PieceworkEvent`.
+"""
 
 from __future__ import annotations
 
@@ -13,7 +17,7 @@ if TYPE_CHECKING:
 
 __all__ = ["HARDSHIP_DEFAULTS"]
 
-#: Classification of each defaulted field of the hours in hardship.
+#: Classification of each defaulted field of the two events.
 HARDSHIP_DEFAULTS: Mapping[str, FieldDefault] = {
     "HardshipWorkEvent.local_rates": absence_is_fact(
         "no territorially set rate; a condition whose rate the territorial "
@@ -26,5 +30,14 @@ HARDSHIP_DEFAULTS: Mapping[str, FieldDefault] = {
     ),
     "HardshipWorkEvent.dive_hours": absence_is_fact(
         "read only for a day of dives, which without it is a missing fact"
+    ),
+    "PieceworkEvent.guarantee": absence_is_fact(
+        "the hours are of settled tariffs, paid at least the CCNL minimum"
+    ),
+    "PieceworkEvent.average_profit": absence_is_fact(
+        "read only with a guaranteed share of it, which without it is refused"
+    ),
+    "PieceworkEvent.already_paid": absence_is_fact(
+        "the event holds the work of its period alone, with no advance to take off"
     ),
 }
