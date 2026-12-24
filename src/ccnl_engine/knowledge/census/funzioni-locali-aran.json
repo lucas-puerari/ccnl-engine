@@ -615,7 +615,7 @@
       "calculation": "",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Model disciplinary_suspension/no_pay from Art. 50(1) (including its eligibility, amounts and dates where applicable) in the agreement bundle and engine; collect an exact funzioni-locali-aran pytest node."
+      "remediation": "Model disciplinary_suspension/no_pay from Art. 50(1) (including its eligibility, amounts and dates where applicable) in the agreement bundle and engine; collect an exact funzioni-locali-aran pytest node. The deduction of the days is the unpaid absence of art. 74 c. 4 (test_funzioni_locali_absence_text.py)."
     },
     {
       "id": "education_allowance_educator_plus_200",
@@ -1906,11 +1906,14 @@
         "section": "Art. 83(1)"
       },
       "discriminant": "hourly",
-      "rule": "No clause-specific value in src/ccnl_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for strike_deduction/hourly identified (checked Art. 83(1)).",
+      "rule": "src/ccnl_engine/knowledge/agreement/funzioni-locali-aran.json#work_rules.absence_rules",
       "calculation": "",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Model strike_deduction/hourly from Art. 83(1) (including its eligibility, amounts and dates where applicable) in the agreement bundle and engine; collect an exact funzioni-locali-aran pytest node."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_funzioni_locali_absence_text.py::test_a_strike_leaves_the_comparto_allowance[a-day]",
+        "tests/knowledge/ccnl_engine/absence/test_funzioni_locali_absence_text.py::test_a_strike_leaves_the_comparto_allowance[two-hours]"
+      ],
+      "remediation": "Recheck CCNL 16.11.2022 art. 83 c. 1 (PDF p. 103)."
     },
     {
       "id": "sunday_holiday_midweek_shift",

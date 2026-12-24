@@ -546,9 +546,12 @@
       "discriminant": "thirty",
       "rule": "repo/src/ccnl_engine/knowledge/agreement/funzioni-centrali-aran.json#/work_rules/absence_rules/daily_divisor_method",
       "calculation": "daily_divisor",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "by_30 is read for daily absence pay; no exact CCNL-specific daily divisor test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_funzioni_centrali_absence_text.py::test_an_unpaid_absence_and_a_strike[a-day]",
+        "tests/knowledge/ccnl_engine/absence/test_funzioni_centrali_absence_text.py::test_an_unpaid_absence_and_a_strike[a-week]"
+      ],
+      "remediation": "Recheck CCNL 27.1.2025 art. 29 c. 4 (PDF p. 46)."
     },
     {
       "id": "disciplinary_deduction_acquittal_backpay",
@@ -2048,11 +2051,13 @@
         "section": "Art. 81(1)"
       },
       "discriminant": "minimum_hour",
-      "rule": "ccnl/funzioni-centrali-aran:strike_deduction (no bundle value/reader)",
+      "rule": "src/ccnl_engine/knowledge/agreement/funzioni-centrali-aran.json#work_rules.absence_rules",
       "calculation": "strike_deduction",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "For a partial-day strike deduct the actual stoppage, with a one-hour minimum, at the hourly rate of individual monthly pay under Art. 70(2)(b); add collected test. The clause-specific value and engine reader are missing; implement them and add a collected CCNL-specific clause test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_funzioni_centrali_absence_text.py::test_an_unpaid_absence_and_a_strike[strike-of-two-hours]"
+      ],
+      "remediation": "Recheck CCNL 12.2.2018 art. 81 c. 1 (PDF p. 93). The caller states at least one hour."
     },
     {
       "id": "study_leave_hours_150",

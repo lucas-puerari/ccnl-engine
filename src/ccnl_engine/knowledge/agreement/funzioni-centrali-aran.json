@@ -1835,7 +1835,7 @@
     "effective_until": null,
     "source": "https://www.aranagenzia.it/wp-content/uploads/2025/01/CCNL_L_C_FC_2022_2024.pdf",
     "verification_status": "unverified",
-    "source_hash": "0312ee38bc40828094b7236dee56f6d9b0ff4a43e71309dbcb139f1056d419e9",
+    "source_hash": "80371fc4b85ad21b7bfdef7d356604e3f2345b0a12888574d34e6ae5ca04b845",
     "published_at": "2026-09-07",
     "source_type": "institutional_secondary"
   },
@@ -2458,8 +2458,10 @@
           "verified_by": "claude-opus-5-5",
           "verified_at": "2026-10-12T08:35:16Z",
           "review_id": "2026-10-12-ai"
-        }
-      }
+        },
+        "transformation": "An hour is the monthly pay over 156 (c. 3), a day over 30 (c. 4). C. 4 divides \"la corrispondente retribuzione mensile\" and does not say which notion of c. 2 an unpaid day takes; the strike has that of lett. b) (CCNL 12.2.2018 art. 81, PDF p. 93, on art. 70 of that CCNL). This file holds no element past lett. b), the indennità di amministrazione being no part of it, so every reading takes off the same amount."
+      },
+      "hours_at_hourly_quota": true
     },
     "leave_rules": {
       "default_annual_days": "28",
@@ -3162,6 +3164,27 @@
         ],
         "findings": [
           "The leaves had the INPS indemnity of the private sector, free of contributions, in place of the pay of the administration; the sickness of a child was deducted."
+        ]
+      },
+      {
+        "id": "2026-12-24-ai-funzioni-centrali-aran-absence-base",
+        "date": "2026-12-24",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "The hours and the pay an unpaid absence divides: CCNL 27.1.2025 art. 29, CCNL 12.2.2018 art. 81.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.absence_rules"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.aranagenzia.it/wp-content/uploads/2025/01/CCNL_L_C_FC_2022_2024.pdf",
+            "sha256": "7115a9eb2d432a906e9df8e5fcb275dae415cfe4edcebe9ac40ea0a494eff924"
+          }
+        ],
+        "findings": [
+          "An absence of some hours, and so a short strike, asked the caller for its amount."
         ]
       }
     ],
