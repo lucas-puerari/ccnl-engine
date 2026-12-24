@@ -142,7 +142,9 @@ def _by_quota(
     worked: Decimal | int = payable(
         set(month) - touched(derived.values(), absent, month), method, week
     )
-    divided = _quota_pay(next(iter(quotas.values())), terms)
+    # A strike can divide less than the other absences: the month pays them all.
+    widest = max(quotas, key=lambda i: _quota_pay(quotas[i], terms))
+    divided = _quota_pay(quotas[widest], terms)
     amounts = tuple(
         money(q.amount * (1 - paid_share_of(derived[i], terms)))
         for i, q in quotas.items()
@@ -156,7 +158,7 @@ def _by_quota(
     most = MonthLimit(
         pay=divided,
         quota=day_quota(
-            day_base(next(iter(derived.values())), terms, rules),
+            day_base(derived[widest], terms, rules),
             rules,
             terms,
             first,
