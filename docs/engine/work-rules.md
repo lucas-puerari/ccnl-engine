@@ -180,7 +180,7 @@ allowance paid in cash). The individual elements of the worker
 personam) enter the base as `time_supplements.individual_elements` says:
 in the hour and its maggiorazioni (`included`: chimica art. 15 punto 1,
 Federmeccanica art. 3, Confapi art. 38, Studi artt. 95 and 135, Turismo
-artt. 148 and 151), in neither (`excluded`: FIPE art. 157), or in the hour only
+artt. 148 and 151, FIPE artt. 157 and 160), in neither (`excluded`), or in the hour only
 (`hour_only`: Commercio and Terziario art. 149, the hour at the
 retribuzione di fatto, the maggiorazione on the normale retribuzione; the
 decision reports the restated `multiplier_on_hour`). A band whose own `base` is
@@ -347,6 +347,14 @@ lists it under `inps.sick_pay_supplements` (0.77% of the INPS taxable pay
 for `pubblici_esercizi`, in the terziario tables), and every run adds it to
 the employer contributions as the `sick_pay_supplement_employer` component.
 A year whose table has no supplement for the regime is a data error.
+
+The beach establishments and the day hotels of Pubblici Esercizi are outside the
+regime: arts. 250 and 266 of the CCNL have INPS at 50% and two thirds, and circ. 71/1985
+ties the 80% and the 0.77% to the CCNL classing the business as a pubblico esercizio.
+Their `EmployerProfile.subsector` is `stabilimenti_balneari` or `alberghi_diurni`. A bar
+or restaurant attached to one is a pubblico esercizio (art. 1 c. 1, I g): run its staff
+with no `subsector`, and the 80% and the 0.77% apply. No INPS text was found that names
+the rate of CSC 7.05.03 or of the day hotels.
 
 INPS pays the days of at most 180 days of sickness in a calendar year. Every
 sick day of every recorded episode counts, the waiting period, Sundays and
