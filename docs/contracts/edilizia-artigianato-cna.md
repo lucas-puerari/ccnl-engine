@@ -52,7 +52,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Last renewal** | 2025-05-20 |
-| **Last review** | 2026-12-23 |
+| **Last review** | 2026-12-24 |
 | **Latest salary tranche** | 2028-01-01 |
 
 ## Review history
@@ -99,6 +99,8 @@ territoriale di settore, E.v.r. e percentuale per i riposi annui spettante al la
 | 2026-12-22 | claude-opus-5-6 (ai) | Art. 77 of the testo integrale of 20 May 2025 (PDF pp. 102-109), the table of the levels and their declaratorie. | corrected | Art. 77 lists impiegati and operai at each level from 1 to 5; the file reserved them to operai, so an impiegato was refused although the note on the notice told him to state the category.<br>Art. 77 says the levels are common 'esclusivamente per i minimi di retribuzione contrattuale': the rest goes by category. |
 | 2026-12-23 | claude-opus-5-6 (ai) | 4 October in the list of the holidays, print of December 2025, PDF p. 41. | confirmed | 4 October searched on 23 December 2026: the print of December 2025 (PDF p. 41, sha256 df6317b0...) has a closed list of holidays without it. Art. 20 pays the operaio the holidays 'a norma di legge': the caller counts 4 October among PeriodFacts.paid_holiday_days. |
 | 2026-12-23 | claude-opus-5-6 (ai) | The maternity top-up: Art. 81 - Diritti, Tutela della maternità e paternità, PDF p. 122 (page image). | corrected | The file had no maternity rule: the leave had the indemnity of the INPS alone, and the clause gives 100% of the pay. |
+| 2026-12-24 | claude-opus-5-6 (ai) | The accord of 4 July 2025 on the Prevedi contribution, tables A and B on the page images, and the addendum of 15 July 2025. | corrected | The accord starts from the hires of 1 October 2025; a fixed term of up to three months of a worker hired before owed the contribution and paid none.<br>A permanent hire paid the contribution from the first month instead of the fourth, and the sum at the end of an employment of up to three months was not paid. |
+| 2026-12-24 | claude-opus-5-6 (ai) | Sanedil: rate, base, minimum hours and start for operai and impiegati. | corrected | The contribution of the employer to Sanedil was missing: 0.60% for the operai and 0.26% for the impiegati. |
 
 ## Salary table
 

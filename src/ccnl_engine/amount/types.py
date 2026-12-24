@@ -7,7 +7,7 @@ from decimal import Decimal
 from typing import TYPE_CHECKING
 
 from ccnl_engine.contribution.additional_ivs.rules import AdditionalIvsPosition
-from ccnl_engine.fund.contractual.rules import ContractualRun
+from ccnl_engine.fund.contractual.models import ContractualRun
 from ccnl_engine.irpef.position.models import FiscalPosition
 from ccnl_engine.irpef.prior.rules import PriorTotals
 from ccnl_engine.irpef.rules import DAYS_IN_YEAR

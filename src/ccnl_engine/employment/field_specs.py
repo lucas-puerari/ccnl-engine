@@ -50,6 +50,7 @@ def employment_fields(
         ("tfr_fund", e.tfr_fund, TfrFundBalance, True),
         ("tfr_treasury_fund", e.tfr_treasury_fund, bool, True),
         ("qualifying_shifts", e.qualifying_shifts, bool, True),
+        ("paid_into_fund_before", e.paid_into_fund_before, bool, True),
         ("weekly_shifts", e.weekly_shifts, int, True),
         ("contribution_exemption", e.contribution_exemption, Exemption, True),
         ("mothers_exemption", e.mothers_exemption, MothersExemption, True),

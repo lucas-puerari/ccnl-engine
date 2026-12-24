@@ -52,7 +52,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Last renewal** | 2025-02-21 |
-| **Last review** | 2026-12-23 |
+| **Last review** | 2026-12-24 |
 | **Latest salary tranche** | 2027-03-01 |
 
 ## Review history
@@ -83,6 +83,7 @@ il quale è finalizzato il rela |
 | 2026-12-22 | claude-opus-5-6 (ai) | Art. 99 of the text of 2000 (PDF pp. 97-98): the seniority of the three points. | corrected | Corrected: 'fino a 2 anni compiuti', 'da oltre 2 anni fino a 6 anni compiuti' and 'superiore a 6 anni compiuti': 25 and 73 to 24 and 72 months.<br>The higher band was granted up to a month late: completed months are counted, so the seniority exceeds N years from 12 x N. |
 | 2026-12-23 | claude-opus-5-6 (ai) | The holidays paid on a Sunday: Art. 61 - Festività - Riposo settimanale, PDF p. 51-52. | corrected | Art. 61 point 3) of the coordinated text of 2025 lists 4 ottobre 'dall’anno 2026' and the Santo Patrono; a coincidence with a Sunday pays the monthly pay over 25, as art. 84 of the 2000 text.<br>The 4 November of the 2000 text was not read again. |
 | 2026-12-23 | claude-opus-5-6 (ai) | The maternity top-up: Art. 81 - Tutela della maternità e della paternità, PDF p. 72 (page image). | corrected | The file had no maternity rule: the leave had the indemnity of the INPS alone, and the clause gives 100% of the pay. |
+| 2026-12-24 | claude-opus-5-6 (ai) | Sanedil: rate, base, minimum hours and start for operai and impiegati. | corrected | The contribution of the employer to Sanedil was missing: 0.60% for the operai and 0.26% for the impiegati. |
 
 ## Salary table
 

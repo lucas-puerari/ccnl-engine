@@ -50,7 +50,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Last renewal** | 2025-04-15 |
-| **Last review** | 2026-12-23 |
+| **Last review** | 2026-12-24 |
 | **Latest salary tranche** | 2027-03-01 |
 
 ## Review history
@@ -83,6 +83,7 @@ ritoriale di settore. E.V.R. e percentuale per i riposi annui spettante al lavor
 | 2026-12-16 | claude-opus-5-5 (ai) | The notice of arts. 32 and 71 of the harmonised CCNL of 15 April 2025. | corrected | Arts. 32 and 71 (pp. 66, 99-100): the notice was not encoded; the days from the act to the middle or the end of the month add to the months of the impiegati. |
 | 2026-12-22 | claude-opus-5-6 (ai) | Art. 66 of the harmonised text of 15 April 2025 (PDF pp. 96-97): the seniority of the three points. | corrected | Corrected: 'fino a 2 anni compiuti', 'da oltre 2 anni fino a 6 anni compiuti' and 'superiore a 6 anni compiuti': 25 and 73 to 24 and 72 months.<br>The higher band was granted up to a month late: completed months are counted, so the seniority exceeds N years from 12 x N. |
 | 2026-12-23 | claude-opus-5-6 (ai) | The maternity top-up: Art. 81 c) - Indennità di maternità e congedi parentali, PDF p. 133 (page image). | corrected | The file had no maternity rule: the leave had the indemnity of the INPS alone, and the clause gives 100% of the pay. |
+| 2026-12-24 | claude-opus-5-6 (ai) | Sanedil: rate, base, minimum hours and start for operai and impiegati. | corrected | The contribution of the employer to Sanedil was missing: 0.60% for the operai and 0.26% for the impiegati. |
 
 ## Salary table
 

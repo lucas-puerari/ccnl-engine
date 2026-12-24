@@ -207,6 +207,7 @@ class HourlyTerms:
         feature: str,
         method: HourlyBaseMethod | None = None,
         *,
+        excluded: tuple[str, ...] | None = None,
         supplement: bool = False,
         overtime: bool = False,
     ) -> HourlyBase:
@@ -219,6 +220,8 @@ class HourlyTerms:
             method: Elements of a band with its own base; ``None`` for the
                 hourly base of the CCNL.  A band on the paga base, with or
                 without the contingenza, leaves the individual elements out.
+            excluded: Allowances a band leaves out of its own base; ``None``
+                for those of the CCNL.
             supplement: Whether the base is that of a maggiorazione, which a
                 CCNL of :attr:`IndividualInBase.HOUR_ONLY` computes without
                 the individual elements and which holds the minimum profit
@@ -250,7 +253,8 @@ class HourlyTerms:
             reject_underived(field, feature, day, parts)
         _, chain, supplements, divisor = parts
         named = method or level_method(self.level, supplements.hourly_base_method)
-        parts_of_base = components(chain, named, supplements.hourly_base_excluded)
+        left_out = supplements.hourly_base_excluded if excluded is None else excluded
+        parts_of_base = components(chain, named, left_out)
         personal = individual(chain)
         state = "none"
         if personal:

@@ -74,6 +74,15 @@ ROLE_DEFAULTS: Mapping[str, FieldDefault] = {
         "hiring with a non-blocking fund_first_enrolment_unknown notice; an "
         "empty set states that the worker was in none",
     ),
+    "Employment.paid_into_fund_before": requires_fact(
+        "pension_fund_contribution",
+        "employment.paid_into_fund_before",
+        FactEnforcement.REPORTED,
+        "unknown contributions into the fund in an earlier employment: a new "
+        "hire of the building CCNLs is taken as one who paid none, so the "
+        "Prevedi contribution starts from the fourth month, with a "
+        "non-blocking fund_contributions_before_unknown notice",
+    ),
     "EmployerProfile.funds_joined_on": requires_fact(
         "contractual_funds",
         "employer.funds_joined_on",
