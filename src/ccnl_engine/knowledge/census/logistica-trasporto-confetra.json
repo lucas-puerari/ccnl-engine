@@ -484,14 +484,18 @@
       "variant": "fixed_term_overrun",
       "source": {
         "document_id": "confetra-com-wp-content-uploads-nuovo-testo-unico-del-ccnl-logistica-trasporto-e",
-        "section": "Art. 55"
+        "section": "Art. 55 c. 11"
       },
       "discriminant": "fixed_term_overrun",
-      "rule": "ccnl/logistica-trasporto-confetra:fixed_allowance",
-      "calculation": "fixed_allowance",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement fixed_allowance/fixed_term_overrun per Art. 55 (text 0 p. 68), including eligibility, formula and a collected variant-specific test."
+      "rule": "src/ccnl_engine/compensation/overrun/rules.py",
+      "calculation": "src/ccnl_engine: compensation.overrun",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_fixed_term_overrun_text.py::test_the_days_of_the_staff",
+        "tests/knowledge/ccnl_engine/compensation/test_fixed_term_overrun_text.py::test_the_contract_becomes_permanent",
+        "tests/knowledge/ccnl_engine/compensation/test_fixed_term_overrun_text.py::test_the_surcharge_is_pay"
+      ],
+      "remediation": "The law stands over the stop at the twentieth day of the clause. Recheck D.Lgs. 81/2015 art. 22 at the next amendment"
     },
     {
       "id": "fixed_allowance_flexibility_day",

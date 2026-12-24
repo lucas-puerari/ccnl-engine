@@ -19,6 +19,7 @@ from ccnl_engine.compensation.individual.rules import individual_element_decisio
 from ccnl_engine.compensation.legacy_holiday.services import legacy_holiday_payment
 from ccnl_engine.compensation.loyalty.notice import loyalty_award
 from ccnl_engine.compensation.meal.services import meal_benefit_decisions
+from ccnl_engine.compensation.overrun.services import overrun_surcharge
 from ccnl_engine.compensation.raccordo.services import erc_settlement
 from ccnl_engine.compensation.season_end.services import season_end_bonus
 from ccnl_engine.compensation.second_level.rules import second_level_decisions
@@ -150,6 +151,7 @@ def run_events(ctx: RunContext) -> RunEvents:
         loyalty_award(ctx),
         holiday_bonus(ctx),
         season_end_bonus(ctx),
+        overrun_surcharge(ctx),
         withheld_ratei(ctx, events.totals),
         withheld_ferie(ctx, events.totals.insurer_ferie, leave.account),
     ) + paid
