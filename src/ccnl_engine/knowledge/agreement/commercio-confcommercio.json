@@ -5092,7 +5092,7 @@
     "effective_until": null,
     "source": "https://uiltucs.it/wp-content/uploads/2022/02/testo-unico-CCNL-TDS-Confcommercio-2019.pdf",
     "verification_status": "unverified",
-    "source_hash": "bf48692a8cb8d8022f54d65a93ba79554bb9e85bcbaf619969ef61111fac3483",
+    "source_hash": "cf44589f88c5bef522976347d53f2de86f0da67a75eaa7f88ab8f31d5003d39e",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -12005,6 +12005,90 @@
         "findings": [
           "Wrong: the notice indemnity left out the free board and lodging. Art. 2121 c. 3 c.c.: 'Fa parte della retribuzione anche l'equivalente del vitto e dell'alloggio dovuto al prestatore di lavoro'. At level 4, 1,823.00 a month, a month of notice with free board and lodging is 3,038.33 and not 2,126.83.",
           "The value enters by the month: the 13th and the 14th are pay of art. 212, which the board is not part of. A board the worker pays stays out."
+        ]
+      },
+      {
+        "id": "2026-12-24-gpt-commercio-confcommercio-recheck",
+        "date": "2026-12-24",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "scope": "Recheck by a separate model in six parts, with 71 open questions on 101 page images and on the text of art. 2121 c.c.. It had neither the file nor our answers; signatures were masked. Part 1: arts. 24 to 154 (24 pages). Part 2: arts. 88 to 225. Part 3: arts. 4 and 233 to 259, Allegati 4 and 6, the protocols of the operatori di vendita and of the betting agencies. Part 4: the apprenticeship protocols of the operatori di vendita, of the revisione legale and of the consulenza, the regulation of Fondo Est and the tables of the operatori di vendita of 28 March 2024. Part 5: the pages the first four left cut (arts. 24, 97, 108, 132, 151, 210, 225, 242). Part 6: the board and lodging and the commissions in the notice (arts. 212, 233, 252 and 253 with art. 2121 c.c.). Each answer was compared with the file, and read again on the page where it differed, by the process that keeps this file. Not asked: the Sunday and overtime bands of the FIMAA and parking protocols, and the instructions of Fon.Te. on the joining fee.",
+        "independence": "separate_model",
+        "checked": [
+          "apprenticeship",
+          "coverage.notes",
+          "parameters.employer_funds",
+          "parameters.fourteenth_prior_extra_offset",
+          "parameters.health_funds",
+          "parameters.health_funds fondo_est",
+          "renewals",
+          "work_rules.absence_rules",
+          "work_rules.commission_guarantee",
+          "work_rules.commission_pay",
+          "work_rules.fine_caps",
+          "work_rules.hire_cohorts",
+          "work_rules.injury_rules_by_level",
+          "work_rules.insured_absence",
+          "work_rules.insured_absence.maternity",
+          "work_rules.late_tfr_interest",
+          "work_rules.leave_rules",
+          "work_rules.leave_rules.flexibility",
+          "work_rules.leave_rules_by_level",
+          "work_rules.live_in_board",
+          "work_rules.notice",
+          "work_rules.sickness_rules",
+          "work_rules.sickness_rules_by_level",
+          "work_rules.sunday_holidays",
+          "work_rules.supplement_tfr",
+          "work_rules.time_supplements",
+          "work_rules.time_supplements.overtime_bands",
+          "work_rules.time_supplements.supplement_bands",
+          "work_rules.travel_allowance.agreed_diaria"
+        ],
+        "rechecks": [
+          "2026-12-22-ai-commercio-assistance-contribution",
+          "2026-12-22-ai-commercio-sales-operators-fine-diaria",
+          "2026-12-23-ai-commercio-early-end",
+          "2026-12-23-ai-commercio-whole-text",
+          "2026-12-23-ai-commercio-commission-averages",
+          "2026-12-23-ai-commercio-confcommercio-supplement-tfr",
+          "2026-12-23-ai-commercio-confcommercio-fondo-est-unpaid-leave",
+          "2026-12-23-ai-commercio-audit-consulting-apprentices",
+          "2026-12-23-ai-commercio-omitted-fund",
+          "2026-12-23-ai-commercio-declared-readings",
+          "2026-12-23-ai-commercio-confcommercio-quota-per-absent-day",
+          "2026-12-23-ai-commercio-operators-renewal",
+          "2026-12-23-ai-commercio-fondo-est-joining-fee",
+          "2026-12-23-ai-commercio-reduced-week",
+          "2026-12-23-ai-commercio-end-of-employment",
+          "2026-12-23-ai-commercio-flexibility",
+          "2026-12-24-ai-commercio-denied-sickness-suspension",
+          "2026-12-24-ai-commercio-assistance-contribution-rate",
+          "2026-12-24-ai-commercio-live-in-board-notice"
+        ],
+        "outcome": "confirmed",
+        "sources": [
+          {
+            "url": "https://www.confcommercio.it/documents/20126/64376/CCNL_dipendenti-terziario-distribuzione-servizi_2026.pdf/f0e7f8ce-b355-e3bf-fe51-6200636391a8?version=1.0&t=1",
+            "sha256": "5701a97dd70639aa718f949c7899aff33d313cb04e18b073649399a46dc6eb51"
+          },
+          {
+            "url": "https://www.fondoest.it/public/uploads/2026-11-26/Regolamento-delle-attivit%C3%A0-2027.pdf",
+            "sha256": "813e3b864457858332fa60489b58e3e67d85f7fd5937eca2ce322d7871033e6a"
+          },
+          {
+            "url": "https://uiltucs.it/wp-content/uploads/2024/07/Ccnl_Tds_Confcommercio_2023-2027_e_accordo_integrativo.pdf",
+            "sha256": "980356a766c5fad7450dd234052a9f311a2b66d732cb72b6632b354ffaf18001"
+          }
+        ],
+        "findings": [
+          "No value differs: the notice, the sickness and injury bands, the maternity, the permits and their ramp, the ferie, the premiums, the TFR exclusions, the three funds with their elements and fees, the apprenticeship tracks, the caps of the fines, the diaria, the commissions, the late TFR, the board and lodging, the conventional seniority and the two older cohorts.",
+          "Reads the other way, with the text not settling it: when INPS denies the whole illness, art. 191 better supports no pay for the first three days as well. The file keeps them, the reading more favourable to the worker, 210.35 at level 4 from 2 to 13 March 2026, declared in the note.",
+          "Leans the other way for the pay of the operatori di vendita: protocol art. 12 gives the work injury its own rule for the post, not a pay limit of its own. The file counts sickness and injury apart, declared with its amount.",
+          "Finds ambiguous, as the file declares: the 'anno solare' of arts. 89 and 190; a holiday among the agreed days of a vertical part time; the holiday in an illness INPS denies (art. 195, where it favours the independent entitlement); the second half of the training to level VI (art. 54); the premium of the hours from 38 or 39 to 40 (art. 138).",
+          "Confirms that arts. 239 and 213 count the quotas by the days of absence with no cap, that art. 233 gives no use on the payslip, and that art. 259 prints no measure of the contribution.",
+          "Confirms the equivalent of the free board and lodging in the notice indemnity, and not the one the worker pays for; does not find it in the twelfths of the 13th and the 14th, which the file leaves out.",
+          "Confirms that in a reduced payment of INPS the employer owes its usual difference and not the part INPS leaves out."
         ]
       }
     ],
