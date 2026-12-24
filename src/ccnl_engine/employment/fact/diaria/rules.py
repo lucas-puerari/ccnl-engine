@@ -14,7 +14,7 @@ from ccnl_engine.event.facade import (
     StudyPermitEvent,
     WorkInjuryEvent,
 )
-from ccnl_engine.leave.deadline.rules import lapsing_year
+from ccnl_engine.leave.deadline.rules import deadline_of, lapsing_year
 from ccnl_engine.run.models import RunKind
 from ccnl_engine.variable_pay.travel.agreed.rules import clause_of
 
@@ -53,7 +53,7 @@ def pays_lapsed_permits(ctx: RunContext) -> bool:
     """
     work = ctx.contract.ccnl.work_rules
     leave = None if work is None else work.leave_rules
-    deadline = None if leave is None else leave.permit_deadline
+    deadline = deadline_of(leave, ctx.request.period_id.month)
     if deadline is None or ctx.run_kind is not RunKind.REGULAR:
         return False
     request = ctx.request

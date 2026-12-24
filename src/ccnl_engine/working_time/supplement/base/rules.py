@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from dataclasses import replace
 from typing import TYPE_CHECKING
 
 from ccnl_engine.event.facade import ShiftWorkEvent
@@ -28,7 +29,8 @@ def band_base(
     Returns:
         ``None`` for a fixed amount an hour; the retribuzione di fatto holds
         the average of the commissions, and the hour of a worker on shifts
-        has the divisor of the shifts, where the CCNL has one.
+        has the divisor of the shifts, where the CCNL has one.  A base of the
+        maggiorazione alone keeps the rest of the pay for the hours.
     """
     if band.fixed_per_hour:
         return None
@@ -42,6 +44,9 @@ def band_base(
         supplement=not actual,
         overtime=band.on_overtime_hour,
     )
+    if band.base_of_premium:
+        whole = terms.base(event.event_date, field, feature, None)
+        base = replace(base, hour_only=whole.monthly - base.monthly)
     in_shift = isinstance(event, ShiftWorkEvent) or getattr(
         event, "in_periodic_shift", None
     )

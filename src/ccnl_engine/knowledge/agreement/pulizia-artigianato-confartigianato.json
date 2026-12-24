@@ -806,6 +806,53 @@
           "Art. 45: 25 April, 1 May and 4 November reach 100% in the maternity, paternity and parental leave.",
           "Art. 12 bis: three more months at 70% after the leave for gender violence. Art. 57: the marriage leave INPS refunds in part."
         ]
+      },
+      {
+        "id": "2026-12-24-ai-pulizia-artigianato-confartigianato-other-clauses",
+        "date": "2026-12-24",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Clauses with no data: flexible weeks, bank of hours, hourly allowances of art. 62, moved rest day, probation, fines, study, pension fund, base level.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.time_supplements",
+          "work_rules.leave_rules",
+          "work_rules.fine_caps",
+          "work_rules.probation_exit",
+          "work_rules.supplement_tfr",
+          "work_rules.sunday_holidays",
+          "parameters.employer_funds",
+          "parameters.apprentice_net_cap",
+          "levels[6].passages"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.filcams.cgil.it/media/ccnl_-imprese_artigiane_pulizia_18sett_2014_pdf",
+            "sha256": "38fcc6d742327034b074737d8293908057611a19bffea503a63a8efebc727691"
+          },
+          {
+            "url": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/Pulizia_Artigianato_Accordo_Rinnovo_27.10.22.pdf",
+            "sha256": "037e5a830b9027e280d0a84285afe7c69190550e5704b236270ba6ebd62f6424"
+          },
+          {
+            "url": "https://www.informaimpresa.it/wp-content/uploads/2025/12/Rinnovo-CCNL-servizi-di-pulizie_17.12.2025.pdf",
+            "sha256": "4bef34edad3ebf73772735fb48819b75fdfaf991eb9c53640e492c4f48ca0416"
+          }
+        ],
+        "findings": [
+          "Art. 21 (p. 12): 10% on the hours over 40 of a flexible week, eight permit hours more in that year, and the sixteen permit hours of each year paid in December when not taken; the file kept them open with no payment before the end of the employment.",
+          "Arts. 20 and 22 (pp. 11-12): the hours worked on a holiday, on the rest day and on the sixth day were paid at the hour of the tabellare; the clause pays them at the whole hourly pay and the premium alone on the tabellare: eight hours of a level 5 in March 2026, 60.35 before, 66.79 now.",
+          "Art. 28 (pp. 17-18): banked overtime becomes hours with its premium and 5% more.",
+          "Art. 30 (p. 18) and art. 62 (pp. 36-37): 7% of a day for a rest day moved late, and five hourly allowances in lire.",
+          "Art. 31 (p. 18): the superminimo and the ad personam are in the hourly pay; the file did not say so and the run refused the overtime of a worker who had one. The daily pay of a week of five days, a 22nd (art. 34), was not marked as verified and stopped a daily allowance.",
+          "Arts. 49, 50 and 51 (pp. 29-30): a closed list of the elements of the TFR. The indemnity of the ferie and of the permits left was in the base: a level 5 leaving on 31 March 2026 had 1,937.03 for the month in place of 1,783.28. The indemnity of the notice of impiegati and 3S was out of it: at level 1, two months, 4,062.16 more in the base.",
+          "Art. 58 point 7 of 2022 (p. 21): the pay of an apprentice was not held to the net pay of a worker of the level: in the fourth year at level 5, 1,304.97 of tabellare before, 1,255.41 now. Point 4 (p. 18): an apprentice dismissed in the probation is paid the hours worked.",
+          "Art. 23 (p. 13): the patron saint day on the weekly rest day is paid as the other holidays of the list; it was left out. The hours of the abolished holidays left are paid by the hour, not by the day of a week of five days.",
+          "Read again on the text and confirmed: art. 23 (holidays on the rest day), art. 34, art. 36 of 2022 (EDAR), art. 38, art. 58 point 7-bis and the una tantum of 2025.",
+          "Art. 32 (pp. 18-19): 1% and 1% to Fon.Te. on the tabellare. Art. 58 point 7 (2022, p. 21): the net cap of the apprentice.",
+          "Arts. 14, 15, 16, 38, 47, 51, 55: study hours, probation, the nine months at level 6, 20 December, fines, elements of the TFR, recall to arms."
+        ]
       }
     ]
   },
@@ -826,7 +873,7 @@
           "valid_until": null,
           "value": "13",
           "provenance": {
-            "status": "derived",
+            "status": "verified",
             "location": {
               "source_document": {
                 "document_id": "ccnl-2014-filcams.pdf",
@@ -840,7 +887,17 @@
               "quote": "L'impresa corrisponderà entro il 20 dicembre una tredicesima mensilità pari alla retribuzione mensile globale percepita dal lavoratore."
             },
             "transformation": "13 monthly pays: twelve and the additional months the article sets.",
-            "note": "Scanned PDF: the quote is read from the OCR of the page."
+            "note": "Scanned PDF: the quote is read from the OCR of the page.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-24T21:13:23Z",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-24T21:13:23Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-24-ai-pulizia-artigianato-confartigianato-other-clauses",
+              "effective_from": "2022-11-01"
+            }
           }
         }
       ]
@@ -1128,7 +1185,7 @@
             "valid_until": "2026-01-01",
             "value": "0.00",
             "provenance": {
-              "status": "derived",
+              "status": "verified",
               "location": {
                 "source_document": {
                   "document_id": "informaimpresa-rinnovo-ccnl-pulizia-artigianato-2025-12-17",
@@ -1145,10 +1202,13 @@
               "note": "Read on the page image.",
               "extraction": {
                 "method": "ai",
-                "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-02T13:32:50Z",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2026-12-24T21:13:23Z",
                 "effective_from": "2022-11-01",
-                "verification_status": "unverified"
+                "verification_status": "verified",
+                "verified_by": "claude-opus-5-6",
+                "verified_at": "2026-12-24T21:13:23Z",
+                "review_id": "2026-12-24-ai-pulizia-artigianato-confartigianato-other-clauses"
               }
             }
           },
@@ -1157,7 +1217,7 @@
             "valid_until": null,
             "value": "6.00",
             "provenance": {
-              "status": "derived",
+              "status": "verified",
               "location": {
                 "source_document": {
                   "document_id": "informaimpresa-rinnovo-ccnl-pulizia-artigianato-2025-12-17",
@@ -1174,10 +1234,13 @@
               "note": "Read on the page image. The service counts from 1 January 2026 for the apprentices already employed then: the caller states it in Employment.seniority. At qualification the increments are repriced at the final level.",
               "extraction": {
                 "method": "ai",
-                "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-02T13:32:50Z",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2026-12-24T21:13:23Z",
                 "effective_from": "2026-01-01",
-                "verification_status": "unverified"
+                "verification_status": "verified",
+                "verified_by": "claude-opus-5-6",
+                "verified_at": "2026-12-24T21:13:23Z",
+                "review_id": "2026-12-24-ai-pulizia-artigianato-confartigianato-other-clauses"
               }
             }
           }
@@ -1470,7 +1533,17 @@
               "section": "Art. 35, Una Tantum",
               "quote": "Ad integrale copertura del periodo di carenza contrattuale (dal 1° gennaio 2025 al 31 dicembre 2025) [...] suddivisibile in quote mensili, o frazioni, in relazione alla durata del rapporto nel periodo interessato"
             },
-            "transformation": "Twelfths of the months of the employment in 2025, on its duration and not on the service. A month counts with 16 days, the rule of art. 38 of the CCNL of 18 September 2014 (p. 22: 'Le frazioni di mese non superiori ai 15 giorni non saranno calcolate'); the other reading of 'o frazioni', by days, moves a hire within a month by at most 4.33 an installment."
+            "transformation": "Twelfths of the months of the employment in 2025, on its duration and not on the service. A month counts with 16 days, the rule of art. 38 of the CCNL of 18 September 2014 (p. 22: 'Le frazioni di mese non superiori ai 15 giorni non saranno calcolate'); the other reading of 'o frazioni', by days, moves a hire within a month by at most 4.33 an installment.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-24T21:13:23Z",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-24T21:13:23Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-24-ai-pulizia-artigianato-confartigianato-other-clauses",
+              "effective_from": "2022-11-01"
+            }
           },
           "part_time": {
             "status": "derived",
@@ -1487,7 +1560,17 @@
               "section": "Art. 35, Una Tantum",
               "quote": "L'importo di \"una tantum\" sarà inoltre ridotto proporzionalmente per i casi di servizio militare, part-time, sospensioni per mancanza di lavoro concordate."
             },
-            "transformation": "The three cases are of the covered period: the caller states them as full-time months lost (Employment.una_tantum_reduced_months; a year at half time is 6, zero none), and the hours of the run do not reduce it. While they are not stated the run pays none and its decision is incomplete. The clause names no other absence."
+            "transformation": "The three cases are of the covered period: the caller states them as full-time months lost (Employment.una_tantum_reduced_months; a year at half time is 6, zero none), and the hours of the run do not reduce it. While they are not stated the run pays none and its decision is incomplete. The clause names no other absence.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-24T21:13:23Z",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-24T21:13:23Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-24-ai-pulizia-artigianato-confartigianato-other-clauses",
+              "effective_from": "2022-11-01"
+            }
           },
           "taxation": {
             "status": "derived",
@@ -1504,11 +1587,127 @@
               "section": "Art. 35, Una Tantum",
               "quote": "L'importo dell'\"una tantum\" è stato quantificato considerando in esso anche i riflessi sugli istituti di retribuzione diretta ed indiretta, di origine legale o contrattuale, ed è quindi comprensivo degli stessi. L'una tantum è esclusa dalla base di calcolo del t.f.r."
             },
-            "transformation": "Every month covered is of 2025: paid in 2026 it is arrears of an earlier year under a collective agreement, taxed apart (art. 17 c. 1 lett. b TUIR); paid at an exit in December 2025, with the run. The other reading, a payment the parties set in 2026 when they signed, taxed with the run, moves the tax alone. The 5% of L. 199/2025 art. 1 c. 7 does not apply: the circolare 2/E of 24 February 2026, pp. 5-6 (https://www.agenziaentrate.gov.it/portale/documents/20143/9680913/Circolare+n.+2+del+24+febbraio+2026.pdf/a340d513-97f7-061b-108f-cbf31ceb21d9, sha256 5847d45c1c1c7f21b4574bf2487289ac4268fb14b661f5165efe2a73030109d1) leaves out 'le somme che, seppur disposte dal rinnovo contrattuale, sono erogate una tantum al fine di dare integrale copertura al periodo di carenza contrattuale'. It is in the INPS base and out of the TFR base."
+            "transformation": "Every month covered is of 2025: paid in 2026 it is arrears of an earlier year under a collective agreement, taxed apart (art. 17 c. 1 lett. b TUIR); paid at an exit in December 2025, with the run. The other reading, a payment the parties set in 2026 when they signed, taxed with the run, moves the tax alone. The 5% of L. 199/2025 art. 1 c. 7 does not apply: the circolare 2/E of 24 February 2026, pp. 5-6 (https://www.agenziaentrate.gov.it/portale/documents/20143/9680913/Circolare+n.+2+del+24+febbraio+2026.pdf/a340d513-97f7-061b-108f-cbf31ceb21d9, sha256 5847d45c1c1c7f21b4574bf2487289ac4268fb14b661f5165efe2a73030109d1) leaves out 'le somme che, seppur disposte dal rinnovo contrattuale, sono erogate una tantum al fine di dare integrale copertura al periodo di carenza contrattuale'. It is in the INPS base and out of the TFR base.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-24T21:13:23Z",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-24T21:13:23Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-24-ai-pulizia-artigianato-confartigianato-other-clauses",
+              "effective_from": "2022-11-01"
+            }
           }
         }
       }
-    ]
+    ],
+    "employer_funds": [
+      {
+        "code": "FONTE",
+        "description": "Fon.Te., fondo pensione complementare, per gli iscritti dell'artigianato già di Artifond",
+        "rate": {
+          "periods": [
+            {
+              "valid_from": "2022-11-01",
+              "valid_until": null,
+              "value": "0.01"
+            }
+          ]
+        },
+        "employee_min_rate": {
+          "periods": [
+            {
+              "valid_from": "2022-11-01",
+              "valid_until": null,
+              "value": "0.01"
+            }
+          ]
+        },
+        "contribution_base": "contractual_minimum",
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "ccnl-pulizia-artigianato-2014-filcams",
+              "title": "CCNL imprese artigiane esercenti servizi di pulizia, 18 settembre 2014, testo firmato (copia FILCAMS)",
+              "kind": "associazione",
+              "url": "https://www.filcams.cgil.it/media/ccnl_-imprese_artigiane_pulizia_18sett_2014_pdf",
+              "sha256": "38fcc6d742327034b074737d8293908057611a19bffea503a63a8efebc727691"
+            },
+            "page": "18-19",
+            "section": "Art. 32 Previdenza complementare",
+            "quote": "La contribuzione al Fondo con riferimento alla retribuzione tabellare è così determinata: - TFR nelle misure previste dalla contrattazione collettiva e dalle norme di legge; - 1% a carico del lavoratore; - 1% a carico dell'impresa."
+          },
+          "transformation": "For the workers enrolled in the fund, on the tabellare of the level alone.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-24T21:13:23Z",
+            "effective_from": "2022-11-01",
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-24T21:13:23Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-24-ai-pulizia-artigianato-confartigianato-other-clauses"
+          }
+        }
+      }
+    ],
+    "apprentice_net_cap": {
+      "status": "verified",
+      "location": {
+        "source_document": {
+          "document_id": "pulizia-artigianato-accordo-2022-10-27",
+          "title": "Accordo di rinnovo del CCNL pulizia artigianato, 27 ottobre 2022 (copia ce-mu.it)",
+          "kind": "associazione",
+          "url": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/Pulizia_Artigianato_Accordo_Rinnovo_27.10.22.pdf",
+          "sha256": "037e5a830b9027e280d0a84285afe7c69190550e5704b236270ba6ebd62f6424"
+        },
+        "page": "21",
+        "section": "Articolo 58, punto 7 - Retribuzione",
+        "quote": "La retribuzione dell'apprendista non potrà superare - per effetto delle minori trattenute contributive - la retribuzione netta del lavoratore non apprendista di analogo livello"
+      },
+      "transformation": "The cap binds only an apprentice paid close to the whole tabellare (the fourth year of the first group, 100%).",
+      "extraction": {
+        "method": "ai",
+        "model": "claude-opus-5-6",
+        "extraction_timestamp": "2026-12-24T21:13:23Z",
+        "effective_from": "2022-10-27",
+        "verified_by": "claude-opus-5-6",
+        "verified_at": "2026-12-24T21:13:23Z",
+        "verification_status": "verified",
+        "review_id": "2026-12-24-ai-pulizia-artigianato-confartigianato-other-clauses"
+      }
+    },
+    "thirteenth_payment_day": {
+      "month": 12,
+      "day": 20,
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "ccnl-pulizia-artigianato-2014-filcams",
+            "title": "CCNL imprese artigiane esercenti servizi di pulizia, 18 settembre 2014, testo firmato (copia FILCAMS)",
+            "kind": "associazione",
+            "url": "https://www.filcams.cgil.it/media/ccnl_-imprese_artigiane_pulizia_18sett_2014_pdf",
+            "sha256": "38fcc6d742327034b074737d8293908057611a19bffea503a63a8efebc727691"
+          },
+          "page": "22",
+          "section": "Art. 38 Tredicesima mensilità",
+          "quote": "L'impresa corrisponderà entro il 20 dicembre una tredicesima mensilità"
+        },
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-24T21:13:23Z",
+          "effective_from": "2014-09-18",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-24T21:13:23Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-24-ai-pulizia-artigianato-confartigianato-other-clauses"
+        }
+      }
+    }
   },
   "apprenticeship": [
     {
@@ -2092,7 +2291,7 @@
           "tfr_relevant": false,
           "in_service_on": "2022-10-27",
           "provenance": {
-            "status": "derived",
+            "status": "verified",
             "location": {
               "source_document": {
                 "document_id": "pulizia-artigianato-rinnovo-2022-10-27",
@@ -2108,10 +2307,13 @@
             "transformation": "15 EUR a month from November 2022 to December 2024 (26 months), to the workers in service on 27 October 2022, the date of signature (in_service_on); proportioned to part time and to the apprenticeship percentage like the pay; outside the TFR base and paid on the monthly payments only (months_per_year 12). Not in force from January 2025. The payment of the months left in one sum at a termination before December 2024 is not modelled (outside the window of the engine).",
             "extraction": {
               "method": "ai",
-              "model": "claude-opus-5-5",
-              "extraction_timestamp": "2026-11-01T18:58:12Z",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-24T21:13:23Z",
               "effective_from": "2022-11-01",
-              "verification_status": "unverified"
+              "verification_status": "verified",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-24T21:13:23Z",
+              "review_id": "2026-12-24-ai-pulizia-artigianato-confartigianato-other-clauses"
             }
           },
           "apprenticeship_pct_relevant": true
@@ -2688,7 +2890,7 @@
           "tfr_relevant": false,
           "in_service_on": "2022-10-27",
           "provenance": {
-            "status": "derived",
+            "status": "verified",
             "location": {
               "source_document": {
                 "document_id": "pulizia-artigianato-rinnovo-2022-10-27",
@@ -2704,10 +2906,13 @@
             "transformation": "15 EUR a month from November 2022 to December 2024 (26 months), to the workers in service on 27 October 2022, the date of signature (in_service_on); proportioned to part time and to the apprenticeship percentage like the pay; outside the TFR base and paid on the monthly payments only (months_per_year 12). Not in force from January 2025. The payment of the months left in one sum at a termination before December 2024 is not modelled (outside the window of the engine).",
             "extraction": {
               "method": "ai",
-              "model": "claude-opus-5-5",
-              "extraction_timestamp": "2026-11-01T18:58:12Z",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-24T21:13:23Z",
               "effective_from": "2022-11-01",
-              "verification_status": "unverified"
+              "verification_status": "verified",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-24T21:13:23Z",
+              "review_id": "2026-12-24-ai-pulizia-artigianato-confartigianato-other-clauses"
             }
           },
           "apprenticeship_pct_relevant": true
@@ -3284,7 +3489,7 @@
           "tfr_relevant": false,
           "in_service_on": "2022-10-27",
           "provenance": {
-            "status": "derived",
+            "status": "verified",
             "location": {
               "source_document": {
                 "document_id": "pulizia-artigianato-rinnovo-2022-10-27",
@@ -3300,10 +3505,13 @@
             "transformation": "15 EUR a month from November 2022 to December 2024 (26 months), to the workers in service on 27 October 2022, the date of signature (in_service_on); proportioned to part time and to the apprenticeship percentage like the pay; outside the TFR base and paid on the monthly payments only (months_per_year 12). Not in force from January 2025. The payment of the months left in one sum at a termination before December 2024 is not modelled (outside the window of the engine).",
             "extraction": {
               "method": "ai",
-              "model": "claude-opus-5-5",
-              "extraction_timestamp": "2026-11-01T18:58:12Z",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-24T21:13:23Z",
               "effective_from": "2022-11-01",
-              "verification_status": "unverified"
+              "verification_status": "verified",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-24T21:13:23Z",
+              "review_id": "2026-12-24-ai-pulizia-artigianato-confartigianato-other-clauses"
             }
           },
           "apprenticeship_pct_relevant": true
@@ -3880,7 +4088,7 @@
           "tfr_relevant": false,
           "in_service_on": "2022-10-27",
           "provenance": {
-            "status": "derived",
+            "status": "verified",
             "location": {
               "source_document": {
                 "document_id": "pulizia-artigianato-rinnovo-2022-10-27",
@@ -3896,10 +4104,13 @@
             "transformation": "15 EUR a month from November 2022 to December 2024 (26 months), to the workers in service on 27 October 2022, the date of signature (in_service_on); proportioned to part time and to the apprenticeship percentage like the pay; outside the TFR base and paid on the monthly payments only (months_per_year 12). Not in force from January 2025. The payment of the months left in one sum at a termination before December 2024 is not modelled (outside the window of the engine).",
             "extraction": {
               "method": "ai",
-              "model": "claude-opus-5-5",
-              "extraction_timestamp": "2026-11-01T18:58:12Z",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-24T21:13:23Z",
               "effective_from": "2022-11-01",
-              "verification_status": "unverified"
+              "verification_status": "verified",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-24T21:13:23Z",
+              "review_id": "2026-12-24-ai-pulizia-artigianato-confartigianato-other-clauses"
             }
           },
           "apprenticeship_pct_relevant": true
@@ -4476,7 +4687,7 @@
           "tfr_relevant": false,
           "in_service_on": "2022-10-27",
           "provenance": {
-            "status": "derived",
+            "status": "verified",
             "location": {
               "source_document": {
                 "document_id": "pulizia-artigianato-rinnovo-2022-10-27",
@@ -4492,10 +4703,13 @@
             "transformation": "15 EUR a month from November 2022 to December 2024 (26 months), to the workers in service on 27 October 2022, the date of signature (in_service_on); proportioned to part time and to the apprenticeship percentage like the pay; outside the TFR base and paid on the monthly payments only (months_per_year 12). Not in force from January 2025. The payment of the months left in one sum at a termination before December 2024 is not modelled (outside the window of the engine).",
             "extraction": {
               "method": "ai",
-              "model": "claude-opus-5-5",
-              "extraction_timestamp": "2026-11-01T18:58:12Z",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-24T21:13:23Z",
               "effective_from": "2022-11-01",
-              "verification_status": "unverified"
+              "verification_status": "verified",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-24T21:13:23Z",
+              "review_id": "2026-12-24-ai-pulizia-artigianato-confartigianato-other-clauses"
             }
           },
           "apprenticeship_pct_relevant": true
@@ -5072,7 +5286,7 @@
           "tfr_relevant": false,
           "in_service_on": "2022-10-27",
           "provenance": {
-            "status": "derived",
+            "status": "verified",
             "location": {
               "source_document": {
                 "document_id": "pulizia-artigianato-rinnovo-2022-10-27",
@@ -5088,10 +5302,13 @@
             "transformation": "15 EUR a month from November 2022 to December 2024 (26 months), to the workers in service on 27 October 2022, the date of signature (in_service_on); proportioned to part time and to the apprenticeship percentage like the pay; outside the TFR base and paid on the monthly payments only (months_per_year 12). Not in force from January 2025. The payment of the months left in one sum at a termination before December 2024 is not modelled (outside the window of the engine).",
             "extraction": {
               "method": "ai",
-              "model": "claude-opus-5-5",
-              "extraction_timestamp": "2026-11-01T18:58:12Z",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-24T21:13:23Z",
               "effective_from": "2022-11-01",
-              "verification_status": "unverified"
+              "verification_status": "verified",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-24T21:13:23Z",
+              "review_id": "2026-12-24-ai-pulizia-artigianato-confartigianato-other-clauses"
             }
           },
           "apprenticeship_pct_relevant": true
@@ -5668,7 +5885,7 @@
           "tfr_relevant": false,
           "in_service_on": "2022-10-27",
           "provenance": {
-            "status": "derived",
+            "status": "verified",
             "location": {
               "source_document": {
                 "document_id": "pulizia-artigianato-rinnovo-2022-10-27",
@@ -5684,10 +5901,13 @@
             "transformation": "15 EUR a month from November 2022 to December 2024 (26 months), to the workers in service on 27 October 2022, the date of signature (in_service_on); proportioned to part time and to the apprenticeship percentage like the pay; outside the TFR base and paid on the monthly payments only (months_per_year 12). Not in force from January 2025. The payment of the months left in one sum at a termination before December 2024 is not modelled (outside the window of the engine).",
             "extraction": {
               "method": "ai",
-              "model": "claude-opus-5-5",
-              "extraction_timestamp": "2026-11-01T18:58:12Z",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-24T21:13:23Z",
               "effective_from": "2022-11-01",
-              "verification_status": "unverified"
+              "verification_status": "verified",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-24T21:13:23Z",
+              "review_id": "2026-12-24-ai-pulizia-artigianato-confartigianato-other-clauses"
             }
           },
           "apprenticeship_pct_relevant": true
@@ -5854,7 +6074,40 @@
           "verification_status": "verified",
           "review_id": "2026-12-24-ai-pulizia-artigianato-confartigianato-signed-tables"
         }
-      }
+      },
+      "passages": [
+        {
+          "to": "5",
+          "after_months": 9,
+          "condition": "without any earlier experience in the sector",
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-pulizia-artigianato-2014-filcams",
+                "title": "CCNL imprese artigiane esercenti servizi di pulizia, 18 settembre 2014, testo firmato (copia FILCAMS)",
+                "kind": "associazione",
+                "url": "https://www.filcams.cgil.it/media/ccnl_-imprese_artigiane_pulizia_18sett_2014_pdf",
+                "sha256": "38fcc6d742327034b074737d8293908057611a19bffea503a63a8efebc727691"
+              },
+              "page": "10",
+              "section": "Stazionamento al livello categoriale di base",
+              "quote": "I lavoratori che non hanno svolto alcuna esperienza nel settore, stazioneranno al 6° livello per accedere successivamente al 5° dopo i primi 9 mesi di servizio."
+            },
+            "transformation": "The level stays the caller's fact: a run past the nine months gives a notice.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-24T21:13:23Z",
+              "effective_from": "2014-09-18",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-24T21:13:23Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-24-ai-pulizia-artigianato-confartigianato-other-clauses"
+            }
+          }
+        }
+      ]
     }
   ],
   "ruleset": {
@@ -5865,7 +6118,7 @@
     "source": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/Pulizia_Artigianato_Accordo_Rinnovo_27.10.22.pdf",
     "verification_status": "unverified",
     "published_at": "2026-09-12",
-    "source_hash": "0238c3c1a7b85610a159ef11e1787b9960b8bd9144142f08b52e83fcca49abd7",
+    "source_hash": "25ba75a14d6116a893a17f2d894a803b544165265ea5f0bba8406bd3d6635066",
     "source_type": "commercial_secondary"
   },
   "work_rules": {
@@ -6325,6 +6578,49 @@
               "review_id": "2026-12-24-ai-pulizia-artigianato-confartigianato-missing-pay-rules"
             }
           }
+        },
+        {
+          "code": "OT_FLESSIBILITA",
+          "description": "Ore oltre le 40 settimanali in regime di flessibilità, compensate con riposi: 10%",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2014-09-18",
+                "valid_until": null,
+                "value": "0.10"
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "plurisettimanale"
+          ],
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-pulizia-artigianato-2014-filcams",
+                "title": "CCNL imprese artigiane esercenti servizi di pulizia, 18 settembre 2014, testo firmato (copia FILCAMS)",
+                "kind": "associazione",
+                "url": "https://www.filcams.cgil.it/media/ccnl_-imprese_artigiane_pulizia_18sett_2014_pdf",
+                "sha256": "38fcc6d742327034b074737d8293908057611a19bffea503a63a8efebc727691"
+              },
+              "page": "12",
+              "section": "Art. 21 Flessibilità dell'orario di lavoro",
+              "quote": "Per le ore prestate oltre l'orario contrattuale verrà corrisposta la maggiorazione del 10% da liquidare nei periodi di superamento dei medesimi. [...] I lavoratori interessati percepiranno la retribuzione relativa all'orario contrattuale settimanale sia nei periodi di superamento che in quelli di corrispondente riduzione dell'orario contrattuale."
+            },
+            "transformation": "The premium alone: the hours are rested within six months and the monthly pay does not change. DECLARED READING: the clause names no base; the premium is on the whole hourly pay, as art. 22 pays the hour. On the tabellare, the base of the premiums of art. 22, eight hours of a level 5 in March 2026 would be 6.03 and not 6.68.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-24T21:13:23Z",
+              "effective_from": "2014-09-18",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-24T21:13:23Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-24-ai-pulizia-artigianato-confartigianato-other-clauses"
+            }
+          }
         }
       ],
       "supplement_bands": [
@@ -6368,7 +6664,8 @@
               "review_id": "2026-12-05-ai-pulizia-artigianato-confartigianato-supplements-sb"
             }
           },
-          "base": "minimo_tabellare"
+          "base": "minimo_tabellare",
+          "base_of_premium": true
         },
         {
           "code": "RIPOSO",
@@ -6410,7 +6707,8 @@
               "review_id": "2026-12-05-ai-pulizia-artigianato-confartigianato-supplements-sb"
             }
           },
-          "base": "minimo_tabellare"
+          "base": "minimo_tabellare",
+          "base_of_premium": true
         },
         {
           "code": "NOTTURNO_TURNI",
@@ -6536,7 +6834,321 @@
               "review_id": "2026-12-05-ai-pulizia-artigianato-confartigianato-supplements-sb"
             }
           },
-          "base": "minimo_tabellare"
+          "base": "minimo_tabellare",
+          "base_of_premium": true
+        },
+        {
+          "code": "SCORIE_ALTOFORNO",
+          "description": "Pulizia di scorie e polverino degli altiforni, 125 lire per ora",
+          "work": "day_shift",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2014-09-18",
+                "valid_until": null,
+                "value": "0.06455711"
+              }
+            ]
+          },
+          "fixed_per_hour": true,
+          "hours_paid_apart": false,
+          "service": "scorie_altoforno",
+          "ordinary_tax": true,
+          "tfr": "excluded",
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-pulizia-artigianato-2014-filcams",
+                "title": "CCNL imprese artigiane esercenti servizi di pulizia, 18 settembre 2014, testo firmato (copia FILCAMS)",
+                "kind": "associazione",
+                "url": "https://www.filcams.cgil.it/media/ccnl_-imprese_artigiane_pulizia_18sett_2014_pdf",
+                "sha256": "38fcc6d742327034b074737d8293908057611a19bffea503a63a8efebc727691"
+              },
+              "page": "36",
+              "section": "Art. 62 Indennità varie, Indennità rimozione scorie e polverino altoforno",
+              "quote": "Ai lavoratori addetti alla pulizia per la rimozione delle scorie e del polverino degli alti forni, l'impresa corrisponderà una indennità di lire 125 per ogni ora di lavoro. L'indennità di cui sopra non è da considerarsi elemento utile ai fini del calcolo di tutti gli istituti contrattuali."
+            },
+            "transformation": "125 lire over 1,936.27 are 0.06455711 euro, not rounded before the hours multiply them (Reg. EC 1103/97 rounds the sum to be paid). Neither renewal changes art. 62. The caller states the hours with ShiftWorkEvent.service 'scorie_altoforno'. Out of the TFR and of every other institute, as the clause says.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-24T21:13:23Z",
+              "effective_from": "2014-09-18",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-24T21:13:23Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-24-ai-pulizia-artigianato-confartigianato-other-clauses"
+            }
+          }
+        },
+        {
+          "code": "REPARTI_INDUSTRIALI",
+          "description": "Pulizia dei reparti industriali destinati alle lavorazioni, 92 lire per ora",
+          "work": "day_shift",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2014-09-18",
+                "valid_until": null,
+                "value": "0.04751403"
+              }
+            ]
+          },
+          "fixed_per_hour": true,
+          "hours_paid_apart": false,
+          "service": "reparti_industriali",
+          "ordinary_tax": true,
+          "tfr": "excluded",
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-pulizia-artigianato-2014-filcams",
+                "title": "CCNL imprese artigiane esercenti servizi di pulizia, 18 settembre 2014, testo firmato (copia FILCAMS)",
+                "kind": "associazione",
+                "url": "https://www.filcams.cgil.it/media/ccnl_-imprese_artigiane_pulizia_18sett_2014_pdf",
+                "sha256": "38fcc6d742327034b074737d8293908057611a19bffea503a63a8efebc727691"
+              },
+              "page": "36",
+              "section": "Art. 62 Indennità varie, Indennità pulizia reparti lavorazioni industriali",
+              "quote": "Ai lavoratori addetti alla pulizia dei soli reparti industriali destinati alle lavorazioni, l'impresa corrisponderà una indennità di lire 92 per ogni ora di lavoro. L'indennità di cui sopra non è da considerarsi elemento utile ai fini del calcolo di tutti gli istituti contrattuali."
+            },
+            "transformation": "92 lire over 1,936.27 are 0.04751403 euro, not rounded before the hours multiply them (Reg. EC 1103/97 rounds the sum to be paid). Neither renewal changes art. 62. The caller states the hours with ShiftWorkEvent.service 'reparti_industriali'. Out of the TFR and of every other institute, as the clause says.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-24T21:13:23Z",
+              "effective_from": "2014-09-18",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-24T21:13:23Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-24-ai-pulizia-artigianato-confartigianato-other-clauses"
+            }
+          }
+        },
+        {
+          "code": "AMBIENTI_RADIOATTIVI",
+          "description": "Pulizia in zone controllate con pericolo di radiazioni, 315 lire per ora",
+          "work": "day_shift",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2014-09-18",
+                "valid_until": null,
+                "value": "0.16268392"
+              }
+            ]
+          },
+          "fixed_per_hour": true,
+          "hours_paid_apart": false,
+          "service": "ambienti_radioattivi",
+          "ordinary_tax": true,
+          "tfr": "excluded",
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-pulizia-artigianato-2014-filcams",
+                "title": "CCNL imprese artigiane esercenti servizi di pulizia, 18 settembre 2014, testo firmato (copia FILCAMS)",
+                "kind": "associazione",
+                "url": "https://www.filcams.cgil.it/media/ccnl_-imprese_artigiane_pulizia_18sett_2014_pdf",
+                "sha256": "38fcc6d742327034b074737d8293908057611a19bffea503a63a8efebc727691"
+              },
+              "page": "37",
+              "section": "Art. 62 Indennità varie, Indennità pulizia ambienti radioattivi",
+              "quote": "sarà corrisposta una indennità di lire 315 per ogni ora di lavoro prestata in specifiche zone controllate [...] L'indennità di cui sopra non è da considerarsi elemento utile ai fini del calcolo di tutti gli istituti contrattuali."
+            },
+            "transformation": "315 lire over 1,936.27 are 0.16268392 euro, not rounded before the hours multiply them (Reg. EC 1103/97 rounds the sum to be paid). Neither renewal changes art. 62. The caller states the hours with ShiftWorkEvent.service 'ambienti_radioattivi'. Out of the TFR and of every other institute, as the clause says.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-24T21:13:23Z",
+              "effective_from": "2014-09-18",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-24T21:13:23Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-24-ai-pulizia-artigianato-confartigianato-other-clauses"
+            }
+          }
+        },
+        {
+          "code": "SOTTOSUOLO",
+          "description": "Lavori in cunicoli, canali, gallerie e locali sotterranei non ventilati, 75 lire per ora",
+          "work": "day_shift",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2014-09-18",
+                "valid_until": null,
+                "value": "0.03873427"
+              }
+            ]
+          },
+          "fixed_per_hour": true,
+          "hours_paid_apart": false,
+          "service": "sottosuolo",
+          "ordinary_tax": true,
+          "tfr": "excluded",
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-pulizia-artigianato-2014-filcams",
+                "title": "CCNL imprese artigiane esercenti servizi di pulizia, 18 settembre 2014, testo firmato (copia FILCAMS)",
+                "kind": "associazione",
+                "url": "https://www.filcams.cgil.it/media/ccnl_-imprese_artigiane_pulizia_18sett_2014_pdf",
+                "sha256": "38fcc6d742327034b074737d8293908057611a19bffea503a63a8efebc727691"
+              },
+              "page": "37",
+              "section": "Art. 62 Indennità varie, Indennità per lavori nel sottosuolo",
+              "quote": "Ai lavoratori che effettuano prestazioni in cunicoli, canali, gallerie, locali sotterranei non ventilati, sarà corrisposta una indennità di lire 75 per ogni ora di lavoro, non cumulabile con altre analoghe indennità. L'indennità di cui sopra non è da considerarsi elemento utile ai fini del calcolo di tutti gli istituti contrattuali."
+            },
+            "transformation": "75 lire over 1,936.27 are 0.03873427 euro, not rounded before the hours multiply them (Reg. EC 1103/97 rounds the sum to be paid). Neither renewal changes art. 62. The caller states the hours with ShiftWorkEvent.service 'sottosuolo'. Out of the TFR and of every other institute, as the clause says.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-24T21:13:23Z",
+              "effective_from": "2014-09-18",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-24T21:13:23Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-24-ai-pulizia-artigianato-confartigianato-other-clauses"
+            }
+          }
+        },
+        {
+          "code": "METROPOLITANA",
+          "description": "Lavori nelle metropolitane al coperto sotto il livello stradale, 60 lire per ora",
+          "work": "day_shift",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2014-09-18",
+                "valid_until": null,
+                "value": "0.03098741"
+              }
+            ]
+          },
+          "fixed_per_hour": true,
+          "hours_paid_apart": false,
+          "service": "metropolitana",
+          "ordinary_tax": true,
+          "tfr": "included",
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-pulizia-artigianato-2014-filcams",
+                "title": "CCNL imprese artigiane esercenti servizi di pulizia, 18 settembre 2014, testo firmato (copia FILCAMS)",
+                "kind": "associazione",
+                "url": "https://www.filcams.cgil.it/media/ccnl_-imprese_artigiane_pulizia_18sett_2014_pdf",
+                "sha256": "38fcc6d742327034b074737d8293908057611a19bffea503a63a8efebc727691"
+              },
+              "page": "37",
+              "section": "Art. 62 Indennità varie, Indennità per lavori nel sottosuolo, precisazione a verbale",
+              "quote": "per i lavori effettuati nelle metropolitane in locali che si trovano al coperto sotto il livello stradale (stazioni, passaggi, ecc.) verrà corrisposta al personale un'indennità oraria di lire 60 non cumulabile con l'indennità per lavori nel sottosuolo."
+            },
+            "transformation": "60 lire over 1,936.27 are 0.03098741 euro, not rounded before the hours multiply them (Reg. EC 1103/97 rounds the sum to be paid). Neither renewal changes art. 62. The caller states the hours with ShiftWorkEvent.service 'metropolitana'. DECLARED READING: the statement gives no exclusion from the other institutes, which the allowance beside it has: the amount enters the TFR as an 'indennità che abbiano carattere non occasionale' (art. 51). Without it 100 hours, 3.10 euro, would leave out 0.23 of TFR.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-24T21:13:23Z",
+              "effective_from": "2014-09-18",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-24T21:13:23Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-24-ai-pulizia-artigianato-confartigianato-other-clauses"
+            }
+          }
+        },
+        {
+          "code": "RIPOSO_SPOSTATO",
+          "description": "Giorno di riposo compensativo spostato con meno di 6 giorni di preavviso, 7% di una giornata",
+          "work": "day_shift",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2014-09-18",
+                "valid_until": null,
+                "value": "0.07"
+              }
+            ]
+          },
+          "per_day": true,
+          "base": "minimo_tabellare",
+          "hours_paid_apart": false,
+          "service": "riposo_spostato",
+          "ordinary_tax": true,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-pulizia-artigianato-2014-filcams",
+                "title": "CCNL imprese artigiane esercenti servizi di pulizia, 18 settembre 2014, testo firmato (copia FILCAMS)",
+                "kind": "associazione",
+                "url": "https://www.filcams.cgil.it/media/ccnl_-imprese_artigiane_pulizia_18sett_2014_pdf",
+                "sha256": "38fcc6d742327034b074737d8293908057611a19bffea503a63a8efebc727691"
+              },
+              "page": "18",
+              "section": "Art. 30 Riposo settimanale",
+              "quote": "Qualora per esigenze di servizio la giornata di riposo compensativo dovesse essere spostata in un altro giorno della settimana, non previsto dal turno di servizio prestabilito almeno 6 giorni prima [...] il lavoratore avrà diritto ad una indennità pari al 7% della retribuzione base di una giornata lavorativa."
+            },
+            "transformation": "The 'retribuzione base' is the tabellare (art. 31, norma transitoria, PDF p. 18), the day a twenty-second of the month in a week of five days and a twenty-sixth in one of six (art. 34, PDF p. 19). One event for each day moved, ShiftWorkEvent.service 'riposo_spostato'.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-24T21:13:23Z",
+              "effective_from": "2014-09-18",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-24T21:13:23Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-24-ai-pulizia-artigianato-confartigianato-other-clauses"
+            }
+          }
+        },
+        {
+          "code": "NOTTURNO_FESTIVO",
+          "description": "Lavoro ordinario di notte in un giorno considerato festivo; premio 50%, il maggiore assorbe il minore",
+          "work": "night_holiday",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2014-09-18",
+                "valid_until": null,
+                "value": "0.50"
+              }
+            ]
+          },
+          "hours_paid_apart": true,
+          "base": "minimo_tabellare",
+          "base_of_premium": true,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-pulizia-artigianato-2014-filcams",
+                "title": "CCNL imprese artigiane esercenti servizi di pulizia, 18 settembre 2014, testo firmato (copia FILCAMS)",
+                "kind": "associazione",
+                "url": "https://www.filcams.cgil.it/media/ccnl_-imprese_artigiane_pulizia_18sett_2014_pdf",
+                "sha256": "38fcc6d742327034b074737d8293908057611a19bffea503a63a8efebc727691"
+              },
+              "page": "12",
+              "section": "Art. 22 Lavoro straordinario, notturno e festivo",
+              "quote": "5) lavoro compiuto nei giorni considerati festivi: 50%; 6) lavoro notturno, compreso in turni avvicendati: 20%; 7) lavoro notturno, non compreso in turni avvicendati: 30%. [...] Le suddette percentuali di maggiorazione non sono cumulabili, nel senso che la maggiore assorbe la minore."
+            },
+            "transformation": "An ordinary hour both at night and on a holiday takes the 50% alone. The 75% is of the overtime.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-24T21:13:23Z",
+              "effective_from": "2014-09-18",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-24T21:13:23Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-24-ai-pulizia-artigianato-confartigianato-other-clauses"
+            }
+          }
         }
       ],
       "hourly_base_provenance": {
@@ -6563,6 +7175,62 @@
           "verified_at": "2026-12-24T20:43:49Z",
           "verification_status": "verified",
           "review_id": "2026-12-24-ai-pulizia-artigianato-confartigianato-missing-pay-rules"
+        }
+      },
+      "overtime_bank_share": "0",
+      "overtime_bank_provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "ccnl-pulizia-artigianato-2014-filcams",
+            "title": "CCNL imprese artigiane esercenti servizi di pulizia, 18 settembre 2014, testo firmato (copia FILCAMS)",
+            "kind": "associazione",
+            "url": "https://www.filcams.cgil.it/media/ccnl_-imprese_artigiane_pulizia_18sett_2014_pdf",
+            "sha256": "38fcc6d742327034b074737d8293908057611a19bffea503a63a8efebc727691"
+          },
+          "page": "17",
+          "section": "Art. 28 Banca ore individuale",
+          "quote": "il recupero delle ore di straordinario, compresa la traduzione in termini di quantità oraria delle maggiorazioni spettanti, possa avvenire per l'intero ammontare delle ore straordinarie prestate e della suddetta quantificazione oraria della corrispondente maggiorazione [...] Il lavoratore che accetta questa modalità di recupero delle ore straordinarie ha diritto al riconoscimento di un'ulteriore quantità di ore di permesso retribuito pari al 5% delle ore accumulate"
+        },
+        "transformation": "Nothing is paid at once: the hours and their premium go to the bank as hours.",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-24T21:13:23Z",
+          "effective_from": "2014-09-18",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-24T21:13:23Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-24-ai-pulizia-artigianato-confartigianato-other-clauses"
+        }
+      },
+      "individual_elements": {
+        "in_hourly_base": "included",
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "ccnl-pulizia-artigianato-2014-filcams",
+              "title": "CCNL imprese artigiane esercenti servizi di pulizia, 18 settembre 2014, testo firmato (copia FILCAMS)",
+              "kind": "associazione",
+              "url": "https://www.filcams.cgil.it/media/ccnl_-imprese_artigiane_pulizia_18sett_2014_pdf",
+              "sha256": "38fcc6d742327034b074737d8293908057611a19bffea503a63a8efebc727691"
+            },
+            "page": "18",
+            "section": "Art. 31 Retribuzione",
+            "quote": "Per retribuzione globale mensile si intende quella risultante dalla somma della retribuzione tabellare di ogni eventuale superminimo od assegno \"ad personam\" nonché di ogni altro compenso comunque denominato, corrisposti con carattere di continuità, esclusa ogni somma non avente carattere retributivo (rimborso spese, ecc.)."
+          },
+          "transformation": "The hour of art. 22 is a share of the 'retribuzione globale mensile', the superminimo and the ad personam included. The premiums of art. 22 are on the tabellare alone (premium_base).",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-24T21:13:23Z",
+            "effective_from": "2014-09-18",
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-24T21:13:23Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-24-ai-pulizia-artigianato-confartigianato-other-clauses"
+          }
         }
       }
     },
@@ -6600,7 +7268,7 @@
           "days": 5,
           "method": "by_22",
           "provenance": {
-            "status": "derived",
+            "status": "verified",
             "location": {
               "source_document": {
                 "document_id": "ccnl-pulizia-artigianato-2014-09-18",
@@ -6618,10 +7286,13 @@
             "note": "OCR of the 2014 signed scan; the 2022 and 2025 renewals leave art. 34 unchanged.",
             "extraction": {
               "method": "ai",
-              "model": "claude-opus-5-5",
-              "extraction_timestamp": "2026-11-05T09:00:00Z",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-24T21:13:23Z",
               "effective_from": "2014-09-18",
-              "verification_status": "unverified"
+              "verification_status": "verified",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-24T21:13:23Z",
+              "review_id": "2026-12-24-ai-pulizia-artigianato-confartigianato-other-clauses"
             }
           }
         }
@@ -6684,12 +7355,13 @@
         "12-08",
         "12-25",
         "12-26",
-        "11-04"
+        "11-04",
+        "patron"
       ],
       "on_rest_day": true,
       "fourth_november_on_sunday": true,
       "provenance": {
-        "status": "derived",
+        "status": "verified",
         "location": {
           "source_document": {
             "document_id": "ccnl-pulizia-artigianato-2014-09-18",
@@ -6703,14 +7375,17 @@
           "section": "Art. 23 lett. b), c) - Ricorrenze festive ed ex festività; Art. 30 - Riposo settimanale; Art. 34 - Determinazione della retribuzione giornaliera",
           "quote": "b) le festività del 25 aprile, 1° maggio, 2 giugno, stabilite dalle vigenti disposizioni di legge, salvo le eventuali sostituzioni od aggiunte che intervenissero per disposizioni di carattere generale; [...] Soltanto nel caso in cui le ricorrenze festive di cui alle lettere b) e c) cadono in giornata di riposo settimanale (art. 30) spetta, in aggiunta al normale trattamento economico, un importo pari alle quote giornaliere degli elementi della retribuzione globale mensile. [...] Per la festività civile del 4 novembre la cui celebrazione è stata spostata alla prima domenica del mese, ai sensi dell'art. 1, 2° comma, della legge 5 marzo 1977, n. 54, il lavoratore beneficerà del trattamento previsto per le festività che coincidono con la domenica. [Art. 34] La determinazione della retribuzione giornaliera si ottiene dividendo la retribuzione mensile per 22 nel caso di settimana corta e per 26 nel caso di prestazione su sei giorni settimanali."
         },
-        "transformation": "The holidays of art. 23 lett. b) (with 4 October, added by L. 151/2025 under the 'aggiunte' of general laws) and lett. c) (Pasqua and Lunedì dopo Pasqua included, the Patrono left out) falling on the weekly rest day of art. 30 (Employment.weekly_rest_day), and 4 November on the first Sunday of November when that Sunday is the rest day: one daily quota of the monthly pay of the chain. The divisor is the CCNL absence divisor of art. 34: 26, or 22 when Employment.full_time_week_days states a five-day week. The statutory holidays on a Sunday stay paid by L. 260/1949 art. 5 when the rest day is another day.",
-        "note": "OCR (tesseract) of the 2014 signed scan; the renewals of 27 October 2022 (text layer) and 17 December 2025 (OCR) leave arts. 23, 30 and 34 unchanged. In a five-day week art. 23 lett. a) makes the second rest day the festivo one; the caller states it as the weekly rest day. The Patrono is not in the national calendar and is not paid. A rotating rest day is not modelled.",
+        "transformation": "The holidays of art. 23 lett. b) (with 4 October, added by L. 151/2025 under the 'aggiunte' of general laws) and lett. c) (Pasqua and Lunedì dopo Pasqua included, and with the Patrono, item 10 of the list, 'Festa del Patrono della località in cui il lavoratore presta la sua opera': EmployerProfile.patron_saint_day) falling on the weekly rest day of art. 30 (Employment.weekly_rest_day), and 4 November on the first Sunday of November when that Sunday is the rest day: one daily quota of the monthly pay of the chain. The divisor is the CCNL absence divisor of art. 34: 26, or 22 when Employment.full_time_week_days states a five-day week. The statutory holidays on a Sunday stay paid by L. 260/1949 art. 5 when the rest day is another day.",
+        "note": "OCR (tesseract) of the 2014 signed scan; the renewals of 27 October 2022 (text layer) and 17 December 2025 (OCR) leave arts. 23, 30 and 34 unchanged. In a five-day week art. 23 lett. a) makes the second rest day the festivo one; the caller states it as the weekly rest day. A rotating rest day is not modelled.",
         "extraction": {
           "method": "ai",
-          "model": "claude-opus-5-5",
-          "extraction_timestamp": "2026-11-04T17:00:00Z",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-24T21:13:23Z",
           "effective_from": "2014-09-18",
-          "verification_status": "unverified"
+          "verification_status": "verified",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-24T21:13:23Z",
+          "review_id": "2026-12-24-ai-pulizia-artigianato-confartigianato-other-clauses"
         }
       }
     },
@@ -6819,7 +7494,6 @@
             }
           ],
           "month_credit": "half_or_more",
-          "day_hours": "8",
           "provenance": {
             "status": "verified",
             "location": {
@@ -6835,16 +7509,16 @@
               "section": "Art. 23 - Festività (festività abolite)",
               "quote": "Per i lavoratori nuovi assunti, i dimissionari e i licenziati, la maturazione delle 32 ore avverrà secondo i criteri di maturazione previsti per le ferie (in dodicesimi). La frazione di mese pari o superiore a 15 giorni sarà considerata mese intero."
             },
-            "transformation": "32 hours a year in place of the 4 abolished holidays, in twelfths, a month served 15 days or more counting whole; 8 hours a day (40 hours on 5 days, art. 20).",
+            "transformation": "32 hours a year in place of the 4 abolished holidays, in twelfths, a month served 15 days or more counting whole. DECLARED READING: the clause counts them in hours, 'gruppi di 4 o di 8 ore', and those left are paid at the hour of art. 34; as days of eight hours, the reading of this file before, eight hours of a level 5 in March 2026 would be 65.65 in a week of five days and 55.55 in one of six, and not 66.79.",
             "extraction": {
               "method": "ai",
-              "model": "claude-opus-5-5",
-              "extraction_timestamp": "2026-11-05T17:00:00Z",
-              "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-11-05T17:00:00Z",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-24T21:13:23Z",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-24T21:13:23Z",
               "verification_status": "verified",
               "effective_from": "2014-09-18",
-              "review_id": "2026-11-05-ai-leave"
+              "review_id": "2026-12-24-ai-pulizia-artigianato-confartigianato-other-clauses"
             },
             "note": "OCR of the signed scan; the renewals of 27 October 2022 and 17 December 2025 do not amend arts. 21, 23, 24 or 34."
           }
@@ -6872,7 +7546,7 @@
               "section": "Art. 21 - Flessibilità dell'orario",
               "quote": "Le parti convengono che l'indennità pari a 16 ore annue venga di norma fruita dai lavoratori sotto forma di permessi retribuiti [...] Le frazioni di anno verranno computate in dodicesimi. Tali permessi verranno utilizzati nel corso dell'anno; in caso essi siano in tutto o in parte inutilizzati saranno direttamente retribuiti al lavoratore."
             },
-            "transformation": "16 hours of paid permits a year, in twelfths; the text does not say how a month fraction counts. The further 8 hours of a worker on a flexible week above 40 hours are not modelled.",
+            "transformation": "16 hours of paid permits a year, in twelfths; the text does not say how a month fraction counts.",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
@@ -6884,14 +7558,46 @@
               "review_id": "2026-11-05-ai-leave"
             },
             "note": "OCR of the signed scan; the renewals of 27 October 2022 and 17 December 2025 do not amend arts. 21, 23, 24 or 34."
-          }
+          },
+          "extra_hours": [
+            {
+              "hours": "8",
+              "role": "flessibilita_oltre_40",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "ccnl-pulizia-artigianato-2014-filcams",
+                    "title": "CCNL imprese artigiane esercenti servizi di pulizia, 18 settembre 2014, testo firmato (copia FILCAMS)",
+                    "kind": "associazione",
+                    "url": "https://www.filcams.cgil.it/media/ccnl_-imprese_artigiane_pulizia_18sett_2014_pdf",
+                    "sha256": "38fcc6d742327034b074737d8293908057611a19bffea503a63a8efebc727691"
+                  },
+                  "page": "12",
+                  "section": "Art. 21 Flessibilità dell'orario di lavoro",
+                  "quote": "Qualora venga attuato dal singolo lavoratore un regime di flessibilità superiore alle 40 ore, allo stesso lavoratore, per l'anno in cui viene effettuata la flessibilità, viene riconosciuta una ulteriore indennità pari a 8 ore."
+                },
+                "transformation": "Eight hours more in the year of the flexible weeks, in twelfths with the sixteen of the same clause: the caller states the role for the months of that year.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-6",
+                  "extraction_timestamp": "2026-12-24T21:13:23Z",
+                  "effective_from": "2014-09-18",
+                  "verified_by": "claude-opus-5-6",
+                  "verified_at": "2026-12-24T21:13:23Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-24-ai-pulizia-artigianato-confartigianato-other-clauses"
+                }
+              }
+            }
+          ]
         }
       ],
       "termination": {
         "ferie_divisor": "22",
         "permits_hourly": true,
         "provenance": {
-          "status": "derived",
+          "status": "verified",
           "location": {
             "source_document": {
               "document_id": "ccnl-pulizia-artigianato-2014-09-18",
@@ -6905,16 +7611,21 @@
             "section": "Art. 34 cc. 1-2 - Retribuzione oraria e giornaliera",
             "quote": "La retribuzione oraria si ottiene dividendo la retribuzione mensile per 173. La determinazione della retribuzione giornaliera si ottiene dividendo la retribuzione mensile per 22 nel caso di settimana corta e per 26 nel caso di prestazione su sei giorni settimanali."
           },
-          "transformation": "A day of ferie left at the end of the employment (art. 24 c. 2: 'avrà diritto al compenso per le ferie stesse') at the daily pay over 22, an hour of permits at the hourly pay over 173. Art. 24 names no basis of its own: the general divisors of art. 34 are read.",
+          "transformation": "A day of ferie left at the end of the employment (art. 24 c. 2: 'avrà diritto al compenso per le ferie stesse') at the daily pay over 22, an hour of permits at the hourly pay over 173. Art. 24 names no basis of its own: the general divisors of art. 34 are read. Art. 51 (p. 30) says the elements of the TFR are 'tassativamente' the seven it lists, and the indemnity of the ferie or of the permits left is none of them.",
           "extraction": {
             "method": "ai",
-            "model": "claude-opus-5-5",
-            "extraction_timestamp": "2026-11-05T17:00:00Z",
-            "verification_status": "unverified",
-            "effective_from": "2014-09-18"
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-24T21:13:23Z",
+            "verification_status": "verified",
+            "effective_from": "2014-09-18",
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-24T21:13:23Z",
+            "review_id": "2026-12-24-ai-pulizia-artigianato-confartigianato-other-clauses"
           },
           "note": "OCR of the signed scan; the renewals of 27 October 2022 and 17 December 2025 do not amend arts. 21, 23, 24 or 34."
-        }
+        },
+        "ferie_in_tfr": false,
+        "permits_in_tfr": false
       },
       "permit_deadline": {
         "carry_until_month": 9,
@@ -6948,7 +7659,77 @@
             "verification_status": "verified",
             "review_id": "2026-11-06-ai-permit-deadline"
           }
+        },
+        "apart": {
+          "carry_until_month": 12,
+          "carry_years": 0,
+          "buckets": [
+            "rol"
+          ],
+          "carry_fixed": true,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-pulizia-artigianato-2014-filcams",
+                "title": "CCNL imprese artigiane esercenti servizi di pulizia, 18 settembre 2014, testo firmato (copia FILCAMS)",
+                "kind": "associazione",
+                "url": "https://www.filcams.cgil.it/media/ccnl_-imprese_artigiane_pulizia_18sett_2014_pdf",
+                "sha256": "38fcc6d742327034b074737d8293908057611a19bffea503a63a8efebc727691"
+              },
+              "page": "12",
+              "section": "Art. 21 Flessibilità dell'orario di lavoro",
+              "quote": "Tali permessi verranno utilizzati nel corso dell'anno; in caso essi siano in tutto o in parte inutilizzati saranno direttamente retribuiti al lavoratore."
+            },
+            "transformation": "The hours of a year left at its end are paid with the December pay, at the hourly pay of that month. The hours of art. 23 keep their own deadline of 30 September.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-24T21:13:23Z",
+              "effective_from": "2014-09-18",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-24T21:13:23Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-24-ai-pulizia-artigianato-confartigianato-other-clauses"
+            }
+          }
         }
+      },
+      "banked_overtime": {
+        "bucket": "banca_ore",
+        "hours_credited": {
+          "weekday": "1.3125",
+          "night": "1.575",
+          "holiday": "1.7325",
+          "night_holiday": "1.8375"
+        },
+        "year_end": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "ccnl-pulizia-artigianato-2014-filcams",
+              "title": "CCNL imprese artigiane esercenti servizi di pulizia, 18 settembre 2014, testo firmato (copia FILCAMS)",
+              "kind": "associazione",
+              "url": "https://www.filcams.cgil.it/media/ccnl_-imprese_artigiane_pulizia_18sett_2014_pdf",
+              "sha256": "38fcc6d742327034b074737d8293908057611a19bffea503a63a8efebc727691"
+            },
+            "page": "17-18",
+            "section": "Art. 28 Banca ore individuale",
+            "quote": "il recupero delle ore di straordinario, compresa la traduzione in termini di quantità oraria delle maggiorazioni spettanti, possa avvenire per l'intero ammontare delle ore straordinarie prestate e della suddetta quantificazione oraria della corrispondente maggiorazione [...] Il lavoratore che accetta questa modalità di recupero delle ore straordinarie ha diritto al riconoscimento di un'ulteriore quantità di ore di permesso retribuito pari al 5% delle ore accumulate [...] Qualora eccezionalmente e per esigenze tecniche e produttive sia impossibile il recupero con riposo compensativo entro 12 mesi delle ore così accumulate, l'importo corrispondente, ferma restando la volontà del lavoratore, verrà liquidato allo stesso sulla base della paga oraria in atto a quella data."
+          },
+          "transformation": "One hour of overtime at 25% is 1.25 hours, with 5% more 1.3125; 1.575 at 50%, 1.7325 at 65%, 1.8375 at 75%. DECLARED READINGS. The premium in hours is its percentage of the hour worked: turned at its value (25% of the tabellare over the whole hourly pay) an hour of a level 5 in March 2026 would add 0.226 hours and not 0.25. The account is by calendar year, so the hours left are paid with the December pay, always inside the twelve months of the clause: a worker who will still rest them later in the twelve months keeps the money instead. Art. 51 (p. 30) says the elements of the TFR are 'tassativamente' the seven it lists, and the overtime is none of them.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-24T21:13:23Z",
+            "effective_from": "2014-09-18",
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-24T21:13:23Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-24-ai-pulizia-artigianato-confartigianato-other-clauses"
+          }
+        },
+        "in_tfr": false
       }
     },
     "parental_hourly": {
@@ -6968,7 +7749,17 @@
           "section": "Articolo 45 – Tutela della Maternità e Paternità, Congedo Parentale",
           "quote": "Per il solo congedo parentale, in caso di modalità di fruizione del congedo su base oraria da parte\ndel genitore, la fruizione è consentita in misura pari alla metà dell'orario medio giornaliero del\nperiodo di paga mensile precedente a quello nel corso del quale ha avuto inizio il congedo\nparentale. Ai fini dell'esercizio del diritto di cui all'art. 32, comma 1, del D.Lgs. n. 151/2001\ne s.m.i., il genitore è tenuto a preavvisare il datore di lavoro per iscritto, salvo casi di oggettiva\nimpossibilità, con un preavviso pari a 2 giorni, indicando l'inizio e la fine del periodo di congedo.\n\nSono fatti salvi accordi tra le Parti per una diversa fruizione del congedo su base oraria in relazione\nalla distribuzione settimanale dell'orario di lavoro e alle giornate in cui è previsto un orario di\nlavoro ridotto."
         },
-        "transformation": "La metà dell'orario medio giornaliero del mese precedente definisce la misura della fruizione oraria, non quante ore costituiscano una giornata di congedo: day_hours = null. Non è prevista un'esplicita regola di riproporzionamento per il part-time: part_time_scaled = false. L'art. 3 fa decorrere le modifiche dalla sottoscrizione, avvenuta il 27.10.2022, salvo decorrenze specifiche non indicate per questa clausola."
+        "transformation": "La metà dell'orario medio giornaliero del mese precedente definisce la misura della fruizione oraria, non quante ore costituiscano una giornata di congedo: day_hours = null. Non è prevista un'esplicita regola di riproporzionamento per il part-time: part_time_scaled = false. L'art. 3 fa decorrere le modifiche dalla sottoscrizione, avvenuta il 27.10.2022, salvo decorrenze specifiche non indicate per questa clausola.",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-24T21:13:23Z",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-24T21:13:23Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-24-ai-pulizia-artigianato-confartigianato-other-clauses",
+          "effective_from": "2022-11-01"
+        }
       }
     },
     "capability_basis": {
@@ -7016,7 +7807,8 @@
           ],
           "up_to_months": 60,
           "months": 1,
-          "days": 15
+          "days": 15,
+          "tfr_base": true
         },
         {
           "levels": [
@@ -7029,7 +7821,8 @@
             "resignation"
           ],
           "up_to_months": 120,
-          "months": 2
+          "months": 2,
+          "tfr_base": true
         },
         {
           "levels": [
@@ -7042,7 +7835,8 @@
             "resignation"
           ],
           "months": 2,
-          "days": 15
+          "days": 15,
+          "tfr_base": true
         },
         {
           "levels": [
@@ -7057,7 +7851,8 @@
             "resignation"
           ],
           "up_to_months": 60,
-          "months": 1
+          "months": 1,
+          "tfr_base": true
         },
         {
           "levels": [
@@ -7073,7 +7868,8 @@
           ],
           "up_to_months": 120,
           "months": 1,
-          "days": 15
+          "days": 15,
+          "tfr_base": true
         },
         {
           "levels": [
@@ -7087,7 +7883,8 @@
             "dismissal",
             "resignation"
           ],
-          "months": 2
+          "months": 2,
+          "tfr_base": true
         },
         {
           "levels": [
@@ -7106,7 +7903,8 @@
           "up_to_months": 60,
           "days": 6,
           "starts": "day_after",
-          "acts_until": "2026-01-31"
+          "acts_until": "2026-01-31",
+          "tfr_base": false
         },
         {
           "levels": [
@@ -7125,7 +7923,8 @@
           "up_to_months": 120,
           "days": 8,
           "starts": "day_after",
-          "acts_until": "2026-01-31"
+          "acts_until": "2026-01-31",
+          "tfr_base": false
         },
         {
           "levels": [
@@ -7143,7 +7942,8 @@
           ],
           "days": 10,
           "starts": "day_after",
-          "acts_until": "2026-01-31"
+          "acts_until": "2026-01-31",
+          "tfr_base": false
         },
         {
           "levels": [
@@ -7162,7 +7962,8 @@
           "up_to_months": 60,
           "days": 12,
           "starts": "day_after",
-          "acts_from": "2026-02-01"
+          "acts_from": "2026-02-01",
+          "tfr_base": false
         },
         {
           "levels": [
@@ -7181,7 +7982,8 @@
           "up_to_months": 120,
           "days": 16,
           "starts": "day_after",
-          "acts_from": "2026-02-01"
+          "acts_from": "2026-02-01",
+          "tfr_base": false
         },
         {
           "levels": [
@@ -7199,7 +8001,8 @@
           ],
           "days": 20,
           "starts": "day_after",
-          "acts_from": "2026-02-01"
+          "acts_from": "2026-02-01",
+          "tfr_base": false
         }
       ],
       "starts": "first_or_sixteenth",
@@ -7217,7 +8020,7 @@
           "section": "Art. 50 - Preavviso di licenziamento e di dimissioni - Operai, nota a verbale",
           "quote": "La modifica inerente al periodo di preavviso prevista nella presente ipotesi di accordo troverà applicazione per i licenziamenti e le dimissioni effettuate a decorrere dal 1° febbraio 2026. Per i licenziamenti e le dimissioni effettuati in data antecedente al 1° febbraio 2026 continuerà a trovare applicazione la previgente disciplina."
         },
-        "transformation": "Art. 50 of the renewal of 17 December 2025 (p. 5): operai 12, 16, 20 calendar days up to 5 years of service, up to 10 and beyond, for either cause, on any day, for acts from 1 February 2026; the CCNL of 18 September 2014 art. 50 (pp. 29-30), kept for earlier acts: 6, 8, 10 days. Art. 49 of 2014 (p. 29), unchanged since: levels 1, 2 and 3S 1 1/2, 2, 2 1/2 months; impiegati of levels 3 and 4 1, 1 1/2, 2 months; from the middle or the end of the month, for either cause. Levels 3 and 4 hold impiegati d'ordine and operai (art. 15 of 2025 names impiegati of levels 3 and 4), so their bands name the category; 3S is named in art. 49 whatever the category.",
+        "transformation": "Art. 50 of the renewal of 17 December 2025 (p. 5): operai 12, 16, 20 calendar days up to 5 years of service, up to 10 and beyond, for either cause, on any day, for acts from 1 February 2026; the CCNL of 18 September 2014 art. 50 (pp. 29-30), kept for earlier acts: 6, 8, 10 days. Art. 49 of 2014 (p. 29), unchanged since: levels 1, 2 and 3S 1 1/2, 2, 2 1/2 months; impiegati of levels 3 and 4 1, 1 1/2, 2 months; from the middle or the end of the month, for either cause. Levels 3 and 4 hold impiegati d'ordine and operai (art. 15 of 2025 names impiegati of levels 3 and 4), so their bands name the category; 3S is named in art. 49 whatever the category. TFR: art. 49 (p. 29), the notice 'anche se sostituito dalla corrispondente indennità, è computato nell'anzianità agli effetti del trattamento di fine rapporto': the indemnity of impiegati and of 3S is in the base; art. 50 (p. 30), the notice of the operai counts 'se realmente svolto': their indemnity is not.",
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-5",
@@ -7515,6 +8318,175 @@
             "verification_status": "verified",
             "review_id": "2026-12-24-ai-pulizia-artigianato-confartigianato-missing-pay-rules"
           }
+        }
+      },
+      "military_recall": {
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "ccnl-pulizia-artigianato-2014-filcams",
+              "title": "CCNL imprese artigiane esercenti servizi di pulizia, 18 settembre 2014, testo firmato (copia FILCAMS)",
+              "kind": "associazione",
+              "url": "https://www.filcams.cgil.it/media/ccnl_-imprese_artigiane_pulizia_18sett_2014_pdf",
+              "sha256": "38fcc6d742327034b074737d8293908057611a19bffea503a63a8efebc727691"
+            },
+            "page": "31",
+            "section": "Art. 55 Servizio militare",
+            "quote": "Il richiamo alle armi non risolve il rapporto di lavoro e il lavoratore ha diritto, oltre che alla conservazione del posto, al trattamento previsto dalle disposizioni in vigore all'atto del richiamo alle armi."
+          },
+          "transformation": "The law alone: the employer advances the indemnity of INPS for every category.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-24T21:13:23Z",
+            "effective_from": "2014-09-18",
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-24T21:13:23Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-24-ai-pulizia-artigianato-confartigianato-other-clauses"
+          }
+        }
+      }
+    },
+    "fine_caps": [
+      {
+        "levels": [
+          "1",
+          "2",
+          "3S",
+          "3",
+          "4",
+          "5",
+          "6"
+        ],
+        "hours": "3",
+        "of_minimum": true,
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "pulizia-artigianato-accordo-2022-10-27",
+              "title": "Accordo di rinnovo del CCNL pulizia artigianato, 27 ottobre 2022 (copia ce-mu.it)",
+              "kind": "associazione",
+              "url": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/Pulizia_Artigianato_Accordo_Rinnovo_27.10.22.pdf",
+              "sha256": "037e5a830b9027e280d0a84285afe7c69190550e5704b236270ba6ebd62f6424"
+            },
+            "page": "25",
+            "section": "Articolo 47 – Provvedimenti disciplinari",
+            "quote": "c) multa non superiore a 3 ore di retribuzione base;"
+          },
+          "transformation": "The 'retribuzione base' is the tabellare (CCNL 2014 art. 31, norma transitoria, PDF p. 18), over 173: 22.63 at level 5 in March 2026.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-24T21:13:23Z",
+            "effective_from": "2022-10-27",
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-24T21:13:23Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-24-ai-pulizia-artigianato-confartigianato-other-clauses"
+          }
+        }
+      }
+    ],
+    "study_permits": {
+      "right_to_study": {
+        "hours": "150",
+        "years": 3,
+        "part_time_proportional": false,
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "ccnl-pulizia-artigianato-2014-filcams",
+              "title": "CCNL imprese artigiane esercenti servizi di pulizia, 18 settembre 2014, testo firmato (copia FILCAMS)",
+              "kind": "associazione",
+              "url": "https://www.filcams.cgil.it/media/ccnl_-imprese_artigiane_pulizia_18sett_2014_pdf",
+              "sha256": "38fcc6d742327034b074737d8293908057611a19bffea503a63a8efebc727691"
+            },
+            "page": "7",
+            "section": "Art. 14 - Diritto allo studio",
+            "quote": "ogni lavoratore può usufruire di un massimo di 150 ore (centocinquanta) retribuite ogni tre anni, godibili anche in un solo anno, fino ad esaurimento del monte-ore aziendale"
+          },
+          "transformation": "For firms of at least five employees, within the hours of the firm (ten a year for each worker), which the run does not know.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-24T21:13:23Z",
+            "effective_from": "2014-09-18",
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-24T21:13:23Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-24-ai-pulizia-artigianato-confartigianato-other-clauses"
+          }
+        }
+      }
+    },
+    "probation_exit": {
+      "longest_months": 4,
+      "dismissal_only": true,
+      "apprentices": false,
+      "first_months": 4,
+      "first_months_by_level": {
+        "1": 2,
+        "2": 1
+      },
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "pulizia-artigianato-rinnovo-2025",
+            "title": "Ipotesi di accordo di rinnovo del CCNL per i dipendenti delle imprese artigiane dei servizi di pulizia, 17 dicembre 2025",
+            "kind": "associazione",
+            "url": "https://www.informaimpresa.it/wp-content/uploads/2025/12/Rinnovo-CCNL-servizi-di-pulizie_17.12.2025.pdf",
+            "published_on": "2025-12-17",
+            "sha256": "4bef34edad3ebf73772735fb48819b75fdfaf991eb9c53640e492c4f48ca0416"
+          },
+          "page": "3-4",
+          "section": "Art. 15 Periodo di prova",
+          "quote": "Qualora la risoluzione avvenga per dimissioni in qualunque tempo o per licenziamento durante i primi due mesi di prova per i lavoratori di 1° livello e durante il primo mese per i lavoratori di 2° livello, la retribuzione sarà corrisposta per il solo periodo di servizio prestato. Qualora il licenziamento avvenga oltre i termini predetti, al lavoratore sarà corrisposta la retribuzione fino a metà o alla fine del mese in corso a seconda che la risoluzione avvenga entro la prima o la seconda quindicina del mese stesso."
+        },
+        "transformation": "The 'termini predetti' are those of levels 1 and 2 alone, so the other levels are paid the days employed (first_months 4, the longest probation). DECLARED READING: with the longer pay for every level, a level 5 dismissed in probation on 3 March 2026 would be paid to the 15th, eight working days of five a week more. An apprentice is paid the hours worked (art. 58 point 4, 2022 p. 18). The probation of the operai is 40 working days for the hires from 1 February 2026, 30 before.",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-24T21:13:23Z",
+          "effective_from": "2014-09-18",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-24T21:13:23Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-24-ai-pulizia-artigianato-confartigianato-other-clauses"
+        }
+      }
+    },
+    "supplement_tfr": {
+      "overtime": "excluded",
+      "premiums": "if_regular",
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "ccnl-pulizia-artigianato-2014-filcams",
+            "title": "CCNL imprese artigiane esercenti servizi di pulizia, 18 settembre 2014, testo firmato (copia FILCAMS)",
+            "kind": "associazione",
+            "url": "https://www.filcams.cgil.it/media/ccnl_-imprese_artigiane_pulizia_18sett_2014_pdf",
+            "sha256": "38fcc6d742327034b074737d8293908057611a19bffea503a63a8efebc727691"
+          },
+          "page": "30",
+          "section": "Art. 51 Trattamento di fine rapporto",
+          "quote": "Sono elementi utili ai fini della determinazione del trattamento di fine rapporto di lavoro gli istituti tassativamente sotto indicati: 1) retribuzione tabellare; 2) aumenti periodici di anzianità; 3) eventuali aumenti di merito e/o superminimi; 4) 13ª mensilità; 5) indennità speciale; 6) indennità che abbiano carattere non occasionale; 7) accordi integrativi."
+        },
+        "transformation": "A closed list: the overtime is not in it, and the premiums of ordinary night, holiday and sixth-day work are allowances that count when they are not occasional. The supplementary work of a part-timer counts by art. 26.",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-24T21:13:23Z",
+          "effective_from": "2014-09-18",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-24T21:13:23Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-24-ai-pulizia-artigianato-confartigianato-other-clauses"
         }
       }
     }

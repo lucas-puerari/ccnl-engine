@@ -87,4 +87,5 @@ def test_special_allowance_terms() -> None:
     }
     others = {b.premium_base for b in supplements.overtime_bands} - {None}
     assert others == {"minimo_tabellare"}
-    assert {b.base for b in supplements.supplement_bands} == {"minimo_tabellare"}
+    shares = {b.base for b in supplements.supplement_bands if not b.fixed_per_hour}
+    assert shares == {"minimo_tabellare"}
