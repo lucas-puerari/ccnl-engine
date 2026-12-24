@@ -1394,7 +1394,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/logistica-trasporto-confetra-viaggiante",
       "ruleset_version": "2026.2",
-      "source_hash": "e3238c265b657b7fb0d3422879f3b74b57f66a44170ac07860faa7d0e0fc062d",
+      "source_hash": "a73cdba9e5e204228c79fbe5ace87538f9b869e90c8ace8b4675c6ce067533e3",
       "source_type": "contracting_party",
       "owner": "maintainer",
       "wheel_resource": "agreement/logistica-trasporto-confetra-viaggiante.json.gz"
@@ -1411,7 +1411,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/logistica-trasporto-confetra",
       "ruleset_version": "2026.2",
-      "source_hash": "97e119e3d2838e65a4438967c8c04d17e5759a2c89c0ae2efe63eca28544b7b7",
+      "source_hash": "400850a9c4981711a889e2556d7f8b3d494e9244cc881383a63e185904e3931e",
       "source_type": "contracting_party",
       "owner": "maintainer",
       "wheel_resource": "agreement/logistica-trasporto-confetra.json.gz"
@@ -1479,7 +1479,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/metalmeccanico-artigianato",
       "ruleset_version": "2026.2",
-      "source_hash": "13106269f91afbd5eb928c420ed08b853e743e24658b7d3976a6a972689ff246",
+      "source_hash": "0dd6bc67732f2b02e8eec067cd5e0af409b9bf59b68959294628698d7fb60097",
       "source_type": "contracting_party",
       "owner": "maintainer",
       "wheel_resource": "agreement/metalmeccanico-artigianato.json.gz"
@@ -1819,7 +1819,7 @@
       "valid_to": "2029-12-31",
       "ruleset_id": "ccnl/pulizia-artigianato-confartigianato",
       "ruleset_version": "2025.1",
-      "source_hash": "08f3fc1ded6758bd2cd30094e624e5b925bcc6ee275e9489c44f7c5078b7b49a",
+      "source_hash": "387b13d2b9697c319cc4d8b819a7db8f717a7f6789896c23c8b890ffe615e1db",
       "source_type": "commercial_secondary",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/pulizia-artigianato-confartigianato.json.gz"

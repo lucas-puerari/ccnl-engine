@@ -399,7 +399,7 @@
             "section": "Art. 11 - Bilateralità",
             "quote": "con decorrenza dal 1° gennaio 2022, [...] la quota di contribuzione mensile alla Bilateralità viene stabilita in cifra fissa pari ad 11,65€ mensili per dodici mensilità (dovuta per intero anche per i lavoratori con contratto part-time e con contratto di apprendistato) [...] le imprese non aderenti alla bilateralità e che non versano il relativo contributo, dovranno erogare a ciascun lavoratore un importo forfetario pari a 30,00€ lordi mensili per 13 mensilità"
           },
-          "transformation": "EUR 11.65 a month on 12 months from the employer, in full for part-time workers and apprentices; an employer outside the bilateralità owes the worker EUR 30 a month on 13 months, outside the TFR ('escluso il TFR'), in proportion to the hours of a part-timer. The FSBA (0.45% + 0.15% of the INPS base) is not modelled. solidarity_rate: INPS 10% (L. 166/1991 art. 9-bis) on the EUR 43.84 a year of the EUR 139.80 that pay for services and the EBR, 10% x 43.84 / 139.80 = 3.1359% of the quota, EUR 0.37 a month, as EBNA states for the artisan firms (\"Contributo di solidarietà\", http://www.ebna.it/wp-content/uploads/2024/11/CONTRIBUTO_DI_SOLIDARIETA-1.pdf, sha256 77c72ce5232dd5ac9da2d3cec642642ee98682f8d9679b312c3575536a14c2eb); the employer's cost only.",
+          "transformation": "EUR 11.65 a month on 12 months from the employer, in full for part-time workers and apprentices; an employer outside the bilateralità owes the worker EUR 30 a month on 13 months, outside the TFR ('escluso il TFR'), in proportion to the hours of a part-timer. The FSBA (0.45% + 0.15% of the INPS base) is not modelled.",
           "note": "The 2010 E.A.R. of art. 11 n. 4 (p. 28), which the 2022 amount replaces: 'non è assorbibile', on every institute 'escluso il TFR', 'corrisposto proporzionalmente all'orario di lavoro' of a part-timer. The renewal of 19 November 2024 does not amend artt. 11-12.",
           "extraction": {
             "method": "ai",
@@ -411,8 +411,7 @@
             "verification_status": "verified",
             "review_id": "2026-11-05-ai-contractual-funds"
           }
-        },
-        "solidarity_rate": "0.031359"
+        }
       },
       {
         "code": "sanarti",
@@ -3132,7 +3131,7 @@
     "effective_until": null,
     "source": "https://www.ebna.it/wp-content/uploads/2022/01/CCNL-artigianato-metalmeccanico-2021.pdf",
     "verification_status": "unverified",
-    "source_hash": "13106269f91afbd5eb928c420ed08b853e743e24658b7d3976a6a972689ff246",
+    "source_hash": "0dd6bc67732f2b02e8eec067cd5e0af409b9bf59b68959294628698d7fb60097",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },

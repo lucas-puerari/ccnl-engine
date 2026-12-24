@@ -1324,7 +1324,7 @@
             "section": "Accordo interconfederale, contribuzione alla bilateralità",
             "quote": "la quota di contribuzione mensile alla Bilateralità viene stabilita in cifra fissa pari ad euro 11,65 mensili per dodici mensilità (dovuta per intero anche per i lavoratori con contratto part-time e con contratto di apprendistato) [...] le imprese non aderenti alla Bilateralità e che non versano il relativo contributo, dovranno erogare a ciascun lavoratore un importo forfetario pari a € 30 lordi mensili per 13 mensilità"
           },
-          "transformation": "EUR 11.65 a month on 12 months from the employer, in full for part-time workers and apprentices. An employer outside the bilateralità owes the worker EUR 30 a month on 13 months: the verbale of 2 November 2022 prints it at every level (p. 5, 'Elemento aggiuntivo della retribuzione (E.A.R.)'). Art. 7 of the CCNL (2014, PDF p. 6) keeps it out of the TFR and in proportion to the hours of a part-timer. The FSBA is Parameters.solidarity_fund. solidarity_rate: INPS 10% (L. 166/1991 art. 9-bis) on the EUR 43.84 a year of the EUR 139.80 that pay for services and the EBR, 10% x 43.84 / 139.80 = 3.1359% of the quota, EUR 0.37 a month, as EBNA states for the artisan firms (\"Contributo di solidarietà\", http://www.ebna.it/wp-content/uploads/2024/11/CONTRIBUTO_DI_SOLIDARIETA-1.pdf, sha256 77c72ce5232dd5ac9da2d3cec642642ee98682f8d9679b312c3575536a14c2eb); the employer's cost only.",
+          "transformation": "EUR 11.65 a month on 12 months from the employer, in full for part-time workers and apprentices. An employer outside the bilateralità owes the worker EUR 30 a month on 13 months: the verbale of 2 November 2022 prints it at every level (p. 5, 'Elemento aggiuntivo della retribuzione (E.A.R.)'). Art. 7 of the CCNL (2014, PDF p. 6) keeps it out of the TFR and in proportion to the hours of a part-timer. The FSBA is Parameters.solidarity_fund.",
           "note": "The renewal of 27 October 2022 (PDF p. 2) takes the accordo in from 1 November 2022.",
           "extraction": {
             "method": "ai",
@@ -1336,8 +1336,7 @@
             "verification_status": "verified",
             "review_id": "2026-12-24-ai-pulizia-artigianato-confartigianato-signed-tables"
           }
-        },
-        "solidarity_rate": "0.031359"
+        }
       },
       {
         "code": "sanarti",
@@ -6230,7 +6229,7 @@
     "source": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/Pulizia_Artigianato_Accordo_Rinnovo_27.10.22.pdf",
     "verification_status": "unverified",
     "published_at": "2026-09-12",
-    "source_hash": "08f3fc1ded6758bd2cd30094e624e5b925bcc6ee275e9489c44f7c5078b7b49a",
+    "source_hash": "387b13d2b9697c319cc4d8b819a7db8f717a7f6789896c23c8b890ffe615e1db",
     "source_type": "commercial_secondary"
   },
   "work_rules": {
