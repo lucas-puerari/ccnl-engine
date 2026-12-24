@@ -50,7 +50,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Last renewal** | 2024-03-01 |
-| **Last review** | 2026-12-23 |
+| **Last review** | 2026-12-24 |
 | **Latest salary tranche** | 2027-01-01 |
 
 ## Review history
@@ -85,6 +85,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-12-23 | claude-opus-5-6 (ai) | The holidays paid on a Sunday: Art. 34 - Giorni festivi - Festività infrasettimanali e nazionali; Art. 30 - Orario di lavoro, PDF p. 77, 94. | corrected | Art. 34 point d) lists the 'giorno del Santo Patrono della località ove ha sede l’unità produttiva' and pays 'una delle giornate festive sopra indicate' on a Sunday a 26th; the local associations may replace a patron on a Sunday with another day by January. |
 | 2026-12-23 | claude-opus-5-6 (ai) | Art. 51 bis on the page images of the text of 2024 (p. 119), of the text of 31 July 2020 (p. 100) and of the signed agreement of 1 March 2024 (p. 40). | corrected | The review of 1 November 2026 read the start of 1 January 2027 for the whole table and left December 2023 to December 2026 without the element. The text of 2020 pays 50.37 (1S) to 21.90 (6) from 1 January 2023, the column 'fino al 31/12/2026' of 2024 prints them again, and the signed agreement of 2024 ties the date of 2027 to the new amounts only: they are now paid.<br>The element has no effect on the other institutes: absence_relevant and indemnity_relevant are now false. The clause does not name the absences, and the other reading is declared. |
 | 2026-12-23 | claude-opus-5-6 (ai) | Signing date and first tranche of the renewal that set the minimo tabellare in force, read in the agreement. | corrected | The renewal is inside the signing window of L. 199/2025 art. 1 c. 7: the increment of the minimo is measured, and the 5% substitute tax applies to an eligible worker.<br>The first tranche runs from 1 December 2023, before the signature: the minimo before the renewal is the column of 30 November 2023. The rise of the IAR (p. 118), paid in the extra months and the TFR, is not part of the measured increment. |
+| 2026-12-24 | claude-opus-5-6 (ai) | How long the maternity top-up lasts: Art. 46 - Tutela delle lavoratrici madri, p. 107. | corrected | The clause says five months and the file counted 150 days: the top-up ended up to three days early.<br>The page of the clause is PDF p. 107: the file gave the printed one, 106. |
 
 ## Salary table
 

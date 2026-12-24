@@ -765,11 +765,13 @@
         "section": "Art. 32"
       },
       "discriminant": "five_month_topup",
-      "rule": "ccnl/chimica-farmaceutica-federchimica:maternity_leave",
-      "calculation": "maternity_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Integrate statutory maternity/paternity to 100% actual normal pay for first five months. Collect a variant-specific pytest node."
+      "rule": "src/ccnl_engine/knowledge/agreement/chimica-farmaceutica-federchimica.json#work_rules.insured_absence.maternity",
+      "calculation": "maternity",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_five_months_maternity_text.py::test_the_fifth_month_is_topped_up_whole[chimica-farmaceutica-federchimica]"
+      ],
+      "remediation": "100% for five months of the calendar from the first day of absence."
     },
     {
       "id": "maternity_leave_parental_accrual_nine_months_first_two_years",

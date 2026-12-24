@@ -1583,9 +1583,9 @@
       "calculation": "maternity",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_alimentari_maternity_text.py::test_the_top_up_reaches_the_net_pay_for_150_days[march]",
-        "tests/knowledge/ccnl_engine/absence/test_alimentari_maternity_text.py::test_the_top_up_reaches_the_net_pay_for_150_days[july-to-day-150]",
-        "tests/knowledge/ccnl_engine/absence/test_alimentari_maternity_text.py::test_the_top_up_reaches_the_net_pay_for_150_days[august]",
+        "tests/knowledge/ccnl_engine/absence/test_alimentari_maternity_text.py::test_the_top_up_reaches_the_net_pay_for_five_months[march]",
+        "tests/knowledge/ccnl_engine/absence/test_alimentari_maternity_text.py::test_the_top_up_reaches_the_net_pay_for_five_months[july]",
+        "tests/knowledge/ccnl_engine/absence/test_alimentari_maternity_text.py::test_the_top_up_reaches_the_net_pay_for_five_months[august]",
         "tests/knowledge/ccnl_engine/absence/test_alimentari_maternity_text.py::test_no_top_up_when_the_indemnity_covers_the_net_pay"
       ],
       "remediation": "Recheck the linked tests against art. 46 (PDF p. 107) when the text changes"

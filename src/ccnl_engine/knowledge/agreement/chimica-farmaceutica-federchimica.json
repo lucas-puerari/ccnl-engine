@@ -13019,7 +13019,7 @@
     "effective_until": null,
     "source": "https://www.filctemcgil.it/images/download/CONTRATTI/chimico_farmaceutico/250415-_CHIMICO-FARMACEUTICO_RINNOVO%20CCNL_%201-7-2025__30-6-2028.pdf",
     "verification_status": "unverified",
-    "source_hash": "117787688107dbddfce38246e45be79eb44307f23a268f608cec8a6494053dc2",
+    "source_hash": "05cbe194f1a8e8a785338746e29b04f9f6625856843d0a632362b58cf9006665",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -14544,32 +14544,34 @@
     "insured_absence": {
       "maternity": {
         "integration_rate": "1",
-        "integration_days": 150,
+        "integration_months": 5,
         "net_basis": false,
         "provenance": {
           "status": "verified",
           "location": {
             "source_document": {
-              "document_id": "cnel-579-ccnl-chimica-2006",
-              "title": "CCNL industria chimica, chimico-farmaceutica, fibre chimiche e settori abrasivi, lubrificanti e GPL, testo definitivo 10 maggio 2006 (CNEL n. 579, file Word)",
-              "kind": "cnel",
-              "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/579",
-              "sha256": "a9926705b06590a6d8fbe2e6ab683c75d56dfd9e898e7b0f71fb377d7edef3d6"
+              "document_id": "ccnl-chimica-ipotesi-2025-04-15",
+              "title": "Ipotesi di accordo di rinnovo CCNL addetti industria chimica, chimico-farmaceutica, fibre chimiche, abrasivi, lubrificanti e GPL, 15 aprile 2025 (scansione firmata, FILCTEM-CGIL)",
+              "kind": "associazione",
+              "url": "https://www.filctemcgil.it/images/download/CONTRATTI/chimico_farmaceutico/250415-_CHIMICO-FARMACEUTICO_RINNOVO%20CCNL_%201-7-2025__30-6-2028.pdf",
+              "published_on": "2025-04-15",
+              "sha256": "00f87d6fbef42494d47d90dab50146e353b31cbef4ca1f03d6f7ea37d97546ee"
             },
-            "section": "Art. 41 - Trattamento per maternità e paternità",
+            "page": "38",
+            "section": "Art. 32 - Trattamento per maternità e paternità",
             "quote": "La lavoratrice in congedo di maternità o, in alternativa, il lavoratore in congedo di paternità riceverà inoltre un trattamento di assistenza, ad integrazione di quello di legge, fino a raggiungere il 100% della normale retribuzione globale di fatto per i primi cinque mesi di assenza."
           },
-          "transformation": "Top-up to 100% of the normale retribuzione globale di fatto (gross) for the first five months of the leave (150 days); the INPS indemnity is advanced by the employer.",
-          "note": "CNEL 579 is a Word file: no page. Same article: 'sarà anticipato ai lavoratori il trattamento a carico dell'INPS'. Not modelled: the ratei of the extra months during the leave.",
+          "transformation": "Top-up to 100% of the normale retribuzione globale di fatto (gross) for the first five months of the leave; the INPS indemnity is advanced by the employer. integration_months 5: five months of the calendar from the first day of the leave, as the clause counts them.",
+          "note": "Page image read. The text of 10 May 2006 has the same clause at art. 41. Same article: 'sarà anticipato ai lavoratori il trattamento a carico dell'INPS'. Not modelled: the ratei of the extra months during the leave.",
           "extraction": {
             "method": "ai",
-            "model": "claude-opus-5-5",
-            "extraction_timestamp": "2026-10-20T16:00:00Z",
-            "verified_by": "claude-opus-5-5",
-            "verified_at": "2026-10-20T16:00:00Z",
-            "review_id": "2026-10-20-ai-insured-absence",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-24T08:42:01Z",
+            "effective_from": "2025-07-01",
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-24T08:42:01Z",
             "verification_status": "verified",
-            "effective_from": "2006-05-10"
+            "review_id": "2026-12-24-ai-chimica-farmaceutica-federchimica-maternity-months"
           }
         }
       },
@@ -17106,6 +17108,28 @@
         ],
         "findings": [
           "Only D1 of the chemical sector had its minimo before the renewal, and a D1 of the fibre and abrasivi sectors was measured against it: increment of March 2026 41.00 instead of 96.00 (fibre) and 0.00 instead of 88.00 (abrasivi). Every level and sub-sector now has its own."
+        ]
+      },
+      {
+        "id": "2026-12-24-ai-chimica-farmaceutica-federchimica-maternity-months",
+        "date": "2026-12-24",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "How long the maternity top-up lasts: Art. 32 - Trattamento per maternità e paternità, p. 38.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.insured_absence.maternity"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.filctemcgil.it/images/download/CONTRATTI/chimico_farmaceutico/250415-_CHIMICO-FARMACEUTICO_RINNOVO%20CCNL_%201-7-2025__30-6-2028.pdf",
+            "sha256": "00f87d6fbef42494d47d90dab50146e353b31cbef4ca1f03d6f7ea37d97546ee"
+          }
+        ],
+        "findings": [
+          "The clause says five months and the file counted 150 days: the top-up ended up to three days early.",
+          "The file cited art. 41 of the text of 2006: the renewal of 15 April 2025 has the clause at art. 32 (PDF p. 38)."
         ]
       }
     ],
