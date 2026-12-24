@@ -64,6 +64,7 @@ def _quadri_allowances(
         ("calzaturiero-assocalzaturifici", "8", "41.31"),
         ("cemento-calce-gesso-industria", "AD3", "41.32"),
         ("edilizia-ance-impiegati", "7", "140.00"),
+        ("edilizia-pmi-confapi-aniem", "7", "140.00"),
         ("funivie-anef", "1S", "118.79"),
         ("funivie-anef", "1", "118.79"),
         ("metalmeccanico-confapi", "8", "49.06"),
