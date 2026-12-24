@@ -12,7 +12,10 @@ no seniority, no allowance, over the divisor 172 of art. 109; 8 hours:
 - hotel night 25%: 1,771.21 x 8 x 0.25 / 172 = 3,542.42 / 172 = 20.5954 -> 20.60;
 - qualifica notturna 12%: 1,771.21 x 8 x 0.12 / 172 = 1,700.3616 / 172
   = 9.8858 -> 9.89;
-- viaggi holiday 40%: 1,771.21 x 8 x 0.40 / 172 = 5,667.872 / 172 = 32.9527 -> 32.95;
+- viaggi, on their own table, 1,755.32 a month, holiday 40%: 32.6571 -> 32.66;
+  Sunday 10%: 8.1643 -> 8.16; small agencies, 1,740.86: 32.3881 -> 32.39;
+- small hotels, 1,761.55, and small campsites, 1,763.46: night 20.4831 -> 20.48
+  and 20.5053 -> 20.51; holiday 16.3865 -> 16.39 and 16.4043 -> 16.40;
 - pubblici esercizi holiday 20%: 1,771.21 x 8 x 0.20 / 172 = 2,833.936 / 172
   = 16.4764 -> 16.48;
 - Sunday 10%: 1,771.21 x 8 x 0.10 / 172 = 1,416.968 / 172 = 8.2382 -> 8.24.
@@ -86,8 +89,18 @@ def _holiday(kind: HolidayWorkKind = HolidayWorkKind.HOLIDAY) -> HolidayWorkEven
         ("porti_turistici", frozenset(), "20.60"),
         ("pubblici_esercizi", frozenset(), "20.60"),
         ("aria_aperta", frozenset(), "20.60"),
+        ("alberghi_minori", frozenset(), "20.48"),
+        ("aria_aperta_minori", frozenset(), "20.51"),
     ],
-    ids=["hotel", "qualifica-notturna", "porti", "pubblici-esercizi", "aria-aperta"],
+    ids=[
+        "hotel",
+        "qualifica-notturna",
+        "porti",
+        "pubblici-esercizi",
+        "aria-aperta",
+        "alberghi-minori",
+        "aria-aperta-minori",
+    ],
 )
 def test_the_night_hours_of_a_comparto(
     subsector: str, roles: frozenset[str], amount: str
@@ -100,7 +113,10 @@ def test_the_night_hours_of_a_comparto(
     ("subsector", "amount"),
     [
         ("strutture_alberghiere", "16.48"),
-        ("imprese_viaggi_turismo", "32.95"),
+        ("imprese_viaggi_turismo", "32.66"),
+        ("agenzie_viaggio_minori", "32.39"),
+        ("alberghi_minori", "16.39"),
+        ("aria_aperta_minori", "16.40"),
         ("stabilimenti_balneari", "16.48"),
         ("pubblici_esercizi", "16.48"),
         ("aria_aperta", "16.48"),
@@ -112,10 +128,16 @@ def test_the_holiday_hours_of_a_comparto(subsector: str, amount: str) -> None:
 
 
 @pytest.mark.census("industria-turistica-federturismo")
-@pytest.mark.parametrize("subsector", [None, "imprese_viaggi_turismo"])
-def test_the_sunday_allowance_is_of_every_comparto(subsector: str | None) -> None:
+@pytest.mark.parametrize(
+    ("subsector", "amount"),
+    [(None, "8.24"), ("imprese_viaggi_turismo", "8.16")],
+    ids=["None", "imprese_viaggi_turismo"],
+)
+def test_the_sunday_allowance_is_of_every_comparto(
+    subsector: str | None, amount: str
+) -> None:
     """10% of the hourly paga base on a Sunday with the rest on another day."""
-    assert _supplement(subsector, _holiday(HolidayWorkKind.SUNDAY)) == Decimal("8.24")
+    assert _supplement(subsector, _holiday(HolidayWorkKind.SUNDAY)) == Decimal(amount)
 
 
 def test_the_imprese_di_viaggi_set_no_ordinary_night_rate() -> None:

@@ -101,11 +101,14 @@
         "section": "Articolo 178"
       },
       "discriminant": "minor_hotels",
-      "rule": "ccnl/industria-turistica-federturismo:base_salary",
+      "rule": "src/ccnl_engine/knowledge/agreement/industria-turistica-federturismo.json#levels",
       "calculation": "base_salary",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Use signed 2018 minor-hotel baseline and 2024 renewal increments; exempt C3 cook/waiter/barman."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_federturismo_pay_tables_text.py::test_each_firm_pays_its_table[small-hotel-april]",
+        "tests/knowledge/ccnl_engine/compensation/test_federturismo_pay_tables_text.py::test_each_firm_pays_its_table[small-hotel-may]"
+      ],
+      "remediation": "None: the collected CCNL-specific node checks the quoted value and applicability."
     },
     {
       "id": "base_salary_minor_travel_agencies",
@@ -116,11 +119,14 @@
         "section": "Articolo 203"
       },
       "discriminant": "minor_travel_agencies",
-      "rule": "ccnl/industria-turistica-federturismo:base_salary",
+      "rule": "src/ccnl_engine/knowledge/agreement/industria-turistica-federturismo.json#levels",
       "calculation": "base_salary",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Subtract B1 EUR 17.05, B2 16.01, C1 14.46, C2 13.43, C3 12.40, D1 12.14, D2 10.85."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_federturismo_pay_tables_text.py::test_each_firm_pays_its_table[small-agency-august]",
+        "tests/knowledge/ccnl_engine/compensation/test_federturismo_pay_tables_text.py::test_each_firm_pays_its_table[small-agency-september]"
+      ],
+      "remediation": "None: the collected CCNL-specific node checks the quoted value and applicability."
     },
     {
       "id": "base_salary_small_camps_discount",
@@ -131,11 +137,13 @@
         "section": "Articolo 341"
       },
       "discriminant": "small_camps_discount",
-      "rule": "ccnl/industria-turistica-federturismo:base_salary",
+      "rule": "src/ccnl_engine/knowledge/agreement/industria-turistica-federturismo.json#levels",
       "calculation": "base_salary",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Reduce base salary by level for camps of at most 1200 licensed places, except C3 cook/waiter/barman."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_federturismo_pay_tables_text.py::test_each_firm_pays_its_table[small-campsite]"
+      ],
+      "remediation": "None: the collected CCNL-specific node checks the quoted value and applicability."
     },
     {
       "id": "base_salary_travel_tranches",
@@ -146,11 +154,14 @@
         "section": "Parte economica"
       },
       "discriminant": "travel_tranches",
-      "rule": "ccnl/industria-turistica-federturismo:base_salary",
+      "rule": "src/ccnl_engine/knowledge/agreement/industria-turistica-federturismo.json#levels",
       "calculation": "base_salary",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Compute distinct travel/congress tranches Sep 2026 EUR 30, Jun 2027 EUR 40, Dec 2027 EUR 30."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_federturismo_pay_tables_text.py::test_each_firm_pays_its_table[travel-august]",
+        "tests/knowledge/ccnl_engine/compensation/test_federturismo_pay_tables_text.py::test_each_firm_pays_its_table[travel-september]"
+      ],
+      "remediation": "None: the collected CCNL-specific node checks the quoted value and applicability."
     },
     {
       "id": "bilateral_funds_employee_employer",
@@ -401,11 +412,13 @@
         "section": "Integrazione congedo di maternità"
       },
       "discriminant": "employer_topup",
-      "rule": "ccnl/industria-turistica-federturismo:maternity_leave",
+      "rule": "src/ccnl_engine/knowledge/agreement/industria-turistica-federturismo.json#work_rules.insured_absence.maternity",
       "calculation": "maternity_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Top up INPS for five months to 100% net daily earnings."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_federturismo_absences_text.py::test_the_maternity_is_topped_up_for_five_months"
+      ],
+      "remediation": "None: the collected CCNL-specific node checks the quoted value and applicability."
     },
     {
       "id": "meal_lodging_hotel_prices",
@@ -679,11 +692,13 @@
         "section": "Articolo 206"
       },
       "discriminant": "travel_special_rates",
-      "rule": "ccnl/industria-turistica-federturismo:seniority",
+      "rule": "src/ccnl_engine/knowledge/agreement/industria-turistica-federturismo.json#parameters.seniority_increments_by_subsector",
       "calculation": "seniority",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Add travel-specific B1 37.71, B2 36.16, C2 33.06 and D2 30.99 (bundle uses general 37.70/36.15/33.05/30.47)."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_federturismo_pay_tables_text.py::test_an_increment_of_the_travel_firms[travel-D2]"
+      ],
+      "remediation": "None: the collected CCNL-specific node checks the quoted value and applicability."
     },
     {
       "id": "service_percentage_night_clubs_16_18",
@@ -701,6 +716,42 @@
       "remediation": "Night club restaurant 16%, other consumption 18%, restaurant table service night premium included."
     },
     {
+      "id": "sickness_beach_28_top_up",
+      "institute": "sickness",
+      "variant": "beach_28_top_up",
+      "source": {
+        "document_id": "federturismo-ccnl-2016-11-14",
+        "section": "Articolo 242"
+      },
+      "discriminant": "beach_28_top_up",
+      "rule": "src/ccnl_engine/knowledge/agreement/industria-turistica-federturismo.json#work_rules.subsector_rules.stabilimenti_balneari.sickness_rules",
+      "calculation": "sickness",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/sickness/test_federturismo_sickness_text.py::test_each_section_pays_its_own_sickness[beach]",
+        "tests/knowledge/ccnl_engine/sickness/test_federturismo_sickness_text.py::test_a_sickness_inps_denies[beach]"
+      ],
+      "remediation": "None: the collected CCNL-specific node checks the quoted value and applicability."
+    },
+    {
+      "id": "sickness_entertainment_first_three",
+      "institute": "sickness",
+      "variant": "entertainment_first_three",
+      "source": {
+        "document_id": "federturismo-ccnl-2016-11-14",
+        "section": "Articolo 248"
+      },
+      "discriminant": "entertainment_first_three",
+      "rule": "src/ccnl_engine/knowledge/agreement/industria-turistica-federturismo.json#work_rules.subsector_rules.aziende_intrattenimento.sickness_rules",
+      "calculation": "sickness",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/sickness/test_federturismo_sickness_text.py::test_each_section_pays_its_own_sickness[entertainment]",
+        "tests/knowledge/ccnl_engine/sickness/test_federturismo_sickness_text.py::test_a_sickness_inps_denies[entertainment]"
+      ],
+      "remediation": "None: the collected CCNL-specific node checks the quoted value and applicability."
+    },
+    {
       "id": "sickness_hotel_4_to_20",
       "institute": "sickness",
       "variant": "hotel_4_to_20",
@@ -711,9 +762,12 @@
       "discriminant": "hotel_4_to_20",
       "rule": "src/ccnl_engine/knowledge/agreement/industria-turistica-federturismo.json#work_rules.sickness_rules",
       "calculation": "sickness",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Generic work_rules.sickness_rules integrates to 100%, not the hotel 75% for days 4–20. Add hotel-specific 75%/100% schedule and collect a Federturismo hotel pytest node checking days 4–20."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/sickness/test_federturismo_sickness_text.py::test_each_section_pays_its_own_sickness[hotels]",
+        "tests/knowledge/ccnl_engine/sickness/test_federturismo_sickness_text.py::test_a_sickness_inps_denies[hotels]"
+      ],
+      "remediation": "None: the collected CCNL-specific node checks the quoted value and applicability."
     },
     {
       "id": "sickness_open_air_75_100",
@@ -726,9 +780,30 @@
       "discriminant": "open_air_75_100",
       "rule": "src/ccnl_engine/knowledge/agreement/industria-turistica-federturismo.json#work_rules.sickness_rules",
       "calculation": "sickness",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "The engine sickness/services.py reads the generic 100% integration and 180-day cap, but the bundle has no open-air 75% days 4–20 or branch-specific waiting days. Add a branch-specific 75%/100% schedule and collect a Federturismo open-air days 1–3, 4–20 and 21+ pytest node."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/sickness/test_federturismo_sickness_text.py::test_each_section_pays_its_own_sickness[open-air]",
+        "tests/knowledge/ccnl_engine/sickness/test_federturismo_sickness_text.py::test_a_sickness_inps_denies[open-air]"
+      ],
+      "remediation": "None: the collected CCNL-specific node checks the quoted value and applicability."
+    },
+    {
+      "id": "sickness_parks_80_100",
+      "institute": "sickness",
+      "variant": "parks_80_100",
+      "source": {
+        "document_id": "federturismo-ccnl-2016-11-14",
+        "section": "Articolo 220"
+      },
+      "discriminant": "parks_80_100",
+      "rule": "src/ccnl_engine/knowledge/agreement/industria-turistica-federturismo.json#work_rules.subsector_rules.parchi.sickness_rules",
+      "calculation": "sickness",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/sickness/test_federturismo_sickness_text.py::test_each_section_pays_its_own_sickness[parks]",
+        "tests/knowledge/ccnl_engine/sickness/test_federturismo_sickness_text.py::test_a_sickness_inps_denies[parks]"
+      ],
+      "remediation": "None: the collected CCNL-specific node checks the quoted value and applicability."
     },
     {
       "id": "sickness_public_80_and_carenza",
@@ -739,11 +814,15 @@
         "section": "Articolo 288"
       },
       "discriminant": "public_80_and_carenza",
-      "rule": "ccnl/industria-turistica-federturismo:sickness",
+      "rule": "src/ccnl_engine/knowledge/agreement/industria-turistica-federturismo.json#work_rules.subsector_rules.pubblici_esercizi.sickness_rules",
       "calculation": "sickness",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Public establishment INPS 80%; employer first three days only if illness exceeds five days."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/sickness/test_federturismo_sickness_text.py::test_each_section_pays_its_own_sickness[public]",
+        "tests/knowledge/ccnl_engine/sickness/test_federturismo_sickness_text.py::test_the_waiting_days_by_length[public-5]",
+        "tests/knowledge/ccnl_engine/sickness/test_federturismo_sickness_text.py::test_the_waiting_days_by_length[public-6]"
+      ],
+      "remediation": "None: the collected CCNL-specific node checks the quoted value and applicability."
     },
     {
       "id": "sickness_travel_first_three",
@@ -754,11 +833,14 @@
         "section": "Articolo 212"
       },
       "discriminant": "travel_first_three",
-      "rule": "src/ccnl_engine/knowledge/agreement/industria-turistica-federturismo.json#work_rules.sickness_rules",
+      "rule": "src/ccnl_engine/knowledge/agreement/industria-turistica-federturismo.json#work_rules.subsector_rules.imprese_viaggi_turismo.sickness_rules",
       "calculation": "sickness",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Generic work_rules.sickness_rules has carenza_integration_rate=1 (100%); collect a Federturismo travel-specific pytest node checking the first three days and branch selection."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/sickness/test_federturismo_sickness_text.py::test_each_section_pays_its_own_sickness[travel]",
+        "tests/knowledge/ccnl_engine/sickness/test_federturismo_sickness_text.py::test_a_sickness_inps_denies[travel]"
+      ],
+      "remediation": "None: the collected CCNL-specific node checks the quoted value and applicability."
     },
     {
       "id": "sunday_holiday_sunday_rest_other_day",
@@ -874,6 +956,23 @@
       "remediation": "The two-level under-classification track is present and consumed by apprenticeship/rules.py; collect a Federturismo-specific pytest node for pay two levels below the destination."
     },
     {
+      "id": "working_hours_beach_forty_four_hours",
+      "institute": "working_hours",
+      "variant": "beach_forty_four_hours",
+      "source": {
+        "document_id": "federturismo-ccnl-2016-11-14",
+        "section": "Articolo 234"
+      },
+      "discriminant": "beach_forty_four_hours",
+      "rule": "src/ccnl_engine/knowledge/agreement/industria-turistica-federturismo.json#work_rules.subsector_rules.stabilimenti_balneari.hourly_divisor_by_category",
+      "calculation": "working_hours",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/sickness/test_federturismo_sickness_text.py::test_a_beach_worker_is_paid_the_hour_over_190"
+      ],
+      "remediation": "None: the collected CCNL-specific node checks the quoted value and applicability."
+    },
+    {
       "id": "working_hours_hotel_flexible_divisor",
       "institute": "working_hours",
       "variant": "hotel_flexible_divisor",
@@ -889,6 +988,57 @@
       "remediation": "Add hotel-chain flexibility with 38h average, divisor 165, +24 ROL hours and 35% excess premium."
     },
     {
+      "id": "workplace_injury_beach_100",
+      "institute": "workplace_injury",
+      "variant": "beach_100",
+      "source": {
+        "document_id": "federturismo-ccnl-2016-11-14",
+        "section": "Articolo 243"
+      },
+      "discriminant": "beach_100",
+      "rule": "src/ccnl_engine/knowledge/agreement/industria-turistica-federturismo.json#work_rules.subsector_rules.stabilimenti_balneari.injury_rules",
+      "calculation": "workplace_injury",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_federturismo_absences_text.py::test_each_section_pays_its_own_injury[beach]"
+      ],
+      "remediation": "None: the collected CCNL-specific node checks the quoted value and applicability."
+    },
+    {
+      "id": "workplace_injury_entertainment_100",
+      "institute": "workplace_injury",
+      "variant": "entertainment_100",
+      "source": {
+        "document_id": "federturismo-ccnl-2016-11-14",
+        "section": "Articolo 249"
+      },
+      "discriminant": "entertainment_100",
+      "rule": "src/ccnl_engine/knowledge/agreement/industria-turistica-federturismo.json#work_rules.subsector_rules.aziende_intrattenimento.injury_rules",
+      "calculation": "workplace_injury",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_federturismo_absences_text.py::test_each_section_pays_its_own_injury[entertainment]"
+      ],
+      "remediation": "None: the collected CCNL-specific node checks the quoted value and applicability."
+    },
+    {
+      "id": "workplace_injury_first_day_and_waiting_60",
+      "institute": "workplace_injury",
+      "variant": "first_day_and_waiting_60",
+      "source": {
+        "document_id": "federturismo-ccnl-2016-11-14",
+        "section": "Articolo 124"
+      },
+      "discriminant": "first_day_and_waiting_60",
+      "rule": "src/ccnl_engine/knowledge/agreement/industria-turistica-federturismo.json#work_rules.insured_absence.injury",
+      "calculation": "workplace_injury",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_federturismo_absences_text.py::test_each_section_pays_its_own_injury[hotels]"
+      ],
+      "remediation": "None: the collected CCNL-specific node checks the quoted value and applicability."
+    },
+    {
       "id": "workplace_injury_public_100",
       "institute": "workplace_injury",
       "variant": "public_100",
@@ -897,11 +1047,13 @@
         "section": "Articolo 289"
       },
       "discriminant": "public_100",
-      "rule": "ccnl/industria-turistica-federturismo:workplace_injury",
+      "rule": "src/ccnl_engine/knowledge/agreement/industria-turistica-federturismo.json#work_rules.subsector_rules.pubblici_esercizi.injury_rules",
       "calculation": "workplace_injury",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Public-establishment INAIL top-up to 100% from injury date."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_federturismo_absences_text.py::test_each_section_pays_its_own_injury[public]"
+      ],
+      "remediation": "None: the collected CCNL-specific node checks the quoted value and applicability."
     }
   ]
 }
