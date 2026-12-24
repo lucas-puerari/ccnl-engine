@@ -1700,7 +1700,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/panificazione-artigianato-confartigianato",
       "ruleset_version": "2026.2",
-      "source_hash": "7a7aecd1ade36aadf73178133270ee7f4a2a8075020da04d6ff637653eb3f392",
+      "source_hash": "5b482c32c735928addf4008c947b4ef69271901d37d8c44bd5f54bd6432387ae",
       "source_type": "contracting_party",
       "owner": "maintainer",
       "wheel_resource": "agreement/panificazione-artigianato-confartigianato.json.gz"
@@ -1802,7 +1802,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/pubblici-esercizi-fipe-angem",
       "ruleset_version": "2026.2",
-      "source_hash": "69013a0c41b374b7e88955b77c00492ed2df9b6320736c10d28987360c45df02",
+      "source_hash": "1e4258167c99ad901abe3df9143952a4d04e0c9baa1d170b364464edbb5486e5",
       "source_type": "contracting_party",
       "owner": "maintainer",
       "wheel_resource": "agreement/pubblici-esercizi-fipe-angem.json.gz"

@@ -11,10 +11,16 @@ from __future__ import annotations
 from dataclasses import replace
 from datetime import date
 from decimal import Decimal
+from types import SimpleNamespace
+from typing import TYPE_CHECKING, cast
 
 import pytest
 
-from ccnl_engine.absence.insured.services import InsuredTerms, insured_terms
+from ccnl_engine.absence.insured.services import (
+    InsuredTerms,
+    _normal_week,
+    insured_terms,
+)
 from ccnl_engine.catalog.loaders import load_ccnl
 from ccnl_engine.employer.inputs import EmployerProfile, Headcount
 from ccnl_engine.employment.category.models import WorkerCategory
@@ -26,6 +32,10 @@ from ccnl_engine.period.services import bundled_policies, bundled_repository
 from ccnl_engine.run.models import PayrollRun, RunKind
 from ccnl_engine.run.types import PeriodId
 from tests.knowledge.ccnl_engine.seniority.builders import new_hire
+
+if TYPE_CHECKING:
+    from ccnl_engine.agreement.coverage.models import CCNLWorkRules
+    from ccnl_engine.period.context.services import RunContext
 
 
 def _terms(
@@ -191,3 +201,30 @@ def test_the_payer_notice_names_the_contract_when_the_clause_is_known() -> None:
 
     assert notice.fact == "peak_period"
     assert unread.fact is None
+
+
+@pytest.mark.parametrize(
+    ("ccnl", "level", "full", "week"),
+    [
+        ("calzaturiero-assocalzaturifici", "3", None, 39),
+        ("calzaturiero-assocalzaturifici", "3", Decimal(36), 36),
+        ("energia-petrolio-confindustria", "4-1", None, 40),
+    ],
+    ids=["ccnl", "stated", "ccnl-without-a-week"],
+)
+def test_the_week_is_the_stated_one_else_the_ccnl_s(
+    ccnl: str, level: str, full: Decimal | None, week: int
+) -> None:
+    """The divisor of the CCNL goes with its own week; 40 hours without one."""
+    assert _terms(ccnl, level, full=full).weekly_hours == week
+
+
+def test_a_ccnl_without_work_rules_has_a_week_of_40_hours() -> None:
+    """Neither the rules nor their supplements state one."""
+    ctx = cast(
+        "RunContext",
+        SimpleNamespace(request=SimpleNamespace(full_time_weekly_hours=None)),
+    )
+    bare = cast("CCNLWorkRules", SimpleNamespace(time_supplements=None))
+
+    assert _normal_week(ctx, None) == _normal_week(ctx, bare) == Decimal(40)

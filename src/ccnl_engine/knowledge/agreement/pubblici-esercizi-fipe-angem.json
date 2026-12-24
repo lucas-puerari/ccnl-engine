@@ -7405,7 +7405,7 @@
     "effective_until": null,
     "source": "https://www.fipe.it/wp-content/uploads/2025/02/Tabelle-retributive-2024.pdf",
     "verification_status": "unverified",
-    "source_hash": "69013a0c41b374b7e88955b77c00492ed2df9b6320736c10d28987360c45df02",
+    "source_hash": "1e4258167c99ad901abe3df9143952a4d04e0c9baa1d170b364464edbb5486e5",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -11052,7 +11052,7 @@
         "date": "2026-12-24",
         "reviewer": "gpt-6-sol",
         "reviewer_kind": "ai",
-        "scope": "Recheck by a separate model in three parts, with 57 open questions on the page images and on the text of the fund and INPS documents. It had neither the file nor our answers; signatures were masked. Part 1: arts. 11 to 144 of the CCNL of 8 February 2018 (24 pages). Part 2: arts. 144 to 217 and the renewal of 5 June 2024 (25 pages). Part 3: arts. 1, 99-104, 116, 118, 134 and the special parts of the beach establishments, the day hotels and the stations, the table of the extra staff of 26 June 2024, the regulation of Fondo Est, the instructions of Fon.Te. and INPS circ. 71/1985 and 235/1992. Each answer was compared with the file, and read again on the page where it differed, by the process that keeps this file.",
+        "scope": "Recheck by a separate model in three parts, with 57 open questions on the page images and on the text of the fund and INPS documents. It had neither the file nor our answers; signatures were masked. Part 1: arts. 11 to 144 of the CCNL of 8 February 2018 (24 pages). Part 2: arts. 144 to 217 and the renewal of 5 June 2024 (25 pages). Part 3: arts. 1, 124-134, 157-162 and 190 again, and the special parts of the beach establishments, the day hotels and the stations, the table of the extra staff of 26 June 2024, the regulation of Fondo Est, the instructions of Fon.Te. and INPS circ. 71/1985 and 235/1992. Each answer was compared with the file, and read again on the page where it differed, by the process that keeps this file.",
         "independence": "separate_model",
         "checked": [
           "apprenticeship.professionalizzante_stagionale",
@@ -11179,7 +11179,7 @@
           "SILENT, declared in the file: the premium of the overtime done on the weekly rest day or on a holiday (arts. 126-132); who pays a holiday in a sickness INPS denies.",
           "AMBIGUOUS, declared in the file: whether the superminimo of one worker is in the hourly pay (arts. 157, 159 and 160); whether the hour of the extra staff holds the waiting days and the top-up of a sickness (arts. 164 and 190); whether art. 190 or art. 266 rules the day hotels; the enrolment fee of Fondo Est for a full-time fixed term, charged as for a permanent worker.",
           "Not settled by the text and not in the file: what accrues in the extension of the leave for gender violence. The passage from level 6 to 6S of a later hire is silent: it concerns the staff of the canteens, which the other CCNL of the collective catering covers (census).",
-          "Not read: art. 2120 c.c., to which art. 217 sends the TFR base through L. 297/1982."
+          "Not read: art. 2120 c.c., to which art. 217 sends the TFR base through L. 297/1982; art. 104 (PDF p. 90), the three days of a hiring of the extra staff, cited after the reading."
         ]
       }
     ],
