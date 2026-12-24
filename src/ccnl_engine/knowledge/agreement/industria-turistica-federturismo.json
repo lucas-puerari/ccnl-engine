@@ -655,7 +655,8 @@
         ],
         "findings": [
           "MATCH: the twelve months before 1 July, so July to June, with high confidence; the clause gives them by the day and does not name the first and the last month.",
-          "MATCH: a worker hired on 17 March 2026 does not count July 2026, and a payment in the July payslip does not change the months."
+          "MATCH: a worker hired on 17 March 2026 does not count July 2026, and a payment in the July payslip does not change the months.",
+          "Not settled by the page it was shown: the day of the pay the quattordicesima is computed on."
         ]
       }
     ]
@@ -13948,7 +13949,7 @@
     "effective_until": null,
     "source": "https://www.federturismo.it/it/documenti/documenti/12210-circolare-tabelle-retributive-ccnl-news-16-gennaio-2025/file.html",
     "verification_status": "unverified",
-    "source_hash": "d13a7e07632057e60b2ec82338bd55b2269f062ecb8169d4262395e8d8cbad11",
+    "source_hash": "60288341fcaf0f1de3dc9a484ad0abade6c5eb42b626c5e789d8acb4f39b93f9",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },

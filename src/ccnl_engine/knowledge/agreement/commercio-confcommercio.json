@@ -5146,7 +5146,7 @@
     "effective_until": null,
     "source": "https://uiltucs.it/wp-content/uploads/2022/02/testo-unico-CCNL-TDS-Confcommercio-2019.pdf",
     "verification_status": "unverified",
-    "source_hash": "39207351dc5bc6b3e131e8a1010b9e8dc328843259ba5db4a8e8c4de441a03cc",
+    "source_hash": "d5ab9fbd0fba1f806d955e0ac67dd0abf8a6bcc44edbdaf0a8ca6747a9b4dc88",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -12883,7 +12883,9 @@
         ],
         "findings": [
           "MATCH: the twelve months before 1 July, so July to June, with high confidence; the clause gives them by the day and does not name the first and the last month.",
-          "MATCH: a worker hired on 17 March 2026 does not count July 2026, and a payment in the July payslip does not change the months."
+          "MATCH: a worker hired on 17 March 2026 does not count July 2026, and a payment in the July payslip does not change the months.",
+          "A second reading it gives: 'suddetta data' may be the 30 June of the pay instead of the 1 July of the payment, and the twelve months are July to June on both.",
+          "Difference on the count, outside the months checked: from this page alone ('mesi interi di servizio prestato') it leaves March out and gives 3/12 to the worker hired on 17 March 2026; the file counts March, 4/12, on the rule of the fractions of 15 days (p. 192), which it was not shown."
         ]
       }
     ],

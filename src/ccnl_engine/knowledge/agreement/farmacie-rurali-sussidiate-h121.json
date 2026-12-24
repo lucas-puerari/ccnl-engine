@@ -501,7 +501,8 @@
         ],
         "findings": [
           "MATCH: the twelve months before 1 July, so July to June, with high confidence; the clause gives them by the day and does not name the first and the last month.",
-          "MATCH: a worker hired on 17 March 2026 does not count July 2026, and a payment in the July payslip does not change the months."
+          "MATCH: a worker hired on 17 March 2026 does not count July 2026, and a payment in the July payslip does not change the months.",
+          "Not settled by the page: whether the 15 days of March count, so 3/12 or 4/12; the file leaves them out, on the general rule of the fractions (p. 23), which it was not shown."
         ]
       }
     ]
@@ -2146,7 +2147,7 @@
     "effective_until": null,
     "source": "https://www.mnlf.it/documenti/ContrattoCollettivoNazionalediLavorodeidipendentidafarmaciaprivata2021.pdf",
     "verification_status": "unverified",
-    "source_hash": "a375486c8eddf76ba2301089ee346d023d444cf8e6151d94a3f4ef24cf23df61",
+    "source_hash": "5984d2ea6c23de8e4bb18e5e6ac3bf5bba25c537422a2880798d1adca8311cab",
     "published_at": "2026-11-01",
     "source_type": "contracting_party"
   },

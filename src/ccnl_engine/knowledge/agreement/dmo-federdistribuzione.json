@@ -5317,7 +5317,7 @@
     "effective_until": null,
     "source": "https://www.federdistribuzione.it/app/uploads/2026/04/Testo-Unico-CCNL-DMO.pdf",
     "verification_status": "unverified",
-    "source_hash": "25c1ce4d3bfdf6fa7f5735df046b26fe95257fedb159692ab6f936d3ea44f5d2",
+    "source_hash": "253de551df5a8be00b9b92206dd9134f5ef0a6a055d14737c0ed85013418dfff",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -10674,7 +10674,9 @@
         ],
         "findings": [
           "MATCH: the twelve months before 1 July, so July to June, with high confidence; the clause gives them by the day and does not name the first and the last month.",
-          "MATCH: a worker hired on 17 March 2026 does not count July 2026, and a payment in the July payslip does not change the months."
+          "MATCH: a worker hired on 17 March 2026 does not count July 2026, and a payment in the July payslip does not change the months.",
+          "A second reading it gives: 'suddetta data' may be the 30 June of the pay instead of the 1 July of the payment, and the twelve months are July to June on both.",
+          "Difference on the count, outside the months checked: from this page alone ('mesi interi di servizio prestato') it leaves March out and gives 3/12 to the worker hired on 17 March 2026; the file counts March, 4/12, on the rule of the fractions of 15 days (p. 56), which it was not shown."
         ]
       }
     ],

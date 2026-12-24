@@ -2741,7 +2741,7 @@
     "effective_until": null,
     "source": "https://confprofessioni.eu/wp-content/uploads/2025/11/CCNL-Studi-2024-integrale-definitivo.pdf",
     "verification_status": "unverified",
-    "source_hash": "15358606e03c03cfad6683068e977a01619aa431fd64aff5df20474ef408936f",
+    "source_hash": "1d7b9e8ca82e7a63160c09e1d3694077641d1fe62c975a0df02464794af53ac5",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -5845,7 +5845,8 @@
         ],
         "findings": [
           "AMBIGUOUS: the words name the payment by 30 June and refer the rest to the article before. Its own reading is July to June, with low confidence; the calendar year is also possible. The file declares July to June.",
-          "On July to June, July 2026 does not count and a payment in the July payslip changes nothing."
+          "On July to June, July 2026 does not count and a payment in the July payslip changes nothing.",
+          "Not settled by the page: whether the 15 days of March count, so 3/12 or 4/12; the file counts them, on the rule of the fractions (p. 68), which it was not shown."
         ]
       }
     ],

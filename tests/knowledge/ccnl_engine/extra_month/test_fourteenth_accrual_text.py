@@ -17,10 +17,17 @@ level on the tables in force.  March has 15 days of service:
   viaggiante H1: (1,856.87 + 28.33) x 3/12 = 471.30.  Edilizia level 4:
   391.08 + 130.31 + 2.58 = 523.97.  Terme level 3: 298.37 + 129.11 = 427.48.
 - "superiori o uguali a 15 giorni", so March too, 4/12.  Commercio level 5:
-  1,658.01 / 3 = 552.67.  Studi level 3S: 1,722.01 / 3 = 574.00.  FIPE level 3:
+  (1,136.07 + 521.94) x 4/12 = 552.67.  Studi level 3S: 1,722.01 / 3 = 574.00.
+- FIPE adds the fractions up, a twelfth for every 30 calendar days and one for a
+  rest of 15 or more: 106 days are three and 16 left, 4/12.  Level 3:
   1,800.73 / 3 = 600.24; ristorazione collettiva 1,757.14 / 3 = 585.71.
 - Turismo counts the days in twenty-sixths: 13 working days from Monday to
   Saturday are half a twelfth.  Level 4: 1,695.69 x 3.5 / 12 = 494.58.
+
+Two of them start from the pay printed in the tables: Commercio, accordo
+integrativo of 28 March 2024, pp. 64-65 of the text of Uiltucs (sha256
+980356a766c5), "V 1136,07 521,94 1658,01"; Logistica, testo unico of 25
+September 2025, p. 80 (sha256 99d743d09249), "3° (+38,79) 1.916,84 30,00".
 """
 
 from __future__ import annotations

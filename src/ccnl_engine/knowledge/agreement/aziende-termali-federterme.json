@@ -4498,7 +4498,7 @@
     "effective_from": "2024-10-01",
     "source": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/AziendeTermali_CCNL_2024_2027_08102024.pdf",
     "verification_status": "unverified",
-    "source_hash": "8988cd3ac5a99ec32ee1fe1e46571d2ad45af7bf2bc049dcb1a717bcde23ce41",
+    "source_hash": "d27ffcdf52929c5fb7bb0dc031703f5ddcb20c6c5f6307b203b7d335c70f4b59",
     "published_at": "2026-09-12",
     "source_type": "commercial_secondary"
   },
@@ -8416,7 +8416,8 @@
         ],
         "findings": [
           "AMBIGUOUS: the words name the payment with the June pay and no twelve months. Its own reading is July to June, with low confidence; the calendar year is also possible. The file declares July to June.",
-          "On July to June, July 2026 does not count and a payment in the July payslip changes nothing."
+          "On July to June, July 2026 does not count and a payment in the July payslip changes nothing.",
+          "Not settled by the page it was shown: the day of the pay the quattordicesima is computed on."
         ]
       }
     ],

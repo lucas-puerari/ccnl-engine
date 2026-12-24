@@ -65,7 +65,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/agenti-immobiliari-fiaip",
       "ruleset_version": "2026.2",
-      "source_hash": "29ac8070ca05b2f0443414c063b9eac87d2723f64332b1ba72691a1656082eff",
+      "source_hash": "4239e722f5151b0974dc00a5af71f0920a1f5c61fc69aa1c583e7872e6178125",
       "source_type": "contracting_party",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/agenti-immobiliari-fiaip.json.gz"
@@ -286,7 +286,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/aziende-termali-federterme",
       "ruleset_version": "2024.1",
-      "source_hash": "8988cd3ac5a99ec32ee1fe1e46571d2ad45af7bf2bc049dcb1a717bcde23ce41",
+      "source_hash": "d27ffcdf52929c5fb7bb0dc031703f5ddcb20c6c5f6307b203b7d335c70f4b59",
       "source_type": "commercial_secondary",
       "owner": "maintainer",
       "wheel_resource": "agreement/aziende-termali-federterme.json.gz"
@@ -371,7 +371,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/ced-assoced",
       "ruleset_version": "2026.2",
-      "source_hash": "833701c9a271810788c8f936d5590af3d75a74fc86517214c068b6045db7ed56",
+      "source_hash": "e9e8961e4ac0a7b4f0dd9888ff11b4fc1d8a62bb7fe9e3caf3c52c4f40aaf405",
       "source_type": "contracting_party",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/ced-assoced.json.gz"
@@ -490,7 +490,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/commercio-confcommercio",
       "ruleset_version": "2026.2",
-      "source_hash": "39207351dc5bc6b3e131e8a1010b9e8dc328843259ba5db4a8e8c4de441a03cc",
+      "source_hash": "d5ab9fbd0fba1f806d955e0ac67dd0abf8a6bcc44edbdaf0a8ca6747a9b4dc88",
       "source_type": "contracting_party",
       "owner": "maintainer",
       "wheel_resource": "agreement/commercio-confcommercio.json.gz"
@@ -728,7 +728,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/dmo-federdistribuzione",
       "ruleset_version": "2026.2",
-      "source_hash": "25c1ce4d3bfdf6fa7f5735df046b26fe95257fedb159692ab6f936d3ea44f5d2",
+      "source_hash": "253de551df5a8be00b9b92206dd9134f5ef0a6a055d14737c0ed85013418dfff",
       "source_type": "contracting_party",
       "owner": "maintainer",
       "wheel_resource": "agreement/dmo-federdistribuzione.json.gz"
@@ -745,7 +745,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/edilizia-ance-impiegati",
       "ruleset_version": "2026.2",
-      "source_hash": "bf4e2348c9ecdedf9133cd3240354844a84fcd23a613ec76eb59ede1eac497d7",
+      "source_hash": "8a2dff0daed8b8b371f91ea1812a394d0d8a99efc680aa2f0d731a8a7d57d6d6",
       "source_type": "contracting_party",
       "owner": "maintainer",
       "wheel_resource": "agreement/edilizia-ance-impiegati.json.gz"
@@ -935,7 +935,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/farmacie-private-h121",
       "ruleset_version": "2026.2",
-      "source_hash": "d3f8896c798319c70e5edda4f3258e0d12a6c28ff5507635aab6a7e6bf06dc12",
+      "source_hash": "1067d44d70ec95b8736db18e8d53822624e3673e10c808dff08cf264f1605e89",
       "source_type": "contracting_party",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/farmacie-private-h121.json.gz"
@@ -952,7 +952,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/farmacie-rurali-sussidiate-h121",
       "ruleset_version": "2026.2",
-      "source_hash": "a375486c8eddf76ba2301089ee346d023d444cf8e6151d94a3f4ef24cf23df61",
+      "source_hash": "5984d2ea6c23de8e4bb18e5e6ac3bf5bba25c537422a2880798d1adca8311cab",
       "source_type": "contracting_party",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/farmacie-rurali-sussidiate-h121.json.gz"
@@ -1190,7 +1190,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/industria-turistica-federturismo",
       "ruleset_version": "2026.2",
-      "source_hash": "d13a7e07632057e60b2ec82338bd55b2269f062ecb8169d4262395e8d8cbad11",
+      "source_hash": "60288341fcaf0f1de3dc9a484ad0abade6c5eb42b626c5e789d8acb4f39b93f9",
       "source_type": "contracting_party",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/industria-turistica-federturismo.json.gz"
@@ -2040,7 +2040,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/studi-professionali-confprofessioni",
       "ruleset_version": "2026.2",
-      "source_hash": "15358606e03c03cfad6683068e977a01619aa431fd64aff5df20474ef408936f",
+      "source_hash": "1d7b9e8ca82e7a63160c09e1d3694077641d1fe62c975a0df02464794af53ac5",
       "source_type": "contracting_party",
       "owner": "maintainer",
       "wheel_resource": "agreement/studi-professionali-confprofessioni.json.gz"
@@ -2091,7 +2091,7 @@
       "valid_to": "2027-03-31",
       "ruleset_id": "ccnl/terziario-confesercenti",
       "ruleset_version": "2026.2",
-      "source_hash": "ae12508a6a4786d45ed8c4940b9745071677675e06378f3dcc10aee0c80dd12b",
+      "source_hash": "cfdef0797822980a43d223b2be5eeef98b93954e83ac5566648dcdd65eb80be4",
       "source_type": "contracting_party",
       "owner": "maintainer",
       "wheel_resource": "agreement/terziario-confesercenti.json.gz"
