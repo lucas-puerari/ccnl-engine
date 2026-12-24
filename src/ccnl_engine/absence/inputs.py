@@ -54,14 +54,13 @@ class AbsenceEvent:
         hours: Number of absent hours.  Must be > 0.
         hourly_rate: Rate at which the pay is deducted in EUR, above 0;
             reported as caller-supplied.  ``None`` (the default) derives the
-            deduction from the CCNL absence rule when it is sourced: ``hours``
-            at the hourly quota of a ``by_hourly`` CCNL, ``working_days`` at
+            deduction from the CCNL when it is sourced: ``working_days`` at
             the daily quota of a CCNL with a daily divisor, ``hours`` without
-            ``working_days`` over the hours of the month of a
-            ``by_month_hours`` CCNL; otherwise the run
-            is rejected.  A month without any work or pay needs none
-            (``no_pay_due``).  An amount stated here is never limited: above
-            the pay of the run it is rejected.
+            them at its hourly quota, the hours of one date up to its daily
+            quota, or over the hours of the month of a ``by_month_hours``
+            CCNL; otherwise the run is rejected.  A month without any work or
+            pay needs none (``no_pay_due``).  An amount stated here is never
+            limited: above the pay of the run it is rejected.
         end_date: Last day of the absence range.  ``None`` for single-day
             absences where ``event_date`` is both start and end.
             When set must be >= ``event_date``.
@@ -95,7 +94,7 @@ class AbsenceEvent:
             162 and FIPE art. 134 count it so for the ferie), Mondays to
             Fridays for ``by_22``.  Five days for a week of a ``by_26`` CCNL
             have a notice and are deducted as stated.  ``None`` for an
-            absence of hours.
+            absence of hours, spread evenly over its dates.
         reason: Why the worker is absent, when the CCNL names absences of
             that reason (``AbsenceRules.reasons``): paid in part, e.g.
             ``child_sickness``, the deduction is the pay less that share; out

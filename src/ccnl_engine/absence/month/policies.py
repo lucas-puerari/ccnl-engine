@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from dataclasses import replace
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
@@ -66,6 +67,17 @@ def hours_left(
     return max(days - absent / hours, Decimal(0))
 
 
+def _in_days(event: AbsenceEvent, quota: AbsenceQuota) -> AbsenceEvent:
+    """Return an absence with its working days, those its hours fill included.
+
+    Returns:
+        ``event`` itself when it states them or its hours fill none.
+    """
+    if not quota.held_to or quota.held_to % 1:
+        return event
+    return replace(event, working_days=int(quota.held_to))
+
+
 def five_day_notice(
     derived: Mapping[int, AbsenceEvent],
     quotas: Mapping[int, AbsenceQuota],
@@ -88,19 +100,19 @@ def five_day_notice(
         i: six
         for i, quota in quotas.items()
         if quota.method is DailyDivisorMethod.BY_26
-        and (six := week_of_five(derived[i], last)) is not None
+        and (six := week_of_five(_in_days(derived[i], quota), last)) is not None
     }
     if not weeks:
         return {}
     first = min(weeks)
-    stated = sum(int(quotas[i].units) for i in weeks)
+    stated = sum(_in_days(derived[i], quotas[i]).working_days or 0 for i in weeks)
     counted = sum(weeks.values())
     day = quotas[first].base.monthly / DAILY_DIVISORS[DailyDivisorMethod.BY_26]
     low, high = (min(money(n * day), limit(n - stated)) for n in (stated, counted))
     message = (
         f"the CCNL deducts a day of absence at 1/26 of the month, which counts "
         f"the days from Monday to Saturday, and the absences from "
-        f"{derived[first].event_date} state {stated} working days: they deduct "
+        f"{derived[first].event_date} hold {stated} working days: they deduct "
         f"{low}, {counted} days with the Saturdays would deduct {high}, "
         f"{high - low} more; the days "
         "stated are right when the Saturday was worked or paid, otherwise end the "

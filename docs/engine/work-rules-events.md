@@ -446,10 +446,21 @@ unpaid absences of the run together, those without `hourly_rate`:
   The clauses price the hours lost and do not leave work unpaid; their letter
   alone, the other reading, leaves nothing for that day.
   The hours a daily divisor deducts at the hourly quota (Logistica art. 61
-  c. 3) have only the pay as a limit: 120 hours are 120/168. The hours
-  leave one quota to each payable day no absence touches: 176 hours from 1 to
+  c. 3) leave one quota to each payable day no absence touches: 176 hours from 1 to
   30 July deduct 2,027.76 too, and the 31st is paid. More than 12 hours for
   each date of the absence do not tell the days: the pay is their only limit.
+- **An absence of hours takes the hourly quota, and one date no more than its
+  day.** Without `working_days` each hour deducts the pay over the hourly divisor:
+  Turismo, 4th level, April 2026, 1,726.79 a month at 1/172, 10.04 for one hour
+  and 30.12 for three. Eight hours would be 80.32 and stop at the 1/26, 66.42,
+  those of several absences on the date together; a part-timer stops at the 26th of
+  his pay. No clause sets this limit: it is the reading of the engine, the one
+  more favourable to the worker. The hours of a range are spread evenly over its
+  dates, one rest day (two at 1/22) taken off each seven: state an absence for each
+  date to place them. Where no clause on the absences was read, or the day is taken
+  by analogy, the hours are deducted with no daily limit and with the non-blocking
+  notice `absence_hour_without_clause`, except where the file states the hour
+  (Federmeccanica and Confapi, 1/173); a whole day still needs `hourly_rate`.
 - **A clause of one quota for each day of absence comes first**
   (`quota_per_absent_day`: Commercio, Turismo Federalberghi and its small
   hotels, Pubblici esercizi and Ristorazione collettiva, Terziario and Turismo

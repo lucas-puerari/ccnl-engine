@@ -6,8 +6,7 @@ from dataclasses import replace
 from decimal import Decimal
 
 from ccnl_engine.absence.month.services import nothing_left
-from ccnl_engine.absence.named.rules import tfr_goes_on
-from ccnl_engine.absence.policies import deducted_reason_path
+from ccnl_engine.absence.named.rules import deducted_reason_path, tfr_goes_on
 from ccnl_engine.absence.tfr.rules import tfr_beside_deduction
 from ccnl_engine.decision.models import CalculationDecision, CalculationIssue
 from ccnl_engine.event.facade import (

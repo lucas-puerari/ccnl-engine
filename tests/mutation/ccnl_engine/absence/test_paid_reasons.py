@@ -13,8 +13,8 @@ from decimal import Decimal
 import pytest
 from pydantic import ValidationError
 
+from ccnl_engine.absence.named.rules import deducted_reason_path
 from ccnl_engine.absence.paid import AbsenceReason, paid_share
-from ccnl_engine.absence.policies import deducted_reason_path
 from ccnl_engine.balance.models import PeriodState
 from ccnl_engine.catalog.loaders import load_ccnl
 from ccnl_engine.employer.inputs import EmployerProfile, Headcount

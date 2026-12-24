@@ -5184,7 +5184,7 @@
     "effective_until": "2024-12-31",
     "source": "https://www.quotidianosanita.it/allegati/allegato1736872056.pdf",
     "verification_status": "unverified",
-    "source_hash": "ba74142e85d4723ff41687c7bce858ec02887e2f16356120a014db7f56bfe668",
+    "source_hash": "fb7f58a3a29aa741795f17ab8ad599438a499d77010de0a71f2dea9c5de610c9",
     "published_at": "2026-09-07",
     "source_type": "commercial_secondary"
   },
@@ -6049,7 +6049,36 @@
         },
         "transformation": "The hours not worked are deducted at the hourly pay: art. 57 c. 1 (PDF p. 84) for a strike shorter than the day, 'la trattenuta per ogni ora è pari alla retribuzione di cui all’art. 59, comma 2, lett. b) (Retribuzione e sue definizioni) diviso 156', with one hour as the least the employer counts."
       },
-      "hours_at_hourly_quota": true
+      "hours": {
+        "method": "each_hour",
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "ccnl-sanita-2022-2024-aran",
+              "title": "CCNL Comparto Sanità 2022-2024, 27 ottobre 2025",
+              "kind": "amministrazione",
+              "url": "https://www.aranagenzia.it/wp-content/uploads/2025/10/2025_10_27_COMP-SANITA_2022-2024.pdf",
+              "published_on": "2025-10-27",
+              "sha256": "44703973da37ba07c1c1455795c18e710a596de00a28d59bbc462662f678235d"
+            },
+            "page": "84",
+            "section": "Art. 57 c. 1",
+            "quote": "la trattenuta per ogni ora è pari alla retribuzione di cui all’art. 59, comma 2, lett. b) (Retribuzione e sue definizioni) diviso 156"
+          },
+          "transformation": "The clause is on a strike shorter than the day, with one hour as the least the employer counts: that the other hours not worked take it is our reading. It prices each hour, so the hours of a date are not held to the 26th of art. 59 c. 3 (p. 87).",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-24T22:55:00Z",
+            "effective_from": "2025-10-27",
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-24T22:55:00Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-24-ai-sanita-aran-absence-hour"
+          }
+        }
+      }
     },
     "leave_rules": {
       "default_annual_days": "28",
@@ -6852,6 +6881,27 @@
           "A work injury had the statutory pay alone (the 60% of the waiting days, nothing after them) in place of the whole pay (art. 42 c. 1).",
           "The file held no notice for a resignation, no standby pay, no supplementary hours, no ferie accrual, and refused the overtime and the strike of a worker with a differenziale.",
           "The overtime was paid to the elevata qualificazione too, whose position allowance absorbs it (art. 26 c. 9). It was paid to the holders of an incarico di elevata complessità as well, over the 5,000 a year that absorb it (CCNL 27.10.2025 art. 23 c. 6)."
+        ]
+      },
+      {
+        "id": "2026-12-24-ai-sanita-aran-absence-hour",
+        "date": "2026-12-24",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "The clause on an absence of hours, read on the signed text: whether it prices each hour or the day.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.absence_rules.hours"
+        ],
+        "outcome": "confirmed",
+        "sources": [
+          {
+            "url": "https://www.aranagenzia.it/wp-content/uploads/2025/10/2025_10_27_COMP-SANITA_2022-2024.pdf",
+            "sha256": "44703973da37ba07c1c1455795c18e710a596de00a28d59bbc462662f678235d"
+          }
+        ],
+        "findings": [
+          "No change of the amounts: the clause on the hours not worked is recorded apart from the 26th of the day."
         ]
       }
     ],

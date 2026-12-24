@@ -1,4 +1,4 @@
-"""The unpaid leaves a CCNL keeps out of the seniority.
+"""The absences a CCNL names: paid in part, or out of the seniority.
 
 Autoscuole art. 23 F c. 3: "Durante tale periodo non decorrerà retribuzione,
 né si avrà decorrenza di anzianità di servizio per alcun istituto di legge e/o
@@ -15,22 +15,29 @@ from dataclasses import replace
 from typing import TYPE_CHECKING
 
 from ccnl_engine.absence.inputs import AbsenceEvent
+from ccnl_engine.absence.paid import paid_share
+from ccnl_engine.absence.policies import stated_rules
 from ccnl_engine.decision.models import CalculationIssue, CalculationStatus, IssueCause
 from ccnl_engine.errors import InvalidInputError
 
 if TYPE_CHECKING:
     from collections.abc import Iterable
+    from decimal import Decimal
 
     from ccnl_engine.absence.paid import AbsenceReason
     from ccnl_engine.agreement.facade import CCNL
     from ccnl_engine.event.types import WorkEvent
     from ccnl_engine.period.context.services import RunContext
+    from ccnl_engine.working_time.hourly.policies import HourlyTerms
 
 __all__ = [
     "LEAVE_IN_SENIORITY",
+    "deducted_reason_path",
     "leave_seniority_issue",
+    "paid_share_of",
     "suspending_leave",
     "tfr_goes_on",
+    "unpaid_part",
     "with_named_leaves",
 ]
 
@@ -125,3 +132,42 @@ def leave_seniority_issue(ctx: RunContext) -> CalculationIssue | None:
             blocks=False,
         )
     return None
+
+
+def paid_share_of(event: AbsenceEvent, terms: HourlyTerms) -> Decimal:
+    """Return the share of the pay of ``event`` the CCNL makes the employer pay.
+
+    Returns:
+        The share of its reason (``AbsenceRules.reasons``), zero for an
+        absence the CCNL does not pay.
+    """
+    rules = stated_rules(terms)
+    paid = () if rules is None else rules.reasons
+    return paid_share(paid, event.reason, event.event_date)
+
+
+def deducted_reason_path(event: AbsenceEvent, terms: HourlyTerms) -> tuple[str, ...]:
+    """Return the path of an absence deducted although it states its reason.
+
+    A CCNL that pays the absences of a reason in full, which no
+    ``AbsenceRules.reasons`` can say yet, declares the path as a limitation
+    (Comparto Sanità art. 44 c. 4: the sickness of a child).
+
+    Returns:
+        ``<ccnl_id>/<reason>_deducted`` for a stated reason without a share
+        of its own; nothing for the other absences.
+    """
+    if terms.ccnl is None or event.reason is None or paid_share_of(event, terms):
+        return ()
+    return (f"{terms.ccnl.meta.ccnl_id}/{event.reason}_deducted",)
+
+
+def unpaid_part(event: AbsenceEvent, terms: HourlyTerms, rate: Decimal) -> AbsenceEvent:
+    """Return ``event`` deducting ``rate`` less the share the CCNL pays.
+
+    Returns:
+        The event with its hourly deduction at ``rate`` times one less the
+        share of its reason (``AbsenceRules.reasons``), ``rate`` itself
+        for an absence the CCNL does not pay.
+    """
+    return replace(event, hourly_rate=rate * (1 - paid_share_of(event, terms)))

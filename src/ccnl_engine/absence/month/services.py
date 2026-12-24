@@ -11,6 +11,8 @@ from dataclasses import replace
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
+from ccnl_engine.absence.decision.rules import absence_decision
+from ccnl_engine.absence.hour.services import hour_notices
 from ccnl_engine.absence.inputs import AbsenceEvent
 from ccnl_engine.absence.month.limit.services import month_limit
 from ccnl_engine.absence.month.models import MonthDeduction
@@ -26,14 +28,13 @@ from ccnl_engine.absence.month.rules import (
     span_days,
     whole_month_pay,
 )
+from ccnl_engine.absence.named.rules import paid_share_of, unpaid_part
 from ccnl_engine.absence.part_time.hours.rules import hours_notices
 from ccnl_engine.absence.part_time.rules import absence_notices
 from ccnl_engine.absence.policies import (
     RULE_PATH,
-    absence_decision,
-    paid_share_of,
+    applied_rules,
     resolve_absence,
-    unpaid_part,
     verified_rules,
 )
 from ccnl_engine.decision.models import (
@@ -132,9 +133,8 @@ def _by_quota(
     Returns:
         Every absence, with its amount above the limit; empty when none.
     """
-    first = next(iter(derived.values())).event_date
     quotas = {i: resolve_absence(event, terms) for i, event in derived.items()}
-    rules = verified_rules(terms, first)
+    rules = applied_rules(next(iter(derived.values())), terms)
     if isinstance(rules, str):  # pragma: no cover - resolve_absence rejected it
         return {}
     one = next(iter(quotas.values()))
@@ -246,15 +246,19 @@ def nothing_left(event: AbsenceEvent, terms: HourlyTerms) -> CalculationDecision
     """Return the decision of an absence that has no pay left to deduct.
 
     The other suspensions of the month already deduct all of it (sick on 26
-    of the 27 working days of a month at 1/26, absent on the last).
+    of the 27 working days of a month at 1/26, absent on the last), or another
+    absence holds whole the days its hours are on.
 
     Returns:
         The decision at zero, ``None`` for an absence that deducts.
     """
-    found = terms.deduction
-    if event.hourly_rate is not None or found is None or found.amount != _ZERO:
+    if event.hourly_rate is not None:
         return None
-    return _month_decision(event, terms, found, _ZERO)
+    found = terms.deduction
+    if found is not None and found.amount is not None:
+        return None if found.amount else _month_decision(event, terms, found, _ZERO)
+    quota = resolve_absence(event, terms)
+    return None if quota.hourly_rate else absence_decision(quota, terms, _ZERO)
 
 
 def priced_absence(
@@ -272,7 +276,7 @@ def priced_absence(
     if event.hourly_rate is not None:
         return unpaid_part(event, terms, event.hourly_rate), (), ()
     found = terms.deduction
-    notices = absence_notices(event, terms)
+    notices = (*absence_notices(event, terms), *hour_notices(event, terms))
     if found is not None and found.amount is not None:
         settled = replace(event, hourly_rate=found.amount / event.hours)
         gross = -money(event.hours * present(settled.hourly_rate))
