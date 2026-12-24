@@ -25,6 +25,7 @@ from ccnl_engine.pay_item.services import (
     _require_resolution,
     _treatment_from_resolution,
 )
+from ccnl_engine.variable_pay.piecework.element.rules import with_contractual_profit
 
 if TYPE_CHECKING:
     from ccnl_engine.agreement.facade import CCNL
@@ -76,7 +77,8 @@ def _handle_hardship_work(
     terms = ctx.hourly
     day = event.event_date
     divisor = ccnl.parameters.hourly_divisor.value_at(day)
-    base = hardship_base(rules, chain, divisor, day)
+    counted = with_contractual_profit(chain, ccnl, terms.level_code, terms.roles, day)
+    base = hardship_base(rules, counted, divisor, day)
     parts = hardship_parts(rules, event, terms.work_province)
     resolution = _require_resolution(ctx.resolver, _KIND, ctx.context)
     treatment = _treatment_from_resolution(resolution)

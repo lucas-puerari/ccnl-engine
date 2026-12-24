@@ -33,6 +33,9 @@ class FundScope(EmployerSubsectors):
             from the hire once the probation is over.
         unlisted_allowances: Codes of the fixed allowances of the level a
             ``rate_base`` of ``listed_pay`` leaves out.
+        rate_individual: Whether a rate of the ``minimum`` base reads the
+            individual elements of the worker too: a "paga base di fatto" is
+            the minimo with the superminimo (Edilizia ANCE art. 24).
         disputed_solidarity: Rate of a solidarity contribution INPS asks for on
             the firm share and the run leaves out, with a notice (FASC).
         association_share: Part of the rate of the firm the members of an
@@ -52,6 +55,7 @@ class FundScope(EmployerSubsectors):
     apprentices_excluded: bool = False
     probation_arrears: bool = False
     unlisted_allowances: frozenset[str] = frozenset()
+    rate_individual: bool = False
     disputed_solidarity: Decimal = Field(default=Decimal(0), ge=0, lt=1)
     association_share: Decimal = Field(default=Decimal(0), ge=0, lt=1)
     in_place_of: str | None = None

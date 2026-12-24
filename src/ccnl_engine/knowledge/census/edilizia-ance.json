@@ -1334,7 +1334,8 @@
       "scenarios": [
         "tests/knowledge/ccnl_engine/fund/test_ance_operai_adhesion_quota_text.py::test_the_firm_and_the_worker_pay_the_same_quota[3 operaio-None-4.46]",
         "tests/knowledge/ccnl_engine/fund/test_ance_operai_adhesion_quota_text.py::test_the_firm_and_the_worker_pay_the_same_quota[3 operaio-IT-NA-5.02]",
-        "tests/knowledge/ccnl_engine/fund/test_ance_operai_adhesion_quota_text.py::test_a_month_without_pay_withholds_nothing"
+        "tests/knowledge/ccnl_engine/fund/test_ance_operai_adhesion_quota_text.py::test_a_month_without_pay_withholds_nothing",
+        "tests/knowledge/ccnl_engine/fund/test_ance_operai_fund_base_text.py::test_the_funds_read_the_actual_pay[superminimo]"
       ],
       "remediation": "Recheck the linked tests against Art. 36 (PDF p. 37) when the text changes. The quota of the territory, in addition, has an amount of the local organisations: the caller states a BilateralFundEvent.",
       "origin": "text",
@@ -3845,14 +3846,17 @@
         "section": "Art. 13 cottimo"
       },
       "discriminant": "worker category, role, date and territorial facts as applicable",
-      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-ance.json#coverage.notes",
-      "calculation": "src/ccnl_engine: compensation.individual",
+      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-ance.json#work_rules.piecework",
+      "calculation": "src/ccnl_engine: piecework",
       "state": "implemented",
       "scenarios": [
         "tests/knowledge/ccnl_engine/compensation/test_ance_operai_occasional_pay_text.py::test_the_profit_of_the_piecework[piece_worker_8]",
-        "tests/knowledge/ccnl_engine/compensation/test_ance_operai_occasional_pay_text.py::test_the_profit_of_the_piecework[helper_5]"
+        "tests/knowledge/ccnl_engine/compensation/test_ance_operai_occasional_pay_text.py::test_the_profit_of_the_piecework[helper_5]",
+        "tests/knowledge/ccnl_engine/fund/test_ance_operai_fund_base_text.py::test_a_profit_under_the_minimum_is_said[under_8]",
+        "tests/knowledge/ccnl_engine/fund/test_ance_operai_fund_base_text.py::test_a_profit_under_the_minimum_is_said[helper_under_5]",
+        "tests/knowledge/ccnl_engine/fund/test_ance_operai_fund_base_text.py::test_the_funds_read_the_actual_pay[profit_over_the_minimum]"
       ],
-      "remediation": "Recheck the linked tests against Art. 13 (PDF pp. 15-16) and Art. 18 (p. 19) when the text changes. The caller states the profit as an individual element; the run does not check that it reaches 8% of the minimo, or 5% for a concottimista. The contributions to the Cassa Edile and its funds, the national quota included, leave the profit out, as they do a superminimo.",
+      "remediation": "Recheck the linked tests against Art. 13 (PDF p. 16), Art. 18 (p. 19) and Art. 24 (pp. 30-31) when the text changes. The caller states the profit as the individual element 'utile_cottimo'; the run warns when it is under 8% of the minimo, or 5% for a concottimista, and pays what is stated. The contributions to the Cassa Edile read the profit up to that minimum.",
       "origin": "text",
       "links": {
         "limitations": [],

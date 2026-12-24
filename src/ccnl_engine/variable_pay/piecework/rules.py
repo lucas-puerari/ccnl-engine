@@ -55,7 +55,7 @@ def piecework_rules(event: PieceworkEvent, terms: HourlyTerms) -> PieceworkRules
     Raises:
         MissingRuleError: When the CCNL states none.
         InvalidInputError: When the worker is an apprentice the CCNL does not
-            let be paid by piecework.
+            let be paid by piecework, or the profit is stated as an element.
     """
     work = None if terms.ccnl is None else terms.ccnl.work_rules
     rules = None if work is None else work.piecework
@@ -70,6 +70,12 @@ def piecework_rules(event: PieceworkEvent, terms: HourlyTerms) -> PieceworkRules
                 "BonusEvent of kind 'commission'."
             ),
         )
+    if rules.element is not None:
+        msg = (
+            "the CCNL counts the piecework profit in the percentages of the hours: "
+            f"state it as an IndividualElement of code {rules.element!r}"
+        )
+        raise InvalidInputError(msg, field="PieceworkEvent", feature=FEATURE)
     if terms.apprentice and not rules.apprentices:
         msg = "the CCNL does not let an apprentice be paid by piecework"
         raise InvalidInputError(msg, field="PieceworkEvent", feature=FEATURE)

@@ -55,6 +55,8 @@ class TerritorialElement(BaseModel):
             reads besides the base salary (``CONTINGENZA``, ``EDR``, ``its``);
             an hourly allowance counts with the amount the run pays on the
             hours stated.
+        rate_individual: Whether a fund rate reads the individual elements of
+            the worker too, as a base of the "paga base di fatto" does.
         tfr_relevant: Whether an allowance enters the TFR base.
         percentage_base: Whether an allowance joins the base of the hourly
             percentages of the CCNL that count territorial elements
@@ -95,6 +97,7 @@ class TerritorialElement(BaseModel):
     employer_rate: TimeSeries | None = None
     employee_rate: TimeSeries | None = None
     rate_allowances: frozenset[str] = frozenset()
+    rate_individual: bool = False
     tfr_relevant: bool = True
     percentage_base: bool = False
     extra_months: bool = False

@@ -1704,6 +1704,7 @@
         "EDR",
         "its"
       ],
+      "rate_individual": true,
       "employee_rate": {
         "periods": [
           {
@@ -1875,6 +1876,7 @@
         "EDR",
         "its"
       ],
+      "rate_individual": true,
       "provenance": {
         "status": "verified",
         "location": {
@@ -1980,6 +1982,7 @@
         "EDR",
         "its"
       ],
+      "rate_individual": true,
       "provenance": {
         "status": "verified",
         "location": {
@@ -2085,6 +2088,7 @@
         "EDR",
         "its"
       ],
+      "rate_individual": true,
       "provenance": {
         "status": "verified",
         "location": {
@@ -2190,6 +2194,7 @@
         "EDR",
         "its"
       ],
+      "rate_individual": true,
       "provenance": {
         "status": "verified",
         "location": {
@@ -2295,6 +2300,7 @@
         "EDR",
         "its"
       ],
+      "rate_individual": true,
       "provenance": {
         "status": "verified",
         "location": {
@@ -2374,6 +2380,7 @@
         "EDR",
         "its"
       ],
+      "rate_individual": true,
       "provenance": {
         "status": "verified",
         "location": {

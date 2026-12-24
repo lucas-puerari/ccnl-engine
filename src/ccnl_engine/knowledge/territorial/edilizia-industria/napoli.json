@@ -1825,6 +1825,7 @@
         "CONTINGENZA",
         "its"
       ],
+      "rate_individual": true,
       "employee_rate": {
         "periods": [
           {
@@ -1995,6 +1996,7 @@
         "CONTINGENZA",
         "its"
       ],
+      "rate_individual": true,
       "provenance": {
         "status": "verified",
         "location": {
@@ -2099,6 +2101,7 @@
         "CONTINGENZA",
         "its"
       ],
+      "rate_individual": true,
       "provenance": {
         "status": "verified",
         "location": {
@@ -2203,6 +2206,7 @@
         "CONTINGENZA",
         "its"
       ],
+      "rate_individual": true,
       "provenance": {
         "status": "verified",
         "location": {
@@ -2307,6 +2311,7 @@
         "CONTINGENZA",
         "its"
       ],
+      "rate_individual": true,
       "provenance": {
         "status": "verified",
         "location": {
@@ -2411,6 +2416,7 @@
         "CONTINGENZA",
         "its"
       ],
+      "rate_individual": true,
       "provenance": {
         "status": "verified",
         "location": {
@@ -2489,6 +2495,7 @@
         "CONTINGENZA",
         "its"
       ],
+      "rate_individual": true,
       "provenance": {
         "status": "verified",
         "location": {

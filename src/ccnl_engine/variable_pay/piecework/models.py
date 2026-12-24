@@ -52,6 +52,10 @@ class PieceworkRules(BaseModel):
             hour raised by the minimum profit (Federmeccanica p. 121: "i
             lavoratori normalmente lavoranti a cottimo" and the concottimisti);
             ``None`` when the CCNL has no such rule.
+        element: Code of the individual element that states the profit, in a
+            CCNL whose hourly percentages count it
+            (:mod:`~ccnl_engine.variable_pay.piecework.element.rules`): a
+            ``PieceworkEvent`` is then refused; ``None`` pays the event.
         provenance: Source of the clause.
     """
 
@@ -65,6 +69,7 @@ class PieceworkRules(BaseModel):
     guarantees: Mapping[str, PieceworkGuarantee] = Field(default_factory=dict)
     apprentices: bool = True
     premium_role: str | None = None
+    element: str | None = None
     provenance: RuleProvenance
 
     @model_validator(mode="after")

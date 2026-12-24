@@ -42,6 +42,7 @@ from ccnl_engine.fund.health.default import (
     unknown_issue,
 )
 from ccnl_engine.fund.health.enrolment.rules import enrolment_fee
+from ccnl_engine.fund.health.event.rules import event_fund_notice, less_event_funds
 from ccnl_engine.fund.health.fixed_term.rules import idle_months
 from ccnl_engine.fund.health.reduced.rules import owes_reduced_shares
 from ccnl_engine.fund.health.rules import (
@@ -98,7 +99,7 @@ def contractual_funds(ctx: RunContext, *, unpaid_leave: bool = False) -> FundOut
         The outcome, without the funds an ``unpaid_leave`` month suspends.
     """
     listed = ctx.contract.ccnl.parameters.health_funds
-    covered = tuple(f for f in listed if _covers(ctx, f))
+    covered = less_event_funds(ctx, tuple(f for f in listed if _covers(ctx, f)))
     covered, suspension = suspend(ctx, covered, unpaid_leave=unpaid_leave)
     if not covered:
         return FundOutcome(issues=suspension)
@@ -121,7 +122,10 @@ def contractual_funds(ctx: RunContext, *, unpaid_leave: bool = False) -> FundOut
             f.code for f in funds if not a_choice(f)
         )
         outcome = with_opt_ins(ctx, funds, paid, _post)
-    notice = fund_notices(ctx, funds, stated, outcome.settlement.items)
+    notice = (
+        *fund_notices(ctx, funds, stated, outcome.settlement.items),
+        *event_fund_notice(ctx, funds),
+    )
     return replace(outcome, issues=(*outcome.issues, *unrated, *notice, *suspension))
 
 

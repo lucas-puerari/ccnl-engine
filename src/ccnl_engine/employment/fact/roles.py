@@ -15,6 +15,7 @@ from ccnl_engine.event.facade import (
     PieceworkEvent,
     ShiftWorkEvent,
 )
+from ccnl_engine.variable_pay.piecework.element.rules import profit_minimum_issue
 
 if TYPE_CHECKING:
     from ccnl_engine.compensation.allowance.models import Allowance
@@ -203,3 +204,13 @@ def pieceworker_issue(ctx: RunContext) -> CalculationIssue | None:
         cause=IssueCause.CONDITION,
         blocks=False,
     )
+
+
+def piecework_issues(ctx: RunContext) -> tuple[CalculationIssue | None, ...]:
+    """Return the notices of a worker paid by piecework.
+
+    Returns:
+        :func:`pieceworker_issue` and
+        :func:`~ccnl_engine.variable_pay.piecework.element.rules.profit_minimum_issue`.
+    """
+    return pieceworker_issue(ctx), profit_minimum_issue(ctx)

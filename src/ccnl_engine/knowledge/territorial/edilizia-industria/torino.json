@@ -741,6 +741,7 @@
         "its",
         "mensa"
       ],
+      "rate_individual": true,
       "employee_rate": {
         "periods": [
           {
@@ -850,6 +851,7 @@
         "its",
         "mensa"
       ],
+      "rate_individual": true,
       "provenance": {
         "status": "verified",
         "location": {
@@ -923,6 +925,7 @@
         "CONTINGENZA",
         "its"
       ],
+      "rate_individual": true,
       "provenance": {
         "status": "verified",
         "location": {
@@ -996,6 +999,7 @@
         "CONTINGENZA",
         "its"
       ],
+      "rate_individual": true,
       "inps_base_share": "0",
       "provenance": {
         "status": "verified",
@@ -1070,6 +1074,7 @@
         "CONTINGENZA",
         "its"
       ],
+      "rate_individual": true,
       "provenance": {
         "status": "verified",
         "location": {
