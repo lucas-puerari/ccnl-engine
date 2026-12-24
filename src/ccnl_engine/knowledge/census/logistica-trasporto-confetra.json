@@ -1147,11 +1147,18 @@
         "section": "Art. 66"
       },
       "discriminant": "fasc_tertiary_staff",
-      "rule": "ccnl/logistica-trasporto-confetra:pension_fund",
-      "calculation": "pension_fund",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement pension_fund/fasc_tertiary_staff per Art. 66 (text 0 p. 91), including eligibility, formula and a collected variant-specific test."
+      "rule": "src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra.json#parameters.health_funds",
+      "calculation": "src/ccnl_engine: fund.health",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/fund/test_logistica_fasc_text.py::test_the_staff_of_a_terziario_firm",
+        "tests/knowledge/ccnl_engine/fund/test_logistica_fasc_text.py::test_the_extra_month",
+        "tests/knowledge/ccnl_engine/fund/test_logistica_fasc_text.py::test_who_is_out",
+        "tests/knowledge/ccnl_engine/fund/test_logistica_fasc_text.py::test_the_months_of_the_probation",
+        "tests/knowledge/ccnl_engine/fund/test_logistica_fasc_text.py::test_the_worker_share_is_deducted_from_the_income_alone",
+        "tests/knowledge/ccnl_engine/fund/test_logistica_fasc_text.py::test_priamo_beside_the_fasc_has_no_share_of_the_firm"
+      ],
+      "remediation": "Recheck art. 66 at the next renewal, and the solidarity contribution when INPS writes on it"
     },
     {
       "id": "pension_fund_priamo_non_fasc",

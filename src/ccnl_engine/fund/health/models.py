@@ -19,9 +19,9 @@ from ccnl_engine.agreement.validity.rules import TimeSeries
 from ccnl_engine.employment.apprentice.inputs import Apprentice
 from ccnl_engine.employment.category.models import WorkerCategory
 from ccnl_engine.employment.inputs import FixedTerm, Permanent
+from ccnl_engine.fund.health.coverage.models import FundScope
 from ccnl_engine.fund.health.enrolment.models import EnrolmentFee
 from ccnl_engine.fund.health.fixed_term.models import FixedTermOptIn
-from ccnl_engine.fund.health.subsector.models import EmployerSubsectors
 from ccnl_engine.provenance.source.rule.models import RuleProvenance
 
 __all__ = [
@@ -80,7 +80,7 @@ class FundAmount(BaseModel):
         return self
 
 
-class ContractualFund(EmployerSubsectors):
+class ContractualFund(FundScope):
     """A fund the CCNL owes for every worker it covers.
 
     Attributes:
@@ -111,7 +111,7 @@ class ContractualFund(EmployerSubsectors):
             reads besides the base salary: the contingenza a table lists apart
             (Commercio Art. 23, "paga base e contingenza").
         rate_base: ``minimum`` for the base salary and the
-            ``rate_allowances``, ``monthly_pay`` for the pay of the run.
+            ``rate_allowances``, ``monthly_pay``, ``listed_pay`` (rules).
         employer: Employer share a month.
         reduced_employer: Employer share of a part-timer working at most
             ``reduced_up_to_weekly_hours`` a week, when the fund sets one.
@@ -194,7 +194,7 @@ class ContractualFund(EmployerSubsectors):
     provinces: frozenset[str] | None = None
     group: str | None = None
     rate_allowances: frozenset[str] = frozenset()
-    rate_base: Literal["minimum", "monthly_pay"] = "minimum"
+    rate_base: Literal["minimum", "monthly_pay", "listed_pay"] = "minimum"
     employer: FundAmount
     reduced_employer: FundAmount | None = None
     reduced_up_to_weekly_hours: Decimal | None = Field(default=None, gt=0)

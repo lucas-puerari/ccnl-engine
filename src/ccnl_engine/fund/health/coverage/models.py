@@ -1,0 +1,74 @@
+"""The employers and the contracts a contractual fund is for."""
+
+from __future__ import annotations
+
+from typing import TYPE_CHECKING, Self
+
+from pydantic import model_validator
+
+from ccnl_engine.agreement.types import TaxSector
+from ccnl_engine.employment.apprentice.inputs import Apprentice
+from ccnl_engine.fund.health.subsector.models import EmployerSubsectors
+
+if TYPE_CHECKING:
+    from ccnl_engine.employer.inputs import EmployerProfile
+
+__all__ = ["FundScope"]
+
+
+class FundScope(EmployerSubsectors):
+    """The limits of a fund that are not the category, the level or the hours.
+
+    Attributes:
+        inps_sectors: INPS sectors of the employers that owe the fund
+            (Logistica art. 66, FASC: "aziende inquadrate, agli effetti
+            contributivi, nel settore terziario"); empty for every one.  An
+            unstated sector owes none: a CCNL of more than one sector already
+            has a blocker that asks for it.
+        legacy_section_excluded: Whether the employers of the separate legacy
+            section (``EmployerProfile.legacy_section_applicable``) owe none.
+        apprentices_excluded: Whether the apprentices are left out.
+        probation_arrears: Whether a fund that ``excludes_probation`` is owed
+            from the hire once the probation is over.
+        unlisted_allowances: Codes of the fixed allowances of the level a
+            ``rate_base`` of ``listed_pay`` leaves out.
+        in_place_of: Code of the pension fund of the CCNL whose firm share is
+            not owed to the workers this fund covers (Logistica art. 50 c. 2,
+            Priamo); ``None`` for none.
+
+    Raises:
+        ValueError: When ``unlisted_allowances`` is stated for another base
+            or ``probation_arrears`` without ``excludes_probation``.
+    """
+
+    inps_sectors: frozenset[TaxSector] = frozenset()
+    legacy_section_excluded: bool = False
+    apprentices_excluded: bool = False
+    probation_arrears: bool = False
+    unlisted_allowances: frozenset[str] = frozenset()
+    in_place_of: str | None = None
+
+    @model_validator(mode="after")
+    def _check_scope(self) -> Self:
+        if self.unlisted_allowances and getattr(self, "rate_base", "") != "listed_pay":
+            msg = "unlisted_allowances needs a rate_base of listed_pay"
+            raise ValueError(msg)
+        if self.probation_arrears and not getattr(self, "excludes_probation", False):
+            msg = "probation_arrears needs excludes_probation"
+            raise ValueError(msg)
+        return self
+
+    def in_scope(self, employer: EmployerProfile, contract_type: object) -> bool:
+        """Return whether the fund is for the employer and the contract.
+
+        Returns:
+            ``False`` for another sub-sector or INPS sector, for the legacy
+            section when it is left out, and for an apprentice likewise.
+        """
+        if self.legacy_section_excluded and employer.legacy_section_applicable:
+            return False
+        if self.apprentices_excluded and isinstance(contract_type, Apprentice):
+            return False
+        if self.inps_sectors and employer.inps_sector not in self.inps_sectors:
+            return False
+        return self.covers_subsector(employer.subsector)
