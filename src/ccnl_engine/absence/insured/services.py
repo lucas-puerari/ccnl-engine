@@ -80,6 +80,7 @@ class InsuredTerms:
             paid by the hour earn; ``None`` when none applies.
         hourly_chain: Full-time pay chain of a month, before the hours.
         contract_hours: Contracted weekly hours the worker states.
+        week_days: Working days of the full-time week, ``None`` when not stated.
         seasonal_direct: Whether INPS pays a seasonal worker directly, the
             top-up of the CCNL staying with the employer; ``None`` unknown.
         sunday_holidays: Holidays on a Sunday the injury clause pays to a
@@ -111,6 +112,7 @@ class InsuredTerms:
     seniority: SeniorityFact | None = None
     hourly_chain: MonthlyPayChain | None = None
     contract_hours: Decimal | None = None
+    week_days: int | None = None
     seasonal_direct: bool | None = False
     sunday_holidays: frozenset[date] = frozenset()
     injury_by_category: bool = False
@@ -269,6 +271,7 @@ def insured_terms(ctx: RunContext) -> InsuredTerms:
         absence=absence_terms(ctx),
         seniority=ctx.request.seniority,
         hourly_chain=ctx.full_time_chain,
+        week_days=ctx.request.full_time_week_days,
         contract_hours=(
             None if ctx.request.weekly_hours is None else ctx.request.weekly_hours.value
         ),

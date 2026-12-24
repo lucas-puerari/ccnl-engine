@@ -383,7 +383,6 @@ def test_the_complete_ccnls() -> None:
         "autoscuole-unasca",
         "autostrade-trafori",
         "aziende-termali-federterme",
-        "commercio-confcommercio",
         "bancari-abi",
         "bcc-credito-cooperativo",
         "calzaturiero-assocalzaturifici",

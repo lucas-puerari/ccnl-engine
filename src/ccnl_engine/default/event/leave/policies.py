@@ -50,6 +50,15 @@ LEAVE_DEFAULTS: Mapping[str, FieldDefault] = {
     "GenderViolenceLeaveEvent.days_taken_before": absence_is_fact(
         "no day of the same leave taken before within the three years"
     ),
+    "DisabilityPermitEvent.kind": absence_is_fact("a permit of L. 104/1992"),
+    "DisabilityPermitEvent.permit_base_pay": requires_fact(
+        "disability_permits",
+        "event.permit_base_pay",
+        FactEnforcement.REPORTED,
+        "unknown pay of the month before a medical permit: the indemnity is "
+        "computed on the pay of the run, with a missing_fact permit_base_pay "
+        "blocker",
+    ),
     "MilitaryRecallEvent.military_pay": requires_fact(
         "military_recall",
         "event.military_pay",

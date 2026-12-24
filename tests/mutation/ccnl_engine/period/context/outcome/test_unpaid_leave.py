@@ -185,6 +185,8 @@ _NOT_WITHHELD = (_D("13.00"), _D(0), False)
     ids=[
         "leave",
         "disciplinary suspension",
+        "unjustified absence",
+        "absence imputable to the worker",
         "parental leave with the INPS indemnity",
         "parental leave of three months",
         "parental leave from the second",
