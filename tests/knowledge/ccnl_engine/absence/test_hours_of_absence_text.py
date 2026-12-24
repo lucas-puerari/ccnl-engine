@@ -7,8 +7,8 @@
   July 2026: 2,095.89 / 173 x 8 = 96.92 a day.
 - Materiali da costruzione PMI, Disciplina Lapidei (PDF p. 91), art. 24: "Le
   quote orarie degli elementi mensilizzati della retribuzione si ottengono
-  dividendo gli elementi stessi per 174".  Level 5: 2,025.18 less the EDR of
-  10.33, which the hourly base leaves out: 2,014.85 / 174 x 8 = 92.64.
+  dividendo gli elementi stessi per 174".  Level 5, with the EDR of 10.33, one
+  of those elements: 2,025.18 / 174 x 8 = 93.11.
 - Aziende termali (PDF p. 45), art. 35: "le quote relative alle ore normali non
   lavorate [...] saranno calcolate dividendo per 173,33 la retribuzione
   mensile".  Level 3: 79.40 a day.
@@ -50,14 +50,14 @@ def _deducted(ccnl: str, level: str, hours: int, last: int) -> Decimal:
     ("ccnl", "level", "hour", "day"),
     [
         (_ANCE, "4", "12.11", "96.92"),
-        (_MATERIALI, "5", "11.58", "92.64"),
+        (_MATERIALI, "5", "11.64", "93.11"),
         (_TERME, "3", "9.92", "79.40"),
     ],
 )
 def test_each_hour_not_worked_is_a_quota_of_the_month(
     ccnl: str, level: str, hour: str, day: str
 ) -> None:
-    """2,095.89 / 173, 2,014.85 / 174 and 1,720.22 / 173.33: one hour, then eight."""
+    """2,095.89 / 173, 2,025.18 / 174 and 1,720.22 / 173.33: one hour, then eight."""
     assert _deducted(ccnl, level, 1, 1) == Decimal(hour)
     assert _deducted(ccnl, level, 8, 1) == Decimal(day)
 
@@ -66,7 +66,7 @@ def test_each_hour_not_worked_is_a_quota_of_the_month(
     ("ccnl", "level", "pay", "day"),
     [
         (_ANCE, "4", "2095.89", "96.92"),
-        (_MATERIALI, "5", "2014.85", "92.64"),
+        (_MATERIALI, "5", "2025.18", "93.11"),
         (_TERME, "3", "1720.22", "79.40"),
     ],
 )
