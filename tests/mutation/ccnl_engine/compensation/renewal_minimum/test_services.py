@@ -16,8 +16,8 @@ from ccnl_engine.assurance.models import BlockerCode
 from ccnl_engine.balance.models import PeriodState
 from ccnl_engine.decision.models import CalculationStatus
 from ccnl_engine.employer.inputs import EmployerProfile, Headcount
+from ccnl_engine.employment.fact.hours.inputs import ContributableHours
 from ccnl_engine.employment.fact.inputs import (
-    ContributableHours,
     WeeklyHours,
 )
 from ccnl_engine.irpef.declaration.inputs import PriorYearTaxFacts

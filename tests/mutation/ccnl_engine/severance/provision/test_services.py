@@ -16,7 +16,10 @@ from typing import TYPE_CHECKING
 import pytest
 
 from ccnl_engine.employer.inputs import EmployerProfile, Headcount
-from ccnl_engine.employment.fact.inputs import ContributableHours, WeeklyHours
+from ccnl_engine.employment.fact.hours.inputs import ContributableHours
+from ccnl_engine.employment.fact.inputs import (
+    WeeklyHours,
+)
 from ccnl_engine.errors import InvalidInputError
 from ccnl_engine.ledger.models import AccountKind
 from ccnl_engine.pay_item.rounding.policies import money

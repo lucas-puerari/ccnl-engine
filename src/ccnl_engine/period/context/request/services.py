@@ -12,7 +12,6 @@ from typing import TYPE_CHECKING
 from ccnl_engine.absence.named.rules import with_named_leaves
 from ccnl_engine.apprenticeship.completion import contribution_contract, training_end
 from ccnl_engine.apprenticeship.net_cap.rules import capped_on_contributions
-from ccnl_engine.compensation.allowance.hourly import pay_hourly_allowances
 from ccnl_engine.compensation.change.rules import month_change
 from ccnl_engine.compensation.equalisation.rules import equalisation_outcome
 from ccnl_engine.compensation.hourly.services import upcoming_percentages
@@ -37,9 +36,10 @@ from ccnl_engine.pay_item.services import _apply_extra_month_policy
 from ccnl_engine.period.context.agreement.category.services import with_premiums
 from ccnl_engine.period.context.agreement.services import load_contract
 from ccnl_engine.period.context.outcome.services import with_outcomes
-from ccnl_engine.period.context.request.chain import (
-    base_chain,
-    ratei_chain,
+from ccnl_engine.period.context.request.chain import base_chain, ratei_chain
+from ccnl_engine.period.context.request.duties.services import (
+    pay_stated_hours,
+    with_level_hours,
 )
 from ccnl_engine.period.context.request.month.services import month_chains
 from ccnl_engine.period.context.services import RunContext
@@ -187,8 +187,12 @@ def build_context(
     )
     accrual = run_accrual(request, contract.ccnl, competence)
     regular_chain = chain
-    proration = run_proration(
-        request, contract.ccnl, payment.run_id.kind, worker_category
+    proration = with_level_hours(
+        run_proration(request, contract.ccnl, kind, worker_category),
+        request,
+        contract,
+        worker_category,
+        repo,
     )
     if proration.hourly is not None:
         upcoming_gross += upcoming_percentages(
@@ -207,9 +211,7 @@ def build_context(
         )
     )
     if payment.run_id.kind in {"regular", "termination"} and proration.posts_pay:
-        paid = request.contributable_hours or request.ordinary_hours_worked
-        hours = None if paid is None else paid.value
-        chain = pay_hourly_allowances(chain, hours, competence)
+        chain = pay_stated_hours(chain, request, proration, competence)
     if payment.run_id.kind == "fourteenth":
         chain = offset_fourteenth(
             chain,

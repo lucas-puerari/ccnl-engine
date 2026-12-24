@@ -11,8 +11,8 @@ from ccnl_engine.balance.models import PeriodState
 from ccnl_engine.contribution.ceiling.inputs import ContributionHistory
 from ccnl_engine.employer.inputs import EmployerProfile
 from ccnl_engine.employment.category.models import roles_with_category
+from ccnl_engine.employment.fact.hours.inputs import ContributableHours
 from ccnl_engine.employment.fact.inputs import (
-    ContributableHours,
     PublicEndOfService,
     WeeklyHours,
     WorkPattern,

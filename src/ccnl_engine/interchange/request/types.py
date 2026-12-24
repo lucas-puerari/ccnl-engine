@@ -29,8 +29,8 @@ from ccnl_engine.employer.inputs import EmployerProfile, Headcount, InailCoverag
 from ccnl_engine.employment.apprentice.inputs import ApprenticeshipProgramme, DualHours
 from ccnl_engine.employment.category.models import WorkerCategory
 from ccnl_engine.employment.change.inputs import EmploymentChange
+from ccnl_engine.employment.fact.hours.inputs import ContributableHours, LevelHours
 from ccnl_engine.employment.fact.inputs import (
-    ContributableHours,
     PublicEndOfService,
     WeeklyHours,
     WorkPattern,
@@ -137,6 +137,7 @@ REQUEST_TYPES: Mapping[str, type] = MappingProxyType({
             CompetenceYearPlan,
             CollectiveDismissal,
             ContributableHours,
+            LevelHours,
             ContributionHistory,
             CurrentYearTaxFacts,
             DamageClaim,

@@ -13,8 +13,8 @@ from ccnl_engine.contribution.exemption.inputs import (
 from ccnl_engine.contribution.exemption.inputs import (
     MothersExemption,
 )
+from ccnl_engine.employment.fact.hours.inputs import ContributableHours
 from ccnl_engine.employment.fact.inputs import (
-    ContributableHours,
     WeeklyHours,
     WorkPattern,
 )

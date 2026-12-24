@@ -8,7 +8,7 @@ from typing import TYPE_CHECKING
 
 from ccnl_engine.collection.validators import items_of_type, tuple_of
 from ccnl_engine.compensation.presence.inputs import validate_presence_days
-from ccnl_engine.employment.fact.inputs import ContributableHours
+from ccnl_engine.employment.fact.hours.inputs import ContributableHours
 from ccnl_engine.event.facade import WORK_EVENT_TYPES
 from ccnl_engine.family.inputs import FamilyComposition
 from ccnl_engine.period.facts.holiday import PaidHolidayDays

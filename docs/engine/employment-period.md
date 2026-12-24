@@ -178,7 +178,10 @@ employment dates and never from the runs already closed:
   `employee_withholding_item` on `bilateral_fund_employee`. Ferie and permit
   hours are not paid as days, sick days deduct nothing, an `AbsenceEvent`
   is rejected with `InvalidInputError` (its hours are already left out of
-  the hours worked), the IRPEF
+  the hours worked), the hours on the duties of a higher level
+  (`ContributableHours.at_levels`) are paid at that level where the CCNL has
+  the clause (`higher_duties`, Edilizia ANCE Art. 3) and refused elsewhere, the
+  IRPEF
   projection adds the percentages of a full month to each regular payment
   to come, and the
   `base_salary` decision has reason `pay_chain_paid_by_the_hour`. Unstated

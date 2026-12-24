@@ -216,6 +216,10 @@ class HourlyPay(BaseModel):
         hardship: Percentages of the hours worked in conditions of hardship
             the caller states (``HardshipWorkEvent``; Edilizia Art. 20);
             ``None`` without them.
+        higher_duties: Clause that pays the hours worked on the duties of a
+            higher level at the pay of that level (Edilizia ANCE Art. 3), as
+            ``ContributableHours.at_levels`` states them; ``None`` when the
+            data hold none.
         provenance: Source of the clause.
 
     Raises:
@@ -238,6 +242,7 @@ class HourlyPay(BaseModel):
     supplementary_factor: Decimal | None = Field(default=None, gt=1)
     supplementary_provenance: RuleProvenance | None = None
     hardship: HardshipAllowances | None = None
+    higher_duties: RuleProvenance | None = None
     provenance: RuleProvenance
 
     @model_validator(mode="after")

@@ -26,7 +26,10 @@ from ccnl_engine import (
     PeriodInput,
 )
 from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.employment.fact.inputs import ContributableHours, WeeklyHours
+from ccnl_engine.employment.fact.hours.inputs import ContributableHours
+from ccnl_engine.employment.fact.inputs import (
+    WeeklyHours,
+)
 from ccnl_engine.employment.period.inputs import TerminationCause
 from ccnl_engine.inputs import EmploymentPeriod, Permanent
 from ccnl_engine.seniority.inputs import SeniorityFact, SenioritySource

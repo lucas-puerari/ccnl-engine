@@ -26,8 +26,8 @@ from ccnl_engine.compensation.proration.results import (
 from ccnl_engine.compensation.proration.services import run_proration
 from ccnl_engine.decision.models import CalculationStatus, IssueCause
 from ccnl_engine.employment.category.models import WorkerCategory
+from ccnl_engine.employment.fact.hours.inputs import ContributableHours
 from ccnl_engine.employment.fact.inputs import (
-    ContributableHours,
     WeeklyHours,
     WorkPattern,
 )

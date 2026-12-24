@@ -60,8 +60,8 @@ from ccnl_engine.employer.inputs import EmployerProfile, Headcount
 from ccnl_engine.employment.apprentice.inputs import ApprenticeshipProgramme, DualHours
 from ccnl_engine.employment.category.models import WorkerCategory
 from ccnl_engine.employment.change.inputs import EmploymentChange
+from ccnl_engine.employment.fact.hours.inputs import ContributableHours, LevelHours
 from ccnl_engine.employment.fact.inputs import (
-    ContributableHours,
     PublicEndOfService,
     WeeklyHours,
     WorkPattern,
@@ -447,7 +447,9 @@ def _family() -> FamilyComposition:
 def _facts(events: tuple[WorkEvent, ...]) -> PeriodFacts:
     return PeriodFacts(
         contributable_hours=ContributableHours(Decimal(120)),
-        ordinary_hours_worked=None,
+        ordinary_hours_worked=ContributableHours(
+            Decimal(120), at_levels=(LevelHours("4", Decimal(40)),)
+        ),
         paid_holiday_days=PaidHolidayDays(1),
         events=events,
         regione="IT-45",

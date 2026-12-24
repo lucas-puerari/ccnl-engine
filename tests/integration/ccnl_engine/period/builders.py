@@ -15,7 +15,10 @@ from typing import TYPE_CHECKING
 from ccnl_engine.balance.models import PeriodState
 from ccnl_engine.employer.inputs import EmployerProfile, Headcount
 from ccnl_engine.employment.category.models import WorkerCategory
-from ccnl_engine.employment.fact.inputs import ContributableHours, WeeklyHours
+from ccnl_engine.employment.fact.hours.inputs import ContributableHours
+from ccnl_engine.employment.fact.inputs import (
+    WeeklyHours,
+)
 from ccnl_engine.employment.inputs import Permanent
 from ccnl_engine.period.requests import PeriodCalculationRequest
 from ccnl_engine.run.types import PeriodId

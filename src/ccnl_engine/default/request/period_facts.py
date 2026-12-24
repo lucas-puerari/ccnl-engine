@@ -39,6 +39,9 @@ PERIOD_FACT_DEFAULTS: dict[str, FieldDefault] = {
         "missing_fact ordinary_hours_worked blocker in a month with hours; "
         "other workers do not read it",
     ),
+    "ContributableHours.at_levels": absence_is_fact(
+        "every hour of the month was worked at the level of the employment"
+    ),
     "PeriodFacts.commission": absence_is_fact(
         "no sign that the worker is paid by commission; a month with "
         "commissions or an operatore di vendita is checked field by field"

@@ -9,8 +9,8 @@ from decimal import Decimal
 import pytest
 
 from ccnl_engine.employer.inputs import EmployerProfile, Headcount
+from ccnl_engine.employment.fact.hours.inputs import ContributableHours, LevelHours
 from ccnl_engine.employment.fact.inputs import (
-    ContributableHours,
     WeeklyHours,
     WorkPattern,
     check_pattern_hours,
@@ -180,6 +180,34 @@ class TestContributableHours:
         """Floats and non-finite Decimals are rejected."""
         with pytest.raises(InvalidInputError, match="finite Decimal"):
             ContributableHours(value)  # type: ignore[arg-type]
+
+    def test_the_hours_at_other_levels_leave_the_rest(self) -> None:
+        """Forty hours at level 4 and ten at level 5 leave 126 of 176."""
+        levels = [LevelHours("4", Decimal(40)), LevelHours("5", Decimal(10))]
+        hours = ContributableHours(Decimal(176), at_levels=levels)  # type: ignore[arg-type]
+        assert hours.own == Decimal(126)
+        assert hours.at_levels == tuple(levels)
+
+    @pytest.mark.parametrize(
+        ("levels", "reason"),
+        [
+            (("4", "4"), "each level once"),
+            (("4", "5"), "must not exceed value 60"),
+        ],
+    )
+    def test_rejects_hours_at_levels_that_do_not_fit(
+        self, levels: tuple[str, ...], reason: str
+    ) -> None:
+        """A level twice, or more hours at the levels than in the month."""
+        at_levels = tuple(LevelHours(code, Decimal(40)) for code in levels)
+        with pytest.raises(InvalidInputError, match=reason):
+            ContributableHours(Decimal(60), at_levels=at_levels)
+
+    @pytest.mark.parametrize(("code", "hours"), [(4, 1), ("4", 0)])
+    def test_rejects_a_level_without_code_or_hours(self, code: str, hours: int) -> None:
+        """The hours of a level need its code, a string, and at least some time."""
+        with pytest.raises(InvalidInputError, match="LevelHours"):
+            LevelHours(code, Decimal(hours))
 
 
 class TestEmploymentPeriod:

@@ -19,6 +19,7 @@ from ccnl_engine.inputs import (
     ContributableHours,
     EmploymentPeriod,
     EmploymentSector,
+    LevelHours,
     NoPensionFund,
     PaidHolidayDays,
     Permanent,
@@ -47,6 +48,7 @@ def building_payslip(
     *,
     run: PayrollRun | None = None,
     hours: int | None = None,
+    at_levels: tuple[LevelHours, ...] = (),
     events: tuple[WorkEvent, ...] = (),
     elements: tuple[SecondLevelElement, ...] = (),
     province: str | None = None,
@@ -60,7 +62,8 @@ def building_payslip(
 
     Hired on 1 May 2025 unless ``hired`` (up to ``ended``), with 25,000 of
     employment income in 2025; ``hours`` are the
-    ones worked by an operaio and ``holidays`` the ones paid to him, ``province``
+    ones worked by an operaio, ``at_levels`` those of them on the duties of a
+    higher level, and ``holidays`` the ones paid to him, ``province``
     that of the work; ``weekly`` the hours of a part time, on a week of 40;
     ``individual`` the elements of the worker alone.
 
@@ -96,7 +99,9 @@ def building_payslip(
             facts=PeriodFacts(
                 events=events,
                 ordinary_hours_worked=(
-                    None if hours is None else ContributableHours(Decimal(hours))
+                    None
+                    if hours is None
+                    else ContributableHours(Decimal(hours), at_levels=at_levels)
                 ),
                 work_province=province,
                 paid_holiday_days=(

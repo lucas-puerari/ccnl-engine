@@ -2553,11 +2553,17 @@
         "section": "Art. 3 higher duties temporary wage"
       },
       "discriminant": "operai: applicable schedule, work, role and date",
-      "rule": "",
-      "calculation": "",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Open. Art. 3 (PDF p. 10): the pay of the higher work for the time it lasts. A whole month is paid at the level stated. A date alone (LevelPassage) does not settle a part of a month: a worker paid by the hour has one total of hours. Missing: the hours worked at each level. For 40 of 176 hours at level 4 instead of 3 the pay is 26.32 euro more, 32.49 with the 4.95% and the 18.5%; until the hours are an input, the caller states an individual element of 25.87 a month (26.32 x 173 / 176), on which the run adds the percentages. Proposed input: the hours of the month at another level.",
+      "rule": "ccnl/edilizia-ance:hourly_pay.higher_duties",
+      "calculation": "src/ccnl_engine: base_salary",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_ance_operai_higher_duties_text.py::test_forty_hours_at_the_fourth_level_are_paid_at_it",
+        "tests/knowledge/ccnl_engine/compensation/test_ance_operai_higher_duties_text.py::test_the_territorial_allowance_is_the_one_of_the_level",
+        "tests/knowledge/ccnl_engine/compensation/test_ance_operai_higher_duties_text.py::test_a_holiday_stays_at_the_level_of_the_employment",
+        "tests/knowledge/ccnl_engine/compensation/test_ance_operai_higher_duties_text.py::test_a_custode_at_the_second_level_changes_divisor",
+        "tests/knowledge/ccnl_engine/compensation/test_ance_operai_higher_duties_text.py::test_part_time_hours_at_a_higher_level"
+      ],
+      "remediation": "Recheck Art. 3 (coordinated text, PDF p. 10) at the next renewal. The caller states the hours at each higher level (ContributableHours.at_levels); a whole month is the level stated. After two months in a row the level is acquired, unless for a replacement: a new level the caller states.",
       "origin": "text",
       "links": {
         "limitations": [],

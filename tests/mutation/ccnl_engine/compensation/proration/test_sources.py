@@ -19,7 +19,7 @@ from ccnl_engine.compensation.element.types import MonthlyPayChain
 from ccnl_engine.compensation.proration.results import RULE_MISSING
 from ccnl_engine.compensation.proration.services import run_proration
 from ccnl_engine.employment.category.models import WorkerCategory
-from ccnl_engine.employment.fact.inputs import ContributableHours
+from ccnl_engine.employment.fact.hours.inputs import ContributableHours
 from ccnl_engine.employment.period.inputs import EmploymentPeriod
 from ccnl_engine.employment.rest_day.inputs import Weekday
 from ccnl_engine.errors import InvalidInputError, MissingRuleError

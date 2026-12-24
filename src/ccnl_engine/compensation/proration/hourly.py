@@ -4,10 +4,14 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 from decimal import Decimal
+from typing import TYPE_CHECKING
 
 from ccnl_engine.compensation.element.types import MonthlyPayChain
 from ccnl_engine.decision.models import CalculationIssue, CalculationStatus
 from ccnl_engine.pay_item.rounding.policies import money
+
+if TYPE_CHECKING:
+    from ccnl_engine.compensation.proration.duties.models import LevelPay
 
 __all__ = ["HOURS_UNKNOWN", "PAID_BY_THE_HOUR", "HourlyBasis"]
 
@@ -61,6 +65,8 @@ class HourlyBasis:
         elements_unknown: Whether the run pays a selected rate without the
             caller stating the hourly elements of a territorial agreement or
             a better condition.
+        levels: Hours of ``hours`` worked on the duties of a higher level,
+            paid apart at the pay of that level.
     """
 
     hours: Decimal | None
@@ -68,6 +74,12 @@ class HourlyBasis:
     holiday_hours: Decimal | None = None
     rate: Decimal | None = None
     elements_unknown: bool = False
+    levels: tuple[LevelPay, ...] = ()
+
+    @property
+    def level_hours(self) -> Decimal:
+        """Hours paid at the pay of a higher level."""
+        return sum((x.hours for x in self.levels), Decimal(0))
 
     @property
     def by_hours(self) -> bool:
@@ -93,7 +105,8 @@ class HourlyBasis:
         """Return the decision inputs of the run.
 
         Returns:
-            The hours worked, the divisor and the paid holiday hours.
+            The hours worked, the divisor, the paid holiday hours and the
+            hours at each higher level.
         """
         inputs: dict[str, Decimal | str] = {
             "ordinary_hours_worked": "none" if self.hours is None else self.hours,
@@ -101,6 +114,8 @@ class HourlyBasis:
         }
         if self.holiday_hours is not None:
             inputs["paid_holiday_hours"] = self.holiday_hours
+        for level in self.levels:
+            inputs[f"hours_at_level_{level.level_code}"] = level.hours
         return inputs
 
     def issue(self) -> CalculationIssue | None:
@@ -120,7 +135,8 @@ class HourlyBasis:
         Returns:
             Every component times ``hours / divisor``, rounded once; a zero
             chain without the hours. Paid holiday hours are added separately
-            to the hours worked before applying the divisor.
+            to the hours worked before applying the divisor.  The hours of
+            :attr:`levels` are left out: :meth:`LevelPay.added_to` pays them.
         """
         if self.hours is None:
             return chain.scaled(Decimal(0))
@@ -133,5 +149,6 @@ class HourlyBasis:
                 seniority_excluded_from=chain.seniority_excluded_from,
             )
         return chain.prorated(
-            self.hours + (self.holiday_hours or Decimal(0)), self.divisor
+            self.hours - self.level_hours + (self.holiday_hours or Decimal(0)),
+            self.divisor,
         )
